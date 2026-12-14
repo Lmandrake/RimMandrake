@@ -44,6 +44,8 @@ def call(tool, **p):
         r = S[0].call(tool, p, check=False) or {}
     except (rb.RimBridgeTransportError, ConnectionError, TimeoutError):
         raise
+    except rb.RaidPausedError as e:   # refused by the client before the game: the row cannot look, never a FAIL
+        return {"success": False, "_raidPaused": str(e)[:200]}
     except Exception as e:  # noqa: BLE001 - a tool refusal can arrive as an exception
         return {"success": False, "_error": "%s: %s" % (type(e).__name__, e)}
     if isinstance(r, dict) and r.get("content"):
@@ -52,6 +54,25 @@ def call(tool, **p):
         except (ValueError, KeyError, IndexError, TypeError):
             pass
     return r if isinstance(r, dict) else {"_raw": r}
+
+
+def raid_refused(*replies):
+    """-> the raid-pause refusal among the replies, else None. While raid tests are paused (rimflow/raid_pause.py) the
+    client refuses a raid before the game sees it, so a raid row could not look (Steve2, 2026-12-14: three FAILs)."""
+    for r in replies:
+        if isinstance(r, dict) and r.get("_raidPaused"):
+            return "COULD NOT LOOK: " + r["_raidPaused"]
+    return None
+
+
+def unity_seen_once(r):
+    """The planted Unity exception was seen once through the Unity channel. Its source is "unity Exception" on 1.6 and
+    "unity Error" on 1.7, whose Debug.LogException calls Debug.LogError (the stack kept on Steve2, 2026-12-14); the
+    tap's isException is what says it is an exception."""
+    w = r.get("window") or {}
+    first = w.get("firstException") or {}
+    return (r.get("state") == "SEEN" and str(first.get("source") or "").startswith("unity ") and first.get("isException") is True
+            and w.get("exceptions") == 1)
 
 
 def playing(limit=240):
@@ -175,13 +196,15 @@ def calm():
     f = call("jawa/fire_incident", incidentDef="RaidEnemy", forced=True, points=200)
     r = qs("read")
     held = ((r.get("breaches") or {}).get("counts") or {}).get("incident_held", 0)
-    row("calm.injected_raid_is_held_and_logged", f.get("fired") is not True and held >= 1 and status(r, "hostiles") == "CALM",
-        "fired=%s held=%s row=%s" % (f.get("fired"), held, ((r.get("breaches") or {}).get("rows") or [{}])[-1]))
+    row("calm.injected_raid_is_held_and_logged",
+        None if raid_refused(f) else f.get("fired") is not True and held >= 1 and status(r, "hostiles") == "CALM",
+        raid_refused(f) or "fired=%s held=%s row=%s" % (f.get("fired"), held, ((r.get("breaches") or {}).get("rows") or [{}])[-1]))
     q = call("jawa/incident_schedule", incidentDef="RaidEnemy", delayTicks=30, points=200)
     step(200)
     r = qs("read")
-    row("calm.queued_raid_stays_in_the_queue", q.get("success") is True and status(r, "incident_queue") == "HELD" and "RaidEnemy" in str(r.get("controls"))
-        and status(r, "hostiles") == "CALM", next((c.get("detail") for c in r.get("controls") or [] if c["name"] == "incident_queue"), None))
+    row("calm.queued_raid_stays_in_the_queue", None if raid_refused(q) else q.get("success") is True and status(r, "incident_queue") == "HELD"
+        and "RaidEnemy" in str(r.get("controls")) and status(r, "hostiles") == "CALM",
+        raid_refused(q) or next((c.get("detail") for c in r.get("controls") or [] if c["name"] == "incident_queue"), None))
     call("jawa/incident_queue_clear")
 
     # drift, one thing at a time: read names it, reassert repairs it
@@ -225,8 +248,9 @@ def calm():
         r = qs("read")
         if status(r, "hostiles") == "NOT_CALM":
             break
-    row("calm.allowed_raid_runs_and_is_named", f.get("fired") is True and (status(r, "hostiles") == "NOT_CALM" or f.get("blockedByDialog")) and
-        ((r.get("breaches") or {}).get("counts") or {}).get("incident_held", 0) == 1, "fired=%s hostiles=%s held=%s" % (
+    row("calm.allowed_raid_runs_and_is_named", None if raid_refused(f) else f.get("fired") is True and (
+        status(r, "hostiles") == "NOT_CALM" or f.get("blockedByDialog")) and
+        ((r.get("breaches") or {}).get("counts") or {}).get("incident_held", 0) == 1, raid_refused(f) or "fired=%s hostiles=%s held=%s" % (
             f.get("fired"), (things(r, "hostiles") or [])[:2], (r.get("breaches") or {}).get("counts")))
     r = qs("calm", clear=True, minutes=60)
     row("calm.clear_after_a_raid", r.get("verdict") == "CALM", "%s %s" % (r.get("verdict"), r.get("message")))
@@ -309,7 +333,7 @@ def tap():
     row("tap.revived_log_is_none_seen", r.get("state") == "NONE_SEEN", r.get("blind"))
     r = fe("plant", kind="unity")
     first = (r.get("window") or {}).get("firstException") or {}
-    row("tap.unity_exception_is_seen_once", r.get("state") == "SEEN" and first.get("source") == "unity Exception" and (r.get("window") or {}).get("exceptions") == 1,
+    row("tap.unity_exception_is_seen_once", unity_seen_once(r),
         "%s %s" % (first.get("source"), (r.get("window") or {}).get("exceptions")))
     miss = unhook("mandrake.jawabench.firstexception")
     r = fe("arm", label="unhooked")

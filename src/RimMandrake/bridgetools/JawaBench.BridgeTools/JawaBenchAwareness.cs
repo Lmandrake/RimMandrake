@@ -442,8 +442,10 @@ namespace JawaBench.BridgeTools
             try
             {
                 if (!Wild.On || !Sw.On(A.MWild)) return true;
-                if (!JawaBenchCompanionSafety.CurrentPolicy.WildSpawnerBlock) { Wild.Release("campaign-profile"); return true; }
+                // The block's own game check first, so a load reads "new-game", not "campaign-profile" (CurrentPolicy
+                // reads campaign until the profile snapshot matches the new game; selftest_calm_release_reason_order).
                 if (!Wild.Active(Current.Game, JawaBenchTpsWatchdog.Now)) return true;
+                if (!JawaBenchCompanionSafety.CurrentPolicy.WildSpawnerBlock) { Wild.Release("campaign-profile"); return true; }
                 System.Threading.Interlocked.Increment(ref WildSkipped);
                 return false;
             }

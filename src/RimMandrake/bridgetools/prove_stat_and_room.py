@@ -41,6 +41,8 @@ import sys, os, json, io, argparse, collections
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 sys.path.insert(0, str(_RM_ROOT / 'src' / 'RimMandrake' / 'Utils'))
 import rimbridge_client as rc
+import game_paths
+GAME_DLL = game_paths.COMPANION_DLL  # the named game's copy (RM_GAME_INSTANCE), Steam's when none is named
 
 # The expectation is MEASURED from the deployed DLL, never quoted: a literal here
 # rotted twice (166, 233). Until BUILD_PY_TOOLNAME_SCAN_FALSE_LOSS_1 (2026-09-06)
@@ -58,10 +60,7 @@ PHANTOMS = {"jawa/revoke", "jawa/anomaly_"}
 def expect_tools():
     sys.path.insert(0, str(_RM_ROOT / 'src' / 'RimMandrake' / 'bridgetools'))
     import build
-    dll = r"C:\Program Files (x86)\Steam\steamapps\common\RimWorld\BridgeTools\JawaBench\JawaBench.BridgeTools.dll"
-    if not os.path.exists(dll):
-        dll = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/BridgeTools/JawaBench/JawaBench.BridgeTools.dll"
-    surface = set(build.tool_surface(open(dll, "rb").read()))
+    surface = set(build.tool_surface(open(GAME_DLL, "rb").read()))
     return {n for n in surface if n.startswith("jawa/")} - PHANTOMS
 NEW = ("jawa/pawn_stats", "jawa/room_get", "jawa/thing_stats")
 

@@ -35,6 +35,20 @@ def call(c, tool, args):
     return r if isinstance(r, dict) else {"success": False, "raw": str(r)[:300]}
 
 
+# R3's xenotype: the first one the running game has. A list's Cherry Picker config can remove Hussar (Steve2, 2026-12-14:
+# only Baseliner and Sanguophage were left), and asking for a removed one gives a refusal by name, not a read-back.
+# Never Baseliner: a Muffalo given no xenotype would read as asked.
+XENOTYPES = ("Hussar", "Sanguophage", "Neanderthal", "Yttakin", "Pigskin", "Dirtmole", "Genie", "Impid", "Waster", "Highmate")
+
+
+def pick_xenotype(c):
+    """-> the first XENOTYPES name jawa/get_defs resolves, or None (R3 cannot look on this list)."""
+    for name in XENOTYPES:
+        if (call(c, "jawa/get_defs", {"defs": "XenotypeDef/" + name}).get("foundCount") or 0) > 0:
+            return name
+    return None
+
+
 def block(r):
     b = r.get("readBack")
     return b if isinstance(b, dict) else {}
@@ -117,6 +131,7 @@ def main(argv):
     xa, za = sx // 2 + 15, sz // 2 + 15          # station A
     xb, zb = sx // 2 - 45, sz // 2 + 15          # station B (R5)
     rows = []
+    unmeasured = []   # (name, why): a row this list cannot look at; with no FAIL the proof exits 2
 
     # R1: build once (a station with 10 pawns), then clean and build it again, timed
     notes = []
@@ -147,18 +162,24 @@ def main(argv):
 
     # R3: a spawn the game answers otherwise
     cx, cz = xa + 10, za + 10
-    r3 = call(c, "jawa/spawn_pawn", {"kindDef": KIND, "x": cx, "z": cz, "faction": "none", "xenotype": "Hussar"})
-    bk = block(r3)
-    wrong = bk.get("wrong") or []
-    keys = [(w.get("key"), w.get("want"), w.get("got")) for row in wrong if isinstance(row, dict) for w in (row.get("wrong") or [])]
-    bad = None
-    if not bk:
-        bad = "no readBack block: %s" % str(r3)[:300]
-    elif bk.get("ok") is not False or r3.get("success") is not False:
-        bad = "a Muffalo asked as Hussar gave ok=%s success=%s" % (bk.get("ok"), r3.get("success"))
-    elif not any(k[0] in ("xenotype", "spawned") and k[2] != "Hussar" for k in keys):
-        bad = "the wrong row does not name the game's answer: %s" % keys
-    rows.append(("R3 a spawn the game answered otherwise is reported", bad, "wrong keys %s; made %s" % (keys, str(bk.get("made"))[:160])))
+    xeno = pick_xenotype(c)
+    if xeno is None:
+        unmeasured.append(("R3 a spawn the game answered otherwise is reported",
+                           "none of %s resolves on this list (a Cherry Picker config may remove them)" % (XENOTYPES,)))
+    else:
+        r3 = call(c, "jawa/spawn_pawn", {"kindDef": KIND, "x": cx, "z": cz, "faction": "none", "xenotype": xeno})
+        bk = block(r3)
+        wrong = bk.get("wrong") or []
+        keys = [(w.get("key"), w.get("want"), w.get("got")) for row in wrong if isinstance(row, dict) for w in (row.get("wrong") or [])]
+        bad = None
+        if not bk:
+            bad = "no readBack block: %s" % str(r3)[:300]
+        elif bk.get("ok") is not False or r3.get("success") is not False:
+            bad = "a Muffalo asked as %s gave ok=%s success=%s" % (xeno, bk.get("ok"), r3.get("success"))
+        elif not any(k[0] in ("xenotype", "spawned") and k[2] != xeno for k in keys):
+            bad = "the wrong row does not name the game's answer: %s" % keys
+        rows.append(("R3 a spawn the game answered otherwise is reported", bad,
+                     "asked %s; wrong keys %s; made %s" % (xeno, keys, str(bk.get("made"))[:160])))
 
     # R4: a dirty scene (a corpse, a fire, a stray wall) cleaned and rebuilt reads as the fresh station
     notes = []
@@ -199,11 +220,13 @@ def main(argv):
     for name, bad, info in rows:
         fails += bad is not None
         say("%s %s: %s" % ("PASS" if bad is None else "FAIL", name, bad or info))
-    say("prove_stage_ops: %d of %d rows held" % (len(rows) - fails, len(rows)))
+    for name, why in unmeasured:
+        say("UNMEASURED %s: %s" % (name, why))
+    say("prove_stage_ops: %d of %d rows held" % (len(rows) - fails, len(rows) + len(unmeasured)))
     if a.log:
         with open(a.log, "w", encoding="utf-8") as f:
             f.write("\n".join(out) + "\n")
-    return 0 if fails == 0 else 1
+    return 1 if fails else (2 if unmeasured else 0)
 
 
 if __name__ == "__main__":

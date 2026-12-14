@@ -6,7 +6,7 @@ campaign save; never a flyer). Every row is a refusal the new companion must giv
   arg_guard_own_strict     bridge_arg_report reports ownStrict=true
   undeclared_key_refused   set_fog with an undeclared dry_run key errors instead of running (check=False skips
                            the client's own check, so the companion's refusal is what is measured)
-  settings_set_non_modsettings_refused   mod_settings_field set on Verse.DebugSettings.godMode refuses "does not derive"
+  settings_set_non_modsettings_refused   mod_settings_field set on Verse.DebugSettings.godMode refuses: not a mod's settings class
   settings_list_non_modsettings_reads    mod_settings_field list on Verse.DebugSettings succeeds (it threw before)
   terrain_batch_unknown_map_refused      set_terrain_batch mapId=999999 refuses "No loaded map"
   excavation_levels_capped               flowworks_excavation_drive deepenLevels=1000 refuses 0..64
@@ -28,6 +28,15 @@ rows = []
 def row(name, verdict, detail):
     rows.append((name, verdict))
     print("%-38s %-10s %s" % (name, verdict, str(detail)[:220]))
+
+
+def settings_refusal_verdict(r):
+    """PASS when the set was refused BECAUSE the type is not a mod's settings class: the reply names ModSettings, and it
+    is not the refusal of a missing field (which would mean the type check was never reached). Wording-free on purpose:
+    17f34d0150 reworded the refusal and the old "does not derive" match read FAIL on a correct refusal (Steve2,
+    2026-12-14)."""
+    txt = json.dumps(r)
+    return "PASS" if r.get("success") is False and "ModSettings" in txt and "No public field" not in txt else "FAIL"
 
 
 def framehist_verdict(r):
@@ -89,7 +98,7 @@ def main():
     cur = str(r.get("value", "False")).lower()
     # restore-check: ok writes godMode's own current value to a non-ModSettings type the bridge must refuse: nothing changes either way
     r = call("jawa/mod_settings_field", typeName="Verse.DebugSettings", action="set", field="godMode", value=cur)
-    row("settings_set_non_modsettings_refused", "PASS" if r.get("success") is False and "does not derive" in json.dumps(r) else "FAIL", r)
+    row("settings_set_non_modsettings_refused", settings_refusal_verdict(r), r)
 
     r = call("jawa/mod_settings_field", typeName="Verse.DebugSettings", action="list")
     row("settings_list_non_modsettings_reads", "PASS" if r.get("success") is True and r.get("count", 0) > 0 else "FAIL", r)

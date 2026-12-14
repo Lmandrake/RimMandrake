@@ -39,7 +39,7 @@ import re
 
 __all__ = ["MODS_CONFIG", "DEF_DUMP", "DUMP_ROOT", "CAPTURES", "PLAYER_LOG",
            "PREV_LOG", "IDEOS", "SAVES", "WORKSHOP", "LOCAL_MODS", "GAME_DATA", "game_data", "WrongRimWorldData",
-           "LOCALLOW", "STEAM", "GAME_DIR", "A_GAME_DIR", "resolve", "win_to_wsl", "wsl_to_win", "describe", "captures",
+           "LOCALLOW", "STEAM", "GAME_DIR", "A_GAME_DIR", "COMPANION_DLL", "resolve", "win_to_wsl", "wsl_to_win", "describe", "captures",
            "newest_capture", "KEEP_MARKER", "player_log_in", "A_LOG_SUB"]
 
 
@@ -118,6 +118,8 @@ LOCALLOW = resolve(_LOW_WIN, _LOW_WSL)
 STEAM = resolve(_STEAM_WIN, _STEAM_WSL)
 #: This game's install folder (RimWorldWin64.exe, Data/, Mods/, BridgeTools/): Steam's for game a, its own for b.
 GAME_DIR = resolve(_GAME_WIN, _GAME_WSL)
+#: This game's deployed bridge companion (build.py --apply --instance writes it): the census and the DLL checks read it.
+COMPANION_DLL = os.path.join(GAME_DIR, "BridgeTools", "JawaBench", "JawaBench.BridgeTools.dll")
 
 MODS_CONFIG = resolve(os.path.join(_LOW_WIN, r"Config\ModsConfig.xml"),
                       os.path.join(_LOW_WSL, "Config/ModsConfig.xml"))

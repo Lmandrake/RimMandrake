@@ -40,10 +40,31 @@ for name, reply, want in cases:
     print("%s %s -> %s" % ("ok  " if got == want else "FAIL", name, got))
     if got != want:
         bad.append(name)
+
+# settings_set_non_modsettings_refused decides on WHY the set was refused, not on one wording: the live reply of
+# 2026-12-14 (Steve2) said "is neither a Verse.ModSettings class ..." and the row read FAIL on a correct refusal.
+sfn = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "settings_refusal_verdict"]
+if not sfn:
+    print("FAIL: prove_companion_safety_fixes has no settings_refusal_verdict")
+    bad.append("no settings_refusal_verdict")
+else:
+    exec(compile(ast.Module(body=[ast.parse("import json").body[0]] + sfn, type_ignores=[]), PATH, "exec"), ns)
+    sv = ns["settings_refusal_verdict"]
+    live = ("REFUSED: 'Verse.DebugSettings' is neither a Verse.ModSettings class nor a static *Settings class of a "
+            "running mod's assembly; set writes only a mod's settings (list and get still read any type).")
+    for name, reply, want in [
+            ("the 2026-12-14 refusal", {"success": False, "message": live}, "PASS"),
+            ("the 2026-11-15 refusal", {"success": False, "message": "Verse.DebugSettings does not derive from Verse.ModSettings"}, "PASS"),
+            ("a write that went through", {"success": True, "message": "set"}, "FAIL"),
+            ("refused for a missing field, not the type", {"success": False, "message": "No public field 'godMode' on Verse.DebugSettings"}, "FAIL")]:
+        got = sv(reply)
+        print("%s %s -> %s" % ("ok  " if got == want else "FAIL", name, got))
+        if got != want:
+            bad.append(name)
 def call(tool, params, check=True):
     if tool == "jawa/mod_settings_field":
         action = params["action"]
-        return {"get": {"value": False}, "set": {"success": False, "message": "does not derive"},
+        return {"get": {"value": False}, "set": {"success": False, "message": "REFUSED: not a Verse.ModSettings class"},
                 "list": {"success": True, "count": 1}}[action]
     return {
         "jawa/map_info": {"success": True},

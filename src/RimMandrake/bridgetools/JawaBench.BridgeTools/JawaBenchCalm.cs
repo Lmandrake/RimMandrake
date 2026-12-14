@@ -63,8 +63,11 @@ namespace JawaBench.BridgeTools
         private static bool Active(double now)
         {
             if (!Lease.On) return false;
+            // The lease's own check first: right after a load CurrentPolicy reads campaign until the profile snapshot
+            // matches the new game, so asking it first named a load "campaign-profile" (selftest_calm_release_reason_order).
+            if (!Lease.Active(Current.Game, now)) return false;
             if (!JawaBenchCompanionSafety.CurrentPolicy.WildSpawnerBlock) { Lease.Release("campaign-profile"); return false; }
-            return Lease.Active(Current.Game, now);
+            return true;
         }
 
         // ------------------------------------------------------------------ hooks

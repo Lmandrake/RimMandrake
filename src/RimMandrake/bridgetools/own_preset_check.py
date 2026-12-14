@@ -20,7 +20,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CORE = os.path.join(HERE, "JawaBench.BridgeTools", "JawaBenchHealthCore.cs")
-GAME_DLL = "/mnt/c/Program Files (x86)/Steam/steamapps/common/RimWorld/BridgeTools/JawaBench/JawaBench.BridgeTools.dll"
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "Utils"))
+import game_paths  # noqa: E402
+GAME_DLL = game_paths.COMPANION_DLL  # the named game's copy (RM_GAME_INSTANCE), Steam's when none is named
 WANT_NS = ("RimMandrake.GimmeSomeSlack.", "RimMandrake.Pyrelands.")
 # the mod whose load makes each namespace's types findable (About.xml packageIds)
 NS_MOD = {"RimMandrake.GimmeSomeSlack.": "mandrake.rm.gimmesomeslack", "RimMandrake.Pyrelands.": "mandrake.rm.pyrelands"}

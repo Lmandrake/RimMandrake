@@ -118,25 +118,12 @@ RESULTS = []
 # ⚠️ This script is run BOTH ways: `python.exe ...` for a live run (Windows
 # paths) and `python3 ... --selftest` from WSL (/mnt/c paths). A single-form
 # constant reads as "CANNOT MEASURE" under the other interpreter, which is a
-# silent downgrade of the gate rather than an error. So try both forms.
-_GAME_DLL_REL = (r"Steam\steamapps\common\RimWorld"
-                 r"\BridgeTools\JawaBench\JawaBench.BridgeTools.dll")
-GAME_DLL_CANDIDATES = (
-    "C:\\Program Files (x86)\\" + _GAME_DLL_REL,
-    "/mnt/c/Program Files (x86)/" + _GAME_DLL_REL.replace("\\", "/"),
-)
-
-
-def _game_dll():
-    """First candidate that exists; else the Windows form, so the error names
-    the path a reader will recognise."""
-    for p in GAME_DLL_CANDIDATES:
-        if os.path.exists(p):
-            return p
-    return GAME_DLL_CANDIDATES[0]
-
-
-GAME_DLL = _game_dll()
+# silent downgrade of the gate rather than an error. game_paths resolves both
+# forms, and follows the named game (RM_GAME_INSTANCE): ArchSmall, Steve2 and
+# Steve3 each load their own install's BridgeTools, so a fixed Steam path made
+# the census read UNMEASURED on a good deploy there (Steve2, 2026-12-14).
+import game_paths as _game_paths  # noqa: E402
+GAME_DLL = _game_paths.COMPANION_DLL
 
 
 def tools_in_binary(path=None):
