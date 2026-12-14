@@ -177,6 +177,114 @@ class WalkOrder(unittest.TestCase):
         no_reason["stations"][0]["bars"] = []
         self.assertEqual(O.plan(no_reason)["stations"], [])
 
+    def test_walk_clear_unroofs_first_and_chunks_destroy(self):
+        sys.path.insert(0, str(ROOT / "src/RimMandrake/GimmeSomeSlack/review"))
+        import walk_save as S
+        import stations_030 as T
+        import station_048_rejoin as R
+        import stations_040 as F
+        from types import SimpleNamespace
+
+        cfg = W.load_config("GimmeSomeSlack")
+        events = []
+
+        class RecordingBridge:
+            def call(self, tool, **kwargs):
+                events.append((tool, kwargs))
+                if tool == "jawa/list_things":
+                    return dict(things=[], isCompleteList=True)
+                return dict(success=True)
+
+            def ap(self, command):
+                return dict(anchors=[])
+
+            def ticks(self, n):
+                pass
+
+            def probe(self, cmd):
+                return dict(success=True)
+
+        review = SimpleNamespace(
+            fresh_map=lambda: events.append(("fresh_map", {})),
+            calm=lambda: events.append(("calm", {})),
+            notes=[],
+            build=lambda recipes, style: None,
+        )
+        bridge = RecordingBridge()
+        with patch.object(S.H, "Review", return_value=review), \
+             patch.object(S.L, "wall_lamp_looks", side_effect=lambda *a, **kw: None), \
+             patch.object(T, "stage_ship", side_effect=lambda b: None), \
+             patch.object(T, "stage_pump", side_effect=lambda b: None), \
+             patch.object(T, "stage_fallen", side_effect=lambda b: None), \
+             patch.object(R, "stage", side_effect=lambda b: ({"A": 1}, {})), \
+             patch.object(F, "stage", side_effect=lambda b: None):
+            S.build(bridge, cfg)
+
+        roof_idx = next(
+            (i for i, (t, k) in enumerate(events)
+             if t == "jawa/set_roof_batch" and k.get("ops") == "None:0,0,250,250"),
+            None,
+        )
+        first_destroy_idx = next(
+            (i for i, (t, _) in enumerate(events) if t == "jawa/destroy_batch"),
+            None,
+        )
+        unfog_idx = next(
+            (i for i, (t, k) in enumerate(events)
+             if t == "jawa/set_fog" and k.get("action") == "unfog"),
+            None,
+        )
+        calm_idx = next((i for i, (t, _) in enumerate(events) if t == "calm"), None)
+        self.assertIsNotNone(roof_idx, "expected whole-map roof clear")
+        self.assertIsNotNone(first_destroy_idx, "expected map destroy_batch call")
+        self.assertLess(roof_idx, first_destroy_idx,
+                        "must unroof 0,0,250,250 before any destroy_batch so rock despawns trigger no roof-collapse BFS")
+        self.assertIsNotNone(unfog_idx, "expected unfog call")
+        self.assertIsNotNone(calm_idx, "expected calm call")
+        self.assertLess(unfog_idx, calm_idx, "must unfog before calm so unfogged hostiles are cleared")
+
+        clear_calls = [
+            k for t, k in events[:calm_idx]
+            if t == "jawa/destroy_batch" and k.get("categories") == "Plant,Item,Filth,Building"
+        ]
+        self.assertGreater(len(clear_calls), 1,
+                           "map-wide Plant,Item,Filth,Building destroy_batch must split into multiple strips")
+        covered = set()
+        total_area = 0
+        for kw in clear_calls:
+            call_area = 0
+            for part in kw["rects"].split(";"):
+                x, z, w, h = (int(v) for v in part.split(","))
+                self.assertGreaterEqual(x, 0)
+                self.assertGreaterEqual(z, 0)
+                self.assertGreater(w, 0)
+                self.assertGreater(h, 0)
+                self.assertLessEqual(x + w, 250)
+                self.assertLessEqual(z + h, 250)
+                call_area += w * h
+                for cx in range(x, x + w):
+                    for cz in range(z, z + h):
+                        covered.add((cx, cz))
+            self.assertLessEqual(call_area, 10000, f"strip call too large ({call_area} cells): {kw}")
+            total_area += call_area
+        self.assertEqual(len(covered), 250 * 250, "strip calls must cover every cell of the 250x250 map")
+        self.assertEqual(total_area, 250 * 250, "strip calls must not overlap")
+
+        # A refused strip must still fail loudly with RuntimeError.
+        seen_strips = [0]
+
+        def fail_second_strip(tool, **kwargs):
+            if tool == "jawa/destroy_batch" and kwargs.get("categories") == "Plant,Item,Filth,Building":
+                seen_strips[0] += 1
+                if seen_strips[0] == 2:
+                    return dict(success=False, message="planted strip timeout")
+            return dict(success=True)
+
+        with patch.object(S.H, "Review", return_value=review), \
+             patch.object(bridge, "call", side_effect=fail_second_strip), \
+             self.assertRaisesRegex(RuntimeError, "jawa/destroy_batch.*planted strip timeout"):
+            S.build(bridge, cfg)
+
 
 def t_topics_form_a_line():
     WalkOrder("test_topics_form_a_line").debug()
@@ -198,13 +306,18 @@ def t_legacy_configs_keep_their_coordinates():
     WalkOrder("test_legacy_configs_keep_their_coordinates").debug()
 
 
+def t_walk_clear_unroofs_first_and_chunks_destroy():
+    WalkOrder("test_walk_clear_unroofs_first_and_chunks_destroy").debug()
+
+
 def main():
     t_topics_form_a_line()
     t_only_deciding_bays_remain()
     t_signpost_survives_save()
     t_slack_stages_the_planned_cells()
     t_legacy_configs_keep_their_coordinates()
-    print("PASS five walk-order promises")
+    t_walk_clear_unroofs_first_and_chunks_destroy()
+    print("PASS six walk-order promises")
     return 0
 
 

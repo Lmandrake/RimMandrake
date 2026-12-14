@@ -8326,10 +8326,43 @@ def walk_look_rel(rec):
     return WALK_LOOK % int((rec or {}).get("pre_human_arrivals") or 0)
 
 
+def _walk_rebuild_scripts(root, mod, cfg_blob, folders):
+    """-> (paths[], None) or (None, why): repo-relative scripts under this mod's folders or design/concepts/<Mod>/
+    named in version/walk_stage.json's rebuild.steps (run or args). Shared tools outside the mod are excluded."""
+    try:
+        r = subprocess.run(["git", "-C", root, "cat-file", "-p", cfg_blob], capture_output=True, text=True,
+                           timeout=600, stdin=subprocess.DEVNULL)  # budget: danger=a hung git holds the tick; evidence=none of a hang; longest=0.02s (single walk_stage.json blob)
+    except (OSError, subprocess.SubprocessError) as e:
+        return None, "git cat-file %s could not be read (%s: %s)" % (cfg_blob, type(e).__name__, e)
+    if r.returncode:
+        return None, "git cat-file %s exit %d: %s" % (cfg_blob, r.returncode, (r.stderr or "").strip())
+    try:
+        doc = json.loads(r.stdout or "{}")
+    except ValueError:
+        return [], None
+    steps = ((doc.get("rebuild") or {}).get("steps") or []) if isinstance(doc, dict) else []
+    prefixes = tuple(f.rstrip("/") + "/" for f in list(folders) + ["design/concepts/%s" % mod])
+    found = set()
+    for step in steps:
+        if not isinstance(step, dict):
+            continue
+        cands = []
+        if isinstance(step.get("run"), str):
+            cands.append(step["run"])
+        if isinstance(step.get("args"), list):
+            cands.extend(a for a in step["args"] if isinstance(a, str))
+        for raw in cands:
+            norm = os.path.normpath(raw.replace("\\", "/"))
+            if norm.startswith(prefixes):
+                found.add(norm)
+    return sorted(found), None
+
+
 def walk_look_build(root, mod, rev="HEAD"):
     """-> (build, None) or (None, why): the hash of the git blobs at `rev` of the mod's shippable files (the deploy's own
-    decider, deploy_custom_mods.shippable, under each code home of mod_built.code_homes), its version/walk_stage.json
-    and its version/small_list.json. A note, a selftest or C# source that ships no new DLL is not a new build."""
+    decider, deploy_custom_mods.shippable, under each code home of mod_built.code_homes), its version/walk_stage.json,
+    its version/small_list.json, and any mod-local rebuild script named in version/walk_stage.json's rebuild.steps.
+    A note, a selftest or C# source that ships no new DLL is not a new build."""
     import hashlib
     import mod_built as MBT
     import deploy_custom_mods as DCM
@@ -8354,16 +8387,39 @@ def walk_look_build(root, mod, rev="HEAD"):
         return None, "git ls-tree %s could not be read (%s: %s)" % (rev, type(e).__name__, e)
     if r.returncode:
         return None, "git ls-tree %s exit %d: %s" % (rev, r.returncode, (r.stderr or "").strip())
-    lines = []
+    entries = []
+    cfg_blob = None
     for ln in (r.stdout or "").splitlines():
         meta, _, path = ln.partition("\t")
-        home = next((f for f in folders if path.startswith(f + "/")), None)
-        if home is not None and not DCM.shippable(os.path.relpath(path, home)):
-            continue
-        lines.append("%s %s" % (meta.split()[-1], path))
-    if not any(ln.split(" ", 1)[1] == cfg[0] for ln in lines):
+        blob = meta.split()[-1]
+        entries.append((blob, path))
+        if path == cfg[0]:
+            cfg_blob = blob
+    if cfg_blob is None:
         return None, "no %s at %s" % (cfg[0], rev)
-    return hashlib.sha1("\n".join(sorted(lines)).encode()).hexdigest(), None
+    extra, ewhy = _walk_rebuild_scripts(root, mod, cfg_blob, folders)
+    if extra is None:
+        return None, ewhy
+    extra_set = set(extra)
+    lines = []
+    for blob, path in entries:
+        home = next((f for f in folders if path.startswith(f + "/")), None)
+        if home is not None and path not in extra_set and not DCM.shippable(os.path.relpath(path, home)):
+            continue
+        lines.append("%s %s" % (blob, path))
+    outside = [p for p in extra if not any(p.startswith(f + "/") for f in folders) and p not in cfg]
+    if outside:
+        try:
+            r2 = subprocess.run(["git", "-C", root, "ls-tree", "-r", rev, "--"] + outside, capture_output=True,
+                                text=True, timeout=600, stdin=subprocess.DEVNULL)  # budget: danger=a hung git holds the tick; evidence=none of a hang; longest=0.05s (extra rebuild scripts)
+        except (OSError, subprocess.SubprocessError) as e:
+            return None, "git ls-tree %s could not be read (%s: %s)" % (rev, type(e).__name__, e)
+        if r2.returncode:
+            return None, "git ls-tree %s exit %d: %s" % (rev, r2.returncode, (r2.stderr or "").strip())
+        for ln in (r2.stdout or "").splitlines():
+            meta, _, path = ln.partition("\t")
+            lines.append("%s %s" % (meta.split()[-1], path))
+    return hashlib.sha1("\n".join(sorted(set(lines))).encode()).hexdigest(), None
 
 
 def walk_look_read(root, mod, rec=None, build=None):

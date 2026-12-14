@@ -1240,6 +1240,70 @@ def t_walk_look_clone_cleans_its_side_effects():
           and open(os.path.join(repo, src + "other.txt")).read() == "unrelated\n", res_f)
 
 
+def t_a_changed_rebuild_script_is_a_new_build():
+    root = fixture("rebuild_script_build")
+    v = "design/concepts/%s/version/" % MOD
+    src = "src/RimMandrake/%s/" % MOD
+    save_rel = src + "review/walk_save.py"
+    other_rel = src + "review/unrelated.py"
+    scene_arg_rel = src + "northstar/walk_scene.py"
+    shared_rel = "src/RimMandrake/Utils/scene.py"
+    concept_rel = "design/concepts/%s/version/in_game/visit_1/walk_save.py" % MOD
+
+    put(root, save_rel, "STRIP = 250\n")
+    put(root, other_rel, "note 1\n")
+    put(root, scene_arg_rel, "SCENE = 1\n")
+    put(root, shared_rel, "RUNNER = 1\n")
+    put(root, concept_rel, "CONCEPT = 1\n")
+    cfg = dict(CONFIG, rebuild={"save_as": "WALK", "steps": [
+        {"run": save_rel, "args": ["{out}", "--fresh-map"]},
+        {"run": shared_rel, "args": ["accept", scene_arg_rel, "--game", "ArchSmall"]},
+        {"run": concept_rel, "args": []},
+    ]})
+    put(root, v + "walk_stage.json", cfg)
+    sha0 = commit(root, "add rebuild scripts")
+    b0, err0 = M.walk_look_build(root, MOD)
+    check("a-changed-rebuild-script-is-a-new-build: initial build readable", b0 is not None and err0 is None, (b0, err0))
+
+    # Changing the mod-local rebuild step `run` script produces a new build hash; older rev stays at b0.
+    record(root, "NOT READY", build=b0, lines=["NOT READY WalkGate: rebuild timed out"])
+    put(root, save_rel, "STRIP = 25\n")
+    commit(root, "fix walk_save strip size")
+    b1, _ = M.walk_look_build(root, MOD)
+    b0_old, _ = M.walk_look_build(root, MOD, rev=sha0)
+    check("a-changed-rebuild-script-is-a-new-build: editing rebuild.steps[].run changes walk_look_build",
+          b1 is not None and b1 != b0 and b0_old == b0, (b0, b1, b0_old))
+
+    # A finished fix run on b0 now routes to autowalklook on b1 (never loops as fix_unlanded).
+    key_b0 = "%s|his_walk|walk_look_faults|%s" % (VER, A._h([b0, "NOT READY WalkGate: rebuild timed out"]))
+    st = {"steward": {key_b0: {"unit": "rm-fix-1", "item": "FIX_1", "tries": 1}}}
+    row = route(root, stage="his_walk", s=st)
+    check("a-changed-rebuild-script-is-a-new-build: staging-only fix advances route to autowalklook",
+          row.get("aut") == "autowalklook" and not row.get("fix_unlanded"), row)
+
+    # Editing a mod-local script named in rebuild.steps[].args changes walk_look_build.
+    put(root, scene_arg_rel, "SCENE = 2\n")
+    commit(root, "edit scene arg script")
+    b2, _ = M.walk_look_build(root, MOD)
+    check("a-changed-rebuild-script-is-a-new-build: editing mod-local rebuild.steps[].args script changes build",
+          b2 is not None and b2 != b1, (b1, b2))
+
+    # Editing a concept-dir rebuild script changes walk_look_build.
+    put(root, concept_rel, "CONCEPT = 2\n")
+    commit(root, "edit concept rebuild script")
+    b3, _ = M.walk_look_build(root, MOD)
+    check("a-changed-rebuild-script-is-a-new-build: editing concept-dir rebuild script changes build",
+          b3 is not None and b3 != b2, (b2, b3))
+
+    # Stays green: editing a shared runner outside the mod or an unrelated non-shippable file keeps the same build.
+    put(root, shared_rel, "RUNNER = 2\n")
+    put(root, other_rel, "note 2\n")
+    commit(root, "edit shared runner and unrelated note")
+    b4, _ = M.walk_look_build(root, MOD)
+    check("a-changed-rebuild-script-is-a-new-build: editing shared runner or unrelated file does not change build",
+          b4 == b3, (b3, b4))
+
+
 def t_the_pipeline_staging_keeps_the_guard():
     import game_lock
     import walk_stage as WS
@@ -1275,7 +1339,8 @@ def t_the_pipeline_staging_keeps_the_guard():
 
 
 def main():
-    tests = (t_the_walk_needs_a_ready_look_on_the_build_of_now, t_open_lines_refuse_nothing,
+    tests = (t_the_walk_needs_a_ready_look_on_the_build_of_now, t_a_changed_rebuild_script_is_a_new_build,
+             t_open_lines_refuse_nothing,
              t_no_walk_config_starts_its_build, t_the_tick_stages_and_looks_on_a_free_game, t_no_free_game_is_a_wait,
              t_a_walk_look_may_take_a_stevedesktop_game, t_the_unit_reaches_windows,
              t_the_unit_carries_the_machine_settings, t_a_wait_refusal_on_the_walk_look_retries,

@@ -26,8 +26,10 @@ is named at the end of this section.
   `pre_human_arrivals`: `state` (READY, NOT READY or COULD NOT LOOK), `lines` (each fault with its tile, or the staging
   fault), `why`, `build`, `sha`, `game`, `captures`, `at`. Only the walk-look unit writes it.
 - **a-build.** The hash of the git blobs, at one commit, of the mod's shippable files (`deploy_custom_mods.shippable`
-  under `src/RimMandrake/<Mod>/`), its `version/walk_stage.json` and its `version/small_list.json`. A change to a
-  note, a selftest or C# source that ships no new DLL is not a new build.
+  under `src/RimMandrake/<Mod>/`), its `version/walk_stage.json`, its `version/small_list.json`, and any mod-local
+  staging script named in `version/walk_stage.json`'s `rebuild.steps` (`run` or `args` under the mod's code homes or
+  `design/concepts/<Mod>/`). A change to a note, a selftest, an unbuilt C# source, or a shared runner outside the mod
+  is not a new build.
 
 ## DOES NOT SURVIVE (not handled)
 
@@ -42,6 +44,11 @@ is named at the end of this section.
   `walk_look`: met only when this arrival's look record reads READY and its build is the build of HEAD. An absent or
   unreadable record, NOT READY, COULD NOT LOOK, another build, or a build that cannot be read is not met; the refusal
   names the record and the command that writes it.
+- **a-changed-rebuild-script-is-a-new-build.** `walk_look_build` includes each mod-local rebuild script named in
+  `version/walk_stage.json`'s `rebuild.steps` (`run`, or an `args` path under the mod's code homes or
+  `design/concepts/<Mod>/`). Editing that script changes the build hash, so a staging-only fix triggers a fresh walk
+  look instead of looping as `fix_unlanded`. A change to a shared runner outside the mod (such as
+  `src/RimMandrake/Utils/scene.py`) or an unrelated non-shippable file does not change `walk_look_build`.
 - **open-lines-refuse-nothing.** Neither the clause nor the tick reads a station's OPEN line: a READY record on the build
   of now passes whatever OPEN lines the stations carry (OPEN also holds his picks and questions).
 - **no-walk-config-starts-its-build.** At `pre_human`, a walk config that `walk_stage.py` cannot read (absent or wrong)

@@ -18,6 +18,10 @@ Tests: `src/RimMandrake/Utils/selftest_walk_order.py`.
   labels. Rebuilding makes only retained bays; the 0.4.0 floor, water and job scripts use those rectangles too.
 - **legacy_configs_keep_their_coordinates.** Existing configurations without the topic layout keep their positions
   and explicit subset numbers. Layout input is copied; malformed or off-map layouts fail before staging.
+- **walk_clear_unroofs_first_and_chunks_destroy.** Slack's walk builder clears roofs across the whole map before
+  destroying buildings and unfogs the map before calming hostiles. It splits the map-wide plant/item/filth/building
+  destroy pass into bounded strips (at most 10,000 cells per bridge call). The strips tile the full 250x250 map
+  without gaps or overlaps and raise on any strip refusal.
 
 ## Offline simulation: yes
 

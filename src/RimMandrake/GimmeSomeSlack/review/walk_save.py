@@ -46,20 +46,37 @@ def configure(cfg):
             setattr(module, key, value)
 
 
+MAP_SIZE = 250
+CLEAR_STRIP_H = 25
+
+
+def _clear_strip_rects(size=MAP_SIZE, strip_h=CLEAR_STRIP_H):
+    return ["0,%d,%d,%d" % (z, size, min(strip_h, size - z)) for z in range(0, size, strip_h)]
+
+
 def build(bridge, cfg, *, fresh=True):
     configure(cfg)
     review = H.Review(bridge, None)
     if fresh:
         review.fresh_map()
-    # Unfog the entire map BEFORE calm() and clearing so any unfogged hostiles/fleshbeasts are wiped cleanly.
+    # Unroof the entire map BEFORE destroying buildings so despawning mountain rock walls never triggers per-cell
+    # RoofCollapseCellsFinder BFS flood-fills; unfog BEFORE calm() so unfogged hostiles/fleshbeasts are wiped cleanly;
+    # split the map-wide Plant/Item/Filth/Building destroy_batch into 250x25 strips (6,250 cells each) so dense random
+    # quicktest maps stay well under RimBridge's 60s operation timeout.
     station_rects = ";".join("%d,%d,%d,%d" % tuple(s["rect"]) for s in cfg["stations"])
-    for tool, params in (
+    reset_ops = [
+        ("jawa/set_roof_batch", dict(ops="None:0,0,250,250")),
         ("jawa/set_fog", dict(action="unfog", rect="0,0,250,250")),
-        ("jawa/destroy_batch", dict(rects="0,0,250,250", categories="Plant,Item,Filth,Building")),
+    ]
+    reset_ops.extend(
+        ("jawa/destroy_batch", dict(rects=rect, categories="Plant,Item,Filth,Building"))
+        for rect in _clear_strip_rects()
+    )
+    reset_ops.extend([
         ("jawa/destroy_batch", dict(rects=station_rects, categories="All")),
         ("jawa/set_terrain_batch", dict(ops="Soil:0,0,250,250", clearOverlays=True)),
-        ("jawa/set_roof_batch", dict(ops="None:0,0,250,250")),
-    ):
+    ])
+    for tool, params in reset_ops:
         result = bridge.call(tool, **params)
         if result.get("success") is False:
             raise RuntimeError("%s refused: %s" % (tool, result))
