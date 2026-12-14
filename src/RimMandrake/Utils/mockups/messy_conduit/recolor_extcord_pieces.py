@@ -12,6 +12,7 @@ beige box, the screws, the socket) is left untouched, and alpha is copied exactl
 matching each net's strand. Derived art: re-run after the source pieces change (--check says when). The necked T and X junctions are not derived here (NECKED).
 """
 import colorsys
+import io
 import os
 import sys
 
@@ -19,9 +20,14 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", ".."))
+sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils", "art"))
+import artledger  # noqa: E402  (art goes into Textures/ only through the art ledger)
 EXT = os.path.join(REPO, "src", "RimMandrake", "GimmeSomeSlack", "Textures", "RimMandrake", "GimmeSomeSlack", "Styles", "ExtCord")
 SLOTS = ["Plug", "Junction_T", "Junction_X", "StubWall", "StubRock", "EndFrayed_Dead"]
 COLOURS = ["Green", "Brown", "Yellow", "Blue"]
+# Exposed copper strands in EndFrayed_Dead begin at 67% across the sprite (col 43 of 64); keep them warm copper
+# instead of dyeing copper wires dark slate/grey-blue when recolouring the jacket cuff.
+FRAY_JACKET_CUT = 0.67
 
 
 def is_orange(r, g, b):
@@ -42,9 +48,10 @@ def recolor(src, colour):
     im = Image.open(src).convert("RGBA")
     out = im.copy()
     a, b = im.load(), out.load()
+    max_x = int(round(im.size[0] * FRAY_JACKET_CUT)) if os.path.basename(src) == "EndFrayed_Dead.png" else im.size[0]
     changed = 0
     for y in range(im.size[1]):
-        for x in range(im.size[0]):
+        for x in range(max_x):
             r, g, bl, al = a[x, y]
             if al == 0 or not is_orange(r, g, bl):
                 continue
@@ -101,7 +108,11 @@ def main(argv):
                     bad += 1
                     print("STALE %s/%s" % (c, s))
                 continue
-            want.save(dst)
+            if os.path.exists(dst) and list(Image.open(dst).convert("RGBA").getdata()) == list(want.getdata()):
+                continue
+            buf = io.BytesIO()
+            want.save(buf, format="PNG", optimize=True)
+            artledger.install_bytes(dst, buf.getvalue(), reason="script:src/RimMandrake/Utils/mockups/messy_conduit/recolor_extcord_pieces.py extension-cord colour variants")
             print("%s/%s: %d cord pixels recoloured, %d orange left" % (c, s, n, orange_left(want)))
     if check:
         print("extcord piece variants: %d stale of %d" % (bad, len(COLOURS) * len(SLOTS)))

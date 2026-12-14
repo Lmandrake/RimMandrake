@@ -167,7 +167,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         {
             base.MapRemoved();
             ClearSpanMeshes();
-            foreach (var kv in drops.Values) if (kv.Value != null) UnityEngine.Object.Destroy(kv.Value);
+            foreach (var kv in drops.Values)
+            {
+                if (kv.Value.hang != null) UnityEngine.Object.Destroy(kv.Value.hang);
+                if (kv.Value.ground != null) UnityEngine.Object.Destroy(kv.Value.ground);
+            }
             drops.Clear();
             foreach (var kv in dropMeshes.Values) if (kv.Value != null) foreach (Mesh m in kv.Value) if (m != null) UnityEngine.Object.Destroy(m);
             dropMeshes.Clear();
@@ -205,7 +209,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 RetireFallenLay(kv.Key);
             }
             foreach (FallenCord f in lays.Keys.Where(f => !laySig.ContainsKey(f)).ToList()) RetireFallenLay(f);
-            foreach (var kv in drops.Values) if (kv.Value != null) UnityEngine.Object.Destroy(kv.Value);
+            foreach (var kv in drops.Values)
+            {
+                if (kv.Value.hang != null) UnityEngine.Object.Destroy(kv.Value.hang);
+                if (kv.Value.ground != null) UnityEngine.Object.Destroy(kv.Value.ground);
+            }
             drops.Clear();
             try { if (map.mapDrawer.SectionAt(c) == null) return; }
             catch (NullReferenceException) { return; }              // section array not built yet (map load)
@@ -316,8 +324,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 Building b = kv.Value;
                 if (b == null || !b.Spawned || !view.Contains(b.Position)) continue;
                 Vector3 v = b.Position.ToVector3Shifted();
-                FleckMaker.ThrowMicroSparks(v, map);
-                if (((tick + kv.Key) & 63) == 0) FleckMaker.ThrowLightningGlow(v, map, 0.45f);
+                TipSparks.ThrowLocal(map, v.x, v.z);
+                if (((tick + kv.Key) & 63) == 0) FleckMaker.ThrowLightningGlow(v, map, 0.40f);
                 shockFloorSparks++;
             }
         }
@@ -333,8 +341,16 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 IntVec3 c = map.cellIndices.IndexToCell(kv.Key);
                 if (!view.Contains(c)) continue;
                 Vector3 v = c.ToVector3Shifted();
-                FleckMaker.ThrowMicroSparks(v, map);
-                if (((tick + kv.Key) & 63) == 0) FleckMaker.ThrowLightningGlow(v, map, 0.45f);
+                // Pull crackle spawn slightly inward away from adjacent dry land so sparks never spill onto dirt.
+                float sx = v.x, sz = v.z;
+                bool hasN = (c + IntVec3.North).InBounds(map) && liquidCells.ContainsKey(map.cellIndices.CellToIndex(c + IntVec3.North));
+                bool hasS = (c + IntVec3.South).InBounds(map) && liquidCells.ContainsKey(map.cellIndices.CellToIndex(c + IntVec3.South));
+                bool hasE = (c + IntVec3.East).InBounds(map) && liquidCells.ContainsKey(map.cellIndices.CellToIndex(c + IntVec3.East));
+                bool hasW = (c + IntVec3.West).InBounds(map) && liquidCells.ContainsKey(map.cellIndices.CellToIndex(c + IntVec3.West));
+                if (!hasN && hasS) sz -= 0.24f; else if (hasN && !hasS) sz += 0.18f;
+                if (!hasE && hasW) sx -= 0.18f; else if (hasE && !hasW) sx += 0.18f;
+                TipSparks.ThrowLocal(map, sx, sz);
+                if (((tick + kv.Key) & 63) == 0) FleckMaker.ThrowLightningGlow(new Vector3(sx, v.y, sz), map, 0.35f);
                 liquidCrackles++;
             }
         }
@@ -820,23 +836,38 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     Graphics.DrawMesh(m.mesh, Matrix4x4.identity, m.mat, 0);
                     lastSpanDraws++;
                 }
-                // B11/B21: a cut / orphaned wire is ONE cable from the insulator down to the break on the ground, in the
-                // span's own material and width (the ground layer prints only the frayed end at its tip)
-                Material own = a.fallen.Count > 0 ? AerialMaterials.AnchorMats(a).Span : null;
-                if (own != null)
+                // B11/B21: a cut / orphaned wire is ONE cable from the insulator down to the break on the ground, split
+                // into hanging (OverheadQueue at SpanAltitude > TopAltitude, so it draws cleanly on top of the insulator)
+                // and grounded (GroundSpan at StrandQueue / groundY, so it draws cleanly under pole footplates and buildings).
+                AerialMaterials.LookMats own = a.fallen.Count > 0 ? AerialMaterials.AnchorMats(a) : null;
+                if (own?.Span != null)
+                {
+                    Material groundMat = own.GroundSpan ?? own.Span;
+                    var viewBounds = new Bounds(view.CenterVector3, new Vector3(view.Width, 100f, view.Height));
                     foreach (FallenCord f in a.fallen)
                     {
-                        Mesh dm = WireMesh(a, f, spanY);
-                        if (dm == null || !dm.bounds.Intersects(new Bounds(view.CenterVector3, new Vector3(view.Width, 100f, view.Height)))) continue;
-                        Graphics.DrawMesh(dm, Matrix4x4.identity, own, 0);
-                        lastDropDraws++;
+                        var pair = WireMeshes(a, f, spanY);
+                        bool drew = false;
+                        if (pair.hang != null && pair.hang.bounds.Intersects(viewBounds))
+                        {
+                            Graphics.DrawMesh(pair.hang, Matrix4x4.identity, own.Span, 0);
+                            drew = true;
+                        }
+                        if (pair.ground != null && pair.ground.bounds.Intersects(viewBounds))
+                        {
+                            Graphics.DrawMesh(pair.ground, Matrix4x4.identity, groundMat, 0);
+                            drew = true;
+                        }
+                        if (drew) lastDropDraws++;
                     }
+                }
             }
             if (!AerialSettings.enabled) return;   // drops, clamps and live-end glow are power-only
             DrawLocalDrops(view);
             DrawTaps(view);
             DrawFallenTails(view);
             DrawFallenGlow();
+            DrawShockFloorState(view);
         }
 
         // ------------------------------------------------------------------ local drops (owner round 2, 2026-10-04)
@@ -916,8 +947,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                         kv = new KeyValuePair<int, Mesh[]>(sig, DropMeshes(d, a, new P2(c.x, c.z), foot, lm.Width));
                         dropMeshes[key] = kv;
                     }
+                    Material dropMat = lm.GroundSpan ?? lm.Span;
                     foreach (Mesh m in kv.Value)
-                        if (m != null) Graphics.DrawMesh(m, Matrix4x4.identity, lm.Span, 0);
+                        if (m != null) Graphics.DrawMesh(m, Matrix4x4.identity, dropMat, 0);
                     lastLocalDrops++;
                 }
             }
@@ -1015,6 +1047,57 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         // them the same as the wall lights normally used."): no lit-head sprite. Like vanilla WallLamp / StandingLamp the mast
         // is its look's art plus a CompGlower, and the light is the glow grid's alone.
 
+        private static Material shockFloorDimMat;
+        private static ThingDef shockFloorDefCached;
+        private static bool shockFloorDefLooked;
+
+        /// <summary>Per-frame live/dead shock-floor visual state (works while paused): live cells draw pulsing electric
+        /// spark glints; dead or switched-off cells draw a dark unpowered shade so the safe strip reads clearly darker.</summary>
+        private void DrawShockFloorState(CellRect view)
+        {
+            if (!shockFloorDefLooked)
+            {
+                shockFloorDefCached = DefDatabase<ThingDef>.GetNamedSilentFail(ShockFloorRule.DefName);
+                shockFloorDefLooked = true;
+            }
+            if (shockFloorDefCached == null) return;
+            List<Thing> floors = map.listerThings.ThingsOfDef(shockFloorDefCached);
+            if (floors == null || floors.Count == 0) return;
+            if (shockFloorDimMat == null)
+                shockFloorDimMat = MaterialPool.MatFrom(new MaterialRequest(BaseContent.WhiteTex, ShaderDatabase.Transparent,
+                    new Color(0.03f, 0.03f, 0.05f, ShockFloorRule.DeadOverlayAlpha)) { renderQueue = CordMaterials.StrandQueue + 1 });
+            bool canSpark = SparksAllowed && AerialMaterials.Glow != null
+                && ShockFloorRule.SparksNow(AerialSettings.shockOn, AerialSettings.shockFloorsEnabled, true);
+            float t = Time.realtimeSinceStartup;
+            float yDim = AltitudeLayer.Conduits.AltitudeFor() + 0.006f;
+            float yGlow = AltitudeLayer.MoteLow.AltitudeFor();
+            for (int i = 0; i < floors.Count; i++)
+            {
+                Thing f = floors[i];
+                if (f == null || !f.Spawned) continue;
+                IntVec3 c = f.Position;
+                if (!view.Contains(c) || map.fogGrid.IsFogged(c)) continue;
+                int idx = map.cellIndices.CellToIndex(c);
+                bool live = canSpark && shockFloorCells.ContainsKey(idx);
+                if (live)
+                {
+                    var offs = ShockFloorRule.LiveGlintOffsets(c.x, c.z);
+                    for (int g = 0; g < offs.Length; g++)
+                    {
+                        float k = Mathf.PerlinNoise(t * 7f + g * 1.9f, ((idx + g * 53) & 0xff) * 0.29f);
+                        float size = (0.20f + 0.22f * k * k) * Mathf.Min(1.5f, GimmeSomeSlackSettings.sparkIntensity);
+                        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(c.x + 0.5f + offs[g].dx, yGlow, c.z + 0.5f + offs[g].dz),
+                            Quaternion.identity, new Vector3(size, 1f, size)), AerialMaterials.Glow, 0);
+                    }
+                }
+                else
+                {
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(c.x + 0.5f, yDim, c.z + 0.5f),
+                        Quaternion.identity, Vector3.one), shockFloorDimMat, 0);
+                }
+            }
+        }
+
         private void DrawFallenGlow()
         {
             if (!SparksAllowed || AerialMaterials.Glow == null) return;
@@ -1092,25 +1175,39 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                             tailCursors[l] = cur;
                             bent = tailBent;
                         }
-                        V2 tip = bent[bent.Count - 1], way = (tip - bent[Math.Max(0, bent.Count - 4)]).Norm();
+                        V2 tip = bent[bent.Count - 1], way = (tip - bent[Math.Max(0, bent.Count - 2)]).Norm();
                         l.TipNow = new P2(tip.X, tip.Z);
                         l.OutNow = new P2(way.X, way.Z);
                         if (!view.Contains(new IntVec3((int)tip.X, 0, (int)tip.Z))) continue;
                         seen = true;
-                        int v0 = tailV.Count;
+                        var uList = new List<double>(bent.Count);
+                        double uAcc = 0;
                         for (int i = 0; i < bent.Count; i++)
                         {
-                            V2 p0 = bent[Math.Max(0, i - 1)], p1 = bent[Math.Min(bent.Count - 1, i + 1)];
+                            if (i > 0) uAcc += V2.Dist(bent[i - 1], bent[i]) / (lm.Width * 4.0);
+                            uList.Add(uAcc);
+                        }
+                        var stations = new List<UvRun.Station>(bent.Count + 4);
+                        UvRun.Stations(uList, stations);
+                        for (int si = 0; si < stations.Count; si++)
+                        {
+                            UvRun.Station st = stations[si];
+                            int i1 = st.I, i0 = i1 > 0 ? i1 - 1 : 0;
+                            double px = bent[i0].X + (bent[i1].X - bent[i0].X) * st.T;
+                            double pz = bent[i0].Z + (bent[i1].Z - bent[i0].Z) * st.T;
+                            V2 p0 = bent[Math.Max(0, i0 - 1)], p1 = bent[Math.Min(bent.Count - 1, i1 + 1)];
                             V2 d = (p1 - p0).Norm();
                             float w = lm.Width / 2f;
-                            tailV.Add(new Vector3((float)bent[i].X - (float)d.Z * w, y, (float)bent[i].Z + (float)d.X * w));
-                            tailV.Add(new Vector3((float)bent[i].X + (float)d.Z * w, y, (float)bent[i].Z - (float)d.X * w));
-                            float u = i * 0.15f / (lm.Width * 4f);
-                            tailU.Add(new Vector2(u, 1f)); tailU.Add(new Vector2(u, 0f));
-                            if (i == 0) continue;
-                            int q = v0 + 2 * (i - 1);
-                            tailT.Add(q); tailT.Add(q + 2); tailT.Add(q + 3);
-                            tailT.Add(q); tailT.Add(q + 3); tailT.Add(q + 1);
+                            int vIdx = tailV.Count;
+                            tailV.Add(new Vector3((float)px - (float)d.Z * w, y, (float)pz + (float)d.X * w));
+                            tailV.Add(new Vector3((float)px + (float)d.Z * w, y, (float)pz - (float)d.X * w));
+                            tailU.Add(new Vector2((float)st.U, 1f)); tailU.Add(new Vector2((float)st.U, 0f));
+                            if (!st.Opens && si > 0)
+                            {
+                                int q = vIdx - 2;
+                                tailT.Add(q); tailT.Add(q + 2); tailT.Add(q + 3);
+                                tailT.Add(q); tailT.Add(q + 3); tailT.Add(q + 1);
+                            }
                         }
                         float ang = (float)Math.Atan2(way.Z, way.X) * Mathf.Rad2Deg;
                         float sx = (float)(CordBuilder.FrayScale * (1.0 - CordBuilder.FrayU0));
@@ -1123,7 +1220,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     if (!tailMeshes.TryGetValue(f, out Mesh m) || m == null) tailMeshes[f] = m = new Mesh { name = "RM_AerialFallenTail" };
                     m.Clear();
                     m.SetVertices(tailV); m.SetUVs(0, tailU); m.SetTriangles(tailT, 0); m.RecalculateBounds();
-                    Graphics.DrawMesh(m, Matrix4x4.identity, lm.Span, 0);
+                    Graphics.DrawMesh(m, Matrix4x4.identity, lm.GroundSpan ?? lm.Span, 0);
                 }
             }
         }
@@ -1147,11 +1244,20 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
 
         public int SpanMeshCount => meshes.Count;
 
-        private readonly Dictionary<FallenCord, KeyValuePair<int, Mesh>> drops = new Dictionary<FallenCord, KeyValuePair<int, Mesh>>();
+        private readonly Dictionary<FallenCord, KeyValuePair<int, (Mesh hang, Mesh ground)>> drops =
+            new Dictionary<FallenCord, KeyValuePair<int, (Mesh hang, Mesh ground)>>();
 
-        /// <summary>The fallen wire's ribbon mesh: exactly <see cref="Lay"/>'s polyline at the span width (cached; rebuilt
-        /// when the anchor moves or the look's width changes).</summary>
+        /// <summary>Back-compat single-mesh accessor (returns hanging mesh or ground mesh).</summary>
         public Mesh WireMesh(CompAerialAnchor a, FallenCord f, float y)
+        {
+            var pair = WireMeshes(a, f, y);
+            return pair.hang ?? pair.ground;
+        }
+
+        /// <summary>The fallen wire split into hanging (SpanAltitude, OverheadQueue: sorts strictly above TopAltitude so
+        /// the wire leaves the insulator cap cleanly) and grounded (groundY, StrandQueue: sorts under pole footplates and
+        /// buildings like any floor cord).</summary>
+        public (Mesh hang, Mesh ground) WireMeshes(CompAerialAnchor a, FallenCord f, float y)
         {
             float w = AerialMaterials.AnchorMats(a).Width;
             int sig = Gen.HashCombineInt(a.Position.GetHashCode(), Mathf.RoundToInt(w * 1000f));
@@ -1159,36 +1265,78 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             bool writhes = FallenWrithes(a);
             sig = Gen.HashCombineInt(sig, writhes ? 1 : 0);
             if (drops.TryGetValue(f, out var kv) && kv.Key == sig) return kv.Value;
-            var verts = new List<Vector3>(); var uvs = new List<Vector2>(); var tris = new List<int>();
-            float groundY = AltitudeLayer.Conduits.AltitudeFor() + 0.004f;   // the ground layer's cordY: under pawns, like any floor cord
+            var hVerts = new List<Vector3>(); var hUvs = new List<Vector2>(); var hTris = new List<int>();
+            var gVerts = new List<Vector3>(); var gUvs = new List<Vector2>(); var gTris = new List<int>();
+            float groundY = AltitudeLayer.Conduits.AltitudeFor() + 0.004f;
             foreach (FallenLay lay in Lays(a, f))
             {
-            List<P2> pts = lay.Pts;
-            if (pts.Count < 2) continue;
-            // the writhing end is drawn per frame and starts on this mesh's last point
-            int tail = writhes ? AerialMath.WireTailCount(lay, CordMotion.WireWhipLen) : 0;
-            if (tail > 0) pts = pts.GetRange(0, pts.Count - tail + 1);
-            lay.TipNow = lay.Tip;
-            var uList = new List<double>(pts.Count);
-            double u = 0;
-            for (int i = 0; i < pts.Count; i++)
+                List<P2> pts = lay.Pts;
+                if (pts.Count < 2) continue;
+                int tail = writhes ? AerialMath.WireTailCount(lay, CordMotion.WireWhipLen) : 0;
+                if (tail > 0) pts = pts.GetRange(0, pts.Count - tail + 1);
+                lay.TipNow = lay.Tip;
+                int split = pts.Count - 1;
+                for (int i = 0; i < pts.Count; i++)
+                    if (AerialMath.FallenPointOnGround(lay, i)) { split = i; break; }
+                if (split >= 1)
+                    AppendFallenRibbon(pts, 0, split, y, w, true, hVerts, hUvs, hTris);
+                if (split < pts.Count - 1)
+                    AppendFallenRibbon(pts, split, pts.Count - 1, groundY, w, false, gVerts, gUvs, gTris);
+            }
+            Mesh mh = null, mg = null;
+            if (hVerts.Count > 0)
             {
-                if (i > 0) u += P2.Dist(pts[i - 1], pts[i]) / (w * 4);
+                mh = new Mesh { name = "RM_AerialFallenHang" };
+                mh.SetVertices(hVerts); mh.SetUVs(0, hUvs); mh.SetTriangles(hTris, 0); mh.RecalculateBounds();
+            }
+            if (gVerts.Count > 0)
+            {
+                mg = new Mesh { name = "RM_AerialFallenGround" };
+                mg.SetVertices(gVerts); mg.SetUVs(0, gUvs); mg.SetTriangles(gTris, 0); mg.RecalculateBounds();
+            }
+            if (drops.TryGetValue(f, out var old))
+            {
+                if (old.Value.hang != null) UnityEngine.Object.Destroy(old.Value.hang);
+                if (old.Value.ground != null) UnityEngine.Object.Destroy(old.Value.ground);
+            }
+            var res = (mh, mg);
+            drops[f] = new KeyValuePair<int, (Mesh hang, Mesh ground)>(sig, res);
+            return res;
+        }
+
+        private static void AppendFallenRibbon(List<P2> pts, int from, int to, float vy, float w, bool taperStart,
+                                               List<Vector3> verts, List<Vector2> uvs, List<int> tris)
+        {
+            int count = to - from + 1;
+            if (count < 2) return;
+            var uList = new List<double>(count);
+            var arc = new double[count];
+            double u = 0;
+            for (int k = 0; k < count; k++)
+            {
+                if (k > 0)
+                {
+                    double step = P2.Dist(pts[from + k - 1], pts[from + k]);
+                    arc[k] = arc[k - 1] + step;
+                    u += step / (w * 4.0);
+                }
                 uList.Add(u);
             }
-            var stations = new List<UvRun.Station>(pts.Count + 4);
+            var stations = new List<UvRun.Station>(count + 4);
             UvRun.Stations(uList, stations);
             for (int si = 0; si < stations.Count; si++)
             {
                 UvRun.Station st = stations[si];
-                int i = st.I, i0 = i > 0 ? i - 1 : 0;
-                double px = pts[i0].X + (pts[i].X - pts[i0].X) * st.T;
-                double pz = pts[i0].Z + (pts[i].Z - pts[i0].Z) * st.T;
-                P2 prev = i0 > 0 ? pts[i0 - 1] : pts[i0], next = i < pts.Count - 1 ? pts[i + 1] : pts[i];
+                int k1 = st.I, k0 = k1 > 0 ? k1 - 1 : 0;
+                int g0 = from + k0, g1 = from + k1;
+                double px = pts[g0].X + (pts[g1].X - pts[g0].X) * st.T;
+                double pz = pts[g0].Z + (pts[g1].Z - pts[g0].Z) * st.T;
+                P2 prev = g0 > 0 ? pts[g0 - 1] : pts[g0], next = g1 < pts.Count - 1 ? pts[g1 + 1] : pts[g1];
                 double tx = next.X - prev.X, tz = next.Z - prev.Z, tl = Math.Sqrt(tx * tx + tz * tz);
                 if (tl < 1e-9) { tx = 0; tz = -1; tl = 1; }
-                double nx = -tz / tl * w / 2, nz = tx / tl * w / 2;
-                float vy = AerialMath.FallenPointOnGround(lay, i) ? groundY : y;
+                double distFromStart = arc[k0] + (arc[k1] - arc[k0]) * st.T;
+                double hw = taperStart ? AerialMath.SpanHalfWidth(w, distFromStart) : w * 0.5;
+                double nx = -tz / tl * hw, nz = tx / tl * hw;
                 int vIdx = verts.Count;
                 verts.Add(new Vector3((float)(px + nx), vy, (float)(pz + nz)));
                 verts.Add(new Vector3((float)(px - nx), vy, (float)(pz - nz)));
@@ -1200,13 +1348,6 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     tris.Add(q); tris.Add(q + 3); tris.Add(q + 1);
                 }
             }
-            }
-            if (verts.Count == 0) return null;
-            var m = new Mesh { name = "RM_AerialFallenWire" };
-            m.SetVertices(verts); m.SetUVs(0, uvs); m.SetTriangles(tris, 0); m.RecalculateBounds();
-            if (drops.TryGetValue(f, out var old) && old.Value != null) UnityEngine.Object.Destroy(old.Value);
-            drops[f] = new KeyValuePair<int, Mesh>(sig, m);
-            return m;
         }
 
         /// <summary>State read (AerialProbe "styles"): the span mesh as drawn now, built if missing.</summary>
@@ -1382,6 +1523,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     if (blastAge >= 0) off += AerialMath.BlastSway(t, blastAge, kick, side, blastAmp, seed + si * 977);
                     swungPts[i] = new P2(s[i].X + n.X * off, s[i].Z + n.Z * off + rise);
                 }
+                var cum = new double[swungPts.Length];
+                for (int i = 1; i < swungPts.Length; i++) cum[i] = cum[i - 1] + P2.Dist(swungPts[i - 1], swungPts[i]);
+                double totalLen = cum[swungPts.Length - 1];
                 List<UvRun.Station> stations = strandStations[si];
                 for (int k = 0; k < stations.Count; k++)
                 {
@@ -1392,7 +1536,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     P2 prev = i0 > 0 ? swungPts[i0 - 1] : swungPts[i0], next = i1 < swungPts.Length - 1 ? swungPts[i1 + 1] : swungPts[i1];
                     double tx = next.X - prev.X, tz = next.Z - prev.Z, tl = Math.Sqrt(tx * tx + tz * tz);
                     if (tl < 1e-9) { tx = dir.X; tz = dir.Z; tl = 1; }
-                    double nx = -tz / tl * Width / 2, nz = tx / tl * Width / 2;
+                    double sHere = cum[i0] + (cum[i1] - cum[i0]) * st.T;
+                    double hw = AerialMath.SpanHalfWidth(Width, Math.Min(sHere, totalLen - sHere));
+                    double nx = -tz / tl * hw, nz = tx / tl * hw;
                     verts[v] = new Vector3((float)(px + nx), y, (float)(pz + nz));
                     verts[v + 1] = new Vector3((float)(px - nx), y, (float)(pz - nz));
                     v += 2;

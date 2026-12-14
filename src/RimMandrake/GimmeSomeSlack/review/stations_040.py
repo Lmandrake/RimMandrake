@@ -117,12 +117,12 @@ def stage(B):
             row("49 dead switch opened", "PASS" if switch.get("success") else "COULD NOT LOOK", switch)
     if plot_free(B, "50", W_RECT):
         clear(B, W_RECT)
-        B.call("jawa/set_terrain_batch", ops="WaterShallow:%d,%d,16,3;WaterOceanShallow:%d,%d,18,3" % (WX + 5, POND_Z - 1, WX + 5, SEA_Z - 1))
-        # battery, switch and mast touch: battery (1 x 2) at WX + 1, switch at WX + 2, the mast at WX + 3 (as EL1 lays them)
+        B.call("jawa/set_terrain_batch", ops="WaterShallow:%d,%d,16,5;WaterOceanShallow:%d,%d,18,5" % (WX + 5, POND_Z - 2, WX + 5, SEA_Z - 2))
+        # battery, switch and mast touch: battery (1 x 2) at WX + 1, switch at WX + 2, the mast at WX + 3 (both rows)
         B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerSwitch:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
             WX + 1, POND_Z, WX + 2, POND_Z, WX + 3, POND_Z, WX + 10, POND_Z), faction="player", wipeExisting=False)
-        B.call("jawa/build_batch", ops="Battery:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
-            WX + 2, SEA_Z, WX + 3, SEA_Z, WX + 10, SEA_Z), faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerSwitch:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
+            WX + 1, SEA_Z, WX + 2, SEA_Z, WX + 3, SEA_Z, WX + 10, SEA_Z), faction="player", wipeExisting=False)
         B.call("jawa/map_commit")
         charge(B, W_RECT)
         B.ticks(4)

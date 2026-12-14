@@ -297,12 +297,276 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                   "CordMaterials does not apply mismatched dark-brown tint to FrayDead");
         }
 
+        private static string RepoRoot()
+        {
+            string mod = ModRoot();
+            return mod == null ? null : Path.GetFullPath(Path.Combine(mod, "..", "..", ".."));
+        }
+
+        /// <summary>Stations 2 &amp; 5: overhead spans and fallen drops seat down onto the insulator tie neck and taper their end caps
+        /// so no ribbon corner or square stub sticks out above the insulator tip.</summary>
+        private static void CheckSpanInsulatorSeatingAndTaper()
+        {
+            string root = ModRoot();
+            if (root == null) return;
+            Check(AerialMath.InsulatorSeatDrop >= 0.08 && AerialMath.InsulatorSeatDrop <= 0.16,
+                  $"InsulatorSeatDrop={AerialMath.InsulatorSeatDrop:0.000} seats wire on insulator tie groove (0.08..0.16)");
+            var tip = new P2(-0.652, 3.266);
+            P2 seated = AerialMath.SeatOnInsulator(tip);
+            Check(Math.Abs(seated.X - tip.X) < 1e-9 && Math.Abs((tip.Z - seated.Z) - AerialMath.InsulatorSeatDrop) < 1e-9,
+                  $"SeatOnInsulator lowers Z by InsulatorSeatDrop (got {seated.Z:0.000})");
+            double hw0 = AerialMath.SpanHalfWidth(0.14, 0.0);
+            double hwMid = AerialMath.SpanHalfWidth(0.14, 0.5);
+            Check(hw0 <= 0.45 * 0.07 + 1e-9 && hw0 >= 0.20 * 0.07 && Math.Abs(hwMid - 0.07) < 1e-9,
+                  $"SpanHalfWidth tapers at end (hw0={hw0:0.0000}, hwMid={hwMid:0.0000})");
+            // On a 45-deg diagonal Industrial span (width 0.10), the upper ribbon corner at the insulator stays below tip.Z
+            double diagCornerZ = seated.Z + AerialMath.SpanHalfWidth(0.10, 0.0) * Math.Sqrt(0.5);
+            Check(diagCornerZ < tip.Z - 0.04,
+                  $"diagonal Industrial ribbon corner ({diagCornerZ:0.000}) stays well below insulator tip ({tip.Z:0.000})");
+            // On a horizontal Scrapper span (width 0.14), the top edge at the insulator stays below tip.Z
+            double horizTopZ = seated.Z + AerialMath.SpanHalfWidth(0.14, 0.0);
+            Check(horizTopZ < tip.Z - 0.04,
+                  $"horizontal Scrapper ribbon top ({horizTopZ:0.000}) stays well below insulator tip ({tip.Z:0.000})");
+
+            string amats = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "AerialMaterials.cs"));
+            string acomp = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "RM_MapComponent_Aerial.cs"));
+            Check(amats.Contains("SeatOnInsulator"), "AerialMaterials.InsulatorsFor seats pole insulators via AerialMath.SeatOnInsulator");
+            Check(acomp.Contains("SpanHalfWidth"), "RM_MapComponent_Aerial tapers span/drop ribbon ends via AerialMath.SpanHalfWidth");
+        }
+
+        /// <summary>Stations 6, 8, 9: fallen wire splits hanging (OverheadQueue, SpanAltitude) from ground (StrandQueue, groundY),
+        /// leans outward from the pole instead of running straight down the shaft, has no touchdown S-notch, keeps sibling tips
+        /// separated, and uses true final tangent + UvRun on writhing tails.</summary>
+        private static void CheckFallenWireSplitAndCurves()
+        {
+            string root = ModRoot();
+            if (root == null) return;
+            var tips = new List<P2> { new P2(229.465, 42.177), new P2(230.158, 42.052), new P2(230.613, 42.028) };
+            var basePt = new P2(230.5, 39.5);
+            var toward = new P2(214.5, 39.5);
+            int stiffVertical = 0, sNotches = 0, fusedTips = 0;
+            double worstNotch = 0, minSiblingTip = double.MaxValue;
+            for (int seed = 1; seed <= 20; seed++)
+            {
+                List<FallenLay> lays = AerialMath.LayFallenStrands(tips, basePt, toward, 16.8, seed * 41, 3, (x, z) => true);
+                for (int li = 0; li < lays.Count; li++)
+                {
+                    FallenLay lay = lays[li];
+                    if (lay.GroundFrom < 2 || lay.Pts.Count < 8) continue;
+                    // Check outward lean: over the first 1.2 cells below the insulator, the drop curves outward (not a stiff vertical rod down the pole shaft)
+                    P2 top = lay.Pts[0];
+                    double maxDx = 0;
+                    int checkedDrop = 0;
+                    for (int i = 1; i <= Math.Min(lay.GroundFrom, lay.Pts.Count - 1); i++)
+                    {
+                        double dz = top.Z - lay.Pts[i].Z;
+                        if (dz > 1.25) break;
+                        if (dz >= 0.3) { checkedDrop++; maxDx = Math.Max(maxDx, Math.Abs(lay.Pts[i].X - top.X)); }
+                    }
+                    if (checkedDrop > 0 && maxDx < 0.08) stiffVertical++;
+                    // Check for touchdown S-notch: large opposite-sign turn pair within 0.45 cells of GroundFrom
+                    int g = lay.GroundFrom;
+                    int lo = Math.Max(1, g - 5), hi = Math.Min(lay.Pts.Count - 2, g + 5);
+                    double maxPos = 0, maxNeg = 0;
+                    for (int i = lo; i <= hi; i++)
+                    {
+                        double ax = lay.Pts[i].X - lay.Pts[i - 1].X, az = lay.Pts[i].Z - lay.Pts[i - 1].Z;
+                        double bx = lay.Pts[i + 1].X - lay.Pts[i].X, bz = lay.Pts[i + 1].Z - lay.Pts[i].Z;
+                        if (ax * ax + az * az < 1e-9 || bx * bx + bz * bz < 1e-9) continue;
+                        double deg = Math.Atan2(ax * bz - az * bx, ax * bx + az * bz) * 180.0 / Math.PI;
+                        if (deg > maxPos) maxPos = deg;
+                        if (deg < maxNeg) maxNeg = deg;
+                    }
+                    double notch = Math.Min(maxPos, -maxNeg);
+                    if (notch > worstNotch) worstNotch = notch;
+                    if (notch > 12.0) sNotches++;
+                    // Check sibling tip separation from every other sibling strand's ground points
+                    for (int lj = 0; lj < lays.Count; lj++)
+                    {
+                        if (lj == li) continue;
+                        FallenLay other = lays[lj];
+                        for (int k = Math.Max(0, other.GroundFrom); k < other.Pts.Count; k++)
+                        {
+                            double d = P2.Dist(lay.Tip, other.Pts[k]);
+                            if (d < minSiblingTip) minSiblingTip = d;
+                        }
+                    }
+                }
+                for (int li = 0; li < lays.Count; li++)
+                    for (int lj = 0; lj < lays.Count; lj++)
+                    {
+                        if (lj == li) continue;
+                        FallenLay other = lays[lj];
+                        double dmin = double.MaxValue;
+                        for (int k = Math.Max(0, other.GroundFrom); k < other.Pts.Count; k++)
+                            dmin = Math.Min(dmin, P2.Dist(lays[li].Tip, other.Pts[k]));
+                        if (dmin < 0.25) { fusedTips++; break; }
+                    }
+            }
+            Check(stiffVertical == 0, $"fallen wires lean outward instead of stiff vertical drop down pole shaft ({stiffVertical} vertical of 60)");
+            Check(sNotches == 0, $"fallen wires have no touchdown S-notch ({sNotches} notched of 60, worst={worstNotch:0.1} deg)");
+            Check(fusedTips == 0, $"fallen sibling tips stay clear of sibling cords ({fusedTips} fused of 60, minDist={minSiblingTip:0.00})");
+
+            string amats = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "AerialMaterials.cs"));
+            string acomp = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "RM_MapComponent_Aerial.cs"));
+            Check(amats.Contains("GroundSpan"), "AerialMaterials.LookMats provides GroundSpan at ground StrandQueue");
+            Check(acomp.Contains("lm.GroundSpan") && acomp.Contains("WireMeshes"),
+                  "RM_MapComponent_Aerial splits fallen wire into hanging (OverheadQueue) and ground (GroundSpan) meshes");
+            Check(!acomp.Contains("bent.Count - 4"), "DrawFallenTails uses final tangent (bent.Count - 2), not bent.Count - 4");
+        }
+
+        /// <summary>Station 3: wall lamps enter dead-center (no SlideFrac off-center), standing lamp directly south of a junction
+        /// runs straight down behind its post with no sideways D-loop, and walk_stage.json trims bare-dirt height.</summary>
+        private static void CheckStation3WallLampsAndStandingLamp()
+        {
+            var w = new CordWorld(40, 20);
+            for (int x = 2; x <= 24; x++)
+            {
+                w.SetBlocked(new Cell(x, 8), BlockKind.Wall);
+                w.SetConduit(new Cell(x, 6));
+            }
+            var wl = new MachineInfo { Id = "wl1", DefName = "WallLamp", Kind = MachineKind.Consumer, X0 = 7, Z0 = 7, W = 1, H = 1, HasHome = true, HomeX = 7, HomeZ = 8, Hookups = new List<Cell> { new Cell(7, 6) } };
+            var sl = new MachineInfo { Id = "sl1", DefName = "StandingLamp", Kind = MachineKind.Consumer, X0 = 18, Z0 = 5, W = 1, H = 1, BaseDz = -0.25, Hookups = new List<Cell> { new Cell(18, 6) } };
+            w.Machines.Add(wl);
+            w.Machines.Add(sl);
+            Check(!CordGraph.SlidesBy(true, wl, null), "WallLamp (HasHome) does not slide off-center via SlideFrac");
+            var opt = new BuildOptions { Pile = PileArt.Junctions, Seed = 1, PlugBoot = CordBuilder.PlugBootU("Industrial") };
+            List<LaidPiece> ps = new CordBuilder().Build(w, opt, _ => true);
+
+            // Wall lamp cord enters centered at x = 7.5 (within 0.08 cell)
+            var wlCell = new Cell(7, 7);
+            var wlHome = new Cell(7, 8);
+            int wlChecked = 0; double wlOff = 0;
+            foreach (LaidPiece p in ps)
+            {
+                foreach (CordStrand s in p.Strands)
+                {
+                    if (s.Pts == null || s.Pts.Count < 2) continue;
+                    bool hitsWl = s.Pts[0].Floor == wlHome || s.Pts[s.Pts.Count - 1].Floor == wlHome
+                               || s.Pts[0].Floor == wlCell || s.Pts[s.Pts.Count - 1].Floor == wlCell;
+                    if (!hitsWl) continue;
+                    foreach (V2 q in s.Pts)
+                        if (q.Z >= 7.0 && q.Z <= 8.0) { wlChecked++; wlOff = Math.Max(wlOff, Math.Abs(q.X - 7.5)); }
+                }
+            }
+            Check(wlChecked > 0 && wlOff < 0.08, $"WallLamp cord enters centered (pts={wlChecked}, maxOffX={wlOff:0.000})");
+
+            // Standing lamp directly south of junction (18,6) -> (18,5) stays inside [18.15, 18.85] (no sideways D-loop!)
+            var slCell = new Cell(18, 5);
+            int slChecked = 0; double slMaxOff = 0;
+            foreach (LaidPiece p in ps)
+            {
+                foreach (CordStrand s in p.Strands)
+                {
+                    if (s.Pts == null || s.Pts.Count < 2) continue;
+                    bool hitsSl = s.Pts[0].Floor == slCell || s.Pts[s.Pts.Count - 1].Floor == slCell;
+                    if (!hitsSl) continue;
+                    foreach (V2 q in s.Pts)
+                    { slChecked++; slMaxOff = Math.Max(slMaxOff, Math.Abs(q.X - 18.5)); }
+                }
+            }
+            Check(slChecked > 0 && slMaxOff < 0.35, $"StandingLamp south of junction drops straight to foot without sideways D-loop (pts={slChecked}, maxOffX={slMaxOff:0.000})");
+        }
+
+        /// <summary>Station 4: fixed pump staging (conduit ends at x0+12) has zero loose cut ends and Heater gets 1 cord.</summary>
+        private static void CheckStation4NoLooseEnd()
+        {
+            const string PumpDef = "RM_LiquidPump";
+            CordEntry.Clear();
+            CordEntry.Declare(PumpDef, CordEntryMode.Corners);
+            try
+            {
+                const int px = 108, pz = 31;
+                var w = new CordWorld(140, 50);
+                for (int x = px + 1; x <= px + 12; x++) w.SetConduit(new Cell(x, pz + 2));
+                w.SetConduit(new Cell(px + 9, pz + 3));
+                w.SetBlocked(new Cell(px, pz + 2), BlockKind.Device);
+                w.SetBlocked(new Cell(px, pz + 3), BlockKind.Device);
+                w.Machines.Add(new MachineInfo { Id = "bat", DefName = "Battery", Kind = MachineKind.Battery, X0 = px, Z0 = pz + 2, W = 1, H = 2, Hookups = new List<Cell> { new Cell(px + 1, pz + 2) } });
+                w.SetBlocked(new Cell(px + 5, pz + 2), BlockKind.Device);
+                w.Machines.Add(new MachineInfo { Id = "p1", DefName = PumpDef, Kind = MachineKind.Consumer, X0 = px + 5, Z0 = pz + 2, W = 1, H = 1, Hookups = new List<Cell> { new Cell(px + 5, pz + 2) } });
+                w.SetBlocked(new Cell(px + 9, pz + 4), BlockKind.Device);
+                w.Machines.Add(new MachineInfo { Id = "p2", DefName = PumpDef, Kind = MachineKind.Consumer, X0 = px + 9, Z0 = pz + 4, W = 1, H = 1, Hookups = new List<Cell> { new Cell(px + 9, pz + 3) } });
+                w.SetBlocked(new Cell(px + 13, pz + 2), BlockKind.Device);
+                w.Machines.Add(new MachineInfo { Id = "h", DefName = "Heater", Kind = MachineKind.Consumer, X0 = px + 13, Z0 = pz + 2, W = 1, H = 1, Hookups = new List<Cell> { new Cell(px + 12, pz + 2) } });
+                var opt = new BuildOptions { Pile = PileArt.Junctions, Seed = 1, PlugBoot = CordBuilder.PlugBootU("Scrapper") };
+                List<LaidPiece> ps = new CordBuilder().Build(w, opt, _ => true);
+                int frays = ps.Sum(p => p.Decals.Count(d => d.Kind == DecalKind.FrayLive || d.Kind == DecalKind.FrayDead));
+                var hCell = new Cell(px + 13, pz + 2);
+                int heaterCords = ps.Sum(p => p.Strands.Count(s => s.Pts != null && s.Pts.Count >= 2 && (s.Pts[0].Floor == hCell || s.Pts[s.Pts.Count - 1].Floor == hCell)));
+                Check(frays == 0 && heaterCords == 1, $"station 4 fixed staging: frays={frays} (want 0), heaterCords={heaterCords} (want 1)");
+            }
+            finally { CordEntry.Clear(); }
+        }
+
+        /// <summary>Station 7: PowerSwitch adjacent to RM_ShockFloor connects via east stub + visible cord across the gap
+        /// (no cords between adjacent RM_ShockFloor tiles), ShockFloor draws paused live/dead visual state, and SwitchLightDraw
+        /// draws strictly above BuildingOnTop.</summary>
+        private static void CheckStation7SwitchToShockFloorAndVisuals()
+        {
+            var w = new CordWorld(30, 15);
+            w.SetBlocked(new Cell(4, 5), BlockKind.Device);
+            w.SetBlocked(new Cell(4, 6), BlockKind.Device);
+            w.SetConduit(new Cell(5, 5));
+            for (int x = 7; x <= 16; x++)
+            {
+                w.SetConduit(new Cell(x, 5));
+                w.SetForcedBuried(new Cell(x, 5));
+            }
+            w.Machines.Add(new MachineInfo { Id = "t1", DefName = "Battery", Kind = MachineKind.Battery, X0 = 4, Z0 = 5, W = 1, H = 2, Hookups = new List<Cell> { new Cell(5, 5) } });
+            var sw = new MachineInfo { Id = "t2", DefName = "PowerSwitch", Kind = MachineKind.Transmitter, SidePorts = true, X0 = 6, Z0 = 5, W = 1, H = 1, Hookups = new List<Cell> { new Cell(5, 5), new Cell(7, 5) } };
+            w.Machines.Add(sw);
+            var opt = new BuildOptions { Pile = PileArt.Junctions, Seed = 1, PlugBoot = CordBuilder.PlugBootU("Scrapper") };
+            List<LaidPiece> ps = new CordBuilder().Build(w, opt, _ => true);
+
+            int swMask = SwitchStubs.Mask(sw, ps);
+            bool hasEastCord = ps.Any(p => p.Strands.Any(s => s.Pts != null && s.Pts.Any(q => q.X >= 6.85 && q.X <= 7.05 && Math.Abs(q.Z - 5.5) < 0.2)));
+            bool shockTileCord = ps.Any(p => p.Strands.Any(s => s.Pts != null && s.Pts.Any(q => q.X > 7.25 && q.X < 17.0)));
+            Check(swMask == (1 | 4) && hasEastCord && !shockTileCord,
+                  $"station 7 switch connects east to shock floor without cording tiles (mask={swMask} want 5, eastCord={hasEastCord}, tileCord={shockTileCord})");
+
+            // Paused live/dead visual distinction rule & bindings
+            var glints = ShockFloorRule.LiveGlintOffsets(157, 74);
+            Check(glints != null && glints.Length >= 2 && ShockFloorRule.DeadOverlayAlpha >= 0.35f,
+                  $"ShockFloorRule defines paused live glint offsets ({glints?.Length ?? 0}) and dead dimming alpha ({ShockFloorRule.DeadOverlayAlpha:0.00})");
+
+            string root = ModRoot();
+            if (root != null)
+            {
+                string acomp = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "RM_MapComponent_Aerial.cs"));
+                Check(acomp.Contains("DrawShockFloorState"), "RM_MapComponent_Aerial draws shock floor live/dead state every frame (works while paused)");
+                string sld = File.ReadAllText(Path.Combine(root, "Source", "SwitchLightDraw.cs"));
+                Check(sld.Contains("BuildingOnTop.AltitudeFor() + Altitudes.AltInc"),
+                      "SwitchLightDraw draws switch lens and halo strictly above BuildingOnTop");
+            }
+        }
+
+        /// <summary>Station 8: LiquidCrackle uses low-drift TipSparks.ThrowLocal (no ThrowMicroSparks spilling onto dry dirt).</summary>
+        private static void CheckStation8WaterCrackle()
+        {
+            string root = ModRoot();
+            if (root != null)
+            {
+                string acomp = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "RM_MapComponent_Aerial.cs"));
+                int li = acomp.IndexOf("private void LiquidCrackle", StringComparison.Ordinal);
+                string lbody = li >= 0 ? acomp.Substring(li, Math.Min(1600, acomp.Length - li)) : "";
+                Check(lbody.Contains("TipSparks.ThrowLocal") && !lbody.Contains("ThrowMicroSparks"),
+                      "LiquidCrackle uses low-drift TipSparks.ThrowLocal instead of vanilla ThrowMicroSparks");
+            }
+        }
+
         internal static void Run()
         {
             CheckCutEndsAndSwitchAndLamp();
             CheckPumpStation();
             CheckFallenWireNoDoubleKnots();
             CheckShockFloorAndMaterialsBinding();
+            CheckSpanInsulatorSeatingAndTaper();
+            CheckFallenWireSplitAndCurves();
+            CheckStation3WallLampsAndStandingLamp();
+            CheckStation4NoLooseEnd();
+            CheckStation7SwitchToShockFloorAndVisuals();
+            CheckStation8WaterCrackle();
         }
     }
 }

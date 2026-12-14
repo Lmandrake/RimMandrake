@@ -771,7 +771,28 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             return Math.Max(30, (int)Math.Round(len * 35.0 / spd));
         }
 
-        /// <summary>One strand of a span: its two end points (exactly the insulator tips) and its own sag multiplier.</summary>
+        /// <summary>How far below the measured insulator tip (cells) a pole wire seats onto the ceramic tie groove/neck
+        /// so horizontal, diagonal, and vertical ribbons never float or poke above the insulator cap.</summary>
+        public const double InsulatorSeatDrop = 0.12;
+
+        /// <summary>Ribbon width fraction right at an insulator tie point, ramping to full width over <see cref="SpanEndTaperCells"/>.</summary>
+        public const double SpanEndWidthFrac = 0.35;
+        public const double SpanEndTaperCells = 0.10;
+
+        /// <summary>Seats a measured pole insulator tip down onto the insulator's ceramic tie groove.</summary>
+        public static P2 SeatOnInsulator(P2 tip) => new P2(tip.X, tip.Z - InsulatorSeatDrop);
+
+        /// <summary>Ribbon half-width at distance <paramref name="distFromEnd"/> cells from a pole insulator:
+        /// tapers neatly onto the insulator cap so no flat square corner sticks out past the ceramic.</summary>
+        public static double SpanHalfWidth(double width, double distFromEnd)
+        {
+            double half = width * 0.5;
+            if (distFromEnd >= SpanEndTaperCells) return half;
+            double t = Math.Max(0.0, distFromEnd / SpanEndTaperCells);
+            return half * (SpanEndWidthFrac + (1.0 - SpanEndWidthFrac) * t);
+        }
+
+        /// <summary>One strand of a span: its two end points (seated on the insulators) and its own sag multiplier.</summary>
         public struct SpanStrand { public P2 A, B; public int InsA, InsB; public double SagMul; }
 
         /// <summary>
@@ -1038,8 +1059,17 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 }
                 if (sPos >= reach - 1e-9) break;
             }
-            RoundTouchdown(lay, walkable);
+            var prePts = new List<P2>(lay.Pts);
+            int preGround = lay.GroundFrom;
+            RoundTouchdown(lay, walkable, preferOutward: true);
             FallenPolish?.Invoke(lay, walkable);
+            if (TouchdownTurn(lay) >= 55.0)
+            {
+                lay.Pts = prePts;
+                lay.GroundFrom = preGround;
+                RoundTouchdown(lay, walkable, preferOutward: false);
+                FallenPolish?.Invoke(lay, walkable);
+            }
             lay.Tip = lay.Pts[lay.Pts.Count - 1];
             lay.TipNow = lay.Tip;
             return lay;
@@ -1050,7 +1080,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// straight, turns by about 90 degrees on the ground, and runs straight again" (walk brief 2026-11-24). Here the wire leaves
         /// its insulator straight down, as a hanging wire does, and comes into the touchdown along the ground path's own heading: one
         /// cubic curve between the two, its ends the same two points, so the ground part and the tip are untouched.</summary>
-        private static void RoundTouchdown(FallenLay lay, Func<int, int, bool> walkable)
+        private static void RoundTouchdown(FallenLay lay, Func<int, int, bool> walkable, bool preferOutward = true)
         {
             List<P2> p = lay.Pts;
             int g = lay.GroundFrom;
@@ -1111,9 +1141,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             for (int i = 1; i < p.Count; i++) arcG[i] = arcG[i - 1] + P2.Dist(p[i - 1], p[i]);
             var crossed = new HashSet<long>();
             List<P2> bestHang = null; int bestAt = g; double bestTurn = double.MaxValue;
-            // two passes: the drop leaves the insulator straight down or leaning toward its touchdown; where none of those is round (a short
-            // wire falling up the screen comes down past its own ground run and turns back up it: a U), it may also leave to one side,
-            // so the U has room to turn round
+            // two passes: when preferOutward is true, drop leaves leaning outward with local tangent (zero S-notch);
+            // when false (tight short north-falling fallback), use original chord tangent + straight-down lean.
             for (int pass = 0; pass < 2 && bestTurn > 1; pass++)
             {
                 double wound = 0;
@@ -1142,9 +1171,31 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     double hx, hz;
                     if (at + 1 < p.Count)
                     {
-                        int ah = at + 1;
-                        while (ah < p.Count - 1 && P2.Dist(dd, p[ah]) < 0.3) ah++;
-                        hx = p[ah].X - dd.X; hz = p[ah].Z - dd.Z;
+                        if (!preferOutward)
+                        {
+                            int ah = at + 1;
+                            while (ah < p.Count - 1 && P2.Dist(dd, p[ah]) < 0.3) ah++;
+                            hx = p[ah].X - dd.X; hz = p[ah].Z - dd.Z;
+                        }
+                        else
+                        {
+                            // Local tangent at p[at] (blending at+1 and at+2 when nearby) so the cubic meets the ground
+                            // curve C1-smoothly instead of overshooting onto a 0.3-cell chord (prevents touchdown S-notches).
+                            P2 n1 = p[at + 1];
+                            double dx1 = n1.X - dd.X, dz1 = n1.Z - dd.Z, l1 = Math.Sqrt(dx1 * dx1 + dz1 * dz1);
+                            if (at + 2 < p.Count && l1 > 1e-9)
+                            {
+                                P2 n2 = p[at + 2];
+                                double dx2 = n2.X - n1.X, dz2 = n2.Z - n1.Z, l2 = Math.Sqrt(dx2 * dx2 + dz2 * dz2);
+                                if (l2 > 1e-9)
+                                {
+                                    hx = 0.7 * (dx1 / l1) + 0.3 * (dx2 / l2);
+                                    hz = 0.7 * (dz1 / l1) + 0.3 * (dz2 / l2);
+                                }
+                                else { hx = dx1; hz = dz1; }
+                            }
+                            else { hx = dx1; hz = dz1; }
+                        }
                     }
                     else
                     {
@@ -1158,13 +1209,23 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     hx /= hl; hz /= hl;
                     double dropSign = Math.Sign(a.Z - dd.Z) == 0 ? 1 : Math.Sign(a.Z - dd.Z);     // the insulator is drawn above its touchdown
                     double chx = (dd.X - a.X) / sp, chz = (dd.Z - a.Z) / sp;
-                    double[] ways = pass == 0 ? TouchLeans : TouchSides;
-                    double[] handles = pass == 0 ? TouchHandles : TouchHandlesWide;
+                    double[] ways = pass == 0 ? (preferOutward ? TouchLeans : TouchLeansFallback) : TouchSides;
+                    double[] handles = pass == 0 ? (preferOutward ? TouchHandles : TouchHandlesFallback) : TouchHandlesWide;
                     foreach (double w in ways)
                     {
                         double sx, sz;
-                        if (pass == 0) { sx = chx * w; sz = -dropSign * (1 - w) + chz * w; }     // straight down, leaning toward the touchdown
-                        else { sx = Math.Sin(w); sz = -dropSign * Math.Cos(w); }                // straight down turned w radians to a side
+                        if (pass == 0)
+                        {
+                            if (preferOutward && Math.Abs(chx) < 0.38)
+                            {
+                                double fallDir = p[p.Count - 1].X - a.X;
+                                double dirSgn = Math.Abs(fallDir) > 1e-6 ? Math.Sign(fallDir) : 1;
+                                sx = dirSgn * (0.45 + 0.35 * w);
+                                sz = -dropSign * (0.85 - 0.25 * w);
+                            }
+                            else { sx = chx * w; sz = -dropSign * (1 - w) + chz * w; }
+                        }
+                        else { sx = Math.Sin(w); sz = -dropSign * Math.Cos(w); }
                         double sl = Math.Sqrt(sx * sx + sz * sz);
                         if (sl < 1e-6) continue;
                         sx /= sl; sz /= sl;
@@ -1203,6 +1264,32 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             p.RemoveRange(1, bestAt - 1);
             p.InsertRange(1, bestHang);
             lay.GroundFrom = 1 + bestHang.Count;
+            // Smooth the seam around GroundFrom so the cubic drop transitions into the ground curve with no S-notch;
+            // keep the smoothed window only when it does not sharpen the touchdown turn.
+            int seamLo = Math.Max(2, lay.GroundFrom - 5);
+            int seamHi = Math.Min(p.Count - 3, lay.GroundFrom + 5);
+            if (preferOutward && seamLo <= seamHi)
+            {
+                var beforeWin = p.GetRange(seamLo - 2, seamHi - seamLo + 5);
+                double beforeTurn = WorstTurn(beforeWin, TouchTurnArc);
+                var cand = new List<P2>(p);
+                for (int iter = 0; iter < 4; iter++)
+                {
+                    var snap = new P2[seamHi - seamLo + 1];
+                    for (int i = seamLo; i <= seamHi; i++)
+                    {
+                        var sm = new P2(0.25 * cand[i - 1].X + 0.5 * cand[i].X + 0.25 * cand[i + 1].X,
+                                        0.25 * cand[i - 1].Z + 0.5 * cand[i].Z + 0.25 * cand[i + 1].Z);
+                        int cx = (int)Math.Floor(sm.X), cz = (int)Math.Floor(sm.Z);
+                        bool allowed = i < lay.GroundFrom ? (walkable(cx, cz) || crossed.Contains(Key(cx, cz))) : walkable(cx, cz);
+                        snap[i - seamLo] = allowed ? sm : cand[i];
+                    }
+                    for (int i = seamLo; i <= seamHi; i++) cand[i] = snap[i - seamLo];
+                }
+                double afterTurn = WorstTurn(cand.GetRange(seamLo - 2, seamHi - seamLo + 5), TouchTurnArc);
+                if (afterTurn <= beforeTurn)
+                    for (int i = seamLo; i <= seamHi; i++) p[i] = cand[i];
+            }
         }
 
         /// <summary>How far past the touchdown (cells of the ground path) a coil may start: one at the foot of the drop reads as a knot there.</summary>
@@ -1212,8 +1299,10 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// (fractions of the drop's chord), how far the drop may lean toward its touchdown, and how far (radians) it may swing aside. TouchTurnDeg
         /// is under the test's PASS line (AerialSelfTest.TouchPassDeg, 45 in a quarter cell) by a margin for the unkink after.</summary>
         private const double TouchSlide = 3.0, TouchAfter = 0.85, TouchTurnArc = 0.25, TouchTurnDeg = 40, TouchKinkDeg = 42;
-        private static readonly double[] TouchHandles = { 0.45, 0.65, 0.85, 0.3 };
-        private static readonly double[] TouchLeans = { 0, 0.4, 0.75, 1 };
+        private static readonly double[] TouchHandles = { 0.45, 0.65, 0.85 };
+        private static readonly double[] TouchLeans = { 0.70, 0.90, 1.0 };
+        private static readonly double[] TouchHandlesFallback = { 0.45, 0.65, 0.85, 0.3 };
+        private static readonly double[] TouchLeansFallback = { 0, 0.4, 0.75, 1 };
         private static readonly double[] TouchSides = { 0.6, -0.6, 1.2, -1.2, 1.8, -1.8 };
         private static readonly double[] TouchHandlesWide = { 0.45, 0.85, 1.25, 1.7 };
 
@@ -1378,10 +1467,54 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 double lat = n == 1 ? 0 : (i - (n - 1) / 2.0) * spread;
                 // one wire alone reaches the break; of several, each stops short by its own amount
                 double shortBy = n == 1 ? 0 : dist * (0.06 + 0.2 * U(wseed, 17));
-                var to = new P2(toward.X - ux * shortBy - uz * lat, toward.Z - uz * shortBy + ux * lat);
-                r.Add(LayFallen(top, basePt, to, length, wseed, walkable, Math.Sign(lat)));
+                FallenLay best = null;
+                double bestClear = -1;
+                int maxAttempts = (i == 0 || dist < 4.5) ? 1 : 12;
+                for (int attempt = 0; attempt < maxAttempts; attempt++)
+                {
+                    double aShort = shortBy + (attempt == 0 ? 0 : ((attempt % 2 == 1 ? 1 : -1) * 0.35 * ((attempt + 1) / 2)));
+                    double aLat = lat + (attempt == 0 ? 0 : ((attempt % 2 == 0 ? 1 : -1) * 0.28 * ((attempt + 1) / 2)));
+                    aShort = Math.Max(0, Math.Min(dist * 0.40, aShort));
+                    var to = new P2(toward.X - ux * aShort - uz * aLat, toward.Z - uz * aShort + ux * aLat);
+                    FallenLay cand = LayFallen(top, basePt, to, length, unchecked(wseed + 131 * attempt), walkable, Math.Sign(lat));
+                    if (attempt > 0 && TouchdownTurn(cand) >= 45.0) continue;
+                    double clear = MinTipClearance(cand, r);
+                    if (clear > bestClear) { bestClear = clear; best = cand; }
+                    if (clear >= 0.32) break;
+                }
+                r.Add(best);
             }
             return r;
+        }
+
+        private static double TouchdownTurn(FallenLay lay)
+        {
+            if (lay == null || lay.Pts.Count < 4 || lay.GroundFrom < 1) return 0;
+            int lo = Math.Max(0, lay.GroundFrom - 12);
+            int hi = Math.Min(lay.Pts.Count - 1, lay.GroundFrom + 12);
+            return WorstTurn(lay.Pts.GetRange(lo, hi - lo + 1), TouchTurnArc);
+        }
+
+        private static double MinTipClearance(FallenLay cand, List<FallenLay> others)
+        {
+            if (others.Count == 0) return double.MaxValue;
+            double best = double.MaxValue;
+            int candStart = Math.Max(0, cand.GroundFrom);
+            foreach (FallenLay o in others)
+            {
+                int start = Math.Max(0, o.GroundFrom);
+                for (int k = start; k < o.Pts.Count; k++)
+                {
+                    double d = P2.Dist(cand.Tip, o.Pts[k]);
+                    if (d < best) best = d;
+                }
+                for (int k = candStart; k < cand.Pts.Count; k++)
+                {
+                    double d = P2.Dist(o.Tip, cand.Pts[k]);
+                    if (d < best) best = d;
+                }
+            }
+            return best;
         }
 
         /// <summary>How many points of a fallen wire's end writhe, or 0 if it has too little lying on the ground.</summary>

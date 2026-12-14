@@ -81,8 +81,13 @@ def build(bridge, cfg, *, fresh=True):
     L.wall_lamp_looks(bridge, F.V, lamp_rows, [], phase="stage")
     x, z = L.SC0
     matrix_hidden = ";".join("HiddenConduit:%d,%d,0" % (mx, z + 4) for mx in range(x + 35, x + 59))
-    bridge.call("jawa/build_batch", ops="Battery:%d,%d,0;Battery:%d,%d,0;%s" % (x + 1, z + 6, x + 59, z + 4, matrix_hidden),
-                faction="player", wipeExisting=False)
+    # Feed the north-facing lamp (x+6, z+9) and the east/west vertical-wall lamps (x+25/27, z+4) through HiddenConduit
+    # inside their walls so no floor cord crosses under the south cage lamp or loops past the east end of the long wall.
+    north_wall_hidden = ";".join("HiddenConduit:%d,%d,0" % (nx, z + 8) for nx in range(x + 1, x + 7))
+    east_wall_hidden = ";".join("HiddenConduit:%d,%d,0" % c for c in ((x + 25, z + 6), (x + 26, z + 6), (x + 26, z + 5), (x + 26, z + 4)))
+    bridge.call("jawa/build_batch", ops="Battery:%d,%d,0;Battery:%d,%d,0;%s;%s;%s" % (
+        x + 1, z + 6, x + 59, z + 4, matrix_hidden, north_wall_hidden, east_wall_hidden),
+        faction="player", wipeExisting=False)
     bridge.call("jawa/map_commit")
     T.charge(bridge, L.SITE)
     bridge.ticks(200)

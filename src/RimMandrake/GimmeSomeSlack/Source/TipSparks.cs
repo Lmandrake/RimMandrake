@@ -29,5 +29,18 @@ namespace RimMandrake.GimmeSomeSlack
             d.velocitySpeed = Random.Range(0.12f, 0.4f);   // slow enough that the sparks stay round the end they came off, not a cloud beside it
             map.flecks.CreateFleck(d);
         }
+
+        /// <summary>Low-drift crackle spark over an electrified water cell or live shock-floor mat: stays inside its
+        /// own cell instead of flying northward onto adjacent dry ground (unlike vanilla FleckMaker.ThrowMicroSparks).</summary>
+        public static void ThrowLocal(Map map, float x, float z)
+        {
+            var loc = new Vector3(x, AltitudeLayer.MoteOverhead.AltitudeFor(), z);
+            if (!loc.ShouldSpawnMotesAt(map)) return;
+            FleckCreationData d = FleckMaker.GetDataStatic(loc, map, Def, Random.Range(0.28f, 0.48f));
+            d.rotationRate = Random.Range(-35f, 35f);
+            d.velocityAngle = Random.Range(0f, 360f);
+            d.velocitySpeed = Random.Range(0.04f, 0.16f);
+            map.flecks.CreateFleck(d);
+        }
     }
 }

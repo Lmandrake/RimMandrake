@@ -597,7 +597,7 @@ GPT_PRERELEASE_FIX_SHAPES = [
     ("C12 the colonist job restores the span", "Aerial/RestringJob.cs", "int n = Restringing.RestringAll(a, out int refused);"),
     ("re-string worker never shocked by the wire he fixes", "Aerial/RM_FallenWireShock.cs", "AlreadyOut(p), OnOwnCut(p, map, c))"),
     ("... and only by the wires of the cut his job splices", "Aerial/RM_FallenWireShock.cs", "if (AerialMath.LayTouches(lay, c.x, c.z)) return true;"),
-    ("C4 a fallen wire's grounded tail draws under pawns", "Aerial/RM_MapComponent_Aerial.cs", "float vy = AerialMath.FallenPointOnGround(lay, i) ? groundY : y;"),
+    ("C4 a fallen wire's grounded tail draws under pawns", "Aerial/RM_MapComponent_Aerial.cs", "AppendFallenRibbon(pts, split, pts.Count - 1, groundY, w, false, gVerts, gUvs, gTris);"),
     ("C10 wire-down alert counts every map", "Aerial/Alert_WireDown.cs", "            foreach (Map m in Find.Maps)\n                foreach (CompAerialAnchor a in Down(m)) culprits.Add(a.parent);"),
     ("C11 placement ghost picks like auto-link", "Aerial/PlaceWorkers_Aerial.cs", "comp.AutoLinkCandidates(AerialLineProfiles.LookOfPick(def, picked), null, center, kind)"),
     ("C11b a power pole's ghost look is the picked style or the default", "Aerial/AerialLineProfiles.cs", "return StylePicker.LookOfStyle(picked) ?? StylePicker.DefaultLook;"),

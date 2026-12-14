@@ -59,18 +59,96 @@ def band(m, axis):
     return nz.min() - 3, nz.max() + 4
 
 
-def masked(rgba, mask, c):
+def _dilate1(mask):
+    """1-px 8-connected dilation of a 2D boolean mask (catches anti-aliased stub edges without touching an open lever)."""
+    out = mask.copy()
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            if dy == 0 and dx == 0:
+                continue
+            ys = slice(max(0, dy), mask.shape[0] + min(0, dy))
+            xs = slice(max(0, dx), mask.shape[1] + min(0, dx))
+            yd = slice(max(0, -dy), mask.shape[0] + min(0, -dy))
+            xd = slice(max(0, -dx), mask.shape[1] + min(0, -dx))
+            out[yd, xd] |= mask[ys, xs]
+    return out
+
+
+def _lever_pixels(rgba, ref, cut_region):
+    """Pixels in `cut_region` belonging to an open lever that extends outside `ref` (ON) into the stub band."""
+    off_m = (rgba[:, :, 3] > 20) & cut_region
+    on_m = ref[:, :, 3] > 20
+    seeds = off_m & ~on_m
+    if not seeds.any():
+        return seeds
+    rgb_diff = np.max(np.abs(rgba[:, :, :3].astype(np.int16) - ref[:, :, :3].astype(np.int16)), axis=2)
+    cand = off_m & (seeds | (rgb_diff > 35))
+    keep = seeds.copy()
+    h, w = keep.shape
+    st = list(zip(*np.nonzero(keep)))
+    while st:
+        y, x = st.pop()
+        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            ny, nx = y + dy, x + dx
+            if 0 <= ny < h and 0 <= nx < w and cand[ny, nx] and not keep[ny, nx]:
+                keep[ny, nx] = True
+                st.append((ny, nx))
+    return keep
+
+
+def masked(rgba, mask, c, ref=None):
     b = rgba.copy()
-    m = rgba[:, :, 3] > 20
+    m = (rgba if ref is None else ref)[:, :, 3] > 20
+    keep_lever = ref is not None and ref is not rgba
+    stub_px = _dilate1(_dilate1(ref[:, :, 3] > 5)) if keep_lever else None
+
+    def erase(ys, xs):
+        if stub_px is None:
+            b[ys, xs, 3] = 0
+        else:
+            reg = np.zeros(b.shape[:2], dtype=bool)
+            reg[ys, xs] = True
+            lever = _lever_pixels(rgba, ref, reg)
+            kill = reg & stub_px & ~lever
+            b[kill, 3] = 0
+
     if not mask & E:
-        r0, r1 = band(m[:, c[E]:], 1); b[r0:r1, c[E]:, 3] = 0
+        r0, r1 = band(m[:, c[E]:], 1); erase(slice(r0, r1), slice(c[E], None))
     if not mask & W:
-        r0, r1 = band(m[:, :c[W] + 1], 1); b[r0:r1, :c[W] + 1, 3] = 0
+        r0, r1 = band(m[:, :c[W] + 1], 1); erase(slice(r0, r1), slice(None, c[W] + 1))
     if not mask & N:
-        c0, c1 = band(m[:c[N] + 1, :], 0); b[:c[N] + 1, c0:c1, 3] = 0
+        c0, c1 = band(m[:c[N] + 1, :], 0); erase(slice(None, c[N] + 1), slice(c0, c1))
     if not mask & S:
-        c0, c1 = band(m[c[S]:, :], 0); b[c[S]:, c0:c1, 3] = 0
+        c0, c1 = band(m[c[S]:, :], 0); erase(slice(c[S], None), slice(c0, c1))
     return b
+
+
+def detached_fragments(alpha, min_px=15):
+    """Count opaque 8-connected components of at least `min_px` pixels after the largest body (a severed lever tip is ~200 px)."""
+    m = alpha > 20
+    seen = np.zeros_like(m, dtype=bool)
+    sizes = []
+    h, w = m.shape
+    for y in range(h):
+        for x in range(w):
+            if m[y, x] and not seen[y, x]:
+                st = [(y, x)]
+                seen[y, x] = True
+                cnt = 0
+                while st:
+                    cy, cx = st.pop()
+                    cnt += 1
+                    for dy in (-1, 0, 1):
+                        for dx in (-1, 0, 1):
+                            if dy == 0 and dx == 0:
+                                continue
+                            ny, nx = cy + dy, cx + dx
+                            if 0 <= ny < h and 0 <= nx < w and m[ny, nx] and not seen[ny, nx]:
+                                seen[ny, nx] = True
+                                st.append((ny, nx))
+                sizes.append(cnt)
+    sizes.sort(reverse=True)
+    return [s for s in sizes[1:] if s >= min_px]
 
 
 def outputs():
@@ -78,9 +156,9 @@ def outputs():
         on = np.array(Image.open(os.path.join(TEX, rel + ".png")).convert("RGBA"))
         c = cuts(on[:, :, 3])
         for state in ("", "_Off"):
-            src = np.array(Image.open(os.path.join(TEX, rel + state + ".png")).convert("RGBA"))
+            src = on if state == "" else np.array(Image.open(os.path.join(TEX, rel + state + ".png")).convert("RGBA"))
             for mask in range(1, 15):
-                yield os.path.join(TEX, "%s%s_p%d.png" % (rel, state, mask)), masked(src, mask, c)
+                yield os.path.join(TEX, "%s%s_p%d.png" % (rel, state, mask)), masked(src, mask, c, ref=on if state == "_Off" else None)
     for rel in BOXES:
         box = np.array(Image.open(os.path.join(TEX, rel + ".png")).convert("RGBA"))
         c = cuts(box[:, :, 3], BOX_BODY)
@@ -96,6 +174,11 @@ def main():
             if not os.path.exists(path) or not np.array_equal(np.array(Image.open(path).convert("RGBA")), arr):
                 stale += 1
                 print("STALE", path)
+            elif "_Off_p" in os.path.basename(path):
+                frags = detached_fragments(arr[:, :, 3])
+                if frags:
+                    stale += 1
+                    print("DETACHED", path, frags)
         else:
             buf = io.BytesIO()
             Image.fromarray(arr).save(buf, format="PNG", optimize=True)

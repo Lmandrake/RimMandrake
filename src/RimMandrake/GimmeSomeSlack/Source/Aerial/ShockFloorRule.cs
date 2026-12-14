@@ -59,6 +59,24 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public static bool BuilderExempt(int floorX, int floorZ, int jobTargetX, int jobTargetZ, bool isBuildOrRepairJob) =>
             isBuildOrRepairJob && floorX == jobTargetX && floorZ == jobTargetZ;
 
+        /// <summary>Dark dimming alpha drawn over unpowered shock floor cells so live sparking strips read
+        /// unmistakably distinct from safe dark strips even while the game is paused.</summary>
+        public const float DeadOverlayAlpha = 0.50f;
+
+        /// <summary>Deterministic seeded glint offsets inside one cell (dx, dz in [-0.30, +0.30]) for per-frame
+        /// live shock-floor spark glints.</summary>
+        public static (float dx, float dz)[] LiveGlintOffsets(int cellX, int cellZ)
+        {
+            var res = new (float dx, float dz)[3];
+            for (int i = 0; i < 3; i++)
+            {
+                double ux = AerialMath.U(cellX * 73856093 ^ cellZ * 19349663, 200 + i * 2);
+                double uz = AerialMath.U(cellX * 73856093 ^ cellZ * 19349663, 201 + i * 2);
+                res[i] = ((float)((ux - 0.5) * 0.60), (float)((uz - 0.5) * 0.60));
+            }
+            return res;
+        }
+
         /// <summary>Drain power from the grid on a shock-floor zap. Drains stored battery energy first (up to
         /// <paramref name="drawWd"/>); if batteries are empty, succeeds only while a live generator produces surplus
         /// power. Returns false when the grid is dead.</summary>

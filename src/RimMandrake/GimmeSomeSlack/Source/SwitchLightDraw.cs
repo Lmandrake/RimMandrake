@@ -133,7 +133,7 @@ namespace RimMandrake.GimmeSomeSlack
             if (!lamps && !ConduitVisuals.Applied) return;
             liveThisFrame.Clear();
             CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(1);
-            float yLens = AltitudeLayer.BuildingOnTop.AltitudeFor(), yHalo = yLens - Altitudes.AltInc * 0.5f;   // under the lens, so the glow rings it and never washes it out
+            float yLens = AltitudeLayer.BuildingOnTop.AltitudeFor() + Altitudes.AltInc * 2f, yHalo = yLens - Altitudes.AltInc * 0.5f;   // strictly above BuildingOnTop so the switch body never clips the lens or halo
             foreach (ThingDef d in SwitchDefs())
                 foreach (Thing t in map.listerThings.ThingsOfDef(d))
                 {

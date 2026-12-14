@@ -2953,12 +2953,30 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 // NubSkipsCorners (GSS 0.3.0 walk, station 47, 2026-12-01): the arm's straight plug lands on the middle of the
                 // device's side, the pipe port of a device that declares CordEntryMode.Corners; its lead takes the routed lay to the corner
                 if (nd.Type != NodeType.Junction || nd.IsBlob || !v.IsCellish || !far.IsMachine || far.Machine == null
-                    || far.Machine.Foot || CordGraph.BaseLampApproach(far.Machine) || opt.PileFor(nd.Cell) == PileArt.Strips
+                    || far.Machine.Foot || opt.PileFor(nd.Cell) == PileArt.Strips
                     || CordEntry.AtCorners(far.Machine.DefName)) continue;
                 V2 a = ArmDir(g, e, atA);
                 if (!g.MachineArmsOf(v).Contains(new Cell((int)a.X, (int)a.Z))) continue;
                 MachineInfo m = far.Machine;
                 if (m.Contains(nd.Cell)) continue;
+                if (CordGraph.BaseLampApproach(m))
+                {
+                    // A standing lamp directly south of a junction box: drop straight behind the post into the foot
+                    // instead of kicking out sideways from behind the bulb into a D-loop.
+                    if (a.Z < -0.5 && nd.Cell.X == m.X0 && nd.Cell.Z == m.Z0 + 1)
+                    {
+                        V2 start = nd.Pos + a * (ArmTuck * JunctionScale);
+                        V2 target = ArtTarget(m);
+                        var direct = new List<V2>();
+                        int steps = Math.Max(2, (int)Math.Ceiling(V2.Dist(start, target) / 0.05));
+                        for (int k = 0; k <= steps; k++)
+                            direct.Add(start + (target - start) * (k / (double)steps));
+                        if (atA) return direct;
+                        direct.Reverse();
+                        return direct;
+                    }
+                    continue;
+                }
                 double under = StripNubUnder + ArtInset(m, a);
                 V2 tip = nd.Pos + a * (ArmTuck * JunctionScale);
                 double reached = -1;

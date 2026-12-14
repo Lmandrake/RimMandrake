@@ -156,7 +156,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
 
         /// <summary>The one rule of <see cref="Slides"/>, also read by CordBuilder's graph inputs.</summary>
         internal static bool SlidesBy(bool slideUnder, MachineInfo m, ICollection<string> straightPlug) =>
-            m != null && (slideUnder || CordEntry.AtCorners(m.DefName)) && m.Kind != MachineKind.Lamp && !m.Foot && !m.SidePorts
+            m != null && (slideUnder || CordEntry.AtCorners(m.DefName)) && m.Kind != MachineKind.Lamp && !m.Foot && !m.HasHome && !m.SidePorts
             && (straightPlug == null || !straightPlug.Contains(m.Id ?? ""));
 
         internal static CordGraph Reduce(CordWorld world, ulong seed = 1, int tangleMin = TangleMin, int spurMax = SpurMax, bool slideUnder = true,
@@ -251,6 +251,16 @@ namespace RimMandrake.GimmeSomeSlack.Core
                         machineStubs.Add(face);
                         Link(mv, face, null, null);
                         Link(face, Vid(face.B), null, face.B);
+                    }
+                    // A 1x1 PowerSwitch (SidePorts) touching a buried floor conduit / RM_ShockFloor cell draws its stub
+                    // and a short cord across the half-cell gap into that floor cell's edge (zero bare-dirt gap; no cords between floor tiles).
+                    else if (BuriedCells.Contains(h) && m.SidePorts && World.BuriedKind(h) == BlockKind.Hidden
+                             && Math.Abs(h.X - m.X0) + Math.Abs(h.Z - m.Z0) == 1)
+                    {
+                        VId s = VId.S(new Cell(m.X0, m.Z0), h);
+                        machineStubs.Add(s);
+                        Link(mv, s, null, null);
+                        Link(s, Vid(h), null, h);
                     }
                     // a conduit that runs on from the hookup under the machine itself is that machine's connection: the run goes into its
                     // face (the device stub there), and a lead of its own from the cell beside it would be the same connection drawn twice

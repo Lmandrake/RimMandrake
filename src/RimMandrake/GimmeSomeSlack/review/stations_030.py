@@ -184,7 +184,7 @@ def stage_vanilla(B):
 
 def stage_pump(B):
     x0, z0 = PX, PZ
-    run = [(x, z0 + 2) for x in range(x0 + 1, x0 + 17)]
+    run = [(x, z0 + 2) for x in range(x0 + 1, x0 + 13)]
     B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (x0, z0 + 2), faction="player", wipeExisting=False)
     B.call("jawa/build_batch", ops=V.ops("PowerConduit", run + [(x0 + 9, z0 + 3)]), faction="player", wipeExisting=False)
     for d, c in (("RM_LiquidPump", (x0 + 5, z0 + 2)), ("RM_LiquidPump", (x0 + 9, z0 + 4)), ("Heater", (x0 + 13, z0 + 2))):

@@ -121,6 +121,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         {
             public string Look, SpanPath;
             public Material Span;
+            /// <summary>Same cable texture at ground StrandQueue (3000) so grounded fallen wires and local drops draw under pole footplates and buildings.</summary>
+            public Material GroundSpan;
             public float Width;
         }
 
@@ -134,6 +136,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             string own = AerialStyleDir + look + "/SpanWire";
             m.SpanPath = Exists(own) ? own : SpanFallback(look);
             m.Span = Tiled(m.SpanPath, null, true) ?? Tiled(Dir + "Strand_Jawa", null, true);
+            m.GroundSpan = Tiled(m.SpanPath, null, false) ?? Tiled(Dir + "Strand_Jawa", null, false);
             byLook[look] = m;
             return m;
         }
@@ -181,11 +184,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             {
                 m.SpanPath = contract;
                 m.Span = Tiled(contract, null, true);
+                m.GroundSpan = Tiled(contract, null, false);
             }
             if (m.Span == null)
             {
                 m.SpanPath = wire.SpanPath;   // stand-in: the look's wire, drawn at the pipe's width
                 m.Span = wire.Span;
+                m.GroundSpan = wire.GroundSpan;
             }
             pipeMats[key] = m;
             return m;
@@ -249,7 +254,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             if (BracketInsulator(a) is Vector2 bi) { r.Add(new P2(bi.x, bi.y)); return r; }
             if (AerialStyles.TryLookup(InsulatorTable, LookOf(a), d.defName, out Vector2[] xs) && xs.Length > 0)
             {
-                foreach (Vector2 v in xs) r.Add(new P2(v.x, v.y));
+                foreach (Vector2 v in xs) r.Add(AerialMath.SeatOnInsulator(new P2(v.x, v.y)));
                 return r;
             }
             float s = a.Ext?.insulatorSpread ?? 0f, z = AttachZ(a);
@@ -299,7 +304,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             if (tex == null) return null;
             tex.wrapMode = TextureWrapMode.Repeat;
             var req = new MaterialRequest(tex, ShaderDatabase.Transparent, c ?? Color.white);
-            if (overhead) req.renderQueue = OverheadQueue;
+            req.renderQueue = overhead ? OverheadQueue : CordMaterials.StrandQueue;
             return MaterialPool.MatFrom(req);
         }
 
