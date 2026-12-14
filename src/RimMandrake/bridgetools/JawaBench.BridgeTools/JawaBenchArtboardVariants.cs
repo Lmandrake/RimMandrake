@@ -12,6 +12,9 @@
 //             Camera.Render() hands the pending draws to CameraTextureBaker in raw submission order, with no sort,
 //             where the frame sorts them by DrawSortKey (Waylith.Rendering.DrawSortKey: transparent bit, render queue,
 //             submission order)
+//   framesort as sorted, and inside one render queue the transparent draws far to near by the depth rank the frame gives
+//             them (RimWorldWaylith.Rendering.TransparentDepthOrder: the view depth of each draw's sort centre, a section
+//             sub-mesh at its lowest y), as Waylith's DrawSortKey orders queue, rank, submission order
 //   explicit  each finalized sub-mesh of the 'layer' layers of the rect's sections queued again at the end
 //             (Waylith's Graphics.DrawMesh ignores its camera argument, so these also draw once in the game's frame)
 //   endframe  the base path at WaitForEndOfFrame of the same frame, after the game's own render
@@ -37,7 +40,7 @@ namespace JawaBench.BridgeTools
 {
     public sealed partial class JawaBenchTerrainTools
     {
-        private static readonly string[] ArtboardVariantNames = { "base", "nowater", "twice", "sorted", "explicit", "endframe" };
+        private static readonly string[] ArtboardVariantNames = { "base", "nowater", "twice", "sorted", "framesort", "explicit", "endframe" };
 
         [Tool(
             "jawa/artboard_variants",
@@ -45,7 +48,8 @@ namespace JawaBench.BridgeTools
                 "DIAGNOSTIC of the off-screen capture (jawa/artboard_capture target 'texture'). Arms the same view-rect override " +
                 "as artboard_capture, waits 'frames' frames, then renders the cell rect x,z,w,h of the CURRENT map at ppc in each " +
                 "named variant to <dir>/<prefix>_<variant>.png: base (the capture's own path), nowater (main camera only), twice " +
-                "(rendered twice), sorted (the queued draws rendered in the game frame's sort order), explicit (the 'layer' " +
+                "(rendered twice), sorted (the queued draws rendered opaque first, then by render queue), framesort (as sorted, " +
+                "and the transparent draws of one queue far to near as the frame ranks them), explicit (the 'layer' " +
                 "layers' sub-meshes of the rect's sections queued again at the end), endframe (the base path at end of the " +
                 "same frame); renders run in that order. " +
                 "uniqueMaterials gives each of those sub-meshes its own material copy from the arm to the end (put back after). " +
@@ -62,7 +66,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Pixels per cell (8..256). Default 32.")] int ppc = 32,
             [ToolParameter(Description = "Absolute output folder (Windows).")] string dir = null,
             [ToolParameter(Description = "File name prefix. Default 'variant'.")] string prefix = "variant",
-            [ToolParameter(Description = "Comma list of variants; blank: all of base,nowater,twice,sorted,explicit,endframe.")] string variants = null,
+            [ToolParameter(Description = "Comma list of variants; blank: all of base,nowater,twice,sorted,framesort,explicit,endframe.")] string variants = null,
             [ToolParameter(Description = "Substring of the section layer type name whose sub-meshes explicit and uniqueMaterials take. Default RMSmoke.")] string layer = "RMSmoke",
             [ToolParameter(Description = "Give each of those sub-meshes its own material copy for the capture frames.")] bool uniqueMaterials = false,
             [ToolParameter(Description = "Frames to run armed before rendering (2..600). Default 4.")] int frames = 4,
@@ -223,25 +227,74 @@ namespace JawaBench.BridgeTools
         /// <summary>Render the camera's pending draws into its target texture in the game frame's order: opaque (queue 2500
         /// and under) before transparent, then by render queue, then by submission order (Waylith.Rendering.DrawSortKey).
         /// The texture renderer of Camera.Render() takes them in raw submission order.</summary>
-        private static int RenderSorted(Camera c)
+        private static int RenderSorted(Camera c, bool depthRank)
         {
             var renderer = UnityStubs.Rendering.CameraTextureRenderer.Current;
             if (renderer == null) throw new InvalidOperationException("CameraTextureRenderer.Current is null");
             var cmds = new List<Waylith.Rendering.MeshDrawCommand>();
             Waylith.Rendering.MeshDrawSubmission.CopyPendingCommands(cmds, c.cullingMask);
+            var view = UnityStubs.Rendering.CameraViewFactory.GetView(c);
+            int[] rank = depthRank ? DepthRanks(cmds, view.View) : new int[cmds.Count];
             var keys = new long[cmds.Count];
             for (int i = 0; i < cmds.Count; i++)
             {
                 int q = QueueOf(cmds[i]);
-                keys[i] = ((q > 2500 ? 1L : 0L) << 62) | ((long)(q & 0x1FFF) << 32) | (uint)i;
+                keys[i] = ((q > 2500 ? 1L : 0L) << 62) | ((long)(q & 0x1FFF) << 48) | ((long)(rank[i] & 0xFFFF) << 32) | (uint)i;
             }
             var idx = Enumerable.Range(0, cmds.Count).ToArray();
             Array.Sort(keys, idx);
             var sorted = new List<Waylith.Rendering.MeshDrawCommand>(cmds.Count);
             foreach (int i in idx) sorted.Add(cmds[i]);
             Color? clear = (c.clearFlags == CameraClearFlags.Skybox || c.clearFlags == CameraClearFlags.Color) ? (Color?)c.backgroundColor : null;
-            renderer.Render(c.targetTexture, sorted, UnityStubs.Rendering.CameraViewFactory.GetView(c), c.rect, clear);
+            renderer.Render(c.targetTexture, sorted, view, c.rect, clear);
             return sorted.Count;
+        }
+
+        /// <summary>The frame's depth rank of each transparent draw (queue over 2500), as RimWorldWaylith.Rendering.
+        /// TransparentDepthOrder computes it: the view-space depth of the draw's sort centre (its instancing centre, else its
+        /// sub-mesh bounds' centre, a section sub-mesh whose y range differs from its mesh's at its lowest y), farthest first,
+        /// equal depths (to 1/4096) one rank. Opaque draws rank 0.</summary>
+        private static int[] DepthRanks(List<Waylith.Rendering.MeshDrawCommand> cmds, System.Numerics.Matrix4x4 view)
+        {
+            var rank = new int[cmds.Count];
+            var keyed = new List<KeyValuePair<float, int>>();
+            for (int i = 0; i < cmds.Count; i++)
+            {
+                var cmd = cmds[i];
+                if (QueueOf(cmd) <= 2500) continue;
+                System.Numerics.Vector3 p;
+                if (cmd.Instancing?.SortCentre is System.Numerics.Vector3 centre) p = centre;
+                else
+                {
+                    var mesh = cmd.Mesh;
+                    var b = mesh.Bounds;
+                    bool section = false;
+                    var subs = mesh.CpuStorage?.SubMeshes;
+                    if (subs != null && (uint)cmd.SubmeshIndex < (uint)subs.Length)
+                    {
+                        var sb = subs[cmd.SubmeshIndex].Bounds;
+                        if (!sb.IsEmpty && (sb.MinX != 0f || sb.MinY != 0f || sb.MinZ != 0f || sb.MaxX != 0f || sb.MaxY != 0f || sb.MaxZ != 0f))
+                        {
+                            section = mesh.Bounds.MinY != sb.MinY || mesh.Bounds.MaxY != sb.MaxY;
+                            b = sb;
+                        }
+                    }
+                    p = System.Numerics.Vector3.Transform(new System.Numerics.Vector3((b.MinX + b.MaxX) * 0.5f,
+                        section ? b.MinY : (b.MinY + b.MaxY) * 0.5f, (b.MinZ + b.MaxZ) * 0.5f), System.Numerics.Matrix4x4.Transpose(cmd.Matrix));
+                }
+                var v = System.Numerics.Vector3.Transform(p, System.Numerics.Matrix4x4.Transpose(view));
+                float d = Math.Abs(v.Z);
+                if (!float.IsFinite(d)) continue;
+                keyed.Add(new KeyValuePair<float, int>(-(float)(Math.Round(d * 4096f) / 4096f), i));
+            }
+            keyed.Sort((a, b) => a.Key != b.Key ? a.Key.CompareTo(b.Key) : a.Value.CompareTo(b.Value));
+            int r = 0;
+            for (int k = 0; k < keyed.Count; k++)
+            {
+                if (k > 0 && keyed[k].Key != keyed[k - 1].Key) r++;
+                rank[keyed[k].Value] = Math.Min(r, 0xFFFF);
+            }
+            return rank;
         }
 
         private static object RenderVariant(Map map, CellRect rect, int W, int H, int ppc, string dir, string prefix, string variant, string layer)
@@ -279,7 +332,7 @@ namespace JawaBench.BridgeTools
                 if (variant == "explicit")
                     foreach (LayerSubMesh sm in subs)
                         Graphics.DrawMesh(sm.mesh, Matrix4x4.identity, sm.material, sm.renderLayer);
-                if (variant == "sorted") draws = RenderSorted(cam);
+                if (variant == "sorted" || variant == "framesort") draws = RenderSorted(cam, variant == "framesort");
                 else cam.Render();
                 if (variant == "twice") cam.Render();
                 tex = new Texture2D(W, H, TextureFormat.RGB24, false);
