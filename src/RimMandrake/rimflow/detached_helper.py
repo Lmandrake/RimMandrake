@@ -1707,13 +1707,18 @@ WSL_FLAG = "/proc/sys/fs/binfmt_misc/WSLInterop"
 WSL_SOCKET = "/run/WSL/1_interop"
 WIN_DIRS = ("/mnt/c/Windows/System32", "/mnt/c/Windows", "/mnt/c/Windows/System32/WindowsPowerShell/v1.0")
 WIN_APPS_GLOB = "/mnt/c/Users/*/AppData/Local/Microsoft/WindowsApps"
+# An installed Windows Python goes ahead of the Store stubs: a stub of another Windows user fails "Invalid argument" and
+# the sjlewis stub asks for the Store (SteveDesktop, 2026-12-14: a resumed unit could run no python.exe tool).
+WIN_PYTHON_GLOBS = ("/mnt/c/Program Files/Python3*", "/mnt/c/Users/*/AppData/Local/Programs/Python/Python3*")
 
 
 def unit_path(base, claude, exists=os.path.exists, isdir=os.path.isdir, globber=glob.glob):
-    """-> the unit's PATH: claude's dir, the launcher's PATH, and on WSL the Windows dirs it lacks, each once."""
+    """-> the unit's PATH: claude's dir, the launcher's PATH, and on WSL the Windows dirs it lacks (an installed Windows
+    Python, newest first, ahead of the Store stubs), each once."""
     parts = [os.path.dirname(claude)] + (base or "/usr/bin:/bin").split(":")
     if exists(WSL_FLAG):
-        parts += [d for d in WIN_DIRS if isdir(d)] + sorted(d for d in globber(WIN_APPS_GLOB) if isdir(d))
+        pys = sorted((d for g in WIN_PYTHON_GLOBS for d in globber(g) if isdir(d)), reverse=True)
+        parts += [d for d in WIN_DIRS if isdir(d)] + pys + sorted(d for d in globber(WIN_APPS_GLOB) if isdir(d))
     out = []
     for d in parts:
         if d and d not in out:

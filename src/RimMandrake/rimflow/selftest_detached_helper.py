@@ -1447,6 +1447,15 @@ def test_windows_path():
     p3 = DH.unit_path("/usr/bin:/bin", "/usr/local/bin/claude", exists=lambda x: False, isdir=lambda x: True,
                       globber=lambda pat: [apps])
     check(p3 == "/usr/local/bin:/usr/bin:/bin", "winpath: off WSL the PATH is unchanged (%s)" % p3)
+    # RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_SIX_RUN_FOUR (2026-12-14): a unit resumed by stop_resume.py had only the
+    # Store stubs; the first (another Windows user's) failed "Invalid argument" on python.exe, and the real
+    # C:\Program Files\Python313 was not on PATH: every python.exe tool of the run failed.
+    py = "/mnt/c/Program Files/Python313"
+    p4 = DH.unit_path("/usr/bin:/bin", "/usr/bin/claude", exists=lambda x: True, isdir=lambda x: True,
+                      globber=lambda pat: [py] if "Python" in pat else [apps])
+    parts4 = p4.split(":")
+    check(py in parts4 and apps in parts4 and parts4.index(py) < parts4.index(apps),
+          "winpath: an installed Windows Python is on PATH ahead of the Store stubs (%s)" % p4)
     check(DH.unit_interop({}, exists=lambda x: x == DH.WSL_SOCKET, works=lambda s: True, globber=lambda pat: []) == DH.WSL_SOCKET,
           "interop: a launcher without WSL_INTEROP gives the unit the machine's socket")
     check(DH.unit_interop({"WSL_INTEROP": "/run/WSL/9_interop"}, exists=lambda x: True, works=lambda s: True,
