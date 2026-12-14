@@ -433,12 +433,24 @@ def reader_loop(reader, jobs, gap, limit, tmpdir):
     say(reader, "start: %d of %d records left, %d job(s)" % (len(left), len(recs), jobs))
     errors_in_row = 0
     door_errors = {}
+    door = DOORS[reader]
+    next_call_at = 0
+
+    def paced_door(prompt, rid, attempt, tmpdir):
+        nonlocal next_call_at
+        delay = next_call_at - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+        next_call_at = time.monotonic() + gap
+        return door(prompt, rid, attempt, tmpdir)
+
+    call = paced_door if reader == "gpt" and gap > 0 else door
     while left:
         if not wait_for_room(reader, can_use, pipe_off, time.sleep, say):
             return
         batch, left = left[:jobs * 4], left[jobs * 4:]
         with cf.ThreadPoolExecutor(max_workers=jobs) as ex:
-            futs = {ex.submit(rate_record, reader, r, REPO, OUT, tmpdir, DOORS[reader]): r for r in batch}
+            futs = {ex.submit(rate_record, reader, r, REPO, OUT, tmpdir, call): r for r in batch}
             for f in cf.as_completed(futs):
                 r = futs[f]
                 try:
@@ -456,13 +468,13 @@ def reader_loop(reader, jobs, gap, limit, tmpdir):
                 else:
                     errors_in_row = 0
                     commit("%s rated %s" % (reader, r["id"]))
+                    if what == "unreadable":
+                        left.append(r)
         say(reader, "batch done; %d left in this run" % len(left))
         if errors_in_row >= DOOR_ERRORS_BACKOFF:
             say(reader, "%d door errors in a row: waiting %d s" % (errors_in_row, BACKOFF_S))
             time.sleep(BACKOFF_S)
             errors_in_row = 0
-        if gap:
-            time.sleep(gap)
     say(reader, "finished: no record left for this reader")
     commit("%s finished" % reader, force=True)
 

@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import full_scan as FS
 
@@ -127,6 +128,46 @@ class RateTest(unittest.TestCase):
             r = Repo(d)
             r.rate("gemini", Door(answer()))
             self.assertEqual(sorted(os.listdir(r.out / "gemini")), ["r1.json"])
+
+
+class ReaderLoopTest(unittest.TestCase):
+    def run_reader(self, repo, recs, door, gap=0):
+        with patch.multiple(FS, REPO=str(repo.root), OUT=str(repo.out),
+                            DOORS={"gpt": door}, records_for=lambda reader: recs,
+                            can_use=lambda reader: (True, "yes"), pipe_off=lambda: None,
+                            say=lambda *args: None, log=lambda *args: None, commit=lambda *args, **kwargs: None):
+            FS.reader_loop("gpt", 1, gap, 0, str(repo.tmp))
+
+    def test_unreadable_answer_is_retried_in_the_same_run(self):
+        with TemporaryDirectory() as d:
+            repo = Repo(d)
+            door = Door("no json here", answer())
+            self.run_reader(repo, [repo.rec], door)
+            self.assertEqual(len(door.prompts), 2)
+            self.assertEqual(repo.saved("gpt")["state"], "good")
+
+    def test_gpt_gap_spaces_reasks_and_calls_for_different_records(self):
+        with TemporaryDirectory() as d:
+            repo = Repo(d)
+            second = dict(repo.rec, id="r2")
+            replies = Door(answer(quote="never said"), answer(), answer())
+            starts = []
+            now = 0
+
+            def sleep(seconds):
+                nonlocal now
+                now += seconds
+
+            def door(*args):
+                starts.append(now)
+                sleep(2)
+                return replies(*args)
+
+            with patch.multiple(FS.time, monotonic=lambda: now, sleep=sleep):
+                self.run_reader(repo, [repo.rec, second], door, gap=10)
+            self.assertEqual(len(starts), 3)
+            self.assertGreaterEqual(starts[1] - starts[0], 10)
+            self.assertGreaterEqual(starts[2] - starts[1], 10)
 
 
 class GateTest(unittest.TestCase):
