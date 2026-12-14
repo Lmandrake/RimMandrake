@@ -715,7 +715,7 @@ def _move_and_land(root, mod, what, move, subject, land=None, stage=None, extra=
             top = {k: res.get(k) for k in ("malformed", "moved_meanwhile", "submit_error", "why") if res.get(k)}
             refs = [r for r in ((res.get("verdict") or {}).get("refusals") or []) if isinstance(r, dict)]
             clauses = [r.get("clause") for r in refs]
-            obs = "; ".join("%s: %s" % (r.get("clause") or "?", str(r.get("observed") or "").strip()[:240])
+            obs = "; ".join("%s: %s" % (r.get("clause") or "?", str(r.get("observed") or "").strip())
                             for r in refs if r.get("observed"))
             all_blind = bool(not top and refs and all(M.BLIND_MATCH in str(r.get("observed") or "") for r in refs))
             detail = json.dumps(top or clauses) + (" — %s" % obs if not top and obs else "")
