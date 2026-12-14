@@ -117,7 +117,8 @@ The evidence behind every number below is in `references/history.md`.
   scene modules, no chain that builds on another chain's leftovers.
 - Never rerun the whole range to test a fix to one scene. Use `--scene`.
 - Never restart a long attempt for each single fault. List every fault in one pass.
-- Never publish, and never let a fresh code reader (`fresh_reader.py`, which commits its repair into the clone it runs in) commit, in the run clone while a rehearsal or visit depends on its HEAD.
+- Never publish from the run clone while a rehearsal or visit depends on its HEAD. Start no fresh code reader there
+  either: `fresh_reader.py` commits its repair into the clone it runs in.
 - Never trust a settings hold across a load or a map switch.
 - Never chain a game-state change after a command that can refuse with `;` (`./game down; modset_builder --apply`):
   chain with `&&`, and take the game before any ModsConfig write.
