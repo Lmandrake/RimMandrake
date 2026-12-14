@@ -66,7 +66,8 @@ def check_rows(binding,entry,table,mod):
         need(row.get('range_scene')==binding['range_scene'] and row.get('file')=='src/RimMandrake/'+mod+'/saved_range.py' and row.get('entry')=='read','published test still names a legacy/destructive callback: '+check)
         try:words=shlex.split(row.get('command',''))
         except ValueError as error:raise LookFault('published check command malformed: '+check) from error
-        options={words[i]:words[i+1] for i in range(4,len(words)-1,2)}
+        need(len(words[4:])%2==0,'published check command has an option without a value: '+check)
+        options={words[i]:words[i+1] for i in range(4,len(words),2)}
         need(words[:4]==['python3','src/RimMandrake/Utils/range_live.py','visit',mod] and options.get('--scene')==binding['range_scene'] and bool(options.get('--game')),'published check command does not visit its actual retained range: '+check)
     bars=table.get('bars',[])
     if isinstance(bars,dict):bars=[dict(r,id=k) for k,r in bars.items()]

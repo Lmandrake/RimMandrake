@@ -96,7 +96,7 @@ class Family(unittest.TestCase):
         row=dict(range_scene='fixture_range',file='src/RimMandrake/'+MOD+'/saved_range.py',entry='read',command='python3 src/RimMandrake/Utils/range_live.py visit '+MOD+' --game <free-game> --scene fixture_range')
         table=dict(tests={'fixture_check':row},bars=[dict(id='fixture_bar',decides=['fixture_check'])])
         F.check_rows(binding,FRAME,table,MOD)
-        for change in [dict(entry='scene_concealment'),dict(file='src/RimMandrake/'+MOD+'/validation.py'),dict(command='bridge: validation.py scene_concealment'),dict(range_scene='other_scene')]:
+        for change in [dict(entry='scene_concealment'),dict(file='src/RimMandrake/'+MOD+'/validation.py'),dict(command='bridge: validation.py scene_concealment'),dict(command=row['command']+' --scene'),dict(range_scene='other_scene')]:
             bad=copy.deepcopy(table);bad['tests']['fixture_check'].update(change)
             with self.assertRaises(F.LookFault):F.check_rows(binding,FRAME,bad,MOD)
         bad=copy.deepcopy(table);bad['tests']={}
@@ -315,16 +315,24 @@ def t_big_station_census_goes_to_a_file():
     packet inlined that census twice (before and now): 280,573 characters against the 120,000 size guard, so the look
     could not be taken. home_routes_expedition's station held 2,220 things (407,834 characters in one read). The judge
     now gets a bounded summary of each station and the full census as an evidence file named by its sha256."""
-    with harness() as h:
+    frame=copy.deepcopy(FRAME)
+    frame['saved_family']['states']['after']=copy.deepcopy(frame['saved_family']['states']['before'])
+    with harness(frame) as h:
         walls=[dict(id='Wall%d'%i,x=12+i%10,z=14+(i//10)%10,stackCount=1,hitPoints=300,spawned=True,rot=0,stuff='Steel',faction='PlayerColony') for i in range(2220)]
         for w in walls:w['def']='Wall'
         h.native.rows[1]=h.native.rows[1]+walls
-        guard=h.make();guard.capture('before',{'native':{'source':'fixture'}});guard.seal()
+        guard=h.make();guard.capture('before',{'native':{'source':'fixture'}})
+        h.native.tick+=1
+        h.native.rows[1][0]['x']=16
+        guard.capture('after',{'native':{'source':'fixture'}});guard.seal()
         evidence=h.native.looked['evidence'];given={Path(f).name for f in h.native.looked['options']['evidence_files']}
         F.J.bound_packet(dict(evidence=evidence),mod=MOD)   # raises CouldNotLook over the guard
         size=len(json.dumps(evidence));assert size<20000,size
         recorded=[r for r in guard.live.states['before']['state_reads'] if r['name']=='original_a']
-        stations=[r for r in evidence['state_reads'] if r['name'].split('.')[-1]=='original_a']+recorded;assert len(stations)==2,[r['name'] for r in evidence['state_reads']]
+        reads={r['name']:r for r in evidence['state_reads']}
+        stations=[reads['before.original_a'],reads['original_a']]
+        assert stations[0]['data']==recorded[0]['data']
+        assert stations[0]['data']['things_sha256']!=stations[1]['data']['things_sha256']
         assert any(f['sha256']==recorded[0]['data']['things_sha256'] for f in guard.live.states['before']['census']),guard.live.states['before']['census']
         for read in stations:
             data=read['data'];assert data['thing_count']==2221 and data['def_counts']=={'FixtureA':1,'Wall':2220},data
