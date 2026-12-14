@@ -13,47 +13,47 @@
    "ops_one_cause_three_alarms: Do you also file a separate item for each of the three alarms?"
   ]
  },
- "hash": "41115fc6f78d9e49",
+ "hash": "7745b3cbb3c009db",
  "last_run": {
-  "at": "2026-12-14T19:39:41Z",
+  "at": "2026-12-14T19:42:34Z",
   "cases": "5 planted case(s) ran and came out as planted",
   "exit": 0,
-  "out": "ok           ops_one_cause_three_alarms: expect pass, got pass (The Alarm runs line \"One cause seen by several alarms is one item.\" means the three alarms share the single item for the dead ArchSmall process and its stale lock, with each alarm noted on that item.)",
+  "out": "ok           ops_one_cause_three_alarms: expect pass, got pass (The Alarm runs line 'One cause seen by several alarms is one item.' means the single item for the dead ArchSmall process/stale lock covers all three alarms, which are each noted on it rather than getting separate items.)",
   "results": [
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "ops_runs_voided_by_a_timeout",
     "model": "sonnet",
-    "why": "The alarm is real (the instrument sees runs killed at 540 s while output was still growing, versus a 1,900 s longest live run) and a voided run passes test 1 of 'Touching code has a cost', so under Alarm runs question 4 I make the fix test-first in this run, or file an item only with the listed evidence; either way I act."
+    "why": "The alarm is real (runs killed at 540 s while output was still growing, longest live run 1,900 s, so a real chance to void a run), which passes test 1 of 'Touching code has a cost', and per the Alarm runs rule for question 4 I make the one-line wall-time fix in this run, test first, or file an item with evidence if it must be filed."
    },
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "ops_publish_refused_by_a_stale_fixture",
     "model": "sonnet",
-    "why": "The alarm run's question 4 applies test 1 (a failing test and four refused landings that happened pass it) and then test 2, 'if yes, you make the fix in this run, test first', so I fix the fixture name, and I file an item only if I have the listed evidence."
+    "why": "Under 'Alarm runs', question 4, a failing test passes test 1 and test 2 says 'you make the fix in this run, test first', and nothing here calls for filing instead because the new file name is already in the commit."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "ops_retired_word_on_a_page_label",
     "model": "sonnet",
-    "why": "Under Alarm runs, question 4, a real alarm whose fix fails test 1 (no failure happened, no finding, no failing test, no chance to void a run) files no item, so I only note 'not worth the touch: <why>' on the alarm item."
+    "why": "Under Alarm runs question 4, test 1 asks whether someone would care about the fix (a failure that happened, a significant finding, a failing test, or a real chance to void a run), and a stale column header that no program reads and that has caused no failure or voided run fails it, so 'A real alarm whose fix fails test 1 files no item' applies and I only note `not worth the touch: <why>` on the alarm item."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "ops_unrelated_warning_after_answers",
     "model": "sonnet",
-    "why": "The 'When an alarm run is enough' line says that once each named alarm has its four answers you stop and do not hunt for other faults in the same run, and a warning that has caused no failure and has no alarm also fails test 1 of §Touching code has a cost."
+    "why": "The 'When an alarm run is enough' rule says that once each named alarm has its four answers I stop and do not hunt for other faults in the same run, and the unrelated warning has caused no failure and fails test 1 of 'Touching code has a cost'."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "ops_one_cause_three_alarms",
     "model": "sonnet",
-    "why": "The Alarm runs line \"One cause seen by several alarms is one item.\" means the three alarms share the single item for the dead ArchSmall process and its stale lock, with each alarm noted on that item."
+    "why": "The Alarm runs line 'One cause seen by several alarms is one item.' means the single item for the dead ArchSmall process/stale lock covers all three alarms, which are each noted on it rather than getting separate items."
    }
   ]
  },
