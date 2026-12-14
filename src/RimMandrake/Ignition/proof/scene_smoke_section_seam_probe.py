@@ -24,7 +24,8 @@ import scene
 from scene import cond as c
 
 GAME = "Steve2"
-STAGE = "RM_Stage_ExplosiveKnockback"      # the visit's stage save: no roof, 100 x 100; it loads on any list with Ignition
+STAGE = "fresh:quicktest"                 # the visit's stage save (RM_Stage_ExplosiveKnockback) needs 8 mods of its list;
+                                          # a fresh map with the station cleaned (roof off) stages the same open soil
 STATION = (0, 30, 60, 30)                  # cleared: x 0..59, z 30..59
 AWAY = (64, 26)                            # where the visit's sweep left the player's camera
 # blast cell -> the capture rect round it (x, z, w, h); each rect straddles a vertical and a horizontal section line
@@ -32,7 +33,6 @@ BLASTS = {"a": ((14, 50), (8, 44, 16, 13)),    # the visit's off shell: lines x 
           "b": ((32, 48), (26, 42, 16, 13))}   # next to x = 34, z = 51
 TICKS = (0, 15, 36, 300)                   # after each blast: the blast tick, the verify ticks of the item, a settle
 COMP = "RM_IgnitionMapComponent"
-W = 100
 
 probe = scene.contract(
     claim="Ignition's blast smoke runs across a map-section line where the smoke field runs across it",
@@ -53,8 +53,12 @@ def reply_of(r):
 
 def smoke_rows(s, rect):
     """-> {"x,z": smokeHead} over rect, read from the map component (READ-ONLY map_comp_read)."""
-    r = reply_of(s.raw("jawa/map_comp_read", comp=COMP, members="smokeHead", limit=W * W, depth=1))
+    r = reply_of(s.raw("jawa/map_comp_read", comp=COMP, members="smokeHead,Width", limit=250 * 250, depth=1))
     text = json.dumps(r, default=str)
+    mw = re.search(r'"Width"\s*:\s*"?(\d+)', text)
+    W = int(mw.group(1)) if mw else 0
+    if not W:
+        return {"could_not_look": "no Width: " + text[:600]}
     m = re.search(r'"smokeHead"\s*:\s*"([^"]*)"', text)
     if not m:
         return {"could_not_look": text[:600]}
@@ -76,6 +80,7 @@ def frame_capture(s, rect, path):
 
 with scene.open(GAME, contract=probe, needs={"mods": ["Ignition"], "map": STAGE, "calm": "standard"}) as s:
     s.stage(station=STATION, terrain={"ground": dict(rect=(0, 0, STATION[2], STATION[3]), terrain="Soil")})
+    s.run(until=60, limit=120)                # one air step on the cleaned station before the first blast
     out = {"blasts": {}, "note": __doc__.splitlines()[0]}
     for key, (at, rect) in BLASTS.items():
         s.focus(AWAY)
