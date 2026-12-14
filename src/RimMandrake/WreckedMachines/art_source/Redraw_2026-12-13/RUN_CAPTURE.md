@@ -86,3 +86,10 @@ Refurbished routes against `rotation_walk.json` before building the existing art
 When an Archmagi game is released, copy the review `.rws` into that game's `game_paths.SAVES` and its `.signs.txt`
 into `JawaBenchReviewSigns/<save>.txt`, then load it on the same tooling tier. Use the supported game/bridge lock
 workflow. Until then, returned screenshots, readbacks and the dump can be inspected offline without touching a held game.
+
+A3 is the focused R9 scene repair after the independent runtime reader found a protected VoidMonolith occluding
+one cell. It requires the exact A2 keeper and unchanged paused scene; inspects spare fourth-strip sites; rebuilds
+only R9 on an empty site; removes only its old owned machine IDs and sign book; teleports the same scale human;
+and verifies the monolith and other eighteen grids unchanged. It writes a new keeper, actual 27-sign census,
+new machine IDs and all seventeen R9 photographs under a separate `20261213_R9_scene_repair` folder. The original
+396 photographs, keeper, dump and failed attempts remain historical evidence. A3 performs no full restage or dump.
