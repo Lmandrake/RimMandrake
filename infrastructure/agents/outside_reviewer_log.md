@@ -14200,3 +14200,12 @@ Outcome: CLEAN
 - what: Read the row whole beside `shared_lists` and `tests_name_their_part` boundary pages, `selftest_agy_prompt_fits_argv.py`, and `agy_transport.py`. Filename matches `shared_lists.row_name`, and all three `inputs` match the imported modules narrowly. Verified `tests_name_their_part.py file` (0 refused), `style_door.py` (GREEN), and `selftest_agy_prompt_fits_argv.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (all green, 0.27 s). `selftest_shared_lists.py` and `selftest_tests_name_their_part.py` passed. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2693 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE walk-needs-a-judged-look-boundary (1 file)   Mon Dec 14 08:06:00 PST 2026
+- files: design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md
+- result: CLEAN
+- what: Read `boundary.md` whole beside `walk_look.py`, `selftest_walk_look.py`, and `judge_beside.py`. Verified `boundary_check.py` (27 of 27), `code_review_status.py check walk_look.py` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_walk_look.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (PASS, 0 fail). Confirmed `a-route-withheld-for-room-is-asked-again` matches `ROUTE_WAIT_S`, `ROUTE_ASK_S`, `ROOM_CAUSE`, and `_route_with_room`. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2693 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
