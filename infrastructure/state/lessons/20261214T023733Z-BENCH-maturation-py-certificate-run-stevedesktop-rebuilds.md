@@ -1,0 +1,2 @@
+maturation.py certificate --run on SteveDesktop rebuilds mod DLLs with different bytes from the same sources (only the srchash dll line changes); restore the committed DLL and srchash before committing. Three LeaningScrub offline tests read /mnt/d/ClaudeWork/build/rimworld-source inputs that exist only on Archmagi and read FAIL on SteveDesktop for that gap.
+item: RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE

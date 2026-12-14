@@ -103,3 +103,10 @@ Driver: detached run RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE
 
 - Planted-fault harness arms published (ab01ef4284): three heat rooms (cane, wood, wood) in loaded_colony read the premium-cane heat factor; a late observer in fire_accountability reads that identity needs physical contact.
 - Attempt 8 (r47h) stopped SITE in `null_before_save` again: lure fruit, sleeper wakes and animal deaths while those switches were held off. Cause: a load closes the bridge session, and the bridge then puts the driver's settings back, so a scene whose staging reloads lifted the hold. Class HARNESS. Fixed test first: the range writes the hold again after each stage. Rehearsal 48 (with the arms) next.
+
+## Progress 18:37
+
+- Rehearsal 48 stopped SITE in `null_before_save` again (venom scratches and sleeper wakes inside the null). Cause: the multi-map driver closes the bridge session on every map switch, the snapshot before each null switches across all maps, and the bridge puts the driver's settings back on each close. Class HARNESS. Fixed test first at 2e379520bf: the driver writes the hold again at the start of each null advance. The same commit makes an undeclared auxiliary map a poisoning stop (selftest_range_maps was red on HEAD since c7e479e279).
+- Offline first, per the one-pass order landed in c7e479e279: offline stage check GREEN (56 sources); small list deployed to Steve1 with the companion FRESH (game-repair ok; six list-mates had been stale); Offline build card re-read: certificate rerun, new red proofs for sc_route_observer and sc_economy_observer, sweetline selftest repaired for the fixed cast (8d3ed8e379). Live gate OPEN.
+- Three offline tests (T_NATIVE_HATCHER_PROGRESS, T_RIPPLE_TARGETING, T_HOME_WALK_NATIVE) read decompiled-source inputs that exist only on Archmagi; on SteveDesktop they read FAIL for that gap, not for the mod.
+- Rehearsal 49 running on Steve1 (fingerprint of 8d3ed8e379).
