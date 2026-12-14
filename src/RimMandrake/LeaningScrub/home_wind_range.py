@@ -42,7 +42,7 @@ def stage(session,bay):
     made=session.stage(cast={prefix+'repairer':dict(kind='Colonist',faction='player',at=at(10,15))},things={
         prefix+'turbine':dict(thing='WindTurbine',at=at(12,24)),prefix+'unowned':dict(thing='WindTurbine',at=at(34,24)),
         prefix+'battery':dict(thing='Battery',at=at(18,24)),prefix+'component':dict(thing='ComponentIndustrial',at=at(10,18)),
-        prefix+'wire':dict(thing='PowerConduit',at=[at(dx,24) for dx in range(12,19)])},
+        prefix+'wire':dict(thing='PowerConduit',at=[at(dx,24) for dx in (16,17)])},  # turbine covers dx 9..15; a conduit under it or the battery is wiped on load
         terrain=dict(clearance=dict(terrain='Concrete',rect=(x+5,z+8,w-10,h-16))))
     ids={key:_ids(made[prefix+key])[0] for key in ('turbine','unowned','battery','component','repairer')}
     for key,faction in [('turbine','PlayerColony'),('battery','PlayerColony'),('unowned','none')]:

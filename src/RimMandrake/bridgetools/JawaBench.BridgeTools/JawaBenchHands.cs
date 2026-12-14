@@ -302,9 +302,23 @@ namespace JawaBench.BridgeTools
                 return why == null ? null : "CANNOT_RUN: " + why;
             }
 
+            HandsIdIndex<Thing> _index; int _indexFrame = -1;
+
+            static IEnumerable<Thing> AllMapThings()
+            {
+                foreach (var m in Verse.Find.Maps) foreach (var t in m.listerThings.AllThings) yield return t;
+            }
+
             public bool Bind(string alias, int member, string id)
             {
-                var t = JawaBenchTerrainTools.HandsFindThing(id);
+                // One walk of the maps per frame: a bind call runs in one frame and asks for every id twice.
+                if (_index == null || _indexFrame != Time.frameCount)
+                {
+                    _index = new HandsIdIndex<Thing>(AllMapThings, x => x.ThingID,
+                                                     x => !x.Destroyed, JawaBenchTerrainTools.HandsFindThing);
+                    _indexFrame = Time.frameCount;
+                }
+                var t = _index.Find(id);
                 if (t == null) return false;
                 if (alias == null) return true;
                 Thing[] a;

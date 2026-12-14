@@ -50,13 +50,16 @@ class Port:
         return self._copy_branch_stage(name,map_id)
     def reload(self,name):
         s=self.session
+        # The load drops the range pins: the mark holds the driver's renewal until the restore arms them again, as
+        # scene_modcheck's reload does (sweetline_economy and runway_ecology, Steve1 rehearsal 49, 2026-12-13).
+        s.range_quiet_down=name
         W.checked(self,'jawa/calm_profile',action='leave',driver=s.id)
         if s._insession:s._end_hand('close',s.id);s._insession=False
         s._load({'did':[]},name,s._receipt('range.colony.reload'))
         s._settle({'did':[]},name)
         restore=getattr(s,'range_restore_scene',None)
         if callable(restore):
-            restore()
+            restore();s.range_quiet_down=None
             return
         s._arm({'did':[]},s.contract,s._receipt('range.colony.rearm'))
         pins=W.checked(self,'jawa/range_environment',action='arm',driver=s.id,time=True,temperature=True)
@@ -68,6 +71,7 @@ class Port:
         held=[p['id'] for p in rows if not(x<p['x']<x+w-1 and z<p['z']<z+h-1)]
         W.checked(self,'jawa/calm_profile',action='arm',driver=s.id,
                   spec=json.dumps(dict(profile='standard',version=1,clear=False,weather='Clear',holdNeeds=','.join(held))))
+        s.range_quiet_down=None
 
 
 class ContextPort:
@@ -101,7 +105,7 @@ def stage(session,bay):
         'stove':dict(thing='FueledStove',stuff='Steel',at=at(20,31)),
         'turbine':dict(thing='WindTurbine',at=at(28,55)),
         'beds':dict(thing='Bed',stuff='WoodLog',at=[at(4+(i%8)*3,4+(i//8)*3) for i in range(40)]),
-        'conduits':dict(thing='PowerConduit',at=[at(25,dz) for dz in range(48,56)]+[at(dx,55) for dx in range(26,29)]),
+        'conduits':dict(thing='PowerConduit',at=[at(25,dz) for dz in range(48,55)]),  # ends below the turbine (dx 25..31, dz 55..56); a conduit under it is wiped on load
         'lane_walls':dict(thing='Wall',stuff='BlocksGranite',at=[at(dx,dz) for dx in range(35,64) for dz in (14,18)])}
     cast=dict(
         colonists=dict(kind='Colonist',at=[at(6+i%8,21+i//8) for i in range(40)],faction='player'),

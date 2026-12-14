@@ -14,6 +14,8 @@ RESTORE={'jawa/comp_set','jawa/set_thing_props','jawa/set_terrain_batch','jawa/s
 UI_READS={'rimworld/list_mod_settings_surfaces','rimworld/get_selection_semantics','rimworld/list_selected_gizmos','jawa/thing_graphic'}
 DIRECT={'jawa/map_fire','jawa/damage','jawa/pawn_force_incapacitate','rimworld/execute_gizmo'}
 FIELDS=('id','def','x','z','spawned','rot','stackCount','hitPoints','faction','stuff','quality')
+# The companion's JSON omits a null field (a wall has no faction or quality, a pawn no stuff): these read None when absent.
+NULLABLE=('faction','stuff','quality')
 
 def stop_order():
  import control
@@ -132,9 +134,9 @@ class SavedFamilyHooks:
   info=self.call('jawa/map_info');mid=info.get('mapId');L.need(mid in self.owned,'reader left measured retained maps');m=self.owned[mid]
   L.need((info.get('tile'),[info.get('sizeX'),info.get('sizeZ')],info.get('mapBiome'))==(m['tile'],m['size'],m['biome']),'retained native map identity changed')
   reply=self.call('jawa/list_things',includePawns=True,limit=L.J.EVERY_THING);rows=reply.get('things');L.need(reply.get('isCompleteList') is True and isinstance(rows,list),'native original census incomplete')
-  L.need(all(all(k in row for k in FIELDS) for row in rows),'native original pose fields incomplete');ids=[r['id'] for r in rows];L.need(len(ids)==len(set(ids)),'duplicate native original IDs')
+  L.need(all(all(k in row for k in FIELDS if k not in NULLABLE) for row in rows),'native original pose fields incomplete');ids=[r['id'] for r in rows];L.need(len(ids)==len(set(ids)),'duplicate native original IDs')
   tick=self.call('rimworld/get_game_info').get('ticksGame');L.need(type(tick) is int,'native game clock unread')
-  return dict(map=mid,tick=tick,identity=m,things=sorted(({k:r[k] for k in FIELDS} for r in rows),key=lambda r:r['id']))
+  return dict(map=mid,tick=tick,identity=m,things=sorted(({k:r.get(k) for k in FIELDS} for r in rows),key=lambda r:r['id']))
  def rect(self,native):
   m=native['identity'];r=self.staged.get('rect')
   if native['map']==self.primary and isinstance(r,list) and len(r)==4:

@@ -166,6 +166,40 @@ class PayloadProtocol(unittest.TestCase):
             self.assertEqual(port.calls.count('jawa/texture_memory'),2)
             self.assertIsNone(packet['texture_memory_after']['totals']['profilerBytes'])
             self.assertEqual(set(packet['remaining']),{'production_lifecycles','prior_unmodded_addition'})
+    def test_generated_cast_maps_keep_census_but_no_wildlife(self):
+        import contextlib,os
+        from types import SimpleNamespace
+        import loaded_payload_range as R
+        class World:
+            def __init__(self,lie=False):self.maps={0:['home_pet']};self.current=0;self.next=1;self.lie=lie;self.tile=self.biome=None
+            def call(self,tool,**a):
+                if tool=='jawa/world_tile_map_generate':
+                    i=self.next;self.next+=1;self.maps[i]=['wild%d_%d'%(i,k) for k in range(3)];self.tile=a['tile'];self.biome=a['biome'];return dict(wasAlreadyGenerated=False,mapId=i,mapIndex=i)
+                if tool=='jawa/set_current_map':self.current=a['mapId'];return dict(success=True)
+                if tool=='jawa/map_drop':del self.maps[a['mapIndex']];return dict(success=True)
+                if tool=='jawa/destroy_bulk':
+                    gone=list(self.maps[self.current]);self.maps[self.current]=[] if not self.lie else gone[:1]
+                    return dict(success=True,dryRun=a['dryRun'],matchedCount=len(gone),destroyed=gone[1:] if self.lie else gone)
+                raise AssertionError('unscripted '+tool)
+            def map(self):return dict(mapId=self.current,tile=self.tile,sizeX=150,sizeZ=150,mapBiome=self.biome)
+            def defs(self,selectors,fields,deep=False):return [dict(found=True,fields=dict(wildPlants=[],wildAnimals=[dict(animal='RM_Ribbonwhip',commonality=1)],animalDensity=1))]
+            def things(self,d):return []
+            def rows(self):return {k:dict(kindDef='RM_Ribbonwhip',faction=None) for k in self.maps[self.current]}
+            def setting(self,*a):return contextlib.nullcontext()
+        old=(R.validation,R.FLIGHTS.prune_current,os.environ.get('LSCRUB_CAST_TILES'))
+        R.validation=lambda:SimpleNamespace(_roster=lambda f:({},{'RM_Ribbonwhip':1.}),CAST_MAP_SIZE=150,CAST_CONTROL_BIOME='AridShrubland')
+        R.FLIGHTS.prune_current=lambda port,m:dict(removed=[]);os.environ['LSCRUB_CAST_TILES']='11,12,13'
+        try:
+            world=World();out=R.stage_cast(world)
+            self.assertEqual([3,3,3],[m['animals']['RM_Ribbonwhip'] for m in out['maps']])
+            self.assertEqual([[],[],[]],[world.maps[m['map']['mapId']] for m in out['maps']])
+            self.assertEqual(['home_pet'],world.maps[0])
+            with self.assertRaises(ValueError):R.stage_cast(World(lie=True))
+        finally:
+            R.validation,R.FLIGHTS.prune_current=old[:2]
+            if old[2] is None:os.environ.pop('LSCRUB_CAST_TILES',None)
+            else:os.environ['LSCRUB_CAST_TILES']=old[2]
+
     def test_missing_original_manifest_refuses_before_any_bridge_or_staging(self):
         import loaded_payload_range as R
         class Forbidden:
@@ -263,6 +297,10 @@ def t_native_clock_scope_and_cleanup():
     t.test_actual_payload_clock_always_uses_loaded_map_flight_preflight()
 
 
+def t_generated_maps_keep_no_wildlife():
+    PayloadProtocol().test_generated_cast_maps_keep_census_but_no_wildlife()
+
+
 def t_saved_identity_and_cancellation():
     t=PayloadProtocol();t.test_missing_original_manifest_refuses_before_any_bridge_or_staging()
     t.test_collector_restores_actual_original_after_cancel_and_preserves_restore_fault()
@@ -271,11 +309,11 @@ def t_saved_identity_and_cancellation():
 
 def main():
     try:
-        for test in (t_actual_native_payload_readings,t_settings_file_exact_recovery,t_native_clock_scope_and_cleanup,t_saved_identity_and_cancellation):test()
+        for test in (t_actual_native_payload_readings,t_settings_file_exact_recovery,t_native_clock_scope_and_cleanup,t_saved_identity_and_cancellation,t_generated_maps_keep_no_wildlife):test()
     except BaseException:
         import traceback;traceback.print_exc()
-        print('loaded payload protocol worst=1 false accepts/refusals limit=0 cases=14');return 1
-    print('loaded payload protocol worst=0 false accepts/refusals limit=0 cases=14');return 0
+        print('loaded payload protocol worst=1 false accepts/refusals limit=0 cases=15');return 1
+    print('loaded payload protocol worst=0 false accepts/refusals limit=0 cases=15');return 0
 
 
 if __name__=='__main__':raise SystemExit(main())

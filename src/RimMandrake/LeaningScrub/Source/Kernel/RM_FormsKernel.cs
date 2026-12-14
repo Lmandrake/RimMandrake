@@ -98,6 +98,14 @@ namespace RimMandrake.LeaningScrub
         public static bool FireInReach(int dx, int dz, float triggerRadius) { return (float)dx * dx + (float)dz * dz <= triggerRadius * triggerRadius; }
 
         // ── hoard: items lying against the stand are grown in after growInTicks; capacity maxHeld ──
+        // A first-seen key stays while its item lies spawned against the stand (distance squared <= 2) on the stand's map.
+        // On a save a save-compressible key goes too: the map compressor writes that item with no load id, and its key
+        // would load null ("Null key while loading dictionary", Steve1 2026-12-13); it is first seen again after the load.
+        public static bool HoardKeyKept(bool spawned, bool sameMap, int distSq, bool saving, bool saveCompressible)
+        {
+            return spawned && sameMap && distSq <= 2 && !(saving && saveCompressible);
+        }
+
         // Items are visited in order. `take(id)` does the engine work and returns how many things it added to the hoard
         // (0 when it could not hold it). firstSeen maps item id -> the tick it was first seen. Returns the number of items taken.
         public static int HoardSweep(Dictionary<int, int> firstSeen, int n, int[] ids, bool[] isCorpse, int now, int growInTicks, int held, int maxHeld, bool keepDeadGear, bool growthOk, Func<int, int> take)

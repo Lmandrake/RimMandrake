@@ -77,6 +77,13 @@ class Program
    var loop=new NativeRearingLoop();loop.map.mapPawns.AllPawnsSpawned.Add(pawn);Messages.Count=0;loop.SweepRearing(now);
    Check(rear.rearedUntilTick==int.MaxValue&&Messages.Count==1&&pawn.Visibility.Count==1,"representable last-tick rear lost original alert/reveal");
   }
+  // The hoard's first-seen book keeps an item key only while it lies spawned against the stand on its map, and drops a
+  // save-compressible key when the game saves: the map compressor writes such an item with no load id, so its key
+  // loads null ("Null key while loading dictionary ... rmHoardFirstSeen", Steve1 2026-12-13, rehearsal 49).
+  foreach(bool spawned in new[]{false,true})foreach(bool sameMap in new[]{false,true})foreach(int dist in new[]{0,1,2,3,8})
+  foreach(bool saving in new[]{false,true})foreach(bool compressible in new[]{false,true})
+   Check(RM_FormsKernel.HoardKeyKept(spawned,sameMap,dist,saving,compressible)==(spawned&&sameMap&&dist<=2&&!(saving&&compressible)),
+         "hoard key spawned="+spawned+" sameMap="+sameMap+" distSq="+dist+" saving="+saving+" compressible="+compressible);
   Console.WriteLine("Forms native timing worst="+bad+"; limit=0; cases="+cases+"; first="+first);return bad==0?0:1;
  }
 }

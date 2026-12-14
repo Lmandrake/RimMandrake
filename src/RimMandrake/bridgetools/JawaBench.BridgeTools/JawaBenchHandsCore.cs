@@ -28,6 +28,32 @@ namespace JawaBench.BridgeTools
         void Unbind(string alias);
     }
 
+    /// <summary>One id -> thing index for one bind call. The bind looked each id up twice, and each lookup walked every thing on
+    /// every map: about 100 vine aliases on the 37-map LeaningScrub range ran past the bridge's 60 s (NOT_BOUND, Steve1
+    /// 2026-12-13). A hit is used only while live(hit) holds; a miss or a dead hit asks the slow lookup, so the result is
+    /// the slow lookup's whenever the index does not hold the live thing.</summary>
+    internal sealed class HandsIdIndex<T> where T : class
+    {
+        readonly Func<IEnumerable<T>> _all; readonly Func<T, string> _key; readonly Func<T, bool> _live; readonly Func<string, T> _slow;
+        Dictionary<string, T> _map;
+        public HandsIdIndex(Func<IEnumerable<T>> all, Func<T, string> key, Func<T, bool> live, Func<string, T> slow)
+        { _all = all; _key = key; _live = live; _slow = slow; }
+        public T Find(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id)) return _slow(id);
+            if (_map == null)
+            {
+                _map = new Dictionary<string, T>(StringComparer.Ordinal);
+                foreach (var t in _all()) { if (t == null) continue; var k = _key(t); if (k != null && !_map.ContainsKey(k)) _map[k] = t; }
+            }
+            var tok = id.Trim();
+            var bare = tok.StartsWith("Thing_", StringComparison.OrdinalIgnoreCase) && tok.Length > 6 ? tok.Substring(6) : tok;
+            T hit;
+            if (_map.TryGetValue(bare, out hit) && _live(hit)) return hit;
+            return _slow(id);
+        }
+    }
+
     internal sealed class ActOutcome
     {
         public string State, Error;

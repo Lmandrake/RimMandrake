@@ -151,6 +151,11 @@ class Fake(object):
     def things_at(self, x, z):
         return []
 
+    def t_set_pawn_backstory(self, **p):
+        # validation._spawn gives each humanlike cast pawn the fixed cast (scene_cast.fix, c7e479e279); the bridge answers
+        # the pawn's disabled work types after the swap, and the known-good backstories disable none
+        return {"success": True, "disabledWorkTypes": []}
+
     def call(self, tool, **p):
         h = getattr(self, "t_" + tool.split("/")[-1], None)
         if h is None:

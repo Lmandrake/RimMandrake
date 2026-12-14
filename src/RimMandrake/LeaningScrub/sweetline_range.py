@@ -302,7 +302,7 @@ def _stage_generation(p,session,bay,m):
             keep=name!='ordinary' or bool(gen['trees']) not in ordinary
             if name=='ordinary' and keep:ordinary[bool(gen['trees'])]=record
             if keep:
-                retained.append(record)
+                retained.append(record);record['wild_cleared']=_clear_wildlife(p)
                 if name=='nonhome':
                     G.need(frame['home'] is False and gen['trees'],'native nonhome original named tree absent')
                     record['keeper']=_hold_nonhome(p,frame,gen)
@@ -316,6 +316,14 @@ def _stage_generation(p,session,bay,m):
     m['range_maps']=[dict(name='sweetline.'+str(r['frame']['tile']),mapId=r['frame']['map'],tile=r['frame']['tile'],size=r['frame']['size'],biome=r['frame']['biome']) for r in retained]
     return dict(records=records,retained=retained,ordinary=ordinary)
 
+
+
+def _clear_wildlife(p):
+    """A retained generated map keeps no factionless animal: a vine reader lifts the global venom hold, and
+    wildlife beside native vines on these maps was downed and killed (Steve1 rehearsal 49, 2026-12-13)."""
+    out=p.call('jawa/destroy_bulk',filter='factionlessAnimals',dryRun=False)
+    G.need(out.get('success') is True and out.get('dryRun') is False and len(out.get('destroyed',[]))==out.get('matchedCount'),'generated map wildlife not cleared')
+    return out.get('matchedCount')
 
 def _history(p,tree_id):
     p.call('jawa/select_things',ids=tree_id,action='select',jumpCamera=False)

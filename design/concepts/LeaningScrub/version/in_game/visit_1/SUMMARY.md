@@ -110,3 +110,17 @@ Driver: detached run RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE
 - Offline first, per the one-pass order landed in c7e479e279: offline stage check GREEN (56 sources); small list deployed to Steve1 with the companion FRESH (game-repair ok; six list-mates had been stale); Offline build card re-read: certificate rerun, new red proofs for sc_route_observer and sc_economy_observer, sweetline selftest repaired for the fixed cast (8d3ed8e379). Live gate OPEN.
 - Three offline tests (T_NATIVE_HATCHER_PROGRESS, T_RIPPLE_TARGETING, T_HOME_WALK_NATIVE) read decompiled-source inputs that exist only on Archmagi; on SteveDesktop they read FAIL for that gap, not for the mod.
 - Rehearsal 49 running on Steve1 (fingerprint of 8d3ed8e379).
+
+## Progress 19:16
+
+- Rehearsal 49 has run past 40 min on Steve1, further than any earlier attempt (its record prints at the end).
+- T_SELFTEST was red since c7e479e279 for the same cause as the sweetline selftest (validation._spawn now applies the fixed cast; the selftest's fake answered no disabled-work read). Repaired in the selftest; 365/365 components healthy and 271 breaks each turn exactly their component red.
+- Commits wait until the visit rows are written: a publish syncs the clone, and a foreign commit to a fingerprinted file would make rehearsal 49 stale.
+
+## Progress 19:50
+
+Rehearsal 49 faults, batch fixes so far (local, uncommitted): hoard save of save-compressible keys (MOD, DLL rebuilt); census readers accept omitted null fields (HARNESS); conduits no longer staged under the wind turbine and battery in home_wind and colony_walk (SITE: load wiped them). Open: native wildlife downed on generated auxiliary maps 18 and 33; vine_rooms bind timeout; pin expiry in long reads.
+
+## Progress 20:04
+
+All six rehearsal-49 fault classes fixed locally, each test first: wildlife cleared from generated auxiliary maps after their census (venom downed native Ribbonwhips); the LeaningScrub reload and the vine restart mark the quiet range down (pins read as expired after long loads); the bridge bind uses a per-frame id index (the vine bind ran past 60 s). Companion compiles. Next: one publish, deploy (game-repair), rehearsal 50.

@@ -270,6 +270,29 @@ class FixtureProtocol(unittest.TestCase):
         for name in selected:
             with self.subTest(definition=name):self.assertTrue(name in names,'fixture def missing: '+name)
 
+    def test_no_conduit_is_staged_under_the_turbine(self):
+        from selftest_home_wind_range import footprints_vanilla,conduits_under_buildings
+        session=FixtureSession();R.stage(session,dict(name='colony',rect=[0,0,96,96]))
+        sizes=footprints_vanilla({'WindTurbine','ElectricTailoringBench'})
+        self.assertEqual([],conduits_under_buildings(session.stage_spec['things'],sizes))
+
+    def test_reload_marks_the_quiet_range_down_until_it_is_restored(self):
+        # A load drops the range pins; a renewal falling due in the load read that as 'pins expired during the scene'
+        # (sweetline_economy and runway_ecology, Steve1 rehearsal 49, 2026-12-13).
+        seen=[]
+        class S:
+            id='drv';_insession=True;range_quiet_down=None
+            def _end_hand(self,*a):seen.append(('close',self.range_quiet_down))
+            def _load(self,did,name,rec):seen.append(('load',self.range_quiet_down))
+            def _settle(self,did,name):seen.append(('settle',self.range_quiet_down))
+            def _receipt(self,name):return name
+            def range_restore_scene(self):seen.append(('restore',self.range_quiet_down))
+        s=S();port=R.Port(s,[0,0,10,10])
+        port.call=lambda tool,**a:(seen.append((tool,s.range_quiet_down)),dict(success=True))[1]
+        port.reload('ls_save')
+        self.assertEqual([('jawa/calm_profile','ls_save'),('close','ls_save'),('load','ls_save'),('settle','ls_save'),('restore','ls_save')],seen)
+        self.assertIsNone(s.range_quiet_down)
+
     def test_fixture_has_original_ids_and_two_distinct_real_trees(self):
         session=FixtureSession();staged=R.stage(session,dict(name='colony',rect=[10,10,96,96]));m=staged['manifest']
         self.assertEqual(40,len(m['colonists']));self.assertNotEqual(m['craft_tree'],m['bank_tree'])

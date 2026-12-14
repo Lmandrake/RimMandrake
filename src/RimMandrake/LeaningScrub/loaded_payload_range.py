@@ -222,6 +222,11 @@ def stage_cast(port):
             for i,tile in enumerate(tiles):
                 sample=generate(tile,'RM_LeaningScrub','payload_cast_'+str(i))
                 sample['flight_cleanup']=FLIGHTS.prune_current(port,sample['map']['mapId'])
+                # After the census: a vine reader lifts the global venom hold, and wildlife beside native vines here
+                # was downed and killed (Steve1 rehearsal 49, 2026-12-13). The cast check reads the census above.
+                wild=port.call('jawa/destroy_bulk',filter='factionlessAnimals',dryRun=False)
+                need(wild.get('success') is True and wild.get('dryRun') is False and len(wild.get('destroyed',[]))==wild.get('matchedCount'),'generated cast map wildlife not cleared')
+                sample['wild_cleared']=wild.get('matchedCount')
                 samples.append(sample);range_maps.append(sample['map']);cleanup.append(sample['flight_cleanup'])
         return dict(roster=roster,density=density,maps=samples,control=control,seed_probe=first,range_maps=range_maps,flight_cleanup=cleanup)
     finally:port.call('jawa/set_current_map',mapId=home)

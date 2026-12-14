@@ -3,6 +3,32 @@ import copy
 import importlib
 import unittest
 
+
+def footprints_vanilla(names):
+    """Sizes read from the installed Core defs: a hand-typed size could agree with a wrong layout."""
+    import sys;from pathlib import Path;import xml.etree.ElementTree as ET
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'Utils'));import game_paths
+    sizes={}
+    for path in (Path(game_paths.A_GAME_DIR)/'Data'/'Core'/'Defs').rglob('*.xml'):
+        for d in ET.parse(path).getroot():
+            if d.findtext('defName') in names and d.findtext('size'):sizes[d.findtext('defName')]=tuple(int(v) for v in d.findtext('size').strip('()').split(','))
+    return sizes
+
+
+def conduits_under_buildings(things,sizes):
+    """Cells where staged PowerConduit lies inside a staged power building's rotation-North footprint
+    (GenAdj.OccupiedRect). Staging allows that; the load's FullRefund spawn then wipes the building
+    (Steve1 2026-12-13: WindTurbine191038 and Battery191040 refunded on load)."""
+    wire={tuple(c) for spec in things.values() if spec.get('thing')=='PowerConduit' for c in (spec['at'] if isinstance(spec['at'],list) else [spec['at']])}
+    clash=[]
+    for key,spec in things.items():
+        if spec.get('thing') not in sizes:continue
+        for cx,cz in (spec['at'] if isinstance(spec['at'],list) else [spec['at']]):
+            w,h=sizes[spec['thing']];x0,z0=cx-(w-1)//2,cz-(h-1)//2
+            clash+=[(key,c) for c in sorted(wire) if x0<=c[0]<x0+w and z0<=c[1]<z0+h]
+    return clash
+
+
 class Wind(unittest.TestCase):
     @classmethod
     def setUpClass(cls):cls.M=importlib.import_module('home_wind_range')
@@ -25,6 +51,16 @@ class Wind(unittest.TestCase):
             with self.subTest(key=key),self.assertRaises(self.M.G.Unmeasured):self.M.power_rows(dict(rows=bad),['t','b'])
         bad=copy.deepcopy(rows);bad[1].pop('isPowerTrader')
         with self.assertRaises(self.M.G.Unmeasured):self.M.power_rows(dict(rows=bad),['t','b'])
+    def test_no_conduit_is_staged_under_the_turbine_or_battery(self):
+        class Captured(Exception):pass
+        class Session:
+            def stage(self,cast,things,terrain):self.things=things;raise Captured()
+        session=Session()
+        with self.assertRaises(Captured):self.M.stage(session,dict(name='wind',rect=[14,98,48,48]))
+        sizes=footprints_vanilla({'WindTurbine','Battery'});self.assertEqual({'WindTurbine','Battery'},set(sizes))
+        self.assertEqual([],conduits_under_buildings(session.things,sizes))
+        wire=[tuple(c) for c in session.things['ls_home_wind_14_98_wire']['at']];self.assertTrue(wire,'turbine and battery need a conduit between them')
+
     def test_reader_never_manufactures_breakdown_or_repair(self):
         import ast
         tree=ast.parse(self.M.__loader__.get_source(self.M.__name__));reader=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='read')

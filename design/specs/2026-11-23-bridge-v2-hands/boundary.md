@@ -155,6 +155,10 @@ The records of `scene_trace_v1`, with one more field `sess`, and with `n` counte
 - **a-thrown-act-keeps-the-acts-before-it.** The first act is `done`, the second `failed`, the third `not_tried`.
 - **an-act-at-zero-shares-the-hop-that-starts-the-clock.** The first sample is before the act, and no frame is between the act and the start.
 - **an-act-on-a-tick-is-any-tool-call.** It is done on its tick with its own records and its request id.
+- **bind-index-walks-the-maps-once-and-never-differs.** A bind walks the things of all maps once per frame, not once per id.
+  The index gives a thing only while the thing is not destroyed; a miss or a destroyed hit asks the full lookup, so the result is
+  the full lookup's. The `Thing_` prefix and spaces name the same thing. (A bind of about 100 ids on a 37-map range ran past the
+  bridge's 60 s, Steve1 2026-12-13.)
 
 ## LIVE READINGS (tier `flowworks`, SteveDesktop, quicktest map, 2026-11-23)
 

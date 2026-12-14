@@ -21,7 +21,7 @@ CS = os.path.join(HERE, "JawaBench.BridgeTools")
 CORES = ["JawaBenchCondCore.cs", "JawaBenchSceneTickCore.cs", "JawaBenchPathCore.cs", "JawaBenchHandsCore.cs"]
 HANDS = os.path.join(CS, "JawaBenchHands.cs")
 PROJ = os.path.join(HERE, "RunUntilSelfTest", "RunUntilSelfTest.csproj")
-N_UNITS = 27                    # fewer printed = the harness did not run whole
+N_UNITS = 28                    # fewer printed = the harness did not run whole
 
 
 class Unmeasured(Exception):
@@ -344,6 +344,12 @@ def t_an_unreviewed_list_is_never_read():
     return unit("an_unreviewed_list_is_never_read")
 
 
+def t_bind_index_walks_the_maps_once_and_never_differs():
+    """The pure index holds its promise offline, and the game host's bind looks ids up through it."""
+    v = unit("bind_index_walks_the_maps_once_and_never_differs")
+    return v if v != "ok" else (wired("_index.Find(id)", "new HandsIdIndex<Thing>(") or "ok")
+
+
 # ------------------------------------------------------------------------------------------------ added by experiment A
 def t_an_act_at_zero_shares_the_hop_that_starts_the_clock():
     return unit("an_act_at_zero_shares_the_hop_that_starts_the_clock")
@@ -463,7 +469,7 @@ def main(argv):
             t_a_thrown_act_keeps_the_acts_before_it]
     added = [t_an_act_at_zero_shares_the_hop_that_starts_the_clock, t_an_act_on_a_tick_is_any_tool_call]
     readers = [t_a_host_reader_is_read_where_no_member_is, t_a_native_array_is_read_by_cell_through_its_reviewed_indexer]
-    regressions = [t_an_alias_with_no_session_is_unbound, t_an_unreviewed_list_is_never_read]
+    regressions = [t_an_alias_with_no_session_is_unbound, t_an_unreviewed_list_is_never_read, t_bind_index_walks_the_maps_once_and_never_differs]
     bad = {}
     try:
         for t in item + added + readers + regressions:

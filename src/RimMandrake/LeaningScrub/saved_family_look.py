@@ -137,8 +137,8 @@ class FamilyLive(J.LiveEvidence):
             fields=('id','def','x','z','spawned','rot','stackCount','hitPoints','faction','stuff','quality')
             x,z,w,h=station['rect']
             for row in rows:
-                need(all(k in row for k in fields) and isinstance(row['def'],str) and row['def'] and all(type(row[k]) is int for k in ('x','z','rot','stackCount','hitPoints')) and row['stackCount']>0 and row['spawned'] is True and x<=row['x']<x+w and z<=row['z']<z+h,'native station pose/identity fields incomplete or outside exact measured rectangle')
-            stable=[{k:row[k] for k in fields} for row in rows]
+                need(all(k in row for k in fields if k not in ('faction','stuff','quality')) and isinstance(row['def'],str) and row['def'] and all(type(row[k]) is int for k in ('x','z','rot','stackCount','hitPoints')) and row['stackCount']>0 and row['spawned'] is True and x<=row['x']<x+w and z<=row['z']<z+h,'native station pose/identity fields incomplete or outside exact measured rectangle')
+            stable=[{k:row.get(k) for k in fields} for row in rows]   # the companion omits a null faction, stuff or quality
             return dict(map={k:info[k] for k in ('mapId','tile','sizeX','sizeZ','mapBiome')},rect=station['rect'],subjects=station['subjects'],missing=missing,things=sorted(stable,key=lambda r:r['id']))
     def settings(self):
         out={}

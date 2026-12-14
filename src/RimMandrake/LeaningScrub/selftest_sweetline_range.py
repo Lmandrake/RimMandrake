@@ -233,6 +233,37 @@ class Sweetline(unittest.TestCase):
             self.assertEqual(session._sweet_common_map,7)
         else:
             self.assertEqual(result['tree_shed']['value'],'CAPTURED');self.assertNotIn('PASS',{r['value'] for r in result.values()})
+    def test_retained_generated_maps_keep_no_wildlife(self):
+        import contextlib,json
+        M=self.M
+        class World:
+            def __init__(self,lie=False):self.maps={0:['home_pet']};self.current=0;self.next=1;self.tiles={};self.lie=lie
+            def get(self,name):return .3
+            def settings(self,**k):return contextlib.nullcontext()
+            def call(self,tool,**a):
+                if tool=='jawa/world_tile_map_generate':
+                    i=self.next;self.next+=1;self.maps[i]=['wild%d_%d'%(i,k) for k in range(3)];self.tiles[i]=a['tile'];return dict(wasAlreadyGenerated=False,mapId=i)
+                if tool=='jawa/set_current_map':self.current=a['mapId'];return dict(success=True)
+                if tool=='jawa/map_drop':m=self.current;del self.maps[m];return dict(removedMap=dict(mapId=m))
+                if tool=='jawa/destroy_bulk':
+                    gone=list(self.maps[self.current]);self.maps[self.current]=gone[:1] if self.lie else []
+                    return dict(success=True,dryRun=a['dryRun'],matchedCount=len(gone),destroyed=gone[1:] if self.lie else gone)
+                raise AssertionError('unscripted '+tool)
+            def native(self):
+                i=self.current;planted=i not in (2,3,4,7)
+                row=dict(native=True,map=i,preexisting=[],trees=[dict(id='t%d'%i,name='n%d'%i)] if planted else [],fits_tested=1,fits_accepted=1,settings={})
+                return dict(map=i,tile=self.tiles[i],home=i!=5,size=[250,250],biome='RM_LeaningScrub',generation=[json.dumps(row)])
+        old=(M.FLIGHTS.prune_current,M._hold_nonhome)
+        M.FLIGHTS.prune_current=lambda p,m:dict(removed=[]);M._hold_nonhome=lambda p,frame,gen:dict(keeper='k')
+        try:
+            world=World();m=dict(home=0)
+            out=M._stage_generation(world,None,dict(tree_tiles=list(range(20,27))),m)
+            kept=[r['frame']['map'] for r in out['retained']]
+            self.assertTrue(kept);self.assertEqual([[] for _ in kept],[world.maps[i] for i in kept])
+            self.assertEqual(['home_pet'],world.maps[0]);self.assertEqual(0,world.current)
+            with self.assertRaises(M.G.Unmeasured if hasattr(M.G,'Unmeasured') else Exception):M._stage_generation(World(lie=True),None,dict(tree_tiles=list(range(20,27))),dict(home=0))
+        finally:M.FLIGHTS.prune_current,M._hold_nonhome=old
+
     def test_generation_reader_never_stages_or_drops(self):
         import ast
         tree=ast.parse(self.M.__loader__.get_source(self.M.__name__))

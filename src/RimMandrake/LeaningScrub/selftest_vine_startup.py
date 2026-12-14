@@ -19,17 +19,17 @@ class Startup(unittest.TestCase):
   for fault in (None,'pid','pid_reused','bridge_pid','after_start_missing','after_extra','after_changed','build','save','stop','launch','foreign','restore_absent'):
    with self.subTest(fault=fault),tempfile.TemporaryDirectory() as tmp:
     save=Path(tmp)/'original.rws';save.write_bytes(b'original native save')
-    calls=[];build=dict(pid=44,list='same',dlls={'LeaningScrub':{'mvid':'native'}},version='1.7',mods=10,companion={'mvid':'bridge'})
+    calls=[];marks=[];build=dict(pid=44,list='same',dlls={'LeaningScrub':{'mvid':'native'}},version='1.7',mods=10,companion={'mvid':'bridge'})
     class Session:
-     id='original.session';game='ArchSmall';letter='b';key='archmagi.b';_insession=True;_calmed=False;contract=None;closed=False;pid=44
+     id='original.session';game='ArchSmall';letter='b';key='archmagi.b';_insession=True;_calmed=False;contract=None;closed=False;pid=44;range_quiet_down=None
      def __init__(self):self.build=copy.deepcopy(build);self.bridge=SimpleNamespace(close=lambda:calls.append('bridge.close'));self.W=SimpleNamespace(wanted=lambda mods:[('LeaningScrub','actualpid','part',[])])
      def _end_hand(self,*args):calls.append('close')
      def _receipt(self,name):return SimpleNamespace(could_not_look=[])
      def _identify(self,p,w,name,r):calls.append('identify');self.pid=44 if fault in ('pid','pid_reused') else 46 if fault=='bridge_pid' else 45;self.build=dict(copy.deepcopy(build),pid=self.pid);self.build['list']='changed' if fault=='build' else 'same'
-     def _load(self,p,name,r):calls.append('load');self.fixture=dict(name=name,sha256='wrong' if fault=='save' else S.digest(save))
+     def _load(self,p,name,r):calls.append('load');marks.append(self.range_quiet_down);self.fixture=dict(name=name,sha256='wrong' if fault=='save' else S.digest(save))
      def _settle(self,p,name):calls.append('settle')
      def _arm(self,p,c,r):calls.append('arm');self._insession=True
-     def range_restore_scene(self):calls.append('restore');return {'restored':'all-owned-originals'}
+     def range_restore_scene(self):calls.append('restore');marks.append(self.range_quiet_down);return {'restored':'all-owned-originals'}
     class Ops:
      STOP_WAIT_S=120
      def __init__(self):self.reads=0
@@ -53,6 +53,8 @@ class Startup(unittest.TestCase):
       self.assertEqual(stop,dict(name='ArchSmall',pid_=44,expected_start='native.start',purpose='Dripping same-build startup contract',force=False,wait_s=120))
       self.assertEqual([c for c in calls if isinstance(c,str)],['close','bridge.close','identify','load','settle','arm','restore','bind'])
       self.assertEqual(save.read_bytes(),b'original native save')
+      # a renewal due inside the restart and load read the dropped pins as expired (Steve1 rehearsal 49, 2026-12-13)
+      self.assertEqual(marks,['original','original']);self.assertIsNone(session.range_quiet_down)
   result=self._outcome.result;worst=len(result.failures)+len(result.errors)
   print('native startup transport worst='+str(worst)+' false restart/stamp accepts; limit=0; cases=22')
 

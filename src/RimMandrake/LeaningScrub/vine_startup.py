@@ -81,6 +81,8 @@ def restart(session,name,path,ops=None):
  processes=ops.procs(session.game)
  need(len(processes)==1 and processes[0]['pid']==session.pid and processes[0].get('start'),'named process list differs from the loaded bridge')
  wanted=session.W.wanted(['LeaningScrub'])
+ # The restart and load drop the range pins: the mark holds the driver's renewal until the restore arms them again.
+ session.range_quiet_down=name
  session._end_hand('close',session.id);session._insession=False;session.hand=None
  session.bridge.close();session.bridge=None
  rc,stopped=ops.stop(name=session.game,pid_=processes[0]['pid'],expected_start=processes[0]['start'],purpose='Dripping same-build startup contract',force=False,wait_s=ops.STOP_WAIT_S)
@@ -101,7 +103,7 @@ def restart(session,name,path,ops=None):
  session._arm({'did':[]},session.contract,rec)
  # Process restart erases the static all-map environment/needs pins. Reapply
  # the actual range driver callback before any caller may advance a clock.
- restored=session.range_restore_scene()
+ restored=session.range_restore_scene();session.range_quiet_down=None
  bind_aliases(session)
  return dict(before=before,after=after,save=str(path),sha256=sha,process_start=processes[0]['start'],process_identity_before=processes[0],process_identity_after=fresh[0],stopped=stopped,launched=launched,range_restore=restored,
              provenance='actual named-process stop/start; same immutable build/list and unchanged saved-original bytes; native Scene reidentify/load/settle/rearm')

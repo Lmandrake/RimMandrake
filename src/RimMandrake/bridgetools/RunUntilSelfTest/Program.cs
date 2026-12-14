@@ -298,6 +298,27 @@ namespace JawaBench.BridgeTools
 
         static int Main()
         {
+            Check("bind_index_walks_the_maps_once_and_never_differs", () =>
+            {
+                // vine_rooms, Steve1 2026-12-13: a bind of ~100 ids walked every thing on 37 maps twice per id; NOT_BOUND at 60 s.
+                var things = Enumerable.Range(0, 1000).Select(i => "Thing" + i).ToList();
+                var dead = new HashSet<string> { "Thing7" };
+                int walks = 0, slow = 0;
+                var ix = new HandsIdIndex<string>(() => { walks++; return things; }, t => t, t => !dead.Contains(t),
+                                                  id => { slow++; return things.Contains(id) && !dead.Contains(id) ? id : null; });
+                for (int i = 0; i < 200; i++) Eq(ix.Find("Thing" + (i * 3)), "Thing" + (i * 3), "hit " + i);
+                Eq(walks, 1, "the maps are walked once per bind");
+                Eq(slow, 0, "a live hit never takes the slow lookup");
+                Eq(ix.Find("Thing_Thing5"), "Thing5", "the Thing_ prefix names the same thing");
+                Eq(ix.Find(" Thing9 "), "Thing9", "an id with spaces names the same thing");
+                Eq(ix.Find("Thing7"), null, "a destroyed hit is not returned");
+                Eq(slow, 1, "a destroyed hit asks the slow lookup");
+                Eq(ix.Find("Bob"), null, "a miss asks the slow lookup");
+                Eq(slow, 2, "every miss asks the slow lookup");
+                things.Add("Thing1000");
+                Eq(ix.Find("Thing1000"), "Thing1000", "a thing made after the walk is found by the slow lookup");
+                Eq(walks, 1, "no second walk");
+            });
             Check("one_session_one_trace_no_gap", () =>
             {
                 var w = New("P");

@@ -161,6 +161,17 @@ class Hooks(unittest.TestCase):
     h.begin();s._look('jawa/set_current_map',mapId=2);s.run(until=5,limit=5)
     self.assertEqual(h.phase['before']['map'],2)
    self.assertEqual(sum(e[0]=='judge' for e in s.events),1)
+ def test_census_rows_without_null_fields_snapshot_as_none(self):
+  # The companion's JSON omits a null field: a wall has no faction or quality, a pawn no stuff (Steve1 2026-12-13,
+  # rehearsal 49: 'native original pose fields incomplete' on weather_plain and fire_accountability).
+  with fixture() as (s,h):
+   with h:
+    for row in s.rows[1]:
+     for k in ('faction','stuff','quality'):row.pop(k,None)
+    native=h.snapshot();thing=native['things'][0]
+    self.assertEqual((thing['faction'],thing['stuff'],thing['quality']),(None,None,None))
+    del s.rows[1][0]['x']
+    with self.assertRaisesRegex(Exception,'native original pose fields incomplete'):h.snapshot()
  def test_camera_capture_retains_ui_and_world_does_not_clear_ui(self):
   import play_zoom
   for ui in (False,True):
@@ -223,10 +234,13 @@ def t_stop_and_lost_evidence():
 def t_honest_scope_and_reuse():
  t=Hooks();t.test_flight_refusal_precedes_actual_clock_without_a_visual_acceptance();t.test_real_global_safety_packet_alone_cannot_manufacture_a_visual_look();t.test_numeric_only_and_untouched_setup_do_not_gain_visual_pass();t.test_forbidden_read_restage_and_foreign_map_never_run();t.test_generator_uses_actual_checks_and_excludes_owner_deferred_legacy();t.test_reuse_consumes_original_program_seal_without_launch_or_rewriting()
 
+def t_census_rows_without_null_fields():
+ Hooks().test_census_rows_without_null_fields_snapshot_as_none()
+
 def main():
  try:
-  for test in (t_same_hand_phase_boundary,t_native_original_capture,t_stop_and_lost_evidence,t_honest_scope_and_reuse):test()
+  for test in (t_same_hand_phase_boundary,t_native_original_capture,t_stop_and_lost_evidence,t_honest_scope_and_reuse,t_census_rows_without_null_fields):test()
  except BaseException:
-  import traceback;traceback.print_exc();print('family hooks worst=1 limit=0 cases=18');return 1
- print('family hooks worst=0 limit=0 cases=18');return 0
+  import traceback;traceback.print_exc();print('family hooks worst=1 limit=0 cases=19');return 1
+ print('family hooks worst=0 limit=0 cases=19');return 0
 if __name__=='__main__':raise SystemExit(main())

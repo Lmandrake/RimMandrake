@@ -392,7 +392,7 @@ namespace RimMandrake.LeaningScrub
                     firstSeen.Remove(items[k]);
                 }
             }
-            Prune();
+            Prune(false);
         }
 
         // The corpse stays where it fell; its clothes and weapons go into the cane.
@@ -423,7 +423,7 @@ namespace RimMandrake.LeaningScrub
             }
         }
 
-        private void Prune()
+        private void Prune(bool saving)
         {
             if (firstSeen.Count == 0)
             {
@@ -433,8 +433,8 @@ namespace RimMandrake.LeaningScrub
             foreach (KeyValuePair<Thing, int> kv in firstSeen)
             {
                 Thing t = kv.Key;
-                if (t == null || !t.Spawned || t.Map != parent.Map
-                    || (t.Position - parent.Position).LengthHorizontalSquared > 2)
+                if (t == null || !RM_FormsKernel.HoardKeyKept(t.Spawned, t.Map == parent.Map,
+                        (t.Position - parent.Position).LengthHorizontalSquared, saving, t.def.saveCompressible))
                 {
                     (gone ??= new List<Thing>()).Add(t);
                 }
@@ -453,9 +453,10 @@ namespace RimMandrake.LeaningScrub
             base.PostExposeData();
             if (Scribe.mode == LoadSaveMode.Saving && parent.Spawned)
             {
-                // A key destroyed since the last sweep saves as a null reference, and a null dictionary key
-                // is a Log.Error on load ("Null key while loading dictionary"): drop gone things first.
-                Prune();
+                // A key destroyed since the last sweep saves as a null reference, and so does a save-compressible item
+                // (the map compressor writes it with no load id); a null dictionary key is a Log.Error on load ("Null key
+                // while loading dictionary"): drop both first.
+                Prune(true);
             }
             Scribe_Deep.Look(ref held, "rmHoardHeld", this);
             Scribe_Collections.Look(ref firstSeen, "rmHoardFirstSeen", LookMode.Reference, LookMode.Value,

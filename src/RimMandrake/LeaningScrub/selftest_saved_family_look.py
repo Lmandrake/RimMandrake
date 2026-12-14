@@ -24,7 +24,7 @@ class Native:
     """Exact setup/read/capture replies; it simulates no mod decision."""
     def __init__(self,folder):
         self.folder=folder;self.current=1;self.tick=42;self.paused=False;self.calls=[];self.counter=0;self.setting=True
-        self.rows={1:[dict(id='OriginalA1',def_='FixtureA',x=15,z=16,stackCount=1,hitPoints=100,spawned=True,rot=0,faction=None,stuff=None,quality=None)],2:[dict(id='OriginalB1',def_='FixtureB',x=51,z=62,stackCount=1,hitPoints=100,spawned=True,rot=0,faction=None,stuff=None,quality=None)]}
+        self.rows={1:[dict(id='OriginalA1',def_='FixtureA',x=15,z=16,stackCount=1,hitPoints=100,spawned=True,rot=0)],2:[dict(id='OriginalB1',def_='FixtureB',x=51,z=62,stackCount=1,hitPoints=100,spawned=True,rot=0)]}  # the companion omits a null field (Steve1 2026-12-13)
         for rows in self.rows.values():
             for row in rows:row['def']=row.pop('def_')
         self.complete=True;self.drift=False;self.build=('native-build','native-mod-list');self.process=dict(pid=123,start='offline-fixture');self.lock='owned-generation';self.judges=0

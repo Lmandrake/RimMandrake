@@ -1,19 +1,478 @@
 {
   "schema": 1,
   "mod": "LeaningScrub",
-  "fingerprint": "ae5f98c6d3c80b11b65a6b1c24e9cdcd569691d1fdc14409d705c1c66ddbb519",
-  "state": "SITE",
-  "at": 1797211792.825881,
-  "written": 1797212981.0248315,
+  "fingerprint": "142ca42bac256acb6cef278da0ce8d1c4132362938940608c15902e565ea68c8",
+  "state": "INCOMPLETE",
+  "at": 1797215651.7310133,
+  "written": 1797219492.4727407,
   "game": "Steve1",
   "command": "python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1",
   "rehearsal_speed": "Normal",
-  "why": "SITE: after downed: ['30:RM_Fuzzrunner690683', '33:RM_Ribbonwhip632631']; new thing: 13:RM_LureFruit873487, 15:Corpse_RM_Rollbug873474, 15:RM_LureFruit873664, 16:RM_LureFruit873516, 16:RM_LureFruit873653, 17:RM_LureFruit873534, 18:Corpse_RM_Ribbonwhip873479, 18:RM_LureFruit873644, 19:RM_LureFruit873657, 20:RM_LureFruit873442, 20:RM_LureFruit873545, 20:RM_LureFruit873546, 20:RM_LureFruit873591, 20:RM_LureFruit873640, 21:RM_LureFruit873656, 30:Corpse_RM_Fuzzrunner873482, 33:RM_LureFruit873655, 34:RM_LureFruit873504, 34:RM_LureFruit873600, 35:RM_LureFruit873658, 3:Corpse_RM_Thornhold873462, 3:Corpse_RM_Thornhold873464, 3:RM_SleeperVenomvineAwake873467, 3:RM_SleeperVenomvineAwake873469, 3:RM_SleeperVenomvineAwake873470; thing removed: 3:RM_SleeperVenomvine355011, 3:RM_SleeperVenomvine355122, 3:RM_SleeperVenomvine355233",
+  "why": "restore: restore SITE fault: SITE: before downed: ['18:RM_Ribbonwhip427007', '33:RM_Ribbonwhip690590']; before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; after downed: ['18:RM_Ribbonwhip427007', '33:RM_Ribbonwhip690590']; weather_plain: restore SITE fault: SITE: before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; weather_plain: LookFault: native original pose fields incomplete; missing readings ['gale_drawing', 'gale_dust', 'gale_exposure', 'gale_raid_weight', 'lean_heading', 'plant_lean', 'raid_weight', 'scent', 'upwind_scent', 'weather_calendar', 'wind_audio', 'wind_plain', 'wind_sound', 'wind_vaporator']; unread []; home_routes_expedition: restore SITE fault: SITE: before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; home_routes_expedition: Fault: UNKNOWN_THING: UNKNOWN_THING: no thing 'WindTurbine191038' for alias 'ls_home_wind_14_98_turbine' | done: ['staged ls_home_shell_routes_10_10, ls_route_14_14_divider, ls_route_14_14_gate, ls_route_14_14_source, ls_route_14_14_worker, ls_route_14_14_other, ls_route_14_14_large, ls_home_shell_workload_10_10, ls_home_work_90_14_walls, ls_home_work_90_14_source, ls_home_work_90_14_craft, ls_home_work_90_14_crew, ls_home_shell_wind_10_10, ls_home_wind_14_98_turbine, ls_home_wind_14_98_unowned, ls_home_wind_14_98_battery, ls_home_wind_14_98_component, ls_home_wind_14_98_wire, ls_home_wind_14_98_repairer, ls_home_shell_growth_10_10, ls_home_growth_70_98_blanket, ls_home_growth_70_98_worker, ls_home_growth_70_98_building_124_151, ls_home_growth_70_98_building_123_150, ls_home_growth_70_98_creepwall_153_188, ls_home_growth_70_98_creepwall_152_186, ls_island_112483_north, ls_island_112483_south, ls_island_112483_east, ls_island_112483_west, ls_island_55366_north, ls_island_55366_south, ls_island_55366_east, ls_island_55366_west, ls_island_32805_north, ls_island_32805_south, ls_island_32805_east, ls_island_32805_west']; missing readings ['creep', 'dependable_home_routes', 'gale_turbines', 'home_routes', 'island_land', 'ordered_crossing_policy', 'ordered_travel', 'vine_creep', 'vine_growth_exemption', 'vine_islands', 'walking', 'working_wind']; unread []; vine_rooms: restore SITE fault: SITE: before downed: ['18:RM_Ribbonwhip427007', '33:RM_Ribbonwhip690590']; before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; after downed: ['18:RM_Ribbonwhip427007', '33:RM_Ribbonwhip690590']; vine_rooms: Fault: NOT_BOUND: The operation did not finish within 60000 ms. | done: ['staged ls_vines_8_8_0_shell, ls_vines_8_8_0_lane_young, ls_vines_8_8_0_young_small, ls_vines_8_8_0_young_thread, ls_vines_8_8_0_young_large, ls_vines_8_8_0_young_resident, ls_vines_8_8_0_young_immune, ls_vines_8_8_0_lane_armed, ls_vines_8_8_0_armed_small, ls_vines_8_8_0_armed_thread, ls_vines_8_8_0_armed_large, ls_vines_8_8_0_armed_resident, ls_vines_8_8_0_armed_immune, ls_vines_8_8_0_lane_mature, ls_vines_8_8_0_mature_small, ls_vines_8_8_0_mature_thread, ls_vines_8_8_0_mature_large, ls_vines_8_8_0_mature_resident, ls_vines_8_8_0_mature_immune, ls_vines_8_8_1_shell, ls_vines_8_8_1_lane_young, ls_vines_8_8_1_young_small, ls_vines_8_8_1_young_thread, ls_vines_8_8_1_young_large, ls_vines_8_8_1_young_resident, ls_vines_8_8_1_young_immune, ls_vines_8_8_1_lane_armed, ls_vines_8_8_1_armed_small, ls_vines_8_8_1_armed_thread, ls_vines_8_8_1_armed_large, ls_vines_8_8_1_armed_resident, ls_vines_8_8_1_armed_immune, ls_vines_8_8_1_lane_mature, ls_vines_8_8_1_mature_small, ls_vines_8_8_1_mature_thread, ls_vines_8_8_1_mature_large, ls_vines_8_8_1_mature_resident, ls_vines_8_8_1_mature_immune, ls_vines_8_8_2_shell, ls_vines_8_8_2_lane_young, ls_vines_8_8_2_young_small, ls_vines_8_8_2_young_thread, ls_vines_8_8_2_young_large, ls_vines_8_8_2_young_resident, ls_vines_8_8_2_young_immune, ls_vines_8_8_2_lane_armed, ls_vines_8_8_2_armed_small, ls_vines_8_8_2_armed_thread, ls_vines_8_8_2_armed_large, ls_vines_8_8_2_armed_resident, ls_vines_8_8_2_armed_immune, ls_vines_8_8_2_lane_mature, ls_vines_8_8_2_mature_small, ls_vines_8_8_2_mature_thread, ls_vines_8_8_2_mature_large, ls_vines_8_8_2_mature_resident, ls_vines_8_8_2_mature_immune, ls_vines_8_8_2_lash_actor, ls_vines_8_8_3_shell, ls_vines_8_8_3_lane_young, ls_vines_8_8_3_young_small, ls_vines_8_8_3_young_thread, ls_vines_8_8_3_young_large, ls_vines_8_8_3_young_resident, ls_vines_8_8_3_young_immune, ls_vines_8_8_3_lane_armed, ls_vines_8_8_3_armed_small, ls_vines_8_8_3_armed_thread, ls_vines_8_8_3_armed_large, ls_vines_8_8_3_armed_resident, ls_vines_8_8_3_armed_immune, ls_vines_8_8_3_lane_mature, ls_vines_8_8_3_mature_small, ls_vines_8_8_3_mature_thread, ls_vines_8_8_3_mature_large, ls_vines_8_8_3_mature_resident, ls_vines_8_8_3_mature_immune, ls_vines_8_8_4_shell, ls_vines_8_8_4_lane_young, ls_vines_8_8_4_young_small, ls_vines_8_8_4_young_thread, ls_vines_8_8_4_young_large, ls_vines_8_8_4_young_resident, ls_vines_8_8_4_young_immune, ls_vines_8_8_4_lane_armed, ls_vines_8_8_4_armed_small, ls_vines_8_8_4_armed_thread, ls_vines_8_8_4_armed_large, ls_vines_8_8_4_armed_resident, ls_vines_8_8_4_armed_immune, ls_vines_8_8_4_lane_mature, ls_vines_8_8_4_mature_small, ls_vines_8_8_4_mature_thread, ls_vines_8_8_4_mature_large, ls_vines_8_8_4_mature_resident, ls_vines_8_8_4_mature_immune, ls_vines_8_8_5_shell, ls_vines_8_8_5_lane_young, ls_vines_8_8_5_young_small, ls_vines_8_8_5_young_thread, ls_vines_8_8_5_young_large, ls_vines_8_8_5_young_resident, ls_vines_8_8_5_young_immune, ls_vines_8_8_5_lane_armed, ls_vines_8_8_5_armed_small, ls_vines_8_8_5_armed_thread, ls_vines_8_8_5_armed_large, ls_vines_8_8_5_armed_resident, ls_vines_8_8_5_armed_immune, ls_vines_8_8_5_lane_mature, ls_vines_8_8_5_mature_small, ls_vines_8_8_5_mature_thread, ls_vines_8_8_5_mature_large, ls_vines_8_8_5_mature_resident, ls_vines_8_8_5_mature_immune, ls_vines_8_8_5_concealed_pusher, ls_vines_8_8_6_shell, ls_vines_8_8_6_lane_young, ls_vines_8_8_6_young_small, ls_vines_8_8_6_young_thread, ls_vines_8_8_6_young_large, ls_vines_8_8_6_young_resident, ls_vines_8_8_6_young_immune, ls_vines_8_8_6_lane_armed, ls_vines_8_8_6_armed_small, ls_vines_8_8_6_armed_thread, ls_vines_8_8_6_armed_large, ls_vines_8_8_6_armed_resident, ls_vines_8_8_6_armed_immune, ls_vines_8_8_6_lane_mature, ls_vines_8_8_6_mature_small, ls_vines_8_8_6_mature_thread, ls_vines_8_8_6_mature_large, ls_vines_8_8_6_mature_resident, ls_vines_8_8_6_mature_immune, ls_vines_8_8_7_shell, ls_vines_8_8_7_lane_young, ls_vines_8_8_7_young_small, ls_vines_8_8_7_young_thread, ls_vines_8_8_7_young_large, ls_vines_8_8_7_young_resident, ls_vines_8_8_7_young_immune, ls_vines_8_8_7_lane_armed, ls_vines_8_8_7_armed_small, ls_vines_8_8_7_armed_thread, ls_vines_8_8_7_armed_large, ls_vines_8_8_7_armed_resident, ls_vines_8_8_7_armed_immune, ls_vines_8_8_7_lane_mature, ls_vines_8_8_7_mature_small, ls_vines_8_8_7_mature_thread, ls_vines_8_8_7_mature_large, ls_vines_8_8_7_mature_resident, ls_vines_8_8_7_mature_immune, ls_vines_8_8_7_young_loose, ls_vines_8_8_7_young_dead_input, ls_vines_8_8_7_armed_loose, ls_vines_8_8_7_armed_dead_input, ls_vines_8_8_7_mature_loose, ls_vines_8_8_7_mature_dead_input, ls_vines_8_8_8_shell, ls_vines_8_8_8_lane_young, ls_vines_8_8_8_young_small, ls_vines_8_8_8_young_thread, ls_vines_8_8_8_young_large, ls_vines_8_8_8_young_resident, ls_vines_8_8_8_young_immune, ls_vines_8_8_8_lane_armed, ls_vines_8_8_8_armed_small, ls_vines_8_8_8_armed_thread, ls_vines_8_8_8_armed_large, ls_vines_8_8_8_armed_resident, ls_vines_8_8_8_armed_immune, ls_vines_8_8_8_lane_mature, ls_vines_8_8_8_mature_small, ls_vines_8_8_8_mature_thread, ls_vines_8_8_8_mature_large, ls_vines_8_8_8_mature_resident, ls_vines_8_8_8_mature_immune, ls_vines_8_8_9_shell, ls_vines_8_8_9_lane_young, ls_vines_8_8_9_young_small, ls_vines_8_8_9_young_thread, ls_vines_8_8_9_young_large, ls_vines_8_8_9_young_resident, ls_vines_8_8_9_young_immune, ls_vines_8_8_9_lane_armed, ls_vines_8_8_9_armed_small, ls_vines_8_8_9_armed_thread, ls_vines_8_8_9_armed_large, ls_vines_8_8_9_armed_resident, ls_vines_8_8_9_armed_immune, ls_vines_8_8_9_lane_mature, ls_vines_8_8_9_mature_small, ls_vines_8_8_9_mature_thread, ls_vines_8_8_9_mature_large, ls_vines_8_8_9_mature_resident, ls_vines_8_8_9_mature_immune, ls_vines_8_8_9_research, ls_vines_8_8_9_craft, ls_vines_8_8_9_venom_input, ls_vines_8_8_9_foreign, ls_vines_8_8_10_shell, ls_vines_8_8_10_lane_young, ls_vines_8_8_10_young_small, ls_vines_8_8_10_young_thread, ls_vines_8_8_10_young_large, ls_vines_8_8_10_young_resident, ls_vines_8_8_10_young_immune, ls_vines_8_8_10_lane_armed, ls_vines_8_8_10_armed_small, ls_vines_8_8_10_armed_thread, ls_vines_8_8_10_armed_large, ls_vines_8_8_10_armed_resident, ls_vines_8_8_10_armed_immune, ls_vines_8_8_10_lane_mature, ls_vines_8_8_10_mature_small, ls_vines_8_8_10_mature_thread, ls_vines_8_8_10_mature_large, ls_vines_8_8_10_mature_resident, ls_vines_8_8_10_mature_immune, ls_vines_8_8_11_shell, ls_vines_8_8_11_lane_young, ls_vines_8_8_11_young_small, ls_vines_8_8_11_young_thread, ls_vines_8_8_11_young_large, ls_vines_8_8_11_young_resident, ls_vines_8_8_11_young_immune, ls_vines_8_8_11_lane_armed, ls_vines_8_8_11_armed_small, ls_vines_8_8_11_armed_thread, ls_vines_8_8_11_armed_large, ls_vines_8_8_11_armed_resident, ls_vines_8_8_11_armed_immune, ls_vines_8_8_11_lane_mature, ls_vines_8_8_11_mature_small, ls_vines_8_8_11_mature_thread, ls_vines_8_8_11_mature_large, ls_vines_8_8_11_mature_resident, ls_vines_8_8_11_mature_immune, ls_vines_8_8_12_shell, ls_vines_8_8_12_lane_young, ls_vines_8_8_12_young_small, ls_vines_8_8_12_young_thread, ls_vines_8_8_12_young_large, ls_vines_8_8_12_young_resident, ls_vines_8_8_12_young_immune, ls_vines_8_8_12_lane_armed, ls_vines_8_8_12_armed_small, ls_vines_8_8_12_armed_thread, ls_vines_8_8_12_armed_large, ls_vines_8_8_12_armed_resident, ls_vines_8_8_12_armed_immune, ls_vines_8_8_12_lane_mature, ls_vines_8_8_12_mature_small, ls_vines_8_8_12_mature_thread, ls_vines_8_8_12_mature_large, ls_vines_8_8_12_mature_resident, ls_vines_8_8_12_mature_immune, ls_vines_8_8_13_shell, ls_vines_8_8_13_lane_young, ls_vines_8_8_13_young_small, ls_vines_8_8_13_young_thread, ls_vines_8_8_13_young_large, ls_vines_8_8_13_young_resident, ls_vines_8_8_13_young_immune, ls_vines_8_8_13_lane_armed, ls_vines_8_8_13_armed_small, ls_vines_8_8_13_armed_thread, ls_vines_8_8_13_armed_large, ls_vines_8_8_13_armed_resident, ls_vines_8_8_13_armed_immune, ls_vines_8_8_13_lane_mature, ls_vines_8_8_13_mature_small, ls_vines_8_8_13_mature_thread, ls_vines_8_8_13_mature_large, ls_vines_8_8_13_mature_resident, ls_vines_8_8_13_mature_immune, ls_vines_8_8_14_shell, ls_vines_8_8_14_lane_young, ls_vines_8_8_14_young_small, ls_vines_8_8_14_young_thread, ls_vines_8_8_14_young_large, ls_vines_8_8_14_young_resident, ls_vines_8_8_14_young_immune, ls_vines_8_8_14_lane_armed, ls_vines_8_8_14_armed_small, ls_vines_8_8_14_armed_thread, ls_vines_8_8_14_armed_large, ls_vines_8_8_14_armed_resident, ls_vines_8_8_14_armed_immune, ls_vines_8_8_14_lane_mature, ls_vines_8_8_14_mature_small, ls_vines_8_8_14_mature_thread, ls_vines_8_8_14_mature_large, ls_vines_8_8_14_mature_resident, ls_vines_8_8_14_mature_immune, ls_vines_8_8_15_shell, ls_vines_8_8_15_lane_young, ls_vines_8_8_15_young_small, ls_vines_8_8_15_young_thread, ls_vines_8_8_15_young_large, ls_vines_8_8_15_young_resident, ls_vines_8_8_15_young_immune, ls_vines_8_8_15_lane_armed, ls_vines_8_8_15_armed_small, ls_vines_8_8_15_armed_thread, ls_vines_8_8_15_armed_large, ls_vines_8_8_15_armed_resident, ls_vines_8_8_15_armed_immune, ls_vines_8_8_15_lane_mature, ls_vines_8_8_15_mature_small, ls_vines_8_8_15_mature_thread, ls_vines_8_8_15_mature_large, ls_vines_8_8_15_mature_resident, ls_vines_8_8_15_mature_immune, ls_vines_8_8_15_food_plot, ls_vines_8_8_15_unreachable_plot, ls_vines_8_8_15_hungry, ls_vines_8_8_15_fed, ls_vines_8_8_15_unreachable, ls_vines_8_8_15_equal_alternative']; missing readings ['crown', 'crown_mob', 'dripping', 'dripping_harvest', 'hoard', 'hollow', 'hollow_passage', 'lure', 'quench', 'rearing', 'shedding', 'strangler', 'sworn', 'twitcher', 'vine_contact', 'vine_hazard', 'weeper']; unread []; sweetline_economy: restore SITE fault: SITE: before downed: ['18:RM_Ribbonwhip427007', '33:RM_Ribbonwhip690590']; before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; after downed: ['18:RM_Ribbonwhip427007', '33:RM_Ribbonwhip690590']; sweetline_economy: RangeFault: SITE: range environment pins expired during the scene; missing readings ['felt_comfort', 'sweetline_canopy', 'sweetline_felt_bank', 'sweetline_landmark', 'sweetline_scratching', 'sweetline_scratching_healing', 'sweetline_shed', 'sweetline_visits', 'tree_bank', 'tree_healing', 'tree_landmark', 'tree_scratch', 'tree_shed', 'tree_traces']; unread []; fire_accountability: restore SITE fault: SITE: before downed: ['33:RM_Ribbonwhip690590']; before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; after downed: ['33:RM_Ribbonwhip690590']; fire_accountability: LookFault: native original pose fields incomplete; missing readings ['calling_pyre', 'downwind_fire', 'fire_bias', 'fire_maker_witness_trail', 'fire_stamping', 'maker', 'stamping']; unread []; loaded_colony: restore SITE fault: SITE: before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; loaded_colony: Fault: UNKNOWN_THING: UNKNOWN_THING: no thing 'WindTurbine818981' for alias 'ls_colony_130_10_turbine' | done: ['staged payload_vaporator, payload_small, payload_fresh, payload_colonists, payload_ack, payload_trigger, recovery_inside, recovery_outside, ls_colony_130_10_hand_bench, ls_colony_130_10_electric_bench, ls_colony_130_10_stove, ls_colony_130_10_turbine, ls_colony_130_10_beds, ls_colony_130_10_conduits, ls_colony_130_10_lane_walls, ls_colony_130_10_colonists, ls_colony_130_10_coat_a, ls_colony_130_10_coat_b, ls_colony_130_10_stamper, ls_heat_10_10_heat_walls_cane, ls_heat_10_10_heat_door_cane, ls_heat_10_10_heat_fire_cane, ls_heat_10_10_heat_walls_wood, ls_heat_10_10_heat_door_wood, ls_heat_10_10_heat_fire_wood, ls_heat_10_10_heat_walls_wood2, ls_heat_10_10_heat_door_wood2, ls_heat_10_10_heat_fire_wood2, ls_heat_10_10_heat_hauler_cane, ls_heat_10_10_heat_hauler_wood, ls_heat_10_10_heat_hauler_wood2']; missing readings ['acoustic_payload', 'bark_wardens_removed', 'biome_cast', 'cane_fuel', 'colony_walk', 'cuts', 'dead_cane_fuel', 'dependable_home_routes', 'farmer_camps_removed', 'gale_turbines', 'native_cast', 'ordered_crossing_policy', 'premium_dead_cane', 'proximity_hatch', 'ruin_injections', 'save_aliases', 'scavenger_camps', 'settings', 'smother_claim', 'smother_craft', 'sweetline_felt_bank']; unread []; runway_ecology: restore SITE fault: SITE: before downed: ['18:RM_Ribbonwhip427007']; before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; after downed: ['18:RM_Ribbonwhip427007']; runway_ecology: RangeFault: SITE: range environment pins expired during the scene; missing readings ['arm_food', 'arm_regrowth', 'bloom', 'concealment', 'cruststar', 'cruststar_grazing_ecology', 'fuzzviper', 'fuzzviper_ambush', 'lee_reveal', 'pillowmoss', 'pillowmoss_wet_spot', 'ribbon_route', 'ribbonwhip_canopy_route', 'ribbonwhip_wind_concealment', 'ripple', 'rollbug', 'rollbug_carrion', 'runway_bloom', 'shirrel_flight', 'shirrel_flight_art', 'shirrel_glide', 'shokka', 'shokka_ambush', 'sleeper', 'smother_claim', 'smother_craft', 'stall_freeze', 'stall_hunter', 'stall_predation', 'stall_wait', 'surrik', 'surrik_crustswim', 'tanglefuzz', 'tanglefuzz_den_ecology', 'thornhold_den', 'thornhold_den_stand', 'thornhold_quill', 'thornhold_quills', 'vissler_arm_food', 'vissler_finite_arm_regrowth', 'windbreak_lee']; unread []; restore: restore SITE fault: SITE: before downed: ['18:RM_Ribbonwhip427007']; before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; after downed: ['18:RM_Ribbonwhip427007']",
   "time_scope": "global",
+  "fault_list": [
+    {
+      "id": 1,
+      "phase": "restore",
+      "scene": null,
+      "why": "SITE: before downed: ['18:RM_Ribbonwhip427007', '33:RM_Ribbonwhip690590']; before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; after downed: ['18:RM_Ribbonwhip427007', '33:RM_Ribbonwhip690590']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": true,
+      "after": []
+    },
+    {
+      "id": 2,
+      "phase": "read",
+      "scene": "weather_plain",
+      "why": "LookFault: native original pose fields incomplete",
+      "class": "HARNESS",
+      "class_basis": "default",
+      "independent": false,
+      "after": [
+        1
+      ]
+    },
+    {
+      "id": 3,
+      "phase": "restore",
+      "scene": "weather_plain",
+      "why": "SITE: before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        1
+      ]
+    },
+    {
+      "id": 4,
+      "phase": "read",
+      "scene": "home_routes_expedition",
+      "why": "Fault: UNKNOWN_THING: UNKNOWN_THING: no thing 'WindTurbine191038' for alias 'ls_home_wind_14_98_turbine' | done: ['staged ls_home_shell_routes_10_10, ls_route_14_14_divider, ls_route_14_14_gate, ls_route_14_14_source, ls_route_14_14_worker, ls_route_14_14_other, ls_route_14_14_large, ls_home_shell_workload_10_10, ls_home_work_90_14_walls, ls_home_work_90_14_source, ls_home_work_90_14_craft, ls_home_work_90_14_crew, ls_home_shell_wind_10_10, ls_home_wind_14_98_turbine, ls_home_wind_14_98_unowned, ls_home_wind_14_98_battery, ls_home_wind_14_98_component, ls_home_wind_14_98_wire, ls_home_wind_14_98_repairer, ls_home_shell_growth_10_10, ls_home_growth_70_98_blanket, ls_home_growth_70_98_worker, ls_home_growth_70_98_building_124_151, ls_home_growth_70_98_building_123_150, ls_home_growth_70_98_creepwall_153_188, ls_home_growth_70_98_creepwall_152_186, ls_island_112483_north, ls_island_112483_south, ls_island_112483_east, ls_island_112483_west, ls_island_55366_north, ls_island_55366_south, ls_island_55366_east, ls_island_55366_west, ls_island_32805_north, ls_island_32805_south, ls_island_32805_east, ls_island_32805_west']",
+      "class": "HARNESS",
+      "class_basis": "default",
+      "independent": false,
+      "after": [
+        3
+      ]
+    },
+    {
+      "id": 5,
+      "phase": "restore",
+      "scene": "home_routes_expedition",
+      "why": "SITE: before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        3
+      ]
+    },
+    {
+      "id": 6,
+      "phase": "read",
+      "scene": "vine_rooms",
+      "why": "Fault: NOT_BOUND: The operation did not finish within 60000 ms. | done: ['staged ls_vines_8_8_0_shell, ls_vines_8_8_0_lane_young, ls_vines_8_8_0_young_small, ls_vines_8_8_0_young_thread, ls_vines_8_8_0_young_large, ls_vines_8_8_0_young_resident, ls_vines_8_8_0_young_immune, ls_vines_8_8_0_lane_armed, ls_vines_8_8_0_armed_small, ls_vines_8_8_0_armed_thread, ls_vines_8_8_0_armed_large, ls_vines_8_8_0_armed_resident, ls_vines_8_8_0_armed_immune, ls_vines_8_8_0_lane_mature, ls_vines_8_8_0_mature_small, ls_vines_8_8_0_mature_thread, ls_vines_8_8_0_mature_large, ls_vines_8_8_0_mature_resident, ls_vines_8_8_0_mature_immune, ls_vines_8_8_1_shell, ls_vines_8_8_1_lane_young, ls_vines_8_8_1_young_small, ls_vines_8_8_1_young_thread, ls_vines_8_8_1_young_large, ls_vines_8_8_1_young_resident, ls_vines_8_8_1_young_immune, ls_vines_8_8_1_lane_armed, ls_vines_8_8_1_armed_small, ls_vines_8_8_1_armed_thread, ls_vines_8_8_1_armed_large, ls_vines_8_8_1_armed_resident, ls_vines_8_8_1_armed_immune, ls_vines_8_8_1_lane_mature, ls_vines_8_8_1_mature_small, ls_vines_8_8_1_mature_thread, ls_vines_8_8_1_mature_large, ls_vines_8_8_1_mature_resident, ls_vines_8_8_1_mature_immune, ls_vines_8_8_2_shell, ls_vines_8_8_2_lane_young, ls_vines_8_8_2_young_small, ls_vines_8_8_2_young_thread, ls_vines_8_8_2_young_large, ls_vines_8_8_2_young_resident, ls_vines_8_8_2_young_immune, ls_vines_8_8_2_lane_armed, ls_vines_8_8_2_armed_small, ls_vines_8_8_2_armed_thread, ls_vines_8_8_2_armed_large, ls_vines_8_8_2_armed_resident, ls_vines_8_8_2_armed_immune, ls_vines_8_8_2_lane_mature, ls_vines_8_8_2_mature_small, ls_vines_8_8_2_mature_thread, ls_vines_8_8_2_mature_large, ls_vines_8_8_2_mature_resident, ls_vines_8_8_2_mature_immune, ls_vines_8_8_2_lash_actor, ls_vines_8_8_3_shell, ls_vines_8_8_3_lane_young, ls_vines_8_8_3_young_small, ls_vines_8_8_3_young_thread, ls_vines_8_8_3_young_large, ls_vines_8_8_3_young_resident, ls_vines_8_8_3_young_immune, ls_vines_8_8_3_lane_armed, ls_vines_8_8_3_armed_small, ls_vines_8_8_3_armed_thread, ls_vines_8_8_3_armed_large, ls_vines_8_8_3_armed_resident, ls_vines_8_8_3_armed_immune, ls_vines_8_8_3_lane_mature, ls_vines_8_8_3_mature_small, ls_vines_8_8_3_mature_thread, ls_vines_8_8_3_mature_large, ls_vines_8_8_3_mature_resident, ls_vines_8_8_3_mature_immune, ls_vines_8_8_4_shell, ls_vines_8_8_4_lane_young, ls_vines_8_8_4_young_small, ls_vines_8_8_4_young_thread, ls_vines_8_8_4_young_large, ls_vines_8_8_4_young_resident, ls_vines_8_8_4_young_immune, ls_vines_8_8_4_lane_armed, ls_vines_8_8_4_armed_small, ls_vines_8_8_4_armed_thread, ls_vines_8_8_4_armed_large, ls_vines_8_8_4_armed_resident, ls_vines_8_8_4_armed_immune, ls_vines_8_8_4_lane_mature, ls_vines_8_8_4_mature_small, ls_vines_8_8_4_mature_thread, ls_vines_8_8_4_mature_large, ls_vines_8_8_4_mature_resident, ls_vines_8_8_4_mature_immune, ls_vines_8_8_5_shell, ls_vines_8_8_5_lane_young, ls_vines_8_8_5_young_small, ls_vines_8_8_5_young_thread, ls_vines_8_8_5_young_large, ls_vines_8_8_5_young_resident, ls_vines_8_8_5_young_immune, ls_vines_8_8_5_lane_armed, ls_vines_8_8_5_armed_small, ls_vines_8_8_5_armed_thread, ls_vines_8_8_5_armed_large, ls_vines_8_8_5_armed_resident, ls_vines_8_8_5_armed_immune, ls_vines_8_8_5_lane_mature, ls_vines_8_8_5_mature_small, ls_vines_8_8_5_mature_thread, ls_vines_8_8_5_mature_large, ls_vines_8_8_5_mature_resident, ls_vines_8_8_5_mature_immune, ls_vines_8_8_5_concealed_pusher, ls_vines_8_8_6_shell, ls_vines_8_8_6_lane_young, ls_vines_8_8_6_young_small, ls_vines_8_8_6_young_thread, ls_vines_8_8_6_young_large, ls_vines_8_8_6_young_resident, ls_vines_8_8_6_young_immune, ls_vines_8_8_6_lane_armed, ls_vines_8_8_6_armed_small, ls_vines_8_8_6_armed_thread, ls_vines_8_8_6_armed_large, ls_vines_8_8_6_armed_resident, ls_vines_8_8_6_armed_immune, ls_vines_8_8_6_lane_mature, ls_vines_8_8_6_mature_small, ls_vines_8_8_6_mature_thread, ls_vines_8_8_6_mature_large, ls_vines_8_8_6_mature_resident, ls_vines_8_8_6_mature_immune, ls_vines_8_8_7_shell, ls_vines_8_8_7_lane_young, ls_vines_8_8_7_young_small, ls_vines_8_8_7_young_thread, ls_vines_8_8_7_young_large, ls_vines_8_8_7_young_resident, ls_vines_8_8_7_young_immune, ls_vines_8_8_7_lane_armed, ls_vines_8_8_7_armed_small, ls_vines_8_8_7_armed_thread, ls_vines_8_8_7_armed_large, ls_vines_8_8_7_armed_resident, ls_vines_8_8_7_armed_immune, ls_vines_8_8_7_lane_mature, ls_vines_8_8_7_mature_small, ls_vines_8_8_7_mature_thread, ls_vines_8_8_7_mature_large, ls_vines_8_8_7_mature_resident, ls_vines_8_8_7_mature_immune, ls_vines_8_8_7_young_loose, ls_vines_8_8_7_young_dead_input, ls_vines_8_8_7_armed_loose, ls_vines_8_8_7_armed_dead_input, ls_vines_8_8_7_mature_loose, ls_vines_8_8_7_mature_dead_input, ls_vines_8_8_8_shell, ls_vines_8_8_8_lane_young, ls_vines_8_8_8_young_small, ls_vines_8_8_8_young_thread, ls_vines_8_8_8_young_large, ls_vines_8_8_8_young_resident, ls_vines_8_8_8_young_immune, ls_vines_8_8_8_lane_armed, ls_vines_8_8_8_armed_small, ls_vines_8_8_8_armed_thread, ls_vines_8_8_8_armed_large, ls_vines_8_8_8_armed_resident, ls_vines_8_8_8_armed_immune, ls_vines_8_8_8_lane_mature, ls_vines_8_8_8_mature_small, ls_vines_8_8_8_mature_thread, ls_vines_8_8_8_mature_large, ls_vines_8_8_8_mature_resident, ls_vines_8_8_8_mature_immune, ls_vines_8_8_9_shell, ls_vines_8_8_9_lane_young, ls_vines_8_8_9_young_small, ls_vines_8_8_9_young_thread, ls_vines_8_8_9_young_large, ls_vines_8_8_9_young_resident, ls_vines_8_8_9_young_immune, ls_vines_8_8_9_lane_armed, ls_vines_8_8_9_armed_small, ls_vines_8_8_9_armed_thread, ls_vines_8_8_9_armed_large, ls_vines_8_8_9_armed_resident, ls_vines_8_8_9_armed_immune, ls_vines_8_8_9_lane_mature, ls_vines_8_8_9_mature_small, ls_vines_8_8_9_mature_thread, ls_vines_8_8_9_mature_large, ls_vines_8_8_9_mature_resident, ls_vines_8_8_9_mature_immune, ls_vines_8_8_9_research, ls_vines_8_8_9_craft, ls_vines_8_8_9_venom_input, ls_vines_8_8_9_foreign, ls_vines_8_8_10_shell, ls_vines_8_8_10_lane_young, ls_vines_8_8_10_young_small, ls_vines_8_8_10_young_thread, ls_vines_8_8_10_young_large, ls_vines_8_8_10_young_resident, ls_vines_8_8_10_young_immune, ls_vines_8_8_10_lane_armed, ls_vines_8_8_10_armed_small, ls_vines_8_8_10_armed_thread, ls_vines_8_8_10_armed_large, ls_vines_8_8_10_armed_resident, ls_vines_8_8_10_armed_immune, ls_vines_8_8_10_lane_mature, ls_vines_8_8_10_mature_small, ls_vines_8_8_10_mature_thread, ls_vines_8_8_10_mature_large, ls_vines_8_8_10_mature_resident, ls_vines_8_8_10_mature_immune, ls_vines_8_8_11_shell, ls_vines_8_8_11_lane_young, ls_vines_8_8_11_young_small, ls_vines_8_8_11_young_thread, ls_vines_8_8_11_young_large, ls_vines_8_8_11_young_resident, ls_vines_8_8_11_young_immune, ls_vines_8_8_11_lane_armed, ls_vines_8_8_11_armed_small, ls_vines_8_8_11_armed_thread, ls_vines_8_8_11_armed_large, ls_vines_8_8_11_armed_resident, ls_vines_8_8_11_armed_immune, ls_vines_8_8_11_lane_mature, ls_vines_8_8_11_mature_small, ls_vines_8_8_11_mature_thread, ls_vines_8_8_11_mature_large, ls_vines_8_8_11_mature_resident, ls_vines_8_8_11_mature_immune, ls_vines_8_8_12_shell, ls_vines_8_8_12_lane_young, ls_vines_8_8_12_young_small, ls_vines_8_8_12_young_thread, ls_vines_8_8_12_young_large, ls_vines_8_8_12_young_resident, ls_vines_8_8_12_young_immune, ls_vines_8_8_12_lane_armed, ls_vines_8_8_12_armed_small, ls_vines_8_8_12_armed_thread, ls_vines_8_8_12_armed_large, ls_vines_8_8_12_armed_resident, ls_vines_8_8_12_armed_immune, ls_vines_8_8_12_lane_mature, ls_vines_8_8_12_mature_small, ls_vines_8_8_12_mature_thread, ls_vines_8_8_12_mature_large, ls_vines_8_8_12_mature_resident, ls_vines_8_8_12_mature_immune, ls_vines_8_8_13_shell, ls_vines_8_8_13_lane_young, ls_vines_8_8_13_young_small, ls_vines_8_8_13_young_thread, ls_vines_8_8_13_young_large, ls_vines_8_8_13_young_resident, ls_vines_8_8_13_young_immune, ls_vines_8_8_13_lane_armed, ls_vines_8_8_13_armed_small, ls_vines_8_8_13_armed_thread, ls_vines_8_8_13_armed_large, ls_vines_8_8_13_armed_resident, ls_vines_8_8_13_armed_immune, ls_vines_8_8_13_lane_mature, ls_vines_8_8_13_mature_small, ls_vines_8_8_13_mature_thread, ls_vines_8_8_13_mature_large, ls_vines_8_8_13_mature_resident, ls_vines_8_8_13_mature_immune, ls_vines_8_8_14_shell, ls_vines_8_8_14_lane_young, ls_vines_8_8_14_young_small, ls_vines_8_8_14_young_thread, ls_vines_8_8_14_young_large, ls_vines_8_8_14_young_resident, ls_vines_8_8_14_young_immune, ls_vines_8_8_14_lane_armed, ls_vines_8_8_14_armed_small, ls_vines_8_8_14_armed_thread, ls_vines_8_8_14_armed_large, ls_vines_8_8_14_armed_resident, ls_vines_8_8_14_armed_immune, ls_vines_8_8_14_lane_mature, ls_vines_8_8_14_mature_small, ls_vines_8_8_14_mature_thread, ls_vines_8_8_14_mature_large, ls_vines_8_8_14_mature_resident, ls_vines_8_8_14_mature_immune, ls_vines_8_8_15_shell, ls_vines_8_8_15_lane_young, ls_vines_8_8_15_young_small, ls_vines_8_8_15_young_thread, ls_vines_8_8_15_young_large, ls_vines_8_8_15_young_resident, ls_vines_8_8_15_young_immune, ls_vines_8_8_15_lane_armed, ls_vines_8_8_15_armed_small, ls_vines_8_8_15_armed_thread, ls_vines_8_8_15_armed_large, ls_vines_8_8_15_armed_resident, ls_vines_8_8_15_armed_immune, ls_vines_8_8_15_lane_mature, ls_vines_8_8_15_mature_small, ls_vines_8_8_15_mature_thread, ls_vines_8_8_15_mature_large, ls_vines_8_8_15_mature_resident, ls_vines_8_8_15_mature_immune, ls_vines_8_8_15_food_plot, ls_vines_8_8_15_unreachable_plot, ls_vines_8_8_15_hungry, ls_vines_8_8_15_fed, ls_vines_8_8_15_unreachable, ls_vines_8_8_15_equal_alternative']",
+      "class": "HARNESS",
+      "class_basis": "default",
+      "independent": false,
+      "after": [
+        5
+      ]
+    },
+    {
+      "id": 7,
+      "phase": "restore",
+      "scene": "vine_rooms",
+      "why": "SITE: before downed: ['18:RM_Ribbonwhip427007', '33:RM_Ribbonwhip690590']; before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; after downed: ['18:RM_Ribbonwhip427007', '33:RM_Ribbonwhip690590']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        5
+      ]
+    },
+    {
+      "id": 8,
+      "phase": "read",
+      "scene": "sweetline_economy",
+      "why": "SITE: range environment pins expired during the scene",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        7
+      ]
+    },
+    {
+      "id": 9,
+      "phase": "restore",
+      "scene": "sweetline_economy",
+      "why": "SITE: before downed: ['18:RM_Ribbonwhip427007', '33:RM_Ribbonwhip690590']; before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; after downed: ['18:RM_Ribbonwhip427007', '33:RM_Ribbonwhip690590']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        7
+      ]
+    },
+    {
+      "id": 10,
+      "phase": "read",
+      "scene": "fire_accountability",
+      "why": "LookFault: native original pose fields incomplete",
+      "class": "HARNESS",
+      "class_basis": "default",
+      "independent": false,
+      "after": [
+        9
+      ]
+    },
+    {
+      "id": 11,
+      "phase": "restore",
+      "scene": "fire_accountability",
+      "why": "SITE: before downed: ['33:RM_Ribbonwhip690590']; before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; after downed: ['33:RM_Ribbonwhip690590']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        9
+      ]
+    },
+    {
+      "id": 12,
+      "phase": "read",
+      "scene": "loaded_colony",
+      "why": "Fault: UNKNOWN_THING: UNKNOWN_THING: no thing 'WindTurbine818981' for alias 'ls_colony_130_10_turbine' | done: ['staged payload_vaporator, payload_small, payload_fresh, payload_colonists, payload_ack, payload_trigger, recovery_inside, recovery_outside, ls_colony_130_10_hand_bench, ls_colony_130_10_electric_bench, ls_colony_130_10_stove, ls_colony_130_10_turbine, ls_colony_130_10_beds, ls_colony_130_10_conduits, ls_colony_130_10_lane_walls, ls_colony_130_10_colonists, ls_colony_130_10_coat_a, ls_colony_130_10_coat_b, ls_colony_130_10_stamper, ls_heat_10_10_heat_walls_cane, ls_heat_10_10_heat_door_cane, ls_heat_10_10_heat_fire_cane, ls_heat_10_10_heat_walls_wood, ls_heat_10_10_heat_door_wood, ls_heat_10_10_heat_fire_wood, ls_heat_10_10_heat_walls_wood2, ls_heat_10_10_heat_door_wood2, ls_heat_10_10_heat_fire_wood2, ls_heat_10_10_heat_hauler_cane, ls_heat_10_10_heat_hauler_wood, ls_heat_10_10_heat_hauler_wood2']",
+      "class": "HARNESS",
+      "class_basis": "default",
+      "independent": false,
+      "after": [
+        11
+      ]
+    },
+    {
+      "id": 13,
+      "phase": "restore",
+      "scene": "loaded_colony",
+      "why": "SITE: before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        11
+      ]
+    },
+    {
+      "id": 14,
+      "phase": "read",
+      "scene": "runway_ecology",
+      "why": "SITE: range environment pins expired during the scene",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        13
+      ]
+    },
+    {
+      "id": 15,
+      "phase": "restore",
+      "scene": "runway_ecology",
+      "why": "SITE: before downed: ['18:RM_Ribbonwhip427007']; before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; after downed: ['18:RM_Ribbonwhip427007']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        13
+      ]
+    },
+    {
+      "id": 16,
+      "phase": "restore",
+      "scene": null,
+      "why": "SITE: before downed: ['18:RM_Ribbonwhip427007']; before error: ['1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen', '1:Error:Null key while loading dictionary of Verse.Thing and System.Int32. label=rmHoardFirstSeen']; after downed: ['18:RM_Ribbonwhip427007']",
+      "class": "SITE",
+      "class_basis": "named",
+      "independent": false,
+      "after": [
+        15
+      ]
+    }
+  ],
+  "stopped": null,
   "loaded_mods": {
     "hash": "c1c72353ed470bbcca0924852fc7a705f37a72caad344b67c783716d3cc73f09"
   },
-  "saved": {},
+  "saved": {
+    "save": "RM_Range_LeaningScrub",
+    "confirmed": true,
+    "sha256": "218406b7f5ae307afb527a0bce9bbeb2577e66b099da93bdd3368816d8469098",
+    "defs": "7401093bb5dca648d81f975118d4786a18d52e47f29612d564665e68c040ddf9",
+    "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves/RM_Range_LeaningScrub.rws",
+    "maps": {
+      "weather_plain": {
+        "name": "weather_plain",
+        "tile": 37202,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "mapId": 1
+      },
+      "home_routes_expedition": {
+        "name": "home_routes_expedition",
+        "tile": 24262,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "mapId": 2
+      },
+      "vine_rooms": {
+        "name": "vine_rooms",
+        "tile": 40714,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "mapId": 3
+      },
+      "sweetline_economy": {
+        "name": "sweetline_economy",
+        "tile": 49257,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "mapId": 4
+      },
+      "fire_accountability": {
+        "name": "fire_accountability",
+        "tile": 74985,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "mapId": 5
+      },
+      "loaded_colony": {
+        "name": "loaded_colony",
+        "tile": 2886,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "mapId": 6
+      },
+      "runway_ecology": {
+        "name": "runway_ecology",
+        "tile": 11634,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "mapId": 7
+      },
+      "weather_plain__wind_3_first": {
+        "name": "weather_plain__wind_3_first",
+        "mapId": 9,
+        "tile": 3,
+        "size": [
+          100,
+          100
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "weather_plain"
+      },
+      "weather_plain__wind_58092_second": {
+        "name": "weather_plain__wind_58092_second",
+        "mapId": 10,
+        "tile": 58092,
+        "size": [
+          100,
+          100
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "weather_plain"
+      },
+      "home_routes_expedition__home.island.112483": {
+        "name": "home_routes_expedition__home.island.112483",
+        "mapId": 13,
+        "tile": 112483,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "home_routes_expedition"
+      },
+      "home_routes_expedition__home.island.55366": {
+        "name": "home_routes_expedition__home.island.55366",
+        "mapId": 14,
+        "tile": 55366,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "home_routes_expedition"
+      },
+      "home_routes_expedition__home.island.32805": {
+        "name": "home_routes_expedition__home.island.32805",
+        "mapId": 15,
+        "tile": 32805,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "home_routes_expedition"
+      },
+      "sweetline_economy__sweetline.33127": {
+        "name": "sweetline_economy__sweetline.33127",
+        "mapId": 16,
+        "tile": 33127,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "sweetline_economy"
+      },
+      "sweetline_economy__sweetline.96977": {
+        "name": "sweetline_economy__sweetline.96977",
+        "mapId": 17,
+        "tile": 96977,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "sweetline_economy"
+      },
+      "sweetline_economy__sweetline.36700": {
+        "name": "sweetline_economy__sweetline.36700",
+        "mapId": 18,
+        "tile": 36700,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "sweetline_economy"
+      },
+      "sweetline_economy__sweetline.102016": {
+        "name": "sweetline_economy__sweetline.102016",
+        "mapId": 19,
+        "tile": 102016,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "sweetline_economy"
+      },
+      "sweetline_economy__sweetline.77317": {
+        "name": "sweetline_economy__sweetline.77317",
+        "mapId": 20,
+        "tile": 77317,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "sweetline_economy"
+      },
+      "sweetline_economy__sweetline.36642": {
+        "name": "sweetline_economy__sweetline.36642",
+        "mapId": 21,
+        "tile": 36642,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "sweetline_economy"
+      },
+      "sweetline_economy__sweetline.115356": {
+        "name": "sweetline_economy__sweetline.115356",
+        "mapId": 30,
+        "tile": 115356,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "sweetline_economy"
+      },
+      "loaded_colony__payload_cast_0": {
+        "name": "loaded_colony__payload_cast_0",
+        "mapId": 33,
+        "tile": 86762,
+        "size": [
+          150,
+          150
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "loaded_colony"
+      },
+      "loaded_colony__payload_cast_1": {
+        "name": "loaded_colony__payload_cast_1",
+        "mapId": 34,
+        "tile": 115667,
+        "size": [
+          150,
+          150
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "loaded_colony"
+      },
+      "loaded_colony__payload_cast_2": {
+        "name": "loaded_colony__payload_cast_2",
+        "mapId": 35,
+        "tile": 112731,
+        "size": [
+          150,
+          150
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "loaded_colony"
+      },
+      "runway_ecology__runway_ecology.ripple": {
+        "name": "runway_ecology__runway_ecology.ripple",
+        "mapId": 36,
+        "tile": 112618,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "runway_ecology"
+      },
+      "runway_ecology__stall_original": {
+        "name": "runway_ecology__stall_original",
+        "mapId": 37,
+        "tile": 100523,
+        "size": [
+          250,
+          250
+        ],
+        "biome": "RM_LeaningScrub",
+        "owner_scene": "runway_ecology"
+      }
+    },
+    "time_scope": "global"
+  },
   "null": {
     "state": "PASS",
     "map_ids": {
@@ -27,6 +486,35 @@
     }
   },
   "null_before_save": {
+    "state": "PASS",
+    "map_ids": {
+      "weather_plain": 1,
+      "home_routes_expedition": 2,
+      "vine_rooms": 3,
+      "sweetline_economy": 4,
+      "fire_accountability": 5,
+      "loaded_colony": 6,
+      "runway_ecology": 7,
+      "weather_plain__wind_3_first": 9,
+      "weather_plain__wind_58092_second": 10,
+      "home_routes_expedition__home.island.112483": 13,
+      "home_routes_expedition__home.island.55366": 14,
+      "home_routes_expedition__home.island.32805": 15,
+      "sweetline_economy__sweetline.33127": 16,
+      "sweetline_economy__sweetline.96977": 17,
+      "sweetline_economy__sweetline.36700": 18,
+      "sweetline_economy__sweetline.102016": 19,
+      "sweetline_economy__sweetline.77317": 20,
+      "sweetline_economy__sweetline.36642": 21,
+      "sweetline_economy__sweetline.115356": 30,
+      "loaded_colony__payload_cast_0": 33,
+      "loaded_colony__payload_cast_1": 34,
+      "loaded_colony__payload_cast_2": 35,
+      "runway_ecology__runway_ecology.ripple": 36,
+      "runway_ecology__stall_original": 37
+    }
+  },
+  "null_before_first_scene": {
     "state": "SITE",
     "map_ids": {
       "weather_plain": 1,
@@ -55,5 +543,266 @@
       "runway_ecology__stall_original": 37
     }
   },
-  "scenes": {}
+  "null_after_final_load": {
+    "state": "SITE",
+    "map_ids": {
+      "weather_plain": 1,
+      "home_routes_expedition": 2,
+      "vine_rooms": 3,
+      "sweetline_economy": 4,
+      "fire_accountability": 5,
+      "loaded_colony": 6,
+      "runway_ecology": 7,
+      "weather_plain__wind_3_first": 9,
+      "weather_plain__wind_58092_second": 10,
+      "home_routes_expedition__home.island.112483": 13,
+      "home_routes_expedition__home.island.55366": 14,
+      "home_routes_expedition__home.island.32805": 15,
+      "sweetline_economy__sweetline.33127": 16,
+      "sweetline_economy__sweetline.96977": 17,
+      "sweetline_economy__sweetline.36700": 18,
+      "sweetline_economy__sweetline.102016": 19,
+      "sweetline_economy__sweetline.77317": 20,
+      "sweetline_economy__sweetline.36642": 21,
+      "sweetline_economy__sweetline.115356": 30,
+      "loaded_colony__payload_cast_0": 33,
+      "loaded_colony__payload_cast_1": 34,
+      "loaded_colony__payload_cast_2": 35,
+      "runway_ecology__runway_ecology.ripple": 36,
+      "runway_ecology__stall_original": 37
+    }
+  },
+  "scenes": {
+    "weather_plain": {
+      "wall_seconds": 59.58605694399739,
+      "null_after_load": {
+        "state": "SITE",
+        "map_ids": {
+          "weather_plain": 1,
+          "home_routes_expedition": 2,
+          "vine_rooms": 3,
+          "sweetline_economy": 4,
+          "fire_accountability": 5,
+          "loaded_colony": 6,
+          "runway_ecology": 7,
+          "weather_plain__wind_3_first": 9,
+          "weather_plain__wind_58092_second": 10,
+          "home_routes_expedition__home.island.112483": 13,
+          "home_routes_expedition__home.island.55366": 14,
+          "home_routes_expedition__home.island.32805": 15,
+          "sweetline_economy__sweetline.33127": 16,
+          "sweetline_economy__sweetline.96977": 17,
+          "sweetline_economy__sweetline.36700": 18,
+          "sweetline_economy__sweetline.102016": 19,
+          "sweetline_economy__sweetline.77317": 20,
+          "sweetline_economy__sweetline.36642": 21,
+          "sweetline_economy__sweetline.115356": 30,
+          "loaded_colony__payload_cast_0": 33,
+          "loaded_colony__payload_cast_1": 34,
+          "loaded_colony__payload_cast_2": 35,
+          "runway_ecology__runway_ecology.ripple": 36,
+          "runway_ecology__stall_original": 37
+        }
+      },
+      "readings": {}
+    },
+    "home_routes_expedition": {
+      "wall_seconds": 170.33461534499656,
+      "null_after_load": {
+        "state": "SITE",
+        "map_ids": {
+          "weather_plain": 1,
+          "home_routes_expedition": 2,
+          "vine_rooms": 3,
+          "sweetline_economy": 4,
+          "fire_accountability": 5,
+          "loaded_colony": 6,
+          "runway_ecology": 7,
+          "weather_plain__wind_3_first": 9,
+          "weather_plain__wind_58092_second": 10,
+          "home_routes_expedition__home.island.112483": 13,
+          "home_routes_expedition__home.island.55366": 14,
+          "home_routes_expedition__home.island.32805": 15,
+          "sweetline_economy__sweetline.33127": 16,
+          "sweetline_economy__sweetline.96977": 17,
+          "sweetline_economy__sweetline.36700": 18,
+          "sweetline_economy__sweetline.102016": 19,
+          "sweetline_economy__sweetline.77317": 20,
+          "sweetline_economy__sweetline.36642": 21,
+          "sweetline_economy__sweetline.115356": 30,
+          "loaded_colony__payload_cast_0": 33,
+          "loaded_colony__payload_cast_1": 34,
+          "loaded_colony__payload_cast_2": 35,
+          "runway_ecology__runway_ecology.ripple": 36,
+          "runway_ecology__stall_original": 37
+        }
+      },
+      "readings": {}
+    },
+    "vine_rooms": {
+      "wall_seconds": 270.0927236969874,
+      "null_after_load": {
+        "state": "SITE",
+        "map_ids": {
+          "weather_plain": 1,
+          "home_routes_expedition": 2,
+          "vine_rooms": 3,
+          "sweetline_economy": 4,
+          "fire_accountability": 5,
+          "loaded_colony": 6,
+          "runway_ecology": 7,
+          "weather_plain__wind_3_first": 9,
+          "weather_plain__wind_58092_second": 10,
+          "home_routes_expedition__home.island.112483": 13,
+          "home_routes_expedition__home.island.55366": 14,
+          "home_routes_expedition__home.island.32805": 15,
+          "sweetline_economy__sweetline.33127": 16,
+          "sweetline_economy__sweetline.96977": 17,
+          "sweetline_economy__sweetline.36700": 18,
+          "sweetline_economy__sweetline.102016": 19,
+          "sweetline_economy__sweetline.77317": 20,
+          "sweetline_economy__sweetline.36642": 21,
+          "sweetline_economy__sweetline.115356": 30,
+          "loaded_colony__payload_cast_0": 33,
+          "loaded_colony__payload_cast_1": 34,
+          "loaded_colony__payload_cast_2": 35,
+          "runway_ecology__runway_ecology.ripple": 36,
+          "runway_ecology__stall_original": 37
+        }
+      },
+      "readings": {}
+    },
+    "sweetline_economy": {
+      "wall_seconds": 638.4599165770051,
+      "null_after_load": {
+        "state": "SITE",
+        "map_ids": {
+          "weather_plain": 1,
+          "home_routes_expedition": 2,
+          "vine_rooms": 3,
+          "sweetline_economy": 4,
+          "fire_accountability": 5,
+          "loaded_colony": 6,
+          "runway_ecology": 7,
+          "weather_plain__wind_3_first": 9,
+          "weather_plain__wind_58092_second": 10,
+          "home_routes_expedition__home.island.112483": 13,
+          "home_routes_expedition__home.island.55366": 14,
+          "home_routes_expedition__home.island.32805": 15,
+          "sweetline_economy__sweetline.33127": 16,
+          "sweetline_economy__sweetline.96977": 17,
+          "sweetline_economy__sweetline.36700": 18,
+          "sweetline_economy__sweetline.102016": 19,
+          "sweetline_economy__sweetline.77317": 20,
+          "sweetline_economy__sweetline.36642": 21,
+          "sweetline_economy__sweetline.115356": 30,
+          "loaded_colony__payload_cast_0": 33,
+          "loaded_colony__payload_cast_1": 34,
+          "loaded_colony__payload_cast_2": 35,
+          "runway_ecology__runway_ecology.ripple": 36,
+          "runway_ecology__stall_original": 37
+        }
+      },
+      "readings": {}
+    },
+    "fire_accountability": {
+      "wall_seconds": 173.27887299899885,
+      "null_after_load": {
+        "state": "SITE",
+        "map_ids": {
+          "weather_plain": 1,
+          "home_routes_expedition": 2,
+          "vine_rooms": 3,
+          "sweetline_economy": 4,
+          "fire_accountability": 5,
+          "loaded_colony": 6,
+          "runway_ecology": 7,
+          "weather_plain__wind_3_first": 9,
+          "weather_plain__wind_58092_second": 10,
+          "home_routes_expedition__home.island.112483": 13,
+          "home_routes_expedition__home.island.55366": 14,
+          "home_routes_expedition__home.island.32805": 15,
+          "sweetline_economy__sweetline.33127": 16,
+          "sweetline_economy__sweetline.96977": 17,
+          "sweetline_economy__sweetline.36700": 18,
+          "sweetline_economy__sweetline.102016": 19,
+          "sweetline_economy__sweetline.77317": 20,
+          "sweetline_economy__sweetline.36642": 21,
+          "sweetline_economy__sweetline.115356": 30,
+          "loaded_colony__payload_cast_0": 33,
+          "loaded_colony__payload_cast_1": 34,
+          "loaded_colony__payload_cast_2": 35,
+          "runway_ecology__runway_ecology.ripple": 36,
+          "runway_ecology__stall_original": 37
+        }
+      },
+      "readings": {}
+    },
+    "loaded_colony": {
+      "wall_seconds": 132.98596866600565,
+      "null_after_load": {
+        "state": "SITE",
+        "map_ids": {
+          "weather_plain": 1,
+          "home_routes_expedition": 2,
+          "vine_rooms": 3,
+          "sweetline_economy": 4,
+          "fire_accountability": 5,
+          "loaded_colony": 6,
+          "runway_ecology": 7,
+          "weather_plain__wind_3_first": 9,
+          "weather_plain__wind_58092_second": 10,
+          "home_routes_expedition__home.island.112483": 13,
+          "home_routes_expedition__home.island.55366": 14,
+          "home_routes_expedition__home.island.32805": 15,
+          "sweetline_economy__sweetline.33127": 16,
+          "sweetline_economy__sweetline.96977": 17,
+          "sweetline_economy__sweetline.36700": 18,
+          "sweetline_economy__sweetline.102016": 19,
+          "sweetline_economy__sweetline.77317": 20,
+          "sweetline_economy__sweetline.36642": 21,
+          "sweetline_economy__sweetline.115356": 30,
+          "loaded_colony__payload_cast_0": 33,
+          "loaded_colony__payload_cast_1": 34,
+          "loaded_colony__payload_cast_2": 35,
+          "runway_ecology__runway_ecology.ripple": 36,
+          "runway_ecology__stall_original": 37
+        }
+      },
+      "readings": {}
+    },
+    "runway_ecology": {
+      "wall_seconds": 629.6762225450075,
+      "null_after_load": {
+        "state": "SITE",
+        "map_ids": {
+          "weather_plain": 1,
+          "home_routes_expedition": 2,
+          "vine_rooms": 3,
+          "sweetline_economy": 4,
+          "fire_accountability": 5,
+          "loaded_colony": 6,
+          "runway_ecology": 7,
+          "weather_plain__wind_3_first": 9,
+          "weather_plain__wind_58092_second": 10,
+          "home_routes_expedition__home.island.112483": 13,
+          "home_routes_expedition__home.island.55366": 14,
+          "home_routes_expedition__home.island.32805": 15,
+          "sweetline_economy__sweetline.33127": 16,
+          "sweetline_economy__sweetline.96977": 17,
+          "sweetline_economy__sweetline.36700": 18,
+          "sweetline_economy__sweetline.102016": 19,
+          "sweetline_economy__sweetline.77317": 20,
+          "sweetline_economy__sweetline.36642": 21,
+          "sweetline_economy__sweetline.115356": 30,
+          "loaded_colony__payload_cast_0": 33,
+          "loaded_colony__payload_cast_1": 34,
+          "loaded_colony__payload_cast_2": 35,
+          "runway_ecology__runway_ecology.ripple": 36,
+          "runway_ecology__stall_original": 37
+        }
+      },
+      "readings": {}
+    }
+  }
 }
