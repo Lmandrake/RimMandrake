@@ -12,9 +12,15 @@ Readings (written before the run):
   capture artefact  data has smoke on both sides of a line, frame shows it on both sides, texture stops at the line;
   Ignition paint    data has smoke on both sides, frame stops at the line too;
   data edge         data itself stops at the line (smokeHead 0 beyond it): the field, not the paint.
-The probe changes no mod and counts for no bar (kind C: a hunt). Run:
+Each tick also takes the texture again after the frame (whole: the meshes were stale; cut: the texture render drops them), a
+texture of the rect moved 8 cells east, and jawa/section_layers before and after the texture (each section's smoke mesh).
+Read on 2026-12-14 (Steve3 and Steve2): a capture artefact; the texture draws the smoke of the rect's first section only, the
+left-out section's mesh is built and finalized (evidence: design/concepts/ExplosiveKnockback/version/in_game/visit_6/evidence/
+ignition_smoke_seam_probe.md; repair item RIMMANDRAKE_REPAIR_ARTBOARD_TEXTURE_CUTTING_SMOKE_AT_SECTIONS, whose red test this is).
+The probe changes no mod and counts for no bar (kind C: a hunt). It needs Ignition loaded and a companion with
+jawa/section_layers (c93f4ff747 or later). Run:
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\proof\\scene_smoke_section_seam_probe.py --game <free game>
-It writes probe.json (the per-cell smoke rows and each capture's path and tick) into the run folder.
+It writes probe.json (the per-cell smoke rows, the section readings and each capture's path and tick) into the run folder.
 """
 import json
 import os
@@ -23,9 +29,9 @@ import re
 import scene
 from scene import cond as c
 
-GAME = "Steve2"
-STAGE = "fresh:quicktest"                 # the visit's stage save (RM_Stage_ExplosiveKnockback) needs 8 mods of its list;
-                                          # a fresh map with the station cleaned (roof off) stages the same open soil
+GAME = "Steve3"                            # accept --game names the free game over this
+STAGE = "fresh:quicktest"                  # the visit's stage save (RM_Stage_ExplosiveKnockback) needs 8 mods of its list;
+                                           # a fresh map with the station cleaned (roof off) stages the same open soil
 STATION = (0, 30, 60, 30)                  # cleared: x 0..59, z 30..59
 AWAY = (64, 26)                            # where the visit's sweep left the player's camera
 # blast cell -> the capture rect round it (x, z, w, h); each rect straddles a vertical and a horizontal section line
@@ -43,17 +49,9 @@ probe = scene.contract(
     end=max(TICKS), limit=2 * max(TICKS) + 600)
 
 
-def reply_of(r):
-    for name in ("reply", "value", "result", "v"):
-        v = getattr(r, name, None)
-        if v is not None:
-            return v
-    return r
-
-
 def smoke_rows(s, rect):
     """-> {"x,z": smokeHead} over rect, read from the map component (READ-ONLY map_comp_read)."""
-    r = reply_of(s.raw("jawa/map_comp_read", comp=COMP, members="smokeHead,Width", limit=250 * 250, depth=1))
+    r = dict(s.raw("jawa/map_comp_read", comp=COMP, members="smokeHead,Width", limit=250 * 250, depth=1))
     text = json.dumps(r, default=str)
     mw = re.search(r'"Width"\s*:\s*"?(\d+)', text)
     W = int(mw.group(1)) if mw else 0
@@ -77,14 +75,14 @@ def section_layers(s, rect):
     third run: is a neighbour section's smoke mesh built and finalized when the texture capture leaves it out?)."""
     x, z, w, h = rect
     try:
-        return json.loads(json.dumps(reply_of(s.raw("jawa/section_layers", x=x, z=z, w=w, h=h, layer="RMSmoke")), default=str))
+        return json.loads(json.dumps(dict(s.raw("jawa/section_layers", x=x, z=z, w=w, h=h, layer="RMSmoke")), default=str))
     except scene.Refused as e:          # a companion without the tool: the run goes on, the reading says why
         return {"could_not_look": str(e)[:300]}
 
 
 def frame_capture(s, rect, path):
     x, z, w, h = rect
-    r = reply_of(s.raw("jawa/artboard_capture", x=x, z=z, w=w, h=h, ppc=32, path=path, target="frame", frames=4))
+    r = dict(s.raw("jawa/artboard_capture", x=x, z=z, w=w, h=h, ppc=32, path=path, target="frame", frames=4))
     return json.loads(json.dumps(r, default=str))
 
 
