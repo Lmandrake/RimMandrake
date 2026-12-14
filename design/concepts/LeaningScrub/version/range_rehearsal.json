@@ -1,8 +1,8 @@
 {
   "state": "UNRUN",
-  "written": 1797252314.2393868,
+  "written": 1797257505.2158344,
   "command": "python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve1",
-  "why": "HookBlocked: unsealed original remains blocked: the live scene inputs could not be identified: committed phase producer source changed",
+  "why": "HookBlocked: unsealed original remains blocked: SITE: range environment pins expired during the scene",
   "scenes": {
     "weather_plain": {
       "state": "UNRUN",

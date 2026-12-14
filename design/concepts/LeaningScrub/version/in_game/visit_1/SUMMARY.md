@@ -256,3 +256,12 @@ Rehearsal 51b still reading.
 - 04:29 r52 staging 1h, alive (cpu 5m51s); waitalive wrapper ended STILL RUNNING; watching pid 1154789.
 - 04:38 r52 reading: scene log worst=0, prior base worst=0, route station worst=None (cause in record).
 - 04:51 r52 SITE, stopped (poisoned) at home_routes_expedition restore. Causes: (HARNESS) judge_look_scenes.json producer hashes stale since 12-12 (16/17 files), so phase_observation refused 'committed phase producer source changed'; (SITE) one vine contact pass after load downed a generated frail resident (Human870051: Frail, BadBack, cataracts, old head gunshot); (HARNESS) runway_ecology stall stage refused a generated Hare with an old Gunshot; weather_plain 'scene moved during capture' (part unnamed). Batch: regenerated document + selftest_phase_producers_current; healAll vine cohort/lash/rear actors and stall hunter+prey at stage; capture refusal names the moved part.
+- 05:03 published cb7726ad2c, game-repair gen 3558, Steve1 pid 42012, take gen 3559 (1c6afa79a0); offline: deployed payload matches HEAD, producer hashes current. r53 started.
+- 05:12 r53 staging (pid 2541079).
+- 05:21 r53 staging, alive.
+- 05:30 r53 staging, alive (loads at 05:26).
+- 05:38 r53 staging, alive.
+- 05:47 r53 staging, alive.
+- 05:56 r53 staging, alive.
+- 06:05 r53 staging, alive.
+- 06:22 r53 SITE: a healed twitcher armed resident downed at the first load; weather_plain read 43 min then 'pins expired during the scene'. Cause of the first [measured]: Game.cs runs DoSingleTick() after every load when PauseOnLoad is on, under shipped settings (the session hold is gone at load). Fix: range_live.guard_load_tick writes the range hold standalone before a load, reverts it after the settle. Live probe on Steve1 (r53 save): unguarded load scratched 30/48 vine residents, guarded load 0/48, none downed. Pin expiry now names the call gap and renewal age. Ended dead r53 session scn_23ba3b1cd713.

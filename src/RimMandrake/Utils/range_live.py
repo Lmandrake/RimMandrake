@@ -445,6 +445,54 @@ def _new_log_rows(old, new):
     return list(new)
 
 
+def guard_load_tick(session, rows):
+    """Hold the range's settings over the tick that a load runs. Game.LoadGame calls TickManager.DoSingleTick() before it
+    pauses when Prefs.PauseOnLoad is on, and a load closes the session, which puts a session-scoped hold back: on Steve1
+    (rehearsals 51b-53, 2026-12-14) every load let the vines scratch and lash the vine-room cast under shipped settings,
+    and the saved range held a downed resident. With no session open, the hold is written standalone before a load of a
+    save and reverted when the game has settled paused (selftest_range_load_tick_hold.py). Both the driver's loads and a
+    scene's own reloads (scene_modcheck.RangeBridge.reload) go through session._load and session._settle."""
+    rows = list(rows or [])
+    if not rows or getattr(session, '_load_tick_guarded', False):
+        return
+    load, settle = session._load, session._settle
+
+    def end_hold():
+        if getattr(session, '_load_tick_hold', False):
+            session._load_tick_hold = False
+            out = session._call('jawa/mod_settings_field', action='revert')
+            if not (isinstance(out, dict) and out.get('success') is True):
+                raise R.RangeFault('SITE: the load-tick hold was not reverted: ' + str(out)[:300])  # cut-ok: error message
+
+    def held_load(p, where, rec):
+        if where and not str(where).startswith('fresh:'):
+            session._load_tick_hold = True
+            try:
+                for row in rows:
+                    out = session._call('jawa/mod_settings_field', typeName=row['type'], action='set', field=row['field'],
+                                        value=str(row['value']))
+                    if not (isinstance(out, dict) and out.get('success') is True):
+                        raise R.RangeFault('SITE: the load-tick hold of %s.%s was refused: %s'
+                                           % (row['type'], row['field'], str(out)[:300]))  # cut-ok: error message
+            except BaseException:
+                end_hold()
+                raise
+        try:
+            return load(p, where, rec)
+        except BaseException:
+            end_hold()
+            raise
+
+    def held_settle(p, where):
+        try:
+            return settle(p, where)
+        finally:
+            end_hold()
+
+    session._load, session._settle = held_load, held_settle
+    session._load_tick_guarded = True
+
+
 class _SingleMapDriver:
     def __init__(self, session, spec, rehearsal_speed="Normal"):
         self.s, self.spec = session, spec
@@ -460,6 +508,7 @@ class _SingleMapDriver:
         self.pinned_maps = None
         if session is not None:     # scene_modcheck.RangeBridge.reload hands a re-arm back here
             session.range_pins_rearmed = self._pins_rearmed
+            guard_load_tick(session, spec.get('hold_settings'))
         self.active_scene = None
         self._renew_before = 0.0
         self.control_renewals = 0
@@ -641,7 +690,11 @@ class _SingleMapDriver:
         self._renew_before = time.monotonic() + remaining / 2
 
     def refresh_environment(self):
-        if self.expected_pins is None or time.monotonic() < self._renew_before:
+        now = time.monotonic()
+        # the gap since the driver's previous call and since the last renewal name an expiry (rehearsal 53, Steve1
+        # 2026-12-14: weather_plain read 43 min and stopped 'pins expired during the scene' with no cause named)
+        gap, self._last_call_at = now - getattr(self, '_last_call_at', now), now
+        if self.expected_pins is None or now < self._renew_before:
             return
         if getattr(self.s, 'range_quiet_down', None):
             # The scene's adapter holds the profile down between the scene's own save and the end of its reload
@@ -650,7 +703,9 @@ class _SingleMapDriver:
             return
         before = self.call('jawa/range_environment', action='read')
         if self._pins(before) != self.expected_pins:
-            raise R.RangeFault('SITE: range environment pins expired during the scene')
+            raise R.RangeFault('SITE: range environment pins expired during the scene (%.0f s since the previous driver '
+                               'call, %.0f s since the last renewal; %d renewals)'
+                               % (gap, now - getattr(self, '_renewed_at', now), self.control_renewals))
         calm = self.call('jawa/calm_profile', action='read')
         if calm.get('armed') is not True:
             raise R.RangeFault('SITE: quiet profile expired during the scene: %s' % json.dumps(
@@ -665,6 +720,7 @@ class _SingleMapDriver:
             raise R.RangeFault('SITE: quiet profile renewal unread')
         self._pin_renewal_deadline(after)
         self.control_renewals += 1
+        self._renewed_at = time.monotonic()
 
     def snapshot(self):
         if self.expected_pins is not None:

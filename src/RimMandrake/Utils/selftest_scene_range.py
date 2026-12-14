@@ -1954,7 +1954,7 @@ class RangeTests(unittest.TestCase):
         gone = Session(held=[1])
         d = driver_on(gone)
         gone.current, gone.held = 54, []    # the range map's own pin is gone: still a SITE fault
-        with self.assertRaisesRegex(R.RangeFault, 'pins expired during the scene'):
+        with self.assertRaisesRegex(R.RangeFault, r'pins expired during the scene \(\d+ s since the previous driver call, \d+ s since the last renewal'):
             d.refresh_environment()
         unarmed = Session(held=[1])
         d = range_live.LibraryDriver(unarmed, {})
