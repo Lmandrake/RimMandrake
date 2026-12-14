@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "81cc593497cc9eecb007807be63e029c4c65bfc32213aae4594c58178f78b51f",
+  "body_sha256": "126a16c69343c27ef1c67ff1b57f9167498c3fe36d1e008e8990718c19740126",
   "reducer": 1,
   "shards": {
    "BACKFILL": 56743,
@@ -25,6 +25,7 @@
    "HOLDER.run-1797016048": 882,
    "HOLDER.run-1797235746": 1517,
    "HOLDER.run-1797244683": 1553,
+   "HOLDER.run-1797250928": 1575,
    "STEWARD": 1256
   }
  },
@@ -285,11 +286,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1797244683",
-   "done": "Fixed 12 walk_look_arrival_1 faults at 1f09f4e22a / DLL b8cf6c8e66d8 (tar FlowSheetColor, diagonal charcoal soot, HeadTint/AnimalTint, clamped ember PNGs, charred-coal mark, wk_whole_fire/wk_red_sun, 4x3 PavedTile, walk_stage.json); fresh read sealed 9bd2db34cbe6 (43e73666b2)",
-   "next": "Dispatch tick re-stages and re-judges Ignition walk on build b8cf6c8e66d853075cc43f5bc6756d722be5a0a4 while Ignition stays at his_walk",
-   "ruled_out": "vanilla roof/pawn sun shadows, SectionLayer_Sand 3x3 cache steps, soil UV wrap seams, Steel count-1, Plant_Bush, Fire sprites, SteamGeyser outside St4, charred Door55547 RGB 38.9/25.9/15.2 (filed in RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_VANILLA_FAULTS_RUN_TWO)",
-   "ts": "2026-12-14T11:24:41Z"
+   "by": "HOLDER.run-1797250928",
+   "done": "Fixed 16 walk_look_arrival_1 defects at a7bd2998a200 / DLL 076830c30124 (soot walls/pawns/animals, embers+smoke streamers, hollow fire-start mark, campfire 0.62, TileGranite firebreak, south carrier, walk_stage.json, +462bb98e7b ash SubQuadUV); fresh_reader sealed 58f5803e7e68 (ade0dd3cf45b)",
+   "next": "Dispatch tick re-stages and re-judges Ignition walk on build 076830c30124c7bcb9051ac403d3bb8e550a4cfa9a143fa9a6039d22e3430b83 while Ignition stays at his_walk",
+   "ruled_out": "8 vanilla/crop judge errors (St6 t31/t39 shed SunShadows, St2 t33 Soil UV wrap, St3 t44 sandGrid, St8 t10/t11 undrafted Thin Lyn/hidden weapon, St6 t39 clipped PavedTile) filed in RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_VANILLA_FAULTS_RUN_THREE",
+   "ts": "2026-12-14T13:13:35Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -381,7 +382,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 296,
+  "events": 299,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -739,7 +740,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T12:23:05Z",
+   "last": "2026-12-14T13:13:35Z",
    "lease": "run-1797250928",
    "released": false,
    "token": 26
@@ -784,6 +785,7 @@
    "HOLDER.run-1797016048",
    "HOLDER.run-1797235746",
    "HOLDER.run-1797244683",
+   "HOLDER.run-1797250928",
    "STEWARD"
   ],
   "spend_tokens": 0,
