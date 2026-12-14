@@ -8,13 +8,13 @@ The top part, **the mod as it stands**, is rewritten at every stage change and s
 
 - **Design Version 0.1.0, locked** on his word 2026-11-13 (`version/VERSION.json`). Code exists:
   `src/RimMandrake/ExplosiveKnockback/`.
-- **Stage now:** Stage 6, in-game acceptance, since 2026-12-14 1:31 AM PST (`version/stage_record.json`).
+- **Stage now:** Stage 7, the walk brief, since 2026-12-14 10:23 AM PST (`version/stage_record.json`).
 - **Bars:** 59 (30 inventory rows of `record.json` + 29 leaves of `tree.json`). The test-and-stage table is
   `version/test_table.json` (read view `version/test_table.md`).
 - **Measured 2026-11-14 12:45 PST:** 53 of 59 bars have at least one test that runs today; 47 have every deciding test
   runnable; 41 have all their offline deciding tests green. All 15 offline tests are built (13 PASS, 2 known red,
   unchanged). In-game scenes: 56, entry exists 50, absent 6. Every in-game scene is UNRUN (Stage 6); commands in the table.
-- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-14 1:31 AM PST).
+- **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-14 10:23 AM PST).
 - **Open questions:** see "Questions" at the end of the history.
 
 ### The vision (his root paragraph, approved by card 2026-11-11, OWNER:1794468835221748501)
@@ -703,4 +703,16 @@ answer the locked bar, his recorded words or the shipped code already gives; no 
 - Checks passed: order, by, version, hold.
 - Was, "Stage now": - **Stage now:** Stage 7, the walk brief, since 2026-12-13 10:17 PM PST (`version/stage_record.json`).
 - Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-13 10:17 PM PST).
+- Record: `version/stage_record.json`.
+
+### 2026-12-14 10:23 AM PST, stage change: In-game acceptance (Stage 6) to Walk brief (Stage 7) (by RUNNER)
+
+- Why: In-game acceptance complete: in-game visit 6: exit met (68 of 68 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_blast_show, sc_settings_sweep_show_switches, sc_spared; strange things all explained or filed; savegame C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\EK_0.3.0_WALK_REBUILT_20261213_193944.rws)
+- Checks passed: order, by, version, hold, road_back_items, steward_confirms, exit_met, build_match, unrun_run.
+- Steward confirms: the program's reading of the exit on c7dbb54c912e: in-game visit 6: exit met (68 of 68 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_blast_show, sc_settings_sweep_show_switches, sc_spared; strange things all explained or filed; savegame C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\EK_0.3.0_WALK_REBUILT_20261213_193944.rws)
+- Card: in_game
+- Card by: program
+- Card commit: c7dbb54c912eee91c9a9726b7026f64f9319bb2e
+- Was, "Stage now": - **Stage now:** Stage 6, in-game acceptance, since 2026-12-14 1:31 AM PST (`version/stage_record.json`).
+- Was, "Waiting on": - **Waiting on:** not yet written for this stage; the steward writes it (the earlier line is in the history entry of 2026-12-14 1:31 AM PST).
 - Record: `version/stage_record.json`.

@@ -2,10 +2,10 @@
   "schema": 1,
   "mod": "ExplosiveKnockback",
   "version": "0.3.0",
-  "stage": "in_game",
-  "stage_label": "In-game acceptance (Stage 6)",
-  "since": "2026-12-14T01:31:52-08:00",
-  "since_from": "advance by DISPATCH",
+  "stage": "pre_human",
+  "stage_label": "Walk brief (Stage 7)",
+  "since": "2026-12-14T10:23:00-08:00",
+  "since_from": "advance by RUNNER",
   "at_door": false,
   "seeded": {
     "at": "2026-12-06T00:55:16-08:00",
@@ -17,7 +17,7 @@
     "visit": 1,
     "total": 1
   },
-  "pre_human_arrivals": 2,
+  "pre_human_arrivals": 3,
   "spend": [],
   "moves": [
     {
@@ -238,6 +238,32 @@
         "version",
         "hold"
       ]
+    },
+    {
+      "from": "in_game",
+      "to": "pre_human",
+      "at": "2026-12-14T10:23:00-08:00",
+      "by": "RUNNER",
+      "why": "In-game acceptance complete: in-game visit 6: exit met (68 of 68 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_blast_show, sc_settings_sweep_show_switches, sc_spared; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\EK_0.3.0_WALK_REBUILT_20261213_193944.rws)",
+      "unit": null,
+      "item": null,
+      "confirmed": {
+        "steward_confirms": "the program's reading of the exit on c7dbb54c912e: in-game visit 6: exit met (68 of 68 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_blast_show, sc_settings_sweep_show_switches, sc_spared; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\EK_0.3.0_WALK_REBUILT_20261213_193944.rws)",
+        "card": "in_game",
+        "card_by": "program",
+        "card_commit": "c7dbb54c912eee91c9a9726b7026f64f9319bb2e"
+      },
+      "checks_passed": [
+        "order",
+        "by",
+        "version",
+        "hold",
+        "road_back_items",
+        "steward_confirms",
+        "exit_met",
+        "build_match",
+        "unrun_run"
+      ]
     }
   ],
   "cards": {
@@ -260,9 +286,9 @@
     "in_game": {
       "card": "in_game",
       "by": "program",
-      "commit": "a6097f8f704a763383ff2bbd7d306fe0e625f279",
-      "at": "2026-12-14T07:27:24Z",
-      "why": "its exit reads met on the mod now",
+      "commit": "c7dbb54c912eee91c9a9726b7026f64f9319bb2e",
+      "at": "2026-12-14T18:22:09Z",
+      "why": "in-game visit 6: exit met (68 of 68 in-game checks PASS on checked sites; repaired in the sitting and shown both ways: sc_blast_show, sc_settings_sweep_show_switches, sc_spared; strange things all explained or filed; savegame C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\EK_0.3.0_WALK_REBUILT_20261213_193944.rws)",
       "version": "0.3.0"
     }
   }
