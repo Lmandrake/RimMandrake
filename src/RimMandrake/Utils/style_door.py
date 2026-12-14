@@ -31,6 +31,7 @@ import contextlib
 import io
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -58,6 +59,16 @@ def _text(repo, rel):
 
 def _exists(repo, rel):
     return os.path.isfile(os.path.join(repo, rel))
+
+
+def _materialise(repo, rel):
+    """Check out one tracked file the sparse door tree omits (a page's registered tests file outside the lint tree, e.g.
+    bridgetools/), so the boundary check reads it instead of refusing the page as UNREADABLE. A full tree, or a path git
+    does not track, is left as it is and the check names what it cannot read."""
+    if _exists(repo, rel):
+        return
+    # timeout: a git held on a stale index lock would hold the door; the add takes well under a second
+    subprocess.run(["git", "-C", repo, "sparse-checkout", "add", "/" + rel], capture_output=True, timeout=600)
 
 
 def bare_cuts(repo, changed):
@@ -131,6 +142,7 @@ def boundary(repo, changed):
         if page not in B.PAGES:
             out.append("%s:1: no tests file registered for it in boundary_pages.d/ (shared_lists.py add-page)" % page)
             continue
+        _materialise(repo, B.PAGES[page])
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             rc = B.check(os.path.join(repo, page), os.path.join(repo, B.PAGES[page]))

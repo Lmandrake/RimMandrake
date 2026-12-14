@@ -181,6 +181,15 @@ def t_style_lints_judge_the_changes_own_files():
         got, err, out = gate(fx, rev6, [PLANT])
         check(err is not None and "allowlist slack %s::planted_style::run" % PLANT in str(err),
               "style-lints-judge-the-changes-own-files: a call the change bounds leaves allowlist slack: refused", (err, out))
+        # a page whose registered tests file lies outside the lint tree (bridgetools/) is read whole: the 2026-12-13 door
+        # refused a page edit as UNREADABLE because the sparse tree held the page and not its tests file
+        far = "design/specs/2026-11-23-bridge-v2/boundary.md"
+        git(fx, "reset", "-q", "--hard", rev3)
+        rev7 = commit(fx, {far: open(os.path.join(fx, far), encoding="utf-8").read() + "\nA note.\n"})
+        got, err, out = gate(fx, rev7, [far])
+        check(err is None and got is not None,
+              "style-lints-judge-the-changes-own-files: a page whose tests file lies outside the lint tree is read, "
+              "not refused as unreadable", (err, out))
 
 
 def t_a_census_lint_judges_the_changed_files():
