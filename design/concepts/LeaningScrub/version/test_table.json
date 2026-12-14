@@ -54,15 +54,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "0246cb7cb87c9ff57b11",
-    "command": "python3 src/RimMandrake/LeaningScrub/selftest_forms_timing.py",
     "rc": 0,
-    "seconds": 4.6,
+    "seconds": 8.08,
     "last": "native timing links worst=0; limit=0; cases=5",
-    "at": "2026-12-12T20:26:05Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_forms_timing.txt.gz",
+    "at": "2026-12-14T19:15:06Z",
     "result": "PASS",
-    "reused": true
+    "build": "0ed921e0d753c2eff522",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_forms_timing.py",
+    "margins": []
    }
   },
   "T_CROWN_KERNEL": {
@@ -172,11 +171,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 15.26,
+    "seconds": 79.38,
     "last": "Crown kernel worst=0 decisions; limit=0; cases=2251",
-    "at": "2026-12-14T02:08:42Z",
+    "at": "2026-12-14T19:16:25Z",
     "result": "PASS",
-    "build": "4b348cbbb153b18ce6e2",
+    "build": "2391f446cf971d3bbecc",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_crown_kernel.py",
     "margins": []
    }
@@ -202,12 +201,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 1,
-    "seconds": 0.16,
-    "last": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/ClaudeWork/build/rimworld-source/1.6.4871/Assembly-CSharp/RimWorld/CompHatcher.cs'",
-    "at": "2026-12-14T02:08:42Z",
-    "result": "FAIL",
-    "build": "7ced073acf62eb3074cf",
+    "rc": 0,
+    "seconds": 5.21,
+    "last": "{\"covered\": \"actual CompTick non-damaged float progress and damaged no-conversion when no unfertilized def; four starting progress regions\", \"native_sources\": [{\"path\": \"/mnt/d/ClaudeWork/build/rimworld-source/1.6.4871/Assembly-CSharp/RimWorld/CompHatcher.cs\", \"sha256\": \"c91117a44d532d690398fb8442e98900440b6dfa0af35df082c4e08785515c24\", \"version\": \"1.6.4871\"}, {\"path\": \"/mnt/d/ClaudeWork/build/rimworld-source/1.7.5028/Assembly-CSharp/RimWorld/CompHatcher.cs\", \"sha256\": \"c91117a44d532d690398fb8442e98900440b6dfa0af35df082c4e08785515c24\", \"version\": \"1.7.5028\"}], \"omitted\": \"Unity spawn/offspring, damaged-egg conversion and normal live three-day passage require actual game facts\"}",
+    "at": "2026-12-14T19:16:30Z",
+    "result": "PASS",
+    "build": "de48164edb14136f3cec",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_native_hatcher_progress.py",
     "margins": []
    }
@@ -270,15 +269,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "2f00e47c3ac6b84f3a77",
-    "command": "python3 src/RimMandrake/LeaningScrub/selftest_sealed_runtime_repairs.py",
     "rc": 0,
     "seconds": 0.1,
     "last": "OK",
-    "at": "2026-12-12T20:26:17Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_sealed_runtime_repairs.txt.gz",
+    "at": "2026-12-14T19:16:30Z",
     "result": "PASS",
-    "reused": true
+    "build": "514557f962e74761bd4f",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_sealed_runtime_repairs.py",
+    "margins": []
    }
   },
   "T_NATIVE_TIMING": {
@@ -449,11 +447,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 6.15,
+    "seconds": 75.94,
     "last": "terminal damage decision worst=0 lost or foreign events; limit=0; cases=62",
-    "at": "2026-12-14T02:08:48Z",
+    "at": "2026-12-14T19:17:46Z",
     "result": "PASS",
-    "build": "f8a770b2b5641b984766",
+    "build": "d720226573db287c0a14",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_terminal_damage_native.py",
     "margins": []
    }
@@ -480,15 +478,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "92a2144b7cce4d810001",
-    "command": "python3 src/RimMandrake/LeaningScrub/selftest_observation_json.py",
     "rc": 0,
-    "seconds": 1.8,
+    "seconds": 2.17,
     "last": "native JSON worst=0 altered/rejected finite or accepted nonfinite values; limit=0; cases=23158; first=None",
-    "at": "2026-12-12T20:26:34Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_observation_json.txt.gz",
+    "at": "2026-12-14T19:17:49Z",
     "result": "PASS",
-    "reused": true
+    "build": "81a88df57bdf552d7e44",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_observation_json.py",
+    "margins": []
    }
   },
   "T_OBSERVER_ABI": {
@@ -675,11 +672,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 52.85,
+    "seconds": 95.76,
     "last": "shipped observation ABI worst=0 uncallable methods; limit=0; cases=51",
-    "at": "2026-12-14T02:09:41Z",
+    "at": "2026-12-14T19:19:24Z",
     "result": "PASS",
-    "build": "f2d92b32d6569db00299",
+    "build": "cedf166fd14f85ee3ccc",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_observer_packaging.py",
     "margins": []
    }
@@ -790,12 +787,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 1,
-    "seconds": 0.17,
-    "last": "AssertionError: declared game build-reference inputs absent or ambiguous",
-    "at": "2026-12-14T02:09:41Z",
-    "result": "FAIL",
-    "build": "f449bbfd7336a94b1f10",
+    "rc": 0,
+    "seconds": 74.34,
+    "last": "home native tap worst=0 changed decisions/draws/missing source; limit=0; cases=197",
+    "at": "2026-12-14T19:20:39Z",
+    "result": "PASS",
+    "build": "e455b342babbc5571139",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_walk_tap_native.py",
     "margins": []
    }
@@ -959,11 +956,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 16.7,
-    "last": "joined colony protocol worst=0 limit=0 cases=142",
-    "at": "2026-12-14T02:09:58Z",
+    "seconds": 22.76,
+    "last": "joined colony protocol worst=0 limit=0 cases=147",
+    "at": "2026-12-14T19:21:01Z",
     "result": "PASS",
-    "build": "ed5760932cbd2b783f3c",
+    "build": "d1ace18bb0c40562b729",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_colony_walk.py",
     "margins": []
    }
@@ -990,11 +987,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.4,
+    "seconds": 2.26,
     "last": "smother proof clock worst=0 leaked/cancelled restores; limit=0; cases=2",
-    "at": "2026-12-14T02:09:59Z",
+    "at": "2026-12-14T19:21:04Z",
     "result": "PASS",
-    "build": "fb5e4b5838662990cd5b",
+    "build": "886849f70d83dee3133d",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_smother_proof_clock.py",
     "margins": []
    }
@@ -1046,11 +1043,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 6.85,
+    "seconds": 7.7,
     "last": "PASS economy capture worst=0 violations; limit=0; cases=1321",
-    "at": "2026-12-14T02:10:06Z",
+    "at": "2026-12-14T19:21:11Z",
     "result": "PASS",
-    "build": "2727ac42ae7251709f8a",
+    "build": "70fabe83c205978d1f60",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_economy_capture.py",
     "margins": []
    }
@@ -1076,11 +1073,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.25,
+    "seconds": 0.23,
     "last": "economy chronology worst=0 wrong outcomes; limit=0; cases=6",
-    "at": "2026-12-14T02:10:07Z",
+    "at": "2026-12-14T19:21:12Z",
     "result": "PASS",
-    "build": "e8c4e59706f9c80128fe",
+    "build": "e894714963ed08d858af",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_economy_chronology.py",
     "margins": []
    }
@@ -1146,11 +1143,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.07,
+    "seconds": 0.11,
     "last": "scene log worst=0 uncaught attribution/tap faults; limit=0; cases=6",
-    "at": "2026-12-14T02:10:09Z",
+    "at": "2026-12-14T19:21:12Z",
     "result": "PASS",
-    "build": "2904d5c714a74c904242",
+    "build": "643a6c246319e5ceb82c",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scene_log_guard.py",
     "margins": []
    }
@@ -1178,11 +1175,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.26,
+    "seconds": 0.3,
     "last": "scene recovery worst=0 escaped restoration failures; limit=0; cases=13",
-    "at": "2026-12-14T02:10:09Z",
+    "at": "2026-12-14T19:21:12Z",
     "result": "PASS",
-    "build": "fad94961b5ccd82c1d58",
+    "build": "e8498fd55909465ea56d",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scene_recovery.py",
     "margins": []
    }
@@ -1505,11 +1502,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.33,
+    "seconds": 0.22,
     "last": "removals worst=0 limit=0 cases=343",
-    "at": "2026-12-14T02:10:16Z",
+    "at": "2026-12-14T19:21:12Z",
     "result": "PASS",
-    "build": "50fd3e4d675e5ea654c3",
+    "build": "39424f74d62802e30257",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_stage3_removals.py",
     "margins": []
    }
@@ -1653,11 +1650,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.57,
+    "seconds": 0.53,
     "last": "wind_witness worst=0 failed instrument promises; limit=0; cases=13",
-    "at": "2026-12-13T08:27:09Z",
+    "at": "2026-12-14T19:21:13Z",
     "result": "PASS",
-    "build": "6728d1f43b2723a84a3c",
+    "build": "a149e819709aee0eb5d1",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_wind_witness_checks.py",
     "margins": []
    }
@@ -1703,11 +1700,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 28.47,
+    "seconds": 13.11,
     "last": "wind worst=0 rejected valid grid headings; limit=0; cases=72",
-    "at": "2026-12-14T02:10:44Z",
+    "at": "2026-12-14T19:21:26Z",
     "result": "PASS",
-    "build": "d694df162f803bcd41a3",
+    "build": "72418935dcb7a3871d32",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_vines_checks.py",
     "margins": []
    }
@@ -1751,9 +1748,9 @@
     "rc": 0,
     "seconds": 0.51,
     "last": "live thorns bindings worst=0 invalid commands accepted; limit=0; cases=36",
-    "at": "2026-12-13T07:40:49Z",
+    "at": "2026-12-14T19:21:27Z",
     "result": "PASS",
-    "build": "c7745d25821b7f67f79c",
+    "build": "3a12911595d97d48047d",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_thorns_checks.py",
     "margins": []
    }
@@ -1797,11 +1794,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 4.29,
+    "seconds": 2.0,
     "last": "wrong-world worst=0 missed; limit=0; cases=26",
-    "at": "2026-12-14T02:10:48Z",
+    "at": "2026-12-14T19:21:29Z",
     "result": "PASS",
-    "build": "5800a4032ec56208586e",
+    "build": "7092216d653887272815",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_six_checks.py",
     "margins": []
    }
@@ -1884,11 +1881,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.01,
+    "seconds": 3.74,
     "last": "boundary challenges worst=0 incorrect verdicts; limit=0; cases=15",
-    "at": "2026-12-13T07:40:54Z",
+    "at": "2026-12-14T19:21:32Z",
     "result": "PASS",
-    "build": "16bed9468ecb7a94ec5b",
+    "build": "fc08c39f00cf84f49af6",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_ecology_checks.py",
     "margins": []
    }
@@ -1916,11 +1913,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.0,
+    "seconds": 0.61,
     "last": "seal identity worst=0 accepted stale or unsealed looks; limit=0; cases=11",
-    "at": "2026-12-14T02:10:49Z",
+    "at": "2026-12-14T19:21:33Z",
     "result": "PASS",
-    "build": "4dd27974d9b1f8f8de65",
+    "build": "c838547a7abd46882d2f",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_stall_forms_checks.py",
     "margins": []
    }
@@ -1953,11 +1950,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.71,
+    "seconds": 1.31,
     "last": "edge checks worst=0 failed tests; limit=0; cases=15",
-    "at": "2026-12-13T07:40:55Z",
+    "at": "2026-12-14T19:21:34Z",
     "result": "PASS",
-    "build": "eb62de9cd8b3aadaca32",
+    "build": "6fef877f801c16a6d12b",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_edge_checks.py",
     "margins": []
    }
@@ -2082,12 +2079,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 1,
-    "seconds": 511.43,
-    "last": "BAD: break wind_off_sun             expected only lean.lean_heading_from_sun FAIL, got ['bloom.bloom_toggle_off_quiet', 'bystanders.bystanders_survive_forms', 'dripping.dripping_survives_harvest', 'gale.gale_site_ready', 'lash.lash_site_ready', 'lean.lean_heading_from_sun', 'patches.dead_venomvine_fuels_fire', 'scene_arm_food.arm_food_shed_naturally', 'scene_arm_regrowth.arm_regrowth_off_sheds_nothing', 'scene_bloom.bloom_scene_bare_ground_quiet', 'scene_cane_fuel.cane_accepted_by_wood_filter', 'scene_dripping.dripping_scene_startup_apply', 'scene_felt_comfort.felt_scene_staged', 'scene_floor_persistence.persist_three_cycles', 'scene_floor_runtime.runtime_busy_window', 'scene_floor_visual.visual_staged', 'scene_gale_exposure.exposure_staged', 'scene_hoard.hoard_staged', 'scene_hollow.hollow_staged', 'scene_home_routes.routes_site_staged', 'scene_island_land.island_maps_generated', 'scene_ix_fire_accountability.accountability_staged', 'scene_ix_route_growth.ixroutes_site_staged', 'scene_ordered_travel.ordered_site_staged', 'scene_proximity_hatch.hatch_near_pawn_hatches_once', 'scene_rearing.rearing_rears_for_big_intruder', 'scene_ribbon_route.ribbon_sway_preserved', 'scene_settings.settings_all_off_quiet', 'scene_working_wind.wind_staged', 'smother.smother_site_ready']",
-    "at": "2026-12-14T02:19:21Z",
-    "result": "FAIL",
-    "build": "deb7e25a0c773a5067f1",
+    "rc": 0,
+    "seconds": 382.25,
+    "last": "selftest LeaningScrub: 365 components healthy-PASS 365/365; 271 breaks each turn exactly their component red",
+    "at": "2026-12-14T19:27:56Z",
+    "result": "PASS",
+    "build": "8058e747784db6f90277",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub.py",
     "margins": []
    }
@@ -2111,11 +2108,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.11,
+    "seconds": 0.08,
     "last": "PASS worst=0 wiring faults; limit=0; cases=42; selftest_leaningscrub_fauna_behaviours (7 rows, 35 planted breaks)",
-    "at": "2026-12-14T02:19:21Z",
+    "at": "2026-12-14T19:27:57Z",
     "result": "PASS",
-    "build": "4bb119d9745d36e3c8d4",
+    "build": "4e178d2c021116469e4a",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fauna_behaviours.py",
     "margins": []
    }
@@ -2228,11 +2225,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 6.04,
+    "seconds": 58.97,
     "last": "all ok",
-    "at": "2026-12-14T02:19:27Z",
+    "at": "2026-12-14T19:28:56Z",
     "result": "PASS",
-    "build": "7b5a5a0639c47aa6f816",
+    "build": "ddae8b1ddc9f22b5ce88",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_gpt_fixes.py",
     "margins": []
    }
@@ -2256,11 +2253,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.05,
+    "seconds": 0.63,
     "last": "PASS selftest_leaningscrub_shirrel_glide (5 rows, 24 planted breaks)",
-    "at": "2026-12-14T02:19:28Z",
+    "at": "2026-12-14T19:28:56Z",
     "result": "PASS",
-    "build": "4bb119d9745d36e3c8d4",
+    "build": "4e178d2c021116469e4a",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_shirrel_glide.py",
     "margins": []
    }
@@ -2284,11 +2281,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.17,
+    "seconds": 0.16,
     "last": "OK selftest_leaningscrub_site",
-    "at": "2026-12-14T02:19:28Z",
+    "at": "2026-12-14T19:28:56Z",
     "result": "PASS",
-    "build": "4bb119d9745d36e3c8d4",
+    "build": "4e178d2c021116469e4a",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_site.py",
     "margins": []
    }
@@ -2312,11 +2309,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.04,
+    "seconds": 7.08,
     "last": "0 failure(s)",
-    "at": "2026-12-14T02:19:28Z",
+    "at": "2026-12-14T19:29:03Z",
     "result": "PASS",
-    "build": "4bb119d9745d36e3c8d4",
+    "build": "4e178d2c021116469e4a",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_soundscape.py",
     "margins": []
    }
@@ -2340,11 +2337,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 7.66,
+    "seconds": 5.45,
     "last": "PASS: no static route zeroes RM_LeaningScrub's wildlife (Z1-Z5)",
-    "at": "2026-12-14T02:19:36Z",
+    "at": "2026-12-14T19:29:09Z",
     "result": "PASS",
-    "build": "4bb119d9745d36e3c8d4",
+    "build": "4e178d2c021116469e4a",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wildlife_zero_paths.py",
     "margins": []
    }
@@ -2368,11 +2365,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.85,
+    "seconds": 2.19,
     "last": "selftest scrub wind: 7 lean plants, 149 variants measured, 11 breaks -> OK",
-    "at": "2026-12-14T02:19:39Z",
+    "at": "2026-12-14T19:29:11Z",
     "result": "PASS",
-    "build": "4bb119d9745d36e3c8d4",
+    "build": "4e178d2c021116469e4a",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_scrub_wind.py",
     "margins": []
    }
@@ -2396,11 +2393,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.04,
+    "seconds": 0.03,
     "last": "0 failure(s)",
-    "at": "2026-12-14T02:19:39Z",
+    "at": "2026-12-14T19:29:11Z",
     "result": "PASS",
-    "build": "4bb119d9745d36e3c8d4",
+    "build": "4e178d2c021116469e4a",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_sweetline_shed_probe.py",
     "margins": []
    }
@@ -2457,15 +2454,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "ba77a23d7a50f8f8618f",
-    "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py",
     "rc": 0,
-    "seconds": 4.9,
-    "last": "leaningscrub fuzz: 19000 cases, 637912 steps, 1.84s total -> OK",
-    "at": "2026-12-12T20:36:38Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_leaningscrub_fuzz.txt.gz",
+    "seconds": 5.12,
+    "last": "leaningscrub fuzz: 19001 cases, 637912 steps, 1.80s total -> OK",
+    "at": "2026-12-14T19:29:16Z",
     "result": "PASS",
-    "reused": true
+    "build": "c58ec0781b263d1c0c96",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_leaningscrub_fuzz.py",
+    "margins": []
    }
   },
   "T_LINT_DEFS": {
@@ -2525,11 +2521,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.76,
+    "seconds": 1.07,
     "last": "stage3 batch worst=0 missing entries or undetected observation faults; limit=0; cases=5 deciders",
-    "at": "2026-12-14T02:19:41Z",
+    "at": "2026-12-14T19:29:17Z",
     "result": "PASS",
-    "build": "eabcb9b84adc0de46d60",
+    "build": "3403c78cddf9d914494f",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_stage3_batch.py",
     "margins": []
    }
@@ -2576,11 +2572,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.52,
-    "last": "saved family look worst=0 transport faults limit=0 cases=17",
-    "at": "2026-12-14T02:19:41Z",
+    "seconds": 0.58,
+    "last": "saved family look worst=0 transport faults limit=0 cases=19",
+    "at": "2026-12-14T19:29:18Z",
     "result": "PASS",
-    "build": "3887665b0ecc2511759f",
+    "build": "80769e33ad9fad465c82",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_family_look.py",
     "margins": []
    }
@@ -2630,11 +2626,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.25,
-    "last": "family hooks worst=0 limit=0 cases=18",
-    "at": "2026-12-14T02:19:42Z",
+    "seconds": 0.35,
+    "last": "family hooks worst=0 limit=0 cases=19",
+    "at": "2026-12-14T19:29:18Z",
     "result": "PASS",
-    "build": "3adb30df1309a0b2c394",
+    "build": "29eb28ffc12d2dc704c3",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_family_hooks.py",
     "margins": []
    }
@@ -2751,11 +2747,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.1,
+    "seconds": 0.17,
     "last": "native owner Crown instrument worst=0 false cap/flight accepts; limit=0; cases=8",
-    "at": "2026-12-14T02:19:42Z",
+    "at": "2026-12-14T19:29:18Z",
     "result": "PASS",
-    "build": "5fbd2bb47a45fe8ab290",
+    "build": "70b1401ba8f0c6e61267",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_crown_owner.py",
     "margins": []
    }
@@ -2783,15 +2779,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "4f57cf2255953d249091",
-    "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_draft_compile.py",
     "rc": 0,
-    "seconds": 16.7,
+    "seconds": 17.0,
     "last": "native vine shipped edges worst=0 unresolved signatures; limit=0; cases=2",
-    "at": "2026-12-12T21:39:13Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_vine_draft_compile.txt.gz",
+    "at": "2026-12-14T19:29:35Z",
     "result": "PASS",
-    "reused": true
+    "build": "aead1d9d310f04d1026d",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_draft_compile.py",
+    "margins": []
    }
   },
   "T_NATIVE_PROGRESS_SCOPE": {
@@ -2903,11 +2898,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.34,
+    "seconds": 0.63,
     "last": "saved range composition worst=0 faults; limit=0; cases=28",
-    "at": "2026-12-14T02:19:42Z",
+    "at": "2026-12-14T19:29:36Z",
     "result": "PASS",
-    "build": "2898670bd1b14560e7c4",
+    "build": "1c1f38a738a9a7361855",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_saved_range.py",
     "margins": []
    }
@@ -2954,9 +2949,9 @@
     "rc": 0,
     "seconds": 0.17,
     "last": "Ripple protocol worst=0 false accepts/refusals limit=0 cases=16",
-    "at": "2026-12-14T02:19:42Z",
+    "at": "2026-12-14T19:29:36Z",
     "result": "PASS",
-    "build": "a20cf9b503f8b1f3b0ff",
+    "build": "f648376dee4f087f9e61",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_range.py",
     "margins": []
    }
@@ -2990,12 +2985,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 1,
-    "seconds": 0.14,
-    "last": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/ClaudeWork/build/rimworld-source/1.6.4871/Assembly-CSharp/Verse/Verb.cs'",
-    "at": "2026-12-14T02:19:42Z",
-    "result": "FAIL",
-    "build": "38ddca9b922165b226ba",
+    "rc": 0,
+    "seconds": 4.54,
+    "last": "{\"native_body_sha256\": {\"designator\": \"7257dee6e5fe41a3a76a43538d6a7cc5c750f3c5fb7232091e590556f832509d\", \"params\": \"9f495b8d87ab93571cfb1c62f4760899b5102c10145ff2b38d6f24269dacc9bf\", \"verb\": \"7d3844c794265bc6761aa8a3543e59cb552a16daaff0721e28685822cc4a21d7\", \"worker\": \"088557a826605408c27c6ebc926c52464d35bc28d333d7d7612c92ba4d6d190d\"}, \"shipped_policy\": \"/home/mandrake/rm/runs/clones/RIMMANDRAKE_RERUN_LEANINGSCRUB_CERTIFICATE.det/src/RimMandrake/LeaningScrub/Source/Kernel/RM_RippleTargetingKernel.cs\", \"source_paths\": {\"designator\": \"/mnt/d/ClaudeWork/build/rimworld-source/1.7.5028/Assembly-CSharp/RimWorld/Designator_Hunt.cs\", \"params\": \"/mnt/d/ClaudeWork/build/rimworld-source/1.7.5028/Assembly-CSharp/RimWorld/TargetingParameters.cs\", \"verb\": \"/mnt/d/ClaudeWork/build/rimworld-source/1.7.5028/Assembly-CSharp/Verse/Verb.cs\", \"worker\": \"/mnt/d/ClaudeWork/build/rimworld-source/1.7.5028/Assembly-CSharp/RimWorld/WorkGiver_HunterHunt.cs\"}, \"version\": \"1.7.5028\"}",
+    "at": "2026-12-14T19:29:41Z",
+    "result": "PASS",
+    "build": "472a882dbd660b1f5ceb",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_targeting.py",
     "margins": []
    }
@@ -3022,15 +3017,14 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "build": "cf3cc14d75da10a4a2a1",
-    "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_native_compile.py",
     "rc": 0,
-    "seconds": 5.7,
+    "seconds": 6.46,
     "last": "native Ripple API worst=0 unresolved signatures limit=0 cases=2",
-    "at": "2026-12-12T21:39:21Z",
-    "log": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-autobuild-leanings-e5c63626-1797070209/design/concepts/LeaningScrub/version/evidence/offline_runs/selftest_ripple_native_compile.txt.gz",
+    "at": "2026-12-14T19:29:47Z",
     "result": "PASS",
-    "reused": true
+    "build": "c5b1442ace01d8895d7d",
+    "command": "python3 src/RimMandrake/LeaningScrub/selftest_ripple_native_compile.py",
+    "margins": []
    }
   },
   "T_VINE_STARTUP": {
@@ -3082,11 +3076,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.15,
+    "seconds": 0.09,
     "last": "native startup transport worst=0 false restart/stamp accepts; limit=0; cases=22",
-    "at": "2026-12-14T02:19:43Z",
+    "at": "2026-12-14T19:29:47Z",
     "result": "PASS",
-    "build": "0e8723636cc08e9fe469",
+    "build": "410d5e217bfcd2bb2285",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_startup.py",
     "margins": []
    }
@@ -3204,12 +3198,12 @@
    "mods": [],
    "runs_today": {
     "ran": true,
-    "rc": 1,
-    "seconds": 0.22,
-    "last": "Sweetline native saved protocol worst=1; limit=0; cases=18",
-    "at": "2026-12-14T02:19:43Z",
-    "result": "FAIL",
-    "build": "3be53469b5a480fb9d77",
+    "rc": 0,
+    "seconds": 0.24,
+    "last": "Sweetline native saved protocol worst=0; limit=0; cases=19",
+    "at": "2026-12-14T19:29:48Z",
+    "result": "PASS",
+    "build": "50caf519aab63d5857ec",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_sweetline_range.py",
     "margins": []
    }
@@ -3325,11 +3319,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.35,
-    "last": "loaded payload protocol worst=0 false accepts/refusals limit=0 cases=14",
-    "at": "2026-12-14T02:19:43Z",
+    "seconds": 0.42,
+    "last": "loaded payload protocol worst=0 false accepts/refusals limit=0 cases=15",
+    "at": "2026-12-14T19:29:48Z",
     "result": "PASS",
-    "build": "91dbac4487b5ccbafaba",
+    "build": "d76a19b3aebd2d8a68fe",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_loaded_payload_range.py",
     "margins": []
    }
@@ -3456,11 +3450,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.47,
+    "seconds": 0.95,
     "last": "persistence instruments worst=0 false accepts/refusals limit=0 cases=15",
-    "at": "2026-12-14T02:19:45Z",
+    "at": "2026-12-14T19:29:49Z",
     "result": "PASS",
-    "build": "96057517558fe240b411",
+    "build": "ca0657e4bf98b9976063",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_persistence_cycles.py",
     "margins": []
    }
@@ -3595,11 +3589,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.15,
+    "seconds": 0.75,
     "last": "native Weeper instrument worst=0 false pool/pollution accepts; limit=0; cases=9",
-    "at": "2026-12-14T02:19:46Z",
+    "at": "2026-12-14T19:29:50Z",
     "result": "PASS",
-    "build": "16884a8e8af5b515d420",
+    "build": "2ff7924e6ee57b2f4313",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_vine_rooms_range.py",
     "margins": []
    }
@@ -3629,11 +3623,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 10.98,
+    "seconds": 8.25,
     "last": "weather range protocol worst=0 failed cases; limit=0; cases=25; wind_generator=400",
-    "at": "2026-12-14T02:19:57Z",
+    "at": "2026-12-14T19:29:58Z",
     "result": "PASS",
-    "build": "82c424be0ca3f13156b1",
+    "build": "fc58a87b43dca2bb0ec4",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_weather_plain_range.py",
     "margins": []
    }
@@ -3664,10 +3658,10 @@
     "ran": true,
     "rc": 0,
     "seconds": 0.21,
-    "last": "home route protocol worst=0 failed promises; limit=0; cases=15",
-    "at": "2026-12-14T02:19:57Z",
+    "last": "home route protocol worst=0 failed promises; limit=0; cases=16",
+    "at": "2026-12-14T19:29:58Z",
     "result": "PASS",
-    "build": "84ced3b8be0c5f07b828",
+    "build": "378307e045879caf665a",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_routes_range.py",
     "margins": []
    }
@@ -3697,11 +3691,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.33,
+    "seconds": 0.24,
     "last": "home workload worst=0 false accepts/missing protocol; limit=0; cases=6",
-    "at": "2026-12-14T02:19:57Z",
+    "at": "2026-12-14T19:29:58Z",
     "result": "PASS",
-    "build": "a1ec75f87777f7053402",
+    "build": "f7cc0f88c893f5132d2a",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_workload_range.py",
     "margins": []
    }
@@ -3731,11 +3725,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.43,
-    "last": "home growth producer worst=0 missing/unsafe protocols; limit=0; cases=10",
-    "at": "2026-12-14T02:19:58Z",
+    "seconds": 0.27,
+    "last": "home growth producer worst=0 missing/unsafe protocols; limit=0; cases=11",
+    "at": "2026-12-14T19:29:59Z",
     "result": "PASS",
-    "build": "79ddce05997fffbd7992",
+    "build": "dc41ba15cdbf995af010",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_growth_range.py",
     "margins": []
    }
@@ -3824,11 +3818,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.3,
-    "last": "home wind worst=0 false accepts/missing protocol; limit=0; cases=3",
-    "at": "2026-12-14T02:19:58Z",
+    "seconds": 10.03,
+    "last": "home wind worst=0 false accepts/missing protocol; limit=0; cases=5",
+    "at": "2026-12-14T19:30:09Z",
     "result": "PASS",
-    "build": "eb05cd121d971164b6fd",
+    "build": "0e6fc814e46f2025578f",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_wind_range.py",
     "margins": []
    }
@@ -3859,11 +3853,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.12,
+    "seconds": 0.15,
     "last": "home composite worst=0 ownership/protocol faults; limit=0; cases=3",
-    "at": "2026-12-14T02:19:58Z",
+    "at": "2026-12-14T19:30:09Z",
     "result": "PASS",
-    "build": "31549ac3aba947f415e6",
+    "build": "44ca8f0f7089572154cc",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_home_scene_range.py",
     "margins": []
    }
@@ -3893,11 +3887,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.13,
+    "seconds": 0.18,
     "last": "loaded map flight gate worst=0 broken protocols; limit=0; cases=6",
-    "at": "2026-12-14T02:19:59Z",
+    "at": "2026-12-14T19:30:09Z",
     "result": "PASS",
-    "build": "9d8da6f9a83b703926e9",
+    "build": "0847464cdd6b4aa3a670",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_loaded_map_flights.py",
     "margins": []
    }
@@ -3930,11 +3924,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.16,
+    "seconds": 1.19,
     "last": "stall forms collection worst=0 false accepts/missing seams; limit=0; cases=537",
-    "at": "2026-12-14T02:20:01Z",
+    "at": "2026-12-14T19:30:10Z",
     "result": "PASS",
-    "build": "d11c5240b81dd60c9761",
+    "build": "fed3ee96e8f3f3c842e8",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_stall_forms_producer.py",
     "margins": []
    }
@@ -3970,11 +3964,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 13.9,
+    "seconds": 9.14,
     "last": "ecology saved range worst=0 broken protocols; limit=0; cases=18",
-    "at": "2026-12-14T02:20:15Z",
+    "at": "2026-12-14T19:30:19Z",
     "result": "PASS",
-    "build": "49d192dbdb1d12a1617f",
+    "build": "126d158c64c7fe0a5a2d",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_ecology_range.py",
     "margins": []
    }
@@ -4041,11 +4035,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 6.15,
+    "seconds": 2.7,
     "last": "fire family protocol worst=0 false accepts/refusals limit=0 cases=13",
-    "at": "2026-12-14T02:20:21Z",
+    "at": "2026-12-14T19:30:22Z",
     "result": "PASS",
-    "build": "cbbb906002326ef43443",
+    "build": "3f20199272dea8c9d302",
     "command": "python3 src/RimMandrake/LeaningScrub/selftest_fire_family_range.py",
     "margins": []
    }
@@ -7472,11 +7466,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.51,
+    "seconds": 0.27,
     "last": "scene_route_observer.route_observer_reconstructs_and_rejects_corruption PASS",
-    "at": "2026-12-14T02:20:21Z",
+    "at": "2026-12-14T19:30:22Z",
     "result": "PASS",
-    "build": "f92e2a1d880083f9aea8",
+    "build": "0fd1d253f12c91ff09a2",
     "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_route_observer",
     "margins": []
    }
@@ -7556,11 +7550,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.34,
+    "seconds": 0.18,
     "last": "scene_economy_observer.economy_observer_rejects_corruption PASS",
-    "at": "2026-12-14T02:20:22Z",
+    "at": "2026-12-14T19:30:23Z",
     "result": "PASS",
-    "build": "80caa567f086f8d6fbd7",
+    "build": "4f0faed6525c755db30d",
     "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_economy_observer",
     "margins": []
    }
