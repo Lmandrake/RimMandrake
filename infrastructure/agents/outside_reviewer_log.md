@@ -13517,3 +13517,12 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole beside `JawaBenchPathCore.cs`, `JawaBenchHandsCore.cs`, `JawaBenchHands.cs`, `selftest_run_until.py`, and `RunUntilSelfTest/Program.cs`. Verified `boundary_check.py` (24/24 promises), `style_door.py` (GREEN), and all 7 linked paths exist. Verified `code_review_status.py check` reads CLEAN on all three C# files, running `selftest_run_until.py` with all plants and `selftest_deviation_record.py`. Ran `selftest_run_until.py --no-plants` (26/26 checks passed, including `bind_index_walks_the_maps_once_and_never_differs`). Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2686 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE maturation-dispatch-config (1 file)   Sun Dec 13 20:24:29 PST 2026
+- files: src/RimMandrake/rimflow/maturation_dispatch.json
+- result: CLEAN
+- what: Read `maturation_dispatch.json` whole beside `tick-names-steve-games/boundary.md`, `one-blind-round-new-tests/boundary.md`, `maturation_dispatch.py`, `game_names.py`, and `game_instance.py`. Verified `host_games` (`stevedesktop`, `stevedesktop.b`, `stevedesktop.c`) resolves cleanly to Steve1, Steve2, and Steve3 through `game_names` and `maturation_dispatch.host_games`. Ran `code_review_status.py check` (CLEAN across both pages) and `style_door.py` (GREEN). Ran `selftest_tick_names_steve_games.py` (0 failed, 4/4 mutants caught), `selftest_drivers_hold_steve_games.py` (0 failed), `selftest_blind_one_round.py` (0 failed), `selftest_game_names.py` (PASS), and `selftest_control_settings.py` (45/45 passed). Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2686 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
