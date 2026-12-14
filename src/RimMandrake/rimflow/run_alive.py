@@ -1161,7 +1161,6 @@ def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None,
         if not dry:
             _write(relayed_path(unit, root), rec)
     if not dry:
-        os.makedirs(os.path.dirname(hp), exist_ok=True)
         _write(hp, {"host": name, "looked_at": now, "ok": True, "why": None, "units": sorted(looks)})
         for p in glob.glob(relayed_path("rm-*", root)):       # a job the host no longer reports: its file goes
             got, _ = _try(read_relayed, os.path.basename(p)[:-5], root)
