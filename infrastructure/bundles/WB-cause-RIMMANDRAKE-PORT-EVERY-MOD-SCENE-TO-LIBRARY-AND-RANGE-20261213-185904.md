@@ -103,3 +103,4 @@ Fixed: the caravan crew fled and lay downed again with the wildlife gone: the st
 the chain now applies the journey's hold (_hold_after_load). sc_repair_needs_ground's idle colonist (2 of 3 rehearsals):
 theory, a random Construction skill under the factory floor's prerequisite (not read: the mod files could not be searched
 from this host); _colonist now sets Construction 10 (as JOURNEY_SKILLS) and the floor's fail names the skill.
+- Read after the landing (background grep of the factory mod's TerrainDefs): VFEF_FactoryFloor has constructionSkillPrerequisite 3, costList Steel 5, research VFE_BasicFactories. The theory of 44b31b1a51 holds: a colonist rolled under 3 Construction could not build the floor.
