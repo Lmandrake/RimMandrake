@@ -2649,6 +2649,9 @@ def scorchfruit_produces(t):
                 _fail("could not spawn a harvester colonist")
             if not plants:
                 _fail("set_plants placed no RM_FE_Plant_ScorchFruit in %s" % _rs(rect))
+            # HARNESS (visit 2, sfp_v2, 2026-12-13): a spawned colonist at Plants 0 wastes a harvest 4 times in 10
+            # (PlantHarvestYield 0.6), so three wasted pods read as a missing yield. Pinned, no pod is wasted.
+            _pin_harvester(t, cid)
             t.bridge_call("jawa/designate_batch", action="add", designation="HarvestPlant",
                           rect=_rs(rect))
             # The first order must interrupt: queued behind a sleeper it never starts. A colonist's harvest can fail

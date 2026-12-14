@@ -2614,6 +2614,62 @@ def test_census_probe_spot_takes_one_of_many_2026_12_10():
           [l.strip() for l in body.splitlines() if "limit=1" in l])
 
 
+def test_scorchfruit_harvester_wastes_no_pod_2026_12_13():
+    """sc_scorchfruit's scorchfruit_produces FAILed on visit 2 (sfp_v2, ArchBig, 2026-12-13): three pods were taken and no
+    RM_FE_ScorchFruitYield appeared. The chain's own spawned harvester kept its random Plants skill; vanilla's
+    PlantHarvestYield is 0.6 at Plants 0, and a harvest roll over it wastes the pod (40% each, three in a row about 6%).
+    The harvester's Plants is now pinned (_pin_harvester, level 10: yield 1.01, no waste) before the first harvest order,
+    so the row reads the mod's yield, not the colonist's roll. Runs the real chain body on a recording fake."""
+    import contextlib
+    v = _load_validation("pyre_validation_sfp_pin")
+    calls = []
+
+    class _S(object):
+        pass
+
+    class _T(object):
+        session = _S()
+        upstream_failed = False
+        anchor = (100, 100)
+
+        def clear_area(self, **kw):
+            calls.append(("clear_area", kw))
+
+        def spawn_pawn(self, kind, **kw):
+            calls.append(("spawn_pawn", kind))
+            return "Colonist_1"
+
+        def bridge_call(self, tool, **kw):
+            calls.append((tool, kw))
+            if tool == "jawa/set_pawn_skill":
+                return {"success": True, "readBackMatches": True, "before": 0}
+            return {}
+
+        def screenshot(self, **kw):
+            pass
+
+    pods = [{"id": "RM_FE_Plant_ScorchFruit%d" % i} for i in range(3)]
+    saved = {k: getattr(v, k) for k in ("_comp", "_pad", "_isolate", "_plants", "_wait", "_note", "_things", "_rect")}
+    v._comp = lambda t, name, **kw: contextlib.nullcontext()
+    v._pad = v._isolate = v._plants = v._wait = v._note = lambda *a, **kw: None
+    v._rect = lambda t, size=6, dx=0, dz=0: (100, 100, size, size)
+    v._things = lambda t, d, rect=None, limit=500, **kw: list(pods) if d == "RM_FE_Plant_ScorchFruit" else []
+    try:
+        try:
+            v.scorchfruit_produces.__wrapped__(_T())
+        except v.ExpectationFailed:
+            pass        # the fake's pods never go: the chain stops at its own FAIL after the harvest orders
+    finally:
+        for k, f in saved.items():
+            setattr(v, k, f)
+    names = [c[0] for c in calls]
+    pin = [i for i, c in enumerate(calls) if c[0] == "jawa/set_pawn_skill" and c[1].get("skill") == "Plants"
+           and c[1].get("level", 0) >= 8]
+    order = [i for i, c in enumerate(calls) if c[0] == "jawa/ordered_job" and c[1].get("jobDef") == "Harvest"]
+    check("scorchfruit_produces: the harvester's Plants is pinned at 8 or more (PlantHarvestYield >= 1.0) before its "
+          "first harvest order", pin and order and pin[0] < order[0], names)
+
+
 def main():
     for t in (test_tier, test_manifests_match_suite, test_defaults_match_source, test_gate_a, test_gate_b,
               test_gate_c, test_bridge_release_readback, test_site_pure, test_site_build, test_site_offsite_refused, test_site_roster_on_main_thread, test_offsite_note_on_main_thread, test_burn_line_shelter_sealed_2026_12_10, test_r6_shelter_walk_fits_client_timeout_2026_12_10, test_naming_dialog_lesson, test_plan_refuses_on_gate_b,
@@ -2630,7 +2686,8 @@ def main():
               test_gate_a_dates_this_games_own_start_2026_12_10,
               test_settle_holds_the_opening_front_2026_12_10, test_settle_restores_clock_on_refusal,
               test_mapgen_log_reads_this_games_log_2026_12_10,
-              test_census_probe_spot_takes_one_of_many_2026_12_10):
+              test_census_probe_spot_takes_one_of_many_2026_12_10,
+              test_scorchfruit_harvester_wastes_no_pod_2026_12_13):
         try:
             t()
         except Exception as ex:
