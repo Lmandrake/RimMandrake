@@ -156,7 +156,10 @@ This run cut the crops with `walk_look.crops()` from the copied captures and rea
 ## What was not measured
 
 - Only FlowWorks's look 2, one model (opus), one brief text. GimmeSomeSlack and look 1 were not re-judged.
-- The grouping of faults into defects is one reader's reading; no second reader checked it.
+- The grouping of faults into defects is one reader's reading. On 2026-12-14 the walk look's own grouping reader
+  (`walk_look.defects`, one Opus reader per station) grouped the same faults once: 153 defects, 59, 37 and 57 named by
+  3, 2 and 1 looks; pairwise agreement with `defects.txt` precision 0.90, recall 0.945 (`group_measure.py` and
+  `group_measure.json` beside the faults).
 - Step 4 looked at 10 of the 50 one-look defects only. The 2-of-3 and 3-of-3 defects were not looked at, except the
   battery at station 92.
 - Step 4 checks that the thing is in the picture. Step 4 does not check that the user would call the thing a fault.

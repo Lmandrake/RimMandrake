@@ -16,9 +16,10 @@ several live games.
 - Stage every walk and look with `python3 src/RimMandrake/Utils/walk_stage.py <Mod> --game <game> --despite-hold "the user's walk"` (`--config <F>`
   for another save; passes the pipe hold above). `walk_stage.py` sets the mod list, restarts, loads, pauses and labels each station: write each
   `test_now` in `walk_stage.json` first. Use no other loader.
-- A green table says nothing of the picture. `walk_stage.py` prints READY only after a fresh judge read close tiles of
-  every station with its LOOK and TEST NOW lines and named no fault; else NOT READY lists each fault with its tile
-  (`walk_look.md` in the capture folder). Never show a NOT READY or a `STAGED` (`--stage-only`) walk to the user. Fix
+- A green table says nothing of the picture. `walk_stage.py` prints READY only after fresh judges read close tiles of
+  every station with its LOOK and TEST NOW lines in `walk_look.passes` independent passes and no pass named a fault;
+  else NOT READY lists each defect with its tile and how many passes named it (`walk_look.md` in the capture folder).
+  Read a look's progress from the last look's defects that it still names, never from two fault counts. Never show a NOT READY or a `STAGED` (`--stage-only`) walk to the user. Fix
   the faults, or look again at the same captures: `python3 src/RimMandrake/rimflow/walk_look.py judge <capture folder>`.
   Page: `design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md`.
 - Offer a mod's walk only when this arrival's look record reads READY on the build of now

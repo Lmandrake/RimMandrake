@@ -2218,13 +2218,17 @@ WALK_CONFIG_TASK = (
     "stage the walk yourself and take no game: the tick's walk-look unit stages it on a free game and a fresh judge "
     "looks before the mod reaches his walk.")
 WALK_FAULTS_TASK = (
-    "A fresh judge looked at close captures of every station of %(mod)s's walk (walk_stage.py, then walk_look.py) and "
-    "read NOT READY on the build of now. Fix each fault below in the mod (or in its walk config when the fault is the "
+    "Fresh judges looked at close captures of every station of %(mod)s's walk (walk_stage.py, then walk_look.py, in "
+    "independent passes) and read NOT READY on the build of now: %(summary)s. The list below is every defect that any "
+    "pass named, those named by the most passes first, grouped by kind. A defect named by one pass is as real as the "
+    "others (10 of 10 such defects drawn on 2026-12-13 were in the pictures; a judge misses, it does not invent): fix "
+    "each one. A KIND line names the stations where that kind of defect was named: look for the same kind at their "
+    "sibling stations and fix it there too. Fix each defect in the mod (or in its walk config when the defect is the "
     "staging's), test first where an offline test can show it, and land with ./publish. The record: %(path)s; the "
     "capture folder with the tiles and walk_look.md: %(captures)s (on the machine that ran it, %(game)s's host; reach "
     "Archmagi with `ssh mandrake@archmagi-wsl`). Do not stage the walk or judge it yourself: the fix changes the build, "
-    "and the tick's walk-look unit stages and looks again. A fault you find is the judge's error, not the mod's: say so "
-    "with the tile and what it shows in a named item caused by this item, and change nothing for it.\n\nThe faults:\n%(lines)s")
+    "and the tick's walk-look unit stages and looks again. A defect you find is the judge's error, not the mod's: say so "
+    "with the tile and what it shows in a named item caused by this item, and change nothing for it.\n\nThe defects:\n%(lines)s")
 
 
 def _faults_run_live(s, f, rec, lines):
@@ -2272,11 +2276,14 @@ def walk_look_route(root, row, ver, fx_walk_look=None, s=None, f=None):
         return True
     if wl.get("state") == "NOT READY" and rec.get("build") == bn:
         lines = wl.get("lines") or []
+        import walk_look as WL
+        summary = WL.look_summary(rec)      # the look's defects by named_by, never a count to set beside another look's
         _steward(row, "walk_look_faults", "%s|%s|walk_look_faults|%s" % (ver, stage, _h([bn] + lines)),
-                 "a fresh judge's look at %s's walk reads NOT READY on the build of now (%d line(s)): the mod's builder "
-                 "fixes them, then the tick looks again" % (mod, len(lines)),
+                 "a fresh judge's look at %s's walk reads NOT READY on the build of now (%s): the mod's builder "
+                 "fixes them, then the tick looks again" % (mod, summary),
                  WALK_FAULTS_TASK % {"mod": mod, "path": wl.get("path"), "captures": rec.get("captures"),
-                                     "game": rec.get("game"), "lines": "\n".join("- %s" % x for x in lines)})
+                                     "game": rec.get("game"), "summary": summary,
+                                     "lines": "\n".join("- %s" % x for x in lines)})
         return True
     if wl.get("state") == "NOT READY" and rec.get("build"):
         who, unread = _faults_run_live(s, f, rec, wl.get("lines") or [])

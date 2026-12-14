@@ -1095,7 +1095,7 @@ def t_archmagi_sends_one_whole_copy(tmp):
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "machine-closed", "router-waiting-starts",
                      "mod-auto-max-live", "seat-window-models", "role-models", "role-model-fresh-reader-claude", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
-                     "steering-bundles", "steering-restart", "steering-version-rounds"):
+                     "steering-bundles", "steering-restart", "steering-version-rounds", "steering-walk-look"):
             S.migrate(step, root=stage, p=db)
         t0 = 1800000000.0
         scope, until = "item:SELFTEST_TIMED_OFF", t0 + 600
@@ -1261,7 +1261,7 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "machine-closed", "router-waiting-starts",
                      "mod-auto-max-live", "seat-window-models", "role-models", "role-model-fresh-reader-claude", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
-                     "steering-bundles", "steering-restart", "steering-version-rounds"):
+                     "steering-bundles", "steering-restart", "steering-version-rounds", "steering-walk-look"):
             S.migrate(step, root=stage, p=db)
         snap_file = tmp / "snapshot.json"
         now = time.time()

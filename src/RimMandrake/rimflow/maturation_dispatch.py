@@ -4926,7 +4926,8 @@ def walk_look_record(mod, n, rc, last, look, build, bwhy, sha, game, out, unit, 
     """-> the walk look record the unit lands (maturation.WALK_LOOK), from walk_stage.py's exit, its last line and the
     look's walk_look.json (or None). READY only on exit 0 with a READY look; NOT READY from the look's faults, or from
     a staging step that failed before the look (a staging fault is the builder's); else COULD NOT LOOK (a NOT READY that
-    names no fault included: its steward would have nothing to fix)."""
+    names no fault included: its steward would have nothing to fix). It keeps the look's WALK_LOOK_KEEP: its defects
+    with named_by, its passes' states and how many of the last look's defects it still names."""
     look = look if isinstance(look, dict) else None
     if build is None:
         state, lines, why = "COULD NOT LOOK", [], "the build that was staged could not be read: %s" % bwhy
@@ -4938,8 +4939,22 @@ def walk_look_record(mod, n, rc, last, look, build, bwhy, sha, game, out, unit, 
         state, lines, why = "NOT READY", [" ".join(str(last).split())], "a staging step failed before the look"
     else:
         state, lines, why = "COULD NOT LOOK", [], "walk_stage.py exit %s: %s" % (rc, last or "(no output)")
-    return {"mod": mod, "arrival": n, "state": state, "lines": lines, "why": why, "build": build, "sha": sha,
-            "game": _GN.show(game), "captures": out, "model": (look or {}).get("model"), "unit": unit, "at": at}
+    rec = {"mod": mod, "arrival": n, "state": state, "lines": lines, "why": why, "build": build, "sha": sha,
+           "game": _GN.show(game), "captures": out, "model": (look or {}).get("model"), "unit": unit, "at": at}
+    if look and look.get("passes"):     # the look's defects, passes and carry (a one-pass record has none: it reads as before)
+        rec.update({k: look.get(k) for k in WALK_LOOK_KEEP})
+    return rec
+
+
+# what the landed record keeps of the look (walk_look.py): the defects with named_by, the passes, the last look's carry
+WALK_LOOK_KEEP = ("passes", "pass_states", "defects", "named_by", "carried", "could_not_look", "last", "tokens")
+
+
+def walk_look_subject(mod, rec, game):
+    """The landing's subject line: the look's state and its defects by named_by with the last look's defects it still
+    names (walk_look.look_summary), never a line count to set beside another look's."""
+    import walk_look as WL
+    return "maturation: %s's walk look reads %s on %s: %s" % (mod, rec["state"], _GN.show(game), WL.look_summary(rec))
 
 
 def walk_look_worker(mod, game, unit, seat="BENCH", runner=subprocess.run, take=None, now=time.time, showings=None):
@@ -4975,8 +4990,7 @@ def walk_look_worker(mod, game, unit, seat="BENCH", runner=subprocess.run, take=
             res["look"] = rec_["state"]
             M.write_text(clone, mod, p, json.dumps(rec_, indent=1) + "\n")
             rp = M.rel(mod, p)
-            land = runner([DS.LAND, "-m", "maturation: %s's walk look reads %s on %s (%d line(s))" % (
-                mod, rec_["state"], _GN.show(game), len(rec_["lines"])), rp], cwd=clone, capture_output=True,
+            land = runner([DS.LAND, "-m", walk_look_subject(mod, rec_, game), rp], cwd=clone, capture_output=True,
                 text=True, stdin=subprocess.DEVNULL, env=dict(os.environ, LAND_REPO=clone))  # bounded by the unit's RuntimeMaxSec
             m = re.search(r"PUBLISHED\s+([0-9a-f]{7,40})", land.stdout or "")
             if land.returncode == 0 and m:

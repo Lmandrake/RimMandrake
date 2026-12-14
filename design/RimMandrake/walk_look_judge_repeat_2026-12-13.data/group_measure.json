@@ -1,0 +1,1421 @@
+{
+ "reader": true,
+ "defects": 153,
+ "named_by": {
+  "3": 59,
+  "2": 37,
+  "1": 57
+ },
+ "hand": {
+  "defects": 142,
+  "3": 54,
+  "2": 38,
+  "1": 50
+ },
+ "pairs": {
+  "hand": 236,
+  "mine": 247,
+  "both": 223,
+  "precision": 0.903,
+  "recall": 0.945
+ },
+ "by_reader": 31,
+ "by_cells": 3,
+ "by_cells_why": {},
+ "tokens": 523370,
+ "seconds": 38,
+ "groups": [
+  {
+   "station": "1",
+   "thing": "stair block west wall in dry half missing face band, leaving a lone foot wedge",
+   "kind": "mismatch",
+   "faults": [
+    "A1.1",
+    "A1.2",
+    "A1.4",
+    "B1.1",
+    "C1.1"
+   ]
+  },
+  {
+   "station": "1",
+   "thing": "higher floor's west face at moat has no face band",
+   "kind": "mismatch",
+   "faults": [
+    "A1.3",
+    "C1.2"
+   ]
+  },
+  {
+   "station": "1",
+   "thing": "raised blocks in water end their corners in two ways, bevelled feet vs square drowned",
+   "kind": "mismatch",
+   "faults": [
+    "A1.5",
+    "A1.6",
+    "A1.7",
+    "B1.4",
+    "C1.4"
+   ]
+  },
+  {
+   "station": "1",
+   "thing": "pale wedges show through water under the island's bottom corners",
+   "kind": "layering",
+   "faults": [
+    "B1.4",
+    "C1.4"
+   ]
+  },
+  {
+   "station": "1",
+   "thing": "pale corner tails show through water under the channel blocks",
+   "kind": "layering",
+   "faults": [
+    "B1.2"
+   ]
+  },
+  {
+   "station": "1",
+   "thing": "pointed wedge hangs below the step lips' outside corners",
+   "kind": "overrun",
+   "faults": [
+    "A1.8",
+    "B1.7",
+    "C1.8"
+   ]
+  },
+  {
+   "station": "1",
+   "thing": "Mel's pit deeper water lighter than shallow water",
+   "kind": "mismatch",
+   "faults": [
+    "A1.9",
+    "B1.9",
+    "C1.5"
+   ]
+  },
+  {
+   "station": "1",
+   "thing": "stair 6 m water lighter than 4 m water",
+   "kind": "mismatch",
+   "faults": [
+    "B1.3"
+   ]
+  },
+  {
+   "station": "1",
+   "thing": "pit outer rim edges lack the lip band",
+   "kind": "mismatch",
+   "faults": [
+    "A1.10",
+    "B1.8",
+    "C1.7"
+   ]
+  },
+  {
+   "station": "1",
+   "thing": "black edge line drawn on top of water at the stair floors",
+   "kind": "layering",
+   "faults": [
+    "C1.3"
+   ]
+  },
+  {
+   "station": "1",
+   "thing": "black edge lines drawn on top of water in Mel's pit",
+   "kind": "layering",
+   "faults": [
+    "C1.6"
+   ]
+  },
+  {
+   "station": "1",
+   "thing": "step floor faces don't meet, leaving a gap of water at the corner",
+   "kind": "overrun",
+   "faults": [
+    "B1.5"
+   ]
+  },
+  {
+   "station": "1",
+   "thing": "rim wall face bends in a wavy curve where depth changes",
+   "kind": "join",
+   "faults": [
+    "B1.6"
+   ]
+  },
+  {
+   "station": "2",
+   "thing": "pit wall shading faint and uneven between sides",
+   "kind": "mismatch",
+   "faults": [
+    "A2.1",
+    "B2.1",
+    "B2.3",
+    "C2.1"
+   ]
+  },
+  {
+   "station": "2",
+   "thing": "colonist in pit not hidden by near rim",
+   "kind": "layering",
+   "faults": [
+    "A2.2",
+    "B2.2"
+   ]
+  },
+  {
+   "station": "3",
+   "thing": "east pit side wall paler than west wall",
+   "kind": "mismatch",
+   "faults": [
+    "A3.1"
+   ]
+  },
+  {
+   "station": "3",
+   "thing": "side wall strips run through north wall band at corners",
+   "kind": "overrun",
+   "faults": [
+    "A3.2"
+   ]
+  },
+  {
+   "station": "3",
+   "thing": "stray pale beige blob outside pit corner",
+   "kind": "art",
+   "faults": [
+    "C3.1"
+   ]
+  },
+  {
+   "station": "4",
+   "thing": null,
+   "kind": null,
+   "faults": [
+    "B4.1",
+    "C4.1"
+   ]
+  },
+  {
+   "station": "5",
+   "thing": "pit east wall and corner unlike the west side",
+   "kind": "mismatch",
+   "faults": [
+    "A5.1",
+    "B5.1",
+    "C5.1"
+   ]
+  },
+  {
+   "station": "5",
+   "thing": "pit west wall ends in an uneven step at the bottom",
+   "kind": "overrun",
+   "faults": [
+    "C5.2"
+   ]
+  },
+  {
+   "station": "6",
+   "thing": "pit back corners: mitre on left only, none on right",
+   "kind": "join",
+   "faults": [
+    "A6.1",
+    "B6.1",
+    "C6.1"
+   ]
+  },
+  {
+   "station": "6",
+   "thing": "pit east wall shade differs from west wall",
+   "kind": "mismatch",
+   "faults": [
+    "A6.2",
+    "B6.1",
+    "C6.1"
+   ]
+  },
+  {
+   "station": "6",
+   "thing": "colonist in pit unshaded, looks pasted on",
+   "kind": "mismatch",
+   "faults": [
+    "A6.3"
+   ]
+  },
+  {
+   "station": "7",
+   "thing": "pit top-right corner lacks mitre seam, right wall mismatched",
+   "kind": "join",
+   "faults": [
+    "A7.1",
+    "B7.1",
+    "C7.1"
+   ]
+  },
+  {
+   "station": "7",
+   "thing": "colonist body squeezed narrower than head",
+   "kind": "mismatch",
+   "faults": [
+    "B7.2"
+   ]
+  },
+  {
+   "station": "8",
+   "thing": null,
+   "kind": null,
+   "faults": [
+    "A8.1",
+    "B8.1",
+    "C8.1"
+   ]
+  },
+  {
+   "station": "26",
+   "thing": "gate post knob sticks up past canal top edge",
+   "kind": "overrun",
+   "faults": [
+    "A26.1",
+    "B26.2",
+    "C26.2"
+   ]
+  },
+  {
+   "station": "26",
+   "thing": "canal outlined by plain black placeholder rectangle",
+   "kind": "art",
+   "faults": [
+    "A26.2",
+    "B26.1",
+    "C26.1"
+   ]
+  },
+  {
+   "station": "26",
+   "thing": "water half shows light inner band unlike dry half",
+   "kind": "mismatch",
+   "faults": [
+    "A26.3",
+    "B26.3"
+   ]
+  },
+  {
+   "station": "26",
+   "thing": "dark soil patches with hard cell-aligned edges",
+   "kind": "art",
+   "faults": [
+    "B26.4"
+   ]
+  },
+  {
+   "station": "27",
+   "thing": null,
+   "kind": null,
+   "faults": [
+    "A27.1",
+    "B27.1"
+   ]
+  },
+  {
+   "station": "28",
+   "thing": "sluice gate north post sticks past canal edge",
+   "kind": "overrun",
+   "faults": [
+    "A28.1",
+    "B28.1",
+    "C28.1"
+   ]
+  },
+  {
+   "station": "28",
+   "thing": "sluice gate pieces mismatched carved post vs plain block",
+   "kind": "mismatch",
+   "faults": [
+    "A28.2",
+    "C28.2"
+   ]
+  },
+  {
+   "station": "28",
+   "thing": "canal drawn as flat outlined placeholder box",
+   "kind": "art",
+   "faults": [
+    "A28.3",
+    "B28.2"
+   ]
+  },
+  {
+   "station": "28",
+   "thing": "square hard-edged patches on dirt beside canal",
+   "kind": "art",
+   "faults": [
+    "A28.4"
+   ]
+  },
+  {
+   "station": "31",
+   "thing": "stray orange drawbridge slivers loose on east shore",
+   "kind": "art",
+   "faults": [
+    "A31.1",
+    "B31.1",
+    "C31.1"
+   ]
+  },
+  {
+   "station": "31",
+   "thing": "drain channel narrower than rim cut, ends in grey line",
+   "kind": "mismatch",
+   "faults": [
+    "A31.2",
+    "B31.2",
+    "C31.2"
+   ]
+  },
+  {
+   "station": "31",
+   "thing": "winch rope enters post side with no fitting",
+   "kind": "join",
+   "faults": [
+    "A31.3"
+   ]
+  },
+  {
+   "station": "31",
+   "thing": "upper drawbridge post pale, grainless, unlike lower post",
+   "kind": "mismatch",
+   "faults": [
+    "A31.4",
+    "B31.3"
+   ]
+  },
+  {
+   "station": "31",
+   "thing": "drain pit NE rim corner lacks bevel seam",
+   "kind": "join",
+   "faults": [
+    "A31.5",
+    "C31.3"
+   ]
+  },
+  {
+   "station": "31",
+   "thing": "moat north rim corners mitred differently",
+   "kind": "join",
+   "faults": [
+    "C31.3"
+   ]
+  },
+  {
+   "station": "60",
+   "thing": "pylon masts clean white, not rusty like the bridge",
+   "kind": "mismatch",
+   "faults": [
+    "A60.1",
+    "B60.1",
+    "C60.1"
+   ]
+  },
+  {
+   "station": "60",
+   "thing": "anchor boxes plain clean grey with no rust",
+   "kind": "mismatch",
+   "faults": [
+    "A60.2",
+    "B60.1",
+    "C60.2"
+   ]
+  },
+  {
+   "station": "60",
+   "thing": "stray black rectangle outline around the pit",
+   "kind": "art",
+   "faults": [
+    "B60.2",
+    "C60.3"
+   ]
+  },
+  {
+   "station": "61",
+   "thing": "right-end hanger rod runs too far across the deck",
+   "kind": "overrun",
+   "faults": [
+    "A61.1",
+    "B61.4"
+   ]
+  },
+  {
+   "station": "61",
+   "thing": "pit drawn with a plain black placeholder outline",
+   "kind": "art",
+   "faults": [
+    "B61.1",
+    "C61.3"
+   ]
+  },
+  {
+   "station": "61",
+   "thing": "backstays thinner and plainer than the main cables",
+   "kind": "mismatch",
+   "faults": [
+    "B61.2",
+    "C61.1"
+   ]
+  },
+  {
+   "station": "61",
+   "thing": "backstay ends miss the anchor fitting at the block corners",
+   "kind": "overrun",
+   "faults": [
+    "B61.3",
+    "C61.2"
+   ]
+  },
+  {
+   "station": "62",
+   "thing": "near cable drawn behind colonist while near railing is in front",
+   "kind": "layering",
+   "faults": [
+    "A62.1",
+    "B62.1"
+   ]
+  },
+  {
+   "station": "62",
+   "thing": "colonist outline shows below near railing edge",
+   "kind": "overrun",
+   "faults": [
+    "B62.2"
+   ]
+  },
+  {
+   "station": "62",
+   "thing": "far cable hanger rods run past far railing across deck",
+   "kind": "overrun",
+   "faults": [
+    "C62.1"
+   ]
+  },
+  {
+   "station": "62",
+   "thing": "near cable sags onto walkway without hangers, floats",
+   "kind": "overrun",
+   "faults": [
+    "C62.2"
+   ]
+  },
+  {
+   "station": "63",
+   "thing": "bridge hangers run across the deck instead of ending at its edge",
+   "kind": "overrun",
+   "faults": [
+    "A63.1",
+    "B63.1",
+    "C63.1"
+   ]
+  },
+  {
+   "station": "63",
+   "thing": "stray pale wedge on deck beside colonist",
+   "kind": "art",
+   "faults": [
+    "A63.2",
+    "B63.3"
+   ]
+  },
+  {
+   "station": "63",
+   "thing": "near railing does not cover colonist's legs",
+   "kind": "layering",
+   "faults": [
+    "A63.3"
+   ]
+  },
+  {
+   "station": "63",
+   "thing": "black debug-like rectangle framing the pit",
+   "kind": "art",
+   "faults": [
+    "B63.2",
+    "C63.2"
+   ]
+  },
+  {
+   "station": "63",
+   "thing": "upper and lower anchor cables join abutment differently",
+   "kind": "join",
+   "faults": [
+    "B63.4"
+   ]
+  },
+  {
+   "station": "63",
+   "thing": "pit wall corners and edges shaded inconsistently",
+   "kind": "art",
+   "faults": [
+    "C63.3"
+   ]
+  },
+  {
+   "station": "64",
+   "thing": "south landing pad clean grey, unlike rusty Scrapper deck",
+   "kind": "mismatch",
+   "faults": [
+    "A64.1",
+    "B64.1",
+    "C64.1"
+   ]
+  },
+  {
+   "station": "64",
+   "thing": "chain railings run past pad ends, hang loose unanchored",
+   "kind": "overrun",
+   "faults": [
+    "A64.2",
+    "A64.3",
+    "B64.2",
+    "B64.3",
+    "C64.3"
+   ]
+  },
+  {
+   "station": "64",
+   "thing": "cream-white rail bars beside chains, wrong material",
+   "kind": "mismatch",
+   "faults": [
+    "A64.4",
+    "B64.4",
+    "C64.2"
+   ]
+  },
+  {
+   "station": "65",
+   "thing": "north end railing cables run past the landing and end loose",
+   "kind": "overrun",
+   "faults": [
+    "A65.1",
+    "B65.1",
+    "C65.3"
+   ]
+  },
+  {
+   "station": "65",
+   "thing": "pale concrete landing pads and silver rails do not match the dark steel bridge",
+   "kind": "mismatch",
+   "faults": [
+    "A65.2",
+    "B65.2",
+    "C65.1"
+   ]
+  },
+  {
+   "station": "65",
+   "thing": "south end cables run past the pit edge and across the landing",
+   "kind": "overrun",
+   "faults": [
+    "C65.2"
+   ]
+  },
+  {
+   "station": "66",
+   "thing": "north landing railings run past the plate edge",
+   "kind": "overrun",
+   "faults": [
+    "A66.1",
+    "B66.1",
+    "C66.1"
+   ]
+  },
+  {
+   "station": "66",
+   "thing": "pit south wall has no sloped rim",
+   "kind": "art",
+   "faults": [
+    "B66.2"
+   ]
+  },
+  {
+   "station": "67",
+   "thing": "north ends of railing struts and side cables run past the abutment onto dirt",
+   "kind": "overrun",
+   "faults": [
+    "A67.1",
+    "B67.1",
+    "B67.3",
+    "C67.1"
+   ]
+  },
+  {
+   "station": "67",
+   "thing": "dark beaded side cables don't match the grey struts and deck",
+   "kind": "mismatch",
+   "faults": [
+    "A67.2"
+   ]
+  },
+  {
+   "station": "67",
+   "thing": "north platform cross-brace on far side, unlike south",
+   "kind": "placement",
+   "faults": [
+    "B67.2"
+   ]
+  },
+  {
+   "station": "78",
+   "thing": "far chain hangers stop short of the deck rail",
+   "kind": "overrun",
+   "faults": [
+    "A78.1"
+   ]
+  },
+  {
+   "station": "78",
+   "thing": "near chain crosses the deck with no hangers, unlike the far chain",
+   "kind": "join",
+   "faults": [
+    "A78.2",
+    "C78.1",
+    "C78.2"
+   ]
+  },
+  {
+   "station": "78",
+   "thing": "pylon is a clean white needle that clashes with the rusty bridge",
+   "kind": "mismatch",
+   "faults": [
+    "A78.3"
+   ]
+  },
+  {
+   "station": "78",
+   "thing": "anchor box is a plain grey square with an X",
+   "kind": "art",
+   "faults": [
+    "A78.4"
+   ]
+  },
+  {
+   "station": "78",
+   "thing": "hard black outline around the pit rim",
+   "kind": "art",
+   "faults": [
+    "A78.5"
+   ]
+  },
+  {
+   "station": "78",
+   "thing": "stray dark diagonal shadow band from the anchor box",
+   "kind": "art",
+   "faults": [
+    "A78.6",
+    "B78.1"
+   ]
+  },
+  {
+   "station": "83",
+   "thing": "reel feed pipe is a flat brown strip unlike the copper pipe",
+   "kind": "mismatch",
+   "faults": [
+    "A83.1",
+    "B83.1",
+    "C83.1"
+   ]
+  },
+  {
+   "station": "83",
+   "thing": "reel feed pipe visible and showing from under the reel base",
+   "kind": "overrun",
+   "faults": [
+    "A83.1",
+    "B83.1",
+    "C83.1"
+   ]
+  },
+  {
+   "station": "83",
+   "thing": "pump lines join it in different ways; cable has no fitting",
+   "kind": "join",
+   "faults": [
+    "A83.2",
+    "B83.2",
+    "C83.2"
+   ]
+  },
+  {
+   "station": "83",
+   "thing": "power cable changes colour and loops, looks pieced together",
+   "kind": "mismatch",
+   "faults": [
+    "B83.3"
+   ]
+  },
+  {
+   "station": "83",
+   "thing": "pump north stub stops short of the pool",
+   "kind": "overrun",
+   "faults": [
+    "A83.3",
+    "C83.3"
+   ]
+  },
+  {
+   "station": "83",
+   "thing": "pool is a plain placeholder blue box",
+   "kind": "art",
+   "faults": [
+    "A83.4"
+   ]
+  },
+  {
+   "station": "83",
+   "thing": "blocky dark squares around pool and tank",
+   "kind": "art",
+   "faults": [
+    "A83.5"
+   ]
+  },
+  {
+   "station": "83",
+   "thing": "cable enters battery corner with no plug",
+   "kind": "join",
+   "faults": [
+    "A83.6",
+    "C83.4"
+   ]
+  },
+  {
+   "station": "86",
+   "thing": "pit corners: mitred top-left, plain or missing joints at the other corners",
+   "kind": "join",
+   "faults": [
+    "A86.1",
+    "B86.1",
+    "C86.1"
+   ]
+  },
+  {
+   "station": "86",
+   "thing": "pit walls: right wall is a soft shadow, not a bevel like the left, and the bottom wall is missing",
+   "kind": "mismatch",
+   "faults": [
+    "A86.2",
+    "B86.1",
+    "C86.1"
+   ]
+  },
+  {
+   "station": "86",
+   "thing": "pit edged by a hard black box pasted over the soil",
+   "kind": "art",
+   "faults": [
+    "A86.3",
+    "C86.2"
+   ]
+  },
+  {
+   "station": "87",
+   "thing": "gauge window frame drawn over right tank strap",
+   "kind": "layering",
+   "faults": [
+    "A87.1",
+    "B87.1",
+    "C87.1"
+   ]
+  },
+  {
+   "station": "87",
+   "thing": "gauge glass flat unshaded on curved shaded tank",
+   "kind": "mismatch",
+   "faults": [
+    "A87.2",
+    "B87.1",
+    "C87.1"
+   ]
+  },
+  {
+   "station": "87",
+   "thing": "tar gauge fill too low and narrower than window",
+   "kind": "overrun",
+   "faults": [
+    "B87.2",
+    "C87.2"
+   ]
+  },
+  {
+   "station": "87",
+   "thing": "empty tank gauge glass coloured like water",
+   "kind": "mismatch",
+   "faults": [
+    "C87.3"
+   ]
+  },
+  {
+   "station": "88",
+   "thing": "central monitor joins the pipe with no flange fitting",
+   "kind": "join",
+   "faults": [
+    "A88.1"
+   ]
+  },
+  {
+   "station": "88",
+   "thing": "sprinkler head body thinner, darker rod pasted on pipe",
+   "kind": "mismatch",
+   "faults": [
+    "A88.3",
+    "B88.1",
+    "C88.1"
+   ]
+  },
+  {
+   "station": "88",
+   "thing": "pipe joints mix grey collars and bare seams",
+   "kind": "join",
+   "faults": [
+    "A88.2",
+    "B88.2",
+    "C88.3"
+   ]
+  },
+  {
+   "station": "88",
+   "thing": "tank nozzle stubs left unconnected",
+   "kind": "overrun",
+   "faults": [
+    "C88.2"
+   ]
+  },
+  {
+   "station": "89",
+   "thing": "water pour drawn as flat hard-edged grid squares, looks like a debug overlay",
+   "kind": "art",
+   "faults": [
+    "A89.1",
+    "B89.1",
+    "C89.1"
+   ]
+  },
+  {
+   "station": "89",
+   "thing": "water pour west arm dark brown, unlike the grey of the other arms",
+   "kind": "mismatch",
+   "faults": [
+    "C89.2"
+   ]
+  },
+  {
+   "station": "89",
+   "thing": "tar pour is a flat placeholder plus made of square cells",
+   "kind": "art",
+   "faults": [
+    "A89.2",
+    "B89.2",
+    "C89.3"
+   ]
+  },
+  {
+   "station": "89",
+   "thing": "rice plant is a tiny blob that does not read as a rice plant",
+   "kind": "art",
+   "faults": [
+    "A89.3",
+    "B89.3",
+    "C89.4"
+   ]
+  },
+  {
+   "station": "89",
+   "thing": "rice plant crosses the wet cell edge onto dry soil",
+   "kind": "overrun",
+   "faults": [
+    "A89.3",
+    "B89.3",
+    "C89.4"
+   ]
+  },
+  {
+   "station": "90",
+   "thing": "living colonist in tar pit has no sign, only a bare name label",
+   "kind": "art",
+   "faults": [
+    "A90.1",
+    "B90.1",
+    "C90.1"
+   ]
+  },
+  {
+   "station": "90",
+   "thing": "clear-water pit has a lighter seam band along its inner edges",
+   "kind": "mismatch",
+   "faults": [
+    "B90.2"
+   ]
+  },
+  {
+   "station": "90",
+   "thing": "tar fill is a flat black placeholder box with no texture",
+   "kind": "art",
+   "faults": [
+    "C90.2"
+   ]
+  },
+  {
+   "station": "91",
+   "thing": "pump: tank pipe leaves the body with no flange, unlike the cord's flange join",
+   "kind": "join",
+   "faults": [
+    "A91.1",
+    "B91.1",
+    "C91.3"
+   ]
+  },
+  {
+   "station": "91",
+   "thing": "second battery cord loops under the battery instead of joining like the first",
+   "kind": "join",
+   "faults": [
+    "A91.2",
+    "B91.2",
+    "C91.4"
+   ]
+  },
+  {
+   "station": "91",
+   "thing": "lone silver-grey clamp on copper pipe right of pit",
+   "kind": "mismatch",
+   "faults": [
+    "A91.3",
+    "B91.6"
+   ]
+  },
+  {
+   "station": "91",
+   "thing": "dirt notch in the water pool's top-left cell",
+   "kind": "art",
+   "faults": [
+    "A91.4",
+    "B91.7",
+    "C91.6"
+   ]
+  },
+  {
+   "station": "91",
+   "thing": "pump-to-tank pipe thicker and greener than the ground pipe",
+   "kind": "mismatch",
+   "faults": [
+    "B91.3"
+   ]
+  },
+  {
+   "station": "91",
+   "thing": "pipe jogs sideways inside the pit instead of running straight",
+   "kind": "overrun",
+   "faults": [
+    "B91.4"
+   ]
+  },
+  {
+   "station": "91",
+   "thing": "pipe inside the pit has a plain darker texture",
+   "kind": "mismatch",
+   "faults": [
+    "C91.1"
+   ]
+  },
+  {
+   "station": "91",
+   "thing": "inner pit cut has a plain light-grey rim unlike the pit walls",
+   "kind": "mismatch",
+   "faults": [
+    "B91.5",
+    "C91.2"
+   ]
+  },
+  {
+   "station": "91",
+   "thing": "battery is a placeholder flat yellow rectangle",
+   "kind": "art",
+   "faults": [
+    "C91.5"
+   ]
+  },
+  {
+   "station": "91",
+   "thing": "battery's hard dark shadow slab is bigger than the battery",
+   "kind": "overrun",
+   "faults": [
+    "C91.5"
+   ]
+  },
+  {
+   "station": "91",
+   "thing": "hard-edged shading patches on dirt between the pits",
+   "kind": "art",
+   "faults": [
+    "C91.7"
+   ]
+  },
+  {
+   "station": "92",
+   "thing": "water square fill leaves a dirt notch and strip inside its outline",
+   "kind": "overrun",
+   "faults": [
+    "A92.1",
+    "B92.5",
+    "C92.4"
+   ]
+  },
+  {
+   "station": "92",
+   "thing": "lighter seam bands along water square top and right edges",
+   "kind": "art",
+   "faults": [
+    "C92.4"
+   ]
+  },
+  {
+   "station": "92",
+   "thing": "box above pump has flat placeholder yellow panel",
+   "kind": "art",
+   "faults": [
+    "A92.2",
+    "B92.7",
+    "C92.5"
+   ]
+  },
+  {
+   "station": "92",
+   "thing": "box above pump has no cord joining it",
+   "kind": "join",
+   "faults": [
+    "B92.7"
+   ]
+  },
+  {
+   "station": "92",
+   "thing": "pump fitting: tank pipe leaves hub between stubs, other stubs open",
+   "kind": "join",
+   "faults": [
+    "A92.3",
+    "B92.1",
+    "C92.2"
+   ]
+  },
+  {
+   "station": "92",
+   "thing": "surface pipe ends flat with no cap where it goes underground",
+   "kind": "overrun",
+   "faults": [
+    "A92.4",
+    "B92.2"
+   ]
+  },
+  {
+   "station": "92",
+   "thing": "pipe in the cut is darker with thick brown collars, unlike the surface pipe",
+   "kind": "mismatch",
+   "faults": [
+    "A92.5",
+    "B92.3",
+    "C92.1"
+   ]
+  },
+  {
+   "station": "92",
+   "thing": "two different clamp designs on the right pipe run",
+   "kind": "art",
+   "faults": [
+    "A92.6"
+   ]
+  },
+  {
+   "station": "92",
+   "thing": "couplings on right surface pipe but none on the left half",
+   "kind": "mismatch",
+   "faults": [
+    "B92.4"
+   ]
+  },
+  {
+   "station": "92",
+   "thing": "hard-edged dark dirt rectangle beside the water square",
+   "kind": "art",
+   "faults": [
+    "A92.7",
+    "B92.6"
+   ]
+  },
+  {
+   "station": "92",
+   "thing": "far tank gauge already nearly full before the test",
+   "kind": "station",
+   "faults": [
+    "C92.3"
+   ]
+  },
+  {
+   "station": "93",
+   "thing": "tank joins first pump with two differently joined pipes",
+   "kind": "join",
+   "faults": [
+    "A93.1",
+    "B93.5",
+    "C93.1"
+   ]
+  },
+  {
+   "station": "93",
+   "thing": "ditch intake a thin pale placeholder cross",
+   "kind": "mismatch",
+   "faults": [
+    "A93.2",
+    "B93.1",
+    "C93.3"
+   ]
+  },
+  {
+   "station": "93",
+   "thing": "ditch a plain outlined blue box",
+   "kind": "art",
+   "faults": [
+    "A93.3",
+    "B93.2",
+    "C93.3"
+   ]
+  },
+  {
+   "station": "93",
+   "thing": "battery cords leave one socket and loop past the other",
+   "kind": "join",
+   "faults": [
+    "A93.4",
+    "B93.6",
+    "C93.2"
+   ]
+  },
+  {
+   "station": "93",
+   "thing": "grey coupling on copper pipe matches nothing",
+   "kind": "mismatch",
+   "faults": [
+    "A93.5",
+    "B93.4",
+    "C93.4"
+   ]
+  },
+  {
+   "station": "93",
+   "thing": "blue drip spikes from basin rims end wrongly",
+   "kind": "overrun",
+   "faults": [
+    "A93.7",
+    "B93.3",
+    "C93.4"
+   ]
+  },
+  {
+   "station": "93",
+   "thing": "cairn spring jet runs down front, not up from top",
+   "kind": "placement",
+   "faults": [
+    "A93.6",
+    "C93.5"
+   ]
+  },
+  {
+   "station": "94",
+   "thing": "black hose from tank into box, unlike copper pipework, box fed two ways",
+   "kind": "join",
+   "faults": [
+    "A94.2",
+    "B94.2",
+    "C94.1"
+   ]
+  },
+  {
+   "station": "94",
+   "thing": "tank east nozzle left unconnected while feed comes from under base",
+   "kind": "overrun",
+   "faults": [
+    "A94.2",
+    "B94.2"
+   ]
+  },
+  {
+   "station": "94",
+   "thing": "water set hose reddish brown, other sets black",
+   "kind": "mismatch",
+   "faults": [
+    "C94.2"
+   ]
+  },
+  {
+   "station": "94",
+   "thing": "box is flat yellow placeholder rectangle",
+   "kind": "art",
+   "faults": [
+    "B94.1"
+   ]
+  },
+  {
+   "station": "94",
+   "thing": "hard dark shadow block sticking out from box",
+   "kind": "overrun",
+   "faults": [
+    "B94.1"
+   ]
+  },
+  {
+   "station": "94",
+   "thing": "junction north arm butts box edge, loose pipe from box corner beside it",
+   "kind": "join",
+   "faults": [
+    "A94.1",
+    "B94.3"
+   ]
+  },
+  {
+   "station": "94",
+   "thing": "junction south stub joins nothing",
+   "kind": "overrun",
+   "faults": [
+    "B94.3",
+    "C94.3"
+   ]
+  },
+  {
+   "station": "94",
+   "thing": "stray thin lines/hose beside copper elbow under tank",
+   "kind": "art",
+   "faults": [
+    "B94.2",
+    "C94.3"
+   ]
+  },
+  {
+   "station": "94",
+   "thing": "grey band on three feed pipes missing on slime pipe",
+   "kind": "mismatch",
+   "faults": [
+    "B94.4",
+    "C94.4"
+   ]
+  },
+  {
+   "station": "95",
+   "thing": "pumping station pipe ports differ between grades",
+   "kind": "mismatch",
+   "faults": [
+    "A95.1",
+    "A95.2",
+    "B95.1",
+    "C95.1"
+   ]
+  },
+  {
+   "station": "95",
+   "thing": "wrecked pump post hangs below skid",
+   "kind": "overrun",
+   "faults": [
+    "A95.2",
+    "C95.4"
+   ]
+  },
+  {
+   "station": "95",
+   "thing": "kludged pump narrower footprint than other grades",
+   "kind": "mismatch",
+   "faults": [
+    "C95.2"
+   ]
+  },
+  {
+   "station": "95",
+   "thing": "repaired detox works matching basins have different fills",
+   "kind": "mismatch",
+   "faults": [
+    "C95.3"
+   ]
+  },
+  {
+   "station": "97",
+   "thing": "deck drawn as two stacked strips with a doubled centre rail",
+   "kind": "art",
+   "faults": [
+    "A97.1",
+    "B97.2"
+   ]
+  },
+  {
+   "station": "97",
+   "thing": "winch cable breaks at the short frame post with no pulley",
+   "kind": "join",
+   "faults": [
+    "A97.3",
+    "B97.1",
+    "C97.2"
+   ]
+  },
+  {
+   "station": "97",
+   "thing": "tall column line starts at a bare cap with no winch or pulley and runs over open trench",
+   "kind": "overrun",
+   "faults": [
+    "A97.2",
+    "B97.4",
+    "C97.1"
+   ]
+  },
+  {
+   "station": "97",
+   "thing": "deck missing railings on its long edges",
+   "kind": "art",
+   "faults": [
+    "B97.3",
+    "C97.1"
+   ]
+  },
+  {
+   "station": "97",
+   "thing": "modern frame column and post in different colours",
+   "kind": "mismatch",
+   "faults": [
+    "A97.4"
+   ]
+  },
+  {
+   "station": "98",
+   "thing": "damp ground around holes drawn as hard-edged blocky checkerboard squares",
+   "kind": "art",
+   "faults": [
+    "A98.1",
+    "A98.2",
+    "B98.1",
+    "B98.2",
+    "C98.1",
+    "C98.2"
+   ]
+  },
+  {
+   "station": "98",
+   "thing": "slime hole fill lacks ripple lines and inner band, unlike water and chemfuel holes",
+   "kind": "mismatch",
+   "faults": [
+    "A98.3",
+    "B98.3",
+    "C98.3"
+   ]
+  },
+  {
+   "station": "98",
+   "thing": "water hole lighter inner strip looks like pasted second frame",
+   "kind": "mismatch",
+   "faults": [
+    "A98.4"
+   ]
+  }
+ ]
+}

@@ -8364,7 +8364,8 @@ def walk_look_build(root, mod, rev="HEAD"):
 
 def walk_look_read(root, mod, rec=None, build=None):
     """-> {path, state, lines, record, build_now, ready, why[]}: this arrival's walk look record read against the build of
-    HEAD. ready only when the record reads READY and names the build of now; why says each reason it is not. It reads no
+    HEAD. ready only when the record reads READY, every one of its passes (`pass_states`, when it has them) reads READY
+    and it names the build of now; why says each reason it is not. It reads no
     station's OPEN line (OPEN also holds his picks and questions). It never raises."""
     rec = rec if rec is not None else (load(root, mod) or {})
     p = walk_look_rel(rec)
@@ -8384,6 +8385,10 @@ def walk_look_read(root, mod, rec=None, build=None):
         out.update(record=got, state=got["state"], lines=[str(x) for x in got.get("lines") or []])
         if got["state"] != "READY":
             out["why"].append("the look reads %s: %s" % (got["state"], "; ".join(out["lines"][:12]) or got.get("why")))
+        elif isinstance(got.get("pass_states"), list) and (not got["pass_states"] or any(
+                x != "READY" for x in got["pass_states"])):     # one clean pass decides nothing
+            out["why"].append("the look reads READY but its passes read %s: READY needs every pass clean at every "
+                              "station" % ", ".join(map(str, got["pass_states"])))
     if bn is None:
         out["why"].append("the build of now could not be read: %s" % bwhy)
     elif out["record"] is not None and out["record"].get("build") != bn:

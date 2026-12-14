@@ -87,7 +87,8 @@ REBUILD_S = 2400
 # budget: captures); 10x and more, plus the rebuild's own
 PHASE_S = 3600 + REBUILD_S
 # budget: danger=a judge look that never returns holds the game's lock for ever; each ask has its own time_budget.JUDGE_S
-# budget: hang guard, and up to 1 + judge.malformed_limit (2) asks run: four of them bound the whole
+# budget: hang guard, and up to 1 + judge.malformed_limit (2) asks run: four of them bound the whole; the passes run
+# budget: side by side (walk_look.pool_workers): two looks of FlowWorks run at once took 15 min each (2026-12-13)
 LOOK_S = 4 * time_budget.JUDGE_S
 
 WSL_FLAG = "/proc/sys/fs/binfmt_misc/WSLInterop"
@@ -1049,9 +1050,8 @@ class Run:
         for line in rec.get("lines") or []:
             print(line, flush=True)
         if state == "NOT READY":
-            n = len(rec.get("faults") or [])
-            raise Stop("look", "%d fault(s) a fresh judge saw, %d line(s) in all (above; %s)" % (
-                n, len(rec.get("lines") or []), table), EX_FAULT)
+            import walk_look as WL      # the look's size: its defects by named_by, never a fault count to compare
+            raise Stop("look", "%s (each above; %s)" % (WL.look_summary(rec), table), EX_FAULT)
         raise Stop("look", "COULD NOT LOOK: %s (%s)" % (rec.get("why") or "exit %d" % rc, table), EX_BLIND)
 
 

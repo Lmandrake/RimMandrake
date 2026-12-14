@@ -1,9 +1,10 @@
 # BOUNDARY: no walk reaches the user before a fresh judge has looked at close captures of every station
 
-Code: `src/RimMandrake/rimflow/walk_look.py` (the tiles, the judge's look, the verdict), `src/RimMandrake/Utils/walk_stage.py`
+Code: `src/RimMandrake/rimflow/walk_look.py` (the tiles, the judge's passes, the defects, the verdict), `src/RimMandrake/Utils/walk_stage.py`
 (the tile captures in the bridge phase, the step `look`, the READY line). Tests:
-`src/RimMandrake/rimflow/selftest_walk_look.py` (one `t_` test per promise, with the promise's name). Line:
-`RIMMANDRAKE_GIVE_NO_WALK_TO_HIM_BEFORE_A_JUDGE_LOOKED_CLOSE`. Card: `src/RimMandrake/rimflow/roles/conductor_cards/walk.md`.
+`src/RimMandrake/rimflow/selftest_walk_look.py` (one `t_` test per promise, with the promise's name). Lines:
+`RIMMANDRAKE_GIVE_NO_WALK_TO_HIM_BEFORE_A_JUDGE_LOOKED_CLOSE`; the three passes and the defects:
+`RIMMANDRAKE_ONE_WALK_LOOK_IS_THREE_JUDGING_PASSES_READ_AS`. Card: `src/RimMandrake/rimflow/roles/conductor_cards/walk.md`.
 
 ## Why (2026-12-13, PST, Archmagi)
 
@@ -45,9 +46,10 @@ and the READY decision with a fake judge process and real small capture pictures
   does nothing). The judge looks at a paused map; TEST NOW is the user's part of the walk.
 - **a-fault-smaller-than-a-crop-shows.** A crop is shown at 192 pixels a cell, upscaled from a capture at 96; a fault
   smaller than about one capture pixel is not seen.
-- **a-miss-by-chance.** One judge per part can miss a fault that it names on another run: of the eight runs at 192
-  pixels a cell since the brief asked for what the judge noticed, seven named the cut end (measured below). Two judges per part, with the union of their faults,
-  would halve that miss at twice the spend; it is not built.
+- **a-miss-by-all-passes.** A defect that no pass of a look names. Three passes on the same pictures of FlowWorks named
+  142 defects, 50 of them by one pass only; for three samples, Chao's estimate puts about 20 more real defects that no
+  pass named (an estimate, not a count: `design/RimMandrake/walk_look_judge_repeat_2026-12-13.md`). The next look's
+  passes may name them.
 - **a-judge-that-sees-nothing.** A judge that calls every station clean on pictures that show faults: the proof below
   is the guard, and a new real miss is a repair of the judge's brief or the tile size, with its case added to the proof.
 
@@ -78,7 +80,8 @@ and the READY decision with a fake judge process and real small capture pictures
   with its tile, the judge's model, session and weighted tokens) and `walk_look.md` (the verdict table) into the
   capture folder, READY or not.
 - **the-stager-prints-ready-only-after-the-look.** `walk_stage.py` prints READY only when the look reads READY. A look
-  with faults prints `NOT READY <Mod> on <game>: look: <n> fault(s)`, one line per fault with its tile, and exits 1; a
+  with faults prints `NOT READY <Mod> on <game>: look: <n> defect(s)`, with the count by `named_by` and the last look's
+  defects it still names, one line per defect with its tile, and exits 1; a
   look that could not finish prints `NOT READY ... look: COULD NOT LOOK: <why>` and exits 2. The launch guard stays on
   for a walk that is not READY. `--stage-only` stages with no look and prints `STAGED`, never READY: only the
   stager's own live acceptance (`walk_stage.py accept`, which reads that no model ran) uses it.
@@ -93,6 +96,63 @@ and the READY decision with a fake judge process and real small capture pictures
   the air. The fault rules that a mod's own draws answer to stay. Evidence: ExplosiveKnockback's walk look arrival 2
   (2026-12-13) faulted all three on stations 5, 6 and 7, where a freshly spawned colonist with no mod activity cast
   the same shadow (`RIMMANDRAKE_RECORD_KNOCKBACK_WALK_LOOK_JUDGE_ERRORS_ARRIVAL_TWO`).
+
+## One look is three judging passes, read as one list of defects
+
+Why (the Conductor's decision of 2026-12-14, from the measurement of 2026-12-13,
+`design/RimMandrake/walk_look_judge_repeat_2026-12-13.md`): three passes on the same pictures of FlowWorks named 142
+distinct defects; 54 were named by all three passes, 38 by two and 50 by one. Each pass names about 95. 10 of 10
+one-pass defects drawn at random are in the pictures: the judge misses, it does not invent. A look of one pass is a
+sample of about three in five of the defects, so the next look names defects that the last look missed, and the fault
+count moves as much between two passes on the same pictures as across a fix run (FlowWorks read 119 then 103;
+GimmeSomeSlack 49 then 61). Three stations read CLEAN in one pass while the other two passes named a real defect there.
+
+Cost: each pass is a whole look, about 3 million weighted tokens and 15 minutes (measured on that page); three passes
+run side by side cost about three times the spend and about the time of one pass, plus one small reader per station
+that groups the faults. The number of passes is the setting `walk_look.passes` of the control store (`./pipe settings
+walk_look.passes`): fewer passes bring back the loop above, more passes cost spend.
+
+Offline simulation: yes. The three stored judge outputs of the measurement
+(`design/RimMandrake/walk_look_judge_repeat_2026-12-13.data/faults.json`) are the fixture: the union, the grouping, the
+READY rule and the count readers are tested with no game and no judge call.
+
+- **a-look-is-three-passes-and-records-the-union.** One look judges its captures in `walk_look.passes` independent
+  passes: the same brief, crops and model; each part of each pass is a cold judge process in its own room. The passes
+  run side by side as far as the machine's free memory allows (`pool_workers`). The record holds each pass
+  (`pass_records`, `pass_states`) and the union of their faults, each fault with its pass.
+- **the-record-lists-defects-with-named-by.** The record lists defects, not raw faults: each defect has its station,
+  tile, cells, the thing, its kind, the words of each of its faults, `named_by` (1 to the number of passes) and
+  `passes`. Faults are grouped by what they point at (station, cell, thing), not by words: by station and crop cell
+  alone where that decides (the station's faults come from one source, or lie in one cell with at most one fault per
+  source); elsewhere one small cold reader per station groups that station's faults. A reader that cannot answer leaves
+  its station grouped by cell, named in `grouping`; the grouping never changes the state. On the fixture (FlowWorks,
+  34 stations), grouping by cell alone gives 112 defects (38, 31 and 43 named by 3, 2 and 1 passes; pairwise agreement
+  with the hand grouping `defects.txt`: precision 0.38, recall 0.68), because one crop often holds two defects and one
+  defect spans crops. With the reader (one run, 2026-12-14, Opus, 31 stations read and 3 decided by cell; 523,370
+  weighted tokens, 38 s): 153 defects, 59, 37 and 57 named by 3, 2 and 1 passes, against the hand grouping's 142 and
+  54, 38 and 50; pairwise precision 0.90, recall 0.945
+  (`design/RimMandrake/walk_look_judge_repeat_2026-12-13.data/group_measure.py --reader`, its groups in
+  `group_measure.json`). The reader splits a little finer than the hand grouping (the hand grouping made each pit
+  station's wall-and-corner mismatch one defect) and puts 28 faults in two defects (the hand grouping 9); a first
+  brief, without "one fix mends" and the one-pass-twice sentence, gave 175 defects (precision 0.95, recall 0.90).
+- **ready-needs-every-pass-clean-at-every-station.** The look reads READY only when every pass reads READY: every pass
+  has a CLEAN verdict at every station, opened every crop, and found every capture. One clean pass decides nothing.
+  `maturation.walk_look_read` refuses a record whose `pass_states` are not all READY.
+- **the-fix-list-is-the-whole-union-three-pass-defects-first.** The record's `lines` (the builder's fix list) hold the
+  staging faults first, then every defect of the union, ordered by `named_by` (most passes first), then by kind, then
+  by station; then one KIND line per kind naming its stations, to be checked at their sibling stations (kinds are
+  steadier than places). The fault steward's brief says that a defect named by one pass is real and is fixed like the
+  others.
+- **no-reader-reads-progress-from-two-counts.** The look reads the last landed look record of its mod
+  (`last_look`: `design/concepts/<Mod>/version/walk_brief/walk_look_arrival_<N>.json`, the highest N) and groups that
+  look's defects with this look's faults as one more source. The record's `carried` says how many of the last look's
+  defects this look still names. The landed record's subject line, the stager's NOT READY line, the steward's why and
+  `walk_look.py`'s own print state the defects by `named_by` and that carried count, never a fault count to compare
+  with another look's. A record with no `named_by` is a one-pass look: its faults read as one defect each.
+- **a-pass-that-could-not-look-is-never-clean.** A station that a pass could not judge (its captures could not be cut,
+  the judge process failed, or its answer could not be read) is recorded in `could_not_look` with the station, the
+  pass and why, and as a line `look: COULD NOT LOOK at <station> ... in pass <k> of <n>`. It is never a clean pass:
+  the look is NOT READY when any pass names a defect, else COULD NOT LOOK. A cut that fails fails it in every pass.
 
 ## The proof on the real tiles of 2026-12-13
 

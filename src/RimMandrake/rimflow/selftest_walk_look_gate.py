@@ -699,6 +699,34 @@ def t_the_unit_lands_what_it_saw():
             good = good and rec.get("state") == want and rec.get("lines") == lines
         check("the-unit-lands-what-it-saw: exit %d, look %s -> %s, landed" % (
             rc, (look or {}).get("state"), want), good, (res, rec))
+    # a look of three passes: the record keeps its defects, passes and carry; the landing states the defects
+    look3 = {"state": "NOT READY", "lines": ["DEFECT station 1 s1 [named by 2 of 3: pass 1,3] a stub (tile t, cells 1,2,4,3)"],
+             "passes": 3, "pass_states": ["NOT READY", "READY", "NOT READY"], "named_by": {"2": 1},
+             "defects": [{"station": "s1", "n": 1, "tile": "t", "cells": [1, 2, 4, 3], "thing": "stub", "kind": "art",
+                          "what": "a stub", "words": [], "named_by": 2, "passes": [1, 3], "carried": True}],
+             "carried": {"last_defects": 4, "still_named": 1, "not_named": 3}, "could_not_look": []}
+    landed = []
+
+    def runner3(argv, **kw):
+        if argv[:1] == ["git"]:
+            return subprocess.CompletedProcess(argv, 0, head + "\n", "")
+        if any(str(a).endswith("walk_stage.py") for a in argv):
+            out = argv[argv.index("--out") + 1]
+            os.makedirs(out, exist_ok=True)
+            with open(os.path.join(out, "walk_look.json"), "w") as f:
+                json.dump(look3, f)
+            return subprocess.CompletedProcess(argv, 1, "NOT READY WalkGate on ArchSmall: look: 1 defect(s)\n", "")
+        landed.append(argv)
+        return subprocess.CompletedProcess(argv, 0, "PUBLISHED 1234567\n", "")
+    MD.walk_look_worker(MOD, "b", "u-3p", take=lambda item: (root, ""), runner=runner3,
+                        showings=os.path.join(TMP, "showings"))
+    p = os.path.join(root, "design", "concepts", MOD, M.WALK_LOOK % 1)
+    rec = json.load(open(p)) if os.path.exists(p) else {}
+    msg = landed[0][landed[0].index("-m") + 1] if landed else ""
+    check("the-unit-lands-what-it-saw: a three-pass look keeps its defects, passes and carry; the subject states them",
+          rec.get("defects") == look3["defects"] and rec.get("pass_states") == look3["pass_states"]
+          and rec.get("carried") == look3["carried"] and "1 of the last look's 4 defect(s) still named" in msg
+          and "named by 3 of 3: 0, 2 of 3: 1, 1 of 3: 0" in msg and "line(s)" not in msg, (msg, sorted(rec)))
     landed, p = [], os.path.join(root, "design", "concepts", MOD, M.WALK_LOOK % 1)
     os.remove(p)
 

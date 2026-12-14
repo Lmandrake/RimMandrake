@@ -111,7 +111,9 @@ is named at the end of this section.
 - **the-unit-lands-what-it-saw.** The worker writes the record from `walk_look.json` of its capture folder (READY only
   when `walk_stage.py` exits 0 and the look reads READY), a NOT READY line of a staging step that failed before the look
   (a staging fault is the builder's), or COULD NOT LOOK (exit 2 or anything else), with the build of the commit it
-  staged, and lands it; exit 75 lands nothing and reads `wait`.
+  staged, and lands it; exit 75 lands nothing and reads `wait`. The record keeps the look's defects with `named_by`,
+  its passes' states and the last look's defects it still names (`maturation_dispatch.WALK_LOOK_KEEP`), and its
+  landing's subject states them (`walk_look_subject`), never a line count.
 - **a-multiline-staging-fault-still-lands-not-ready.** When `walk_stage.py` exits 1 after printing a `NOT READY` verdict
   whose reason spans multiple lines (such as a RimWorld `SaveableFromNode` stack trace), `walk_look_worker` joins from
   the last `NOT READY ` line onward into one line and `walk_look_record` collapses newlines in direct `NOT READY` input

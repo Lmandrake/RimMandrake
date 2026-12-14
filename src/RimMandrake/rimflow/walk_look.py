@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """walk_look.py - a fresh judge looks at close tiles of every walk station before the walk reaches the user.
 
-    python3 src/RimMandrake/rimflow/walk_look.py judge <capture folder> [--mod <Mod>] [--model <model>]
+    python3 src/RimMandrake/rimflow/walk_look.py judge <capture folder> [--mod <Mod>] [--model <model>] [--passes <n>]
 
 Page: design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md (the promises and the proof on the real tiles).
-Tests: selftest_walk_look.py. Line: RIMMANDRAKE_GIVE_NO_WALK_TO_HIM_BEFORE_A_JUDGE_LOOKED_CLOSE.
+Tests: selftest_walk_look.py. Lines: RIMMANDRAKE_GIVE_NO_WALK_TO_HIM_BEFORE_A_JUDGE_LOOKED_CLOSE; the passes and the
+defects: RIMMANDRAKE_ONE_WALK_LOOK_IS_THREE_JUDGING_PASSES_READ_AS.
 
 The user, 3:05 PM PST 2026-12-13, at station 1 of the Gimme Some Slack walk: "station 1 clearly has bad ends added to
 the cable that don't look right, should not have been shown to me like this. ... COME ON! You can check this stuff
@@ -14,11 +15,13 @@ own evidence and then judge it. This isn't what I'm for, ok?"
 walk_stage.py captures each station in tiles of at most CAPTURE_W by CAPTURE_H cells at a measured CAPTURE_PPC
 (plan(); the bridge phase takes them) and writes look_stations.json into the capture folder. `judge` cuts each capture
 into crops of CROP_W by CROP_H cells shown at SHOW_PPC, puts each station's crops (in parts of at most PART_CROPS) and
-its whole picture into rooms outside the repo, starts one cold judge (Read only) per part with the station's LOOK and
-TEST NOW lines, and reads one verdict per part. READY only when every station has a verdict, no verdict names a fault,
-every planned capture is on disk and the judge opened every crop. It writes walk_look.json and walk_look.md beside the
-captures. Exit 0 READY, 1 NOT READY (faults), 2 COULD NOT LOOK. It needs no game, no pipe switch and no
-judge_look_scenes.json: a pipe hold on the user's walk game does not refuse it.
+its whole picture into rooms outside the repo, and judges them in `walk_look.passes` (control store) independent passes:
+one cold judge (Read only) per part and pass, with the station's LOOK and TEST NOW lines. The union of the passes'
+faults is grouped into defects (each with `named_by`, the number of passes that named it), together with the last
+landed look's defects (`carried`: how many of them this look still names). READY only when every pass reads READY:
+every station has a CLEAN verdict in every pass, every planned capture is on disk and each judge opened every crop. It
+writes walk_look.json and walk_look.md beside the captures. Exit 0 READY, 1 NOT READY (defects), 2 COULD NOT LOOK. It
+needs no game, no pipe switch and no judge_look_scenes.json: a pipe hold on the user's walk game does not refuse it.
 """
 import argparse
 import datetime
@@ -56,6 +59,10 @@ PART_CROPS = 40
 # budget: danger=many judge processes at once exhaust the machine's memory (a judge launch died ENOMEM at 8 s,
 # budget: WreckedMachines 2026-12-11, judge_beside.main); four at once ran the 2026-12-13 proof with room to spare
 WORKERS = 4
+# budget: danger=the passes side by side exhaust the machine's memory (ENOMEM, as above); a cold judge process held
+# budget: 210 to 300 MB resident (ps of seven `claude -p` on SteveDesktop, 2026-12-14), so a judge is counted at JUDGE_MB
+# budget: and the judges of a look take at most half of the free memory (pool_workers)
+JUDGE_MB = 400
 # budget: danger=a capture cut that fails for want of memory skips its whole station (FlowWorks look 2, ArchBig,
 # budget: 2026-12-13: PIL raised ENOMEM while the judges of another look held the memory, and station 96 went unjudged);
 # budget: a machine that stays out of memory must still end the look COULD NOT LOOK, so the cut is tried CUT_TRIES
@@ -431,15 +438,376 @@ def _merge(verdicts):
             "checked": [c for v in verdicts for c in v["checked"]], "faults": [f for v in verdicts for f in v["faults"]]}
 
 
-def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None):
-    """Judge the walk's captures in `folder`: each station cut into crops, one cold judge per part of at most PART_CROPS
-    crops, each in a room that holds only that part's pictures -> the record (also folder/walk_look.json and .md)."""
+# ------------------------------------------------------------------ the passes, side by side
+def _passes():
+    import control_settings as CS
+    return int(CS.setting("walk_look.passes"))
+
+
+def _mem_available_kb():
+    try:
+        with open("/proc/meminfo", encoding="ascii") as f:
+            for line in f:
+                if line.startswith("MemAvailable:"):
+                    return int(line.split()[1])
+    except (OSError, ValueError, IndexError):
+        return None
+    return None
+
+
+def pool_workers(passes, mem_kb=None):
+    """-> how many judge processes run at once: WORKERS for each pass (the passes side by side), at most half of the
+    free memory at JUDGE_MB each, at least one. Free memory that cannot be read: WORKERS, one pass's width."""
+    free = _mem_available_kb() if mem_kb is None else mem_kb
+    if free is None:
+        return WORKERS
+    return max(1, min(WORKERS * max(1, int(passes)), int(free / 2.0 / 1024 / JUDGE_MB)))
+
+
+def _station_verdicts(doc, jobs, got, cut_why):
+    """One pass's results -> (verdicts {station key: verdict}, unopened, could [(station key, why)], asks, tokens,
+    sessions). A station whose captures could not be cut, or a part the judge could not answer, is could-not-look."""
+    by_station, unopened, could, asks, tokens, sessions = {}, [], list(cut_why), 0, None, {}
+    for (part, _room, _spec), o in zip(jobs, got):
+        asks += o["asks"]
+        sessions["%s#%d" % (part["key"], part["part"])] = o["session"]
+        if o["tokens"] is not None:
+            tokens = (tokens or 0) + o["tokens"]
+        if o["why"]:
+            could.append((part["key"], "%s (part %d of %d): %s" % (part["key"], part["part"], part["parts"], o["why"])))
+            continue
+        by_station.setdefault(part["key"], []).append(o["verdict"])
+        unopened += o["unopened"]
+    parts_of = {part["key"]: part["parts"] for part, _r, _s in jobs}
+    verdicts = {}
+    for key, parts in by_station.items():
+        merged = _merge(parts)
+        if len(parts) == parts_of[key] or merged["verdict"] == "FAULT":
+            verdicts[key] = merged
+    return verdicts, unopened, could, asks, tokens, sessions
+
+
+def _pass_record(k, doc, missing, verdicts, unopened, could, asks, tokens, sessions):
+    """-> one pass's record {pass, state, why, lines, faults, verdicts, could_not_look, asks, tokens, sessions}, decided
+    as a look of one pass is: READY only with every station's verdict CLEAN, no capture absent and every crop opened."""
+    d = decide(doc, verdicts, missing, unopened)
+    rec = {"pass": k, "state": d["state"], "why": None, "lines": d["lines"],
+           "faults": [dict(f, **{"pass": k}) for f in d["faults"]], "verdicts": verdicts,
+           "could_not_look": [{"station": key, "pass": k, "why": w} for key, w in could],
+           "asks": asks, "tokens": tokens, "sessions": sessions}
+    if could:               # a station no judge of this pass could read: its faults stay unknown, never a pass
+        rec["why"] = "; ".join(w for _key, w in could)
+        rec["lines"] = [x for x in rec["lines"] if not x.endswith(": no verdict")] + [
+            "look: COULD NOT LOOK at %s" % w for _key, w in could]
+        if not (rec["faults"] or missing or unopened):
+            rec["state"] = COULD_NOT_LOOK
+    return rec
+
+
+# ------------------------------------------------------------------ faults -> defects
+KINDS = (
+    ("mismatch", "thicker, thinner, another colour, texture or angle than the thing it belongs to; pasted on"),
+    ("overrun", "sticks out past, shows from under, floats, ends in the wrong place or does not reach what it joins"),
+    ("join", "a joint or join unlike its kind; cords that join one device in different ways"),
+    ("art", "art unlike its neighbours of the same kind; a stray line or blob; a placeholder; a plain bar, square or box"),
+    ("layering", "drawn over or under another thing wrongly; clipping"),
+    ("placement", "faces, points or opens the wrong way, or sits on the wrong cell"),
+    ("station", "contradicts the LOOK line, or would stop the TEST NOW step"),
+)
+KIND_KEYS = tuple(k for k, _ in KINDS)
+GROUP_BRIEF = """You are a fresh reader. Judges looked at close pictures of one station of a RimWorld test map, each in
+an independent pass, and each named faults. Some entries may come from the last look at this station (source L): a
+look made before a fix, on pictures taken then. Each entry has an id, its source (a pass number or L), the cells of the
+picture it names (x, z, width, height in map cells) and its words.
+
+Group the entries into defects. A defect is one wrong thing that one fix mends: one object or part, wrong in one way.
+Group by what each entry points at (the cells and the thing), not by how its words read: two entries that name the
+same wrong thing in other words are one defect, also when they name neighbouring cells, and also when they come from
+the same source (one pass may name one defect twice, for example the same mismatch at two corners of one wall); two
+entries in the same cells that name different wrong things, needing two fixes, are two defects. An entry joins a
+second defect only when its own words name two separate wrong things that need two fixes; never only because it
+touches the other thing. For each defect give `thing` (a few plain words: the object and what is wrong with it) and
+`kind`, one of these keys:
+%s
+
+Answer with only one JSON object and nothing else:
+{"defects": [{"ids": ["<entry id>", ...], "thing": "<a few words>", "kind": "<kind key>"}]}
+Every id appears in at least one defect. Use no tool.
+""" % "\n".join("- %s: %s" % kv for kv in KINDS)
+
+
+def _entries(faults, last=None):
+    """The union's faults (each with its pass) and the last look's defects -> entries by station key:
+    {station: [{id, src (pass number as text, or "L"), n, cells, file, what}]}, each source's entries in its order."""
+    out, seen = {}, {}
+    for f in faults:
+        src = str(f.get("pass") or 1)
+        key = f.get("station")
+        i = seen[(key, src)] = seen.get((key, src), 0) + 1
+        out.setdefault(key, []).append({"id": "%s-%d" % (src, i), "src": src, "n": f.get("n"),
+                                        "cells": list(f.get("cells") or []), "file": f.get("file"),
+                                        "what": f.get("what") or ""})
+    for e in last or []:
+        key = e.get("station")
+        i = seen[(key, "L")] = seen.get((key, "L"), 0) + 1
+        out.setdefault(key, []).append({"id": "L-%d" % i, "src": "L", "n": e.get("n"),
+                                        "cells": list(e.get("cells") or []), "file": e.get("file"),
+                                        "what": e.get("what") or ""})
+    return out
+
+
+def needs_reader(entries):
+    """-> True when station and cell alone do not decide the station's defects: this look's entries come from more
+    than one source (two passes, or a pass and the last look) and do not all lie in one cell with one entry per
+    source."""
+    new = [e for e in entries if e["src"] != "L"]
+    srcs = {e["src"] for e in entries}
+    if not new or len(srcs) == 1:
+        return False
+    one_cell = len({tuple(e["cells"]) for e in entries}) == 1
+    per_src = max(sum(1 for e in entries if e["src"] == s) for s in srcs)
+    return not (one_cell and per_src == 1)
+
+
+def by_cells(entries):
+    """-> groups of entry ids decided by station and cell alone: one source's entries are one defect each; else the
+    entries of one crop cell are one defect."""
+    if len({e["src"] for e in entries}) == 1:
+        return [{"ids": [e["id"]]} for e in entries]
+    cells = {}
+    for e in entries:
+        cells.setdefault(tuple(e["cells"]), []).append(e["id"])
+    return [{"ids": ids} for ids in cells.values()]
+
+
+def read_groups(answer, entries):
+    """A reader's answer -> (groups [{ids, thing, kind}], None) or (None, why). Every id of the station is in a group;
+    no group names an id the station does not have."""
+    rows = answer.get("defects") if isinstance(answer, dict) else None
+    if not isinstance(rows, list) or not rows:
+        return None, "the answer holds no defects list"
+    ids = {e["id"] for e in entries}
+    got, used = [], set()
+    for r in rows:
+        if not isinstance(r, dict) or not isinstance(r.get("ids"), list) or not r["ids"]:
+            return None, "a defect names no ids: %r" % (r,)
+        bad = [x for x in r["ids"] if x not in ids]
+        if bad:
+            return None, "a defect names ids the station does not have: %s" % ", ".join(map(str, bad[:5]))
+        thing = " ".join(str(r.get("thing") or "").split())
+        if not thing:
+            return None, "a defect has no thing: %r" % (r,)
+        kind = str(r.get("kind") or "").strip().lower()
+        got.append({"ids": list(dict.fromkeys(r["ids"])), "thing": thing, "kind": kind if kind in KIND_KEYS else None})
+        used.update(r["ids"])
+    if ids - used:
+        return None, "ids in no defect: %s" % ", ".join(sorted(ids - used)[:8])
+    return got, None
+
+
+def group_prompt(st, entries):
+    return "%s\nThe station: key %s, number %s, name %s\nLOOK: %s\nThe entries:\n%s\n" % (
+        GROUP_BRIEF, st.get("key"), st.get("n"), st.get("name"), st.get("look") or "(none)",
+        "\n".join(json.dumps({"id": e["id"], "source": e["src"], "cells": e["cells"], "words": e["what"]})
+                  for e in entries))
+
+
+def _defect(st, ents, grp):
+    new = [e for e in ents if e["src"] != "L"]
+    new.sort(key=lambda e: (int(e["src"]), e["id"]))
+    passes = sorted({int(e["src"]) for e in new})
+    cells_all = []
+    for e in new:
+        if e["cells"] not in cells_all:
+            cells_all.append(e["cells"])
+    return {"station": st["key"], "n": st.get("n"), "tile": new[0]["file"], "cells": new[0]["cells"],
+            "cells_all": cells_all, "thing": grp.get("thing"), "kind": grp.get("kind"), "what": new[0]["what"],
+            "words": [{"pass": int(e["src"]), "what": e["what"], "file": e["file"], "cells": e["cells"]} for e in new],
+            "named_by": len(passes), "passes": passes, "carried": any(e["src"] == "L" for e in ents)}
+
+
+def defects(doc, faults, passes, last=None, reader=None, workers=1):
+    """The union's faults (each with its pass) and the last look's defects (entries of last_entries) -> (defects,
+    grouping, carried). Each station is grouped by station and cell where that decides (needs_reader), else by
+    `reader(station, entries)` -> (groups or None, why, tokens); a station whose reader fails is grouped by cell,
+    named in grouping["by_cells_why"]. A group of last-look entries alone is a defect this look does not name."""
+    from concurrent.futures import ThreadPoolExecutor
+    ents = _entries(faults, last)
+    stations = [s for s in doc["stations"] if s["key"] in ents]
+    stations += [{"key": k, "n": (v[0].get("n") if v else None), "name": k} for k, v in ents.items()
+                 if k not in {s["key"] for s in doc["stations"]}]
+    grouping = {"by_reader": [], "by_cells": [], "by_cells_why": {}, "tokens": None}
+    ask = [s for s in stations if reader is not None and needs_reader(ents[s["key"]])]
+
+    def one(st):
+        try:
+            return reader(st, ents[st["key"]])
+        except Exception as e:  # noqa: BLE001 - a reader that fails leaves its station grouped by cell, named
+            return None, "%s: %s" % (type(e).__name__, e), None
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        read = dict(zip([s["key"] for s in ask], pool.map(one, ask)))
+    out, still, last_n = [], set(), 0
+    for st in stations:
+        es = ents[st["key"]]
+        by_id = {e["id"]: e for e in es}
+        groups = None
+        if st["key"] in read:
+            groups, why, toks = read[st["key"]]
+            if toks is not None:
+                grouping["tokens"] = (grouping["tokens"] or 0) + toks
+            if groups is None:
+                grouping["by_cells_why"][st["key"]] = why
+        if groups is None:
+            groups = by_cells(es)
+            grouping["by_cells"].append(st["key"])
+        else:
+            grouping["by_reader"].append(st["key"])
+        for g in groups:
+            members = [by_id[i] for i in g["ids"]]
+            if any(e["src"] != "L" for e in members):
+                out.append(_defect(st, members, g))
+                still.update(e["id"] for e in members if e["src"] == "L")
+    last_n = sum(1 for es in ents.values() for e in es if e["src"] == "L")
+    carried = None if last is None else {"last_defects": last_n, "still_named": len(still),
+                                         "not_named": last_n - len(still)}
+    return out, grouping, carried
+
+
+def order(defs):
+    """The builder's fix list order: the defects of most passes first, then by kind (KINDS order, unread kinds last),
+    then by station."""
+    rank = {k: i for i, k in enumerate(KIND_KEYS)}
+    return sorted(defs, key=lambda d: (-d["named_by"], rank.get(d.get("kind"), len(rank)),
+                                       int(d.get("n") or 0), str(d["station"])))
+
+
+def defect_line(d, passes):
+    return "DEFECT station %s %s [named by %d of %d: pass %s]%s: %s%s (tile %s, cells %s)" % (
+        d.get("n"), d["station"], d["named_by"], passes, ",".join(str(p) for p in d["passes"]),
+        " %s" % d["kind"] if d.get("kind") else "", ("%s: " % d["thing"]) if d.get("thing") else "", d["what"],
+        d["tile"], ",".join(str(c) for c in d.get("cells") or []))
+
+
+def kind_lines(defs):
+    """One line per kind of the defects: its stations, to be checked at their sibling stations."""
+    by = {}
+    for d in defs:
+        if d.get("kind"):
+            by.setdefault(d["kind"], []).append(d)
+    out = []
+    for k in KIND_KEYS:
+        if k in by:
+            ns = sorted({str(d.get("n")) for d in by[k]}, key=lambda x: (len(x), x))
+            out.append("KIND %s (%s): %d defect(s) at station(s) %s; check this kind at their sibling stations too" % (
+                k, dict(KINDS)[k], len(by[k]), ", ".join(ns)))
+    return out
+
+
+def counts(defs):
+    """-> {named_by (text): number of defects}."""
+    c = {}
+    for d in defs:
+        c[str(d["named_by"])] = c.get(str(d["named_by"]), 0) + 1
+    return c
+
+
+def look_summary(rec):
+    """-> the one line that states a look's size: its defects by named_by and the last look's defects it still names.
+    Never a fault count to set beside another look's. A record with no `defects` is a one-pass look (or a staging fault):
+    its FAULT lines read as one defect each."""
+    rec = rec or {}
+    if isinstance(rec.get("defects"), list):
+        n, p = len(rec["defects"]), int(rec.get("passes") or 1)
+        c = rec.get("named_by") or counts(rec["defects"])
+        text = "%d defect(s)%s" % (n, (" (named by %s)" % ", ".join(
+            "%s of %d: %d" % (k, p, c.get(str(k), 0)) for k in range(p, 0, -1))) if n and p > 1 else (
+            " of one pass" if p == 1 else ""))
+    else:
+        f = sum(1 for x in rec.get("lines") or [] if str(x).startswith("FAULT station"))
+        text = ("%d defect(s) of one pass" % f) if f else "%d line(s)" % len(rec.get("lines") or [])
+    ca = rec.get("carried")
+    if isinstance(ca, dict) and ca.get("last_defects") is not None:
+        text += "; %d of the last look's %d defect(s) still named" % (ca.get("still_named") or 0, ca["last_defects"])
+    cnl = rec.get("could_not_look")
+    if cnl:
+        text += "; COULD NOT LOOK at %d station-pass(es)" % len(cnl)
+    return text
+
+
+# ------------------------------------------------------------------ the last landed look
+LAST_GLOB = os.path.join("design", "concepts", "%s", "version", "walk_brief", "walk_look_arrival_*.json")
+_FAULT_LINE = re.compile(r"^FAULT station (\S+) (\S+): (.*) \(tile (\S+), cells ([\d,]+)\)$")
+
+
+def last_entries(rec):
+    """A landed look record -> its defects as entries [{station, n, cells, file, what}]: its `defects` when it has
+    them, else its FAULT lines (a one-pass look: each fault one defect)."""
+    if isinstance(rec.get("defects"), list):
+        return [{"station": d.get("station"), "n": d.get("n"), "cells": d.get("cells") or [], "file": d.get("tile"),
+                 "what": d.get("thing") or d.get("what") or ""} for d in rec["defects"] if isinstance(d, dict)]
+    out = []
+    for x in rec.get("lines") or []:
+        m = _FAULT_LINE.match(str(x))
+        if m:
+            out.append({"station": m.group(2), "n": m.group(1), "cells": [int(c) for c in m.group(5).split(",") if c],
+                        "file": m.group(4), "what": m.group(3)})
+    return out
+
+
+def last_look(root, mod):
+    """-> {path, state, at, sha, entries} of the newest landed walk look record of mod (the highest arrival), or None
+    when the mod has none. A record that cannot be read is None too, named in `why` of the caller's record."""
+    import glob
+    best = None
+    for p in glob.glob(os.path.join(root, LAST_GLOB % mod)):
+        m = re.search(r"walk_look_arrival_(\d+)\.json$", p)
+        if m and (best is None or int(m.group(1)) > best[0]):
+            best = (int(m.group(1)), p)
+    if best is None:
+        return None
+    with open(best[1], encoding="utf-8") as f:
+        rec = json.load(f)
+    return {"path": os.path.relpath(best[1], root), "state": rec.get("state"), "at": rec.get("at"),
+            "sha": rec.get("sha"), "entries": last_entries(rec)}
+
+
+def _reader(launch, model, effort, limit, rooms):
+    """-> reader(station, entries) for defects(): one cold process per station in an empty room, asked again up to
+    `limit` times on an answer that read_groups refuses -> (groups or None, why, tokens)."""
+    def read(st, entries):
+        room = tempfile.mkdtemp(prefix="walk_look_group_%s_" % _safe(st["key"]), dir=rooms)
+        try:
+            spec = launch_spec(room, model, effort=effort)
+            text, why, toks = group_prompt(st, entries), None, None
+            for _ in range(limit + 1):
+                result = launch(spec, text)
+                t = _tokens(result, model)
+                toks = (toks or 0) + t if t is not None else toks
+                groups, why = read_groups(_json_answer(result), entries)
+                if groups is not None:
+                    return groups, None, toks
+                text = group_prompt(st, entries) + "\nAn earlier answer could not be read: %s. Answer again.\n" % why
+            return None, "the reader's answer could not be read: %s" % why, toks
+        finally:
+            shutil.rmtree(room, ignore_errors=True)
+    return read
+
+
+def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None, passes=None, reader=None,
+          last=False):
+    """Judge the walk's captures in `folder` in `passes` (default: the store's walk_look.passes) independent passes:
+    each station cut into crops once, one cold judge per part of at most PART_CROPS crops and per pass, each in a room
+    that holds only that part's pictures; the passes' faults grouped into defects with the last landed look of `mod`
+    (`last`: False reads it from the repo, None reads none, else entries of last_entries) -> the record (also
+    folder/walk_look.json and .md)."""
     from concurrent.futures import ThreadPoolExecutor
     launch = launch or _launch
     route = route or _route
     rec = {"at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "folder": folder, "mod": mod,
            "state": COULD_NOT_LOOK, "why": None, "lines": [], "faults": [], "verdicts": {}, "model": None,
-           "sessions": {}, "session": None, "tokens": None, "asks": 0, "crop": [CROP_W, CROP_H], "show_ppc": SHOW_PPC}
+           "sessions": {}, "session": None, "tokens": None, "asks": 0, "crop": [CROP_W, CROP_H], "show_ppc": SHOW_PPC,
+           "passes": None, "pass_states": [], "pass_records": [], "defects": [], "named_by": {}, "could_not_look": [],
+           "carried": None, "last": None, "grouping": None}
     try:
         with open(os.path.join(folder, STATIONS_FILE), encoding="utf-8") as f:
             doc = json.load(f)
@@ -449,6 +817,12 @@ def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None
         rec["why"] = "%s cannot be read: %s" % (os.path.join(folder, STATIONS_FILE), e)
         return _finish(folder, rec, None)
     rec["mod"] = mod = mod or "+".join(dict.fromkeys(str(s.get("mod")) for s in doc["stations"] if s.get("mod"))) or "walk"
+    try:
+        passes = int(passes or _passes())
+    except Exception as e:  # noqa: BLE001 - a store that cannot say how many passes is COULD NOT LOOK, named
+        rec["why"] = "the number of passes cannot be read (walk_look.passes): %s" % e
+        return _finish(folder, rec, doc)
+    rec["passes"] = passes
     have = present(folder, doc)
     rec["tiles"] = {k: have[k] for k in ("files", "planned")}
     if not have["files"]:
@@ -464,6 +838,13 @@ def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None
         import role_models as RM
         model = RM.model("judge")
     rec["model"] = routed.get("model") or model
+    if last is False:
+        try:
+            lk = last_look(REPO, mod)
+        except (OSError, ValueError) as e:
+            lk = {"path": None, "entries": None, "why": "the last look record cannot be read: %s" % e}
+        rec["last"] = {k: v for k, v in (lk or {}).items() if k != "entries"} or None
+        last = (lk or {}).get("entries")
     rooms = _rooms()
     os.makedirs(rooms, mode=0o700, exist_ok=True)
     made, jobs, why = [], [], []
@@ -479,59 +860,96 @@ def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None
                             cs.append(c)
                             files[c["room"]] = t["file"]
             except (OSError, MemoryError, ValueError, ImportError) as e:
-                why.append("%s: its captures cannot be cut: %s: %s" % (st["key"], type(e).__name__, e))
+                why.append((st["key"], "%s: its captures cannot be cut: %s: %s" % (st["key"], type(e).__name__, e)))
                 continue
             if not cs:
                 continue
             groups = [cs[i:i + PART_CROPS] for i in range(0, len(cs), PART_CROPS)]
             ov = os.path.join(folder, st["overview"]) if st.get("overview") else None
-            for i, group in enumerate(groups, 1):
-                room = tempfile.mkdtemp(prefix="walk_look_%s_%02d_%d_" % (_safe(mod), int(st["n"]), i), dir=rooms)
-                made.append(room)
-                for c in group:
-                    shutil.copyfile(os.path.join(cut, c["room"]), os.path.join(room, c["room"]))
-                part = {"key": st["key"], "n": st["n"], "name": st["name"], "look": st["look"],
-                        "test_now": st["test_now"], "rect": st["rect"], "overview": st.get("overview"),
-                        "crops": group, "files": files, "part": i, "parts": len(groups)}
-                if ov and os.path.isfile(ov):
-                    part["overview_room"] = "whole" + (os.path.splitext(ov)[1] or ".png")
-                    shutil.copyfile(ov, os.path.join(room, part["overview_room"]))
-                jobs.append((part, room, launch_spec(room, rec["model"], effort=routed.get("effort"))))
+            for k in range(1, passes + 1):
+                for i, group in enumerate(groups, 1):
+                    room = tempfile.mkdtemp(prefix="walk_look_%s_p%d_%02d_%d_" % (_safe(mod), k, int(st["n"]), i),
+                                            dir=rooms)
+                    made.append(room)
+                    for c in group:
+                        shutil.copyfile(os.path.join(cut, c["room"]), os.path.join(room, c["room"]))
+                    part = {"key": st["key"], "n": st["n"], "name": st["name"], "look": st["look"],
+                            "test_now": st["test_now"], "rect": st["rect"], "overview": st.get("overview"),
+                            "crops": group, "files": files, "part": i, "parts": len(groups), "pass": k}
+                    if ov and os.path.isfile(ov):
+                        part["overview_room"] = "whole" + (os.path.splitext(ov)[1] or ".png")
+                        shutil.copyfile(ov, os.path.join(room, part["overview_room"]))
+                    jobs.append((part, room, launch_spec(room, rec["model"], effort=routed.get("effort"))))
         limit = _malformed_limit()
-        with ThreadPoolExecutor(max_workers=max(1, workers or WORKERS)) as pool:
+        width = max(1, workers or pool_workers(passes))
+        with ThreadPoolExecutor(max_workers=width) as pool:
             got = list(pool.map(lambda j: _judge_part(j[0], j[1], j[2], launch, rec["model"], limit), jobs))
-        by_station, unopened = {}, []
-        for (part, _room, _spec), o in zip(jobs, got):
-            rec["asks"] += o["asks"]
-            rec["sessions"]["%s#%d" % (part["key"], part["part"])] = o["session"]
-            if o["tokens"] is not None:
-                rec["tokens"] = (rec["tokens"] or 0) + o["tokens"]
-            if o["why"]:
-                why.append("%s (part %d of %d): %s" % (part["key"], part["part"], part["parts"], o["why"]))
-                continue
-            by_station.setdefault(part["key"], []).append(o["verdict"])
-            unopened += o["unopened"]
-        rec["session"] = next((v for v in rec["sessions"].values() if v), None)
-        parts_of = {}
-        for part, _r, _s in jobs:
-            parts_of[part["key"]] = part["parts"]
-        verdicts = {}
-        for key, parts in by_station.items():
-            merged = _merge(parts)
-            if len(parts) == parts_of[key] or merged["verdict"] == "FAULT":
-                verdicts[key] = merged
-        rec["verdicts"] = verdicts
-        rec.update(decide(doc, verdicts, have["missing"], unopened))
-        if why:                 # a station no judge could read: its faults stay unknown, never a pass
-            rec["why"] = "; ".join(why)
-            seen = [x for x in rec["lines"] if not x.endswith(": no verdict")]
-            rec["lines"] = seen + ["look: COULD NOT LOOK at %s" % w for w in why]
-            if not (rec["faults"] or have["missing"] or unopened):
-                rec["state"] = COULD_NOT_LOOK
-        return _finish(folder, rec, doc)
+        for k in range(1, passes + 1):
+            mine = [(j, o) for j, o in zip(jobs, got) if j[0]["pass"] == k]
+            v, unopened, could, asks, tokens, sessions = _station_verdicts(
+                doc, [j for j, _o in mine], [o for _j, o in mine], why)
+            if passes > 1:
+                unopened = [(key, "%s in pass %d of %d" % (name, k, passes)) for key, name in unopened]
+                could = [(key, "%s in pass %d of %d" % (w, k, passes)) for key, w in could]
+            rec["pass_records"].append(_pass_record(k, doc, have["missing"], v, unopened, could, asks, tokens,
+                                                    sessions))
+        return _union(folder, rec, doc, have, passes, last, reader if reader is not None else _reader(
+            launch, rec["model"], routed.get("effort"), limit, rooms), width)
     finally:
         for room in made:
             shutil.rmtree(room, ignore_errors=True)
+
+
+def _union(folder, rec, doc, have, passes, last, reader, width):
+    """The passes' records -> the look's record: READY only when every pass reads READY; the defects of the union in
+    the builder's order, then the KIND lines and every pass's could-not-look, unopened and no-verdict lines."""
+    prs = rec["pass_records"]
+    rec["pass_states"] = [p["state"] for p in prs]
+    for p in prs:
+        rec["asks"] += p["asks"]
+        if p["tokens"] is not None:
+            rec["tokens"] = (rec["tokens"] or 0) + p["tokens"]
+        rec["sessions"].update({("%s@%d" % (k, p["pass"]) if passes > 1 else k): v for k, v in p["sessions"].items()})
+    rec["session"] = next((v for p in prs for v in p["sessions"].values() if v), None)
+    rec["faults"] = [f for p in prs for f in p["faults"]]
+    rec["could_not_look"] = [c for p in prs for c in p["could_not_look"]]
+    verdicts = {}
+    for s in doc["stations"]:
+        by = {p["pass"]: p["verdicts"].get(s["key"]) for p in prs}
+        got = [v for v in by.values() if v]
+        if not got:
+            continue
+        verdicts[s["key"]] = {
+            "verdict": "FAULT" if any(v["verdict"] == "FAULT" for v in got) else (
+                "CLEAN" if len(got) == passes else "NOT ALL PASSES READ"),
+            "by_pass": {str(k): (v or {}).get("verdict") for k, v in by.items()},
+            "seen": next((v["seen"] for v in got if v["seen"]), ""),
+            "checked": [c for v in got for c in v["checked"]], "faults": [f for v in got for f in v["faults"]]}
+    rec["verdicts"] = verdicts
+    defs, grouping, carried = defects(doc, rec["faults"], passes, last=last, reader=reader, workers=width)
+    if grouping.get("tokens") is not None:
+        rec["tokens"] = (rec["tokens"] or 0) + grouping["tokens"]
+    defs = order(defs)
+    rec.update(defects=defs, named_by=counts(defs), grouping=grouping, carried=carried)
+    if all(s == READY for s in rec["pass_states"]) and rec["pass_states"]:
+        rec["state"] = READY
+    elif any(s == NOT_READY for s in rec["pass_states"]):
+        rec["state"] = NOT_READY
+    else:
+        rec["state"] = COULD_NOT_LOOK
+    rest = []
+    for p in prs:
+        for x in p["lines"]:
+            if x.startswith(("FAULT station", "staging: ")):
+                continue
+            x += " (pass %d of %d)" % (p["pass"], passes) if passes > 1 and x.endswith(": no verdict") else ""
+            if x not in rest:
+                rest.append(x)
+    rec["lines"] = (["staging: %s: tile %s absent" % m for m in have["missing"]]
+                    + [defect_line(d, passes) for d in defs] + kind_lines(defs) + rest)
+    whys = [p["why"] for p in prs if p["why"]]
+    rec["why"] = "; ".join(dict.fromkeys(whys)) or None
+    return _finish(folder, rec, doc)
 
 
 def _finish(folder, rec, doc):
@@ -546,19 +964,30 @@ def _finish(folder, rec, doc):
 
 
 def table(rec, doc):
-    """-> walk_look.md: the state, then one row per station (number, key, verdict, what the judge saw, its faults)."""
+    """-> walk_look.md: the state and the look's size, one row per station (number, key, verdict, each pass's verdict,
+    what the judge saw), then the defects in the builder's order."""
     out = ["# Walk look: %s" % rec["state"], "",
-           "%s | judge %s | session %s | %s weighted tokens | %s" % (
-               rec["at"], rec.get("model"), rec.get("session"), rec.get("tokens"), rec.get("folder")), ""]
+           "%s | judge %s | %s pass(es) | session %s | %s weighted tokens | %s" % (
+               rec["at"], rec.get("model"), rec.get("passes"), rec.get("session"), rec.get("tokens"), rec.get("folder")),
+           "", look_summary(rec), ""]
     if rec.get("why"):
         out += ["Why: %s" % rec["why"], ""]
-    out += ["| n | station | verdict | seen | faults (tile: what) |", "|---|---|---|---|---|"]
+    out += ["| n | station | verdict | by pass | seen |", "|---|---|---|---|---|"]
     for s in (doc or {}).get("stations") or []:
         v = rec["verdicts"].get(s["key"]) or {}
-        faults = "<br>".join("%s cells %s: %s" % (f["file"], ",".join(str(c) for c in f.get("cells") or []), f["what"])
-                             for f in v.get("faults") or []) or "-"
-        out.append("| %s | %s | %s | %s | %s |" % (s["n"], s["key"], v.get("verdict") or "no verdict",
-                                                   (v.get("seen") or "").replace("|", "/"), faults.replace("|", "/")))
+        out.append("| %s | %s | %s | %s | %s |" % (
+            s["n"], s["key"], v.get("verdict") or "no verdict",
+            " ".join("%s:%s" % (k, x or "-") for k, x in sorted((v.get("by_pass") or {}).items())) or "-",
+            (v.get("seen") or "").replace("|", "/")))
+    if rec.get("defects"):
+        out += ["", "## Defects (most passes first)", "", "| n | station | named by | kind | thing | words (pass: what) | tile, cells |",
+                "|---|---|---|---|---|---|---|"]
+        for d in rec["defects"]:
+            out.append("| %s | %s | %s of %s (%s) | %s | %s | %s | %s %s |" % (
+                d.get("n"), d["station"], d["named_by"], rec.get("passes"), ",".join(str(p) for p in d["passes"]),
+                d.get("kind") or "-", (d.get("thing") or "-").replace("|", "/"),
+                "<br>".join("%s: %s" % (w["pass"], w["what"]) for w in d["words"]).replace("|", "/"),
+                d["tile"], ",".join(str(c) for c in d.get("cells") or [])))
     if rec.get("lines"):
         out += ["", "Not ready:"] + ["- %s" % x for x in rec["lines"]]
     return "\n".join(out) + "\n"
@@ -571,16 +1000,18 @@ def main(argv=None):
     j.add_argument("folder")
     j.add_argument("--mod", default=None)
     j.add_argument("--model", default=None, help="default: the judge role's model in the control store")
+    j.add_argument("--passes", type=int, default=None, help="default: walk_look.passes of the control store")
     a = ap.parse_args(argv)
-    rec = judge(os.path.abspath(a.folder), mod=a.mod, model=a.model)
+    rec = judge(os.path.abspath(a.folder), mod=a.mod, model=a.model, passes=a.passes)
     t = rec.get("tiles") or {}
     print("walk look: %s of %s planned capture picture(s) on disk; crops of %s x %s cells at %s px a cell; judge %s; "
-          "%s ask(s); %s weighted tokens" % (t.get("files"), t.get("planned"), CROP_W, CROP_H, SHOW_PPC, rec.get("model"),
-                                             rec.get("asks"), rec.get("tokens")))
+          "%s pass(es); %s ask(s); %s weighted tokens" % (t.get("files"), t.get("planned"), CROP_W, CROP_H, SHOW_PPC,
+                                                          rec.get("model"), rec.get("passes"), rec.get("asks"),
+                                                          rec.get("tokens")))
     for line in rec.get("lines") or []:
         print(line)
-    print("%s%s | %s" % (rec["state"], (": %s" % rec["why"]) if rec.get("why") else "",
-                         os.path.join(a.folder, TABLE)))
+    print("%s: %s%s | %s" % (rec["state"], look_summary(rec), (": %s" % rec["why"]) if rec.get("why") else "",
+                             os.path.join(a.folder, TABLE)))
     return EXIT[rec["state"]]
 
 

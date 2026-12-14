@@ -35,6 +35,7 @@ STEPS = {
     "steering-testing": 2,
     "steering-bundles": 2,
     "steering-restart": 2,
+    "steering-walk-look": 2,
 
     "ticket-lane-steering": 1,
     "mod-pipeline-steering": 1,
@@ -493,6 +494,14 @@ DECLARATIONS = registry((
                 'A broken brief repeatedly produces malformed refusals.',
                 "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",
                 'steering-judges', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('judge.malformed_limit',)),
+    # Its own step: a declaration added to a migrated step has no row and stops every reader of that step.
+    Declaration('walk_look.passes', ValueType("int", bounds=(1, 9)), 2,
+                'Fewer passes: a walk look is a sample of about three in five of the defects, so each fix run is followed '
+                'by a look that names what the last look missed and the loop reads no progress from the judge\'s own '
+                'spread. More passes: each pass costs about 3 million weighted tokens.',
+                'design/RimMandrake/walk_look_judge_repeat_2026-12-13.md: three passes on the same FlowWorks pictures '
+                'named 142 defects, 54 by all three, 38 by two, 50 by one; the Conductor chose three (2026-12-14).',
+                'steering-walk-look', 'src/RimMandrake/rimflow/steering_numbers.seed.json', ('walk_look.passes',)),
     Declaration('coverage.not_covered', ValueType("int", bounds=(1, 1000000)), 2,
                 'Coverage repeatedly refuses an unchanged concept.',
                 "Inventory: design/specs/2026-12-08-steering-numbers/inventory.md; preserves the deployed policy.",

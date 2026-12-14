@@ -121,6 +121,9 @@ def _clean(doc):
 
 
 def _judge(d, judge, **kw):
+    """One look on folder d. The tests of one pass's mechanics pin passes=1; the tests of the passes give their own."""
+    kw.setdefault("passes", 1)
+    kw.setdefault("last", None)
     out = io.StringIO()
     rooms = tempfile.mkdtemp(prefix="st_walk_look_rooms_")
     try:
@@ -321,7 +324,7 @@ def t_the_judge_sees_only_the_pictures_and_the_lines():
         try:
             with contextlib.redirect_stdout(io.StringIO()), patch.object(WL, "_rooms", return_value=rooms), \
                     patch.object(WL, "SHOW_PPC", SHOW):
-                WL.judge(d, mod="M", launch=spy, route=_route, workers=1)
+                WL.judge(d, mod="M", launch=spy, route=_route, workers=1, passes=1, last=None)
         finally:
             shutil.rmtree(rooms, ignore_errors=True)
         repo = os.path.realpath(WL.REPO)
@@ -586,7 +589,7 @@ def t_the_stager_prints_ready_only_after_the_look():
             except WS.Stop as e:
                 stop = e
         check("a_look_with_faults_is_not_ready",
-              stop is not None and stop.step == "look" and stop.code == WS.EX_FAULT and "1 fault" in stop.why
+              stop is not None and stop.step == "look" and stop.code == WS.EX_FAULT and "1 defect(s)" in stop.why
               and "t00_x16_z30.png" in out.getvalue(), "%s %r" % (stop and (stop.step, stop.code, stop.why), out.getvalue()))
         with patch.object(R, "sh", side_effect=fake_sh_factory(2, {"state": WL.COULD_NOT_LOOK, "why": "no route"})):
             try:
@@ -641,8 +644,8 @@ def t_the_stager_prints_ready_only_after_the_look():
 
         for case_name, stop_err, want_rc, want_text in (
             ("fault_look_keeps_launch_guard_on",
-             WS.Stop("look", "1 fault(s) a fresh judge saw, 1 line(s) in all", WS.EX_FAULT),
-             WS.EX_FAULT, "NOT READY M on ArchBig: look: 1 fault(s)"),
+             WS.Stop("look", "1 defect(s) of one pass (each above)", WS.EX_FAULT),
+             WS.EX_FAULT, "NOT READY M on ArchBig: look: 1 defect(s)"),
             ("blind_look_keeps_launch_guard_on",
              WS.Stop("look", "COULD NOT LOOK: no route", WS.EX_BLIND),
              WS.EX_BLIND, "NOT READY M on ArchBig: look: COULD NOT LOOK: no route"),
@@ -701,13 +704,314 @@ def t_the_brief_exempts_base_game_pawn_draws():
           "brief lost the fault rules that a mod's own draws answer to")
 
 
+# ------------------------------------------------------------------ one look is three passes, read as defects
+# (RIMMANDRAKE_ONE_WALK_LOOK_IS_THREE_JUDGING_PASSES_READ_AS). The fixture: the three stored judge outputs of the
+# measurement of 2026-12-13 (A the recorded look, B and C the repeats) and its hand grouping.
+DATA = os.path.join(HERE, "..", "..", "..", "design", "RimMandrake", "walk_look_judge_repeat_2026-12-13.data")
+
+
+def _fixture():
+    """-> (doc, faults, hand): the 35 stations of FlowWorks's look 2, its 300 faults as a three-pass union (pass 1, 2, 3
+    for A, B, C), and the hand grouping of defects.txt as {station: [set of (pass, index within the station's pass)]}."""
+    with open(os.path.join(DATA, "faults.json"), encoding="utf-8") as f:
+        raw = json.load(f)
+    faults, idx, fid = [], {}, {}
+    for k, v in raw.items():
+        src, st = "ABC".index(k[0]) + 1, str(v["n"])
+        i = idx[(st, src)] = idx.get((st, src), 0) + 1
+        fid[k] = (st, "%d-%d" % (src, i))
+        faults.append({"station": st, "n": v["n"], "pass": src, "cells": v["cells"], "file": v["tile"],
+                       "tile": v["tile"], "what": v["what"]})
+    ns = sorted({v["n"] for v in raw.values()})
+    doc = {"stations": [{"key": str(n), "n": n, "name": "station %d" % n, "look": "", "test_now": "", "rect": [0, 0, 1, 1],
+                         "tiles": []} for n in ns]}
+    hand = {}
+    with open(os.path.join(DATA, "defects.txt"), encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#") or not line.strip():
+                continue
+            st, label, ids = [x.strip() for x in line.split("|")]
+            hand.setdefault(st.rstrip("*"), []).append((label, [fid[i][1] for i in ids.split()]))
+    return doc, faults, hand
+
+
+def _hand_reader(hand, kinds=None, calls=None):
+    """A reader that answers the hand grouping of its station (an oracle: the plumbing, not the model)."""
+    def read(st, entries):
+        if calls is not None:
+            calls.append(st["key"])
+        ids = {e["id"] for e in entries}
+        groups = [{"ids": [i for i in g if i in ids], "thing": label,
+                   "kind": (kinds or (lambda _l: None))(label)} for label, g in hand.get(st["key"], [])]
+        groups = [g for g in groups if g["ids"]]
+        rest = ids - {i for g in groups for i in g["ids"]}
+        groups += [{"ids": [i], "thing": "x", "kind": None} for i in sorted(rest)]
+        return groups, None, 7
+    return read
+
+
+def _pairs(groups):
+    out = set()
+    for g in groups:
+        g = sorted(set(g))
+        out.update((a, b) for i, a in enumerate(g) for b in g[i + 1:])
+    return out
+
+
+def _three(doc, by_pass):
+    """A judge answer for each room by its pass (the room's name carries _p<k>_): by_pass(k) -> answer."""
+    def answer_for(spec):
+        m = re.search(r"_p(\d+)_", os.path.basename(spec["cwd"]))
+        return by_pass(int(m.group(1)) if m else 0)
+
+    class Judge(FakeJudge):
+        def __call__(self, spec, prompt, resume=None):
+            self.answer = lambda n: answer_for(spec)
+            return FakeJudge.__call__(self, spec, prompt, resume)
+    return Judge(None)
+
+
+def _fault_at(doc, key, tile, what):
+    a = _clean(doc)
+    for x in a["stations"]:
+        if x["station"] == key:
+            x.update(verdict="FAULT", checked=["a part: wrong"], faults=[{"tile": tile, "what": what}])
+    return a
+
+
+def t_a_look_is_three_passes_and_records_the_union():
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
+        doc = _folder(d)
+        j = _three(doc, lambda k: _fault_at(doc, "shock_floor", "t01_x166_z72_c00_x166_z72.png", "the mat is grey (pass %d)" % k))
+        rec, _ = _judge(d, j, passes=3, reader=lambda st, e: (None, "no reader in this test", None))
+        rooms = {c["spec"]["cwd"] for c in j.calls}
+        check("a_look_judges_each_part_once_in_each_pass_in_its_own_room",
+              rec["passes"] == 3 and len(j.calls) == 3 * len(doc["stations"]) and len(rooms) == len(j.calls)
+              and {re.search(r"_p(\d)_", os.path.basename(r)).group(1) for r in rooms} == {"1", "2", "3"},
+              "passes=%s calls=%d rooms=%d" % (rec.get("passes"), len(j.calls), len(rooms)))
+        check("the_record_holds_each_pass_and_the_union_of_their_faults",
+              [p["pass"] for p in rec["pass_records"]] == [1, 2, 3] and rec["pass_states"] == [WL.NOT_READY] * 3
+              and sorted(f["pass"] for f in rec["faults"]) == [1, 2, 3]
+              and all("(pass %d)" % f["pass"] in f["what"] for f in rec["faults"]), str(rec.get("faults")))
+        with patch.object(WL, "_passes", return_value=3):
+            rec, _ = _judge(d, _three(doc, lambda k: _clean(doc)), passes=None)
+        check("the_number_of_passes_is_the_stores_setting", rec["passes"] == 3, str(rec.get("passes")))
+        with patch.object(WL, "_passes", side_effect=RuntimeError("walk_look.passes: MISSING")):
+            rec, _ = _judge(d, _three(doc, lambda k: _clean(doc)), passes=None)
+        check("a_store_with_no_passes_setting_could_not_look",
+              rec["state"] == WL.COULD_NOT_LOOK and "walk_look.passes" in (rec.get("why") or ""), str(rec.get("why")))
+    check("the_passes_run_side_by_side_while_memory_allows",
+          WL.pool_workers(3, mem_kb=64 * 1024 * 1024) == 3 * WL.WORKERS
+          and WL.pool_workers(3, mem_kb=2 * 1024 * WL.JUDGE_MB * 5) == 5
+          and WL.pool_workers(3, mem_kb=1) == 1, "%s %s" % (WL.pool_workers(3, mem_kb=64 * 1024 * 1024),
+                                                            WL.pool_workers(3, mem_kb=2 * 1024 * WL.JUDGE_MB * 5)))
+    with patch.object(WL, "_mem_available_kb", return_value=None):
+        check("free_memory_that_cannot_be_read_runs_one_pass_wide", WL.pool_workers(3) == WL.WORKERS)
+
+
+def t_the_record_lists_defects_with_named_by():
+    doc, faults, hand = _fixture()
+    main = [f for f in faults if f["station"] != "96"]           # station 96: pass 1 could not look (ENOMEM)
+    defs, grouping, carried = WL.defects(doc, main, 3)
+    c = WL.counts(defs)
+    check("by_cell_alone_on_the_fixture",
+          len(defs) == sum(c.values()) and carried is None and not grouping["by_reader"]
+          and all(set(d) >= {"station", "tile", "cells", "thing", "kind", "words", "named_by", "passes"} for d in defs),
+          "%d defects %s" % (len(defs), c))
+    print("     fixture, by cell alone: %d defects, named by 3/2/1: %s/%s/%s" % (len(defs), c.get("3"), c.get("2"),
+                                                                                 c.get("1")))
+    calls = []
+    defs, grouping, carried = WL.defects(doc, main, 3, reader=_hand_reader(hand, calls=calls))
+    c = WL.counts(defs)
+    asked = {s["key"] for s in doc["stations"] if WL.needs_reader(WL._entries(main).get(s["key"], []))}
+    check("a_reader_groups_only_the_stations_that_cell_alone_cannot_decide",
+          set(calls) == asked and set(grouping["by_reader"]) == asked and len(asked) < 34, "%d asked" % len(asked))
+    check("with_the_hand_grouping_as_reader_the_counts_come_near_the_measured",
+          abs(c.get("3", 0) - 54) <= 3 and abs(c.get("2", 0) - 38) <= 3 and abs(c.get("1", 0) - 50) <= 3,
+          str(c))
+    print("     fixture, hand grouping as reader on %d stations: %d defects, named by 3/2/1: %s/%s/%s (measured "
+          "54/38/50)" % (len(asked), len(defs), c.get("3"), c.get("2"), c.get("1")))
+    d26 = [d for d in defs if d["station"] == "26" and "knob" in (d.get("thing") or "")]
+    check("a_defect_has_its_station_tile_thing_words_and_passes",
+          len(d26) == 1 and d26[0]["named_by"] == 3 and d26[0]["passes"] == [1, 2, 3] and len(d26[0]["words"]) == 3
+          and d26[0]["tile"].endswith(".png") and len(d26[0]["cells"]) == 4, str(d26))
+    bad = _hand_reader(hand)
+    defs2, grouping2, _ = WL.defects(doc, main, 3, reader=lambda st, e: (None, "malformed", None) if st["key"] == "26"
+                                     else bad(st, e))
+    check("a_station_whose_reader_fails_is_grouped_by_cell_and_named",
+          "26" in grouping2["by_cells"] and grouping2["by_cells_why"].get("26") == "malformed"
+          and any(d["station"] == "26" for d in defs2), str(grouping2.get("by_cells_why")))
+    ents = WL._entries(main)["26"]
+    good = [{"ids": [e["id"] for e in ents], "thing": "all", "kind": "art"}]
+    check("a_reader_answer_must_place_every_id_and_no_other",
+          WL.read_groups({"defects": good}, ents)[0] is not None
+          and WL.read_groups({"defects": [dict(good[0], ids=good[0]["ids"][1:])]}, ents)[0] is None
+          and WL.read_groups({"defects": [dict(good[0], ids=good[0]["ids"] + ["9-9"])]}, ents)[0] is None
+          and WL.read_groups({"stations": []}, ents)[0] is None)
+
+
+def t_ready_needs_every_pass_clean_at_every_station():
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
+        doc = _folder(d)
+        rec, _ = _judge(d, _three(doc, lambda k: _clean(doc)), passes=3, reader=None)
+        check("every_pass_clean_reads_ready", rec["state"] == WL.READY and rec["pass_states"] == [WL.READY] * 3,
+              str(rec.get("lines")))
+        j = _three(doc, lambda k: _fault_at(doc, "ground_cords_modern", "t00_x16_z30_c00_x16_z30.png", "a stub")
+                   if k == 2 else _clean(doc))
+        rec, _ = _judge(d, j, passes=3, reader=None)
+        check("one_pass_naming_a_defect_is_not_ready_though_two_read_clean",
+              rec["state"] == WL.NOT_READY and rec["pass_states"] == [WL.READY, WL.NOT_READY, WL.READY]
+              and rec["verdicts"]["ground_cords_modern"]["verdict"] == "FAULT"
+              and rec["defects"][0]["named_by"] == 1 and rec["defects"][0]["passes"] == [2], str(rec.get("lines")))
+    import maturation as M
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_read_") as root:
+        p = os.path.join(root, M.rel("M", M.WALK_LOOK % 1))
+        os.makedirs(os.path.dirname(p))
+        for states, want in (([WL.READY] * 3, True), ([WL.READY, WL.NOT_READY, WL.READY], False)):
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump({"state": "READY", "lines": [], "build": "b1", "passes": 3, "pass_states": states}, f)
+            got = M.walk_look_read(root, "M", rec={"pre_human_arrivals": 1}, build=("b1", None))
+            check("the_gate_reads_ready_only_when_every_pass_reads_ready: %s" % states, got["ready"] is want,
+                  str(got["why"]))
+
+
+def t_the_fix_list_is_the_whole_union_three_pass_defects_first():
+    doc, faults, hand = _fixture()
+    kinds = (lambda label: "art" if re.search(r"black|placeholder|box", label) else "overrun"
+             if re.search(r"past|run|stick|float|hang", label) else None)
+    defs, _g, _c = WL.defects(doc, faults, 3, reader=_hand_reader(hand, kinds=kinds))
+    defs = WL.order(defs)
+    lines = [WL.defect_line(x, 3) for x in defs] + WL.kind_lines(defs)
+    nb = [int(re.search(r"\[named by (\d)", x).group(1)) for x in lines if x.startswith("DEFECT")]
+    check("every_defect_of_the_union_is_on_the_list_most_passes_first",
+          len(nb) == len(defs) and nb == sorted(nb, reverse=True) and nb[0] == 3 and nb[-1] == 1
+          and sum(len(x["words"]) for x in defs) >= len(faults), "%d lines" % len(nb))
+    first3 = [x for x in defs if x["named_by"] == 3]
+    ks = [x.get("kind") for x in first3]
+    rank = {k: i for i, k in enumerate(WL.KIND_KEYS)}
+    check("within_a_named_by_the_defects_are_grouped_by_kind",
+          [rank.get(k, 99) for k in ks] == sorted(rank.get(k, 99) for k in ks), str(ks[:12]))
+    kl = [x for x in lines if x.startswith("KIND art")]
+    check("a_kind_line_names_its_stations_to_check_at_their_siblings",
+          len(kl) == 1 and "26" in kl[0] and "60" in kl[0] and "sibling" in kl[0], str(kl))
+    import maturation_autonomy as AUT
+    check("the_fault_stewards_brief_says_every_defect_is_fixed",
+          "named by one pass" in AUT.WALK_FAULTS_TASK and "sibling" in AUT.WALK_FAULTS_TASK, AUT.WALK_FAULTS_TASK[:200])
+
+
+def t_no_reader_reads_progress_from_two_counts():
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_last_") as root:
+        wb = os.path.join(root, "design", "concepts", "M", "version", "walk_brief")
+        os.makedirs(wb)
+        for n, line in ((2, "FAULT station 7 shock_floor: an old fault (tile look/x.png, cells 1,2,4,3)"),
+                        (4, "FAULT station 7 shock_floor: the mat is grey (tile look/07_shock_floor/t01_x166_z72.png, "
+                            "cells 166,72,4,3)")):
+            with open(os.path.join(wb, "walk_look_arrival_%d.json" % n), "w", encoding="utf-8") as f:
+                json.dump({"state": "NOT READY", "lines": [line, "look: COULD NOT LOOK at x"], "at": "t%d" % n}, f)
+        lk = WL.last_look(root, "M")
+        check("the_last_look_is_the_highest_arrival_and_a_one_pass_record_reads_as_defects",
+              lk["path"].endswith("walk_look_arrival_4.json") and lk["entries"] == [
+                  {"station": "shock_floor", "n": "7", "cells": [166, 72, 4, 3],
+                   "file": "look/07_shock_floor/t01_x166_z72.png", "what": "the mat is grey"}], str(lk))
+        check("a_mod_with_no_look_has_no_last_look", WL.last_look(root, "Other") is None)
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
+        doc = _folder(d)
+        last = [{"station": "shock_floor", "n": 7, "cells": [166, 72, 4, 3], "file": "x.png", "what": "the mat is grey"},
+                {"station": "ground_cords_modern", "n": 1, "cells": [16, 30, 4, 3], "file": "y.png", "what": "a stub"}]
+        j = _three(doc, lambda k: _fault_at(doc, "shock_floor", "t01_x166_z72_c00_x166_z72.png", "the mat is a grey square"))
+
+        def reader(st, entries):
+            return [{"ids": [e["id"] for e in entries], "thing": "grey mat", "kind": "art"}], None, 5
+        rec, _ = _judge(d, j, passes=3, reader=reader, last=last)
+        check("the_record_says_how_many_of_the_last_looks_defects_this_look_still_names",
+              rec["carried"] == {"last_defects": 2, "still_named": 1, "not_named": 1}
+              and rec["defects"][0]["carried"] is True and rec["defects"][0]["named_by"] == 3, str(rec.get("carried")))
+        summary = WL.look_summary(rec)
+        check("the_summary_states_defects_by_named_by_and_the_carried_count",
+              summary == "1 defect(s) (named by 3 of 3: 1, 2 of 3: 0, 1 of 3: 0); 1 of the last look's 2 defect(s) "
+                         "still named", summary)
+        import maturation_dispatch as MD
+        landed = MD.walk_look_record("M", 1, 1, "NOT READY M on ArchSmall: look: ...", rec, "b1", None, "s1", "a", d,
+                                     "u", "t")
+        check("the_landed_record_keeps_the_defects_passes_and_carry",
+              landed["defects"] == rec["defects"] and landed["passes"] == 3 and landed["carried"] == rec["carried"]
+              and landed["pass_states"] == rec["pass_states"] and WL.look_summary(landed) == summary)
+        subject = MD.walk_look_subject("M", landed, "a")
+        check("the_land_subject_states_the_summary_not_a_line_count",
+              summary in subject and "line(s)" not in subject, subject)
+        import walk_stage as WS
+        R = WS.Run("M", "ArchBig", d)
+        R.letter = "a"
+        with open(os.path.join(d, WL.RECORD), "w", encoding="utf-8") as f:
+            json.dump(rec, f)
+        with patch.object(R, "sh", return_value=(1, "look printed this")), contextlib.redirect_stdout(io.StringIO()):
+            try:
+                R.look()
+                stop = None
+            except WS.Stop as e:
+                stop = e
+        check("the_stagers_not_ready_line_states_the_summary",
+              stop is not None and summary in stop.why and "fault(s)" not in stop.why, str(stop and stop.why))
+        import maturation_autonomy as AUT
+        row = {"mod": "M", "stage": "pre_human"}
+        AUT.walk_look_route("/nonexistent", row, "1.0.0", fx_walk_look=lambda m: {
+            "ready": False, "build_now": "b1", "state": "NOT READY", "lines": landed["lines"], "record": landed,
+            "path": "p", "why": ["x"]})
+        check("the_stewards_why_states_the_summary_not_a_line_count",
+              summary in row.get("why", "") and "line(s)" not in row.get("why", "")
+              and summary in row.get("steward_need", ""), str(row.get("why")))
+
+
+def t_a_pass_that_could_not_look_is_never_clean():
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
+        doc = _folder(d)
+        inner = _three(doc, lambda k: _clean(doc))
+
+        def launch(spec, prompt, resume=None):
+            if "_p2_07_" in os.path.basename(spec["cwd"]):
+                raise OSError(12, "Cannot allocate memory")
+            return inner(spec, prompt, resume)
+        rec, _ = _judge(d, launch, passes=3, reader=None)
+        cnl = [(c["station"], c["pass"]) for c in rec["could_not_look"]]
+        check("a_station_one_pass_could_not_judge_is_could_not_look_for_that_station_and_pass",
+              rec["state"] == WL.COULD_NOT_LOOK and cnl == [("shock_floor", 2)]
+              and any("COULD NOT LOOK at shock_floor (part 1 of 1)" in x and "in pass 2 of 3" in x for x in rec["lines"])
+              and rec["pass_states"] == [WL.READY, WL.COULD_NOT_LOOK, WL.READY], "%s %s" % (cnl, rec["lines"]))
+        inner2 = _three(doc, lambda k: _fault_at(doc, "ground_cords_modern", "t00_x16_z30_c00_x16_z30.png", "a stub")
+                        if k == 1 else _clean(doc))
+
+        def launch2(spec, prompt, resume=None):
+            if "_p2_07_" in os.path.basename(spec["cwd"]):
+                raise OSError(12, "Cannot allocate memory")
+            return inner2(spec, prompt, resume)
+        rec, _ = _judge(d, launch2, passes=3, reader=None)
+        check("a_defect_elsewhere_reads_not_ready_with_the_could_not_look_line",
+              rec["state"] == WL.NOT_READY and [(c["station"], c["pass"]) for c in rec["could_not_look"]]
+              == [("shock_floor", 2)] and any("in pass 2 of 3" in x for x in rec["lines"]), str(rec["lines"]))
+        real = WL.crops
+
+        def crops(path, *a, **kw):
+            if "shock_floor" in path:
+                raise OSError(5, "Input/output error")
+            return real(path, *a, **kw)
+        with patch.object(WL, "crops", side_effect=crops):
+            rec, _ = _judge(d, _three(doc, lambda k: _clean(doc)), passes=3, reader=None)
+        check("a_station_whose_captures_cannot_be_cut_could_not_look_in_every_pass",
+              rec["state"] == WL.COULD_NOT_LOOK
+              and sorted((c["station"], c["pass"]) for c in rec["could_not_look"]) == [("shock_floor", k) for k in (1, 2, 3)],
+              str(rec.get("could_not_look")))
+
+
 def main():
     for t in (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close,
               t_a_cut_that_runs_out_of_memory_is_cut_again, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
               t_an_absent_capture_is_a_staging_fault, t_the_judge_sees_only_the_pictures_and_the_lines,
               t_ready_only_with_every_verdict_and_no_fault, t_the_verdicts_are_written_beside_the_captures,
               t_the_look_runs_under_the_walk_hold, t_the_stager_prints_ready_only_after_the_look,
-              t_the_brief_exempts_walk_signboards, t_the_brief_exempts_base_game_pawn_draws):
+              t_the_brief_exempts_walk_signboards, t_the_brief_exempts_base_game_pawn_draws,
+              t_a_look_is_three_passes_and_records_the_union, t_the_record_lists_defects_with_named_by,
+              t_ready_needs_every_pass_clean_at_every_station, t_the_fix_list_is_the_whole_union_three_pass_defects_first,
+              t_no_reader_reads_progress_from_two_counts, t_a_pass_that_could_not_look_is_never_clean):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run

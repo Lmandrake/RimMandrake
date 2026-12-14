@@ -5,6 +5,7 @@
   "judge.fixer_context_tokens": 500000,
   "judge.dead_forks": 8,
   "judge.malformed_limit": 2,
+  "walk_look.passes": 3,
   "coverage.not_covered": 2,
   "coverage.runs": 4,
   "coverage.faults": 8,

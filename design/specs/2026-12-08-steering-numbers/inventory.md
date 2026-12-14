@@ -16,6 +16,7 @@ Paths under `src/RimMandrake/rimflow/` are shortened to filenames in the tables.
 | Coverage system-fault stop | `coverage_judge.py:JUDGE_FAULT_LIMIT=2*JUDGE_RUNS_MAX` (8) | Yes | Recovery stops independently of valid looks; store. |
 | Coverage malformed-row re-asks | `coverage_judge.py:ROW_REASK_MAX=2` | Yes | Retry policy; store. |
 | Malformed verdict alarm | `refusal_contract.py:MALFORMED_ALARM_AT=2`; coverage imports it as `MALFORMED_LIMIT` | Yes | Shared failed-brief stop; store, with one value for both readers. |
+| Walk look passes | none before 2026-12-14 (`walk_look.py` judged once) | Yes | The number of judging passes of one walk look; spend against the look-fix-look loop (`design/RimMandrake/walk_look_judge_repeat_2026-12-13.md`); store, step `steering-walk-look`. |
 | Judge room repairs | `judge_beside.py:MAX_ROOM_REPAIRS=1` | Yes | Launch recovery policy; store. |
 | Judge fault retakes | `judge_beside.py:MAX_FAULT_RETAKES=1` | Yes | Launch recovery policy; store. |
 | Gemini failed-check attempts | `codex_lane.py:GEMINI_TRIES=2` | Yes | Provider hand-off policy; store. |
