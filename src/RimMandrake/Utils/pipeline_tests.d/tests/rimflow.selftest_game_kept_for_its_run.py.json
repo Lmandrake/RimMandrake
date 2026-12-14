@@ -1,0 +1,14 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_game_kept_for_its_run.py",
+  "seconds": 3,
+  "inputs": [
+    "src/RimMandrake/rimflow/driver_lock.py",
+    "src/RimMandrake/rimflow/game_lock.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "src/RimMandrake/rimflow/maturation.py",
+    "src/RimMandrake/rimflow/cli.py",
+    "src/RimMandrake/rimflow/selftest_game_kept_for_its_run.py"
+  ],
+  "_why": "the game a launch chose is kept for its run until the run takes it"
+}

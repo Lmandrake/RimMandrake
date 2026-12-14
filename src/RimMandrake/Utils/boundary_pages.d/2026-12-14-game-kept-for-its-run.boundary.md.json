@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-14-game-kept-for-its-run/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_game_kept_for_its_run.py"
+}
