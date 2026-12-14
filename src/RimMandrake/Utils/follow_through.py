@@ -272,12 +272,13 @@ def talk_needs(lo, hi, cfg=None, now_paths=None):
     if untimed:
         notes.append("%d typed messages carry no time and are not placed in the week" % len(untimed))
     sent = [m for m in msgs if machine.match((m["text"] or "").strip())]
+    sent_ids = set(id(m) for m in sent)
     if sent:
         notes.append("%d messages are machine text (a wake prompt, a /command), not his typing, and are left out"
                      % len(sent))
     needs = [{"id": "talk:%s:%d" % (m["window"], int(m["ts"])), "ts": m["ts"], "when": pac(m["ts"]),
               "window": m["window"], "text": m["text"]}
-             for m in msgs if m["ts"] is not None and lo <= m["ts"] < hi and m not in sent]
+             for m in msgs if m["ts"] is not None and lo <= m["ts"] < hi and id(m) not in sent_ids]
     return needs, None, notes
 
 
