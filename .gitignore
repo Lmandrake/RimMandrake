@@ -342,6 +342,9 @@ infrastructure/state/art/render_subjects.json
 # reviewed, and kept the seat clone permanently dirty. (Since 2026-10-18 all of Transient/ is untracked
 # except *.decisions.json and pins — Transient/.gitignore; these lines stay as a backstop.)
 Transient/**/*.serve.log
+# the same sidecars when the sheet lives outside Transient/ (chronicle/record/calibration/owner/rate_ten.*, 2026-12-13)
+**/*.serve.log
+**/*.live.js
 Transient/biome_ffar/sheets_state.json
 
 # runtime state, never committed: the modlist swap marker and lockfiles

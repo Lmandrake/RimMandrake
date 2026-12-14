@@ -27,6 +27,10 @@ IGNORED = [
     "deployed/config/ModsConfig.swap-active.json",
     "deployed/config/ModsConfig.swap-active.ratchet_pilot.stale-20261019.json",
     "deployed/config/ModsConfig.swap-active.json.stale-20261126T171600Z",
+    # a review-sheet server (serve_gated.py) writes <sheet>.serve.log and <sheet>.live.js beside a sheet wherever the
+    # sheet lives, not only under Transient/ (2026-12-13: chronicle/record/calibration/owner/rate_ten.*)
+    "chronicle/record/calibration/owner/rate_ten.live.js",
+    "chronicle/record/calibration/owner/rate_ten.serve.log",
 ]
 KEPT = [
     "infrastructure/state/queue/CHECK_CLOSED.md",
