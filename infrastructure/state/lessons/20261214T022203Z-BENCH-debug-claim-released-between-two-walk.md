@@ -1,0 +1,1 @@
+A debug claim released between two walk_stage runs lost ArchBig to another run within the same minute (2026-12-13 18:21); do the debugging inside the run that will rebuild, or expect to wait again for a game.

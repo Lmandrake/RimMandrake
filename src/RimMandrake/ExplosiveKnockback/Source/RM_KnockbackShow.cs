@@ -336,6 +336,25 @@ namespace RimMandrake.ExplosiveKnockback
         }
     }
 
+    /// <summary>A scar is a ground decal laid on the blast's cell, never wiped by a spawn. The game wipes filth under a
+    /// building that is not standable (GenSpawn.SpawningWipes), and on a load it spawns the buildings after the filth: so the
+    /// antigrain warhead's own crater (CraterMedium, PassThroughOnly, spawned on the blast's cell) erased the 20-wide scar
+    /// of ours at the first reload, while the two had stood together in play (ArchBig, 2026-12-13: scar_gone "WillReplace
+    /// by GenSpawn.SpawnBuildingAsPossible" on loading a save 600 ticks after the blast; the walk's station 2). Only the
+    /// answer for a scar of ours as the old thing changes.</summary>
+    [HarmonyPatch(typeof(GenSpawn), nameof(GenSpawn.SpawningWipes))]
+    [RimMandrake.Shared.PatchFeature("Blast show")]
+    public static class RM_Patch_ScarNotWiped
+    {
+        public static void Postfix(BuildableDef oldEntDef, ref bool __result)
+        {
+            if (__result && oldEntDef is ThingDef d && RM_KnockbackShow.IsScarDef(d))
+            {
+                __result = false;
+            }
+        }
+    }
+
     /// <summary>The scar defs were renamed from "RM_KnockbackBlastCrater_10" to "RM_KnockbackBlastCrater_10Wide"
     /// (RIMMANDRAKE_RENAME_KNOCKBACK_SCAR_DEFS_DIGIT_ENDING_CONFIG_ERROR). A save that holds an old name loads the new def.
     /// A postfix on BackCompatibility.BackCompatibleDefName, not a converter: the game asks no converter when the mod list

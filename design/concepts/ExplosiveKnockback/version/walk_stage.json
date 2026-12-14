@@ -1,0 +1,116 @@
+{
+  "mod": "ExplosiveKnockback",
+  "why": "The walk of Explosive Knockback 0.3.0: one fresh quicktest map that src/RimMandrake/ExplosiveKnockback/walk_build.py builds on the release build of the small list (tier explosiveknockback_visit, which carries Ignition through RimMandrake: Baroque Biomes), with a station for each new or changed bar of 0.3.0 that his eye decides. blast_show_scales_with_damage and blast_smoke_and_soot_are_ignitions: a high-explosive shell beside an antigrain warhead, LIVE (countdowns that run when he presses play: the flash, fireball, shake and ripple last under 2 s and only a live blast shows them), AFTER and its START twin. blast_show_switches_off_clean: a sign, the Mod Settings screen is not on a map. landing_impact_survives_reload: a colonist thrown by a shell is in the air in this save and a second colonist stands where it comes down; the same throw played through before the save is its AFTER, with a START twin. On this list every blast carries impact factor 1, so the station shows a landing on a pawn across a reload; the zero-impact throw (a Kinetic Arms weapon, not on this list) is decided by T_LANDING_IMPACT_RELOAD_OFFLINE and sc_save_in_air. The 0.2.0 throw stations stand on the visit-4 walk save EK_V030_VISIT4_WALK_20261213 (21 stations, on ArchBig), unchanged in 0.3.0. No visit of 0.3.0 left a fault open (visit 4: strange_open 0). Rects are walk_build.py's on the quicktest's 250 x 250 map.",
+  "save": "EK_0.3.0_WALK_REBUILT_20261213_193944",
+  "rebuild": {
+    "why": "one fresh quicktest map, every station built by walk_build.py, which saves EK_0.3.0_WALK; the load step loads it back",
+    "steps": [
+      {
+        "run": "src/RimMandrake/ExplosiveKnockback/walk_build.py",
+        "args": [
+          "{out}",
+          "--save",
+          "EK_0.3.0_WALK",
+          "--record-as",
+          "EK_0.3.0_WALK_REBUILT"
+        ]
+      },
+      {
+        "load": "EK_0.3.0_WALK"
+      }
+    ],
+    "save_as": "EK_0.3.0_WALK_REBUILT"
+  },
+  "stations": [
+    {
+      "number": 1,
+      "name": "Small and big blast, live",
+      "rect": [14, 88, 48, 25],
+      "bars": [
+        "blast_show_scales_with_damage",
+        "blast_smoke_and_soot_are_ignitions"
+      ],
+      "holds": [
+        "Shell_HighExplosive",
+        "Shell_AntigrainWarhead"
+      ],
+      "look": "A high-explosive shell (west) and an antigrain warhead 26 cells east of it on bare soil, each with a countdown that runs only while the game plays.",
+      "test_now": "Put the view between the two and press play at speed 1. About 6 s in the shell goes off, about 16 s in the warhead. The warhead's flash, fireball, screen shake and ring of bent air are plainly bigger than the shell's, and it leaves the much wider crater. Each blast leaves one dark smoke and one soot on the ground, both Ignition's (it is on this list), never a second smoke or soot of Explosive Knockback's own. Load the save again to see it again."
+    },
+    {
+      "number": 2,
+      "name": "Small and big blast AFTER",
+      "rect": [14, 12, 48, 25],
+      "bars": [
+        "blast_show_scales_with_damage",
+        "blast_smoke_and_soot_are_ignitions"
+      ],
+      "holds": [
+        "RM_KnockbackBlastCrater_7Wide",
+        "RM_KnockbackBlastCrater_20Wide"
+      ],
+      "look": "The same two blasts, set off in the build and settled: the shell's crater beside the warhead's much wider one.",
+      "test_now": "Compare with station 3, the same site before the blasts. The warhead's crater is plainly the bigger; no vanilla blast mark lies under either, and no second soot of Explosive Knockback's own lies over Ignition's."
+    },
+    {
+      "number": 3,
+      "name": "Small and big blast START",
+      "rect": [14, 50, 48, 25],
+      "bars": [
+        "blast_show_scales_with_damage"
+      ],
+      "holds": [
+        "Shell_HighExplosive",
+        "Shell_AntigrainWarhead"
+      ],
+      "look": "Station 2 as it stood before the blasts: the shell and the warhead on bare soil; nothing is armed.",
+      "test_now": "Nothing to press: this is the before picture of station 2."
+    },
+    {
+      "number": 4,
+      "name": "Blast show switches",
+      "rect": [14, 114, 12, 4],
+      "bars": [
+        "blast_show_switches_off_clean"
+      ],
+      "look": "A sign only: the Mod Settings screen is not on this map.",
+      "test_now": "Open Options, Mod settings, Explosive Knockback, Blast show: Fire and flash, Screen shake, Air ripple and Crater scars each have a switch, all on. Switch all four off, load this save again and press play at station 1: both blasts show only the game's own flash and blast mark, with no shake, no ring and no crater of ours; Ignition's smoke and soot stay, as they are Ignition's. Switch them on again after."
+    },
+    {
+      "number": 5,
+      "name": "Thrown onto a colonist, in the air at the save",
+      "rect": [80, 95, 14, 11],
+      "bars": [
+        "landing_impact_survives_reload"
+      ],
+      "holds": [
+        "RM_PawnFlyer_Knockback"
+      ],
+      "look": "A colonist in flak armour (so the shell does not kill it) thrown east by a high-explosive shell, in the air when this save was written; a second colonist, drafted, stands on the cell where the throw comes down.",
+      "test_now": "Press play at speed 1: the thrown colonist comes down on the standing one within a second. Open the standing colonist's Health tab: the landing bruised it as the landing at station 6 bruised its standing colonist (same throw, no save in between). The thrown colonist also carries the shell's own wounds."
+    },
+    {
+      "number": 6,
+      "name": "Thrown onto a colonist AFTER",
+      "rect": [80, 19, 14, 11],
+      "bars": [
+        "landing_impact_survives_reload"
+      ],
+      "look": "The same throw played through before the save: the thrown colonist came down on the colonist standing on its landing cell; its sign names both colonists' wounds.",
+      "test_now": "Select each colonist and open its Health tab; compare the standing colonist's bruise with station 5's once that one has landed."
+    },
+    {
+      "number": 7,
+      "name": "Thrown onto a colonist START",
+      "rect": [80, 57, 14, 11],
+      "bars": [
+        "landing_impact_survives_reload"
+      ],
+      "holds": [
+        "Shell_HighExplosive"
+      ],
+      "look": "Station 6 set up as it was before the shell: a shell and, two cells east of it, a colonist in the same flak armour where station 6's thrown colonist stood. It is another person (station 6's was thrown); nothing is armed. Station 6's second colonist is not here either: it was put on the landing cell while the first was in the air, as a colonist walking onto that cell would be.",
+      "test_now": "Nothing to press: this is the before picture of station 6."
+    }
+  ]
+}
