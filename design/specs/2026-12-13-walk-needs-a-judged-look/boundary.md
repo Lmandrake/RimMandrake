@@ -175,6 +175,22 @@ and the READY decision with a fake judge process and real small capture pictures
   run two (2026-12-14) faulted all five on stations 26, 28, 63, 78, 89 and 92; a 3-pass re-judge of those captures with
   the new brief and station lines named none of them again (`RIMMANDRAKE_RECORD_FLOWWORKS_WALK_LOOK_JUDGE_ERRORS_RUN_TWO`).
 
+- **the-brief-names-base-game-pebbles-and-shirt-hems.** The delivered prompt identifies small rounded beige terrain
+  pebbles (including on pit floors or under pipes) and the vanilla Male body's orange V at the shirt hem as ordinary
+  RimWorld art. Stray mod paint and placeholder textures still answer to the fault rules. Evidence: FlowWorks arrival
+  4 run four, recorded on `RIMMANDRAKE_RECORD_FLOWWORKS_WALK_LOOK_JUDGE_ERRORS_RUN_FOUR`: stations 60, 86, 88 and 97
+  faulted vanilla pebbles, and station 2 faulted the shirt hem also visible at station 86.
+- **flowworks-station-lines-identify-intentional-draws.** The delivered FlowWorks station LOOK lines locate the dug
+  ridge separately from the undug pillar at station 1. Station 88 distinguishes the grey central monitor at (148,71)
+  from the brass sprinkler at (150,71) on continuous pipe. Station 62 describes the near cable in front of a pawn.
+  Station 78 names the suppressed pit-pawn and wireframe bridge shadows. Station 90 names the flat opaque tar.
+  Stations 88 and 91–94 name repair clamps. Station 94 names taped salvage cord; station 91 names the dug-step lip.
+  The shared brief exempts
+  only a feature explicitly described as intentional in LOOK: placeholders, broken joins, wrong layering and the pipe
+  path remain judged. Evidence: the same ticket's verified-error note and the corresponding staging, drawing and
+  pinned selftest sources. Each instruction exempts one feature, never a whole mod or station. Offline tests
+  decide delivery of the instructions through `plan` and `prompt`; they do not measure model accuracy on pictures.
+
 ### One look is three judging passes, read as one list of defects
 
 Why (the Conductor's decision of 2026-12-14, from the measurement of 2026-12-13,

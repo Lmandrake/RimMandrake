@@ -233,14 +233,17 @@ A part is wrong when the owner would say it looks off, for example:
 - anything that contradicts the LOOK line, or that would stop the owner doing the TEST NOW step.
 Report what you notice, not what you can explain: when your description of a part names something you could
 explain as maybe intended (an extra piece, a stub, a tuft, a different shade, a seam, a piece that shows from behind or
-under another, a joint unlike its neighbours), it is wrong: the owner decides what was intended, not you. Ordinary
+under another, a joint unlike its neighbours), it is wrong: the owner decides what was intended, not you. When the
+LOOK line explicitly describes a feature as intentional, exempt only the named feature; keep judging its placement,
+joins and everything else in the picture. Ordinary
 RimWorld art drawn as the base game draws it is not a fault. Both the floating text signs and the small wooden
 signboard markers on the ground (each carrying RimWorld's red forbidden X and a 'norm' quality label, placed as the
 walk's in-save signs) are the walk's own signs and are never a fault. The base game's own pawn draws are never a fault:
 the soft dark shadow under a standing pawn, a pawn's name label under its feet, the labels of pawns that share a cell
 or stand side by side touching or running together, and no name label on a pawn in the air (the base game draws none
 while a pawn flies). Under a low sun (morning or evening) a pawn's shadow stretches long and slanting across the
-ground away from the sun, a grey wedge on a pale floor. A colonist is drawn as a head over a body with no legs or feet:
+ground away from the sun, a grey wedge on a pale floor. The vanilla Male body's shirt hem can show a tiny orange V
+below the shirt: that is ordinary RimWorld art, never a stray painted mark. A colonist is drawn as a head over a body with no legs or feet:
 a railing or edge that crosses the bottom of the body covers what the game draws of the legs. The base game draws
 height toward the top of the picture: a tall post, tower, mast, frame or lifted gate stands upright, so it is drawn
 rising past the north edge of what it stands on, and a line tied to its top meets it there; judge such a part by
@@ -265,6 +268,8 @@ colour of its own is a thing, and judged as one. Inside a walled, roofed room, t
 uniformly to the walls with a straight edge along the walls: that is ordinary RimWorld indoor lighting, never a fault. Under a low sun a building's shadow reaches far, so its edge can cross
 a picture whose building is out of the picture: a straight upright or slanting step where the ground turns darker or
 lighter, with the ground's grain and specks running on unchanged across it, is that shadow and never a fault. The
+base game's terrain scatter pebbles are small rounded beige stones, alone or clustered on bare soil, a pit floor or
+partly under a pipe: that is ordinary RimWorld art, never a stray blob or broken pipe fitting. The
 ground's own texture repeats across the map, and where the texture repeats a faint straight line can show, the same
 grain on both sides: that is ordinary terrain. A haze, smoke, ash or soot of the station that stops in a straight line,
 so that it is there on one side and gone on the other, is a fault. A low sun's shadow edge, and a bright beam of sun

@@ -38,7 +38,7 @@
         "inv_looks",
         "pit_depth_reads_beside_pawn"
       ],
-      "look": "One very large pit split by a wall of ground: the west half dry, the east half with the same shapes holding water 3 m below the ground. Along the north, a long run of steps from 0.5 m to 4 m; below it floors of 1, 2, 3 and 6 m side by side; an island with a 1 m top in a 6 m moat; a pillar of ground; an inner pit 8 m deep; a peninsula of ground from the west rim; a 1 m ridge between two 6 m parts; an L-shaped 2 m shelf with inside and outside corners; a diagonal edge between 2 m and 6 m; and a notch cut into the south rim. The base floor is 4 m. Colonists stand on the island, the 4 m floor, the 6 m floor and the 2 m step in each half. For each shape, say which floor is higher from the picture alone, then mouse over to check.",
+      "look": "One very large pit split by a wall of ground: the west half dry, the east half with the same shapes holding water 3 m below the ground. Along the north, a long run of steps from 0.5 m to 4 m; below it floors of 1, 2, 3 and 6 m side by side; an island with a 1 m top in a 6 m moat; a pillar of ground; an inner pit 8 m deep; a peninsula of ground from the west rim; a 1 m ridge between two 6 m parts; an L-shaped 2 m shelf with inside and outside corners; a diagonal edge between 2 m and 6 m; and a notch cut into the south rim. The base floor is 4 m. Colonists stand on the island, the 4 m floor, the 6 m floor and the 2 m step in each half. For each shape, say which floor is higher from the picture alone, then mouse over to check. The dug ridge at (25,28) to (25,31) has its top 1 m below ground and intentionally carries a pale lip band; it is not the undug pillar at (24,34) to (25,35), whose top has no lip band. The wet half repeats these shapes 18 cells east. Use the whole picture and adjacent tiles to locate each shape before comparing its edges.",
       "test_now": "NEW in 0.2.0: a deeper pit now shows taller walls, more shade and less floor beside its pawn; equal drops show equal walls; the pit edge is one thin black line. FIXED since your walk (not yet seen by you): every pit edge, black line, white lip band and corner is sized by one drop law, so they meet; no damp film round a pit; thin water under the mouse no longer hides the UI. Check the six places of your pictures (island corners, L-shelf at the rim, south edge, notch, pillar, ridge), west half dry and east half wet; in the water the drowned foot of each raised block's corner lies under the water sheet (no pointed tail poking below the waterline). The pit is lit by the game's own sun: a wall face turned toward it is lit and faces turned away share one shade, so two walls of one drop may differ, and where two shaded walls meet no seam shows. The outer rim is undug ground, edged by the black line alone; the pale lip band edges each step inside the pit, and a step's outside corner ends in a small mitred foot. Water grows bluer with its depth (your card of 2026-11-13): 3 m of water over the 6 m floor is bluer than 1 m over the 4 m floor. A block standing in 1 m of water shows its bevelled lower corners at the waterline; in the 3 m moat the island's are drowned.",
       "open": [
         "Pit joins under opaque liquid (tar) and soot on the foot wedges are untested in a game.",
@@ -305,7 +305,7 @@
         "inv_bridges",
         "steel_bridge_pawn_planted"
       ],
-      "look": "A steel bridge with railings over a 4 m pit, in the Modern look. Compare the four looks.",
+      "look": "A steel bridge with railings over a 4 m pit, in the Modern look. Compare the four looks. The pale grey near cable intentionally passes in front of a colonist's dark beard and shirt; compare its continuous line on both sides of the pawn before calling a break or a change of colour.",
       "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable.",
       "open": [
         "Steel jetty deck looks wooden and timber-bridge fences lean in, not out: options wait for your pick."
@@ -425,7 +425,7 @@
         "inv_bridges",
         "steel_bridge_pawn_planted"
       ],
-      "look": "A steel bridge over a 4 m pit; one colonist on the pit floor south of the deck, one on the ground west of the bridge. Order the one in the pit to its north end and the other to the ground east of the bridge; unpause. The pit edge is one thin black line. The pit is lit by the game's own sun; the west colonist's long slanting shadow is the base game's under a low sun, and the pit colonist casts no ground shadow by design.",
+      "look": "A steel bridge over a 4 m pit; one colonist on the pit floor south of the deck, one on the ground west of the bridge. Order the one in the pit to its north end and the other to the ground east of the bridge; unpause. The pit edge is one thin black line. The pit is lit by the game's own sun; the west colonist's long slanting shadow is the base game's under a low sun, and the pit colonist casts no ground shadow by design. The bridge's wireframe end structures deliberately cast no shadow; do not require its removed wireframe shadow on the ground or deck.",
       "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
     },
     {
@@ -491,7 +491,7 @@
         "monitor_opens_network_panel",
         "set_liquid_per_tank_and_outlet"
       ],
-      "look": "A water tank and a chemfuel tank joined by one pipe; on the pipe a fountain, a sprinkler head and a central monitor. Select the central monitor (or a tank) and open the network panel: read the stock of each liquid and each end's chosen liquid.",
+      "look": "A water tank and a chemfuel tank joined by one pipe; on the pipe a fountain, a sprinkler head and a central monitor. Select the central monitor (or a tank) and open the network panel: read the stock of each liquid and each end's chosen liquid. The central monitor at (148,71) is the short grey-capped pipe icon; the sprinkler at (150,71) is the round brass disc on continuous pipe, intentionally without extra flange collars at the disc. These names locate the fixtures; keep judging the monitor's art. Scrapper pipes intentionally carry occasional grey repair clamps, wire wraps and patch plates.",
       "test_now": "NEW in 0.2.0: a central monitor on the network now opens one panel of every liquid's stock, flows and each end's choice; each tank and each outlet is now set to a liquid; an outlet never gives one you did not choose. Inspect the monitor: its text names the liquid on its pipe network.",
       "open": [
         "Monitor art (small pipes on pipes) and its missing style selector: redraw options wait for your pick."
@@ -524,7 +524,7 @@
       "bars": [
         "hidden_body_shows_still_sign"
       ],
-      "look": "A pit with 2 m of opaque near-black tar holding a dead colonist, a dead muffalo and a living colonist; beside it a pit of clear water with a dead colonist. Look at the still signs over the bodies in the tar, the living colonist's own sign, and the body in clear water.",
+      "look": "A pit with 2 m of opaque near-black tar holding a dead colonist, a dead muffalo and a living colonist; beside it a pit of clear water with a dead colonist. Look at the still signs over the bodies in the tar, the living colonist's own sign, and the body in clear water. The tar surface is intentionally flat, opaque and untextured near-black; no sheen or water-like surface texture is required. Keep judging the still signs and the comparison with clear water.",
       "test_now": "NEW in 0.2.0: a body under tar now shows a still sign."
     },
     {
@@ -539,7 +539,7 @@
       "bars": [
         "pipe_follows_pit_floor_and_wall"
       ],
-      "look": "A pumped pipe on the ground between two tanks, crossing a 1 m pit with a 2 m cut under the pipe. Look at the pipe in the pit. Unpause for a while: the far tank gains water. The inner 2 m cut carries a pale step lip band inside its black edge, and Scrapper pipes carry occasional repair clamps.",
+      "look": "A pumped pipe on the ground between two tanks, crossing a 1 m pit with a 2 m cut under the pipe. Look at the pipe in the pit. Unpause for a while: the far tank gains water. The inner 2 m cut carries a pale step lip band inside its black edge, and Scrapper pipes intentionally carry occasional grey repair clamps, wire wraps and patch plates.",
       "test_now": "NEW in 0.2.0: a pipe across a dug pit now follows the wall and floor and keeps carrying liquid. Inspect the pipe: its text names the liquid on its pipe network."
     },
     {
@@ -554,7 +554,7 @@
       "bars": [
         "buried_pipe_shows_and_exposes"
       ],
-      "look": "A pumped line between two tanks with three buried pipe squares in the middle, and a 1.5 m cut past the middle one. Look at the three buried squares: only the one in the cut shows. Unpause for a while: the far tank gains water. The grey box with the yellow bar is the base game's battery. Darker damp ground lies beside the water, drawn whole square by whole square, so its edge is stepped.",
+      "look": "A pumped line between two tanks with three buried pipe squares in the middle, and a 1.5 m cut past the middle one. Look at the three buried squares: only the one in the cut shows. Unpause for a while: the far tank gains water. The grey box with the yellow bar is the base game's battery. Darker damp ground lies beside the water, drawn whole square by whole square, so its edge is stepped. Scrapper pipes intentionally carry occasional grey repair clamps, wire wraps and patch plates.",
       "test_now": "NEW in 0.2.0: a buried pipe now shows in a cut deeper than it lies and keeps carrying liquid. Inspect the pipe: its text names the liquid on its pipe network.",
       "open": [
         "Brown sleeves round the pipe where it enters the cut and no pipe-descending art: options wait for your pick."
@@ -572,7 +572,7 @@
       "bars": [
         "fountain_runs_and_returns"
       ],
-      "look": "A tiered bowl, a spout pillar and a cairn spring on one pumped tank of water; a ditch beside them with an intake and a second pump that return the fall to the tank. Unpause for a moment: each jet rises. Select a fountain to read its supply and maximum head. The pit edge is one thin black line.",
+      "look": "A tiered bowl, a spout pillar and a cairn spring on one pumped tank of water; a ditch beside them with an intake and a second pump that return the fall to the tank. Unpause for a moment: each jet rises. Select a fountain to read its supply and maximum head. The pit edge is one thin black line. Scrapper pipes intentionally carry occasional grey repair clamps, wire wraps and patch plates.",
       "test_now": "NEW in 0.2.0: a powered fountain now jets by its supply, never above its maximum head, and its fall can return through a ditch, intake and pump. Inspect a fountain: its text names the liquid on its pipe network. The fixed pale-blue sheets on the bowls are gone.",
       "open": [
         "Fountain water (sprinkles, the triangular pour) is not yet redrawn: options wait for your pick."
@@ -590,7 +590,7 @@
       "bars": [
         "fountain_liquid_reads_by_motion"
       ],
-      "look": "Four fountains, each fed by its own tank (north-west to south-east: water, chemfuel, green slime, tar). Unpause for a moment and compare how each jet moves. Scrapper pipes carry occasional repair clamps, and Scrapper power cords use colour-taped salvage cable.",
+      "look": "Four fountains, each fed by its own tank (north-west to south-east: water, chemfuel, green slime, tar). Unpause for a moment and compare how each jet moves. Scrapper pipes intentionally carry occasional grey repair clamps, wire wraps and patch plates, and Scrapper power cords intentionally use colour-taped salvage cable; judge the joins and continuity, not the tape bands themselves.",
       "test_now": "NEW in 0.2.0: a fountain's liquid now reads by its motion: clear water, thin chemfuel, clumped mucus, oozing tar. Inspect a fountain: its text names the liquid on its pipe network.",
       "open": [
         "Fountain water art (sprinkles, the triangular pour) waits for your pick of options."

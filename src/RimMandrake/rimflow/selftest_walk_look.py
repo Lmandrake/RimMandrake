@@ -1454,6 +1454,58 @@ def t_the_brief_names_base_game_roofed_room_darkness():
           "brief lost hard-edged overlay rule")
 
 
+def t_the_brief_names_base_game_pebbles_and_shirt_hems():
+    """The delivered prompt distinguishes vanilla scatter and the Male shirt hem from stray mod paint."""
+    part = dict(STATIONS[0], part=1, parts=1, crops=[], overview_room=None)
+    brief = " ".join(WL.prompt(part, "/judge_room").lower().split())
+    check("the_brief_names_base_game_pebbles_and_shirt_hems",
+          re.search(r"pebbles[^.]*beige[^.]*pit[^.]*pipe[^.]*ordinary rimworld art", brief) is not None
+          and re.search(r"male[^.]*shirt hem[^.]*orange v[^.]*ordinary rimworld art", brief) is not None,
+          "delivered prompt must identify vanilla ground pebbles and the orange V at a Male shirt hem")
+    check("the_brief_keeps_stray_mod_paint_and_placeholders_a_fault",
+          "a stray painted line or blob" in brief and "placeholder or missing texture" in brief,
+          "vanilla art guidance must retain the rules for stray mod paint and placeholder textures")
+
+
+def t_flowworks_station_lines_identify_intentional_draws():
+    """The real station plan carries narrow exceptions and fixture positions to the delivered judge prompt."""
+    with open(os.path.join(WL.REPO, "design/concepts/FlowWorks/version/walk_stage.json"), encoding="utf-8") as f:
+        stations = json.load(f)["stations"]
+    plan = WL.plan([dict(s, n=s["number"]) for s in stations], 250, 250)
+    prompts = {s["n"]: WL.prompt(dict(s, part=1, parts=1, crops=[], overview_room=None), "/judge_room")
+               for s in plan["stations"]}
+    looks = {n: p.split("\nLOOK: ", 1)[1].split("\nTEST NOW: ", 1)[0].lower() for n, p in prompts.items()}
+    prompts = {n: " ".join(p.lower().split()) for n, p in prompts.items()}
+    check("flowworks_station_lines_identify_intentional_draws",
+          "25,28" in looks[1] and "24,34" in looks[1] and "dug ridge" in looks[1]
+          and "lip band" in looks[1] and "undug pillar" in looks[1],
+          "station 1 must locate the dug ridge and the separate undug pillar")
+    check("flowworks_network_fixture_names_follow_the_map",
+          re.search(r"central monitor[^.]*148,71[^.]*grey", looks[88]) is not None
+          and re.search(r"sprinkler[^.]*150,71[^.]*brass[^.]*continuous pipe", looks[88]) is not None,
+          "station 88 must distinguish the grey monitor from the brass sprinkler on continuous pipe")
+    check("flowworks_shadow_suppression_is_local_to_its_station",
+          "pit colonist casts no ground shadow" in looks[78] and "wireframe" in looks[78]
+          and "no shadow" in looks[78] and "near cable" in looks[62] and "in front" in looks[62],
+          "stations 78 and 62 must explain the suppressed shadows and the near cable over a pawn")
+    check("flowworks_tar_is_intentionally_flat_and_opaque",
+          "flat" in looks[90] and "opaque" in looks[90] and "untextured" in looks[90]
+          and "still signs" in looks[90] and "clear water" in looks[90],
+          "station 90 must retain the body-sign comparison while identifying the flat opaque tar")
+    check("flowworks_repair_hardware_and_taped_cord_are_station_scoped",
+          all("repair clamps" in looks[n] for n in (88, 91, 92, 93, 94))
+          and "colour-taped salvage" in looks[94] and "pale step lip band" in looks[91]
+          and not any(w in WL.BRIEF.lower() for w in ("scrapper", "opaque tar", "wireframe bridge")),
+          "pipe repairs, taped cable and dug-step lip belong in the station LOOK lines")
+    check("flowworks_exceptions_leave_real_faults_to_the_judge",
+          "only the named feature" in prompts[88].lower()
+          and "placeholder or missing texture" in prompts[88]
+          and "does not reach what it should join" in prompts[94]
+          and "things drawn over or under each other in a way that looks wrong" in prompts[62]
+          and "follows the wall and floor" in prompts[91],
+          "station exceptions must leave placeholders, broken joins, layering faults and the pipe path judged")
+
+
 def main():
     cases = (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close,
              t_a_cut_that_runs_out_of_memory_is_cut_again, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
@@ -1470,7 +1522,8 @@ def main():
              t_the_brief_names_the_base_games_no_power_bolt, t_the_brief_names_the_base_games_fire,
              t_the_brief_names_base_game_wall_sun_shadows, t_the_brief_names_base_game_upright_draws_and_low_sun,
              t_the_brief_names_run_three_base_game_looks, t_the_brief_names_run_four_base_game_looks,
-             t_the_brief_names_base_game_roofed_room_darkness, t_the_brief_names_eastward_dusk_wall_shadows)
+             t_the_brief_names_base_game_roofed_room_darkness, t_the_brief_names_eastward_dusk_wall_shadows,
+             t_the_brief_names_base_game_pebbles_and_shirt_hems, t_flowworks_station_lines_identify_intentional_draws)
     for name in sorted(set(sys.argv[1:]) - {t.__name__ for t in cases}):  # a named case that does not exist ran nothing: red
         check(name, False, "no such case in selftest_walk_look")
     for t in cases:
