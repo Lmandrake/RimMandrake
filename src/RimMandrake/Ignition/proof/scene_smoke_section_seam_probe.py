@@ -23,8 +23,8 @@ import re
 import scene
 from scene import cond as c
 
-GAME = "Steve3"
-STAGE = "RM_Stage_ExplosiveKnockback"      # the visit's stage save: no roof, a The Rot tile, 100 x 100
+GAME = "Steve2"
+STAGE = "RM_Stage_ExplosiveKnockback"      # the visit's stage save: no roof, 100 x 100; it loads on any list with Ignition
 STATION = (0, 30, 60, 30)                  # cleared: x 0..59, z 30..59
 AWAY = (64, 26)                            # where the visit's sweep left the player's camera
 # blast cell -> the capture rect round it (x, z, w, h); each rect straddles a vertical and a horizontal section line
@@ -74,7 +74,7 @@ def frame_capture(s, rect, path):
     return json.loads(json.dumps(r, default=str))
 
 
-with scene.open(GAME, contract=probe, needs={"mods": ["ExplosiveKnockback"], "map": STAGE, "calm": "standard"}) as s:
+with scene.open(GAME, contract=probe, needs={"mods": ["Ignition"], "map": STAGE, "calm": "standard"}) as s:
     s.stage(station=STATION, terrain={"ground": dict(rect=(0, 0, STATION[2], STATION[3]), terrain="Soil")})
     out = {"blasts": {}, "note": __doc__.splitlines()[0]}
     for key, (at, rect) in BLASTS.items():
