@@ -4,3 +4,5 @@
 .hashignore
 review/
 selftest_pyrelands_walk_small.py
+walk_build.py
+selftest_pyrelands_walk_build.py
