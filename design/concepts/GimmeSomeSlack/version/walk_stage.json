@@ -48,7 +48,7 @@
    ],
    "open": [],
    "question": "Does the Modern live end match its cord colour?",
-   "look": "Does the Modern live end match its cord colour?",
+   "look": "Does the Modern live end match its cord colour? A power strip's own input cord runs straight into its end, as a real strip's built-in cord does, and each cord it feeds leaves through a black plug (the live-end cord's slack arc passes behind the strip's right end); the small black band where a plug's stub turns into its loop is a cable tie on the strain-relief loop (the owner's pick, 2026-11-08).",
    "test_now": "Compare the blue cord, its live cut end, switch stubs, and floor lamp bases."
   },
   {
@@ -98,7 +98,7 @@
     "The current visit wall-lamp look is UNMEASURED after a SITE fault."
    ],
    "question": "Does each wall lamp face away from its wall in every look?",
-   "look": "Four looks on a powered wall and a matrix of all four looks at all four facings.",
+   "look": "Four looks on a powered wall and a matrix of all four looks at all four facings. The Modern wall lamp is a downward-shining sconce seen from the south: facing north it shows only its plain grey housing above the wall, and facing east or west its lit diffuser is on its south edge. The east wall's two lamps take power from a cord that enters the steel wall at a small wall-entry plate and runs on hidden inside the wall.",
    "test_now": "Inspect each facing in the matrix. Restyle the powered cord with All connected: only the lamps that follow the line change."
   },
   {
@@ -122,7 +122,7 @@
    ],
    "open": [],
    "question": "Does the cord enter the nearest pump corner?",
-   "look": "Does the cord enter the nearest pump corner?",
+   "look": "Does the cord enter the nearest pump corner? By the locked bar, each power cord goes into a pump at a corner, on a diagonal, between its four flanged pipe ports and never through a port.",
    "test_now": "Compare both pumps with their adjoining conduit."
   },
   {
@@ -148,7 +148,7 @@
     "Restoring one cut span can clear the other cut span through the rejoin rule."
    ],
    "question": "Does rejoining the cut leave exactly the intended wire?",
-   "look": "Does rejoining the cut leave exactly the intended wire?",
+   "look": "Does rejoining the cut leave exactly the intended wire? By the owner's ruling of 2026-11-08, a ground cord (the battery's) joins a power pole at the foot of its base, never up at its crossarm, so one pole takes its ground cord at its foot and its overhead wires at its crossarm insulators.",
    "test_now": "Cut and rejoin the three-pole line."
   },
   {
@@ -174,7 +174,7 @@
     "The fallen-wire curve and its ground shock cells need the player look."
    ],
    "question": "Does the fallen wire curve naturally onto the ground?",
-   "look": "Does the fallen wire curve naturally onto the ground?",
+   "look": "Does the fallen wire curve naturally onto the ground? The Scrapper pole is scavenged: its crossarm insulators are deliberately unmatched (green glass, white porcelain, rust-brown).",
    "test_now": "Inspect the live half beside the wall and the dead half on open ground."
   },
   {
@@ -202,7 +202,7 @@
    ],
    "open": [],
    "question": "Does the live floor zap while the dead floor stays safe?",
-   "look": "Does the live floor zap while the dead floor stays safe?",
+   "look": "Does the live floor zap while the dead floor stays safe? The Scrapper battery cord is spliced and taped: dark rubber, a white tape band, then a copper-coloured stretch, all one cord.",
    "test_now": "Inspect the live sparking shock-floor mat and the dark safe strip; draft a colonist over each and toggle shock floors."
   },
   {
@@ -228,7 +228,7 @@
    ],
    "open": [],
    "question": "Does the sea carry the live tip farther than the pond?",
-   "look": "Does the sea carry the live tip farther than the pond?",
+   "look": "Does the sea carry the live tip farther than the pond? The Scrapper poles' crossarm insulators are deliberately unmatched (green glass, white porcelain, rust-brown). The east water pole is the dead, severed half of the cut span: its cord ends are frayed copper with no spark, beside the live shore pole's sparking tips.",
    "test_now": "Inspect crackling water, then open the pond switch; the pond clears at once."
   },
   {
