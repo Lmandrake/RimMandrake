@@ -93,8 +93,15 @@ with scene.open(GAME, contract=probe, needs={"mods": ["Ignition"], "map": STAGE,
                 played = t
             shot = s.shot(rect, name="%s_t%d_texture" % (key, t))
             fpath = os.path.join(s.run_dir, "%s_t%d_frame.png" % (key, t))
-            rows[t] = {"tick": shot.tick, "texture": shot.path, "frame": frame_capture(s, rect, fpath),
-                       "smokeHead": smoke_rows(s, rect)}
+            frame = frame_capture(s, rect, fpath)
+            # the separating pair (2nd run): the same tick's texture again AFTER the game's own frame looked at the rect
+            # (whole now: the neighbour meshes were stale until the real camera looked; still cut: the texture render
+            # itself drops them), and a texture of the rect moved 8 cells east (does the cut follow the section line?)
+            again = s.shot(rect, name="%s_t%d_texture_after_frame" % (key, t))
+            moved = (rect[0] + 8, rect[1], rect[2], rect[3])
+            shifted = s.shot(moved, name="%s_t%d_texture_moved" % (key, t))
+            rows[t] = {"tick": shot.tick, "texture": shot.path, "frame": frame, "texture_after_frame": again.path,
+                       "texture_moved": shifted.path, "moved_rect": moved, "smokeHead": smoke_rows(s, rect)}
             s.focus(AWAY)
         out["blasts"][key] = {"at": at, "rect": rect, "rows": rows}
     with open(os.path.join(s.run_dir, "probe.json"), "w") as f:
