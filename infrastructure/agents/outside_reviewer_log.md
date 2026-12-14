@@ -13382,3 +13382,12 @@ Outcome: CLEAN
 - what: Read all four files whole beside `clone_pack.py` and `maturation_dispatch.py`. Verified `boundary_check.py` covers 7 of 7 promises on both pages. Ran `selftest_clone_pack.py` (`OK: 0 failed`) and `selftest_one_live_run_per_mod.py` (`ALL PASS`, under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`). Noted one leaked temp dir in `design/specs/2026-11-23-one-live-run-per-mod/polish.md`. Found no broken promise, test gap, wrong page claim, or waste. Marked all four files clean.
 - landed: main (4 clean records, polish line, and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE offline-stage-check-and-quiet-range (4 files)   Sun Dec 13 18:02:23 PST 2026
+- files: design/specs/2026-12-13-offline-stage-check/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-13-offline-stage-check.boundary.md.json, src/RimMandrake/Utils/scene_contracts/stage.md, design/specs/2026-12-10-quiet-range/boundary.md
+- result: CLEAN
+- what: Read all four files whole beside `stage_check.py`, `scene_cast.py`, `scene_names.py`, `report_cards.py`, and `game_defs.py`. Verified `boundary_check.py` on `offline-stage-check` (21/21) and `quiet-range` (17/17). Ran `selftest_stage_check.py` (23/23 under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`) and `selftest_scene_range.py` (72/72). Also ran `selftest_scene_library.py` (22/22 + 66/66), `selftest_live_range_order.py` (8/8), `selftest_scene_modcheck.py` (17/17), `selftest_stage_map_terrain.py` (13/13), and `selftest_boundary_check.py` (PASS). Verified `code_review_status.py check src/RimMandrake/Utils/stage_check.py` reads CLEAN. Found no broken promise, test gap, wrong page claim, or waste. Marked all four files clean.
+- landed: main (4 clean records and this log entry)
+- machine: nothing
