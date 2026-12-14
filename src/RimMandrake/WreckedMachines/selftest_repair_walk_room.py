@@ -77,6 +77,10 @@ def main():
         print("FAIL room_runs_the_check: the row declares paths the tree does not track: %s" % absent)
         return 1
     rels = sorted(set(rels))
+    # the harness helpers (src/RimMandrake/Utils/*.py) are no declared read of a mod check (5d712269e1); the check's
+    # own sys.path line reaches them, so the room carries them as the judge's harness does
+    helpers = [h for h in tracked("src/RimMandrake/Utils") if h.count("/") == 3 and h.endswith(".py")]
+    rels = sorted(set(rels) | set(helpers))
     room = tempfile.mkdtemp(prefix="repair_walk_room_")
     try:
         for rel in rels:

@@ -65,6 +65,10 @@ def main():
     if absent:
         print("FAIL room_runs_the_check: the row declares files the tree does not hold: %s" % absent)
         return 1
+    # the harness helpers (src/RimMandrake/Utils/*.py) are no declared read of a mod check (5d712269e1); the check's
+    # own sys.path line reaches them, so the room carries them as the judge's harness does
+    udir = os.path.join("src", "RimMandrake", "Utils")
+    rels = sorted(set(rels) | {os.path.join(udir, n) for n in os.listdir(os.path.join(REPO, udir)) if n.endswith(".py")})
     room = tempfile.mkdtemp(prefix="salvage_room_")
     try:
         for rel in rels:
