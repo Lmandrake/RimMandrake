@@ -17,7 +17,9 @@ Driver: RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_FOUR_RUN_TWO (detached run rm-
 
 ## Beyond the checks
 
-Nothing explored: no map was loaded (above). Strange things: none seen in game. One pipeline fault seen outside the game: this run's pool clone was handed over with `.git/objects/info/alternates` naming another run's clone (RIMMANDRAKE_BRIDGE_REVIEW_COMPANION_PART_FIX_FALSE_SUCCESS_IN.det) instead of the store; that clone was removed at 23:20 PST and this clone read "bad object HEAD". Repaired in place (alternates to `~/rm/store.git/objects`, refs to missing objects dropped, origin main fetched, fsck clean); see the item's notes.
+Nothing explored: no map was loaded (above). Strange things: none seen in game. One pipeline fault seen outside the game: this run's pool clone was handed over with `.git/objects/info/alternates` naming another run's clone (RIMMANDRAKE_BRIDGE_REVIEW_COMPANION_PART_FIX_FALSE_SUCCESS_IN.det) instead of the store; that clone was removed at 23:20 PST and this clone read "bad object HEAD". Repaired in place (alternates to `~/rm/store.git/objects`, refs to missing objects dropped, origin main fetched, fsck clean). Pipeline fix, test first, in this run: `pool_reuse` skips a clone whose alternates name anything but the store (ec81a5312a) and records the clone it renamed and its alternates in `uses.jsonl` (f9effd8a39); fresh reads of both (Codex) found no fault in `scratch_clone.py`, and the reader closed two test gaps (d2b91cff9b, 0e6395084b). The same fault struck on 2026-12-11 (lesson `infrastructure/state/lessons/20261211T221312Z-BENCH-helper-clone-that-borrows-another-clone.md`, merged).
+
+The exit, read on Archmagi from a throwaway clone at 0481b0edcf: exit tests passing order, version, hold, road_back_items, exit_met, build_match, unrun_run; "exit met: 42 of 42 in-game checks PASS on checked sites". Steve2's bridge was never taken: no live call was needed.
 
 ## The labelled savegame
 
