@@ -1,0 +1,58 @@
+{
+ "truth": "fable",
+ "truth_rated": 10,
+ "per_reader": {
+  "sonnet": {
+   "records": 10,
+   "mood_mean_abs": 0.25,
+   "share_points": 22.2,
+   "presence_same": 10,
+   "mood_by": {
+    "innovation_and_dreaming": 0.2,
+    "repair_and_implementation": 0.3,
+    "despair_and_frustration": 0.1,
+    "triumph_and_overcoming": 0.4
+   },
+   "overall": 0.153
+  },
+  "gpt": {
+   "records": 10,
+   "mood_mean_abs": 0.23,
+   "share_points": 12.8,
+   "presence_same": 10,
+   "mood_by": {
+    "innovation_and_dreaming": 0.0,
+    "repair_and_implementation": 0.4,
+    "despair_and_frustration": 0.1,
+    "triumph_and_overcoming": 0.4
+   },
+   "overall": 0.102
+  },
+  "gemini": {
+   "records": 10,
+   "mood_mean_abs": 0.23,
+   "share_points": 8.0,
+   "presence_same": 10,
+   "mood_by": {
+    "innovation_and_dreaming": 0.2,
+    "repair_and_implementation": 0.3,
+    "despair_and_frustration": 0.1,
+    "triumph_and_overcoming": 0.3
+   },
+   "overall": 0.078
+  }
+ },
+ "nearest": {
+  "moods": [
+   "gemini",
+   "gpt"
+  ],
+  "shares": [
+   "gemini"
+  ],
+  "overall": [
+   "gemini"
+  ]
+ },
+ "made_by": "chronicle/tools/agreement.py --readers sonnet gpt gemini --truth fable"
+}
