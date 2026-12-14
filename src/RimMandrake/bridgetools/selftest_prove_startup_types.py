@@ -70,6 +70,19 @@ def sweep_cases():
     rows.append(("--new-game starts the quicktest game", rc == 0 and "rimworld/start_debug_game_ready" in seen, (rc, seen)))
     rc, seen = run({"success": False, "message": "boom"}, False)
     rows.append(("a failed jawa/startup_types exits 2 (UNMEASURED), not 0", rc == 2, (rc, seen)))
+    call, seen = fake(good)
+    def refused_start(tool, **params):
+        if tool == "rimworld/start_debug_game_ready":
+            seen.append(tool)
+            return {"success": False, "message": "A game is already loaded."}
+        return call(tool, **params)
+
+    try:
+        rc = P.sweep(refused_start, new_game=True, lifecycle=lambda c: True)
+    except SystemExit as e:
+        rc = e.code
+    rows.append(("a refused start cannot sweep the already loaded game",
+                 rc == 2 and seen == ["rimworld/start_debug_game_ready"], (rc, seen)))
     for name, ok, detail in rows:
         print("%s %s %s" % ("ok  " if ok else "FAIL", name, str(detail)[:300]))
     return all(ok for _, ok, _ in rows)

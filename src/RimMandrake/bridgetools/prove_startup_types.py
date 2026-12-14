@@ -38,6 +38,8 @@ def sweep(call, new_game=False, lifecycle=_map_ready):
     if new_game:
         r = call("rimworld/start_debug_game_ready", timeoutMs=280000, readiness="mapData", pauseIfNeeded=True)
         print("start_debug_game_ready:", json.dumps(r)[:300])
+        if r.get("success") is not True:
+            proof_exit.could_not_look("quicktest start was refused: " + json.dumps(r)[:300])
         ready = lifecycle(call)
         if ready is not True:
             proof_exit.could_not_look("the new game did not reach a map: %s" % ready)

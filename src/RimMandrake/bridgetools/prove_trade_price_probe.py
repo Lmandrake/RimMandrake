@@ -9,6 +9,11 @@ _RM_ROOT = __import__("pathlib").Path(__file__).resolve().parents[3]  # repo roo
 import sys, json, time
 sys.path.insert(0, str(_RM_ROOT / 'src' / 'RimMandrake' / 'Utils'))
 import rimbridge_client as rbc
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import proof_exit
+
 
 host, port, token = rbc.resolve_endpoint()
 S = rbc.RimBridge(host=host, port=port, token=token, timeout=600.0)
@@ -34,9 +39,6 @@ from await_lifecycle import await_lifecycle  # noqa: E402
 lc = await_lifecycle(call, "map_ready", 120)
 st = lc.last or {}
 if not lc.ok:  # a failed start leaves the old map: stop before touching it
-    import os as _pe_os
-    sys.path.insert(0, _pe_os.path.dirname(_pe_os.path.abspath(__file__)))   # runpy does not add it
-    import proof_exit
     proof_exit.could_not_look(lc.reason)
 print("state:", st.get("programState"))
 
@@ -107,6 +109,5 @@ if a and b:
         sf = r["sell"] / d["sell"] if d["sell"] else 0
         print("   %-28s buy x%.4f   sell x%.4f" % (r["defName"], bf, sf))
 else:
-    print("\nUNMEASURED: a probe failed (before=%s after=%s) - no delta, no verdict."
-          % ("ok" if a else "FAILED", "ok" if b else "FAILED"))
-    sys.exit(1)
+    proof_exit.could_not_look("a probe failed (before=%s after=%s) - no price delta"
+                              % ("ok" if a else "FAILED", "ok" if b else "FAILED"))

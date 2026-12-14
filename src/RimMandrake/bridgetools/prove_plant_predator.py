@@ -4,6 +4,11 @@ _RM_ROOT = __import__("pathlib").Path(__file__).resolve().parents[3]  # repo roo
 import sys, json, time
 sys.path.insert(0, str(_RM_ROOT / 'src' / 'RimMandrake' / 'Utils'))
 import rimbridge_client as rb
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import proof_exit
+
 
 host, port, token = rb.resolve_endpoint()
 S = rb.RimBridge(host=host, port=port, token=token, timeout=600.0)
@@ -27,6 +32,8 @@ print(json.dumps(d, indent=2)[:800])
 print("== start_debug_game_ready ==")
 r = call("rimworld/start_debug_game_ready", timeoutMs=120000, readiness="mapData", pauseIfNeeded=True)
 print(json.dumps(r, indent=2)[:500])
+if r.get("success") is not True:
+    proof_exit.could_not_look("quicktest start was refused: " + json.dumps(r)[:300])
 
 import os as _os
 sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'Utils'))
@@ -34,9 +41,6 @@ from await_lifecycle import await_lifecycle  # noqa: E402
 lc = await_lifecycle(call, "map_ready", 60)
 st = lc.last or {}
 if not lc.ok:  # a failed start leaves the old map: stop before touching it
-    import os as _pe_os
-    sys.path.insert(0, _pe_os.path.dirname(_pe_os.path.abspath(__file__)))   # runpy does not add it
-    import proof_exit
     proof_exit.could_not_look(lc.reason)
 print("programState:", st.get("programState"))
 

@@ -182,8 +182,13 @@ def t_standalone_writes_accept_two_callers(units):
 
 def t_legacy_settings_replies_keep_their_shape(units):
     code = FIELDS.read_text().split("Task<object> ModSettingsField(", 1)[-1]
-    if "deviation =" in code:
-        return "legacy set replies acquired deviation"
+    replies = re.findall(r'return\s+\(object\)new\s*\{([^{}]*)\};', code)
+    sets = [body for body in replies if re.search(r'\baction\s*=\s*"set"', body)]
+    common = {"success", "action", "field", "fieldKind", "valueBefore", "valueAfter", "typeIdentity", "ticksGame"}
+    actual = [{part.split("=", 1)[0].strip() for part in body.split(",") if part.strip()} for body in sets]
+    expected = [common | {"key", "presentBefore"}, common]
+    if actual != expected:
+        return f"keyed and scalar set reply fields are {actual}, expected {expected}"
     return wired(FIELDS, "new { profile = JawaBenchSafetyCore.Campaign, profileWhy = why }") or "ok"
 
 

@@ -43,6 +43,11 @@ import time
 
 sys.path.insert(0, str(_RM_ROOT / 'src' / 'RimMandrake' / 'Utils'))
 import rimbridge_client as rb  # noqa: E402
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import proof_exit
+
 
 # The arena. 30x30 of solid vine, so nobody in it can stand off a vine and
 # nobody can wander out of it inside a 200-tick window.
@@ -138,16 +143,15 @@ def main():
 
     say("=== VENOMVINE_PATHCOST_AND_FLYER_1 :: flyer exemption ===")
 
-    call("rimworld/start_debug_game_ready", timeoutMs=280000,
-         readiness="mapData", pauseIfNeeded=True)
+    start = call("rimworld/start_debug_game_ready", timeoutMs=280000,
+                 readiness="mapData", pauseIfNeeded=True)
+    if start.get("success") is not True:
+        proof_exit.could_not_look("quicktest start was refused: " + json.dumps(start)[:300])
     import os as _os
     sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'Utils'))
     from await_lifecycle import await_lifecycle  # noqa: E402
     lc = await_lifecycle(call, "map_ready", 120)
     if not lc.ok:  # a failed start leaves the old map: stop before touching it
-        import os as _pe_os
-        sys.path.insert(0, _pe_os.path.dirname(_pe_os.path.abspath(__file__)))   # runpy does not add it
-        import proof_exit
         proof_exit.could_not_look(lc.reason)
     say("programState: %s" % call("rimworld/get_ui_state").get("programState"))
     call("rimworld/set_time_speed", speed="Paused")

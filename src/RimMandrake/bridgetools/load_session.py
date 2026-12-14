@@ -307,15 +307,13 @@ def i_pilot_console(s, cfg):
         # Vanilla defName read from Odyssey/Defs/ThingDefs_Buildings/
         # Buildings_Gravship.xml, not recalled.
         found = s.call("jawa/list_things", defName="PilotConsole", limit=5)
-        rows = (found or {}).get("things") or []
+        if not ok(found):
+            return record("A2", "NoPathToPilotConsole", ERROR,
+                          "list_things did not answer: %s" % str((found or {}).get("message"))[:80])
+        rows = found.get("things") or []
         if not rows:
-            # ⚠️ Distinguish "no console on this map" from "the call did not run".
-            # They read identically here and have completely different fixes.
-            why = ("no PilotConsole on this map (%d thing(s) examined)"
-                   % (found or {}).get("scanned", -1)) if ok(found) else \
-                  ("list_things did not run: %s"
-                   % str((found or {}).get("message"))[:80])
-            return record("A2", "NoPathToPilotConsole", SKIP, why)
+            return record("A2", "NoPathToPilotConsole", SKIP,
+                          "no PilotConsole on this map (%d thing(s) examined)" % found.get("scanned", -1))
         cid = rows[0]["id"]
         record("A2p", "  ...console located", PASS,
                "%s id=%s at (%s,%s)" % (rows[0].get("def"), cid,
@@ -978,8 +976,8 @@ def _item_selftests():
         ("no console on the map -> SKIP", {"jawa/list_things":
                                            {"success": True, "scanned": 4891,
                                             "things": []}}, "A2", SKIP),
-        ("list_things did not run -> SKIP, and it says so",
-         {"jawa/list_things": {"success": False, "message": "timed out"}}, "A2", SKIP),
+        ("list_things did not run -> ERROR",
+         {"jawa/list_things": {"success": False, "message": "timed out"}}, "A2", ERROR),
     ]
     for title, scripted, want_id, want_verdict in cases:
         del RESULTS[:]

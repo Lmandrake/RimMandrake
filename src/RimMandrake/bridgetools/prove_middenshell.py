@@ -9,9 +9,13 @@ Needs a playing game or starts a debug quicktest. Steps:
      compiled out (GM tool) or refuses, fall back to spawning it directly mid-map.
   4. Read it back: list_things position/rotation + inspect_string "Footprint: WxH".
   5. Step ticks and read again: position must change (it crawls), footprint must stay 20x20.
-Exit 0 = found on an RM_Wastes map with a 20x20 footprint that moved; 1 otherwise.
+Exit 0 = found on an RM_Wastes map with a 20x20 footprint that moved; 1 for a measured failure; 2 if the target map cannot be verified.
 State reads only, no screenshots."""
 import sys, json, re, time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import proof_exit
 sys.path.insert(0, r"src\RimMandrake\Utils")
 import rimbridge_client as rb
 host, port, token = rb.resolve_endpoint()
@@ -45,9 +49,6 @@ if st.get("programState") != "Playing":
     lc = await_lifecycle(call, "map_ready", 120)
     st = lc.last or {}
     if not lc.ok:  # a failed start leaves the old map: stop before touching it
-        import os as _pe_os
-        sys.path.insert(0, _pe_os.path.dirname(_pe_os.path.abspath(__file__)))   # runpy does not add it
-        import proof_exit
         proof_exit.could_not_look(lc.reason)
 print("programState:", st.get("programState"))
 
@@ -66,10 +67,14 @@ if tile is not None:
     call("jawa/world_commit")
     g = call("jawa/world_tile_map_generate", tile=tile, suggestedMapParent="Settlement", sizeX=150, sizeZ=150)
     print("world_tile_map_generate:", short(g, 400))
+    if g.get("success") is not True or g.get("wasAlreadyGenerated"):
+        proof_exit.could_not_look("could not generate a fresh Wasteland map: " + short(g))
     map_id = g.get("mapId")   # Map.uniqueID, what set_current_map takes
     if map_id is not None:
         print("set_current_map:", short(call("jawa/set_current_map", mapId=map_id), 200))
 info = call("jawa/map_info")
+if map_id is None or info.get("success") is not True or info.get("mapId") != map_id:
+    proof_exit.could_not_look("the fresh Wasteland map is not current: " + short(info))
 biome = info.get("mapBiome")
 print("current map biome:", biome, "mapId:", info.get("mapId"), "size:", info.get("sizeX"), info.get("sizeZ"))
 

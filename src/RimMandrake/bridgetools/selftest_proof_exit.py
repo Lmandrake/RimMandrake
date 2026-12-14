@@ -165,6 +165,70 @@ def lifecycle_failures_stop():
     case("every failed await_lifecycle start stops the proof", not bad, bad)
 
 
+def live_reply_failures():
+    """A bridge can answer while the proof's prerequisite fails."""
+    import runpy
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    playing = {"success": True, "programState": "Playing", "hasCurrentGame": True}
+    ready = SimpleNamespace(ok=True, last=playing)
+    failed = {"success": False, "message": "test refusal"}
+
+    cases = (
+        ("prove_plant_predator.py", {"rimworld/start_debug_game_ready": failed},
+         "rimworld/start_debug_game_ready"),
+        ("prove_venomvine_flyer.py", {"rimworld/start_debug_game_ready": failed,
+                                     "rimworld/get_ui_state": playing},
+         "rimworld/start_debug_game_ready"),
+        ("prove_quicktest_world.py", {"rimworld/get_ui_state": {"programState": "Entry"},
+                                      "rimworld/start_debug_game_ready": {"success": True},
+                                      "rimworld/get_game_info": failed},
+         "rimworld/get_game_info"),
+        ("prove_middenshell.py", {"rimworld/get_ui_state": playing,
+                                  "jawa/map_info": [{"success": True, "tile": 5},
+                                                    {"success": True, "mapBiome": "RM_Wastes", "mapId": 1}],
+                                  "jawa/world_tile_map_generate": {"success": True, "mapId": 2},
+                                  "jawa/set_current_map": failed},
+         "jawa/map_info"),
+        ("prove_trade_price_probe.py", {"rimworld/start_debug_game_ready": {"success": True},
+                                         "rimworld/list_colonists": {"colonists": [{"x": 10, "z": 10}]},
+                                         "jawa/fire_incident": failed, "jawa/trade_price_probe": failed},
+         "jawa/trade_price_probe"),
+    )
+    for name, replies, last_call in cases:
+        seen = []
+
+        class Bridge:
+            def __init__(self, **kwargs):
+                pass
+
+            def connect(self):
+                pass
+
+            def call(self, tool, params):
+                seen.append(tool)
+                reply = replies.get(tool, {})
+                return reply.pop(0) if isinstance(reply, list) else reply
+
+        rb = SimpleNamespace(RimBridge=Bridge, resolve_endpoint=lambda: ("localhost", 1, "fake"))
+        lifecycle = SimpleNamespace(await_lifecycle=lambda *args: ready)
+        out = io.StringIO()
+        with patch.dict(sys.modules, {"rimbridge_client": rb, "await_lifecycle": lifecycle}), \
+                patch("sys.path", sys.path[:]), redirect_stdout(out):
+            try:
+                runpy.run_path(os.path.join(HERE, name), run_name="__main__",
+                               init_globals={"open": lambda *args, **kwargs: io.StringIO()})
+                rc = None
+            except SystemExit as e:
+                rc = e.code
+            except Exception as e:
+                rc = repr(e)
+        stopped = bool(seen) and seen[-1] == last_call
+        case(name + " exits 2 at the unavailable prerequisite",
+             rc == 2 and stopped and "UNMEASURED:" in out.getvalue(), (rc, seen))
+
+
 def children():
     tmp = tempfile.mkdtemp(prefix="selftest_proof_exit_")
     for name, args in sorted(PROOFS.items()):
@@ -183,6 +247,7 @@ if __name__ == "__main__":
     in_process()
     nulltex_bad_reply()
     lifecycle_failures_stop()
+    live_reply_failures()
     children()
     print("selftest_proof_exit: %s" % ("PASS" if not FAILS else "FAIL %d: %s" % (len(FAILS), ", ".join(FAILS))))
     sys.exit(1 if FAILS else 0)

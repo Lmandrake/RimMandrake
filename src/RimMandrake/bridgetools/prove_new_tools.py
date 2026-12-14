@@ -222,14 +222,8 @@ def census(s):
     try:
         names = {t.get("name") for t in s._rb.list_tools()}
     except Exception as e:
-        # Must be a recorded FAILURE, not a silent early return: an omitted
-        # check contributes nothing to RESULTS, so summarise() would print
-        # "0 failed" for a run where the gate check never actually ran --
-        # the same "success without verification" shape this census exists
-        # to catch, one level up.
-        check("companion census", False,
-              "could not list tools: %s" % str(e)[:140])
-        return set()
+        import proof_exit
+        proof_exit.could_not_look("companion census: could not list tools: %s" % str(e)[:140])
 
     jawa = {n for n in names if n and n.startswith("jawa/")}
     for t in ALL_TOOLS:
@@ -1170,6 +1164,21 @@ def selftest():
             bad += 1
         else:
             print("\n  unreadable DLL: the census exits 2 (UNMEASURED), as intended")
+        globals()["ALL_TOOLS"] = SELFTEST_TOOLS
+        stub = _StubSession()
+
+        def timeout():
+            raise TimeoutError("tool list timed out")
+
+        stub._rb.list_tools = timeout
+        try:
+            census(stub)
+            code = None
+        except SystemExit as e:
+            code = e.code
+        if code != 2:
+            print("  SELFTEST BUG: an unreadable registered tool set gave %r, expected exit 2" % code)
+            bad += 1
     finally:
         globals()["ALL_TOOLS"] = keep
 

@@ -383,7 +383,7 @@ def main():
         results[label] = result
     print("\n=== SUMMARY ===")
     for label, r in results.items():
-        print(f"  {label}: {r} -> {'UNMEASURED' if r and 'unmeasured' in r else 'PASS' if passed(r) else 'FAIL'}")
+        print(f"  {label}: {r} -> {'UNMEASURED' if r is None or 'unmeasured' in r else 'PASS' if passed(r) else 'FAIL'}")
     return results
 
 
@@ -391,7 +391,7 @@ def exit_code(res):
     """0 every label PASS; 1 a label measured and failed; 2 nothing failed but a label could not be measured."""
     if not res:
         return 2
-    if any(not passed(r) and not (r and "unmeasured" in r) for r in res.values()):
+    if any(r is not None and "unmeasured" not in r and not passed(r) for r in res.values()):
         return 1
     return 0 if all(passed(r) for r in res.values()) else 2
 

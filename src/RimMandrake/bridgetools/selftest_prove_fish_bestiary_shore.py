@@ -63,7 +63,7 @@ def main():
     # the exit: a sea with no shore tile (0 tiles before the paint) is no reading, never a FAIL
     for res, want in (({"A": {"water": True, "verdict": "PASS"}}, 0), ({"A": {"water": True, "verdict": "FAIL"}}, 1),
                       ({"A": {"unmeasured": "x"}}, 2), ({"A": {"water": True, "verdict": "PASS"}, "B": {"unmeasured": "x"}}, 2),
-                      ({"A": {"water": True, "verdict": "FAIL"}, "B": {"unmeasured": "x"}}, 1), ({}, 2), ({"A": None}, 1)):
+                      ({"A": {"water": True, "verdict": "FAIL"}, "B": {"unmeasured": "x"}}, 1), ({}, 2), ({"A": None}, 2)):
         if P.exit_code(res) != want:
             bad.append("exit_code(%s) = %s, want %s" % (res, P.exit_code(res), want))
     # a shore read whose body or fish roll is absent is no reading: exit 2, and the next shore tile is tried

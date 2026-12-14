@@ -121,7 +121,14 @@ def t_off_is_a_put_back_overlay_entry_that_taints(_):
 
 
 def t_on_repays_its_entry_only(_):
-    return wired(TOOL, "JawaBenchDeviations.Record.Repay(") or "ok"
+    text = code(TOOL) or ""
+    if not re.search(
+        r"internal static string On\(Spec spec, string driver\)\s*=>\s*"
+        r"JawaBenchDeviations\.Record\.Repay\(JawaBenchHands\.SettingsSessionOpen \? driver : null, spec\.Row\.Id\);",
+        text,
+    ):
+        return "On must repay the selected patch's record entry"
+    return wired(TOOL, "P.OnRefusal(picked) ?? JawaBenchPatchSwitch.On(spec, driver)") or "ok"
 
 
 def t_off_refuses_before_it_writes(_):

@@ -6,6 +6,11 @@ So a Playing TEST game (tick <= MAX_TICKS) is left for the main menu first; a co
 import sys, json, time
 sys.path.insert(0, r"src\RimMandrake\Utils")
 import rimbridge_client as rb
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import proof_exit
+
 host, port, token = rb.resolve_endpoint()
 S = rb.RimBridge(host=host, port=port, token=token, timeout=600.0); S.connect()
 
@@ -43,13 +48,12 @@ from await_lifecycle import await_lifecycle  # noqa: E402
 lc = await_lifecycle(call, "map_ready", 90)
 st = lc.last or {}
 if not lc.ok:  # a failed start leaves the old map: stop before touching it
-    import os as _pe_os
-    sys.path.insert(0, _pe_os.path.dirname(_pe_os.path.abspath(__file__)))   # runpy does not add it
-    import proof_exit
     proof_exit.could_not_look(lc.reason)
 print("programState:", st.get("programState"), "after %.0fs" % (time.time() - t0))
 gi = call("rimworld/get_game_info")
 print("get_game_info:", json.dumps(gi)[:400])
+if gi.get("success") is False or type(gi.get("mapCount")) is not int:
+    proof_exit.could_not_look("could not read the map count: " + json.dumps(gi)[:300])
 # hasCurrentGame lives on get_ui_state (reload_check.py, w9_run.py read it there), not get_game_info: the old
 # gi.get("hasCurrentGame") is not False was None-is-not-False, always true, so "with a world" was never checked.
 started = isinstance(r, dict) and r.get("success") is True
