@@ -1,2 +1,0 @@
-RimWorld ticks once after every load before it pauses (Game.LoadGame: Prefs.PauseOnLoad -> TickManager.DoSingleTick), and a bridge session's mod-settings hold is already reverted then, so that tick runs under SHIPPED settings: on the LeaningScrub vine range it scratched 30 of 48 residents per load. Hold settings standalone over the load and revert after the settle (range_live.guard_load_tick).
-item: RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE

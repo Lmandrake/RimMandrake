@@ -175,6 +175,17 @@ campaign?"*
 
 More traps for this section: [references/traps.md](references/traps.md) § 2. What a quicktest proves, and what it cannot.
 
+### A quicktest colonist is random, and a scene must not depend on which one it got
+
+- A generated colonist's backstory can disable work a scene needs (a childhood that disables Hauling, Plants or
+  Hunting); `set_work_priority` and `set_pawn_skill` then refuse as DISABLED.
+- Biotech generates some colonists as teenagers: body size 0.8, which can sit exactly on a mod's threshold.
+- A generated pawn or animal can carry old wounds and conditions (an old gunshot, Frail, BadBack, cataracts) that a
+  hazard or a preflight then reads.
+- A scene therefore stages a fixed cast (`src/RimMandrake/Utils/scene_cast.py`: two backstories that disable no work,
+  age 30, no work-disabling trait), heals its cast at stage, and reads capability before it acts. A PASS that depends on
+  which colonist the harness drew is not a PASS. Why this matters for a whole pass: `skills/live-acceptance-design/SKILL.md`.
+
 ## 3. Always say which map a result came from
 
 **A quicktest finding and a campaign finding are different claims.** Report which one you were on, every time. Without

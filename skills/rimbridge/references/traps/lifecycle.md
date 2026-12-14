@@ -199,3 +199,43 @@ After `Actions\Regenerate Current Map` `programState` stays `Playing`, so a wait
 
 ## 1. Connect
 - **A second RimWorld on one machine gets its own bridge only if BOTH `GABP_SERVER_PORT` and `GABP_TOKEN` are set before launch.** RimBridgeServer has no port fallback: without them it logs `[RimBridge] Failed to start server` and the game runs with no bridge. In env mode the `Bridge token:` line is not written, so log-waiters must accept the port line. On a machine where the bridge mod is a Workshop item (not a local Mods folder), a failed `SteamAPI.Init` makes the game carry on without Workshop mods, so it has no bridge and looks fine on screen; whether a second concurrent game gets Init must be measured.
+
+## 🔴 A load or a map switch closes the bridge session, and the bridge then puts your settings back
+
+A bridge load closes the session, and the bridge then puts back every mod setting that the session's driver wrote
+(`JawaBenchHands` PutBackSettings). A multi-map driver also closes the session at every map switch. So a setting held
+across a step that loads or switches maps is OFF afterwards, silently. Write the hold again after any step that may load
+or switch maps, and at the start of each null advance. A settings write must carry the session driver, or the bridge
+refuses it NOT_THE_DRIVER. Seen on Steve1, 2026-12-13, LeaningScrub rehearsals 47 and 48: the held vine and sleeper
+switches acted inside the null readings (d2e9e5ece0, 2e379520bf).
+
+## 🔴 RimWorld ticks once after every load, under the SHIPPED settings
+
+`Game.LoadGame` runs `TickManager.DoSingleTick` when `Prefs.PauseOnLoad` is on, and the session's settings hold is
+already reverted then. So that one tick runs with every hazard of the mod on. On the LeaningScrub vine range it scratched
+30 of 48 residents per load; held standalone over the load and reverted after the settle (`range_live.guard_load_tick`,
+cd12be5026), 0 of 48. A load also reads the saved `ticksGame` + 1, so compare a loaded arm at the same `TicksGame`.
+
+## Vanilla removes a Camp map that holds no free colonist
+
+A Camp map with no free colonist is removed within about 900 ticks. A drafted colonist holds it; a player-faction animal
+does not. A scene that generates a Camp map keeps a drafted colonist there, or a later `jawa/set_current_map` answers
+"No loaded map has uniqueID N" (LeaningScrub sweetline side map, ef999f1952). The dryRun `mapParentDef` reads Camp
+wrongly on a tile that already holds a Settlement from a dropped map.
+
+## A generated test map is an unnamed colony; the naming dialog pauses and moves the current map
+
+A map made by `jawa/world_tile_map_generate` is an unnamed player Settlement. Vanilla raises
+`Dialog_NamePlayerFactionAndSettlement`, which pauses the clock and moves the current map back to an earlier map during a
+long advance: on the WreckedMachines quiet range at 4.3 game days every later read listed the wrong map and staged things
+read gone. Call `jawa/name_colony` after each generate (`range_live.save` does it before each range save), and put the
+current map back after each advance.
+
+## A research project finished in a scene pauses the game
+
+Vanilla `ResearchManager.FinishProject` opens a research-finished letter (`Verse.Dialog_NodeTree`) that pauses the game
+until OK; on a quiet range every later run then reads "force-paused". Close it as the player would
+(`jawa/window_list_close typeName=Dialog_NodeTree`) only when the project reads finished;
+`scene_modcheck.close_pausing_windows` closes any pausing window that a read left open. A research scene's researcher does
+nothing unless the scene sets the current project (`jawa/research_progress action=set_current`) and the bench has power
+(a source on a conduit within 6 cells; read `jawa/power_net`: its reply has `powerOnBefore`/`powerOnAfter`, no `powerOn`).

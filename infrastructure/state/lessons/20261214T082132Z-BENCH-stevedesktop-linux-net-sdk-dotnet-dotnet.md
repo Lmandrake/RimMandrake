@@ -1,1 +1,0 @@
-On SteveDesktop the Linux .NET SDK (~/.dotnet/dotnet) has no libicu and dies before any build (FailFast in GlobalizationMode); a selftest that runs it must set DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1, or its red is the machine, not the code (selftest_world_tile_import.py, 2026-12-14).

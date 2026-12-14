@@ -127,6 +127,18 @@ roof and things. Anything left in the rect gives `UNMEASURED/SITE` and returns F
 - **A live dig driver that waits a fixed tick window must set `digLabourMultiplier` itself.** The shipped x4 makes a D4->D5 cut 51,200 work (~30,000 ticks at MiningSpeed 1), so a 15,000-tick wait read a running, accepted `RM_DigCanalJob` as 'no cut landed' (UNMEASURED/SITE). Run the driver at 0.25, and have mocks price work like the mod so a stale window fails offline.
 - **MoveSpeed is 0.8x at night (StatPart_Glow).** A timed walk check jumps to day first (`stage_review.daylight`).
 
+- **A clock jump undrafts and turns the season.** Right after `jawa/time_set_ticks` every drafted pawn has no job; on
+  its first tick it takes `Wait_Combat` with the whole jump counted as waiting, and AutoUndrafter frees it at once.
+  Give each held pawn an ordered plain Wait at its cell right after the jump, and re-draft held pawns (undraft, then
+  draft, no tick between) at least every 5,000 ticks. Each jump to the next local noon moves the calendar a day, so a
+  scene that reads at noon 30 times turns the season: land a jump past noon on the same date a year on (60 days of
+  60,000 ticks). Measured: Graffiti visit 1 lost hours to freed holds; DirectSun's settings scene read "heat gone" with
+  the colonist meditating elsewhere, and Fall at -7.5 C with the rice gone.
+- **A staged building must own its whole rotated footprint.** A `PowerConduit` staged under a power building (WindTurbine
+  7 x 2, Battery) spawns without complaint, but the next load's spawn wipes the building and refunds it, so a saved range
+  loses it. Keep conduits outside each building's footprint (`GenAdj.OccupiedRect`: x from centre-(w-1)/2, z from
+  centre-(h-1)/2) and check the layout offline against Core def sizes (`selftest_home_wind_range.conduits_under_buildings`).
+
 ## A simplified model passes what the real operation refuses
 
 An install precheck that judged a taut route with no nozzle lead-out

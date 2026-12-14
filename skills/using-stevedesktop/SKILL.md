@@ -80,3 +80,22 @@ compress. Ours on `C:` is only `C:\WSL\rmssd\` and `C:\SteveDesktop\`. The check
 - An unmount of `~/rm`, a `wsl --shutdown` or a reboot ends every run on the machine. Read
   `detached_helper.py status` there first, and act only when no run holds the machine.
 - Test work goes through the test lane (`testq submit`), not through a hand at ssh.
+
+## Live tests and offline tests run here differ from Archmagi
+
+- SteveDesktop's WSL .NET SDK (`~/.dotnet/dotnet`, present from 2026-12-14) has no libicu and dies before any build
+  (FailFast in GlobalizationMode). A selftest that runs it must set `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`, or its
+  red is the machine, not the code (`selftest_world_tile_import.py`). Before the SDK was there, selftests that compile
+  shipped C# through WSL dotnet (`selftest_route_permission_runtime`, `selftest_scrub_ecology_kernel`,
+  `selftest_range_maps` `t_inactive_maps_keep_needs`) failed FileNotFoundError: read such a red as a gap of the machine
+  until the same test fails on Archmagi or through `winbuild.py`.
+- The decompiled RimWorld source (`/mnt/d/ClaudeWork/build/rimworld-source`) exists only on Archmagi. Offline tests that
+  read it (three LeaningScrub tests: T_NATIVE_HATCHER_PROGRESS, T_RIPPLE_TARGETING, T_HOME_WALK_NATIVE) read FAIL here
+  for that gap.
+- `maturation.py certificate <Mod> --run` here rebuilds mod DLLs with different bytes from the same sources (only the
+  srchash dll line changes). Restore the committed DLL and `.srchash` before you commit.
+- A Steve game can stand on another mod's list that an earlier lane job left (Steve2: 37 mods without
+  ExplosiveKnockback; `scene.open` refused MOD_NOT_LOADED). Before the first scene, read the list
+  (`testq/tier_load.py check --tier <tier>`); if it is wrong, stop the game, run `modset_builder.py --tier <tier>
+  --apply` and relaunch. Origin can also move a listed mod's DLL during a visit (`scene.py` refused WRONG_BUILD), and
+  `maturation.py game-repair` redeploys it.

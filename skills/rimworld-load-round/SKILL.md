@@ -402,6 +402,14 @@ python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENA
 - Each load drops the Game-scoped pins. The driver rearms them and runs a null
   interval before scene acts. A dirty interval is a SITE fault. Visits and null
   intervals use Normal.
+- Each load also closes the bridge session (the bridge puts back every setting the driver wrote) and runs one tick
+  under the shipped settings before it pauses; the range holds its settings over that tick (`guard_load_tick`).
+  Details: `skills/rimbridge/references/traps/lifecycle.md`.
+- A visit reads the original save bytes on the game host, so a range rehearsed on one game cannot be visited on
+  another: LeaningScrub's rows from ArchBig read UNRUN because its only rehearsal was on Steve1.
+- A range save is large and every read loads it (115 MB on LeaningScrub; the reads took 103 of 136 minutes of one
+  rehearsal). Smaller scenes and `--scene` rehearsals cost less per load; how to design for that:
+  `skills/live-acceptance-design/SKILL.md`.
 
 If rehearsal cannot run, record the reason and rerun command with
 `python3 src/RimMandrake/Utils/range_live.py unrun <Mod> --game <Game> --why "<reason>"`.

@@ -1,2 +1,0 @@
-A scene port's reload inside a range read must set session.range_quiet_down before the load and clear it after the restore: the load drops the range pins, and a renewal that falls due during a multi-minute load of a large range save reads that as 'SITE: range environment pins expired during the scene'. colony_walk_range.Port.reload and vine_startup.restart lacked the mark that scene_modcheck's reload has. Steve1 rehearsal 49, 2026-12-13.
-item: RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE

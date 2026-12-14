@@ -33,6 +33,12 @@ So the job has two halves, and you owe both:
 2. **Point the instrument at the mod.** Spend the run on the places where the mod can actually be wrong. Write what
    each run taught you into the mod's functional script, `validation.py`.
 
+🔴 **Before you plan, rehearse or steer a whole live pass, read `skills/live-acceptance-design/SKILL.md`.** That skill
+holds the design of a pass that is cheap to fail: independent scenes, a fixed cast, held hazards, the cheap offline
+checks first, one-pass repair batches, the stop rule and cost per verdict. LeaningScrub's first visit spent 26 hours and
+60 rehearsals on one game with no counted row, and 64 of its 66 root faults were not in the mod. Evidence of this skill:
+`references/history.md`.
+
 ## When this skill, when another
 
 | you are… | use |
@@ -90,12 +96,41 @@ to see a red reading.
 
 To debug a new or later scene's instrument, run
 `python3 src/RimMandrake/Utils/range_live.py rehearse MOD --game GAME --scene SCENARIO`.
-The diagnostic run uses the full manifest layout and cast and reads only the selected
-scene. The diagnostic run writes a separate map save and `scratch/scene_ranges/MOD/diagnostic.json`.
+Since a44ed666ff (2026-12-14) the diagnostic run builds, stages and saves only the selected scene's maps; before it,
+`--scene` staged every scene and skipped only the other reads, so it cost 35 to 70 minutes on LeaningScrub instead of a
+few. The one-scene staging was not yet run live on 2026-12-14: time your first one. The diagnostic run writes a separate
+map save and `scratch/scene_ranges/MOD/diagnostic.json`.
 `rehearsal.json` and the production save are preserved. A successful diagnostic
 records PARTIAL and does not satisfy saved-range acceptance. Then run the default
 `rehearse MOD --game GAME` to measure all planned scenarios for a current COMPLETE
 production rehearsal.
+
+The gate and the fingerprint are read for each scene (a44ed666ff). A null interferer on a map (or, on a shared map, a
+bay rect) that one scene owns refuses only that scene. An interferer with no map, a game-wide log error, or one on
+map 0 still refuses every scene. A fix to one scene's module and its repo imports makes only that scene stale; a fix to
+shared range code makes every scene stale. A current saved cast is loaded, not generated again, and the record says
+when a rehearsal had to generate a cast.
+
+**Held settings and churn.** A null over a living biome map is never quiet: the mod's hazards act on the staged cast,
+and side maps grow filth and plants. Declare `hold_settings` (held between scenes, lifted for each read) and the churn
+groups in `range.json`; never hand-clear them. The range writes the hold again after each stage, at the start of each
+null advance and over each load's tick (`range_live.guard_load_tick`), because a load or a map switch closes the bridge
+session and the bridge then puts every setting the driver wrote back.
+
+**Long loads and long runs.** A scene port's own reload inside a range read sets `session.range_quiet_down` before the
+load and clears it after the restore. Without the mark, a pin renewal that falls due during a multi-minute load of a
+large range save reads as "SITE: range environment pins expired during the scene". The pins also stay valid through an
+active bounded native run with no scene call in it; a long pending run once read the same SITE fault. A faster
+rehearsal clock does not repair the default visit path, so verify the long-run path before you call a scene rehearsed.
+
+**The time pin is not the clock.** On the quiet range the time pin (`jawa/range_environment`) holds the absolute tick of
+its arm while the real clock runs, and a save keeps the real clock: a range staged at a pinned noon was saved and loaded
+at midnight with its cast asleep. A colonist that "stands still" with its Rest need rising is asleep. Read the hour and
+the Rest trend before you theorise about jobs.
+
+**When a rehearsal stops SITE, read the first fault.** Its cleanup (the calm profile's release, the session close) can
+raise a second error that hides the first. Read the record's `why` and the null readings' interferers in the waitalive
+`out` file, not the last traceback line.
 
 Rehearsal defaults to Normal. Only `rehearse` accepts alternate clocks through
 `--speed {Fast,Superfast,Ultrafast,Step}`. All rehearsals check readability and
@@ -106,18 +141,23 @@ keeps the initial rehearsal and clock-probe saves under separate names so both
 reported hashes can be checked.
 
 The program takes a null run before staging, before saving and after each load.
-A failed null run stops rehearsal with a SITE fault. The census checks for
+A failed null run is a SITE fault. The rehearsal lists every fault with its class and goes on; only a fault that
+poisons what follows (the game or a range map gone, the save not made or not loaded) stops it (c7e479e279). The census checks for
 fire, hostiles, downed pawns, new things, errors and weather changes.
 Let the census see those conditions before any clearing.
 `report_cards.py live-gate <Mod>` authorizes rehearsal after the build, offline
 cards and landed plan. A production visit and a PASS `maturation.py live-row`
-additionally require complete rehearsals for all planned scenes on the current
-saved range. UNRUN never satisfies that saved-range requirement. Record authorized
+additionally require the current saved range with a timed attempt of every planned scene; a row of selected scenes
+reads only those scenes' gates (a44ed666ff). UNRUN never satisfies that saved-range requirement. Record authorized
 non-pass runs even when their rehearsal leaves the range incomplete.
 
 Run pipeline visits with
 `python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENARIO]`.
-The visit requires both live-gate authorization and complete current saved-range proof, then loads and replays the saved stages. Use standalone
+The visit requires live-gate authorization and the current saved range, then loads and replays the saved stages. A
+visit with `--scene` reads only the selected scenes' fingerprints and the null readings that touch them, though every
+scene must have its timed attempt in the rehearsal record (a44ed666ff;
+`design/specs/2026-12-12-range-check-acceptance/boundary.md`). So visit each scene whose own gate is clean while the
+others are repaired. Use standalone
 scene commands in the live plan as recipes and context for individual collectors.
 Use the visit's separate bar readings and captures in the existing live judgement
 process. Give the fresh judge the evidence and the bar through `judge_beside.py`
@@ -469,6 +509,8 @@ More traps for this section: [references/traps.md](references/traps.md) § Pre-p
    - Use "presumed, unproven" for a row that you did not trace.
    - Do not quietly fold an untraced row into the nearest proven row.
 2. **Fix harness and site faults as a CLASS, not one at a time.**
+   - Repair every fault of one pass in one batch, each test first, then one publish and one deploy (the user,
+     2026-12-13: test everything, then repair them all at once).
    - A full-list run surfaces 2–4 new harness assumptions per ~15-minute run.
    - Before the second run, do one fresh-context read-only audit of the whole fragility class. One such audit found 8 at once.
    - The class is camera, ticks, idle pawns, site margins, fog, save timing, log budget and tier.
@@ -513,6 +555,19 @@ How to tell the classes apart, the 2026-10-11 tally and the modcheck/walk traps:
   - Review tooling and art sources belong in `.hashignore`.
   - A loose `.py` in the mod root IS hashed.
   - Finish every mod-folder edit before the run that you will record.
+- **A control differs in one thing only.** A control run on another mod list is no control when the two games also
+  differ in what a script did to them before the look: a plain world view logged 250 cloud-layer errors in 4 s on the
+  DirectSun game and none on the minimal list, and the cause was a scene's `jawa/world_commit`, not a mod of the list.
+  Start both arms from the main menu on the same list, change one thing, and name that thing in the note.
+- **Rows count only on the build that the game loaded.** Before you write rows, read `build_match.py loaded` and the
+  list (`testq/tier_load.py check --tier <tier>`): a list-mate's DLL rebuild mid-visit made a whole pass of SUCCESS rows
+  not count (Ignition). After a change to a mod's shared scene code, deploy (`maturation.py game-repair`) and take a
+  fresh identity before the rerun batch: 27 Pyrelands reruns on the old deploy counted only after the next deploy. When
+  the deploy is unchanged and only the scene file changed after the identity was taken, re-record the run with the
+  scene commit as `mod_sha` (ExplosiveKnockback visit 6).
+- **A first-pass FAIL written before diagnosis carries outcome UNRESOLVED**, never MOD FAILURE: the Stage 6 reader counts
+  a MOD FAILURE against the check under any later PASS. A dense scenario whose one member fails is judged MOD FAILURE for
+  every member's claim, so after a HARNESS repair re-judge that run (`scene_verdicts.py class --rejudged`).
 - **The user rulings.** An the user's ruling that *refuses* a behaviour invalidates every live site built before it.
   - Check the scene geometry against the ruling again.
   - The offline model stays green through that change, because the model never modelled the refusal.

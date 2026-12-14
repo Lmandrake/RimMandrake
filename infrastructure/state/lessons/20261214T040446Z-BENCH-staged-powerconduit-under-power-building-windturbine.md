@@ -1,2 +1,0 @@
-A staged PowerConduit under a power building (WindTurbine 7x2, Battery) spawns without complaint, but the next load's spawn wipes the building and refunds it (MinifiedThing, steel, components), so a saved range loses it. Keep conduits outside each building's rotation-North footprint (GenAdj.OccupiedRect: x from centre-(w-1)/2, z from centre-(h-1)/2) and check the staged layout offline against Core def sizes (selftest_home_wind_range.conduits_under_buildings). Steve1 rehearsal 49, 2026-12-13.
-item: RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE

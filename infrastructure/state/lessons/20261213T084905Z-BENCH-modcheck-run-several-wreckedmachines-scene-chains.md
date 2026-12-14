@@ -1,3 +1,0 @@
-A modcheck run of several WreckedMachines scene chains (--chains a,b,c) plays them all on one map at one anchor (the map centre) and no chain clears what the one before built: 6 of 7 chains of one batch failed on leftovers (conduits, cells, walls, research reset) and each passed alone on a fresh debug map (visit 1, 2026-12-13). Run each scene chain alone after a fresh debug map (rimworld/go_to_main_menu + start_debug_game_ready, as modcheck runner.ensure_live_colony does), or on the quiet range, where each run has its own bay. Also: WSLENV must list MODCHECK_KEEP_MODLIST bare or with /w; /u never reaches python.exe.
-item: RIMMANDRAKE_DRIVE_WRECKEDMACHINES_IN_GAME_VISIT_ONE_RUN_TWO
-home: skills/live-debugging-proof-harness

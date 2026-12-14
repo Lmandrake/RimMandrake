@@ -18,6 +18,9 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
   also refuses a registration column that disagrees with `.claude/skills/`.
 
 ## Live debugging and proofs
+- `skills/live-acceptance-design/SKILL.md`: design and steer a mod's whole live acceptance pass so it is cheap to fail:
+  independent scenes, a fixed cast, held hazards, the cheap offline checks first, one-pass repair batches, the stop
+  rule, cost per verdict. Name it in every brief that rehearses, visits or plans live tests.
 - `skills/live-debugging-proof-harness/SKILL.md`: write, run and read a live proof (`proof_all`, `validation_v2`,
   `LogTap`).
 - `skills/rimworld-debug-testing/SKILL.md`: test in a throwaway quicktest colony. The skill says what a quicktest can and
@@ -144,6 +147,7 @@ read the skill by path only.
 | `effort-medium` | yes |
 | `generating-rimworld-sprites` | yes |
 | `gravship-layout` | no |
+| `live-acceptance-design` | no |
 | `live-debugging-proof-harness` | yes |
 | `northstar-validation` | no |
 | `reading-rimworld-graphics` | no |

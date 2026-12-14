@@ -1,2 +1,0 @@
-Vanilla removes a Camp map that holds no free colonist within about 900 ticks; a player-faction animal does not hold it, a drafted colonist does. A range scene that generates a Camp map must keep a drafted colonist there (sweetline nonhome map, ef999f1952). The dryRun mapParentDef reads Camp wrongly on tiles that already hold a Settlement from a dropped map.
-item: RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE

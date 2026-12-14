@@ -1,2 +1,0 @@
-A quiet-range null over a living biome map is never quiet: mod hazards act on a staged cast (venom on residents standing on their vines) and side maps grow filth and plants. Declare hold_settings (on in holds, lifted for reads) and churn groups in range.json instead of hand-clearing; settings writes must carry the session driver or the bridge refuses NOT_THE_DRIVER.
-item: RIMMANDRAKE_DRIVE_LEANINGSCRUB_IN_GAME_ACCEPTANCE_VISIT_ONE
