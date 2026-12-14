@@ -66,7 +66,8 @@ Any non-canonical game will do; the test lane's games are disposable.
              watchdog, one exited-without-shutdown observer row that survives a relaunch and no retention pattern that
              deletes it; kills after/before a sample, at a full segment and after rotation read back with no replayed,
              conflicting or glued rows (malformed only from torn tails)
-PROFILE needs a loaded save (with none loaded the companion reads test by design): run it after EPOCH.
+PROFILE saves and loads the bundle's own save first (with none loaded the companion reads test by design), so it needs
+only a game with a map, in any clause order.
 """
 SAVE = "bundle_wb_bridge_epoch"
 import json
@@ -93,6 +94,8 @@ def v_EVIDENCE(d):
     starts = {r.get("cid") for r in rows if r.get("ev") == "start"}
     ends = {r.get("cid") for r in rows if r.get("ev") == "end"}
     f = ["call %s has no %s row" % (c, w) for c in cids for w, s in (("start", starts), ("end", ends)) if c not in s]
+    if len(cids) < (d.get("calls") or 0):    # a call that wrote no start row is no evidence (evidence-checks-only-calls-it-found)
+        f.append("%d of %d calls wrote a start row" % (len(cids), d["calls"]))
     if d.get("inflight"):
         f.append("in-flight markers left: %s" % d["inflight"][:5])
     return (1 if f else 0), "; ".join(f) or "%d calls, each with start and end rows; no in-flight marker" % len(cids)
@@ -157,7 +160,8 @@ def v_PROFILE(d):
         f.append("spawn_pawn refused in campaign: %s" % d.get("spawnMsg"))
     if d.get("staticRefused") is not True:
         f.append("static_call not refused in campaign: %s" % d.get("staticMsg"))
-    if d.get("backProfile") != "test" or (d.get("flipS") or 99) > 2.0:
+    flip = d.get("flipS")
+    if d.get("backProfile") != "test" or not isinstance(flip, (int, float)) or flip > 2.0:   # 0.0 is the best flip
         f.append("test file back reads %s after %s s, want test within 2 s" % (d.get("backProfile"), d.get("flipS")))
     if d.get("listedProfile") != "campaign":
         f.append("a test file listing the loaded save in campaignSaves reads %s, want campaign" % d.get("listedProfile"))
@@ -694,7 +698,8 @@ def g_EVIDENCE(L):
     if not path:
         return {"why": "no evidence log configured in this interpreter (RIMBRIDGE_EVIDENCE_LOG empty or not Windows)"}
     size0 = os.path.getsize(path) if os.path.isfile(path) else 0
-    for t in ("jawa/map_info", "jawa/companion_handshake", "jawa/tps_report"):
+    made = ("jawa/map_info", "jawa/companion_handshake", "jawa/tps_report")
+    for t in made:
         L.call(t) if t != "jawa/tps_report" else L.call(t, last=1)
     time.sleep(0.5)
     rows = []
@@ -709,8 +714,10 @@ def g_EVIDENCE(L):
     cids = sorted({r.get("cid") for r in rows if r.get("ev") == "start" and r.get("pid") == os.getpid()})
     mine = [r for r in rows if r.get("cid") in cids]
     idir = RC._inflight_dir()
-    inflight = [n for n in (os.listdir(idir) if os.path.isdir(idir) else []) if str(os.getpid()) in n]
-    return {"rows": mine, "cids": cids, "inflight": inflight}
+    # a marker is named <cid>.json (rimbridge_client._inflight_write): keep this run's cids. A pid filter matched no
+    # marker, so a left one read PASS (bridge code review 2026-12-13, evidence-marker-filter-never-matches)
+    inflight = [n for n in (os.listdir(idir) if os.path.isdir(idir) else []) if n.endswith(".json") and n[:-5] in cids]
+    return {"rows": mine, "cids": cids, "inflight": inflight, "calls": len(made)}
 
 
 def g_TPS(L):

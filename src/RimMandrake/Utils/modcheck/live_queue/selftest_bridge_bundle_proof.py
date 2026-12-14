@@ -24,6 +24,47 @@ check("EVIDENCE end missing", "EVIDENCE", {"rows": rows[:1], "cids": ["a"], "inf
 check("EVIDENCE marker left", "EVIDENCE", {"rows": rows, "cids": ["a"], "inflight": ["a.1.json"]}, 1)
 check("EVIDENCE no calls", "EVIDENCE", {"rows": [], "cids": []}, 2)
 
+
+def _evidence_gathered(leave_marker, rows_for=None):
+    """g_EVIDENCE on a fake session: each call writes its start and end rows, and the mutating jawa/tps_report leaves its
+    in-flight marker <cid>.json (the client's own name, rimbridge_client._inflight_write) when the clear failed. The
+    filter kept only names holding the pid, so a left marker read PASS (bridge code review 2026-12-13,
+    evidence-marker-filter-never-matches)."""
+    import json
+    import tempfile
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    import rimbridge_client as RC
+    d = tempfile.mkdtemp(prefix="selftest_bundle_evidence_")
+    keep, B.time.sleep = (RC.EVIDENCE_LOG, B.time.sleep), (lambda s: None)
+    RC.EVIDENCE_LOG = os.path.join(d, "bridge_calls.jsonl")
+    try:
+        os.makedirs(RC._inflight_dir())
+        n = [0]
+
+        class L:
+            @staticmethod
+            def call(tool, **p):
+                n[0] += 1
+                cid = "3f2a9c01d4e5b6a%d" % n[0]
+                if rows_for is not None and tool not in rows_for:
+                    return {}
+                with open(RC.EVIDENCE_LOG, "a") as fh:
+                    fh.write(json.dumps({"ev": "start", "cid": cid, "pid": os.getpid(), "tool": tool}) + "\n")
+                    fh.write(json.dumps({"ev": "end", "cid": cid, "status": "ok"}) + "\n")
+                if tool == "jawa/tps_report" and leave_marker:
+                    open(os.path.join(RC._inflight_dir(), cid + ".json"), "w").write("{}")
+                open(os.path.join(RC._inflight_dir(), "ffffffffffffffff.json"), "w").write("{}")   # another session's
+                return {}
+        return B.g_EVIDENCE(L)
+    finally:
+        RC.EVIDENCE_LOG, B.time.sleep = keep
+
+
+check("EVIDENCE gathered: this run's left marker FAILs", "EVIDENCE", _evidence_gathered(True), 1)
+check("EVIDENCE gathered: another session's marker is not this run's", "EVIDENCE", _evidence_gathered(False), 0)
+check("EVIDENCE gathered: 1 of 3 calls wrote rows FAILs (evidence-checks-only-calls-it-found)", "EVIDENCE",
+      _evidence_gathered(False, rows_for=("jawa/tps_report",)), 1)
+
 win = [{"state": "run", "ratio": 1.0}] * 11
 summ = {"min": 0.9, "median": 1.0, "max": 1.1}
 check("TPS steady", "TPS", {"windows": win, "summary": summ, "grew": 3000}, 0)
@@ -46,6 +87,9 @@ check("PROFILE both halves", "PROFILE", good, 0)
 check("PROFILE static_call allowed in campaign", "PROFILE", dict(good, staticRefused=False), 1)
 check("PROFILE a listed campaign save reads test", "PROFILE", dict(good, listedProfile="test"), 1)
 check("PROFILE slow flip", "PROFILE", dict(good, flipS=5.0), 1)
+check("PROFILE a flip seen at the first poll (flipS 0.0) is the best outcome (profile-instant-flip-reads-fail)", "PROFILE",
+      dict(good, flipS=0.0), 0)
+check("PROFILE no flip time read", "PROFILE", dict(good, flipS=None), 1)
 
 pen = {"ids": [1, 2], "waitBefore": 2, "release": {"released": 2, "notReleased": 0}, "waitAfter": 0,
        "pin": {"pinned": 2, "returnedHome": 2}}
