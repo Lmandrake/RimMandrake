@@ -142,7 +142,8 @@ class ReaderTests(unittest.TestCase):
         (self.root / table).write_text(json.dumps({"tests": {"T": {
             "bar": "B", "file": "selftest_example.py", "reads": ["code.py"],
             "runs_today": {"verdict": "THE PRIOR VERDICT"}
-        }}}))
+        }}, "bars": [{"id": "B", "decides": ["T"], "supports": [], "offline_green_today": "THE PRIOR VERDICT"}],
+            "stages": {"offline": "THE PRIOR VERDICT"}}))
         (self.root / locked).write_text(json.dumps({"ids": ["B"], "history": ["THE PRIOR VERDICT"]}))
         self.git("add", "design")
         self.git("commit", "-qm", "Add the contract")
@@ -157,6 +158,12 @@ class ReaderTests(unittest.TestCase):
         definition = json.loads(packet["files"][table])["tests"]["T"]
         self.assertEqual(definition["bar"], "B")
         self.assertEqual(definition["file"], "selftest_example.py")
+        # The cut is named in the file and keeps the bars' map: given a table with no `bars` under the real path, two
+        # readers of WreckedMachines' range adapter (2026-12-13/14) wrote a FIX 'test_table.json has no bars key'.
+        cut = json.loads(packet["files"][table])
+        self.assertEqual(cut["bars"], [{"id": "B", "decides": ["T"], "supports": []}])
+        self.assertIn("stages", cut["_cut"])
+        self.assertIn("cut", cut["_cut"])
 
     def test_the_command_reads_beside_any_provider(self):
         for maker in ("claude", "codex", "gemini"):

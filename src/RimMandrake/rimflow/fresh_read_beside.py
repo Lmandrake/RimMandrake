@@ -332,6 +332,16 @@ def snapshot(root, sha, path):
     return value
 
 
+BAR_FIELDS = ("id", "decides", "supports")     # a bar's map to its checks; its result fields stay out of the packet
+
+
+def cut_bars(table):
+    """-> [{id, decides, supports}] of a test table's bars (a list, or a dict keyed by bar id)."""
+    raw = (table or {}).get("bars") or ()
+    rows = [dict(v, id=v.get("id") or k) for k, v in raw.items() if isinstance(v, dict)] if isinstance(raw, dict) else raw
+    return [{k: b[k] for k in BAR_FIELDS if k in b} for b in rows if isinstance(b, dict)]
+
+
 def build_packet(root, sha, paths):
     inputs = page_inputs(root, sha, paths)
     files = {path: source_text(root, sha, path) for path in paths}
@@ -341,8 +351,15 @@ def build_packet(root, sha, paths):
         if path.endswith("/version/locked_bars.json"):
             content = json.dumps({"ids": json.loads(content)["ids"]})
         elif path.endswith("/version/test_table.json"):
-            table = judge._cut_test_table(json.loads(content), ())
+            full = json.loads(content)
+            table = judge._cut_test_table(full, ())
             add_mod_test_sources(root, sha, table, path, inputs, files)
+            table["bars"] = cut_bars(full)
+            # Named in the file: given a cut with no `bars` under the real path, two readers of WreckedMachines' range
+            # adapter (2026-12-13 and 12-14) wrote a FIX "test_table.json has no bars key" that the table never had.
+            table["_cut"] = ("a cut of this file for the reader: each test keeps its definition fields, each bar its id, "
+                             "decides and supports; top-level keys left out: %s"
+                             % (", ".join(sorted(set(full) - {"version", "tests", "bars"})) or "none"))
             content = json.dumps(table, sort_keys=True)
         files[path] = content
     return fit_packet({"requested": list(paths), "inputs": inputs, "files": files})

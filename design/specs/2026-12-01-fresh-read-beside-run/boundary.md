@@ -24,7 +24,9 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   or a mod's version input leave first, largest first, each named under `omitted`. When the requested files and their
   pages alone pass the cap, the read is COULD NOT LOOK with the size and the cap named.
 - **the-mod-packet-contains-no-result-or-lock-history.** Mod test tables contribute test definitions and the test
-  files declared to read the fix. The packet drops lock history and test runs.
+  files declared to read the fix. The packet drops lock history and test runs. The cut table keeps each bar's id,
+  decides and supports, and names itself a cut with the top-level keys it leaves out (`_cut`): a cut shown as the
+  whole file read to two readers as a table with no `bars` (2026-12-13).
 - **the-command-reads-beside-any-provider.** The command waits for its independent reader and files no ticket. The session never starts from the fixing run or a session that has judged work.
 - **flagged-files-are-skipped.** A flag on the current bytes or on older bytes excludes the path from the synchronous read. The command keeps reading eligible paths in a mixed request. A request with no eligible paths succeeds without starting a reader.
 - **only-a-sealed-decision-counts.** The atomic JSON decision holds the commit, paths, packet hash and independent session id. A program checks its SHA-256 seal. An unavailable or incomplete reading is visible and cannot clear the debt.
