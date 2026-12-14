@@ -1,0 +1,383 @@
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Pristine_south.png
+ConveyorOven_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.6%   solid px 246,077
+  subject   380x662 at (66,53)  aspect 0.574
+  centroid  (255,387)
+  alpha mix clear 37.42% | fringe 0.00% | mid 0.40% | solid 62.18%
+  corners   [0, 0, 0, 0]
+  sha256    9f83db079a433f16
+
+Pristine_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  60.9%   solid px 239,278
+  subject   372x662 at (70,52)  aspect 0.562
+  centroid  (256,388)
+  alpha mix clear 38.75% | fringe 0.40% | mid 0.51% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    c4f59e4589ec67cf
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.40% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Pristine_east.png
+ConveyorOven_east.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  64.3%   solid px 253,021
+  subject   663x402 at (54,45)  aspect 1.649
+  centroid  (390,253)
+  alpha mix clear 35.65% | fringe 0.01% | mid 0.52% | solid 63.82%
+  corners   [0, 0, 0, 0]
+  sha256    e9134b9d195acef8
+
+Pristine_east.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  63.0%   solid px 247,597
+  subject   663x399 at (54,46)  aspect 1.662
+  centroid  (391,255)
+  alpha mix clear 36.54% | fringe 0.49% | mid 0.41% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    1e8ee9d55dc3e070
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.49% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Pristine_north.png
+ConveyorOven_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.5%   solid px 245,588
+  subject   379x661 at (66,54)  aspect 0.573
+  centroid  (255,381)
+  alpha mix clear 37.54% | fringe 0.00% | mid 0.35% | solid 62.10%
+  corners   [0, 0, 0, 0]
+  sha256    3bf81f88550d87e5
+
+Pristine_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  61.3%   solid px 240,924
+  subject   379x650 at (66,59)  aspect 0.583
+  centroid  (255,381)
+  alpha mix clear 38.48% | fringe 0.25% | mid 0.47% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    57616583e628ba57
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.25% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Pristine_west.png
+ConveyorOven_west.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  64.2%   solid px 252,335
+  subject   663x403 at (52,44)  aspect 1.645
+  centroid  (377,253)
+  alpha mix clear 35.82% | fringe 0.01% | mid 0.50% | solid 63.66%
+  corners   [0, 0, 0, 0]
+  sha256    99a684dd30626ae0
+
+Pristine_west.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  63.4%   solid px 249,356
+  subject   660x403 at (55,44)  aspect 1.638
+  centroid  (378,254)
+  alpha mix clear 36.12% | fringe 0.46% | mid 0.47% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    8f20c16482a566f4
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.46% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Wrecked_south.png
+ConveyorOven_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.6%   solid px 246,077
+  subject   380x662 at (66,53)  aspect 0.574
+  centroid  (255,387)
+  alpha mix clear 37.42% | fringe 0.00% | mid 0.40% | solid 62.18%
+  corners   [0, 0, 0, 0]
+  sha256    9f83db079a433f16
+
+Wrecked_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  61.3%   solid px 241,060
+  subject   377x662 at (67,53)  aspect 0.569
+  centroid  (255,390)
+  alpha mix clear 38.28% | fringe 0.42% | mid 0.51% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    b75246f365c008fc
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.42% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Wrecked_east.png
+ConveyorOven_east.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  64.3%   solid px 253,021
+  subject   663x402 at (54,45)  aspect 1.649
+  centroid  (390,253)
+  alpha mix clear 35.65% | fringe 0.01% | mid 0.52% | solid 63.82%
+  corners   [0, 0, 0, 0]
+  sha256    e9134b9d195acef8
+
+Wrecked_east.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  61.9%   solid px 243,496
+  subject   663x397 at (54,48)  aspect 1.670
+  centroid  (392,255)
+  alpha mix clear 37.23% | fringe 0.84% | mid 0.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    d892ef7e439f743f
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.84% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Wrecked_north.png
+ConveyorOven_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.5%   solid px 245,588
+  subject   379x661 at (66,54)  aspect 0.573
+  centroid  (255,381)
+  alpha mix clear 37.54% | fringe 0.00% | mid 0.35% | solid 62.10%
+  corners   [0, 0, 0, 0]
+  sha256    3bf81f88550d87e5
+
+Wrecked_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  60.3%   solid px 237,225
+  subject   379x646 at (66,61)  aspect 0.587
+  centroid  (255,380)
+  alpha mix clear 39.19% | fringe 0.48% | mid 0.50% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    4a8d2ffad4378bd2
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.48% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Wrecked_west.png
+ConveyorOven_west.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  64.2%   solid px 252,335
+  subject   663x403 at (52,44)  aspect 1.645
+  centroid  (377,253)
+  alpha mix clear 35.82% | fringe 0.01% | mid 0.50% | solid 63.66%
+  corners   [0, 0, 0, 0]
+  sha256    99a684dd30626ae0
+
+Wrecked_west.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  62.9%   solid px 247,152
+  subject   663x401 at (52,46)  aspect 1.653
+  centroid  (377,255)
+  alpha mix clear 36.39% | fringe 0.76% | mid 0.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    e65765331a78fc56
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.76% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Kludged_south.png
+ConveyorOven_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.6%   solid px 246,077
+  subject   380x662 at (66,53)  aspect 0.574
+  centroid  (255,387)
+  alpha mix clear 37.42% | fringe 0.00% | mid 0.40% | solid 62.18%
+  corners   [0, 0, 0, 0]
+  sha256    9f83db079a433f16
+
+Kludged_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  61.5%   solid px 241,714
+  subject   379x662 at (66,50)  aspect 0.573
+  centroid  (254,387)
+  alpha mix clear 38.11% | fringe 0.42% | mid 0.47% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    b60efbcb8238f9d4
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.42% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Kludged_east.png
+ConveyorOven_east.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  64.3%   solid px 253,021
+  subject   663x402 at (54,45)  aspect 1.649
+  centroid  (390,253)
+  alpha mix clear 35.65% | fringe 0.01% | mid 0.52% | solid 63.82%
+  corners   [0, 0, 0, 0]
+  sha256    e9134b9d195acef8
+
+Kludged_east.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  62.4%   solid px 245,502
+  subject   663x398 at (55,47)  aspect 1.666
+  centroid  (392,256)
+  alpha mix clear 36.87% | fringe 0.70% | mid 0.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    b15c7116f7779c9f
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.70% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Kludged_north.png
+ConveyorOven_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.5%   solid px 245,588
+  subject   379x661 at (66,54)  aspect 0.573
+  centroid  (255,381)
+  alpha mix clear 37.54% | fringe 0.00% | mid 0.35% | solid 62.10%
+  corners   [0, 0, 0, 0]
+  sha256    3bf81f88550d87e5
+
+Kludged_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  59.9%   solid px 235,471
+  subject   379x642 at (66,63)  aspect 0.590
+  centroid  (255,380)
+  alpha mix clear 39.53% | fringe 0.59% | mid 0.48% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    689c72f980e076c8
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.59% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Kludged_west.png
+ConveyorOven_west.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  64.2%   solid px 252,335
+  subject   663x403 at (52,44)  aspect 1.645
+  centroid  (377,253)
+  alpha mix clear 35.82% | fringe 0.01% | mid 0.50% | solid 63.66%
+  corners   [0, 0, 0, 0]
+  sha256    99a684dd30626ae0
+
+Kludged_west.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  62.8%   solid px 246,879
+  subject   663x401 at (52,46)  aspect 1.653
+  centroid  (377,254)
+  alpha mix clear 35.91% | fringe 1.30% | mid 0.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    511c03e2efdf31f2
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.30% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Refurbished_south.png
+ConveyorOven_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.6%   solid px 246,077
+  subject   380x662 at (66,53)  aspect 0.574
+  centroid  (255,387)
+  alpha mix clear 37.42% | fringe 0.00% | mid 0.40% | solid 62.18%
+  corners   [0, 0, 0, 0]
+  sha256    9f83db079a433f16
+
+Refurbished_south.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  61.6%   solid px 242,353
+  subject   379x662 at (66,50)  aspect 0.573
+  centroid  (255,387)
+  alpha mix clear 38.06% | fringe 0.31% | mid 0.51% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    6be72278911c015e
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.31% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Refurbished_east.png
+ConveyorOven_east.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  64.3%   solid px 253,021
+  subject   663x402 at (54,45)  aspect 1.649
+  centroid  (390,253)
+  alpha mix clear 35.65% | fringe 0.01% | mid 0.52% | solid 63.82%
+  corners   [0, 0, 0, 0]
+  sha256    e9134b9d195acef8
+
+Refurbished_east.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  63.1%   solid px 248,019
+  subject   663x400 at (54,46)  aspect 1.657
+  centroid  (391,255)
+  alpha mix clear 36.13% | fringe 0.80% | mid 0.51% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    570a0987ec32be7d
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.80% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Refurbished_north.png
+ConveyorOven_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.5%   solid px 245,588
+  subject   379x661 at (66,54)  aspect 0.573
+  centroid  (255,381)
+  alpha mix clear 37.54% | fringe 0.00% | mid 0.35% | solid 62.10%
+  corners   [0, 0, 0, 0]
+  sha256    3bf81f88550d87e5
+
+Refurbished_north.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  60.1%   solid px 236,221
+  subject   379x643 at (66,63)  aspect 0.589
+  centroid  (255,382)
+  alpha mix clear 39.33% | fringe 0.60% | mid 0.47% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    e994fd3cfeab9372
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.60% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Refurbished_west.png
+ConveyorOven_west.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  64.2%   solid px 252,335
+  subject   663x403 at (52,44)  aspect 1.645
+  centroid  (377,253)
+  alpha mix clear 35.82% | fringe 0.01% | mid 0.50% | solid 63.66%
+  corners   [0, 0, 0, 0]
+  sha256    99a684dd30626ae0
+
+Refurbished_west.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  63.0%   solid px 247,775
+  subject   663x401 at (52,46)  aspect 1.653
+  centroid  (376,255)
+  alpha mix clear 34.45% | fringe 2.54% | mid 0.42% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    99db0e9f1dfbc95c
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   2.54% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

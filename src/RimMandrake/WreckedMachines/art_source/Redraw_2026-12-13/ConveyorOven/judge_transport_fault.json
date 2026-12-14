@@ -1,0 +1,10 @@
+{
+  "event": "first blind reader lost before any response",
+  "process_exit": 143,
+  "stdout_saved": false,
+  "stderr_saved": false,
+  "observed": "whole nonPTY exec session ended by SIGTERM; no judge record exists",
+  "hook": "empty",
+  "art_changed": false,
+  "at": "2026-12-13T15:57:33.093804"
+}

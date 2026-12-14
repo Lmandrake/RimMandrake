@@ -1,0 +1,306 @@
+[
+  {
+    "grade": "Pristine",
+    "facing": "south",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Pristine_south.png",
+    "sha256": "55f478adff128d1eca85e3fc743a83526aba869741bc038eaa007e793b3b7c39",
+    "pixel_sha256": "c4f59e4589ec67cf2f20db9c8eccd04821a7af791749c5ed80acb39d1b1e8448",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Pristine_south.prompt.txt"
+  },
+  {
+    "grade": "Pristine",
+    "facing": "east",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Pristine_east.png",
+    "sha256": "457bc4ca2ca9a627c396ed6390fff2c9a966ed41e25e291e482b482ac0861c04",
+    "pixel_sha256": "1e8ee9d55dc3e0702eaccc9e9d7ab1a077648de178f9b31e65cbfdfe0664a9ec",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Pristine_east.prompt.txt"
+  },
+  {
+    "grade": "Pristine",
+    "facing": "north",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Pristine_north.png",
+    "sha256": "9d33da7690351b475dd5ceb360948e6847312322c86c5b35fc15eff8a669c702",
+    "pixel_sha256": "57616583e628ba57b1c9d676612aeacbcf867064bdd4d7bb563c6f6851297f52",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Pristine_north.prompt.txt"
+  },
+  {
+    "grade": "Pristine",
+    "facing": "west",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Pristine_west.png",
+    "sha256": "8b02e4ec9ea9c15111d8397df7b04276080196a412dc52430afa04bce2537c07",
+    "pixel_sha256": "8f20c16482a566f413e55871d99f3651e9ea8201d9d17adf4b68de594e37c5c2",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Pristine_west.prompt.txt"
+  },
+  {
+    "grade": "Wrecked",
+    "facing": "south",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Wrecked_south.png",
+    "sha256": "4f801b32c50577aa2b31d33b0c55297773103934cd4d053723ca36ca95228d85",
+    "pixel_sha256": "b75246f365c008fc923145be33590fd6a3ccc1b7f6bb2c744326e9550df8f1e3",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Wrecked_south.prompt.txt"
+  },
+  {
+    "grade": "Wrecked",
+    "facing": "east",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Wrecked_east.png",
+    "sha256": "a60e6223011b65c5bf0a799ace0a2432454e98c804c52311b1cc7a68bc080ecf",
+    "pixel_sha256": "d892ef7e439f743f65152379ffee2be7c433ca5b396a4c358755cefa473bcd97",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Wrecked_east.prompt.txt"
+  },
+  {
+    "grade": "Wrecked",
+    "facing": "north",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Wrecked_north.png",
+    "sha256": "0d54988658730e4368a4cf13d56414d8a7761300c8b665a405594a51f10ffa58",
+    "pixel_sha256": "4a8d2ffad4378bd2cb4f762b9eb8725271c53a186f8aa0c255f01c77d150bb62",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ],
+    "alpha_extrema": [
+      0,
+      253
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Wrecked_north.prompt.txt"
+  },
+  {
+    "grade": "Wrecked",
+    "facing": "west",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Wrecked_west.png",
+    "sha256": "7a072071d40dfed0cf8a9fdbb3dda4f8f2a9207ea6973dc7880e9ea2a77195eb",
+    "pixel_sha256": "e65765331a78fc567f9c9bd961cb471108fea197d28c21e23c06c85909c2fa08",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ],
+    "alpha_extrema": [
+      0,
+      253
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Wrecked_west.prompt.txt"
+  },
+  {
+    "grade": "Kludged",
+    "facing": "south",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Kludged_south.png",
+    "sha256": "c3298641f444757b2f121046bc760f1514fada767ba5459d346eb404c7ce9208",
+    "pixel_sha256": "b60efbcb8238f9d4f594a232841aeb2756ba164e7b0c61c1b781726388829d3f",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Kludged_south.prompt.txt"
+  },
+  {
+    "grade": "Kludged",
+    "facing": "east",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Kludged_east.png",
+    "sha256": "6e90f673c9bfe144e164f6a02b623565c0e5d54aec5261d66c6e2f548eec7012",
+    "pixel_sha256": "b15c7116f7779c9f7be9c662d8ba2dc727b27da57b29509bd9234937de90830f",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ],
+    "alpha_extrema": [
+      0,
+      253
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Kludged_east.prompt.txt"
+  },
+  {
+    "grade": "Kludged",
+    "facing": "north",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Kludged_north.png",
+    "sha256": "a60f858df2ebeed3b9cad3c7aac33cfc17085794dff7e8b9d8463469410cbf57",
+    "pixel_sha256": "689c72f980e076c8cf7a83d59e6865b3589bf9927b19e560a5f261884cbe7bfd",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ],
+    "alpha_extrema": [
+      0,
+      253
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Kludged_north.prompt.txt"
+  },
+  {
+    "grade": "Kludged",
+    "facing": "west",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Kludged_west.png",
+    "sha256": "a8708e10a4379b970897e4cbd3257aa28dfa7bffb3f8506a07d48b74a02288a2",
+    "pixel_sha256": "511c03e2efdf31f2489f7d9abdbfac8ac0c99ca1220d69598b5a967121945b75",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ],
+    "alpha_extrema": [
+      0,
+      253
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Kludged_west.prompt.txt"
+  },
+  {
+    "grade": "Refurbished",
+    "facing": "south",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Refurbished_south.png",
+    "sha256": "f573cba116ef0e8f5874ddd973aadaf4badd6ea62d0e64769662ca13197d79ef",
+    "pixel_sha256": "6be72278911c015ed9a6b32abec23383c8a408f822ed52128a06a60d371d5469",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Refurbished_south_repair.prompt.txt"
+  },
+  {
+    "grade": "Refurbished",
+    "facing": "east",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Refurbished_east.png",
+    "sha256": "23c609ff45b777307e55e7ab1f9fbb46ea9f05e84d2d4721691784a3c1180c33",
+    "pixel_sha256": "570a0987ec32be7dcdd50462cb54c09e9df2dd33f824ac87330111aadda9c799",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Refurbished_east.prompt.txt"
+  },
+  {
+    "grade": "Refurbished",
+    "facing": "north",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Refurbished_north.png",
+    "sha256": "372dcc6b933e10d7833475de470ad7bed6f680fc71f1a181c4d9bd655f376ef0",
+    "pixel_sha256": "e994fd3cfeab937243b13d999e1d9682e8ce8c39ed8cc383a919a86b42d897da",
+    "validator_rc": 0,
+    "canvas": [
+      512,
+      768
+    ],
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Refurbished_north.prompt.txt"
+  },
+  {
+    "grade": "Refurbished",
+    "facing": "west",
+    "path": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Refurbished_west.png",
+    "sha256": "2ad34ff2c171545d022cb95262f032a068fd73772ca9b02298f5628a9cceef05",
+    "pixel_sha256": "99db0e9f1dfbc95cf490b3681e88feb4aa873ae2a4828d1d575647ea6db424f5",
+    "validator_rc": 0,
+    "canvas": [
+      768,
+      512
+    ],
+    "alpha_extrema": [
+      0,
+      253
+    ],
+    "visual_verdict": "KEEP",
+    "judge_record": "judge.json",
+    "prompt": "Refurbished_west.prompt.txt"
+  }
+]

@@ -1,0 +1,187 @@
+{
+  "key": "VFEFactory_ConveyorOven",
+  "defName": "VFEFactory_ConveyorOven",
+  "line": "conveyoroven",
+  "short": "ConveyorOven",
+  "tiers": [
+    "wrecked",
+    "kludged"
+  ],
+  "kind": "conveyor oven: a long grey oven body with rows of vent slats, a heated strip along its front, three belts along the bottom",
+  "dead": "the heated strip is cold and black, vent slats missing in rows",
+  "alive": "the heated strip glows orange and missing slats are replaced with a sheet of different metal",
+  "belts": true,
+  "canvas_scale": 1,
+  "owner": {
+    "packageId": "VanillaExpanded.VFEFactory",
+    "mod_dir": "3686924415"
+  },
+  "thingDef": {
+    "def_file": "1.6/Defs/ThingDefs_Buildings/Buildings_Factories.xml",
+    "label": "conveyor oven",
+    "texPath": "Things/Building/Factories/ConveyorOven/ConveyorOven",
+    "graphicClass": "Graphic_Multi",
+    "drawSize": "(4,6)",
+    "size": "(3,5)",
+    "research": [
+      "VFE_BasicFactories"
+    ],
+    "costList": {
+      "Steel": "240",
+      "ComponentIndustrial": "6"
+    }
+  },
+  "expected_files": [
+    "ConveyorOven_north.png",
+    "ConveyorOven_east.png",
+    "ConveyorOven_south.png",
+    "ConveyorOven_west.png"
+  ],
+  "facing_fallbacks": {},
+  "unfilled": [],
+  "other_layers": [],
+  "restored_present": [
+    "ConveyorOven_north.png",
+    "ConveyorOven_east.png",
+    "ConveyorOven_south.png",
+    "ConveyorOven_west.png"
+  ],
+  "measurements": {
+    "ConveyorOven_north.png": {
+      "file": "ConveyorOven_north.png",
+      "width": 512,
+      "height": 768,
+      "bbox": [
+        66,
+        54,
+        444,
+        714
+      ],
+      "bbox_wh": [
+        379,
+        661
+      ],
+      "opaque_px": 244195,
+      "semi_px": 1405,
+      "coverage_pct": 62.46,
+      "coloured_px": 26664,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 5.4,
+      "light_pct": 0.0,
+      "detached_px": 0,
+      "body_bbox": [
+        66,
+        54,
+        444,
+        714
+      ],
+      "body_bbox_wh": [
+        379,
+        661
+      ]
+    },
+    "ConveyorOven_east.png": {
+      "file": "ConveyorOven_east.png",
+      "width": 768,
+      "height": 512,
+      "bbox": [
+        54,
+        45,
+        716,
+        446
+      ],
+      "bbox_wh": [
+        663,
+        402
+      ],
+      "opaque_px": 250957,
+      "semi_px": 2087,
+      "coverage_pct": 64.35,
+      "coloured_px": 27653,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 5.0,
+      "light_pct": 0.0,
+      "detached_px": 0,
+      "body_bbox": [
+        54,
+        45,
+        716,
+        446
+      ],
+      "body_bbox_wh": [
+        663,
+        402
+      ]
+    },
+    "ConveyorOven_south.png": {
+      "file": "ConveyorOven_south.png",
+      "width": 512,
+      "height": 768,
+      "bbox": [
+        66,
+        53,
+        445,
+        714
+      ],
+      "bbox_wh": [
+        380,
+        662
+      ],
+      "opaque_px": 244509,
+      "semi_px": 1578,
+      "coverage_pct": 62.58,
+      "coloured_px": 27802,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 5.6,
+      "light_pct": 0.0,
+      "detached_px": 0,
+      "body_bbox": [
+        66,
+        53,
+        445,
+        714
+      ],
+      "body_bbox_wh": [
+        380,
+        662
+      ]
+    },
+    "ConveyorOven_west.png": {
+      "file": "ConveyorOven_west.png",
+      "width": 768,
+      "height": 512,
+      "bbox": [
+        52,
+        44,
+        714,
+        446
+      ],
+      "bbox_wh": [
+        663,
+        403
+      ],
+      "opaque_px": 250333,
+      "semi_px": 2024,
+      "coverage_pct": 64.18,
+      "coloured_px": 27236,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 5.0,
+      "light_pct": 0.0,
+      "detached_px": 0,
+      "body_bbox": [
+        52,
+        44,
+        714,
+        446
+      ],
+      "body_bbox_wh": [
+        663,
+        403
+      ]
+    }
+  }
+}

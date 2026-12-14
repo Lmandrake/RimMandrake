@@ -1,0 +1,1 @@
+ERROR no such candidate: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Pristine_south.png

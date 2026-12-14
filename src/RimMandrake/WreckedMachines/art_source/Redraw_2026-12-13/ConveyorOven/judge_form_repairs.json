@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "file": "judge_given.json",
+      "action": "Remove unapplied C4 from caller applicable-criteria coverage map",
+      "reason": "C4 specifies registration of moving flyer bodies and skulls. ConveyorOven is a rigid unanimated machine. Gemini applied C2/C3/C3a to its machine proportion, viewpoint and facing registration, but did not apply C4. Full original art brief remains supplied; no judge observation, evidence or verdict changed.",
+      "removed_text": "- C4. Registration on the rigid body: line the pictures up on the part that does not move, never on the picture's\n  outer extremes. For a flyer, that part is the body. For a head, that part is the skull. Heads are centred and sized\n  on the skull mass (crown to chin), never ear tips, horns or crests. A flyer's body stays static across frames while\n  wings move. \u2014 the user 2026-10-20 (`FLIER_FRAMES_AUDIT_BODY_NOT_WING_EXTREMES`)"
+    }
+  ],
+  "judge_changed": false,
+  "pictures_changed": false
+}
