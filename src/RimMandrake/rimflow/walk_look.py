@@ -28,6 +28,7 @@ import re
 import shutil
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -55,6 +56,13 @@ PART_CROPS = 40
 # budget: danger=many judge processes at once exhaust the machine's memory (a judge launch died ENOMEM at 8 s,
 # budget: WreckedMachines 2026-12-11, judge_beside.main); four at once ran the 2026-12-13 proof with room to spare
 WORKERS = 4
+# budget: danger=a capture cut that fails for want of memory skips its whole station (FlowWorks look 2, ArchBig,
+# budget: 2026-12-13: PIL raised ENOMEM while the judges of another look held the memory, and station 96 went unjudged);
+# budget: a machine that stays out of memory must still end the look COULD NOT LOOK, so the cut is tried CUT_TRIES
+# budget: times, waiting CUT_WAIT_S[i] seconds before try i+2 (about a judge's start; 72 s in all)
+CUT_TRIES = 4
+CUT_WAIT_S = (8, 16, 48)
+_sleep = time.sleep
 STATIONS_FILE = "look_stations.json"
 RECORD, TABLE = "walk_look.json", "walk_look.md"
 TILE_DIR = "look"
@@ -152,6 +160,23 @@ def crops(path, rect, padding, out_dir, stem, show_ppc=None):
             c.save(os.path.join(out_dir, name))
             out.append({"name": name[:-4], "rect": [cx, cz, cw, ch], "room": name, "ppc_seen": round(kx * max(scale, 1), 1)})
     return out
+
+
+def _out_of_memory(e):
+    import errno
+    return isinstance(e, MemoryError) or (isinstance(e, OSError) and e.errno == errno.ENOMEM)
+
+
+def cut_again(path, rect, padding, out_dir, stem):
+    """crops(), tried again after a wait when it fails for want of memory (OSError ENOMEM or MemoryError), up to
+    CUT_TRIES tries; any other failure, or the last want of memory, is raised. A retry rewrites the same crop names."""
+    for k in range(CUT_TRIES):
+        try:
+            return crops(path, rect, padding, out_dir, stem)
+        except (OSError, MemoryError) as e:
+            if not _out_of_memory(e) or k + 1 >= CUT_TRIES:
+                raise
+            _sleep(CUT_WAIT_S[min(k, len(CUT_WAIT_S) - 1)])
 
 
 # ------------------------------------------------------------------ the judge's brief
@@ -450,10 +475,10 @@ def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None
             try:
                 for t in st["tiles"]:
                     if os.path.isfile(t["path"]) and os.path.getsize(t["path"]) > 0:
-                        for c in crops(t["path"], t["rect"], doc.get("padding", PADDING), cut, t["name"]):
+                        for c in cut_again(t["path"], t["rect"], doc.get("padding", PADDING), cut, t["name"]):
                             cs.append(c)
                             files[c["room"]] = t["file"]
-            except (OSError, ValueError, ImportError) as e:
+            except (OSError, MemoryError, ValueError, ImportError) as e:
                 why.append("%s: its captures cannot be cut: %s: %s" % (st["key"], type(e).__name__, e))
                 continue
             if not cs:

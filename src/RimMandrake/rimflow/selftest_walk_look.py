@@ -179,6 +179,48 @@ def t_a_capture_is_cut_into_crops_shown_close():
               "got=%s size=%s" % (default_got, default_size))
 
 
+def t_a_cut_that_runs_out_of_memory_is_cut_again():
+    """A capture whose cut fails for want of memory (OSError ENOMEM or MemoryError) is cut again after a wait, so the
+    station still gets its verdict; a cut that never gets memory, or fails for any other cause, is COULD NOT LOOK named."""
+    import errno
+    real, sleeps = WL.crops, []
+
+    def flaky(fail, times):
+        n = {"calls": 0}
+
+        def cut(*a, **kw):
+            n["calls"] += 1
+            if n["calls"] <= times:
+                raise fail
+            return real(*a, **kw)
+        return cut, n
+    with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
+        doc = _folder(d)
+        for label, fail in (("enomem", OSError(errno.ENOMEM, "Cannot allocate memory")), ("memoryerror", MemoryError())):
+            cut, n = flaky(fail, 1)
+            with patch.object(WL, "crops", cut), patch.object(WL, "_sleep", sleeps.append):
+                rec, _ = _judge(d, FakeJudge(lambda k: _clean(doc)))
+            check("a_cut_that_runs_out_of_memory_is_cut_again_" + label,
+                  rec["state"] == WL.READY and set(rec["verdicts"]) == {s["key"] for s in doc["stations"]}
+                  and len(sleeps) == 1,
+                  "%s %s sleeps=%s" % (rec["state"], rec.get("why"), sleeps))
+            del sleeps[:]
+        cut, n = flaky(OSError(errno.ENOMEM, "Cannot allocate memory"), 10 ** 6)
+        with patch.object(WL, "crops", cut), patch.object(WL, "_sleep", sleeps.append):
+            rec, _ = _judge(d, FakeJudge(lambda k: _clean(doc)))
+        check("a_cut_that_never_gets_memory_is_could_not_look",
+              rec["state"] == WL.COULD_NOT_LOOK and "cannot be cut" in (rec.get("why") or "")
+              and n["calls"] == len(doc["stations"]) * WL.CUT_TRIES and len(sleeps) == n["calls"] - len(doc["stations"]),
+              "%s %s calls=%d sleeps=%d" % (rec["state"], rec.get("why"), n["calls"], len(sleeps)))
+        del sleeps[:]
+        cut, n = flaky(OSError(errno.ENOENT, "gone"), 1)
+        with patch.object(WL, "crops", cut), patch.object(WL, "_sleep", sleeps.append):
+            rec, _ = _judge(d, FakeJudge(lambda k: _clean(doc)))
+        check("a_cut_that_fails_for_another_cause_is_not_cut_again",
+              rec["state"] == WL.COULD_NOT_LOOK and n["calls"] >= 1 and sleeps == [],
+              "%s calls=%d sleeps=%s" % (rec["state"], n["calls"], sleeps))
+
+
 def t_the_count_is_the_count_of_files():
     with tempfile.TemporaryDirectory(prefix="st_walk_look_") as d:
         doc = _folder(d, drop=("t01_x28_z30",))
@@ -641,7 +683,8 @@ def t_the_brief_exempts_base_game_pawn_draws():
 
 
 def main():
-    for t in (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
+    for t in (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close,
+              t_a_cut_that_runs_out_of_memory_is_cut_again, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
               t_an_absent_capture_is_a_staging_fault, t_the_judge_sees_only_the_pictures_and_the_lines,
               t_ready_only_with_every_verdict_and_no_fault, t_the_verdicts_are_written_beside_the_captures,
               t_the_look_runs_under_the_walk_hold, t_the_stager_prints_ready_only_after_the_look,

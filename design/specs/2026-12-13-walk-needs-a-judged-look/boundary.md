@@ -57,6 +57,11 @@ and the READY decision with a fake judge process and real small capture pictures
   its south-west corner, that cover every cell of the rect exactly once; a rect smaller than one tile is one tile.
 - **a-capture-is-cut-into-crops-shown-close.** Each tile picture is cut into crops of at most 4 by 3 cells that cover its
   cells, each shown at 192 pixels a cell; a fault names its crop, and the record names the tile file and the cells.
+- **a-cut-that-runs-out-of-memory-is-cut-again.** A capture whose cut fails for want of memory (OSError ENOMEM or
+  MemoryError) is cut again after a wait, up to `CUT_TRIES` tries, so its station still gets its verdict; a cut that
+  never gets memory, or fails for any other cause, leaves its station COULD NOT LOOK with the cause named. Evidence:
+  FlowWorks look 2 on ArchBig (2026-12-13), where one ENOMEM left station 96 unjudged
+  (`RIMMANDRAKE_RETRY_WALK_LOOK_CUT_ON_ENOMEM_NOT_SKIP`).
 - **the-count-is-the-count-of-files.** The `capture` step's count and every count that `walk_look.py` prints is the count
   of picture files that exist on disk, never the count of answers of the screenshot call.
 - **an-absent-capture-is-a-staging-fault.** A station whose planned tile has no picture file on disk is NOT READY with
