@@ -1,0 +1,110 @@
+{
+  "slots": [
+    {
+      "picture": "Pristine_south.png",
+      "sha256": "34241584647bb3b6d8027ec00c95257c66b24e2750ffd06f338543809732b259",
+      "grade": "Pristine",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Fresh painterly high-res Original matching Smelter_Pristine_south_cold craft and register (B1/B1a/B3/B4/E1/E4). No black outline; brushed gunmetal steel, dark-teal machined housings, clear green top output belt (arrow up) and two orange bottom input belts (arrows up), grey projectiles in left bin and brass casings in right bin, central recessed press cylinder. Cold and unlit (anodized/enamel flow markings only, no glow/LEDs). Crisp separation from ground at 32px/cell (B2). Canvas 512x640, silhouette 380x536 matches donor 380x537, clean real alpha (D1-D4)."
+    },
+    {
+      "picture": "Pristine_east.png",
+      "sha256": "8e90d481820ab7518fa6b53a03671aacd342eaaace10e92872f5071f8d3d77f1",
+      "grade": "Pristine",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Independently drawn east facing (not a 2D rotation; brass casing rims face up in ~35\u00b0 orthographic camera with consistent top lighting, C3/C3a). Matches donor east layout: left green output belt (arrow left), vertical teal double-bar bridge, curved central press arch in side profile, top bin grey projectiles, bottom bin 4 brass casings, right top/bottom orange input belts (arrows left) with vertical rollers. Cold/unlit, no outline, crisp at 32px/cell, cohesive with Pristine_south. Canvas 640x512, silhouette 537x407 matches donor 537x409, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Pristine_north.png",
+      "sha256": "beb44c0195f0654468eace8f8bc04357a064cd2d5f712d06b00d5978e6175dc0",
+      "grade": "Pristine",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Independently drawn north facing (not a 180\u00b0 rotation; brass casing tops still face up toward the ~35\u00b0 camera and highlights sit on upper bevels, C3/C3a). Correct 180\u00b0 layout swap: top orange input belts (arrows down), left brass casings bin, right grey projectiles bin, central press frame, lower teal bridge, bottom green output belt (arrow down). Cold/unlit, no outline, cohesive with Pristine siblings, crisp at 32px/cell. Canvas 512x640, silhouette 373x537 matches donor 380x537, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Pristine_west.png",
+      "sha256": "d129c1817534f5bcb942363fabea4600d59563904dd65b5144c9743248005d5e",
+      "grade": "Pristine",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Independently drawn west facing (brass casing rims open toward ~35\u00b0 camera, consistent top-down lighting, C3/C3a). Matches donor west layout: left orange input belts (arrows right) with vertical rollers, central curved press arch, top grey projectiles bin, bottom brass casings bin, vertical teal double-bar bridge, right green output belt (arrow right). Cold/unlit, no outline, cohesive with Pristine siblings, sharp at 32px/cell. Canvas 640x512, silhouette 535x409 matches donor 537x409, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Wrecked_south.png",
+      "sha256": "a4a9d86662bbb5cc2b8c34aede942c7d7d26d5e2226e364bc3b49c1ddafaf02e",
+      "grade": "Wrecked",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Unmistakably dead and broken open, following Smelter_Wrecked_south (B1/B1a/B3/E4). Material removed revealing dark interiors: torn top-left corner, ripped teal bridge, peeled central left press rail exposing rusted gears, crushed cylinder, busted empty ammo bins, collapsed bottom-left belt cavity. Cold and unlit (muted weathered flow arrows only, no glow). Strong contrast against brown terrain at 32px/cell (no grey mud, B2). Canvas 512x640, silhouette 380x533 matches donor 380x537, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Wrecked_east.png",
+      "sha256": "b565cfdf1d5f517884bc43b53fea6e042c0d8461a0ecd56f5df6e6f7a01d2bfe",
+      "grade": "Wrecked",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Clearly dead, rusted, and broken open east view (independently drawn, C3/C3a). Material taken away exposing dark voids and rusted internals: ripped vertical bridge rail, smashed central press drum showing gears and pipes, torn upper-right teal housing, smashed top-right intake cavity, breached right hull, empty cracked bins. Cold and unlit. Legible against ground at 32px/cell (B2). Canvas 640x512, silhouette 537x406 matches donor 537x409, clean alpha (faint alpha <=2 inside bbox, invisible, D1-D4)."
+    },
+    {
+      "picture": "Wrecked_north.png",
+      "sha256": "175519626f98dfe333aa4bbec57f3e6f55a1047c3144e4bd27f4ae3dc01fb994",
+      "grade": "Wrecked",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Clearly dead, corroded, and broken open north view (independently drawn, C3/C3a). Material removed: smashed top-left intake cavity, snapped central press cylinder and peeled right rail exposing gears, broken lower teal bridge exposing dark interior framing, cracked empty bins, busted corners. Cold and unlit. Distinct shapes against ground at 32px/cell (B2). Canvas 512x640, silhouette 372x537 matches donor 380x537, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Wrecked_west.png",
+      "sha256": "5c70ade321e6d707ab8400c54e350e4fac00366fed9f28322c3e4025303f0652",
+      "grade": "Wrecked",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Clearly dead and broken open west view (independently drawn, C3/C3a). Material removed: smashed top-left intake cavity, cracked teal housings, central curved drum broken wide open exposing dark interior gears and pipes, torn right bridge rail exposing dark void, empty cracked bins. Cold and unlit. Legible at 32px/cell (B2). Canvas 640x512, silhouette 537x408 matches donor 537x409. Checked validation.txt 1.59% faint-alpha warning: stray pixels have max alpha 2/255 (<0.8%), completely invisible with no halo or ground shadow on review_west_128.png (D4)."
+    },
+    {
+      "picture": "Kludged_south.png",
+      "sha256": "05298bb58305095e814bba68e8a1811e8d7c00390c899cf40aaf2783771ba319",
+      "grade": "Kludged",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Meets owner Kludged requirement and matches Smelter_Kludged_south_cold bar (B1/B1a/B2/B3/E4). Obviously wrong, precarious barely-working repair with unresolved damage clearly in view: crooked yellow manual bottle jack with wood shim and external hoses wedged in central press, splintered timber beam lashed with hemp rope and scrap straps over exposed gears, jagged olive scrap patch bolted over broken teal bridge, open holes still visible in top-left corner, left bin, lower-right teal plate, and bottom hull. All three conveyor belts are clear and properly oriented (horizontal rollers on top green and bottom-right orange belts; horizontal wooden slats on stitched-leather makeshift bottom-left belt matching vertical up-down flow). Loose brass casings sit in the right casing bin. Cold and unlit, legible at 32px/cell, 512x640, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Refurbished_south.png",
+      "sha256": "0738694c2b24d2b7ed79db8a330cbb7a486f0d53c903a496c81e94adb9408ef8",
+      "grade": "Refurbished",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Exemplary fulfillment of owner Refurbished requirement and Smelter_Refurbished_south_cold bar (B1/B1a/B2/B3/B4/E1/E4). Completely new, beautiful, competent permanent repair built with visibly different/lower-tech industrial hardware: riveted copper/bronze hull plating around the preserved dark-teal press frame, heavy cast-brass screw-press carriage and threaded steel lead-screw driven by a ribbed vintage copper electric motor with twin porcelain ceramic insulators. Clearly distinct from Pristine_south at both 128px/cell and 32px/cell. Correct left bullets / right brass casings bins, all three belts clean and clear, cold and unlit, 512x640, silhouette 380x537 matches donor, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Refurbished_east.png",
+      "sha256": "fbd0d23f4299dbd83900cb4990b4d871a27b4d281e54c397b5a370a60610d3b9",
+      "grade": "Refurbished",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Independently drawn east facing (not a 2D rotation; brass casing tops open toward ~35\u00b0 camera, motor foot rests naturally on bottom edge, consistent top lighting, C3/C3a). Same competent wrong-tech riveted copper hull, horizontal cast-brass lead-screw press, and vintage copper motor with porcelain insulators on the right/input side; preserved dark-teal vertical bridge and side blocks, top bullets bin, bottom brass casings bin, all three belts clear with vertical rollers and correct left-pointing arrows. Distinct from Pristine_east at 128px and 32px, cold/unlit. Canvas 640x512, silhouette 516x409 (3.9% narrower than donor 537x409, identical centroid 324,252, sits cleanly inside footprint and reads as same size class on review_east_128.png and review_east_32.png), clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Refurbished_north.png",
+      "sha256": "0ddebbcb2e6c3d63a30a9568ba093f10c17db878cb03d8c3fd69ee1c367814c1",
+      "grade": "Refurbished",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Independently drawn north facing (not a 180\u00b0 rotation; brass casing tops still tilt toward ~35\u00b0 camera and upper bevels catch top light, C3/C3a). Cohesive riveted copper hull, vintage copper motor with porcelain insulators at top/input end driving vertical steel lead-screw and brass press carriage toward lower teal bridge; correct 180\u00b0 bin swap (brass casings left, grey projectiles right), all three belts clear with correct downward arrows, cold/unlit, distinct from Pristine_north at 128px and 32px. Canvas 512x640, silhouette 380x536 matches donor 380x537, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Refurbished_west.png",
+      "sha256": "4c087033aeb7c5d9f179b78221063b425f55c4d1bc17fd0a7fc1cb00311c629c",
+      "grade": "Refurbished",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Independently drawn west facing (brass casing tops tilt toward ~35\u00b0 camera, consistent top lighting, motor mounted horizontally with porcelain insulators on left/input side, C3/C3a). Cohesive riveted copper hull, horizontal cast-brass lead-screw press running into right vertical teal bridge, top grey projectiles bin, bottom brass casings bin, all three belts clear with vertical rollers and right-pointing arrows. Distinct from Pristine_west at 128px and 32px, cold/unlit. Canvas 640x512, silhouette 537x408 matches donor 537x409, clean alpha (D1-D4)."
+    }
+  ],
+  "source": "judge_r1.json",
+  "scope": "13 unchanged KEEPs; only Kludged east/north/west repaired"
+}

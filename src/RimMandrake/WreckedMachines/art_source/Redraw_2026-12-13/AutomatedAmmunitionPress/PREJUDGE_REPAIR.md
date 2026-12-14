@@ -1,0 +1,5 @@
+# Press drive connection repair before independent review
+
+The first Refurbished facings depict an exposed lead-screw conversion but place the spur gear/motor beside that screw without a connected drive. No judge has read or accepted those four drafts. The revised drawings use a copper motor directly coaxial with the screw, a visible short shaft, bearing support and permanent frame mounting. Remove the detached spur wheel and controller, leaving the original press identity and distinct bronze conversion. Preserve original drafts and provenance; only the revised set enters independent review. This fixes an observed functional-part connection fault rather than changing a review bar.
+
+The generic one-factor conformance left the sound Refurbished south body6.8percent too wide in aspect (503px tall vs537px donor); the unchanged validator rejected height and aspect. The existing Source/fit_sprite.py chose its bounded two-axis correction, raising mask IoU0.938to0.975 and matching380x537subject without donor colour reuse. fit_south.txt records the actual decision; master and single-scale output are preserved. No thresholds changed.

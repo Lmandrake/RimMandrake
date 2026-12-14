@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texture-only routes. Factory is a hard dependency; both target defs always exist. -->
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="VFEFactory_AutomatedAmmunitionPress"]/graphicData/texPath</xpath>
+        <value>
+          <texPath>WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress</texPath>
+        </value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="RM_WM_AutomatedAmmunitionPress_Refurbished"]/graphicData/texPath</xpath>
+        <value>
+          <texPath>WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress</texPath>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

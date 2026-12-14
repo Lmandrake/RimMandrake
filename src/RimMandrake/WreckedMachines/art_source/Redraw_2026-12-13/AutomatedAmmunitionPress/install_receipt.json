@@ -1,0 +1,134 @@
+{
+  "judge": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/judge_final.json",
+  "patch": "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_AutomatedAmmunitionPressRedraw.xml",
+  "slots": [
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress_south.png",
+      "sha": "34241584647bb3b6d8027ec00c95257c66b24e2750ffd06f338543809732b259",
+      "tier": "pristine",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Pristine_south.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress_east.png",
+      "sha": "8e90d481820ab7518fa6b53a03671aacd342eaaace10e92872f5071f8d3d77f1",
+      "tier": "pristine",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Pristine_east.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress_north.png",
+      "sha": "beb44c0195f0654468eace8f8bc04357a064cd2d5f712d06b00d5978e6175dc0",
+      "tier": "pristine",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Pristine_north.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress_west.png",
+      "sha": "d129c1817534f5bcb942363fabea4600d59563904dd65b5144c9743248005d5e",
+      "tier": "pristine",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Pristine_west.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Pristine/AutomatedAmmunitionPress_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_south.png",
+      "sha": "a4a9d86662bbb5cc2b8c34aede942c7d7d26d5e2226e364bc3b49c1ddafaf02e",
+      "tier": "wrecked",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Wrecked_south.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_east.png",
+      "sha": "b565cfdf1d5f517884bc43b53fea6e042c0d8461a0ecd56f5df6e6f7a01d2bfe",
+      "tier": "wrecked",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Wrecked_east.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_north.png",
+      "sha": "175519626f98dfe333aa4bbec57f3e6f55a1047c3144e4bd27f4ae3dc01fb994",
+      "tier": "wrecked",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Wrecked_north.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_west.png",
+      "sha": "5c70ade321e6d707ab8400c54e350e4fac00366fed9f28322c3e4025303f0652",
+      "tier": "wrecked",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Wrecked_west.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_south.png",
+      "sha": "05298bb58305095e814bba68e8a1811e8d7c00390c899cf40aaf2783771ba319",
+      "tier": "kludged",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Kludged_south.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_east.png",
+      "sha": "f2284522a7b75b5abb65a1af2c17cf0a3770c4bfc9e4682e400473ae78469de8",
+      "tier": "kludged",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Kludged_east.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_north.png",
+      "sha": "e3471a49a68b289843bac9328d2c9c82960b6f6d741b0305d0a46d617272cb4f",
+      "tier": "kludged",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Kludged_north.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_west.png",
+      "sha": "3add5a04566a9029cd987e0de702f69d4a2eff248df396fd2276cf3e31369cdd",
+      "tier": "kludged",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Kludged_west.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress_south.png",
+      "sha": "0738694c2b24d2b7ed79db8a330cbb7a486f0d53c903a496c81e94adb9408ef8",
+      "tier": "refurbished",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Refurbished_south.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress_east.png",
+      "sha": "fbd0d23f4299dbd83900cb4990b4d871a27b4d281e54c397b5a370a60610d3b9",
+      "tier": "refurbished",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Refurbished_east.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress_north.png",
+      "sha": "0ddebbcb2e6c3d63a30a9568ba093f10c17db878cb03d8c3fd69ee1c367814c1",
+      "tier": "refurbished",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Refurbished_north.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress_west.png",
+      "sha": "4c087033aeb7c5d9f179b78221063b425f55c4d1bc17fd0a7fc1cb00311c629c",
+      "tier": "refurbished",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Refurbished_west.png",
+      "target": "WreckedMachines/Factories/AutomatedAmmunitionPress/Refurbished/AutomatedAmmunitionPress_west.png"
+    }
+  ]
+}

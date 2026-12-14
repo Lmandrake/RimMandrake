@@ -1,0 +1,358 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e45e5acda52a2fe49bf7fc960157277",
+  "subject": "VFEFactory_AutomatedAmmunitionPress",
+  "short_name": "AutomatedAmmunitionPress",
+  "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "inputs_read": [
+    "design/RimMandrake/art_judge_brief.md",
+    "design/specs/2026-11-12-refusal-contract-for-judges-and-gates.md",
+    "infrastructure/state/items/RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE.md",
+    "infrastructure/state/ledger/events/OWNER.jsonl (filing event line 12892 verbatim ownerSaid)",
+    "src/RimMandrake/WreckedMachines/MACHINES.md",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/scale_facts.json",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/validation.txt",
+    "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+    "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+    "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png",
+    "Transient/wm_redraw_donors/AutomatedAmmunitionPress/restored/AutomatedAmmunitionPress_south.png",
+    "Transient/wm_redraw_donors/AutomatedAmmunitionPress/restored/AutomatedAmmunitionPress_east.png",
+    "Transient/wm_redraw_donors/AutomatedAmmunitionPress/restored/AutomatedAmmunitionPress_north.png",
+    "Transient/wm_redraw_donors/AutomatedAmmunitionPress/restored/AutomatedAmmunitionPress_west.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Wrecked/AutomatedAmmunitionPress_{south,east,north,west}.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedAmmunitionPress/Kludged/AutomatedAmmunitionPress_{south,east,north,west}.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/review_{south,east,north,west}_128.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/review_{south,east,north,west}_32.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/{Pristine,Wrecked,Kludged,Refurbished}_{south,east,north,west}.png"
+  ],
+  "unread_inputs": [
+    "Optional *_master.png high-res masters (not needed; all geometry and details were clear at native 128px/cell PNGs and review_*_128.png strips).",
+    "Excluded per blind-judge rules: maker PLAN, *.prompt.txt, PREJUDGE_REPAIR, raw_outputs.json, and rejected *_r1* drafts."
+  ],
+  "verdicts": [
+    {
+      "picture": "Pristine_south.png",
+      "sha256": "34241584647bb3b6d8027ec00c95257c66b24e2750ffd06f338543809732b259",
+      "grade": "Pristine",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Fresh painterly high-res Original matching Smelter_Pristine_south_cold craft and register (B1/B1a/B3/B4/E1/E4). No black outline; brushed gunmetal steel, dark-teal machined housings, clear green top output belt (arrow up) and two orange bottom input belts (arrows up), grey projectiles in left bin and brass casings in right bin, central recessed press cylinder. Cold and unlit (anodized/enamel flow markings only, no glow/LEDs). Crisp separation from ground at 32px/cell (B2). Canvas 512x640, silhouette 380x536 matches donor 380x537, clean real alpha (D1-D4)."
+    },
+    {
+      "picture": "Pristine_east.png",
+      "sha256": "8e90d481820ab7518fa6b53a03671aacd342eaaace10e92872f5071f8d3d77f1",
+      "grade": "Pristine",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Independently drawn east facing (not a 2D rotation; brass casing rims face up in ~35° orthographic camera with consistent top lighting, C3/C3a). Matches donor east layout: left green output belt (arrow left), vertical teal double-bar bridge, curved central press arch in side profile, top bin grey projectiles, bottom bin 4 brass casings, right top/bottom orange input belts (arrows left) with vertical rollers. Cold/unlit, no outline, crisp at 32px/cell, cohesive with Pristine_south. Canvas 640x512, silhouette 537x407 matches donor 537x409, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Pristine_north.png",
+      "sha256": "beb44c0195f0654468eace8f8bc04357a064cd2d5f712d06b00d5978e6175dc0",
+      "grade": "Pristine",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Independently drawn north facing (not a 180° rotation; brass casing tops still face up toward the ~35° camera and highlights sit on upper bevels, C3/C3a). Correct 180° layout swap: top orange input belts (arrows down), left brass casings bin, right grey projectiles bin, central press frame, lower teal bridge, bottom green output belt (arrow down). Cold/unlit, no outline, cohesive with Pristine siblings, crisp at 32px/cell. Canvas 512x640, silhouette 373x537 matches donor 380x537, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Pristine_west.png",
+      "sha256": "d129c1817534f5bcb942363fabea4600d59563904dd65b5144c9743248005d5e",
+      "grade": "Pristine",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Independently drawn west facing (brass casing rims open toward ~35° camera, consistent top-down lighting, C3/C3a). Matches donor west layout: left orange input belts (arrows right) with vertical rollers, central curved press arch, top grey projectiles bin, bottom brass casings bin, vertical teal double-bar bridge, right green output belt (arrow right). Cold/unlit, no outline, cohesive with Pristine siblings, sharp at 32px/cell. Canvas 640x512, silhouette 535x409 matches donor 537x409, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Wrecked_south.png",
+      "sha256": "a4a9d86662bbb5cc2b8c34aede942c7d7d26d5e2226e364bc3b49c1ddafaf02e",
+      "grade": "Wrecked",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Unmistakably dead and broken open, following Smelter_Wrecked_south (B1/B1a/B3/E4). Material removed revealing dark interiors: torn top-left corner, ripped teal bridge, peeled central left press rail exposing rusted gears, crushed cylinder, busted empty ammo bins, collapsed bottom-left belt cavity. Cold and unlit (muted weathered flow arrows only, no glow). Strong contrast against brown terrain at 32px/cell (no grey mud, B2). Canvas 512x640, silhouette 380x533 matches donor 380x537, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Wrecked_east.png",
+      "sha256": "b565cfdf1d5f517884bc43b53fea6e042c0d8461a0ecd56f5df6e6f7a01d2bfe",
+      "grade": "Wrecked",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Clearly dead, rusted, and broken open east view (independently drawn, C3/C3a). Material taken away exposing dark voids and rusted internals: ripped vertical bridge rail, smashed central press drum showing gears and pipes, torn upper-right teal housing, smashed top-right intake cavity, breached right hull, empty cracked bins. Cold and unlit. Legible against ground at 32px/cell (B2). Canvas 640x512, silhouette 537x406 matches donor 537x409, clean alpha (faint alpha <=2 inside bbox, invisible, D1-D4)."
+    },
+    {
+      "picture": "Wrecked_north.png",
+      "sha256": "175519626f98dfe333aa4bbec57f3e6f55a1047c3144e4bd27f4ae3dc01fb994",
+      "grade": "Wrecked",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Clearly dead, corroded, and broken open north view (independently drawn, C3/C3a). Material removed: smashed top-left intake cavity, snapped central press cylinder and peeled right rail exposing gears, broken lower teal bridge exposing dark interior framing, cracked empty bins, busted corners. Cold and unlit. Distinct shapes against ground at 32px/cell (B2). Canvas 512x640, silhouette 372x537 matches donor 380x537, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Wrecked_west.png",
+      "sha256": "5c70ade321e6d707ab8400c54e350e4fac00366fed9f28322c3e4025303f0652",
+      "grade": "Wrecked",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Clearly dead and broken open west view (independently drawn, C3/C3a). Material removed: smashed top-left intake cavity, cracked teal housings, central curved drum broken wide open exposing dark interior gears and pipes, torn right bridge rail exposing dark void, empty cracked bins. Cold and unlit. Legible at 32px/cell (B2). Canvas 640x512, silhouette 537x408 matches donor 537x409. Checked validation.txt 1.59% faint-alpha warning: stray pixels have max alpha 2/255 (<0.8%), completely invisible with no halo or ground shadow on review_west_128.png (D4)."
+    },
+    {
+      "picture": "Kludged_south.png",
+      "sha256": "05298bb58305095e814bba68e8a1811e8d7c00390c899cf40aaf2783771ba319",
+      "grade": "Kludged",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Meets owner Kludged requirement and matches Smelter_Kludged_south_cold bar (B1/B1a/B2/B3/E4). Obviously wrong, precarious barely-working repair with unresolved damage clearly in view: crooked yellow manual bottle jack with wood shim and external hoses wedged in central press, splintered timber beam lashed with hemp rope and scrap straps over exposed gears, jagged olive scrap patch bolted over broken teal bridge, open holes still visible in top-left corner, left bin, lower-right teal plate, and bottom hull. All three conveyor belts are clear and properly oriented (horizontal rollers on top green and bottom-right orange belts; horizontal wooden slats on stitched-leather makeshift bottom-left belt matching vertical up-down flow). Loose brass casings sit in the right casing bin. Cold and unlit, legible at 32px/cell, 512x640, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Kludged_east.png",
+      "sha256": "726399878e954d1781e194d076eb918215261ad877585a264365a17dc0442fe4",
+      "grade": "Kludged",
+      "facing": "east",
+      "verdict": "REDO",
+      "violated": "E4, C3a",
+      "quote": "belts and intakes stay clear. (MACHINES.md, Kludged); The owner's two corrections to the Kludged smelter: the conveyor belts stay clear, because they show where material flows (MACHINES.md, What the smelter taught); A building's facings are four drawings, one for each side as that side looks. (art_judge_brief.md, C3a)",
+      "seen": "1) In Kludged_east.png (confirmed in review_east_128.png and review_east_32.png), the top-right orange input conveyor belt is still a completely smashed black wreckage cavity choked with tangled broken bars/pipes carried over untouched from Wrecked_east.png, leaving one intake destroyed and blocked instead of clear. 2) The bottom-right orange input belt was replaced with a stitched-leather wooden-slat makeshift belt whose three wooden slats run horizontally (parallel to the top/bottom orange rails and left-pointing flow arrow) with vertical left/right stitched edges — 90 degrees rotated from the horizontal east-west conveyor flow (contrast the vertical steel rollers on the left green output belt). 3) Additionally, the lower-center brass casing bin is covered by the jack bracket and three loose brass casings sit inside a jagged tear in the mid-right outer hull plate rather than a bin.",
+      "redo_brief": "Redraw Kludged_east.png keeping its barely-working kludge style (yellow bottle jack, rope-lashed timber splint on left bridge rail, crooked olive scrap patch, unresolved hull damage, cold/unlit), but repair the smashed top-right input belt into a clear functioning makeshift belt whose wooden slats run VERTICALLY across the belt (top-to-bottom between the orange rails, with stitched edges running horizontally along the top/bottom rails for right-to-left flow), keep the bottom-right input belt clear with vertical rollers/slats matching east-west flow, and keep any loose brass casings in the lower-center casing bin rather than a hull tear."
+    },
+    {
+      "picture": "Kludged_north.png",
+      "sha256": "dfe37ac7b52308ed4459454095a434e7167cf2688e90a3fd4e6a129e86d34712",
+      "grade": "Kludged",
+      "facing": "north",
+      "verdict": "REDO",
+      "violated": "E4",
+      "quote": "belts and intakes stay clear. (MACHINES.md, Kludged); The owner's two corrections to the Kludged smelter: the conveyor belts stay clear, because they show where material flows (MACHINES.md, What the smelter taught)",
+      "seen": "In Kludged_north.png (confirmed in review_north_128.png and review_north_32.png), the top-left orange input conveyor belt remains a completely smashed dark hole choked with tangled broken pipes/bars carried over untouched from Wrecked_north.png (no belt present, intake blocked even at 32px/cell play zoom), while the intact top-right belt from Wrecked_north.png was replaced with the wooden-slat makeshift belt. Note also for same-machine cohesion: the three loose brass casings sit in the right bin (which holds grey projectiles on Pristine_north and Refurbished_north) instead of the left brass-casing bin.",
+      "redo_brief": "Redraw Kludged_north.png keeping its barely-working kludge style (crooked yellow bottle jack, rope-lashed timber splint, crooked olive scrap patch, unresolved hull damage, cold/unlit), but repair the smashed top-left input conveyor into a clear functioning makeshift belt (stitched leather with horizontal wooden slats perpendicular to the vertical up-down flow) and keep the top-right input belt clear with salvaged horizontal steel rollers; place any loose brass casings in the left brass-casing bin to match Pristine_north/Refurbished_north."
+    },
+    {
+      "picture": "Kludged_west.png",
+      "sha256": "5a6bbbee8ed0460376acb12402b1a85e888bb3378a06c0e6799e1fbd03f9f8c1",
+      "grade": "Kludged",
+      "facing": "west",
+      "verdict": "REDO",
+      "violated": "C3a, E4",
+      "quote": "A building's facings are four drawings, one for each side as that side looks. (art_judge_brief.md, C3a); The owner's two corrections to the Kludged smelter: the conveyor belts stay clear, because they show where material flows (MACHINES.md, What the smelter taught)",
+      "seen": "In Kludged_west.png (confirmed in review_west_128.png and review_west_32.png), the top-left orange input conveyor moves horizontally left-to-right (orange rails at top/bottom, orange arrow pointing right; compare the vertical steel rollers on the bottom-left input belt directly below it and the right green output belt). However, the patched makeshift belt in the top-left intake is drawn with three horizontal wooden slats running parallel to the top/bottom rails and vertical X-stitched belt edges on the left and right — oriented 90 degrees wrong (as a south/north vertical belt rather than a west/east horizontal belt), visible even at 32px/cell play zoom as horizontal bars contradicting the horizontal flow direction.",
+      "redo_brief": "Redraw/edit Kludged_west.png keeping all other successful elements (yellow bottle jack under broken press arch, rope-lashed timber splint on right bridge rail, crooked olive scrap patch, brass casings in bottom bin, intact bottom-left and right belts, unresolved hull damage, cold/unlit), and re-orient the top-left patched makeshift belt so its wooden slats run VERTICALLY (spanning top orange rail to bottom orange rail) with stitched edges along the top and bottom rails, showing horizontal left-to-right material flow."
+    },
+    {
+      "picture": "Refurbished_south.png",
+      "sha256": "0738694c2b24d2b7ed79db8a330cbb7a486f0d53c903a496c81e94adb9408ef8",
+      "grade": "Refurbished",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Exemplary fulfillment of owner Refurbished requirement and Smelter_Refurbished_south_cold bar (B1/B1a/B2/B3/B4/E1/E4). Completely new, beautiful, competent permanent repair built with visibly different/lower-tech industrial hardware: riveted copper/bronze hull plating around the preserved dark-teal press frame, heavy cast-brass screw-press carriage and threaded steel lead-screw driven by a ribbed vintage copper electric motor with twin porcelain ceramic insulators. Clearly distinct from Pristine_south at both 128px/cell and 32px/cell. Correct left bullets / right brass casings bins, all three belts clean and clear, cold and unlit, 512x640, silhouette 380x537 matches donor, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Refurbished_east.png",
+      "sha256": "fbd0d23f4299dbd83900cb4990b4d871a27b4d281e54c397b5a370a60610d3b9",
+      "grade": "Refurbished",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Independently drawn east facing (not a 2D rotation; brass casing tops open toward ~35° camera, motor foot rests naturally on bottom edge, consistent top lighting, C3/C3a). Same competent wrong-tech riveted copper hull, horizontal cast-brass lead-screw press, and vintage copper motor with porcelain insulators on the right/input side; preserved dark-teal vertical bridge and side blocks, top bullets bin, bottom brass casings bin, all three belts clear with vertical rollers and correct left-pointing arrows. Distinct from Pristine_east at 128px and 32px, cold/unlit. Canvas 640x512, silhouette 516x409 (3.9% narrower than donor 537x409, identical centroid 324,252, sits cleanly inside footprint and reads as same size class on review_east_128.png and review_east_32.png), clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Refurbished_north.png",
+      "sha256": "0ddebbcb2e6c3d63a30a9568ba093f10c17db878cb03d8c3fd69ee1c367814c1",
+      "grade": "Refurbished",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Independently drawn north facing (not a 180° rotation; brass casing tops still tilt toward ~35° camera and upper bevels catch top light, C3/C3a). Cohesive riveted copper hull, vintage copper motor with porcelain insulators at top/input end driving vertical steel lead-screw and brass press carriage toward lower teal bridge; correct 180° bin swap (brass casings left, grey projectiles right), all three belts clear with correct downward arrows, cold/unlit, distinct from Pristine_north at 128px and 32px. Canvas 512x640, silhouette 380x536 matches donor 380x537, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Refurbished_west.png",
+      "sha256": "4c087033aeb7c5d9f179b78221063b425f55c4d1bc17fd0a7fc1cb00311c629c",
+      "grade": "Refurbished",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Independently drawn west facing (brass casing tops tilt toward ~35° camera, consistent top lighting, motor mounted horizontally with porcelain insulators on left/input side, C3/C3a). Cohesive riveted copper hull, horizontal cast-brass lead-screw press running into right vertical teal bridge, top grey projectiles bin, bottom brass casings bin, all three belts clear with vertical rollers and right-pointing arrows. Distinct from Pristine_west at 128px and 32px, cold/unlit. Canvas 640x512, silhouette 537x408 matches donor 537x409, clean alpha (D1-D4)."
+    }
+  ],
+  "proposals": [],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "38f4fdca0dbcc19f63f830e5fbef4892db031893",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "review_south_32.png", "review_east_32.png", "review_north_32.png", "review_west_32.png",
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C2",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C3a",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_north.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "review_south_128.png", "review_east_128.png", "review_north_128.png", "review_west_128.png",
+          "review_south_32.png", "review_east_32.png", "review_north_32.png", "review_west_32.png",
+          "scale_facts.json"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "scale_facts.json", "validation.txt",
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "validation.txt",
+          "review_south_128.png", "review_east_128.png", "review_north_128.png", "review_west_128.png",
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "validation.txt",
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      }
+    ],
+    "refusals": [
+      {
+        "clause": "E4",
+        "criterion_hash": "",
+        "evidence": [
+          "Kludged_east.png",
+          "Kludged_north.png",
+          "Kludged_west.png"
+        ],
+        "observed": "On Kludged_east.png the top-right orange input conveyor belt remains a completely smashed dark wreckage hole choked with broken pipes carried untouched from Wrecked_east.png (and three brass casings sit inside a mid-right hull tear instead of a bin). On Kludged_north.png the top-left orange input conveyor belt remains a completely smashed dark wreckage hole choked with tangled broken bars carried untouched from Wrecked_north.png (while the intact top-right belt was replaced with wooden slats and brass casings sit in the right projectile bin). On Kludged_east.png (bottom-right belt) and Kludged_west.png (top-left belt), the stitched-leather makeshift conveyor belt has horizontal wooden slats parallel to the horizontal east-west travel direction instead of vertical slats showing horizontal material flow.",
+        "would_pass": "On Kludged_east.png and Kludged_north.png every conveyor belt and intake (both orange input belts and the green output belt) is repaired and clear with no smashed wreckage hole blocking an intake; on Kludged_east.png and Kludged_west.png every makeshift wooden-slat conveyor belt has vertical slats spanning between the top and bottom orange rails with stitched seams along the top/bottom rails so material flow reads horizontally in the direction of the orange arrow; all Kludged facings remain cold, unlit, obviously wrong, and retain unresolved hull damage.",
+        "smallest_fix": {
+          "what": "Regenerate Kludged_east.png, Kludged_north.png, and Kludged_west.png (leaving the other 13 KEEP files untouched): repair the smashed top-right intake on Kludged_east.png and smashed top-left intake on Kludged_north.png into clear functioning makeshift/salvaged belts, keep the other intake clear with properly oriented steel rollers, orient wooden slats vertically on horizontal east/west belts (Kludged_east.png and Kludged_west.png), and place any loose brass casings in the machine's actual brass-casing bin.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Clear, functional belts showing material flow is an explicit owner correction from the Smelter prototype (MACHINES.md) and is already achieved cleanly on Kludged_south.png.",
+        "new_since": "first"
+      },
+      {
+        "clause": "C3a",
+        "criterion_hash": "",
+        "evidence": [
+          "Kludged_east.png",
+          "Kludged_west.png"
+        ],
+        "observed": "On Kludged_east.png (bottom-right orange intake) and Kludged_west.png (top-left orange intake), the patched wooden-slat conveyor belt retains south/north vertical-belt geometry (three horizontal wooden slats with vertical stitched seams on left and right) inside a horizontal east/west conveyor bay whose orange rails run top/bottom and whose adjacent steel-roller belts have vertical rollers.",
+        "would_pass": "Both Kludged_east.png and Kludged_west.png draw any patched makeshift conveyor belt in true side-facing orientation for a horizontal belt track: wooden slats run vertically between the top and bottom orange rails, and stitched leather edges run horizontally along the top and bottom rails, matching the vertical roller orientation of the other east/west belts.",
+        "smallest_fix": {
+          "what": "During the regen of Kludged_east.png and Kludged_west.png, draw the patched leather-and-wood-slat intake belt with vertical slats and horizontal top/bottom stitched seams aligned to the east/west conveyor rails.",
+          "attainable": "yes",
+          "cost": "rerun"
+        },
+        "criterion_verdict": "sound",
+        "criterion_why": "Drawing each facing's moving sub-assemblies in that side's true orientation is required so east and west facings read as the turned machine rather than carrying unrotated south-facing sub-parts.",
+        "new_since": "first"
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "slots": [
+    {
+      "file": "Pristine_south.png",
+      "sha256": "34241584647bb3b6d8027ec00c95257c66b24e2750ffd06f338543809732b259",
+      "verdict": "KEEP",
+      "judge": "judge_r1.json"
+    },
+    {
+      "file": "Pristine_east.png",
+      "sha256": "8e90d481820ab7518fa6b53a03671aacd342eaaace10e92872f5071f8d3d77f1",
+      "verdict": "KEEP",
+      "judge": "judge_r1.json"
+    },
+    {
+      "file": "Pristine_north.png",
+      "sha256": "beb44c0195f0654468eace8f8bc04357a064cd2d5f712d06b00d5978e6175dc0",
+      "verdict": "KEEP",
+      "judge": "judge_r1.json"
+    },
+    {
+      "file": "Pristine_west.png",
+      "sha256": "d129c1817534f5bcb942363fabea4600d59563904dd65b5144c9743248005d5e",
+      "verdict": "KEEP",
+      "judge": "judge_r1.json"
+    },
+    {
+      "file": "Wrecked_south.png",
+      "sha256": "a4a9d86662bbb5cc2b8c34aede942c7d7d26d5e2226e364bc3b49c1ddafaf02e",
+      "verdict": "KEEP",
+      "judge": "judge_r1.json"
+    },
+    {
+      "file": "Wrecked_east.png",
+      "sha256": "b565cfdf1d5f517884bc43b53fea6e042c0d8461a0ecd56f5df6e6f7a01d2bfe",
+      "verdict": "KEEP",
+      "judge": "judge_r1.json"
+    },
+    {
+      "file": "Wrecked_north.png",
+      "sha256": "175519626f98dfe333aa4bbec57f3e6f55a1047c3144e4bd27f4ae3dc01fb994",
+      "verdict": "KEEP",
+      "judge": "judge_r1.json"
+    },
+    {
+      "file": "Wrecked_west.png",
+      "sha256": "5c70ade321e6d707ab8400c54e350e4fac00366fed9f28322c3e4025303f0652",
+      "verdict": "KEEP",
+      "judge": "judge_r1.json"
+    },
+    {
+      "file": "Kludged_south.png",
+      "sha256": "05298bb58305095e814bba68e8a1811e8d7c00390c899cf40aaf2783771ba319",
+      "verdict": "KEEP",
+      "judge": "judge_r1.json"
+    },
+    {
+      "file": "Refurbished_south.png",
+      "sha256": "0738694c2b24d2b7ed79db8a330cbb7a486f0d53c903a496c81e94adb9408ef8",
+      "verdict": "KEEP",
+      "judge": "judge_r1.json"
+    },
+    {
+      "file": "Refurbished_east.png",
+      "sha256": "fbd0d23f4299dbd83900cb4990b4d871a27b4d281e54c397b5a370a60610d3b9",
+      "verdict": "KEEP",
+      "judge": "judge_r1.json"
+    },
+    {
+      "file": "Refurbished_north.png",
+      "sha256": "0ddebbcb2e6c3d63a30a9568ba093f10c17db878cb03d8c3fd69ee1c367814c1",
+      "verdict": "KEEP",
+      "judge": "judge_r1.json"
+    },
+    {
+      "file": "Refurbished_west.png",
+      "sha256": "4c087033aeb7c5d9f179b78221063b425f55c4d1bc17fd0a7fc1cb00311c629c",
+      "verdict": "KEEP",
+      "judge": "judge_r1.json"
+    },
+    {
+      "file": "Kludged_east.png",
+      "sha256": "f2284522a7b75b5abb65a1af2c17cf0a3770c4bfc9e4682e400473ae78469de8",
+      "verdict": "KEEP",
+      "judge": "judge_r2.json"
+    },
+    {
+      "file": "Kludged_north.png",
+      "sha256": "e3471a49a68b289843bac9328d2c9c82960b6f6d741b0305d0a46d617272cb4f",
+      "verdict": "KEEP",
+      "judge": "judge_r2.json"
+    },
+    {
+      "file": "Kludged_west.png",
+      "sha256": "3add5a04566a9029cd987e0de702f69d4a2eff248df396fd2276cf3e31369cdd",
+      "verdict": "KEEP",
+      "judge": "judge_r2.json"
+    }
+  ]
+}

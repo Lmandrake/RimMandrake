@@ -1,0 +1,160 @@
+{
+  "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "family": "art_judge_brief",
+  "sha": "bcff7195a4a10b97293088b8381738901eea7012",
+  "passed": [
+    {
+      "clause": "B1",
+      "evidence": [
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png"
+      ]
+    },
+    {
+      "clause": "B1a",
+      "evidence": [
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png"
+      ]
+    },
+    {
+      "clause": "B2",
+      "evidence": [
+        "review_east_32.png",
+        "review_north_32.png",
+        "review_west_32.png",
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png"
+      ]
+    },
+    {
+      "clause": "B3",
+      "evidence": [
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png",
+        "Kludged_south.png",
+        "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png"
+      ]
+    },
+    {
+      "clause": "B4",
+      "evidence": [
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png"
+      ]
+    },
+    {
+      "clause": "C2",
+      "evidence": [
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png",
+        "review_east_128.png",
+        "review_north_128.png",
+        "review_west_128.png"
+      ]
+    },
+    {
+      "clause": "C3",
+      "evidence": [
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png"
+      ]
+    },
+    {
+      "clause": "C3a",
+      "evidence": [
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png",
+        "Pristine_east.png",
+        "Pristine_north.png",
+        "Pristine_west.png"
+      ]
+    },
+    {
+      "clause": "D1",
+      "evidence": [
+        "review_east_128.png",
+        "review_north_128.png",
+        "review_west_128.png",
+        "review_east_32.png",
+        "review_north_32.png",
+        "review_west_32.png",
+        "scale_facts.json"
+      ]
+    },
+    {
+      "clause": "D2",
+      "evidence": [
+        "scale_facts.json",
+        "validation_repair.txt",
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png"
+      ]
+    },
+    {
+      "clause": "D3",
+      "evidence": [
+        "validation_repair.txt",
+        "review_east_128.png",
+        "review_north_128.png",
+        "review_west_128.png",
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png"
+      ]
+    },
+    {
+      "clause": "D4",
+      "evidence": [
+        "validation_repair.txt",
+        "review_east_128.png",
+        "review_north_128.png",
+        "review_west_128.png",
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png"
+      ]
+    },
+    {
+      "clause": "E1",
+      "evidence": [
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png"
+      ]
+    },
+    {
+      "clause": "E2",
+      "evidence": [
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png"
+      ]
+    },
+    {
+      "clause": "E4",
+      "evidence": [
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png",
+        "review_east_128.png",
+        "review_north_128.png",
+        "review_west_128.png",
+        "review_east_32.png",
+        "review_north_32.png",
+        "review_west_32.png",
+        "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/MACHINES.md"
+      ]
+    }
+  ],
+  "refusals": []
+}

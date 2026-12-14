@@ -1,0 +1,383 @@
+Wrecked_south
+AutomatedAmmunitionPress_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.1%   solid px 196,862
+  subject   380x537 at (66,51)  aspect 0.708
+  centroid  (255,321)
+  alpha mix clear 39.81% | fringe 0.11% | mid 0.41% | solid 59.66%
+  corners   [0, 0, 0, 0]
+  sha256    23cf20997f71a8af
+
+Wrecked_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  58.5%   solid px 191,665
+  subject   380x533 at (65,50)  aspect 0.713
+  centroid  (255,322)
+  alpha mix clear 40.82% | fringe 0.69% | mid 0.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    3b12ba72e52a7fad
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.69% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_south
+AutomatedAmmunitionPress_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.1%   solid px 196,862
+  subject   380x537 at (66,51)  aspect 0.708
+  centroid  (255,321)
+  alpha mix clear 39.81% | fringe 0.11% | mid 0.41% | solid 59.66%
+  corners   [0, 0, 0, 0]
+  sha256    23cf20997f71a8af
+
+Kludged_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  57.7%   solid px 189,210
+  subject   380x525 at (65,56)  aspect 0.724
+  centroid  (255,324)
+  alpha mix clear 41.60% | fringe 0.65% | mid 0.52% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    dc4d20fa01ab95b3
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.65% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_south
+AutomatedAmmunitionPress_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.1%   solid px 196,862
+  subject   380x537 at (66,51)  aspect 0.708
+  centroid  (255,321)
+  alpha mix clear 39.81% | fringe 0.11% | mid 0.41% | solid 59.66%
+  corners   [0, 0, 0, 0]
+  sha256    23cf20997f71a8af
+
+Refurbished_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  59.0%   solid px 193,427
+  subject   380x537 at (65,50)  aspect 0.708
+  centroid  (255,326)
+  alpha mix clear 40.41% | fringe 0.56% | mid 0.46% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    3d302642a23981e3
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.56% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_south
+AutomatedAmmunitionPress_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.1%   solid px 196,862
+  subject   380x537 at (66,51)  aspect 0.708
+  centroid  (255,321)
+  alpha mix clear 39.81% | fringe 0.11% | mid 0.41% | solid 59.66%
+  corners   [0, 0, 0, 0]
+  sha256    23cf20997f71a8af
+
+Pristine_south.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  59.3%   solid px 194,241
+  subject   380x536 at (65,48)  aspect 0.709
+  centroid  (255,322)
+  alpha mix clear 39.92% | fringe 0.80% | mid 0.52% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    3ce37bdbf56797bb
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.80% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_east
+AutomatedAmmunitionPress_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.9%   solid px 202,893
+  subject   537x409 at (51,38)  aspect 1.313
+  centroid  (324,252)
+  alpha mix clear 38.08% | fringe 0.01% | mid 0.46% | solid 61.46%
+  corners   [0, 0, 0, 0]
+  sha256    61a03d0af9214df8
+
+Wrecked_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  60.3%   solid px 197,483
+  subject   537x406 at (52,38)  aspect 1.323
+  centroid  (323,252)
+  alpha mix clear 38.78% | fringe 0.95% | mid 0.50% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    a7e11597f94d2699
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.95% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_east
+AutomatedAmmunitionPress_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.9%   solid px 202,893
+  subject   537x409 at (51,38)  aspect 1.313
+  centroid  (324,252)
+  alpha mix clear 38.08% | fringe 0.01% | mid 0.46% | solid 61.46%
+  corners   [0, 0, 0, 0]
+  sha256    61a03d0af9214df8
+
+Kludged_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  58.9%   solid px 193,092
+  subject   537x399 at (54,43)  aspect 1.346
+  centroid  (323,254)
+  alpha mix clear 40.39% | fringe 0.69% | mid 0.55% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    d013d6f3b9ee5768
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.69% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_east
+AutomatedAmmunitionPress_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.9%   solid px 202,893
+  subject   537x409 at (51,38)  aspect 1.313
+  centroid  (324,252)
+  alpha mix clear 38.08% | fringe 0.01% | mid 0.46% | solid 61.46%
+  corners   [0, 0, 0, 0]
+  sha256    61a03d0af9214df8
+
+Refurbished_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  59.0%   solid px 193,328
+  subject   516x409 at (62,38)  aspect 1.262
+  centroid  (324,252)
+  alpha mix clear 40.24% | fringe 0.76% | mid 0.56% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    416649477bd7da47
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.76% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_east
+AutomatedAmmunitionPress_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.9%   solid px 202,893
+  subject   537x409 at (51,38)  aspect 1.313
+  centroid  (324,252)
+  alpha mix clear 38.08% | fringe 0.01% | mid 0.46% | solid 61.46%
+  corners   [0, 0, 0, 0]
+  sha256    61a03d0af9214df8
+
+Pristine_east.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.1%   solid px 200,254
+  subject   537x407 at (52,38)  aspect 1.319
+  centroid  (324,252)
+  alpha mix clear 38.40% | fringe 0.48% | mid 0.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    ed0975c521f894fd
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.48% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_north
+AutomatedAmmunitionPress_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.1%   solid px 196,925
+  subject   380x537 at (66,51)  aspect 0.708
+  centroid  (255,317)
+  alpha mix clear 39.79% | fringe 0.11% | mid 0.38% | solid 59.72%
+  corners   [0, 0, 0, 0]
+  sha256    4b0e4d1fa8550387
+
+Wrecked_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  57.9%   solid px 189,761
+  subject   372x537 at (69,51)  aspect 0.693
+  centroid  (255,320)
+  alpha mix clear 41.45% | fringe 0.64% | mid 0.53% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    82d979c263d1f898
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.64% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_north
+AutomatedAmmunitionPress_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.1%   solid px 196,925
+  subject   380x537 at (66,51)  aspect 0.708
+  centroid  (255,317)
+  alpha mix clear 39.79% | fringe 0.11% | mid 0.38% | solid 59.72%
+  corners   [0, 0, 0, 0]
+  sha256    4b0e4d1fa8550387
+
+Kludged_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  58.0%   solid px 190,056
+  subject   380x529 at (66,58)  aspect 0.718
+  centroid  (256,321)
+  alpha mix clear 41.34% | fringe 0.65% | mid 0.53% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    d3fb0f9f761c5e77
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.65% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_north
+AutomatedAmmunitionPress_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.1%   solid px 196,925
+  subject   380x537 at (66,51)  aspect 0.708
+  centroid  (255,317)
+  alpha mix clear 39.79% | fringe 0.11% | mid 0.38% | solid 59.72%
+  corners   [0, 0, 0, 0]
+  sha256    4b0e4d1fa8550387
+
+Refurbished_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  59.7%   solid px 195,541
+  subject   380x536 at (65,51)  aspect 0.709
+  centroid  (255,317)
+  alpha mix clear 39.79% | fringe 0.54% | mid 0.53% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    c2b59364a92f15d3
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.54% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_north
+AutomatedAmmunitionPress_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  60.1%   solid px 196,925
+  subject   380x537 at (66,51)  aspect 0.708
+  centroid  (255,317)
+  alpha mix clear 39.79% | fringe 0.11% | mid 0.38% | solid 59.72%
+  corners   [0, 0, 0, 0]
+  sha256    4b0e4d1fa8550387
+
+Pristine_north.png
+  canvas    512x640   aspect 0.800
+  alpha     yes
+  coverage  58.9%   solid px 193,113
+  subject   373x537 at (69,51)  aspect 0.695
+  centroid  (255,318)
+  alpha mix clear 40.74% | fringe 0.32% | mid 0.56% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    84f3610bf9544129
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.32% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_west
+AutomatedAmmunitionPress_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  62.0%   solid px 203,013
+  subject   537x409 at (51,38)  aspect 1.313
+  centroid  (314,252)
+  alpha mix clear 38.04% | fringe 0.01% | mid 0.49% | solid 61.45%
+  corners   [0, 0, 0, 0]
+  sha256    25dde7eef0df1a45
+
+Wrecked_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.4%   solid px 201,350
+  subject   537x408 at (51,39)  aspect 1.316
+  centroid  (314,253)
+  alpha mix clear 36.96% | fringe 1.59% | mid 0.53% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    a911660fe2861463
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.59% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_west
+AutomatedAmmunitionPress_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  62.0%   solid px 203,013
+  subject   537x409 at (51,38)  aspect 1.313
+  centroid  (314,252)
+  alpha mix clear 38.04% | fringe 0.01% | mid 0.49% | solid 61.45%
+  corners   [0, 0, 0, 0]
+  sha256    25dde7eef0df1a45
+
+Kludged_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.1%   solid px 200,081
+  subject   537x408 at (50,39)  aspect 1.316
+  centroid  (313,253)
+  alpha mix clear 38.12% | fringe 0.82% | mid 0.55% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    4310c35b37ce8248
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.82% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_west
+AutomatedAmmunitionPress_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  62.0%   solid px 203,013
+  subject   537x409 at (51,38)  aspect 1.313
+  centroid  (314,252)
+  alpha mix clear 38.04% | fringe 0.01% | mid 0.49% | solid 61.45%
+  corners   [0, 0, 0, 0]
+  sha256    25dde7eef0df1a45
+
+Refurbished_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.7%   solid px 202,022
+  subject   537x408 at (51,41)  aspect 1.316
+  centroid  (312,253)
+  alpha mix clear 37.65% | fringe 0.69% | mid 0.48% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    a3c32bc6d16f573e
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.69% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_west
+AutomatedAmmunitionPress_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  62.0%   solid px 203,013
+  subject   537x409 at (51,38)  aspect 1.313
+  centroid  (314,252)
+  alpha mix clear 38.04% | fringe 0.01% | mid 0.49% | solid 61.45%
+  corners   [0, 0, 0, 0]
+  sha256    25dde7eef0df1a45
+
+Pristine_west.png
+  canvas    640x512   aspect 1.250
+  alpha     yes
+  coverage  61.9%   solid px 202,671
+  subject   535x409 at (51,38)  aspect 1.308
+  centroid  (314,251)
+  alpha mix clear 37.55% | fringe 0.60% | mid 0.35% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    70497942b33e6db8
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.60% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

@@ -1,0 +1,172 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e45e5acda52a2fe49bf7fc960157277",
+  "subject": "VFEFactory_AutomatedAmmunitionPress",
+  "short_name": "AutomatedAmmunitionPress",
+  "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "round": 2,
+  "scope": "Focused repair read of the 3 changed final Kludged facings (east, north, west) against their exact REDO lines in judge_r1.json. The 13 earlier KEEPs in kept_first_read.json remain immutable (hashes verified unchanged, not rejudged).",
+  "kept_first_read_ref": "kept_first_read.json",
+  "inputs_read": [
+    "design/RimMandrake/art_judge_brief.md",
+    "src/RimMandrake/WreckedMachines/MACHINES.md",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/judge_r1.json",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/kept_first_read.json",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/judge.prompt.txt",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/scale_facts.json",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/validation_repair.txt",
+    "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "Transient/wm_redraw_donors/AutomatedAmmunitionPress/restored/AutomatedAmmunitionPress_east.png",
+    "Transient/wm_redraw_donors/AutomatedAmmunitionPress/restored/AutomatedAmmunitionPress_north.png",
+    "Transient/wm_redraw_donors/AutomatedAmmunitionPress/restored/AutomatedAmmunitionPress_west.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Kludged_south.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Pristine_east.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Pristine_north.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Pristine_west.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Kludged_east.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Kludged_north.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/Kludged_west.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/review_east_128.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/review_east_32.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/review_north_128.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/review_north_32.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/review_west_128.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAmmunitionPress/review_west_32.png"
+  ],
+  "unread_inputs": [
+    "Optional *_master.png high-res masters and individual *_scale.png / *_scale_full.png panels (not needed; all geometry, belt slats, bins, and human scale were clear in the native 128px/cell PNGs and review_{east,north,west}_{128,32}.png strips).",
+    "Unchanged kept slots' native PNGs other than Kludged_south.png and the three Pristine_{east,north,west}.png topology controls (13 earlier KEEPs are immutable per kept_first_read.json; only their SHA256 hashes were verified unchanged).",
+    "Non-Kludged Smelter references (Smelter_Wrecked_south.png, Smelter_Refurbished_south_cold.png, Smelter_Pristine_south_cold.png), r1 validation.txt, and rejected *_r1* draft PNGs (out of scope for this Kludged-only focused repair read).",
+    "Excluded per blind-judge rules: PLAN.md, PREJUDGE_REPAIR.md, maker *.prompt.txt files, and raw_outputs.json."
+  ],
+  "verdicts": [
+    {
+      "picture": "Kludged_east.png",
+      "sha256": "f2284522a7b75b5abb65a1af2c17cf0a3770c4bfc9e4682e400473ae78469de8",
+      "prior_r1_sha256": "726399878e954d1781e194d076eb918215261ad877585a264365a17dc0442fe4",
+      "grade": "Kludged",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "All three judge_r1.json REDO faults (E4, C3a) are cleanly resolved with no regressions in changed pixels: 1) The top-right orange input belt is no longer a smashed wreckage cavity — it is now a clear, functioning stitched-leather makeshift belt with 3 VERTICAL wooden slats spanning top-to-bottom between the orange rails and horizontal X-stitched seams along the top/bottom rails, matching horizontal right-to-left flow into the left-pointing orange arrow. 2) The bottom-right orange input belt is clear with 6 vertical salvaged steel rollers matching horizontal right-to-left flow (matching the vertical steel rollers on the left green output belt). 3) The three loose brass casings now sit upright in the actual lower-center brass casing bin (matching Pristine_east.png and donor east topology, with open rims tilted upward in ~35° camera), and the mid-right outer hull tear is now an empty cracked/missing-plate wound with no displaced casings. Retains strong precarious kludge character matching Kludged_south.png and Smelter_Kludged_south_cold.png (upright yellow bottle jack with wood shim and hose, rope-lashed timber splint on left rail over exposed gears, crooked bolted olive patch on broken upper-right teal housing, unresolved hull cracks/empty top bin), cold and unlit, no black outline, independently drawn east facing (C3/C3a). Crisp legibility and clear tier separation at 32px/cell on review_east_32.png (B2). Canvas 640x512, silhouette 537x401 at (53,42) centroid (323,253) vs donor 537x409 centroid (324,252), sits cleanly inside 4x3 footprint beside human on review_east_128.png, clean real alpha (validation_repair.txt PASS; 0.83% faint alpha 1-31 strictly inside silhouette with median alpha 3, invisible on ground; D1-D4)."
+    },
+    {
+      "picture": "Kludged_north.png",
+      "sha256": "e3471a49a68b289843bac9328d2c9c82960b6f6d741b0305d0a46d617272cb4f",
+      "prior_r1_sha256": "dfe37ac7b52308ed4459454095a434e7167cf2688e90a3fd4e6a129e86d34712",
+      "grade": "Kludged",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Both judge_r1.json REDO issues (E4 and bin cohesion) are cleanly resolved with no regressions in changed pixels: 1) The top-left orange input belt is no longer a smashed wreckage hole — it is now a clear, functioning stitched-leather makeshift belt with horizontal wooden slats perpendicular to the vertical top-to-bottom flow and vertical X-stitched seams along the left/right orange rails, feeding cleanly into the downward orange arrow. 2) The top-right orange input belt is clear with horizontal salvaged steel rollers feeding into its downward orange arrow, and the bottom green output belt is clear with horizontal rollers and downward green arrow. 3) The three loose brass casings now sit upright in the LEFT brass-casing bin (matching Pristine_north.png and donor north topology, open rims tilted up toward ~35° camera), while the right projectile bin is empty and cracked. Retains precarious barely-working kludge craft cohesive with Kludged_south.png and Smelter_Kludged_south_cold.png (crooked yellow bottle jack with wood shim and hose wedged under cracked central cylinder, vertical rope-lashed timber splint with iron straps over exposed gears, crooked bolted olive scrap patch over lower-right teal bridge breach, unresolved cracked hull corners), cold and unlit, no black outline, independently drawn north facing (not a 180° rotation; top-down lighting and upright jack/casings, C3/C3a). Legible and distinct from all other tiers at 32px/cell on review_north_32.png (B2). Canvas 512x640, silhouette 380x522 at (65,61) centroid (255,319) vs donor 380x537 centroid (255,317) (2.8% height delta, sits cleanly inside 3x4 footprint without floating or overflowing on review_north_128.png), clean real alpha (validation_repair.txt PASS; 0.64% faint alpha 1-31 strictly inside silhouette with median alpha 2, invisible on ground; D1-D4)."
+    },
+    {
+      "picture": "Kludged_west.png",
+      "sha256": "3add5a04566a9029cd987e0de702f69d4a2eff248df396fd2276cf3e31369cdd",
+      "prior_r1_sha256": "5a6bbbee8ed0460376acb12402b1a85e888bb3378a06c0e6799e1fbd03f9f8c1",
+      "grade": "Kludged",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "The judge_r1.json REDO fault (C3a, E4) is cleanly resolved with no regressions in changed pixels: the top-left orange input makeshift belt is now properly re-oriented for horizontal left-to-right east-west travel, with 4 VERTICAL wooden slats running top-to-bottom between the top and bottom orange rails and horizontal X-stitched leather seams along the top/bottom rails — matching the vertical salvaged steel rollers on the bottom-left orange input belt and right green output belt, and reading clearly as horizontal left-to-right flow into the right-pointing orange arrow even at 32px/cell on review_west_32.png. All three conveyor belts are clear and properly oriented. Three loose brass casings sit inside the correct lower-center brass-casing bin (matching Pristine_west.png and donor west topology). Retains strong precarious kludge character cohesive with Kludged_south.png and Smelter_Kludged_south_cold.png (tilted yellow bottle jack with wood shim and linkage under exposed central press gears, crooked bolted olive scrap patch over broken upper-left teal housing, rope-lashed timber splint on right vertical bridge rail, unresolved cracked hull/empty top bin), cold and unlit, no black outline, independently drawn west facing (distinct composition from Kludged_east.png, top-down lighting, upright jack, C3/C3a). Crisp legibility and clear tier separation at 32px/cell on review_west_32.png (B2). Canvas 640x512, silhouette 537x408 at (51,39) centroid (314,252) matching donor 537x409 centroid (314,252), sits cleanly inside 4x3 footprint beside human on review_west_128.png, clean real alpha (validation_repair.txt PASS; 0.66% faint alpha 1-31 strictly inside silhouette with median alpha 2, invisible on ground; D1-D4)."
+    }
+  ],
+  "proposals": [],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "bcff7195a4a10b97293088b8381738901eea7012",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": ["Kludged_east.png", "Kludged_north.png", "Kludged_west.png"]
+      },
+      {
+        "clause": "B1a",
+        "evidence": ["Kludged_east.png", "Kludged_north.png", "Kludged_west.png"]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "review_east_32.png", "review_north_32.png", "review_west_32.png",
+          "Kludged_east.png", "Kludged_north.png", "Kludged_west.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Kludged_south.png", "Smelter_Kludged_south_cold.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": ["Kludged_east.png", "Kludged_north.png", "Kludged_west.png"]
+      },
+      {
+        "clause": "C2",
+        "evidence": [
+          "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "review_east_128.png", "review_north_128.png", "review_west_128.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": ["Kludged_east.png", "Kludged_north.png", "Kludged_west.png"]
+      },
+      {
+        "clause": "C3a",
+        "evidence": [
+          "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Pristine_east.png", "Pristine_north.png", "Pristine_west.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "review_east_128.png", "review_north_128.png", "review_west_128.png",
+          "review_east_32.png", "review_north_32.png", "review_west_32.png",
+          "scale_facts.json"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "scale_facts.json", "validation_repair.txt",
+          "Kludged_east.png", "Kludged_north.png", "Kludged_west.png"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "validation_repair.txt",
+          "review_east_128.png", "review_north_128.png", "review_west_128.png",
+          "Kludged_east.png", "Kludged_north.png", "Kludged_west.png"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "validation_repair.txt",
+          "review_east_128.png", "review_north_128.png", "review_west_128.png",
+          "Kludged_east.png", "Kludged_north.png", "Kludged_west.png"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": ["Kludged_east.png", "Kludged_north.png", "Kludged_west.png"]
+      },
+      {
+        "clause": "E2",
+        "evidence": ["Kludged_east.png", "Kludged_north.png", "Kludged_west.png"]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "review_east_128.png", "review_north_128.png", "review_west_128.png",
+          "review_east_32.png", "review_north_32.png", "review_west_32.png",
+          "MACHINES.md"
+        ]
+      }
+    ],
+    "refusals": []
+  }
+}

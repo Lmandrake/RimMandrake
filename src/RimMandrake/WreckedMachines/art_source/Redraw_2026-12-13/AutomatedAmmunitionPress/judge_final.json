@@ -1,0 +1,137 @@
+{
+  "subject": "AutomatedAmmunitionPress",
+  "assembly": "13 immutable first-read KEEP +3 focused repair KEEP; actual file SHA256 verified",
+  "verdicts": [
+    {
+      "picture": "Pristine_south.png",
+      "sha256": "34241584647bb3b6d8027ec00c95257c66b24e2750ffd06f338543809732b259",
+      "grade": "Pristine",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Fresh painterly high-res Original matching Smelter_Pristine_south_cold craft and register (B1/B1a/B3/B4/E1/E4). No black outline; brushed gunmetal steel, dark-teal machined housings, clear green top output belt (arrow up) and two orange bottom input belts (arrows up), grey projectiles in left bin and brass casings in right bin, central recessed press cylinder. Cold and unlit (anodized/enamel flow markings only, no glow/LEDs). Crisp separation from ground at 32px/cell (B2). Canvas 512x640, silhouette 380x536 matches donor 380x537, clean real alpha (D1-D4)."
+    },
+    {
+      "picture": "Pristine_east.png",
+      "sha256": "8e90d481820ab7518fa6b53a03671aacd342eaaace10e92872f5071f8d3d77f1",
+      "grade": "Pristine",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Independently drawn east facing (not a 2D rotation; brass casing rims face up in ~35\u00b0 orthographic camera with consistent top lighting, C3/C3a). Matches donor east layout: left green output belt (arrow left), vertical teal double-bar bridge, curved central press arch in side profile, top bin grey projectiles, bottom bin 4 brass casings, right top/bottom orange input belts (arrows left) with vertical rollers. Cold/unlit, no outline, crisp at 32px/cell, cohesive with Pristine_south. Canvas 640x512, silhouette 537x407 matches donor 537x409, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Pristine_north.png",
+      "sha256": "beb44c0195f0654468eace8f8bc04357a064cd2d5f712d06b00d5978e6175dc0",
+      "grade": "Pristine",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Independently drawn north facing (not a 180\u00b0 rotation; brass casing tops still face up toward the ~35\u00b0 camera and highlights sit on upper bevels, C3/C3a). Correct 180\u00b0 layout swap: top orange input belts (arrows down), left brass casings bin, right grey projectiles bin, central press frame, lower teal bridge, bottom green output belt (arrow down). Cold/unlit, no outline, cohesive with Pristine siblings, crisp at 32px/cell. Canvas 512x640, silhouette 373x537 matches donor 380x537, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Pristine_west.png",
+      "sha256": "d129c1817534f5bcb942363fabea4600d59563904dd65b5144c9743248005d5e",
+      "grade": "Pristine",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Independently drawn west facing (brass casing rims open toward ~35\u00b0 camera, consistent top-down lighting, C3/C3a). Matches donor west layout: left orange input belts (arrows right) with vertical rollers, central curved press arch, top grey projectiles bin, bottom brass casings bin, vertical teal double-bar bridge, right green output belt (arrow right). Cold/unlit, no outline, cohesive with Pristine siblings, sharp at 32px/cell. Canvas 640x512, silhouette 535x409 matches donor 537x409, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Wrecked_south.png",
+      "sha256": "a4a9d86662bbb5cc2b8c34aede942c7d7d26d5e2226e364bc3b49c1ddafaf02e",
+      "grade": "Wrecked",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Unmistakably dead and broken open, following Smelter_Wrecked_south (B1/B1a/B3/E4). Material removed revealing dark interiors: torn top-left corner, ripped teal bridge, peeled central left press rail exposing rusted gears, crushed cylinder, busted empty ammo bins, collapsed bottom-left belt cavity. Cold and unlit (muted weathered flow arrows only, no glow). Strong contrast against brown terrain at 32px/cell (no grey mud, B2). Canvas 512x640, silhouette 380x533 matches donor 380x537, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Wrecked_east.png",
+      "sha256": "b565cfdf1d5f517884bc43b53fea6e042c0d8461a0ecd56f5df6e6f7a01d2bfe",
+      "grade": "Wrecked",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Clearly dead, rusted, and broken open east view (independently drawn, C3/C3a). Material taken away exposing dark voids and rusted internals: ripped vertical bridge rail, smashed central press drum showing gears and pipes, torn upper-right teal housing, smashed top-right intake cavity, breached right hull, empty cracked bins. Cold and unlit. Legible against ground at 32px/cell (B2). Canvas 640x512, silhouette 537x406 matches donor 537x409, clean alpha (faint alpha <=2 inside bbox, invisible, D1-D4)."
+    },
+    {
+      "picture": "Wrecked_north.png",
+      "sha256": "175519626f98dfe333aa4bbec57f3e6f55a1047c3144e4bd27f4ae3dc01fb994",
+      "grade": "Wrecked",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Clearly dead, corroded, and broken open north view (independently drawn, C3/C3a). Material removed: smashed top-left intake cavity, snapped central press cylinder and peeled right rail exposing gears, broken lower teal bridge exposing dark interior framing, cracked empty bins, busted corners. Cold and unlit. Distinct shapes against ground at 32px/cell (B2). Canvas 512x640, silhouette 372x537 matches donor 380x537, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Wrecked_west.png",
+      "sha256": "5c70ade321e6d707ab8400c54e350e4fac00366fed9f28322c3e4025303f0652",
+      "grade": "Wrecked",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Clearly dead and broken open west view (independently drawn, C3/C3a). Material removed: smashed top-left intake cavity, cracked teal housings, central curved drum broken wide open exposing dark interior gears and pipes, torn right bridge rail exposing dark void, empty cracked bins. Cold and unlit. Legible at 32px/cell (B2). Canvas 640x512, silhouette 537x408 matches donor 537x409. Checked validation.txt 1.59% faint-alpha warning: stray pixels have max alpha 2/255 (<0.8%), completely invisible with no halo or ground shadow on review_west_128.png (D4)."
+    },
+    {
+      "picture": "Kludged_south.png",
+      "sha256": "05298bb58305095e814bba68e8a1811e8d7c00390c899cf40aaf2783771ba319",
+      "grade": "Kludged",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Meets owner Kludged requirement and matches Smelter_Kludged_south_cold bar (B1/B1a/B2/B3/E4). Obviously wrong, precarious barely-working repair with unresolved damage clearly in view: crooked yellow manual bottle jack with wood shim and external hoses wedged in central press, splintered timber beam lashed with hemp rope and scrap straps over exposed gears, jagged olive scrap patch bolted over broken teal bridge, open holes still visible in top-left corner, left bin, lower-right teal plate, and bottom hull. All three conveyor belts are clear and properly oriented (horizontal rollers on top green and bottom-right orange belts; horizontal wooden slats on stitched-leather makeshift bottom-left belt matching vertical up-down flow). Loose brass casings sit in the right casing bin. Cold and unlit, legible at 32px/cell, 512x640, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Refurbished_south.png",
+      "sha256": "0738694c2b24d2b7ed79db8a330cbb7a486f0d53c903a496c81e94adb9408ef8",
+      "grade": "Refurbished",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Exemplary fulfillment of owner Refurbished requirement and Smelter_Refurbished_south_cold bar (B1/B1a/B2/B3/B4/E1/E4). Completely new, beautiful, competent permanent repair built with visibly different/lower-tech industrial hardware: riveted copper/bronze hull plating around the preserved dark-teal press frame, heavy cast-brass screw-press carriage and threaded steel lead-screw driven by a ribbed vintage copper electric motor with twin porcelain ceramic insulators. Clearly distinct from Pristine_south at both 128px/cell and 32px/cell. Correct left bullets / right brass casings bins, all three belts clean and clear, cold and unlit, 512x640, silhouette 380x537 matches donor, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Refurbished_east.png",
+      "sha256": "fbd0d23f4299dbd83900cb4990b4d871a27b4d281e54c397b5a370a60610d3b9",
+      "grade": "Refurbished",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Independently drawn east facing (not a 2D rotation; brass casing tops open toward ~35\u00b0 camera, motor foot rests naturally on bottom edge, consistent top lighting, C3/C3a). Same competent wrong-tech riveted copper hull, horizontal cast-brass lead-screw press, and vintage copper motor with porcelain insulators on the right/input side; preserved dark-teal vertical bridge and side blocks, top bullets bin, bottom brass casings bin, all three belts clear with vertical rollers and correct left-pointing arrows. Distinct from Pristine_east at 128px and 32px, cold/unlit. Canvas 640x512, silhouette 516x409 (3.9% narrower than donor 537x409, identical centroid 324,252, sits cleanly inside footprint and reads as same size class on review_east_128.png and review_east_32.png), clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Refurbished_north.png",
+      "sha256": "0ddebbcb2e6c3d63a30a9568ba093f10c17db878cb03d8c3fd69ee1c367814c1",
+      "grade": "Refurbished",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Independently drawn north facing (not a 180\u00b0 rotation; brass casing tops still tilt toward ~35\u00b0 camera and upper bevels catch top light, C3/C3a). Cohesive riveted copper hull, vintage copper motor with porcelain insulators at top/input end driving vertical steel lead-screw and brass press carriage toward lower teal bridge; correct 180\u00b0 bin swap (brass casings left, grey projectiles right), all three belts clear with correct downward arrows, cold/unlit, distinct from Pristine_north at 128px and 32px. Canvas 512x640, silhouette 380x536 matches donor 380x537, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Refurbished_west.png",
+      "sha256": "4c087033aeb7c5d9f179b78221063b425f55c4d1bc17fd0a7fc1cb00311c629c",
+      "grade": "Refurbished",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Independently drawn west facing (brass casing tops tilt toward ~35\u00b0 camera, consistent top lighting, motor mounted horizontally with porcelain insulators on left/input side, C3/C3a). Cohesive riveted copper hull, horizontal cast-brass lead-screw press running into right vertical teal bridge, top grey projectiles bin, bottom brass casings bin, all three belts clear with vertical rollers and right-pointing arrows. Distinct from Pristine_west at 128px and 32px, cold/unlit. Canvas 640x512, silhouette 537x408 matches donor 537x409, clean alpha (D1-D4)."
+    },
+    {
+      "picture": "Kludged_east.png",
+      "sha256": "f2284522a7b75b5abb65a1af2c17cf0a3770c4bfc9e4682e400473ae78469de8",
+      "prior_r1_sha256": "726399878e954d1781e194d076eb918215261ad877585a264365a17dc0442fe4",
+      "grade": "Kludged",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "All three judge_r1.json REDO faults (E4, C3a) are cleanly resolved with no regressions in changed pixels: 1) The top-right orange input belt is no longer a smashed wreckage cavity \u2014 it is now a clear, functioning stitched-leather makeshift belt with 3 VERTICAL wooden slats spanning top-to-bottom between the orange rails and horizontal X-stitched seams along the top/bottom rails, matching horizontal right-to-left flow into the left-pointing orange arrow. 2) The bottom-right orange input belt is clear with 6 vertical salvaged steel rollers matching horizontal right-to-left flow (matching the vertical steel rollers on the left green output belt). 3) The three loose brass casings now sit upright in the actual lower-center brass casing bin (matching Pristine_east.png and donor east topology, with open rims tilted upward in ~35\u00b0 camera), and the mid-right outer hull tear is now an empty cracked/missing-plate wound with no displaced casings. Retains strong precarious kludge character matching Kludged_south.png and Smelter_Kludged_south_cold.png (upright yellow bottle jack with wood shim and hose, rope-lashed timber splint on left rail over exposed gears, crooked bolted olive patch on broken upper-right teal housing, unresolved hull cracks/empty top bin), cold and unlit, no black outline, independently drawn east facing (C3/C3a). Crisp legibility and clear tier separation at 32px/cell on review_east_32.png (B2). Canvas 640x512, silhouette 537x401 at (53,42) centroid (323,253) vs donor 537x409 centroid (324,252), sits cleanly inside 4x3 footprint beside human on review_east_128.png, clean real alpha (validation_repair.txt PASS; 0.83% faint alpha 1-31 strictly inside silhouette with median alpha 3, invisible on ground; D1-D4)."
+    },
+    {
+      "picture": "Kludged_north.png",
+      "sha256": "e3471a49a68b289843bac9328d2c9c82960b6f6d741b0305d0a46d617272cb4f",
+      "prior_r1_sha256": "dfe37ac7b52308ed4459454095a434e7167cf2688e90a3fd4e6a129e86d34712",
+      "grade": "Kludged",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Both judge_r1.json REDO issues (E4 and bin cohesion) are cleanly resolved with no regressions in changed pixels: 1) The top-left orange input belt is no longer a smashed wreckage hole \u2014 it is now a clear, functioning stitched-leather makeshift belt with horizontal wooden slats perpendicular to the vertical top-to-bottom flow and vertical X-stitched seams along the left/right orange rails, feeding cleanly into the downward orange arrow. 2) The top-right orange input belt is clear with horizontal salvaged steel rollers feeding into its downward orange arrow, and the bottom green output belt is clear with horizontal rollers and downward green arrow. 3) The three loose brass casings now sit upright in the LEFT brass-casing bin (matching Pristine_north.png and donor north topology, open rims tilted up toward ~35\u00b0 camera), while the right projectile bin is empty and cracked. Retains precarious barely-working kludge craft cohesive with Kludged_south.png and Smelter_Kludged_south_cold.png (crooked yellow bottle jack with wood shim and hose wedged under cracked central cylinder, vertical rope-lashed timber splint with iron straps over exposed gears, crooked bolted olive scrap patch over lower-right teal bridge breach, unresolved cracked hull corners), cold and unlit, no black outline, independently drawn north facing (not a 180\u00b0 rotation; top-down lighting and upright jack/casings, C3/C3a). Legible and distinct from all other tiers at 32px/cell on review_north_32.png (B2). Canvas 512x640, silhouette 380x522 at (65,61) centroid (255,319) vs donor 380x537 centroid (255,317) (2.8% height delta, sits cleanly inside 3x4 footprint without floating or overflowing on review_north_128.png), clean real alpha (validation_repair.txt PASS; 0.64% faint alpha 1-31 strictly inside silhouette with median alpha 2, invisible on ground; D1-D4)."
+    },
+    {
+      "picture": "Kludged_west.png",
+      "sha256": "3add5a04566a9029cd987e0de702f69d4a2eff248df396fd2276cf3e31369cdd",
+      "prior_r1_sha256": "5a6bbbee8ed0460376acb12402b1a85e888bb3378a06c0e6799e1fbd03f9f8c1",
+      "grade": "Kludged",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "The judge_r1.json REDO fault (C3a, E4) is cleanly resolved with no regressions in changed pixels: the top-left orange input makeshift belt is now properly re-oriented for horizontal left-to-right east-west travel, with 4 VERTICAL wooden slats running top-to-bottom between the top and bottom orange rails and horizontal X-stitched leather seams along the top/bottom rails \u2014 matching the vertical salvaged steel rollers on the bottom-left orange input belt and right green output belt, and reading clearly as horizontal left-to-right flow into the right-pointing orange arrow even at 32px/cell on review_west_32.png. All three conveyor belts are clear and properly oriented. Three loose brass casings sit inside the correct lower-center brass-casing bin (matching Pristine_west.png and donor west topology). Retains strong precarious kludge character cohesive with Kludged_south.png and Smelter_Kludged_south_cold.png (tilted yellow bottle jack with wood shim and linkage under exposed central press gears, crooked bolted olive scrap patch over broken upper-left teal housing, rope-lashed timber splint on right vertical bridge rail, unresolved cracked hull/empty top bin), cold and unlit, no black outline, independently drawn west facing (distinct composition from Kludged_east.png, top-down lighting, upright jack, C3/C3a). Crisp legibility and clear tier separation at 32px/cell on review_west_32.png (B2). Canvas 640x512, silhouette 537x408 at (51,39) centroid (314,252) matching donor 537x409 centroid (314,252), sits cleanly inside 4x3 footprint beside human on review_west_128.png, clean real alpha (validation_repair.txt PASS; 0.66% faint alpha 1-31 strictly inside silhouette with median alpha 2, invisible on ground; D1-D4)."
+    }
+  ]
+}

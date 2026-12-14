@@ -1,0 +1,10 @@
+AutomatedAmmunitionPress
+  Refurbished / AutomatedAmmunitionPress_south.png
+     canvas   1122x1402  ->  512x640
+     silhouette 874x1156 (AR 0.756) vs reference 380x537 (AR 0.708) — skew 6.8%
+     body     core fills 99% x 99% of the reference body
+     stretch  corrects skew 6.84% (minimum 5.0%, limit 12.0%): x 0.4348 y 0.4645 (ratio 0.9360), overlap IoU 0.938 -> 0.975
+     register IoU 0.975 at scale 1.00, placed 380x537 at (65,50); scale x 0.4348 y 0.4645
+     WROTE    AutomatedAmmunitionPress_south.png   (original preserved in Refurbished/_raw/)
+
+1 fitted, 0 refused, 0 not supplied yet.
