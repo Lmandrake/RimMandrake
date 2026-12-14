@@ -1,0 +1,3 @@
+A control run on another mod list is no control when the two games also differ in what a script did to them before the look. On 2026-12-13 a plain world view on the minimal list logged no cloud-layer error and the DirectSun list logged 250 in 4 s, and I wrote 'a mod of the list'; the DirectSun game had run scenes that call jawa/world_commit and the minimal one had not, and the commit was the cause. Start both arms from the main menu on the SAME list and change one thing; say in the note which single thing differed.
+item: RIMMANDRAKE_SHOW_DIRECTSUN_REPAIRED_SCENES_BOTH_WAYS_LIVE
+home: skills/live-debugging-proof-harness/SKILL.md

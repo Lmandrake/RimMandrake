@@ -102,6 +102,13 @@ selftest_live_direct_sun_scenes.py, or of LeaningScrub/selftest_route_permission
   the kernel refused for want of a 64 kB buffer while the scene library polled the game's records ('page allocation
   failure: order:4' in p9_fcall_init, 35 in 2.7 h under a host load of 20 to 31). The scene library waits it out
   (scene_world.wait_out_enomem; selftest_scene_library.py t_a_drive_refusal_is_waited_out).
+- RULED OUT (2026-12-13): 'Error drawing planet layer WorldLayer WorldDrawLayer_Clouds: NullReferenceException' in the
+  game's log while a scene makes its map (31 to 40 a scene run, 60 a second while the world shows) is not Direct Sun and
+  not a mod of its list: a fresh quicktest game on the same list with no jawa/world_commit before the look logs none.
+  It was the bridge's commit, which left the cloud layer unbuilt in a world never drawn; fixed in the companion
+  (JawaBenchWorldTools.WorldCommit; check src/RimMandrake/Utils/live_world_commit_layers.py, FAIL on the old companion,
+  PASS on the new). A first reading 'a mod of the list' came from a comparison that changed the list and the commit at
+  once. These scenes' own log reads name the mod's classes only, so they never saw it.
 - SEEN ONCE, NOT EXPLAINED (2026-12-13; no hunt is open): 'cold: shade cover failed (open 31.5 band 0.0 tent 31.5)', once in seven runs of
   the camp (a full rehearsal; six direct runs PASS, one of them forced onto tile 101479, the band's middle tile).
   Ruled out by the code: a tent site off the arena's soil (camp_shade_sites keeps it on the arena). Untested: the tent
