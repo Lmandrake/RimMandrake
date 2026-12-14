@@ -26,7 +26,7 @@
   "test_blob": "2be537f287923975f4fa6daf6167c58c55b81d9e"
  },
  "PY_FLOWWORKS_NORTHSTAR": {
-  "at": "2026-12-10T10:41:17Z",
+  "at": "2026-12-14T19:58:47Z",
   "command": "python3 src/RimMandrake/FlowWorks/northstar/selftest_flowworks_northstar.py",
   "file": "src/RimMandrake/FlowWorks/northstar/selftest_flowworks_northstar.py",
   "last": "FAIL: 3 failure(s): ['settings RM_MachinerySettings: same field set as the C#', '217 toggles: every registry bool (S.toggles), not the harness floor', 'every Mod Settings field is read by live code (or named in KNOWN_UNREAD with its item)']",
@@ -36,10 +36,10 @@
   ],
   "patch_sha": "e950a1bb60f8dcf2",
   "rc": 1,
-  "test_blob": "83fda15f7879df672de8fa7b298cd39b4c4d97b2"
+  "test_blob": "129b08e00ed7019d3b31f44cd5bd16c7746eb5a0"
  },
  "PY_FLOWWORKS_PIT_DRAW_CENSUS": {
-  "at": "2026-12-06T17:22:25Z",
+  "at": "2026-12-14T19:58:48Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py",
   "file": "src/RimMandrake/FlowWorks/selftest_flowworks_pit_draw_census.py",
   "last": "FAILED (1)",
@@ -49,7 +49,7 @@
   ],
   "patch_sha": "0fddd43851ae7604",
   "rc": 1,
-  "test_blob": "5707be7a506a839d96164ebf0881adaea24a234f"
+  "test_blob": "d0a6b23693fa66f891542fe8a18eba2677f1ecc4"
  },
  "PY_FLOWWORKS_RIVERS": {
   "at": "2026-12-11T23:22:00Z",
@@ -169,22 +169,22 @@
   "test_blob": "d3a5355b7145585bde982a737479b04c09b5f67d"
  },
  "PY_VALIDATION_V2_OFFLINE": {
-  "at": "2026-12-10T14:47:10Z",
+  "at": "2026-12-14T19:59:27Z",
   "command": "python3 src/RimMandrake/FlowWorks/northstar/validation_v2.py --offline",
   "file": "src/RimMandrake/FlowWorks/northstar/validation_v2.py",
-  "last": "O-LIVE-NEG PASS   clean mock run green (62 rows, 4830 ticks); all 61 faults turned their rows red",
+  "last": "O-LIVE-NEG PASS   clean mock run green (62 rows, 4830 ticks); all 62 faults turned their rows red",
   "patch": "--- a/src/RimMandrake/FlowWorks/Defs/Canals/TerrainDefs/FlowWorks_Terrain.xml\n+++ b/src/RimMandrake/FlowWorks/Defs/Canals/TerrainDefs/FlowWorks_Terrain.xml\n@@ -63,7 +63,7 @@\n     <color>(0.78,0.75,0.70)</color>\n     <renderPrecedence>326</renderPrecedence>\n     <fertility>0</fertility>\n-    <pathCost>45</pathCost>\n+    <pathCost>46</pathCost>\n     <natural>true</natural>\n     <edgeType>FadeRough</edgeType>\n     <scatterType>Rocky</scatterType>\n",
   "patch_files": [
    "src/RimMandrake/FlowWorks/Defs/Canals/TerrainDefs/FlowWorks_Terrain.xml"
   ],
   "patch_sha": "60e0945cd036c7ce",
   "rc": 1,
-  "test_blob": "36b6c874fd83cf957ebf52ce1b01fa4df77f136b"
+  "test_blob": "842160665d0c3332f1700d9ee222aced85311d55"
  },
  "T_BRIDGES": {
-  "at": "2026-11-28T09:50:52Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Drawbridge*,SpanBase*,Suspension*,SuspensionBridges*,Underpass*,Waters*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:01:49Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only Drawbridge*,SpanBase*,Suspension*,SuspensionBridges*,Underpass*,Waters*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "can-fail: RM_SuspensionDeck_Steel carries the Choose style comp",
   "patch": "--- a/src/RimMandrake/FlowWorks/Defs/Pits/ThingDefs/RM_SuspensionBridges.xml\t2026-11-28 01:37:47.109208300 -0800\n+++ b/src/RimMandrake/FlowWorks/Defs/Pits/ThingDefs/RM_SuspensionBridges.xml\t2026-11-28 01:37:47.154545500 -0800\n@@ -280,7 +280,6 @@\n     </modExtensions>\n     <comps>\n       <li Class=\"CompProperties_Styleable\" />   <!-- the four looks: without it Thing.StyleDef is a no-op (live 2026-10-19) -->\n-      <li Class=\"RimMandrake.FlowWorks.Pits.CompProperties_BridgeLook\" />   <!-- RIMMANDRAKE_ADD_FLOWWORKS_CHOOSE_STYLE_TO_BUILT_BRIDGES: Choose style -->\n     </comps>\n   </ThingDef>\n \n",
   "patch_files": [
@@ -192,7 +192,7 @@
   ],
   "patch_sha": "b28f10dcdd954b3e",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_CALL_SITES_OFFLINE": {
   "at": "2026-12-06T17:25:24Z",
@@ -208,9 +208,9 @@
   "test_blob": "210289ed0dac9c3348be16a1fa1f787b6bbf5382"
  },
  "T_CONVERSION_OFFLINE": {
-  "at": "2026-12-06T15:28:05Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Conversion*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:04:28Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only Conversion*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "CompRM_SmartSprinkler.cs must not gate on map biome (no InOurBiomes, BiomeInScope, BiomeDef, or RM_/RUT_/RSW_ prefixes)",
   "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Sprinklers/CompRM_SmartSprinkler.cs b/src/RimMandrake/FlowWorks/Source/Sprinklers/CompRM_SmartSprinkler.cs\n--- a/src/RimMandrake/FlowWorks/Source/Sprinklers/CompRM_SmartSprinkler.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Sprinklers/CompRM_SmartSprinkler.cs\n@@ -91,7 +91,7 @@\n \t\t/// the adapter switch, sprinkler switch, and adapted map \u2014 never by map biome.</summary>\n \t\tpublic static bool WaterRuleApplies(Map map)\n \t\t{\n-\t\t\treturn RM_SwitchConversionMath.VfeWaterRuleApplies(\n+\t\t\treturn map?.Biome != null && RM_SwitchConversionMath.VfeWaterRuleApplies(\n \t\t\t\tRM_SprinklerSettings.vfeSprinklerAdapterEnabled,\n \t\t\t\tRM_SprinklerSettings.sprinklersEnabled,\n \t\t\t\tmap != null);\n",
   "patch_files": [
@@ -218,12 +218,12 @@
   ],
   "patch_sha": "b15573a5769ca9c2",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_CONVERT": {
-  "at": "2026-11-28T05:29:46Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Converter*,Fuzz*,Gpt1016*,GptA*,P2*,Transfer*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:06:12Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only Converter*,Fuzz*,Gpt1016*,GptA*,P2*,Transfer*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "call site: the search skips a body that cannot pay for this bottle  (pattern if \\(ex\\?\\.Stock != null && !CanDebitTerrain\\(map, c, units\\)\\))",
   "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/LiquidTypes/RM_LiquidBottleUtility.cs b/src/RimMandrake/FlowWorks/Source/LiquidTypes/RM_LiquidBottleUtility.cs\nindex 60886a69f7..9fc41baaaa 100644\n--- a/src/RimMandrake/FlowWorks/Source/LiquidTypes/RM_LiquidBottleUtility.cs\n+++ b/src/RimMandrake/FlowWorks/Source/LiquidTypes/RM_LiquidBottleUtility.cs\n@@ -355,7 +355,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes\n                 // C2-F2: a spent pond body gives nothing; never walk a pawn to it. BOTTLE_FILL_FIX_SMALL_POND_TOO: ask\n                 // whether the body can pay for THIS bottle (as the drink search does), never for one whole level, or a\n                 // pond under 1000 L is refused a bottle it could fill.\n-                if (ex?.Stock != null && !CanDebitTerrain(map, c, units))\n+                if (ex?.Stock != null && !ex.Stock.CanSupply(map, c, ex))\n                 {\n                     continue;\n                 }\n",
   "patch_files": [
@@ -231,12 +231,12 @@
   ],
   "patch_sha": "55b8e2822c8479cd",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_DIG_CONTROLS_OFFLINE": {
-  "at": "2026-12-06T09:22:34Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only DigControls*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:07:43Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only DigControls*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "preview vs job work/cell mismatches (worst work diff 3773996800): worst 2124 over limit 0 in 7680 cases; first: DigStep t=4 d=0 Soil lab=0.25 rock=1 rises=True: preview 3200 (1n) != job 800 (1n)",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/RM_DigControlsMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_DigControlsMath.cs\n@@ -180,7 +180,7 @@\n \t\t/// <summary>Single source of truth for one cut notch's work (called by both preview and JobDriver_DigCanal.BaseWorkAmount).</summary>\n \t\tpublic static int CutNotchWork(int currentDepth, bool isHardGround, float rockWorkMult, float labourMult, bool costRisesWithDepth)\n \t\t{\n-\t\t\treturn RM_DigDepthMath.LabourWork(CutNotchBaseWork(currentDepth, isHardGround, rockWorkMult, costRisesWithDepth), labourMult);\n+\t\t\treturn CutNotchBaseWork(currentDepth, isHardGround, rockWorkMult, costRisesWithDepth);   // PLANTED: preview omits labour multiplier so it differs from the job\n \t\t}\n \n \t\t/// <summary>Single source of truth for one fill notch's work (called by both preview and JobDriver_FillInCanal.BaseWorkAmount).</summary>\n",
   "patch_files": [
@@ -244,12 +244,12 @@
   ],
   "patch_sha": "186aabc02aa42910",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_DOORS": {
-  "at": "2026-11-28T09:37:17Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only FLOWWORKS*,FlowDoor*,FlowDoorFacing*,Grate*,Ruling18*,Sluice*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:09:22Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only FLOWWORKS*,FlowDoor*,FlowDoorFacing*,Grate*,Ruling18*,Sluice*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "can-fail: a solid deck keeps its spill",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/RM_SuspensionMath.cs\t2026-11-28 00:49:57.675539600 -0800\n+++ b/src/RimMandrake/FlowWorks/Source/RM_SuspensionMath.cs\t2026-11-28 00:49:57.691305300 -0800\n@@ -584,7 +584,7 @@\n \t\t/// a grate over a dug square with the setting on; nothing otherwise (a solid deck keeps its spill as filth).</summary>\n \t\tpublic static long GrateDrainDl(bool grated, bool settingOn, bool dug, long spilledDl, long roomDl)\n \t\t{\n-\t\t\tif (!grated || !settingOn || !dug || spilledDl <= 0 || roomDl <= 0)\n+\t\t\tif (!settingOn || !dug || spilledDl <= 0 || roomDl <= 0)\n \t\t\t{\n \t\t\t\treturn 0;\n \t\t\t}\n",
   "patch_files": [
@@ -257,12 +257,12 @@
   ],
   "patch_sha": "6c6e7ecb32ec75eb",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_DRAWBRIDGE_LOOK_OFFLINE": {
-  "at": "2026-12-06T02:52:53Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only DrawbridgeLook*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:11:04Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only DrawbridgeLook*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "can-fail: steel Scrapper LeafUp_Face asks Things/Building/FlowWorks/Drawbridge/RM_DrawbridgeLeafUp_Steel_Face first",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/RM_DrawbridgeMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_DrawbridgeMath.cs\n@@ -607,7 +607,7 @@\n \t\tprivate static string[] LookThenMaterial(SuspensionTier t, string look, string lookPath, string materialPath)\n \t\t{\n \t\t\tlook = LookFor(t, look);\n-\t\t\treturn look == null ? new[] { materialPath } : new[] { lookPath, materialPath };\n+\t\t\treturn look == null ? new[] { materialPath } : new[] { materialPath, lookPath };\n \t\t}\n \n \t\t/// <summary>The raised leaf, one view (Face, Underside, Edge); a single picture.</summary>\n",
   "patch_files": [
@@ -270,7 +270,7 @@
   ],
   "patch_sha": "b52af23a32b95721",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_FETCH_FALLEN_OFFLINE": {
   "at": "2026-12-06T17:25:20Z",
@@ -286,9 +286,9 @@
   "test_blob": "f1d7621f31a8f3ede9db5e10b48c4ecb83631acd"
  },
  "T_FILM_OFFLINE": {
-  "at": "2026-12-06T12:37:52Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Film*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:12:50Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only Film*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "pour bulge, per-liquid pace, conservation and inspect: worst 12 over limit 0 in 12 cases; first: water peak 291 not lower than tar peak 291 (pt=125, vol=600)",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/RM_PourSpreadMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_PourSpreadMath.cs\n@@ -22,7 +22,7 @@ namespace RimMandrake.FlowWorks\n \t\tpublic static double SpreadSharePerPulse(int ticksPerTile, int pulseTicks)\n \t\t{\n \t\t\tif (pulseTicks <= 0) return 0.0;\n-\t\t\tint tpt = Math.Max(15, ticksPerTile <= 0 ? DefaultWaterTicksPerTile : ticksPerTile);\n+\t\t\tint tpt = DefaultWaterTicksPerTile;   // PLANTED: ignores liquid viscosity so tar spreads at water's pace\n \t\t\tdouble raw = (pulseTicks / (double)tpt) * 0.15;\n \t\t\tif (raw < 0.04) return 0.04;\n \t\t\tif (raw > 0.55) return 0.55;\n",
   "patch_files": [
@@ -296,12 +296,12 @@
   ],
   "patch_sha": "a7e57896e790686f",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_FIRE": {
-  "at": "2026-11-22T08:53:25Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only FuelFire*,GateFirebreak*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:15:38Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only FuelFire*,GateFirebreak*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "a solid-deck rider's chance over one burn of 2 checks 30 ticks apart is 0.578 (2 rolls of 0.35), above the bound 0.4",
   "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/RM_FireMath.cs b/src/RimMandrake/FlowWorks/Source/RM_FireMath.cs\nindex fc0837b44a..65e9025854 100644\n--- a/src/RimMandrake/FlowWorks/Source/RM_FireMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_FireMath.cs\n@@ -150,7 +150,7 @@ namespace RimMandrake.FlowWorks\n \t\t/// <see cref=\"DeckExposureGapTicks\"/> ago; or a clock that ran back), no while the same exposure goes on.</summary>\n \t\tpublic static bool DeckExposureRolls(int lastExposedTick, int now)\n \t\t{\n-\t\t\treturn lastExposedTick < 0 || now < lastExposedTick || now - lastExposedTick > DeckExposureGapTicks;\n+\t\t\treturn true; // PLANTED: the parent's roll at every effects check\n \t\t}\n \n \t\t/// <summary>May an exposure record of a pawn last seen at <paramref name=\"lastExposedTick\"/> be forgotten now? Yes when the\n",
   "patch_files": [
@@ -309,7 +309,7 @@
   ],
   "patch_sha": "3140da8e0cbc29a8",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_FOUNTAIN_LOOK_OFFLINE": {
   "at": "2026-12-06T21:26:18Z",
@@ -338,9 +338,9 @@
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
  "T_GEYSER_TUB": {
-  "at": "2026-11-21T05:14:29Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only GeyserTub*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:17:37Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only GeyserTub*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "can-fail: the vent is seen under 1 m of fresh water (top 0.3389504, foot 0.30054277, target 0.4677)",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_UnderLiquid.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_UnderLiquid.cs\n@@ -97,7 +97,7 @@\n \t\t// the experience numbers; Mod Settings write them (RimMandrakeFlowWorksSettings.PushUnderLiquid), these are the\n \t\t// shipped defaults\n \t\tpublic const float DefaultDeepOpacity = 0.90f;\n-\t\tpublic const float DefaultShallowOpacity = 0.35f;\n+\t\tpublic const float DefaultShallowOpacity = 0.6f;\n \t\tpublic const float DefaultFullMetres = 4.0f;\n \t\tpublic const float DefaultDarken = 0.6f;\n \t\tpublic const float DefaultThingShadowAlpha = 0.30f;\n",
   "patch_files": [
@@ -348,12 +348,12 @@
   ],
   "patch_sha": "2d06843bd91769b1",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_HOSE": {
-  "at": "2026-11-28T17:11:28Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only HOSE*,HOSEBANDS*,HOSECACHE*,HOSEPATCH*,HOSEPORTRULE*,HOSEPORTS*,HOSEREELRECT*,HOSES*,HS*,HoseBand*,HoseClothoid*,HoseDraw*,HoseHold*,HoseLayout*,HoseNan*,HoseReplan*,HoseShadow*,HoseSwitchFlip*,HoseTankFeed*,HoseText*,HoseWall*,Hoses*,ReelBodyInlet*,ReelFacing*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:20:51Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only HOSE*,HOSEBANDS*,HOSECACHE*,HOSEPATCH*,HOSEPORTRULE*,HOSEPORTS*,HOSEREELRECT*,HOSES*,HS*,HoseBand*,HoseClothoid*,HoseDraw*,HoseHold*,HoseLayout*,HoseNan*,HoseReplan*,HoseShadow*,HoseSwitchFlip*,HoseTankFeed*,HoseText*,HoseWall*,Hoses*,ReelBodyInlet*,ReelFacing*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "a building placed under the hose (no mapVersion bump) re-cuts the over-draw",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/Hose/HoseCorridorVersions.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Hose/HoseCorridorVersions.cs\n@@ -75,7 +75,7 @@\n         /// a building placed under a hose that did not re-route drawn beneath its sprite.</summary>\n         public static bool OverDrawStale(bool built, int builtMapVersion, int mapVersion, HoseCorridorVersions buildings, long builtAt,\n             int x0, int z0, int x1, int z1)\n-            => !built || builtMapVersion != mapVersion || buildings.ChangedSince(builtAt, x0, z0, x1, z1);\n+            => !built || builtMapVersion != mapVersion;\n \n         /// <summary>Chunks ChangedSince reads for the rectangle (the op count the replay books).</summary>\n         public static long ChunksOf(int x0, int z0, int x1, int z1)\n",
   "patch_files": [
@@ -361,7 +361,7 @@
   ],
   "patch_sha": "0218b0f8b8c2f9e5",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_HOSE_PIPE_SADDLE_OFFLINE": {
   "at": "2026-11-28T19:39:07Z",
@@ -390,9 +390,9 @@
   "test_blob": "dc0efe131911d6409658413c691dc2312dbc9d39"
  },
  "T_ICE": {
-  "at": "2026-11-21T19:00:44Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only IceDig*,IceMelt*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:22:33Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only IceDig*,IceMelt*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "the cut reads the frozen crust off the temp layer",
   "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/RM_DigDiscovery.cs b/src/RimMandrake/FlowWorks/Source/RM_DigDiscovery.cs\n--- a/src/RimMandrake/FlowWorks/Source/RM_DigDiscovery.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_DigDiscovery.cs\n@@ -200,7 +200,7 @@\n \t\t\t// RIMMANDRAKE_FIX_FLOWWORKS_FROZEN_POND_CUT_LEAVES_NO_CRUSHED_ICE: a cut into frozen water breaks its crust (vanilla\n \t\t\t// ThinIce on the temp layer), whatever ground the pond was dug from: one crushed ice, then the bed's own spoil below.\n \t\t\tif (RimMandrakeFlowWorksSettings.iceDigEnabled\n-\t\t\t\t&& RM_GroundClassMath.CrustYield(map.terrainGrid.TempTerrainAt(c)?.defName, RM_DigSpoil.ClassAt(map, c)) == RM_CutSpoil.CrushedIce\n+\t\t\t\t&& RM_GroundClassMath.CrustYield(map.terrainGrid.TopTerrainAt(c)?.defName, RM_DigSpoil.ClassAt(map, c)) == RM_CutSpoil.CrushedIce\n \t\t\t\t&& RM_DigSpoil.PlaceSpoil(map, RimMandrakeFlowWorks_DefOf.RM_CrushedIce, RM_DigDiscovery.LipCellNear(map, c), false))\n \t\t\t{\n \t\t\t\tCrushedIce++;\n",
   "patch_files": [
@@ -400,20 +400,20 @@
   ],
   "patch_sha": "99e9f318766c96fe",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_LADDER_WEIGHT": {
-  "at": "2026-11-28T19:41:25Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LadderWeight_*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
-  "last": "can-fail: the cataphract climber breaks it",
+  "at": "2026-12-14T20:24:10Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only LadderWeight_*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
+  "last": "can-fail: the giant in cataphract armor breaks it",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_LadderWeightMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_LadderWeightMath.cs\n@@ -44,7 +44,7 @@\n \t\t/// A negative reading counts as nothing.</summary>\n \t\tpublic static float ClimberKg(float bodyKg, float gearKg, float carriedKg, bool countCarried)\n \t\t{\n-\t\t\treturn Math.Max(0f, bodyKg) + Math.Max(0f, gearKg) + (countCarried ? Math.Max(0f, carriedKg) : 0f);\n+\t\t\treturn Math.Max(0f, bodyKg) + (countCarried ? Math.Max(0f, carriedKg) : 0f);\n \t\t}\n \n \t\t/// <summary>Does this climber break the ladder? At the limit it holds; over it, it breaks. Off: never.</summary>\n",
   "patch_files": [
    "src/RimMandrake/FlowWorks/Source/Superdeep/RM_LadderWeightMath.cs"
   ],
   "patch_sha": "a950baad103a9a7a",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_LEVEL_WATER_OFFLINE": {
   "at": "2026-11-28T20:40:18Z",
@@ -429,7 +429,7 @@
   "test_blob": "7a5520a33980ebedd5603a0a4a6a53bf741f1c00"
  },
  "T_LIQUID_COATING_OFFLINE": {
-  "at": "2026-12-06T17:43:36Z",
+  "at": "2026-12-14T20:24:11Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_stage3_owed.py --only coating",
   "file": "src/RimMandrake/FlowWorks/selftest_stage3_owed.py",
   "last": "RED 1: coating: stepping out of a coating liquid adds the coat",
@@ -439,12 +439,12 @@
   ],
   "patch_sha": "143adede8c6ae3c3",
   "rc": 1,
-  "test_blob": "f1d7621f31a8f3ede9db5e10b48c4ecb83631acd"
+  "test_blob": "d08c52a316f4d8a04a0a21b7015c876027296259"
  },
  "T_LIQUID_PICKER_OFFLINE": {
-  "at": "2026-12-06T21:32:59Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only LiquidPicker*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:25:47Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only LiquidPicker*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "a fountain is never fed a fuel the player did not choose: worst 3271 over limit 0 in 8001 cases; first: seed 1796584913 case 2: chose nothing, picker True, fed RM_Liquid_Chemfuel",
   "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidPickerMath.cs b/src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidPickerMath.cs\nindex 6597f7ae60..7267ff429a 100644\n--- a/src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidPickerMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidPickerMath.cs\n@@ -81,7 +81,7 @@ namespace RimMandrake.FlowWorks.Machinery\n \t\t\t\t{\n \t\t\t\t\tcontinue;\n \t\t\t\t}\n-\t\t\t\tif (isFuel != null && isFuel(kv.Key) && !string.Equals(kv.Key, chosenLiquid, StringComparison.Ordinal))\n+\t\t\t\tif (false)\n \t\t\t\t{\n \t\t\t\t\tcontinue;\n \t\t\t\t}\n",
   "patch_files": [
@@ -452,7 +452,7 @@
   ],
   "patch_sha": "bafe8ff442a78a3f",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_MAP_CONTROLS": {
   "at": "2026-11-21T19:46:26Z",
@@ -468,9 +468,9 @@
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
  "T_MOD_NAME_OFFLINE": {
-  "at": "2026-12-06T21:30:47Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only ModName*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:27:22Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only ModName*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "Mod Settings category title: worst 1 over limit 0 in 1 cases; first: RimMandrakeFlowWorksMod.SettingsCategory() does not return only \"FlowWorks: Earth & Water\" (2 returns): public override string SettingsCategory() { // mod_named_earth_and_water (FlowWorks 0.2.0, owner 2026-11-30): player-facing title matches About.xml. if (settings != null) return \"RimMandrake: FlowWorks\"; return \"FlowWorks: Earth & Water\"; }",
   "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs b/src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs\nindex 47d54d4398..b4f03c048b 100644\n--- a/src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RimMandrakeFlowWorksMod.cs\n@@ -2326,6 +2326,7 @@ namespace RimMandrake.FlowWorks\n         public override string SettingsCategory()\n         {\n             // mod_named_earth_and_water (FlowWorks 0.2.0, owner 2026-11-30): player-facing title matches About.xml.\n+            if (settings != null) return \"RimMandrake: FlowWorks\";\n             return \"FlowWorks: Earth & Water\";\n         }\n \n",
   "patch_files": [
@@ -478,12 +478,12 @@
   ],
   "patch_sha": "53f27a0584dd0bae",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_NET": {
-  "at": "2026-11-23T04:22:19Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Adapter*,LiquidJoin*,Net*,PipeArm*,PipePole*,PipeSpan*,PipeStub*,Pump*,PumpOutflow*,PumpPorts*,Rewire*,TankDebug*,TankFlange*,TankSearch*,TankTheft*,Transfer*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:29:09Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only Adapter*,LiquidJoin*,Net*,PipeArm*,PipePole*,PipeSpan*,PipeStub*,Pump*,PumpOutflow*,PumpPorts*,Rewire*,TankDebug*,TankFlange*,TankSearch*,TankTheft*,Transfer*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "present: IsForbidden(pawn)",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/LiquidTypes/RM_LiquidTankUtility.cs\n+++ b/src/RimMandrake/FlowWorks/Source/LiquidTypes/RM_LiquidTankUtility.cs\n@@ -94,7 +94,7 @@\n             // tank was never usable, so it must not be the reason the float menu gives.\n             foreach (Building_LiquidTank candidate in map.listerBuildings.AllBuildingsColonistOfClass<Building_LiquidTank>())\n             {\n-                if (candidate.IsForbidden(pawn) || !pawn.CanReserve(candidate, 1, -1, null, false))\n+                if (!pawn.CanReserve(candidate, 1, -1, null, false))\n                 {\n                     continue;\n                 }\n",
   "patch_files": [
@@ -491,25 +491,25 @@
   ],
   "patch_sha": "44642d4acb6f2059",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_PIPE_PIT_ROUTE_OFFLINE": {
-  "at": "2026-12-06T12:14:15Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PipeAtPit*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
-  "last": "floor, riser, span, dig-deeper and fill-back sweep: worst 408 over limit 0 in 98 cases; first: w=3 d=1 ew=True: expected 2 risers (down & up), got 0",
+  "at": "2026-12-14T20:30:46Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only PipeAtPit*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
+  "last": "d=1 extra=0 E-W cell k=4 (4, 5): 0 riser stroke(s), want at least 1",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/Machinery/RM_PipeAtPitMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Machinery/RM_PipeAtPitMath.cs\n@@ -71,7 +71,7 @@ namespace RimMandrake.FlowWorks.Machinery\n \t\tpublic const int RedrawRadius = SpanMax + 1;\n \n \t\t/// <summary>One height function p = max(d, B) in notches below ground.</summary>\n-\t\tpublic static int Height(int dugNotches, int buryNotches) => RM_BuriedPipeMath.Height(dugNotches, buryNotches);\n+\t\tpublic static int Height(int dugNotches, int buryNotches) => buryNotches;   // PLANTED: pipe keeps old height instead of following deeper cut\n \n \t\t/// <summary>Whether the pipe is drawn on the map at this square (d >= B, or buried-pipe hiding is off).</summary>\n \t\tpublic static bool Seen(int dugNotches, int buryNotches, bool buriedOn) => RM_BuriedPipeMath.Seen(dugNotches, buryNotches, buriedOn);\n",
   "patch_files": [
    "src/RimMandrake/FlowWorks/Source/Machinery/RM_PipeAtPitMath.cs"
   ],
   "patch_sha": "06fb3855e2d8e5ae",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_PIT_ACCESS": {
-  "at": "2026-11-28T04:27:54Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Climb*,Diagonal*,LadderClimb*,LadderInspect*,LadderParity*,LadderRails*,LadderWall*,PitAccess*,PitRamp*,PitRecovery*,PitRescue*,PitRoute*,PitTravel*,Pocket*,PocketGrid*,Step*,WallClimb*,WallReach*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:32:37Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only Climb*,Diagonal*,LadderClimb*,LadderInspect*,LadderParity*,LadderRails*,LadderWall*,PitAccess*,PitRamp*,PitRecovery*,PitRescue*,PitRoute*,PitTravel*,Pocket*,PocketGrid*,Step*,WallClimb*,WallReach*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "call site: MightClimb asks the rule, with whether a ladder leans on a wall of the pawn's map  (pattern RM_LadderParityMath\\.MightClimbByLadder\\(RM_LadderParitySettings\\.ladderOverWalls,[^;]*AnyLadderLeansOnWall\\(p\\.Map\\)\\))",
   "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_LadderParity.cs b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_LadderParity.cs\nindex 78afe8dd21..2c9b9c7bf4 100644\n--- a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_LadderParity.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_LadderParity.cs\n@@ -263,40 +263,18 @@ namespace RimMandrake.FlowWorks\n \t\t}\n \n \t\t/// <summary>Worth asking CanClimbAt for this pawn at all (the seams' cheap gate): climbing gear, or the ladder setting on\n-\t\t/// and the player's pawn, a pawn carrying a ladder, or any pawn while a ladder leans on a wall of its map\n-\t\t/// (LADDER_PARITY_FIX_RAIDERS_SKIP_LEANING: both sides use each other's ladders).</summary>\n+\t\t/// and either the player's pawn (it may find a ladder leaning there) or a pawn carrying one.</summary>\n \t\tpublic static bool MightClimb(Pawn p)\n \t\t{\n \t\t\tif (RM_WallClimb.CanClimb(p))\n \t\t\t{\n \t\t\t\treturn true;\n \t\t\t}\n-\t\t\tif (p == null || !p.Spawned)\n+\t\t\tif (!RM_LadderParitySettings.ladderOverWalls || p == null || !p.Spawned || p.Downed || p.Dead)\n \t\t\t{\n \t\t\t\treturn false;\n \t\t\t}\n-\t\t\tbool up = !p.Downed && !p.Dead;\n-\t\t\treturn RM_LadderParityMath.MightClimbByLadder(RM_LadderParitySettings.ladderOverWalls, up, p.Faction == Faction.OfPlayer,\n-\t\t\t\tup && CarriedLadder(p) != null, up && RM_LadderParitySettings.ladderOverWalls && AnyLadderLeansOnWall(p.Map));\n-\t\t}\n-\n-\t\t/// <summary>Does any portable ladder lean on a wall of <paramref name=\"map\"/>? Only portable ladders lean (LeansOnWall), and\n-\t\t/// a map holds a handful, so this reads one lister list.</summary>\n-\t\tpublic static bool AnyLadderLeansOnWall(Map map)\n-\t\t{\n-\t\t\tif (map == null || RimMandrakeFlowWorks_DefOf.RM_LadderPortable == null)\n-\t\t\t{\n-\t\t\t\treturn false;\n-\t\t\t}\n-\t\t\tList<Thing> portables = map.listerThings.ThingsOfDef(RimMandrakeFlowWorks_DefOf.RM_LadderPortable);\n-\t\t\tfor (int i = 0; i < portables.Count; i++)\n-\t\t\t{\n-\t\t\t\tif (LeansOnWall(portables[i]))\n-\t\t\t\t{\n-\t\t\t\t\treturn true;\n-\t\t\t\t}\n-\t\t\t}\n-\t\t\treturn false;\n+\t\t\treturn p.Faction == Faction.OfPlayer || CarriedLadder(p) != null;\n \t\t}\n \n \t\t/// <summary>May this pawn go over the wall at <paramref name=\"wallCell\"/> from <paramref name=\"foot\"/>, a crossing\n",
   "patch_files": [
@@ -517,12 +517,12 @@
   ],
   "patch_sha": "a0474d085821e896",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_PIT_COVER": {
-  "at": "2026-11-23T04:05:50Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Beneath*,DeckCollapse*,FallRail*,LidWalker*,PitCover*,PitCoverLook*,PitDeck*,SpikePierce*,Spikes*,SuperdeepTrap*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:34:11Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only Beneath*,DeckCollapse*,FallRail*,LidWalker*,PitCover*,PitCoverLook*,PitDeck*,SpikePierce*,Spikes*,SuperdeepTrap*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "can-fail: the occluder no longer skips a beneath pawn (she is drawn)",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitLipOcclusion.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitLipOcclusion.cs\n@@ -354,7 +354,7 @@\n \t\t\t\t// covered by the lip round it like any pit pawn (its own faded lid reads open: SeenDepthAt)\n \t\t\t\t// DEEP_PIT_SWIM_FIX_FIVE_METRES_WALKS: a floating swimmer's drawn depth is the water surface (same read as the sink)\n \t\t\t\tint d = Pits.RM_SuspensionUnderpass.DrawDepth(p, p.Position, RM_Patch_PitDepthDrawOffset.DrawHollow(p, eng, p.Position));\n-\t\t\t\tif (d <= 0)\n+\t\t\t\tif (d <= 0 || Pits.RM_PitCoverBeneath.IsBeneath(p))\n \t\t\t\t{\n \t\t\t\t\tcontinue;\n \t\t\t\t}\n",
   "patch_files": [
@@ -530,7 +530,7 @@
   ],
   "patch_sha": "7dd2605913697ed5",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_PIT_DRAW": {
   "at": "2026-11-28T11:33:47Z",
@@ -559,9 +559,9 @@
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
  "T_PRISON": {
-  "at": "2026-11-28T14:57:22Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*,PitPrison*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:36:44Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only PitCapture*,PitRoom*,PitRooms*,SWEEP*,TAKEN*,PitPrison*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "the warden reach check has only a touching lip, so the centre prisoner gets no food job",
   "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitPrisonCare.cs b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitPrisonCare.cs\nindex 4f50af24ef..c06d8d2ad0 100644\n--- a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitPrisonCare.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_PitPrisonCare.cs\n@@ -134,7 +134,7 @@ namespace RimMandrake.FlowWorks\n                 || !RM_PitPrisonCare.LipCare(patient)) return;\n             IntVec3 lip;\n             if (peMode == PathEndMode.OnCell && RM_Patch_PitPrisonMealScan.IsScanning(patient)\n-                ? RM_PitPrisonCare.TryFindMealLip(worker, patient, out lip)\n+                ? RM_PitRooms.TryFindLipCell(worker, patient.Position, RM_PitRoomMath.LipKind.Touch, out lip)\n                 : RM_PitRooms.TryFindLipCell(worker, patient.Position, RM_PitRoomMath.LipKind.Touch, out lip))\n             {\n                 dest = lip;\n",
   "patch_files": [
@@ -569,10 +569,10 @@
   ],
   "patch_sha": "6a5209db254bdb8a",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_PRISON_CARE_OFFLINE": {
-  "at": "2026-12-06T17:43:34Z",
+  "at": "2026-12-14T20:36:44Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_stage3_owed.py --only prison_care",
   "file": "src/RimMandrake/FlowWorks/selftest_stage3_owed.py",
   "last": "RED 2: prison_care: a pit room is a prison cell: IsPrisonCell postfix sets true for PrisonRoom; prison_care mutant 'room patch gone': its text is not in the source (the law moved)",
@@ -582,12 +582,12 @@
   ],
   "patch_sha": "6a1e0410cc856441",
   "rc": 1,
-  "test_blob": "f1d7621f31a8f3ede9db5e10b48c4ecb83631acd"
+  "test_blob": "d08c52a316f4d8a04a0a21b7015c876027296259"
  },
  "T_PUMP_LIFT_OFFLINE": {
-  "at": "2026-12-06T12:26:31Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only PumpLift*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:38:23Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only PumpLift*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "pool intake placement and status sweep: worst 116 over limit 0 in 992 cases; first: intake drew with no working pump at surf=0",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/Machinery/RM_PoolIntakeMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Machinery/RM_PoolIntakeMath.cs\n@@ -26,7 +26,7 @@ namespace RimMandrake.FlowWorks.Machinery\n \t\t/// liquid present at the intake, and pool surface within the best working pump's lift depth.</summary>\n \t\tpublic static bool CanDraw(bool poolIntakeOn, bool hasWorkingPump, bool hasLiquid, float bestPumpLiftMetres, double surfaceMetres)\n \t\t{\n-\t\t\tif (!poolIntakeOn || !hasWorkingPump || !hasLiquid) return false;\n+\t\t\tif (!poolIntakeOn || !hasLiquid) return false;   // PLANTED: intake draws with no pump on its network\n \t\t\tif (bestPumpLiftMetres <= 0f) return false;\n \t\t\treturn RM_PumpRate.CanLift(bestPumpLiftMetres, surfaceMetres);\n \t\t}\n",
   "patch_files": [
@@ -595,12 +595,12 @@
   ],
   "patch_sha": "3c9e9cde9b170c63",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_QUARRY": {
-  "at": "2026-11-23T04:31:22Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only DigFind*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:40:02Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only DigFind*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "no letter aimed at `made`",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/RM_DigDiscovery.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_DigDiscovery.cs\n@@ -171,7 +171,7 @@\n \t\t\t{\n \t\t\t\tFind.LetterStack.ReceiveLetter(\"RMFlow_DigFindLetterLabel\".Translate(def.LabelCap),\n \t\t\t\t\t\"RMFlow_DigFindLetterText\".Translate(def.label, digger?.LabelShort ?? \"\"),\n-\t\t\t\t\tLetterDefOf.PositiveEvent, target);\n+\t\t\t\t\tLetterDefOf.PositiveEvent, made);\n \t\t\t}\n \t\t\telse\n \t\t\t{\n",
   "patch_files": [
@@ -608,12 +608,12 @@
   ],
   "patch_sha": "75c349fc4df847db",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_RAID_CHOICES_OFFLINE": {
-  "at": "2026-12-06T15:40:48Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RaidChoices*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:41:50Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only RaidChoices*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "can-fail: cover must NEVER be chosen in a pit with no way out (cage)",
   "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaidChoicesMath.cs b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaidChoicesMath.cs\n--- a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaidChoicesMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_RaidChoicesMath.cs\n@@ -31,7 +31,7 @@\n \t\t/// <summary>2. Cover choice: accepts a dug cover square ONLY when it gives cover AND is not a cage with no way out.</summary>\n \t\tpublic static bool ChooseCoverCell(bool cellGivesCover, bool cellIsCageNoWayOut)\n \t\t{\n-\t\t\treturn cellGivesCover && !cellIsCageNoWayOut;\n+\t\t\treturn cellGivesCover;\n \t\t}\n \n \t\t/// <summary>3. Short-ladder rescue verdict: a ladder shorter than the drop tries, leaves nobody harmed, and lets nobody out.</summary>\n",
   "patch_files": [
@@ -621,12 +621,12 @@
   ],
   "patch_sha": "ef7eab09a88dd787",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_RAILING_LAYER_OFFLINE": {
-  "at": "2026-12-06T13:28:10Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RailingLayer*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:43:53Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only RailingLayer*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "near/far railing layers, deck-edge foot, pawn offset and cable thicknesses: worst 3 over limit 0 in 40 cases; first: w=0.65: altNear=3 pawn=10 altFar=3 (near must draw over pawn, far under)",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_RailingLayerMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Pits/Suspension/RM_RailingLayerMath.cs\n@@ -35,7 +35,7 @@\n \t\tpublic static float AltitudeForEdge(int edgeRot, float buildingAlt, float pawnAlt)\n \t\t{\n \t\t\tif (LayerForEdge(edgeRot) == RailingLayerKind.Near)\n-\t\t\t\treturn pawnAlt + NearOverPawnOffset;\n+\t\t\t\treturn buildingAlt;\n \t\t\treturn Math.Min(buildingAlt, pawnAlt - FarBelowPawnOffset);\n \t\t}\n \n",
   "patch_files": [
@@ -634,12 +634,12 @@
   ],
   "patch_sha": "86ea4e868704e345",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_RAIN_COLLECT_OFFLINE": {
-  "at": "2026-12-06T22:14:39Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only RainCollect*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:45:43Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only RainCollect*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "rain that fell past capacity filled room opened later",
   "patch": "diff --git b/src/RimMandrake/FlowWorks/Source/Sheet/RM_RainCollectMath.cs a/src/RimMandrake/FlowWorks/Source/Sheet/RM_RainCollectMath.cs\nindex 3ab7470d2e..891235ab38 100644\n--- b/src/RimMandrake/FlowWorks/Source/Sheet/RM_RainCollectMath.cs\n+++ a/src/RimMandrake/FlowWorks/Source/Sheet/RM_RainCollectMath.cs\n@@ -116,7 +116,6 @@ namespace RimMandrake.FlowWorks.Sheet\n \t\t\tint room = Math.Max(0, capacityUnits - currentUnits);\n \t\t\tif (room <= 0)\n \t\t\t{\n-\t\t\t\tremainderDl = 0.0;\n \t\t\t\treturn 0;\n \t\t\t}\n \t\t\tdouble dl = CollectLitresExact(enabled, anyCellRoofed, rainRate, weatherDefName, elapsedTicks, footprintCells, litresPerCellPerDay) * DlPerLitre;\n@@ -131,8 +130,9 @@ namespace RimMandrake.FlowWorks.Sheet\n \t\t\t\treturn 0;\n \t\t\t}\n \t\t\tint take = (int)Math.Min(room, whole);\n-\t\t\t// Once the tank is full, even the fractional decilitre has nowhere to collect.\n-\t\t\tremainderDl = take == room ? 0.0 : Math.Max(0.0, remainderDl - whole);\n+\t\t\t// The whole decilitres leave the remainder even when the room caps the take: what the tank could not hold spilled\n+\t\t\t// (blind cycle 1: banking it poured a storm's overflow into the tank the next time it was emptied).\n+\t\t\tremainderDl = Math.Max(0.0, remainderDl - whole);\n \t\t\treturn take;\n \t\t}\n \t}\n",
   "patch_files": [
@@ -647,12 +647,12 @@
   ],
   "patch_sha": "d3077bf7d293b7a8",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_REEL_PORT_OFFLINE": {
-  "at": "2026-12-06T02:00:16Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only ReelPort*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:48:07Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only ReelPort*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "the reel's feed draws at 5.854, over the reel body (5.488)",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/Hose/HoseRelay.cs\t2026-12-05 17:56:42.524559786 -0800\n+++ b/src/RimMandrake/FlowWorks/Source/Hose/HoseRelay.cs\t2026-12-05 17:56:42.525616034 -0800\n@@ -429,7 +429,7 @@\n         /// <summary>Bar deployed_reel_hides_feed: the altitude a reel's feed draws at, given its hose band's base altitude\n         /// (RM_MapComponent_Hoses passes the lowest band). It stays under <see cref=\"ReelBodyLayer\"/>, so wherever the reel's\n         /// picture is opaque it hides the feed.</summary>\n-        internal static float FeedAltitude(float bandY) => bandY - FeedBelowBand;\n+        internal static float FeedAltitude(float bandY) => (float)DrawOrder.Alt(ReelBodyLayer + 1);   // PLANTED: feed layer over the base\n \n         /// <summary>Half the drawn width of a feed: a pipe's bore strip (LiquidJoinRule.BoreHalf) or half the flat hose's\n         /// visible width (HoseMath.VisibleWidth, which follows the hose thickness setting).</summary>\n",
   "patch_files": [
@@ -660,12 +660,12 @@
   ],
   "patch_sha": "2d95a16f46679a36",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_RIVER": {
-  "at": "2026-11-28T12:56:43Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Fish*,Flotsam*,P10*,RIVER*,Rain*,RiverCurrent*,RiverProbe*,RiverSwitchFlip*,RiverWalk*,WeirBreach*,WeirCatch*,WeirFoam*,WeirPool*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:49:42Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only Fish*,Flotsam*,P10*,RIVER*,Rain*,RiverCurrent*,RiverProbe*,RiverSwitchFlip*,RiverWalk*,WeirBreach*,WeirCatch*,WeirFoam*,WeirPool*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "present: pawn.pather.StartPath(dest, peMode)",
   "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Rivers/RM_MapComponent_RiverCurrent.cs b/src/RimMandrake/FlowWorks/Source/Rivers/RM_MapComponent_RiverCurrent.cs\n--- a/src/RimMandrake/FlowWorks/Source/Rivers/RM_MapComponent_RiverCurrent.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Rivers/RM_MapComponent_RiverCurrent.cs\n@@ -590,7 +590,7 @@\n \t\t\t\tif (RM_RiverMath.RepathAfterShove(wasMoving, dest.IsValid && !(dest.HasThing && dest.ThingDestroyed),\n \t\t\t\t\tpawn.Dead, pawn.Downed))\n \t\t\t\t{\n-\t\t\t\t\tpawn.pather.StartPath(dest, peMode);\n+\t\t\t\t\t// planted: the walk is not restarted\n \t\t\t\t}\n \t\t\t}\n \t\t\telse\n",
   "patch_files": [
@@ -673,12 +673,12 @@
   ],
   "patch_sha": "09cd2e61429fb58f",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_SETTINGS_SWEEP_OFFLINE": {
-  "at": "2026-12-06T22:20:48Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only MachinerySettings*,Settings*,SettingsReset*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:51:19Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only MachinerySettings*,Settings*,SettingsReset*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "the picker tooltip promises largest-stock fuel to an unset fountain",
   "patch": "diff --git b/src/RimMandrake/FlowWorks/Source/Machinery/RM_MachinerySettings.cs a/src/RimMandrake/FlowWorks/Source/Machinery/RM_MachinerySettings.cs\nindex 00bf96d2ea..5fb5e60460 100644\n--- b/src/RimMandrake/FlowWorks/Source/Machinery/RM_MachinerySettings.cs\n+++ a/src/RimMandrake/FlowWorks/Source/Machinery/RM_MachinerySettings.cs\n@@ -350,7 +350,7 @@ namespace RimMandrake.FlowWorks.Machinery\n \t\t\tlist.CheckboxLabeled(\"Tank sides show stored liquid level and colour\", ref tankGaugeEnabled,\n \t\t\t\t\"On: tanks display a sight glass (Scrapper/Industrial) or inset window (Modern/Futuristic) showing liquid depth and stored liquid colour. Off: hidden.\");\n \t\t\tlist.CheckboxLabeled(\"Set liquid choice per tank and outlet on shared pipe networks\", ref liquidPickerEnabled,\n-\t\t\t\t\"On: tanks and outlets can choose a liquid so water and fuel stay apart on one network; an outlet waits if its liquid is absent. Off: outlets use the largest stock available to them. Fountains exclude fuel unless you chose it for that fountain.\");\n+\t\t\t\t\"On: tanks and outlets can choose a liquid so water and fuel stay apart on one network; an outlet waits if its liquid is absent. Off: largest-stock fallback.\");\n \t\t\tlist.CheckboxLabeled(\"Central network monitor opens the pipe network panel\", ref networkMonitorEnabled,\n \t\t\t\t\"On: placing a central monitor on a network unlocks the network stock, flow, and choice panel from the monitor or any connected part. Off: panel disabled.\");\n \t\t\tlist.CheckboxLabeled(\"Pipe-fed fountains run and return liquid\", ref fountainEnabled,\n",
   "patch_files": [
@@ -686,10 +686,10 @@
   ],
   "patch_sha": "5fb7e0d8d6198d1d",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_SHEET": {
-  "at": "2026-12-12T12:51:04Z",
+  "at": "2026-12-14T20:52:52Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only Depth*,FloodRelease*,Outflow*,Overflow*,Sheet*",
   "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "can-fail: retention's centimetres reach the kernel as decilitres (x DlPerCm)",
@@ -699,12 +699,12 @@
   ],
   "patch_sha": "fa5ac02c2abb71bb",
   "rc": 1,
-  "test_blob": "39d977a6e797c5f0f7d97d1c9f84a95ba76e5e15"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_SLUICE_FACE_OFFLINE": {
-  "at": "2026-12-06T12:49:28Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only SluiceFace*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:54:25Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only SluiceFace*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "sluice wet-face reach across all 4 gate turns: worst 60 over limit 0 in 256 cases; first: rot=0 (0,0,1): draws=False want True",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/RM_SluiceFaceMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/RM_SluiceFaceMath.cs\n@@ -42,7 +42,7 @@\n \n \t\t\t// selfNote == 0: flow sealed at the panel, so the sluice cell itself has 0 water.\n \t\t\t// If at least one adjacent side across the panel holds water, draw water up to the panel on the wet side(s)!\n-\t\t\tif (!loWet && !hiWet)\n+\t\t\tif (true)   // PLANTED: old one-cell gap when selfNote == 0\n \t\t\t{\n \t\t\t\tdrawNote = 0;\n \t\t\t\tdrawsWetHalf = false;\n",
   "patch_files": [
@@ -712,12 +712,12 @@
   ],
   "patch_sha": "881a587c8ee6f518",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_STOCK": {
-  "at": "2026-11-28T12:59:52Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only Body*,ContainerMat*,CreditableLevels*,Lake*,Limitless*,Placer*,PlacerStock*,Pond*,PondDepth*,Refill*,ReviewFix*,Scenario*,Season*,Theft*,WaterMend*,Wetness*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:55:57Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only Body*,ContainerMat*,CreditableLevels*,Lake*,Limitless*,Placer*,PlacerStock*,Pond*,PondDepth*,Refill*,ReviewFix*,Scenario*,Season*,Theft*,WaterMend*,Wetness*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "can-fail: what an existing item gained is taken back",
   "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Quarry/RM_PlacerWorks.cs b/src/RimMandrake/FlowWorks/Source/Quarry/RM_PlacerWorks.cs\n--- a/src/RimMandrake/FlowWorks/Source/Quarry/RM_PlacerWorks.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Quarry/RM_PlacerWorks.cs\n@@ -1114,7 +1114,7 @@\n \t\t\t\tif (!t.Destroyed && t.stackCount > kv.Value)\n \t\t\t\t{\n \t\t\t\t\tint extra = t.stackCount - kv.Value;\n-\t\t\t\t\tt.SplitOff(extra).Destroy();\n+\t\t\t\t\t// planted: merged ore is left\n \t\t\t\t\tmergedBack += extra;\n \t\t\t\t}\n \t\t\t}\n",
   "patch_files": [
@@ -725,12 +725,12 @@
   ],
   "patch_sha": "17c8e29c4ab29e29",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_SWALE_FLOOR_OFFLINE": {
-  "at": "2026-12-06T14:10:49Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only SwaleFloor*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:57:28Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only SwaleFloor*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "swale TerrainDef, soak rate, and fertility enrichment: worst 1 over limit 0 in 15 cases; first: FlowWorks_ThingDefs.xml still defines a Building ThingDef named RM_Swale",
   "patch": "--- a/src/RimMandrake/FlowWorks/Defs/Canals/ThingDefs/FlowWorks_ThingDefs.xml\n+++ b/src/RimMandrake/FlowWorks/Defs/Canals/ThingDefs/FlowWorks_ThingDefs.xml\n@@ -342,4 +342,5 @@\n     </placeWorkers>\n   </ThingDef>\n \n+  <ThingDef><defName>RM_Swale</defName></ThingDef>\n </Defs>\n",
   "patch_files": [
@@ -738,12 +738,12 @@
   ],
   "patch_sha": "17d701e00b80bada",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_TANK_DRAWN_PORT_OFFLINE": {
-  "at": "2026-11-28T20:25:02Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only TankDrawnPort_*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T20:59:04Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only TankDrawnPort_*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "RM_UniversalCargoTank Industrial: hose id 9 is drawn on the port too (it must go behind the first)",
   "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Hose/TankDrawnPort.cs b/src/RimMandrake/FlowWorks/Source/Hose/TankDrawnPort.cs\nindex fc66895a6f..c51bae4225 100644\n--- a/src/RimMandrake/FlowWorks/Source/Hose/TankDrawnPort.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Hose/TankDrawnPort.cs\n@@ -111,7 +111,7 @@ namespace RimMandrake.FlowWorks.Hose\n         {\n             atDrawn = false;\n             TankPortEnd e = ends[i];\n-            if (Holder(def, look, bx, bz, bw, bh, ends) == i && PortPoint(def, look, bx, bz, bw, bh, out double px, out double pz, out _, out _))\n+            if (!e.Pipe && Faces(def, look, bx, bz, bw, bh, e.X, e.Z, e.Sx, e.Sz) && PortPoint(def, look, bx, bz, bw, bh, out double px, out double pz, out _, out _))\n             {\n                 atDrawn = true;\n                 return new V2(px, pz);\n",
   "patch_files": [
@@ -751,7 +751,7 @@
   ],
   "patch_sha": "174533f8a1e658d3",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_TANK_GAUGE_OFFLINE": {
   "at": "2026-12-06T14:34:42Z",
@@ -767,7 +767,7 @@
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
  "T_TOSS_FLAME_OFFLINE": {
-  "at": "2026-12-06T17:43:35Z",
+  "at": "2026-12-14T20:59:05Z",
   "command": "python3 src/RimMandrake/FlowWorks/selftest_stage3_owed.py --only toss_flame",
   "file": "src/RimMandrake/FlowWorks/selftest_stage3_owed.py",
   "last": "RED 1: toss_flame: the menu offers it only where something will catch, and only with its setting on",
@@ -777,7 +777,7 @@
   ],
   "patch_sha": "960db84f74b1aa10",
   "rc": 1,
-  "test_blob": "f1d7621f31a8f3ede9db5e10b48c4ecb83631acd"
+  "test_blob": "d08c52a316f4d8a04a0a21b7015c876027296259"
  },
  "T_UNDERLIQUID": {
   "at": "2026-11-26T04:21:41Z",
@@ -793,9 +793,9 @@
   "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
  },
  "T_UNDER_LIQUID_SIGN_OFFLINE": {
-  "at": "2026-12-06T12:59:59Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only UnderLiquidSign*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
+  "at": "2026-12-14T21:00:51Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only UnderLiquidSign*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
   "last": "under-liquid sign choice and scale sweep: worst 3 over limit 0 in 46 cases; first: hidden=True corpse=True human=False c=0: got LivingBubbles, want StillBody",
   "patch": "--- a/src/RimMandrake/FlowWorks/Source/Superdeep/RM_UnderLiquidSignMath.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Superdeep/RM_UnderLiquidSignMath.cs\n@@ -26,7 +26,7 @@\n \t\tpublic static UnderLiquidSignKind Choose(bool hidden, bool isCorpse, bool isHumanlike, float clarity)\n \t\t{\n \t\t\tif (!hidden || clarity > 0f) return UnderLiquidSignKind.None;\n-\t\t\treturn isCorpse ? UnderLiquidSignKind.StillBody : UnderLiquidSignKind.LivingBubbles;\n+\t\t\treturn UnderLiquidSignKind.LivingBubbles;   // PLANTED: corpse given living sign\n \t\t}\n \n \t\t/// <summary>Still sign draw scale by body size (clamped for small animals through large creatures).</summary>\n",
   "patch_files": [
@@ -803,7 +803,7 @@
   ],
   "patch_sha": "97f7252e44e05d4d",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "T_WATER_BASED_DAMP_OFFLINE": {
   "at": "2026-12-12T21:07:37Z",
@@ -819,17 +819,17 @@
   "test_blob": "b915ab1d3c8469472e876a633a74ac17c4446c11"
  },
  "T_WORKS_FOOTPRINT_OFFLINE": {
-  "at": "2026-12-06T21:24:02Z",
-  "command": "python3 src/RimMandrake/Utils/selftest_flowworks_stock.py --only WorksFootprint*",
-  "file": "src/RimMandrake/Utils/selftest_flowworks_stock.py",
-  "last": "settings text naming the grade Repaired: worst 1 over limit 0 in 1017 cases; first: RM_MachinerySettings.cs: \"Off (campaign default): industrial scale is found, never built \u2014 a kludged or repaired works can only be raised over its ruin.\"",
+  "at": "2026-12-14T21:02:40Z",
+  "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only WorksFootprint*",
+  "file": "src/RimMandrake/FlowWorks/selftest_flowworks_stock.py",
+  "last": "settings text naming the grade Repaired: worst 1 over limit 0 in 1018 cases; first: RM_MachinerySettings.cs: \"Off (campaign default): industrial scale is found, never built \u2014 a kludged or repaired works can only be raised over its ruin.\"",
   "patch": "diff --git a/src/RimMandrake/FlowWorks/Source/Machinery/RM_MachinerySettings.cs b/src/RimMandrake/FlowWorks/Source/Machinery/RM_MachinerySettings.cs\nindex 5fb5e60460..f4dafc4052 100644\n--- a/src/RimMandrake/FlowWorks/Source/Machinery/RM_MachinerySettings.cs\n+++ b/src/RimMandrake/FlowWorks/Source/Machinery/RM_MachinerySettings.cs\n@@ -270,7 +270,7 @@ namespace RimMandrake.FlowWorks.Machinery\n \t\t\tlist.CheckboxLabeled(\"Ruins come with a damaged pump and a part-filled tank\", ref liquidWorksRuinStockEnabled,\n \t\t\t\t\"On, a ruined works comes with a damaged pump and a tank part full of liquid, so there is something to salvage. Off: empty ruins. Applies to maps made from now on (map generation).\");\n \t\t\tlist.CheckboxLabeled(\"Industrial works may be built anywhere (not only over a ruin)\", ref industrialWorksBuildAnywhere,\n-\t\t\t\t\"Off (campaign default): industrial scale is found, never built \u2014 a kludged or refurbished works can only be raised over its ruin.\");\n+\t\t\t\t\"Off (campaign default): industrial scale is found, never built \u2014 a kludged or repaired works can only be raised over its ruin.\");\n \t\t\tlist.CheckboxLabeled(\"Pipe-net adapters run (Vanilla Expanded pipe nets)\", ref pipeAdaptersEnabled,\n \t\t\t\t\"On, our pipes can join Vanilla Expanded pipe nets through adapters. Off: the two kinds of pipe never connect.\");\n \t\t\tlist.Label(\"Spills: one patch of mess per \" + RM_Volume.FormatLitres(litresPerFilth) + \" of liquid run out onto the ground\", -1f,\n",
   "patch_files": [
    "src/RimMandrake/FlowWorks/Source/Machinery/RM_MachinerySettings.cs"
   ],
   "patch_sha": "ea80a939c094a55a",
   "rc": 1,
-  "test_blob": "ecdb632246123de160f342b464f55bcbb9ce7ca5"
+  "test_blob": "967ef2eb99258cad45522cbaca47dc00e12a7554"
  },
  "sc_canal_film_crops": {
   "at": "2026-12-11T04:58:24Z",
