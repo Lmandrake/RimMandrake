@@ -113,11 +113,65 @@ def t_borrowers_keep_no_copy_of_the_store():
     check(sc.main(["dedupe"]) == 0, "borrowers-keep-no-copy-of-the-store: and 0 when none failed")
 
 
+def t_the_store_keeps_every_object_in_few_packs():
+    """Each refresh and each clone's fetch writes one pack into the store, and gc.auto=0 packs nothing: 2357 packs and
+    65,501 loose objects (54 GB) rolled into 2 packs (12 GB) on Archmagi, 2026-12-13
+    (RIMMANDRAKE_WIN_DISK_ROOM_ON_ARCHMAGI_FLOOR_HIT_ALL_DAY)."""
+    st = sc.store_path()
+    work = BASE / "work"
+    if not hasattr(sc, "repack_store"):
+        check(False, "the-store-keeps-every-object-in-few-packs: scratch_clone has repack_store")
+        return
+    for i in range(6):                                  # six refreshes: six packs, as the live store gains one a fetch
+        (work / ("r%d.txt" % i)).write_text(os.urandom(20000).hex())
+        g("-C", str(work), "add", "-A")
+        g("-C", str(work), "commit", "-q", "-m", "r%d" % i)
+        g("-C", str(work), "push", "-q", str(BASE / "mirror.git"), "HEAD:refs/remotes/origin/main")
+        g("-C", str(st), "-c", "fetch.unpackLimit=1", "fetch", "-q", "--no-tags", str(BASE / "mirror.git"),
+          "+refs/remotes/origin/main:refs/remotes/origin/main")
+    lost = []
+    for i in range(3):                                  # what no ref reaches: a borrower may still read it
+        lone = subprocess.run(["git", "-C", str(st), "hash-object", "-w", "--stdin"], input="packed-%d" % i,
+                              capture_output=True, text=True, check=True).stdout.strip()
+        subprocess.run(["git", "-C", str(st), "pack-objects", "-q", "objects/pack/pack"], input=lone + "\n",
+                       capture_output=True, text=True, check=True)
+        lost.append(lone)
+    loose = subprocess.run(["git", "-C", str(st), "hash-object", "-w", "--stdin"], input="loose and unreachable",
+                           capture_output=True, text=True, check=True).stdout.strip()
+    every = g("-C", str(st), "cat-file", "--batch-all-objects", "--batch-check=%(objectname)").split()
+    packs_before = len(list((st / "objects" / "pack").glob("*.pack")))
+    rec = sc.repack_store()
+    packs_after = len(list((st / "objects" / "pack").glob("*.pack")))
+    check(packs_before >= 8 and packs_after < packs_before / 2 and rec.get("repack_packs_after") == packs_after,
+          "the-store-keeps-every-object-in-few-packs: the store's packs roll up (%d packs before, %d after; %s)"
+          % (packs_before, packs_after, rec))
+    missing = [o for o in every + lost + [loose]
+               if subprocess.run(["git", "-C", str(st), "cat-file", "-e", o]).returncode]
+    check(not missing, "the-store-keeps-every-object-in-few-packs: every object stays, reachable or not (%d of %d gone)"
+          % (len(missing), len(every)))
+    loose_left = int(dict(ln.split(": ") for ln in g("-C", str(st), "count-objects", "-v").splitlines())["count"])
+    check(loose_left == 0, "the-store-keeps-every-object-in-few-packs: no loose object stays loose (%d)" % loose_left)
+    import fcntl
+    with open(st.parent / (st.name + ".repack.lock"), "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        held = sc.repack_store()
+    check("skipped" in str(held.get("repack", "")),
+          "the-store-keeps-every-object-in-few-packs: a second repack while one runs does nothing (%s)" % held)
+    rec = sc.sample()
+    check("repack_packs_after" in rec and not rec.get("repack_error"),
+          "the-store-keeps-every-object-in-few-packs: the hourly sample repacks the store and records it (%s)"
+          % {k: v for k, v in rec.items() if k.startswith("repack")})
+
+
 def main():
     try:
         t_borrowers_keep_no_copy_of_the_store()
     except Exception as e:                  # a crash is a red, named
         check(False, "borrowers-keep-no-copy-of-the-store crashed: %s: %s" % (type(e).__name__, e))
+    try:
+        t_the_store_keeps_every_object_in_few_packs()
+    except Exception as e:                  # a crash is a red, named
+        check(False, "the-store-keeps-every-object-in-few-packs crashed: %s: %s" % (type(e).__name__, e))
     finally:
         shutil.rmtree(BASE, ignore_errors=True)
     print("RESULT: %s" % ("GREEN" if not FAILS else "RED, %d failing" % len(FAILS)))

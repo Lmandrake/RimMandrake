@@ -2,7 +2,8 @@
 
 Code: `dedupe`, `dedupe_targets`, `reaches_store` and `objects_dir` in `src/RimMandrake/Utils/scratch_clone.py`, run
 hourly by `infrastructure/stevedesktop/rm_ssd/rm-pool-room.service` before the room reading. Item:
-`RIMMANDRAKE_SHRINK_STEVEDESKTOP_CLONES_FOUR_FILL_ITS_EIGHTY_GIG`, written 2026-11-26. Each promise has a test of its
+`RIMMANDRAKE_SHRINK_STEVEDESKTOP_CLONES_FOUR_FILL_ITS_EIGHTY_GIG`, written 2026-11-26. `repack_store` in the same file, run by `sample` (rm-objstore.timer,
+hourly), keeps the store's own packs few: item `RIMMANDRAKE_WIN_DISK_ROOM_ON_ARCHMAGI_FLOOR_HIT_ALL_DAY`, 2026-12-13. Each promise has a test of its
 name in `src/RimMandrake/Utils/selftest_scratch_dedupe.py`.
 
 ## The failure
@@ -46,11 +47,18 @@ SteveDesktop's `~/rm` is an 80 GB disk. On 2026-11-26 its hourly room reading sa
   another repo drop the objects the store holds. Each still reads its whole history and its own commit, which the store
   lacks. A repo whose alternates do not reach the store is left as it is. A repo that git cannot repack is reported
   failed, and the others are still done. The command exits 1 when one failed, else 0.
+- **the-store-keeps-every-object-in-few-packs.** `repack_store` rolls the store's small packs and loose objects into
+  geometric packs (`git repack -d --geometric=2`), and every object stays, reachable or not. A second repack while one
+  runs does nothing. The hourly `sample` runs it and records `repack_*` fields, or `repack_error`. Danger: each refresh
+  and each clone's fetch writes one pack with its delta bases appended, and `gc.auto=0` packs nothing; on Archmagi
+  2357 packs and 65,501 loose objects (54 GB) rolled into 2 packs (12 GB) on 2026-12-13.
 
 ## LIMITS
 
 - `DEDUPE_TIMEOUT_S` (900 s per repo) is a hang guard; its danger and evidence are written beside it in
   `scratch_clone.py`.
+- `REPACK_STORE_TIMEOUT_S` (600 s) and the pack window settings `REPACK_STORE_GIT` (to fit the unit's MemoryMax=1G):
+  their dangers and measurements are written beside them in `scratch_clone.py`.
 
 ## PROOF
 

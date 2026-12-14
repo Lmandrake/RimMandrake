@@ -13,6 +13,7 @@ if it was a good idea later."
     scratch_clone.py baseline    time one real full copy of the store, for the time-saved column
     scratch_clone.py report      the verdict table — what the owner reads
     scratch_clone.py dedupe      drop from every borrower the copies of objects the store holds (rm-pool-room.service)
+    scratch_clone.py repack-store  roll the store's small packs and loose objects into geometric packs (sample does it hourly)
 
 The store is /home/mandrake/rm/store.git: a bare repo owned by NO working tree, fed only by
 `git fetch` from /home/mandrake/rm/mirror.git. A scratch clone is `git clone --shared` of it, so
@@ -1648,6 +1649,51 @@ def dedupe(repos: list | None = None) -> dict:
     return rec
 
 
+# ---------------------------------------------------------------- repack the store
+
+# budget: danger=a repack that never returns holds rm-objstore.service (15 min) and its next samples, so the borrower checks
+# budget: stop; longest=45 s (a whole-store roll-up of the rolled store, 941k objects, Archmagi 2026-12-13); 600 s is over 10x
+REPACK_STORE_TIMEOUT_S = 600
+# git reads the packs through small windows, so a whole-store roll-up fits rm-objstore.service's MemoryMax=1G: peak RSS
+# 809 MB with them, 8.5 GB without (pack-objects --all of the store, Archmagi 2026-12-13)
+REPACK_STORE_GIT = ("-c", "pack.threads=2", "-c", "pack.windowMemory=256m", "-c", "core.packedGitLimit=256m",
+                    "-c", "core.packedGitWindowSize=32m")
+
+
+def _store_counts(st: Path) -> dict:
+    out = git("--git-dir", str(st), "count-objects", "-v", timeout=300)
+    c = dict(ln.split(": ", 1) for ln in out.splitlines() if ": " in ln)
+    return {"packs": int(c["packs"]), "loose": int(c["count"]), "kb": int(c["size"]) + int(c["size-pack"])}
+
+
+def repack_store() -> dict:
+    """Roll the store's small packs and its loose objects into geometric packs (`git repack -d --geometric=2`). Every
+    object stays, reachable or not: a geometric roll-up packs every object of the packs it rolls and every loose object,
+    so nothing a borrower reads goes. Each refresh and each clone's --fetch writes one pack with its delta bases appended,
+    and gc.auto=0 packs nothing: 1277 packs in three days; 2357 packs and 65,501 loose objects (54 GB) rolled into 2
+    packs (12 GB) on Archmagi, 2026-12-13 (RIMMANDRAKE_WIN_DISK_ROOM_ON_ARCHMAGI_FLOOR_HIT_ALL_DAY). Its own lock, never
+    the store lock: git keeps a pack that a fetch writes during the roll-up, so no clone waits. -> repack_* fields."""
+    st = store_path()
+    with open(st.parent / (st.name + ".repack.lock"), "w") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return {"repack": "skipped: another repack holds the lock"}
+        before = _store_counts(st)
+        t0 = time.time()
+        try:
+            r = subprocess.run(["git", *REPACK_STORE_GIT, "--git-dir", str(st), "repack", "-d", "--geometric=2", "-q"],
+                               capture_output=True, text=True, timeout=REPACK_STORE_TIMEOUT_S)
+        except subprocess.TimeoutExpired:
+            return {"repack_error": f"git repack ran past {REPACK_STORE_TIMEOUT_S} s"}
+        if r.returncode:
+            return {"repack_error": f"git repack exit {r.returncode}: {r.stderr.strip()[-200:]}"}  # cut-ok: a record line
+        after = _store_counts(st)
+    return {"repack_s": round(time.time() - t0, 1), "repack_packs_before": before["packs"],
+            "repack_packs_after": after["packs"], "repack_loose_before": before["loose"],
+            "repack_freed_mb": round((before["kb"] - after["kb"]) / 1024, 1)}
+
+
 def classify(targets: list[str]) -> str:
     st = os.path.realpath(store_path() / "objects")
     real = [os.path.realpath(t) for t in targets]
@@ -1679,6 +1725,10 @@ def sample() -> dict:
             rec.update(refresh())
         except Exception as e:
             rec["refresh_error"] = str(e)
+        try:
+            rec.update(repack_store())
+        except Exception as e:
+            rec["repack_error"] = str(e)
         own, linked = own_bytes(st)
         rec.update({"store_own_bytes": own, "store_hardlinked_bytes": linked})
         try:
@@ -1797,8 +1847,13 @@ def main(argv=None) -> int:
     k.add_argument("--full", action="store_true")
     for n in ("init", "refresh", "sample", "baseline", "report", "pool"):
         sub.add_parser(n)
+    sub.add_parser("repack-store", help="roll the store's small packs and loose objects into geometric packs (sample does it hourly)")
     sub.add_parser("dedupe", help="drop from every borrower the objects the store holds (rm-pool-room.service, hourly)")
     a = ap.parse_args(argv)
+    if a.cmd == "repack-store":
+        rec = repack_store()
+        print(json.dumps(rec))
+        return 1 if rec.get("repack_error") else 0
     if a.cmd == "dedupe":
         rec = dedupe()
         print(json.dumps({k: v for k, v in rec.items() if k != "skipped"}))
