@@ -119,7 +119,7 @@ More traps for this section: [references/traps.md](references/traps.md) § Run i
   would call bad is never offered to the user, except a picture still REDO after three rounds or split by two UNSUREs, which reaches the user flagged (`delegation_policy.md` §6).
 - A sheet that asks the user to judge the art of a creature shows the canon pictures beside our pictures
   (`rimworld-review-sheets` Rule 0). Full text: `design/RimMandrake/standing_rulings.md` §Canon stands beside every
-  creature picture the user judges.
+  creature picture he judges.
 
 ## Before you trust a decision
 

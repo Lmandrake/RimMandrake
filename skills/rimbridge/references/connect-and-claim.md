@@ -68,7 +68,7 @@ with a paste-the-token step that silently uses last launch's value.
   `rimbridge/` (18), `deepfire/` (8); names in `skills/rimbridge/references/tool_census.txt`.
   49 `jawa/` tools sit behind `JAWA_GM_TOOLS`, so a build without `--gm` should have 498 (arithmetic,
   never read live). This number moves: recount with `python.exe src/RimMandrake/Utils/rimbridge_client.py --list-tools`. The
-  `[JawaBench] ready: N tools` log line counts the companion only (419 from source), not the bridge.
+  `[JawaBench] ready: N tools` log line counts the companion only (471 `[Tool]` attributes in its source on 2026-12-14), not the bridge.
 
 **Drive it as a library, never through `--json` on the command line.** Debug
 action paths contain backslashes and die twice through bash then JSON.

@@ -119,7 +119,7 @@ Step 4 is not to be had now: raid tests are paused, and the cheapest test that d
 
 Say which step the scene uses, and in one line why not a lighter one. Trying every lighter step first is not required. A
 scene that shows a mechanism says which of the mod's decisions its force steps past. The scene shows nothing about those
-decisions. The kinds of live scene and the seven outcomes of a run: `skills/live-debugging-proof-harness/SKILL.md` §The
+decisions. The kinds of live scene and the eight outcomes of a run: `skills/live-debugging-proof-harness/SKILL.md` §The
 scene contract.
 
 ## The helper does the whole clean-stage in one call

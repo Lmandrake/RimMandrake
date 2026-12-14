@@ -121,7 +121,7 @@ find "<Steam>/steamapps/common/RimWorld/Mods" -newermt "<process StartTime>" -ty
 🔴 **For a map-generation def, the bar is higher still: a cold load is necessary but not sufficient — the map must be GENERATED after it.** A `GenStepDef` or `terrainPatchMaker` runs at map-gen only, so loading a save made by the old process shows the old result forever.
 **Generalises to:** every long-lived process that reads configuration once — and to the general shape *"I verified the artifact, not the consumer"*. When a fix is deployed while the thing under test is already running, **the disk is not the system under test.** Ask what time the consumer last read it, and treat a post-launch deploy as a scheduled change, not a live one.
 
-**The three-command check** *(moved from `SKILL.md` §6b, 2026-08-14; the rule
+**The three-command check** *(moved from `SKILL.md` §6 (then §6b), 2026-08-14; the rule
 stayed there, this is the recipe)*:
 
 ```bash

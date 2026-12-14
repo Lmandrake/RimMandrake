@@ -5,7 +5,7 @@ description: "Use before ANY act on SteveDesktop (the second machine; games Stev
 
 # Using SteveDesktop
 
-The full reference is `infrastructure/stevedesktop/RUNBOOK.md`. Read its section "~/rm lives on its own disk on the NVMe"
+The full reference is `infrastructure/stevedesktop/RUNBOOK.md`. Read its section "~/rm and ~/rmbig live on their own disks on the NVMe"
 before any act on a disk there. This skill holds the laws that an agent breaks when it has not read that section.
 
 ## The law of the two disks
@@ -14,7 +14,7 @@ SteveDesktop has one fast disk and one slow disk.
 
 | disk | what it is | room | what lives there |
 |---|---|---|---|
-| `C:` | the only NVMe (931 GB) | nearly full, with Steve's own files | `C:\WSL\rmssd\rm.vhdx`: an 80 GiB fixed disk, mounted in WSL at `~/rm` |
+| `C:` | the only NVMe (931 GB) | nearly full, with Steve's own files | `C:\WSL\rmssd\rm.vhdx`: an 80 GiB fixed disk, mounted in WSL at `~/rm`; `C:\WSL\rmssd\rmbig.vhdx`: a 300 GiB fixed disk, mounted at `~/rmbig` |
 | `D:` | a 14 TB SATA hard disk | thousands of GB free | the WSL root volume (`D:\WSL\Ubuntu\ext4.vhdx`), the games' instance folders, backups |
 
 - **Nothing that work reads or writes all the time goes to `D:`, to `/` or to `Z:`, unless `work_disk.py` places its

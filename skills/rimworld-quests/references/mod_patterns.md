@@ -201,7 +201,7 @@ DLL** and match.
 Two defs, one patch, one bridge tool. All deployed. **None seen working in game.**
 
 ### `Jawa_TheClaim` — the quest
-`D:\Luke\dev\RimMandrake\src\Jawa\Jawa_Patches\Defs\QuestScriptDefs\Jawa_TheClaim.xml`
+`D:\Luke\dev\RimMandrake\src\RimUtinni\UtinniPatches\Defs\QuestScriptDefs\Jawa_TheClaim.xml` (defName `RUT_Jawa_TheClaim`)
 (223 lines; present in the deployed copy at `…\RimWorld\Mods\Jawa_Patches\…` — checked).
 
 Shape: `Util_AdjustPointsForDistantFight` → `GetMap(canBeSpace)` → accept-letter →
@@ -230,10 +230,10 @@ matches in `Assembly-CSharp.dll`. Core-only — DLC files are cited for *provena
 never as a dependency, so no DLC change can orphan it.
 
 ### `Jawa_ClaimRumour` — the on-demand trigger
-`D:\Luke\dev\RimMandrake\src\Jawa\Jawa_Patches\Defs\ThingDefs_Items\Jawa_ClaimRumour.xml`
+`D:\Luke\dev\RimMandrake\src\RimUtinni\UtinniPatches\Defs\ThingDefs_Items\Jawa_ClaimRumour.xml` (defName `RUT_Jawa_ClaimRumour`)
 (95 lines). A usable item that gives the quest and destroys itself:
 `CompProperties_Usable(useJob UseItem)` + `CompProperties_UseEffectDestroySelf` +
-`CompProperties_UseEffectGiveQuest(quest Jawa_TheClaim)`.
+`CompProperties_UseEffectGiveQuest(quest RUT_Jawa_TheClaim)`.
 
 Header claims: the pattern was **borrowed from Space Tower's `ST_TowerMap`**, not
 invented; every comp verified against a shipping def (`CompProperties_Usable` and the
@@ -246,11 +246,11 @@ load-budget one: a root-selected quest fires on the storyteller's cadence, and a
 a gate.
 
 ### `BTDGravshipQuest_GrammarFix.xml` — the patch
-`D:\Luke\dev\RimMandrake\src\Jawa\Jawa_Patches\Patches\BTDGravshipQuest_GrammarFix.xml` —
+`D:\Luke\dev\RimMandrake\src\RimMandrake\MandrakePatches\Patches\BTDGravshipQuest_GrammarFix.xml` —
 the repo's worked example of failure mode 1.
 
 ### `jawa/fire_quest` — the bridge tool
-`D:\Luke\dev\RimMandrake\src\RimMandrake\bridgetools\JawaBench.BridgeTools\JawaBenchTerrainTools.cs:3310-3380`.
+`D:\Luke\dev\RimMandrake\src\RimMandrake\bridgetools\JawaBench.BridgeTools\JawaBenchTerrainTools.cs` method `FireQuest` (lines 4315-4477 on 2026-12-14).
 Calls `QuestUtility.GenerateQuestAndMakeAvailable(QuestScriptDef, float)`,
 IL-confirmed to reach `QuestManager::Add`, and **reads the quest back out of
 `QuestManager`** because a method returning is not evidence. 🔴 **Built, deployed,
@@ -263,7 +263,7 @@ never run.**
 | # | symptom | cause | catch it offline |
 |---|---|---|---|
 | 1 | Quest fires and is playable but its **description is broken**: reported as completely empty in our live pass; in the 1.6 source, `ERR: ` and the first raw rule (`GrammarResolver.ResolveUnsafe`). Log: `Grammar unresolvable. Root 'questDescription'`. | **Square brackets in a rule string are a grammar symbol reference.** `[BTD] Gravship Blueprints Quest` makes the resolver look for a rule named `BTD`. **One unresolvable symbol fails the WHOLE rule — it does not degrade to plain text.** | `grep -n '\['` every `rulesStrings` you write or adopt. Worked fix + verbatim resolution trace: `…\Jawa_Patches\Patches\BTDGravshipQuest_GrammarFix.xml` |
-| 2 | Quest appears in the Quests tab but **Accept is greyed out** — only while the colony is on a space map. | `everAcceptableInSpace` unset ⇒ `QuestGen.Generate` attaches `AcceptanceRequirementNotSpace` (string `QuestNotSpace`). **Core's own `OpportunitySite_ItemStash` omits the field, and so do most vanilla quests.** | `grep -L everAcceptableInSpace` your quest defs. 🔴 **In a gravship campaign this is invisible in testing** — a ground colony sees the quest work perfectly. Standing rule: `design\Jawa\worldbuilding\v1_quest_the_claim.md:106-193` |
+| 2 | Quest appears in the Quests tab but **Accept is greyed out** — only while the colony is on a space map. | `everAcceptableInSpace` unset ⇒ `QuestGen.Generate` attaches `AcceptanceRequirementNotSpace` (string `QuestNotSpace`). **Core's own `OpportunitySite_ItemStash` omits the field, and so do most vanilla quests.** | `grep -L everAcceptableInSpace` your quest defs. 🔴 **In a gravship campaign this is invisible in testing** — a ground colony sees the quest work perfectly. Standing rule: `git show 5aa4f04312:design/Jawa/worldbuilding/v1_quest_the_claim.md` lines 106-193 (the file moved) |
 | 3 | You make a quest space-acceptable and nothing changes on the storyteller path. | `GiveQuest_Random` is tagged `targetTags World`, and `World.Tile` is `PlanetTile::Invalid`, so **both `CanQuestOccurOnTile` overloads return true on their first branch — the layer checks are dead code there.** `autoAccept` skips the requirement too. | Same file, 141–159. Do not attribute a symptom to a filter that never runs. |
 | 4 | A `PatchOperationReplace` on another mod's quest throws a **red error every launch** once that mod is unsubscribed or fixed upstream. | An unmatched xpath in an unguarded operation always throws. | Wrap in `PatchOperationFindMod`. ⚠️ **`FindMod` matches the mod NAME, not the packageId** — read it from that mod's `About.xml`, never guess. Rationale: `BTDGravshipQuest_GrammarFix.xml:74-88` |
 | 5 | 🔴 **Your census of a Workshop mod's quests is 3–8× too high.** | The mod ships `1.1/ 1.3/ 1.4/ 1.5/ 1.6/` folders each holding the same defs. Reunion looks like 25 quest defs; it has **5**. Romance On The Rim looks like 30; it has **13**. | Count only what the running version loads — skip any `1.[0-5]` path component and read `loadFolders.xml` when present. ⚠️ Counts may still include abstract `ParentName` base defs, so playable quests can be fewer than the tag count. |
@@ -283,10 +283,10 @@ never run.**
 | what it settles | path |
 |---|---|
 | **CQF's complete capability surface** — 4 building blocks, 4 `SpawnType` triggers, all 21 `CQFAction` verbs, conditions, signals, required-items, 7 quest shapes, and the tradeoffs vs save-editing | `D:\Luke\dev\RimMandrake\vendor\wisdom\cqf_quest_types_explainer.md` |
-| **The space-acceptance ruling, campaign-wide** — mechanism, the IL-level refinement ("friction, not silence"), and the ⛔ *do not sweep 200 vanilla quest defs* decision | `D:\Luke\dev\RimMandrake\design\Jawa\worldbuilding\v1_quest_the_claim.md` §106-193 |
+| **The space-acceptance ruling, campaign-wide** — mechanism, the IL-level refinement ("friction, not silence"), and the ⛔ *do not sweep 200 vanilla quest defs* decision | moved file; read it with `git show 5aa4f04312:design/Jawa/worldbuilding/v1_quest_the_claim.md` lines 106-193 |
 | **What Cherry Picker does to a `QuestScriptDef`**, and that it does nothing to an existing save | deleted file; read it with `git show d3487d7b3f^:infrastructure/archive/2026-08-13_mechanoid_removal_study.md` lines 100-180 |
 | **The `questScriptDef`-referenced-by-`IncidentDef` gate** in the cherry-pick builder | `D:\Luke\dev\RimMandrake\src\RimMandrake\Utils\cherrypick_build.py:30,166-180,300` |
-| **The grammar-bracket failure with verbatim log trace**, and the guarded-patch rationale | `D:\Luke\dev\RimMandrake\src\Jawa\Jawa_Patches\Patches\BTDGravshipQuest_GrammarFix.xml` |
+| **The grammar-bracket failure with verbatim log trace**, and the guarded-patch rationale | `D:\Luke\dev\RimMandrake\src\RimMandrake\MandrakePatches\Patches\BTDGravshipQuest_GrammarFix.xml` |
 | **Row 3's gate, and why "blocked on a human" was the wrong conclusion** | `D:\Luke\dev\RimMandrake\infrastructure\state\V1_CHAIN.md` |
 | **The step-by-step in-game verification script** for rumour → quest (3 screenshots; PASS = any end state) | `D:\Luke\dev\RimMandrake\infrastructure\state\TEST_PLAN.md:103-118` |
 | `rimworld/right_click_cell` **is measured broken** — reports success, does nothing; why the float-menu route needed replacing | `D:\Luke\dev\RimMandrake\skills\rimbridge\references\traps.md` |
@@ -311,7 +311,7 @@ duplicating into it.
   separated per mod.
 - **How much of this campaign is spent on the Orbit layer** is unmeasured, and it
   decides whether failure mode 2 is an annoyance or a campaign stopper. Owner-level
-  question, flagged in `v1_quest_the_claim.md:161-180`.
+  question, flagged in `git show 5aa4f04312:design/Jawa/worldbuilding/v1_quest_the_claim.md` lines 161-180.
 - **CQF's editor palette has never been opened**, and no quest has been authored with
   it here. The installed 1.6 DLL's class names match the `-Old-src` explainer, but the
   UI surface is unverified — and `Mlie.DungeonPack` (ws 3765496911) should be read

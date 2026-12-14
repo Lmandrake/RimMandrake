@@ -12,7 +12,7 @@ JawaBench DLL, which adds tools to the bridge.
 To drive the bridge with tools that exist, use the `rimbridge` skill. This skill is about *making it able to do more*.
 
 **You do not need permission to add a generic bridge tool for a thing that Python cannot control or measure today.** Build
-the bridge tool, test first. File a ticket for it only with the test-2 evidence (the list under test 2 of `CLAUDE.md` §Touching code has a cost). Tests, scene steps and verdicts stay in Python (§3, rule 11).
+the bridge tool, test first. File a ticket for it only with the test-2 evidence (the Test-2 evidence list in `design/RimMandrake/standing_rulings.md` §Touching code has a cost; if you see it, do it). Tests, scene steps and verdicts stay in Python (§3, rule 11).
 The user's words: `design/RimMandrake/standing_rulings.md` §What Python cannot reach goes into the bridge's C#.
 
 ---
@@ -128,7 +128,7 @@ public static async Task<object> ThingDo(
     CancellationToken cancellationToken,
     [ToolParameter(Description = "...")] string thing = null)
 {
-    return await ctx.MainThread.InvokeAsync(() =>
+    return await ctx.OnMain(() =>
     {
         if (Find.CurrentMap == null) return Fail("No current map.");
         // ... every line that touches game state lives inside here, and nothing else does
@@ -138,8 +138,10 @@ public static async Task<object> ThingDo(
 ```
 
 🔴 **Thread affinity is the whole game.** The bridge invokes companion methods **off** RimWorld's main thread. Code that
-touches a Map or a Pawn from there races the simulation and the renderer. **Everything inside `ctx.MainThread.InvokeAsync`, nothing
-outside it.** Always pass `cancellationToken` to `InvokeAsync` ([references/traps.md](references/traps.md) § 3).
+touches a Map or a Pawn from there races the simulation and the renderer. **Everything inside `ctx.OnMain`, nothing
+outside it.** Always pass `cancellationToken` to `ctx.OnMain`. Never call `ctx.MainThread.InvokeAsync` directly:
+`src/RimMandrake/bridgetools/selftest_main_queue.py` fails a direct call. A cleanup or restore that must run after the
+caller gave up goes through `ctx.OnMainEvenIfCancelled` (`JawaBenchMainQueue.cs`; [references/traps.md](references/traps.md) § 3).
 
 📌 *Provenance, because this skill's whole thesis is that received wisdom is the enemy:* the "Unity corrupts rather than
 throwing" claim is in the header comment of `JawaBenchTerrainTools.cs`. The claim is **asserted from the RimBridge SDK

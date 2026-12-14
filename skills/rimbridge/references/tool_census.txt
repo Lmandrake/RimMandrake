@@ -1,5 +1,7 @@
 # Live tools/list, 2026-11-01T00:12Z UTC, --gm JawaBench build deployed 2026-10-26: 547 tools.
 # Recount: python.exe src/RimMandrake/Utils/rimbridge_client.py --list-tools --yes-i-know-this-is-live
+# 2026-12-14: jawa/bill_add_legacy and jawa/canal_dig removed (deleted in 87ba7a4136). The companion source now
+# declares 463 jawa/ tools; 54 of them are not in this list. Recount live for the full list.
 deepfire/add_coat
 deepfire/comp_coats
 deepfire/debug_workgiver
@@ -30,7 +32,6 @@ jawa/av_effect
 jawa/awareness
 jawa/battery_set
 jawa/bill_add
-jawa/bill_add_legacy
 jawa/bill_list
 jawa/bill_remove
 jawa/biome_art_audit
@@ -40,7 +41,6 @@ jawa/bridge_arg_report
 jawa/build_batch
 jawa/build_check
 jawa/canal_cell_report
-jawa/canal_dig
 jawa/caravan_create
 jawa/caravan_form_exit
 jawa/cathedral_attitude_set_stage

@@ -69,7 +69,7 @@ python3 src/RimMandrake/rimflow/game_lock.py release ArchBig
   lock is `archmagi`, the default.
 - **ArchSmall** is its own install on Archmagi (`D:\ClaudeWork\rimmandrake\instances\b\game`). Its bridge port is 5175.
   Its lock is `archmagi.b`.
-- **Steve1** and **Steve2** are the SteveDesktop games. Those two games take work through `infrastructure/stevedesktop/RUNBOOK.md`.
+- **Steve1**, **Steve2** and **Steve3** are the SteveDesktop games. Those three games take work through `infrastructure/stevedesktop/RUNBOOK.md`.
 - To drive ArchSmall, first run `eval "$(python3 src/RimMandrake/Utils/game_instance.py env ArchSmall)"`. The bridge
   client, `game_paths` and the driver lock all follow that command. Name ArchSmall in the claim too
   (`game_lock.py claim ArchSmall`, or `--host ArchSmall` for `rimflow bridge`).

@@ -112,7 +112,7 @@ Either failure costs the load.
 🔴 **The route DISCARDS the current map without further warning.** `rimworld/go_to_main_menu` drops the game, and
 anything that another seat left on the old map is gone. **Before you
 call `go_to_main_menu` or `start_debug_game_ready`, read the driver lock:**
-`python3 src/RimMandrake/rimflow/game_lock.py query` (ArchBig and ArchSmall; the test lane drives Steve1 and Steve2). Do
+`python3 src/RimMandrake/rimflow/game_lock.py query` (ArchBig and ArchSmall on Archmagi; Steve1, Steve2 and Steve3 on SteveDesktop). Do
 not call them while another process drives that game.
 
 The result is an ordinary map: spawn, build, paint terrain, set the time, take a screenshot.

@@ -339,7 +339,7 @@ There are several games. Each game has its own lock, and one holder at a time:
 |---|---|---|
 | ArchBig | Steam's install on Archmagi, with the full list | `archmagi` (the default) |
 | ArchSmall | its own install on Archmagi | `archmagi.b` |
-| Steve1, Steve2 | the games on SteveDesktop | `stevedesktop`, `stevedesktop.b` |
+| Steve1, Steve2, Steve3 | the games on SteveDesktop | `stevedesktop`, `stevedesktop.b`, `stevedesktop.c` |
 
 - Every `bridge` verb takes `--host <lock>`, a game name or a lock key, except `give` (ArchBig only).
   `RM_GAME_INSTANCE=b` with no `--host` means the ArchSmall of this machine.

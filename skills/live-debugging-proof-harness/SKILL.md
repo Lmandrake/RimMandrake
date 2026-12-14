@@ -247,19 +247,22 @@ opportunity at the deciding moment (example: the carrier stands inside the blast
 |---|---|---|
 | A, deterministic | the scene makes a valid opportunity on demand, and the result is not random | one valid run decides PASS or FAIL; never "4 of 5" |
 | B, stochastic | after a sincere attempt at control, the opportunity is still uncertain | one SUCCESS passes, with no MOD FAILURE and no UNRESOLVED run on the same claim and build; all budgeted runs done with no SUCCESS is INCONCLUSIVE |
-| B, random by design | the result is a yield or a drop chance | X successes in Y valid opportunities; X and Y come from the intended yield and the testing budget, and are written before the first run; check the rate itself offline where possible; a scene that ends short of X is held, and the Conductor decides (below) |
+| B, random by design | the result is a yield or a drop chance | X successes in Y valid opportunities; X and Y come from the intended yield and the testing budget, and are written before the first run; check the rate itself offline where possible; a shortfall is decided by the scene's `x_of_y_mark`, and only an unmarked shortfall goes to the Conductor (below) |
 | C, hunt | a fault that shows only sometimes | looks for evidence of failure; temporary; never part of a mod's final acceptance tests |
 
 - Tag B names the things that spoil the run, what was tried to control each, and why that was not enough. The budget of
   runs stands on the scene before the first run.
-- A scene that ends short of its X of Y escalates to the Conductor. Stop running the scene. Do not change X or Y. The
+- Before the first run, the scene contract marks X as `needed` or `guard` (`x_of_y_mark`). A shortfall then decides
+  itself: `needed`, the scene does not pass (MOD FAILURE); `guard`, the shortfall is recorded and the scene's other
+  readings decide. Do not change X or Y.
+- Only a scene with no `x_of_y_mark` that ends short of its X of Y escalates to the Conductor. Stop running the scene. The
   pipeline writes one line marked RAISE FIRST in the Conductor log, and a note with the same text on the ledger item of
   the mod's in-game run. The scene's pass is held until the Conductor records one of two calls
   with `src/RimMandrake/rimflow/shortfall.py call`: the mod needs X of Y (the scene reads MOD FAILURE), or X was a guess (a new X goes on the scene, the scene is judged again, and the opportunities already run on the same build count).
 - Tag C names the symptom, how often it was seen in how many opportunities, and where the trace is.
 - A tag never removes a recorded run. Never tag B on a guess.
 
-**A run ends in one of seven outcomes. Keep them apart.**
+**A run ends in one of eight outcomes. Keep them apart.**
 
 | outcome | the record shows | row (`rows.jsonl`; one row per run; write `outcome` beside the verdict) |
 |---|---|---|
@@ -270,12 +273,13 @@ opportunity at the deciding moment (example: the carrier stands inside the blast
 | APPARATUS FAULT | our script, our tool or our staging spoiled the run | UNMEASURED; add class HARNESS or SITE only when the check or the scene itself is wrong |
 | UNRESOLVED | something went wrong and nobody knows why; or the mod could have spoiled the opportunity | UNMEASURED: the exit holds the pass, in any later visit too, until someone adds `classed` to the row: `{"outcome", "why" (six words at least), "by"}` |
 | COULD NOT LOOK | no reading | UNMEASURED |
+| TO HIS EYE | every program reading passes; no error or unresolved cause remains; his brief look decides the remaining taste, tuning, art or behaviour | verdict TO HIS EYE; only an independent judge or the Conductor grants it, with `to_his_eye.py grant` (`design/specs/2026-12-10-to-his-eye/boundary.md`) |
 
 - Only SUCCESS speaks for the mod. No other outcome needs a later pass to cancel it.
 - An ENVIRONMENT FAULT needs a record: the spoiling thing, and why the mod could not have caused it. No record means
   UNRESOLVED. Example: a carrier walked out of the blast before it fired. The job trace shows that the carrier left for
   food. This run is an ENVIRONMENT FAULT. With no trace, the run is UNRESOLVED.
-- The tag is on the scene in `design/concepts/<Mod>/version/test_table.json`: `tests.<id>.test_kind`, `tag_evidence`, `budget`, `x_of_y`. The Stage 6 exit
+- The tag is on the scene in `design/concepts/<Mod>/version/test_table.json`: `tests.<id>.test_kind`, `tag_evidence`, `budget`, `x_of_y`, `x_of_y_mark`. The Stage 6 exit
   reads the tags and the outcomes, and it works out INCONCLUSIVE itself (`src/RimMandrake/rimflow/live_kinds.py`; page
   `design/specs/2026-11-23-live-kinds-exit-reader/boundary.md`). A row with no `outcome` is read by its verdict and class.
 
