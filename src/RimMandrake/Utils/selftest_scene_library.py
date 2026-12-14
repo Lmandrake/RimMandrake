@@ -1425,6 +1425,120 @@ def t_trace_append_does_not_read_completed_history_again():
         must(len(world.read_trace(folder, "writer", "old")) == 100, "old trace could not be replayed")
 
 
+class _RefusingDrive:
+    """open() of scene_world, with the drive's refusal planted: the n-th read or write of the files it opens raises
+    OSError ENOMEM, as a 9p read or write of /mnt/c and /mnt/d does while the kernel cannot hand out its 64 kB buffer
+    ('page allocation failure: order:4' in p9_fcall_init: 22 python reads, writes and listings in 2.7 h on Archmagi,
+    2026-12-13; a range visit lost a check to 'jawa/safe_advance: OSError: [Errno 12] Cannot allocate memory')."""
+
+    def __init__(self, refuse_at, times=1, err=12, half_write=False):
+        self.refuse_at, self.times, self.err, self.half_write = set(refuse_at), times, err, half_write
+        self.ops, self.refused = 0, 0
+
+    def _op(self):
+        self.ops += 1
+        if self.ops in self.refuse_at or (self.refused and self.refused < self.times):
+            self.refused += 1
+            raise OSError(self.err, os.strerror(self.err))
+
+    def __call__(self, path, mode="r", **kw):
+        drive, real = self, open(path, mode, **kw)
+
+        class Stream:
+            def __enter__(self): return self
+            def __exit__(self, *a): real.close()
+            def seek(self, *a): return real.seek(*a)
+            def read(self, *a):
+                drive._op()
+                return real.read(*a)
+            def __iter__(self):
+                for line in real:
+                    drive._op()
+                    yield line
+            def write(self, text):
+                if drive.half_write and drive.ops + 1 in drive.refuse_at:
+                    real.write(text[:len(text) // 2]); real.flush()
+                drive._op()
+                return real.write(text)
+        return Stream()
+
+
+def t_a_drive_refusal_is_waited_out():
+    _a_trace_read_that_the_drive_refuses_once_is_read_again_whole()
+    _a_file_write_that_the_drive_refuses_once_is_written_again_whole()
+
+
+def _a_trace_read_that_the_drive_refuses_once_is_read_again_whole():
+    from pathlib import Path
+
+    def world_of(folder):
+        path = Path(folder) / "tps_stamp_writer_1.jsonl"
+        path.write_text("".join(trace_line("old", seq) for seq in range(40)) + "".join(trace_line("new", seq) for seq in range(40, 60)),
+                        encoding="utf-8")
+        return scene_world.RealWorld(), path
+
+    waits = []
+    with patch.object(scene_world.time, "sleep", waits.append):
+        # a first read of the file, refused at each of its lines in turn
+        for at in (1, 2, 17, 41, 60):
+            with tempfile.TemporaryDirectory() as folder:
+                world, _ = world_of(folder)
+                with patch.object(scene_world, "open", _RefusingDrive([at]), create=True):
+                    rows = world.read_trace(folder, "writer", "new")
+                must([r["seq"] for r in rows] == list(range(40, 60)), "a read refused at line %d gave %s" % (at, [r["seq"] for r in rows]))
+                must([r["seq"] for r in world.read_trace(folder, "writer", "old")] == list(range(40)), "after a refusal at line %d the other run is not whole" % at)
+        # a read of an indexed run (the span read), and of rows appended since, each refused once
+        for at in (1, 2, 3):
+            with tempfile.TemporaryDirectory() as folder:
+                world, path = world_of(folder)
+                must(len(world.read_trace(folder, "writer", "old")) == 40, "the first read is not whole")
+                with path.open("a", encoding="utf-8") as stream:
+                    stream.write("".join(trace_line("new", seq) for seq in range(60, 65)))
+                with patch.object(scene_world, "open", _RefusingDrive([at]), create=True):
+                    rows = world.read_trace(folder, "writer", "new")
+                must([r["seq"] for r in rows] == list(range(40, 65)), "an indexed run refused at read %d gave %s" % (at, [r["seq"] for r in rows]))
+        must(waits and all(w > 0 for w in waits), "a refused read was not waited out: %s" % waits)
+        # a drive that goes on refusing is could-not-look, by name; another error of the drive is not waited out
+        with tempfile.TemporaryDirectory() as folder:
+            world, _ = world_of(folder)
+            with patch.object(scene_world, "open", _RefusingDrive([1], times=10 ** 6), create=True):
+                try:
+                    world.read_trace(folder, "writer", "new")
+                    must(False, "a drive that refuses every read gave rows")
+                except scene.Fault as e:
+                    must(e.name == "COULD_NOT_LOOK" and "ENOMEM" in str(e.detail), "a drive that refuses every read: %s %s" % (e.name, e.detail))
+            n = len(waits)
+            with patch.object(scene_world, "open", _RefusingDrive([1], err=5), create=True):
+                try:
+                    world.read_trace(folder, "writer", "new")
+                    must(False, "an input/output error gave rows")
+                except OSError as e:
+                    must(e.errno == 5 and len(waits) == n, "an input/output error was waited out or renamed: %s" % e)
+
+
+def _a_file_write_that_the_drive_refuses_once_is_written_again_whole():
+    waits = []
+    with patch.object(scene_world.time, "sleep", waits.append), tempfile.TemporaryDirectory() as folder:
+        world = scene_world.RealWorld()
+        whole = os.path.join(folder, "trace.jsonl")
+        with patch.object(scene_world, "open", _RefusingDrive([1], half_write=True), create=True):
+            world.save(whole, "one\ntwo\n")
+        must(open(whole).read() == "one\ntwo\n", "a refused whole write left %r" % open(whole).read())
+        book = os.path.join(folder, "receipts.jsonl")
+        world.save(book, '{"n": 1}\n', append=True)
+        with patch.object(scene_world, "open", _RefusingDrive([1], half_write=True), create=True):
+            world.save(book, '{"n": 2}\n', append=True)
+        must(open(book).read() == '{"n": 1}\n{"n": 2}\n', "a refused append left %r" % open(book).read())
+        must(len(waits) == 2, "the two refused writes were waited out %d time(s)" % len(waits))
+        with patch.object(scene_world, "open", _RefusingDrive([1], times=10 ** 6), create=True):
+            try:
+                world.save(book, '{"n": 3}\n', append=True)
+                must(False, "a drive that refuses every write wrote")
+            except OSError as e:
+                must(e.errno == 12, "a drive that refuses every write: %s" % e)
+        must(open(book).read() == '{"n": 1}\n{"n": 2}\n', "a write that never passed left a part: %r" % open(book).read())
+
+
 def t_trace_scene_breach_keeps_its_payload_kind():
     from pathlib import Path
 
@@ -1650,6 +1764,7 @@ def main():
             t_an_absent_stage_record_leaves_no_diagnostic, t_an_unreadable_stage_record_is_reported,
             t_trace_append_does_not_read_completed_history_again, t_trace_poll_keeps_partial_rows_and_follows_rotation,
             t_trace_scene_breach_keeps_its_payload_kind,
+            t_a_drive_refusal_is_waited_out,
             t_act_explode_sends_explosion_at, t_act_tune_writes_settings_and_extensions,
             t_act_draft_fire_excavate_vent_gas_and_counts, t_act_damage_allows_explicit_player_target,
             t_a_humanlike_cast_is_the_fixed_cast,

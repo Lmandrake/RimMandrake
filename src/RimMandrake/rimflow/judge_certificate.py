@@ -1577,6 +1577,14 @@ def _red_seen(root, mod, test_id, patch, runner, now):
     # a scene library check (`scene.py accept`) refuses a tree that differs from its commit (REFUSED TREE_NOT_CLEAN, exit 3),
     # so any fault planted here reads non-zero without the scene running, and accept exits 0 on a scene that prints FAIL:
     # neither exit says anything about the fault (ExplosiveKnockback visit 3, 2026-11-26)
+    # a `bridge:` command is a note for the in-game driver, not a command a shell runs: the shell answers 127 with the fault
+    # or without it ('bridge:: command not found'), so this path can record no red of it (49 such commands in three test
+    # tables and no record of one, 2026-12-13). Its red is a planted run in the game, written on the check's row.
+    if str(t.get("command") or "").lstrip().startswith("bridge:"):
+        return {"ok": False, "why": "did not run: %s has a `bridge:` command, which the in-game driver runs and no shell can "
+                "(exit 127 with the fault or without it); prove its red by a planted run in the game (the visit's planter, a "
+                "mod settings row off or a faulted mod deployed) and write that reading on the row's repair.planted "
+                "(maturation.py live-row); nothing recorded" % test_id}
     if re.search(r"scene\.py['\"]?\s+accept\b", str(t.get("command") or "")):
         return {"ok": False, "why": "did not run: %s runs `scene.py accept`, which refuses a tree a planted fault has changed "
                 "(TREE_NOT_CLEAN, exit 3) and exits 0 on a scene that prints FAIL; prove the scene red with its own "

@@ -1280,6 +1280,64 @@ def air_heat_waits_from_the_tick_it_reads():
         assert row["verdict"] == "PASS", "a clock that stops %d tick(s) late: %s" % (over, row)
 
 
+def the_moving_shade_is_read_in_the_tick_of_its_refresh():
+    """The mod writes a creature's moving shade once in 60 ticks, from the cell the creature stands on in the tick that
+    ends on TicksGame % 60 == 30 (RM_MapComponent_ShadeGrid.MapComponentTick, MovingShadeRefreshTicks), and a harrok
+    wanders. A scene that reads the harrok's cell at any other tick reads a cell the harrok stepped onto after the last
+    refresh, and the lee still lies by the cell before it: "readout mismatches: moving->''" on the real build (DirectSun
+    rehearsal 8 on ArchSmall, 2026-12-13; the visit after it read 3 of 3). The world below keeps the mod's order: every
+    tick the harrok may step, then the refresh; the scenes that read a harrok's lee must read PASS at every start tick."""
+    class Stepping(Fake):
+        every = 29                          # ticks between two steps of the wandering harrok (about a cell in 27 ticks)
+        def __init__(s, phase, off):
+            Fake.__init__(s); s.clock += phase; s.off = off; s.lee_at = {}; s.side = {}
+        def call(s, tool, **kw):
+            c0 = s.clock
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/spawn_pawn':
+                for h in s.harroks: s.lee_at.setdefault(h, s.pos[h])     # a spawned caster is written at once
+            if tool == 'jawa/safe_advance':
+                # an ordered walk holds the harrok until it arrives; from there it wanders again
+                walking = {pid for pid, path in getattr(s, 'walk', {}).items() if s.pos.get(pid) != path[-1]}
+                s.walk = {pid: path for pid, path in getattr(s, 'walk', {}).items() if pid in walking}
+                for c in range(c0 + 1, s.clock + 1):
+                    if (c + s.off) % s.every == 0:
+                        for h in s.harroks:
+                            if h in s.pos and h not in walking:
+                                d = 1 if not s.side.get(h) else -1    # a step across the sun, there and back
+                                s.side[h] = not s.side.get(h); s.pos[h] = (s.pos[h][0], s.pos[h][1] + d)
+                    if c % 60 == 30:
+                        s.lee_at = {h: s.pos[h] for h in s.harroks if h in s.pos}
+            return r
+        def cell(s, c):
+            real = s.pos; s.pos = dict(real, **s.lee_at)
+            try:
+                return Fake.cell(s, c)
+            finally:
+                s.pos = real
+    # the toy can show the fault: a harrok that stepped since the refresh has no lee by its cell
+    g = Stepping(0, 0)
+    g.call('jawa/spawn_pawn', kindDef='RM_Harrok', x=20, z=20, count=1)
+    g.call('jawa/safe_advance', ticks=(30 - g.clock) % 60 + 29)
+    (h,) = g.harroks
+    here = g.pos[h]
+    assert here != g.lee_at[h] and not g.cell((here[0] + 1, here[1]))['cause'], "the toy harrok did not outrun its lee: %s %s" % (here, g.lee_at)
+    g.call('jawa/safe_advance', ticks=(30 - g.clock) % 60)
+    here = g.pos[h]
+    assert g.cell((here[0] + 1, here[1]))['cause'] == 'moving shade', "the toy lee is not by the harrok in the refresh tick"
+    bad = []
+    for name in ("scene_readouts_name_cause", "scene_creature_lee_moves"):
+        chain = dict(M.suite.chains)[name]
+        for phase in range(0, 60, 7):
+            for off in range(Stepping.every):
+                t = TestContext(Stepping(phase, off))
+                with SE._VirtualClock(), contextlib.redirect_stdout(io.StringIO()):
+                    chain(t)
+                bad += ["%s/%s start tick +%d step offset %d: %s %s" % (name, c.name, phase, off, c.verdict, str(c.detail)[:90])
+                        for c in t.components if c.verdict != "PASS"]
+    assert not bad, "%d reading(s) of a stepping harrok are not PASS, first: %s" % (len(bad), bad[:2])
+
+
 def advance_goes_on_after_a_part():
     """A part of an advance that ran ticks goes on, whatever its state reads; a part that runs none stops the scene
     (scene_mountain_band_drawn, visit 1, Steve2 2026-12-11: 420 of 4200 ticks, the state a dict of the game's state)."""
@@ -1337,7 +1395,8 @@ KNOWN_OPEN = {}
 
 def main():
     bad = []
-    for check in (silent_chain_is_reported, advance_keeps_map, advance_goes_on_after_a_part, shared_wrong_sun_offset_fails, wrong_canopy_species_fails,
+    for check in (silent_chain_is_reported, advance_keeps_map, advance_goes_on_after_a_part, the_moving_shade_is_read_in_the_tick_of_its_refresh,
+                  shared_wrong_sun_offset_fails, wrong_canopy_species_fails,
                   air_heat_waits_from_the_tick_it_reads, a_resting_open_crop_is_no_comparison,
                   outcrop_stands_out_of_the_band, ridge_stands_beside_the_massif_under_a_sun_along_z,
                   a_band_cut_by_another_roof_is_a_site_fault,

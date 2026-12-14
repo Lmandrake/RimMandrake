@@ -180,6 +180,22 @@ def main():
         ok(r["ok"] is False and r["why"].startswith("did not run") and "--plant" in r["why"] and not calls
            and "sc_scene" not in red_record(root) and open(os.path.join(root, "src/kernel.py")).read() == kernel,
            "a scene.py accept check is refused before it runs: a planted tree reads TREE_NOT_CLEAN, not red (%s)" % r["why"][:110])
+        # RIMMANDRAKE_SHOW_DIRECTSUN_REPAIRED_SCENES_BOTH_WAYS_LIVE (2026-12-13): a `bridge:` command is a note for the
+        # in-game driver, not a command a shell runs: the shell answers 127 ('bridge:: command not found'), with the fault
+        # or without it, so no red can be recorded (49 such commands in 3 test tables, no record of one). Such a check
+        # proves its red by a planted run in the game, written on its row.
+        tt = json.load(open(JC.tpath(root, MOD)))
+        tt["tests"]["sc_bridge"] = dict(tt["tests"]["sc_live"], command="bridge: src/RimMandrake/X/live_x_scenes.py scene_x")
+        with open(JC.tpath(root, MOD), "w") as f:
+            json.dump(tt, f)
+        calls.clear()
+        def no_shell(*a, **k):
+            calls.append(1)
+            return R(127, "/bin/sh: 1: bridge:: not found")
+        r = JC.red_seen(root, MOD, "sc_bridge", patch=P["fault"], runner=no_shell)
+        ok(r["ok"] is False and r["why"].startswith("did not run") and "bridge:" in r["why"] and "repair.planted" in r["why"]
+           and not calls and "sc_bridge" not in red_record(root) and open(os.path.join(root, "src/kernel.py")).read() == kernel,
+           "a `bridge:` check is refused before it runs, with where its red is written (%s)" % r["why"][:110])
         r = JC.red_seen(root, MOD, "T_GOOD", patch=P["fault"])
         ok(r["ok"] is True and red_record(root).get("T_GOOD", {}).get("rc") == 1, "control: a real red is recorded")
         JC.run_offline(root, MOD)

@@ -80,6 +80,10 @@ has a test of its name in `src/RimMandrake/Utils/selftest_scene_library.py`, aga
 - **true-at-start-plays-no-tick.** A condition already true at the paused start hits on that tick. Both hands send the
   specified condition on the wire (`test_run_true_at_start_plays_no_tick`).
 - **a-trace-that-is-not-whole-is-a-fault.** No closing record, a gap, a dropped row, a writer that did not drain.
+- **a-drive-refusal-is-waited-out.** A read of the game's record files, or a write of the run folder, that the drive
+  refuses with ENOMEM (a 9p call of `/mnt/c` or `/mnt/d` while the kernel cannot hand out its 64 kB buffer) is made again
+  after a wait, and the rows come back whole: none lost, none doubled, no torn line in an appended file. A drive that
+  refuses every try is `COULD_NOT_LOOK` by name for a read; another error of the drive is not waited out.
 - **a-game-that-ran-on-is-a-fault.** Ticks after the stop, or a game that is not paused after it, read a second time.
 - **the-game-holds-the-mark.** A changing raw call marks the process before the call; a new session in that process carries
   the stamp; another process does not.

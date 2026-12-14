@@ -1,6 +1,7 @@
 """scene_world.py - everything outside the scene library that a name touches: the driver lock, the bridge, the repo, the disk.
 
 Page: design/specs/2026-11-23-scene-library/boundary.md. The tests put scene_fake.FakeWorld in its place (scene.WORLD)."""
+import errno
 import glob
 import json
 import os
@@ -342,8 +343,31 @@ def _scene_trace_row(line):
     return None
 
 
+# A read, a write or a listing of /mnt/c or /mnt/d is a 9p call that needs one 64 kB buffer (msize=65536), and while the
+# kernel cannot hand that out the call is refused with ENOMEM and passes a moment later ('page allocation failure:
+# order:4' in p9_fcall_init, 35 in 2.7 h on Archmagi under a load of 20 to 31, 2026-12-13). A scene reads the game's
+# records there at every poll of a run, so one refusal ended a check of a range visit ('jawa/safe_advance: OSError:
+# [Errno 12] Cannot allocate memory', DirectSun 2026-12-12 and 2026-12-13). The waits are deploy_index._read_retry's,
+# measured there: a refusal lasts seconds. The limit guards a scene and its game held by a drive that never answers.
+ENOMEM_WAITS = (0.5, 1, 2, 4, 8)
+
+
+def wait_out_enomem(act):
+    """-> act(), tried again after each wait while the drive refuses it with ENOMEM; the last refusal is raised.
+    `act` must leave nothing half done when it raises."""
+    for wait in ENOMEM_WAITS:
+        try:
+            return act()
+        except OSError as e:
+            if e.errno != errno.ENOMEM:
+                raise
+            time.sleep(wait)
+    return act()
+
+
 class _TraceSegment:
-    """Index complete lines by run, keeping decoded rows for only the current reader."""
+    """Index complete lines by run, keeping decoded rows for only the current reader. A read that raises part way
+    leaves the index true for the lines it took, so the same read made again goes on from there."""
 
     def __init__(self):
         self.stamp = None
@@ -374,15 +398,15 @@ class _TraceSegment:
     def select(self, stream, run):
         if run == self.run:
             return
-        self.run = run
-        self.rows = []
+        rows = []
         if run in self.spans:
             start, end = self.spans[run]
             stream.seek(start)
             for line in stream.read(end - start).splitlines():
                 row = _scene_trace_row(line)
                 if row is not None and row["run"] == run:
-                    self.rows.append(row)
+                    rows.append(row)
+        self.run, self.rows = run, rows      # only a whole read names the run: a refused one is made again
 
     def update(self, stream, stamp, run):
         if self.stamp is not None:
@@ -630,8 +654,20 @@ class RealWorld(object):
         if os.name != "nt" and re.match(r"^[A-Za-z]:\\", str(path)):
             import game_paths
             path = game_paths.win_to_wsl(str(path))
-        with open(path, "a" if append else "w", encoding="utf-8") as f:
-            f.write(text)
+        def write():
+            # an append that the drive refuses part way is cut back to where it began, so no row is left torn or doubled
+            start = (os.path.getsize(path) if os.path.exists(path) else 0) if append else None
+            try:
+                with open(path, "a" if append else "w", encoding="utf-8") as f:
+                    f.write(text)
+            except OSError:
+                if start is not None:
+                    try:
+                        os.truncate(path, start)
+                    except OSError:
+                        pass
+                raise
+        wait_out_enomem(write)
 
     def picture_path(self, run_dir, name):
         """-> where the game writes a picture of this run: an absolute path in the game's own spelling (python.exe: Windows)."""
@@ -670,10 +706,15 @@ class RealWorld(object):
             if segment is None:
                 segment = readers[path] = _TraceSegment()
             try:
-                out.extend(segment.read(path, run))
+                out.extend(wait_out_enomem(lambda: segment.read(path, run)))
             except FileNotFoundError:
                 # Retention can unlink a segment between listing it and opening it.
                 del readers[path]
+            except OSError as e:
+                if e.errno != errno.ENOMEM:
+                    raise
+                raise Fault("COULD_NOT_LOOK", detail="the game's record %s could not be read: the drive refused each of %d "
+                            "reads with ENOMEM (%s)" % (os.path.basename(path), len(ENOMEM_WAITS) + 1, e))
         return sorted(out, key=lambda r: r["seq"])
 
 

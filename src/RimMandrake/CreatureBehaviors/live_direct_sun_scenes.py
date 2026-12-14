@@ -80,10 +80,22 @@ selftest_live_direct_sun_scenes.py, or of LeaningScrub/selftest_route_permission
   row toggled alone) read 4 of 4. Seen in 2 of 2 visits that planted other runs before the glare run, in 0 of 5 without.
   Not explained (untested: the tile the glare run meets after earlier runs ended early). Plant the glare run in a visit of
   its own.
-- SUSPECTED, NOT REPAIRED (2026-12-13): sc_readouts_name_cause "readout mismatches: moving->''" once on the real build (a
-  rehearsal; the visit after it read 3 of 3). The mod refreshes moving shade when TicksGame % 60 == 30, and the scene
-  reads the wandering harrok's cell at any tick of that period: when it stepped since the last refresh, the lee lies by
-  its old cell. To do: read the cell right after a refresh.
+- CAUSE (2026-12-13, HARNESS): sc_readouts_name_cause "readout mismatches: moving->''" once on the real build (a
+  rehearsal; the visit after it read 3 of 3) is a read made between two refreshes of the mod's moving shade. The mod
+  writes that layer once in 60 ticks, in the tick that ends on TicksGame % 60 == 30 (RM_MapComponent_ShadeGrid.
+  MapComponentTick; the game runs a map's components after its pawns inside one tick: Verse.TickManager.DoSingleTick,
+  Map.MapPostTick), and the scene read the wandering harrok's cell at any tick: after a step the lee still lay by the
+  cell before. Both scenes that read a harrok's lee now read in the refresh tick (at_moving_refresh), with no advance
+  between the cell and the shade read. Check: selftest_live_direct_sun_scenes.py
+  the_moving_shade_is_read_in_the_tick_of_its_refresh (a harrok that steps between refreshes; red on the old read with
+  the rehearsal's own text, and on a read one tick early or late).
+- RULED OUT (2026-12-13): the same reading is not the mod missing a caster at times: sc_creature_lee_moves read PASS in
+  the rehearsal that read the readout empty, and the moving row off reads FAIL as planted.
+- RULED OUT (2026-12-13): 'jawa/safe_advance: OSError: [Errno 12] Cannot allocate memory' (a check lost in a rehearsal
+  and in a visit) is not a fork in the advance path nor the game: it is a read or a write of the Windows drive (9p) that
+  the kernel refused for want of a 64 kB buffer while the scene library polled the game's records ('page allocation
+  failure: order:4' in p9_fcall_init, 35 in 2.7 h under a host load of 20 to 31). The scene library waits it out
+  (scene_world.wait_out_enomem; selftest_scene_library.py t_a_drive_refusal_is_waited_out).
 - SEEN ONCE, NOT EXPLAINED (2026-12-13; no hunt is open): 'cold: shade cover failed (open 31.5 band 0.0 tent 31.5)', once in seven runs of
   the camp (a full rehearsal; six direct runs PASS, one of them forced onto tile 101479, the band's middle tile).
   Ruled out by the code: a tent site off the arena's soil (camp_shade_sites keeps it on the arena). Untested: the tent
@@ -525,6 +537,24 @@ def where(s, pid):
         if p.get("x") is not None:
             return (int(p["x"]), int(p["z"]))
     return None
+
+
+MOVING_REFRESH = (60, 30)     # RM_MapComponent_ShadeGrid: MovingShadeRefreshTicks, and the tick of a period it refreshes in
+
+
+def at_moving_refresh(s):
+    """Runs the clock on to the tick in which the mod writes its moving shade (TicksGame % 60 == 30), so that a creature's
+    cell read next, with no advance between, is the cell its lee was written from. The mod writes that layer once in 60
+    ticks and a harrok wanders: a cell read at any other tick can be one it stepped onto since, with the lee still by the
+    cell before ("readout mismatches: moving->''" on the real build, DirectSun rehearsal 8, ArchSmall 2026-12-13)."""
+    period, at = MOVING_REFRESH
+    for _ in range(3):
+        now = A.tick(s)
+        need(now is not None, "the game's tick count is unreadable")
+        if now % period == at:
+            return now
+        looked(A.advance, s, (at - now) % period)
+    unmeasured("the clock did not stop in the moving-shade refresh tick (tick %s, wanted %% %d == %d)" % (now, period, at))
 
 
 def walk_trace(s, pid, dest, drafted, ticks=1500, step=6):
@@ -1766,6 +1796,7 @@ if Suite is not None:
             st.update({"pid": pid, "p0": p0, "p1": p1, "dir": sdir, "E": e})
         with t.component("lee_moves_with_creature"):
             need("pid" in st, "harrok not staged")
+            at_moving_refresh(s)
             pos0 = where(s, st["pid"])
             need(pos0 is not None, "harrok position unreadable")
             c0 = ray_cells(pos0, st["dir"], 4)
@@ -1774,6 +1805,7 @@ if Suite is not None:
             need(sh0, "harrok casts no moving shade at start %s: %s" % (pos0, r0))
             cells = walk_trace(s, st["pid"], st["p1"], drafted=None, ticks=1800)
             looked(A.advance, s, 90)
+            at_moving_refresh(s)
             pos1 = where(s, st["pid"])
             need(pos1 is not None and pos1 != pos0, "harrok did not move from %s (trace %s)" % (pos0, cells[-3:]))
             c1 = ray_cells(pos1, st["dir"], 4)
@@ -2217,6 +2249,7 @@ if Suite is not None:
             # the moving cell is read from where the harrok stands now, after one moving-shade refresh (60 ticks): it
             # wanders, and the cell down-sun of its spawn read '' (DirectSun visit 1, Steve2 2026-12-11)
             looked(A.advance, s, 90)
+            at_moving_refresh(s)            # no advance from here to the readout: the lee lies by this cell
             pos = where(s, harrok)
             need(pos is not None, "the harrok's cell is unreadable")
             c_moving = ray_cells(pos, mt["dir"], 1)[0]
