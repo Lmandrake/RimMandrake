@@ -732,9 +732,15 @@ def t_a_lane_hang_ends_only_a_windows_child_that_never_ran():
     proc = lane.procs[1300377]
     near = dict(lane.wins[0], pid=8065, created=proc["start"] + 0.2)
     earlier = dict(lane.wins[0], pid=8066, created=proc["start"] - 1.5)
+    too_old = dict(lane.wins[0], pid=8068, created=proc["start"] - 3.0)
+    wp_early = RA.match_win(proc, [earlier])
+    check("clock slack admits a Windows child up to 2 s before the Linux start",
+          wp_early and wp_early["pid"] == 8066, wp_early)
     wp = RA.match_win(proc, [earlier, near])
-    check("clock slack admits the earlier process, but the nearest start identifies the Windows child",
+    check("of admitted processes, the nearest start identifies the Windows child",
           wp and wp["pid"] == 8065, wp)
+    wp_old = RA.match_win(proc, [too_old, lane.wins[1]])
+    check("a Windows process older than clock slack is never matched", wp_old is None, wp_old)
 
 
 def t_the_tick_line_shows_the_lane_reading():
