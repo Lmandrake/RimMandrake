@@ -128,6 +128,19 @@ def main():
                      "is a companion tool", len(declared) > 10 and not missed and not stale,
                      "declared %d, missed %s, stale %s" % (len(declared), missed, stale)))
 
+    for tool in sorted(NAMED_READS):
+        before = len(rows())
+        try:
+            b.call(tool, check=False)
+        except C.IndeterminateError as exc:
+            good.append(case("%s runs while a mutation is indeterminate" % tool, False, exc))
+            continue
+        evidence = rows()[before:]
+        good.append(case("%s runs while a mutation is indeterminate" % tool,
+                         [row["ev"] for row in evidence] == ["start", "end"] and
+                         evidence[0]["tool"] == tool and evidence[0]["cid"] == evidence[1]["cid"] and
+                         evidence[1]["status"] == "ok", evidence))
+
     sc = {"type": "HarmonyLib.Harmony", "method": "HasAnyPatches", "args": "x"}
     good.append(case("a static_call is a mutation unless declared, and declared only for a reviewed pair",
                      not b.looks_read_only("jawa/static_call", sc) and C.read_only_static(sc) is None
