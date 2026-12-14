@@ -69,14 +69,15 @@ def main():
         if not ok:
             fails.append(msg)
 
-    r = subprocess.run([sys.executable, os.path.join(HERE, "companion_identity.py"), DLL, "--repo", REPO, "--rev", a.rev],
-                       capture_output=True, text=True)
-    say(r.returncode == 0, "1 deployed DLL vs %s: %s" % (a.rev, (r.stdout or r.stderr).strip().splitlines()[-1:] or "no output"))
-
     hbs = sorted(glob.glob(os.path.join(TPS, "hb_*.json")), key=os.path.getmtime)
     if not hbs:      # the instrument is blind: no reading, never a failed clause (bridge code review 2026-12-13)
         print("UNMEASURED: 2 no hb_*.json under %s (instrument blind or sampler off)" % TPS)
         return 2
+
+    r = subprocess.run([sys.executable, os.path.join(HERE, "companion_identity.py"), DLL, "--repo", REPO, "--rev", a.rev],
+                       capture_output=True, text=True)
+    say(r.returncode == 0, "1 deployed DLL vs %s: %s" % (a.rev, (r.stdout or r.stderr).strip().splitlines()[-1:] or "no output"))
+
     session = os.path.basename(hbs[-1])[3:-5]
     rows = rows_of(session)
     srow = next((x for x in rows if x.get("kind") == "session"), None)

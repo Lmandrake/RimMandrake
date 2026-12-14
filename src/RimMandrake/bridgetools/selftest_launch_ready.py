@@ -255,6 +255,17 @@ def main():
     r = L.run(f, POL, log=lambda *a: None)
     good.append(case("a process with an unmeasured start is polled without guessing", r["verdict"] == "READY", r))
 
+    f = Fake()
+    procs = f.list_game_procs
+
+    def prelaunch_pid():
+        return [dict(p, start=f.launched - 30) for p in procs()]
+
+    f.list_game_procs = prelaunch_pid
+    r = L.run(f, POL, log=lambda *a: None)
+    good.append(case("PID first seen after launch with a prelaunch start -> LAUNCH_NO_PROCESS",
+                     r["verdict"] == "LAUNCH_NO_PROCESS", r))
+
     # RealEnv.launch() on ArchBig must honor pipe off game:ArchBig (hold_refusal) before fire_a()
     gi = L.game_instance
     saved_gi = (gi.current, gi.hold_refusal, gi.bridge_refusal, gi.fire_a)

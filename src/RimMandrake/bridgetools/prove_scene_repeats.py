@@ -124,11 +124,11 @@ def judge_r1(singles, copies_wall, launches, breaches, stopped):
     if blind:
         return "COULD NOT LOOK: no cell of the rescuer of launch(es) %s was read, so the cross-talk check saw nothing" % blind[:5]
     given = [l for l in launches if l.get("outcome") != "APPARATUS FAULT"]
+    if len(given) < COPIES // 2:
+        return "COULD NOT LOOK: only %d of %d orders were given: the stage is wrong" % (len(given), COPIES)
     bad = [(l["launch"], l["outcome"], l.get("why")) for l in given if l["outcome"] != "SUCCESS"]
     if bad:
         return "%d given copies did not succeed: %s" % (len(bad), bad[:3])
-    if len(given) < COPIES // 2:
-        return "COULD NOT LOOK: only %d of %d orders were given: the stage is wrong" % (len(given), COPIES)
     if len(singles) < SINGLES:
         return "%d of %d single runs ran" % (len(singles), SINGLES)
     if not copies_wall < sum(singles):
@@ -215,6 +215,11 @@ def selfcheck():
     # a stage whose orders were mostly refused gives no verdict, never a FAIL (bridge code review 2026-12-13)
     faulted = [{"launch": i, "outcome": "APPARATUS FAULT"} for i in range(1, 16)] + good[15:]
     ok.append(str(judge_r1([30.0] * 3, 60.0, faulted, [], None)).startswith("COULD NOT LOOK"))
+    faulted[-1] = {"launch": 20, "outcome": "UNRESOLVED"}
+    mixed = judge_r1([30.0] * 3, 60.0, faulted, [], None)
+    ok.append(str(mixed).startswith("COULD NOT LOOK"))
+    if not ok[-1]:
+        print("  FAIL: 15 refused orders and one unresolved rescue: %s" % mixed)
     s = SR.Series("sc", claim="c", build="b", plan="p", distance=DISTANCE)
     c = s.cluster()
     l1 = s.stamp(("d", None), {}, rect=(10, 10, 7, 5), cluster=c)
