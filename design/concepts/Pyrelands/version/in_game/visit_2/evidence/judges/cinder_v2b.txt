@@ -1,0 +1,9 @@
+DISTINCT: YES
+ALIKE: none
+NOTES:
+A: Sparse rusty vegetation, gray haze, and a white plume.
+B: Dense olive and orange vegetation, diagonal rain streaks, and a white plume.
+C: Sparse orange vegetation, amber haze, scattered pale specks, and a dark vent.
+D: Dense muted vegetation, dark gray lighting, and a dark vent.
+CONFIDENCE: high
+WHY: Each image has a distinct combination of vegetation density, lighting, and visible atmospheric effects. No two look the same.

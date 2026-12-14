@@ -1,0 +1,426 @@
+[
+ {
+  "test": "P_startup_and_def_wiring",
+  "label": "sdw_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "P_mapgen_log",
+  "label": "mapgen_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_populations",
+  "label": "scorch_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_ash_watered",
+  "label": "afw_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_ruins",
+  "label": "ruins_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_firehawk",
+  "label": "firehawk_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_furnace",
+  "label": "fw_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_ashwallow",
+  "label": "burrow_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_ullai",
+  "label": "ullai_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_no_rain",
+  "label": "nor_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_fire_sense",
+  "label": "sense_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_sand_shovel",
+  "label": "shovel_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_rite_hook_alone",
+  "label": "rite_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_fire_dusts_ash",
+  "label": "fte_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_foreign_arrivals",
+  "label": "foreign_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_firehawk_rewards",
+  "label": "letter_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "firehawk_first_sighting_letter",
+  "label": "letter_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "firehawk_crestfeather_yield",
+  "label": "crest_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "P_grass_cover",
+  "label": "grass_cover_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "P_animal_census",
+  "label": "animal_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "P_ambient_ash_drift",
+  "label": "drift_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "P_furnace_room",
+  "label": "froom_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "P_ashfall_weather_accumulation",
+  "label": "awa_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "P_ashfall_drifts",
+  "label": "afd_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "P_blackrain",
+  "label": "blackrain_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_firehawk_amid_blaze",
+  "label": "blaze_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a"
+ },
+ {
+  "test": "sc_heat_dome",
+  "label": "dome_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a",
+  "judges": [
+   {
+    "file": "judges/dome_v2.txt",
+    "want": "DOMED:\\s*B",
+    "replaces": "dome_body_graphic_pair_judge"
+   }
+  ]
+ },
+ {
+  "test": "sc_flamefang_venom",
+  "label": "venom_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the suite's fire set held off for the chain (_isolate: burnLineEnabled, fireHawkSpreadEnabled, fireClockEnabled, burrowOnFireEnabled, furnaceThermalEnabled), none of them the venom's (8494cfe127)"
+  ]
+ },
+ {
+  "test": "sc_scorchfruit",
+  "label": "scorch_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a; scorchfruit_off_burn_bears_none UNMEASURED: its pad 180,74,20,20 kept one RM_FE_Plant_EmberGrass the clear could not remove (SITE); PASS on the rerun scorch_v2b",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE"
+ },
+ {
+  "test": "P_scorchfruit_produces",
+  "label": "sfp_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2a; FAIL 'no new RM_FE_ScorchFruitYield after a forced harvest of 3 plant(s)', the pods taken: the chain's spawned harvester kept a random Plants skill (PlantHarvestYield 0.6 at Plants 0, a 40% waste each); fixed test-first at 00b6e2c708 (_pin_harvester before the harvest orders); PASS on the rerun sfp_v2b",
+  "outcome": "APPARATUS FAULT",
+  "repair_commit": "00b6e2c7086a",
+  "class": "HARNESS"
+ },
+ {
+  "test": "sc_reload_keeps_the_burn",
+  "label": "reload_v2b",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2b; its first run reload_v2 (pass_v2a) wrote no result: python.exe died on a WSL interop error (UtilAcceptVsock accept4 failed 110, HARNESS of the machine)"
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "swc_v2",
+  "site": "registered",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2b",
+  "judges": [
+   {
+    "file": "judges/swc_v2_sky.txt",
+    "want": "WEATHER:\\s*CHOKING SMOKE",
+    "replaces": "smoke_sky_reads_as_smoke"
+   }
+  ]
+ },
+ {
+  "test": "sc_grass_seen_under_ash",
+  "label": "gsua_v2",
+  "site": "registered",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2b",
+  "judges": [
+   {
+    "file": "judges/gsua_v2_light.txt",
+    "want": "GRASS:\\s*A",
+    "replaces": "x"
+   },
+   {
+    "file": "judges/gsua_v2_deep.txt",
+    "want": "GRASS:\\s*A",
+    "replaces": "y"
+   }
+  ]
+ },
+ {
+  "test": "sc_roofed_grass_declines",
+  "label": "rgd_v2",
+  "site": "registered",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2b",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the suite's fire set held off for the chain (_isolate: burnLineEnabled, fireHawkSpreadEnabled, fireClockEnabled, burrowOnFireEnabled, furnaceThermalEnabled), none of them this bar's mechanic (8494cfe127)"
+  ],
+  "judges": [
+   {
+    "file": "judges/rgd_v2.txt",
+    "want": "FRESH:\\s*C\\s*/\\s*WILTING:\\s*A\\s*/\\s*DEAD:\\s*B",
+    "replaces": "__judge__"
+   }
+  ]
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fcr_v2c",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2b; kind B x_of_y [2, 3] needed: captures evidence/fcr/fcr_v2c_h*.jpg, manifest evidence/fcr/manifest_fcr_v2c.json",
+  "held": [
+   "weather: Clear locked at the site's start (the contract: weather held clear for the whole run)",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the biome's other fire sources held off for the chain (fireClockEnabled, fireHawkSpreadEnabled, scorchFruitEnabled; burnLineEnabled on): one spark",
+   "Ignition's wind held east, strength 4 (PyrelandsFireFront.SetFrontWindForTest, renewed hourly)",
+   "wild animals east of the spark taken off the map; the site's colonists walled into R6_SHELTER (b15e667749, 34dcb78552)"
+  ],
+  "judges": [
+   {
+    "file": "judges/fcr_v2c.txt",
+    "want": "VERDICT:\\s*YES",
+    "replaces": "__judge__"
+   }
+  ]
+ },
+ {
+  "test": "sc_fire_catches_and_runs",
+  "label": "fcr_v2d",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2b; kind B x_of_y [2, 3] needed: captures evidence/fcr/fcr_v2d_h*.jpg, manifest evidence/fcr/manifest_fcr_v2d.json",
+  "held": [
+   "weather: Clear locked at the site's start (the contract: weather held clear for the whole run)",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "the biome's other fire sources held off for the chain (fireClockEnabled, fireHawkSpreadEnabled, scorchFruitEnabled; burnLineEnabled on): one spark",
+   "Ignition's wind held east, strength 4 (PyrelandsFireFront.SetFrontWindForTest, renewed hourly)",
+   "wild animals east of the spark taken off the map; the site's colonists walled into R6_SHELTER (b15e667749, 34dcb78552)"
+  ],
+  "judges": [
+   {
+    "file": "judges/fcr_v2d.txt",
+    "want": "VERDICT:\\s*YES",
+    "replaces": "__judge__"
+   }
+  ]
+ },
+ {
+  "test": "sc_grass_regreens",
+  "label": "regrow_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2b",
+  "judges": [
+   {
+    "file": "judges/regrow_v2.txt",
+    "want": "VERDICT:\\s*YES",
+    "replaces": "z"
+   }
+  ]
+ },
+ {
+  "test": "P_scorchfruit_spoils",
+  "label": "spoils_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2b"
+ },
+ {
+  "test": "sc_burn_compounds",
+  "label": "fbb_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2c"
+ },
+ {
+  "test": "sc_three_skies",
+  "label": "cinder_v2",
+  "site": "fixture",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2c; three_skies_from_noon and blackrain_wash_vs_clear_patch UNMEASURED: safe_advance stopped at 1380 of 2000 ticks on a wild fire-hawk (pawn 68771) downed at health 0.92 after the chain's own cinderfall lightning fires, not a colonist (SITE); PASS on the rerun cinder_v2b",
+  "outcome": "APPARATUS FAULT",
+  "class": "SITE"
+ },
+ {
+  "test": "sc_scorchfruit",
+  "label": "scorch_v2b",
+  "site": "fixture",
+  "identity": "identity_pyrelands_fix.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2d (after 00b6e2c708)"
+ },
+ {
+  "test": "P_scorchfruit_produces",
+  "label": "sfp_v2b",
+  "site": "fixture",
+  "identity": "identity_pyrelands_fix.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2d (after 00b6e2c708)"
+ },
+ {
+  "test": "sc_three_skies",
+  "label": "cinder_v2b",
+  "site": "fixture",
+  "identity": "identity_pyrelands_fix.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2d (after 00b6e2c708)",
+  "judges": [
+   {
+    "file": "judges/cinder_v2b.txt",
+    "want": "DISTINCT:\\s*YES",
+    "replaces": "w"
+   }
+  ]
+ },
+ {
+  "test": "sc_burn_line_walks",
+  "label": "burn_line_v2m",
+  "site": "fixture",
+  "identity": "identity_pyrelands_fix.json",
+  "note": "visit 2 pass on ArchBig, tier pyrelands (20 mods, all five DLC), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2c and pass_v2d; evidence pv1_burn_line_v2m.json merges burn_line's three rows from burn_line_v2 (16:12 PST, all PASS) with burn_rain_ends_a_burn from burn_rain_ends_v2b (16:42 PST, PASS): burn_line_v2's own rain end read UNMEASURED SITE (the sky rained RM_FE_BlackRain before the Burn's rain was drawn). Planted control burn_line_v2_plant (PYRE_PLANT_FRONT_OUT=1): burn_line_walks_hourly FAIL 'no fire of the Burn at watch hour(s) [2, 3]', red as wanted",
+  "held": [
+   "weather: Clear locked at the site's start",
+   "storyteller quiet, incident queue cleared",
+   "fireClockEnabled held off for the reload's 1,500 settle ticks only (northstar_site.settle_site, 5826c85823)",
+   "burn_line_off_control: the switch control (burnLineEnabled off) inside the chain; the rain end on the biome's own dry sky"
+  ]
+ },
+ {
+  "test": "sc_burn_comes_from_upwind",
+  "label": "upwind_v2",
+  "site": "t17",
+  "identity": "identity_t17.json",
+  "note": "visit 2 pass on ArchBig, the check's own 17-mod tier (all five DLC), fixture v030t17 (tile 190), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2t17"
+ },
+ {
+  "test": "sc_one_ash_one_smoke_harm",
+  "label": "oneash_v2",
+  "site": "t17",
+  "identity": "identity_t17.json",
+  "note": "visit 2 pass on ArchBig, the check's own 17-mod tier (all five DLC), fixture v030t17 (tile 190), DLLs of 9fe5b1797b (the build_match reruns all 42), runner tag pass_v2t17"
+ }
+]

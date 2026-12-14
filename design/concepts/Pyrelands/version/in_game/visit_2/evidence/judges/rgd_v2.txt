@@ -1,0 +1,2 @@
+FRESH: C / WILTING: A / DEAD: B / CONFIDENCE: high
+WHY: C has the fullest, most upright and vividly colored grass; A is duller with mixed orange and gray-brown foliage. B appears uniformly gray-brown, flattened, and sparse.

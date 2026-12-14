@@ -23,3 +23,60 @@ END tp_rain1 2026-12-12 21:53:43
 START tp_rain2 2026-12-12 21:54:04
 DONE burn_rain_ends@burn_rain_ends_t2 reload_rc=0 rc=1 192s 21:57:16
 END tp_rain2 2026-12-12 21:57:16
+START pass_v2a 2026-12-13 15:01:03
+DONE startup_and_def_wiring@sdw_v2 reload_rc=0 rc=1 22s 15:01:25
+DONE mapgen_log@mapgen_v2 reload_rc=0 rc=1 22s 15:01:47
+DONE plant_census,scorchfruit_fire_born@scorch_v2 reload_rc=0 rc=1 100s 15:03:27
+DONE ash_fertility_watered@afw_v2 reload_rc=0 rc=1 59s 15:04:26
+DONE ruins@ruins_v2 reload_rc=0 rc=1 16s 15:04:42
+DONE firehawk@firehawk_v2 reload_rc=0 rc=1 177s 15:07:39
+DONE furnace_warmth@fw_v2 reload_rc=0 rc=1 16s 15:07:55
+DONE burrowers@burrow_v2 reload_rc=0 rc=1 20s 15:08:15
+DONE ullai_and_giant@ullai_v2 reload_rc=0 rc=1 24s 15:08:39
+DONE no_ordinary_rain@nor_v2 reload_rc=0 rc=1 23s 15:09:02
+DONE reload_keeps_the_burn@reload_v2 reload_rc=0 rc=1 18s 15:09:20
+DONE fire_sense@sense_v2 reload_rc=0 rc=1 48s 15:10:08
+DONE sand_shovel@shovel_v2 reload_rc=0 rc=1 14s 15:10:22
+DONE rite_hook_alone@rite_v2 reload_rc=0 rc=1 16s 15:10:38
+DONE heat_dome@dome_v2 reload_rc=0 rc=1 23s 15:11:01
+DONE fire_tick_effects@fte_v2 reload_rc=0 rc=1 130s 15:13:11
+DONE flamefang_venom@venom_v2 reload_rc=0 rc=1 242s 15:17:13
+DONE foreign_arrivals@foreign_v2 reload_rc=0 rc=1 19s 15:17:32
+DONE firehawk_first_sighting_letter@letter_v2 reload_rc=0 rc=1 28s 15:18:00
+DONE firehawk_crestfeather_yield@crest_v2 reload_rc=0 rc=1 23s 15:18:23
+DONE grass_cover@grass_cover_v2 reload_rc=0 rc=1 22s 15:18:45
+DONE animal_census@animal_v2 reload_rc=0 rc=1 17s 15:19:02
+DONE ambient_ash_drift@drift_v2 reload_rc=0 rc=1 21s 15:19:23
+DONE scorchfruit_produces@sfp_v2 reload_rc=0 rc=1 19s 15:19:42
+DONE furnace_room@froom_v2 reload_rc=0 rc=1 30s 15:20:12
+DONE ashfall_weather_accumulation@awa_v2 reload_rc=0 rc=1 21s 15:20:33
+DONE ashfall_drifts@afd_v2 reload_rc=0 rc=1 43s 15:21:16
+DONE blackrain@blackrain_v2 reload_rc=0 rc=1 79s 15:22:35
+DONE firehawk_amid_blaze@blaze_v2 reload_rc=0 rc=1 19s 15:22:54
+END pass_v2a 2026-12-13 15:22:54
+START pass_v2b 2026-12-13 15:23:55
+DONE reload_keeps_the_burn@reload_v2b reload_rc=0 rc=1 64s 15:24:59
+DONE smoke_weather_chokes@swc_v2 reload_rc=0 rc=1 118s 15:26:57
+DONE grass_seen_under_ash@gsua_v2 reload_rc=0 rc=1 162s 15:29:39
+DONE roofed_grass_declines@rgd_v2 reload_rc=0 rc=1 242s 15:33:41
+DONE fire_catches_and_runs@fcr_v2c reload_rc=0 rc=1 355s 15:39:36
+DONE fire_catches_and_runs@fcr_v2d reload_rc=0 rc=1 381s 15:45:57
+DONE grass_cover,embergrass_regrow@regrow_v2 reload_rc=0 rc=1 411s 15:52:48
+DONE scorchfruit_spoils@spoils_v2 reload_rc=0 rc=1 252s 15:57:00
+END pass_v2b 2026-12-13 15:57:00
+START pass_v2c 2026-12-13 15:57:14
+DONE fresh_burn_bonus@fbb_v2 reload_rc=0 rc=1 532s 16:06:06
+DONE cinderfall@cinder_v2 reload_rc=0 rc=1 349s 16:11:55
+DONE burn_line,burn_rain_ends@burn_line_v2 reload_rc=0 rc=1 372s 16:18:07
+DONE PYRE_PLANT_FRONT_OUT=1:burn_line@burn_line_v2_plant reload_rc=0 rc=1 99s 16:19:47
+END pass_v2c 2026-12-13 16:19:47
+START pass_v2d 2026-12-13 16:25:47
+DONE scorchfruit_produces@sfp_v2b reload_rc=0 rc=1 33s 16:26:20
+DONE plant_census,scorchfruit_fire_born@scorch_v2b reload_rc=0 rc=1 127s 16:28:27
+DONE cinderfall@cinder_v2b reload_rc=0 rc=1 837s 16:42:24
+DONE burn_rain_ends@burn_rain_ends_v2b reload_rc=0 rc=1 148s 16:44:52
+END pass_v2d 2026-12-13 16:44:52
+START pass_v2t17 2026-12-13 16:48:47
+DONE burn_comes_from_upwind@upwind_v2 reload_rc=0 rc=1 47s 16:49:34
+DONE one_ash_one_smoke_harm@oneash_v2 reload_rc=0 rc=1 80s 16:50:54
+END pass_v2t17 2026-12-13 16:50:54

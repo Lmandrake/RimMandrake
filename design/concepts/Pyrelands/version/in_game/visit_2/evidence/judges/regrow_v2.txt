@@ -1,0 +1,2 @@
+VERDICT: YES / CONFIDENCE: high
+WHY: Standing green and orange grass covers most of the patch. A large central area and scattered gaps remain grey and bare.
