@@ -1,0 +1,134 @@
+{
+  "judge": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/judge.json",
+  "patch": "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_AutomatedMincerRedraw.xml",
+  "slots": [
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_south.png",
+      "sha": "bf8b94447f36d31b9df910b3a51a4d0d1219a14d7208358a7a15008ffa08e81a",
+      "tier": "pristine",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Pristine_south.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_east.png",
+      "sha": "bedfce688ad598537e7b2c9ea52a55953d9521f8cd34dc3ca6041766ec3212d2",
+      "tier": "pristine",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Pristine_east.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_north.png",
+      "sha": "953aac866feea603053b0a71fe7dba6169f915431eff8d8da0b66976265d074a",
+      "tier": "pristine",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Pristine_north.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_west.png",
+      "sha": "89264b6a61fcf7ab6f5c7a21fdaa396b6cc45fcc9a45e31ce72d02ba191de889",
+      "tier": "pristine",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Pristine_west.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_south.png",
+      "sha": "d21e6b076413950c5446632c522a521dd61a52254708163702c106087ff228ca",
+      "tier": "wrecked",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Wrecked_south.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_east.png",
+      "sha": "9402d1c09933bef68dfe7160214fafd101f7e9a289a4e9f356987286464697bd",
+      "tier": "wrecked",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Wrecked_east.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_north.png",
+      "sha": "d2b1b3af5e2616d0eff90318bcdd3e7269328557ff952a53aae75b63c068a189",
+      "tier": "wrecked",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Wrecked_north.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_west.png",
+      "sha": "b785cb448a57a6b4c970362e5b2c92378aa0359118736849f4bee3cd9bbe53f3",
+      "tier": "wrecked",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Wrecked_west.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_south.png",
+      "sha": "ada340777036a6d9fff43bca8b29699217d221bc158ee2c963909ebb2a2b04f1",
+      "tier": "kludged",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Kludged_south.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_east.png",
+      "sha": "5e036177b938ee337cdd721925538f6aa4227df42de00a8ac488a6142fb9947f",
+      "tier": "kludged",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Kludged_east.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_north.png",
+      "sha": "613230f53915bce7f9c1d686bdea901a1eb6a235e131db3387f2efe2328dd497",
+      "tier": "kludged",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Kludged_north.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_west.png",
+      "sha": "66b61c0f82e02355911e66d88b14e5feeb6ecee335392a34d51f969cabf1bc98",
+      "tier": "kludged",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Kludged_west.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_south.png",
+      "sha": "750d462dc791c713ce65c5e48ae195e161f7a97f1679c41d35dd20119c89718f",
+      "tier": "refurbished",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Refurbished_south.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_east.png",
+      "sha": "7c545725f9ac0050bc0109944aafb455d2404bae12ee51c5e131b691dcf21e28",
+      "tier": "refurbished",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Refurbished_east.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_north.png",
+      "sha": "e686a4a5fa09bd475479fd505ef99505a06c1de4be53f3ea3bffa53601de9280",
+      "tier": "refurbished",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Refurbished_north.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_west.png",
+      "sha": "316a740688dc2220539a18c3458441f33e9f5995fc5db4832b75d21446abbb36",
+      "tier": "refurbished",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Refurbished_west.png",
+      "target": "WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_west.png"
+    }
+  ]
+}

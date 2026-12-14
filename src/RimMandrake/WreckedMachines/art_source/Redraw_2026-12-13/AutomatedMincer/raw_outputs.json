@@ -1,0 +1,243 @@
+{
+  "generator": "built-in image_gen",
+  "outputs": [
+    {
+      "grade_facing": "Pristine_south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-357f9643-6d7a-4da7-9f6f-d9acbaf253b6.png",
+      "prompt": "Pristine_south.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "5b00cdb56612cfecd623893c08ca34cadc7c88a6908b3f259370767585cdecfb",
+      "selected": true,
+      "selected_slot_files": [
+        "Pristine_south.png"
+      ]
+    },
+    {
+      "grade_facing": "Pristine_east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-b99b8585-746b-4932-85ff-25cfcb8c13f5.png",
+      "prompt": "Pristine_east.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "027435cce16eaae440c5e20fe7d171341a0815f6a03e66e81e9dbab4ea8f0f27",
+      "selected": true,
+      "selected_slot_files": [
+        "Pristine_east.png"
+      ]
+    },
+    {
+      "grade_facing": "Pristine_north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-35852a4e-1586-49b0-a53b-53d6975d924d.png",
+      "prompt": "Pristine_north.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "677bc7bda4fc03a1b5e57b79f4931f6747c318d98813703e867a42fdb2fc0db4",
+      "selected": true,
+      "selected_slot_files": [
+        "Pristine_north.png"
+      ]
+    },
+    {
+      "grade_facing": "Pristine_west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-277647a3-710d-471c-bcea-d6d776bb0d09.png",
+      "prompt": "Pristine_west.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "998b2d48285d8f2c20a0f2a2979ef0005771cebf2537a1edc8c15335ed1efbe0",
+      "selected": true,
+      "selected_slot_files": [
+        "Pristine_west.png"
+      ]
+    },
+    {
+      "grade_facing": "Wrecked_south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-6e77f3f5-a976-4b5f-8ad0-8ee2b3dda888.png",
+      "prompt": "Wrecked_south.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "81546122ca2e0296bfe190df7c55aa7a10ef65f0dbaff8b010a1ae4a415e8068",
+      "selected": true,
+      "selected_slot_files": [
+        "Wrecked_south.png"
+      ]
+    },
+    {
+      "grade_facing": "Kludged_south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-bc82daec-2b49-4b33-a715-b1685d37201d.png",
+      "prompt": "Kludged_south.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "e9ade101e4b97684d2272895908ad2df8f6630552cf1a8be1e5ee75c73f0a38d",
+      "selected": true,
+      "selected_slot_files": [
+        "Kludged_south.png"
+      ]
+    },
+    {
+      "grade_facing": "Refurbished_south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-76994e27-df36-422e-b330-a3497c056b42.png",
+      "prompt": "Refurbished_south.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "8a08a6024197c59a265de29a8022645f7445ae7ce2c8e41585a2c72a6a4c0d03",
+      "selected": true,
+      "selected_slot_files": [
+        "Refurbished_south.png"
+      ]
+    },
+    {
+      "grade_facing": "Wrecked_sheet",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-bdda2e1c-1006-4acf-aa81-ad3d92a814e2.png",
+      "prompt": "Wrecked_sheet.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "3def94aa14622dee473bd9614c532abc572470e3bfc01ace0a1f6825767b6853",
+      "selected": true,
+      "selected_facings": [
+        "east",
+        "north",
+        "west"
+      ],
+      "cuts": {
+        "east": [
+          627,
+          0,
+          1254,
+          627
+        ],
+        "north": [
+          0,
+          627,
+          627,
+          1254
+        ],
+        "west": [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      },
+      "native_cut_canvas": [
+        627,
+        627
+      ],
+      "unused_quadrant": "upper-left south; final south retains separately chained master",
+      "selected_slot_files": [
+        "Wrecked_east.png",
+        "Wrecked_north.png",
+        "Wrecked_west.png"
+      ]
+    },
+    {
+      "grade_facing": "Kludged_sheet",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-57d0bf94-f280-426d-8f0d-2ccc7c5e511f.png",
+      "prompt": "Kludged_sheet.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "6ea67c3fd7d42a8ed1ff48da2b7318e2f2e414a722634ca6229493d1182cc12d",
+      "selected": true,
+      "selected_facings": [
+        "east",
+        "north",
+        "west"
+      ],
+      "cuts": {
+        "east": [
+          627,
+          0,
+          1254,
+          627
+        ],
+        "north": [
+          0,
+          627,
+          627,
+          1254
+        ],
+        "west": [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      },
+      "native_cut_canvas": [
+        627,
+        627
+      ],
+      "unused_quadrant": "upper-left south; final south retains separately chained master",
+      "selected_slot_files": [
+        "Kludged_east.png",
+        "Kludged_north.png",
+        "Kludged_west.png"
+      ]
+    },
+    {
+      "grade_facing": "Refurbished_sheet",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-e1e3-7fc3-961a-738bd355af76/exec-60371e00-e7b1-453a-bb13-9cd4934cf2c5.png",
+      "prompt": "Refurbished_sheet.prompt.txt",
+      "canvas": [
+        1254,
+        1254
+      ],
+      "sha256": "d7420c131b026b866507e8b0efbb1ed8bab8d7ec4ea30a581cd0f0142e13e69f",
+      "selected": true,
+      "selected_facings": [
+        "east",
+        "north",
+        "west"
+      ],
+      "cuts": {
+        "east": [
+          627,
+          0,
+          1254,
+          627
+        ],
+        "north": [
+          0,
+          627,
+          627,
+          1254
+        ],
+        "west": [
+          627,
+          627,
+          1254,
+          1254
+        ]
+      },
+      "native_cut_canvas": [
+        627,
+        627
+      ],
+      "unused_quadrant": "upper-left south; final south retains separately chained master",
+      "selected_slot_files": [
+        "Refurbished_east.png",
+        "Refurbished_north.png",
+        "Refurbished_west.png"
+      ]
+    }
+  ],
+  "source_layout": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/Pristine_layout_sheet.png",
+  "conform": "Existing conform_sprite.py trims/scales/registers every facing against actual donor, reducing native source pixels. No image rotation or mirror."
+}

@@ -1,0 +1,99 @@
+{
+  "classifications": {
+    "A": "Kludged",
+    "B": "Refurbished",
+    "C": "Original",
+    "D": "Wrecked"
+  },
+  "per_picture": {
+    "A": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Kludged: rusted battered hull with unresolved damage (torn bottom-right corner, gaping hole in top green conveyor, ripped center blade bay) paired with obviously wrong jury-rigged patches (rope-lashed rag-wrapped canister and perforated scrap plate bridged to the left burgundy pipes with orange hoses, rough wooden planks over the bottom orange intake conveyor, crooked wooden plank nailed across the broken center slot). Edge-on outer blades intact, left/right drives properly placed, orange-bottom to green-top flow with matte paint, cold/unlit, clean alpha with no halos or scenery, and authored south perspective."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Kludged: unresolved damage (blown-out top-right corner, torn lower-right rim, jagged hole in left green output belt, smashed lower drive bay) with crude improvised repairs (rope-lashed rag canister and scrap plate bridged to bottom burgundy pipes via orange hoses, rough wooden planks bolted across the right orange intake conveyor). Three rusted toothed circular saw blades shown broad-face-on hooking left, top/bottom drives, orange-right to green-left flow with matte markings, cold/unlit, clean alpha, authored perspective."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Kludged: unresolved damage (chewed top-left and bottom-left corners, ripped center blade slot, torn hole in bottom green output belt) with obvious jury-rigged patches (rope-lashed rag canister, scrap plate, and orange bypass hoses into the right burgundy pipes, rough wooden planks on top orange intake conveyor, diagonal plank over center cavity). Edge-on blades and left/right drives correct, orange-top to green-bottom flow with matte paint, cold/unlit, clean alpha, genuinely authored north view with consistent overhead lighting and bottom bevel."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Kludged: unresolved damage (torn top-right corner, chewed bottom-right edge, jagged hole in right green output belt, battered top drive bay) alongside crude fixes (rope-lashed rag canister, scrap plate, and orange hoses bridged into the top burgundy pipes, wooden planks bolted over left orange intake belt). Three rusted toothed circular saw blades shown broad-face-on hooking right, top/bottom drives, orange-left to green-right flow with matte paint, cold/unlit, clean alpha, authored west perspective."
+      }
+    },
+    "B": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Refurbished and visibly distinct from Original: weathered brown-iron chassis permanently and competently repaired with mismatched brass/copper mechanical drive on the left (bolted brass gearbox coupled to central cutting bed, twin ribbed/threaded shafts tied into burgundy pipe fittings, neatly clamped copper bypass lines), brass-trimmed right vent, bolted olive-green steel corner gusset at bottom-right and olive-green blade-bay braces. Three intact edge-on blades, intact conveyors, orange-bottom to green-top matte markings, cold/unlit, clean alpha, Smelter-level painterly craft."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Refurbished: weathered hull cleanly repaired with a mechanically bolted horizontal brass gearbox, twin threaded shafts in pillow blocks, and routed copper tubes replacing the bottom drive assembly and coupling squarely into the central blade bed, plus olive-green steel lower deck gussets and slot dividers, and brass-trimmed top vent with intact burgundy pipes. Three intact toothed circular saw blades hooking left, intact conveyors, orange-right to green-left matte markings, cold/unlit, clean alpha, authored perspective."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Refurbished: weathered hull repaired on the right with the vertical bolted brass gearbox, twin ribbed shafts, and neatly clamped copper lines tied into the central cutting bed and burgundy pipe fittings, intact left burgundy pipes into brass-trimmed vent, bolted olive-green bottom-left corner patch and blade-slot braces. Three intact edge-on blades, intact conveyors, orange-top to green-bottom matte markings, cold/unlit, clean alpha, genuinely authored north perspective."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Refurbished: weathered hull repaired along the top with the bolted horizontal brass gearbox, twin threaded shafts, pillow blocks, and copper lines coupled cleanly into the central cutting bed, intact bottom burgundy pipes into brass-trimmed vent, olive-green bolted corner gussets and blade dividers. Three intact toothed circular saw blades hooking right, intact conveyors, orange-left to green-right matte markings, cold/unlit, clean alpha, authored west perspective."
+      }
+    },
+    "C": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Original: fresh brushed-steel and gunmetal painterly redraw matching Smelter Pristine craft, with three crisp edge-on blades in vertical slots, twin left/right mincer drive vents in recessed trays connected to intact burgundy rigid pipes, intact conveyors with matte orange-bottom intake to matte green-top output rails and arrows, cold/unlit surfaces, no drawn outlines, clean alpha and footprint alignment."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Original: crisp brushed-steel redraw matching Smelter Pristine craft, three broad toothed circular saw blades in horizontal slots hooking left, intact top/bottom mincer drives and burgundy pipes in recessed trays, matte orange-right to green-left conveyor rails and arrows, cold/unlit, clean alpha, authored east perspective."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Original: crisp brushed-steel redraw matching Smelter Pristine craft, three edge-on blades in vertical slots, twin left/right mincer drives and burgundy pipes, matte orange-top to green-bottom rails and arrows, cold/unlit, clean alpha, genuinely authored north perspective with consistent top lighting and bottom bevel."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Original: crisp brushed-steel redraw matching Smelter Pristine craft, three broad toothed circular saw blades in horizontal slots hooking right, intact top/bottom mincer drives and burgundy pipes, matte orange-left to green-right rails and arrows, cold/unlit, clean alpha, authored west perspective."
+      }
+    },
+    "D": {
+      "south": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Wrecked: heavily corroded, dead and inoperable with missing/broken parts and no repairs—large missing bottom-right corner and chipped top-left rim, left drive housing ripped open exposing broken gears, center blade slot smashed open with snapped blade fragment and gears, collapsed/broken slats on both orange bottom and green top conveyors. Matte weathered markings, cold/unlit, clean alpha with no detached ground debris or halos, authored south perspective."
+      },
+      "east": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Wrecked: dead rusted hulk with torn-out top-right corner, chewed bottom-left edge, smashed bottom drive bay exposing broken gears, shattered middle circular saw blade leaving a dark void, and torn-open left green output conveyor, with no repairs. Top/bottom drives, broad blade faces, matte orange-right to green-left markings, cold/unlit, clean alpha, authored east perspective."
+      },
+      "north": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Wrecked: dead rusted hulk with torn top-left and bottom-right corners, right drive bay blown open exposing broken gears, center blade slot ripped open with snapped mechanism, and collapsed/ripped slats on both top orange and bottom green conveyors, with no repairs. Edge-on blades, left/right drives, matte orange-top to green-bottom markings, cold/unlit, clean alpha, genuinely authored north perspective."
+      },
+      "west": {
+        "verdict": "KEEP",
+        "reason": "Reads clearly as Wrecked: dead rusted hulk with torn top-left and bottom-right corners, smashed top drive cavity exposing broken gears and sheared shaft, snapped middle circular saw blade inside a dark cavity, and ripped-open right green output conveyor, with no repairs. Broad blade faces, top/bottom drives, matte orange-left to green-right markings, cold/unlit, clean alpha, authored west perspective."
+      }
+    }
+  },
+  "one_machine": "Yes. All four grades (A/B/C/D) and all four facings (south/east/north/west) read cleanly as the same 3x3-footprint AutomatedMincer with consistent deck geometry, slight conveyor overhang, burgundy peripheral pipe runs, proper edge-on narrow blades on south/north transitioning to three broad toothed circular blades on east/west, proper drive placement (left/right on south/north, top/bottom on east/west), and correct orange-to-green material flow in every facing. Every facing is genuinely authored with consistent overhead lighting and bottom bevel perspective (no image rotation or mirroring), and the primary damaged/kludged/replaced drive bay maintains true 3D rotational chirality across all four facings (always on the left side when looking from orange intake toward green output).",
+  "grade_distinction_at_32": "All four grades separate clearly from each other and from the tan ground at 32px/cell across all four facings without grey mud. C (Original) pops immediately as cool bright brushed silver-steel with dark gunmetal frame and crisp burgundy pipes; B (Refurbished) reads as an intact, warm weathered-bronze machine with bright brass drive machinery and olive-green structural patches clearly distinct from C; A (Kludged) reads as a jagged, damaged rusted machine distinguished from D by its high-contrast pale-tan lashed rag canister, bright orange jumper hoses, and tan wooden conveyor/frame planks; D (Wrecked) reads as a uniformly dark rusted, broken silhouette marked by black blowout voids and torn corners with no bright repairs.",
+  "concerns": [
+    "Non-blocking observation: A (Kludged) and D (Wrecked) share a closely matched dark rusted hull value (parallel to Smelter Kludged vs Smelter Wrecked), so at 32px/cell separation relies on A's pale-tan rag canister, orange hoses, and tan wooden planks versus D's dark black voids; this remains legible across all four facings.",
+    "Non-blocking observation: On B (Refurbished), the brass replacement drive ties into burgundy pipe stub ends on south/north whereas on east/west it spans the full bay in place of the burgundy pipes; both look solidly bolted and mechanically attached to the central cutting bed.",
+    "Non-blocking observation: On A (Kludged), south/north show a broken middle blade slot with a nailed wooden plank whereas east/west show three intact rusted saw blades; per the brief, exact cross-facing wound correspondence is explicitly dropped and east/west still clearly show unresolved damage and kludge repairs."
+  ],
+  "images_read": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/judge_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/judge_east.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/judge_north.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/judge_west.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png"
+  ]
+}

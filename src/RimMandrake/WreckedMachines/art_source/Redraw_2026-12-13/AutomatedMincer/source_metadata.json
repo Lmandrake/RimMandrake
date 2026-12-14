@@ -1,0 +1,66 @@
+{
+  "machine": "AutomatedMincer",
+  "line": "mincer",
+  "donor_def": "VFEFactory_AutomatedMincer",
+  "donor_mod": "/mnt/c/Program Files (x86)/Steam/steamapps/workshop/content/294100/3686924415",
+  "donor_texpath": "Things/Building/Factories/AutomatedMincer/AutomatedMincer",
+  "donor_def_file": "1.7/Defs/ThingDefs_Buildings/Buildings_Factories.xml",
+  "graphic_class": "Graphic_Multi",
+  "draw_size": [
+    4,
+    4
+  ],
+  "footprint": [
+    3,
+    3
+  ],
+  "canvases": {
+    "south": [
+      512,
+      512
+    ],
+    "east": [
+      512,
+      512
+    ],
+    "north": [
+      512,
+      512
+    ],
+    "west": [
+      512,
+      512
+    ]
+  },
+  "facings": [
+    "south",
+    "east",
+    "north",
+    "west"
+  ],
+  "other_layers": [],
+  "donor_files": [
+    {
+      "facing": "south",
+      "absolute_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/restored/AutomatedMincer_south.png",
+      "sha256": "022ebf9e42ca93c5a8ce286f0b0f18d1efb2d4083a47eb5a16bafdb7cb15eada"
+    },
+    {
+      "facing": "east",
+      "absolute_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/restored/AutomatedMincer_east.png",
+      "sha256": "bb3d76aa0d7c812023e9c3679edc1608363ab2f8b94816c5695dbd32bb9fbc84"
+    },
+    {
+      "facing": "north",
+      "absolute_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/restored/AutomatedMincer_north.png",
+      "sha256": "926d5a594b486d4dec09386848a008e7bdd1851903b5eadd92e64e4e54068a1e"
+    },
+    {
+      "facing": "west",
+      "absolute_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/restored/AutomatedMincer_west.png",
+      "sha256": "a38e0179031111709332b157a318cb2cd03081a2744f845d39ddfda3cfc389cc"
+    }
+  ],
+  "generation_method": "Four separately authored improved Original/Pristine views; south grade chain Pristine->Wrecked->Kludged->Refurbished, then one four-view grade edit for each worn grade taking east/north/west. No image rotations or mirrored facings.",
+  "extraction_note": "grab_source_art.py actual key VFEFactory_AutomatedMincer records1.6 extraction def. Current1.7 def also read: identical texPath, Graphic_Multi, drawSize(4,4), size(3,3)."
+}

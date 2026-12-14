@@ -4,92 +4,112 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_east.png",
-   "sha": "6d503d69e3c174d50d130e08a6f6cf431077b2581c13ec4d8c19917cbe5f360f",
-   "tier": "kludged",
-   "facing": "east",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_south.png",
+   "sha": "bf8b94447f36d31b9df910b3a51a4d0d1219a14d7208358a7a15008ffa08e81a",
+   "tier": "pristine",
+   "facing": "south"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_north.png",
-   "sha": "9713e23bb0095941c767ba0184931b0d7758d5f0b99a05ba77c55828ff307251",
-   "tier": "kludged",
-   "facing": "north",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_east.png",
+   "sha": "bedfce688ad598537e7b2c9ea52a55953d9521f8cd34dc3ca6041766ec3212d2",
+   "tier": "pristine",
+   "facing": "east"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_south.png",
-   "sha": "5466ec3400669df723af26063081f31f81b9b11bdf9d11097d5859f259b48c03",
-   "tier": "kludged",
-   "facing": "south",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_north.png",
+   "sha": "953aac866feea603053b0a71fe7dba6169f915431eff8d8da0b66976265d074a",
+   "tier": "pristine",
+   "facing": "north"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_west.png",
-   "sha": "14f6b3da76d61d8194ad2cd9b802b8a242ae6681885bb099ab39f539d791c54d",
-   "tier": "kludged",
-   "facing": "west",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_east.png",
-   "sha": "7b46103037a34f6e47b2518861abcc78e62a1165cd7714746da707f1111d524d",
-   "tier": "wrecked",
-   "facing": "east",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_north.png",
-   "sha": "b9173692017606cbd8c103eb6df05b2f5a0b4182d2541f07092f8ef673163adf",
-   "tier": "wrecked",
-   "facing": "north",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_west.png",
+   "sha": "89264b6a61fcf7ab6f5c7a21fdaa396b6cc45fcc9a45e31ce72d02ba191de889",
+   "tier": "pristine",
+   "facing": "west"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_south.png",
-   "sha": "37d20c65b2cf0907e8cc5629f8c25d063807a94c72b4e9974fa97ba780a6aff0",
+   "sha": "d21e6b076413950c5446632c522a521dd61a52254708163702c106087ff228ca",
    "tier": "wrecked",
-   "facing": "south",
-   "filled_from": null
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_east.png",
+   "sha": "9402d1c09933bef68dfe7160214fafd101f7e9a289a4e9f356987286464697bd",
+   "tier": "wrecked",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_north.png",
+   "sha": "d2b1b3af5e2616d0eff90318bcdd3e7269328557ff952a53aae75b63c068a189",
+   "tier": "wrecked",
+   "facing": "north"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_west.png",
-   "sha": "b28319588aa026afd9b45b55dde2497be9fd86e5756526b659a2b1302940754e",
+   "sha": "b785cb448a57a6b4c970362e5b2c92378aa0359118736849f4bee3cd9bbe53f3",
    "tier": "wrecked",
-   "facing": "west",
-   "filled_from": null
+   "facing": "west"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_south.png",
+   "sha": "ada340777036a6d9fff43bca8b29699217d221bc158ee2c963909ebb2a2b04f1",
+   "tier": "kludged",
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_east.png",
+   "sha": "5e036177b938ee337cdd721925538f6aa4227df42de00a8ac488a6142fb9947f",
+   "tier": "kludged",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_north.png",
+   "sha": "613230f53915bce7f9c1d686bdea901a1eb6a235e131db3387f2efe2328dd497",
+   "tier": "kludged",
+   "facing": "north"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_west.png",
+   "sha": "66b61c0f82e02355911e66d88b14e5feeb6ecee335392a34d51f969cabf1bc98",
+   "tier": "kludged",
+   "facing": "west"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_south.png",
+   "sha": "750d462dc791c713ce65c5e48ae195e161f7a97f1679c41d35dd20119c89718f",
+   "tier": "refurbished",
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_east.png",
+   "sha": "7c545725f9ac0050bc0109944aafb455d2404bae12ee51c5e131b691dcf21e28",
+   "tier": "refurbished",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_north.png",
+   "sha": "e686a4a5fa09bd475479fd505ef99505a06c1de4be53f3ea3bffa53601de9280",
+   "tier": "refurbished",
+   "facing": "north"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_west.png",
+   "sha": "316a740688dc2220539a18c3458441f33e9f5995fc5db4832b75d21446abbb36",
+   "tier": "refurbished",
+   "facing": "west"
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "rm-judge/opus",
+  "agent": "independent Gemini blind read",
   "brief": "design/RimMandrake/art_judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-11-27T17:10:00Z"
+  "judged_at": "2026-12-14T00:21:40.986568+00:00"
  },
  "maker": {
-  "agent": "rm-builder/opus with the Codex image door",
-  "tool": "src/RimMandrake/WreckedMachines/Source/facing.py"
+  "agent": "Codex",
+  "tool": "built-in image_gen; existing conformance tools"
  },
- "constraints": [
-  "B1",
-  "B1a",
-  "B2",
-  "B3",
-  "B4",
-  "B5",
-  "C2",
-  "C3",
-  "C6",
-  "D1",
-  "D2",
-  "D3",
-  "D4",
-  "E1",
-  "E2",
-  "E3",
-  "E4"
- ],
- "reasons": "All eight pictures keep the donor's outline, facing and parts (housing, two dark-red rollers, three-slot grinder plate on north/south, three saw blades on east/west, belts in and out) and redraw them in the painted, weathered register of the smelter set, with no drawn keyline. Wrecked reads as dead: torn plating, black breaches with loose cable, no lamp lit. Kludged reads as patched and running: riveted patch plates, spliced cable runs, one strapped-on control box per facing, a few small amber, red or green lamps, belts clear and no open breach or fire, so both of the owner's smelter corrections are kept. The four facings agree on size, palette and parts, and at 32 px per cell and 18 px per cell each picture reads as a few bold shapes, its rust-and-steel body clearly apart from the tan floor. The belt ends pass a little beyond the 3x3 footprint box, exactly as the donor's own picture does (drawSize 4x4), so the machine body itself sits in its footprint.",
- "notes": []
+ "reasons": "Per-picture grades and facings read against Smelter: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/judge.json"
 }

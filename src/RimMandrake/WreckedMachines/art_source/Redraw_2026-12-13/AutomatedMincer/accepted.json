@@ -1,0 +1,236 @@
+{
+  "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "machine": "AutomatedMincer",
+  "donor_def": "VFEFactory_AutomatedMincer",
+  "judge": "Gemini independent blind first read; all16 KEEP",
+  "judge_key": "judge_key.json",
+  "sprite_validation": "sprite_validation.txt",
+  "source_metadata": "source_metadata.json",
+  "facing_convention": "All four authored donor views retained; no image rotations or mirrors.",
+  "slots": [
+    {
+      "grade": "Pristine",
+      "facing": "south",
+      "file": "Pristine_south.png",
+      "sha256": "bf8b94447f36d31b9df910b3a51a4d0d1219a14d7208358a7a15008ffa08e81a",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_south.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "east",
+      "file": "Pristine_east.png",
+      "sha256": "bedfce688ad598537e7b2c9ea52a55953d9521f8cd34dc3ca6041766ec3212d2",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_east.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "north",
+      "file": "Pristine_north.png",
+      "sha256": "953aac866feea603053b0a71fe7dba6169f915431eff8d8da0b66976265d074a",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_north.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "west",
+      "file": "Pristine_west.png",
+      "sha256": "89264b6a61fcf7ab6f5c7a21fdaa396b6cc45fcc9a45e31ce72d02ba191de889",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Pristine/AutomatedMincer_west.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "south",
+      "file": "Wrecked_south.png",
+      "sha256": "d21e6b076413950c5446632c522a521dd61a52254708163702c106087ff228ca",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_south.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "east",
+      "file": "Wrecked_east.png",
+      "sha256": "9402d1c09933bef68dfe7160214fafd101f7e9a289a4e9f356987286464697bd",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_east.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "north",
+      "file": "Wrecked_north.png",
+      "sha256": "d2b1b3af5e2616d0eff90318bcdd3e7269328557ff952a53aae75b63c068a189",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_north.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "west",
+      "file": "Wrecked_west.png",
+      "sha256": "b785cb448a57a6b4c970362e5b2c92378aa0359118736849f4bee3cd9bbe53f3",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Wrecked/AutomatedMincer_west.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "south",
+      "file": "Kludged_south.png",
+      "sha256": "ada340777036a6d9fff43bca8b29699217d221bc158ee2c963909ebb2a2b04f1",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_south.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "east",
+      "file": "Kludged_east.png",
+      "sha256": "5e036177b938ee337cdd721925538f6aa4227df42de00a8ac488a6142fb9947f",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_east.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "north",
+      "file": "Kludged_north.png",
+      "sha256": "613230f53915bce7f9c1d686bdea901a1eb6a235e131db3387f2efe2328dd497",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_north.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "file": "Kludged_west.png",
+      "sha256": "66b61c0f82e02355911e66d88b14e5feeb6ecee335392a34d51f969cabf1bc98",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Kludged/AutomatedMincer_west.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "south",
+      "file": "Refurbished_south.png",
+      "sha256": "750d462dc791c713ce65c5e48ae195e161f7a97f1679c41d35dd20119c89718f",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_south.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "file": "Refurbished_east.png",
+      "sha256": "7c545725f9ac0050bc0109944aafb455d2404bae12ee51c5e131b691dcf21e28",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_east.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "file": "Refurbished_north.png",
+      "sha256": "e686a4a5fa09bd475479fd505ef99505a06c1de4be53f3ea3bffa53601de9280",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_north.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "west",
+      "file": "Refurbished_west.png",
+      "sha256": "316a740688dc2220539a18c3458441f33e9f5995fc5db4832b75d21446abbb36",
+      "canvas": [
+        512,
+        512
+      ],
+      "target": "WreckedMachines/Factories/AutomatedMincer/Refurbished/AutomatedMincer_west.png",
+      "judge": "judge.json",
+      "verdict": "KEEP",
+      "authored": true
+    }
+  ]
+}
