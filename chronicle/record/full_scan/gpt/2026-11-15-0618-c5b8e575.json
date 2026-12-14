@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-15-0618-c5b8e575",
+ "record_path": "conversations/2026-11-15-0618-c5b8e575.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T15:04:51-0800",
+   "seconds": 900.1,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "451e45108c017f827171ae1777f9fab853d098e3f2483c5b83c1be58c18ab1a3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **Acked:** `refusals-20261115061558`, with that plan.\", \"line\": 54},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **What tripped it:** the coverage judge took one more look at the Pyrelands design and said \\\"not covered\\\" again. That was round 4, costing about 3.1M tokens, at 22:14 PST.\", \"line\": 46},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I've acknowledged the alarm, and it turns out nothing is actually stuck. The alarm says \\\"nothing could ever pass\\\", but that isn't true here: every refusal comes with an easy fix. [measured]\", \"line\": 44}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Refusal incident triage\",\n    \"Pyrelands coverage judge\",\n    \"Documentation correction queue\",\n    \"Token budget throttling\",\n    \"Deferred fixer launch\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794723500]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've acknowledged the alarm, and it turns out nothing is actually stuck. The alarm says \\\"nothing could ever pass\\\", but that isn't true here: every refusal comes with an easy fix. [measured]\",\n      \"line\": 44\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Its recover-by time is 23:19 PST tonight. The fixer can't run while the budget stays RED, so the incident will probably move up to Operations again at that point. [guess ~80%]\",\n      \"line\": 56\n    }\n  ],\n  \"project_state\": \"Pyrelands had failed its fourth coverage review, and the conductor queued 20 attainable documentation fixes and acknowledged the incident, with execution deferred until the token budget leaves RED.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c9cb1e6b7f4451d7025da9535a4e36958af62526d05a33626b094794727d9b15",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Acked:** `refusals-20261115061558`, with that plan.",
+    "line": 54
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **What tripped it:** the coverage judge took one more look at the Pyrelands design and said \"not covered\" again. That was round 4, costing about 3.1M tokens, at 22:14 PST.",
+    "line": 46
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I've acknowledged the alarm, and it turns out nothing is actually stuck. The alarm says \"nothing could ever pass\", but that isn't true here: every refusal comes with an easy fix. [measured]",
+    "line": 44
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Refusal incident triage",
+   "Pyrelands coverage judge",
+   "Documentation correction queue",
+   "Token budget throttling",
+   "Deferred fixer launch"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794723500]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I've acknowledged the alarm, and it turns out nothing is actually stuck. The alarm says \"nothing could ever pass\", but that isn't true here: every refusal comes with an easy fix. [measured]",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "Its recover-by time is 23:19 PST tonight. The fixer can't run while the budget stays RED, so the incident will probably move up to Operations again at that point. [guess ~80%]",
+    "line": 56
+   }
+  ],
+  "project_state": "Pyrelands had failed its fourth coverage review, and the conductor queued 20 attainable documentation fixes and acknowledged the incident, with execution deferred until the token budget leaves RED."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T15:04:51-0800",
+ "seconds": 900.1,
+ "state": "good"
+}

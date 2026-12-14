@@ -1,0 +1,96 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-15-0533-b50741b5",
+ "record_path": "conversations/2026-11-15-0533-b50741b5.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T14:49:51-0800",
+   "seconds": 900.4,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "76b56b9753b7036cd789028d93ca30d349bfb241a608f2af9baad3cf2d09e5c4",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The cause is the host, not the tests.\", \"line\": 42},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"By 05:33Z it read 0, so I took no action.\", \"line\": 43}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 85,\n    \"hardware\": 15,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Operations alarm triage\",\n    \"Invalid test jobs\",\n    \"Host CPU fault\",\n    \"Maturation idle alarm\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794720820]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both alarms diagnosed, and I put a note on each item. I changed no code, did not touch the Steve lane, and filed no new items.\",\n      \"line\": 40\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The cause is the host, not the tests.\",\n      \"line\": 42\n    }\n  ],\n  \"project_state\": \"Automated operations traced invalid test jobs to host trouble and confirmed an idle alarm had cleared itself, while a separate invalid-job-share alarm remained open.\"\n}",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "67cdd696752779ae2049c41ed79d594f19415464717a6ebd811a45e59aaaec8c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The cause is the host, not the tests.",
+    "line": 42
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "By 05:33Z it read 0, so I took no action.",
+    "line": 43
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Operations alarm triage",
+   "Invalid test jobs",
+   "Host CPU fault",
+   "Maturation idle alarm"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794720820]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both alarms diagnosed, and I put a note on each item. I changed no code, did not touch the Steve lane, and filed no new items.",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "The cause is the host, not the tests.",
+    "line": 42
+   }
+  ],
+  "project_state": "Automated operations traced invalid test jobs to host trouble and confirmed an idle alarm had cleared itself, while a separate invalid-job-share alarm remained open."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T14:49:51-0800",
+ "seconds": 900.4,
+ "state": "good"
+}
