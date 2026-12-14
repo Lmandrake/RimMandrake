@@ -13686,3 +13686,11 @@ Outcome: CLEAN
 - what: Read all three boundary pages whole beside `walk_stage.py`, `maturation_autonomy.py`, `walk_look.py`, and their selftests. Verified `boundary_check.py` (32/32, 19/19, 10/10) and `style_door.py` (GREEN). Ran `selftest_walk_stage.py`, `selftest_walk_look_gate.py`, and `selftest_walk_look.py` under both seats (all 6 runs passed). Confirmed `includePawns=True`, `BCG.export_lineage()`, `origin keeps moving` transient retry, and `RM_StationSign` brief exemption match their pages. Found no broken promise, test gap, wrong claim, or waste. Marked all three clean (`RESULT: 0 left of 2691 matched`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Sun Dec 13 23:28:11 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED f5714509c -> 021901f5e`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2691 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Checking `origin/main` after landing PREFLIGHT.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
