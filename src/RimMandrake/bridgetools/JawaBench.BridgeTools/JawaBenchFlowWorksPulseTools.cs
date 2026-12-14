@@ -502,6 +502,8 @@ namespace JawaBench.BridgeTools
                             else if (n.Standable(map) && !lip.Contains(n)) lip.Add(n);
                         }
                     }
+                    if (q.Count > 0)
+                        return Fail("Pit traversal incomplete after reaching the 4000-cell limit; lip counts were not measured.");
                 }
 
                 var pawns = new List<object>();

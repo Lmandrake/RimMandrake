@@ -59,6 +59,12 @@ class TryRectClip(unittest.TestCase):
                     missing.append(name)
         self.assertEqual(missing, [], 'rect tools whose reply hides the clipped cells')
 
+    def test_clear_area_dry_run_and_write_report_clipping(self):
+        body = tool('jawa/clear_area', 'DebugGems1')
+        replies = re.findall(r'return new\s*\{\s*success\s*=\s*[^,]+,\s*(cellsOffMap\s*=\s*(?:RectOffMap\(rect, map\)|\d+))', body)
+        self.assertEqual(replies, ['cellsOffMap = RectOffMap(rect, map)'] * 2)
+
+
 
 class CellTemperature(unittest.TestCase):
     """cell-temperature-fallback-reads-as-a-number: an unread cell must not read as 21 C."""
@@ -109,6 +115,107 @@ class SetForbidden(unittest.TestCase):
         body = tool('jawa/set_forbidden', 'SetForbiddenTool')
         self.assertIn('string ids = null', body)
         self.assertRegex(body, r'wanted != null && !wanted\.Contains\(t\.thingIDNumber\)')
+
+
+class SealedRegressions(unittest.TestCase):
+    def test_spawn_fill_requires_all_cells(self):
+        body = tool("jawa/spawn_fill_area", "DebugGems1")
+        self.assertIn("success = filled == r.Area,", body)
+
+    def test_container_rejects_quality_on_steel_before_inserting(self):
+        body = tool("jawa/container_fill", "ExportTools")
+        self.assertRegex(body, r"if \(!td\.HasComp\(typeof\(CompQuality\)\)\)\s*\{\s*failed\.Add\([^\n]+\);\s*continue;")
+        self.assertLess(body.index("!td.HasComp"), body.index("owned.TryAdd"))
+
+    def test_pit_cap_refuses_partial_lip(self):
+        body = tool("jawa/flowworks_pit_report", "FlowWorksPulseTools")
+        self.assertRegex(body, r'if \(q\.Count > 0\)\s*return Fail\("Pit traversal incomplete')
+        self.assertLess(body.index('return Fail("Pit traversal incomplete'), body.index("lipCells ="))
+
+    def test_structure_checks_resized_footprint_before_cleaning(self):
+        body = tool("jawa/kcsg_place", "KcsgTools")
+        guard = "if (!r.Min.InBounds(map) || !r.Max.InBounds(map))"
+        self.assertIn(guard, body)
+        self.assertLess(body.index("r = CellRect.CenteredOn"), body.index(guard))
+        self.assertLess(body.index(guard), body.index("cleanRect.Invoke"))
+
+    def test_paint_cells_count_off_map_entries(self):
+        body = tool("jawa/paint_building", "PaintTools")
+        self.assertRegex(body, r"if \(c\.InBounds\(map\)\) targets\.Add\(c\);\s*else cellsOutsideList\+\+;")
+        self.assertEqual(body.count("cellsOffMap = RectOffMap(rect, map) + cellsOutsideList,"), 2)
+
+    def test_compound_room_clears_and_verifies_pollution(self):
+        import importlib.util
+        root = Path(__file__).resolve().parent.parent
+        spec = importlib.util.spec_from_file_location("warcasket_validation", root / "Warcasket/validation.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        class Room:
+            session = object()
+            upstream_failed = False
+
+            def __init__(self, polluted, refused=False):
+                self.polluted = polluted
+                self.refused = refused
+
+            def bridge_call(self, tool, **args):
+                if tool == "jawa/set_pollution":
+                    if not self.refused:
+                        self.polluted = args["polluted"]
+                    return dict(success=True, cellsRequested=121, cellsEverPollutable=121,
+                                cellsMatching=121 if self.polluted == args["polluted"] else 0,
+                                cellsOffMap=0)
+                return {"success": True}
+
+        control = Room(True)
+        mod._build_room(control, (20, 20, 13, 13), pollute=False)
+        self.assertFalse(control.polluted)
+        hazard = Room(False)
+        mod._build_room(hazard, (20, 20, 13, 13), pollute=True)
+        self.assertTrue(hazard.polluted)
+        with self.assertRaises(mod.ExpectationFailed):
+            mod._build_room(Room(True, refused=True), (20, 20, 13, 13), pollute=False)
+        body = tool("jawa/set_pollution", "WorldEdit2")
+        self.assertIn("if (after == polluted) matching++;", body)
+        self.assertIn("cellsMatching = matching,", body)
+
+
+class WorldObjects(unittest.TestCase):
+    """objects-add-drops-name-for-other-defs and tile-validate-unchecked-reads-zero-percent."""
+
+    def test_a_name_reaches_every_def_or_the_reply_says_so(self):
+        body = tool('jawa/world_objects_add', 'WorldTools')
+        self.assertIn('SetGenericWorldObjectName(wo, name)', body)
+        self.assertIn('success = nameApplied', body)
+
+    def test_validate_with_no_compared_row_is_not_success(self):
+        body = tool('jawa/world_tile_validate', 'WorldTools')
+        self.assertIn('success = checkedRows > 0', body)
+        self.assertIn('(double?)Math.Round(100.0 * matched / checkedRows, 2) : null', body)
+
+    def test_first_light_names_an_uncompared_csv(self):
+        text = (SOURCE.parent.parent / 'Utils' / 'first_light.py').read_text(encoding='utf-8')
+        self.assertIn('tiles: nothing compared', text)
+
+
+class Deepfire(unittest.TestCase):
+    """deepfire-success-without-readback: the coat count and the designation, the paint and the job are read back."""
+
+    def test_add_coat_counts(self):
+        self.assertIn('success = after > before', tool('deepfire/add_coat', 'DeepfireTools'))
+
+    def test_remove_coats_counts(self):
+        self.assertIn('success = after == 0', tool('deepfire/remove_coats', 'DeepfireTools'))
+
+    def test_designate_reads_back(self):
+        self.assertIn('bool designated = map.designationManager.DesignationOn(t, def) != null;', tool('deepfire/designate', 'DeepfireTools'))
+
+    def test_paint_reads_back(self):
+        self.assertIn('success = building.PaintColorDef == cd', tool('deepfire/paint_building', 'DeepfireTools'))
+
+    def test_job_reads_back(self):
+        self.assertIn('success = p.CurJob == job', tool('deepfire/force_apply_job', 'DeepfireTools'))
 
 
 if __name__ == '__main__':

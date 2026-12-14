@@ -45,6 +45,25 @@ def main():
         if not ok:
             fails.append(msg)
 
+    def pit_reports(replies):
+        cells = [(x, 0) for x in range(len(replies))]
+        def call(tool, **args):
+            assert tool == "jawa/flowworks_pit_report"
+            return replies[args["x"]]
+        return L.pit_depth_and_fill(call, cells)
+
+    dry = [{"depthRaw": 8, "waterDl": 0} for _ in range(25)]
+    check(pit_reports(dry) == ([8, 8], 0), "live bridge waterDl=0 reads as dry")
+    wet = dry[:-1] + [{"depthRaw": 8, "waterDl": 1}]
+    check(pit_reports(wet) == ([8, 8], 1), "one decilitre is observable")
+    unread_water = dry[:-1] + [{"depthRaw": 8}]
+    check(pit_reports(unread_water) == ([8, 8], None), "missing water leaves the pit unread")
+    unread_depth = dry[:-1] + [{"waterDl": 0}]
+    r = base()
+    r["samples"][3]["depthA"], r["samples"][3]["fillA"] = pit_reports(unread_depth)
+    check(judge(r)["PEX_A2_open_pit_tracks_noon"][0] == "UNMEASURED",
+          "one unread cell depth prevents A2 passing")
+
     g = judge(base())
     check(g["PEX_A2_open_pit_tracks_noon"][0] == "PASS", "run-4 shape: the open pit tracks, the twin trails -> A2 PASS")
     check(g["PEX_A3_pit_wears_resistance"][0] == "PASS", "run-4 shape: only the pit prisoner loses resistance -> A3 PASS")

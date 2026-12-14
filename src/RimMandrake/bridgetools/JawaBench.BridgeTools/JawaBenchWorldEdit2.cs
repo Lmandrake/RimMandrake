@@ -144,7 +144,7 @@ namespace JawaBench.BridgeTools
             ResultDescription =
                 "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, rect, cellsRequested, cellsEverPollutable, cellsChanged (only cells " +
                 "whose state actually flipped - SetPolluted no-ops a cell already at the " +
-                "target state), totalPollutionAfter, totalPollutionPercentAfter.")]
+                "target state), cellsMatching (all cells reading the requested state after the write), totalPollutionAfter, totalPollutionPercentAfter.")]
         public static async Task<object> SetPollution(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -166,16 +166,20 @@ namespace JawaBench.BridgeTools
                 CellRect r;
                 if (!TryRect(rect, map, out r, out err)) return Fail(err);
 
-                int requested = 0, everPollutable = 0, changed = 0;
+                int requested = 0, everPollutable = 0, changed = 0, matching = 0;
                 foreach (var c in r)
                 {
                     requested++;
-                    if (!map.pollutionGrid.EverPollutable(c)) continue;
-                    everPollutable++;
                     bool before = map.pollutionGrid.IsPolluted(c);
-                    if (before == polluted) continue;
-                    map.pollutionGrid.SetPolluted(c, polluted, silent);
-                    if (map.pollutionGrid.IsPolluted(c) != before) changed++;
+                    if (map.pollutionGrid.EverPollutable(c))
+                    {
+                        everPollutable++;
+                        if (before != polluted)
+                            map.pollutionGrid.SetPolluted(c, polluted, silent);
+                    }
+                    bool after = map.pollutionGrid.IsPolluted(c);
+                    if (after != before) changed++;
+                    if (after == polluted) matching++;
                 }
 
                 return new
@@ -185,6 +189,7 @@ namespace JawaBench.BridgeTools
                     cellsRequested = requested,
                     cellsEverPollutable = everPollutable,
                     cellsChanged = changed,
+                    cellsMatching = matching,
                     totalPollutionAfter = map.pollutionGrid.TotalPollution,
                     totalPollutionPercentAfter = map.pollutionGrid.TotalPollutionPercent,
                     ticksGame = TicksGameSafe()

@@ -338,12 +338,13 @@ def _build_room(t, rect, pollute):
     if _live(t):
         _ok(r, "make_empty_room")
     ix, iz = rect[0] + 1, rect[1] + 1
-    if pollute:
-        p = t.bridge_call("jawa/set_pollution", rect=_rs((ix, iz, ROOM - 2, ROOM - 2)), polluted=True)
-        if _live(t):
-            _ok(p, "set_pollution")
-            if not p.get("cellsEverPollutable"):
-                _fail("UNMEASURED: no cell of the room is pollutable (Soil rejected?): %s" % str(p)[:200])
+    interior = _rs((ix, iz, ROOM - 2, ROOM - 2))
+    p = t.bridge_call("jawa/set_pollution", rect=interior, polluted=pollute)
+    if _live(t):
+        _ok(p, "set_pollution")
+        if p.get("cellsMatching") != (ROOM - 2) ** 2 or p.get("cellsOffMap"):
+            _fail("UNMEASURED: room interior %s did not all read polluted=%s: %s" %
+                  (interior, pollute, str(p)[:200]))
     t.bridge_call("jawa/room_heat", x=ix + 5, z=iz + 5, mode="set", value=HEAT_C)
     return ix, iz
 

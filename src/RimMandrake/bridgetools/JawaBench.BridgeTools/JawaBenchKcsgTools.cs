@@ -169,6 +169,8 @@ namespace JawaBench.BridgeTools
                     if (sizesProp != null && sizesProp.GetValue(layoutDef) is IntVec2 sizes
                         && sizes.x > 0 && sizes.z > 0)
                         r = CellRect.CenteredOn(r.CenterCell, sizes.x, sizes.z);
+                    if (!r.Min.InBounds(map) || !r.Max.InBounds(map))
+                        return Fail("The resized structure footprint lies outside the map. Nothing was placed.");
 
                     var layoutUtils = KcsgType("LayoutUtils");
                     var genOption = KcsgType("GenOption");

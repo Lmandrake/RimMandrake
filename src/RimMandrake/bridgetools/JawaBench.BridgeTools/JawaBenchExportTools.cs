@@ -293,7 +293,8 @@ namespace JawaBench.BridgeTools
                 "map) then added straight into the holder's ThingOwner via TryAdd - it does NOT spawn " +
                 "on the map first, so this is not jawa/build_batch. " +
                 "items grammar: 'ThingDef[:stuff[:quality[:count]]];...' - trailing fields may be " +
-                "left empty ('Steel::Excellent:20') to skip one and still set a later one. count " +
+                "left empty ('Gun_Revolver::Excellent:1') to skip one and still set a later one. " +
+                "Quality requires CompQuality. count " +
                 "above the def's stackLimit is CLAMPED and reported, never silently dropped.",
             ResultDescription =
                 "success, target{id, defName}, cleared (count of things destroyed if clear=true), " +
@@ -359,6 +360,11 @@ namespace JawaBench.BridgeTools
                         QualityCategory q = QualityCategory.Normal; bool setQ = false;
                         if (parts.Length > 2 && !string.IsNullOrWhiteSpace(parts[2]))
                         {
+                            if (!td.HasComp(typeof(CompQuality)))
+                            {
+                                failed.Add(new { entry, why = td.defName + " has no CompQuality." });
+                                continue;
+                            }
                             try { q = (QualityCategory)Enum.Parse(typeof(QualityCategory), parts[2].Trim(), true); setQ = true; }
                             catch { failed.Add(new { entry, why = "bad quality '" + parts[2].Trim() + "'" }); continue; }
                         }

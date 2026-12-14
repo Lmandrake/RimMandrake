@@ -140,7 +140,7 @@ namespace JawaBench.BridgeTools
                 "def.CanSpawnAt(cell, rot, map) check (Verse/GenSpawn.cs) - so this tool spawns " +
                 "cell-by-cell itself instead of delegating to GenDebug.SpawnArea, and " +
                 "cellsFilled counts only cells whose Spawn() actually returned a spawned Thing.",
-            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success, rect, thingDef, cellsRequested, cellsFilled, failed[] (x, z, reason).")]
+            ResultDescription = "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success (all in-map cells filled), rect, thingDef, cellsRequested, cellsFilled, failed[] (x, z, reason).")]
         public static async Task<object> SpawnFillArea(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -173,7 +173,7 @@ namespace JawaBench.BridgeTools
 
                 return new
                 {
-                    success = true, cellsOffMap = RectOffMap(rect, map),
+                    success = filled == r.Area, cellsOffMap = RectOffMap(rect, map),
                     rect = new { x = r.minX, z = r.minZ, w = r.Width, h = r.Height },
                     thingDef = def.defName,
                     cellsRequested = r.Area,

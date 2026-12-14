@@ -45,7 +45,7 @@ namespace JawaBench.BridgeTools
                 "- it never silently skips. Multi-cell buildings are counted once. " +
                 "No commit call needed afterwards; ChangePaint dirties the mesh itself.",
             ResultDescription =
-                "cellsOffMap: cells of the given rect outside the map (the rect is clipped to the map, so every count covers the in-map part only). " + "success; painted / removed / alreadyThatColor counts; verified (paint " +
+                "cellsOffMap: cells of the rect or explicit cell entries outside the map. " + "success; painted / removed / alreadyThatColor counts; verified (paint " +
                 "read back from Building.PaintColorDef, not assumed); notPaintable count " +
                 "+ first examples; filtered count when defName is set; census[] rows of " +
                 "def/color/count in census mode.")]
@@ -65,6 +65,7 @@ namespace JawaBench.BridgeTools
 
                 // -- scope ------------------------------------------------------
                 var targets = new List<IntVec3>();
+                int cellsOutsideList = 0;
                 if (!string.IsNullOrEmpty(rect))
                 {
                     CellRect r;
@@ -82,6 +83,7 @@ namespace JawaBench.BridgeTools
                             return Fail("Bad cell '" + part + "', expected 'x,z'.");
                         var c = new IntVec3(x, 0, z);
                         if (c.InBounds(map)) targets.Add(c);
+                        else cellsOutsideList++;
                     }
                 }
                 else return Fail("Give a rect 'x,z,w,h' or cells 'x,z;x,z;...'.");
@@ -120,7 +122,7 @@ namespace JawaBench.BridgeTools
                         .GroupBy(b => new { def = b.def.defName, color = b.PaintColorDef == null ? "(unpainted)" : b.PaintColorDef.defName })
                         .Select(g => new { g.Key.def, g.Key.color, count = g.Count() })
                         .OrderByDescending(g => g.count).ToList();
-                    return (object)new { success = true, cellsOffMap = RectOffMap(rect, map), mode = "census", cellsInScope = targets.Count,
+                    return (object)new { success = true, cellsOffMap = RectOffMap(rect, map) + cellsOutsideList, mode = "census", cellsInScope = targets.Count,
                                          buildings = buildings.Count, census = rows, ticksGame = TicksGameSafe() };
                 }
 
@@ -143,7 +145,7 @@ namespace JawaBench.BridgeTools
 
                 return (object)new
                 {
-                    success = true, cellsOffMap = RectOffMap(rect, map),
+                    success = true, cellsOffMap = RectOffMap(rect, map) + cellsOutsideList,
                     mode = removePaint ? "remove" : "paint",
                     color = cd == null ? null : cd.defName,
                     cellsInScope = targets.Count,

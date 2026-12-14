@@ -96,6 +96,15 @@ def tick_for(day, hour, longitude):
     return day * DAY_TICKS + off
 
 
+def pit_depth_and_fill(call, cells):
+    """Read the depth range and maximum water in decilitres for one pit."""
+    reps = [call("jawa/flowworks_pit_report", x=x, z=z) or {} for x, z in cells]
+    ds = [r["depthRaw"] for r in reps if r.get("depthRaw") is not None]
+    fs = [r["waterDl"] for r in reps if r.get("waterDl") is not None]
+    return ([min(ds), max(ds)] if ds and len(ds) == len(reps) else None,
+            max(fs) if fs and len(fs) == len(reps) else None)
+
+
 def verdicts(res, row):
     """The three rows, from the samples alone (pure: the selftest feeds it a recorded JSON)."""
     samples, pris, cids = res["samples"], res["prisoners"], res["colonists"]["ids"]
@@ -464,11 +473,7 @@ def main():
             if "resistance" not in s[name] and name not in res.setdefault("lost", {}):
                 res["lost"][name] = {"hour": hour, "pawn_get": str((B.call("jawa/pawn_get", pawn=pid) or {}).get("message"))[:300]}
         for pit, cells in (res["site"].get("pit_cells") or {}).items():
-            reps = [B.call("jawa/flowworks_pit_report", x=c[0], z=c[1]) or {} for c in cells]
-            ds = [r.get("depthRaw") for r in reps if r.get("depthRaw") is not None]
-            fs = [r.get("waterDl") for r in reps if r.get("waterDl") is not None]
-            s["depth" + pit] = [min(ds), max(ds)] if ds else None
-            s["fill" + pit] = max(fs) if fs and len(fs) == len(reps) else None     # a cell not read leaves the pit unread
+            s["depth" + pit], s["fill" + pit] = pit_depth_and_fill(B.call, cells)
         cen = (B.call("jawa/pawn_census") or {}).get("pawns") or []
         s["colonists"] = {p.get("id"): {"mental": p.get("inMentalState"), "job": (p.get("job") or {}).get("def"),
                                         "mood": round(fnum((p.get("needs") or {}).get("mood"), -1), 2)}
