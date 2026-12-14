@@ -10,7 +10,12 @@ def game_state(d):
     if not fs: return {"state": "no tps"}
     f = fs[-1]; out = {"file": os.path.basename(f), "age_s": round(time.time() - os.path.getmtime(f))}
     with open(f, "rb") as fh:
-        fh.seek(max(0, os.path.getsize(f) - 200000)); lines = fh.read().decode("utf8", "replace").splitlines()[1:]
+        offset = max(0, os.path.getsize(f) - 200000)
+        if offset:
+            fh.seek(offset - 1)
+            if fh.read(1) != b"\n":
+                fh.readline()
+        lines = fh.read().decode("utf8", "replace").splitlines()
     for ln in reversed(lines):
         try: r = json.loads(ln)
         except Exception: continue
