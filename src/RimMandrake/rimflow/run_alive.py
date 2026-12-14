@@ -1108,14 +1108,15 @@ def host_lane_looks(host, runner=subprocess.run):
     except (OSError, subprocess.SubprocessError) as e:
         raise CouldNotLook("ssh %s: %s" % (target, e))
     if r.returncode:
-        raise CouldNotLook("ssh %s exited %d: %s" % (target, r.returncode, " ".join((r.stderr or r.stdout or "").split())[-300:]))
+        err = " ".join((r.stderr or r.stdout or "").split())
+        raise CouldNotLook("ssh %s exited %d: %s" % (target, r.returncode, err[-300:]))  # cut-ok: a reason; the cause ends it
     last = ((r.stdout or "").strip().splitlines() or [""])[-1]
     try:
         got = json.loads(last)
     except ValueError:
         got = None
     if not isinstance(got, dict) or not all(isinstance(v, dict) for v in got.values()):
-        raise CouldNotLook("ssh %s gave no lane reading: %r" % (target, last[:200]))
+        raise CouldNotLook("ssh %s gave no lane reading: %r" % (target, last[:200]))  # cut-ok: a reason, not a record
     return got
 
 
