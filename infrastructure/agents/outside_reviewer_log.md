@@ -13607,3 +13607,11 @@ Outcome: CLEAN
 - what: Read both files whole beside `form_fault.py`, `maturation_autonomy.py`, `maturation_dispatch.py`, `scratch_clone.py`, and `polish.md`. Verified `boundary_check.py` (24 of 24) and `style_door.py` (GREEN). Ran `selftest_repair_at_refusal.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (0 failed in both). Confirmed `POOL REFUSED: disk floor:` is a wait while unreadable floor config stays form. Found no broken promise, test gap, wrong claim, or waste. Marked both clean (`RESULT: 1 left of 2689 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE walk-brief-card-needs-the-look-wait (1 file)   Sun Dec 13 21:31:25 PST 2026
+- files: design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md
+- result: CLEAN
+- what: Read updated `boundary.md` whole beside `maturation_dispatch.py`, `maturation_autonomy.py`, and `selftest_walk_look_gate.py`. Verified `boundary_check.py` (15 of 15) and `style_door.py` (GREEN). Ran `selftest_walk_look_gate.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (PASS, 0 fail). Confirmed `a-wait-refusal-on-the-walk-look-retries` matches `walk_look_worker`, `_walk_look_unit_holds`, and `resolve`. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2689 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
