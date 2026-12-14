@@ -13631,3 +13631,11 @@ Outcome: CLEAN
 - what: Read all three files whole beside `walk_stage.py`, `maturation_dispatch.py`, `selftest_walk_stage.py`, `selftest_walk_look_gate.py`, and `selftest_proof_measurements.py`. Verified `boundary_check.py` (29/29 and 16/16), `code_review_status.py check walk_stage.py` (CLEAN across 7 pages), and `style_door.py` (GREEN). Ran `selftest_walk_stage.py` (0 fail), `selftest_walk_look_gate.py` (0 fail), `selftest_proof_measurements.py` (5/5 OK), and `selftest_shared_lists.py` (ALL PASS). Confirmed `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` pass, single-line `NOT READY` collapse holds, and `publish.selected_pipeline` selects `selftest_proof_measurements.py` for all 6 inputs. Found no broken promise, test gap, wrong claim, or waste. Marked all three clean (`RESULT: 0 left of 2690 matched`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Sun Dec 13 21:57:50 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC d2236af51`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2690 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Checking `origin/main` after landing PREFLIGHT.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
