@@ -72,6 +72,8 @@ The first version reads and reports only. It ends no hold, alarms nothing and po
 - **a-repair-without-give-back.** The reading names the hold; nothing makes the run give the game back.
 - **a-run-that-gives-back-a-game-staged-for-a-judge-before-the-look-starts.** The marker exists only while
   `judge_beside.py look` runs; the brief, not the program, keeps a staged scene for its judge before that.
+- **a-call-written-more-than-a-minute-out-of-order.** The scan stops `DISORDER_S` (60 s) past the oldest time it needs;
+  a call appended later than that after newer calls is missed, and its hold reads more silent than it is.
 - **a-reservation-that-lapses-mid-repair.** A batch longer than `RESERVE_S` can lose the game to a waiting run; that is
   the intent. `take-back` then refuses as a held game does.
 
@@ -95,7 +97,9 @@ The first version reads and reports only. It ends no hold, alarms nothing and po
   bridge call to its end, error included, and removes it after.
 - **the-held-reading-tells-working-idle-and-undecided-holds.** A run hold silent 2 min reads WORKING, 23 min UNDECIDED,
   40 min IDLE; a hold taken 40 min ago with no call since reads IDLE; status polls do not count as calls; another game's
-  port does not count for this game; a call before a rotation (`.1`) is found.
+  port does not count for this game; a call before a rotation (`.1`) is found; of calls appended out of order the
+  newest time counts; the backward scan stops at a row older than the oldest take, or than every game's found call, by
+  more than `DISORDER_S`.
 - **job-phases-judge-looks-and-his-holds-are-never-idle.** A test-lane job's hold (seat RUNNER or purpose `testq ...`)
   and a deploy's hold (purpose `deploy ...`) read as a job phase, a hold with a live look marker reads JUDGE LOOK, and
   his OWNER hold reads as his: none reads IDLE however long it is silent.
@@ -116,7 +120,9 @@ The first version reads and reports only. It ends no hold, alarms nothing and po
 - `RESERVE_S` 1800 s (driver_lock.py): how long a given-back game is kept for its run. Danger: a run that never takes it
   back keeps a game from every other mod. Evidence: `driver_lock.py` above the constant. It ends no work.
 - `held_idle.WORKS_MIN` 10 and `IDLE_MIN` 36: the two readings above, not limits; nothing ends on them.
-- `held_idle.CHUNK` 1 MiB: the backward read of the journal. It reads until each held game has a call or the oldest take
-  is passed; it ends no work.
+- `held_idle.CHUNK` 1 MiB: the backward read of the journal; it ends no work.
+- `held_idle.DISORDER_S` 60 s: how far out of time order the scan allows a row. Danger: a scan of both whole journals
+  cost 6.2 s per reading (0.19 s with the stop, SteveDesktop 2026-12-13). Evidence: the worst disorder measured was 0.1 s
+  over 102,762 call rows on SteveDesktop and Archmagi. It ends no work.
 
 Later lists beside this page: `polish.md` (none yet).

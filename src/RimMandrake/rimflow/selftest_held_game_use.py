@@ -311,6 +311,14 @@ def t_the_held_reading_tells_working_idle_and_undecided_holds():
     r = _reading(bx).get("b", {})
     check(r.get("state") == "WORKING" and 1 <= r.get("silent_min", 0) <= 3,
           "the newest timestamp wins when call starts are appended out of order", r)
+    bx = Box()
+    write_lock(bx.b, "BENCH", s.pid, purpose="ModA visit 1", ago=60 * 60)
+    bx.call("b", "jawa/map_info", 2 * 60)                    # written before a row older than the take: never reached
+    bx.call("a", "jawa/map_info", 3 * 3600)
+    bx.call("b", "jawa/map_info", 40 * 60)
+    r = _reading(bx).get("b", {})
+    check(r.get("state") == "IDLE" and H.DISORDER_S == 60,
+          "the scan stops at a row older than the take by more than DISORDER_S (60 s)", r)
     check(H.WORKS_MIN == 10 and H.IDLE_MIN == 36, "the two readings are the page's: 10 and 36 min",
           (H.WORKS_MIN, H.IDLE_MIN))
     kill(s)

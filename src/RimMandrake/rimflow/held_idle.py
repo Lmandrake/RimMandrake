@@ -32,6 +32,11 @@ WORKS_MIN = 10
 IDLE_MIN = 36
 STATUS_TOOLS = frozenset({"rimbridge/get_bridge_status"})   # the status poll: the page's work minutes leave it out
 CHUNK = 1 << 20        # budget: danger=none, a read size for the two bounded journal files
+# How far back in time a row may sit after a newer row in the journal (writers stamp a call, then append it). Measured
+# 2026-12-13: worst 0.1 s over 102,762 call rows on SteveDesktop and Archmagi (both files on each). The backward scan
+# stops once no older row can change the answer by more than this. Danger: a whole-file read cost 6.2 s per reading
+# (0.19 s with the stop). Past it a call written out of order is missed and the hold reads more silent than it is.
+DISORDER_S = 60
 LOOK = "the hold's run record and its last commits (`python3 src/RimMandrake/rimflow/detached_helper.py status`)"
 JOB_PURPOSE = re.compile(r"^\s*(?:testq\b|deploy\b)", re.I)
 
@@ -83,8 +88,9 @@ def _rows_backward(path):
 
 def last_calls(paths, want, since):
     """-> ({letter: epoch of its newest counted call since `since`}, cause or None).
-    Writers timestamp each call before appending it, so file order does not establish timestamp order.
-    cause: no journal could be read at all."""
+    Writers timestamp each call before appending it, so file order is timestamp order only within DISORDER_S: the scan
+    keeps the newest time per game and stops at a row older than `since`, or older than every game's found call, by
+    more than DISORDER_S. cause: no journal could be read at all."""
     found, read_any, causes = {}, False, []
     for p in paths:
         try:
@@ -98,6 +104,9 @@ def last_calls(paths, want, since):
                 if not isinstance(row, dict) or row.get("ev") != "start":
                     continue
                 t = _epoch(row)
+                if t is not None and (t < since - DISORDER_S or (set(want) <= set(found) and found
+                                                                and t + DISORDER_S < min(found.values()))):
+                    return found, None
                 if t is None or t < since or row.get("tool") in STATUS_TOOLS:
                     continue
                 g = _letter(row.get("endpoint"))
