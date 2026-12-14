@@ -379,6 +379,29 @@ class LiveMapProtocol(unittest.TestCase):
         session._call=call
         driver=range_live.LibraryDriver(session,{})
         with self.assertRaises(R.RangeFault):driver.quiet()
+
+    def test_calm_readback_missing_inactive_map_refuses(self):
+        import range_maps
+        import stage_map
+
+        session, spec, driver = self.driver()
+        with patch.dict(os.environ, ENV), patch.object(stage_map, 'empty_map', return_value=None):
+            driver.build(range_maps.layout(spec))
+        for map_id in (1, 2):
+            session.pawns[map_id] = [dict(id='Human' + str(map_id), x=20, z=20)]
+        original = session._call
+
+        def call(tool, **args):
+            reply = original(tool, **args)
+            if tool == 'jawa/calm_profile' and args['action'] == 'arm':
+                self.assertEqual(set(args['mapIds'].split(',')), {'1', '2'})
+                reply['mapIds'] = [session.current]
+            return reply
+
+        with patch.object(session, '_call', side_effect=call):
+            with self.assertRaisesRegex(R.RangeFault, 'actual calm map/weather scope differs'):
+                driver.quiet(spec['scenes'][1])
+
     def driver(self):
         import range_live
         session=SlotSession();spec=specification();driver=range_live.LibraryDriver(session,spec)
@@ -551,6 +574,7 @@ def t_inactive_maps_keep_needs():
     LiveMapProtocol().test_primary_footprint_does_not_release_auxiliary_map_needs()
     LiveMapProtocol().test_native_scope_wiring_is_present()
     LiveMapProtocol().test_partial_calm_arm_is_not_protection()
+    LiveMapProtocol().test_calm_readback_missing_inactive_map_refuses()
     import selftest_static_game_state
     if selftest_static_game_state.main():raise AssertionError('static game-state guard failed')
     import subprocess,sys

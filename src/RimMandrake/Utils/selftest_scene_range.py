@@ -149,6 +149,12 @@ class RangeTests(unittest.TestCase):
 
         class Fake(L._SingleMapDriver):
             def call(self, tool, **a):
+                if tool == 'jawa/range_environment' and a['action'] == 'release':
+                    return dict(success=True)
+                if tool == 'jawa/calm_profile' and a['action'] == 'read':
+                    return dict(success=True, armed=False)
+                if tool != "jawa/mod_settings_field":
+                    raise AssertionError(tool)
                 key = (a['typeName'], a['field'])
                 if a['action'] == 'set':
                     writes.append((key, a['value']))
@@ -162,6 +168,11 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(d.shipped_settings, {('T', 'contact'): 'True'})
         d.lift_settings()
         self.assertEqual(settings[('T', 'contact')], 'True')
+        d.hold_settings(rows)
+        self.assertEqual(settings[('T', 'contact')], 'False')
+        d.close()
+        self.assertEqual(settings[('T', 'contact')], 'True')
+
         with self.assertRaisesRegex(R.RangeFault, 'read back'):
             d.hold_settings([dict(type='T', field='stuck', value='False', why='x')])
 
