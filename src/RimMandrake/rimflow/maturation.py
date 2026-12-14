@@ -4169,9 +4169,11 @@ def launch_mod(root, mod, budget_usd, item, model=None, seat="BENCH", runner=sub
             return 2, "REFUSED: %s owes no in-game visit: visit %s is %s (%s)" % (
                 mod, f.get("visit"), "recorded" if f.get("owed") != "blocked" else "blocked",
                 "; ".join(f.get("blocked") or (f.get("exit") or {}).get("why") or [f.get("owed", UNM)])), None
+        attempt = (env or {}).get("RM_ATTEMPT_ID")
         read, purpose = bridge or bridge_idle, "%s in-game acceptance visit %s" % (mod, f.get("visit"))
         if takes_game(read):
-            go, why = read(purpose, seat, game=game)
+            go, why = read(purpose, seat, game=game,
+                           **({"attempt": attempt} if attempt and _takes_kw(read, "attempt") else {}))
         else:
             go, why = read(purpose, seat) if game == "a" else (False, "this bridge reading cannot name %s" % _gn(game))
         if not go:
@@ -8645,7 +8647,7 @@ def ingame_facts(root, mod, *, deploy_stamp=False):
     return out
 
 
-def bridge_idle(purpose, seat="BENCH", runner=subprocess.run, game=None, lock=None):
+def bridge_idle(purpose, seat="BENCH", runner=subprocess.run, game=None, lock=None, attempt=None):
     """-> (takeable, text): may a NEW run take game `game` (None: a)? Read from the game's lock, the one record of who
     drives it (game_lock.py, RIMMANDRAKE_BUILD_ONE_GAME_LOCK_CLAIM_FOUR_RECORDS_DISAGREE): any live holder, this
     shell's own window included, is a hold; a holder whose process is gone holds nothing; a lock that cannot be read is
@@ -8661,20 +8663,23 @@ def bridge_idle(purpose, seat="BENCH", runner=subprocess.run, game=None, lock=No
         if GL.flight_purpose(purpose):
             return False, "NOT TAKEABLE  refused: flyer flight is never delegated (needs a human present)"
         if _far_game(g):
-            return remote_idle(g, runner=runner)
+            return remote_idle(g, runner=runner, attempt=attempt)
         path = GL.lock_path(g)
         if path or lock:
             r = (lock or GL.query)(g, pipe=False, path=path)
             if r["state"] == "UNKNOWN":
                 return False, "NOT TAKEABLE  " + r["line"]
             if r.get("seat") != "OWNER":
-                if r["state"] == "HELD" or (r.get("kept_for_run") and not r.get("kept_mine")):
+                kept_mine = bool(r.get("kept_mine") or (attempt and (r.get("kept_for") or {}).get("attempt") == attempt))
+                if r["state"] == "HELD" or (r.get("kept_for_run") and not kept_mine):
                     return False, "NOT TAKEABLE  " + r["line"]      # kept: a launch chose it for its run
                 return True, "TAKEABLE  " + r["line"]
     argv = ([sys.executable, cmd] if cmd else [sys.executable, os.path.join(HERE, "cli.py")]) + [
         "bridge", "idle", "--for", purpose, "--seat", seat]
     import game_instance as GI
     env = GI.child_env(game or "a")
+    if attempt:
+        env["RM_ATTEMPT_ID"] = attempt
     try:
         r = runner(argv, capture_output=True, text=True, timeout=300, stdin=subprocess.DEVNULL, env=env)  # budget: class=rimflow
     except (OSError, subprocess.SubprocessError) as e:
@@ -8702,7 +8707,7 @@ def _far_game(game):
 REMOTE_LOCK_TIMEOUT_S = 120
 
 
-def remote_idle(game, runner=subprocess.run):
+def remote_idle(game, runner=subprocess.run, attempt=None):
     """-> (takeable, text) for another machine's game, read from its lock THERE: `game_lock.py query <name> --json` in
     the machine's seat clone, over its WSL door (run_host). That query reads his `pipe off game:` hold there too. FREE is
     takeable; HELD, his hold and a reading that fails are not (could not look is never free)."""
@@ -8725,7 +8730,10 @@ def remote_idle(game, runner=subprocess.run):
         return False, "NOT TAKEABLE  %s: its lock could not be read over %s (rc %s): %s" % (
             name, target, r.returncode, ((r.stderr or r.stdout or "").strip().splitlines() or ["no output"])[-1][:200])  # cut-ok: terminal display of the last line of a failed ssh read
     line = q.get("line") or "%s: %s" % (name, q.get("state"))
-    if q.get("state") == "FREE" and not q.get("pipe_hold") and not q.get("kept_for_run"):
+    import driver_lock as DL
+    mine = attempt or DL.my_attempt()
+    kept_mine = bool(mine and (q.get("kept_for") or {}).get("attempt") == mine)
+    if q.get("state") == "FREE" and not q.get("pipe_hold") and (not q.get("kept_for_run") or kept_mine):
         return True, "TAKEABLE  " + line
     return False, "NOT TAKEABLE  " + line
 

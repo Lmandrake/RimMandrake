@@ -73,8 +73,12 @@ class Env:
                 os.environ[k] = v
 
 
+_TMP_DIRS = []
+
+
 def fresh_lock():
     d = tempfile.mkdtemp(prefix="game_kept_")
+    _TMP_DIRS.append(d)
     return os.path.join(d, "DRIVER_LOCK.json")
 
 
@@ -88,7 +92,9 @@ def t_a_kept_game_refuses_every_taker_but_its_run():
     ok, rec = DL.keep_for_run(path, "attemptA", "Pyrelands in-game visit 6", mod="Pyrelands", keeper=ident())
     check("a launch keeps the free game it chose for its run", ok and rec.get("attempt") == "attemptA", rec)
     with Env(RM_ATTEMPT_ID=None, RM_CONTROL_MOD=None):
+        why_other = DL.refusal(path, other_taker())
         r = DL.acquire(path, "BENCH", "RIMMANDRAKE_REPAIR_ARTBOARD_TEXTURE_CUTTING_SMOKE_AT_SECTIONS", other_taker())
+    check("the read-only gate refuses another taker while a run keep stands", bool(why_other) and "kept for" in why_other, why_other)
     check("the incident: a hand-launched worker with no mod is refused the kept game (it took Steve2 at 8:40)",
           not r["ok"] and r.get("reserved") and "kept for" in r["why"], r)
     with Env(RM_ATTEMPT_ID=None, RM_CONTROL_MOD=None):
@@ -166,6 +172,11 @@ def t_every_reading_agrees_with_the_take():
         go2, _ = M.bridge_idle("its own visit", game="a", lock=lambda g, pipe, path=None: q2)
     check("the run it is kept for reads it TAKEABLE", go2 and q2.get("kept_mine"), q2)
 
+    with Env(RM_ATTEMPT_ID=None):
+        go2_arg, line2_arg = M.bridge_idle("its own visit", game="a", lock=lambda g, pipe, path=None: q, attempt="attemptJ")
+    check("bridge_idle reads a local game TAKEABLE when its own attempt is passed (as launch_mod calls it from the tick)",
+          go2_arg, line2_arg)
+
     class R:
         returncode = 0
         stderr = ""
@@ -175,10 +186,21 @@ def t_every_reading_agrees_with_the_take():
     try:
         M._far_game = lambda g: ("stevedesktop", "b")
         run_host.door = lambda m: "x@y"
-        go3, line3 = M.remote_idle("stevedesktop.b", runner=lambda *a, **k: R())
+        with Env(RM_ATTEMPT_ID=None):
+            go3, line3 = M.remote_idle("stevedesktop.b", runner=lambda *a, **k: R())
+            go3_mine, line3_mine = M.remote_idle("stevedesktop.b", runner=lambda *a, **k: R(), attempt="attemptJ")
+            go3_other, line3_other = M.remote_idle("stevedesktop.b", runner=lambda *a, **k: R(), attempt="attemptOTHER")
+        with Env(RM_ATTEMPT_ID="attemptJ"):
+            go3_env, line3_env = M.remote_idle("stevedesktop.b", runner=lambda *a, **k: R())
     finally:
         M._far_game, run_host.door = fwas, dwas
     check("another machine's game kept for a run reads NOT TAKEABLE over its door", not go3, line3)
+    check("another machine's game kept for its own attempt reads TAKEABLE over its door (by attempt arg)",
+          go3_mine, line3_mine)
+    check("another machine's game kept for its own attempt reads TAKEABLE over its door (by RM_ATTEMPT_ID env)",
+          go3_env, line3_env)
+    check("another machine's game kept for another attempt still reads NOT TAKEABLE over its door",
+          not go3_other, line3_other)
 
 
 def t_the_run_waits_for_its_kept_game():
@@ -269,19 +291,40 @@ def t_the_dispatch_step_keeps_before_it_files():
               ("keep", game, attempt, mod), ("file", item),
               ("launch", item, game, attempt), ("unkeep", game, attempt),
           ], (row, events))
+    import maturation as M
+    seen_attempt = []
+    bwas, gwas = M.brief_text, M.bridge_idle
+    try:
+        M.brief_text = lambda root, mod, budget_usd, bars=None: ("# brief\n", {"stage": "in_game", "owed": "run", "visit": 6})
+        def spy_bridge(purpose, seat="BENCH", runner=None, game=None, lock=None, attempt=None):
+            seen_attempt.append((game, attempt))
+            return False, "STOP_HERE"
+        M.bridge_idle = spy_bridge
+        with Env(RM_ATTEMPT_ID=None):
+            rc, txt, _u = M.launch_mod(".", "Pyrelands", 5.0, "ITEM_X", model="opus", game="a",
+                                       env={"RM_ATTEMPT_ID": "attemptL"})
+    finally:
+        M.brief_text, M.bridge_idle = bwas, gwas
+    check("launch_mod passes its env RM_ATTEMPT_ID to bridge_idle so a tick never self-refuses its own keep",
+          seen_attempt == [("a", "attemptL")], (seen_attempt, rc, txt))
 
 
 def main():
+    import shutil
     if os.environ.get("PLANT") == "no_keep":
-        DL.run_keep = lambda path, now=None, unit_state=None: None
-    for t in (t_a_kept_game_refuses_every_taker_but_its_run, t_his_owner_take_and_a_forced_take_pass, t_the_keep_ends_with_its_run_or_its_bound, t_a_keep_never_overwrites_another, t_every_reading_agrees_with_the_take,
-              t_the_run_waits_for_its_kept_game, t_each_launch_that_names_a_game_keeps_it, t_the_dispatch_step_keeps_before_it_files):
-        try:
-            t()
-        except Exception as e:  # noqa: BLE001
-            import traceback
-            traceback.print_exc()
-            check("%s ran" % t.__name__, False, "%s: %s" % (type(e).__name__, e))
+        DL.run_keep = lambda path, now=None, unit_state=None, rec=False: None
+    try:
+        for t in (t_a_kept_game_refuses_every_taker_but_its_run, t_his_owner_take_and_a_forced_take_pass, t_the_keep_ends_with_its_run_or_its_bound, t_a_keep_never_overwrites_another, t_every_reading_agrees_with_the_take,
+                  t_the_run_waits_for_its_kept_game, t_each_launch_that_names_a_game_keeps_it, t_the_dispatch_step_keeps_before_it_files):
+            try:
+                t()
+            except Exception as e:  # noqa: BLE001
+                import traceback
+                traceback.print_exc()
+                check("%s ran" % t.__name__, False, "%s: %s" % (type(e).__name__, e))
+    finally:
+        for d in _TMP_DIRS:
+            shutil.rmtree(d, ignore_errors=True)
     print("%d FAIL" % len(FAILS) if FAILS else "ALL PASS")
     return 1 if FAILS else 0
 
