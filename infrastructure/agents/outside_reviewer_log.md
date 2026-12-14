@@ -13819,3 +13819,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md` whole beside `walk_look.py`, `walk_stage.py`, and `selftest_walk_look.py`. Found two form-only syntax/placement faults that hid 7 promises from `boundary_check.py` (showing 14 of 14): line 113 had a stray `#` before `- **the-brief-names-base-game-walls-shadows-and-the-whole-pictures-scale.**` and line 125 used `## One look is three judging passes, read as one list of defects` instead of `###`. Repaired both as form-only fixes (`28e6c5e4ee`); verified `boundary_check.py` now covers 21 of 21 promises, `code_review_status.py check walk_look.py` reads CLEAN (21 of 21), `style_door.py` reads GREEN, and `selftest_walk_look.py` passes (0 fail) under both `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`. Found no false claim, broken promise, test gap, or waste. Marked clean (`RESULT: 0 left of 2691 matched`).
 - landed: main (form repair `28e6c5e4ee`, 1 clean record, and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Mon Dec 14 01:43:02 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 454768627 -> 1be6094ac`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2691 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Checking `origin/main` after landing PREFLIGHT.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
