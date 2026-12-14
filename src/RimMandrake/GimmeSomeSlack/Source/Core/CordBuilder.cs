@@ -5529,9 +5529,13 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 if (cons.Count >= want) break;
                 // irregular, never a grid: off-centre, any angle, a little bigger or smaller (round 5)
                 V2 at = c.Centre + new V2(rc.Range(-PileJitter, PileJitter), rc.Range(-PileJitter, PileJitter));
-                double ang = rc.Range(0, 2 * Math.PI), sc = rc.Range(PileScaleLo, PileScaleHi);
+                double rawAng = rc.Range(0, 2 * Math.PI);
+                double ang = strips
+                    ? Math.Floor(rawAng / (Math.PI / 2.0)) * (Math.PI / 2.0) + ((rawAng % (Math.PI / 2.0)) / (Math.PI / 2.0) * 2.0 - 1.0) * StripSkew
+                    : rawAng;
+                double sc = rc.Range(PileScaleLo, PileScaleHi);
                 CordDecal d;
-                if (strips) d = new CordDecal(lit ? DecalKind.PowerStrip : DecalKind.PowerStripDark, at, ang, StripScale * sc);
+                if (strips) d = new CordDecal(lit ? DecalKind.PowerStrip : DecalKind.PowerStripDark, at, ang, StripScale);
                 else d = new CordDecal(rc.Chance(0.5) ? DecalKind.JunctionTin : DecalKind.JunctionTape, at, ang, PileJunctionScale * sc);
                 var one = new List<CordDecal> { d };
                 List<PilePort> mine = PortsOf(one);

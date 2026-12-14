@@ -38,6 +38,50 @@ namespace RimMandrake.GimmeSomeSlack.Core
         /// <summary>The SelfTest's "before" switch (--no-slacken): the builder as it laid cords before this pass. Never set by the mod.</summary>
         internal static bool Off;
 
+        /// <summary>A continuous C1-smooth awareness-ribbon slack coil: dives off the cord at shoulder angle <paramref name="a"/>,
+        /// crosses cleanly over itself at a 2*a X-crossing well below the cord line (~0.08 cells at r=0.5), loops around
+        /// a smooth belly of radius <paramref name="r"/>, and rises back onto the cord at exactly <paramref name="p"/> + <paramref name="t"/> * (2*r*sin(a)).
+        /// Never looks like a closed ring pasted tangent underneath a straight cord (walk_look_arrival_2 run-4 Station 7).</summary>
+        internal static List<V2> SlackLoop(V2 p, V2 t, V2 n, double r, int side, double a = 28.0 * Math.PI / 180.0)
+        {
+            double sa = Math.Sin(a), ca = Math.Cos(a), lTan = r * Math.Tan(a);
+            double x1 = r * sa, y1 = r * (1.0 - ca);
+            double px1 = x1 + lTan * ca, py1 = y1 + lTan * sa;
+            double cx = px1 - r * sa, cy = py1 + r * ca;
+            double px2 = cx - r * sa, py2 = cy - r * ca;
+            double x2 = px2 + lTan * ca, y2 = py2 - lTan * sa;
+            double cx3 = x2 + r * sa, cy3 = y2 + r * ca;
+            var o = new List<V2>(72);
+            void Add(double x, double y) => o.Add(p + t * x + n * (side * y));
+            for (int i = 0; i <= 10; i++)
+            {
+                double phi = a * i / 10.0;
+                Add(r * Math.Sin(phi), r * (1.0 - Math.Cos(phi)));
+            }
+            int legN = Math.Max(3, (int)Math.Ceiling(lTan / 0.08));
+            for (int i = 1; i <= legN; i++)
+            {
+                double s = lTan * i / legN;
+                Add(x1 + s * ca, y1 + s * sa);
+            }
+            for (int i = 1; i <= 36; i++)
+            {
+                double phi = a + (2.0 * Math.PI - 2.0 * a) * i / 36.0;
+                Add(cx + r * Math.Sin(phi), cy - r * Math.Cos(phi));
+            }
+            for (int i = 1; i <= legN; i++)
+            {
+                double s = lTan * i / legN;
+                Add(px2 + s * ca, py2 - s * sa);
+            }
+            for (int i = 1; i <= 10; i++)
+            {
+                double phi = (2.0 * Math.PI - a) + a * i / 10.0;
+                Add(cx3 + r * Math.Sin(phi), cy3 - r * Math.Cos(phi));
+            }
+            return o;
+        }
+
         /// <summary>Drawn length over endpoint chord; 0 for a strand with no chord.</summary>
         internal static double Ratio(List<V2> p)
         {
@@ -211,7 +255,37 @@ namespace RimMandrake.GimmeSomeSlack.Core
                                         int prevAudits = audits;
                                         List<V2> ok = Accept(Q, "loop");
                                         audits = prevAudits;
-                                        if (ok != null) return ok;
+                                        if (ok != null)
+                                        {
+                                            // Upgrade tangent ring to crossed-neck ribbon coil when it fits cleanly inside [bia, bib]
+                                            double wantSpan = 2.0 * rad * Math.Sin(28.0 * Math.PI / 180.0);
+                                            double sStart = Math.Max(bcum[bia], sMid - wantSpan * 0.5);
+                                            int imR = bia;
+                                            while (imR < bib && bcum[imR] < sStart) imR++;
+                                            int jnR = imR + 1;
+                                            while (jnR < bn - 1 && V2.Dist(straight[imR], straight[jnR]) < wantSpan) jnR++;
+                                            if (jnR <= bib)
+                                            {
+                                                V2 sv = straight[jnR] - straight[imR];
+                                                double sl = sv.Len;
+                                                if (sl >= 2.0 * rad * Math.Sin(26.0 * Math.PI / 180.0) && sl <= 2.0 * rad * Math.Sin(36.0 * Math.PI / 180.0))
+                                                {
+                                                    V2 tf = sv * (1.0 / sl);
+                                                    List<V2> rloop = SlackLoop(straight[imR], tf, tf.Perp, rad, sg, Math.Asin(sl / (2.0 * rad)));
+                                                    if (Ground(rloop, 0, rloop.Count) == null)
+                                                    {
+                                                        var Qr = new List<V2>(bn + rloop.Count);
+                                                        for (int i = 0; i < imR; i++) Qr.Add(straight[i]);
+                                                        Qr.AddRange(rloop);
+                                                        for (int i = jnR + 1; i < bn; i++) Qr.Add(straight[i]);
+                                                        List<V2> okR = Accept(Qr, "loop");
+                                                        audits = prevAudits;
+                                                        if (okR != null) return okR;
+                                                    }
+                                                }
+                                            }
+                                            return ok;
+                                        }
                                     }
                             }
                         }
@@ -239,8 +313,52 @@ namespace RimMandrake.GimmeSomeSlack.Core
                     for (int i = 0; i < im; i++) Q.Add(P[i]);
                     Q.AddRange(loop);
                     for (int i = jn; i < n; i++) Q.Add(P[i]);
+                    // Snapshot ties before Accept in case we upgrade to a crossed-neck ribbon coil below
+                    List<CordTie> savedTies = ties == null ? null : new List<CordTie>(ties);
                     List<V2> ok = Accept(Q, "loop");
-                    if (ok != null) return ok;
+                    if (ok != null)
+                    {
+                        double wantSpan = 2.0 * rad * Math.Sin(28.0 * Math.PI / 180.0);
+                        double sStart = Math.Max(cum[ia], sMid - wantSpan * 0.5);
+                        int imR = ia;
+                        while (imR < ib && cum[imR] < sStart) imR++;
+                        int jnR = imR + 1;
+                        while (jnR < n - 1 && V2.Dist(P[imR], P[jnR]) < wantSpan) jnR++;
+                        if (jnR <= ib)
+                        {
+                            V2 sv = P[jnR] - P[imR];
+                            double sl = sv.Len;
+                            if (sl >= 2.0 * rad * Math.Sin(26.0 * Math.PI / 180.0) && sl <= 2.0 * rad * Math.Sin(36.0 * Math.PI / 180.0))
+                            {
+                                V2 tf = sv * (1.0 / sl);
+                                List<V2> rloop = SlackLoop(P[imR], tf, tf.Perp, rad, sg, Math.Asin(sl / (2.0 * rad)));
+                                if (Ground(rloop, 0, rloop.Count) == null)
+                                {
+                                    var Qr = new List<V2>(n + rloop.Count);
+                                    for (int i = 0; i < imR; i++) Qr.Add(P[i]);
+                                    Qr.AddRange(rloop);
+                                    for (int i = jnR + 1; i < n; i++) Qr.Add(P[i]);
+                                    if (savedTies != null) for (int i = 0; i < savedTies.Count; i++) ties[i] = savedTies[i];
+                                    int prevAudits = audits;
+                                    List<V2> okR = Accept(Qr, "loop");
+                                    audits = prevAudits;
+                                    if (okR != null) return okR;
+                                    // Restore ties for the accepted ok if ribbon upgrade didn't pass
+                                    if (savedTies != null)
+                                    {
+                                        double grow = Geo.Length(ok) - L;
+                                        for (int i = 0; i < savedTies.Count; i++)
+                                        {
+                                            CordTie t = savedTies[i];
+                                            if (t.S0 + t.S1 >= L) { t.S0 += grow; t.S1 += grow; }
+                                            ties[i] = t;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        return ok;
+                    }
                 }
             }
             // neither a lobe nor a broad loop lies between the pins (a lead whose fittings hold most of it: a box arm a cell from a machine's
@@ -335,27 +453,45 @@ namespace RimMandrake.GimmeSomeSlack.Core
             V2 inDir = P[j] - P[jb], outDir = P[je] - P[j];
             if (inDir.Len < 1e-6 || outDir.Len < 1e-6 || Dot(inDir.Norm(), tan) < VaryLoopCos || Dot(outDir.Norm(), tan) < VaryLoopCos) continue;
             foreach (int sg in new[] { first, -first })
-            {
-                List<V2> loop = CordLayer.Loop(P[j], tan, tan.Perp, rad, sg);
-                bool ok = true;
-                foreach (V2 q in loop) if (!Open(w, q) || (clear != null && !clear(q))) { ok = false; break; }
-                if (!ok) continue;
-                V2 tip = loop[loop.Count - 1];
-                int jn = j + 1;
-                while (jn < P.Count - 1 && Dot(P[jn] - tip, tan) < 0) jn++;
-                var Q = new List<V2>(P.Count + loop.Count);
-                for (int i = 0; i < j; i++) Q.Add(P[i]);
-                Q.AddRange(loop);
-                for (int i = jn; i < P.Count; i++) Q.Add(P[i]);
-                if (++audits > VaryLoopAudits) return null;
-                if (Geo.Length(Q) > maxLen || CordShapeAudit.Unforced(w, endA, endB, Q) > uOld || CordShapeAudit.Corners(Q).Count > kOld || Ratio(Q) < Bar) continue;
-                if (ties != null)
+                foreach (bool ribbon in new[] { true, false })
                 {
-                    double grow = Geo.Length(Q) - L;
-                    for (int i = 0; i < ties.Count; i++) { CordTie tt = ties[i]; if (tt.S0 >= cum[j]) { tt.S0 += grow; tt.S1 += grow; ties[i] = tt; } }
+                    int jn;
+                    List<V2> loop;
+                    if (ribbon)
+                    {
+                        double wantSpan = 2.0 * rad * Math.Sin(28.0 * Math.PI / 180.0);
+                        jn = j + 1;
+                        while (jn < P.Count - 1 && V2.Dist(P[j], P[jn]) < wantSpan) jn++;
+                        if (jn >= P.Count - 2 || L - cum[jn] < pinB + VaryLoopKeep) continue;
+                        V2 spanVec = P[jn] - P[j];
+                        double spanLen = spanVec.Len;
+                        if (spanLen < 2.0 * rad * Math.Sin(26.0 * Math.PI / 180.0) || spanLen > 2.0 * rad * Math.Sin(36.0 * Math.PI / 180.0)) continue;
+                        V2 tFit = spanVec * (1.0 / spanLen);
+                        loop = SlackLoop(P[j], tFit, tFit.Perp, rad, sg, Math.Asin(spanLen / (2.0 * rad)));
+                    }
+                    else
+                    {
+                        loop = CordLayer.Loop(P[j], tan, tan.Perp, rad, sg);
+                        V2 tip = loop[loop.Count - 1];
+                        jn = j + 1;
+                        while (jn < P.Count - 1 && Dot(P[jn] - tip, tan) < 0) jn++;
+                    }
+                    bool ok = true;
+                    foreach (V2 q in loop) if (!Open(w, q) || (clear != null && !clear(q))) { ok = false; break; }
+                    if (!ok) continue;
+                    var Q = new List<V2>(P.Count + loop.Count);
+                    for (int i = 0; i < j; i++) Q.Add(P[i]);
+                    Q.AddRange(loop);
+                    for (int i = ribbon ? jn + 1 : jn; i < P.Count; i++) Q.Add(P[i]);
+                    if (!ribbon && ++audits > VaryLoopAudits) return null;
+                    if (Geo.Length(Q) > maxLen || CordShapeAudit.Unforced(w, endA, endB, Q) > uOld || CordShapeAudit.Corners(Q).Count > kOld || Ratio(Q) < Bar) continue;
+                    if (ties != null)
+                    {
+                        double grow = Geo.Length(Q) - L;
+                        for (int i = 0; i < ties.Count; i++) { CordTie tt = ties[i]; if (tt.S0 >= cum[j]) { tt.S0 += grow; tt.S1 += grow; ties[i] = tt; } }
+                    }
+                    return Q;
                 }
-                return Q;
-            }
             }
             return null;
         }

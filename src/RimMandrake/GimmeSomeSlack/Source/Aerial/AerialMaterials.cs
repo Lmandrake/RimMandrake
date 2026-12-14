@@ -325,7 +325,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             string key = texPath;
             if (topMats.TryGetValue(key, out Material m)) return m;
             Texture2D tex = RimMandrake.GimmeSomeSlack.SafeTex.Get(texPath, true);
-            m = tex == null ? null : MaterialPool.MatFrom(new MaterialRequest(tex, ShaderDatabase.Transparent, c) { renderQueue = OverheadQueue + 1 });
+            m = tex == null ? null : MaterialPool.MatFrom(new MaterialRequest(tex, ShaderDatabase.Transparent, c) { renderQueue = OverheadQueue });
             topMats[key] = m;
             return m;
         }

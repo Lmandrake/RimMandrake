@@ -103,14 +103,14 @@ def stage(B):
     if plot_free(B, "49", F_RECT):
         clear(B, F_RECT)
         for z in (LIVE_ROW, DEAD_ROW):
-            B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerConduit:%d,%d,0;PowerSwitch:%d,%d,0" % (FX, z, FX + 1, z, FX + 2, z),
+            B.call("jawa/build_batch", ops="Battery:%d,%d,1;PowerConduit:%d,%d,0;PowerConduit:%d,%d,0;PowerSwitch:%d,%d,0" % (FX, z, FX + 2, z, FX + 3, z, FX + 4, z),
                    faction="player", wipeExisting=False)
-            B.call("jawa/build_batch", ops=V.ops("RM_ShockFloor", [(FX + 3 + i, z) for i in range(FLOOR)]), faction="player",
+            B.call("jawa/build_batch", ops=V.ops("RM_ShockFloor", [(FX + 5 + i, z) for i in range(FLOOR)]), faction="player",
                    wipeExisting=False)
         B.call("jawa/map_commit")
         charge(B, F_RECT)
         B.ticks(4)
-        switch = B.probe("flick:%d,%d=off" % (FX + 2, DEAD_ROW))
+        switch = B.probe("flick:%d,%d=off" % (FX + 4, DEAD_ROW))
         if not isinstance(switch, dict):
             row("49 dead switch opened", "COULD NOT LOOK", {"why": "the switch probe returned no record"})
         else:
@@ -166,8 +166,8 @@ def stage(B):
 
 def read_floor(B):
     name = "49 live strip sparks, dead strip does not"
-    expected_live = {(FX + 3 + i, LIVE_ROW) for i in range(FLOOR)}
-    expected_dead = {(FX + 3 + i, DEAD_ROW) for i in range(FLOOR)}
+    expected_live = {(FX + 5 + i, LIVE_ROW) for i in range(FLOOR)}
+    expected_dead = {(FX + 5 + i, DEAD_ROW) for i in range(FLOOR)}
     expected = expected_live | expected_dead
 
     floors = B.call("jawa/list_things", defName="RM_ShockFloor", rect=rect_s(F_RECT), limit=F_RECT[2] * F_RECT[3])

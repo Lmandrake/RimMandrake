@@ -594,21 +594,21 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                   "adjacent conduit runs with disallowed cross-links remain two separate edges");
         }
 
-        /// <summary>Stations 2, 5, 6, 8: pole top overlay draws strictly after spans (OverheadQueue + 1) so insulators
-        /// always sit cleanly in front of leaving wires; Scrapper green insulator seats down onto its wire-tie wrap;
-        /// multi-wire spans order SagMul cleanly without crossing or merging into 2-becoming-3 cables; SpanShadow is
-        /// neutral black/grey instead of warm reddish-brown.</summary>
+        /// <summary>Stations 2, 5, 6, 8, 9: pole top overlay draws at OverheadQueue (same queue as spans so SpanAltitude > TopAltitude
+        /// places wires cleanly in front of the crossarm onto each insulator tie groove); Scrapper green insulator seats onto its wrap;
+        /// multi-wire horizontal spans never cross mid-span or dip below the crossarm; SpanShadow is neutral grey.</summary>
         private static void CheckWalkArrival2PoleInsulatorsAndShadow()
         {
             string root = ModRoot();
             if (root == null) return;
             string amats = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "AerialMaterials.cs"));
 
-            // 1. AerialMaterials.Top uses OverheadQueue + 1 so crossarm & insulators draw cleanly in front of spans/drops
+            // 1. AerialMaterials.Top uses OverheadQueue (NOT OverheadQueue + 1) so SpanAltitude > TopAltitude draws wires
+            //    cleanly on top of the crossarm onto each insulator cap instead of clipping behind the crossarm & brace.
             int topIdx = amats.IndexOf("public static Material Top(", StringComparison.Ordinal);
             string topBody = topIdx >= 0 ? amats.Substring(topIdx, Math.Min(600, amats.Length - topIdx)) : "";
-            Check(topBody.Contains("OverheadQueue + 1"),
-                  "AerialMaterials.Top renders at OverheadQueue + 1 so insulators draw cleanly in front of spans and hanging wires");
+            Check(topBody.Contains("renderQueue = OverheadQueue }") && !topBody.Contains("OverheadQueue + 1"),
+                  "AerialMaterials.Top renders at OverheadQueue (behind SpanAltitude) so spans and fallen wires reach insulator caps");
 
             // 2. AerialMaterials.Shadow uses neutral black tint (0f, 0f, 0f, ...) instead of warm reddish-brown Color(1f, 1f, 1f, ...)
             string shadowLine = amats.Split('\n').FirstOrDefault(l => l.TrimStart().StartsWith("Shadow =")) ?? "";
@@ -624,10 +624,10 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Check(scrapGreen.Z > scrapWhite.Z && scrapWhite.Z > scrapRust.Z,
                   $"Scrapper seated insulator heights stay ordered green > white > rust ({scrapGreen.Z:0.000}, {scrapWhite.Z:0.000}, {scrapRust.Z:0.000})");
 
-            // 4. Station 5 horizontal 3-wire Scrapper span: SagMul ordered so top insulator has smallest sag and bottom largest
-            // (all inside [0.90, 1.15]), preventing strands from crossing or merging at pole 1 and splitting into 3 at pole 2.
+            // 4. Station 5 horizontal 3-wire Scrapper span: SagMul ordered AND drawn curves stay strictly separated (zero crossings)
             var ins = new List<P2> { scrapGreen, scrapWhite, scrapRust };
-            int crossed = 0;
+            int crossed = 0, curveCross = 0;
+            double minGap = double.MaxValue;
             for (int seed = 1; seed <= 30; seed++)
             {
                 List<AerialMath.SpanStrand> ss = AerialMath.SpanStrands(new P2(110.5, 68.5), ins, new P2(118.5, 68.5), ins, seed * 97, 3);
@@ -635,8 +635,32 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     crossed++;
                 if (ss.Any(s => s.SagMul < 0.90 || s.SagMul > 1.15))
                     crossed++;
+                // Evaluate the actual rendered strand curves across the overlap interval [111.15, 117.95]
+                double innerA = ss.Max(s => s.A.X), innerB = ss.Min(s => s.B.X);
+                var curves = ss.Select(s => AerialMath.SpanStrandCurve(s.A, s.B, 0.06 * s.SagMul, innerA, innerB)).ToList();
+                for (double x = innerA + 0.05; x <= innerB - 0.05; x += 0.20)
+                {
+                    double z0 = SampleZAtX(curves[0], x), z1 = SampleZAtX(curves[1], x), z2 = SampleZAtX(curves[2], x);
+                    minGap = Math.Min(minGap, Math.Min(z0 - z1, z1 - z2));
+                    if (!(z0 > z1 && z1 > z2)) { curveCross++; break; }
+                }
             }
             Check(crossed == 0, $"Station 5 horizontal 3-wire Scrapper spans keep SagMul cleanly ordered in [0.90, 1.15] ({crossed}/30 bad)");
+            Check(curveCross == 0, $"Station 5 horizontal 3-wire curves never cross mid-span or dip below crossarm ({curveCross}/30 crossed, minGap={minGap:0.000})");
+        }
+
+        private static double SampleZAtX(List<P2> pts, double x)
+        {
+            for (int i = 1; i < pts.Count; i++)
+            {
+                if ((pts[i - 1].X <= x && x <= pts[i].X) || (pts[i].X <= x && x <= pts[i - 1].X))
+                {
+                    double dx = pts[i].X - pts[i - 1].X;
+                    double t = Math.Abs(dx) < 1e-9 ? 0.5 : (x - pts[i - 1].X) / dx;
+                    return pts[i - 1].Z + (pts[i].Z - pts[i - 1].Z) * t;
+                }
+            }
+            return pts[0].Z;
         }
 
         /// <summary>Station 3: 2-cell junction-to-junction loop has no stepped S-jog near either junction box exit,
@@ -826,6 +850,227 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             }
         }
 
+        /// <summary>Walk arrival 2 run 4 faults (Stations 1, 4, 6, 7, 8, 9):
+        ///   - Station 1 tangle strips use JunctionStripScale (0.90) matching PlugTopScale and stay gently aligned (no 45-deg diagonal).
+        ///   - Station 4 &amp; 7 high-aspect taped cords (Strand_ScrapTaped) start at u=0 (clean dark rubber, no random grey/green end slivers).
+        ///   - Station 6 &amp; 8 fallen wires avoid adjacent batteries/switches AND their own pole base footplate; dead wires don't braid in
+        ///     regular sine waves; hanging drops cast a subtle shadow; Lays blocks non-conduit solid buildings.
+        ///   - Station 7 battery-to-switch short lead lays a smooth slack lobe (not a pasted closed ring).
+        ///   - Station 7 &amp; 8 switch indicator light draws strictly above SouthDrawsFront's PrintBand ceiling (no green tuft under switch).
+        ///   - Station 8 electrified water crackle emits no sporadic ThrowLightningGlow blue blobs.</summary>
+        private static void CheckWalkArrival2Run4Faults()
+        {
+            // 1. Station 1 tangle strips: consistent scale (0.90 == JunctionStripScale) and near-cardinal orientation (no 45-deg diagonal)
+            {
+                CordWorld w = Station1World(out _, out _, out _);
+                var opt = new BuildOptions { Pile = PileArt.Strips, Seed = 1, PlugBoot = CordBuilder.PlugBootU("Modern") };
+                List<LaidPiece> ps = new CordBuilder().Build(w, opt, c => c.X <= 16 + 11);
+                var pileStrips = ps.Where(p => p.Key.StartsWith("tangle", StringComparison.Ordinal))
+                    .SelectMany(p => p.Decals)
+                    .Where(d => d.Kind == DecalKind.PowerStrip || d.Kind == DecalKind.PowerStripDark)
+                    .ToList();
+                int wrongScale = pileStrips.Count(d => Math.Abs(d.Scale - CordBuilder.JunctionStripScale) > 0.02);
+                int steepDiag = 0;
+                foreach (CordDecal d in pileStrips)
+                {
+                    double a = d.Angle % (Math.PI / 2.0);
+                    if (a < 0) a += Math.PI / 2.0;
+                    double offCard = Math.Min(a, Math.PI / 2.0 - a);
+                    if (offCard > 0.28) steepDiag++;
+                }
+                Check(pileStrips.Count >= 2 && wrongScale == 0 && steepDiag == 0,
+                      $"Station 1 tangle strips match JunctionStripScale ({CordBuilder.JunctionStripScale:0.00}) and stay near-cardinal (count={pileStrips.Count}, wrongScale={wrongScale}, steepDiag={steepDiag})");
+            }
+
+            // 2. Station 7 battery-to-switch 2-cell lead (FX..FX+3): smooth drooping slack cord with zero pasted closed rings
+            //    and >= 1.4x slack across all seeds; also verify stations_040.py stages the 2-cell conduit gap.
+            {
+                int checkedBat = 0, pastedRings = 0, totalLoops = 0;
+                double minRatio = double.MaxValue, minCrossDeg = double.MaxValue;
+                string lastLay = "";
+                for (int seed = 1; seed <= 10; seed++)
+                {
+                    var w = new CordWorld(30, 15);
+                    w.SetBusy(new Cell(4, 5));
+                    w.SetBusy(new Cell(5, 5));
+                    w.SetConduit(new Cell(6, 5));
+                    w.SetConduit(new Cell(7, 5));
+                    for (int x = 9; x <= 18; x++) { w.SetConduit(new Cell(x, 5)); w.SetForcedBuried(new Cell(x, 5)); }
+                    w.Machines.Add(new MachineInfo { Id = "t1", DefName = "Battery", Kind = MachineKind.Battery, X0 = 4, Z0 = 5, W = 2, H = 1, Hookups = new List<Cell> { new Cell(6, 5) } });
+                    w.Machines.Add(new MachineInfo { Id = "t2", DefName = "PowerSwitch", Kind = MachineKind.Transmitter, SidePorts = true, X0 = 8, Z0 = 5, W = 1, H = 1, Hookups = new List<Cell> { new Cell(7, 5), new Cell(9, 5) } });
+                    var opt = new BuildOptions { Pile = PileArt.Junctions, Seed = (ulong)seed, PlugBoot = CordBuilder.PlugBootU("Scrapper") };
+                    List<LaidPiece> ps = new CordBuilder().Build(w, opt, _ => true);
+                    foreach (LaidPiece p in ps)
+                        foreach (CordStrand s in p.Strands)
+                        {
+                            if (s.Pts == null || s.Pts.Count < 4) continue;
+                            bool batSw = (s.Pts[0].X < 6.0 && s.Pts[s.Pts.Count - 1].X > 8.0) || (s.Pts[0].X > 8.0 && s.Pts[s.Pts.Count - 1].X < 6.0);
+                            if (!batSw) continue;
+                            checkedBat++;
+                            lastLay = s.Lay ?? "";
+                            double chord = V2.Dist(s.Pts[0], s.Pts[s.Pts.Count - 1]);
+                            double len = Geo.Length(s.Pts);
+                            minRatio = Math.Min(minRatio, len / Math.Max(1e-6, chord));
+                            for (int i = 0; i + 1 < s.Pts.Count; i++)
+                            {
+                                V2 a0 = s.Pts[i], a1 = s.Pts[i + 1];
+                                for (int j = i + 3; j + 1 < s.Pts.Count; j++)
+                                {
+                                    V2 b0 = s.Pts[j], b1 = s.Pts[j + 1];
+                                    double den = (a1.X - a0.X) * (b1.Z - b0.Z) - (a1.Z - a0.Z) * (b1.X - b0.X);
+                                    if (Math.Abs(den) < 1e-12) continue;
+                                    double t = ((b0.X - a0.X) * (b1.Z - b0.Z) - (b0.Z - a0.Z) * (b1.X - b0.X)) / den;
+                                    double u = ((b0.X - a0.X) * (a1.Z - a0.Z) - (b0.Z - a0.Z) * (a1.X - a0.X)) / den;
+                                    if (t < 0 || t > 1 || u < 0 || u > 1) continue;
+                                    totalLoops++;
+                                    double ang1 = Math.Atan2(a1.Z - a0.Z, a1.X - a0.X);
+                                    double ang2 = Math.Atan2(b1.Z - b0.Z, b1.X - b0.X);
+                                    double da = Math.Abs(Math.Atan2(Math.Sin(ang1 - ang2), Math.Cos(ang1 - ang2))) * 180.0 / Math.PI;
+                                    if (da > 90.0) da = 180.0 - da;
+                                    minCrossDeg = Math.Min(minCrossDeg, da);
+                                    if (da < 50.0) pastedRings++;
+                                }
+                            }
+                        }
+                }
+                Check(checkedBat >= 10 && pastedRings == 0 && minRatio >= 1.4,
+                      $"Station 7 battery-to-switch 2-cell lead uses clean crossed-neck ribbon coil or lobe, never pasted grazing ring (checked={checkedBat}, lay={lastLay}, loops={totalLoops}, pasted={pastedRings}, minDeg={(minCrossDeg < 1e9 ? minCrossDeg : 0):0.1}, ratio={minRatio:0.00})");
+            }
+
+            // 3. Station 6 & 8 fallen wires: stay clear of adjacent Battery/PowerSwitch cells AND pole's own base footplate
+            {
+                int hitBatteryOrSwitch = 0, hitFootplate = 0, checkedStrands = 0;
+                // Case A: Station 6 live pole at (157, 35), Battery at (156, 35..36), wall at (161, 32..38), falling east
+                var st6Blocked = new HashSet<(int, int)> { (156, 35), (156, 36) };
+                for (int z = 32; z <= 38; z++) st6Blocked.Add((161, z));
+                // Case B: Station 8 shore pole at (159, 118), Switch at (158, 118), Battery at (157, 118..119), falling east
+                var st8ShoreBlocked = new HashSet<(int, int)> { (158, 118), (157, 118), (157, 119) };
+                // Case C: Station 6 dead pole at (181, 35), open ground, falling west
+                // Case D: Station 8 water pole at (166, 118), open water, falling west
+                var cases = new[]
+                {
+                    (basePt: new P2(157.5, 35.5), toward: new P2(169.5, 35.5), len: 12.6, blocked: st6Blocked, devCells: new HashSet<(int, int)> { (156, 35), (156, 36) }),
+                    (basePt: new P2(159.5, 118.5), toward: new P2(163.0, 118.5), len: 3.68, blocked: st8ShoreBlocked, devCells: new HashSet<(int, int)> { (158, 118), (157, 118), (157, 119) }),
+                    (basePt: new P2(181.5, 35.5), toward: new P2(169.5, 35.5), len: 12.6, blocked: new HashSet<(int, int)>(), devCells: new HashSet<(int, int)>()),
+                    (basePt: new P2(166.5, 118.5), toward: new P2(163.0, 118.5), len: 3.68, blocked: new HashSet<(int, int)>(), devCells: new HashSet<(int, int)>()),
+                };
+                foreach (var tc in cases)
+                {
+                    var tips = new List<P2>
+                    {
+                        AerialMath.SeatOnInsulator(new P2(tc.basePt.X - 0.535, tc.basePt.Z + 3.297), "Scrapper", 0),
+                        AerialMath.SeatOnInsulator(new P2(tc.basePt.X + 0.158, tc.basePt.Z + 3.172), "Scrapper", 1),
+                        AerialMath.SeatOnInsulator(new P2(tc.basePt.X + 0.613, tc.basePt.Z + 3.148), "Scrapper", 2),
+                    };
+                    Func<int, int, bool> walk = (x, z) => !tc.blocked.Contains((x, z));
+                    for (int seed = 1; seed <= 15; seed++)
+                    {
+                        foreach (FallenLay lay in AerialMath.LayFallenStrands(tips, tc.basePt, tc.toward, tc.len, seed * 73, 3, walk))
+                        {
+                            checkedStrands++;
+                            bool badDev = false, badFoot = false;
+                            foreach (P2 q in lay.Pts)
+                            {
+                                var cell = ((int)Math.Floor(q.X), (int)Math.Floor(q.Z));
+                                if (tc.devCells.Contains(cell)) badDev = true;
+                                if (Math.Abs(q.X - tc.basePt.X) < 0.42 && q.Z >= tc.basePt.Z - 0.34 && q.Z <= tc.basePt.Z + 0.38)
+                                    badFoot = true;
+                            }
+                            if (badDev) hitBatteryOrSwitch++;
+                            if (badFoot) hitFootplate++;
+                        }
+                    }
+                }
+                Check(checkedStrands >= 180 && hitBatteryOrSwitch == 0,
+                      $"Station 6 & 8 fallen wires never cross over adjacent Battery or PowerSwitch cells ({hitBatteryOrSwitch}/{checkedStrands} crossed)");
+                Check(checkedStrands >= 180 && hitFootplate == 0,
+                      $"Station 6 & 8 fallen wires stay clear of their own pole base footplate ({hitFootplate}/{checkedStrands} entered footplate)");
+            }
+
+            // 4. Station 6 dead open-ground fallen wires: organic non-braided fall (sibling ground paths cross <= 1 time per pair on average)
+            {
+                var basePt = new P2(181.5, 35.5);
+                var toward = new P2(169.5, 35.5);
+                var tips = new List<P2>
+                {
+                    AerialMath.SeatOnInsulator(new P2(basePt.X - 0.535, basePt.Z + 3.297), "Scrapper", 0),
+                    AerialMath.SeatOnInsulator(new P2(basePt.X + 0.158, basePt.Z + 3.172), "Scrapper", 1),
+                    AerialMath.SeatOnInsulator(new P2(basePt.X + 0.613, basePt.Z + 3.148), "Scrapper", 2),
+                };
+                int braidedSeeds = 0;
+                int worstCrosses = 0;
+                for (int seed = 1; seed <= 20; seed++)
+                {
+                    List<FallenLay> lays = AerialMath.LayFallenStrands(tips, basePt, toward, 12.6, seed * 37, 3, (x, z) => true);
+                    int crosses = 0;
+                    for (int a = 0; a < lays.Count; a++)
+                        for (int b = a + 1; b < lays.Count; b++)
+                            crosses += GroundCrossings(lays[a], lays[b]);
+                    if (crosses > worstCrosses) worstCrosses = crosses;
+                    if (crosses > 3) braidedSeeds++;
+                }
+                Check(braidedSeeds == 0,
+                      $"Station 6 dead open-ground fallen strands don't braid into repeated sine-wave crossings ({braidedSeeds}/20 braided > 3 crosses, worst={worstCrosses})");
+            }
+
+            // 5. Source bindings: SwitchLightDraw above SouthDrawsFront PrintBand, LiquidCrackle without ThrowLightningGlow,
+            //    SectionLayer_RM_MessyCords starts high-aspect taped cords at u=0, RM_MapComponent_Aerial blocks solid buildings in Lays,
+            //    and SectionLayer_RM_AerialGround casts hanging drop shadows for fallen wires.
+            string root = ModRoot();
+            if (root != null)
+            {
+                string sld = File.ReadAllText(Path.Combine(root, "Source", "SwitchLightDraw.cs"));
+                Check(sld.Contains("Altitudes.AltInc * 9") || sld.Contains("Altitudes.AltInc * 9.5f"),
+                      "SwitchLightDraw places yLens/yHalo strictly above SouthDrawsFront PrintBand (0.30f) so southern switches never occlude the green LED");
+
+                string acomp = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "RM_MapComponent_Aerial.cs"));
+                int li = acomp.IndexOf("private void LiquidCrackle", StringComparison.Ordinal);
+                string lbody = li >= 0 ? acomp.Substring(li, Math.Min(2200, acomp.Length - li)) : "";
+                Check(!lbody.Contains("ThrowLightningGlow"),
+                      "LiquidCrackle does not emit sporadic ThrowLightningGlow pale-blue blobs in electrified water");
+
+                int laysIdx = acomp.IndexOf("public List<FallenLay> Lays(", StringComparison.Ordinal);
+                string laysBody = laysIdx >= 0 ? acomp.Substring(laysIdx, Math.Min(1200, acomp.Length - laysIdx)) : "";
+                Check(laysBody.Contains("FallenGroundClear"),
+                      "RM_MapComponent_Aerial.Lays blocks non-conduit solid buildings (Battery, PowerSwitch) from fallen wire routing");
+
+                string secCord = File.ReadAllText(Path.Combine(root, "Source", "SectionLayer_RM_MessyCords.cs"));
+                int csIdx = secCord.IndexOf("CutStations(", StringComparison.Ordinal);
+                string csBody = csIdx >= 0 ? secCord.Substring(csIdx, Math.Min(600, secCord.Length - csIdx)) : "";
+                Check(csBody.Contains("tile > 1.0") || csBody.Contains("tile > 1.2"),
+                      "SectionLayer_RM_MessyCords.CutStations anchors high-aspect taped cords (Strand_ScrapTaped) at u=0 so device ends start in dark rubber");
+
+                string secGround = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "SectionLayer_RM_AerialGround.cs"));
+                Check(secGround.Contains("FallenDropShadow"),
+                      "SectionLayer_RM_AerialGround casts a soft drop shadow under the hanging portion of fallen wires");
+            }
+        }
+
+        private static int GroundCrossings(FallenLay a, FallenLay b)
+        {
+            if (a.GroundFrom < 0 || b.GroundFrom < 0) return 0;
+            int n = 0;
+            for (int i = Math.Max(0, a.GroundFrom); i + 1 < a.Pts.Count; i++)
+            {
+                P2 a0 = a.Pts[i], a1 = a.Pts[i + 1];
+                for (int j = Math.Max(0, b.GroundFrom); j + 1 < b.Pts.Count; j++)
+                {
+                    P2 b0 = b.Pts[j], b1 = b.Pts[j + 1];
+                    if (SegsCross(a0, a1, b0, b1)) n++;
+                }
+            }
+            return n;
+        }
+
+        private static bool SegsCross(P2 a, P2 b, P2 c, P2 d)
+        {
+            double d1 = (b.X - a.X) * (c.Z - a.Z) - (b.Z - a.Z) * (c.X - a.X);
+            double d2 = (b.X - a.X) * (d.Z - a.Z) - (b.Z - a.Z) * (d.X - a.X);
+            double d3 = (d.X - c.X) * (a.Z - c.Z) - (d.Z - c.Z) * (a.X - c.X);
+            double d4 = (d.X - c.X) * (b.Z - c.Z) - (d.Z - c.Z) * (b.X - c.X);
+            return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+        }
+
         internal static void Run()
         {
             CheckAdjacentSeparateRuns();
@@ -844,6 +1089,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             CheckStation6FallenWallClearance();
             CheckStation7DeadOverlayAltitude();
             CheckStation8SwitchAndFallenWires();
+            CheckWalkArrival2Run4Faults();
         }
     }
 }

@@ -59,10 +59,15 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     bool live = comp.FallenLiveCached(a) ?? comp.AnchorLive(a);
                     foreach (FallenCord f in a.fallen)
                     {
-                        // round 3: every wire of the broken span lies here; each gets its own frayed end
+                        // round 3: every wire of the broken span lies here; each gets its own frayed end + soft drop shadow
                         foreach (FallenLay lay in comp.Lays(a, f))
                         {
-                            if (lay.Pts.Count < 2) continue;      // the wire itself is drawn per frame (one piece, B21); only its frayed end here
+                            if (lay.Pts.Count < 2) continue;      // the wire itself is drawn per frame (one piece, B21); only its shadow & frayed end here
+                            if (AerialMaterials.Shadow != null)
+                            {
+                                List<P2> dsh = AerialMath.FallenDropShadow(lay, new P2(a.BasePoint.x, a.BasePoint.z));
+                                if (dsh.Count >= 2) verts += Ribbon(AerialMaterials.Shadow, dsh, 0.22f, shadowY);
+                            }
                             if (comp.FallenWrithes(a) && AerialMath.WireTailCount(lay, RimMandrake.GimmeSomeSlack.Core.CordMotion.WireWhipLen) > 0) continue;   // a writhing end's fray rides it, per frame
                             Material fray = live ? AerialMaterials.FrayLive : AerialMaterials.FrayDead;
                             if (fray != null)

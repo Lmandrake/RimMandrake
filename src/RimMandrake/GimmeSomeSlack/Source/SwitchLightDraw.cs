@@ -133,7 +133,9 @@ namespace RimMandrake.GimmeSomeSlack
             if (!lamps && !ConduitVisuals.Applied) return;
             liveThisFrame.Clear();
             CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(1);
-            float yLens = AltitudeLayer.BuildingOnTop.AltitudeFor() + Altitudes.AltInc * 2f, yHalo = yLens - Altitudes.AltInc * 0.5f;   // strictly above BuildingOnTop so the switch body never clips the lens or halo
+            // Strictly above SouthDrawsFront's PrintBand (0.30f) + MaxCarriedOffset (0.01f) on BuildingOnTop (0.366f layer spacing)
+            // so southern switches (Stations 7 & 8) never occlude the green/red indicator lens into a tuft sticking out underneath.
+            float yLens = AltitudeLayer.BuildingOnTop.AltitudeFor() + Altitudes.AltInc * 9.5f, yHalo = yLens - Altitudes.AltInc * 0.25f;
             foreach (ThingDef d in SwitchDefs())
                 foreach (Thing t in map.listerThings.ThingsOfDef(d))
                 {

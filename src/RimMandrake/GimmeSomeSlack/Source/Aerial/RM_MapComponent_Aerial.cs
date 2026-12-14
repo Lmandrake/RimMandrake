@@ -350,7 +350,6 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 if (!hasN && hasS) sz -= 0.24f; else if (hasN && !hasS) sz += 0.18f;
                 if (!hasE && hasW) sx -= 0.18f; else if (hasE && !hasW) sx += 0.18f;
                 TipSparks.ThrowLocal(map, sx, sz);
-                if (((tick + kv.Key) & 63) == 0) FleckMaker.ThrowLightningGlow(new Vector3(sx, v.y, sz), map, 0.35f);
                 liquidCrackles++;
             }
         }
@@ -618,17 +617,29 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             if (tips.Count == 0) tips.Add(new P2(a.AttachPoint.x, a.AttachPoint.z));
             PathGrid pg = map.pathing.Normal.pathGrid;
             IntVec3 home = a.Position;
-            Func<int, int, bool> walk = (x, z) =>
-            {
-                var c = new IntVec3(x, 0, z);
-                if (!c.InBounds(map)) return false;
-                return c == home || pg.WalkableFast(c);
-            };
+            Func<int, int, bool> walk = (x, z) => FallenGroundClear(map, new IntVec3(x, 0, z), home, pg);
             int n = f.wires > 0 ? f.wires : AerialMath.StrandCount(tips.Count, tips.Count, AerialSettings.maxStrands);
             l = AerialMath.LayFallenStrands(tips, new P2(b.x, b.z), new P2(f.AimX, f.AimZ), f.length, f.seed, n, walk);
             lays[f] = l;
             laySig[f] = (a, WalkSig(a.Position, f.length));
             return l;
+        }
+
+        /// <summary>True when a fallen wire may route across <paramref name="c"/>: walkable and free of solid non-conduit
+        /// buildings (Battery, PowerSwitch, Heater, Walls, other Masts), while allowing conduits, ShockFloor, dirt, and water.</summary>
+        private static bool FallenGroundClear(Map map, IntVec3 c, IntVec3 home, PathGrid pg)
+        {
+            if (!c.InBounds(map)) return false;
+            if (c == home) return true;
+            if (!pg.WalkableFast(c)) return false;
+            List<Thing> things = c.GetThingList(map);
+            for (int i = 0; i < things.Count; i++)
+            {
+                if (!(things[i] is Building b)) continue;
+                if (b.def.building != null && b.def.building.isPowerConduit) continue;
+                if (b.def.altitudeLayer >= AltitudeLayer.Building) return false;
+            }
+            return true;
         }
 
         // Cursors retain their lay's points, and meshes own native Unity storage.
@@ -657,7 +668,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 for (int x = home.x - r; x <= home.x + r; x++)
                 {
                     var c = new IntVec3(x, 0, z);
-                    h = (h ^ (ulong)(!c.InBounds(map) ? 3 : pg.WalkableFast(c) ? 1 : 2)) * 1099511628211UL;
+                    h = (h ^ (ulong)(!c.InBounds(map) ? 3 : FallenGroundClear(map, c, home, pg) ? 1 : 2)) * 1099511628211UL;
                 }
             return h;
         }
@@ -1427,11 +1438,25 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             AerialLineKind kind = a.Kind;
             float sagK = AerialLineProfiles.SagFor(kind);
             m.ends = AerialMath.SpanStrands(new P2(ba.x, ba.z), AerialMaterials.InsulatorsFor(a), new P2(bb.x, bb.z), AerialMaterials.InsulatorsFor(b), m.seed, AerialKinds.StrandCap(kind, AerialSettings.maxStrands));
+            double innerA = double.NegativeInfinity, innerB = double.PositiveInfinity;
+            if (m.ends.Count > 1)
+            {
+                bool leftToRight = bb.x >= ba.x;
+                foreach (AerialMath.SpanStrand s in m.ends)
+                {
+                    double lo = leftToRight ? s.A.X : s.B.X;
+                    double hi = leftToRight ? s.B.X : s.A.X;
+                    if (lo > innerA) innerA = lo;
+                    if (hi < innerB) innerB = hi;
+                }
+            }
             foreach (AerialMath.SpanStrand s in m.ends)
             {
                 List<P2> c = AerialKinds.Drips(kind, AerialSettings.dripLoops)
                     ? AerialMath.SpanCurveDrip(s.A, s.B, sagK * s.SagMul, AerialSettings.DripDepth, AerialSettings.DripReach)
-                    : AerialMath.SpanCurve(s.A, s.B, sagK * s.SagMul);
+                    : (m.ends.Count > 1
+                        ? AerialMath.SpanStrandCurve(s.A, s.B, sagK * s.SagMul, innerA, innerB)
+                        : AerialMath.SpanCurve(s.A, s.B, sagK * s.SagMul));
                 m.strands.Add(c);
                 m.strandSag.Add(Math.Max(0, sagK * s.SagMul) * P2.Dist(s.A, s.B));
                 // sway pins by the projected fraction (drip-loop samples are not uniform in t)

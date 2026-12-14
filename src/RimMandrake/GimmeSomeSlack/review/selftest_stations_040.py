@@ -31,8 +31,8 @@ class Bridge:
         return {}
 
 
-north = {(station.FX + 3 + i, station.LIVE_ROW) for i in range(station.FLOOR)}
-south = {(station.FX + 3 + i, station.DEAD_ROW) for i in range(station.FLOOR)}
+north = {(station.FX + 5 + i, station.LIVE_ROW) for i in range(station.FLOOR)}
+south = {(station.FX + 5 + i, station.DEAD_ROW) for i in range(station.FLOOR)}
 
 
 def verdict(bridge):
@@ -126,6 +126,16 @@ if __name__ == "__main__":
     assert "(x + 25, z + 6)" not in save_src.split("east_wall_hidden")[1].split("\n")[0], (
         "walk_save.py must not put HiddenConduit in open dirt at (x + 25, z + 6); visible PowerConduit must reach the vertical wall"
     )
+    # Walk Run 4 Station 3 checks: unfog before calm, remove lone off-wall StandingLamp from walk Station 3,
+    # and refresh/recharge Station 3 batteries at the end so no red starburst / NeedsPower bolt appears.
+    unfog_pos = save_src.find('"unfog"')
+    calm_pos = save_src.find("review.calm()")
+    assert unfog_pos != -1 and calm_pos != -1 and unfog_pos < calm_pos, (
+        "walk_save.py must unfog the map BEFORE review.calm() so unfogged pawns/hostiles are cleared"
+    )
+    assert "stand" in save_src and "wipeExisting=True" in save_src, (
+        "walk_save.py must remove the lone off-wall StandingLamp on Station 3 and refresh Station 3 batteries before pausing"
+    )
     sys.path.insert(0, os.path.join(here, "..", "northstar"))
     import scene_rows
     lay = scene_rows.wall_lamp_layout()
@@ -133,6 +143,13 @@ if __name__ == "__main__":
     wall_lamp_xs = [c[0] for c in lay["each"]] + [lay["button"][0][0], lay["follow"][0]]
     assert all(abs(stand_x - wx) >= 2 for wx in wall_lamp_xs), (
         f"Station 3 standing lamp x={stand_x} must stay >=2 cells from wall lamps {wall_lamp_xs} so junction boxes never butt together"
+    )
+    st040_src = open(os.path.join(here, "stations_040.py"), encoding="utf-8").read()
+    assert "Battery:%d,%d,1;PowerConduit:%d,%d,0;PowerConduit:%d,%d,0;PowerSwitch:%d,%d,0" in st040_src, (
+        "stations_040.py must stage aligned horizontal Battery + 2-cell conduit gap before PowerSwitch on Station 49"
+    )
+    assert "FX + 4, DEAD_ROW" in st040_src and "FX + 5 + i" in st040_src, (
+        "stations_040.py must flick FX+4 and place shock floor at FX+5..FX+14"
     )
     st030_src = open(os.path.join(here, "stations_030.py"), encoding="utf-8").read()
     assert "range(x0 + 1, x0 + 13)" in st030_src and "range(x0 + 1, x0 + 17)" not in st030_src, "stage_pump must end conduit before Heater (no loose sparking end)"

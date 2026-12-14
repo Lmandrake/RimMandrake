@@ -51,19 +51,20 @@ def build(bridge, cfg, *, fresh=True):
     review = H.Review(bridge, None)
     if fresh:
         review.fresh_map()
-    review.calm()
-    # Clear the new disposable map, including historical random buildings and vegetation between the bays.
+    # Unfog the entire map BEFORE calm() and clearing so any unfogged hostiles/fleshbeasts are wiped cleanly.
     station_rects = ";".join("%d,%d,%d,%d" % tuple(s["rect"]) for s in cfg["stations"])
     for tool, params in (
+        ("jawa/set_fog", dict(action="unfog", rect="0,0,250,250")),
         ("jawa/destroy_batch", dict(rects="0,0,250,250", categories="Plant,Item,Filth,Building")),
         ("jawa/destroy_batch", dict(rects=station_rects, categories="All")),
         ("jawa/set_terrain_batch", dict(ops="Soil:0,0,250,250", clearOverlays=True)),
         ("jawa/set_roof_batch", dict(ops="None:0,0,250,250")),
-        ("jawa/set_fog", dict(action="unfog", rect="0,0,250,250")),
     ):
         result = bridge.call(tool, **params)
         if result.get("success") is False:
             raise RuntimeError("%s refused: %s" % (tool, result))
+    review.calm()
+    bridge.call("jawa/destroy_batch", rects="0,0,250,250", categories="Filth")
     for station in cfg["stations"]:
         n = station["source_number"]
         if n == 3:
@@ -76,9 +77,12 @@ def build(bridge, cfg, *, fresh=True):
                 for k, d, s, c in recipe.get("styled", [])
             ]
             review.build([recipe], "StarWarsJawa")
-    # The current visit still has an unmeasured wall-lamp look. Keep the existing four-look/four-facing scene.
+    # The current visit still has an unmeasured wall-lamp look. Keep the existing four-look/four-facing scene,
+    # removing the lone off-wall StandingLamp (stand) from the walk map so Station 3 shows only wall lamps on walls.
     lamp_rows = []
     L.wall_lamp_looks(bridge, F.V, lamp_rows, [], phase="stage")
+    stand = L.wall_lamp_layout()["stand"]
+    bridge.call("jawa/destroy_batch", rects="%d,%d,1,1" % stand, categories="Building")
     x, z = L.SC0
     matrix_hidden = ";".join("HiddenConduit:%d,%d,0" % (mx, z + 4) for mx in range(x + 35, x + 59))
     # Feed the north-facing lamp (x+6, z+9) and the east/west vertical-wall lamps (x+25/27, z+4) through HiddenConduit
@@ -112,6 +116,15 @@ def build(bridge, cfg, *, fresh=True):
     # The three new bays share no historical location or sign numbering with their standalone checks.
     F.rows.clear()
     F.stage(bridge)
+    # Refresh Station 3's two batteries at the end (wipeExisting=True) and top up every battery on the map so no
+    # breakdown starburst or NeedsPower bolt can survive the ~1300 staging ticks of the other stations.
+    bridge.call("jawa/build_batch", ops="Battery:%d,%d,0;Battery:%d,%d,0" % (x + 1, z + 6, x + 59, z + 4),
+                faction="player", wipeExisting=True)
+    bridge.call("jawa/map_commit")
+    T.charge(bridge, (0, 0, 250, 250))
+    bridge.call("jawa/destroy_bulk", filter="nonColonists", dryRun=False)
+    bridge.call("jawa/destroy_batch", rects="0,0,250,250", categories="Filth")
+    bridge.ticks(15)
     bridge.ap("set:autoLink=true")
     bridge.call("rimworld/set_god_mode", enabled=False)
     bridge.call("rimworld/pause_game", pause=True)

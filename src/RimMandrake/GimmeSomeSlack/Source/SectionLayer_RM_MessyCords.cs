@@ -214,7 +214,9 @@ namespace RimMandrake.GimmeSomeSlack
             List<double> u = uScratch ?? (uScratch = new List<double>());
             List<UvRun.Station> st = stScratch ?? (stScratch = new List<UvRun.Station>());
             u.Clear();
-            double cur = s0 * 4.0;
+            // High-aspect spliced textures (Strand_ScrapTaped, aspect 32, tile ~2.56 cells) start in dark rubber at u=0..0.25
+            // (0.64 cells) so battery/switch/mat ends join consistently in black insulation rather than random tape slivers.
+            double cur = tile > 1.0 ? 0.0 : s0 * 4.0;
             for (int i = 0; i < pts.Count; i++)
             {
                 if (i > 0) cur += V2.Dist(pts[i - 1], pts[i]) / tile;
