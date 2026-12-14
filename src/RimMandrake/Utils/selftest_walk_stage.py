@@ -429,11 +429,13 @@ def t_a_station_holds_what_its_scene_staged():
     st = [{"name": "a", "rect": [1, 1, 10, 10]}, {"name": "sky", "rect": [65, 55, 30, 20], "holds": ["RM_Canopy"]}]
     job = {"do": "stage", "action": "load", "save": "WALK", "stations": st, "mod": "M"}
 
-    def game(canopy):
+    def game(canopy, seen_include_pawns=None):
         base = _fake_game({"1,1,10,10": 3, "65,55,30,20": 12}, [], [])
 
         def call(tool, **kw):
             if tool == "jawa/list_things" and kw.get("defName"):
+                if seen_include_pawns is not None:
+                    seen_include_pawns.append(kw.get("includePawns"))
                 n = canopy.get((kw.get("rect"), kw["defName"]), 0)
                 if n is None:
                     return {"success": False}
@@ -442,12 +444,14 @@ def t_a_station_holds_what_its_scene_staged():
         return call
 
     moved = _run_stage(job, game({}))
-    there = _run_stage(job, game({("65,55,30,20", "RM_Canopy"): 1}))
+    seen_pawns = []
+    there = _run_stage(job, game({("65,55,30,20", "RM_Canopy"): 1}, seen_pawns))
     unread = _run_stage(job, game({("65,55,30,20", "RM_Canopy"): None}))
     check("a_station_without_what_it_holds_is_not_ready",
           moved.get("ok") is False and moved.get("step") == "stations" and "RM_Canopy" in str(moved.get("why"))
           and "sky" in str(moved.get("why")) and "[65, 55, 30, 20]" in str(moved.get("why")), str(moved))
     check("a_station_with_what_it_holds_goes_on", there.get("reached") == "hostiles", str(there))
+    check("station_holds_check_includes_pawns", seen_pawns == [True], str(seen_pawns))
     check("an_unread_holds_count_decides_nothing", unread.get("reached") == "hostiles", str(unread))
     second_missing = _run_stage(
         dict(job, stations=[st[0], dict(st[1], holds=["RM_Canopy", "Wall"])]),
@@ -1223,8 +1227,8 @@ def t_no_save_that_names_a_removed_class_is_loaded():
                 e = raises_stop(W.load_config, f)
                 check("real_config_loads_" + f, e is None, str(e))
         py = W.load_config("Pyrelands")
-        check("pyrelands_rebuild_starts_from_the_030_walk_base",
-              W.rebuild_loads(py["rebuild"], "ArchBig") == ["NS_Pyrelands_site_1_417df172fdb5_v030walk"],
+        check("pyrelands_rebuild_needs_no_preexisting_save",
+              W.rebuild_loads(py["rebuild"], "ArchBig") == [],
               str(W.rebuild_loads(py["rebuild"], "ArchBig")))
     finally:
         shutil.rmtree(d)
@@ -1265,6 +1269,8 @@ def t_captures_hide_labels_and_restore_them():
         check("captures_restore_labels_after_shooting",
               visible[0] is True,
               "visible after _stage = %s" % visible[0])
+
+
 def t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp():
     # a rebuild step's own save gets the rebuild's stamp: a fixed name met the save of an earlier rebuild and the
     # keeper refused it (Pyrelands --rebuild, ArchBig, 2026-12-13 22:42 PST: "PYRELANDS_WALK_REBUILT_STAGED.rws already exists")
@@ -1275,6 +1281,67 @@ def t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp():
     check("a_rebuild_step_names_its_save_with_the_rebuilds_stamp",
           sj["rebuild"]["steps"][0]["args"] == ["{out}", "X_" + stamp] and sj["rebuild"]["steps"][1]["load"] == "X_" + stamp,
           json.dumps(sj["rebuild"]))
+
+
+def t_a_rebuild_child_shares_the_bridge_lineage():
+    """bridge_phase arms jawa/first_exception and then runs rebuild scripts as child processes. Exporting
+    RM_BRIDGE_LINEAGE before connecting RimBridge keeps bridge_concurrency_guard from mistaking walk_stage's own live
+    parent process for a foreign concurrent client when a rebuild script calls northstar_site.fresh_quicktest_world."""
+    import bridge_concurrency_guard as BCG
+    import rimbridge_client as rbc
+    d = tempfile.mkdtemp()
+    seen = {}
+    try:
+        jf = os.path.join(d, "job.json")
+        rf = os.path.join(d, "res.json")
+        with open(jf, "w", encoding="utf-8") as f:
+            json.dump({"do": "probe", "result": rf}, f)
+
+        class _FakeRB:
+            def __init__(self, host, port, token, timeout=None):
+                seen["lineage_at_connect"] = os.environ.get(BCG.LINEAGE_ENV)
+
+            def connect(self):
+                return self
+
+            def call(self, tool, params, check=False):
+                return {"packageIds": ["ludeon.rimworld"]}
+
+        saved_env = os.environ.pop(BCG.LINEAGE_ENV, None)
+        saved_wslenv = os.environ.get("WSLENV")
+        try:
+            with patch.object(rbc, "resolve_endpoint", return_value=("127.0.0.1", 5175, "tok")), \
+                 patch.object(rbc, "RimBridge", _FakeRB):
+                W.bridge_phase(jf)
+            lin = seen.get("lineage_at_connect")
+            check("bridge_phase_exports_lineage_before_connect", bool(lin), str(seen))
+            # A parent row carrying that lineage must not block a child with another pid sharing the lineage,
+            # while a child with no lineage IS flagged.
+            log = os.path.join(d, "bridge_calls.jsonl")
+            now = 1797230000
+            t_iso = "2026-12-14T06:33:19Z"
+            row = {"ev": "start", "cid": "c1", "t": t_iso, "tool": "jawa/first_exception", "mutating": True,
+                   "pid": 11111, "os": os.name, "lineage": lin, "endpoint": "127.0.0.1:5175"}
+            end = {"ev": "end", "cid": "c1", "t": t_iso}
+            with open(log, "w", encoding="utf-8") as f:
+                f.write(json.dumps(row) + "\n" + json.dumps(end) + "\n")
+            same = BCG.foreign_activity(log=log, now=now, own_pid=22222, alive=lambda _r: True,
+                                        lineage=lin or "", endpoint="127.0.0.1:5175")
+            other = BCG.foreign_activity(log=log, now=now, own_pid=22222, alive=lambda _r: True,
+                                         lineage="", endpoint="127.0.0.1:5175")
+            check("child_with_shared_lineage_passes_guard_while_stranger_stops",
+                  bool(lin) and same is None and other is not None, "same=%r other=%r" % (same, other))
+        finally:
+            if saved_env is None:
+                os.environ.pop(BCG.LINEAGE_ENV, None)
+            else:
+                os.environ[BCG.LINEAGE_ENV] = saved_env
+            if saved_wslenv is None:
+                os.environ.pop("WSLENV", None)
+            else:
+                os.environ["WSLENV"] = saved_wslenv
+    finally:
+        shutil.rmtree(d)
 
 
 def main():
@@ -1297,7 +1364,8 @@ def main():
               t_a_joint_walk_labels_each_mod, t_a_stale_test_now_is_named, t_the_ready_line_counts_the_labels,
               t_despite_hold_stages_under_a_pipe_hold, t_a_rebuild_child_gets_the_hold_reason,
               t_a_rebuild_arms_the_exception_tap_at_its_load, t_no_save_that_names_a_removed_class_is_loaded,
-              t_captures_hide_labels_and_restore_them, t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp):
+              t_captures_hide_labels_and_restore_them, t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp,
+              t_a_rebuild_child_shares_the_bridge_lineage):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run

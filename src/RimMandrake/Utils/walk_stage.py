@@ -1226,7 +1226,9 @@ def bridge_phase(job_path):
             json.dump(res, f, indent=1, default=str)
 
     try:
+        import bridge_concurrency_guard as BCG
         import rimbridge_client as rbc
+        BCG.export_lineage()
         host, port, token = rbc.resolve_endpoint()
         B = rbc.RimBridge(host=host, port=port, token=token, timeout=time_budget.CALL_S).connect()
         call = lambda tool, **kw: B.call(tool, kw, check=False) or {}  # noqa: E731
@@ -1286,7 +1288,8 @@ def _stage(job, call, res, step):
         # allocator moves the scene (Ignition visit 1, 2026-12-11: the Red sky rect showed the incoming-fire station)
         for s in job["stations"]:
             for d in s.get("holds") or []:
-                got = call("jawa/list_things", rect=",".join(str(int(v)) for v in s["rect"]), defName=d, limit=1)
+                got = call("jawa/list_things", rect=",".join(str(int(v)) for v in s["rect"]), defName=d,
+                           includePawns=True, limit=1)
                 n = got.get("countMatched") if got.get("success") is not False else None
                 if n == 0 and isinstance(n, int):                                    # a count not read decides nothing
                     fail("stations", "station %s holds no %s in its rect %s: the rect is not where its scene staged it; "

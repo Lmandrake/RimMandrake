@@ -83,8 +83,9 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
   nothing). Measured 2026-12-05 (Ignition visit 3): the rebuild kept the map that its scene had cleared at the
   scenario's end, and a judge's look found bare ground at every station.
 - **a-station-holds-what-its-scene-staged.** A station with `holds` is read for each def it names in its rect
-  (jawa/list_things with defName); a measured 0 makes the stage NOT READY at step `stations`, naming the station,
-  the def and the rect (a count that was not read decides nothing). A joint walk keeps each station's `holds`.
+  (jawa/list_things with defName and includePawns=True, so pawn stations count too); a measured 0 makes the stage NOT
+  READY at step `stations`, naming the station, the def and the rect (a count that was not read decides nothing). A
+  joint walk keeps each station's `holds`.
   Measured 2026-12-11 (Ignition visit 1): the hand-pinned Red sky rect (65, 55) showed the incoming-fire station
   after the stage map's allocator put sc_red_sun at (121, 55). Test: `selftest_walk_stage.py`
   (a_station_holds_what_its_scene_staged).
@@ -129,6 +130,11 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
   `pipe off` switch set, and releases the driver lock when done. Without `--despite-hold` or with a blank reason it
   still refuses (exit 75, naming `--despite-hold` when none was passed); another live driver's lock, his OWNER driver
   lock and an unreadable control store still refuse even with `--despite-hold`.
+- **a-rebuild-child-shares-the-bridge-lineage.** `bridge_phase` exports `RM_BRIDGE_LINEAGE`
+  (`bridge_concurrency_guard.export_lineage`) before connecting RimBridge, so a rebuild script spawned by `_rebuild`
+  shares the parent's lineage and `bridge_concurrency_guard.refuse_if_foreign_activity` (called by
+  `northstar_site.fresh_quicktest_world` on a reused Playing game) does not mistake `walk_stage.py` for a foreign client
+  while a client without that lineage is still stopped.
 
 ### Station labels (the user, 2026-12-06: "You failed to title the stations and what is needed at each for testing purposes yet again. Permanently modify the human walk preparation script/save to include this from now on, and ensure they are updated with what is being tested now.")
 

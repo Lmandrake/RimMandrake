@@ -1,95 +1,189 @@
 {
  "mod": "Pyrelands",
- "why": "walk_stage.py reads this: the 0.3.0 walk save (visit 2, saved 2026-12-13 17:09 PST on ArchBig, tier pyrelands), how to rebuild it, and the stations to capture. Stations 01-07: visit_2/evidence/walk_save.json `stations` (rect = its fourth field). No pens: the 0.3.0 walk save holds none (walk_pens.py found no free 86x52 block away from the stations, visit_2/evidence/walk_save.json `pens`); the 16 kinds were approved at 0.1.0 (PYRELANDS_REVIEW). Station 8 (smoke) is map-wide weather: its companion save PYRELANDS_0.3.0_VISIT2_WALK_SIGNED_SMOKE is made by visit_2/scripts/walk_smoke.py; walk_stage.py does not stage it. Until 2026-12-13 this file named the 0.2.0 walk and rebuilt it from NS_Pyrelands_site_1_417df172fdb5_v020v1small (saved 2026-11-29), which names a class Ignition 0.2.0 removed: the walk look ended NOT READY at its load.",
- "save": "PYRELANDS_0.3.0_VISIT2_WALK_SIGNED",
+ "why": "walk_stage.py reads this: Pyrelands 0.3.0 walk save built from scratch on any game host (ArchBig, ArchSmall, Steve1-3) by src/RimMandrake/Pyrelands/walk_build.py on an untuned 250x250 RM_Pyrelands map (zero mod_settings_field writes) with fixed station rects matching stations 01-07 below. No pens: the 16 creature kinds were approved at 0.1.0 (PYRELANDS_REVIEW). Station 8 (smoke) is map-wide weather (companion save PYRELANDS_0.3.0_VISIT2_WALK_SIGNED_SMOKE, made by visit_2/scripts/walk_smoke.py; walk_stage.py does not stage it). Replaced the ArchBig-only NS_Pyrelands_site_1_417df172fdb5_v030walk base after Steve3 walk look failed at rebuild load (RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_HIS_WALK).",
+ "save": "PYRELANDS_0.3.0_WALK",
  "rebuild": {
-  "why": "the steps that made the 0.3.0 walk save: load the untuned walk base NS_Pyrelands_site_1_417df172fdb5_v030walk (made on the 0.3.0 build by visit_2/scripts/walk_base.py, tile 83626; run that script again to remake it), then visit_2/scripts/walk_save.py stages the stations and signs and saves. walk_save.py also rewrites visit_2/evidence/walk_save.json and the walk captures.",
+  "why": "one fresh untuned 250x250 RM_Pyrelands map, all 8 stations staged at fixed rects by src/RimMandrake/Pyrelands/walk_build.py and saved as PYRELANDS_0.3.0_WALK; the load step loads it back so walk_stage.py re-arms the exception tap and proves clean reload",
   "steps": [
    {
-    "load": "NS_Pyrelands_site_1_417df172fdb5_v030walk"
-   },
-   {
-    "run": "design/concepts/Pyrelands/version/in_game/visit_2/scripts/walk_save.py",
+    "run": "src/RimMandrake/Pyrelands/walk_build.py",
     "args": [
-     "PYRELANDS_WALK_REBUILT_STAGED_{stamp}"
+     "{out}",
+     "--save",
+     "PYRELANDS_0.3.0_WALK",
+     "--record-as",
+     "PYRELANDS_0.3.0_WALK_REBUILT"
     ],
     "loads": []
+   },
+   {
+    "load": "PYRELANDS_0.3.0_WALK"
    }
   ],
-  "save_as": "PYRELANDS_WALK_REBUILT"
+  "save_as": "PYRELANDS_0.3.0_WALK_REBUILT"
  },
  "stations": [
   {
+   "number": 1,
    "name": "01_burn_front",
    "rect": [
-    176,
+    20,
     20,
     20,
     16
-   ]
+   ],
+   "bars": [
+    "burn_line_walks",
+    "burn_comes_from_upwind",
+    "fire_catches_and_runs"
+   ],
+   "holds": [
+    "RM_FE_Plant_EmberGrass",
+    "Fire"
+   ],
+   "look": "A line of fire burning along the west edge of a 20x16 field of fresh ember grass on deep ash.",
+   "test_now": "Unpause and watch for a day at speed 3: in 0.3.0 Ignition drives the fire and wind; confirm the front spreads naturally across the ember grass, turns with the wind, and leaves scorch-fruit standing after it passes."
   },
   {
+   "number": 2,
    "name": "02_creatures",
    "rect": [
-    80,
-    32,
+    60,
+    20,
     20,
     16
-   ]
+   ],
+   "bars": [
+    "ullai_graze_old_burns",
+    "furnacebeast_warms",
+    "ashwallow_dives_unharmed"
+   ],
+   "holds": [
+    "RM_Ullai",
+    "RM_FurnaceBeast",
+    "RM_Ashwallow"
+   ],
+   "look": "Six wild ullai, one furnace-beast, and two ashwallows standing on open deep ash.",
+   "test_now": "Look while paused (once unpaused they wander): confirm all three Pyrelands creature kinds read cleanly on deep ash."
   },
   {
+   "number": 3,
    "name": "03_scorch_fruit",
    "rect": [
-    168,
-    54,
+    100,
+    22,
     12,
     12
-   ]
+   ],
+   "bars": [
+    "scorchfruit_born_of_fire"
+   ],
+   "holds": [
+    "RM_FE_Plant_ScorchFruit"
+   ],
+   "look": "Sixteen scorch-fruit pods standing in bare deep ash.",
+   "test_now": "Confirm the pods read cleanly on bare ash; in 0.3.0 Ignition's burns also leave scorch-fruit standing in the burned ground of stations 1 and 6."
   },
   {
+   "number": 4,
    "name": "04_roofed_grass_START",
    "rect": [
-    204,
-    55,
+    132,
+    23,
     13,
     9
-   ]
+   ],
+   "label_at": [
+    137,
+    34
+   ],
+   "bars": [
+    "roofed_grass_declines_visibly"
+   ],
+   "holds": [
+    "RM_FE_Plant_EmberGrass"
+   ],
+   "look": "A 5x5 patch of fresh ember grass under a constructed roof (left) beside an unroofed 5x5 control patch (right) on deep ash.",
+   "test_now": "Run one in-game day: the roofed patch wilts and dies plant by plant into dead grass while the open patch stays healthy."
   },
   {
+   "number": 5,
    "name": "04a_roofed_grass_AFTER",
    "rect": [
-    217,
-    55,
+    145,
+    23,
     8,
     9
-   ]
+   ],
+   "label_at": [
+    152,
+    20
+   ],
+   "bars": [
+    "roofed_grass_declines_visibly"
+   ],
+   "holds": [
+    "RM_FE_DeadGrass"
+   ],
+   "look": "A 5x5 patch of dead grass under a constructed roof, showing how the roofed patch of station 4 looks a day later.",
+   "test_now": "Compare with station 4 START: confirm dead grass reads clearly as dead grass under the roof rather than bare ash."
   },
   {
+   "number": 6,
    "name": "05_charred_ruin",
    "rect": [
-    187,
-    69,
+    20,
+    58,
     16,
     12
-   ]
+   ],
+   "bars": [
+    "ruins_stand_blackened",
+    "inv_ruins_scorched"
+   ],
+   "holds": [
+    "Wall"
+   ],
+   "look": "Blackened granite ruin walls painted RM_FE_Charred standing in deep ash with Ignition's ash layer around them.",
+   "test_now": "Confirm the charred ruin walls read clearly as blackened stone on deep ash (walk_build.py also verifies the freshly generated Pyrelands map naturally charred its own ruins)."
   },
   {
+   "number": 7,
    "name": "06_one_spark",
    "rect": [
-    36,
+    60,
     56,
     20,
     16
-   ]
+   ],
+   "bars": [
+    "fire_catches_and_runs"
+   ],
+   "holds": [
+    "RM_FE_Plant_EmberGrass",
+    "Fire"
+   ],
+   "look": "One small fire (started at size 0.1, warmed 600 ticks) at the west edge of a 20x16 field of standing ember grass.",
+   "test_now": "Unpause at speed 3 for a day: confirm the single spark catches and runs through the grass under Ignition's fire model as a front you must answer the same day."
   },
   {
+   "number": 8,
    "name": "07_grass_under_ash",
    "rect": [
-    80,
-    83,
+    100,
+    59,
     21,
     9
-   ]
+   ],
+   "bars": [
+    "grass_still_seen_under_ash",
+    "one_ash_one_smoke_harm"
+   ],
+   "holds": [
+    "RM_FE_Plant_EmberGrass"
+   ],
+   "look": "Four 4x6 patches left to right on deep ash: ember grass with no ash, grass under light ash (0.25), grass under deep ash (0.75), and bare ground under deep ash (0.75).",
+   "test_now": "In 0.3.0 ash lives in Ignition's single ash layer via PyrelandsIgnitionBridge.LayAsh: confirm the ember grass stays visible under deep ash and reads clearly distinct from the bare patch on the right."
   }
  ]
 }
