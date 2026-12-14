@@ -218,7 +218,7 @@ class MapSlotsMixin:
         try:
             with self._map_calls(staging=True):staged=super().stage(scene,bay)
             declared=staged['data'].get('range_maps',[])
-            if {r.get('mapId') for r in declared}!=self._pending_maps:raise R.RangeFault('staged auxiliary maps were not all declared with original identities')
+            if {r.get('mapId') for r in declared}!=self._pending_maps:raise R.Poisoned('SITE: staged auxiliary maps were not all declared with original identities, so the saved range would hold a map no restore can check')
             for extra in declared:
                 record=dict(extra,name=scene['name']+'__'+extra['name'],owner_scene=scene['name'])
                 if record['name'] in self.slot_maps or self._owned(record['mapId']):raise R.RangeFault('auxiliary map duplicates another original slot')

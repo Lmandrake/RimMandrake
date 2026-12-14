@@ -443,6 +443,7 @@ class _SingleMapDriver:
         self._renew_before = 0.0
         self.control_renewals = 0
         self.shipped_settings = {}  # (type, field) -> the value before the range's hold, given back by lift_settings
+        self.holding = None  # the rows of the hold while it is on; advance writes them again (a session close puts them back)
         self.bays = {b['name']: b for b in R.layout(spec['scenes'])} if spec.get('scenes') else {}
 
     def call(self, tool, **args):
@@ -677,8 +678,10 @@ class _SingleMapDriver:
                     raise R.RangeFault('held setting %s.%s unread' % key)
                 self.shipped_settings[key] = got['value']
             self._write_setting(key, row['value'])
+        self.holding = list(rows)
 
     def lift_settings(self):
+        self.holding = None
         for key, value in self.shipped_settings.items():
             self._write_setting(key, value)
 
@@ -691,6 +694,10 @@ class _SingleMapDriver:
             raise R.RangeFault('SITE: setting %s.%s read back %r, not %r' % (key[0], key[1], back, value))
 
     def advance(self, ticks):
+        # A session close puts the driver's settings back, and the multi-map driver closes the session on each map
+        # switch (range_map_driver._select): write the hold again just before the null ticks (rehearsal 48, Steve1).
+        for row in self.holding or ():
+            self._write_setting((row['type'], row['field']), row['value'])
         out = self.s.run(until=ticks, limit=ticks + 60, speed='Normal')
         if out.why != 'hit' or out.tick - out.tick_from != ticks:
             raise R.RangeFault('SITE: null interval stopped: ' + str(out))

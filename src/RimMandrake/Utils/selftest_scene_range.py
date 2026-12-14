@@ -282,6 +282,38 @@ class RangeTests(unittest.TestCase):
         with self.assertRaisesRegex(R.RangeFault, 'read back'):
             d.hold_settings([dict(type='T', field='stuck', value='False', why='x')])
 
+    def test_the_hold_is_written_again_before_every_null_advance(self):
+        # The multi-map driver closes and reopens the bridge session on each map switch (range_map_driver._select), and
+        # a session close puts the driver's settings back: the hold was off in every null of rehearsal 47 attempt 8 and
+        # rehearsal 48 (Steve1 2026-12-13; contact venom and a sleeper wake inside null_before_save).
+        import range_live as L
+        from types import SimpleNamespace
+        settings = {('T', 'contact'): 'True'}
+        seen = []
+
+        class Fake(L._SingleMapDriver):
+            def call(self, tool, **a):
+                if tool == 'jawa/range_environment' and a['action'] == 'release':
+                    return dict(success=True)
+                if tool == 'jawa/calm_profile' and a['action'] == 'read':
+                    return dict(success=True, armed=False)
+                key = (a['typeName'], a['field'])
+                if a['action'] == 'set':
+                    settings[key] = a['value']
+                    return dict(success=True)
+                return dict(success=True, value=settings[key])
+
+        def run(**a):
+            seen.append(settings[('T', 'contact')])
+            return SimpleNamespace(why='hit', tick=a['until'], tick_from=0)
+        d = Fake(SimpleNamespace(id='drv', run=run), dict(scenes=[]))
+        d.hold_settings([dict(type='T', field='contact', value='False', why='x')])
+        settings[('T', 'contact')] = 'True'      # a map switch closed the session: the bridge put the setting back
+        d.advance(250)
+        d.lift_settings()
+        d.advance(250)                           # nothing held: the shipped value ticks
+        self.assertEqual(seen, ['False', 'True'])
+
     def test_fire_bays_are_separated(self):
         for disturbance in ('fire', 'smoke', 'explosion'):
             with self.subTest(disturbance=disturbance):
@@ -1797,6 +1829,10 @@ def t_test_held_settings_are_on_through_every_null_and_off_for_every_read():
 
 def t_test_a_stage_that_reloads_gets_the_hold_back_before_the_next_tick():
     RangeTests('test_a_stage_that_reloads_gets_the_hold_back_before_the_next_tick').test_a_stage_that_reloads_gets_the_hold_back_before_the_next_tick()
+
+
+def t_test_the_hold_is_written_again_before_every_null_advance():
+    RangeTests('test_the_hold_is_written_again_before_every_null_advance').test_the_hold_is_written_again_before_every_null_advance()
 
 
 def t_test_driver_hold_reads_back_and_lift_gives_the_first_value_back():
