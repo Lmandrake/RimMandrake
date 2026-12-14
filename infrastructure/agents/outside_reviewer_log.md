@@ -14053,3 +14053,21 @@ Outcome: CLEAN
 - what: Read `selftest_run_alive.py` whole beside `boundary.md` and `run_alive.py`. Found a Reason 1 Problem in `run_alive.py:1164` (`a-lane-hang-on-another-host-is-relayed-once`). Under `rm-run-alive.service` (`run_alive.py beat`, no seat), `relay_host_lanes` writes `host.SteveDesktop.json` without creating `run_alive/relayed_lanes/` first. When SteveDesktop returns `{}` on a fresh state folder (true on Archmagi), `_write` raises `FileNotFoundError` and writes no host record. Also closed Reason 2 test gaps in `with_lane_notes` (`[works: ...]`, `[UNDECIDED: ...]`, `relayed <age> ago`, and healthy empty host relay). Confirmed FAIL before the fix (2 errors) and on all 4 planted faults (1 fail each). Confirmed PASS (147/147) under both seats, `boundary_check.py` (24 of 24), and `style_door.py` (GREEN). Published `run_alive.py` and `selftest_run_alive.py` as `a709bb7b3763`, flagged `run_alive.py`, and marked `selftest_run_alive.py` clean (`RESULT: 1 left of 2691 matched`).
 - landed: main a709bb7b3763 (code fix and test update); main (1 flag, 1 clean record, and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE run-alive-selftest (1 file)   Mon Dec 14 05:41:40 PST 2026
+- files: src/RimMandrake/rimflow/selftest_run_alive.py
+- result: CLEAN
+- what: Read `selftest_run_alive.py` whole at its updated bytes beside `boundary.md` and `run_alive.py`. Verified `boundary_check.py` (24 of 24) and `style_door.py` (GREEN). Ran `selftest_run_alive.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (PASS 148/148). Confirmed `t_a_relay_failure_reads_could_not_relay` isolates its empty-host check inside `TMP` (`lane_root("relay_empty_here")`). Found no broken promise, test gap, live write, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE walk-needs-a-judged-look-boundary (1 file)   Mon Dec 14 05:41:40 PST 2026
+- files: design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md
+- result: CLEAN
+- what: Read `boundary.md` whole beside `walk_look.py` and `selftest_walk_look.py`. Verified `boundary_check.py` (26 of 26), `code_review_status.py check walk_look.py` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_walk_look.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (PASS, 0 fail). Confirmed `a-route-withheld-for-room-is-asked-again` matches `ROUTE_WAIT_S` (41890 s), `ROUTE_ASK_S` (60 s), `ROOM_CAUSE`, and `_route_with_room`. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
