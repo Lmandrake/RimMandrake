@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797272114.2218828,
+ "last_act_at": 1797275602.987631,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -40,6 +40,22 @@
    "mod": "Contagion",
    "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
+  "DirectSun": {
+   "act": "ct_001028",
+   "at_pacific": "2026-12-14 11:12:59 AM PST",
+   "control": true,
+   "date": "2026-12-14",
+   "mod": "DirectSun",
+   "said": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+  },
+  "ExplosiveKnockback": {
+   "act": "ct_001032",
+   "at_pacific": "2026-12-14 11:13:02 AM PST",
+   "control": true,
+   "date": "2026-12-14",
+   "mod": "ExplosiveKnockback",
+   "said": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+  },
   "FeverWood": {
    "act": "ct_001010",
    "at_pacific": "2026-12-13 04:30:27 PM PST",
@@ -47,6 +63,14 @@
    "date": "2026-12-13",
    "mod": "FeverWood",
    "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
+  },
+  "FlowWorks": {
+   "act": "ct_001029",
+   "at_pacific": "2026-12-14 11:13:00 AM PST",
+   "control": true,
+   "date": "2026-12-14",
+   "mod": "FlowWorks",
+   "said": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
   },
   "GelatinousSlime": {
    "act": "ct_001011",
@@ -56,6 +80,30 @@
    "mod": "GelatinousSlime",
    "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
+  "GimmeSomeSlack": {
+   "act": "ct_001031",
+   "at_pacific": "2026-12-14 11:13:01 AM PST",
+   "control": true,
+   "date": "2026-12-14",
+   "mod": "GimmeSomeSlack",
+   "said": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+  },
+  "Ignition": {
+   "act": "ct_001030",
+   "at_pacific": "2026-12-14 11:13:00 AM PST",
+   "control": true,
+   "date": "2026-12-14",
+   "mod": "Ignition",
+   "said": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+  },
+  "LeaningScrub": {
+   "act": "ct_001027",
+   "at_pacific": "2026-12-14 11:12:58 AM PST",
+   "control": true,
+   "date": "2026-12-14",
+   "mod": "LeaningScrub",
+   "said": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+  },
   "MachineLooks": {
    "act": "ct_000665",
    "at_pacific": "2026-12-05 06:50:46 PM PST",
@@ -64,6 +112,14 @@
    "design_ok": true,
    "mod": "MachineLooks",
    "said": "Conductor: Designer only until readiness.md reads READY; his card of 2026-12-05 'End all three' lets the mod advance, and its readiness list (87a9b35cf2) names no block on the Designer stages"
+  },
+  "Pyrelands": {
+   "act": "ct_001026",
+   "at_pacific": "2026-12-14 11:12:58 AM PST",
+   "control": true,
+   "date": "2026-12-14",
+   "mod": "Pyrelands",
+   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; on again by his word or the Conductor's after that sitting"
   },
   "PyrelandsMechanics": {
    "act": "ct_000028",
@@ -90,10 +146,10 @@
    "store": true
   }
  },
- "rev": 1019,
+ "rev": 1033,
  "schema": 1,
- "sent_at": 1797272742.6969771,
- "sent_at_utc": "2026-12-14T18:25:42Z",
+ "sent_at": 1797276343.6670625,
+ "sent_at_utc": "2026-12-14T19:25:43Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -867,6 +923,26 @@
    "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   {
+   "act": "ct_001028",
+   "at_pacific": "2026-12-14 11:12:59 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
+   "scope": "mod:DirectSun",
+   "until": null,
+   "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+  },
+  {
+   "act": "ct_001032",
+   "at_pacific": "2026-12-14 11:13:02 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
+   "scope": "mod:ExplosiveKnockback",
+   "until": null,
+   "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+  },
+  {
    "act": "ct_001010",
    "at_pacific": "2026-12-13 04:30:27 PM PST",
    "date": "2026-12-14",
@@ -875,6 +951,16 @@
    "scope": "mod:FeverWood",
    "until": null,
    "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
+  },
+  {
+   "act": "ct_001029",
+   "at_pacific": "2026-12-14 11:13:00 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
+   "scope": "mod:FlowWorks",
+   "until": null,
+   "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
   },
   {
    "act": "ct_001011",
@@ -887,6 +973,36 @@
    "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   {
+   "act": "ct_001031",
+   "at_pacific": "2026-12-14 11:13:01 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
+   "scope": "mod:GimmeSomeSlack",
+   "until": null,
+   "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+  },
+  {
+   "act": "ct_001030",
+   "at_pacific": "2026-12-14 11:13:00 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
+   "scope": "mod:Ignition",
+   "until": null,
+   "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+  },
+  {
+   "act": "ct_001027",
+   "at_pacific": "2026-12-14 11:12:58 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
+   "scope": "mod:LeaningScrub",
+   "until": null,
+   "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+  },
+  {
    "act": "ct_000665",
    "at_pacific": "2026-12-05 06:50:46 PM PST",
    "date": "2026-12-06",
@@ -895,6 +1011,16 @@
    "scope": "mod:MachineLooks",
    "until": null,
    "why": "Conductor: Designer only until readiness.md reads READY; his card of 2026-12-05 'End all three' lets the mod advance, and its readiness list (87a9b35cf2) names no block on the Designer stages"
+  },
+  {
+   "act": "ct_001026",
+   "at_pacific": "2026-12-14 11:12:58 AM PST",
+   "date": "2026-12-14",
+   "layer": "control",
+   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
+   "scope": "mod:Pyrelands",
+   "until": null,
+   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; on again by his word or the Conductor's after that sitting"
   },
   {
    "act": "ct_000028",
