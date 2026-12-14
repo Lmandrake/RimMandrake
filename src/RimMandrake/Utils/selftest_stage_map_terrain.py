@@ -494,9 +494,64 @@ def check_stage_sky_is_settled_clear_before_the_empty():
     return None
 
 
+def check_empty_map_clears_snow_and_sand():
+    """Danger: fresh settlement stages generated on cold/snowy biomes (RM_TheRot, ArchSmall 2026-12-14) kept
+    38,187 non-zero snowGrid cells (0.35..0.55) with 0.00 bare-soil holes where mapgen ruins stood, hiding items,
+    grass, and Filth_Ash while painting stray dark streaks and hollow rings across walk stations."""
+    c = Fake()
+    stage_map.empty_map(c, 214, 164, lambda s: None)
+    paints = [a for t, a in c.calls if t == "jawa/set_terrain_batch"]
+    paint_rects = sorted(a["ops"].split(":", 1)[1] for a in paints)
+    for kind in ("snow", "sand"):
+        buildup = [a for t, a in c.calls if t == "jawa/set_weather_buildup" and a.get("kind") == kind]
+        if sorted(a.get("rect", "") for a in buildup) != paint_rects:
+            return "%s clear rectangles %r do not match paint rectangles %r" % (kind, [a.get("rect") for a in buildup], paint_rects)
+        if any(a.get("mode") != "set" or float(a.get("depth", 1.0)) != 0.0 for a in buildup):
+            return "%s clear did not set depth=0.0 in mode=set: %r" % (kind, buildup[:2])
+
+    class SnowFail(Fake):
+        def call(self, tool, args, check=False):
+            if tool == "jawa/set_weather_buildup" and args.get("kind") == "snow":
+                return {"success": False, "error": "snow grid write failed"}
+            return super().call(tool, args, check)
+
+    try:
+        stage_map.empty_map(SnowFail(), 100, 100, lambda s: None)
+        return "empty_map accepted a failed snow clear"
+    except stage_map.Stop as e:
+        if e.code != 1 or "snow" not in e.why.lower():
+            return "snow clear failure was not reported as a refusal: %s" % e
+
+    class NoOdyssey(Fake):
+        def call(self, tool, args, check=False):
+            if tool == "jawa/set_weather_buildup" and args.get("kind") == "sand":
+                return {"success": False, "message": "Sand requires Odyssey, which is not active."}
+            return super().call(tool, args, check)
+
+    try:
+        stage_map.empty_map(NoOdyssey(), 100, 100, lambda s: None)
+    except stage_map.Stop as e:
+        return "empty_map refused when Odyssey is inactive: %s" % e
+
+    class SandTimeout(Fake):
+        def call(self, tool, args, check=False):
+            if tool == "jawa/set_weather_buildup" and args.get("kind") == "sand":
+                return {"success": False, "error": "The operation did not finish within 60000 ms."}
+            return super().call(tool, args, check)
+
+    try:
+        stage_map.empty_map(SandTimeout(), 100, 100, lambda s: None)
+        return "empty_map accepted a non-Odyssey sand clear failure"
+    except stage_map.Stop as e:
+        if e.code != 1 or "sand" not in e.why.lower():
+            return "sand clear timeout was not reported as a refusal: %s" % e
+    return None
+
+
 def main():
     checks = [
         ("empty_map paints with clearOverlays", check_empty_map),
+        ("empty_map clears snow and sand across all chunks", check_empty_map_clears_snow_and_sand),
         ("empty_map refuses failed unfog", check_empty_map_refuses_failed_unfog),
         ("large empty maps have complete disjoint chunks", check_large_empty_map_uses_complete_disjoint_chunks),
         ("provision clears green room hazards outside colonists", check_provision_clears_green_room_hazards_outside_colonists),

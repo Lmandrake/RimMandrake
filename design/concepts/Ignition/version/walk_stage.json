@@ -75,7 +75,7 @@
       "bars": [
         "ash"
       ],
-      "look": "A point ash fall drifts east, then north after the turn; a roofed lane beside an exposed one; loose supply stacks (steel, wood log, component) under the fall and one steel stack under the roofed lane; a bush between the stacks, grass and a potato seedling to the north, and two pale sandy patches holding buried sand caches. Let the ash settle, then sweep to recover the stacks.",
+      "look": "A point ash fall emitted at (71, 13) is already dusting pale speckled grey ash eastward along the exposed lane (z 13, along the north edge of the dark roofed lane), and turns north after the wind turn; a roofed lane beside the exposed one stays clean; loose supply stacks (steel, wood log, component) stand under the fall and one steel stack lies under the roofed lane; a bush sits between the stacks, grass and a potato seedling to the north, and two pale sandy patches hold buried sand caches. Let the ash settle, then sweep to recover the stacks.",
       "holds": [
         "Wall"
       ],

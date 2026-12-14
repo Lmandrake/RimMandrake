@@ -56,6 +56,8 @@ class FakeBridge:
             return nxt
         if tool == "rimworld/go_to_main_menu":
             return {"success": True}
+        if tool == "jawa/static_call":
+            return dict(self.static_reply) if hasattr(self, "static_reply") else {"success": True, "result": "0"}
         return {"success": True}
 
     def close(self):
@@ -233,9 +235,110 @@ def check_stays_green_stale_save_still_refused():
         shutil.rmtree(d)
 
 
+def check_despawn_undestroyables():
+    """Danger: stage_map.empty_map uses jawa/clear_area (GenDebug.ClearArea), which skips def.destroyable==false
+    mapgen things like SteamGeyser (walk_look_arrival_1 Station 5 Incoming fire, ArchSmall 2026-12-14: SteamGeyser30192
+    at (81,65) sat in the middle of the station). walk_dense_stage must despawn non-pawn undestroyables and re-save."""
+    import walk_dense_stage as WDS
+
+    # 1. When static_call despawns 3 undestroyables, walk_dense_stage pauses and re-saves the dense stage.
+    fb = FakeBridge([{"success": True, "state": {"programState": "Entry", "longEventPending": False}}])
+    fb.static_reply = {"success": True, "result": "3"}
+    with patch.object(SM, "connect", return_value=fb), \
+         patch.object(SM, "make", return_value=0):
+        rc = WDS.main(["--game", "ArchSmall"])
+    scalls = [a for t, a in fb.calls if t == "jawa/static_call"]
+    saves = [a for t, a in fb.calls if t == "rimworld/save_game"]
+    pauses = [a for t, a in fb.calls if t == "rimworld/pause_game"]
+    check("despawns_undestroyables_and_resaves_when_removed",
+          rc == 0
+          and len(scalls) == 1
+          and scalls[0].get("type") == "RimMandrake.Ignition.RM_CompAirFixture"
+          and scalls[0].get("method") == "DespawnUndestroyablesForStage"
+          and scalls[0].get("args") == "current"
+          and len(pauses) == 1 and pauses[0].get("pause") is True
+          and saves == [{"saveName": "RM_Stage_ArchSmall_dense"}],
+          (rc, scalls, pauses, saves))
+
+    # 2. When 0 undestroyables remain, static_call still runs and no redundant re-save occurs.
+    fb0 = FakeBridge([{"success": True, "state": {"programState": "Entry", "longEventPending": False}}])
+    fb0.static_reply = {"success": True, "result": "0"}
+    with patch.object(SM, "connect", return_value=fb0), \
+         patch.object(SM, "make", return_value=0):
+        rc0 = WDS.main(["--game", "ArchSmall"])
+    check("no_redundant_resave_when_zero_undestroyables",
+          rc0 == 0
+          and any(t == "jawa/static_call" for t, _ in fb0.calls)
+          and not any(t == "rimworld/save_game" for t, _ in fb0.calls),
+          (rc0, fb0.calls))
+
+    # 3. Failed static_call refuses with exit 1.
+    fbf = FakeBridge([{"success": True, "state": {"programState": "Entry", "longEventPending": False}}])
+    fbf.static_reply = {"success": False, "error": "Method not found"}
+    with patch.object(SM, "connect", return_value=fbf), \
+         patch.object(SM, "make", return_value=0):
+        rcf = WDS.main(["--game", "ArchSmall"])
+    check("refuses_when_despawn_undestroyables_fails", rcf == 1, rcf)
+
+    # 4. Compiled C# unit test of RM_CompAirFixture.DespawnUndestroyablesForStage against stand-in Map.
+    if IGN not in sys.path:
+        sys.path.insert(0, IGN)
+    from selftest_game_methods import method, run as run_cs
+    fixtures_cs = open(os.path.join(IGN, "Source", "Game", "Fixtures.cs"), encoding="utf-8").read()
+    sig = "public static int DespawnUndestroyablesForStage(Map map)"
+    has_sig = sig in fixtures_cs
+    check("fixtures_defines_despawn_undestroyables_for_stage", has_sig, sig)
+    if has_sig:
+        probe = r"""
+using System;
+using System.Collections.Generic;
+using RimMandrake.Ignition;
+
+int fails = 0;
+var geyser = new Thing { Spawned = true, def = new ThingDef { destroyable = false } };
+var unspawned = new Thing { Spawned = false, def = new ThingDef { destroyable = false } };
+var wall = new Thing { Spawned = true, def = new ThingDef { destroyable = true } };
+var pawn = new Pawn { Spawned = true, def = new ThingDef { destroyable = false } };
+var map = new Map();
+map.listerThings.AllThings.AddRange(new Thing[] { geyser, unspawned, wall, pawn });
+
+int removed = FixtureHost.DespawnUndestroyablesForStage(map);
+if (removed != 1) { Console.WriteLine("FAIL removed=" + removed); fails++; }
+if (geyser.Spawned || geyser.LastDeSpawnMode != DestroyMode.Vanish) { Console.WriteLine("FAIL geyser not vanished"); fails++; }
+if (!wall.Spawned) { Console.WriteLine("FAIL destroyable wall despawned"); fails++; }
+if (!pawn.Spawned) { Console.WriteLine("FAIL pawn despawned"); fails++; }
+if (unspawned.DeSpawnCalls != 0) { Console.WriteLine("FAIL unspawned touched"); fails++; }
+if (FixtureHost.DespawnUndestroyablesForStage(null) != 0) { Console.WriteLine("FAIL null map"); fails++; }
+return fails == 0 ? 0 : 1;
+
+namespace RimMandrake.Ignition
+{
+    public enum DestroyMode { Vanish }
+    public class ThingDef { public bool destroyable; }
+    public class Thing
+    {
+        public bool Spawned;
+        public ThingDef def;
+        public int DeSpawnCalls;
+        public DestroyMode LastDeSpawnMode;
+        public void DeSpawn(DestroyMode mode = DestroyMode.Vanish) { Spawned = false; DeSpawnCalls++; LastDeSpawnMode = mode; }
+    }
+    public class Pawn : Thing { }
+    public class ListerThings { public List<Thing> AllThings = new List<Thing>(); }
+    public class Map { public ListerThings listerThings = new ListerThings(); }
+    public static class FixtureHost
+    {
+        METHOD_BODY
+    }
+}
+""".replace("METHOD_BODY", method(fixtures_cs, sig))
+        check("despawn_undestroyables_cs_only_vanishes_spawned_non_pawn_undestroyables", run_cs(probe), "C# probe failed")
+
+
 def main():
     check_walk_stage_config()
     check_walk_dense_stage_module()
+    check_despawn_undestroyables()
     check_stays_green_stale_save_still_refused()
     bad = [n for n, ok in RESULTS if not ok]
     print("selftest_walk_dense_stage: %s (%d of %d)" % (

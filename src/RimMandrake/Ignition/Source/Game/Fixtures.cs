@@ -69,6 +69,24 @@ namespace RimMandrake.Ignition
         private string Id => parent.ThingID;
         private int Rel => Find.TickManager.TicksGame - startTick;
 
+        /// <summary>Stage-build helper (walk_dense_stage.py via jawa/static_call): despawn non-pawn mapgen things
+        /// whose def.destroyable is false (e.g. SteamGeyser) that jawa/clear_area cannot destroy.</summary>
+        public static int DespawnUndestroyablesForStage(Map map)
+        {
+            if (map == null || map.listerThings == null) return 0;
+            var snapshot = new List<Thing>(map.listerThings.AllThings);
+            int removed = 0;
+            for (int i = 0; i < snapshot.Count; i++)
+            {
+                Thing t = snapshot[i];
+                if (t == null || !t.Spawned || t is Pawn) continue;
+                if (t.def == null || t.def.destroyable) continue;
+                t.DeSpawn(DestroyMode.Vanish);
+                removed++;
+            }
+            return removed;
+        }
+
         public List<IntVec3> Rect(int shift = 0, Map onMap = null)
         {
             var cells = new List<IntVec3>();

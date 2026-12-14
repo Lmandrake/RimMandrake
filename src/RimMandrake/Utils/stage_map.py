@@ -149,6 +149,11 @@ def empty_map(c, sx, sz, say):
             rect = '%d,%d,%d,%d' % (x, z, min(100, sx-x), min(100, sz-z))
             cl = must(call(c, 'jawa/clear_area', rect=rect, dryRun=False), 'clear_area '+rect)
             te = must(call(c, 'jawa/set_terrain_batch', ops=TERRAIN+':'+rect, clearOverlays=True), 'set_terrain_batch '+rect)
+            must(call(c, 'jawa/set_weather_buildup', kind='snow', mode='set', rect=rect, depth=0.0, readBack=0),
+                 'clear snow ' + rect)
+            sa = call(c, 'jawa/set_weather_buildup', kind='sand', mode='set', rect=rect, depth=0.0, readBack=0)
+            if sa.get('success') is False and 'odyssey' not in str(sa.get('message') or sa.get('error') or '').lower():
+                must(sa, 'clear sand ' + rect)
             destroyed += cl.get('destroyedCount', 0)
             rows += (te.get('readBack') or {}).get('rows', 0)
             terrain_ok = terrain_ok and (te.get('readBack') or {}).get('ok') is True

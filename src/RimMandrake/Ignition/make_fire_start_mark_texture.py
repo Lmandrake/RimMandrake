@@ -65,37 +65,48 @@ def build():
             n_coal = _fbm(dx + 4.1, dy + 2.7, 29)
             n_fine = _vnoise(dx + 7.3, dy + 5.9, 14.0, 53)
 
-            # Irregular charred ash/soot ground scorch fading smoothly into soil
-            rr = r + 0.18 * n_edge
-            scorch = _smooth((0.86 - rr) / 0.24)
+            # Irregular outer charred charcoal scorch bed fading smoothly into soil (r ~ 0.56..0.95):
+            # strong dark soot around the outside clearly darkens the soil past the base of a live flame.
+            rr_outer = r + 0.08 * n_edge
+            scorch = _smooth((0.95 - rr_outer) / 0.24)
             if scorch <= 0.01:
                 continue
 
-            # Organic dark charred ground bed with fractured smoldering deep-red coal fissures (r ~ 0.36..0.66):
-            # deep rust-red coals on charred charcoal soot read unmistakably as a ground scorch mark beneath live
-            # flames rather than merging into a bright orange starburst flame (walk_look_arrival_1, St 1 & 2).
-            ring_dist = abs(rr - 0.56)
-            ring_band = _smooth(1.0 - ring_dist / 0.30)
-            cracks = 0.60 + 0.40 * _smooth((n_coal - 0.14) / 0.26)
-            inner_fade = _smooth((rr - 0.24) / 0.12)
-            flecks = _smooth((0.86 - rr) / 0.18) * inner_fade * _smooth((n_fine - 0.48) / 0.20) * 0.96
+            # Organic fractured smoldering-coal ring tucked cleanly inside the dark charcoal scorch bed
+            # (r ~ 0.26..0.64): multi-scale charcoal fissures break the coals into natural glowing chunks
+            # rather than a flat geometric bullseye or ragged bright-orange spikes poking past the soot halo.
+            rr_ring = r + 0.055 * n_edge
+            ring_inner = _smooth((rr_ring - 0.24) / 0.08)
+            ring_outer = _smooth((0.66 - rr_ring) / 0.08)
+            ring_band = ring_inner * ring_outer
+            n_chunk = _vnoise(dx + 3.1, dy + 8.4, 10.5, 71)
+            n_crackle = abs(_vnoise(dx + 6.2, dy + 1.9, 13.0, 97) - 0.5) * 2.0
+            # Dark charcoal chunks and cracks cut organically through the coal bed
+            coal_texture = _smooth((n_chunk - 0.20) / 0.24) * (0.35 + 0.65 * _smooth((n_crackle - 0.06) / 0.20))
+            coal_boost = _smooth((n_coal - 0.24) / 0.22)
+            ember_raw = ring_band * _clamp(0.75 * coal_texture + 0.45 * coal_boost)
+            # Softly shape coals while keeping crisp dark-charcoal contrast between chunks
+            ember = _smooth((ember_raw - 0.11) / 0.30)
+            # Subtle warmth variation across coals without exceeding muted deep-coal crimson
+            warmth = 0.94 + 0.06 * n_fine
 
-            ember = _clamp(max(ring_band * cracks * inner_fade, flecks))
-            # Dark charred soot ground beneath the coals, fading smoothly into soil at outer edge and center
-            center_soot = _smooth((0.86 - rr) / 0.26) * (0.44 + 0.22 * n_coal)
-            alpha = _clamp(max(center_soot * scorch, ember * 0.90))
+            # Strong dark charred charcoal ground ring outside and beneath the coals, softer dark ash inside the hollow core
+            outer_soot_band = _smooth((rr_outer - 0.26) / 0.16) * scorch * (0.76 + 0.16 * n_coal)
+            center_soot = _smooth((0.46 - rr_outer) / 0.20) * (0.50 + 0.16 * n_coal)
+            soot_alpha = _clamp(max(outer_soot_band, center_soot))
+            alpha = _clamp(max(soot_alpha, ember * 0.94))
             if alpha <= 0.01:
                 continue
 
-            # Deep charred charcoal soot (22, 18, 16) warming into muted deep-red smoldering coals (182, 56, 24)
-            # (HSV v ~ 0.71 >= 0.60, s ~ 0.87 >= 0.50, hue ~ 12 deg; never bright flame-orange).
-            cr = 22 + (182 - 22) * ember
-            cg = 18 + (56 - 18) * ember
-            cb = 16 + (24 - 16) * ember
+            # Deep charred charcoal soot (16, 14, 13) warming into deep smoldering dark-crimson coals (164, 34, 13)
+            # (HSV v ~ 0.64 >= 0.60, s ~ 0.92 >= 0.50, hue ~ 8 deg; dark enough to stay coal-red under firelight).
+            cr = 16 + (164 * warmth - 16) * ember
+            cg = 14 + (34 * warmth - 14) * ember
+            cb = 13 + (13 * warmth - 13) * ember
             px[x, y] = (int(_clamp(cr, 0, 255)), int(_clamp(cg, 0, 255)), int(_clamp(cb, 0, 255)),
                         int(_clamp(alpha * 255, 0, 255)))
 
-    img = img.filter(ImageFilter.GaussianBlur(0.65))
+    img = img.filter(ImageFilter.GaussianBlur(0.55))
     px = img.load()
     for i in range(N):
         for m in (0, 1, N - 2, N - 1):

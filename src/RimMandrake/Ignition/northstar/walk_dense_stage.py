@@ -84,6 +84,29 @@ def ensure_entry(c, say, timeout_s=MENU_WAIT_S):
     raise stage_map.Stop(1, "the game did not reach the main menu in %d s: %s" % (timeout_s, last))
 
 
+def clear_undestroyables(c, save, say):
+    """Despawn non-pawn indestructible mapgen things (e.g. SteamGeyser) left by jawa/clear_area and re-save if any went."""
+    res = stage_map.must(
+        stage_map.call(
+            c,
+            "jawa/static_call",
+            type="RimMandrake.Ignition.RM_CompAirFixture",
+            method="DespawnUndestroyablesForStage",
+            args="current",
+        ),
+        "DespawnUndestroyablesForStage",
+    )
+    try:
+        removed = int(str(res.get("result", "0")).strip())
+    except ValueError as e:
+        raise stage_map.Stop(1, "DespawnUndestroyablesForStage returned non-integer %r" % (res.get("result"),)) from e
+    if removed > 0:
+        stage_map.must(stage_map.call(c, "rimworld/pause_game", pause=True), "pause after clearing undestroyables")
+        stage_map.must(stage_map.call(c, "rimworld/save_game", saveName=save), "save_game after clearing undestroyables")
+        say("cleared %d indestructible mapgen thing(s) from %s and re-saved" % (removed, save))
+    return removed
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="walk_dense_stage.py")
     ap.add_argument("--game", required=True, help="game name (ArchBig, ArchSmall, Steve1, Steve2, Steve3)")
@@ -104,7 +127,11 @@ def main(argv=None):
         return 2
     try:
         ensure_entry(c, say)
-        return stage_map.make(c, "settlement", a.size, save, say)
+        rc = stage_map.make(c, "settlement", a.size, save, say)
+        if rc != 0:
+            return rc
+        clear_undestroyables(c, save, say)
+        return 0
     except stage_map.Stop as e:
         say("%s: %s" % ("REFUSED" if e.code == 1 else "COULD NOT LOOK", e.why))
         return e.code

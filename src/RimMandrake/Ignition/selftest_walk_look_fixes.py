@@ -185,6 +185,9 @@ def check_walk_stage_prose():
     check("station3_ash_names_bush_and_no_marked_stacks",
           "bush" in s3 and "marked stacks" not in s3,
           s3)
+    check("station3_ash_names_active_eastward_ash_dusting_north_of_roof",
+          "(71, 13)" in s3 and ("dust" in s3 or "speckl" in s3) and "north" in s3 and "roofed" in s3,
+          s3)
 
     s5 = by_name["Incoming fire"]["look"].lower()
     check("station5_incoming_fire_no_dry_grass_mismatch",
@@ -434,15 +437,31 @@ def check_fire_start_mark_organic():
             max_r = max((p[0] for p in ember_rgb), default=255)
             mean_g = sum(p[1] for p in ember_rgb) / float(max(1, len(ember_rgb)))
             check("fire_start_mark_uses_muted_deep_red_coals_not_bright_orange_starburst",
-                  bool(ember_rgb) and max_r <= 185 and mean_g <= 78.0,
-                  "ember max_r=%d mean_g=%.1f (want muted deep-red coals max_r<=185, mean_g<=78 so it never merges with bright flames)"
+                  bool(ember_rgb) and max_r <= 165 and mean_g <= 45.0,
+                  "ember max_r=%d mean_g=%.1f (want deep charred-coal crimson max_r<=165, mean_g<=45 so it never glows bright red-orange under flames)"
                   % (max_r, mean_g))
+            outer_px = [px[x, y] for y in range(h) for x in range(w)
+                        if 0.66 * (w / 2.0) <= ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= 0.84 * (w / 2.0)]
+            outer_mean_a = sum(p[3] / 255.0 for p in outer_px) / float(max(1, len(outer_px)))
+            outer_ember = sum(
+                1 for r, g, b, a in outer_px
+                if a / 255.0 >= 0.5
+                and colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)[1] >= 0.5
+                and colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)[2] >= 0.6
+            )
+            outer_ember_share = outer_ember / float(max(1, len(outer_px)))
+            outer_opaque_r = [p[0] for p in outer_px if p[3] >= 64]
+            outer_mean_r = sum(outer_opaque_r) / float(max(1, len(outer_opaque_r)))
+            check("fire_start_mark_has_dark_charred_outer_scorch_ring_without_red_spikes",
+                  outer_mean_a >= 0.45 and outer_mean_r <= 45.0 and outer_ember_share <= 0.02,
+                  "outer_ring mean_a=%.3f mean_r=%.1f ember_share=%.3f (want dark scorched ground ring >=0.45 alpha, mean_r<=45, <=2%% red outside coals)"
+                  % (outer_mean_a, outer_mean_r, outer_ember_share))
     mark_root = ET.parse(MARK_XML).getroot()
     ds = (mark_root.findtext("ThingDef/graphicData/drawSize") or "").strip().strip("()")
     dims = [float(p.strip()) for p in ds.split(",")[:2]] if ds else [1.0, 1.0]
-    check("fire_start_mark_drawsize_tucks_under_flame",
-          max(dims) <= 0.78,
-          "RM_FireStartMark drawSize=%r (want <= 0.78 so it does not form a wide stuck-on ring around live grass flames)" % (dims,))
+    check("fire_start_mark_drawsize_frames_scorch_ring_within_one_cell",
+          0.88 <= min(dims) and max(dims) <= 0.98,
+          "RM_FireStartMark drawSize=%r (want 0.88..0.98 so the dark ground scorch ring extends past the flame base without exceeding one cell)" % (dims,))
 
 
 def check_shut_room_haze_isolation():
