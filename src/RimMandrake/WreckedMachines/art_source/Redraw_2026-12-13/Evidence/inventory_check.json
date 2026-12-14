@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "subjects": 20,
+  "slots": 312,
+  "source_hash_errors": [],
+  "outside_files": 791,
+  "category_counts": {
+    "acquisition-packaging-and-evidence": 403,
+    "independent-fresh-read-artifacts": 7,
+    "job-helper-scratch-and-records": 47,
+    "native-generation-originals": 334
+  },
+  "unavailable_required_native_outputs": 0,
+  "stale_acquisition_aliases_resolved": 93,
+  "runtime_original_aliases_resolved_to_copies": 4,
+  "unresolved_references": [],
+  "recorded_native_hash_mismatches": [],
+  "unread": "No new visual/taste read; existing source verdicts are indexed. Runtime captures/final-sheet read remain root work."
+}

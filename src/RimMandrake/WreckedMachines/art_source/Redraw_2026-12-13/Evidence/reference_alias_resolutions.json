@@ -1,0 +1,1074 @@
+{
+  "snapshot_utc": "2026-12-14T02:13:47.548899+00:00",
+  "stale_acquisition_alias_count": 93,
+  "stale_acquisition_aliases": [
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/kludged/AutomatedAlloyForge_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Kludged_east.png",
+        "sha256": "23d2ac52d3dc30f126182f13bccc6938475fceb101400228ed9ab30fc3ac1523",
+        "bytes": 1246049
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/kludged/AutomatedAlloyForge_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/briefs/KLUDGED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Kludged_north.png",
+        "sha256": "70a9e18464e543bf8c16b2d9f029424c91b7e3943f1b684ad77af73076b57432",
+        "bytes": 1211414
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/kludged/AutomatedAlloyForge_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/briefs/KLUDGED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Kludged_south.png",
+        "sha256": "2b1a9c4fd33585d2f524972c989afc335d1a6bc31e1726d4ead44a5f899261eb",
+        "bytes": 1205177
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/kludged/AutomatedAlloyForge_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Kludged_west.png",
+        "sha256": "7c3765acef8a97fd04fc445eb6df06f9abc5e66424aa20afa550ff5c4b887eec",
+        "bytes": 1218976
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/wrecked/AutomatedAlloyForge_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Wrecked_east.png",
+        "sha256": "3bd1dcfe86f7313b03a37c58254f34160f915843a4e2af8bf0a0fce599bb3784",
+        "bytes": 1178031
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/wrecked/AutomatedAlloyForge_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/briefs/WRECKED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Wrecked_north.png",
+        "sha256": "3f257e3271f9537390aa89ab2e157cade81b2fda7d68ea37b3d009d02b6805d7",
+        "bytes": 1154794
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/wrecked/AutomatedAlloyForge_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/briefs/WRECKED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Wrecked_south.png",
+        "sha256": "6f58153e0a190f1bb51620f2fec0dcbcfbac389135da2931271ebf390f14368e",
+        "bytes": 1140543
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/wrecked/AutomatedAlloyForge_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAlloyForge/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAlloyForge/Wrecked_west.png",
+        "sha256": "dc957325b93ed7e0323f9685c36abfd38e0b7b1f25face81c1500839827eac06",
+        "bytes": 1232190
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/kludged/AutomatedAssembler_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/Kludged_east.png",
+        "sha256": "cb65b92ac293a5fe5dc9494a57a8efcc4c4a482d2a9999c1b3fdb7b50d95ec2c",
+        "bytes": 1187044
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/kludged/AutomatedAssembler_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/briefs/KLUDGED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/Kludged_north.png",
+        "sha256": "512815f5aae9d514141520531a9db7bc3d1227e329883ca67f65ebf75d5d2088",
+        "bytes": 1234388
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/kludged/AutomatedAssembler_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/briefs/KLUDGED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/Kludged_south.png",
+        "sha256": "c79dd171f84ee90207b84f31e423473b5611bbb1e0461724e3af1ccd2e1576f5",
+        "bytes": 1261917
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/kludged/AutomatedAssembler_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/Kludged_west.png",
+        "sha256": "d1e853e6cf83c62269c3799c1c359a1f6170f2e727e992acb74249996a258bbc",
+        "bytes": 1221198
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/wrecked/AutomatedAssembler_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/Wrecked_east.png",
+        "sha256": "f78ff319aff879675332f9d7b011fcdaacf31243d60c8056bc4f1c4c0a57de3c",
+        "bytes": 1191664
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/wrecked/AutomatedAssembler_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/briefs/WRECKED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/Wrecked_north.png",
+        "sha256": "819d3c1fd7330760dac39e7da1a6905614dc277c4656292ded6168a043c02ed3",
+        "bytes": 1144925
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/wrecked/AutomatedAssembler_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/briefs/WRECKED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/Wrecked_south.png",
+        "sha256": "7f9e48aa42468e52e15938b063b7df7a79f06861fd1a31fad10906ae53d8a82c",
+        "bytes": 1178263
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/wrecked/AutomatedAssembler_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/Wrecked_west.png",
+        "sha256": "7d3989dfe4ccf1813150b5eee7206554e61c841b0a0d07b51f820322aa02b1d2",
+        "bytes": 1147804
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/kludged/AutomatedMachiningBay_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Kludged_east.png",
+        "sha256": "22322164fd572c4d4ee5d40d1fc87ea2aae943230373be272b7339f66730c36c",
+        "bytes": 1227998
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/kludged/AutomatedMachiningBay_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/briefs/KLUDGED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Kludged_north.png",
+        "sha256": "0dc88e1d04bbdd15e121d7e5216e0cc2cd77e380495754e5f2b28f842aa30dad",
+        "bytes": 1264382
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/kludged/AutomatedMachiningBay_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/briefs/KLUDGED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Kludged_south.png",
+        "sha256": "35265432f7f98c3279b6ea8af5610a8a5a654fa9620ea2df8aa3f18397702919",
+        "bytes": 1278436
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/kludged/AutomatedMachiningBay_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Kludged_west.png",
+        "sha256": "1cab3eabe541c61f761d42ab752a41d1cb7f25da1bbffb4ba127f22f94e308b6",
+        "bytes": 1195923
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/wrecked/AutomatedMachiningBay_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_east.png",
+        "sha256": "e08877516481670c5891c16a694e853c8cc5bb7686747f6d4e2d0d8f0a449841",
+        "bytes": 1106248
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/wrecked/AutomatedMachiningBay_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/briefs/WRECKED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_north.png",
+        "sha256": "006788ba098f1f66db622cda4f15d151ab88accbf4fa0faffc7369a9f5a39372",
+        "bytes": 1213637
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/wrecked/AutomatedMachiningBay_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/briefs/WRECKED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_south.png",
+        "sha256": "0b42b2a4bee948c4f568b2014ba1bdc2aa7dc596339a1cea699a865cd8d3abff",
+        "bytes": 1201178
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/wrecked/AutomatedMachiningBay_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_west.png",
+        "sha256": "752edba7a31c476101de908018f77c989984d812bc85c9927c4f84816f8d934f",
+        "bytes": 1161827
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autofarmer_source/Autofarmer/kludged/Autofarmer_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autofarmer_source/Autofarmer/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/Kludged_east.png",
+        "sha256": "6ad5501b6fedcad9e40326916099c23bdb36ab72fcfd283cf52c445e51117e9b",
+        "bytes": 958431
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autofarmer_source/Autofarmer/kludged/Autofarmer_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autofarmer_source/Autofarmer/briefs/KLUDGED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/Kludged_north.png",
+        "sha256": "4a8d61b2ae323ae26b6327a0d4fadddd9afe29458595a87a478434188fe177a3",
+        "bytes": 928185
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autofarmer_source/Autofarmer/kludged/Autofarmer_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autofarmer_source/Autofarmer/briefs/KLUDGED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/Kludged_south.png",
+        "sha256": "ed772b52ba0c1ef5b6119248c36628fa55cc00668460b1b2d7667d1fc8e4108f",
+        "bytes": 873001
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autofarmer_source/Autofarmer/wrecked/Autofarmer_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autofarmer_source/Autofarmer/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/Wrecked_east.png",
+        "sha256": "c2822ea38180d9098edd033a12b26fdf73280ec5c4f1e10010fa8cb17805950b",
+        "bytes": 718465
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autofarmer_source/Autofarmer/wrecked/Autofarmer_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autofarmer_source/Autofarmer/briefs/WRECKED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/Wrecked_north.png",
+        "sha256": "018373898ee2e61d1902b375302d2c5035a2786335cc043da83a9b50fb63ea9c",
+        "bytes": 689703
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autofarmer_source/Autofarmer/wrecked/Autofarmer_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autofarmer_source/Autofarmer/briefs/WRECKED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autofarmer/Wrecked_south.png",
+        "sha256": "0b57a8a4898cd433dbdf69f2d816dba1350f2618e87ec22e09de31587d00c99f",
+        "bytes": 669495
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/kludged/Autoloom_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_east.png",
+        "sha256": "abea4b5d23875f913bf0c24ad92cf6bc5e98bf2b2e4a3ce0624dccf106ec9aa9",
+        "bytes": 756731
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/kludged/Autoloom_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_north.png",
+        "sha256": "f9ec712d804c48d1c5ec202468e27cfe27f6c5391e9519c18774666a18b3d58c",
+        "bytes": 721691
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/kludged/Autoloom_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Kludged_west.png",
+        "sha256": "fe540ac98b83733394174918ccdac5e50695208861bc9690f3bef56c26091309",
+        "bytes": 790459
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/wrecked/Autoloom_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_east.png",
+        "sha256": "d6c6224d1dd6fe09b02e033054fa0c4c6563762aa15324cffc5f0b5860d17e4f",
+        "bytes": 721485
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/wrecked/Autoloom_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/WRECKED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_north.png",
+        "sha256": "da8b248eb84687c7160af0b5212aae0f95ed010af442d828746adeee99e49bc9",
+        "bytes": 679575
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/wrecked/Autoloom_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_south.png",
+        "sha256": "5a9f8c07cb40e0cc1d518f0f78c8a1a8d1d184b0d22ec736d48dfd6b7a11daf6",
+        "bytes": 665613
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/wrecked/Autoloom_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/autoloom_source/Autoloom/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Autoloom/Wrecked_west.png",
+        "sha256": "2d0bfce6b02b947f459ea6a4c2ca9ecd0e7c55f7571c357b7025253b13c8634b",
+        "bytes": 733479
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/kludged/AutomatedCannery_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_east.png",
+        "sha256": "72b092d59cf3af4353020c7051d667da539d59599b7a9dea85239a1eb88fe599",
+        "bytes": 753866
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/kludged/AutomatedCannery_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/briefs/KLUDGED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_north.png",
+        "sha256": "e0741c7e81b9ce072e79f0d3892332f67e814b2277212d3af9c4ee36a546687a",
+        "bytes": 792869
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/kludged/AutomatedCannery_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/briefs/KLUDGED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_south.png",
+        "sha256": "a36f8cbb54d04abf41ec428ce30b083ec5f18b8c2233a43e9d06b9b816a24955",
+        "bytes": 812838
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/kludged/AutomatedCannery_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Kludged_west.png",
+        "sha256": "7af648a2a060ed0120e6e5338e06d69fd008da369c79e496c652cfaacc192765",
+        "bytes": 799235
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/wrecked/AutomatedCannery_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/briefs/WRECKED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_east.png",
+        "sha256": "e95495e13ddbc90fdb8bc2f1eed535dcb151daf4e777c2ff4766ef7e17a81fc2",
+        "bytes": 697862
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/wrecked/AutomatedCannery_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/briefs/WRECKED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_north.png",
+        "sha256": "818b7ea30e7972dfedbe4edc705b6a4ed44051c4610fd64400978b1786479f64",
+        "bytes": 710459
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/wrecked/AutomatedCannery_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/briefs/WRECKED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_south.png",
+        "sha256": "4e926bfcfc25e02438abc7d5298493ab1e21c8f9b360f5c68d6b7cfc43b2f9be",
+        "bytes": 705705
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/wrecked/AutomatedCannery_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/cannery_source/AutomatedCannery/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedCannery/Wrecked_west.png",
+        "sha256": "0ca0ff3ab4e8140058798f16a0a9abc032212817eb5b02c573d18bb04e6f5bd7",
+        "bytes": 708608
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/kludged/ConveyorOven_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Kludged_east.png",
+        "sha256": "6e90f673c9bfe144e164f6a02b623565c0e5d54aec5261d66c6e2f548eec7012",
+        "bytes": 783155
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/kludged/ConveyorOven_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/briefs/KLUDGED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Kludged_north.png",
+        "sha256": "a60f858df2ebeed3b9cad3c7aac33cfc17085794dff7e8b9d8463469410cbf57",
+        "bytes": 738411
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/kludged/ConveyorOven_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/briefs/KLUDGED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Kludged_south.png",
+        "sha256": "c3298641f444757b2f121046bc760f1514fada767ba5459d346eb404c7ce9208",
+        "bytes": 759391
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/kludged/ConveyorOven_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Kludged_west.png",
+        "sha256": "a8708e10a4379b970897e4cbd3257aa28dfa7bffb3f8506a07d48b74a02288a2",
+        "bytes": 801169
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/wrecked/ConveyorOven_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Wrecked_east.png",
+        "sha256": "a60e6223011b65c5bf0a799ace0a2432454e98c804c52311b1cc7a68bc080ecf",
+        "bytes": 695580
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/wrecked/ConveyorOven_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/briefs/WRECKED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Wrecked_north.png",
+        "sha256": "0d54988658730e4368a4cf13d56414d8a7761300c8b665a405594a51f10ffa58",
+        "bytes": 675128
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/wrecked/ConveyorOven_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/briefs/WRECKED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Wrecked_south.png",
+        "sha256": "4f801b32c50577aa2b31d33b0c55297773103934cd4d053723ca36ca95228d85",
+        "bytes": 677166
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/wrecked/ConveyorOven_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/conveyoroven_source/ConveyorOven/briefs/WRECKED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorOven/Wrecked_west.png",
+        "sha256": "7a072071d40dfed0cf8a9fdbb3dda4f8f2a9207ea6973dc7880e9ea2a77195eb",
+        "bytes": 721994
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/kludged/ConveyorCrematorium_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_east.png",
+        "sha256": "c8054c9eba8f20ba16a3479b0e4c28e71a87589b0a8742ea55bb0d1f0a0fcf9c",
+        "bytes": 437873
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/kludged/ConveyorCrematorium_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/briefs/KLUDGED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_north.png",
+        "sha256": "5262847edff5599dbbb5894b22324e6d1ceb9d79620c15f0e7a2f2c710f2fa26",
+        "bytes": 462122
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/kludged/ConveyorCrematorium_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/briefs/KLUDGED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_south.png",
+        "sha256": "f5d519edca527807b9f400011ab55b21680f001285d34908a5158e34161f43b2",
+        "bytes": 430548
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/kludged/ConveyorCrematorium_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_west.png",
+        "sha256": "e35c2e5bc9fe9e41d9c3d85cb4c6483d7638d8ba1e7e666d1dca34f238b47123",
+        "bytes": 460129
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/wrecked/ConveyorCrematorium_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_east.png",
+        "sha256": "1987afe01d093ce6522a84dce8d905256ce53cc61d2e23cd5d83619a9046d646",
+        "bytes": 418137
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/wrecked/ConveyorCrematorium_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/briefs/KLUDGED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_north.png",
+        "sha256": "99e8acaa50cf3f250bf6cce5fbdd9f8f3dd9e12770662fc48b7e57be05b21a26",
+        "bytes": 425584
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/wrecked/ConveyorCrematorium_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/briefs/WRECKED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_south.png",
+        "sha256": "b38b172a3f45eb1f0f51f628be3670cf1d73645b0bbd60e2494736fb9d7a16da",
+        "bytes": 402341
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/wrecked/ConveyorCrematorium_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_west.png",
+        "sha256": "33f99b686a0202e2efffd5270d3d8c375ccfdc4c07bf979b72ebfa95b70f16bb",
+        "bytes": 423033
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/kludged/AutomatedFishfarm_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Kludged_east.png",
+        "sha256": "c5414165ee40bb650af98fb3e311a1ca8ba238a2ed87b24fdcd468cb039e2ad3",
+        "bytes": 414861
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/kludged/AutomatedFishfarm_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/briefs/KLUDGED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Kludged_north.png",
+        "sha256": "e5f0fe2c2a916634a3742ec50167ca051b2f24abcd21f042d59c0348e4ae6500",
+        "bytes": 370478
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/kludged/AutomatedFishfarm_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/briefs/KLUDGED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Kludged_south.png",
+        "sha256": "16ad8949b73ecfe230d67ca07e8f7914b3122518c38d45d6883df835759b87e6",
+        "bytes": 411690
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/kludged/AutomatedFishfarm_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Kludged_west.png",
+        "sha256": "d18be5470c79d070f9ce8d1724fc22400642e529d0f7da072011188448efd856",
+        "bytes": 409446
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/wrecked/AutomatedFishfarm_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Wrecked_east.png",
+        "sha256": "645cfe20efde4bc07b08e94d191f2903fc59c21efaa68e75f11d23a1ffe5a8a0",
+        "bytes": 377935
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/wrecked/AutomatedFishfarm_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/briefs/WRECKED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Wrecked_north.png",
+        "sha256": "200a9ce62974467910cfee957ebea3f9b2d36a0e90f0db138d515fc1a33330d1",
+        "bytes": 357988
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/wrecked/AutomatedFishfarm_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/briefs/WRECKED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Wrecked_south.png",
+        "sha256": "e7b6db6c7d3ff547d0f865d916cb7f9517d95b79df34d3d5cdf3aa4035d9be03",
+        "bytes": 316171
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/wrecked/AutomatedFishfarm_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/fishfarm_source/AutomatedFishfarm/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedFishfarm/Wrecked_west.png",
+        "sha256": "ddc1f0d8b09a1f44ce9aaf706aec3412c28835e9af0a3cc12b7e99eae4f45def",
+        "bytes": 382565
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/kludged/AutomatedMasonrySaw_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/Kludged_east.png",
+        "sha256": "5672245cb33c42c0e2bb51a62709636167a8a2f3cda2e4750c75767c0b74377d",
+        "bytes": 479667
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/kludged/AutomatedMasonrySaw_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/briefs/KLUDGED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/Kludged_north.png",
+        "sha256": "5b038f146e00fa652ff2e3a8c4ed9c5c11e3a517a52f3a9e3cec5241642002a4",
+        "bytes": 475618
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/kludged/AutomatedMasonrySaw_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/briefs/KLUDGED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/Kludged_south.png",
+        "sha256": "6e7af69a8d2f28392ae034dfa5dacf247a7d2e4770727445271a2c1b30da530f",
+        "bytes": 351356
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/kludged/AutomatedMasonrySaw_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/Kludged_west.png",
+        "sha256": "b454f23a35bf8b80392aa6e76bf6ce72a636306826a292dc0ff34e6d5de036ec",
+        "bytes": 477524
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/wrecked/AutomatedMasonrySaw_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/Wrecked_east.png",
+        "sha256": "0d2bebfe6a061da49768750a8f45e96164a7d925c84d57a376f019fd6a498e19",
+        "bytes": 448022
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/wrecked/AutomatedMasonrySaw_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/briefs/WRECKED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/Wrecked_north.png",
+        "sha256": "d4336f349adf9ed9c1732595b73502409da49857b56d82957a71d50bcce7186b",
+        "bytes": 452133
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/wrecked/AutomatedMasonrySaw_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/briefs/WRECKED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/Wrecked_south.png",
+        "sha256": "dd7705fd01c615ec2a64c2446aa1f822073c292349ee99ac29a267f417288f08",
+        "bytes": 415926
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/wrecked/AutomatedMasonrySaw_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/masonrysaw_source/AutomatedMasonrySaw/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMasonrySaw/Wrecked_west.png",
+        "sha256": "abef9b4bd65dc5c56fd394a912ecf60ec34eb67cfeea0cd4ebe4c1bea75e77ce",
+        "bytes": 449809
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/kludged/AutomatedMincer_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Kludged_east.png",
+        "sha256": "5e036177b938ee337cdd721925538f6aa4227df42de00a8ac488a6142fb9947f",
+        "bytes": 452464
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/kludged/AutomatedMincer_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/briefs/KLUDGED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Kludged_north.png",
+        "sha256": "613230f53915bce7f9c1d686bdea901a1eb6a235e131db3387f2efe2328dd497",
+        "bytes": 466651
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/kludged/AutomatedMincer_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/briefs/KLUDGED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Kludged_south.png",
+        "sha256": "ada340777036a6d9fff43bca8b29699217d221bc158ee2c963909ebb2a2b04f1",
+        "bytes": 446643
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/kludged/AutomatedMincer_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Kludged_west.png",
+        "sha256": "66b61c0f82e02355911e66d88b14e5feeb6ecee335392a34d51f969cabf1bc98",
+        "bytes": 436365
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/wrecked/AutomatedMincer_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Wrecked_east.png",
+        "sha256": "9402d1c09933bef68dfe7160214fafd101f7e9a289a4e9f356987286464697bd",
+        "bytes": 428272
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/wrecked/AutomatedMincer_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/briefs/WRECKED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Wrecked_north.png",
+        "sha256": "d2b1b3af5e2616d0eff90318bcdd3e7269328557ff952a53aae75b63c068a189",
+        "bytes": 434721
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/wrecked/AutomatedMincer_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/briefs/WRECKED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Wrecked_south.png",
+        "sha256": "d21e6b076413950c5446632c522a521dd61a52254708163702c106087ff228ca",
+        "bytes": 421812
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/wrecked/AutomatedMincer_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/mincer_source/AutomatedMincer/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMincer/Wrecked_west.png",
+        "sha256": "b785cb448a57a6b4c970362e5b2c92378aa0359118736849f4bee3cd9bbe53f3",
+        "bytes": 429299
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/kludged/NeutroamineSynthesizer_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/NeutroamineSynthesizer/Kludged_east.png",
+        "sha256": "2a2a6f64b3030d08d27e0ee6825fa74db0d3602ca0fffc59e6c08d72a85777c9",
+        "bytes": 795126
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/kludged/NeutroamineSynthesizer_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/briefs/KLUDGED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/NeutroamineSynthesizer/Kludged_north.png",
+        "sha256": "00529e425fafdf9c8d82324a74b2f1174e8379eb38c81d69c5471258535c4c1a",
+        "bytes": 813643
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/kludged/NeutroamineSynthesizer_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/briefs/KLUDGED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/NeutroamineSynthesizer/Kludged_south.png",
+        "sha256": "7de49ace34b4e6febba88b0e3f1538d1679623a400964f31220b2166ec5f1bed",
+        "bytes": 764338
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/kludged/NeutroamineSynthesizer_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/NeutroamineSynthesizer/Kludged_west.png",
+        "sha256": "73453a7f69a17df640364ae2c3e15f814ee0843a2b065a2e83f0fa9e505c8d3c",
+        "bytes": 751208
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/wrecked/NeutroamineSynthesizer_east.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/briefs/KLUDGED_east.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/NeutroamineSynthesizer/Wrecked_east.png",
+        "sha256": "2c024b7eb05f9d7027437ef99f4555982b23c86116559882ff9cb8f29318ad9f",
+        "bytes": 755997
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/wrecked/NeutroamineSynthesizer_north.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/briefs/WRECKED_north.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/NeutroamineSynthesizer/Wrecked_north.png",
+        "sha256": "e1378a1479a2d7edb031be93c436362c3d39cb4d211d8ff4870cd0fb3702ca2f",
+        "bytes": 727084
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/wrecked/NeutroamineSynthesizer_south.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/briefs/WRECKED_south.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/NeutroamineSynthesizer/Wrecked_south.png",
+        "sha256": "ca786c947589a19823dc0d9b28cb00ad052096574659dbc5b6d6d8ba9a8e5e0c",
+        "bytes": 725919
+      }
+    },
+    {
+      "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/wrecked/NeutroamineSynthesizer_west.png",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/neutroamine_source/NeutroamineSynthesizer/briefs/KLUDGED_west.md",
+      "classification": "stale acquisition-brief target; not a produced output",
+      "reason": "grab_source_art brief names a prospective old-tier target; this redraw writes the final candidate in its new source set.",
+      "available_final_source": {
+        "path": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/NeutroamineSynthesizer/Wrecked_west.png",
+        "sha256": "0fab02f4cc06e03bfed888bf4871846f7afdf21a53dc97a73f1daa58dec4b360",
+        "bytes": 713079
+      }
+    }
+  ],
+  "original_runtime_aliases": [
+    {
+      "path": "/mnt/d/RimTest/testq.b/attempts/J20261214T013843Z-c7768f.a1/Player.log",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T013843Z-c7768f/attempt_a1/result.json",
+      "classification": "original runtime-location alias; copied artifact exists; final runtime judgement remains deferred",
+      "available_copy": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T013843Z-c7768f/attempt_a1/Player.log",
+        "sha256": "52cef18847ba38b07ec6ff3482aa5ef9c60e48957f8ba44dd2e3dea0f09d28a3",
+        "bytes": 332785
+      }
+    },
+    {
+      "path": "/mnt/d/RimTest/testq.b/attempts/J20261214T013843Z-c7768f.a1/deploy_plan.txt",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T013843Z-c7768f/attempt_a1/worker.log",
+      "classification": "original runtime-location alias; copied artifact exists; final runtime judgement remains deferred",
+      "available_copy": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T013843Z-c7768f/attempt_a1/deploy_plan.txt",
+        "sha256": "e2be173e07b3ab286ab6db49f12680a9e4fdd8ec0c75a716cf1e917e493bd3a5",
+        "bytes": 92184
+      }
+    },
+    {
+      "path": "/mnt/d/RimTest/testq.b/attempts/J20261214T014800Z-7db816.a1/deploy_plan.txt",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T014800Z-7db816/attempt_a1/worker.log",
+      "classification": "original runtime-location alias; copied artifact exists; final runtime judgement remains deferred",
+      "available_copy": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T014800Z-7db816/attempt_a1/deploy_plan.txt",
+        "sha256": "ea2caad0ff31f4edd97715601f8c2e470590fb46d2086069ad18816ca3348c44",
+        "bytes": 85279
+      }
+    },
+    {
+      "path": "/mnt/d/RimTest/testq.b/attempts/J20261214T014800Z-7db816.a1/proof_A1.log",
+      "found_in": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T014800Z-7db816/attempt_a1/result.json",
+      "classification": "original runtime-location alias; copied artifact exists; final runtime judgement remains deferred",
+      "available_copy": {
+        "path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/live/J20261214T014800Z-7db816/attempt_a1/proof_A1.log",
+        "sha256": "a5e14940011f95eb0bddf3d139ad3b19056deb8a4f18296c5b360ff83abccc58",
+        "bytes": 4081
+      }
+    }
+  ],
+  "unavailable_produced_outputs": [],
+  "unresolved_references": [],
+  "runtime_inventory_deferred": true
+}
