@@ -157,21 +157,30 @@ def t_a_station_is_cut_into_close_tiles():
 
 def t_a_capture_is_cut_into_crops_shown_close():
     """Each capture is cut into CROP_W x CROP_H-cell crops with up to one cell of border inside the capture, scaled to
-    SHOW_PPC: the crop's corner cells are the cells its rect names (screen-up is +z)."""
+    SHOW_PPC: every cell center matches the capture (screen-up is +z)."""
     from PIL import Image
     with tempfile.TemporaryDirectory(prefix="st_walk_look_crop_") as d:
         cap = os.path.join(d, "cap.png")
         _capture(cap, [10, 20, 12, 9], 1)
         got = WL.crops(cap, [10, 20, 12, 9], 1, d, "t00", show_ppc=SHOW)
-        c0 = got[0]
-        im = Image.open(os.path.join(d, c0["room"])).convert("RGB")
-        half = SHOW // 2
-        corners = (im.getpixel((half, half)), im.getpixel((im.width - half, im.height - half)))
-        check("a_capture_is_cut_into_crops_shown_close",
-              len(got) == 9 and c0["rect"] == [10, 20, 4, 3] and im.size == (6 * SHOW, 5 * SHOW)
-              and corners == (_colour(9, 23), _colour(14, 19)) and c0["ppc_seen"] == SHOW
-              and [c["rect"] for c in got][-1] == [18, 26, 4, 3],
-              "n=%d c0=%s size=%s corners=%s want=%s" % (len(got), c0, im.size, corners, (_colour(9, 23), _colour(14, 19))))
+        expected = [[x, z, 4, 3] for z in (20, 23, 26) for x in (10, 14, 18)]
+        rects = [crop["rect"] for crop in got]
+        check("a_capture_is_cut_into_crops_shown_close", rects == expected,
+              "rects=%s expected=%s" % (rects, expected))
+        for crop, (x, z, w, h) in zip(got, expected):
+            with Image.open(os.path.join(d, crop["room"])) as picture:
+                im = picture.convert("RGB")
+            size = ((w + 2) * SHOW, (h + 2) * SHOW)
+            check("crop_size_at_%d_%d" % (x, z), im.size == size and crop["ppc_seen"] == SHOW,
+                  "size=%s expected=%s ppc_seen=%s" % (im.size, size, crop["ppc_seen"]))
+            if im.size != size:
+                continue
+            actual = [im.getpixel((col * SHOW + SHOW // 2, row * SHOW + SHOW // 2))
+                      for row in range(h + 2) for col in range(w + 2)]
+            colors = [_colour(x - 1 + col, z + h - row)
+                      for row in range(h + 2) for col in range(w + 2)]
+            check("crop_pixels_at_%d_%d" % (x, z), actual == colors,
+                  "cell centers differ from the capture")
         tiny = os.path.join(d, "tiny.png")
         _capture(tiny, [10, 20, 1, 1], 0)
         default_got = WL.crops(tiny, [10, 20, 1, 1], 0, d, "def")
