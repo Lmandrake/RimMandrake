@@ -611,6 +611,8 @@ def v_TPSC3(d):
         if not k or not k.get("killed"):
             gaps.append("%s not run (%s)" % (lab, (k or {}).get("why")))
             continue
+        if lab in C3_KILLS[:2] and k.get("sampleTriggered") is not True:
+            gaps.append("%s: sample trigger not observed (%s)" % (lab, k.get("why")))
         fs = k.get("files") or []
         for n, f in enumerate(fs):
             if f["bad"]:
@@ -1848,10 +1850,10 @@ def _c3_last_kind(path):
         return None
 
 
-def _c3_kill_row(T, d, rdir, label, sess, pid, why):
+def _c3_kill_row(T, d, rdir, label, sess, pid, why, sample_triggered=None):
     ok = _c3_kill(pid)
     d["kills"].append({"label": label, "killed": ok, "why": why, "session": sess,
-                       "files": _c3_read(T, _c3_paths(T, rdir, sess))[1]})
+                       "sampleTriggered": sample_triggered, "files": _c3_read(T, _c3_paths(T, rdir, sess))[1]})
 
 
 def _c3_fill(T, rdir, sess, rotate):
@@ -1948,13 +1950,15 @@ def g_TPSC3_cold():
             why = ensure_map(s)
             _c3_speed(s, "Normal")
         _c3_game(T, d, rdir, se, C3_GAMES[3], 3, "", why)
+        sample_triggered = False
         end, why = time.time() + 60, "no sample landed in 60 s"
         while time.time() < end:                    # K1: kill as soon as a sample is the last complete line
             if _c3_last_kind(_c3_paths(T, rdir, se)[-1]) == "sample":
+                sample_triggered = True
                 why = "killed right after a sample landed"
                 break
             time.sleep(0.02)
-        _c3_kill_row(T, d, rdir, C3_KILLS[0], se, r["pid"], why)
+        _c3_kill_row(T, d, rdir, C3_KILLS[0], se, r["pid"], why, sample_triggered)
         _c3_save_json(d)
         # F1: kill just before the next sample
         r = _c3_launch(d, "F1", no_ping=False)
@@ -1973,15 +1977,17 @@ def g_TPSC3_cold():
         diffs = sorted(b - a for a, b in zip(ends, ends[1:]))
         cad = diffs[len(diffs) // 2] if diffs else 5.0
         n0 = sum(1 for x in rows if x.get("kind") == "sample")
+        sample_triggered = False
         end, why = time.time() + 30, "no sample landed in 30 s"
         while time.time() < end:
             rows, _ = _c3_read(T, _c3_paths(T, rdir, f1))
             if sum(1 for x in rows if x.get("kind") == "sample") > n0:
                 time.sleep(max(0, cad - 0.15))
+                sample_triggered = True
                 why = "killed %.2f s after a sample landed (cadence %.2f s)" % (cad - 0.15, cad)
                 break
             time.sleep(0.05)
-        _c3_kill_row(T, d, rdir, C3_KILLS[1], f1, r["pid"], why)
+        _c3_kill_row(T, d, rdir, C3_KILLS[1], f1, r["pid"], why, sample_triggered)
         # F2 and F3: a segment filled to its boundary, killed there and just after the rotation
         for lab, rot in ((C3_KILLS[2], False), (C3_KILLS[3], True)):
             r = _c3_launch(d, lab, no_ping=False)
