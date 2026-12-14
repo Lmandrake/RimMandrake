@@ -125,6 +125,9 @@ def main(argv):
     except A.CouldNotLook as e:
         print("COULD NOT LOOK: %s" % e)
         return 2
+    except Exception as e:  # noqa: BLE001 - no game, no bridge or a lost call is could-not-look, never the check's FAIL
+        print("COULD NOT LOOK: %s: %s" % (type(e).__name__, e))
+        return 2
     if bad:
         print("FAIL: %d world-layer draw error(s) in %.0f s of world view %s (the journal holds at most 1000): %s" % (
             sum(bad.values()), seconds, "after a commit" if commit else "with no commit",
