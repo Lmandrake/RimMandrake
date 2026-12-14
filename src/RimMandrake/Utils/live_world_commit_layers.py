@@ -1,21 +1,28 @@
 #!/usr/bin/env python3
-"""Live check: a plain look at the world draws every planet layer without an error.
+"""Live check of jawa/world_commit: after a commit in a world that was never drawn, a look at the world draws every
+planet layer without an error.
 
-What a player would see: on a list with Baroque Biomes the world map shows no cloud layer and the log takes a red error
-every frame: 'Error drawing planet layer WorldLayer WorldDrawLayer_Clouds: System.NullReferenceException' at
-WorldDrawLayer_Clouds.Render() (the layer's material is null: the game sets it only in Regenerate, and Render uses it
-before the base class can regenerate the layer). Measured on ArchBig 2026-12-13, DirectSun's small list, a quicktest
-game: 250 such errors in 4 s of world view, none on the map view before or after; on the minimal list (no Baroque
-Biomes, no Weather Suite) the same look logs none (item RIMMANDRAKE_SHOW_DIRECTSUN_REPAIRED_SCENES_BOTH_WAYS_LIVE).
+The fault it guards (bridge companion, JawaBenchWorldTools.WorldCommit): the commit regenerated the Terrain, Hills,
+Landmarks, Roads and Rivers layers only. In a game whose world was never drawn (a quicktest) every layer is dirty and
+unbuilt; with the Terrain layer clean the game never regenerates the rest together (WorldRenderer starts that long
+event only while a Terrain layer is dirty), and WorldDrawLayer_Clouds.Render() uses its material, which only its
+Regenerate() makes, before its base can regenerate it: 'Error drawing planet layer WorldLayer WorldDrawLayer_Clouds:
+System.NullReferenceException' at every frame of the world view, and no cloud layer. Measured on ArchBig 2026-12-13,
+a quicktest game on DirectSun's small list after a scene's commit: 250 such errors in 4 s of world view, none on the
+map view before or after; 444 more during the scenes' map making (item
+RIMMANDRAKE_SHOW_DIRECTSUN_REPAIRED_SCENES_BOTH_WAYS_LIVE). A quicktest game on another list with no commit before the
+look logged none, which says nothing about the list: two things differed.
 
-    python.exe src\\RimMandrake\\BiomesShell\\live_world_view_layers.py [seconds]
+    python.exe src\\RimMandrake\\Utils\\live_world_commit_layers.py [seconds] [--no-commit]
 
 Run it under Windows Python from the clone root, with the game's environment (game_instance.py env <game>) and the
-game's bridge held. It starts a quicktest game when the game stands at the main menu, shows the world for [seconds]
-(default 4), reads the errors logged meanwhile, and puts the map view back.
-Exit 0: PASS, no planet or global layer error. 1: FAIL, with the count and the layers named. 2: COULD NOT LOOK.
+game's bridge held, on a game that stands at the main menu: the check starts a quicktest game (a world never drawn),
+calls jawa/world_commit, shows the world for [seconds] (default 4), reads the errors logged meanwhile and puts the map
+view back. --no-commit leaves the commit out (the control: the game alone must log none).
+Exit 0: PASS, no planet or global layer error. 1: FAIL, with the count and the layers named. 2: COULD NOT LOOK (a game
+that already plays is one: its world may have been drawn).
 
-    python3 src/RimMandrake/BiomesShell/live_world_view_layers.py --selftest
+    python3 src/RimMandrake/Utils/live_world_commit_layers.py --selftest
 Offline: the error reader counts the log's own lines of 2026-12-13 by layer, and counts no other error. Exit 0 or 1.
 """
 import os
@@ -23,7 +30,7 @@ import re
 import sys
 import time
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))  # Utils -> repo root
 sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "CreatureBehaviors"))
 sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils"))
 LAYER_ERROR = re.compile(r"Error drawing (?:planet layer|global) WorldLayer ?(\w*)")
@@ -61,13 +68,17 @@ def selftest():
 def main(argv):
     if argv[:1] == ["--selftest"]:
         return selftest()
-    seconds = float(argv[0]) if argv else 4.0
+    commit = "--no-commit" not in argv
+    nums = [a for a in argv if not a.startswith("--")]
+    seconds = float(nums[0]) if nums else 4.0
     import live_direct_sun_angle as A
     from northstar_driver.session import FastSession
     try:
         with FastSession(strict=False, focus=False) as s:
-            if (s.call("rimworld/get_game_info") or {}).get("ticksGame") is None:
-                A.start_quicktest(s)
+            if (s.call("rimworld/get_game_info") or {}).get("ticksGame") is not None:
+                print("COULD NOT LOOK: a game plays already, so its world may have been drawn; start from the main menu")
+                return 2
+            A.start_quicktest(s)
             end = time.time() + 180
             while (s.call("jawa/map_info") or {}).get("mapId") is None:
                 if time.time() > end:
@@ -75,6 +86,11 @@ def main(argv):
                     return 2
                 time.sleep(3)
             base = A.log_seq(s)
+            if commit:
+                done = s.call("jawa/world_commit") or {}
+                if done.get("success") is not True:
+                    print("COULD NOT LOOK: jawa/world_commit did not succeed: %s" % str(done)[:300])
+                    return 2
             shown = s.call("jawa/world_view", show=True, altitude=1100, northUp=True) or {}
             if shown.get("success") is not True:
                 print("COULD NOT LOOK: the world view was not shown: %s" % str(shown)[:200])
@@ -91,10 +107,12 @@ def main(argv):
         print("COULD NOT LOOK: %s" % e)
         return 2
     if bad:
-        print("FAIL: %d world-layer draw error(s) in %.0f s of world view (the journal holds at most 1000): %s" % (
-            sum(bad.values()), seconds, ", ".join("%s x%d" % kv for kv in sorted(bad.items()))))
+        print("FAIL: %d world-layer draw error(s) in %.0f s of world view %s (the journal holds at most 1000): %s" % (
+            sum(bad.values()), seconds, "after a commit" if commit else "with no commit",
+            ", ".join("%s x%d" % kv for kv in sorted(bad.items()))))
         return 1
-    print("PASS: no world-layer draw error in %.0f s of world view (%d other error line(s))" % (seconds, len(logs)))
+    print("PASS: no world-layer draw error in %.0f s of world view %s (%d other error line(s))" % (
+        seconds, "after a commit" if commit else "with no commit", len(logs)))
     return 0
 
 

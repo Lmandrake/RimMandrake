@@ -401,7 +401,7 @@ namespace JawaBench.BridgeTools
                 "with the pre-edit planet. Call this ONCE after a batch of writes, never per " +
                 "write - each call regenerates whole meshes. " +
                 "Runs, in order: WorldDrawLayer_Terrain, _Hills, _Landmarks, _Roads, _Rivers " +
-                "RegenerateNow; FastTileFinder.DirtyCache (else site/settlement queries keep the " +
+                "RegenerateNow, then every surface layer that is still dirty; FastTileFinder.DirtyCache (else site/settlement queries keep the " +
                 "old biome); WorldPathGrid.RecalculateLayerPerceivedPathCosts (movement " +
                 "difficulty is a cached float[] built from biome + hilliness); and " +
                 "WorldReachability.ClearCache. " +
@@ -455,6 +455,18 @@ namespace JawaBench.BridgeTools
                             () => renderer.GetLayer<WorldDrawLayer_Roads>(surface).RegenerateNow());
                         step("WorldDrawLayer_Rivers.RegenerateNow",
                             () => renderer.GetLayer<WorldDrawLayer_Rivers>(surface).RegenerateNow());
+                        // A world that was never drawn (a quicktest game) has every layer dirty and none built. The
+                        // regenerations above leave the Terrain layer clean, and the game regenerates the other dirty
+                        // layers together only while a Terrain layer is dirty (WorldRenderer's long event). The cloud
+                        // layer's Render() then uses its material, which only its Regenerate() makes, before its base
+                        // can regenerate it: 'Error drawing planet layer WorldLayer WorldDrawLayer_Clouds:
+                        // NullReferenceException' at every frame of the world view (ArchBig 2026-12-13: 250 in 4 s
+                        // after a scene's commit in a quicktest game). So no surface layer is left dirty here.
+                        step("dirty surface layers RegenerateNow", () =>
+                        {
+                            foreach (var layer in surface.WorldDrawLayers)
+                                if (layer.Dirty) layer.RegenerateNow();
+                        });
                     }
                 }
                 else steps.Add(new { step = "redraw", status = "skipped" });
