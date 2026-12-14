@@ -2288,14 +2288,30 @@ def walk_look_route(root, row, ver, fx_walk_look=None, s=None, f=None):
     return True
 
 
-def _walk_look_held(st, rows, mod):
+def _walk_look_ended(mod, wu, fx):
+    """-> True when the walk-look unit of record `wu` has ended; its end and result are then written on the record, as
+    the act's own wait writes them. A unit that runs, or whose state cannot be read, has not ended."""
+    if wu.get("ended"):
+        return True
+    active, got = _walk_look_state(mod, wu["unit"], wu.get("game"), fx)
+    if active is not False:
+        return False
+    wu.update(ended=True, result=got if isinstance(got, dict) and got.get("unit") == wu["unit"] else {
+        "state": "fail", "text": "the walk-look unit %s ended and left no result" % wu["unit"]})
+    return True
+
+
+def _walk_look_held(st, rows, mod, fx=None):
     """-> {game: who} that a walk look may not pick: running deploy units, other mods' running walk-look units, and the
-    games of runs this tick launches (their drivers may not hold the lock yet)."""
+    games of runs this tick launches (their drivers may not hold the lock yet). Each other mod's unit is read now: the
+    act's own wait reads a unit's end only while its mod's row is the walk look act, so the record of a mod that waits
+    on the fix run of its look named a dead unit as the driver of its game (2026-12-13 11:55 PM PST: ArchBig and Steve2
+    read driven by ended looks; ExplosiveKnockback's look waited 26 min beside a free Steve2)."""
     import maturation_dispatch as MD
     held = {g: u for u, g in MD.game_deploy_drivers(st).items()}
     for m, s in (st.get("mods") or {}).items():
         wu = s.get("walk_look_unit") if isinstance(s, dict) else None
-        if m != mod and isinstance(wu, dict) and wu.get("unit") and not wu.get("ended"):
+        if m != mod and isinstance(wu, dict) and wu.get("unit") and not _walk_look_ended(m, wu, fx or {}):
             held[wu.get("game") or "a"] = wu["unit"]
     for r in rows or []:
         if r.get("mod") != mod and r.get("game") and r.get("decision") in LAUNCH:
@@ -2340,7 +2356,7 @@ def walk_looks_first(cfg, st, rows, launches, fx=None):
                 and r.get("decision") in LAUNCH and r["mod"] in launches and r.get("aut") != "autowalklook"
                 and _stage_rank(r.get("stage")) is not None and _stage_rank(r.get("stage")) < rank}
         ids = {id(r) for r in bump.values()}
-        held = _walk_look_held(st, [r for r in rows if id(r) not in ids], mod)
+        held = _walk_look_held(st, [r for r in rows if id(r) not in ids], mod, fx)
         for g, m in picked.items():
             held.setdefault(g, "(this tick: %s's walk look)" % m)
         game, whys = (fx.get("pick_game") or MD.pick_game)(gcfg, fx.get("bridge"), "%s's walk look before his walk" % mod,
@@ -2370,7 +2386,7 @@ def walk_look_launch(cfg, st, rows, row, now, fx=None):
     if pick is None:
         gcfg, only = walk_look_games(cfg)
         pick = (fx.get("pick_game") or MD.pick_game)(gcfg, fx.get("bridge"), "%s's walk look before his walk" % mod,
-                                                     held=_walk_look_held(st, rows, mod), only=only)
+                                                     held=_walk_look_held(st, rows, mod, fx), only=only)
     game, whys = pick
     if not game:
         row.update(decision="launch_wait", aut=None, why="the walk look of %s waits for a free game: %s" % (
@@ -2410,16 +2426,11 @@ def _walk_look_unit_holds(row, s, root, fx):
     if not isinstance(wu, dict) or not wu.get("unit"):
         return False
     unit = wu["unit"]
-    if not wu.get("ended"):
-        active, got = _walk_look_state(row["mod"], unit, wu.get("game"), fx)
-        if active is not False:
-            import game_names as GN
-            row.update(decision="live", aut=None, waits_on="%s (the walk look on %s)" % (unit, GN.show(wu.get("game"))),
-                       why="the walk-look unit %s stages %s's walk and a fresh judge looks" % (unit, row["mod"]))
-            return True
-        res = got if isinstance(got, dict) and got.get("unit") == unit else {
-            "state": "fail", "text": "the walk-look unit %s ended and left no result" % unit}
-        wu.update(ended=True, result=res)
+    if not _walk_look_ended(row["mod"], wu, fx):
+        import game_names as GN
+        row.update(decision="live", aut=None, waits_on="%s (the walk look on %s)" % (unit, GN.show(wu.get("game"))),
+                   why="the walk-look unit %s stages %s's walk and a fresh judge looks" % (unit, row["mod"]))
+        return True
     res = wu.get("result") or {}
     x = (s.get("steward") or {}).get(wu.get("key"))
     if res.get("state") == "wait" or (res.get("state") != "ok" and wait_refusal(res.get("text"))):

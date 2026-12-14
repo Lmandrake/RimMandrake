@@ -423,7 +423,7 @@ def t_a_walk_look_takes_a_freed_game_first():
                    "Busy": {"walk_look_unit": {"unit": "rm-walk-look-busy-1", "game": "c"}}}}
     cfg = {"game_instances": ["a", "b", "c"]}
     launches = A.walk_looks_first(cfg, st, rows, ["LeaningScrub", "Other", "FlowWorks", "Ignition"],
-                                  {"pick_game": first_free})
+                                  {"pick_game": first_free, "unit_active": lambda u: True})
     check("a-walk-look-takes-a-freed-game-first: a game this tick gave a mod at an earlier stage goes to the walk look; "
           "that row waits a tick, the look named", look1.get("walk_look_pick", (None,))[0] == "a"
           and share.get("decision") == "launch_wait" and "Ignition" in share.get("why", "")
@@ -474,6 +474,40 @@ def t_a_not_ready_look_sends_its_faults_to_the_builder():
     check("a-not-ready-look-sends-its-faults-to-the-builder: a COULD NOT LOOK is the act's failure, tried again only "
           "when transient", not held and s["steward"]["k"]["failed"] and not A.transient(s["steward"]["k"]["failed"]),
           s)
+
+
+def t_an_ended_look_of_another_mod_holds_no_game():
+    # 2026-12-13 11:55 PM PST: FlowWorks and GimmeSomeSlack waited on the fix runs of their looks, so their rows were no
+    # walk look act and nothing read that their walk-look units had ended; ArchBig and Steve2 read "driven by" the dead
+    # units and ExplosiveKnockback's look waited 26 min beside a free Steve2
+    def first_free(cfg, bridge, purpose, held=None, only=None):
+        for g in cfg.get("game_instances") or []:
+            if g not in (held or {}):
+                return g, []
+        return None, ["%s: driven by %s" % (g, (held or {})[g]) for g in cfg.get("game_instances") or []]
+    res = {"unit": "rm-walk-look-fixing-1", "state": "ok", "text": "the look reads NOT READY", "look": "NOT READY"}
+
+    def state(units):
+        return {"mods": {"Waiting": {}, "Fixing": {"walk_look_unit": {"unit": "rm-walk-look-fixing-1", "game": "a",
+                                                                      "key": "k"}}}}
+    look = {"mod": "Waiting", "stage": "pre_human", "aut": "autowalklook", "decision": "autowalklook", "steward_key": "kw"}
+    st = state(None)
+    A.walk_looks_first({"game_instances": ["a"]}, st, [look], ["Waiting"], {
+        "pick_game": first_free, "unit_active": lambda u: False, "walk_look_result": lambda m: res})
+    wu = st["mods"]["Fixing"]["walk_look_unit"]
+    check("an-ended-look-of-another-mod-holds-no-game: a walk-look unit that ended holds its game no more, though its "
+          "own mod's row never read the end", look.get("walk_look_pick", (None,))[0] == "a", look)
+    check("an-ended-look-of-another-mod-holds-no-game: the end and its result are kept on the record for its own mod",
+          wu.get("ended") is True and wu.get("result") == res, wu)
+    for word, active in (("runs", True), ("cannot be read", None)):
+        look = {"mod": "Waiting", "stage": "pre_human", "aut": "autowalklook", "decision": "autowalklook",
+                "steward_key": "kw"}
+        st = state(None)
+        A.walk_looks_first({"game_instances": ["a"]}, st, [look], ["Waiting"], {
+            "pick_game": first_free, "unit_active": lambda u, active=active: active, "walk_look_result": lambda m: res})
+        check("an-ended-look-of-another-mod-holds-no-game: a unit that %s keeps its game" % word,
+              look.get("walk_look_pick", ("x",))[0] is None
+              and not st["mods"]["Fixing"]["walk_look_unit"].get("ended"), look)
 
 
 def t_no_second_look_while_the_fix_run_of_the_look_is_live():
@@ -793,6 +827,7 @@ def main():
              t_a_walk_look_may_take_a_stevedesktop_game, t_the_unit_reaches_windows,
              t_the_unit_carries_the_machine_settings, t_a_wait_refusal_on_the_walk_look_retries,
              t_a_walk_look_takes_a_freed_game_first,
+             t_an_ended_look_of_another_mod_holds_no_game,
              t_a_not_ready_look_sends_its_faults_to_the_builder,
              t_no_second_look_while_the_fix_run_of_the_look_is_live,
              t_a_failed_look_is_tried_again_on_changed_pipeline_code,
