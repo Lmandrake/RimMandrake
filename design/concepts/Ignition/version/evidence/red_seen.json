@@ -91,15 +91,15 @@
   "test_blob": "0f721184a4233b6391aa3ba68fe069399ab4d4f4"
  },
  "T_KERNEL_AND_CENSUS": {
-  "at": "2026-12-13T17:37:21Z",
+  "at": "2026-12-14T14:17:46Z",
   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py",
   "file": "src/RimMandrake/Ignition/selftest_ignition.py",
   "last": "IGNITION_SELFTEST: FAIL (10/11 checks passed)",
-  "patch": "--- a/src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs\n@@ -246,8 +246,7 @@\n             {\n                 // An undeclared caller id (Pyrelands 0.3.0 visit 2: 'Lit by pyrelands_burn (PyrelandsClock)') is never shown;\n                 // its actor is shown only when it reads as a player's words.\n-                c = \"unknown\";\n-                hasActor = hasActor && IsPlayerWords(a);\n+                hasActor = hasActor && true;\n             }\n \n             switch (c)\n@@ -267,7 +266,7 @@\n                 case \"unknown\":\n                     return hasActor ? $\"Lit by {a}.\" : \"Started from an unknown cause.\";\n                 default:\n-                    return \"Started from an unknown cause.\";\n+                    return hasActor ? $\"Lit by {c} ({a}).\" : $\"Lit by {c}.\";\n             }\n         }\n \n",
+  "patch": "diff --git a/src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs b/src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs\nindex d9e3f6252a..cc14b1d62a 100644\n--- a/src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs\n+++ b/src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs\n@@ -388,7 +388,7 @@ namespace RimMandrake.Ignition\n         public const double SealedEyeProtection = 0.95;\n \n         /// <summary>Whether a native body part group holds the eyes: Eyes, or FullHead (the whole head, eyes included).</summary>\n-        public static bool GroupHoldsEyes(string groupDefName) => groupDefName == \"Eyes\" || groupDefName == \"FullHead\";\n+        public static bool GroupHoldsEyes(string groupDefName) => groupDefName == \"Eyes\";\n \n         /// <summary>The eye protection of one worn piece that declares none, read from the native def apart from its lung\n         /// read (contracts.md BreathingHarm: \"Independently read eye coverage for eye effects\").</summary>\n",
   "patch_files": [
-   "src/RimMandrake/Ignition/Source/Kernel/RM_BurnRecordKernel.cs"
+   "src/RimMandrake/Ignition/Source/Kernel/RM_GameRulesKernel.cs"
   ],
-  "patch_sha": "de8fd726b718f45c",
+  "patch_sha": "01f10f234c10fb66",
   "rc": 1,
   "test_blob": "ca9294673fa65f93e9a38aba5cc961a52eb166e2"
  },
