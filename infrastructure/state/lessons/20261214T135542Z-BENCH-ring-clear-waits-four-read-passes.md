@@ -1,0 +1,2 @@
+An alarm item closed with --ring-class true-reading needs ops_watch's 'cleared at' note, which comes only after 4 clear readings 15 min apart on a nightly whose detail was READ; while a nightly re-run rewrites its output, red groups are not read and the count holds. So a dated wait for the clear goes about 1 h 15 min after the nightly ENDS (the 2026-12-14 03:00 PST nightly cleared at 13:47Z, not at 12:00Z), and a run can wait for the note in place with a git fetch loop under waitalive.py.
+item: SELFTEST_FIX_EXTENSIONS_TQTM
