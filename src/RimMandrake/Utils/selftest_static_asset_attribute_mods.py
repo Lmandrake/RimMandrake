@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Eleven mod DLLs hold no type that the game's startup check names "probably needs a StaticConstructorOnStartup attribute".
+"""Ten mod DLLs hold no type that the game's startup check names "probably needs a StaticConstructorOnStartup attribute".
 
 DANGER GUARDED: each of 15 types in 11 mod DLLs logged one such line on every load, so a drain_log read after a load could
 not read clean and a real load fault was buried among them (RIMMANDRAKE_MARK_ELEVEN_MODS_ASSET_STATICS_LOADED_CLEAN; the
 FlowWorks twin, RIMMANDRAKE_MARK_FLOWWORKS_MATERIAL_CLASSES_STATIC_LOADED, has its own test beside FlowWorks).
-READS: the 11 DLLs in DLLS below (winbuild.py stamps each with .srchash), the game's Assembly-CSharp.dll and
+Stillsand, the eleventh, is held back while its pipe switch reads OFF (RIMMANDRAKE_MARK_STILLSAND_WETSAND_STATIC_LOADED).
+READS: the 10 DLLs in DLLS below (winbuild.py stamps each with .srchash), the game's Assembly-CSharp.dll and
 UnityEngine.CoreModule.dll, src/RimMandrake/Utils/static_asset_lint.py.
-PASS reading: the lint prints CLEAN for every DLL. FAIL reading: one NAMED line per type (15 on the builds before the fix).
+PASS reading: the lint prints CLEAN for every DLL. FAIL reading: one NAMED line per type (14 on the builds before the fix).
 UNMEASURED: the game's DLLs or a mod DLL cannot be read (the lint prints COULD NOT LOOK); exit 0 with that word.
 Positive control, per DLL: the type that was fixed must be read with its [StaticConstructorOnStartup] and its static asset
 field, and the lint must name it once its attribute is struck from the rows. A reader that drops static fields or the
@@ -39,8 +40,6 @@ DLLS = [
      "RimMandrake.RustCathedral.Hum.RM_MapComponent_HullBoltMarks", "mat", "UnityEngine.Material"),
     ("RimMandrake/SolarMirrors/Assemblies/RimMandrake.SolarMirrors.dll",
      "RimMandrake.SolarMirrors.RM_MapComponent_MirrorLight", "spotMats", "UnityEngine.Material"),
-    ("RimMandrake/Stillsand/Assemblies/RimMandrake.Stillsand.dll",
-     "RimMandrake.Stillsand.RM_MapComponent_WetSand", "stainMats", "UnityEngine.Material"),
     ("RimMandrake/TheSump/Assemblies/RimMandrake.TheSump.dll",
      "RimMandrake.TheSump.RM_CapstanTurret", "topGraphic", "Verse.Graphic"),
     ("RimUtinni/Rites/Assemblies/RimMandrake.Utinni.Rites.dll",
