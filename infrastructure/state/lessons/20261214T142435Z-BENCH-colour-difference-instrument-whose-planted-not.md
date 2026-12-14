@@ -1,0 +1,2 @@
+A colour-difference instrument whose planted 'not apart' fault is a whole-picture shade change must take that shade change out of its reading (least over shades), not rely on a fixed dE threshold sitting above it: the threshold was calibrated on dark art (mean L* <= 25), and on mid-tone redrawn art (L* ~30) the planted row read above the works control, so two_readings ran backwards and called three good lines FAIL (selftest_wm_levels_at_glance.py, fixed cf58297e19).
+item: SELFTEST_FIX_WM_LEVELS_AT_GLANCE_KRJW
