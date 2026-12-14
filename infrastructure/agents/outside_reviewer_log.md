@@ -14298,3 +14298,14 @@ Outcome: CLEAN
 - what: Read `run-end-continue/boundary.md` whole beside `left_open_continue.py` and `selftest_left_open_continue.py`. Verified `boundary_check.py` (34 of 34), `code_review_status.py check` (CLEAN), `style_door.py` (GREEN), and `selftest_left_open_continue.py` (PASS under both seats). Confirmed `a-later-driver-of-the-same-visit-stops-the-continuation` matches `visit_driver_mod`, `SHARE_ITEM`, and `relaunched`. Read `walk-needs-a-judged-look/boundary.md` whole beside `walk_look.py` and `selftest_walk_look.py`. Verified `boundary_check.py` (30 of 30), `code_review_status.py check` (CLEAN), `style_door.py` (GREEN), and `selftest_walk_look.py` (PASS under both seats). Confirmed the pebbles, shirt-hem, and FlowWorks station lines match `BRIEF` and `prompt`. Read `game-kept-for-its-run/boundary.md` whole beside `detached_helper.py` and `selftest_game_kept_for_its_run.py`. Verified `boundary_check.py` (9 of 9), `code_review_status.py check` on `driver_lock.py` (CLEAN), `style_door.py` (GREEN), and `selftest_game_kept_for_its_run.py` (ALL PASS under both seats). Confirmed `the-keep-comes-first-of-the-launch` matches `detached_helper.launch` and `keep_chosen_game`. Read `rimflow.selftest_launch_wait_and_deploy.py.json` whole beside `build.py`, `selftest_build_deploy.py`, and `selftest_launch_wait_and_deploy.py`. Verified `tests_name_their_part.py` (0 refused), `style_door.py` (GREEN), `boundary_check.py` (27 of 27), `pipeline_delta` selection, and both selftests (PASS under both seats). Found no broken promise, test gap, wrong claim, or waste. Marked all four files clean (`RESULT: 0 left of 2697 matched`).
 - landed: main (4 clean records and this log entry)
 - machine: nothing
+
+
+
+
+
+## PREFLIGHT   Mon Dec 14 10:28:50 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 3556b08bb -> 46d3f4b24`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2697 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Re-checking `origin/main` after landing PREFLIGHT.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
