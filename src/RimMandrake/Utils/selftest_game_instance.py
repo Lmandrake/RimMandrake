@@ -33,6 +33,21 @@ def names(w):
     check(G.check_name("B") == "b" and G.port("a") == 5174 and G.port("b") == 5175 and G.port("c") == 5176, "port is 5174 plus the index")
     # 2026-11-21 (Pyrelands visit 2): launch a --wait returned 1 at 600 s while his full list was still loading (the
     # bridge answered at about 14.5 min); the slowest full-list cold load on record is about 25 min
+    # 2026-12-13, SteveDesktop: a detached run's shell had no RM_GAME_INSTANCES, and `game_lock.py query all` listed
+    # Steve1 and Steve2 only, while Steve3 was held (game_instance.free never offered Steve3 there either)
+    saved = {k: os.environ.pop(k, None) for k in ("RM_GAME_INSTANCES", "RM_HOST")}
+    try:
+        for host, want in (("stevedesktop", ["a", "b", "c"]), ("archmagi", ["a", "b"])):
+            os.environ["RM_HOST"] = host
+            check(G.instances() == want, "with no RM_GAME_INSTANCES, %s's games are the ones game_names places there: %s"
+                  % (host, G.instances()))
+        os.environ["RM_GAME_INSTANCES"] = "b"
+        check(G.instances() == ["b"], "RM_GAME_INSTANCES still narrows the games: %s" % G.instances())
+    finally:
+        for k, v in saved.items():
+            os.environ.pop(k, None)
+            if v is not None:
+                os.environ[k] = v
     check(G.WAIT_S >= 1500, "launch --wait outlasts a full-list cold load (WAIT_S %d s >= 1500)" % G.WAIT_S)
     for bad in ("bb", "1", "b.", "a b"):
         try:

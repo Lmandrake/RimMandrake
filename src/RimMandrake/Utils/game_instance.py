@@ -48,7 +48,7 @@ A named game is always started directly, and needs steam_appid.txt (Workshop thr
 INHERITED_FLAGS (Archmagi's -disable-compute-shaders, a Steam launch option) come from Steam's own last "Game process
 added" line, or from a running game's command line, and go on every direct start.
 
-free answers the first game (RM_GAME_INSTANCES, else a,b) a live run may take: not --busy (a live run of the caller's
+free answers the first game (RM_GAME_INSTANCES, else the games game_names places on this machine) a live run may take: not --busy (a live run of the caller's
 already drives it) and `rimflow bridge idle` TAKEABLE for that game. Up or down does not matter, so no run waits for a
 game while one is free, and none is handed a game another run holds. leftovers lists games up whose bridge is takeable:
 an idle leftover nobody holds, which stop may take down; a held game is never one, and a hold by the asker's own window
@@ -1269,9 +1269,12 @@ def _launch_named(name, d, wait, wait_s, sleep, clock, front=None):
 
 
 def instances():
-    """The games a run may be given on this machine: RM_GAME_INSTANCES (letters, comma separated), else a and b."""
+    """The games a run may be given on this machine: RM_GAME_INSTANCES (letters, comma separated), else the letters that
+    game_names places on this machine (SteveDesktop: a, b, c; Archmagi: a, b). A fixed a,b left Steve3 out of
+    `game_lock.py query all` in a shell without the variable (2026-12-13)."""
     have = [check_name(x) for x in os.environ.get(INSTANCES_ENV, "").replace(" ", "").split(",") if x]
-    return have or [DEFAULT, "b"]
+    here = game_names.machine()
+    return have or [check_name(l) for _n, _k, m, l in game_names.GAMES if m == here]
 
 
 def free(busy=(), purpose=None, refusal=None):
