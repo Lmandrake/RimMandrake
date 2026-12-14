@@ -1,4 +1,6 @@
-// Regression harness for JawaBenchArtboardTools.ArtboardCapture(target: "frame").
+// Regression harness for JawaBenchArtboardTools.ArtboardCapture: target "frame", and target "texture", whose render must go
+// through JawaFrameOrderRender (the queued draws in the game frame's order), never a bare Camera.Render(), and put every camera
+// and target back when that render throws (RIMMANDRAKE_REPAIR_ARTBOARD_TEXTURE_CUTTING_SMOKE_AT_SECTIONS).
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -64,6 +66,7 @@ internal static class Program
         Texture2D.ThrowOnReadPixels = false;
         Texture2D.CreatedCount = 0;
         Texture2D.DestroyedCount = 0;
+        JawaFrameOrderRender.Reset();
     }
 
     private static void DriveToEndOfFrame(CameraDriver drv, out bool hitEndOfFrame)
@@ -102,6 +105,9 @@ internal static class Program
             await TestMapChangeFailsCleanlyAndDoesNotWrite(tmpDir, afterEndOfFrame: true);
             await TestStaleTokenAfterEndOfFrameDoesNotWrite(tmpDir);
             await TestReadPixelsExceptionCleansUpTextureAndState(tmpDir);
+            await TestTextureRendersInFrameOrder(tmpDir);
+            await TestTextureRenderThrowRestoresEverything(tmpDir);
+            await TestTextureReadPixelsThrowDestroysTexture(tmpDir);
         }
         finally
         {
@@ -113,7 +119,7 @@ internal static class Program
             Console.WriteLine("FAILED: " + Failures.Count + " check(s)");
             return 1;
         }
-        Console.WriteLine("PASS: all ArtboardCapture target=frame regression checks passed");
+        Console.WriteLine("PASS: all ArtboardCapture target=frame and target=texture regression checks passed");
         return 0;
     }
 
@@ -267,6 +273,90 @@ internal static class Program
             "readpixels fail: RenderTexture.active must be restored");
         Check(!JawaArtboardCapture.Armed, "readpixels fail: Armed must be cleared");
     }
+    private static async Task TestTextureRendersInFrameOrder(string tmpDir)
+    {
+        ResetWorld(out _, out var mainCam, out var waterCam, out var prevRt);
+        string png = Path.Combine(tmpDir, "texture_frame_order.png");
+        var ctx = new FakeContext();
+        Task<object> task = JawaBenchTerrainTools.ArtboardCapture(
+            ctx, CancellationToken.None, x: 26, z: 136, w: 9, h: 9, ppc: 64, path: png, frames: 2, target: "texture");
+        DriveToCompletion(Find.CameraDriver);
+        object res = await task;
+        Check(PropBool(res, "success"), "texture: capture must succeed, got " + PropStr(res, "error"));
+        Check(File.Exists(png), "texture: PNG must be written");
+        Check(JawaFrameOrderRender.Calls == 1 && ReferenceEquals(JawaFrameOrderRender.LastCamera, mainCam),
+            "texture: the main camera must render once through JawaFrameOrderRender, got " + JawaFrameOrderRender.Calls);
+        Check(mainCam.RenderCalls == 0, "texture: the main camera must never Camera.Render() (raw submission order), got " + mainCam.RenderCalls);
+        Check(waterCam.RenderCalls == 1, "texture: the WaterDepth subcamera must render once first, got " + waterCam.RenderCalls);
+        Check(JawaFrameOrderRender.TargetAtRender != null && JawaFrameOrderRender.SizeAtRender == 9 / 2f,
+            "texture: the main camera must hold the RenderTexture and the rect's size while it renders");
+        Check(Near(mainCam.transform.position.x, 100f) && Near(mainCam.orthographicSize, 24f) && mainCam.targetTexture == null,
+            "texture: main camera must be restored after capture");
+        Check(ReferenceEquals(RenderTexture.active, prevRt), "texture: RenderTexture.active must be restored");
+        Check(Texture2D.CreatedCount == 1 && Texture2D.DestroyedCount == 1, "texture: the read-back Texture2D must be destroyed");
+        Check(!JawaArtboardCapture.Armed, "texture: Armed must be cleared");
+    }
+
+    private static async Task TestTextureRenderThrowRestoresEverything(string tmpDir)
+    {
+        ResetWorld(out _, out var mainCam, out var waterCam, out var prevRt);
+        JawaFrameOrderRender.Throw = true;
+        string png = Path.Combine(tmpDir, "texture_render_throws.png");
+        var ctx = new FakeContext();
+        Task<object> task = JawaBenchTerrainTools.ArtboardCapture(
+            ctx, CancellationToken.None, x: 26, z: 136, w: 9, h: 9, ppc: 64, path: png, frames: 2, target: "texture");
+        DriveToCompletion(Find.CameraDriver);
+        object res = await task;
+        Check(!PropBool(res, "success"), "texture throw: capture must report failure");
+        Check(!File.Exists(png), "texture throw: no PNG may be written");
+        Check(Near(mainCam.transform.position.x, 100f) && Near(mainCam.orthographicSize, 24f) && mainCam.targetTexture == null,
+            "texture throw: main camera must be restored");
+        Check(Near(waterCam.transform.position.x, 100f) && Near(waterCam.orthographicSize, 24f),
+            "texture throw: WaterDepth subcamera must be restored");
+        Check(ReferenceEquals(RenderTexture.active, prevRt), "texture throw: RenderTexture.active must be restored");
+        Check(Texture2D.DestroyedCount == Texture2D.CreatedCount, "texture throw: no Texture2D may leak");
+        Check(!JawaArtboardCapture.Armed, "texture throw: Armed must be cleared");
+    }
+    private static async Task TestTextureReadPixelsThrowDestroysTexture(string tmpDir)
+    {
+        ResetWorld(out _, out var mainCam, out _, out var prevRt);
+        Texture2D.ThrowOnReadPixels = true;
+        string png = Path.Combine(tmpDir, "texture_readpixels_throws.png");
+        var ctx = new FakeContext();
+        Task<object> task = JawaBenchTerrainTools.ArtboardCapture(
+            ctx, CancellationToken.None, x: 26, z: 136, w: 9, h: 9, ppc: 64, path: png, frames: 2, target: "texture");
+        DriveToCompletion(Find.CameraDriver);
+        object res = await task;
+        Check(!PropBool(res, "success"), "texture readpixels throw: capture must report failure");
+        Check(Texture2D.CreatedCount == 1 && Texture2D.DestroyedCount == 1,
+            "texture readpixels throw: the Texture2D must be destroyed (created=" + Texture2D.CreatedCount + ", destroyed=" + Texture2D.DestroyedCount + ")");
+        Check(Near(mainCam.transform.position.x, 100f) && mainCam.targetTexture == null, "texture readpixels throw: main camera must be restored");
+        Check(ReferenceEquals(RenderTexture.active, prevRt), "texture readpixels throw: RenderTexture.active must be restored");
+    }
+}
+
+// The frame-order renderer of the companion (JawaFrameOrderRender.cs) reads the 1.7 engine's draw queue, which this harness
+// has not: its stand-in records the call and the camera's state at that moment.
+namespace JawaBench.BridgeTools
+{
+    internal static class JawaFrameOrderRender
+    {
+        public static int Calls;
+        public static bool Throw;
+        public static UnityEngine.Camera LastCamera;
+        public static UnityEngine.RenderTexture TargetAtRender;
+        public static float SizeAtRender;
+        public static void Reset() { Calls = 0; Throw = false; LastCamera = null; TargetAtRender = null; SizeAtRender = 0f; }
+        internal static int Render(UnityEngine.Camera c, bool depthRank = true)
+        {
+            Calls++;
+            LastCamera = c;
+            TargetAtRender = c.targetTexture;
+            SizeAtRender = c.orthographicSize;
+            if (Throw) throw new InvalidOperationException("simulated frame-order render failure");
+            return 7;
+        }
+    }
 }
 
 // ── Minimal stubs for HarmonyLib, RimBridgeServer.Sdk, UnityEngine, RimWorld, Verse ──
@@ -369,7 +459,8 @@ namespace UnityEngine
         public float orthographicSize;
         public float aspect;
         public RenderTexture targetTexture;
-        public void Render() { }
+        public int RenderCalls;
+        public void Render() { RenderCalls++; }
         public void ResetAspect() { }
     }
     public static class Screen { public static int width = 1920, height = 1080; }

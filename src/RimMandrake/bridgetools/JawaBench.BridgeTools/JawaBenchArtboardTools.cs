@@ -495,19 +495,19 @@ namespace JawaBench.BridgeTools
             "jawa/artboard_capture",
             Description =
                 "Render the cell rect x,z,w,h of the CURRENT map OFF-SCREEN to a PNG at exactly ppc pixels per cell " +
-                "(frame = w*ppc x h*ppc). The main camera is pointed at the rect, rendered into a RenderTexture and put " +
-                "back inside one coroutine step after Update - the user's view does not move, the window is never " +
+                "(frame = w*ppc x h*ppc). The main camera is pointed at the rect, its queued draws are rendered into a " +
+                "RenderTexture in the order the game's own frame draws them (JawaFrameOrderRender; Camera.Render() takes them " +
+                "in raw order on 1.7 and cut smoke and gas off on section lines), and it is put back inside one coroutine " +
+                "step after Update - the user's view does not move, the window is never " +
                 "resized or focused, and no IMGUI (labels, alerts, tabs, review_label boxes) is in the image. Arms a " +
                 "view-rect override first and waits 'frames' frames so section meshes in the rect are regenerated and " +
                 "its things are queued by the game's own MapUpdate. Returns the exact cell->pixel mapping: u = ax*X + bx, " +
                 "v = az*Z + bz (X,Z world cell coordinates, v down), and origin_px = pixel of world corner (0,0) in the " +
                 "artboard board-JSON 'camera' convention. Needs frames to advance: if the game window is minimised with " +
                 "Run-in-background off this times out and says so. Selection brackets are cleared first (clearSelection). " +
-                "WARNING: the default off-screen render (target 'texture') does not order every layer as the game's own " +
-                "frame does: an alpha-blended layer (another mod's flat tint, debris) can land over an additive glow, a " +
-                "screen-distortion fleck shows the main screen's image, and sun shadows are missing (ExplosiveKnockback " +
-                "visit 2 of 0.3.0: 10.8% grey over a blast where the game frame shows 0.0%). For a look at glow, flashes " +
-                "or distortion use target 'frame', which reads the game's own render of one frame with the camera on the rect.",
+                "Not in target 'texture': the frame's screen-grab and post passes (a screen-distortion fleck shows the main " +
+                "screen's image) and what the camera's pre-render messages queue (weather). For a look at distortion, or " +
+                "to compare, use target 'frame', which reads the game's own render of one frame with the camera on the rect.",
             ResultDescription =
                 "success, path, ppc, rect{x,z,w,h}, frame[W,H], origin_px[u0,v0], mapping{ax,bx,az,bz}, frameArmed, " +
                 "frameRendered, ticksGame, skyGlow, foggedCells, roofedCells, cameraRestored, fileSizeBytes; target " +
@@ -705,29 +705,30 @@ namespace JawaBench.BridgeTools
             tcs.TrySetResult(result);
         }
 
-        private static object ArtboardRenderNow(Map map, CellRect rect, int W, int H, int ppc, string path, int armedFrame)
+        /// <summary>Point the main camera (and, withWater, the WaterDepth subcamera) at rect, render it into a W x H
+        /// RenderTexture with 'render' (-> its draw count), and read it back. Both cameras, the main camera's target and
+        /// RenderTexture.active are put back whatever happens. -> the picture, which the caller destroys; a throw of the render
+        /// or the read comes out after the put-back, with nothing left to destroy. Shared by artboard_capture (target
+        /// 'texture') and artboard_variants.</summary>
+        internal static Texture2D RenderRectTexture(Camera cam, Camera water, CellRect rect, int W, int H, bool withWater,
+            Func<Camera, int> render, out int draws, out bool restored)
         {
-            if (Find.CurrentMap != map) return Fail("the current map changed during the capture.");
-            Camera cam = Find.Camera;
-            if (cam == null) return Fail("Find.Camera is null.");
-            Camera water = null;
-            try { water = Current.SubcameraDriver?.GetSubcamera(SubcameraDefOf.WaterDepth); } catch { }
-
             Vector3 camPos = cam.transform.position;
             float camSize = cam.orthographicSize;
             RenderTexture camTarget = cam.targetTexture;
             Vector3 wPos = water != null ? water.transform.position : Vector3.zero;
             float wSize = water != null ? water.orthographicSize : 0f;
-
             float cx = rect.minX + rect.Width / 2f, cz = rect.minZ + rect.Height / 2f;
             var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32) { antiAliasing = 1 };
             rt.Create();
             Texture2D tex = null;
             RenderTexture prevActive = RenderTexture.active;
-            bool restored;
+            bool read = false;
+            draws = -1;
+            restored = false;
             try
             {
-                if (water != null)
+                if (water != null && withWater)
                 {
                     water.transform.position = new Vector3(cx, wPos.y, cz);
                     water.orthographicSize = rect.Height / 2f;
@@ -737,11 +738,13 @@ namespace JawaBench.BridgeTools
                 cam.transform.position = new Vector3(cx, camPos.y, cz);
                 cam.orthographicSize = rect.Height / 2f;
                 cam.targetTexture = rt;
-                cam.Render();
+                draws = render(cam);
                 tex = new Texture2D(W, H, TextureFormat.RGB24, false);
                 RenderTexture.active = rt;
                 tex.ReadPixels(new Rect(0, 0, W, H), 0, 0);
                 tex.Apply(false);
+                read = true;
+                return tex;
             }
             finally
             {
@@ -759,7 +762,21 @@ namespace JawaBench.BridgeTools
                 restored = cam.transform.position == camPos && cam.orthographicSize == camSize && cam.targetTexture == camTarget;
                 rt.Release();
                 UnityEngine.Object.Destroy(rt);
+                if (!read && tex != null) UnityEngine.Object.Destroy(tex);
             }
+        }
+
+        private static object ArtboardRenderNow(Map map, CellRect rect, int W, int H, int ppc, string path, int armedFrame)
+        {
+            if (Find.CurrentMap != map) return Fail("the current map changed during the capture.");
+            Camera cam = Find.Camera;
+            if (cam == null) return Fail("Find.Camera is null.");
+            Camera water = null;
+            try { water = Current.SubcameraDriver?.GetSubcamera(SubcameraDefOf.WaterDepth); } catch { }
+            // The queued draws in the game frame's order (JawaFrameOrderRender), never Camera.Render(): on 1.7 that draws them
+            // in raw submission order and cut transparent layers off on section lines
+            // (RIMMANDRAKE_REPAIR_ARTBOARD_TEXTURE_CUTTING_SMOKE_AT_SECTIONS).
+            Texture2D tex = RenderRectTexture(cam, water, rect, W, H, true, c => JawaFrameOrderRender.Render(c), out int draws, out bool restored);
             byte[] png = tex.EncodeToPNG();
             UnityEngine.Object.Destroy(tex);
             File.WriteAllBytes(path, png);
@@ -779,7 +796,8 @@ namespace JawaBench.BridgeTools
                 frame = new[] { W, H },
                 origin_px = new[] { bx, bz },
                 mapping = new { ax, bx, az, bz },
-                method = "offscreen: main camera + WaterDepth subcamera rendered to a RenderTexture after Update",
+                method = "offscreen: WaterDepth subcamera, then the main camera's queued draws in the game frame's order, rendered to a RenderTexture after Update",
+                draws,
                 waterSubcamera = water != null,
                 frameArmed = armedFrame,
                 frameRendered = Time.frameCount,
