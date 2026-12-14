@@ -1,0 +1,137 @@
+"""selftest_bridge_tool_census.py - each bridge session row counts its calls per tool, and the census reads them.
+
+Bridge code review 2026-12-13, fable/REPORT.md candidate 1 (RIMMANDRAKE_COUNT_CALLS_PER_TOOL_SESSION_LOG_KEEPS_TOTALS_ONLY):
+the session row carried one total, so no record said which tools anyone calls by hand, and a tool with no Python caller
+could not be told from a tool nobody uses. The promises tested here:
+  - a closed session's row carries {"tools": {tool: calls}} that sums to its "calls";
+  - a session the process never closed still writes its row at exit, marked "unclosed";
+  - bridge_tool_census lists the companion tools with zero calls since a date, from the rows that carry counts, and
+    says PARTIAL (exit 2) when a row since then carries no per-tool counts, and UNMEASURED (exit 2) when none does.
+Offline: no socket (RimBridge._request is replaced), temporary logs.
+"""
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from contextlib import redirect_stdout
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+tmp = tempfile.mkdtemp(prefix="st_tool_census_")
+SESS = os.path.join(tmp, "bridge_sessions.jsonl")
+os.environ["RIMBRIDGE_SESSION_LOG"] = SESS
+os.environ["RIMBRIDGE_EVIDENCE_LOG"] = os.path.join(tmp, "bridge_calls.jsonl")
+os.environ["RIMFLOW_DRIVER_LOCK"] = os.path.join(tmp, "no_driver_lock.json")
+os.environ["RM_BRIDGE_SPLIT"] = "0"
+sys.path.insert(0, HERE)
+import rimbridge_client as C  # noqa: E402
+
+bad = []
+
+
+def case(name, ok, detail=""):
+    print("%s %s%s" % ("ok  " if ok else "FAIL", name, "" if ok else "  " + str(detail)[:300]))
+    if not ok:
+        bad.append(name)
+
+
+def rows():
+    try:
+        with open(SESS, encoding="utf-8") as fh:
+            return [json.loads(l) for l in fh if l.strip()]
+    except OSError:
+        return []
+
+
+def fake():
+    b = C.RimBridge(token="t")
+    b._request = lambda method, params=None: {"content": [{"type": "text", "text": "{\"success\": true}"}]}
+    begin = getattr(b, "_session_begin", None)
+    if begin is None:
+        b._session_started = __import__("time").time()
+    else:
+        begin()
+    return b
+
+
+# a closed session counts per tool
+b = fake()
+for t in ("jawa/map_info", "jawa/map_info", "rimworld/get_game_info"):
+    b.call(t, check=False)
+b.close()
+r = rows()[-1] if rows() else {}
+case("a closed session's row counts each tool", r.get("tools") == {"jawa/map_info": 2, "rimworld/get_game_info": 1}, r)
+case("the per-tool counts sum to the total", sum((r.get("tools") or {}).values()) == r.get("calls"), r)
+
+# a session the process never closed still writes its row at exit
+child = """
+import os, sys, time
+sys.path.insert(0, %r)
+import rimbridge_client as C
+b = C.RimBridge(token="t")
+b._request = lambda method, params=None: {"success": True}
+begin = getattr(b, "_session_begin", None)
+(begin() if begin else setattr(b, "_session_started", time.time()))
+b.call("jawa/map_info", check=False)
+""" % HERE
+n0 = len(rows())
+p = subprocess.run([sys.executable, "-c", child], capture_output=True, text=True, timeout=120, env=os.environ)
+new = rows()[n0:]
+case("an unclosed session writes its row at exit, marked unclosed",
+     len(new) == 1 and new[0].get("unclosed") is True and new[0].get("tools") == {"jawa/map_info": 1},
+     (p.returncode, p.stderr[-300:], new))
+
+# the census
+try:
+    import bridge_tool_census as T
+except ImportError as e:
+    case("bridge_tool_census imports", False, e)
+    T = None
+if T is not None:
+    log = os.path.join(tmp, "census.jsonl")
+    catalog = {"jawa/a": set(), "jawa/b": set(), "jawa/c": set()}
+
+    def write(rs):
+        with open(log, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(json.dumps(x) for x in rs) + "\n")
+
+    def run(since, logs):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = T.main(["--since", since] + sum((["--log", x] for x in logs), []), catalog=catalog)
+        return code, out.getvalue()
+
+    old = {"started": "2026-12-01T00:00:00Z", "finished": "2026-12-01T00:01:00Z", "calls": 5, "client": "x"}
+    new1 = {"started": "2026-12-15T00:00:00Z", "finished": "2026-12-15T00:01:00Z", "calls": 3, "client": "x",
+            "tools": {"jawa/a": 2, "rimworld/ping": 1}}
+    write([old, new1])
+    code, out = run("2026-12-14", [log])
+    zero = [l.strip() for l in out.split("zero calls")[-1].splitlines()[1:] if l.startswith("  ")]
+    case("census lists exactly the tools with zero calls, exit 0", code == 0 and zero == ["jawa/b", "jawa/c"], (code, out))
+    write([old, dict(old, started="2026-12-16T00:00:00Z", finished="2026-12-16T00:01:00Z"), new1])
+    code, out = run("2026-12-14", [log])
+    case("a row since the date with no per-tool counts reads PARTIAL, exit 2", code == 2 and "PARTIAL" in out, (code, out))
+    write([old])
+    code, out = run("2026-12-14", [log])
+    case("no row with per-tool counts reads UNMEASURED, exit 2", code == 2 and "UNMEASURED" in out, (code, out))
+    code, out = run("2026-12-14", [os.path.join(tmp, "no_such.jsonl")])
+    case("an unreadable log reads COULD NOT READ, exit 2", code == 2 and "COULD NOT READ" in out, (code, out))
+
+    # a box's own logs: the data root of this process, and the agent-storage fallback that rmpaths takes when a process
+    # runs with RM_DATA_ROOT unset (SteveDesktop, 2026-12-14: rows under both D:\RimTest\data and D:\ClaudeWork\rimmandrake)
+    fallback = os.path.join(tmp, "storage", "rimmandrake")
+    os.makedirs(os.path.join(fallback, "scratch"))
+    open(os.path.join(fallback, "scratch", "bridge_sessions.jsonl"), "w").close()
+    import types
+    real_run = T.subprocess.run
+    T.subprocess.run = lambda *a, **k: types.SimpleNamespace(returncode=0, stdout=fallback + "\n", stderr="")
+    try:
+        logs = T.own_logs()
+    finally:
+        T.subprocess.run = real_run
+    case("own logs: this process's session log and the agent-storage fallback's",
+         logs == [SESS, os.path.join(fallback, "scratch", "bridge_sessions.jsonl")], logs)
+
+print("selftest_bridge_tool_census: %s" % ("PASS" if not bad else "FAIL"))
+sys.exit(1 if bad else 0)

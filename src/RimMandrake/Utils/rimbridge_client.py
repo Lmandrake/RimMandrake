@@ -166,7 +166,9 @@ WSL_NO_ROUTE = "cannot reach the bridge from WSL"
 
 # ADHOC_BRIDGE_CALL_LOG_1: every session (connect -> close) appends one row here so
 # northstar_driver/bridge_utilization.py can count ad-hoc python.exe scripts as ACTIVE
-# bridge time. Outside git (a program reads it). RIMBRIDGE_SESSION_LOG overrides; "" disables.
+# bridge time. The row counts the session's calls per tool ("tools"), so bridge_tool_census.py can name the tools nobody
+# called since a date, hand calls and scene.py sessions included (bridge review 2026-12-13, fable/REPORT.md candidate 1);
+# a session still open when its process exits writes its row then, marked "unclosed". Outside git (a program reads it). RIMBRIDGE_SESSION_LOG overrides; "" disables.
 # The default is resolved only when the variable is unset: a .get() default runs eagerly, so a caller that set it
 # (a selftest with "") still died on RmDataRootUnset with no data root configured.
 SESSION_LOG = (os.environ["RIMBRIDGE_SESSION_LOG"] if "RIMBRIDGE_SESSION_LOG" in os.environ
@@ -174,7 +176,7 @@ SESSION_LOG = (os.environ["RIMBRIDGE_SESSION_LOG"] if "RIMBRIDGE_SESSION_LOG" in
                else rm_str("scratch", "bridge_sessions.jsonl"))
 
 
-def _log_session(started, calls, client):
+def _log_session(started, calls, client, tools=None, unclosed=False):
     """Best effort: a logging failure must never break a bridge script."""
     if not SESSION_LOG or started is None:
         return
@@ -182,7 +184,9 @@ def _log_session(started, calls, client):
         row = {"started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)),
                "finished": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                "seconds": round(time.time() - started, 3), "calls": calls, "client": client,
-               "script": os.path.basename(sys.argv[0]) if sys.argv else ""}
+               "script": os.path.basename(sys.argv[0]) if sys.argv else "", "tools": dict(tools or {})}
+        if unclosed:
+            row["unclosed"] = True
         with open(SESSION_LOG, "a", encoding="utf-8") as fh:
             fh.write(json.dumps(row) + "\n")
     except Exception:
@@ -270,7 +274,21 @@ def _split_at_exit():
 
 
 import atexit  # noqa: E402
+import weakref  # noqa: E402
 atexit.register(_split_at_exit)
+
+_OPEN_SESSIONS = weakref.WeakSet()   # sessions connected and not yet closed, so each writes its row once at the latest
+
+
+def _sessions_at_exit():
+    for b in list(_OPEN_SESSIONS):
+        try:
+            b._session_end(unclosed=True)
+        except Exception:  # noqa: BLE001 - a log row is never a crash at exit
+            pass
+
+
+atexit.register(_sessions_at_exit)
 
 
 def _settings_debt(tool, params, out, sock):
@@ -1213,6 +1231,7 @@ class RimBridge:
         self.events = []          # unsolicited event envelopes seen while reading
         self._session_started = None
         self._session_calls = 0
+        self._session_tools = {}
         self._had_socket = False  # set when close() drops a socket: None before it = never opened, after it = closed
 
     # -- lifecycle ---------------------------------------------------------
@@ -1253,14 +1272,24 @@ class RimBridge:
         except BaseException:
             self.close()
             raise
-        self._session_started = time.time()
-        self._session_calls = 0
+        self._session_begin()
         return self
 
-    def close(self):
+    def _session_begin(self):
+        """Open this connection's session row: its calls are counted, in total and per tool, until close or exit."""
+        self._session_started = time.time()
+        self._session_calls = 0
+        self._session_tools = {}
+        _OPEN_SESSIONS.add(self)
+
+    def _session_end(self, unclosed=False):
         if self._session_started is not None:
-            _log_session(self._session_started, self._session_calls, self.client_name)
+            _log_session(self._session_started, self._session_calls, self.client_name, self._session_tools, unclosed)
             self._session_started = None
+        _OPEN_SESSIONS.discard(self)
+
+    def close(self):
+        self._session_end()
         if self.sock is not None:
             self._had_socket = True
             try:
@@ -1719,6 +1748,7 @@ class RimBridge:
         _ACTIVE.add(cid)
         t0 = time.time()
         self._session_calls += 1
+        self._session_tools[tool] = self._session_tools.get(tool, 0) + 1
         full = self.timeout
         try:
             if call_timeout != full:
