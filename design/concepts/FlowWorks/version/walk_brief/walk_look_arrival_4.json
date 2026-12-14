@@ -1,0 +1,14 @@
+{
+ "mod": "FlowWorks",
+ "arrival": 4,
+ "state": "COULD NOT LOOK",
+ "lines": [],
+ "why": "walk_stage.py exit 2: NOT READY FlowWorks on ArchBig: probe: no python.exe on PATH: the bridge is reachable only from Windows Python",
+ "build": "98850fa842d952b8c2c87735a96f99ae7574ae93",
+ "sha": "9843a66b0fe7fb93253d5ee1715fd6716c60dc55",
+ "game": "ArchBig",
+ "captures": "/mnt/d/ClaudeWork/rimmandrake/showings/walk_look_FlowWorks_20261213_205510_rm_walk_look_flowworks_1797224103",
+ "model": null,
+ "unit": "rm-walk-look-flowworks-1797224103",
+ "at": "2026-12-13T20:59:06-08:00"
+}
