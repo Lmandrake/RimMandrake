@@ -293,7 +293,7 @@ def remote_listing(run=subprocess.run):
         return [], "%s: %s" % (host, e)
     lines = r.stdout.splitlines()
     if not lines or lines[-1].strip() != LS_OK:
-        return [], "%s gave no complete listing (exit %s): %s" % (host, r.returncode, (r.stderr or "").strip()[:200])
+        return [], "%s gave no complete listing (exit %s): %s" % (host, r.returncode, (r.stderr or "").strip())
     other = "stevedesktop" if "steve" in host else "archmagi"
     out = []
     for line in lines[:-1]:
@@ -489,7 +489,7 @@ class RealDriver(object):
                                stderr=subprocess.PIPE, timeout=600)
         if r.returncode != 0:
             os.remove(tmp)
-            raise CallError("ssh cat %s on %s: exit %s: %s" % (src, host, r.returncode, r.stderr.decode()[:200]))
+            raise CallError("ssh cat %s on %s: exit %s: %s" % (src, host, r.returncode, r.stderr.decode(errors="replace").strip()))
         os.replace(tmp, dst)
 
     def answer_windows(self):
@@ -611,7 +611,7 @@ def camera_to(drv, place, say):
         return line
     vr = cs.get("viewRect") or {}
     line = "CAMERA on cell (%s, %s) at zoom %s; readback %s" % (
-        x, z, PLAY_ZOOM, ("view %sx%s cells" % (vr.get("width"), vr.get("height"))) if vr else json.dumps(cs)[:160])
+        x, z, PLAY_ZOOM, ("view %sx%s cells" % (vr.get("width"), vr.get("height"))) if vr else json.dumps(cs))
     say(line)
     return line
 
@@ -764,13 +764,13 @@ def verdict_of(rc, text, checks, argv):
     if hits:
         words = [w for w, _l in hits]
         if "FAIL" in words:
-            return FAIL, next(l for w, l in hits if w == "FAIL")[:300]
+            return FAIL, next(l for w, l in hits if w == "FAIL")
         if all(w == "PASS" for w in words):
-            return PASS, hits[-1][1][:300]
-        return UNMEASURED, next(l for w, l in hits if w != "PASS")[:300]
+            return PASS, hits[-1][1]
+        return UNMEASURED, next(l for w, l in hits if w != "PASS")
     if "Traceback (most recent call last)" in (text or ""):
         last = [x for x in (text or "").splitlines() if x.strip()][-1]
-        return UNMEASURED, "the command raised: %s" % last.strip()[:300]
+        return UNMEASURED, "the command raised: %s" % last.strip()
     v = EXIT_VERDICT.get(rc)
     return v if v else (UNMEASURED, "exit %s: the stepper has no meaning for it; read the output above" % rc)
 
@@ -779,12 +779,13 @@ def log(root, mod, save, clock, step, reading, seconds, verdict):
     p = log_path(root, mod, save)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     new = not os.path.exists(p)
+    shown = str(reading).replace("|", "/").replace("\n", " ")[:400]  # cut-ok: a table row; the whole reading prints live
     with open(p, "a", encoding="utf-8") as f:
         if new:
             f.write("# Sitting steps of %s %s (sitting_step.py)\n\n| when | step | reading | seconds | verdict |\n"
                     "|---|---|---|---|---|\n" % (mod, save))
         f.write("| %s %s | %s | %s | %.1f | %s |\n" % (
-            datetime.date.today().isoformat(), clock, step, str(reading).replace("|", "/").replace("\n", " ")[:400],
+            datetime.date.today().isoformat(), clock, step, shown,
             seconds, verdict))
 
 
