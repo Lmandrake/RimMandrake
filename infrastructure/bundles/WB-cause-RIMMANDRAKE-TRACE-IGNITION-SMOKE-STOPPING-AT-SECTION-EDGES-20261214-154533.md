@@ -1,19 +1,13 @@
 # WB-cause-RIMMANDRAKE-TRACE-IGNITION-SMOKE-STOPPING-AT-SECTION-EDGES-20261214-154533
 
-Member: RIMMANDRAKE_REPAIR_ARTBOARD_TEXTURE_CUTTING_SMOKE_AT_SECTIONS (claimed, doing). Class: REAL.
+Member: RIMMANDRAKE_REPAIR_ARTBOARD_TEXTURE_CUTTING_SMOKE_AT_SECTIONS. Class: REAL. Outcome: fixed (closing).
 
-## State (2026-12-14 08:25 PST)
-- Split recorded (ledger shape, 2 parts): the texture capture draws smoke in every section (check: evidence page gets the
-  scene's VERDICT line); part 2 holds (the evidence page tells judges to use target frame until the repair).
-- Landed 6e26bd6bf9 and 41ce8c3faf: jawa/artboard_variants (instrument), scene_artboard_smoke_sections.py (deciding scene),
-  smoke_sections_reading.py + selftest (green offline).
-- Engine read (decompiled 1.7.5028 in /mnt/d/ClaudeWork/scratch/waylith_decomp/now_{core,stubs,rw}): Camera.Render() ->
-  CameraTextureBaker draws pending draws in RAW submission order; the frame (MapRenderFeature) sorts by render queue, a
-  transparent depth rank (TransparentDepthOrder) and submission order. TransparentPostLight has depthWrite false. Mechanism
-  of the dropped later-section blob not yet read; variants sorted / framesort / uniqueMaterials decide it live.
-- Live: not run; every game held 08:00-08:25 PST. Throwaway clone on SteveDesktop: ~/rmbig/scratch/UNKNOWN/smokecut (41ce8c3faf).
-
-## Next
-1. A free Steve game with Ignition in its list and the companion at >= 41ce8c3faf (install it with the game down if not).
-2. In the smokecut clone: python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/proof/scene_artboard_smoke_sections.py --game <game>
-3. Move ArtboardRenderNow to the variant that reads PASS; rerun; fresh reader; close.
+## State (2026-12-14 08:56 PST)
+- Cause: on RimWorld 1.7 (Waylith) Camera.Render() draws the queued draws in raw submission order; the frame sorts them.
+- Fix e18fb82244 (JawaFrameOrderRender.cs; ArtboardRenderNow through it; shared RenderRectTexture), fresh reader's repair
+  a0fd7b44c4 (sealed read, 4 findings repaired by the reader). Offline: selftest_artboard_capture.py (4 plants red),
+  selftest_smoke_sections_reading.py.
+- Live red at 41ce8c3faf (run 20261214T083006, Steve2), live green at 7f91abddee (run 20261214T085144, Steve2; 3 rows by
+  reading, blast b t36 UNDECIDED 0.499 decided PASS by a fresh Opus judge's look). Evidence:
+  design/concepts/ExplosiveKnockback/version/in_game/visit_6/evidence/ignition_smoke_seam_probe.md.
+- Steve2 left up on the Ignition tier list (17 mods) with the companion at 7f91abddee; lock released.

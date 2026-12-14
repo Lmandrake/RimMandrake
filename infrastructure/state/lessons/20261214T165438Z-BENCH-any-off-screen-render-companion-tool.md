@@ -1,0 +1,4 @@
+Any off-screen render a companion tool writes on RimWorld 1.7 (Waylith) must not call Camera.Render(): it draws the frame's queued draws in raw submission order (map section by section), where the game's frame sorts them by Waylith DrawSortKey (opaque first, render queue, a far-to-near depth rank, submission order). Render through JawaFrameOrderRender.Render(cam) (src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaFrameOrderRender.cs). The engine source is readable: decompile Waylith.dll, UnityStubs.dll and RimWorld.dll from the game folder with ~/.dotnet/tools/ilspycmd.
+distinct: a rule for whoever writes a new off-screen render in the companion, and where the engine source is; the twin tells a judge how to read an old capture
+item: RIMMANDRAKE_REPAIR_ARTBOARD_TEXTURE_CUTTING_SMOKE_AT_SECTIONS
+home: skills/rimbridge-companion/SKILL.md

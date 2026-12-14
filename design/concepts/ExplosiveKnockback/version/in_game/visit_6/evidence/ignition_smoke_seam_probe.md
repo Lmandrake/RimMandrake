@@ -55,6 +55,30 @@ Each tick read every section over the rect (its smoke layer and sub-meshes) befo
 - So the left-out section's mesh is built, finalized, enabled, in the same queue and inside the camera's view: the drop is inside
   the texture path's single manual `cam.Render()` into a RenderTexture, which the game's own frame (target `frame`) does not share.
 
+## The repair: the texture capture draws in the game frame's order
+Item RIMMANDRAKE_REPAIR_ARTBOARD_TEXTURE_CUTTING_SMOKE_AT_SECTIONS. RimWorld 1.7 runs on the Waylith engine. Its Camera.Render()
+hands the frame's queued draws to the texture renderer in raw submission order, map section by map section; the game's own
+frame sorts them (opaque first, render queue, a far-to-near depth rank, submission order). Read in the decompiled 1.7.5028
+(UnityStubs Camera.Render, RimWorld.dll CameraTextureBaker and MapRenderFeature/TransparentDepthOrder, Waylith DrawSortKey).
+Since e18fb82244, `jawa/artboard_capture` target `texture` renders the queued draws in the frame's order
+(src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaFrameOrderRender.cs). The deciding scene is
+`src/RimMandrake/Ignition/proof/scene_artboard_smoke_sections.py` (the same two blasts, clean plates, per-section reading
+`smoke_sections_reading.py`: capture change over frame change on the frame's smoke pixels, 0.5 or more drawn, 0.15 or less left
+out, between UNDECIDED and a look decides).
+- Red, before the fix: Steve2, companion 41ce8c3faf, Ignition tier list (17 mods), run folder on SteveDesktop
+  `D:\RimTest\data\scratch\scene_runs\20261214T083006_scene_artboard_smoke_sections_Steve2_33980`. Texture capture FAIL
+  on both blasts at t15 and t36 (later sections 0.0 to 0.125 of the frame); vanilla BlindSmoke over a section corner FAIL
+  (0.0 to 0.22). The frame-order renders read PASS (0.61 to 1.02) and also carry the light overlay's tint that raw order lost.
+- Green, after the fix: Steve2, companion at 7f91abddee (the fix and its fresh reader's repair a0fd7b44c4), same tier list,
+  run folder `D:\RimTest\data\scratch\scene_runs\20261214T085144_scene_artboard_smoke_sections_Steve2_34212`. Texture
+  capture PASS on blast a t15 and t36, blast b t15 and the vanilla gas; blast b t36 UNDECIDED (section (2,2) at 0.499 of the
+  frame, no section near the cut reading), decided PASS by a fresh Opus judge's look at the frame, the capture and the old
+  raw-order render beside it ("D's change from its clean capture has no step at either red line"; the raw-order render "stops
+  on straight edges at both red lines"). The raw-order render (`jawa/artboard_variants` base) still reads FAIL on every row.
+- VERDICT texture capture: PASS (4 of 4 blast rows: 3 by the reading, 1 by the look).
+- So a judge may read smoke and gas from target `texture` again (s.shot's default); the advice above to use target `frame`
+  held until this repair.
+
 ## smokeHead at tick 36 (rows z, top first; columns x from the rect's left edge)
 
 ```

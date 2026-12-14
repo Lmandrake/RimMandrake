@@ -1,0 +1,3 @@
+A Steve game's mod list can be changed by another job between two of your runs on it (Steve2 2026-12-14: the Ignition tier list became a 28-mod FlowWorks list in 10 minutes); scene.py then refuses MOD_NOT_LOADED, or a list with your mod appended but without its tier's companions (mandrake.rm.biomes) runs and its blasts make no smoke (the reading said UNDECIDED: no smoke in the frame). Before each run on a shared game, set the tier with modset_builder.py --tier <tier> --apply in that game's env with the game down; modset_builder reads every mod's modcheck_env.py, so run it from a slim clone (scratch_clone.py shape <clone> --slim), not a sparse one.
+item: RIMMANDRAKE_REPAIR_ARTBOARD_TEXTURE_CUTTING_SMOKE_AT_SECTIONS
+home: skills/live-debugging-proof-harness/SKILL.md
