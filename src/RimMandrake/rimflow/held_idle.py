@@ -31,7 +31,7 @@ for _p in (HERE, UTILS):
 WORKS_MIN = 10
 IDLE_MIN = 36
 STATUS_TOOLS = frozenset({"rimbridge/get_bridge_status"})   # the status poll: the page's work minutes leave it out
-CHUNK = 1 << 20        # budget: danger=none, a read size; the scan stops at the oldest take or when every game has a call
+CHUNK = 1 << 20        # budget: danger=none, a read size for the two bounded journal files
 LOOK = "the hold's run record and its last commits (`python3 src/RimMandrake/rimflow/detached_helper.py status`)"
 JOB_PURPOSE = re.compile(r"^\s*(?:testq\b|deploy\b)", re.I)
 
@@ -82,8 +82,9 @@ def _rows_backward(path):
 
 
 def last_calls(paths, want, since):
-    """-> ({letter: epoch of its newest counted call}, cause or None). Scans `paths` newest first and stops when every
-    game in `want` has a call or a row is older than `since`. cause: no journal could be read at all."""
+    """-> ({letter: epoch of its newest counted call since `since`}, cause or None).
+    Writers timestamp each call before appending it, so file order does not establish timestamp order.
+    cause: no journal could be read at all."""
     found, read_any, causes = {}, False, []
     for p in paths:
         try:
@@ -97,15 +98,11 @@ def last_calls(paths, want, since):
                 if not isinstance(row, dict) or row.get("ev") != "start":
                     continue
                 t = _epoch(row)
-                if t is None:
+                if t is None or t < since or row.get("tool") in STATUS_TOOLS:
                     continue
-                if t < since:
-                    return found, None
                 g = _letter(row.get("endpoint"))
-                if g in want and g not in found and row.get("tool") not in STATUS_TOOLS:
+                if g in want and (g not in found or t > found[g]):
                     found[g] = t
-                    if set(want) <= set(found):
-                        return found, None
             read_any = True
         except FileNotFoundError:
             causes.append("no journal at %s" % p)

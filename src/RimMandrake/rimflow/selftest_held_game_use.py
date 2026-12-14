@@ -304,6 +304,13 @@ def t_the_held_reading_tells_working_idle_and_undecided_holds():
     bx.call("a", "jawa/map_info", 60)
     r = _reading(bx).get("b", {})
     check(r.get("state") == "WORKING", "a call before the rotation (.1) is found", r)
+    bx = Box()
+    write_lock(bx.b, "BENCH", s.pid, purpose="ModA visit 1", ago=60 * 60)
+    bx.call("b", "jawa/map_info", 2 * 60)
+    bx.call("b", "jawa/map_info", 40 * 60)
+    r = _reading(bx).get("b", {})
+    check(r.get("state") == "WORKING" and 1 <= r.get("silent_min", 0) <= 3,
+          "the newest timestamp wins when call starts are appended out of order", r)
     check(H.WORKS_MIN == 10 and H.IDLE_MIN == 36, "the two readings are the page's: 10 and 36 min",
           (H.WORKS_MIN, H.IDLE_MIN))
     kill(s)
@@ -362,9 +369,13 @@ def t_the_held_reading_ends_no_hold():
     D.reserve(bx.b, "ModA", "kept")
     files = [bx.a, bx.b, bx.b + ".reserved"]
     before = [open(p, "rb").read() for p in files]
-    _reading(bx)
-    check([open(p, "rb").read() for p in files] == before and not os.path.exists(bx.b + ".holds.jsonl"),
-          "after a reading every lock and reservation is byte for byte as before")
+    bx.call("b", "jawa/map_info", 40 * 60)
+    r = _reading(bx).get("b", {})
+    check(r.get("state") == "IDLE", "the no-mutation check reads a live hold as IDLE", r)
+    missing = [p for p in files if not os.path.exists(p)]
+    check(not missing and [open(p, "rb").read() for p in files] == before
+          and not os.path.exists(bx.b + ".holds.jsonl"),
+          "after a reading every lock and reservation is byte for byte as before", missing)
     kill(s)
     kill(looker)
 
