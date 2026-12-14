@@ -1,0 +1,1 @@
+A Bash call of the Conductor window that passes its 120 s timeout is not ended: the harness moves it to the background and it runs on. On 2026-12-13 a journalctl --user scan ran 108 minutes at 95 percent of one CPU and helped hold Archmagi over its load line. After each timed-out call, find the process and stop it, or start slow reads with a timeout command in front.
