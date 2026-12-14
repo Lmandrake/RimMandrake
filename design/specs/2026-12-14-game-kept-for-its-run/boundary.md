@@ -14,7 +14,7 @@ Code: `src/RimMandrake/rimflow/driver_lock.py` (`keep_for_run`, `run_keep`, `run
 `unreserve`, and the run-keep part of `reservation`, `reserve`, `reserved_against`, `acquire` and `refusal`),
 `src/RimMandrake/rimflow/game_lock.py` (`keep`, `unkeep`, the verb `keep`, and the run-keep part of `query` and
 `line`), `src/RimMandrake/rimflow/detached_helper.py` (`keep_chosen_game`, `game_kept_by_unit`, and their calls in
-`_launch` and `_launch_locked`), `src/RimMandrake/rimflow/maturation_dispatch.py` (`keep_game`, `unkeep_game`,
+`launch` and `_launch_locked`), `src/RimMandrake/rimflow/maturation_dispatch.py` (`keep_game`, `unkeep_game`,
 `real_launcher`, `keep_chosen_game`, their calls in `execute` and `walk_look_unit`, and the run-keep line of
 `game_reservations`), `src/RimMandrake/rimflow/maturation.py` (the run-keep reading in `bridge_idle` and
 `remote_idle`, and the take line of `BRIDGE_RULES`), `src/RimMandrake/rimflow/maturation_autonomy.py` (the `keep`
@@ -32,7 +32,7 @@ temporary file stands in for; no game, bridge or unit is needed to decide it.
   unit carries the same id in its environment, so its take is told from every other take.
 - The writers: the Dispatch step, before it files the in-game visit's item (`execute`, over the game machine's door
   for another machine's game); `detached_helper.py launch` for every launch whose env names a game
-  (`RM_GAME_INSTANCE`: the Dispatch step's, a holder run's, a hand launch's), before it makes the clone; and the
+  (`RM_GAME_INSTANCE`: the Dispatch step's, a holder run's, a continuation's, a hand launch's), first of its steps; and the
   walk-look unit's start. A later writer of the same attempt refreshes the record and never extends its end.
 - The takers: every take goes through `driver_lock.acquire` (`rimflow bridge take`, `game_lock.py claim` and `run`,
   the walk look's `walk_stage.py`, the testq worker's `host_guard.held`), and the read-only gate `driver_lock.refusal`
@@ -49,6 +49,8 @@ temporary file stands in for; no game, bridge or unit is needed to decide it.
 
 - **a-keep-whose-door-fails.** When the other machine cannot be reached, the tick writes no keep and says so on the
   row (`game_kept`); the host's launcher still keeps the game before its clone.
+- **the-seconds-before-a-continuation-starts.** A stopped visit's continuation (the tick's carry step) is kept from its
+  launch on the run's machine, after that machine's `./sync` (about 10 s), not from the tick's decision.
 - **the-seconds-before-a-remote-walk-look-starts.** A walk look on another machine's game is kept from its start there
   (after `./sync`), not from the tick's choice.
 - **a-launcher-killed-between-its-unit-and-the-unit-name.** Its keep reads its launcher dead and ends; the run then
@@ -76,6 +78,10 @@ temporary file stands in for; no game, bridge or unit is needed to decide it.
 - **each-launch-that-names-a-game-keeps-it.** `detached_helper.keep_chosen_game` keeps the named game for the launch's
   attempt and puts that attempt in the env the unit carries, keeps the attempt a launcher chose before it, drops the
   keep of a launch that failed, and keeps nothing for a launch that names no game.
+- **the-keep-comes-first-of-the-launch.** `detached_helper.launch` keeps the named game before any other step of the
+  launch (the ledger read, the origin gate, the clone hold: 18 s on 2026-12-14, when a testq job took Steve2 at 9:50:41
+  AM PST, 13 s after a continuation's launch began and 5 s before its keep), passes the attempt to those steps, and
+  drops the keep when the launch is refused.
 - **the-dispatch-step-keeps-before-it-files.** The in-game launch of `execute` keeps its chosen game before
   `launch_counted` files the item, passes the attempt to the run (`RM_ATTEMPT_ID`), and drops the keep when no run
   started; a launch stand-in keeps nothing live.

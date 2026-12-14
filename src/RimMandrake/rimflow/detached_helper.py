@@ -2598,14 +2598,22 @@ def launch(seat, item, brief, model, max_s, budget, now=None, runner=subprocess.
     except Exception as e:  # noqa: BLE001  a preflight that cannot load never stops a launch
         pf = _NoShadow("%s: %s" % (type(e).__name__, e))
     code, text = 1, ""
+    # the game it names is kept for this attempt first, before any other step of the launch (18 s of ledger read,
+    # origin gate and clone hold came before it: a testq job took Steve2 inside them, 9:50:41 AM PST 2026-12-14)
+    kept, keep_notes = None, []
+    if runner is subprocess.run:    # a test's fake runner never writes a live game's keep (keep_chosen_game's own test)
+        env, kept = keep_chosen_game(env, item, keep_notes)
     try:
         code, text = _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, sleep, events_dir,
                              skip_launch_checks, pf, env, resume=(resume_session, projects), extra=extra, admit=admit)
     finally:
+        if kept and code != 0:      # no run will take it: the game is free again at once
+            kept["unkeep"]()
         try:
             tail = pf.finish()
         except Exception as e:  # noqa: BLE001
             tail = "preflight did not run (%s: %s); the launch carries on" % (type(e).__name__, e)
+    text = "\n".join([text] + keep_notes) if keep_notes else text
     # a refusal's text stays exactly the gate's own (its line is still in runs.jsonl); a launch shows the preflight's lines
     text = (text + "\n" + tail) if tail and code == 0 else text
     warn = skill_path_warning(brief) if code == 0 else None     # last, so it is the line a launcher's eye lands on
@@ -2675,23 +2683,15 @@ def _launch(seat, item, brief, model, max_s, budget, now, runner, known, clone, 
     held = hold_until_returned(dest, runner, sleep, now, kept_ok=bool(clone), notes=notes)
     if held:
         return 2, held
-    kept = None
-    if runner is subprocess.run:    # a test's fake runner never writes a live game's keep (keep_chosen_game's own test)
-        env, kept = keep_chosen_game(env, item, notes)
-    code = 1
-    try:
-        with clone_lock(dest):
-            code, text = _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest,
-                                        skip_launch_checks, pf, env, resume=resume, extra=extra, admit=admit)
-    finally:
-        if kept and code != 0:      # no run will take it: the game is free again at once
-            kept["unkeep"]()
+    with clone_lock(dest):
+        code, text = _launch_locked(seat, item, brief, model, max_s, budget, now, runner, clone, dest, skip_launch_checks,
+                                    pf, env, resume=resume, extra=extra, admit=admit)
     return code, "\n".join([text] + notes) if notes else text
 
 
 def keep_chosen_game(env, item, notes, gl=None):
     """A launch that names a game (RM_GAME_INSTANCE: the Dispatch step's choice, a walk look's, a hand launch's) keeps
-    it for this launch attempt before the clone is made, so no other taker wins it before the run's first take
+    it for this launch attempt first of all its steps (launch), so no other taker wins it before the run's first take
     (driver_lock.keep_for_run; RIMMANDRAKE_THE_GAME_THE_DISPATCH_STEP_CHOSE_FOR_A_RUN: Steve2 was taken 9 s after this
     launch began, and the run found no game). The attempt (RM_ATTEMPT_ID) is set in env so the unit carries it.
     -> (env, {game, attempt, unkeep} or None). A keep that cannot be written is a note; the launch goes on."""
