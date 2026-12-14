@@ -47,7 +47,7 @@ By tool family: Git, publish and clones · Ledger, rimflow, handoffs and lessons
   `verified_pointer.py sync` writes the pointer's bytes over every code file that changed after the pointer, so the
   timers run tested code (owner card 2026-12-04, "Land first, pointer guards").
   - Read `python3 src/RimMandrake/Utils/verified_pointer.py show <clone>` before you call such a file stale. Its
-    `overlaid` and `runs old code` lines name the held files, and the journal line `verified_pointer: <clone> runs the
+    `overlaid` and `runs old code` lines name the held files, and the systemd user journal line (`journalctl --user`) `verified_pointer: <clone> runs the
     code of <sha> (N path(s) overlaid)` gives the count at each sync.
   - `git checkout HEAD -- <paths>` on overlaid files makes the timers run code that the tip check has not passed. The
     next sync writes the overlay again.
