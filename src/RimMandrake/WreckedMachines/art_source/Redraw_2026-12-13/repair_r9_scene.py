@@ -36,6 +36,8 @@ def main():
         sys.path.insert(0, str(p))
     import reviewmap
     import game_paths
+    import validation as V
+    import walk_build as W
     old_out = REPO / 'Transient/wreckedmachines_redraw/20261213_181912_522bc6f3'
     record = json.loads((old_out / 'rotation_walk.json').read_text())
     out = old_out.parent / '20261213_R9_scene_repair'
@@ -79,8 +81,10 @@ def main():
     x, z, w, h = new['rect']
     r = ','.join(map(str, new['rect']))
     b.call('jawa/set_roof_batch', ops='None:' + r)
-    b.call('jawa/set_terrain_batch', ops='VFEF_FactoryFloor:' + r)
+    floor_stage = W._Stage(b, (125, 125))
+    V._floor(floor_stage, V.FACTORY_FLOOR, x, z, w, h)
     receipt['new_placement'] = place_grid(b, new)
+    V._floor(floor_stage, V.FACTORY_FLOOR, x, z, w, h)
     receipt['calls'] = list(b.calls)
     (out / 'repair_identity.json').write_text(json.dumps(receipt, indent=2) + '\n')
     # Exact owned IDs only. No rectangle Building deletion can touch the protected monolith.
