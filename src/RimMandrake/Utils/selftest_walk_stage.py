@@ -1062,28 +1062,34 @@ def t_a_bare_wsl_path_still_finds_windows_python():
 
         def fake_run(argv, **kw):
             seen["argv"] = argv
-            seen["env"] = kw.get("env") or {}
+            env = kw.get("env") or {}
+            seen["env"] = {key: env[key] for key in ("PATH", "WSL_INTEROP") if key in env}
             seen["stdin"] = kw.get("stdin")
             with open(os.path.join(out_dir, "result_probe.json"), "w", encoding="utf-8") as f:
                 json.dump({"ok": True, "running": ["ludeon.rimworld"]}, f)
             return subprocess.CompletedProcess(argv, 0, "", "")
 
-        buf = io.StringIO()
-        with patch.dict(os.environ, {"PATH": "/usr/bin:/bin"}, clear=False), \
-                patch.object(W, "windows_python", lambda *a, **k: (fake_py, True)), \
-                patch.object(W, "windows_interop", lambda *a, **k: ("/run/WSL/9_interop", True)), \
-                patch.object(W, "_win", lambda p: p), \
-                patch.object(W.subprocess, "run", side_effect=fake_run), \
-                patch.object(sys, "stdout", buf):
-            os.environ.pop("WSL_INTEROP", None)
-            got = R.phase({"do": "probe"})
-        check("phase_repairs_bare_wsl_path_and_interop",
-              got.get("ok") is True and seen.get("argv", [None])[0] == fake_py
-              and win_apps in str(seen.get("env", {}).get("PATH", "")).split(":")
-              and seen.get("env", {}).get("WSL_INTEROP") == "/run/WSL/9_interop"
-              and seen.get("stdin") == subprocess.DEVNULL
-              and "NOTE (form, repaired):" in buf.getvalue(),
-              (got, seen, buf.getvalue()))
+        for name, path, repaired_path in (
+            ("phase_repairs_bare_wsl_path_and_interop", "/usr/bin:/bin", True),
+            ("phase_repairs_interop_with_python_already_on_path", win_apps + ":/usr/bin", False),
+        ):
+            seen.clear()
+            buf = io.StringIO()
+            with patch.dict(os.environ, {"PATH": path}, clear=False), \
+                    patch.object(W, "windows_python", return_value=(fake_py, repaired_path)), \
+                    patch.object(W, "windows_interop", return_value=("/run/WSL/9_interop", True)), \
+                    patch.object(W, "_win", lambda p: p), \
+                    patch.object(W.subprocess, "run", side_effect=fake_run), \
+                    patch.object(sys, "stdout", buf):
+                os.environ.pop("WSL_INTEROP", None)
+                got = R.phase({"do": "probe"})
+            check(name, got.get("ok") is True and seen.get("argv", [None])[0] == fake_py
+                  and win_apps in seen.get("env", {}).get("PATH", "").split(":")
+                  and seen.get("env", {}).get("WSL_INTEROP") == "/run/WSL/9_interop"
+                  and seen.get("stdin") == subprocess.DEVNULL
+                  and any(line.startswith("NOTE (form, repaired):") and "WSL_INTEROP" in line
+                          for line in buf.getvalue().splitlines()),
+                  str((got, seen, buf.getvalue())))
 
         # When no python.exe exists anywhere, Run.phase still stops with EX_BLIND (exit 2).
         with patch.object(W, "windows_python", lambda *a, **k: (None, False)), \
