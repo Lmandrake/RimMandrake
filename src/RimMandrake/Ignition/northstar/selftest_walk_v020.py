@@ -203,10 +203,16 @@ def ash_storm_and_incoming_cases():
     fs_in = TimedSession()
     got_in, _clock = dense.collect_all(fs_in, [WI], real_run=fs_in.play, margin=W.MARGIN)
     case("wk_incoming_fire runs with no error", not got_in[WI.SCENE][2], got_in[WI.SCENE][2])
-    grass_defs = sorted({spec.get("thing") for _a, (grp, spec) in fs_in.specs.items()
-                         if grp == "things" and str(spec.get("thing", "")).startswith("Plant_")})
-    case("wk_incoming_fire stages tall grass so all three patches read clearly at station scale",
-         grass_defs == ["Plant_TallGrass"], grass_defs)
+    plants = [(spec["thing"], spec["at"]) for group, spec in fs_in.specs.values()
+              if group == "things" and str(spec.get("thing", "")).startswith("Plant_")]
+    grass_cells = sorted(cell for _, at in plants for cell in ([at] if isinstance(at, tuple) else at))
+    want_grass = sorted((x, z) for xs, zs in ((range(6, 15), range(6, 15)),
+                                             (range(25, 29), range(6, 15)),
+                                             (range(6, 15), range(20, 29)))
+                        for x in xs for z in zs)
+    case("wk_incoming_fire stages tall grass in all three patches",
+         all(plant == "Plant_TallGrass" for plant, _ in plants) and grass_cells == want_grass,
+         (sorted({plant for plant, _ in plants}), len(grass_cells), len(want_grass)))
 
 
 def main():
@@ -229,11 +235,13 @@ def main():
     winds = []
     for m in wk:
         one, _ = run([m])
-        for _spec_alias, (group, spec) in one.specs.items():
-            if group == "things" and "WindScript" in str(spec.get("thing")) and m.SCENE != "wk_incoming_fire":
-                winds.append((m.SCENE, spec["thing"]))
+        staged = [spec["thing"] for group, spec in one.specs.values()
+                  if group == "things" and "WindScript" in str(spec.get("thing"))]
+        expected = ["RM_IgnitionFixture_WindScript_TurnNorth"] if m.SCENE == "wk_incoming_fire" else []
+        if staged != expected:
+            winds.append((m.SCENE, staged, expected))
         winds += [(m.SCENE, w) for _t, v, w in wk_acts(one) if v == "place" and "WindScript" in str(w)]
-    case("no wk_ member places a wind of its own (wk_incoming_fire keeps the walk's TurnNorth)", not winds, winds)
+    case("wk_incoming_fire stages exactly one TurnNorth and no wk_ member adds another wind script", not winds, winds)
 
     import sc_incoming_fire_upwind as SI
     import dn_turn_north as D

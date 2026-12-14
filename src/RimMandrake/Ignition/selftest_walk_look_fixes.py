@@ -102,8 +102,11 @@ def check_fixtures():
             continue
         tex = (td.findtext("graphicData/texPath") or "").strip()
         dt = (td.findtext("drawerType") or "").strip()
-        if tex != "Things/Building/Misc/PartySpot" or dt in ("", "None"):
-            bad_visible.append("%s: tex=%r drawerType=%r" % (name, tex, dt))
+        graphic = (td.findtext("graphicData/graphicClass") or "").strip()
+        color = (td.findtext("graphicData/color") or "").strip()
+        if (tex != "Things/Building/Misc/PartySpot" or dt in ("", "None")
+                or graphic != "Graphic_Single" or color != "(0.55, 0.85, 1.0)"):
+            bad_visible.append("%s: tex=%r drawerType=%r graphicClass=%r color=%r" % (name, tex, dt, graphic, color))
     check("user_spawned_storm_fixtures_keep_partyspot", not bad_visible, bad_visible)
 
 
@@ -141,7 +144,7 @@ def check_walk_stage_prose():
           "open entry" not in s1_low and "open entry" not in s1["test_now"].lower(),
           s1["look"])
     check("station1_whole_fire_names_ash_fall_and_no_marked_stack",
-          "marked steel stack" not in s1_low and "148, 15" in s1["look"],
+          "marked steel stack" not in s1_low and "ash fall at (148, 15) drift east" in s1_low,
           s1["look"])
 
     s3 = by_name["Ash"]["look"].lower()
