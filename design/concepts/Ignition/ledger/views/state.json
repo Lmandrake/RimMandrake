@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "bcb1858eff43ffb034439db51112e8d9424ca2d5eac48744ba96daf812ff24e4",
+  "body_sha256": "a06007eef0495ae5f28b3a17773411229637874d12f74934cfcdac58e2b54595",
   "reducer": 1,
   "shards": {
    "BACKFILL": 56743,
@@ -27,7 +27,7 @@
    "HOLDER.run-1797244683": 1553,
    "HOLDER.run-1797250928": 1575,
    "HOLDER.run-1797259660": 1649,
-   "HOLDER.run-1797265538": 560,
+   "HOLDER.run-1797265538": 1523,
    "STEWARD": 1256
   }
  },
@@ -288,11 +288,11 @@
   },
   "causes": {},
   "checkpoint": {
-   "by": "HOLDER.run-1797259660",
-   "done": "Fixed 9 walk_look_arrival_1 defects at 713433ca7557 (+ fresh_reader repair 01654913f15f, DLL e6e211ce9a6b): shut-room haze isolation, blast built-floor soot/ash + char/smudge contrast + 4x4 PavedTile, warm flight-clamped ember smoke, organic fire-start mark scorch, walk_stage.json; fresh_reader sealed afaabb4e08a6",
-   "next": "Dispatch tick re-stages and re-judges Ignition walk on build e6e211ce9a6b97ee7d6162fd5456cf53b65e187b7997f33a5991cfb4356ddd22 while Ignition stays at his_walk",
-   "ruled_out": "6 vanilla/judge defect lines (St2 Plumes 6AM room SunShadows, St3 Ash south+north vanilla SectionLayer_Sand 3x3 blocks, St1 Adèle GameFont.Tiny kerning, St1 Soil FadeRough overlap over TileGranite, St1 Steel stackCount=1) filed in RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_VANILLA_FAULTS_RUN_FOUR",
-   "ts": "2026-12-14T15:42:29Z"
+   "by": "HOLDER.run-1797265538",
+   "done": "Fixed 9 walk_look_arrival_1 Run 5 defects + play_zoom retry at e18047bb2ff8 (reader test c83bd39a61d0, DLL e023d4bc68d1): ember lift/smoke, dusk smoke+crest-over-crevice+campfire, dark fire-start mark, Blast FLOOR_RECT+ash, Whole fire FAR_FULL; seal 7721fcec8cea",
+   "next": "Dispatch tick re-stages and re-judges Ignition walk on build e023d4bc68d1bb1a8901d691aacb33bcfa1d0faee0384376715e8e45ecc56f6b while Ignition stays at his_walk",
+   "ruled_out": "1 vanilla/judge defect (St6 Blast t31_x17_z66.png vertical cut at x=18.79 is vanilla SectionLayer_SunShadows cast +7.79,-2.0 from shed east wall x=11.0) filed in RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_DUSK_SHADOW_RUN_FIVE",
+   "ts": "2026-12-14T17:22:46Z"
   },
   "decisions": {
    "finding:RIMMANDRAKE_BRING_IGNITION_EXPLORATION_TO_HIM_THEN_NARROW_TOGETHER": {
@@ -384,7 +384,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 310,
+  "events": 311,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -742,7 +742,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T17:15:25Z",
+   "last": "2026-12-14T17:22:46Z",
    "lease": "run-1797265538",
    "released": false,
    "token": 28
