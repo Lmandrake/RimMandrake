@@ -22,7 +22,9 @@ open(os.environ["BT_COUNT"], "a").write("x")
 with open(os.environ["BT_ARGV"], "w") as f:
     f.write(" ".join(sys.argv[1:]))
 if os.path.exists(os.environ["BT_FAIL"]):
-    print("CS0103"); sys.exit(1)
+    with open(os.environ["BT_FAIL"]) as f:
+        print(f.read().strip())
+    sys.exit(1)
 h = CI.srchash_worktree(os.environ["BT_REPO"])
 if os.path.exists(os.environ["BT_WRONG"]):
     h = "0" * 64
@@ -284,7 +286,7 @@ def t_a_failed_builds_output_outlives_the_next_build(failed_rec):
     read. The path that the failed record names keeps the failed build's output."""
     named = failed_rec.get("log") or ""
     kept = open(named).read() if os.path.isfile(named) else ""
-    check("CS0103" in kept and named in failed_rec["reason"],
+    check("CS0246" in kept and named in failed_rec["reason"],
           "a failed build's output outlives the next build, at the path its reason names: %s %r" % (named, kept[-80:]))
 
 
@@ -474,19 +476,22 @@ def main():
 
     # ---------------------------------------------- failures hold, and say so
     commit(tool, "class D {}\n")
-    open(flags["fail"], "w").close()
+    with open(flags["fail"], "w") as f:
+        f.write("CS0103\n")
     rec = C.run_pass()
     check(rec["state"] == "failed" and "build.py exit 1" in rec["reason"] and count("count") == 4, "a failed build: %s" % rec)
     check("failed" in (T.companion_hold() or ""), "a failed build holds the filler")
-    failed_rec = rec
     rec = C.run_pass()
     check(rec["state"] == "failed" and count("count") == 4, "not rebuilt every tick")
     since = rec["since"]
     ls = W.lane_state(time.time(), ["Mock"])
     check(ls["state"] == "IDLE_EMPTY" and "filler held" in ls["reason"] and ls["fault_at"] == since + W.COMPANION_GRACE_S,
           "the steward reads a held filler as a fault after a grace: %s" % ls["reason"][:60])
+    with open(flags["fail"], "w") as f:
+        f.write("CS0246\n")
     rec = C.run_pass(time.time() + C.RETRY_S + 1)
     check(rec["state"] == "failed" and count("count") == 5, "retried after RETRY_S")
+    failed_rec = rec
     os.remove(flags["fail"])
     open(flags["wrong"], "w").close()
     rec = C.run_pass(time.time() + 2 * C.RETRY_S + 2)
