@@ -13346,3 +13346,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `bb750d43a -> 8f798f4fd`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES`, step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 3 left of 2679 matched`: `design/specs/2026-11-19-consumable-readers/boundary.md`, `design/specs/2026-11-19-void-counters/boundary.md`, `design/specs/2026-12-10-quiet-range/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE three-boundary-pages (3 files)   Sun Dec 13 16:46:00 PST 2026
+- files: design/specs/2026-11-19-consumable-readers/boundary.md, design/specs/2026-11-19-void-counters/boundary.md, design/specs/2026-12-10-quiet-range/boundary.md
+- result: CLEAN
+- what: Read all three boundary pages whole beside their code and tests. Verified boundary_check.py on consumable-readers (10/10), void-counters (19/19), and quiet-range (14/14). Ran selftest_pipeline_control.py (0 fail), selftest_void_counters.py (102/102), selftest_stage_map_terrain.py (13/13), selftest_scene_range.py (67/67), selftest_scene_modcheck.py (17/17), and selftest_live_range_order.py (8/8). Also ran selftest_utilitycreatures_range.py (8/8), selftest_ignition_range.py (26/26), selftest_wm_range.py (16/16), and selftest_direct_sun_range.py (7/7). Checked walk_look._malformed_limit, role_launch.judge_wait, role_launch.stage5_judge, coverage_judge.plan, stage_map.py, range_live.py, scene_range.py, and scene_modcheck.py against all promises. Found no broken promise, test gap, wrong page claim, or waste. Marked all three boundary pages clean (RESULT: 4 left of 2682 matched after upstream moved).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
