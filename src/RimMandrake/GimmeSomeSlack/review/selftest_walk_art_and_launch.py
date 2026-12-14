@@ -58,6 +58,14 @@ class WalkArtAndLaunch(unittest.TestCase):
         off[north - 3:north, 63:66] = off[north, 64]
         out = masks.masked(off, masks.E | masks.W, cuts, ref=on)
         self.assertFalse(out[north - 3:north, 63:66, 3].any())
+        for name, region in (
+            ("body", np.s_[60:68, 60:68]),
+            ("west stub", np.s_[54:74, :cuts[masks.W] + 1]),
+            ("east stub", np.s_[54:74, cuts[masks.E]:]),
+        ):
+            opaque = off[region][:, :, 3] > 20
+            self.assertTrue(opaque.any(), f"fixture has no opaque {name} pixels")
+            self.assertTrue((out[region][:, :, 3][opaque] > 20).all(), f"mask removes opaque {name} pixels")
 
     def test_green_junction_copied_into_blue_is_stale(self):
         recolor = load(MOD.parent / "Utils/mockups/messy_conduit/recolor_extcord_pieces.py")

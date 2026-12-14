@@ -263,12 +263,14 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             var tips = new List<P2> { new P2(180.1, 38.2), new P2(180.5, 38.3), new P2(180.9, 38.2) };
             var basePt = new P2(180.5, 35.5);
             var toward = new P2(168.5, 35.5);
-            int doubleKnots = 0;
+            int doubleKnots = 0, measured = 0;
             for (int seed = 1; seed <= 20; seed++)
             {
+                int measuredThisSeed = 0;
                 foreach (FallenLay lay in AerialMath.LayFallenStrands(tips, basePt, toward, 12.6, seed * 37, 3, (x, z) => true))
                 {
                     if (lay.GroundFrom < 0 || lay.Pts.Count < 6) continue;
+                    measuredThisSeed++;
                     // Measure total absolute winding on the ground stretch
                     double wind = 0;
                     for (int i = Math.Max(1, lay.GroundFrom); i + 1 < lay.Pts.Count; i++)
@@ -281,8 +283,10 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     // A double-wrap knot winds >= 4*pi (720 deg); single loose coil + gentle bends stays well under 3.8*pi
                     if (wind > 3.8 * Math.PI) doubleKnots++;
                 }
+                measured += measuredThisSeed;
+                Check(measuredThisSeed == 3, $"fallen wire seed {seed * 37}: measured {measuredThisSeed} grounded strands (want 3)");
             }
-            Check(doubleKnots == 0, $"fallen wires on open ground form no double-wrap knots ({doubleKnots} of 60 strands > 1.9 full turns)");
+            Check(doubleKnots == 0, $"fallen wires on open ground form no double-wrap knots ({doubleKnots} of {measured} strands > 1.9 full turns)");
         }
 
         private static void CheckShockFloorAndMaterialsBinding()

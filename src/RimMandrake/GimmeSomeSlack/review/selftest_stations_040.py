@@ -101,7 +101,9 @@ def check_station9_smoke_settled():
     bridge = RecordingBridge()
     with redirect_stdout(StringIO()):
         station.stage(bridge)
-    cut_idx = next(i for i, (k, v) in enumerate(bridge.events) if k == "ap" and v.startswith("cut:"))
+    cut_idx = next((i for i, (kind, command) in enumerate(bridge.events)
+                    if kind == "ap" and command in ("cut:1,2", "cut:2,1")), None)
+    assert cut_idx is not None, "Station 9 must cut the span between its retraction masts"
     post_cut_ticks = sum(v for k, v in bridge.events[cut_idx + 1:] if k == "ticks")
     assert post_cut_ticks >= 200, f"Station 9 must advance >=200 ticks after cut so explosion smoke clears (got {post_cut_ticks})"
 

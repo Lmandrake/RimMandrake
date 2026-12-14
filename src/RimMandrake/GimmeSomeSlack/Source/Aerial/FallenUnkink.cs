@@ -16,7 +16,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// only a wall leaves no room. The touchdown index follows the arc it had.</summary>
         public static void Polish(FallenLay lay, Func<int, int, bool> walkable)
         {
-            if (lay.Pts.Count < 6 || lay.GroundFrom < 1) return;
+            if (lay.Pts.Count < 3 || lay.GroundFrom < 1) return;
             var air = new HashSet<long>();
             for (int i = 0; i <= lay.GroundFrom; i++) air.Add(K((int)Math.Floor(lay.Pts[i].X), (int)Math.Floor(lay.Pts[i].Z)));
             const double wallMargin = 0.13;
@@ -27,6 +27,25 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 return okGround(new P2(v.X, v.Z)) || air.Contains(K(x, z));
             };
             var pts = lay.Pts.Select(p => new V2(p.X, p.Z)).ToList();
+            if (pts.Count < 6)
+            {
+                // Subdivide the original segments so the sparse lay keeps its bends and its touchdown sample.
+                double step = Math.Min(CordShapeAudit.KinkStep, Geo.Length(pts) / 5);
+                if (step <= 1e-9) return;
+                var dense = new List<V2> { pts[0] };
+                int touchdown = lay.GroundFrom;
+                for (int i = 1; i < pts.Count; i++)
+                {
+                    V2 segment = pts[i] - pts[i - 1];
+                    int steps = (int)Math.Ceiling(segment.Len / step);
+                    for (int j = 1; j < steps; j++)
+                        dense.Add(pts[i - 1] + segment * ((double)j / steps));
+                    dense.Add(pts[i]);
+                    if (i == touchdown) lay.GroundFrom = dense.Count - 1;
+                }
+                pts = dense;
+                lay.Pts = pts.Select(v => new P2(v.X, v.Z)).ToList();
+            }
             if (CordShapeAudit.Kinks(pts, null).Count > 0)
             {
                 double[] cum0 = Geo.CumLen(pts);

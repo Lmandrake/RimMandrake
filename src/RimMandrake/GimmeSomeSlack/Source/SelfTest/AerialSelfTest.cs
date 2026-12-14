@@ -1136,8 +1136,25 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 + CordShapeAudit.ForceNear + " cell, or the same lay without the wall reads none): " + unforced + " unforced of " + walledV + (unforced > 0 ? "; one at " + whereW : ""));
         }
 
+        private static void SparseFallenTouchdown()
+        {
+            var sparse = new FallenLay
+            {
+                Pts = new List<P2> { new P2(10, 14), new P2(10, 10.05), new P2(10, 10), new P2(10.05, 10), new P2(14, 10) },
+                GroundFrom = 2,
+                Tip = new P2(14, 10)
+            };
+            FallenUnkink.Polish(sparse, (x, z) => true);
+            double sparseTurn = TouchTurn(sparse).deg;
+            C(sparseTurn <= TouchPassDeg && P2.Dist(sparse.Pts[0], new P2(10, 14)) < 1e-9
+                && P2.Dist(sparse.Pts[sparse.Pts.Count - 1], sparse.Tip) < 1e-9
+                && P2.Dist(sparse.Pts[sparse.GroundFrom], new P2(10, 10)) < 0.5,
+                $"T_FALLEN_TOUCHDOWN_ROUND sparse open lay keeps its ends and rounds near touchdown ({sparseTurn:0.0} deg)");
+        }
+
         private static void Fallen()
         {
+            SparseFallenTouchdown();
             FallenTouchdown();
             FallenTouchdownRound();
             Func<int, int, bool> open = (x, z) => true;

@@ -323,7 +323,43 @@ def t_s12e():
         check("S12e " + label, rows[0]["status"] == expected, rows[0])
 
 
-for t in (t_91, t_92_93_98, t_94_95, t_97, t_m12, t_m21, t_fw, t_s12e):
+def t_shock_defaults():
+    from contextlib import ExitStack
+    from unittest.mock import patch
+    from selftest_gss_look_scenes import S, V
+
+    class EndOfSetup(Exception):
+        pass
+
+    class Bridge:
+        def __init__(self, reach):
+            self.reach, self.on = reach, True
+
+        def call(self, tool, **kwargs):
+            assert tool == "jawa/mod_settings_field"
+            return {"value": self.reach if kwargs["field"] == "shockReach" else self.on}
+
+    def change_settings(bridge, _validator, _rows):
+        bridge.reach, bridge.on = "All", True
+
+    for reach, on, expected in (("OnlyDownedLines", False, "FAIL"), ("All", True, "PASS")):
+        bridge, rows = Bridge(reach), []
+        bridge.on = on
+        with ExitStack() as stack:
+            for name in ("slack_and_shapes", "doorway", "cut_ends", "joints", "restring", "floor_end_shock"):
+                stack.enter_context(patch.object(S, name))
+            stack.enter_context(patch.object(S, "dead_wire", side_effect=change_settings))
+            stack.enter_context(patch.object(S, "_site", side_effect=EndOfSetup))
+            try:
+                S.run(bridge, V, rows)
+            except EndOfSetup:
+                pass
+        got = [(row["id"], row["status"]) for row in rows]
+        check("shock defaults read before scene settings writes", got == [
+            ("SC_shock_reach_default_all", expected), ("SC_shock_switch_default_on", expected)], got)
+
+
+for t in (t_91, t_92_93_98, t_94_95, t_97, t_m12, t_m21, t_fw, t_s12e, t_shock_defaults):
     try:
         t()
     except Exception as e:      # noqa: BLE001 - an import failure is a red test

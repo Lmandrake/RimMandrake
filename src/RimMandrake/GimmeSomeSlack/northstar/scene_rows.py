@@ -589,12 +589,7 @@ def deck_cord_per_value(B, V, run_collapse=None):
     return st, ("MOD" if st != "UNMEASURED" else "SITE"), {"seen": seen, "want": DECK_WANT, "collapseRows": raw}
 
 
-def shock_reach(B, V, rows):
-    """sc_shock_reach (leaves shock_reach_setting, shock_switch_plain): the defaults are switch on, reach All; per setting, the floor
-    end bites only under All, a live fallen wire under All and Only downed lines, nothing with the switch off; switched on again,
-    the reach chosen before holds (read back and bitten); no restart between settings. The FlowWorks deck cord half runs on the
-    gimmesomeslack_flowworks tier (FlowWorks' lines_proof collapse row, under each setting)."""
-    x, z = SC0
+def _shock_defaults(B, V, rows):
     tn = "RimMandrake.GimmeSomeSlack.Aerial.AerialSettings"
     got = B.call("jawa/mod_settings_field", typeName=tn, action="get", field="shockReach") or {}
     on0 = B.call("jawa/mod_settings_field", typeName=tn, action="get", field="shockOn") or {}
@@ -602,6 +597,17 @@ def shock_reach(B, V, rows):
           "MOD" if got.get("value") else "HARNESS", {"read": got, "note": "read before any poke; a fresh settings file is a SITE fact"})
     V.row(rows, "SC_shock_switch_default_on", "PASS" if str(on0.get("value")) == "True" else "FAIL" if on0.get("value") is not None else "UNMEASURED",
           "MOD" if on0.get("value") is not None else "HARNESS", {"read": on0, "note": "read before any poke; a fresh settings file is a SITE fact"})
+
+
+def shock_reach(B, V, rows, *, read_defaults=True):
+    """sc_shock_reach (leaves shock_reach_setting, shock_switch_plain): the defaults are switch on, reach All; per setting, the floor
+    end bites only under All, a live fallen wire under All and Only downed lines, nothing with the switch off; switched on again,
+    the reach chosen before holds (read back and bitten); no restart between settings. The FlowWorks deck cord half runs on the
+    gimmesomeslack_flowworks tier (FlowWorks' lines_proof collapse row, under each setting)."""
+    x, z = SC0
+    tn = "RimMandrake.GimmeSomeSlack.Aerial.AerialSettings"
+    if read_defaults:
+        _shock_defaults(B, V, rows)
     _site(B, V)
     B.ap("set:fallenWireKnockback=0")
     ends = _cut_run(B, V, z)
@@ -796,6 +802,7 @@ def end_kind_and_slope(B, V, rows):
 
 
 def run(B, V, rows):
+    _shock_defaults(B, V, rows)
     slack_and_shapes(B, V, rows)
     doorway(B, V, rows)
     cut_ends(B, V, rows)
@@ -803,7 +810,7 @@ def run(B, V, rows):
     restring(B, V, rows)
     dead_wire(B, V, rows)
     floor_end_shock(B, V, rows)
-    shock_reach(B, V, rows)
+    shock_reach(B, V, rows, read_defaults=False)
     cords_under_items(B, V, rows)
     end_kind_and_slope(B, V, rows)
     B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % SITE, categories="All")
