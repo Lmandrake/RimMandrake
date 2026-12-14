@@ -608,6 +608,8 @@ GPT_PRERELEASE_FIX_SHAPES = [
     ("B25 unknown command keeps valid JSON", "GimmeSomeSlackProbe.cs", "\",\\\"error\\\":\\\"unknown command\\\"}\";"),
     ("B26 census lists list settings by element", "GimmeSomeSlackProbe.cs", ".Select(f => J.S(f.Name) + \":\" + SettingJson(f.GetValue(null)))"),
     ("C17 ground counts per map", "Aerial/AerialProbe.cs", "comp.groundPrinted.Values.Sum(v => v.verts)"),
+    ("aerial census excludes planned links and unlinks from spansCut", "Aerial/AerialProbe.cs",
+     "if (l.state == SpanState.Up) up++; else if (l.state == SpanState.Cut) cut++;"),
     ("D12 placement made nothing is a failure", "Aerial/ConduitStyleProbe.cs", "if (made == null) return AerialProbe.Fail(cmd,"),
     ("D14 cline refuses an unequal diagonal", "Aerial/ConduitStyleProbe.cs", "ConduitStyles.StraightOrDiagonal(b.x - a.x, b.z - a.z)"),
     ("D8 a modded conduit joins a run without becoming a member", "Aerial/ConduitStyles.cs", "if (x == seed || !isBridgeConduit(x)) res.Add(x);"),

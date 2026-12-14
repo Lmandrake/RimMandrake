@@ -381,7 +381,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 var links = new List<string>();
                 foreach (SpanLink l in a.links)
                 {
-                    if (l.state == SpanState.Up) up++; else cut++;
+                    if (l.state == SpanState.Up) up++; else if (l.state == SpanState.Cut) cut++;
                     links.Add("{\"other\":" + (l.other?.thingIDNumber ?? -1) + ",\"state\":" + S(l.state.ToString()) + ",\"hp\":" + F(l.hp) + "}");
                 }
                 var fl = new List<string>();
