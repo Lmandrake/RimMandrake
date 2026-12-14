@@ -1209,7 +1209,7 @@ def wall_lamp_layout():
     lay = {"wall": _line(x + 2, z + 8, x + 24, z + 8) + _line(x + 26, z + 2, x + 26, z + 7),
            "cord": _line(x + 2, z + 6, x + 24, z + 6),
            "each": {(x + 3 + 4 * i, z + 7): look for i, look in enumerate(LOOK_NAMES)},
-           "follow": (x + 21, z + 7), "stand": (x + 18, z + 5),
+           "follow": (x + 21, z + 7), "stand": (x + 17, z + 5),
            # built in the line's look from the build menu, then given its own look by its Restyle button (clamp)
            "button": ((x + 19, z + 7), "Scrapper"),
            "facing": {(x + 25, z + 4): "Futuristic", (x + 27, z + 4): "Industrial", (x + 6, z + 9): "Modern"},

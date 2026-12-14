@@ -94,7 +94,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             Span = def.Span;
             Fallen = Span;
             PlannedSpan = Tiled(def.SpanPath, new Color(0.55f, 0.85f, 1f, 0.42f), overhead: true) ?? Span;
-            Shadow = Tiled(AerialDir + "SpanShadow", new Color(1f, 1f, 1f, 0.32f)) ?? Tiled(Dir + "StrandShadow", new Color(1f, 1f, 1f, 0.45f));
+            Shadow = Tiled(AerialDir + "SpanShadow", new Color(0f, 0f, 0f, 0.24f)) ?? Tiled(Dir + "StrandShadow", new Color(0f, 0f, 0f, 0.32f));
             Texture2D glow = RimMandrake.GimmeSomeSlack.SafeTex.Get(Dir + "SparkGlow", false);
             Glow = glow != null ? MaterialPool.MatFrom(new MaterialRequest(glow, ShaderDatabase.MoteGlow)) : null;
             FrayLive = CordMaterials.Decal(RimMandrake.GimmeSomeSlack.Core.DecalKind.FrayLive) ?? Plain(Dir + "EndFrayed_Live", Color.white);
@@ -252,9 +252,10 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             ThingDef d = a?.parent?.def;
             if (d == null) return r;
             if (BracketInsulator(a) is Vector2 bi) { r.Add(new P2(bi.x, bi.y)); return r; }
-            if (AerialStyles.TryLookup(InsulatorTable, LookOf(a), d.defName, out Vector2[] xs) && xs.Length > 0)
+            string look = LookOf(a);
+            if (AerialStyles.TryLookup(InsulatorTable, look, d.defName, out Vector2[] xs) && xs.Length > 0)
             {
-                foreach (Vector2 v in xs) r.Add(AerialMath.SeatOnInsulator(new P2(v.x, v.y)));
+                for (int i = 0; i < xs.Length; i++) r.Add(AerialMath.SeatOnInsulator(new P2(xs[i].x, xs[i].y), look, i));
                 return r;
             }
             float s = a.Ext?.insulatorSpread ?? 0f, z = AttachZ(a);
@@ -324,7 +325,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             string key = texPath;
             if (topMats.TryGetValue(key, out Material m)) return m;
             Texture2D tex = RimMandrake.GimmeSomeSlack.SafeTex.Get(texPath, true);
-            m = tex == null ? null : MaterialPool.MatFrom(new MaterialRequest(tex, ShaderDatabase.Transparent, c) { renderQueue = OverheadQueue });
+            m = tex == null ? null : MaterialPool.MatFrom(new MaterialRequest(tex, ShaderDatabase.Transparent, c) { renderQueue = OverheadQueue + 1 });
             topMats[key] = m;
             return m;
         }

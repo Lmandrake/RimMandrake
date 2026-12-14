@@ -1009,7 +1009,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     return q == home || q == wallAt || dr.Contains(q) || pg.WalkableFast(q);
                 };
             }
-            FallenLay lay = AerialMath.LayFootDrop(foot, from, d.thingIDNumber, walk);
+            P2? exitDir = null;
+            if (d is Building_PowerSwitch && d.Spawned)
+            {
+                int dx = a.Position.x - d.Position.x, dz = a.Position.z - d.Position.z;
+                if (Math.Abs(dx) + Math.Abs(dz) == 1) exitDir = new P2(dx, dz);
+            }
+            FallenLay lay = AerialMath.LayFootDrop(foot, from, d.thingIDNumber, walk, exitDir);
             float groundY = AltitudeLayer.Conduits.AltitudeFor() + 0.004f;   // the fallen wire's ground altitude: under pawns, like any floor cord
             return new[] { Ribbon(lay.Pts, groundY, "RM_AerialDropGround", width) };
         }
@@ -1069,7 +1075,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             bool canSpark = SparksAllowed && AerialMaterials.Glow != null
                 && ShockFloorRule.SparksNow(AerialSettings.shockOn, AerialSettings.shockFloorsEnabled, true);
             float t = Time.realtimeSinceStartup;
-            float yDim = AltitudeLayer.Conduits.AltitudeFor() + 0.006f;
+            float yDim = AltitudeLayer.Conduits.AltitudeFor() + Altitudes.AltInc * 0.5f;
             float yGlow = AltitudeLayer.MoteLow.AltitudeFor();
             for (int i = 0; i < floors.Count; i++)
             {
@@ -1276,8 +1282,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 if (tail > 0) pts = pts.GetRange(0, pts.Count - tail + 1);
                 lay.TipNow = lay.Tip;
                 int split = pts.Count - 1;
+                double baseFootZ = a.BasePoint.z + 0.25;
                 for (int i = 0; i < pts.Count; i++)
-                    if (AerialMath.FallenPointOnGround(lay, i)) { split = i; break; }
+                    if (AerialMath.FallenPointOnGround(lay, i) || pts[i].Z <= baseFootZ) { split = i; break; }
                 if (split >= 1)
                     AppendFallenRibbon(pts, 0, split, y, w, true, hVerts, hUvs, hTris);
                 if (split < pts.Count - 1)

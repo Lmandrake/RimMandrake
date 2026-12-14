@@ -267,6 +267,11 @@ namespace RimMandrake.GimmeSomeSlack.Core
         /// <summary>The art's mask for the sides in use: none or all draws the full art.</summary>
         public static int Drawn(int used) => used == 0 ? All : used;
 
+        /// <summary>Merges cardinally adjacent non-conduit power transmitters (e.g. a Battery or AerialMast touching a switch
+        /// with no ground conduit cell between them) into the switch's used-stub mask so unused sides are not left bare.</summary>
+        public static int MergeAdjacent(int mask, bool east, bool north, bool west, bool south) =>
+            mask | (east ? 1 : 0) | (north ? 2 : 0) | (west ? 4 : 0) | (south ? 8 : 0);
+
         /// <summary>The texture suffix for a drawn mask ("" for the full art).</summary>
         public static string Suffix(int drawn) => drawn == All || drawn == 0 ? "" : "_p" + drawn;
 

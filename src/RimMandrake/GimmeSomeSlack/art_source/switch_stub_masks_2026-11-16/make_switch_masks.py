@@ -63,6 +63,21 @@ def band(m, axis):
 # tip is in this upper-right window of the 128px OFF art, clear of both stubs.
 OPEN_LEVER = {"Scrapper": np.s_[14:46, 74:116]}
 
+# Modern's switch art had dark-grey rubber cord tails outside its white/grey cable glands
+# (W x<19, E x>107, N y<20, S y>106), which clashed against coloured Modern cords (Blue/Orange/Green/Yellow/Brown).
+# Trim only those outer dark-grey rubber tails so every coloured cord meets the neutral cable gland directly.
+MODERN_GLAND_LIMITS = {W: 19, E: 108, N: 20, S: 107}
+
+
+def trim_outer_cord_tails(rgba, limits):
+    b = rgba.copy()
+    lo, hi = 64 - CORRIDOR, 64 + CORRIDOR
+    b[lo:hi, :limits[W], 3] = 0
+    b[lo:hi, limits[E]:, 3] = 0
+    b[:limits[N], lo:hi, 3] = 0
+    b[limits[S]:, lo:hi, 3] = 0
+    return b
+
 
 def masked(rgba, mask, c, ref=None, lever=None):
     b = rgba.copy()
@@ -115,9 +130,15 @@ def detached_fragments(alpha, min_px=15):
 def outputs():
     for look, rel in LOOKS.items():
         on = np.array(Image.open(os.path.join(TEX, rel + ".png")).convert("RGBA"))
+        if look == "Modern":
+            on = trim_outer_cord_tails(on, MODERN_GLAND_LIMITS)
         c = cuts(on[:, :, 3])
         for state in ("", "_Off"):
             src = on if state == "" else np.array(Image.open(os.path.join(TEX, rel + state + ".png")).convert("RGBA"))
+            if look == "Modern" and state == "_Off":
+                src = trim_outer_cord_tails(src, MODERN_GLAND_LIMITS)
+            if look == "Modern":
+                yield os.path.join(TEX, "%s%s.png" % (rel, state)), src
             for mask in range(1, 15):
                 yield os.path.join(TEX, "%s%s_p%d.png" % (rel, state, mask)), masked(src, mask, c, ref=on if state == "_Off" else None,
                     lever=OPEN_LEVER.get(look) if state == "_Off" else None)

@@ -17,25 +17,58 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public static void Polish(FallenLay lay, Func<int, int, bool> walkable)
         {
             if (lay.Pts.Count < 6 || lay.GroundFrom < 1) return;
-            var pts = lay.Pts.Select(p => new V2(p.X, p.Z)).ToList();
-            if (CordShapeAudit.Kinks(pts, null).Count == 0) return;
             var air = new HashSet<long>();
-            double[] cum0 = Geo.CumLen(pts);
-            double tdArc = cum0[lay.GroundFrom], L0 = cum0[cum0.Length - 1];
-            for (int i = 0; i <= lay.GroundFrom; i++) air.Add(K((int)Math.Floor(pts[i].X), (int)Math.Floor(pts[i].Z)));
+            for (int i = 0; i <= lay.GroundFrom; i++) air.Add(K((int)Math.Floor(lay.Pts[i].X), (int)Math.Floor(lay.Pts[i].Z)));
+            const double wallMargin = 0.13;
+            Func<P2, bool> okGround = p => AerialMath.PointClearOfWalls(p, walkable, wallMargin);
             Func<V2, bool> ok = v =>
             {
                 int x = (int)Math.Floor(v.X), z = (int)Math.Floor(v.Z);
-                return walkable(x, z) || air.Contains(K(x, z));
+                return okGround(new P2(v.X, v.Z)) || air.Contains(K(x, z));
             };
-            List<V2> q = CordShape.Unkink(pts, ok, null, 0.05, 0.05);
-            if (ReferenceEquals(q, pts) || q.Count < 2) return;
-            double[] cum = Geo.CumLen(q);
-            double at = tdArc * cum[cum.Length - 1] / Math.Max(1e-9, L0);
-            int g = 1;
-            while (g < q.Count - 1 && cum[g] < at) g++;
-            lay.Pts = q.Select(v => new P2(v.X, v.Z)).ToList();
-            lay.GroundFrom = g;
+            var pts = lay.Pts.Select(p => new V2(p.X, p.Z)).ToList();
+            if (CordShapeAudit.Kinks(pts, null).Count > 0)
+            {
+                double[] cum0 = Geo.CumLen(pts);
+                double tdArc = cum0[lay.GroundFrom], L0 = cum0[cum0.Length - 1];
+                List<V2> q = CordShape.Unkink(pts, ok, null, 0.05, 0.05);
+                if (!ReferenceEquals(q, pts) && q.Count >= 2)
+                {
+                    double[] cum = Geo.CumLen(q);
+                    double at = tdArc * cum[cum.Length - 1] / Math.Max(1e-9, L0);
+                    int g = 1;
+                    while (g < q.Count - 1 && cum[g] < at) g++;
+                    lay.Pts = q.Select(v => new P2(v.X, v.Z)).ToList();
+                    lay.GroundFrom = g;
+                }
+            }
+            // Gently relax any remaining >34 deg angular corner over a 0.25-cell window (short fallen wires / hooks),
+            // strictly accepting each step only when it lowers MaxCurveTurn (never shrinking a coil into a pinch).
+            double curTurn = AerialMath.MaxCurveTurn(lay.Pts, 0.25);
+            for (int iter = 0; iter < 60 && curTurn > 34.0; iter++)
+            {
+                int n = lay.Pts.Count;
+                var next = new List<P2>(lay.Pts);
+                bool moved = false;
+                for (int i = 1; i < n - 1; i++)
+                {
+                    P2 a = lay.Pts[i - 1], b = lay.Pts[i], c = lay.Pts[i + 1];
+                    double ux = b.X - a.X, uz = b.Z - a.Z, vx = c.X - b.X, vz = c.Z - b.Z;
+                    if (ux * ux + uz * uz < 1e-9 || vx * vx + vz * vz < 1e-9) continue;
+                    double deg = Math.Abs(Math.Atan2(ux * vz - uz * vx, ux * vx + uz * vz)) * 180.0 / Math.PI;
+                    if (deg < 0.8) continue;
+                    var sm = new P2(0.25 * a.X + 0.5 * b.X + 0.25 * c.X, 0.25 * a.Z + 0.5 * b.Z + 0.25 * c.Z);
+                    bool allowed = i < lay.GroundFrom
+                        ? (walkable((int)Math.Floor(sm.X), (int)Math.Floor(sm.Z)) || air.Contains(K((int)Math.Floor(sm.X), (int)Math.Floor(sm.Z))))
+                        : okGround(sm);
+                    if (allowed) { next[i] = sm; moved = true; }
+                }
+                if (!moved) break;
+                double nextTurn = AerialMath.MaxCurveTurn(next, 0.25);
+                if (nextTurn >= curTurn - 0.05) break;
+                lay.Pts = next;
+                curTurn = nextTurn;
+            }
         }
 
         private static long K(int x, int z) => ((long)x << 32) ^ (uint)z;

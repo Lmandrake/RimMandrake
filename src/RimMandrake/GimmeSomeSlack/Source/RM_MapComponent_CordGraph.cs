@@ -477,12 +477,54 @@ namespace RimMandrake.GimmeSomeSlack
         /// <summary>The stubs the switch at <paramref name="c"/> draws (SwitchStubs mask; all four when no cords are laid there).</summary>
         public int SwitchDrawnMask(IntVec3 c) => switchDrawn.TryGetValue(new Cell(c.x, c.z), out int m) ? m : SwitchStubs.All;
 
+        private bool HasAdjacentPowerTransmitter(IntVec3 c)
+        {
+            if (map == null || !c.InBounds(map)) return false;
+            List<Thing> list = c.GetThingList(map);
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (!(list[i] is Building b)) continue;
+                if (b.def.building != null && b.def.building.isPowerConduit) continue;
+                CompPower p = b.PowerComp;
+                if (p != null && p.Props.transmitsPower) return true;
+            }
+            return false;
+        }
+
         private void PublishSwitchMasks(List<LaidPiece> ps)
         {
             if (LastWorld == null) return;
             Dictionary<Cell, int> used = SwitchStubs.Masks(LastWorld.Machines, ps);
+            if (map != null)
+            {
+                // Include spawned 1x1 power switches that touch no ground conduit (e.g. Battery - Switch - AerialMast)
+                // so adjacent power transmitters still prune their unused stubs.
+                List<Thing> buildings = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
+                for (int i = 0; i < buildings.Count; i++)
+                {
+                    if (buildings[i] is Building_PowerSwitch sw && sw.Spawned && sw.def.size.x == 1 && sw.def.size.z == 1)
+                    {
+                        var cell = new Cell(sw.Position.x, sw.Position.z);
+                        if (!used.ContainsKey(cell)) used[cell] = 0;
+                    }
+                }
+            }
             var next = new Dictionary<Cell, int>(used.Count);
-            foreach (var kv in used) next[kv.Key] = SwitchStubs.Drawn(kv.Value);
+            foreach (var kv in used)
+            {
+                int mask = kv.Value;
+                if (map != null)
+                {
+                    int x = kv.Key.X, z = kv.Key.Z;
+                    mask = SwitchStubs.MergeAdjacent(
+                        mask,
+                        east: HasAdjacentPowerTransmitter(new IntVec3(x + 1, 0, z)),
+                        north: HasAdjacentPowerTransmitter(new IntVec3(x, 0, z + 1)),
+                        west: HasAdjacentPowerTransmitter(new IntVec3(x - 1, 0, z)),
+                        south: HasAdjacentPowerTransmitter(new IntVec3(x, 0, z - 1)));
+                }
+                next[kv.Key] = SwitchStubs.Drawn(mask);
+            }
             Dictionary<Cell, int> prev = switchDrawn;
             switchDrawn = next;
             if (Current.ProgramState != ProgramState.Playing) return;

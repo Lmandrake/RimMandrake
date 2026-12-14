@@ -68,6 +68,20 @@ class WalkArtAndLaunch(unittest.TestCase):
             with patch.object(recolor, "EXT", str(ext)):
                 self.assertEqual(recolor.main(["--check"]), 1)
 
+    def test_modern_switch_has_no_dark_outer_cord_stubs(self):
+        tex = MOD / "Textures/RimMandrake/GimmeSomeSlack/Styles/Modern"
+        for name in ("PowerSwitch.png", "PowerSwitch_Off.png", "PowerSwitch_p5.png", "PowerSwitch_Off_p5.png"):
+            im = np.array(Image.open(tex / name).convert("RGBA"))
+            # Outside the white/grey cable glands (x < 19, x > 107 on horizontal; y < 20, y > 106 on vertical),
+            # no opaque dark-grey cord tail pixels may remain to clash with coloured Modern cords.
+            outer_h = np.concatenate([im[54:74, :19, 3], im[54:74, 108:, 3]], axis=1)
+            outer_v = np.concatenate([im[:20, 54:74, 3], im[107:, 54:74, 3]], axis=0)
+            self.assertFalse((outer_h > 20).any(), f"{name} still has horizontal dark cord stub outside gland")
+            self.assertFalse((outer_v > 20).any(), f"{name} still has vertical dark cord stub outside gland")
+            # Kept east/west cable glands themselves stay intact
+            self.assertTrue((im[60:68, 22:32, 3] > 200).all(), f"{name} lost its west cable gland")
+            self.assertTrue((im[60:68, 96:105, 3] > 200).all(), f"{name} lost its east cable gland")
+
 
 if __name__ == "__main__":
     unittest.main()

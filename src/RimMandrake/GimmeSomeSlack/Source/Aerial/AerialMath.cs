@@ -782,6 +782,14 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// <summary>Seats a measured pole insulator tip down onto the insulator's ceramic tie groove.</summary>
         public static P2 SeatOnInsulator(P2 tip) => new P2(tip.X, tip.Z - InsulatorSeatDrop);
 
+        /// <summary>Per-look insulator tie-groove seating: Scrapper's taller green glass insulator (index 0) carries its
+        /// wire-tie wrap ~0.20 cells below the glass cap tip rather than 0.12.</summary>
+        public static P2 SeatOnInsulator(P2 tip, string look, int index)
+        {
+            double extra = (look == "Scrapper" && index == 0) ? 0.08 : 0.0;
+            return new P2(tip.X, tip.Z - InsulatorSeatDrop - extra);
+        }
+
         /// <summary>Ribbon half-width at distance <paramref name="distFromEnd"/> cells from a pole insulator:
         /// tapers neatly onto the insulator cap so no flat square corner sticks out past the ceramic.</summary>
         public static double SpanHalfWidth(double width, double distFromEnd)
@@ -806,15 +814,37 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         {
             int count = StrandCount(insA.Count, insB.Count, maxStrands);
             var list = new List<SpanStrand>(count);
+            var avgZ = new double[count];
             for (int i = 0; i < count; i++)
             {
                 int ia = InsulatorIndex(i, count, insA.Count), ib = InsulatorIndex(i, count, insB.Count);
                 P2 oa = insA.Count > 0 ? insA[ia] : new P2(0, 0), ob = insB.Count > 0 ? insB[ib] : new P2(0, 0);
+                avgZ[i] = 0.5 * (oa.Z + ob.Z);
                 list.Add(new SpanStrand
                 {
                     A = new P2(baseA.X + oa.X, baseA.Z + oa.Z), B = new P2(baseB.X + ob.X, baseB.Z + ob.Z),
                     InsA = ia, InsB = ib, SagMul = 0.9 + 0.25 * U(seed, 10 + i)
                 });
+            }
+            if (count > 1)
+            {
+                // Stratify SagMul inside [0.90, 1.15] ordered from highest insulator (smallest sag) to lowest (largest sag)
+                // so multi-wire horizontal spans stay cleanly separated instead of crossing or fusing into two-becoming-three.
+                var order = new int[count];
+                for (int i = 0; i < count; i++) order[i] = i;
+                Array.Sort(order, (a, b) =>
+                {
+                    int cmp = avgZ[b].CompareTo(avgZ[a]);
+                    return cmp != 0 ? cmp : a.CompareTo(b);
+                });
+                double band = 0.25 / count;
+                for (int rank = 0; rank < count; rank++)
+                {
+                    int idx = order[rank];
+                    SpanStrand s = list[idx];
+                    s.SagMul = 0.90 + rank * band + 0.75 * band * U(seed, 10 + idx);
+                    list[idx] = s;
+                }
             }
             return list;
         }
@@ -955,21 +985,27 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     off += bendA[b] * Math.Exp(-q * q);
                 }
                 off = on * (off + wanderA * Math.Sin(s / wanderL + wanderP)) + fan * Smooth01(s / Math.Max(0.5, fanIn)) * (1 - Smooth01((s - fanIn) / Math.Max(0.5, want - fanIn)));
-                if (s > want - hookL) { double q = (s - (want - hookL)) / Math.Max(1e-6, hookL); off += hookA * q * q; }
+                if (s > want - hookL)
+                {
+                    double q = (s - (want - hookL)) / Math.Max(1e-6, hookL);
+                    double hookScale = want < 5.0 ? want / 5.0 : 1.0;
+                    off += hookA * hookScale * (q * q * (3.0 - 2.0 * q));
+                }
                 off = Geo2Clamp(k * off, Math.Min(2.6, 0.4 * want + 0.3));
                 return new P2(basePt.X + ux * s + nx * off, basePt.Z + uz * s + nz * off);
             };
-            Func<P2, bool> open = g => walkable((int)Math.Floor(g.X), (int)Math.Floor(g.Z));
+            double wallMargin = FallenWallMargin;
+            Func<P2, bool> open = g => PointClearOfWalls(g, walkable, wallMargin);
             // how far along its line the ground path at slack k stays on open ground (want when all of it does)
             Func<double, double> clearTo = k =>
             {
                 double last = 0;
-                for (double s = 0.2; s <= want + 1e-9; s += 0.2)
+                for (double s = 0.1; s <= want + 1e-9; s += 0.1)
                 {
-                    if (s > 0.75 && !open(ground(s, k))) return Math.Max(0, s - 0.2);
+                    if (s > 0.75 && !open(ground(s, k))) return Math.Max(0, s - 0.1);
                     last = s;
                 }
-                // the tip itself, when want is not on the 0.2 grid (Codex review 2026-11-09: a tip landed in a blocked cell)
+                // the tip itself, when want is not on the 0.1 grid (Codex review 2026-11-09: a tip landed in a blocked cell)
                 if (want > last + 1e-9 && want > 0.75 && !open(ground(want, k))) return last;
                 return want;
             };
@@ -1015,9 +1051,14 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 }
                 if (reach < 0)
                 {
-                    plan(cable);   // nothing at all clears: the bare line, as far as it goes
+                    plan(cable);   // nothing at all clears with margin: retry bare walkable cell check for 1-cell doorways
                     aim(0);
                     slack = 0; turn = 0; reach = clearTo(0);
+                    if (reach < 0.05 && wallMargin > 0)
+                    {
+                        wallMargin = 0;
+                        reach = clearTo(0);
+                    }
                     if (reach >= 0.05) plan(reach);
                 }
                 if (reach < 0.05) return lay;
@@ -1061,13 +1102,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             }
             var prePts = new List<P2>(lay.Pts);
             int preGround = lay.GroundFrom;
-            RoundTouchdown(lay, walkable, preferOutward: true);
+            RoundTouchdown(lay, walkable, basePt, preferOutward: true, wallMargin: wallMargin);
             FallenPolish?.Invoke(lay, walkable);
             if (TouchdownTurn(lay) >= 55.0)
             {
                 lay.Pts = prePts;
                 lay.GroundFrom = preGround;
-                RoundTouchdown(lay, walkable, preferOutward: false);
+                RoundTouchdown(lay, walkable, basePt, preferOutward: false, wallMargin: wallMargin);
                 FallenPolish?.Invoke(lay, walkable);
             }
             lay.Tip = lay.Pts[lay.Pts.Count - 1];
@@ -1075,12 +1116,31 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             return lay;
         }
 
+        /// <summary>Ribbon clearance (cells) kept between grounded fallen wires and blocked wall faces/corners so a 0.14-wide
+        /// cable ribbon never overlaps a wall's black border.</summary>
+        public const double FallenWallMargin = 0.14;
+
+        /// <summary>True when point <paramref name="g"/> and a square of half-size <paramref name="margin"/> around it all
+        /// stand on walkable cells.</summary>
+        public static bool PointClearOfWalls(P2 g, Func<int, int, bool> walkable, double margin)
+        {
+            if (!walkable((int)Math.Floor(g.X), (int)Math.Floor(g.Z))) return false;
+            if (margin <= 0) return true;
+            return walkable((int)Math.Floor(g.X - margin), (int)Math.Floor(g.Z - margin))
+                && walkable((int)Math.Floor(g.X + margin), (int)Math.Floor(g.Z - margin))
+                && walkable((int)Math.Floor(g.X - margin), (int)Math.Floor(g.Z + margin))
+                && walkable((int)Math.Floor(g.X + margin), (int)Math.Floor(g.Z + margin));
+        }
+
+        /// <summary>Maximum signed turn (degrees) summed over an arc window of length <paramref name="arc"/> along <paramref name="pts"/>.</summary>
+        public static double MaxCurveTurn(List<P2> pts, double arc) => WorstTurn(pts, arc);
+
         /// <summary>The hanging part, drawn again as one smooth drop. The lay above adds a height that falls off by the square to the
         /// ground path, and where that path sets off up the screen the two made a tight V at the foot of the drop: the wire "falls
         /// straight, turns by about 90 degrees on the ground, and runs straight again" (walk brief 2026-11-24). Here the wire leaves
         /// its insulator straight down, as a hanging wire does, and comes into the touchdown along the ground path's own heading: one
         /// cubic curve between the two, its ends the same two points, so the ground part and the tip are untouched.</summary>
-        private static void RoundTouchdown(FallenLay lay, Func<int, int, bool> walkable, bool preferOutward = true)
+        private static void RoundTouchdown(FallenLay lay, Func<int, int, bool> walkable, P2 basePt, bool preferOutward = true, double wallMargin = 0)
         {
             List<P2> p = lay.Pts;
             int g = lay.GroundFrom;
@@ -1139,6 +1199,10 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             // no blocked cell that the wire as laid did not already cross up to its touchdown (as FallenUnkink's blends).
             double[] arcG = new double[p.Count];
             for (int i = 1; i < p.Count; i++) arcG[i] = arcG[i - 1] + P2.Dist(p[i - 1], p[i]);
+            double maxSlideArc = Math.Min(arcG[g] + TouchSlide, Math.Max(arcG[g], arcG[p.Count - 1] - 0.65));
+            double fallDir = p[p.Count - 1].X - a.X;
+            double insOffX = a.X - basePt.X;
+            bool isFarSide = Math.Abs(insOffX) > 0.25 && insOffX * fallDir < 0;
             var crossed = new HashSet<long>();
             List<P2> bestHang = null; int bestAt = g; double bestTurn = double.MaxValue;
             // two passes: when preferOutward is true, drop leaves leaning outward with local tangent (zero S-notch);
@@ -1146,7 +1210,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             for (int pass = 0; pass < 2 && bestTurn > 1; pass++)
             {
                 double wound = 0;
-                for (int at = g; at < p.Count && arcG[at] - arcG[g] <= TouchSlide; at++)
+                for (int at = g; at < p.Count && arcG[at] <= maxSlideArc + 1e-9; at++)
                 {
                     if (at > g && at + 1 < p.Count)
                     {
@@ -1216,9 +1280,16 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                         double sx, sz;
                         if (pass == 0)
                         {
-                            if (preferOutward && Math.Abs(chx) < 0.38)
+                            if (isFarSide && preferOutward)
                             {
-                                double fallDir = p[p.Count - 1].X - a.X;
+                                // Far-side outer insulator hangs down on its own side beside the pole shaft instead of
+                                // cutting diagonally across the front of the shaft and base plate.
+                                double outSgn = Math.Sign(insOffX);
+                                sx = outSgn * (0.12 + 0.22 * w);
+                                sz = -dropSign * (0.95 - 0.15 * w);
+                            }
+                            else if (preferOutward && Math.Abs(chx) < 0.38)
+                            {
                                 double dirSgn = Math.Abs(fallDir) > 1e-6 ? Math.Sign(fallDir) : 1;
                                 sx = dirSgn * (0.45 + 0.35 * w);
                                 sz = -dropSign * (0.85 - 0.25 * w);
@@ -1235,12 +1306,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                                 List<P2> hang = Cubic(a, new P2(a.X + sx * kb * sp, a.Z + sz * kb * sp), new P2(dd.X - hx * kc * sp, dd.Z - hz * kc * sp), dd, sp);
                                 if (!hang.TrueForAll(v => { int cx = (int)Math.Floor(v.X), cz = (int)Math.Floor(v.Z); return walkable(cx, cz) || crossed.Contains(Key(cx, cz)); }))
                                     continue;
+                                bool hitsShaft = isFarSide && hang.Exists(v => v.Z >= basePt.Z + 0.35 && v.Z <= basePt.Z + 2.5 && Math.Abs(v.X - basePt.X) < 0.20);
                                 // read the drop, its touchdown and the ground run just after it, as drawn
                                 var seen = new List<P2>(hang.Count + 24) { a };
                                 seen.AddRange(hang);
                                 for (int i = at; i < p.Count && arcG[i] - arcG[at] <= TouchAfter; i++) seen.Add(p[i]);
                                 // the round of the drop and the kink audit's own window both count (CordShapeAudit.Kinks, 50 in 0.12)
-                                double turn = TouchScore(seen);
+                                double turn = TouchScore(seen) + (hitsShaft ? 10.0 : 0.0);
                                 if (turn < bestTurn - 1e-9) { bestTurn = turn; bestHang = hang; bestAt = at; }
                             }
                     }
@@ -1281,7 +1353,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                         var sm = new P2(0.25 * cand[i - 1].X + 0.5 * cand[i].X + 0.25 * cand[i + 1].X,
                                         0.25 * cand[i - 1].Z + 0.5 * cand[i].Z + 0.25 * cand[i + 1].Z);
                         int cx = (int)Math.Floor(sm.X), cz = (int)Math.Floor(sm.Z);
-                        bool allowed = i < lay.GroundFrom ? (walkable(cx, cz) || crossed.Contains(Key(cx, cz))) : walkable(cx, cz);
+                        bool allowed = i < lay.GroundFrom ? (walkable(cx, cz) || crossed.Contains(Key(cx, cz))) : PointClearOfWalls(sm, walkable, wallMargin);
                         snap[i - seamLo] = allowed ? sm : cand[i];
                     }
                     for (int i = seamLo; i <= seamHi; i++) cand[i] = snap[i - seamLo];
@@ -1468,8 +1540,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 // one wire alone reaches the break; of several, each stops short by its own amount
                 double shortBy = n == 1 ? 0 : dist * (0.06 + 0.2 * U(wseed, 17));
                 FallenLay best = null;
-                double bestClear = -1;
-                int maxAttempts = (i == 0 || dist < 4.5) ? 1 : 12;
+                double bestScore = double.NegativeInfinity;
+                int maxAttempts = dist < 2.0 ? 1 : (i == 0 ? 6 : 12);
                 for (int attempt = 0; attempt < maxAttempts; attempt++)
                 {
                     double aShort = shortBy + (attempt == 0 ? 0 : ((attempt % 2 == 1 ? 1 : -1) * 0.35 * ((attempt + 1) / 2)));
@@ -1477,10 +1549,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     aShort = Math.Max(0, Math.Min(dist * 0.40, aShort));
                     var to = new P2(toward.X - ux * aShort - uz * aLat, toward.Z - uz * aShort + ux * aLat);
                     FallenLay cand = LayFallen(top, basePt, to, length, unchecked(wseed + 131 * attempt), walkable, Math.Sign(lat));
+                    double turn = MaxCurveTurn(cand.Pts, 0.25);
                     if (attempt > 0 && TouchdownTurn(cand) >= 45.0) continue;
                     double clear = MinTipClearance(cand, r);
-                    if (clear > bestClear) { bestClear = clear; best = cand; }
-                    if (clear >= 0.32) break;
+                    bool smooth = turn <= 36.0;
+                    double score = (smooth ? 100.0 : -turn) + Math.Min(0.5, clear);
+                    if (best == null || score > bestScore) { bestScore = score; best = cand; }
+                    if (smooth && clear >= 0.32) break;
                 }
                 r.Add(best);
             }
@@ -1541,10 +1616,24 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// else any open run, else one under a wall (vanilla wires a lamp indoors to a pole outside: the cord goes in under the wall, as floor cords
         /// do), else a shallow bow. Never null; <see cref="FallenLay.GroundFrom"/> is 0 (all of it on the ground) and it ends exactly on the device.
         /// </summary>
-        public static FallenLay LayFootDrop(P2 basePt, P2 device, int seed, Func<int, int, bool> walkable)
+        public static FallenLay LayFootDrop(P2 basePt, P2 device, int seed, Func<int, int, bool> walkable, P2? exitDir = null)
         {
             var lay = new FallenLay();
             double dist = P2.Dist(basePt, device);
+            if (exitDir.HasValue && dist > 1e-6)
+            {
+                // Adjacent PowerSwitch: leave straight out of the switch's facing stub port into the pole footplate
+                // instead of bowing diagonally out of the switch box's corner.
+                int n = Math.Max(8, (int)Math.Ceiling(dist / 0.06));
+                for (int i = 0; i <= n; i++)
+                {
+                    double t = i / (double)n;
+                    lay.Pts.Add(new P2(basePt.X + (device.X - basePt.X) * t, basePt.Z + (device.Z - basePt.Z) * t));
+                }
+                lay.GroundFrom = 0;
+                lay.Tip = lay.TipNow = device;
+                return lay;
+            }
             Func<P2, bool> open = g => walkable((int)Math.Floor(g.X), (int)Math.Floor(g.Z));
             double cap = Math.Max(basePt.Z, device.Z) + DropRise;
             List<P2> run = dist < 0.3 ? null

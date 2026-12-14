@@ -590,6 +590,238 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                   "adjacent conduit runs with disallowed cross-links remain two separate edges");
         }
 
+        /// <summary>Stations 2, 5, 6, 8: pole top overlay draws strictly after spans (OverheadQueue + 1) so insulators
+        /// always sit cleanly in front of leaving wires; Scrapper green insulator seats down onto its wire-tie wrap;
+        /// multi-wire spans order SagMul cleanly without crossing or merging into 2-becoming-3 cables; SpanShadow is
+        /// neutral black/grey instead of warm reddish-brown.</summary>
+        private static void CheckWalkArrival2PoleInsulatorsAndShadow()
+        {
+            string root = ModRoot();
+            if (root == null) return;
+            string amats = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "AerialMaterials.cs"));
+
+            // 1. AerialMaterials.Top uses OverheadQueue + 1 so crossarm & insulators draw cleanly in front of spans/drops
+            int topIdx = amats.IndexOf("public static Material Top(", StringComparison.Ordinal);
+            string topBody = topIdx >= 0 ? amats.Substring(topIdx, Math.Min(600, amats.Length - topIdx)) : "";
+            Check(topBody.Contains("OverheadQueue + 1"),
+                  "AerialMaterials.Top renders at OverheadQueue + 1 so insulators draw cleanly in front of spans and hanging wires");
+
+            // 2. AerialMaterials.Shadow uses neutral black tint (0f, 0f, 0f, ...) instead of warm reddish-brown Color(1f, 1f, 1f, ...)
+            string shadowLine = amats.Split('\n').FirstOrDefault(l => l.TrimStart().StartsWith("Shadow =")) ?? "";
+            Check(shadowLine.Contains("new Color(0f, 0f, 0f,"),
+                  $"AerialMaterials.Shadow tints SpanShadow neutral grey/black (got: {shadowLine.Trim()})");
+
+            // 3. Scrapper green insulator (leftmost, tip Z=3.297) seats onto its tie wrap (~3.10), not high on its glass dome (3.177)
+            P2 scrapGreen = AerialMath.SeatOnInsulator(new P2(-0.535, 3.297), "Scrapper", 0);
+            P2 scrapWhite = AerialMath.SeatOnInsulator(new P2(0.158, 3.172), "Scrapper", 1);
+            P2 scrapRust = AerialMath.SeatOnInsulator(new P2(0.613, 3.148), "Scrapper", 2);
+            Check(scrapGreen.Z <= 3.12 && scrapGreen.Z >= 3.07,
+                  $"Scrapper green insulator seats on its wire-tie wrap (got Z={scrapGreen.Z:0.000}, want 3.07..3.12)");
+            Check(scrapGreen.Z > scrapWhite.Z && scrapWhite.Z > scrapRust.Z,
+                  $"Scrapper seated insulator heights stay ordered green > white > rust ({scrapGreen.Z:0.000}, {scrapWhite.Z:0.000}, {scrapRust.Z:0.000})");
+
+            // 4. Station 5 horizontal 3-wire Scrapper span: SagMul ordered so top insulator has smallest sag and bottom largest
+            // (all inside [0.90, 1.15]), preventing strands from crossing or merging at pole 1 and splitting into 3 at pole 2.
+            var ins = new List<P2> { scrapGreen, scrapWhite, scrapRust };
+            int crossed = 0;
+            for (int seed = 1; seed <= 30; seed++)
+            {
+                List<AerialMath.SpanStrand> ss = AerialMath.SpanStrands(new P2(110.5, 68.5), ins, new P2(118.5, 68.5), ins, seed * 97, 3);
+                if (ss.Count != 3 || !(ss[0].SagMul < ss[1].SagMul && ss[1].SagMul < ss[2].SagMul))
+                    crossed++;
+                if (ss.Any(s => s.SagMul < 0.90 || s.SagMul > 1.15))
+                    crossed++;
+            }
+            Check(crossed == 0, $"Station 5 horizontal 3-wire Scrapper spans keep SagMul cleanly ordered in [0.90, 1.15] ({crossed}/30 bad)");
+        }
+
+        /// <summary>Station 3: 2-cell junction-to-junction loop has no stepped S-jog near either junction box exit,
+        /// and extending visible PowerConduit to the vertical wall (HiddenConduit inside wall) produces a StubWall entry.</summary>
+        private static void CheckStation3ShortLoopAndWallEntry()
+        {
+            var w = new CordWorld(40, 20);
+            for (int x = 2; x <= 24; x++) w.SetBlocked(new Cell(x, 8), BlockKind.Wall);
+            for (int z = 2; z <= 7; z++) w.SetBlocked(new Cell(26, z), BlockKind.Wall);
+            for (int x = 2; x <= 25; x++) w.SetConduit(new Cell(x, 6));
+            // HiddenConduit strictly inside the vertical wall at x=26
+            for (int z = 4; z <= 6; z++) { w.SetConduit(new Cell(26, z)); w.SetForcedBuried(new Cell(26, z)); }
+
+            w.SetBlocked(new Cell(1, 6), BlockKind.Device);
+            w.SetBlocked(new Cell(1, 7), BlockKind.Device);
+            w.Machines.Add(new MachineInfo { Id = "bat", DefName = "Battery", Kind = MachineKind.Battery, X0 = 1, Z0 = 6, W = 1, H = 2, Hookups = new List<Cell> { new Cell(2, 6) } });
+            foreach (int lx in new[] { 3, 7, 11, 15, 19, 21 })
+                w.Machines.Add(new MachineInfo { Id = "wl" + lx, DefName = "WallLamp", Kind = MachineKind.Consumer, X0 = lx, Z0 = 7, W = 1, H = 1, HasHome = true, HomeX = lx, HomeZ = 8, Hookups = new List<Cell> { new Cell(lx, 6) } });
+            w.Machines.Add(new MachineInfo { Id = "sl", DefName = "StandingLamp", Kind = MachineKind.Consumer, X0 = 17, Z0 = 5, W = 1, H = 1, BaseDz = -0.25, Hookups = new List<Cell> { new Cell(17, 6) } });
+
+            var opt = new BuildOptions { Pile = PileArt.Junctions, Seed = 1, PlugBoot = CordBuilder.PlugBootU("Industrial") };
+            List<LaidPiece> ps = new CordBuilder().Build(w, opt, _ => true);
+
+            // 1. Check 2-cell looped segments (15->17, 17->19, 19->21): no stepped S-jog near box exits (within 0.35 cells of either end
+            // before the loop begins, heading must stay within 14 deg of horizontal rather than stepping down/up into a shifted loop base).
+            int checkedShort = 0, stepped = 0;
+            double worstStepDeg = 0;
+            foreach (LaidPiece p in ps)
+            {
+                foreach (CordStrand s in p.Strands)
+                {
+                    if (s.Pts == null || s.Pts.Count < 40) continue;
+                    V2 a = s.Pts[0], b = s.Pts[s.Pts.Count - 1];
+                    if (Math.Abs(a.Z - 6.5) > 0.1 || Math.Abs(b.Z - 6.5) > 0.1) continue;
+                    double dx = Math.Abs(b.X - a.X);
+                    if (dx < 1.0 || dx > 2.5) continue;
+                    checkedShort++;
+                    double[] cum = Geo.CumLen(s.Pts);
+                    double tot = cum[cum.Length - 1];
+                    double maxEndDeg = 0;
+                    for (int i = 1; i + 1 < s.Pts.Count; i++)
+                    {
+                        double fromEnd = Math.Min(cum[i], tot - cum[i]);
+                        if (fromEnd > 0.35 || fromEnd < 0.08) continue;
+                        V2 seg = s.Pts[i + 1] - s.Pts[i - 1];
+                        if (seg.Len < 1e-6) continue;
+                        double deg = Math.Abs(Math.Atan2(Math.Abs(seg.Z), Math.Abs(seg.X))) * 180.0 / Math.PI;
+                        if (deg > maxEndDeg) maxEndDeg = deg;
+                    }
+                    if (maxEndDeg > worstStepDeg) worstStepDeg = maxEndDeg;
+                    if (maxEndDeg > 14.0) stepped++;
+                }
+            }
+            Check(checkedShort >= 2 && stepped == 0,
+                  $"Station 3 short 2-cell junction loops have no stepped S-jog at box exits ({checkedShort} spans, {stepped} stepped, worst={worstStepDeg:0.1} deg)");
+
+            // 2. East end enters vertical wall at x=26, z=6 via StubWall (no open-dirt bare cut end at x=24/25)
+            bool hasEastWallStub = ps.Any(p => p.Decals.Any(d => d.Kind == DecalKind.StubWall && d.Pos.X > 25.5 && Math.Abs(d.Pos.Z - 6.5) < 0.4));
+            int bareEnds = ps.Sum(p => p.Decals.Count(d => d.Kind == DecalKind.FrayLive || d.Kind == DecalKind.FrayDead));
+            Check(hasEastWallStub && bareEnds == 0,
+                  $"Station 3 east cord plugs cleanly into vertical wall at x=26 (wallStub={hasEastWallStub}, bareFrays={bareEnds})");
+        }
+
+        /// <summary>Station 6: grounded fallen wire near a wall maintains visual ribbon clearance from wall faces and corners
+        /// so the 0.14-wide ribbon never clips or touches the wall's black border.</summary>
+        private static void CheckStation6FallenWallClearance()
+        {
+            // Exact Station 6 geometry: M1=(157, 35), wall at x=161, z=32..38, toward M2=(169, 35)
+            var wallCells = new HashSet<(int, int)>();
+            for (int z = 32; z <= 38; z++) wallCells.Add((161, z));
+            Func<int, int, bool> walk = (x, z) => !wallCells.Contains((x, z));
+            var basePt = new P2(157.5, 35.5);
+            var toward = new P2(169.5, 35.5);
+            var tips = new List<P2>
+            {
+                AerialMath.SeatOnInsulator(new P2(157.5 - 0.535, 35.5 + 3.297), "Scrapper", 0),
+                AerialMath.SeatOnInsulator(new P2(157.5 + 0.158, 35.5 + 3.172), "Scrapper", 1),
+                AerialMath.SeatOnInsulator(new P2(157.5 + 0.613, 35.5 + 3.148), "Scrapper", 2),
+            };
+            double minClear = double.MaxValue;
+            int clipped = 0;
+            for (int seed = 1; seed <= 25; seed++)
+            {
+                foreach (FallenLay lay in AerialMath.LayFallenStrands(tips, basePt, toward, 12.6, seed * 53, 3, walk))
+                {
+                    if (lay.GroundFrom < 0) continue;
+                    for (int i = lay.GroundFrom; i < lay.Pts.Count; i++)
+                    {
+                        P2 q = lay.Pts[i];
+                        foreach (var wc in wallCells)
+                        {
+                            double dx = Math.Max(0, Math.Max(wc.Item1 - q.X, q.X - (wc.Item1 + 1)));
+                            double dz = Math.Max(0, Math.Max(wc.Item2 - q.Z, q.Z - (wc.Item2 + 1)));
+                            double d = Math.Sqrt(dx * dx + dz * dz);
+                            if (d < minClear) minClear = d;
+                            if (d < 0.11) { clipped++; break; }
+                        }
+                    }
+                }
+            }
+            Check(clipped == 0,
+                  $"Station 6 fallen wires keep >=0.11 cell ribbon clearance from wall faces/corners ({clipped} clipped pts over 75 wires, minClear={minClear:0.000})");
+        }
+
+        /// <summary>Station 7: DrawShockFloorState dims dead shock-floor cells strictly above RimWorld's 0.01f
+        /// Building quad topVerticesAltitudeBias so 100% of every dead plate is darkened.</summary>
+        private static void CheckStation7DeadOverlayAltitude()
+        {
+            string root = ModRoot();
+            if (root == null) return;
+            string acomp = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "RM_MapComponent_Aerial.cs"));
+            int idx = acomp.IndexOf("private void DrawShockFloorState", StringComparison.Ordinal);
+            string body = idx >= 0 ? acomp.Substring(idx, Math.Min(1200, acomp.Length - idx)) : "";
+            Check(!body.Contains("AltitudeFor() + 0.006f") && (body.Contains("AltInc * 0.5f") || body.Contains("+ 0.018f") || body.Contains("+ 0.02f")),
+                  "DrawShockFloorState sets yDim strictly above Building quad topVerticesAltitudeBias (0.01f) so dead plates dim 100%");
+        }
+
+        /// <summary>Station 8: switch between Battery and AerialMast draws E|W stubs (not all 4), DrawLocalDrops exits
+        /// straight out of the switch's facing stub port, short 3.5-cell cut wires have no V-kinks or angular corners,
+        /// and far-side insulator drops stay clear of the pole shaft and transition to GroundSpan above the footplate.</summary>
+        private static void CheckStation8SwitchAndFallenWires()
+        {
+            // 1. SwitchStubs.WithAdjacentTransmitters gives E|W (mask 5) for a switch between Battery (west) and Mast (east)
+            int adjMask = SwitchStubs.MergeAdjacent(0, east: true, north: false, west: true, south: false);
+            Check(SwitchStubs.Drawn(adjMask) == (1 | 4),
+                  $"Station 8 switch between Battery(W) and Mast(E) draws E|W stubs (mask={SwitchStubs.Drawn(adjMask)}, want 5)");
+
+            // 2. AerialMath.LayFootDrop with a cardinal stub-exit direction leaves the switch along that exact axis (no diagonal corner bow)
+            var foot = new P2(158.5, 119.5);
+            var swPos = new P2(157.5, 119.5);
+            FallenLay cardDrop = AerialMath.LayFootDrop(foot, swPos, 42, (x, z) => true, new P2(1, 0));
+            double maxOffZ = cardDrop.Pts.Max(q => Math.Abs(q.Z - 119.5));
+            Check(cardDrop.Pts.Count >= 2 && maxOffZ < 0.04,
+                  $"DrawLocalDrops from PowerSwitch exits straight along east stub axis (maxOffZ={maxOffZ:0.000}, want < 0.04)");
+
+            // 3. Short 3.5-cell cut spans (Station 8 pond/sea west & east poles): no angular corner (>38 deg in 0.25 cell)
+            //    and far-side insulator drop stays off the pole shaft while hanging.
+            int kinked = 0, crossedShaft = 0;
+            double worstDeg = 0;
+            foreach (bool goEast in new[] { true, false })
+            {
+                var basePt = goEast ? new P2(158.5, 119.5) : new P2(165.5, 119.5);
+                var toward = new P2(162.0, 119.5);
+                var tips = new List<P2>
+                {
+                    AerialMath.SeatOnInsulator(new P2(basePt.X - 0.535, basePt.Z + 3.297), "Scrapper", 0),
+                    AerialMath.SeatOnInsulator(new P2(basePt.X + 0.158, basePt.Z + 3.172), "Scrapper", 1),
+                    AerialMath.SeatOnInsulator(new P2(basePt.X + 0.613, basePt.Z + 3.148), "Scrapper", 2),
+                };
+                for (int seed = 1; seed <= 20; seed++)
+                {
+                    List<FallenLay> lays = AerialMath.LayFallenStrands(tips, basePt, toward, 3.68, seed * 61, 3, (x, z) => true);
+                    for (int li = 0; li < lays.Count; li++)
+                    {
+                        FallenLay lay = lays[li];
+                        // Check entire ground + touchdown region for angular corners (> 38 deg in 0.25 cell)
+                        double deg = AerialMath.MaxCurveTurn(lay.Pts, 0.25);
+                        if (deg > worstDeg) worstDeg = deg;
+                        if (deg > 38.0) kinked++;
+
+                        // Far-side outer insulator (li==0 when falling east, li==2 when falling west):
+                        // while hanging beside the pole shaft (z between basePt.Z + 0.4 and basePt.Z + 2.5),
+                        // wire must stay on its own outer side of the pole shaft (not cross through |x - basePt.X| < 0.18).
+                        bool isFarOuter = (goEast && li == 0) || (!goEast && li == 2);
+                        if (isFarOuter)
+                        {
+                            bool hitShaft = false;
+                            foreach (P2 q in lay.Pts)
+                                if (q.Z >= basePt.Z + 0.35 && q.Z <= basePt.Z + 2.5 && Math.Abs(q.X - basePt.X) < 0.18)
+                                    { hitShaft = true; break; }
+                            if (hitShaft) crossedShaft++;
+                        }
+                    }
+                }
+            }
+            Check(kinked == 0,
+                  $"Station 8 short cut wires have no sharp V-kinks or angular corners ({kinked}/120 > 38 deg in 0.25 cell, worst={worstDeg:0.1} deg)");
+            Check(crossedShaft == 0,
+                  $"Station 8 far-side insulator hanging drops stay beside pole shaft instead of crossing over its front ({crossedShaft}/40 crossed shaft)");
+
+            string root = ModRoot();
+            if (root != null)
+            {
+                string acomp = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "RM_MapComponent_Aerial.cs"));
+                Check(acomp.Contains("Building_PowerSwitch") && acomp.Contains("LayFootDrop"),
+                      "RM_MapComponent_Aerial.DrawLocalDrops passes cardinal stub exit axis for adjacent Building_PowerSwitch");
+            }
+        }
+
         internal static void Run()
         {
             CheckAdjacentSeparateRuns();
@@ -603,6 +835,11 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             CheckStation4NoLooseEnd();
             CheckStation7SwitchToShockFloorAndVisuals();
             CheckStation8WaterCrackle();
+            CheckWalkArrival2PoleInsulatorsAndShadow();
+            CheckStation3ShortLoopAndWallEntry();
+            CheckStation6FallenWallClearance();
+            CheckStation7DeadOverlayAltitude();
+            CheckStation8SwitchAndFallenWires();
         }
     }
 }

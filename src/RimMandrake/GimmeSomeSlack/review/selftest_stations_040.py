@@ -72,8 +72,38 @@ def check_water_staging():
     water = {op for tool, op in ops if tool == "jawa/set_terrain_batch" and op.startswith("Water")}
     assert water == {
         f"WaterShallow:{station.WX + 5},{station.POND_Z - 2},16,5",
-        f"WaterOceanShallow:{station.WX + 5},{station.SEA_Z - 2},18,5",
+        f"WaterOceanShallow:{station.WX + 5},{station.SEA_Z - 2},13,5",
+        f"WaterOceanDeep:{station.WX + 18},{station.SEA_Z - 2},5,5",
     }, water
+    sand = {op for tool, op in ops if tool == "jawa/set_terrain_batch" and op.startswith("Sand:")}
+    assert sand == {f"Sand:{station.WX + 4},{station.SEA_Z - 3},20,7"}, sand
+
+
+def check_station9_smoke_settled():
+    class RecordingBridge:
+        def __init__(self):
+            self.events = []
+
+        def call(self, tool, **kwargs):
+            if tool == "jawa/list_things":
+                return {"isCompleteList": kwargs.get("rect") == station.rect_s(station.J_RECT), "things": []}
+            return {"success": True}
+
+        def ap(self, command):
+            self.events.append(("ap", command))
+            return {"anchors": [
+                {"x": x, "z": z, "id": i} for i, (x, z) in enumerate(station.RETRACT_MASTS, 1)
+            ]}
+
+        def ticks(self, count):
+            self.events.append(("ticks", count))
+
+    bridge = RecordingBridge()
+    with redirect_stdout(StringIO()):
+        station.stage(bridge)
+    cut_idx = next(i for i, (k, v) in enumerate(bridge.events) if k == "ap" and v.startswith("cut:"))
+    post_cut_ticks = sum(v for k, v in bridge.events[cut_idx + 1:] if k == "ticks")
+    assert post_cut_ticks >= 200, f"Station 9 must advance >=200 ticks after cut so explosion smoke clears (got {post_cut_ticks})"
 
 
 if __name__ == "__main__":
@@ -82,8 +112,8 @@ if __name__ == "__main__":
     assert verdict(Bridge(north | {(1, 1)})) == "PASS", "a live cell outside the station must not count"
     assert verdict(Bridge(north, missing=min(south))) == "FAIL", "a missing dead tile must fail"
     assert verdict(Bridge(north | {(1, 1), (2, 1), (3, 1)})) == "COULD NOT LOOK", "a partial contact list cannot pass"
-    # Walk Run 2 staging checks (Stations 3, 4, 8)
-    import json, os
+    # Walk Run 2 & 3 staging checks (Stations 3, 4, 8, 9)
+    import json, os, sys
     here = os.path.dirname(os.path.abspath(__file__))
     repo = os.path.abspath(os.path.join(here, "..", "..", "..", ".."))
     ws = json.load(open(os.path.join(repo, "design", "concepts", "GimmeSomeSlack", "version", "walk_stage.json"), encoding="utf-8"))
@@ -91,7 +121,19 @@ if __name__ == "__main__":
     assert s3["rect"][3] <= 16 and s3["source_rect"][3] <= 16, f"Station 3 height must trim empty bare dirt: {s3['rect']}"
     save_src = open(os.path.join(here, "walk_save.py"), encoding="utf-8").read()
     assert "north_wall_hidden" in save_src and "east_wall_hidden" in save_src, "walk_save.py must feed Station 3 north/east wall lamps via wall HiddenConduit"
+    assert "(x + 25, z + 6)" not in save_src.split("east_wall_hidden")[1].split("\n")[0], (
+        "walk_save.py must not put HiddenConduit in open dirt at (x + 25, z + 6); visible PowerConduit must reach the vertical wall"
+    )
+    sys.path.insert(0, os.path.join(here, "..", "northstar"))
+    import scene_rows
+    lay = scene_rows.wall_lamp_layout()
+    stand_x = lay["stand"][0]
+    wall_lamp_xs = [c[0] for c in lay["each"]] + [lay["button"][0][0], lay["follow"][0]]
+    assert all(abs(stand_x - wx) >= 2 for wx in wall_lamp_xs), (
+        f"Station 3 standing lamp x={stand_x} must stay >=2 cells from wall lamps {wall_lamp_xs} so junction boxes never butt together"
+    )
     st030_src = open(os.path.join(here, "stations_030.py"), encoding="utf-8").read()
     assert "range(x0 + 1, x0 + 13)" in st030_src and "range(x0 + 1, x0 + 17)" not in st030_src, "stage_pump must end conduit before Heater (no loose sparking end)"
     check_water_staging()
-    print("PASS station 49 + walk run 2 staging")
+    check_station9_smoke_settled()
+    print("PASS station 49 + walk run 2/3 staging")

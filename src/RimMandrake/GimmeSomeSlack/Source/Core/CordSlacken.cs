@@ -161,6 +161,63 @@ namespace RimMandrake.GimmeSomeSlack.Core
             }
             // no lobe passes: the spare cord lies as one broad loop at the middle of the free stretch (the bar's own loop, not a bend); a varied lead keeps its lay
             if (vary != null) return null;
+            // On a short axis-aligned collinear junction-to-junction span, P carries a tiny residual bow + end-pin S-step; splicing the loop
+            // onto the clean straight chord removes the stepped kinks at both box exits when the chord itself is clear.
+            if (chordAll >= 0.8 && chordAll <= 3.2 && (ties == null || ties.Count == 0))
+            {
+                V2 chDir = (P[n - 1] - P[0]).Norm();
+                if (Math.Abs(chDir.X) > 0.99 || Math.Abs(chDir.Z) > 0.99)
+                {
+                    V2 chPerp = chDir.Perp;
+                    V2 dA = (P[1] - P[0]).Norm(), dB = (P[n - 1] - P[n - 2]).Norm();
+                    double offA = Math.Abs(Dot(P[ia] - P[0], chPerp));
+                    double offB = Math.Abs(Dot(P[ib] - P[0], chPerp));
+                    if (Dot(dA, chDir) > 0.96 && Dot(dB, chDir) > 0.96 && offA < 0.08 && offB < 0.08)
+                    {
+                        int steps = Math.Max(12, (int)Math.Ceiling(chordAll / 0.05));
+                        var straight = new List<V2>(steps + 1);
+                        for (int si = 0; si <= steps; si++)
+                            straight.Add(P[0] + (P[n - 1] - P[0]) * (si / (double)steps));
+                        if (Ground(straight, 1, straight.Count - 1) == null)
+                        {
+                            int bn = straight.Count;
+                            double[] bcum = Geo.CumLen(straight);
+                            double bL = bcum[bn - 1];
+                            int bia = 1, bib = bn - 2;
+                            while (bia < bn - 2 && bcum[bia] < pinA) bia++;
+                            while (bib > bia + 1 && bL - bcum[bib] < pinB) bib--;
+                            int sAudits = 0;
+                            foreach (double at in LoopAt)
+                            {
+                                int im = bia;
+                                double sMid = bcum[bia] + (bcum[bib] - bcum[bia]) * at;
+                                while (im < bib && bcum[im] < sMid) im++;
+                                V2 tan = chDir;
+                                foreach (double rad in LoopRadii)
+                                    foreach (int sg in new[] { s0, -s0 })
+                                    {
+                                        if (sAudits >= LoopAt.Length * 2) break;
+                                        List<V2> loop = CordLayer.Loop(straight[im], tan, tan.Perp, rad, sg);
+                                        string bad = Ground(loop, 0, loop.Count);
+                                        if (bad != null) { no.Add("loop " + bad); continue; }
+                                        V2 tip = loop[loop.Count - 1];
+                                        int jn = im + 1;
+                                        while (jn < bn - 1 && Dot(straight[jn] - tip, tan) < 0) jn++;
+                                        var Q = new List<V2>(bn + loop.Count);
+                                        for (int i = 0; i < im; i++) Q.Add(straight[i]);
+                                        Q.AddRange(loop);
+                                        for (int i = jn; i < bn; i++) Q.Add(straight[i]);
+                                        sAudits++;
+                                        int prevAudits = audits;
+                                        List<V2> ok = Accept(Q, "loop");
+                                        audits = prevAudits;
+                                        if (ok != null) return ok;
+                                    }
+                            }
+                        }
+                    }
+                }
+            }
             foreach (double at in LoopAt)
             {
             int im = ia;
