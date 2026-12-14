@@ -24,6 +24,7 @@ import re
 import sys
 import textwrap
 import types
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -865,14 +866,71 @@ def spp_problems(text):
     return got
 
 
+
+def spp_throw_problems(text):
+    """Run the real command through its first reset, then fail the scene before cleanup."""
+    fields = re.findall(r"Scribe_Values\.Look\(ref (\w+),", read(EK_MODCS))
+    if len(fields) < 2:
+        return ["cannot read the saved fields of %s" % EK_MODCS]
+    priors = {f: "v_" + f for f in fields}
+    values = dict(priors)
+    reset = False
+    failure = RuntimeError("fake storeroom census failed")
+
+    class FailedCensus:
+        def __iter__(self):
+            raise failure
+
+    class StoreroomBridge:
+        def call(self, tool, **kw):
+            nonlocal reset
+            if tool == "jawa/mod_settings_field":
+                field = kw["field"]
+                if kw["action"] == "get":
+                    return {"success": True, "value": values[field]}
+                values[field] = kw["value"]
+            elif tool == "jawa/static_call" and kw["method"] == "Settings" and kw["args"] == "reset":
+                reset = True
+                values.update(dict.fromkeys(fields, "reset"))
+            elif tool == "jawa/list_things":
+                return {"things": FailedCensus()}
+            return {"success": True}
+
+    hose = types.ModuleType("proof_hose")
+    hose.PB = StoreroomBridge
+    hose.V = types.SimpleNamespace(_wait_playing=lambda *args, **kw: None)
+    argv = [SPP, "--out", os.devnull]
+    try:
+        with patch.dict(sys.modules, {"proof_hose": hose}), patch.object(sys, "argv", argv), patch.object(sys, "path", list(sys.path)):
+            exec(compile(text, SPP, "exec"), {"__file__": SPP, "__name__": "__main__"})
+    except RuntimeError as exc:
+        if exc is not failure:
+            raise
+    except SystemExit as exc:
+        return ["the command exited with %r before propagating the census failure" % exc.code]
+    else:
+        return ["the census failure did not propagate"]
+    if not reset:
+        return ["the census failed before any settings reset"]
+    leaked = sorted(f for f in fields if values[f] != priors[f])
+    return ["settings left changed after the census threw: %s" % ", ".join(leaked)] if leaked else []
+
+
 SPP_TEXT = read(SPP)
+
+got = spp_throw_problems(SPP_TEXT)
+check("storeroom: a throw after reset restores every saved setting", not got, "; ".join(got))
 check("storeroom_pit_proof's settings waiver holds when run", not spp_problems(SPP_TEXT), "; ".join(spp_problems(SPP_TEXT)))
-for name, old, new in (("a failed write swallowed", "            bad.append(f)\n", "            pass\n"),
-                       ("an unreadable field skipped", "            return None\n        snap[f]", "            continue\n        snap[f]")):
+for name, audit, old, new in (
+        ("a failed write swallowed", spp_problems, "            bad.append(f)\n", "            pass\n"),
+        ("an unreadable field skipped", spp_problems, "            return None\n        snap[f]",
+         "            continue\n        snap[f]"),
+        ("the finally skips restoring settings", spp_throw_problems,
+         "unset = restore_player_settings(PLAYER)", "unset = []")):
     if SPP_TEXT.count(old) != 1:
         check("mutant storeroom: %s applies" % name, False, "%d matches of %r" % (SPP_TEXT.count(old), old))
         continue
-    check("mutant storeroom: %s goes red" % name, bool(spp_problems(SPP_TEXT.replace(old, new))), "the audit stayed green")
+    check("mutant storeroom: %s goes red" % name, bool(audit(SPP_TEXT.replace(old, new))), "the audit stayed green")
 
 print("selftest_proof_restore_check: %s (%d failure(s))" % ("PASS" if not fails else "FAIL", len(fails)))
 sys.exit(1 if fails else 0)
