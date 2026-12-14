@@ -90,6 +90,8 @@ EXEMPT = {
     "src/RimMandrake/Utils/look_notes.py": "`pin --said` records his pass at his walk, one of his six acts "
                                            "(CLAUDE.md §Only six acts stay his); the Conductor cannot give that pass",
     "src/RimMandrake/rimflow/red_dispatch.py": "builder_start only excludes OWNER start events from a builder count; it grants nothing",
+    "src/RimMandrake/rimflow/held_idle.py": "_kind only labels a game his (HIS) in a read-only report of held games; "
+                                           "it refuses and grants nothing",
     "src/RimMandrake/Utils/art/facing_scale_lint.py": "--owner-said is optional; without it the install runs under a "
                                                       "script reason, nothing is refused",
     "src/RimMandrake/Utils/art/sheet_to_artifact.py": "the demand is about a question's wording, not an authority",
