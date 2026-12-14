@@ -217,6 +217,94 @@ def finish_job(job, clone, result, *, borrowed):
         os.replace(receipt, job / "done.json")
 
 
+def ended_kept(root):
+    """-> [(clone, job folder)] for each ended job under `root` whose own return kept its clone (done.json
+    clone_return.status "kept") while the clone still stands, and one line per done.json that cannot be read."""
+    found, said = [], []
+    for done in sorted(Path(root).glob("*/done.json")):
+        try:
+            rec = json.loads(done.read_text(encoding="utf-8"))
+            ret = rec.get("clone_return") or {}
+            clone = rec.get("clone") or ""
+        except (OSError, ValueError, AttributeError) as e:
+            said.append("ended job %s: could not look (%s: %s)" % (done.parent.name, type(e).__name__, e))
+            continue
+        if ret.get("status") == "kept" and clone and os.path.isdir(os.path.join(clone, ".git")):
+            found.append((clone, done.parent))
+    return found, said
+
+
+def retry_gate(clone, job, borrows):
+    """-> why an ended job's kept clone must wait for the reaper, or None when its return may run again now. The reaper's
+    24 h guards two dangers: work that exists only in the clone, and a file somebody still reads there. An ended job
+    pushes nothing more, so the gate reads them now: any tracked change or any untracked byte (generated art, a sheet
+    someone has open) waits (scratch_reap.dirty_files, the reaper's own reading; a 0-byte lock file holds nothing); a
+    commit whose patch is not on origin/main after a fetch waits; a live process, a job unit, a Git operation or a
+    borrower (the reaper's map) waits."""
+    utils = str(Path(__file__).resolve().parent.parent / "Utils")
+    if utils not in sys.path:
+        sys.path.insert(0, utils)
+    import scratch_reap
+    clone = Path(clone).resolve()
+    if why := keep_reason(clone, Path(job).resolve()):
+        return why
+    if reasons := borrows.hold + borrows.of(clone):
+        return "; ".join(reasons)
+    paths, tracked, _untracked, size, err = scratch_reap.dirty_files(clone)
+    if err:
+        return err
+    if tracked or size:
+        return "%d tracked change(s), %d untracked byte(s) in %d path(s)" % (tracked, size, len(paths))
+    git(clone, "fetch", "--prune", "--no-auto-maintenance", "origin")
+    if any(line.startswith(b"+ ") for line in git(clone, "cherry", "origin/main", "HEAD").splitlines()):
+        return "a commit whose patch is not on origin/main"
+    return None
+
+
+def return_ended(jobs=None, returner=None, gate=None, borrows=None):
+    """The hourly return sweep's third half: an ended job whose own return kept its clone gets the return again once
+    retry_gate reads clean. The job-end return is refused whenever a publish check tree borrows the clone's objects at
+    that moment (publish._reuse_kept points a kept tree at the last publishing clone), and nothing tried again: on
+    2026-12-13 18 ended Codex clones (about 50 GB) waited 24 h for the reaper while Archmagi stood under its pool floor
+    (RIMMANDRAKE_WIN_DISK_ROOM_ON_ARCHMAGI_FLOOR_HIT_ALL_DAY). A freed retry writes its receipt to clone_retry.json in
+    the job folder. -> one line per clone; never raises."""
+    out = []
+    try:
+        if jobs is None:
+            from whole_jobs import job_root
+            jobs, said = ended_kept(job_root())
+            out += said
+        if not jobs:
+            return out
+        if gate is None:
+            if borrows is None:
+                utils = str(Path(__file__).resolve().parent.parent / "Utils")
+                if utils not in sys.path:
+                    sys.path.insert(0, utils)
+                import scratch_reap
+                borrows = scratch_reap.Borrows()
+            gate = lambda c, j: retry_gate(c, j, borrows)  # noqa: E731
+        for clone, job in jobs:
+            name = Path(clone).name
+            try:
+                why = gate(clone, job)
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as e:
+                why = "the gate could not look: %s: %s" % (type(e).__name__, e)
+            if why:
+                out.append("ended %s: waits for the reaper (%s)" % (name, why))
+                continue
+            receipt = (returner or return_clone)(clone, Path(job).resolve())
+            if receipt.get("status") == "freed":
+                try:
+                    (Path(job) / "clone_retry.json").write_text(json.dumps(dict(receipt, clone=str(clone))), encoding="utf-8")
+                except OSError:
+                    pass
+            out.append("ended %s: %s%s" % (name, receipt.get("status"), " (%s)" % receipt["reason"] if receipt.get("reason") else ""))
+    except Exception as e:  # noqa: BLE001 - a sweep that cannot look says so; it never stops the sweep before it
+        out.append("ended-job sweep could not look: %s: %s" % (type(e).__name__, e))
+    return out
+
+
 def return_strays(stranded=None, returner=None):
     """The hourly return sweep's second half: a Codex scratch clone (cx-*) that holds work no remote has, that nothing has
     touched for an hour and that no live run owns (the pool's own `stranded` reading) gets the same save-then-free return

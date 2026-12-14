@@ -29,6 +29,13 @@ process, so the runner checks for both before saving and again before removal.
   preservation step keeps the clone. The receipt gives the reason.
 - **job_end_return_survives_hook_cleanup_failure.** An ended, fully pushed job still returns its owned clone when removal of temporary harness hooks fails. The return preserves any remaining hook files and records the receipt before the cleanup error propagates.
 - **an_object_lender_stays_for_its_borrower.** Return keeps a clone while another repository borrows its objects, and keeps the clone when the borrower map cannot be read. The scratch reaper's borrower scan supplies the evidence before removal. The reaper remains available for ordering returns after borrowers finish.
+- **an_ended_jobs_kept_clone_is_returned_once_clean.** The hourly return sweep (`detached_helper.py return --all`,
+  `job_clone_return.return_ended`) returns again an ended job's clone that its own return kept, once `retry_gate` reads
+  clean: no live process, job unit, Git operation or borrower; no tracked change and no untracked byte (the reaper's
+  `dirty_files`); every commit's patch on origin/main after a fetch. Otherwise the clone waits for the reaper's 24 h and the
+  sweep says why. Danger: a publish check tree borrows the last publishing clone, so the job-end return was kept and never
+  retried; on 2026-12-13 18 ended Codex clones (about 50 GB) held Archmagi under its pool floor. Test:
+  `selftest_stray_cx_return.py`.
 - **a borrowed directory stays.** With `cwd.txt`, either runner uses that directory and reports it as borrowed.
 - **whole_job_clones_fetch_current_source.** Both runners fetch origin when making a new clone. On December 1,
   both routed canary clones missed the published acceptance test because the local mirror was behind.
