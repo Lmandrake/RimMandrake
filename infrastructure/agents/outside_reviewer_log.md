@@ -13364,3 +13364,12 @@ Outcome: CLEAN
 - what: Read all four walk-look gate files whole beside maturation.py, maturation_autonomy.py, maturation_dispatch.py, walk_stage.py, land.sh, and selftest_walk_look_gate.py. Verified boundary_check.py on walk-brief-card-needs-the-look (10/10) and walk-needs-a-judged-look (9/9). Ran selftest_walk_look_gate.py (0 fail under OUTSIDE_REVIEWER and FOREIGN_SEAT), selftest_walk_look.py (0 fail), and selftest_walk_stage.py (0 fail). Also ran selftest_shared_lists.py (ALL PASS), selftest_tests_name_their_part.py (0 fail), and style_door.py (GREEN). Verified walk_look_build, walk_look_read, walk_look_route, walk_look_launch, walk_look_unit, walk_look_worker, walk-look-unit CLI, and --keep-guard against all promises. Found no broken promise, test gap, wrong page claim, or waste. Marked all four files clean (RESULT: 0 left of 2682 matched).
 - landed: main (4 clean records and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Sun Dec 13 17:58:25 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `2e379520b -> ec8060cef`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 16 left of 2684 matched`: 2 `.py`, 13 `.md`, 1 `.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
