@@ -100,6 +100,7 @@ class Systemd:
     """A fake systemctl; git and the ledger run for real. procs: the pids a run's scope holds."""
     def __init__(self, state="active", procs=("claude",), blind=None, git_blind=False):
         self.state, self.procs, self.blind, self.git_blind, self.calls = state, procs, blind, git_blind, []
+        self.proc_calls = []
 
     def __call__(self, argv, **kw):
         self.calls.append(argv)
@@ -133,8 +134,15 @@ def look(rec, sd=None, now=NOW, appender=None, **k):
              for n, i in ids.items()}
     keep = RA.cgroup_pids, RA.read_proc
     if sd.blind != "process":
-        RA.cgroup_pids = lambda u, *a, **kw: list(table) if u.endswith(".scope") else []
-        RA.read_proc = lambda p, **kw: table[p]
+        def cgroup_pids(unit, *args, **kwargs):
+            sd.proc_calls.append(("cgroup_pids", unit))
+            return list(table) if unit.endswith(".scope") else []
+
+        def read_proc(pid, **kwargs):
+            sd.proc_calls.append(("read_proc", pid))
+            return table[pid]
+
+        RA.cgroup_pids, RA.read_proc = cgroup_pids, read_proc
     try:
         return RA.look(rec, now, None, sd, PROJ, appender or (lambda r: RA.clone_append(r, sd, r["clone"])), **k)
     finally:
@@ -300,6 +308,8 @@ def _a_run_on_another_host_is_not_gone():
               got["act"] == "blind" and "gone" not in got["why"] and "SteveDesktop" in got["why"] and
               "detached_helper.py status" in got["why"] and len(renewals(c)) == 1 and
               got["renewal"] == first["renewal"] and got["line"] == first["line"], got)
+        check("a SteveDesktop run, %s: no local systemd or process probe" % name,
+              not sd.calls and not sd.proc_calls, (sd.calls, sd.proc_calls))
     got = look(dict(rec, host="Archmagi"), Systemd(state="inactive"), now=NOW + 5000)
     check("a run on this machine (host Archmagi) whose unit is gone still reads gone", got["act"] == "lapse" and
           "gone" in got["why"], got)
