@@ -13584,3 +13584,10 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-26-one-call-walk-stage/boundary.md` whole beside `walk_stage.py` (`windows_python`, `windows_interop`, `Run.phase`) and `selftest_walk_stage.py`. Verified `boundary_check.py` (28 of 28) and `style_door.py` (GREEN). Ran `selftest_walk_stage.py` (PASS, 0 fail under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`). Confirmed bare WSL `PATH` and `WSL_INTEROP` repair and `NOTE (form, repaired):` output match the page. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2689 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE held-game-use-disorder (1 file)   Sun Dec 13 21:17:54 PST 2026
+- files: design/specs/2026-12-13-held-game-use/boundary.md
+- result: CLEAN
+- what: Read updated `design/specs/2026-12-13-held-game-use/boundary.md` whole beside `held_idle.py` (`DISORDER_S`, `last_calls`) and `selftest_held_game_use.py`. Verified `boundary_check.py` (13 of 13) and `style_door.py` (GREEN). Ran `selftest_held_game_use.py` (0 failed under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`). Confirmed out-of-order call timestamps and the 60 s `DISORDER_S` backward-scan stop match the page and tests. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2689 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
