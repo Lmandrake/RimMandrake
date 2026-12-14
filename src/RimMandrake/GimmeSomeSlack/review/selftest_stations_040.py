@@ -159,6 +159,33 @@ if __name__ == "__main__":
     )
     st030_src = open(os.path.join(here, "stations_030.py"), encoding="utf-8").read()
     assert "range(x0 + 1, x0 + 13)" in st030_src and "range(x0 + 1, x0 + 17)" not in st030_src, "stage_pump must end conduit before Heater (no loose sparking end)"
+    # Walk Run 5 staging & LOOK-line checks (Stations 1, 2, 3, 5, 6, 7, 8, 9)
+    assert "clearundestroyable" in save_src, (
+        "walk_save.py must clear undestroyable natural buildings (SteamGeyser) during map reset so no stray steam puff appears"
+    )
+    assert "T.GROUND = (" in save_src and "T.GROUND_CUT = (" in save_src, (
+        "walk_save.py must offset Station 2 north poles off vertical so Industrial spans do not paint straight down the pole shaft"
+    )
+    assert "R.A = (" in save_src and "R.B = (" in save_src and "R.C = (" in save_src, (
+        "walk_save.py must stagger Station 5 poles onto a diagonal so the three Scrapper strands separate cleanly across insulators"
+    )
+    assert "z + 8" in save_src and "x + 24, z + 7" in save_src, (
+        "walk_save.py must feed Station 3 north-wall lamps through in-wall PowerConduit connected at (x+24, z+7) so no drop cords plug into diffusers"
+    )
+    assert "jump_camera" in save_src and "F.WX" in save_src, (
+        "walk_save.py must frame Station 8 (W_RECT) before pausing so LiquidCrackle populates the full sea reach past x=168"
+    )
+    by_name = {s["name"]: s for s in ws["stations"]}
+    assert "olive" in by_name["shock_floor_zaps_crossers"]["look"].lower() and "cream" in by_name["shock_floor_zaps_crossers"]["look"].lower(), (
+        "Station 7 LOOK line must accurately describe Strand_ScrapTaped's olive-green and cream-yellow stretches"
+    )
+    for st_name in ("fallen_wire_curves_onto_ground", "live_wire_electrifies_water", "wire_work_is_a_colonist_job"):
+        assert "foot" in by_name[st_name]["look"].lower(), (
+            f"Station {st_name} LOOK line must note the 2026-11-08 pole foot-join ruling"
+        )
+    assert "frayed" in by_name["ground_cords_modern"]["look"].lower(), (
+        "Station 1 LOOK line must note the unsparking frayed copper tip on the dead cut blue cord"
+    )
     check_water_staging()
     check_station9_smoke_settled()
-    print("PASS station 49 + walk run 2/3 staging")
+    print("PASS station 49 + walk run 2/3/5 staging")

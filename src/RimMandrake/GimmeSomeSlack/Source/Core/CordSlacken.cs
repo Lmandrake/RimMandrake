@@ -257,33 +257,36 @@ namespace RimMandrake.GimmeSomeSlack.Core
                                         audits = prevAudits;
                                         if (ok != null)
                                         {
-                                            // Upgrade tangent ring to crossed-neck ribbon coil when it fits cleanly inside [bia, bib]
-                                            double wantSpan = 2.0 * rad * Math.Sin(28.0 * Math.PI / 180.0);
-                                            double sStart = Math.Max(bcum[bia], sMid - wantSpan * 0.5);
-                                            int imR = bia;
-                                            while (imR < bib && bcum[imR] < sStart) imR++;
-                                            int jnR = imR + 1;
-                                            while (jnR < bn - 1 && V2.Dist(straight[imR], straight[jnR]) < wantSpan) jnR++;
-                                            if (jnR <= bib)
-                                            {
-                                                V2 sv = straight[jnR] - straight[imR];
-                                                double sl = sv.Len;
-                                                if (sl >= 2.0 * rad * Math.Sin(26.0 * Math.PI / 180.0) && sl <= 2.0 * rad * Math.Sin(36.0 * Math.PI / 180.0))
+                                            // Upgrade tangent ring to crossed-neck ribbon coil; on tight 2-cell junction-to-junction
+                                            // spans where [bia, bib] is narrower than wantSpan, center symmetrically while keeping >=0.25
+                                            // cells clear of each end so Accept(Qr) still enforces box-arm straightness and zero kinks.
+                                            foreach (double rTry in new[] { rad, 0.45 })
+                                                foreach (double aDeg in new[] { 28.0, 24.0 })
                                                 {
+                                                    double wantSpan = 2.0 * rTry * Math.Sin(aDeg * Math.PI / 180.0);
+                                                    double loS = Math.Min(bcum[bia], Math.Max(0.25, (bL - wantSpan) * 0.5));
+                                                    double hiS = Math.Max(bcum[bib], Math.Min(bL - 0.25, (bL + wantSpan) * 0.5));
+                                                    if (hiS - loS < wantSpan - 1e-6) continue;
+                                                    double sStart = Math.Max(loS, Math.Min(hiS - wantSpan, sMid - wantSpan * 0.5));
+                                                    int imR = 1;
+                                                    while (imR < bn - 2 && bcum[imR] < sStart) imR++;
+                                                    int jnR = imR + 1;
+                                                    while (jnR < bn - 1 && V2.Dist(straight[imR], straight[jnR]) < wantSpan) jnR++;
+                                                    if (jnR >= bn - 1 || bcum[jnR] > hiS + 0.06) continue;
+                                                    V2 sv = straight[jnR] - straight[imR];
+                                                    double sl = sv.Len;
+                                                    if (sl < 2.0 * rTry * Math.Sin(23.0 * Math.PI / 180.0) || sl > 2.0 * rTry * Math.Sin(36.0 * Math.PI / 180.0)) continue;
                                                     V2 tf = sv * (1.0 / sl);
-                                                    List<V2> rloop = SlackLoop(straight[imR], tf, tf.Perp, rad, sg, Math.Asin(sl / (2.0 * rad)));
-                                                    if (Ground(rloop, 0, rloop.Count) == null)
-                                                    {
-                                                        var Qr = new List<V2>(bn + rloop.Count);
-                                                        for (int i = 0; i < imR; i++) Qr.Add(straight[i]);
-                                                        Qr.AddRange(rloop);
-                                                        for (int i = jnR + 1; i < bn; i++) Qr.Add(straight[i]);
-                                                        List<V2> okR = Accept(Qr, "loop");
-                                                        audits = prevAudits;
-                                                        if (okR != null) return okR;
-                                                    }
+                                                    List<V2> rloop = SlackLoop(straight[imR], tf, tf.Perp, rTry, sg, Math.Asin(sl / (2.0 * rTry)));
+                                                    if (Ground(rloop, 0, rloop.Count) != null) continue;
+                                                    var Qr = new List<V2>(bn + rloop.Count);
+                                                    for (int i = 0; i < imR; i++) Qr.Add(straight[i]);
+                                                    Qr.AddRange(rloop);
+                                                    for (int i = jnR + 1; i < bn; i++) Qr.Add(straight[i]);
+                                                    List<V2> okR = Accept(Qr, "loop");
+                                                    audits = prevAudits;
+                                                    if (okR != null) return okR;
                                                 }
-                                            }
                                             return ok;
                                         }
                                     }
@@ -318,45 +321,43 @@ namespace RimMandrake.GimmeSomeSlack.Core
                     List<V2> ok = Accept(Q, "loop");
                     if (ok != null)
                     {
-                        double wantSpan = 2.0 * rad * Math.Sin(28.0 * Math.PI / 180.0);
-                        double sStart = Math.Max(cum[ia], sMid - wantSpan * 0.5);
-                        int imR = ia;
-                        while (imR < ib && cum[imR] < sStart) imR++;
-                        int jnR = imR + 1;
-                        while (jnR < n - 1 && V2.Dist(P[imR], P[jnR]) < wantSpan) jnR++;
-                        if (jnR <= ib)
-                        {
-                            V2 sv = P[jnR] - P[imR];
-                            double sl = sv.Len;
-                            if (sl >= 2.0 * rad * Math.Sin(26.0 * Math.PI / 180.0) && sl <= 2.0 * rad * Math.Sin(36.0 * Math.PI / 180.0))
+                        foreach (double rTry in new[] { rad, 0.45 })
+                            foreach (double aDeg in new[] { 28.0, 24.0 })
                             {
+                                double wantSpan = 2.0 * rTry * Math.Sin(aDeg * Math.PI / 180.0);
+                                double sStart = Math.Max(cum[ia], Math.Min(cum[ib] - wantSpan, sMid - wantSpan * 0.5));
+                                if (sStart < cum[ia] - 1e-6) continue;
+                                int imR = ia;
+                                while (imR < ib && cum[imR] < sStart) imR++;
+                                int jnR = imR + 1;
+                                while (jnR < n - 1 && V2.Dist(P[imR], P[jnR]) < wantSpan) jnR++;
+                                if (jnR > ib) continue;
+                                V2 sv = P[jnR] - P[imR];
+                                double sl = sv.Len;
+                                if (sl < 2.0 * rTry * Math.Sin(23.0 * Math.PI / 180.0) || sl > 2.0 * rTry * Math.Sin(36.0 * Math.PI / 180.0)) continue;
                                 V2 tf = sv * (1.0 / sl);
-                                List<V2> rloop = SlackLoop(P[imR], tf, tf.Perp, rad, sg, Math.Asin(sl / (2.0 * rad)));
-                                if (Ground(rloop, 0, rloop.Count) == null)
+                                List<V2> rloop = SlackLoop(P[imR], tf, tf.Perp, rTry, sg, Math.Asin(sl / (2.0 * rTry)));
+                                if (Ground(rloop, 0, rloop.Count) != null) continue;
+                                var Qr = new List<V2>(n + rloop.Count);
+                                for (int i = 0; i < imR; i++) Qr.Add(P[i]);
+                                Qr.AddRange(rloop);
+                                for (int i = jnR + 1; i < n; i++) Qr.Add(P[i]);
+                                if (savedTies != null) for (int i = 0; i < savedTies.Count; i++) ties[i] = savedTies[i];
+                                int prevAudits = audits;
+                                List<V2> okR = Accept(Qr, "loop");
+                                audits = prevAudits;
+                                if (okR != null) return okR;
+                                if (savedTies != null)
                                 {
-                                    var Qr = new List<V2>(n + rloop.Count);
-                                    for (int i = 0; i < imR; i++) Qr.Add(P[i]);
-                                    Qr.AddRange(rloop);
-                                    for (int i = jnR + 1; i < n; i++) Qr.Add(P[i]);
-                                    if (savedTies != null) for (int i = 0; i < savedTies.Count; i++) ties[i] = savedTies[i];
-                                    int prevAudits = audits;
-                                    List<V2> okR = Accept(Qr, "loop");
-                                    audits = prevAudits;
-                                    if (okR != null) return okR;
-                                    // Restore ties for the accepted ok if ribbon upgrade didn't pass
-                                    if (savedTies != null)
+                                    double grow = Geo.Length(ok) - L;
+                                    for (int i = 0; i < savedTies.Count; i++)
                                     {
-                                        double grow = Geo.Length(ok) - L;
-                                        for (int i = 0; i < savedTies.Count; i++)
-                                        {
-                                            CordTie t = savedTies[i];
-                                            if (t.S0 + t.S1 >= L) { t.S0 += grow; t.S1 += grow; }
-                                            ties[i] = t;
-                                        }
+                                        CordTie t = savedTies[i];
+                                        if (t.S0 + t.S1 >= L) { t.S0 += grow; t.S1 += grow; }
+                                        ties[i] = t;
                                     }
                                 }
                             }
-                        }
                         return ok;
                     }
                 }

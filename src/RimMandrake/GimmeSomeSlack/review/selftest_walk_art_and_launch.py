@@ -90,6 +90,21 @@ class WalkArtAndLaunch(unittest.TestCase):
             self.assertTrue((im[60:68, 22:32, 3] > 200).all(), f"{name} lost its west cable gland")
             self.assertTrue((im[60:68, 96:105, 3] > 200).all(), f"{name} lost its east cable gland")
 
+    def test_scrapper_masts_have_no_dirt_disc_under_base(self):
+        tex = MOD / "Textures/RimMandrake/GimmeSomeSlack/Aerial/Styles/Scrapper"
+        specs = [
+            # (filename, bottom_dirt_y, outer_left_x, outer_right_x, outer_y0, front_gap_box, collar_box)
+            ("AerialMast.png", 503, 66, 190, 485, (499, 512, 115, 142), (470, 490, 115, 140)),
+            ("AerialLampMast.png", 499, 74, 181, 480, (496, 512, 115, 140), (465, 485, 115, 138)),
+        ]
+        for name, bot_y, lx, rx, oy0, (gy0, gy1, gx0, gx1), (cy0, cy1, cx0, cx1) in specs:
+            im = np.array(Image.open(tex / name).convert("RGBA"))
+            self.assertFalse((im[bot_y:, :, 3] > 10).any(), f"{name} still has dirt disc below y={bot_y}")
+            self.assertFalse((im[oy0:, :lx, 3] > 10).any(), f"{name} still has west dirt/pebble fringe x<{lx}")
+            self.assertFalse((im[oy0:, rx:, 3] > 10).any(), f"{name} still has east dirt/pebble fringe x>={rx}")
+            self.assertFalse((im[gy0:gy1, gx0:gx1, 3] > 10).any(), f"{name} still has front dirt below collar")
+            self.assertTrue((im[cy0:cy1, cx0:cx1, 3] > 200).all(), f"{name} lost its iron collar base")
+
 
 if __name__ == "__main__":
     unittest.main()

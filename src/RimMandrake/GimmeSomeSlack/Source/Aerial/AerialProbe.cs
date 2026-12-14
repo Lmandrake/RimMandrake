@@ -154,6 +154,12 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             }
             if (cmd == "poll") return Ok(cmd, "\"flips\":" + comp.PollFallen());
             if (cmd == "defaults") { AerialSettings.ResetToDefaults(); AerialSettings.Apply(); return Ok(cmd, ""); }
+            if (cmd == "clearundestroyable")
+            {
+                var list = map.listerThings.AllThings.Where(t => t.Spawned && t is Building && !t.def.destroyable).ToList();
+                foreach (Thing t in list) t.DeSpawn(DestroyMode.Vanish);
+                return Ok(cmd, "\"removed\":" + list.Count);
+            }
             if (cmd.StartsWith("net:")) return Net(map, cmd.Substring(4));
             if (cmd.StartsWith("skipreseed:")) { CompAerialAnchor.debugSkipReseed = cmd.EndsWith("true"); return Ok(cmd, "\"value\":" + B(CompAerialAnchor.debugSkipReseed)); }
             if (cmd.StartsWith("reseed:")) { CompAerialAnchor.Reseed(CompAerialAnchor.Of(ById(map, int.Parse(cmd.Substring(7), CultureInfo.InvariantCulture)))); return Ok(cmd, ""); }

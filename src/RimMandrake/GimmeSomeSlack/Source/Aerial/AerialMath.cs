@@ -1274,7 +1274,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             // when false (tight short north-falling fallback), use original chord tangent + straight-down lean.
             for (int pass = 0; pass < 2 && bestTurn > 1; pass++)
             {
-                bool avoidFootplate = pass == 0 && preferOutward && !fallNorth;
+                bool avoidFootplate = preferOutward && !fallNorth;
                 double wound = 0;
                 for (int at = g; at < p.Count && arcG[at] <= maxSlideArc + 1e-9; at++)
                 {
@@ -1299,7 +1299,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     if (at == g) for (int i = 0; i < g; i++) crossed.Add(Key((int)Math.Floor(p[i].X), (int)Math.Floor(p[i].Z)));
                     P2 dd = p[at];
                     // Never pick a touchdown point sitting inside the pole's own base footplate box (except steep north-falling drops)
-                    if (avoidFootplate && InPoleFootplate(dd, basePt)) continue;
+                    if (avoidFootplate && InPoleFootCore(dd, basePt)) continue;
                     double hx, hz;
                     if (at + 1 < p.Count)
                     {
@@ -1388,14 +1388,15 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                                         return cx == homeX && cz >= homeZ + 1;
                                     }))
                                     continue;
-                                bool hitsFoot = avoidFootplate && hang.Exists(v => InPoleFootplate(v, basePt));
+                                bool hitsCore = avoidFootplate && hang.Exists(v => InPoleFootCore(v, basePt));
+                                bool hitsFoot = !hitsCore && avoidFootplate && hang.Exists(v => InPoleFootplate(v, basePt));
                                 bool hitsShaft = swingOuter && hang.Exists(v => v.Z >= basePt.Z + 0.35 && v.Z <= basePt.Z + 2.5 && Math.Abs(v.X - basePt.X) < 0.20);
                                 // read the drop, its touchdown and the ground run just after it, as drawn
                                 var seen = new List<P2>(hang.Count + 24) { a };
                                 seen.AddRange(hang);
                                 for (int i = at; i < p.Count && arcG[i] - arcG[at] <= TouchAfter; i++) seen.Add(p[i]);
                                 // the round of the drop and the kink audit's own window both count (CordShapeAudit.Kinks, 50 in 0.12)
-                                double turn = TouchScore(seen) + (hitsFoot ? 25.0 : 0.0) + (hitsShaft ? 10.0 : 0.0);
+                                double turn = TouchScore(seen) + (hitsCore ? 25.0 : hitsFoot ? 8.0 : 0.0) + (hitsShaft ? 10.0 : 0.0);
                                 if (turn < bestTurn - 1e-9) { bestTurn = turn; bestHang = hang; bestAt = at; }
                             }
                     }
@@ -1436,7 +1437,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                         var sm = new P2(0.25 * cand[i - 1].X + 0.5 * cand[i].X + 0.25 * cand[i + 1].X,
                                         0.25 * cand[i - 1].Z + 0.5 * cand[i].Z + 0.25 * cand[i + 1].Z);
                         int cx = (int)Math.Floor(sm.X), cz = (int)Math.Floor(sm.Z);
-                        bool allowed = i < lay.GroundFrom ? (walkable(cx, cz) || crossed.Contains(Key(cx, cz))) : PointClearOfWalls(sm, walkable, wallMargin);
+                        bool allowed = (i < lay.GroundFrom ? (walkable(cx, cz) || crossed.Contains(Key(cx, cz))) : PointClearOfWalls(sm, walkable, wallMargin))
+                            && (!(preferOutward && !fallNorth) || !InPoleFootplate(sm, basePt));
                         snap[i - seamLo] = allowed ? sm : cand[i];
                     }
                     for (int i = seamLo; i <= seamHi; i++) cand[i] = snap[i - seamLo];
@@ -1447,8 +1449,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             }
         }
 
-        private static bool InPoleFootplate(P2 v, P2 basePt) =>
+        private static bool InPoleFootCore(P2 v, P2 basePt) =>
             Math.Abs(v.X - basePt.X) < 0.45 && v.Z >= basePt.Z - 0.36 && v.Z <= basePt.Z + 0.42;
+
+        private static bool InPoleFootplate(P2 v, P2 basePt) =>
+            Math.Abs(v.X - basePt.X) < 0.56 && v.Z >= basePt.Z - 0.44 && v.Z <= basePt.Z + 0.48;
 
         /// <summary>How far past the touchdown (cells of the ground path) a coil may start: one at the foot of the drop reads as a knot there.</summary>
         private const double CoilClear = 1.6;
@@ -1748,6 +1753,37 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 return lay;
             }
             Func<P2, bool> open = g => walkable((int)Math.Floor(g.X), (int)Math.Floor(g.Z));
+            // Directly adjacent non-switch device beside a pole (e.g. Battery at X-1,Z beside mast at X,Z):
+            // arc smoothly south across open soil in front of the gap and tuck cleanly under the front-bottom
+            // of the pole collar so the cord is always visible on the ground and never climbs behind the shaft.
+            if (dist >= 0.3 && dist <= 1.25)
+            {
+                double minZ = Math.Min(basePt.Z, device.Z);
+                double dip = 0.88 + 0.10 * U(seed, 31);
+                var p1 = new P2(basePt.X, minZ - dip);
+                var p2 = new P2(device.X, minZ - dip);
+                int nArc = 24;
+                var arc = new List<P2>(nArc + 1);
+                bool arcOpen = true;
+                for (int i = 0; i <= nArc; i++)
+                {
+                    double t = i / (double)nArc, u = 1.0 - t;
+                    var q = new P2(
+                        u * u * u * basePt.X + 3 * u * u * t * p1.X + 3 * u * t * t * p2.X + t * t * t * device.X,
+                        u * u * u * basePt.Z + 3 * u * u * t * p1.Z + 3 * u * t * t * p2.Z + t * t * t * device.Z);
+                    if (!open(q)) { arcOpen = false; break; }
+                    arc.Add(q);
+                }
+                if (arcOpen)
+                {
+                    arc[0] = basePt;
+                    arc[arc.Count - 1] = device;
+                    lay.Pts.AddRange(arc);
+                    lay.GroundFrom = 0;
+                    lay.Tip = lay.TipNow = device;
+                    return lay;
+                }
+            }
             double cap = Math.Max(basePt.Z, device.Z) + DropRise;
             List<P2> run = dist < 0.3 ? null
                 : LooseRun(basePt, device, seed, g => g.Z <= cap && open(g)) ?? LooseRun(basePt, device, seed, open) ?? LooseRun(basePt, device, seed, _ => true);

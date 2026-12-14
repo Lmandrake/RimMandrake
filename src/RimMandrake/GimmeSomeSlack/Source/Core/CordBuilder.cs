@@ -5092,7 +5092,7 @@ namespace RimMandrake.GimmeSomeSlack.Core
         /// <summary>Cut-end fray geometry: matches the drawn strand width (0.08 * 27/32 = 0.0675 cells vs 11/64 jacket stem),
         /// crops off the long rigid jacket sleeve (u &lt; FrayU0) and places the cut rim right at the cord's tip extending forward
         /// along its exact last-segment tangent (RIMMANDRAKE_FIX_GIMMESOMESLACK_WALK_FAULTS_HE_SAW_AT_FIRST_GLANCE).</summary>
-        public const double FrayScale = 0.39, FrayU0 = 0.56, FrayOverlap = 0.015;
+        public const double FrayScale = 0.39, FrayU0 = 0.56, FrayOverlap = 0.025;
 
         internal static V2 TipDir(List<V2> P, bool atStart)
         {

@@ -947,7 +947,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 {
                     long key = ((long)a.thingIDNumber << 32) ^ (uint)d.thingIDNumber;
                     dropUsed.Add(key);
-                    Vector3 c = DeviceHome(d);
+                    Vector3 c = DeviceHome(d, a.Position);
                     int sig = Gen.HashCombineInt(Gen.HashCombineInt(c.GetHashCode(), foot.X.GetHashCode() ^ foot.Z.GetHashCode()),
                                                  Gen.HashCombineInt(Mathf.RoundToInt(lm.Width * 1000f), d.Rotation.AsInt));
                     // it lies on open floor: a wall built across it re-lays it (under the wall, when nothing clears)
@@ -981,6 +981,28 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             {
                 Thing wall = GenConstruct.GetWallAttachedTo(d);
                 if (wall != null) return wall.Position.ToVector3Shifted();
+            }
+            return d.TrueCenter();
+        }
+
+        /// <summary>For a multi-cell non-attachment building right beside a pole (e.g. a 1x2 Battery beside an AerialMast),
+        /// anchor its ground drop at the cell nearest the pole instead of TrueCenter() so the cord never shifts half a cell
+        /// north behind the pole's shaft.</summary>
+        public static Vector3 DeviceHome(Thing d, IntVec3 anchorPos)
+        {
+            if (d.def.building != null && d.def.building.isAttachment && d.Spawned)
+                return DeviceHome(d);
+            CellRect r = d.OccupiedRect();
+            if (r.Area > 1)
+            {
+                IntVec3 best = d.Position;
+                int bestDist = int.MaxValue;
+                foreach (IntVec3 c in r)
+                {
+                    int d2 = (c.x - anchorPos.x) * (c.x - anchorPos.x) + (c.z - anchorPos.z) * (c.z - anchorPos.z);
+                    if (d2 < bestDist) { bestDist = d2; best = c; }
+                }
+                if (bestDist <= 2) return best.ToVector3Shifted();
             }
             return d.TrueCenter();
         }
@@ -1035,7 +1057,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         {
             if (pts.Count < 2) return null;
             var verts = new List<Vector3>(); var uvs = new List<Vector2>(); var tris = new List<int>();
-            float w = width * 0.85f;
+            float w = width;
             double u = 0;
             for (int i = 0; i < pts.Count; i++)
             {
@@ -1293,7 +1315,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 if (tail > 0) pts = pts.GetRange(0, pts.Count - tail + 1);
                 lay.TipNow = lay.Tip;
                 int split = pts.Count - 1;
-                double baseFootZ = a.BasePoint.z + 0.25;
+                double baseFootZ = a.BasePoint.z + 0.50;
                 for (int i = 0; i < pts.Count; i++)
                     if (AerialMath.FallenPointOnGround(lay, i) || pts[i].Z <= baseFootZ) { split = i; break; }
                 if (split >= 1)

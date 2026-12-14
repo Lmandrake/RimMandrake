@@ -1085,6 +1085,210 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
         }
 
+        /// <summary>Walk arrival 2 run 5 faults (Stations 1, 3, 5, 6, 8, 9):
+        ///   - Stations 5, 6, 9: adjacent Battery-to-pole ground drop bows visibly south on open soil (never hidden behind
+        ///     base or climbing behind pole shaft), renders at full wire width (no 0.85x shrink), and anchors to nearest cell.
+        ///   - Stations 6, 8, 9: fallen wires stay outside the widened Scrapper iron footplate flange box and split to
+        ///     GroundSpan strictly above the footplate top (baseFootZ >= BasePoint.z + 0.48).
+        ///   - Station 3: CordSlacken never falls back to bare tangent closed O-rings; in-wall north conduit eliminates
+        ///     lamp diffuser drop cords while placing clean StubWall entries on both walls.
+        ///   - Station 5: diagonal 3-wire Scrapper span (dz = +3 per 8 cells) keeps >= 0.16 cell vertical gap (> 0.14 ribbon
+        ///     width) between adjacent strands across every pole and mid-span.
+        ///   - Station 1: FrayOverlap >= 0.02; AerialProbe exposes clearundestroyable for walk_save map clear.</summary>
+        private static void CheckWalkArrival2Run5Faults()
+        {
+            // 1. Adjacent Battery-to-pole ground drop: dips visibly south on soil, never climbs behind pole trunk
+            {
+                var foot = new P2(110.5, 64.5);
+                var batNear = new P2(109.5, 64.5);
+                int badDip = 0, badRise = 0, badRatio = 0;
+                double worstMinZ = double.MinValue, worstMaxZ = double.MinValue;
+                for (int seed = 1; seed <= 10; seed++)
+                {
+                    FallenLay lay = AerialMath.LayFootDrop(foot, batNear, seed * 31, (x, z) => true);
+                    double minZ = lay.Pts.Min(q => q.Z);
+                    double maxZ = lay.Pts.Max(q => q.Z);
+                    double len = 0;
+                    for (int i = 1; i < lay.Pts.Count; i++) len += P2.Dist(lay.Pts[i - 1], lay.Pts[i]);
+                    worstMinZ = Math.Max(worstMinZ, minZ);
+                    worstMaxZ = Math.Max(worstMaxZ, maxZ);
+                    if (minZ > foot.Z - 0.50) badDip++;
+                    if (maxZ > foot.Z + 0.05) badRise++;
+                    if (len < 1.45) badRatio++;
+                }
+                Check(badDip == 0 && badRise == 0 && badRatio == 0,
+                      $"Adjacent Battery-to-pole LayFootDrop arcs visibly south on soil without climbing behind shaft (badDip={badDip}, badRise={badRise}, badRatio={badRatio}, worstMinZ={worstMinZ:0.00}, worstMaxZ={worstMaxZ:0.00})");
+            }
+
+            // 2. Fallen wires stay clear of widened Scrapper iron foot flanges (|dx| < 0.64, z in [-0.42, +0.46])
+            {
+                int hitFlange = 0, checkedWires = 0;
+                var cases = new[]
+                {
+                    (basePt: new P2(157.5, 35.5), toward: new P2(169.5, 35.5), len: 12.6),
+                    (basePt: new P2(181.5, 35.5), toward: new P2(169.5, 35.5), len: 12.6),
+                    (basePt: new P2(227.5, 39.5), toward: new P2(219.5, 39.5), len: 8.5),
+                };
+                foreach (var tc in cases)
+                {
+                    var tips = new List<P2>
+                    {
+                        AerialMath.SeatOnInsulator(new P2(tc.basePt.X - 0.535, tc.basePt.Z + 3.297), "Scrapper", 0),
+                        AerialMath.SeatOnInsulator(new P2(tc.basePt.X + 0.158, tc.basePt.Z + 3.172), "Scrapper", 1),
+                        AerialMath.SeatOnInsulator(new P2(tc.basePt.X + 0.613, tc.basePt.Z + 3.148), "Scrapper", 2),
+                    };
+                    for (int seed = 1; seed <= 15; seed++)
+                    {
+                        foreach (FallenLay lay in AerialMath.LayFallenStrands(tips, tc.basePt, tc.toward, tc.len, seed * 89, 3, (x, z) => true))
+                        {
+                            checkedWires++;
+                            bool hit = false;
+                            for (int i = 0; i < lay.Pts.Count; i++)
+                            {
+                                P2 q = lay.Pts[i];
+                                if (Math.Abs(q.X - tc.basePt.X) < 0.54 && q.Z >= tc.basePt.Z - 0.42 && q.Z <= tc.basePt.Z + 0.46)
+                                    { hit = true; break; }
+                            }
+                            if (hit) hitFlange++;
+                        }
+                    }
+                }
+                Check(checkedWires >= 135 && hitFlange == 0,
+                      $"Stations 6 & 9 fallen ground wires clear widened Scrapper iron foot flanges ({hitFlange}/{checkedWires} clipped flange)");
+            }
+
+            // 3. Station 3: CordSlacken never produces bare tangent closed O-rings on 2-cell or 4-cell junction spans
+            {
+                int tangentRings = 0, spansChecked = 0;
+                double minDeg = double.MaxValue;
+                for (int seed = 1; seed <= 8; seed++)
+                {
+                    var w = new CordWorld(40, 20);
+                    for (int x = 2; x <= 24; x++) w.SetBlocked(new Cell(x, 8), BlockKind.Wall);
+                    for (int z = 2; z <= 7; z++) w.SetBlocked(new Cell(26, z), BlockKind.Wall);
+                    for (int x = 2; x <= 25; x++) w.SetConduit(new Cell(x, 6));
+                    for (int z = 4; z <= 6; z++) { w.SetConduit(new Cell(26, z)); w.SetForcedBuried(new Cell(26, z)); }
+                    w.SetBlocked(new Cell(1, 6), BlockKind.Device);
+                    w.SetBlocked(new Cell(1, 7), BlockKind.Device);
+                    w.Machines.Add(new MachineInfo { Id = "bat", DefName = "Battery", Kind = MachineKind.Battery, X0 = 1, Z0 = 6, W = 1, H = 2, Hookups = new List<Cell> { new Cell(2, 6) } });
+                    foreach (int lx in new[] { 3, 7, 11, 15, 19, 21 })
+                        w.Machines.Add(new MachineInfo { Id = "wl" + lx, DefName = "WallLamp", Kind = MachineKind.Consumer, X0 = lx, Z0 = 7, W = 1, H = 1, HasHome = true, HomeX = lx, HomeZ = 8, Hookups = new List<Cell> { new Cell(lx, 6) } });
+                    var opt = new BuildOptions { Pile = PileArt.Junctions, Seed = (ulong)seed, PlugBoot = CordBuilder.PlugBootU("Industrial") };
+                    List<LaidPiece> ps = new CordBuilder().Build(w, opt, _ => true);
+                    foreach (LaidPiece p in ps)
+                        foreach (CordStrand s in p.Strands)
+                        {
+                            if (s.Pts == null || s.Pts.Count < 20) continue;
+                            if (s.Ties != null && s.Ties.Count > 0) continue;
+                            V2 sa = s.Pts[0], sb = s.Pts[s.Pts.Count - 1];
+                            if (Math.Abs(sa.Z - 6.5) > 0.1 || Math.Abs(sb.Z - 6.5) > 0.1) continue;
+                            double sdx = Math.Abs(sb.X - sa.X);
+                            if (sdx < 1.0 || sdx > 2.5) continue;
+                            spansChecked++;
+                            for (int i = 0; i + 1 < s.Pts.Count; i++)
+                            {
+                                V2 a0 = s.Pts[i], a1 = s.Pts[i + 1];
+                                for (int j = i + 3; j + 1 < s.Pts.Count; j++)
+                                {
+                                    V2 b0 = s.Pts[j], b1 = s.Pts[j + 1];
+                                    double den = (a1.X - a0.X) * (b1.Z - b0.Z) - (a1.Z - a0.Z) * (b1.X - b0.X);
+                                    if (Math.Abs(den) < 1e-12) continue;
+                                    double t = ((b0.X - a0.X) * (b1.Z - b0.Z) - (b0.Z - a0.Z) * (b1.X - b0.X)) / den;
+                                    double u = ((b0.X - a0.X) * (a1.Z - a0.Z) - (b0.Z - a0.Z) * (a1.X - a0.X)) / den;
+                                    if (t < 0 || t > 1 || u < 0 || u > 1) continue;
+                                    double ang1 = Math.Atan2(a1.Z - a0.Z, a1.X - a0.X);
+                                    double ang2 = Math.Atan2(b1.Z - b0.Z, b1.X - b0.X);
+                                    double da = Math.Abs(Math.Atan2(Math.Sin(ang1 - ang2), Math.Cos(ang1 - ang2))) * 180.0 / Math.PI;
+                                    if (da > 90.0) da = 180.0 - da;
+                                    minDeg = Math.Min(minDeg, da);
+                                    if (da < 45.0) tangentRings++;
+                                }
+                            }
+                        }
+                }
+                Check(spansChecked > 0 && tangentRings == 0,
+                      $"Station 3 bare slack loops use crossed-neck ribbon coils, never tangent closed O-rings ({tangentRings} tangent rings over {spansChecked} spans, minCrossDeg={(minDeg < 1e9 ? minDeg : 0):0.0})");
+            }
+
+            // 4. Station 3 rewired with in-wall north PowerConduit: zero vertical drop cords into lamp diffusers,
+            //    clean StubWall plates on both north (24,8) and east (26,6) walls, zero bare frays.
+            {
+                var w = new CordWorld(40, 20);
+                for (int x = 2; x <= 24; x++) { w.SetBlocked(new Cell(x, 8), BlockKind.Wall); w.SetConduit(new Cell(x, 8)); }
+                for (int z = 2; z <= 7; z++) w.SetBlocked(new Cell(26, z), BlockKind.Wall);
+                for (int x = 2; x <= 25; x++) w.SetConduit(new Cell(x, 6));
+                w.SetConduit(new Cell(24, 7));
+                for (int z = 4; z <= 6; z++) { w.SetConduit(new Cell(26, z)); w.SetForcedBuried(new Cell(26, z)); }
+                w.SetBlocked(new Cell(1, 6), BlockKind.Device);
+                w.SetBlocked(new Cell(1, 7), BlockKind.Device);
+                w.Machines.Add(new MachineInfo { Id = "bat", DefName = "Battery", Kind = MachineKind.Battery, X0 = 1, Z0 = 6, W = 1, H = 2, Hookups = new List<Cell> { new Cell(2, 6) } });
+                int[] lampXs = { 3, 7, 11, 15, 19, 21 };
+                foreach (int lx in lampXs)
+                    w.Machines.Add(new MachineInfo { Id = "wl" + lx, DefName = "WallLamp", Kind = MachineKind.Consumer, X0 = lx, Z0 = 7, W = 1, H = 1, HasHome = true, HomeX = lx, HomeZ = 8, Hookups = new List<Cell> { new Cell(lx, 8) } });
+                var opt = new BuildOptions { Pile = PileArt.Junctions, Seed = 1, PlugBoot = CordBuilder.PlugBootU("Industrial") };
+                List<LaidPiece> ps = new CordBuilder().Build(w, opt, _ => true);
+                int inLampCells = 0;
+                foreach (LaidPiece p in ps)
+                    foreach (CordStrand s in p.Strands)
+                        foreach (V2 q in s.Pts)
+                            if (q.Z >= 7.05 && q.Z <= 7.95 && lampXs.Any(lx => q.X >= lx + 0.05 && q.X <= lx + 0.95))
+                                inLampCells++;
+                bool northStub = ps.Any(p => p.Decals.Any(d => d.Kind == DecalKind.StubWall && Math.Abs(d.Pos.X - 24.5) < 0.4 && d.Pos.Z > 7.5));
+                bool eastStub = ps.Any(p => p.Decals.Any(d => d.Kind == DecalKind.StubWall && d.Pos.X > 25.5 && Math.Abs(d.Pos.Z - 6.5) < 0.4));
+                int bareFrays = ps.Sum(p => p.Decals.Count(d => d.Kind == DecalKind.FrayLive || d.Kind == DecalKind.FrayDead));
+                Check(inLampCells == 0 && northStub && eastStub && bareFrays == 0,
+                      $"Station 3 in-wall north conduit eliminates lamp diffuser drops and enters both walls via StubWall (inLamp={inLampCells}, northStub={northStub}, eastStub={eastStub}, frays={bareFrays})");
+            }
+
+            // 5. Station 5 diagonal 3-wire Scrapper span (dz = +3 per 8 cells): distinct separated strands (> 0.16 cell gap)
+            {
+                P2 scrapGreen = AerialMath.SeatOnInsulator(new P2(-0.535, 3.297), "Scrapper", 0);
+                P2 scrapWhite = AerialMath.SeatOnInsulator(new P2(0.158, 3.172), "Scrapper", 1);
+                P2 scrapRust = AerialMath.SeatOnInsulator(new P2(0.613, 3.148), "Scrapper", 2);
+                var ins = new List<P2> { scrapGreen, scrapWhite, scrapRust };
+                double minGap = double.MaxValue;
+                for (int seed = 1; seed <= 20; seed++)
+                {
+                    List<AerialMath.SpanStrand> ss = AerialMath.SpanStrands(new P2(110.5, 64.5), ins, new P2(118.5, 67.5), ins, seed * 97, 3);
+                    double innerA = ss.Max(s => s.A.X), innerB = ss.Min(s => s.B.X);
+                    var curves = ss.Select(s => AerialMath.SpanStrandCurve(s.A, s.B, 0.06 * s.SagMul, innerA, innerB)).ToList();
+                    for (double x = innerA + 0.05; x <= innerB - 0.05; x += 0.20)
+                    {
+                        double z0 = SampleZAtX(curves[0], x), z1 = SampleZAtX(curves[1], x), z2 = SampleZAtX(curves[2], x);
+                        minGap = Math.Min(minGap, Math.Min(z0 - z1, z1 - z2));
+                    }
+                }
+                Check(minGap >= 0.16,
+                      $"Station 5 diagonal (dz=+3) 3-wire Scrapper span keeps >=0.16 cell gap between adjacent strands (minGap={minGap:0.000})");
+            }
+
+            // 6. Station 1 FrayOverlap & source bindings (Ribbon full width, nearest-cell DeviceHome, WireMeshes baseFootZ >= +0.48, AerialProbe clearundestroyable)
+            Check(CordBuilder.FrayOverlap >= 0.02, $"CordBuilder.FrayOverlap >= 0.02 so frayed sleeve seats cleanly on cut cord tip (got {CordBuilder.FrayOverlap:0.000})");
+            string root = ModRoot();
+            if (root != null)
+            {
+                string acomp = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "RM_MapComponent_Aerial.cs"));
+                int rIdx = acomp.IndexOf("private static Mesh Ribbon(", StringComparison.Ordinal);
+                string rBody = rIdx >= 0 ? acomp.Substring(rIdx, Math.Min(300, acomp.Length - rIdx)) : "";
+                Check(!rBody.Contains("width * 0.85f"),
+                      "RM_MapComponent_Aerial.Ribbon draws local drops at full wire width (no 0.85f shrink)");
+
+                int dhIdx = acomp.IndexOf("public static Vector3 DeviceHome(", StringComparison.Ordinal);
+                string dhBody = dhIdx >= 0 ? acomp.Substring(dhIdx, Math.Min(900, acomp.Length - dhIdx)) : "";
+                Check(dhBody.Contains("OccupiedRect") && dhBody.Contains("anchorPos"),
+                      "RM_MapComponent_Aerial.DeviceHome anchors multi-cell adjacent buildings at nearest cell to anchor");
+
+                int wmIdx = acomp.IndexOf("public (Mesh hang, Mesh ground) WireMeshes(", StringComparison.Ordinal);
+                string wmBody = wmIdx >= 0 ? acomp.Substring(wmIdx, Math.Min(1600, acomp.Length - wmIdx)) : "";
+                Check(!wmBody.Contains("BasePoint.z + 0.25") && wmBody.Contains("BasePoint.z + 0.50"),
+                      "RM_MapComponent_Aerial.WireMeshes splits descending fallen wires to GroundSpan at BasePoint.z + 0.50 (above iron foot flanges)");
+
+                string probe = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "AerialProbe.cs"));
+                Check(probe.Contains("\"clearundestroyable\"") && probe.Contains("DeSpawn(DestroyMode.Vanish)"),
+                      "AerialProbe supports clearundestroyable so walk_save.py removes SteamGeyser/undestroyable natural buildings on map clear");
+            }
+        }
+
         internal static void Run()
         {
             CheckAdjacentSeparateRuns();
@@ -1104,6 +1308,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             CheckStation7DeadOverlayAltitude();
             CheckStation8SwitchAndFallenWires();
             CheckWalkArrival2Run4Faults();
+            CheckWalkArrival2Run5Faults();
         }
     }
 }

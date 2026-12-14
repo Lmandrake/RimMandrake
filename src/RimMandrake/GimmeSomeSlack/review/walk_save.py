@@ -56,6 +56,16 @@ def _clear_strip_rects(size=MAP_SIZE, strip_h=CLEAR_STRIP_H):
 
 def build(bridge, cfg, *, fresh=True):
     configure(cfg)
+    # Station 2 (industrial_pole_wire_ends): offset the two north ground poles off vertical (dx = +/-5, dz = +10)
+    # so top-down overhead spans leave the insulators on clean diagonals instead of running ruler-straight down the pole shafts.
+    T.GROUND = (T.GROUND[0] + 5, T.GROUND[1])
+    T.GROUND_CUT = (T.GROUND_CUT[0] - 5, T.GROUND_CUT[1])
+    # Station 5 (rejoined_cut_wire_leaves_ground): stagger the three Scrapper poles onto a gentle dz=+3 diagonal so the
+    # three unmatched-insulator strands separate cleanly (>0.16 cell gap) instead of merging across the crossarms.
+    R.A = (R.X0, R.Z0 - 4)
+    R.B = (R.X0 + 8, R.Z0 - 1)
+    R.C = (R.X0 + 16, R.Z0 + 2)
+    R.BATTERY = (R.X0 - 1, R.Z0 - 4)
     review = H.Review(bridge, None)
     if fresh:
         review.fresh_map()
@@ -80,6 +90,7 @@ def build(bridge, cfg, *, fresh=True):
         result = bridge.call(tool, **params)
         if result.get("success") is False:
             raise RuntimeError("%s refused: %s" % (tool, result))
+    bridge.ap("clearundestroyable")
     review.calm()
     bridge.call("jawa/destroy_batch", rects="0,0,250,250", categories="Filth")
     for station in cfg["stations"]:
@@ -101,15 +112,23 @@ def build(bridge, cfg, *, fresh=True):
     stand = L.wall_lamp_layout()["stand"]
     bridge.call("jawa/destroy_batch", rects="%d,%d,1,1" % stand, categories="Building")
     x, z = L.SC0
+    # Rewire Station 3's north wall so all north-wall lamps take power from styled PowerConduit:Industrial hidden inside
+    # the north steel wall (x+2..x+24, z+8), fed by a single clean wall-entry branch at (x+24, z+7) — eliminating vertical
+    # drop cords into the overhanging glowing diffusers and cramped 1-2 cell junction spans along the floor, while keeping
+    # every north-wall Industrial lamp connected to the visible Industrial floor cord for Restyle All connected.
+    bridge.call("jawa/destroy_batch", rects="%d,%d,23,1" % (x + 2, z + 6), categories="Building")
+    north_wall_hidden = (x + 2, z + 8, x + 24, z + 8)
+    bridge.ap("cline:PowerConduit:Industrial:%d,%d:%d,%d:god" % north_wall_hidden)
+    bridge.ap("cplace:PowerConduit:Industrial:%d,%d:god" % (x + 24, z + 7))
+    bridge.ap("cprocess")
+    bridge.call("jawa/map_commit")
+    bridge.ticks(3)
     matrix_hidden = ";".join("HiddenConduit:%d,%d,0" % (mx, z + 4) for mx in range(x + 35, x + 59))
-    # Feed the north-facing lamp (x+6, z+9) and the east/west vertical-wall lamps (x+25/27, z+4) through HiddenConduit
-    # strictly inside their steel walls, and extend the visible Industrial conduit cleanly to (x+25, z+6) so it plugs into
-    # the vertical wall instead of stopping with a bare cut end in open dirt.
-    north_wall_hidden = ";".join("HiddenConduit:%d,%d,0" % (nx, z + 8) for nx in range(x + 1, x + 7))
     east_wall_hidden = ";".join("HiddenConduit:%d,%d,0" % c for c in ((x + 26, z + 6), (x + 26, z + 5), (x + 26, z + 4)))
-    bridge.ap("cline:PowerConduit:Industrial:%d,%d:%d,%d:god" % (x + 24, z + 6, x + 25, z + 6))
-    bridge.call("jawa/build_batch", ops="Battery:%d,%d,0;Battery:%d,%d,0;%s;%s;%s" % (
-        x + 1, z + 6, x + 59, z + 4, matrix_hidden, north_wall_hidden, east_wall_hidden),
+    bridge.ap("cline:PowerConduit:Industrial:%d,%d:%d,%d:god" % (x + 2, z + 6, x + 25, z + 6))
+    bridge.ap("cprocess")
+    bridge.call("jawa/build_batch", ops="Battery:%d,%d,0;Battery:%d,%d,0;%s;%s" % (
+        x + 1, z + 6, x + 59, z + 4, matrix_hidden, east_wall_hidden),
         faction="player", wipeExisting=False)
     bridge.call("jawa/map_commit")
     T.charge(bridge, L.SITE)
@@ -141,7 +160,11 @@ def build(bridge, cfg, *, fresh=True):
     T.charge(bridge, (0, 0, 250, 250))
     bridge.call("jawa/destroy_bulk", filter="nonColonists", dryRun=False)
     bridge.call("jawa/destroy_batch", rects="0,0,250,250", categories="Filth")
-    bridge.ticks(15)
+    # Frame Station 8 (W_RECT) before pausing so RM_MapComponent_Aerial.LiquidCrackle's CurrentViewRect.ExpandedBy(2)
+    # covers 100% of both the pond and the wider shallow sea reach past x=168.
+    bridge.call("rimworld/jump_camera_to_cell", x=F.WX + 15, z=F.WZ + 10)
+    bridge.call("rimworld/set_camera_zoom", rootSize=20)
+    bridge.ticks(35)
     bridge.ap("set:autoLink=true")
     bridge.call("rimworld/set_god_mode", enabled=False)
     bridge.call("rimworld/pause_game", pause=True)

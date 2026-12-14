@@ -48,7 +48,7 @@
    ],
    "open": [],
    "question": "Does the Modern live end match its cord colour?",
-   "look": "Does the Modern live end match its cord colour? A power strip's own input cord runs straight into its end, as a real strip's built-in cord does, and each cord it feeds leaves through a black plug (the live-end cord's slack arc passes behind the strip's right end); the small black band where a plug's stub turns into its loop is a cable tie on the strain-relief loop (the owner's pick, 2026-11-08).",
+   "look": "Does the Modern live end match its cord colour? A power strip's own input cord runs straight into its end, as a real strip's built-in cord does, and each cord it feeds leaves through a black plug (the live-end cord's slack arc passes behind the strip's right end); the small black band where a plug's stub turns into its loop is a cable tie on the strain-relief loop (the owner's pick, 2026-11-08). Opposite the live sparking blue end, the unpowered cut blue cord ends in unsparking frayed copper wire strands.",
    "test_now": "Compare the blue cord, its live cut end, switch stubs, and floor lamp bases."
   },
   {
@@ -98,7 +98,7 @@
     "The current visit wall-lamp look is UNMEASURED after a SITE fault."
    ],
    "question": "Does each wall lamp face away from its wall in every look?",
-   "look": "Four looks on a powered wall and a matrix of all four looks at all four facings. The Modern wall lamp is a downward-shining sconce seen from the south: facing north it shows only its plain grey housing above the wall, and facing east or west its lit diffuser is on its south edge. The east wall's two lamps take power from a cord that enters the steel wall at a small wall-entry plate and runs on hidden inside the wall.",
+   "look": "Four looks on a powered wall and a matrix of all four looks at all four facings. The Modern wall lamp is a downward-shining sconce seen from the south: facing north it shows only its plain grey housing above the wall, and facing east or west its lit diffuser is on its south edge. Both the north wall's and east wall's lamps take power from cords that enter the steel walls at small wall-entry plates and run hidden inside the walls; by the owner's 2026-10-23 ruling, a floor cord slides under a vanilla battery's base with no protruding plug.",
    "test_now": "Inspect each facing in the matrix. Restyle the powered cord with All connected: only the lamps that follow the line change."
   },
   {
@@ -148,7 +148,7 @@
     "Restoring one cut span can clear the other cut span through the rejoin rule."
    ],
    "question": "Does rejoining the cut leave exactly the intended wire?",
-   "look": "Does rejoining the cut leave exactly the intended wire? By the owner's ruling of 2026-11-08, a ground cord (the battery's) joins a power pole at the foot of its base, never up at its crossarm, so one pole takes its ground cord at its foot and its overhead wires at its crossarm insulators.",
+   "look": "Does rejoining the cut leave exactly the intended three-strand overhead line? By the owner's ruling of 2026-11-08, a ground cord (the battery's) slides under the battery's base with no protruding plug and joins a power pole at the foot of its base, never up at its crossarm, so one pole takes its ground cord at its foot and its three overhead wire strands at its crossarm insulators.",
    "test_now": "Cut and rejoin the three-pole line."
   },
   {
@@ -174,7 +174,7 @@
     "The fallen-wire curve and its ground shock cells need the player look."
    ],
    "question": "Does the fallen wire curve naturally onto the ground?",
-   "look": "Does the fallen wire curve naturally onto the ground? The Scrapper pole is scavenged: its crossarm insulators are deliberately unmatched (green glass, white porcelain, rust-brown).",
+   "look": "Does the fallen wire curve naturally onto the ground? The Scrapper pole is scavenged: its crossarm insulators are deliberately unmatched (green glass, white porcelain, rust-brown). By the owner's rulings (2026-10-23 and 2026-11-08), the battery's ground feed cord slides under the battery's base with no protruding plug and joins the left pole beneath its foot, while the pole's three overhead wires attach to its crossarm insulators.",
    "test_now": "Inspect the live half beside the wall and the dead half on open ground."
   },
   {
@@ -202,7 +202,7 @@
    ],
    "open": [],
    "question": "Does the live floor zap while the dead floor stays safe?",
-   "look": "Does the live floor zap while the dead floor stays safe? The Scrapper battery cord is spliced and taped: dark rubber, a white tape band, then a copper-coloured stretch, all one cord.",
+   "look": "Does the live floor zap while the dead floor stays safe? The Scrapper battery cord is scavenged spliced cable with repeating stretches of dark rubber, copper, and olive-green insulation joined by white and pale cream-yellow tape bands, all one cord. By the owner's 2026-10-23 ruling, a cord slides under a vanilla battery's edge with no protruding plug, while a power switch carries built-in side terminals.",
    "test_now": "Inspect the live sparking shock-floor mat and the dark safe strip; draft a colonist over each and toggle shock floors."
   },
   {
@@ -228,7 +228,7 @@
    ],
    "open": [],
    "question": "Does the sea carry the live tip farther than the pond?",
-   "look": "Does the sea carry the live tip farther than the pond? The Scrapper poles' crossarm insulators are deliberately unmatched (green glass, white porcelain, rust-brown). The east water pole is the dead, severed half of the cut span: its cord ends are frayed copper with no spark, beside the live shore pole's sparking tips.",
+   "look": "Does the sea carry the live tip farther than the pond? The Scrapper poles' crossarm insulators are deliberately unmatched (green glass, white porcelain, rust-brown). By the owner's ruling of 2026-11-08, each shore pole's ground feed cord from its power switch enters beneath the pole's foot, while its three overhead wires attach to its crossarm insulators. The east water pole is the dead, severed half of the cut span: its cord ends are frayed copper with no spark, beside the live shore pole's sparking tips.",
    "test_now": "Inspect crackling water, then open the pond switch; the pond clears at once."
   },
   {
@@ -254,7 +254,7 @@
    ],
    "open": [],
    "question": "Does a colonist do the wire work before power changes?",
-   "look": "Does a colonist do the wire work before power changes?",
+   "look": "Does a colonist do the wire work before power changes? By the owner's rulings (2026-10-23 and 2026-11-08), the battery's ground feed cord slides under the battery's base with no protruding plug and joins the south-west mast beneath its foot, while overhead wires attach to the masts' crossarm insulators.",
    "test_now": "Use the south three masts: link, cancel, relink, then unlink. Power follows the finished jobs. At the separate north pair, order Retract broken wires."
   }
  ]
