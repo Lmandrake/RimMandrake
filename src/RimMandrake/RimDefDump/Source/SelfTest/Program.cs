@@ -16,6 +16,7 @@ namespace RimMandrake.RimDefDump.SelfTest
             string only = null;
             i = Array.IndexOf(args, "--fuzz-only");
             if (i >= 0) only = args[i + 1];
+            if (only == null && !DefReflectorRegression.Run()) return 1;
             return RimDefDumpFuzz.Run(scale, one, only) ? 0 : 1;
         }
     }

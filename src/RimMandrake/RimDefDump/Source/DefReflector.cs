@@ -119,6 +119,8 @@ namespace RimMandrake.RimDefDump
                     // without adding information.
                     if (f.Name.IndexOf('<') >= 0) continue;
                     if (SkippedFieldNames.Contains(f.Name)) continue;
+                    // A skipped or unresolved derived field still hides the base field.
+                    if (!claimed.Add(f.Name)) continue;
                     // f.FieldType is a type RESOLUTION, not a lookup - see
                     // fieldErrors above for why it throws and what it costs.
                     bool skipped;
@@ -129,7 +131,6 @@ namespace RimMandrake.RimDefDump
                         continue;
                     }
                     if (skipped) continue;
-                    if (!claimed.Add(f.Name)) continue;
                     keep.Add(f);
                 }
             }

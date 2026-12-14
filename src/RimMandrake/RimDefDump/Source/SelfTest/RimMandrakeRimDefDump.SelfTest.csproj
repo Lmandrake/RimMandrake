@@ -2,7 +2,7 @@
 
   <!--
     RimDefDump offline fuzz (Approach B). Plain net8.0, zero RimWorld/Unity references: ../Kernel/RM_DumpKernel.cs and ../JsonWriter.cs are
-    the PRODUCTION files the mod compiles, pulled in directly (both engine-free). A `using Verse;` landing in either breaks this build.
+    production files pulled in directly. The reflector regression compiles DefReflector.cs against local engine stubs.
     Run: python3 src/RimMandrake/Utils/selftest_rimdefdump_fuzz.py [fuzz knobs]
   -->
 
@@ -22,6 +22,9 @@
   <ItemGroup>
     <Compile Include="..\Kernel\RM_DumpKernel.cs" />
     <Compile Include="..\JsonWriter.cs" />
+    <Compile Include="..\DefReflector.cs" />
+    <Compile Include="DefReflectorRegression.cs" />
+    <Compile Include="ReflectorEngineStubs.cs" />
     <Compile Include="RimDefDumpFuzz.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
