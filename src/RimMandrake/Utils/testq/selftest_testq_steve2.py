@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""selftest_testq_steve2.py - the SteveDesktop lane drives Steve1 and Steve2 at once, offline.
+"""selftest_testq_steve2.py - the SteveDesktop lane drives Steve1, Steve2 and Steve3 at once, offline.
 
 Page: design/specs/2026-11-23-steve-two-games-lane/boundary.md. One test per promise, each named after it.
 Everything runs on temp files: the queue, two worker homes (Steve1's and Steve2's), two driver locks, and a fake ssh
@@ -54,7 +54,7 @@ class Rig:
     def __init__(self, tmp):
         self.tmp = tmp
         p = self.p
-        for d in ("queue", "home_a", "home_b", "sheets", "ledger", "mods"):
+        for d in ("queue", "home_a", "home_b", "home_c", "sheets", "ledger", "mods"):
             os.makedirs(p(d))
         open(p("fake_ssh.py"), "w").write(FAKE_SSH)
         open(p("mock.py"), "w").write(MOCK)
@@ -74,7 +74,9 @@ class Rig:
             TESTQ_CMD_STATUS="echo 'running pid=4242'", TESTQ_CMD_PROBE="true", TESTQ_CMD_MAPS="true",
             TESTQ_CMD_RESETREPAIR="true", TESTQ_CMD_BRIDGE="true",
             RIMFLOW_LEDGER=p("ledger", "events.jsonl"), RM_HOST="archmagi", RM_GAME_USERDATA=self.tmp,
-            TESTQ_LEDGER_EVENTS=p("ledger"), MOCK_SLEEP="4")
+            TESTQ_LEDGER_EVENTS=p("ledger"), MOCK_SLEEP="4", TESTQ_REMOTE_RUNNER_C=REPO,
+            TESTQ_STEVE3_PREFIX="export TESTQ_HOME=%s TESTQ_WORKER_HOST=stevedesktop.c RIMFLOW_DRIVER_LOCK=%s && " % (
+                p("home_c"), p("LOCK_C.json")))
         sha = subprocess.run(["git", "-C", REPO, "merge-base", "HEAD", "origin/main"], capture_output=True,
                              text=True).stdout.strip()
         self.sha = sha
@@ -147,7 +149,8 @@ class Rig:
             for f in glob.glob(self.p("queue", st, "*.json")):
                 os.remove(f)
         for f in ("paused.json", "stevedesktop.b_paused.json", "steve2.on", "steve2.stop", "train.json",
-                  "stevedesktop.b_train.json"):
+                  "stevedesktop.b_train.json", "steve3.on", "steve3.stop", "stevedesktop.c_paused.json",
+                  "stevedesktop.c_train.json"):
             if os.path.exists(self.p("queue", f)):
                 os.remove(self.p("queue", f))
 
@@ -552,6 +555,92 @@ def t_a_proof_that_crashes_is_unmeasured_not_fail(r):
           "after a quoted traceback stays FAIL (%s)" % (got,))
 
 
+# --- Steve3 (Design Version 0.2.0; RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE)
+
+def hosts_running(r, jobs):
+    return sorted((r.rec(x).get("host") or "stevedesktop") for x in jobs if r.where(x) == "running")
+
+
+def t_steve3_is_a_named_game(r):
+    got = r.py("import os, sys; sys.path.insert(0, %r)\n"
+               "import game_names, game_lock, testq\n"
+               "print(json.dumps([game_names.key('Steve3'), game_names.show_key('stevedesktop.c'),\n"
+               "  list(game_lock.REMOTE_GAMES), testq.GAME_NAMES.get('stevedesktop.c'), list(testq.STEVE_HOSTS)]))"
+               % os.path.join(REPO, "src", "RimMandrake", "rimflow"))
+    ok = isinstance(got, list) and got[0] == "stevedesktop.c" and got[1] == "Steve3" and "stevedesktop.c" in got[2] \
+        and got[3] == "Steve3" and got[4] == ["stevedesktop", "stevedesktop.b", "stevedesktop.c"]
+    check(ok, "steve3-is-a-named-game: Steve3 <-> stevedesktop.c in game_names, game_lock and the lane (%s)" % (got,))
+
+
+def t_steve3_off_by_default(r):
+    subprocess.run(["rm", "-rf", r.p("home_c")])      # an earlier test's drain (with steve3.on) may have made it
+    os.makedirs(r.p("home_c"))
+    open(r.p("queue", "steve2.on"), "w").close()
+    jobs = [r.job(), r.job(), r.job()]
+    r.tq("tick")
+    hosts = hosts_running(r, jobs)
+    check(hosts == ["stevedesktop", "stevedesktop.b"],
+          "steve3-off-by-default: no steve3.on -> two jobs admitted, none to Steve3 (%s)" % hosts)
+    check(not os.path.isdir(r.p("home_c", "attempts")), "steve3-off-by-default: Steve3's worker home was never touched")
+    r.reset()
+
+
+def t_three_jobs_run_at_once_one_per_game(r):
+    open(r.p("queue", "steve2.on"), "w").close()
+    open(r.p("queue", "steve3.on"), "w").close()
+    jobs = [r.job(), r.job(), r.job()]
+    r.tq("tick")
+    hosts = hosts_running(r, jobs)
+    check(hosts == ["stevedesktop", "stevedesktop.b", "stevedesktop.c"],
+          "three-jobs-run-at-once-one-per-game: one tick admits one job per game (%s)" % hosts)
+    time.sleep(1.5)
+    alive = [r.alive(h) for h in ("home_a", "home_b", "home_c")]
+    check([len(a) for a in alive] == [1, 1, 1],
+          "three-jobs-run-at-once-one-per-game: three attempts alive at the same time (%s)" % alive)
+    games = json.load(open(r.p("queue", "steve_games.json")))
+    check(sorted(games.get("games", {})) == ["Steve1", "Steve2", "Steve3"] and games.get("both_busy") is True,
+          "three-jobs-run-at-once-one-per-game: steve_games.json reads Steve3 as the others (%s)" % games.get("games"))
+    r.drain()
+    done = [r.rec(x) for x in jobs if r.where(x) == "done"]
+    rh = sorted(d["result"].get("host") for d in done)
+    check(rh == ["stevedesktop", "stevedesktop.b", "stevedesktop.c"],
+          "three-jobs-run-at-once-one-per-game: each result lands in done/ with its own host (%s)" % rh)
+    r.reset()
+
+
+def t_steve3_stop_file_wins(r):
+    open(r.p("queue", "steve3.on"), "w").close()
+    open(r.p("queue", "steve3.stop"), "w").close()
+    jobs = [r.job(), r.job()]
+    r.tq("tick")
+    check("stevedesktop.c" not in hosts_running(r, jobs),
+          "steve3-stop-file-wins: no admission to Steve3 under steve3.stop (%s)" % hosts_running(r, jobs))
+    r.reset()
+
+
+def t_steve3_command_carries_its_game(r):
+    got = r.py("import testq, idle_stop; print(json.dumps([testq.remote_cmd(['status'], testq.STEVE3), "
+               "idle_stop.down_cmd(testq, testq.STEVE3)]))", TESTQ_STEVE3_PREFIX=None, TESTQ_REMOTE_RUNNER_C=None,
+               TESTQ_STEVE3_HOME=None)
+    c, down = got if isinstance(got, list) else ("", "")
+    check(c.startswith("cd ~/rm/runner_c && ") and "game_instance.py env c) && eval" in c
+          and "TESTQ_HOME=/mnt/d/RimTest/testq.c" in c and "TESTQ_WORKER_HOST=stevedesktop.c" in c
+          and "TESTQ_COMPANION_INBOX=/mnt/d/RimTest/testq/companion" in c,
+          "steve3-command-carries-its-game: runner_c, env c fail-closed, its own home and host (%s)" % c)
+    check(down.startswith("cd ~/rm/runner_c && ") and "game_instance.py env c) && eval" in down
+          and down.endswith("rw_game.sh down"),
+          "steve3-command-carries-its-game: the idle stop stops Steve3's own game (%s)" % down)
+
+
+def t_site_saves_reach_steve3(r):
+    open(r.p("queue", "steve3.on"), "w").close()
+    got = r.py("import testq; print(json.dumps(testq.site_stage_argv()))")
+    check(isinstance(got, list) and "/mnt/d/ClaudeWork/rimmandrake/instances/c/Saves" in got
+          and "/mnt/d/ClaudeWork/rimmandrake/instances/b/Saves" not in got,
+          "site-saves-reach-steve3: the tick's copy names Steve3's Saves while steve3.on (%s)" % got)
+    r.reset()
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="testq_steve2_")
     r = Rig(tmp)
@@ -561,7 +650,9 @@ def main():
               t_steve2_off_by_default, t_two_jobs_run_at_once_one_per_game, t_steve2_driven_on_one_seven,
               t_steve2_respects_the_machine_pause_and_its_own, t_steve2_stop_file_wins,
               t_a_tick_with_both_games_busy_writes_the_reading, t_a_proof_that_crashes_is_unmeasured_not_fail,
-              t_the_promise_reading_goes_stale_only_for_a_free_game_beside_work):
+              t_the_promise_reading_goes_stale_only_for_a_free_game_beside_work,
+              t_steve3_is_a_named_game, t_steve3_command_carries_its_game, t_site_saves_reach_steve3,
+              t_steve3_off_by_default, t_steve3_stop_file_wins, t_three_jobs_run_at_once_one_per_game):
         try:
             t(r)
         except Exception as e:  # noqa: BLE001 - a crashing test is a failed promise, named

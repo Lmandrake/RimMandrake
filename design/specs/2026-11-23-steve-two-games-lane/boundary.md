@@ -15,7 +15,7 @@ three games on this machine now, that's perfectly acceptable. Even 4 would be, s
 time") adds Steve3. Every game after Steve1 is a row of `testq.EXTRA_GAMES` (its name, letter, runner clone, worker
 home and env prefix); each Steve2 promise below holds for Steve3 with its own names (`steve3.on`, `steve3.stop`,
 `~/rm/runner_c`, `/mnt/d/RimTest/testq.c`, `game_instance.py env c`, `stevedesktop.c_paused.json`). The Steve3
-promises have tests of their names in `src/RimMandrake/Utils/testq/selftest_testq_steve3.py`.
+promises have tests of their names in `src/RimMandrake/Utils/testq/selftest_testq_steve2.py` (the `t_steve3_*` and `t_three_*` tests).
 
 ## ACCEPTS (the only inputs this is built for)
 
