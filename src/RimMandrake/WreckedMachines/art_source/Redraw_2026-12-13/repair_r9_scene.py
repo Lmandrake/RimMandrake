@@ -55,7 +55,13 @@ def main():
         raise RuntimeError('old persisted R9 sign is not unique')
     old_rows = b.call('jawa/list_things', rect=','.join(map(str, old['rect'])), limit=1000)
     owned = {c['thingId'] for c in old['cells']} | {old_signs[0]['id'], human['id'], 'VoidMonolith18489'}
-    if old_rows.get('success') is not True or any(t['id'] not in owned for t in old_rows['things']):
+    rows = old_rows.get('things')
+    if (old_rows.get('success') is not True or not isinstance(rows, list)
+            or old_rows.get('truncated')
+            or old_rows.get('countMatched') != len(rows)
+            or old_rows.get('countReturned') != len(rows)):
+        raise RuntimeError('old R9 census is incomplete or unreadable')
+    if any(t['id'] not in owned for t in rows):
         raise RuntimeError('old R9 contains unowned things; no broad item cleanup authorized')
     receipt['old_census'] = old_rows
     monolith = b.call('jawa/list_things', defName='VoidMonolith', limit=100)

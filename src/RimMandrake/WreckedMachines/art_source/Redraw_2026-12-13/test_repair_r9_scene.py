@@ -1,5 +1,12 @@
 import copy
+import json
+import sys
 import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+import repair_r9_scene
 from repair_r9_scene import relocated_grid, require_clear
 
 
@@ -19,6 +26,45 @@ class RepairGuards(unittest.TestCase):
             with self.assertRaises(RuntimeError): require_clear(reply, {'success':True,'pawns':[]})
         with self.assertRaises(RuntimeError): require_clear({'success':True,'things':[]}, {'success':True,'pawns':[{'id':'Human1'}]})
         require_clear({'success':True,'things':[]}, {'success':True,'pawns':[]})
+
+    def test_old_site_rejects_partial_census_before_map_mutation(self):
+        record = {
+            'grids': [{'key': 'R9', 'line': 'machine', 'rect': [84, 44, 32, 32],
+                       'cells': [{'thingId': 'owned'}]}],
+            'reads': [{'line': 'machine', 'human': {'pawns': [{'id': 'Human1'}]}}],
+        }
+        modules = dict(
+            reviewmap=SimpleNamespace(LiveBridge=Mock(), SAVES=None),
+            game_paths=SimpleNamespace(MODS_CONFIG=None),
+            validation=SimpleNamespace(),
+            walk_build=SimpleNamespace(),
+        )
+        for census in (
+            {'success': True, 'things': [{'id': 'owned'}], 'truncated': 1,
+             'countMatched': 2, 'countReturned': 1},
+            {'success': True, 'things': [{'id': 'owned'}], 'truncated': 0,
+             'countMatched': 2, 'countReturned': 1},
+            {'success': True, 'things': {}},
+        ):
+            with self.subTest(census=census):
+                bridge = Mock()
+                bridge.call.side_effect = [
+                    {'count': 27, 'signs': [{'title': 'SIGN R9 machine', 'id': 'book'}]},
+                    census,
+                    AssertionError('repair proceeded past an incomplete ownership census'),
+                ]
+                with patch.dict(sys.modules, modules), patch.object(sys, 'path', sys.path[:]), \
+                        patch.object(Path, 'read_text', return_value=json.dumps(record)), \
+                        patch.object(Path, 'mkdir'), patch.object(repair_r9_scene, 'verify_resume'), \
+                        patch.object(repair_r9_scene, 'AuditBridge', return_value=bridge):
+                    with self.assertRaisesRegex(RuntimeError, 'old R9'):
+                        repair_r9_scene.main()
+
+    def test_clear_site_rejects_mismatched_counts_without_truncation_flag(self):
+        things = {'success': True, 'things': [], 'truncated': False,
+                  'countMatched': 1, 'countReturned': 0}
+        with self.assertRaises(RuntimeError):
+            require_clear(things, {'success': True, 'pawns': []})
 
     def test_only_live_classified_plant_and_filth_may_be_cleared(self):
         reply = {'success':True,'things':[{'def':'Plant_Grass'}, {'def':'Filth_RubbleRock'}]}
