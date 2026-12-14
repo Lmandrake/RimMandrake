@@ -542,7 +542,8 @@ def cmd_launch(a):
             "--gpt-gap", str(a.gpt_gap)]
     if a.limit:
         args += ["--limit", str(a.limit)]
-    r = C.launch_unit(args, {"family": FAMILY, "unit": UNIT}, capture_output=True, text=True,
+    # reuse_name: a stopped scan is restarted under the same name; control admits it once the earlier run is over
+    r = C.launch_unit(args, {"family": FAMILY, "unit": UNIT, "reuse_name": True}, capture_output=True, text=True,
                       timeout=TB.LAUNCH_S, stdin=subprocess.DEVNULL)
     if getattr(r, "refused", False):
         raise SystemExit("REFUSED: %s" % r.why)

@@ -170,6 +170,20 @@ class ReaderLoopTest(unittest.TestCase):
             self.assertGreaterEqual(starts[2] - starts[1], 10)
 
 
+class LaunchTest(unittest.TestCase):
+    def test_a_restart_takes_the_same_unit_name_again(self):
+        import control
+        seen = []
+
+        class Done:
+            refused, returncode, why = False, 0, None
+
+        with patch.object(control, "launch_unit", lambda args, spec, **kw: seen.append(spec) or Done()):
+            FS.main(["launch", "--gemini-jobs", "1"])
+        self.assertEqual(seen[0]["unit"], FS.UNIT)
+        self.assertTrue(seen[0].get("reuse_name"))
+
+
 class GateTest(unittest.TestCase):
     def test_a_refusal_is_a_wait_and_an_off_switch_ends_the_loop(self):
         slept, said = [], iter([(False, "agy under its line"), (False, "agy under its line"), (True, "yes")])
