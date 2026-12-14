@@ -3,44 +3,37 @@
  "arrival": 1,
  "state": "NOT READY",
  "lines": [
-  "DEFECT station 6 Blast [named by 3 of 3: pass 1,2,3] mismatch: room wall cells with hard-edged green-grey square tint: On the open room's east wall (right of the picture), the second cell down carries a hard-edged lighter greenish-grey square, a hue unlike both the granite below and the dark charred corner above; the west wall shows the same in t20. (tile look/06_Blast/t21_x13_z63.png, cells 13,63,4,3)",
-  "DEFECT station 9 Fire-start marks [named by 3 of 3: pass 1,2,3] mismatch: hot-blast mark is a dark blotch unlike the lightning ring: The hot-blast fire-start mark (lower middle, under the spark above 'Lit by a hot blast') is a dark red-black ragged blotch with no clear ring. The lightning mark of the same kind is a neat, bright, glowing orange circle (t19, left middle), so the two marks do not match. (tile look/09_Fire-start_marks/t21_x133_z105.png, cells 133,105,4,3)",
-  "DEFECT station 1 Whole fire [named by 3 of 3: pass 1,2,3] art: embers drawn as spiky mismatched comet streaks: The ember at (122,12) (left of centre, at px 475,280) is a bright ball with two hard-edged triangular spikes sticking out to the right and down-right, like a broken streak, and no grey smoke streamer rises from any burning cell, though the LOOK line promises embers with smoke streamers. (tile look/01_Whole_fire/t32_x121_z10.png, cells 121,10,4,3)",
-  "DEFECT station 1 Whole fire [named by 3 of 3: pass 1,2,3] station: no smoke streamers rise from burning grass: The ember at (122,12) (left of centre, at px 475,280) is a bright ball with two hard-edged triangular spikes sticking out to the right and down-right, like a broken streak, and no grey smoke streamer rises from any burning cell, though the LOOK line promises embers with smoke streamers. (tile look/01_Whole_fire/t32_x121_z10.png, cells 121,10,4,3)",
-  "DEFECT station 6 Blast [named by 2 of 3: pass 1,3] mismatch: muffalo filled with one flat dark colour instead of soot dusting: The muffalo at the top-left is wholly recoloured a flat dark grey-green, including its head and face, so it looks like a grey ghost of a muffalo rather than a muffalo dusted with soot and darker streaks. (tile look/06_Blast/t30_x13_z66.png, cells 13,66,4,3)",
-  "DEFECT station 6 Blast [named by 2 of 3: pass 2,3] overrun: ground soot ends in hard vertical line instead of fading: The speckled soot on the ground near the blast stops in a hard vertical line that runs the full height of the tile, left of centre, with plain soil beside it, so it looks like a pasted rectangle and not a smudge that fades out. (tile look/06_Blast/t31_x17_z66.png, cells 17,66,4,3)",
-  "DEFECT station 2 Plumes [named by 2 of 3: pass 1,3] art: ignition fire drawn as round orange burst with halo, unlike grass flames: Top left: the ignition cell above the 'Lit by order (Mayo)' label is drawn as a big round orange burst with a jagged halo and a hard orange streak to its right. It does not match the small teardrop flames on the grass cells beside it. (tile look/02_Plumes/t35_x21_z10.png, cells 21,10,4,3)",
-  "DEFECT station 8 Foam path [named by 2 of 3: pass 1,3] art: west colonist has no body, only a head: The colonist at the west end has no visible body. Only a small brown head-and-bun shape is drawn on top of a thin plain teal bar hanging straight down, right of the duster, so the pawn looks like a head on a stick instead of a colonist. (tile look/08_Foam_path/t10_x177_z49.png, cells 177,49,4,3)",
-  "DEFECT station 1 Whole fire [named by 1 of 3: pass 1] mismatch: fire-start mark looks like pasted-on UI badge: The fire-start mark on the origin cell (upper left, above the 'Lit by order' caption) is a flat orange disc with a ragged dark rim and a cartoon flame icon, which looks like a UI badge pasted over the fire rather than part of the burning grass beside it. (tile look/01_Whole_fire/t32_x121_z10.png, cells 121,10,4,3)",
-  "DEFECT station 1 Whole fire [named by 1 of 3: pass 1] mismatch: firebreak too narrow, reads as soil not stone: The granite flagstone firebreak (right side) shows stone across only about 1.3 cells of its two cells (x132-133), with blurred soil showing inside both edges, so it reads as a narrow fuzzy path; in t14 its south end also fades out partway into a cell. (tile look/01_Whole_fire/t24_x129_z7.png, cells 129,7,4,3)",
-  "DEFECT station 3 Ash [named by 1 of 3: pass 3] mismatch: middle sandy patch looks pasted on, not like sand: The 'pale sandy patch' over the buried cache in the middle of the tile is a smooth, featureless, blurred grey-tan disc with a soft glowing edge that looks like a fog or light smudge pasted over the soil, not a sandy ground patch. (tile look/03_Ash/t44_x73_z22.png, cells 73,22,4,3)",
-  "DEFECT station 6 Blast [named by 1 of 3: pass 1] mismatch: Runliang's body filled with flat dark wash, no soot dusting: Runliang's body below the clean face is one flat dark grey-green fill with no clothing detail, the same wash as the muffalo, rather than a soot dusting with darker streaks. (tile look/06_Blast/t39_x13_z69.png, cells 13,69,4,3)",
-  "DEFECT station 9 Fire-start marks [named by 1 of 3: pass 1] mismatch: lightning mark is a pasted-on orange glow, not a ground ring: The lightning fire-start mark (left, above 'Lit by lightning') is a saturated, sharp-edged orange glowing circle around the flame. It looks like a highlight drawn over the fire, not a scorched ember ring on the ground. (tile look/09_Fire-start_marks/t19_x125_z105.png, cells 125,105,4,3)",
-  "DEFECT station 1 Whole fire [named by 1 of 3: pass 1] overrun: firebreak ends short of the bank's end: The granite flagstone firebreak (right side) shows stone across only about 1.3 cells of its two cells (x132-133), with blurred soil showing inside both edges, so it reads as a narrow fuzzy path; in t14 its south end also fades out partway into a cell. (tile look/01_Whole_fire/t24_x129_z7.png, cells 129,7,4,3)",
-  "DEFECT station 2 Plumes [named by 1 of 3: pass 2] overrun: smoke haze darkening ends in hard straight seams: A hard, straight vertical seam runs top to bottom through the middle of the soil (about x=695, just below Mayo's label), with a brightness step across it; the same cut-off line shows at the same place in t23, t27 and t37, so the haze or smoke darkening ends in a straight edge instead of fading out. (tile look/02_Plumes/t33_x13_z10.png, cells 13,10,4,3)",
-  "DEFECT station 1 Whole fire [named by 1 of 3: pass 2] art: ash fall is a shapeless smear with no falling ash: In the upper right of the picture the ash fall is a shapeless pale grey smear with no visible falling ash, and it sits about one and a half to two cells east of (148,15) instead of on that cell. (tile look/01_Whole_fire/t48_x145_z13.png, cells 145,13,4,3)",
-  "DEFECT station 2 Plumes [named by 1 of 3: pass 1] art: stray dumbbell glowing orbs over a burning grass cell: Top centre: two bright glowing orbs joined like a dumbbell float over a burning grass cell, and look like a stray effect rather than any of the flames around them. (tile look/02_Plumes/t35_x21_z10.png, cells 21,10,4,3)",
-  "DEFECT station 2 Plumes [named by 1 of 3: pass 3] art: small fire inside a pale oval outline other fires lack: The small fire right of the large one (middle of the picture, around x=480 y=675) sits inside a pale yellow-orange oval outline that none of the neighbouring small fires have, so it does not match the fires around it. (tile look/02_Plumes/t45_x21_z13.png, cells 21,13,4,3)",
-  "DEFECT station 6 Blast [named by 1 of 3: pass 1] art: stray thin diagonal light line on ground near Runliang: A faint thin straight lighter line runs diagonally across the ground from just right of Runliang's head toward the burning hay, like a stray painted streak. (tile look/06_Blast/t39_x13_z69.png, cells 13,69,4,3)",
-  "DEFECT station 8 Foam path [named by 1 of 3: pass 1] art: firefoam sprayer is a plain teal rod: The firefoam sprayer is a plain teal rod with no detail. It is drawn straight down from the colonist's head where the torso should be, not held at the side, and looks pasted on rather than carried (top left of the picture). (tile look/08_Foam_path/t11_x181_z49.png, cells 181,49,4,3)",
-  "DEFECT station 1 Whole fire [named by 1 of 3: pass 2] placement: ash fall sits east of its cell: In the upper right of the picture the ash fall is a shapeless pale grey smear with no visible falling ash, and it sits about one and a half to two cells east of (148,15) instead of on that cell. (tile look/01_Whole_fire/t48_x145_z13.png, cells 145,13,4,3)",
-  "DEFECT station 8 Foam path [named by 1 of 3: pass 1] placement: sprayer hangs down from head, not held at side: The firefoam sprayer is a plain teal rod with no detail. It is drawn straight down from the colonist's head where the torso should be, not held at the side, and looks pasted on rather than carried (top left of the picture). (tile look/08_Foam_path/t11_x181_z49.png, cells 181,49,4,3)",
-  "DEFECT station 2 Plumes [named by 1 of 3: pass 1] station: campfire at (6,6) has no smoke plume: The campfire at (6,6) shows a flame and glow but no smoke plume at all. The dirt around and above it in t11 and t21 is bare, which goes against the LOOK line's 'campfire plume at (6,6)'. (tile look/02_Plumes/t11_x5_z4.png, cells 5,4,4,3)",
-  "DEFECT station 6 Blast [named by 1 of 3: pass 2] station: concrete tile floor patch not shown, dark plain box instead: At the top left, above the shed's north-east corner, a darker rectangle of plain soil with sharp straight edges and a vertical seam inside it sits on the ground; it shows no paved concrete tile pattern, so the charred floor patch looks like a dark box laid over dirt. (tile look/06_Blast/t39_x13_z69.png, cells 13,69,4,3)",
-  "KIND mismatch (thicker, thinner, another colour, texture or angle than the thing it belongs to; pasted on): 8 defect(s) at station(s) 1, 3, 6, 9; check this kind at their sibling stations too",
-  "KIND overrun (sticks out past, shows from under, floats, ends in the wrong place or does not reach what it joins): 3 defect(s) at station(s) 1, 2, 6; check this kind at their sibling stations too",
-  "KIND art (art unlike its neighbours of the same kind; a stray line or blob; a placeholder; a plain bar, square or box): 8 defect(s) at station(s) 1, 2, 6, 8; check this kind at their sibling stations too",
-  "KIND placement (faces, points or opens the wrong way, or sits on the wrong cell): 2 defect(s) at station(s) 1, 8; check this kind at their sibling stations too",
-  "KIND station (contradicts the LOOK line, or would stop the TEST NOW step): 3 defect(s) at station(s) 1, 2, 6; check this kind at their sibling stations too"
+  "DEFECT station 1 Whole fire [named by 3 of 3: pass 1,2,3] mismatch: firebreak tile narrow, blurred, not crisp granite: The firebreak on the right is a dark reddish-brown brick strip with blurred, fading sides, about 1.5 cells wide and offset from the cell grid; it doesn't look like a laid two-cell granite tile floor and looks pasted on. (tile look/01_Whole_fire/t24_x129_z7.png, cells 129,7,4,3)",
+  "DEFECT station 2 Plumes [named by 3 of 3: pass 1,2,3] art: smoke and weather haze cut off along hard, straight cell edges: The haze is drawn as a flat polygon: a darker rectangle with straight edges (about x=345\u2013830, y=150\u2013730) and a ruler-straight diagonal edge from (830,730) down-left to (430,880), not a bank that thins out softly at its edges. (tile look/02_Plumes/t75_x21_z22.png, cells 21,22,4,3)",
+  "DEFECT station 3 Ash [named by 3 of 3: pass 1,2,3] art: sandy cache patches show hard cell-line seams and tiled squares: The pale sandy patch (upper middle) is a smooth, grainless blur with straight seams along the cell lines inside it, so it looks like a patchwork overlay and not sand terrain; the same seams show in t09 and in the north patch in t37. (tile look/03_Ash/t03_x77_z1.png, cells 77,1,4,3)",
+  "DEFECT station 6 Blast [named by 3 of 3: pass 1,2,3] station: concrete tile floor patch not drawn, soil with dark squares instead: The 4 x 3 paved concrete floor patch north-east of the shed (top right of the picture, continuing in t39) shows no concrete tiles at all, only the brown soil texture with dark square shading over it, so the floor the LOOK line names is missing. (tile look/06_Blast/t38_x9_z69.png, cells 9,69,4,3)",
+  "DEFECT station 6 Blast [named by 3 of 3: pass 1,2,3] station: floor patch char has no near-to-far gradient: The 4 x 3 concrete patch (right half here, left half in t48) is one even dark square with no near-to-far gradient: the cells nearest the blast at its south-east corner are no darker than the far north-west cells (if anything a little lighter), which contradicts the LOOK line's 'charred strongest near the blast, with a lighter smudge further out'. (tile look/06_Blast/t47_x9_z72.png, cells 9,72,4,3)",
+  "DEFECT station 2 Plumes [named by 2 of 3: pass 1,2] mismatch: campfire ember trail in a cold blue-white colour: The flying ember up and to the left of the campfire has a thin pale blue-white streak trailing down-left from its orange dot; the streak's colour matches neither the ember nor the grey smoke, and it starts in open ground about a cell away from the fire instead of coming out of it. (tile look/02_Plumes/t11_x5_z4.png, cells 5,4,4,3)",
+  "DEFECT station 2 Plumes [named by 2 of 3: pass 2,3] art: fire-start flame inside a ring the other grass flames lack: The first flame of the lit grass patch (top left, above the 'Lit by order (Mie)' caption) sits inside a bright, hard-edged orange-red ring that none of the other flames in the patch have, so it looks like a stuck selection or placeholder marker pasted on the fire. (tile look/02_Plumes/t35_x21_z10.png, cells 21,10,4,3)",
+  "DEFECT station 10 Ash storm [named by 2 of 3: pass 1,2] art: steel stacks drawn as rusty brown rock lumps, not grey steel: The 'steel stack' under the roofed lane (centre of the tile) is a dark brown rock-like lump with a '1' label. The matching item on the open path (t24 top right) is rust-orange. Neither looks like steel, and the two items that should match differ in colour. (tile look/10_Ash_storm/t23_x9_z116.png, cells 9,116,4,3)",
+  "DEFECT station 2 Plumes [named by 2 of 3: pass 1,3] placement: campfire ember trail points back toward the fire, not out of it: The flying ember up and to the left of the campfire has a thin pale blue-white streak trailing down-left from its orange dot; the streak's colour matches neither the ember nor the grey smoke, and it starts in open ground about a cell away from the fire instead of coming out of it. (tile look/02_Plumes/t11_x5_z4.png, cells 5,4,4,3)",
+  "DEFECT station 8 Foam path [named by 2 of 3: pass 1,2] placement: colonist drawn tilted off upright: The colonist Erisen in the right half of the picture is drawn tilted about 15 degrees with no shadow under it, so it looks fallen or lying instead of standing upright at the start of the lane ready to foam. (tile look/08_Foam_path/t11_x181_z49.png, cells 181,49,4,3)",
+  "DEFECT station 1 Whole fire [named by 1 of 3: pass 1] overrun: firebreak stops short of bank's south edge: At the bottom right, the brick firebreak fades out at about z4.7 while grass tufts grow in row z4 on both sides of it, so the break stops short of the bank's south edge and the fire can go around it. (tile look/01_Whole_fire/t14_x129_z4.png, cells 129,4,4,3)",
+  "DEFECT station 1 Whole fire [named by 1 of 3: pass 3] art: flames drawn as soft blurred blobs: The flames at (122,12) and (122,13) (centre left) are drawn as wider, soft, blurred blobs that do not match the crisp yellow teardrop flames on the burning cells around them. (tile look/01_Whole_fire/t32_x121_z10.png, cells 121,10,4,3)",
+  "DEFECT station 3 Ash [named by 1 of 3: pass 1] art: steel stacks drawn as reddish rock lumps, not steel: The stack below the bush (centre of the picture), which should be steel, is a reddish-brown rounded rock-like lump and not grey steel ingots, and the matching stack under the roof in t20 looks the same. (tile look/03_Ash/t25_x69_z13.png, cells 69,13,4,3)",
+  "DEFECT station 6 Blast [named by 1 of 3: pass 1] art: smoke haze shows stray hard diagonal pale line: The lingering smoke haze around Kirill has a faint straight pale diagonal edge running up and to the right across the left half of the picture (and on into the right half of t38), which looks like the hard edge of a smoke sprite rather than soft smoke. (tile look/06_Blast/t39_x13_z69.png, cells 13,69,4,3)",
+  "DEFECT station 6 Blast [named by 1 of 3: pass 2] art: pebble cluster blurred and faded unlike others: At the top of the tile, east of the burning hay, a three-blob pebble cluster is drawn blurred and faded, unlike every crisp cluster elsewhere on the map, so it looks like a smeared stray mark. (tile look/06_Blast/t31_x17_z66.png, cells 17,66,4,3)",
+  "DEFECT station 2 Plumes [named by 1 of 3: pass 2] station: tar smoke bank rises from bare dirt with no tar or fire under it: The dark tar smoke bank rises from bare dirt at (21,6) (top left of the tile): there is no tar, flame or glow on the ground there, so the dense smoke seems to come out of nothing, while the grass smoke at the same distance has visible fires. (tile look/02_Plumes/t15_x21_z4.png, cells 21,4,4,3)",
+  "DEFECT station 4 Red sky [named by 1 of 3: pass 3]: At the left edge, around x 120-121 and z 59-60, a pale tan sandy patch holds a round black hole with a soft dark halo, cut off by the picture edge; it is an unexplained blob next to the left pool. (tile look/04_Red_sky/t08_x121_z58.png, cells 121,58,4,3)",
+  "KIND mismatch (thicker, thinner, another colour, texture or angle than the thing it belongs to; pasted on): 2 defect(s) at station(s) 1, 2; check this kind at their sibling stations too",
+  "KIND overrun (sticks out past, shows from under, floats, ends in the wrong place or does not reach what it joins): 1 defect(s) at station(s) 1; check this kind at their sibling stations too",
+  "KIND art (art unlike its neighbours of the same kind; a stray line or blob; a placeholder; a plain bar, square or box): 8 defect(s) at station(s) 1, 2, 3, 6, 10; check this kind at their sibling stations too",
+  "KIND placement (faces, points or opens the wrong way, or sits on the wrong cell): 2 defect(s) at station(s) 2, 8; check this kind at their sibling stations too",
+  "KIND station (contradicts the LOOK line, or would stop the TEST NOW step): 3 defect(s) at station(s) 2, 6; check this kind at their sibling stations too"
  ],
- "why": "NOT READY Ignition on Steve2: look: 24 defect(s) (named by 3 of 3: 4, 2 of 3: 4, 1 of 3: 16); 5 of the last look's 29 defect(s) still named (each above; D:\\RimTest\\data\\showings\\walk_look_Ignition_20261214_034912_rm_walk_look_ignition_1797248928\\walk_look.md)",
- "build": "07571d9043afd5caf464efe50c706f98298fa706",
- "sha": "0421c50c74fb1bc421a5ee136214e7f3a3f92804",
- "game": "Steve2",
- "captures": "/mnt/d/RimTest/data/showings/walk_look_Ignition_20261214_034912_rm_walk_look_ignition_1797248928",
+ "why": "NOT READY Ignition on Steve3: look: 17 defect(s) (named by 3 of 3: 5, 2 of 3: 5, 1 of 3: 7); 5 of the last look's 24 defect(s) still named (each above; D:\\RimTest\\data\\showings\\walk_look_Ignition_20261214_053405_rm_walk_look_ignition_1797255224\\walk_look.md)",
+ "build": "01cec1252a36580f967142cee9c7b9f282352f4e",
+ "sha": "8449c1cce815eb35cef7d64ced3c6bf0dfef1cf1",
+ "game": "Steve3",
+ "captures": "/mnt/d/RimTest/data/showings/walk_look_Ignition_20261214_053405_rm_walk_look_ignition_1797255224",
  "model": "opus",
- "unit": "rm-walk-look-ignition-1797248928",
- "at": "2026-12-14T04:20:55-08:00",
+ "unit": "rm-walk-look-ignition-1797255224",
+ "at": "2026-12-14T06:08:58-08:00",
  "passes": 3,
  "pass_states": [
   "NOT READY",
@@ -49,578 +42,6 @@
  ],
  "defects": [
   {
-   "station": "Blast",
-   "n": 6,
-   "tile": "look/06_Blast/t21_x13_z63.png",
-   "cells": [
-    13,
-    63,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     13,
-     63,
-     4,
-     3
-    ],
-    [
-     9,
-     63,
-     4,
-     3
-    ]
-   ],
-   "thing": "room wall cells with hard-edged green-grey square tint",
-   "kind": "mismatch",
-   "what": "On the open room's east wall (right of the picture), the second cell down carries a hard-edged lighter greenish-grey square, a hue unlike both the granite below and the dark charred corner above; the west wall shows the same in t20.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "On the open room's east wall (right of the picture), the second cell down carries a hard-edged lighter greenish-grey square, a hue unlike both the granite below and the dark charred corner above; the west wall shows the same in t20.",
-     "file": "look/06_Blast/t21_x13_z63.png",
-     "cells": [
-      13,
-      63,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "The granite room's north wall cells beside the open doorway are charred black, and the next cells down have a grey-green tint with hard cell-edge steps; the green cast does not match the pinkish granite or plain soot.",
-     "file": "look/06_Blast/t21_x13_z63.png",
-     "cells": [
-      13,
-      63,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The second cell from the top of the room's west wall (and the matching east-wall cell in t21) is a hard-edged square with an olive/green-grey cast, no darker than the clean brown wall below, so the smudge looks like a wrong colour and not soot.",
-     "file": "look/06_Blast/t20_x9_z63.png",
-     "cells": [
-      9,
-      63,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Fire-start marks",
-   "n": 9,
-   "tile": "look/09_Fire-start_marks/t21_x133_z105.png",
-   "cells": [
-    133,
-    105,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     133,
-     105,
-     4,
-     3
-    ]
-   ],
-   "thing": "hot-blast mark is a dark blotch unlike the lightning ring",
-   "kind": "mismatch",
-   "what": "The hot-blast fire-start mark (lower middle, under the spark above 'Lit by a hot blast') is a dark red-black ragged blotch with no clear ring. The lightning mark of the same kind is a neat, bright, glowing orange circle (t19, left middle), so the two marks do not match.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The hot-blast fire-start mark (lower middle, under the spark above 'Lit by a hot blast') is a dark red-black ragged blotch with no clear ring. The lightning mark of the same kind is a neat, bright, glowing orange circle (t19, left middle), so the two marks do not match.",
-     "file": "look/09_Fire-start_marks/t21_x133_z105.png",
-     "cells": [
-      133,
-      105,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "The hot-blast fire-start mark, under the flame just above the 'Lit by a hot blast' label, is a dark smeared charred blob with no readable ring shape, so it does not match the clean orange ember ring of the lightning mark it should look like.",
-     "file": "look/09_Fire-start_marks/t21_x133_z105.png",
-     "cells": [
-      133,
-      105,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The hot-blast fire-start ring (lower middle, under the spark streak just above the 'Lit by a hot blast' words) is a dark, muddy red-brown smudge sitting off-centre from its flame. It does not match the crisp bright-orange ember ring the lightning mark uses (t19), so the two marks do not look like the same kind of thing.",
-     "file": "look/09_Fire-start_marks/t21_x133_z105.png",
-     "cells": [
-      133,
-      105,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Whole fire",
-   "n": 1,
-   "tile": "look/01_Whole_fire/t32_x121_z10.png",
-   "cells": [
-    121,
-    10,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     121,
-     10,
-     4,
-     3
-    ],
-    [
-     121,
-     13,
-     4,
-     3
-    ]
-   ],
-   "thing": "embers drawn as spiky mismatched comet streaks",
-   "kind": "art",
-   "what": "The ember at (122,12) (left of centre, at px 475,280) is a bright ball with two hard-edged triangular spikes sticking out to the right and down-right, like a broken streak, and no grey smoke streamer rises from any burning cell, though the LOOK line promises embers with smoke streamers.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The ember at (122,12) (left of centre, at px 475,280) is a bright ball with two hard-edged triangular spikes sticking out to the right and down-right, like a broken streak, and no grey smoke streamer rises from any burning cell, though the LOOK line promises embers with smoke streamers.",
-     "file": "look/01_Whole_fire/t32_x121_z10.png",
-     "cells": [
-      121,
-      10,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 1,
-     "what": "The embers in the bottom row of the burning patch are bright flame-coloured blobs with orange spike tails. The one just right of the ring mark has two tails splayed in different directions, like two comets fused together, and no grey smoke streamer rises from any burning cell, although the LOOK line promises embers with smoke streamers.",
-     "file": "look/01_Whole_fire/t42_x121_z13.png",
-     "cells": [
-      121,
-      13,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "The ember sprites at (122,12), (123,12) and (123,13), centre and upper middle of the tile, are flame-coloured comet streaks with hard spiky tails instead of glowing embers with smoke streamers. None shows any smoke, and the one at (122,12) has two thin spikes pointing right while the others trail to the lower left, so they don't match each other or the LOOK line.",
-     "file": "look/01_Whole_fire/t32_x121_z10.png",
-     "cells": [
-      121,
-      10,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "The embers in the bottom half of the picture are glowing comets whose orange tails point every which way, and the one at the bottom centre has two forked tails like a bow-tie. None of them has the grey smoke streamers the LOOK line promises.",
-     "file": "look/01_Whole_fire/t42_x121_z13.png",
-     "cells": [
-      121,
-      13,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The ember just right of the origin mark (about 475,280 in the picture) is a bright ball with a forked V of two orange spikes pointing east, so it flies west against the wind, unlike the single-tailed embers next to it that rise north-east.",
-     "file": "look/01_Whole_fire/t32_x121_z10.png",
-     "cells": [
-      121,
-      10,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": true
-  },
-  {
-   "station": "Whole fire",
-   "n": 1,
-   "tile": "look/01_Whole_fire/t32_x121_z10.png",
-   "cells": [
-    121,
-    10,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     121,
-     10,
-     4,
-     3
-    ],
-    [
-     121,
-     13,
-     4,
-     3
-    ]
-   ],
-   "thing": "no smoke streamers rise from burning grass",
-   "kind": "station",
-   "what": "The ember at (122,12) (left of centre, at px 475,280) is a bright ball with two hard-edged triangular spikes sticking out to the right and down-right, like a broken streak, and no grey smoke streamer rises from any burning cell, though the LOOK line promises embers with smoke streamers.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The ember at (122,12) (left of centre, at px 475,280) is a bright ball with two hard-edged triangular spikes sticking out to the right and down-right, like a broken streak, and no grey smoke streamer rises from any burning cell, though the LOOK line promises embers with smoke streamers.",
-     "file": "look/01_Whole_fire/t32_x121_z10.png",
-     "cells": [
-      121,
-      10,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 1,
-     "what": "The embers in the bottom row of the burning patch are bright flame-coloured blobs with orange spike tails. The one just right of the ring mark has two tails splayed in different directions, like two comets fused together, and no grey smoke streamer rises from any burning cell, although the LOOK line promises embers with smoke streamers.",
-     "file": "look/01_Whole_fire/t42_x121_z13.png",
-     "cells": [
-      121,
-      13,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "The ember sprites at (122,12), (123,12) and (123,13), centre and upper middle of the tile, are flame-coloured comet streaks with hard spiky tails instead of glowing embers with smoke streamers. None shows any smoke, and the one at (122,12) has two thin spikes pointing right while the others trail to the lower left, so they don't match each other or the LOOK line.",
-     "file": "look/01_Whole_fire/t32_x121_z10.png",
-     "cells": [
-      121,
-      10,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "The embers in the bottom half of the picture are glowing comets whose orange tails point every which way, and the one at the bottom centre has two forked tails like a bow-tie. None of them has the grey smoke streamers the LOOK line promises.",
-     "file": "look/01_Whole_fire/t42_x121_z13.png",
-     "cells": [
-      121,
-      13,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "No smoke streamers rise from the burning grass anywhere around the fire; only bright orange ember tails show, though the LOOK line promises embers with smoke streamers.",
-     "file": "look/01_Whole_fire/t32_x121_z10.png",
-     "cells": [
-      121,
-      10,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Blast",
-   "n": 6,
-   "tile": "look/06_Blast/t30_x13_z66.png",
-   "cells": [
-    13,
-    66,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     13,
-     66,
-     4,
-     3
-    ]
-   ],
-   "thing": "muffalo filled with one flat dark colour instead of soot dusting",
-   "kind": "mismatch",
-   "what": "The muffalo at the top-left is wholly recoloured a flat dark grey-green, including its head and face, so it looks like a grey ghost of a muffalo rather than a muffalo dusted with soot and darker streaks.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The muffalo at the top-left is wholly recoloured a flat dark grey-green, including its head and face, so it looks like a grey ghost of a muffalo rather than a muffalo dusted with soot and darker streaks.",
-     "file": "look/06_Blast/t30_x13_z66.png",
-     "cells": [
-      13,
-      66,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The muffalo is one even dark grey-green from fur to face with no visible soot dusting or darker streaks, so it looks recoloured rather than smudged.",
-     "file": "look/06_Blast/t30_x13_z66.png",
-     "cells": [
-      13,
-      66,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 2,
-   "passes": [
-    1,
-    3
-   ],
-   "carried": true
-  },
-  {
-   "station": "Blast",
-   "n": 6,
-   "tile": "look/06_Blast/t31_x17_z66.png",
-   "cells": [
-    17,
-    66,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     17,
-     66,
-     4,
-     3
-    ]
-   ],
-   "thing": "ground soot ends in hard vertical line instead of fading",
-   "kind": "overrun",
-   "what": "The speckled soot on the ground near the blast stops in a hard vertical line that runs the full height of the tile, left of centre, with plain soil beside it, so it looks like a pasted rectangle and not a smudge that fades out.",
-   "words": [
-    {
-     "pass": 2,
-     "what": "The speckled soot on the ground near the blast stops in a hard vertical line that runs the full height of the tile, left of centre, with plain soil beside it, so it looks like a pasted rectangle and not a smudge that fades out.",
-     "file": "look/06_Blast/t31_x17_z66.png",
-     "cells": [
-      17,
-      66,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The speckled dark smoke patch on the ground ends in a hard straight vertical line about halfway across the tile (left half speckled, right half clean soil) instead of fading out.",
-     "file": "look/06_Blast/t31_x17_z66.png",
-     "cells": [
-      17,
-      66,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 2,
-   "passes": [
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Plumes",
-   "n": 2,
-   "tile": "look/02_Plumes/t35_x21_z10.png",
-   "cells": [
-    21,
-    10,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     21,
-     10,
-     4,
-     3
-    ],
-    [
-     21,
-     13,
-     4,
-     3
-    ]
-   ],
-   "thing": "ignition fire drawn as round orange burst with halo, unlike grass flames",
-   "kind": "art",
-   "what": "Top left: the ignition cell above the 'Lit by order (Mayo)' label is drawn as a big round orange burst with a jagged halo and a hard orange streak to its right. It does not match the small teardrop flames on the grass cells beside it.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "Top left: the ignition cell above the 'Lit by order (Mayo)' label is drawn as a big round orange burst with a jagged halo and a hard orange streak to its right. It does not match the small teardrop flames on the grass cells beside it.",
-     "file": "look/02_Plumes/t35_x21_z10.png",
-     "cells": [
-      21,
-      10,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The large fire above the 'Lit by order (Mayo)' label, lower left of the picture, is a round orange burst with a ragged dark-brown/black fringe around its edge and a pale oval ring across its base, so it looks like a pasted sprite with a dirty halo rather than a base-game flame.",
-     "file": "look/02_Plumes/t45_x21_z13.png",
-     "cells": [
-      21,
-      13,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 2,
-   "passes": [
-    1,
-    3
-   ],
-   "carried": true
-  },
-  {
-   "station": "Foam path",
-   "n": 8,
-   "tile": "look/08_Foam_path/t10_x177_z49.png",
-   "cells": [
-    177,
-    49,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     177,
-     49,
-     4,
-     3
-    ]
-   ],
-   "thing": "west colonist has no body, only a head",
-   "kind": "art",
-   "what": "The colonist at the west end has no visible body. Only a small brown head-and-bun shape is drawn on top of a thin plain teal bar hanging straight down, right of the duster, so the pawn looks like a head on a stick instead of a colonist.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The colonist at the west end has no visible body. Only a small brown head-and-bun shape is drawn on top of a thin plain teal bar hanging straight down, right of the duster, so the pawn looks like a head on a stick instead of a colonist.",
-     "file": "look/08_Foam_path/t10_x177_z49.png",
-     "cells": [
-      177,
-      49,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The colonist at the west end (right of centre in the picture) is drawn as just a brown head with a hair bun and a teal sprayer hanging below it, with no body, so it looks like a floating head rather than a standing colonist.",
-     "file": "look/08_Foam_path/t10_x177_z49.png",
-     "cells": [
-      177,
-      49,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 2,
-   "passes": [
-    1,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "Whole fire",
-   "n": 1,
-   "tile": "look/01_Whole_fire/t32_x121_z10.png",
-   "cells": [
-    121,
-    10,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     121,
-     10,
-     4,
-     3
-    ]
-   ],
-   "thing": "fire-start mark looks like pasted-on UI badge",
-   "kind": "mismatch",
-   "what": "The fire-start mark on the origin cell (upper left, above the 'Lit by order' caption) is a flat orange disc with a ragged dark rim and a cartoon flame icon, which looks like a UI badge pasted over the fire rather than part of the burning grass beside it.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The fire-start mark on the origin cell (upper left, above the 'Lit by order' caption) is a flat orange disc with a ragged dark rim and a cartoon flame icon, which looks like a UI badge pasted over the fire rather than part of the burning grass beside it.",
-     "file": "look/01_Whole_fire/t32_x121_z10.png",
-     "cells": [
-      121,
-      10,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 1,
-   "passes": [
-    1
-   ],
-   "carried": true
-  },
-  {
    "station": "Whole fire",
    "n": 1,
    "tile": "look/01_Whole_fire/t24_x129_z7.png",
@@ -636,15 +57,27 @@
      7,
      4,
      3
+    ],
+    [
+     133,
+     7,
+     4,
+     3
+    ],
+    [
+     129,
+     4,
+     4,
+     3
     ]
    ],
-   "thing": "firebreak too narrow, reads as soil not stone",
+   "thing": "firebreak tile narrow, blurred, not crisp granite",
    "kind": "mismatch",
-   "what": "The granite flagstone firebreak (right side) shows stone across only about 1.3 cells of its two cells (x132-133), with blurred soil showing inside both edges, so it reads as a narrow fuzzy path; in t14 its south end also fades out partway into a cell.",
+   "what": "The firebreak on the right is a dark reddish-brown brick strip with blurred, fading sides, about 1.5 cells wide and offset from the cell grid; it doesn't look like a laid two-cell granite tile floor and looks pasted on.",
    "words": [
     {
      "pass": 1,
-     "what": "The granite flagstone firebreak (right side) shows stone across only about 1.3 cells of its two cells (x132-133), with blurred soil showing inside both edges, so it reads as a narrow fuzzy path; in t14 its south end also fades out partway into a cell.",
+     "what": "The firebreak on the right is a dark reddish-brown brick strip with blurred, fading sides, about 1.5 cells wide and offset from the cell grid; it doesn't look like a laid two-cell granite tile floor and looks pasted on.",
      "file": "look/01_Whole_fire/t24_x129_z7.png",
      "cells": [
       129,
@@ -652,508 +85,593 @@
       4,
       3
      ]
+    },
+    {
+     "pass": 2,
+     "what": "The granite tile firebreak along the left of the picture has blurred, fading long edges: the bricks stop about a quarter cell inside each of its two cells and dirt smears over the rest, so the 'full' two-cell break looks narrow and smudged instead of a crisp laid tile floor (same on its west edge in t24 and its fuzzy south end in t14/t15).",
+     "file": "look/01_Whole_fire/t25_x133_z7.png",
+     "cells": [
+      133,
+      7,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The granite tile firebreak (right side of the picture) does not fill its two cells: its bricks start and stop about a quarter cell inside the x132..133 strip, and both long edges are blurred, with the soil smearing over them, so it looks like a soft painted band rather than laid stone tile.",
+     "file": "look/01_Whole_fire/t24_x129_z7.png",
+     "cells": [
+      129,
+      7,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "At the firebreak's south end (upper right) the last row of bricks fades into the soil in a blurry smear instead of ending in a clean edge.",
+     "file": "look/01_Whole_fire/t14_x129_z4.png",
+     "cells": [
+      129,
+      4,
+      4,
+      3
+     ]
     }
    ],
-   "named_by": 1,
+   "named_by": 3,
    "passes": [
-    1
+    1,
+    2,
+    3
    ],
    "carried": true
   },
   {
-   "station": "Ash",
-   "n": 3,
-   "tile": "look/03_Ash/t44_x73_z22.png",
+   "station": "Plumes",
+   "n": 2,
+   "tile": "look/02_Plumes/t75_x21_z22.png",
    "cells": [
-    73,
+    21,
     22,
     4,
     3
    ],
    "cells_all": [
     [
-     73,
+     21,
      22,
-     4,
-     3
-    ]
-   ],
-   "thing": "middle sandy patch looks pasted on, not like sand",
-   "kind": "mismatch",
-   "what": "The 'pale sandy patch' over the buried cache in the middle of the tile is a smooth, featureless, blurred grey-tan disc with a soft glowing edge that looks like a fog or light smudge pasted over the soil, not a sandy ground patch.",
-   "words": [
-    {
-     "pass": 3,
-     "what": "The 'pale sandy patch' over the buried cache in the middle of the tile is a smooth, featureless, blurred grey-tan disc with a soft glowing edge that looks like a fog or light smudge pasted over the soil, not a sandy ground patch.",
-     "file": "look/03_Ash/t44_x73_z22.png",
-     "cells": [
-      73,
-      22,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 1,
-   "passes": [
-    3
-   ],
-   "carried": true
-  },
-  {
-   "station": "Blast",
-   "n": 6,
-   "tile": "look/06_Blast/t39_x13_z69.png",
-   "cells": [
-    13,
-    69,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     13,
-     69,
-     4,
-     3
-    ]
-   ],
-   "thing": "Runliang's body filled with flat dark wash, no soot dusting",
-   "kind": "mismatch",
-   "what": "Runliang's body below the clean face is one flat dark grey-green fill with no clothing detail, the same wash as the muffalo, rather than a soot dusting with darker streaks.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "Runliang's body below the clean face is one flat dark grey-green fill with no clothing detail, the same wash as the muffalo, rather than a soot dusting with darker streaks.",
-     "file": "look/06_Blast/t39_x13_z69.png",
-     "cells": [
-      13,
-      69,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 1,
-   "passes": [
-    1
-   ],
-   "carried": false
-  },
-  {
-   "station": "Fire-start marks",
-   "n": 9,
-   "tile": "look/09_Fire-start_marks/t19_x125_z105.png",
-   "cells": [
-    125,
-    105,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     125,
-     105,
-     4,
-     3
-    ]
-   ],
-   "thing": "lightning mark is a pasted-on orange glow, not a ground ring",
-   "kind": "mismatch",
-   "what": "The lightning fire-start mark (left, above 'Lit by lightning') is a saturated, sharp-edged orange glowing circle around the flame. It looks like a highlight drawn over the fire, not a scorched ember ring on the ground.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The lightning fire-start mark (left, above 'Lit by lightning') is a saturated, sharp-edged orange glowing circle around the flame. It looks like a highlight drawn over the fire, not a scorched ember ring on the ground.",
-     "file": "look/09_Fire-start_marks/t19_x125_z105.png",
-     "cells": [
-      125,
-      105,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 1,
-   "passes": [
-    1
-   ],
-   "carried": true
-  },
-  {
-   "station": "Whole fire",
-   "n": 1,
-   "tile": "look/01_Whole_fire/t24_x129_z7.png",
-   "cells": [
-    129,
-    7,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     129,
-     7,
-     4,
-     3
-    ]
-   ],
-   "thing": "firebreak ends short of the bank's end",
-   "kind": "overrun",
-   "what": "The granite flagstone firebreak (right side) shows stone across only about 1.3 cells of its two cells (x132-133), with blurred soil showing inside both edges, so it reads as a narrow fuzzy path; in t14 its south end also fades out partway into a cell.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The granite flagstone firebreak (right side) shows stone across only about 1.3 cells of its two cells (x132-133), with blurred soil showing inside both edges, so it reads as a narrow fuzzy path; in t14 its south end also fades out partway into a cell.",
-     "file": "look/01_Whole_fire/t24_x129_z7.png",
-     "cells": [
-      129,
-      7,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 1,
-   "passes": [
-    1
-   ],
-   "carried": true
-  },
-  {
-   "station": "Plumes",
-   "n": 2,
-   "tile": "look/02_Plumes/t33_x13_z10.png",
-   "cells": [
-    13,
-    10,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     13,
-     10,
      4,
      3
     ],
     [
      21,
-     1,
+     19,
+     4,
+     3
+    ],
+    [
+     25,
+     13,
+     4,
+     3
+    ],
+    [
+     21,
+     16,
+     4,
+     3
+    ],
+    [
+     21,
+     25,
+     4,
+     3
+    ],
+    [
+     21,
+     28,
+     4,
+     3
+    ],
+    [
+     17,
+     25,
      4,
      3
     ]
    ],
-   "thing": "smoke haze darkening ends in hard straight seams",
-   "kind": "overrun",
-   "what": "A hard, straight vertical seam runs top to bottom through the middle of the soil (about x=695, just below Mayo's label), with a brightness step across it; the same cut-off line shows at the same place in t23, t27 and t37, so the haze or smoke darkening ends in a straight edge instead of fading out.",
+   "thing": "smoke and weather haze cut off along hard, straight cell edges",
+   "kind": "art",
+   "what": "The haze is drawn as a flat polygon: a darker rectangle with straight edges (about x=345\u2013830, y=150\u2013730) and a ruler-straight diagonal edge from (830,730) down-left to (430,880), not a bank that thins out softly at its edges.",
    "words": [
     {
-     "pass": 2,
-     "what": "A hard, straight vertical seam runs top to bottom through the middle of the soil (about x=695, just below Mayo's label), with a brightness step across it; the same cut-off line shows at the same place in t23, t27 and t37, so the haze or smoke darkening ends in a straight edge instead of fading out.",
-     "file": "look/02_Plumes/t33_x13_z10.png",
+     "pass": 1,
+     "what": "The haze is drawn as a flat polygon: a darker rectangle with straight edges (about x=345\u2013830, y=150\u2013730) and a ruler-straight diagonal edge from (830,730) down-left to (430,880), not a bank that thins out softly at its edges.",
+     "file": "look/02_Plumes/t75_x21_z22.png",
      "cells": [
+      21,
+      22,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "The weather bank in front of the shut room is cut by a hard vertical line at x=345 and a straight diagonal line from about (420,330) to (830,170), so the smoke looks like it is made of tiles.",
+     "file": "look/02_Plumes/t65_x21_z19.png",
+     "cells": [
+      21,
+      19,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "A straight horizontal line runs across the whole tile at about y=540 through the haze east of the burning grass, greyer below it and browner above, with a hard step instead of a soft fade.",
+     "file": "look/02_Plumes/t46_x25_z13.png",
+     "cells": [
+      25,
       13,
-      10,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "A hard vertical line at x=345 and a horizontal line at y=630 box off a rectangle in the haze over the open ground west of the rooms.",
+     "file": "look/02_Plumes/t55_x21_z16.png",
+     "cells": [
+      21,
+      16,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "The grey smoke bank on the left half of the tile ends in a hard straight vertical edge and a hard straight horizontal edge that meet in a square corner, so it looks like a flat rectangle pasted on the ground, not drifting smoke that thins at its edges.",
+     "file": "look/02_Plumes/t85_x21_z25.png",
+     "cells": [
+      21,
+      25,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "In the lower left of the tile, a ruler-straight vertical line cuts the smoke haze from clear dirt, a hard square edge where the smoke should fade out.",
+     "file": "look/02_Plumes/t95_x21_z28.png",
+     "cells": [
+      21,
+      28,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "Near the right edge of the tile, the smoke haze stops at a straight vertical line where it should thin out softly.",
+     "file": "look/02_Plumes/t84_x17_z25.png",
+     "cells": [
+      17,
+      25,
       4,
       3
      ]
     },
     {
      "pass": 2,
-     "what": "A straight horizontal seam crosses the whole tile near the bottom (about y=820), where the ground's brightness and texture step abruptly; the same line shows in t01 and t07.",
-     "file": "look/02_Plumes/t05_x21_z1.png",
+     "what": "In the lower middle of the picture the smoke/weather haze is a flat panel with a hard straight horizontal top edge, a straight vertical edge on the left and a straight diagonal edge, so it looks like flat geometric shapes pasted on the ground, not a bank of smoke thinning at its edges.",
+     "file": "look/02_Plumes/t75_x21_z22.png",
      "cells": [
       21,
-      1,
+      22,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The weather bank in front of the shut room is a lighter rectangle on the left of the picture, cut off by a hard vertical line at about a third of the width and a straight bottom edge.",
+     "file": "look/02_Plumes/t65_x21_z19.png",
+     "cells": [
+      21,
+      19,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The grass-fire smoke ends at a hard straight horizontal line across the whole picture at about mid-height, lighter below and darker above, not fading out softly.",
+     "file": "look/02_Plumes/t46_x25_z13.png",
+     "cells": [
+      25,
+      13,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The pale weather-bank smoke ends along a hard vertical line about a third of the way in from the left and a hard horizontal line about halfway down, so it shows a square, box-cut corner instead of thinning out softly.",
+     "file": "look/02_Plumes/t85_x21_z25.png",
+     "cells": [
+      21,
+      25,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The same smoke bank stops on a sharp straight vertical edge in the lower-left part of the tile (also seen at the right edge of t84), so the smoke looks like a pasted-on rectangle, not a drifting bank.",
+     "file": "look/02_Plumes/t95_x21_z28.png",
+     "cells": [
+      21,
+      28,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "In the lower half of the picture the smoke haze ends at a hard straight horizontal edge and a straight diagonal edge, so it looks like a flat polygon pasted on the ground instead of drifting smoke that thins at its edges.",
+     "file": "look/02_Plumes/t75_x21_z22.png",
+     "cells": [
+      21,
+      22,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The grey smoke on the left side stops at a sharp vertical line at about x 345 and a straight horizontal step near the top, so the haze looks like square cell blocks.",
+     "file": "look/02_Plumes/t65_x21_z19.png",
+     "cells": [
+      21,
+      19,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "A straight horizontal line across the whole picture, at about 56% down, splits greyer haze below from clearer ground above, showing the square edge of the smoke.",
+     "file": "look/02_Plumes/t46_x25_z13.png",
+     "cells": [
+      25,
+      13,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The pale grass-smoke haze ends on a hard, ruler-straight vertical edge about a third of the way across and a straight horizontal edge just below the middle, making a sharp square corner, so the smoke looks like a blocky lighter box instead of a cloud that thins softly at its edges.",
+     "file": "look/02_Plumes/t85_x21_z25.png",
+     "cells": [
+      21,
+      25,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The same haze runs on as a straight vertical edge about 345 px in from the left, from the middle of the tile to its bottom; the soil there has no such line without smoke (see t91), so the smoke is cut along cell lines.",
+     "file": "look/02_Plumes/t95_x21_z28.png",
+     "cells": [
+      21,
+      28,
       4,
       3
      ]
     }
    ],
-   "named_by": 1,
+   "named_by": 3,
    "passes": [
-    2
+    1,
+    2,
+    3
    ],
    "carried": true
   },
   {
-   "station": "Whole fire",
-   "n": 1,
-   "tile": "look/01_Whole_fire/t48_x145_z13.png",
+   "station": "Ash",
+   "n": 3,
+   "tile": "look/03_Ash/t03_x77_z1.png",
    "cells": [
-    145,
-    13,
+    77,
+    1,
     4,
     3
    ],
    "cells_all": [
     [
-     145,
-     13,
+     77,
+     1,
      4,
      3
-    ]
-   ],
-   "thing": "ash fall is a shapeless smear with no falling ash",
-   "kind": "art",
-   "what": "In the upper right of the picture the ash fall is a shapeless pale grey smear with no visible falling ash, and it sits about one and a half to two cells east of (148,15) instead of on that cell.",
-   "words": [
-    {
-     "pass": 2,
-     "what": "In the upper right of the picture the ash fall is a shapeless pale grey smear with no visible falling ash, and it sits about one and a half to two cells east of (148,15) instead of on that cell.",
-     "file": "look/01_Whole_fire/t48_x145_z13.png",
-     "cells": [
-      145,
-      13,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 1,
-   "passes": [
-    2
-   ],
-   "carried": false
-  },
-  {
-   "station": "Plumes",
-   "n": 2,
-   "tile": "look/02_Plumes/t35_x21_z10.png",
-   "cells": [
-    21,
-    10,
-    4,
-    3
-   ],
-   "cells_all": [
+    ],
     [
-     21,
-     10,
+     69,
+     22,
+     4,
+     3
+    ],
+    [
+     69,
+     19,
      4,
      3
     ]
    ],
-   "thing": "stray dumbbell glowing orbs over a burning grass cell",
+   "thing": "sandy cache patches show hard cell-line seams and tiled squares",
    "kind": "art",
-   "what": "Top centre: two bright glowing orbs joined like a dumbbell float over a burning grass cell, and look like a stray effect rather than any of the flames around them.",
+   "what": "The pale sandy patch (upper middle) is a smooth, grainless blur with straight seams along the cell lines inside it, so it looks like a patchwork overlay and not sand terrain; the same seams show in t09 and in the north patch in t37.",
    "words": [
     {
      "pass": 1,
-     "what": "Top centre: two bright glowing orbs joined like a dumbbell float over a burning grass cell, and look like a stray effect rather than any of the flames around them.",
-     "file": "look/02_Plumes/t35_x21_z10.png",
+     "what": "The pale sandy patch (upper middle) is a smooth, grainless blur with straight seams along the cell lines inside it, so it looks like a patchwork overlay and not sand terrain; the same seams show in t09 and in the north patch in t37.",
+     "file": "look/03_Ash/t03_x77_z1.png",
      "cells": [
-      21,
-      10,
+      77,
+      1,
       4,
       3
      ]
-    }
-   ],
-   "named_by": 1,
-   "passes": [
-    1
-   ],
-   "carried": false
-  },
-  {
-   "station": "Plumes",
-   "n": 2,
-   "tile": "look/02_Plumes/t45_x21_z13.png",
-   "cells": [
-    21,
-    13,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     21,
-     13,
-     4,
-     3
-    ]
-   ],
-   "thing": "small fire inside a pale oval outline other fires lack",
-   "kind": "art",
-   "what": "The small fire right of the large one (middle of the picture, around x=480 y=675) sits inside a pale yellow-orange oval outline that none of the neighbouring small fires have, so it does not match the fires around it.",
-   "words": [
+    },
+    {
+     "pass": 1,
+     "what": "The pale sandy cache patch in the middle of the tile has a lighter, cell-sized square inside it with hard straight top and left edges, and a faint straight vertical seam to its left. These blocky seams break up the soft blob instead of blending into it.",
+     "file": "look/03_Ash/t43_x69_z22.png",
+     "cells": [
+      69,
+      22,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The south pale sandy cache patch (centre-right of the tile) has hard straight seams through it, one vertical at about x=575 px and one horizontal at about y=190 px. Its cells show as separate squares of different shade, not one smooth sandy patch.",
+     "file": "look/03_Ash/t03_x77_z1.png",
+     "cells": [
+      77,
+      1,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The north pale sandy cache patch (top of the tile) has a hard straight vertical seam at about x=575 px, with a lighter shade on its right half, so the patch looks pieced together from tiles.",
+     "file": "look/03_Ash/t37_x69_z19.png",
+     "cells": [
+      69,
+      19,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "Inside the pale sandy cache patch (centre right of the tile), a lighter square with hard straight vertical and horizontal edges shows inside the soft glow, so the patch looks like overlapping pasted rectangles instead of one natural blended sand patch.",
+     "file": "look/03_Ash/t43_x69_z22.png",
+     "cells": [
+      69,
+      22,
+      4,
+      3
+     ]
+    },
     {
      "pass": 3,
-     "what": "The small fire right of the large one (middle of the picture, around x=480 y=675) sits inside a pale yellow-orange oval outline that none of the neighbouring small fires have, so it does not match the fires around it.",
-     "file": "look/02_Plumes/t45_x21_z13.png",
+     "what": "The south pale sandy patch (right half of the tile) is drawn cell by cell: straight vertical and horizontal seams cut through it on the cell lines, and the quarters on each side are slightly different shades, so it looks like pasted square tiles rather than one soft sandy patch.",
+     "file": "look/03_Ash/t03_x77_z1.png",
      "cells": [
-      21,
-      13,
+      77,
+      1,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The north pale sandy patch (top centre of the tile) shows the same hard vertical seam on a cell line where two different shades meet, so it is tiled in the same way.",
+     "file": "look/03_Ash/t37_x69_z19.png",
+     "cells": [
+      69,
+      19,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The pale sandy cache patch in the centre right is built from overlapping squares: a brighter square with hard straight top and left edges, and a straight vertical seam to its left, show plainly inside what should be one soft, even sandy patch.",
+     "file": "look/03_Ash/t43_x69_z22.png",
+     "cells": [
+      69,
+      22,
       4,
       3
      ]
     }
    ],
-   "named_by": 1,
+   "named_by": 3,
    "passes": [
+    1,
+    2,
     3
    ],
-   "carried": false
+   "carried": true
   },
   {
    "station": "Blast",
    "n": 6,
-   "tile": "look/06_Blast/t39_x13_z69.png",
+   "tile": "look/06_Blast/t38_x9_z69.png",
    "cells": [
-    13,
+    9,
     69,
     4,
     3
    ],
    "cells_all": [
     [
-     13,
+     9,
      69,
+     4,
+     3
+    ],
+    [
+     13,
+     72,
+     4,
+     3
+    ],
+    [
+     9,
+     72,
      4,
      3
     ]
    ],
-   "thing": "stray thin diagonal light line on ground near Runliang",
-   "kind": "art",
-   "what": "A faint thin straight lighter line runs diagonally across the ground from just right of Runliang's head toward the burning hay, like a stray painted streak.",
+   "thing": "concrete tile floor patch not drawn, soil with dark squares instead",
+   "kind": "station",
+   "what": "The 4 x 3 paved concrete floor patch north-east of the shed (top right of the picture, continuing in t39) shows no concrete tiles at all, only the brown soil texture with dark square shading over it, so the floor the LOOK line names is missing.",
    "words": [
     {
      "pass": 1,
-     "what": "A faint thin straight lighter line runs diagonally across the ground from just right of Runliang's head toward the burning hay, like a stray painted streak.",
-     "file": "look/06_Blast/t39_x13_z69.png",
+     "what": "The 4 x 3 paved concrete floor patch north-east of the shed (top right of the picture, continuing in t39) shows no concrete tiles at all, only the brown soil texture with dark square shading over it, so the floor the LOOK line names is missing.",
+     "file": "look/06_Blast/t38_x9_z69.png",
      "cells": [
-      13,
+      9,
       69,
       4,
       3
      ]
-    }
-   ],
-   "named_by": 1,
-   "passes": [
-    1
-   ],
-   "carried": false
-  },
-  {
-   "station": "Foam path",
-   "n": 8,
-   "tile": "look/08_Foam_path/t11_x181_z49.png",
-   "cells": [
-    181,
-    49,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     181,
-     49,
-     4,
-     3
-    ]
-   ],
-   "thing": "firefoam sprayer is a plain teal rod",
-   "kind": "art",
-   "what": "The firefoam sprayer is a plain teal rod with no detail. It is drawn straight down from the colonist's head where the torso should be, not held at the side, and looks pasted on rather than carried (top left of the picture).",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The firefoam sprayer is a plain teal rod with no detail. It is drawn straight down from the colonist's head where the torso should be, not held at the side, and looks pasted on rather than carried (top left of the picture).",
-     "file": "look/08_Foam_path/t11_x181_z49.png",
-     "cells": [
-      181,
-      49,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 1,
-   "passes": [
-    1
-   ],
-   "carried": false
-  },
-  {
-   "station": "Whole fire",
-   "n": 1,
-   "tile": "look/01_Whole_fire/t48_x145_z13.png",
-   "cells": [
-    145,
-    13,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     145,
-     13,
-     4,
-     3
-    ]
-   ],
-   "thing": "ash fall sits east of its cell",
-   "kind": "placement",
-   "what": "In the upper right of the picture the ash fall is a shapeless pale grey smear with no visible falling ash, and it sits about one and a half to two cells east of (148,15) instead of on that cell.",
-   "words": [
+    },
     {
      "pass": 2,
-     "what": "In the upper right of the picture the ash fall is a shapeless pale grey smear with no visible falling ash, and it sits about one and a half to two cells east of (148,15) instead of on that cell.",
-     "file": "look/01_Whole_fire/t48_x145_z13.png",
+     "what": "The 4 x 3 floor patch east of the shed's north-east corner (top-right strip of this tile, continuing at the top-left of t39) shows no concrete tile art: it looks like a dark, hard-edged rectangle over the same mottled soil around it, so the owner sees a dark box on dirt instead of a charred paved concrete tile floor.",
+     "file": "look/06_Blast/t38_x9_z69.png",
      "cells": [
-      145,
+      9,
+      69,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The 4 x 3 'paved concrete tile' patch above Kirill looks like the brown soil around it with a dark see-through grid laid over it: no grey concrete tile shows, so it does not read as a charred paved floor.",
+     "file": "look/06_Blast/t48_x13_z72.png",
+     "cells": [
       13,
+      72,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The 4 x 3 paved concrete tile floor north-east of the shed is not drawn: across the top row of the picture (right half, and on into t39) the cells show only the brown soil texture of the ground around them, darkened in hard-edged squares one cell wide, with no grey concrete and no tile pattern.",
+     "file": "look/06_Blast/t38_x9_z69.png",
+     "cells": [
+      9,
+      69,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The 4 x 3 'paved concrete tile' patch right of the shed corner is the same dark brown in every cell, with the same blotches as the soil around it: it does not read as concrete, and the cells far from the blast (top-left of the patch) are as dark as those next to it, with no lighter smudge further out.",
+     "file": "look/06_Blast/t47_x9_z72.png",
+     "cells": [
+      9,
+      72,
       4,
       3
      ]
     }
    ],
-   "named_by": 1,
+   "named_by": 3,
    "passes": [
-    2
+    1,
+    2,
+    3
    ],
-   "carried": false
+   "carried": true
   },
   {
-   "station": "Foam path",
-   "n": 8,
-   "tile": "look/08_Foam_path/t11_x181_z49.png",
+   "station": "Blast",
+   "n": 6,
+   "tile": "look/06_Blast/t47_x9_z72.png",
    "cells": [
-    181,
-    49,
+    9,
+    72,
     4,
     3
    ],
    "cells_all": [
     [
-     181,
-     49,
+     9,
+     72,
      4,
      3
     ]
    ],
-   "thing": "sprayer hangs down from head, not held at side",
-   "kind": "placement",
-   "what": "The firefoam sprayer is a plain teal rod with no detail. It is drawn straight down from the colonist's head where the torso should be, not held at the side, and looks pasted on rather than carried (top left of the picture).",
+   "thing": "floor patch char has no near-to-far gradient",
+   "kind": "station",
+   "what": "The 4 x 3 concrete patch (right half here, left half in t48) is one even dark square with no near-to-far gradient: the cells nearest the blast at its south-east corner are no darker than the far north-west cells (if anything a little lighter), which contradicts the LOOK line's 'charred strongest near the blast, with a lighter smudge further out'.",
    "words": [
     {
      "pass": 1,
-     "what": "The firefoam sprayer is a plain teal rod with no detail. It is drawn straight down from the colonist's head where the torso should be, not held at the side, and looks pasted on rather than carried (top left of the picture).",
-     "file": "look/08_Foam_path/t11_x181_z49.png",
+     "what": "The 4 x 3 concrete patch (right half here, left half in t48) is one even dark square with no near-to-far gradient: the cells nearest the blast at its south-east corner are no darker than the far north-west cells (if anything a little lighter), which contradicts the LOOK line's 'charred strongest near the blast, with a lighter smudge further out'.",
+     "file": "look/06_Blast/t47_x9_z72.png",
      "cells": [
-      181,
-      49,
+      9,
+      72,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The patch beside the shed corner is about the same dark in every cell, so there is no darker cell near the blast fading to a lighter smudge further out, as the LOOK line asks.",
+     "file": "look/06_Blast/t47_x9_z72.png",
+     "cells": [
+      9,
+      72,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The 4 x 3 'paved concrete tile' patch right of the shed corner is the same dark brown in every cell, with the same blotches as the soil around it: it does not read as concrete, and the cells far from the blast (top-left of the patch) are as dark as those next to it, with no lighter smudge further out.",
+     "file": "look/06_Blast/t47_x9_z72.png",
+     "cells": [
+      9,
+      72,
       4,
       3
      ]
     }
    ],
-   "named_by": 1,
+   "named_by": 3,
    "passes": [
-    1
+    1,
+    2,
+    3
    ],
    "carried": false
   },
@@ -1175,17 +693,380 @@
      3
     ]
    ],
-   "thing": "campfire at (6,6) has no smoke plume",
-   "kind": "station",
-   "what": "The campfire at (6,6) shows a flame and glow but no smoke plume at all. The dirt around and above it in t11 and t21 is bare, which goes against the LOOK line's 'campfire plume at (6,6)'.",
+   "thing": "campfire ember trail in a cold blue-white colour",
+   "kind": "mismatch",
+   "what": "The flying ember up and to the left of the campfire has a thin pale blue-white streak trailing down-left from its orange dot; the streak's colour matches neither the ember nor the grey smoke, and it starts in open ground about a cell away from the fire instead of coming out of it.",
    "words": [
     {
      "pass": 1,
-     "what": "The campfire at (6,6) shows a flame and glow but no smoke plume at all. The dirt around and above it in t11 and t21 is bare, which goes against the LOOK line's 'campfire plume at (6,6)'.",
+     "what": "The flying ember up and to the left of the campfire has a thin pale blue-white streak trailing down-left from its orange dot; the streak's colour matches neither the ember nor the grey smoke, and it starts in open ground about a cell away from the fire instead of coming out of it.",
      "file": "look/02_Plumes/t11_x5_z4.png",
      "cells": [
       5,
       4,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "Just left of the campfire, a spark trails a straight pale blue-white streak behind it, a cold-coloured hard line that matches neither the fire nor the warm grey smoke around it.",
+     "file": "look/02_Plumes/t11_x5_z4.png",
+     "cells": [
+      5,
+      4,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "Plumes",
+   "n": 2,
+   "tile": "look/02_Plumes/t35_x21_z10.png",
+   "cells": [
+    21,
+    10,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     21,
+     10,
+     4,
+     3
+    ],
+    [
+     21,
+     13,
+     4,
+     3
+    ]
+   ],
+   "thing": "fire-start flame inside a ring the other grass flames lack",
+   "kind": "art",
+   "what": "The first flame of the lit grass patch (top left, above the 'Lit by order (Mie)' caption) sits inside a bright, hard-edged orange-red ring that none of the other flames in the patch have, so it looks like a stuck selection or placeholder marker pasted on the fire.",
+   "words": [
+    {
+     "pass": 2,
+     "what": "The first flame of the lit grass patch (top left, above the 'Lit by order (Mie)' caption) sits inside a bright, hard-edged orange-red ring that none of the other flames in the patch have, so it looks like a stuck selection or placeholder marker pasted on the fire.",
+     "file": "look/02_Plumes/t35_x21_z10.png",
+     "cells": [
+      21,
+      10,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The fire-start flame at lower left is drawn inside a thick orange-red ring that none of the other flames in the patch have, so it does not match the fires next to it.",
+     "file": "look/02_Plumes/t45_x21_z13.png",
+     "cells": [
+      21,
+      13,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    2,
+    3
+   ],
+   "carried": true
+  },
+  {
+   "station": "Ash storm",
+   "n": 10,
+   "tile": "look/10_Ash_storm/t23_x9_z116.png",
+   "cells": [
+    9,
+    116,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     9,
+     116,
+     4,
+     3
+    ],
+    [
+     17,
+     119,
+     4,
+     3
+    ]
+   ],
+   "thing": "steel stacks drawn as rusty brown rock lumps, not grey steel",
+   "kind": "art",
+   "what": "The 'steel stack' under the roofed lane (centre of the tile) is a dark brown rock-like lump with a '1' label. The matching item on the open path (t24 top right) is rust-orange. Neither looks like steel, and the two items that should match differ in colour.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The 'steel stack' under the roofed lane (centre of the tile) is a dark brown rock-like lump with a '1' label. The matching item on the open path (t24 top right) is rust-orange. Neither looks like steel, and the two items that should match differ in colour.",
+     "file": "look/10_Ash_storm/t23_x9_z116.png",
+     "cells": [
+      9,
+      116,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The steel stack at bottom left, next to the wood log, is drawn as a rusty orange-brown lump with red patches that looks like a rock or clod rather than grey steel, while the wood beside it shows its true colour in the same light.",
+     "file": "look/10_Ash_storm/t32_x17_z119.png",
+     "cells": [
+      17,
+      119,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The steel stack under the roof (centre, above the brick wall) is the same reddish-brown rock-like lump rather than grey steel, so the owner cannot tell at a glance that it is the steel stack they are meant to test.",
+     "file": "look/10_Ash_storm/t23_x9_z116.png",
+     "cells": [
+      9,
+      116,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "Plumes",
+   "n": 2,
+   "tile": "look/02_Plumes/t11_x5_z4.png",
+   "cells": [
+    5,
+    4,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     5,
+     4,
+     4,
+     3
+    ]
+   ],
+   "thing": "campfire ember trail points back toward the fire, not out of it",
+   "kind": "placement",
+   "what": "The flying ember up and to the left of the campfire has a thin pale blue-white streak trailing down-left from its orange dot; the streak's colour matches neither the ember nor the grey smoke, and it starts in open ground about a cell away from the fire instead of coming out of it.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The flying ember up and to the left of the campfire has a thin pale blue-white streak trailing down-left from its orange dot; the streak's colour matches neither the ember nor the grey smoke, and it starts in open ground about a cell away from the fire instead of coming out of it.",
+     "file": "look/02_Plumes/t11_x5_z4.png",
+     "cells": [
+      5,
+      4,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The orange ember just left of the campfire has its long blue-white trail pointing down-left, away from the fire, so it looks like the spark is flying back into the campfire against the plume's eastward drift instead of being thrown out of it.",
+     "file": "look/02_Plumes/t11_x5_z4.png",
+     "cells": [
+      5,
+      4,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "Foam path",
+   "n": 8,
+   "tile": "look/08_Foam_path/t11_x181_z49.png",
+   "cells": [
+    181,
+    49,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     181,
+     49,
+     4,
+     3
+    ]
+   ],
+   "thing": "colonist drawn tilted off upright",
+   "kind": "placement",
+   "what": "The colonist Erisen in the right half of the picture is drawn tilted about 15 degrees with no shadow under it, so it looks fallen or lying instead of standing upright at the start of the lane ready to foam.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The colonist Erisen in the right half of the picture is drawn tilted about 15 degrees with no shadow under it, so it looks fallen or lying instead of standing upright at the start of the lane ready to foam.",
+     "file": "look/08_Foam_path/t11_x181_z49.png",
+     "cells": [
+      181,
+      49,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The colonist Erisen, right of centre, is drawn leaning about 15 degrees off upright (body slanting down-right, head tipped with it) while standing in the lane, instead of the upright pose of a standing pawn.",
+     "file": "look/08_Foam_path/t11_x181_z49.png",
+     "cells": [
+      181,
+      49,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "Whole fire",
+   "n": 1,
+   "tile": "look/01_Whole_fire/t14_x129_z4.png",
+   "cells": [
+    129,
+    4,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     129,
+     4,
+     4,
+     3
+    ]
+   ],
+   "thing": "firebreak stops short of bank's south edge",
+   "kind": "overrun",
+   "what": "At the bottom right, the brick firebreak fades out at about z4.7 while grass tufts grow in row z4 on both sides of it, so the break stops short of the bank's south edge and the fire can go around it.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "At the bottom right, the brick firebreak fades out at about z4.7 while grass tufts grow in row z4 on both sides of it, so the break stops short of the bank's south edge and the fire can go around it.",
+     "file": "look/01_Whole_fire/t14_x129_z4.png",
+     "cells": [
+      129,
+      4,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    1
+   ],
+   "carried": true
+  },
+  {
+   "station": "Whole fire",
+   "n": 1,
+   "tile": "look/01_Whole_fire/t32_x121_z10.png",
+   "cells": [
+    121,
+    10,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     121,
+     10,
+     4,
+     3
+    ]
+   ],
+   "thing": "flames drawn as soft blurred blobs",
+   "kind": "art",
+   "what": "The flames at (122,12) and (122,13) (centre left) are drawn as wider, soft, blurred blobs that do not match the crisp yellow teardrop flames on the burning cells around them.",
+   "words": [
+    {
+     "pass": 3,
+     "what": "The flames at (122,12) and (122,13) (centre left) are drawn as wider, soft, blurred blobs that do not match the crisp yellow teardrop flames on the burning cells around them.",
+     "file": "look/01_Whole_fire/t32_x121_z10.png",
+     "cells": [
+      121,
+      10,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "Ash",
+   "n": 3,
+   "tile": "look/03_Ash/t25_x69_z13.png",
+   "cells": [
+    69,
+    13,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     69,
+     13,
+     4,
+     3
+    ]
+   ],
+   "thing": "steel stacks drawn as reddish rock lumps, not steel",
+   "kind": "art",
+   "what": "The stack below the bush (centre of the picture), which should be steel, is a reddish-brown rounded rock-like lump and not grey steel ingots, and the matching stack under the roof in t20 looks the same.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The stack below the bush (centre of the picture), which should be steel, is a reddish-brown rounded rock-like lump and not grey steel ingots, and the matching stack under the roof in t20 looks the same.",
+     "file": "look/03_Ash/t25_x69_z13.png",
+     "cells": [
+      69,
+      13,
       4,
       3
      ]
@@ -1215,13 +1096,13 @@
      3
     ]
    ],
-   "thing": "concrete tile floor patch not shown, dark plain box instead",
-   "kind": "station",
-   "what": "At the top left, above the shed's north-east corner, a darker rectangle of plain soil with sharp straight edges and a vertical seam inside it sits on the ground; it shows no paved concrete tile pattern, so the charred floor patch looks like a dark box laid over dirt.",
+   "thing": "smoke haze shows stray hard diagonal pale line",
+   "kind": "art",
+   "what": "The lingering smoke haze around Kirill has a faint straight pale diagonal edge running up and to the right across the left half of the picture (and on into the right half of t38), which looks like the hard edge of a smoke sprite rather than soft smoke.",
    "words": [
     {
-     "pass": 2,
-     "what": "At the top left, above the shed's north-east corner, a darker rectangle of plain soil with sharp straight edges and a vertical seam inside it sits on the ground; it shows no paved concrete tile pattern, so the charred floor patch looks like a dark box laid over dirt.",
+     "pass": 1,
+     "what": "The lingering smoke haze around Kirill has a faint straight pale diagonal edge running up and to the right across the left half of the picture (and on into the right half of t38), which looks like the hard edge of a smoke sprite rather than soft smoke.",
      "file": "look/06_Blast/t39_x13_z69.png",
      "cells": [
       13,
@@ -1233,27 +1114,147 @@
    ],
    "named_by": 1,
    "passes": [
-    2
+    1
    ],
    "carried": true
+  },
+  {
+   "station": "Blast",
+   "n": 6,
+   "tile": "look/06_Blast/t31_x17_z66.png",
+   "cells": [
+    17,
+    66,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     17,
+     66,
+     4,
+     3
+    ]
+   ],
+   "thing": "pebble cluster blurred and faded unlike others",
+   "kind": "art",
+   "what": "At the top of the tile, east of the burning hay, a three-blob pebble cluster is drawn blurred and faded, unlike every crisp cluster elsewhere on the map, so it looks like a smeared stray mark.",
+   "words": [
+    {
+     "pass": 2,
+     "what": "At the top of the tile, east of the burning hay, a three-blob pebble cluster is drawn blurred and faded, unlike every crisp cluster elsewhere on the map, so it looks like a smeared stray mark.",
+     "file": "look/06_Blast/t31_x17_z66.png",
+     "cells": [
+      17,
+      66,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "Plumes",
+   "n": 2,
+   "tile": "look/02_Plumes/t15_x21_z4.png",
+   "cells": [
+    21,
+    4,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     21,
+     4,
+     4,
+     3
+    ]
+   ],
+   "thing": "tar smoke bank rises from bare dirt with no tar or fire under it",
+   "kind": "station",
+   "what": "The dark tar smoke bank rises from bare dirt at (21,6) (top left of the tile): there is no tar, flame or glow on the ground there, so the dense smoke seems to come out of nothing, while the grass smoke at the same distance has visible fires.",
+   "words": [
+    {
+     "pass": 2,
+     "what": "The dark tar smoke bank rises from bare dirt at (21,6) (top left of the tile): there is no tar, flame or glow on the ground there, so the dense smoke seems to come out of nothing, while the grass smoke at the same distance has visible fires.",
+     "file": "look/02_Plumes/t15_x21_z4.png",
+     "cells": [
+      21,
+      4,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "Red sky",
+   "n": 4,
+   "tile": "look/04_Red_sky/t08_x121_z58.png",
+   "cells": [
+    121,
+    58,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     121,
+     58,
+     4,
+     3
+    ]
+   ],
+   "thing": null,
+   "kind": null,
+   "what": "At the left edge, around x 120-121 and z 59-60, a pale tan sandy patch holds a round black hole with a soft dark halo, cut off by the picture edge; it is an unexplained blob next to the left pool.",
+   "words": [
+    {
+     "pass": 3,
+     "what": "At the left edge, around x 120-121 and z 59-60, a pale tan sandy patch holds a round black hole with a soft dark halo, cut off by the picture edge; it is an unexplained blob next to the left pool.",
+     "file": "look/04_Red_sky/t08_x121_z58.png",
+     "cells": [
+      121,
+      58,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    3
+   ],
+   "carried": false
   }
  ],
  "named_by": {
-  "3": 4,
-  "2": 4,
-  "1": 16
+  "3": 5,
+  "2": 5,
+  "1": 7
  },
  "carried": {
-  "last_defects": 29,
+  "last_defects": 24,
   "still_named": 5,
-  "not_named": 24
+  "not_named": 19
  },
  "could_not_look": [],
  "last": {
   "path": "design/concepts/Ignition/version/walk_brief/walk_look_arrival_1.json",
   "state": "NOT READY",
-  "at": "2026-12-14T02:37:02-08:00",
-  "sha": "c68874cabe988294c0e7ba32d7910512f498287c"
+  "at": "2026-12-14T04:20:55-08:00",
+  "sha": "0421c50c74fb1bc421a5ee136214e7f3a3f92804"
  },
- "tokens": 11501552
+ "tokens": 11440427
 }
