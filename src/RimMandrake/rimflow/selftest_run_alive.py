@@ -875,6 +875,11 @@ def t_a_lane_hang_on_another_host_is_relayed_once():
 
 
 def t_a_relay_failure_reads_could_not_relay():
+    empty = lane_root("relay_empty_here")
+    text = RA.relay_host_lanes("stevedesktop", now=HAND_FIND, root=empty, log=os.path.join(empty, "c.md"),
+                               runner=lambda argv, **kw: subprocess.CompletedProcess(argv, 0, "{}\n", ""))
+    check("a first relay of a host with no lane job keeps its record (Archmagi, 2026-12-14 5:31 AM: FileNotFoundError)",
+          "could not relay" not in text and (RA.read_relayed("host.SteveDesktop", empty) or {}).get("ok") is True, text)
     host, here, log = host_hang("fail")
     text = RA.relay_host_lanes("stevedesktop", now=HAND_FIND, runner=Ssh(host, HAND_FIND, rc=255,
                                                                           err="ssh: connect timed out"), log=log, root=here)

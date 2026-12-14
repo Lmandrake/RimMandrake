@@ -582,7 +582,7 @@ def relay_host_ends(runner=subprocess.run, me=None, dry=False):
         try:
             out.append(relay_host_lanes(host, runner=runner, dry=dry))
         except Exception as e:  # noqa: BLE001
-            out.append("relay lanes: %s: could not relay: %s: %s" % (host, type(e).__name__, e))
+            out.append("relay lanes: %s: could not relay: %s: %s" % (run_host.NAMES.get(host, host), type(e).__name__, e))
     return "\n".join(out)
 
 
@@ -1130,11 +1130,12 @@ def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None,
     name = run_host.NAMES.get(host.strip().lower(), host)
     head = "relay lanes: %s:" % name
     hp = _host_path(name, root)
+    if not dry:
+        os.makedirs(os.path.dirname(hp), exist_ok=True)
     try:
         looks = host_lane_looks(host, runner)
     except CouldNotLook as e:
         if not dry:
-            os.makedirs(os.path.dirname(hp), exist_ok=True)
             _write(hp, {"host": name, "looked_at": now, "ok": False, "why": str(e)})
         return "%s could not relay: %s" % (head, e)
     if log is None:
@@ -1158,7 +1159,6 @@ def relay_host_lanes(host, now=None, runner=subprocess.run, log=None, root=None,
                     rec["relay_failed"] = how
                     said.append("  %s: could not relay its NEEDS CONDUCTOR line: %s" % (unit, how))
         if not dry:
-            os.makedirs(os.path.dirname(relayed_path(unit, root)), exist_ok=True)
             _write(relayed_path(unit, root), rec)
     if not dry:
         os.makedirs(os.path.dirname(hp), exist_ok=True)
