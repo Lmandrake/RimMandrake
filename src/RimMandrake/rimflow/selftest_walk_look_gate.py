@@ -461,8 +461,13 @@ def t_a_not_ready_look_sends_its_faults_to_the_builder():
           name)
     put(root, "src/RimMandrake/%s/Assemblies/WalkGate.dll" % MOD, "dll fixed")
     commit(root, "the fix")
-    check("a-not-ready-look-sends-its-faults-to-the-builder: the fix changes the build, so the tick looks again",
-          route(root).get("aut") == "autowalklook")
+    booked = {"steward": {row["steward_key"]: {"item": "FIX_ITEM", "unit": "u-fix", "failed": None, "tries": 1}}}
+    check("a-not-ready-look-sends-its-faults-to-the-builder: the fix run, booked and ended, changes the build, so the "
+          "tick looks again", route(root, s=booked).get("aut") == "autowalklook")
+    unbooked = route(root)
+    check("a-not-ready-look-sends-its-faults-to-the-builder: a build that changed with no fix run ever booked gets the "
+          "fix run of the look's own build, not a look",
+          unbooked.get("aut") == "steward" and unbooked.get("steward_key") == row["steward_key"], unbooked)
     record(root, "COULD NOT LOOK")
     s = {"steward": {"k": {"unit": "u1", "failed": None, "tries": 1}},
          "walk_look_unit": {"unit": "u1", "game": "a", "key": "k"}}
@@ -649,6 +654,13 @@ def t_no_second_look_while_the_fix_run_of_the_look_is_live():
     ended = at({"live_units": [], "whole_live": []})
     check("no-second-look-while-the-fix-run-of-the-look-is-live: once the fix run ended, the changed build gets its look",
           ended.get("aut") == "autowalklook", ended)
+    s_saved, s = s, {"steward": {}}
+    never = at({"live_units": [], "whole_live": []})
+    s = s_saved
+    check("no-second-look-while-the-fix-run-of-the-look-is-live: a build changed before any fix run of the NOT READY "
+          "look was booked gets that fix run, keyed on the look's own build, and no look",
+          never.get("aut") == "steward" and never.get("steward_kind") == "walk_look_faults"
+          and never.get("steward_key") == key, never)
     root2 = fixture("fix_spent", stage="his_walk")
     record(root2, "NOT READY", lines=lines)
     commit(root2, "the look")

@@ -2251,13 +2251,23 @@ def _faults_run_live(s, f, rec, lines):
     return None, None
 
 
+def _faults_run_booked(s, rec, lines):
+    """-> True when the fix run of a NOT READY look (its walk_look_faults steward entry, keyed on the look's build and
+    lines) was ever booked: a unit, an item or a landing stands in its entry. A look whose fix run was never booked
+    still has every fault it named."""
+    suffix = "|walk_look_faults|%s" % _h([rec.get("build")] + list(lines))
+    return any(k.endswith(suffix) and isinstance(x, dict) and (x.get("unit") or x.get("item") or x.get("landed"))
+               for k, x in (s or {}).get("steward", {}).items())
+
+
 def walk_look_route(root, row, ver, fx_walk_look=None, s=None, f=None):
     """At the Walk brief stage (its card's exit) and at his_walk: -> True when the walk look decides the row. A READY
     record on the build of now decides nothing (False). A NOT READY record on the build of now is one steward run on its
     faults (kind walk_look_faults); a NOT READY record of another build while that fix run is live (or queued, or the
     live runs cannot be read) is a wait on it: a commit that is not the fix changes the build too, and a look then can
     only find the same faults (RIMMANDRAKE_NO_SECOND_WALK_LOOK_OF_A_MOD_WHILE_THE: FlowWorks 2026-12-13 10:15 PM PST,
-    a second look on Steve2 while the fix run of the first ran). Any other state (no record, another build, COULD NOT
+    a second look on Steve2 while the fix run of the first ran); a NOT READY record of another build whose fix run was
+    never booked is that fix run, not a look. Any other state (no record, another build after its fix run, COULD NOT
     LOOK) is the act autowalklook, keyed on the build, which starts the walk-look unit on a free game. A build that
     cannot be read is a wait."""
     mod, stage = row["mod"], row.get("stage")
@@ -2274,17 +2284,19 @@ def walk_look_route(root, row, ver, fx_walk_look=None, s=None, f=None):
         row.update(decision="launch_wait", aut=None, why="the walk look of %s waits on a reading the next tick makes "
                    "again: %s" % (mod, why))
         return True
-    if wl.get("state") == "NOT READY" and rec.get("build") == bn:
+    def fix_run(build, since):
         lines = wl.get("lines") or []
         import walk_look as WL
         summary = WL.look_summary(rec)      # the look's defects by named_by, never a count to set beside another look's
-        _steward(row, "walk_look_faults", "%s|%s|walk_look_faults|%s" % (ver, stage, _h([bn] + lines)),
-                 "a fresh judge's look at %s's walk reads NOT READY on the build of now (%s): the mod's builder "
-                 "fixes them, then the tick looks again" % (mod, summary),
+        _steward(row, "walk_look_faults", "%s|%s|walk_look_faults|%s" % (ver, stage, _h([build] + lines)),
+                 "a fresh judge's look at %s's walk reads NOT READY on %s (%s): the mod's builder "
+                 "fixes them, then the tick looks again" % (mod, since, summary),
                  WALK_FAULTS_TASK % {"mod": mod, "path": wl.get("path"), "captures": rec.get("captures"),
                                      "game": rec.get("game"), "summary": summary,
                                      "lines": "\n".join("- %s" % x for x in lines)})
         return True
+    if wl.get("state") == "NOT READY" and rec.get("build") == bn:
+        return fix_run(bn, "the build of now")
     if wl.get("state") == "NOT READY" and rec.get("build"):
         who, unread = _faults_run_live(s, f, rec, wl.get("lines") or [])
         if who or unread:
@@ -2294,6 +2306,13 @@ def walk_look_route(root, row, ver, fx_walk_look=None, s=None, f=None):
                            mod, "the fix run %s (%s) of that look is live" % who if who else unread,
                            str(rec["build"])[:12]))
             return True
+        if s is not None and not _faults_run_booked(s, rec, wl.get("lines") or []):
+            # The build changed while the look ran or before its fix run was booked (Ignition, 2026-12-14 6:11 AM PST:
+            # two commits of other tickets landed during the look of 5:34 AM; it read NOT READY, 17 defects, at 6:10 AM
+            # and the tick started a new look on Steve3 one minute later, with no fix run and FlowWorks 42 min in the
+            # queue for a game). The faults are still there: the fix run goes first, keyed on the look's own build.
+            return fix_run(rec["build"], "build %s, and no fix run of that look was ever booked (the commits since "
+                           "are not its fix)" % str(rec["build"])[:12])
     row.update(aut="autowalklook", decision="autowalklook", need=None, walk_look_build=bn,
                steward_key="%s|%s|autowalklook|%s" % (ver, stage, bn),
                why="%s; the pipeline stages the walk on a free game and a fresh judge looks at every station "
