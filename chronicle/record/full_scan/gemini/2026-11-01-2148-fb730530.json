@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-01-2148-fb730530",
+ "record_path": "conversations/2026-11-01-2148-fb730530.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:48:19-0800",
+   "seconds": 59.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bfcf43856158c5392c8ea53c185a619890afad842fba5570f399c629ba67f636",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The first canary failed at deploy because the JawaBench companion on Steve was stale. I've rebuilt it and staged it on Steve, without touching your game copy, and second canary `J20261101T220844Z-292508` is queued. I'm waiting for its result.\", \"line\": 90},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"All 18 CPUs pass the core check, but the hash check produced no output, and that's the check that caught the last fault. I'm finding out why before I trust the clean result.\", \"line\": 53},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the SteveDesktop lane is running again: the filler brake is lifted, and proof canary `J20261101T220844Z-292508` finished DONE with 9 of 9 rows passing on origin/main.\", \"line\": 110}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 70,\n  \"hardware\": 30,\n  \"other\": 0\n },\n \"topics\": [\n  \"Unsticking braked SteveDesktop test lane\",\n  \"CPU fault and crash checks\",\n  \"Rebuilding stale JawaBench companion\",\n  \"Canary verification and brake lift\",\n  \"Autonomous steward incident response\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"All 18 CPUs pass the core check, but the hash check produced no output, and that's the check that caught the last fault. I'm finding out why before I trust the clean result.\",\n   \"line\": 53\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The first canary failed at deploy because the JawaBench companion on Steve was stale. I've rebuilt it and staged it on Steve, without touching your game copy, and second canary `J20261101T220844Z-292508` is queued. I'm waiting for its result.\",\n   \"line\": 90\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the SteveDesktop lane is running again: the filler brake is lifted, and proof canary `J20261101T220844Z-292508` finished DONE with 9 of 9 rows passing on origin/main.\",\n   \"line\": 110\n  }\n ],\n \"project_state\": \"The project has an autonomous testing pipeline on SteveDesktop that is back online and passing on origin/main after rebuilding a stale JawaBench companion, though an unexplained illegal-instruction crash on the 18-CPU-masked host remains open ahead of a planned drive swap.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d2bb2e29db42ee8db98961db7e221e47bf0c8a691f309443a2c43bf018e95503",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The first canary failed at deploy because the JawaBench companion on Steve was stale. I've rebuilt it and staged it on Steve, without touching your game copy, and second canary `J20261101T220844Z-292508` is queued. I'm waiting for its result.",
+    "line": 90
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "All 18 CPUs pass the core check, but the hash check produced no output, and that's the check that caught the last fault. I'm finding out why before I trust the clean result.",
+    "line": 53
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the SteveDesktop lane is running again: the filler brake is lifted, and proof canary `J20261101T220844Z-292508` finished DONE with 9 of 9 rows passing on origin/main.",
+    "line": 110
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 70,
+   "hardware": 30,
+   "other": 0
+  },
+  "topics": [
+   "Unsticking braked SteveDesktop test lane",
+   "CPU fault and crash checks",
+   "Rebuilding stale JawaBench companion",
+   "Canary verification and brake lift",
+   "Autonomous steward incident response"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All 18 CPUs pass the core check, but the hash check produced no output, and that's the check that caught the last fault. I'm finding out why before I trust the clean result.",
+    "line": 53
+   },
+   {
+    "who": "agent",
+    "text": "The first canary failed at deploy because the JawaBench companion on Steve was stale. I've rebuilt it and staged it on Steve, without touching your game copy, and second canary `J20261101T220844Z-292508` is queued. I'm waiting for its result.",
+    "line": 90
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the SteveDesktop lane is running again: the filler brake is lifted, and proof canary `J20261101T220844Z-292508` finished DONE with 9 of 9 rows passing on origin/main.",
+    "line": 110
+   }
+  ],
+  "project_state": "The project has an autonomous testing pipeline on SteveDesktop that is back online and passing on origin/main after rebuilding a stale JawaBench companion, though an unexplained illegal-instruction crash on the 18-CPU-masked host remains open ahead of a planned drive swap."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:48:19-0800",
+ "seconds": 59.8,
+ "state": "good"
+}

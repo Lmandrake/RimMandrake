@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-01-0654-8a57698d",
+ "record_path": "conversations/2026-11-01-0654-8a57698d.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:39:48-0800",
+   "seconds": 75.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2c36c2abbc80833761de4b3cb64647cc2f0448ab3c1a9e1d810f927d995b876b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"**Script:** `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\src\\\\RimMandrake\\\\LeaningScrub\\\\northstar\\\\venomvine_islands_live.py`, blob 762e680565. It is committed in 3893da0be3 and published as e167c34c84, together with the walk doc, the `validation.py` docstring, the test-site record and the FOUNDRY ledger shard.\",\n      \"line\": 228\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Both lacquer checks are still unmeasured. The helper's run was disturbed by a relentless clone driving the bridge at the same time.\",\n      \"line\": 126\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"`LACQUER_PRESS_REWIRE_BILL_PLUS_RIGHT_CLICK` is closed at `e14d48d0a77f`, with the item prose moved to `closed/` and published (`9e433ada15`). Both owed live checks passed on the rerun:\",\n      \"line\": 170\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Lacquer press live right-click checks\",\n    \"Venomvine live map and pathing tests\",\n    \"Worldmap repair offline save verification\",\n    \"Relentless clone bridge lock interference\",\n    \"FOUNDRY autonomous ticket queue processing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"All nine Lukas turns are program-generated: a RimFlow seat restart prompt and eight task notifications.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The bridge helper found a second bridge driver. A relentless-route proof, `proof_scald_steam.py` from the `SCALD_STEAM_WEATHER_DESIGN_1` clone, is running while FOUNDRY holds the bridge lock.\",\n      \"line\": 89\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Venomvine:** I blocked it on `VENOMVINE_TAME_ONE_WALK_DOWNS_A_COLONIST`. The only work left on it is yours: walking the staged save, and ruling on how lethal the venom should be.\",\n      \"line\": 286\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`WORLDMAP_REPAIR_LOST_BIOMES_ROCKY_TEXTURES` is closed at `551a57c305f4`, and everything is published (`6cfecac7cc`). The restart request is recorded, so I'm draining and taking no new tickets.\",\n      \"line\": 308\n    }\n  ],\n  \"project_state\": \"The RimWorld mod project is running an autonomous RimFlow verification queue that closed the lacquer press and worldmap repair items, blocked Venomvine on excessive colonist venom lethality and a staged in-game art walk for the owner, and exposed bridge-lock interference plus several test-harness bugs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "357dbc46c153ffca2f78b6b65d0a8da9ff6a170de74c0651c67e132547293cb6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "**Script:** `D:\\Luke\\dev\\RimMandrake\\src\\RimMandrake\\LeaningScrub\\northstar\\venomvine_islands_live.py`, blob 762e680565. It is committed in 3893da0be3 and published as e167c34c84, together with the walk doc, the `validation.py` docstring, the test-site record and the FOUNDRY ledger shard.",
+    "line": 228
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Both lacquer checks are still unmeasured. The helper's run was disturbed by a relentless clone driving the bridge at the same time.",
+    "line": 126
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "`LACQUER_PRESS_REWIRE_BILL_PLUS_RIGHT_CLICK` is closed at `e14d48d0a77f`, with the item prose moved to `closed/` and published (`9e433ada15`). Both owed live checks passed on the rerun:",
+    "line": 170
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Lacquer press live right-click checks",
+   "Venomvine live map and pathing tests",
+   "Worldmap repair offline save verification",
+   "Relentless clone bridge lock interference",
+   "FOUNDRY autonomous ticket queue processing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All nine Lukas turns are program-generated: a RimFlow seat restart prompt and eight task notifications.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The bridge helper found a second bridge driver. A relentless-route proof, `proof_scald_steam.py` from the `SCALD_STEAM_WEATHER_DESIGN_1` clone, is running while FOUNDRY holds the bridge lock.",
+    "line": 89
+   },
+   {
+    "who": "agent",
+    "text": "- **Venomvine:** I blocked it on `VENOMVINE_TAME_ONE_WALK_DOWNS_A_COLONIST`. The only work left on it is yours: walking the staged save, and ruling on how lethal the venom should be.",
+    "line": 286
+   },
+   {
+    "who": "agent",
+    "text": "`WORLDMAP_REPAIR_LOST_BIOMES_ROCKY_TEXTURES` is closed at `551a57c305f4`, and everything is published (`6cfecac7cc`). The restart request is recorded, so I'm draining and taking no new tickets.",
+    "line": 308
+   }
+  ],
+  "project_state": "The RimWorld mod project is running an autonomous RimFlow verification queue that closed the lacquer press and worldmap repair items, blocked Venomvine on excessive colonist venom lethality and a staged in-game art walk for the owner, and exposed bridge-lock interference plus several test-harness bugs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:39:48-0800",
+ "seconds": 75.8,
+ "state": "good"
+}

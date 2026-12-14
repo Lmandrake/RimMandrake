@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-01-1210-deb6841f",
+ "record_path": "conversations/2026-11-01-1210-deb6841f.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:42:02-0800",
+   "seconds": 77.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fdc4200a51e5da0b920332f65645bb06432f89c0b3ea7a12e8973c7b44465f3e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"The fix is published as `ea0c29ec66` (it was `ed1949159a` before `./publish` rebased it). The gate in `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\src\\\\RimMandrake\\\\Utils\\\\art\\\\regen_eligibility.py` now reads the HAR body, head, skeleton, skull and stump paths under `alienRace/graphicPaths`.\",\n      \"line\": 178\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I could not queue `desert_gap_Destroyer_v1_south` under that id. The id is already used in `artpipe\\\\done`, and the east picture it would be redrawn from has no PNG in `_artsrc`, so the job would wait forever.\",\n      \"line\": 182\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"After the fix `run_selftests.py --only selftest_regen_eligibility` is GREEN (1/1), and the two other gate tests, `selftest_regen_automation` and `selftest_artpipe`, are GREEN (2/2).\",\n      \"line\": 180\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow FOUNDRY ticket reconciliation\",\n    \"Code review of Claude hooks\",\n    \"Artpipe regen gate HAR bodypaths fix\",\n    \"Sprinkler pump live test verification\",\n    \"Ledger shard publishing and seat restart\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"All 11 Lukas turns are automated: a RimFlow seat restart prompt followed by 10 <task-notification> messages.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Waking is done: the wake script printed its report and I've picked no work. I'm ending this turn so the Dispatcher can hand me my ticket.\",\n      \"line\": 20\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`REGENGATE_ALIENRACE_BODYPATH_FIX_DONOR_BLIND` is closed at `ea0c29ec6688`, but the Destroyer art is only queued, not redrawn yet.\",\n      \"line\": 201\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"`SPRINKLER_HEADS_BUILD_PUMP_REQUIRED` is closed at `affdbf6d6a`. One thing to know first: the item listed 10 live rows, and 9 were driven and passed. I closed it without finding out what the tenth is.\",\n      \"line\": 250\n    }\n  ],\n  \"project_state\": \"An autonomous RimFlow FOUNDRY window is steadily clearing pipeline, art-regen, code-review, and FlowWorks mod tickets without live user involvement, closing three items, dropping one, landing a HAR regen-gate fix and hooks review wave, and leaving a 452-file dirty review backlog plus open art, replay, and blocked mod items for the next window.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "161a2667da893e040d896fa83ca45060332ea9777d7d592cee547ba24e44b092",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The fix is published as `ea0c29ec66` (it was `ed1949159a` before `./publish` rebased it). The gate in `D:\\Luke\\dev\\RimMandrake\\src\\RimMandrake\\Utils\\art\\regen_eligibility.py` now reads the HAR body, head, skeleton, skull and stump paths under `alienRace/graphicPaths`.",
+    "line": 178
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I could not queue `desert_gap_Destroyer_v1_south` under that id. The id is already used in `artpipe\\done`, and the east picture it would be redrawn from has no PNG in `_artsrc`, so the job would wait forever.",
+    "line": 182
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "After the fix `run_selftests.py --only selftest_regen_eligibility` is GREEN (1/1), and the two other gate tests, `selftest_regen_automation` and `selftest_artpipe`, are GREEN (2/2).",
+    "line": 180
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow FOUNDRY ticket reconciliation",
+   "Code review of Claude hooks",
+   "Artpipe regen gate HAR bodypaths fix",
+   "Sprinkler pump live test verification",
+   "Ledger shard publishing and seat restart"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All 11 Lukas turns are automated: a RimFlow seat restart prompt followed by 10 <task-notification> messages.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Waking is done: the wake script printed its report and I've picked no work. I'm ending this turn so the Dispatcher can hand me my ticket.",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "`REGENGATE_ALIENRACE_BODYPATH_FIX_DONOR_BLIND` is closed at `ea0c29ec6688`, but the Destroyer art is only queued, not redrawn yet.",
+    "line": 201
+   },
+   {
+    "who": "agent",
+    "text": "`SPRINKLER_HEADS_BUILD_PUMP_REQUIRED` is closed at `affdbf6d6a`. One thing to know first: the item listed 10 live rows, and 9 were driven and passed. I closed it without finding out what the tenth is.",
+    "line": 250
+   }
+  ],
+  "project_state": "An autonomous RimFlow FOUNDRY window is steadily clearing pipeline, art-regen, code-review, and FlowWorks mod tickets without live user involvement, closing three items, dropping one, landing a HAR regen-gate fix and hooks review wave, and leaving a 452-file dirty review backlog plus open art, replay, and blocked mod items for the next window."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:42:02-0800",
+ "seconds": 77.0,
+ "state": "good"
+}

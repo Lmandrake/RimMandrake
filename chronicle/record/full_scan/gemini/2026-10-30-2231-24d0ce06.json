@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-30-2231-24d0ce06",
+ "record_path": "conversations/2026-10-30-2231-24d0ce06.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:26:42-0800",
+   "seconds": 136.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3c2cd4773bf8d5ceea76c053eed4e1b0912befed3b0fcf954ba85c18f14bf1ff",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- **Design:** a separate periodic publisher run by a systemd timer and service, not the runner file. The relaunch can happen at any time without depending on a runner edit.\",\n   \"line\": 4348\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"I've started an Opus builder on the three new verdict-changing defects, in parallel with gate round 3. They must land before the relaunch. All replay units are stopped, so these edits are safe.\",\n   \"line\": 4903\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"use sonnet to check Haiku's results. I don't trust Haiku\",\n   \"line\": 2695\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Gate round 3 passed the floor: **25 of 26** tasks pass the whole real gate at the reference fix, and the base fails for all 26. The gate builder logged `FIXED GATE round3` (`dae092567c`, code `35ac9a251f`) at 13:58 PDT, ahead of the 3 PM deadline.\",\n   \"line\": 5072\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 1,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 4,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Arena sandbox and judge hardening\",\n  \"Task pool vetting and reader pass\",\n  \"Three-arm replay launch and gate debugging\",\n  \"Banning Haiku from project model ladder\",\n  \"Causeway raider filling and Thirst cleanup\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"use sonnet to check Haiku's results. I don't trust Haiku\",\n  \"line\": 2695\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Please do not use Haiku for RimMandrake. Sonnet 5.5 is the lowest model to consider, due to Haiku's error rate. That is a project-wide setting.\",\n   \"line\": 2767\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The gate has a bug that makes most of the 26 tasks unpassable even for the reference fix. I told the Conductor I need their yes before touching it, because they had ruled out more gate changes.\",\n   \"line\": 4785\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Gate round 3 passed the floor: **25 of 26** tasks pass the whole real gate at the reference fix, and the base fails for all 26. The gate builder logged `FIXED GATE round3` (`dae092567c`, code `35ac9a251f`) at 13:58 PDT, ahead of the 3 PM deadline.\",\n   \"line\": 5072\n  }\n ],\n \"project_state\": \"The RimMandrake project is focused on arena trial preparation, with the 156-task bank frozen, 25 of 26 trial tasks passing gate round 3, and Causeway raider filling and Thirst Dubs removal landed while the three-arm replay awaits two Conductor rulings and a fresh FOUNDRY window to relaunch.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c1c3693fa561c476e86d71b427b29bcac020cbb072fef46fa37f471a346f2d03",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Design:** a separate periodic publisher run by a systemd timer and service, not the runner file. The relaunch can happen at any time without depending on a runner edit.",
+    "line": 4348
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "I've started an Opus builder on the three new verdict-changing defects, in parallel with gate round 3. They must land before the relaunch. All replay units are stopped, so these edits are safe.",
+    "line": 4903
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "use sonnet to check Haiku's results. I don't trust Haiku",
+    "line": 2695
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Gate round 3 passed the floor: **25 of 26** tasks pass the whole real gate at the reference fix, and the base fails for all 26. The gate builder logged `FIXED GATE round3` (`dae092567c`, code `35ac9a251f`) at 13:58 PDT, ahead of the 3 PM deadline.",
+    "line": 5072
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 1,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 4,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Arena sandbox and judge hardening",
+   "Task pool vetting and reader pass",
+   "Three-arm replay launch and gate debugging",
+   "Banning Haiku from project model ladder",
+   "Causeway raider filling and Thirst cleanup"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "use sonnet to check Haiku's results. I don't trust Haiku",
+   "line": 2695
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please do not use Haiku for RimMandrake. Sonnet 5.5 is the lowest model to consider, due to Haiku's error rate. That is a project-wide setting.",
+    "line": 2767
+   },
+   {
+    "who": "agent",
+    "text": "The gate has a bug that makes most of the 26 tasks unpassable even for the reference fix. I told the Conductor I need their yes before touching it, because they had ruled out more gate changes.",
+    "line": 4785
+   },
+   {
+    "who": "agent",
+    "text": "Gate round 3 passed the floor: **25 of 26** tasks pass the whole real gate at the reference fix, and the base fails for all 26. The gate builder logged `FIXED GATE round3` (`dae092567c`, code `35ac9a251f`) at 13:58 PDT, ahead of the 3 PM deadline.",
+    "line": 5072
+   }
+  ],
+  "project_state": "The RimMandrake project is focused on arena trial preparation, with the 156-task bank frozen, 25 of 26 trial tasks passing gate round 3, and Causeway raider filling and Thirst Dubs removal landed while the three-arm replay awaits two Conductor rulings and a fresh FOUNDRY window to relaunch."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:26:42-0800",
+ "seconds": 136.2,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-02-0451-7c25d01c",
+ "record_path": "conversations/2026-11-02-0451-7c25d01c.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:55:09-0800",
+   "seconds": 64.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ed08f5d68c0fce6c451936923a732d8e1a38bd5bb1bf238a9bcec468c1fa2408",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"The four kinds of art are intended to support different game styles. One for junkyard kludge vibe, one for deep industrial // Star Wars, one for modern day obnoxious multi colored extension cables and normal power strips, and futuristic cyberpunk style\", \"line\": 164},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **The bookkeeping files that stalled the relentless queue** are now pushed, as `249c37623bf4`.\", \"line\": 81},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- That should also clear the stall on the relentless queue. The seats incident is acknowledged.\", \"line\": 43},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **Cables don't need to look the same after a reload or a gravship flight.** Only the connections have to stay correct. Both open questions are now settled, and there are none left on the sheet.\", \"line\": 211}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 45,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 50,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor seat restart and clone cleanup\",\n  \"Gimme Some Slack scene cards\",\n  \"Cable tangle and connector art direction\",\n  \"Four visual styles for power cords\",\n  \"Blind Designer versus existing checklists comparison\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"You should work that item right now so we can keep going together.\",\n  \"line\": 242\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"What I said earlier still stands: Steve's drive swap, your yes on the scene cards and the names wait until you're feeling better.\",\n   \"line\": 83\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"The four kinds of art are intended to support different game styles. One for junkyard kludge vibe, one for deep industrial // Star Wars, one for modern day obnoxious multi colored extension cables and normal power strips, and futuristic cyberpunk style\",\n   \"line\": 164\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"It will be very interesting to compare what the agent comes up with vs the validation checklists and northstar entries and human walk map contents we have. Let’s compare them afterwards.\",\n   \"line\": 219\n  }\n ],\n \"project_state\": \"The RimFlow Conductor pipeline recovered from a context-limit restart and cleared its stalled relentless queue, while Gimme Some Slack's visual design and scene-card rulings were finalized and two parallel subagents began a blind comparison between freshly drafted Designer checks and existing validation checklists, with SteveDesktop's drive swap and system naming still pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d12bf96681689dd431a62a779f17b1434e12514f8f0df372c80467ef0f8b327d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "The four kinds of art are intended to support different game styles. One for junkyard kludge vibe, one for deep industrial // Star Wars, one for modern day obnoxious multi colored extension cables and normal power strips, and futuristic cyberpunk style",
+    "line": 164
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **The bookkeeping files that stalled the relentless queue** are now pushed, as `249c37623bf4`.",
+    "line": 81
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- That should also clear the stall on the relentless queue. The seats incident is acknowledged.",
+    "line": 43
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Cables don't need to look the same after a reload or a gravship flight.** Only the connections have to stay correct. Both open questions are now settled, and there are none left on the sheet.",
+    "line": 211
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 45,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 50,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Conductor seat restart and clone cleanup",
+   "Gimme Some Slack scene cards",
+   "Cable tangle and connector art direction",
+   "Four visual styles for power cords",
+   "Blind Designer versus existing checklists comparison"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "You should work that item right now so we can keep going together.",
+   "line": 242
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "What I said earlier still stands: Steve's drive swap, your yes on the scene cards and the names wait until you're feeling better.",
+    "line": 83
+   },
+   {
+    "who": "user",
+    "text": "The four kinds of art are intended to support different game styles. One for junkyard kludge vibe, one for deep industrial // Star Wars, one for modern day obnoxious multi colored extension cables and normal power strips, and futuristic cyberpunk style",
+    "line": 164
+   },
+   {
+    "who": "user",
+    "text": "It will be very interesting to compare what the agent comes up with vs the validation checklists and northstar entries and human walk map contents we have. Let’s compare them afterwards.",
+    "line": 219
+   }
+  ],
+  "project_state": "The RimFlow Conductor pipeline recovered from a context-limit restart and cleared its stalled relentless queue, while Gimme Some Slack's visual design and scene-card rulings were finalized and two parallel subagents began a blind comparison between freshly drafted Designer checks and existing validation checklists, with SteveDesktop's drive swap and system naming still pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:55:09-0800",
+ "seconds": 64.6,
+ "state": "good"
+}

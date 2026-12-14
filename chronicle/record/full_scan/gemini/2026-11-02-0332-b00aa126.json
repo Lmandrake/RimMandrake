@@ -1,0 +1,90 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-02-0332-b00aa126",
+ "record_path": "conversations/2026-11-02-0332-b00aa126.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:53:52-0800",
+   "seconds": 34.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ea49d236301a81b5ce8b50fb23a97a809088b7189be59a825dc2ee8615a4045b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow seat restart\",\n    \"TESTNOW window wake\",\n    \"waiting for Dispatcher ticket\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow seat restart] You are a FRESH TESTNOW window: the last one was restarted (closed).\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The restart wake ran. It found no committed handoff for TESTNOW, so there was nothing to resume from. The wake output says the Dispatcher will hand this window its next ticket through the doorbell, and says not to pick work myself on this first turn. I'm ending the turn now to wait for that ticket.\",\n      \"line\": 20\n    }\n  ],\n  \"project_state\": \"The project was on the main branch running the automated RimFlow pipeline, with a freshly restarted TESTNOW seat finding no committed handoff and waiting for the Dispatcher to deliver its next ticket.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 1,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ea524875472d182cae1b469a7cd4e2a725d76d9dfebf30c07bbebd1923ebde4f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow seat restart",
+   "TESTNOW window wake",
+   "waiting for Dispatcher ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow seat restart] You are a FRESH TESTNOW window: the last one was restarted (closed).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The restart wake ran. It found no committed handoff for TESTNOW, so there was nothing to resume from. The wake output says the Dispatcher will hand this window its next ticket through the doorbell, and says not to pick work myself on this first turn. I'm ending the turn now to wait for that ticket.",
+    "line": 20
+   }
+  ],
+  "project_state": "The project was on the main branch running the automated RimFlow pipeline, with a freshly restarted TESTNOW seat finding no committed handoff and waiting for the Dispatcher to deliver its next ticket."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 1,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:53:52-0800",
+ "seconds": 34.6,
+ "state": "good"
+}

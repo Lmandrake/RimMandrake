@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-01-1538-187ebbdd",
+ "record_path": "conversations/2026-11-01-1538-187ebbdd.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:43:09-0800",
+   "seconds": 42.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "476db85363abd2907164bdbf19c4dea616465c934a4d504891c4401fd17890ae",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"- **Codex:** on course to leave about 33 points unused. I proposed pulling queued reviews to it this week.\", \"line\": 55},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"**Scratch alarms:** both false. A partial `ops_watch` pass at 15:27Z caused them and also got this slot refused once at 15:31Z. Filed as `STATUS_FIX_HALF_PASS_ATE_THE_SLOT`; whether that pass was a selftest or a hand run is not traced.\", \"line\": 60},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The 07:30 economy pass is done and the notes are on origin/main; another agent's ledger commit carried my shard, so I made no commit of my own.\", \"line\": 48}\n },\n \"work_kind\": {\"design_and_inspiration\": 0, \"coding_and_implementation\": 0, \"testing_and_debugging\": 0, \"pipeline\": 100, \"hardware\": 0, \"other\": 0},\n \"topics\": [\n  \"RimFlow economy operations pass\",\n  \"Account runway and token spend\",\n  \"False scratch alarms and slot refusal\",\n  \"Clone pool alarm status\",\n  \"SteveDesktop test waste and unowned faults\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793547506]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The 07:30 economy pass is done and the notes are on origin/main; another agent's ledger commit carried my shard, so I made no commit of my own.\",\n   \"line\": 48\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Scratch alarms:** both false. A partial `ops_watch` pass at 15:27Z caused them and also got this slot refused once at 15:31Z. Filed as `STATUS_FIX_HALF_PASS_ATE_THE_SLOT`; whether that pass was a selftest or a hand run is not traced.\",\n   \"line\": 60\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Five proposed changes are in the note on `OPERATIONS_MONITOR_ACCOUNTS_OFF_SHARED_TABLE`; none are enacted. The largest is test waste: 55.6 h on SteveDesktop in 7 days caught nothing, against a target of 18 h or less across all testing.\",\n   \"line\": 67\n  }\n ],\n \"project_state\": \"The headless RimFlow pipeline is in a RED throttle band with 32% system account runway remaining ahead of a scheduled manual switch, an open clone-pool alarm, a newly filed partial-pass status bug, and several unexplained efficiency and reliability issues including 55.6 hours of unproductive SteveDesktop testing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a4a5d732b1b32ce108f72edb2187bb4c2280b0795ff4c72bc2673b2bc9f1ecb5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Codex:** on course to leave about 33 points unused. I proposed pulling queued reviews to it this week.",
+    "line": 55
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Scratch alarms:** both false. A partial `ops_watch` pass at 15:27Z caused them and also got this slot refused once at 15:31Z. Filed as `STATUS_FIX_HALF_PASS_ATE_THE_SLOT`; whether that pass was a selftest or a hand run is not traced.",
+    "line": 60
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The 07:30 economy pass is done and the notes are on origin/main; another agent's ledger commit carried my shard, so I made no commit of my own.",
+    "line": 48
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow economy operations pass",
+   "Account runway and token spend",
+   "False scratch alarms and slot refusal",
+   "Clone pool alarm status",
+   "SteveDesktop test waste and unowned faults"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793547506]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The 07:30 economy pass is done and the notes are on origin/main; another agent's ledger commit carried my shard, so I made no commit of my own.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "**Scratch alarms:** both false. A partial `ops_watch` pass at 15:27Z caused them and also got this slot refused once at 15:31Z. Filed as `STATUS_FIX_HALF_PASS_ATE_THE_SLOT`; whether that pass was a selftest or a hand run is not traced.",
+    "line": 60
+   },
+   {
+    "who": "agent",
+    "text": "Five proposed changes are in the note on `OPERATIONS_MONITOR_ACCOUNTS_OFF_SHARED_TABLE`; none are enacted. The largest is test waste: 55.6 h on SteveDesktop in 7 days caught nothing, against a target of 18 h or less across all testing.",
+    "line": 67
+   }
+  ],
+  "project_state": "The headless RimFlow pipeline is in a RED throttle band with 32% system account runway remaining ahead of a scheduled manual switch, an open clone-pool alarm, a newly filed partial-pass status bug, and several unexplained efficiency and reliability issues including 55.6 hours of unproductive SteveDesktop testing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:43:09-0800",
+ "seconds": 42.5,
+ "state": "good"
+}

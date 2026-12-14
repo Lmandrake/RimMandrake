@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-01-1638-e418e211",
+ "record_path": "conversations/2026-11-01-1638-e418e211.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:45:16-0800",
+   "seconds": 50.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f1c91fc8d9b5161681924a0f9d2caa5765a221b07d7d9d98201c5854a4b982be",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Not handled in this run:** `disk-20261101160557` and `work_belt-20261101160557` are still unacked and were due by 17:05:57Z, so past that they go on to Operations. `steve-20261101162433`, `testing-20261101162433` and `helpers-20261101162643` are also still unacked, due by about 16:55Z.\",\n      \"line\": 39\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor incident triage\",\n    \"system account runway burn-down\",\n    \"planned account switch to lukas\",\n    \"RED throttle band monitoring\",\n    \"unacked operational incidents backlog\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793551075]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Runway incident `accounts-20261101160557` is acked and published, `674ce70a401f`. It is the burn-down Mandrake chose, not a fault, so I did not switch accounts.\",\n      \"line\": 33\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Risk:** nothing fires automatically at 10%, so that one check carries the switch. The ack's recovery deadline is 2026-11-02 05:38Z, so if the check is missed or the switch is late, the incident moves up the chain.\",\n      \"line\": 37\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Not handled in this run:** `disk-20261101160557` and `work_belt-20261101160557` are still unacked and were due by 17:05:57Z, so past that they go on to Operations. `steve-20261101162433`, `testing-20261101162433` and `helpers-20261101162643` are also still unacked, due by about 16:55Z.\",\n      \"line\": 39\n    }\n  ],\n  \"project_state\": \"The RimFlow agent pipeline is operating in the RED throttle band as the system account intentionally burns down toward a planned manual switch to the lukas account, while five other operational incidents remain unacked and nearing escalation.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1dc0dd09888b13c57d56aa2c2859c1addcb03cba23b29fd93b8517d95f1c1e32",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Not handled in this run:** `disk-20261101160557` and `work_belt-20261101160557` are still unacked and were due by 17:05:57Z, so past that they go on to Operations. `steve-20261101162433`, `testing-20261101162433` and `helpers-20261101162643` are also still unacked, due by about 16:55Z.",
+    "line": 39
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "system account runway burn-down",
+   "planned account switch to lukas",
+   "RED throttle band monitoring",
+   "unacked operational incidents backlog"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793551075]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Runway incident `accounts-20261101160557` is acked and published, `674ce70a401f`. It is the burn-down Mandrake chose, not a fault, so I did not switch accounts.",
+    "line": 33
+   },
+   {
+    "who": "agent",
+    "text": "- **Risk:** nothing fires automatically at 10%, so that one check carries the switch. The ack's recovery deadline is 2026-11-02 05:38Z, so if the check is missed or the switch is late, the incident moves up the chain.",
+    "line": 37
+   },
+   {
+    "who": "agent",
+    "text": "- **Not handled in this run:** `disk-20261101160557` and `work_belt-20261101160557` are still unacked and were due by 17:05:57Z, so past that they go on to Operations. `steve-20261101162433`, `testing-20261101162433` and `helpers-20261101162643` are also still unacked, due by about 16:55Z.",
+    "line": 39
+   }
+  ],
+  "project_state": "The RimFlow agent pipeline is operating in the RED throttle band as the system account intentionally burns down toward a planned manual switch to the lukas account, while five other operational incidents remain unacked and nearing escalation."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:45:16-0800",
+ "seconds": 50.6,
+ "state": "good"
+}

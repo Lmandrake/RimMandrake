@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-30-1601-b7e917e1",
+ "record_path": "conversations/2026-10-30-1601-b7e917e1.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:22:14-0800",
+   "seconds": 49.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "67e02b2e93ce15e808686c54b3115163d4f397954e42a190289b227e73f199aa",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Writing acceptance targets for the eight follow-up items, then raising them in plan order.\", \"line\": 47},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Failed plan step:** the TestPilot item failed its verify four times today.\", \"line\": 62},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The Producer daily run is finished and published (`PUBLISHED 9b5504d1d7`). The plan is at `D:\\\\ClaudeWork\\\\rimmandrake\\\\producer\\\\2026-10-30T1601Z_run\\\\plan.md` and ends with `RUN COMPLETE 2026-10-30T16:05Z`.\", \"line\": 58}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Headless Producer daily planning run\",\n  \"Architecture trial day-0 prep\",\n  \"Acceptance targets for follow-up items\",\n  \"BENCH and FOUNDRY seat queues\",\n  \"TestPilot failures and test-lane alarm\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-producer-1793376073]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The Producer daily run is finished and published (`PUBLISHED 9b5504d1d7`). The plan is at `D:\\\\ClaudeWork\\\\rimmandrake\\\\producer\\\\2026-10-30T1601Z_run\\\\plan.md` and ends with `RUN COMPLETE 2026-10-30T16:05Z`.\",\n   \"line\": 58\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **How I got the item text:** the blind view hides titles, so I read the seven follow-ups' titles from their ledger filing events, after filtering out anything that mentioned accounts. The plan records this.\",\n   \"line\": 63\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- The test-lane alarm (5 invalid results in a row) is open, and trial day 1 depends on that machine.\",\n   \"line\": 68\n  }\n ],\n \"project_state\": \"The project is in day 0 of an architecture trial with new game-dev starts paused, 13 of 16 arena prep items closed, several TestPilot and critic verification follow-ups newly targeted and queued on BENCH, a cut-list decision pending, and an open test-lane alarm threatening trial day 1.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7b35a738d3bfa3511c435b90ec68aab7efefd85f3170aa6036dcc7af3dadbcad",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Writing acceptance targets for the eight follow-up items, then raising them in plan order.",
+    "line": 47
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Failed plan step:** the TestPilot item failed its verify four times today.",
+    "line": 62
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The Producer daily run is finished and published (`PUBLISHED 9b5504d1d7`). The plan is at `D:\\ClaudeWork\\rimmandrake\\producer\\2026-10-30T1601Z_run\\plan.md` and ends with `RUN COMPLETE 2026-10-30T16:05Z`.",
+    "line": 58
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Headless Producer daily planning run",
+   "Architecture trial day-0 prep",
+   "Acceptance targets for follow-up items",
+   "BENCH and FOUNDRY seat queues",
+   "TestPilot failures and test-lane alarm"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-producer-1793376073]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The Producer daily run is finished and published (`PUBLISHED 9b5504d1d7`). The plan is at `D:\\ClaudeWork\\rimmandrake\\producer\\2026-10-30T1601Z_run\\plan.md` and ends with `RUN COMPLETE 2026-10-30T16:05Z`.",
+    "line": 58
+   },
+   {
+    "who": "agent",
+    "text": "- **How I got the item text:** the blind view hides titles, so I read the seven follow-ups' titles from their ledger filing events, after filtering out anything that mentioned accounts. The plan records this.",
+    "line": 63
+   },
+   {
+    "who": "agent",
+    "text": "- The test-lane alarm (5 invalid results in a row) is open, and trial day 1 depends on that machine.",
+    "line": 68
+   }
+  ],
+  "project_state": "The project is in day 0 of an architecture trial with new game-dev starts paused, 13 of 16 arena prep items closed, several TestPilot and critic verification follow-ups newly targeted and queued on BENCH, a cut-list decision pending, and an open test-lane alarm threatening trial day 1."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:22:14-0800",
+ "seconds": 49.4,
+ "state": "good"
+}

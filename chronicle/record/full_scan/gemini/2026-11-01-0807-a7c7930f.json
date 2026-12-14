@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-01-0807-a7c7930f",
+ "record_path": "conversations/2026-11-01-0807-a7c7930f.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:41:00-0800",
+   "seconds": 71.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "67f2811ac31195c4097897171861cfa23822094e8ea4c247a98f8f8c4007337b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The third live round on `CANAL_OVERFLOW_BUILD_EVERY_PUDDLE_AUDITED` found what splits the save/load runs. I've sent a fifth helper (Opus builder) to fix it. The item is still open and the bridge is released.\", \"line\": 280},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The second rerun of `CANAL_OVERFLOW_BUILD_EVERY_PUDDLE_AUDITED` fixed the earlier harness faults but not save/load. The item stays open, and the bridge is released.\", \"line\": 194},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"`CANAL_OVERFLOW_BUILD_EVERY_PUDDLE_AUDITED` is now `implemented`, in state `built`, at `3cf4fdf12f`. All 13 acceptance rows passed live, each on a fresh map, against DLL `ce2e5b12`. The bridge is released.\", \"line\": 361}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 30,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Canal overflow live acceptance proofs\",\n  \"Save/load temperature determinism debugging\",\n  \"Sheet water freeze threshold fix\",\n  \"Sprinkler heads live acceptance testing\",\n  \"FOUNDRY autonomous RimFlow queue orchestration\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Every Lukas turn is an automated prompt (a RimFlow seat restart on line 12 and 12 task-notifications); no turn was typed by the user.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Woke as FOUNDRY. I'm not picking work myself, because the wake output says the Dispatcher hands over the ticket at the doorbell. The five open pointers stay as they were.\",\n   \"line\": 20\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Round three of the `CANAL_OVERFLOW_BUILD_EVERY_PUDDLE_AUDITED` fix is built and published, but nobody has proved it is the real cause. The item stays open, and a fourth helper (Opus builder) is now running the review, deploy and live rerun.\",\n   \"line\": 240\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"`CANAL_OVERFLOW_BUILD_EVERY_PUDDLE_AUDITED` is now `implemented`, in state `built`, at `3cf4fdf12f`. All 13 acceptance rows passed live, each on a fresh map, against DLL `ce2e5b12`. The bridge is released.\",\n   \"line\": 361\n  }\n ],\n \"project_state\": \"The RimMandrake FlowWorks mod is in late-stage live acceptance testing under an autonomous multi-agent RimFlow pipeline, with canal overflow newly implemented after passing all 13 live rows, sprinkler heads passing all 9 drivable live rows (3 unmeasured), and performance benchmarking plus human in-game review still owed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e706a088f05d9180476ae2ae79adb3daa89d24314878912b2aa270d674e145c5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The third live round on `CANAL_OVERFLOW_BUILD_EVERY_PUDDLE_AUDITED` found what splits the save/load runs. I've sent a fifth helper (Opus builder) to fix it. The item is still open and the bridge is released.",
+    "line": 280
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The second rerun of `CANAL_OVERFLOW_BUILD_EVERY_PUDDLE_AUDITED` fixed the earlier harness faults but not save/load. The item stays open, and the bridge is released.",
+    "line": 194
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "`CANAL_OVERFLOW_BUILD_EVERY_PUDDLE_AUDITED` is now `implemented`, in state `built`, at `3cf4fdf12f`. All 13 acceptance rows passed live, each on a fresh map, against DLL `ce2e5b12`. The bridge is released.",
+    "line": 361
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 55,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Canal overflow live acceptance proofs",
+   "Save/load temperature determinism debugging",
+   "Sheet water freeze threshold fix",
+   "Sprinkler heads live acceptance testing",
+   "FOUNDRY autonomous RimFlow queue orchestration"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every Lukas turn is an automated prompt (a RimFlow seat restart on line 12 and 12 task-notifications); no turn was typed by the user.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Woke as FOUNDRY. I'm not picking work myself, because the wake output says the Dispatcher hands over the ticket at the doorbell. The five open pointers stay as they were.",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "Round three of the `CANAL_OVERFLOW_BUILD_EVERY_PUDDLE_AUDITED` fix is built and published, but nobody has proved it is the real cause. The item stays open, and a fourth helper (Opus builder) is now running the review, deploy and live rerun.",
+    "line": 240
+   },
+   {
+    "who": "agent",
+    "text": "`CANAL_OVERFLOW_BUILD_EVERY_PUDDLE_AUDITED` is now `implemented`, in state `built`, at `3cf4fdf12f`. All 13 acceptance rows passed live, each on a fresh map, against DLL `ce2e5b12`. The bridge is released.",
+    "line": 361
+   }
+  ],
+  "project_state": "The RimMandrake FlowWorks mod is in late-stage live acceptance testing under an autonomous multi-agent RimFlow pipeline, with canal overflow newly implemented after passing all 13 live rows, sprinkler heads passing all 9 drivable live rows (3 unmeasured), and performance benchmarking plus human in-game review still owed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:41:00-0800",
+ "seconds": 71.1,
+ "state": "good"
+}

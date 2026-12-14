@@ -1,0 +1,89 @@
+{
+ "reader": "gpt",
+ "record": "2026-10-26-2128-5f17c85a",
+ "record_path": "conversations/2026-10-26-2128-5f17c85a.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T20:34:44-0800",
+   "seconds": 889.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "79ed0be409bbc11cdfdc32c84648b26e95143dbb3b9882a197d46c411f990b10",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\"Agent orchestration\", \"Foundry wake command\"],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"wake foundry and full belt\",\n    \"line\": 16\n  },\n  \"quotes\": [\n    {\"who\": \"user\", \"text\": \"wake foundry and full belt\", \"line\": 16}\n  ],\n  \"project_state\": \"The agent began waking the Foundry workflow, but the request was interrupted before any outcome was shown.\"\n}",
+   "quote_check": {
+    "at_line": 1,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "74bd19b1984f3f051b4acc1a999ecbe39d4370ed368764cd3767535f26ded9fc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Agent orchestration",
+   "Foundry wake command"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "wake foundry and full belt",
+   "line": 16
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "wake foundry and full belt",
+    "line": 16
+   }
+  ],
+  "project_state": "The agent began waking the Foundry workflow, but the request was interrupted before any outcome was shown."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 1,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T20:34:44-0800",
+ "seconds": 889.8,
+ "state": "good"
+}
