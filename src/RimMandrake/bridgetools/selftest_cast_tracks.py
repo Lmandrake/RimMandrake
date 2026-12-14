@@ -173,7 +173,7 @@ PLANTS = [
      [('                    row(tick, phase, "link", "\\"alias\\":" + S(m.Alias) + ",\\"from\\":" + m.Thing + ",\\"to\\":" + next + ",\\"why\\":" + S(why ?? ""));\n'
        '                    Rows++; Links++;\n', '')]),
     ("a toil track that does not re-bind", "a_track_on_a_replaced_job_rebinds",
-     [("bool jobMoved = m.Has &&", "bool jobMoved = false && m.Has &&")]),
+     [("bool jobMoved = m.HasReadJob &&", "bool jobMoved = false && m.HasReadJob &&")]),
     ("a death taken as reconciled without its kill record", "settle_catches_a_death_with_no_kill_record",
      [("if (!m.DeadSeen || m.DeadAtFirst) continue;", "continue;")]),
     ("a record outside the run counted as written", "a_record_outside_any_run_is_dropped_and_counted",
