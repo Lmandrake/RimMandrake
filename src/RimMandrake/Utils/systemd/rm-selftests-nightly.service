@@ -7,6 +7,10 @@
 # exits 0 - nothing waits on it.
 # Install:  cp src/RimMandrake/Utils/systemd/rm-selftests-nightly.{service,timer} ~/.config/systemd/user/
 #           systemctl --user daemon-reload && systemctl --user enable --now rm-selftests-nightly.timer
+# nightly_scope.py runs from the nightly clone, refreshed to origin/main first, not from BENCH: BENCH's code is
+# whatever that seat has pulled (it stood 32 commits behind on 2026-12-14 4:08 AM PST, so the nightly ran an old
+# nightly_scope without the machine line hand-down, nightly_yields_to_the_machine_line). BENCH stays the working
+# directory: the logs still land in its Transient/.
 [Unit]
 Description=RimMandrake nightly sweep of finished mods (clean clone; logs in BENCH)
 
@@ -14,4 +18,4 @@ Description=RimMandrake nightly sweep of finished mods (clean clone; logs in BEN
 Type=oneshot
 WorkingDirectory=/home/mandrake/rm/bench
 Nice=15
-ExecStart=/bin/sh -c 'mkdir -p Transient && LOG=Transient/selftests_nightly.log; printf "\n=== %%s nightly\n" "$(date -u +%%Y-%%m-%%dT%%H:%%M:%%SZ)" >>"$LOG"; python3 src/RimMandrake/Utils/nightly_scope.py run >Transient/selftests_nightly.last 2>&1; rc=$?; tail -40 Transient/selftests_nightly.last >>"$LOG"; printf "exit %%s\n" "$rc" >>"$LOG";'
+ExecStart=/bin/sh -c 'mkdir -p Transient && LOG=Transient/selftests_nightly.log; printf "\n=== %%s nightly\n" "$(date -u +%%Y-%%m-%%dT%%H:%%M:%%SZ)" >>"$LOG"; S=src/RimMandrake/Utils/nightly_scope.py; N=/home/mandrake/rm/nightly; if git -C $N fetch -q origin main && git -C $N checkout -q -f -B main origin/main; then S=$N/$S; else printf "the nightly clone could not be refreshed: nightly_scope.py of the seat clone runs\n" >>"$LOG"; fi; python3 $S run >Transient/selftests_nightly.last 2>&1; rc=$?; tail -40 Transient/selftests_nightly.last >>"$LOG"; printf "exit %%s\n" "$rc" >>"$LOG";'
