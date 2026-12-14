@@ -40,6 +40,14 @@ bytes (both old texts are in history), so the relay runs. The parked originals i
   `D:\ClaudeWork\backups\dispatch_stale_files_20261214T054634\` (`<path>.<sha>`) and restored with
   `git checkout HEAD -- <paths>` and `git update-index -q --refresh` at 5:46 AM.
 
+- The restore did not hold. At 05:47:04, one minute after it, all 7 files were written again in the same second
+  (new inodes) with the same old committed bytes, and read `M` under HEAD `7a689713ea` at 5:52 AM. One writer acts on
+  all of them at once, so a single file's hand edit is not the cause. In that minute the journal shows `seat_sync.py`
+  and `land.sh` started from `/home/mandrake/rm/treecheck-kept/rm-treecheck-refresh/` (a kept tree whose code may be
+  older than origin) against `/home/mandrake/rm/dispatch`. `seat_sync`'s rollback branch (`read-tree -m -u target
+  rollback_tree`, after a refused `reset --mixed`) writes a pre-move tree's bytes for every moved path: a candidate for
+  the one-second rewrite. No restore was tried again: it would be undone the same way.
+
 ## Candidate fixes to test
 - `git update-index -q --refresh` before `read-tree -m -u` in `seat_sync._reset_worktree_moved` (it writes no content;
   the stat check then compares bytes).
