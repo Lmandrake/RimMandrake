@@ -11,6 +11,7 @@ Cases (each also shown red on a planted fault in a copy of validation.py, below)
   asks_the_ring     one reach_edge call naming exactly the map's cells 4..12 steps (the larger axis step) from the crew
   nearest_first     the answer keeps the nearest reachable cell first
   only_reachable    a cell the bridge says cannot reach the edge is dropped
+  only_answered     an omitted nearer candidate is dropped from a partial reach_edge reply
   only_own_origin   a row whose `from` is another cell than its own is dropped
   toward_centre     of the reachable cells along a diagonal, the nearest comes first wherever the crew stands
   tie_to_centre     of two reachable cells as near, the one nearer the map's centre comes first
@@ -33,8 +34,9 @@ import selftest_wm_scenes as WS  # noqa: E402
 class Fake(object):
     """A session whose bridge answers map_info and reach_edge from tables; every call is kept."""
 
-    def __init__(self, size=(500, 500), reach=None, info=True, edge=True, wrong_from=()):
+    def __init__(self, size=(500, 500), reach=None, info=True, edge=True, wrong_from=(), omitted=()):
         self.size, self.reach, self.info, self.edge, self.wrong_from = size, reach, info, edge, set(wrong_from)
+        self.omitted = set(omitted)
         self.calls = []
 
     def bridge_call(self, tool, **args):
@@ -47,6 +49,8 @@ class Fake(object):
             rows = []
             for c in args["cells"].split(";"):
                 x, z = [int(n) for n in c.split(",")]
+                if (x, z) in self.omitted:
+                    continue
                 frm = {"x": x + 1, "z": z} if (x, z) in self.wrong_from else {"x": x, "z": z}
                 rows.append({"x": x, "z": z, "from": frm, "canReachEdge": (x, z) in self.reach})
             return {"success": True, "cells": rows}
@@ -69,6 +73,10 @@ def checks(mod):
 
     t = Fake(reach={(104, 104), (105, 105)})
     out.append(("only_reachable", near(t, (100, 100)) == [(104, 104), (105, 105)], "got %s" % near(t, (100, 100))))
+
+    t = Fake(reach={(105, 105)}, omitted={(104, 104)})
+    got = near(t, (100, 100))
+    out.append(("only_answered", got == [(105, 105)], "got %s" % got[:3]))
 
     t = Fake(reach={(104, 104), (105, 105)}, wrong_from={(104, 104)})
     got = near(t, (100, 100))
@@ -112,6 +120,10 @@ def checks(mod):
 
 PLANTS = [
     ("the reach answer is not read", 'row.get("canReachEdge") is True', 'True'),
+    ("an omitted cell is taken",
+     "    return [c for c in cells if c in ok]",
+     '    if r.get("cells"):\n        ok.update(set(cells) - {(row["x"], row["z"]) for row in r["cells"]})\n'
+     "    return [c for c in cells if c in ok]"),
     ("another origin's answer is taken", ' and row.get("from") == {"x": row.get("x"), "z": row.get("z")}', ''),
     ("the ring starts at the crew's feet", "if 4 <= max(abs(x - at[0]), abs(z - at[1]))", "if 0 <= max(abs(x - at[0]), abs(z - at[1]))"),
     ("ties ignore the centre", "abs(c[0] - cx) + abs(c[1] - cz)))", "-abs(c[0] - cx) - abs(c[1] - cz)))"),

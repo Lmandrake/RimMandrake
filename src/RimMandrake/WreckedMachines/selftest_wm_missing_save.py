@@ -95,6 +95,13 @@ def checks(mod):
         out.append(("naming_is_a_play_act", mod._state_calls(tt) == [], str(mod._state_calls(tt))[:120]))
     except Exception as exc:  # noqa: BLE001
         out.append(("foreign_save_loaded_raises_nothing", False, "%s: %s" % (type(exc).__name__, str(exc)[:80])))
+    t = T(True)
+    mod._foreign_save(t, mod.WHOLE_START_SAVE, mod.WHOLE_START_MAKER)
+    tools = [tool for tool, _ in t.calls]
+    sent = [args["saveName"] for tool, args in t.calls if tool == "rimworld/load_game_ready"]
+    named = sent == [mod.WHOLE_START_SAVE] and "jawa/name_colony" in tools[tools.index("rimworld/load_game_ready") + 1:]
+    out.append(("whole_start_colony_named_after_the_load", named, str(tools)))
+
     name = "wm_unnamed_colony"
     t = T(True, naming_ok=False)
     try:
@@ -118,6 +125,9 @@ PLANTS = [
      '_foreign_save(t, OLD_SAVE_NAME, OLD_SAVE_MAKER, ignoreModCompatibility=True)',
      't.bridge_call("rimworld/load_game_ready", saveName=OLD_SAVE_NAME, timeoutMs=240000)'),
     ("the colony is not named", '        named = t.bridge_call("jawa/name_colony"', '        named = {"success": True} or t.bridge_call("jawa/name_colony"'),
+    ("the journey start colony is not named",
+     '        named = t.bridge_call("jawa/name_colony"',
+     '        if name == WHOLE_START_SAVE:\n            return ld\n        named = t.bridge_call("jawa/name_colony"'),
     ("refused colony naming is ignored", 'if named.get("success") is not True:', 'if False:'),
     ("naming counts as no play act", '    "jawa/name_colony": lambda a: True,\n', ''),
     ("the ignore flag is dropped", 'saveName=name, timeoutMs=240000, **load_args', 'saveName=name, timeoutMs=240000'),
