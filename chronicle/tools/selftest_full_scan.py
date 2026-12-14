@@ -66,6 +66,7 @@ class TenthTest(unittest.TestCase):
                 for i in range(n)]
         a, b = FS.draw_tenth(pool, 20261213), FS.draw_tenth(pool, 20261213)
         self.assertEqual(a, b)
+        self.assertEqual(len(a), len(set(a)))
         by = {}
         for rid in a:
             by.setdefault(int(rid[1:rid.index("-")]), []).append(rid)
