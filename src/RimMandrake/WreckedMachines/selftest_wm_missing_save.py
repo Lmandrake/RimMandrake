@@ -86,6 +86,13 @@ def checks(mod):
         except Exception:  # noqa: BLE001
             pass
         out.append(("refused_load_names_nothing", "jawa/name_colony" not in [tool for tool, _ in t.calls], str(t.calls)[:120]))
+        # the journeys' controls read every state-changing call play could not make; naming the colony is the OK a player
+        # gives the naming prompt, so it is no such call (both journey controls read it FAIL, ArchSmall rehearsal 2026-12-14)
+        rec = mod._CallRecorder(object())
+        rec.__dict__["calls"].append(("jawa/name_colony", {"factionName": "Journey Colony", "settlementName": "Journey Home"}))
+        tt = T(True)
+        tt.session = rec
+        out.append(("naming_is_a_play_act", mod._state_calls(tt) == [], str(mod._state_calls(tt))[:120]))
     except Exception as exc:  # noqa: BLE001
         out.append(("foreign_save_loaded_raises_nothing", False, "%s: %s" % (type(exc).__name__, str(exc)[:80])))
     name = "wm_unnamed_colony"
@@ -112,6 +119,7 @@ PLANTS = [
      't.bridge_call("rimworld/load_game_ready", saveName=OLD_SAVE_NAME, timeoutMs=240000)'),
     ("the colony is not named", '        named = t.bridge_call("jawa/name_colony"', '        named = {"success": True} or t.bridge_call("jawa/name_colony"'),
     ("refused colony naming is ignored", 'if named.get("success") is not True:', 'if False:'),
+    ("naming counts as no play act", '    "jawa/name_colony": lambda a: True,\n', ''),
     ("the ignore flag is dropped", 'saveName=name, timeoutMs=240000, **load_args', 'saveName=name, timeoutMs=240000'),
 ]
 

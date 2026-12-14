@@ -658,18 +658,22 @@ def _items(t, defname, x, z, count):
 
 
 def _home_cells_near(t, at, reach=12):
-    """The cells 4 to `reach` cells from `at` toward the map's centre from which a pawn reaches the map's edge (outside
-    every walled bay), nearest first."""
+    """The cells 4 to `reach` cells (the larger of the two axis steps) from `at`, on the map, from which a pawn reaches the
+    map's edge (outside every walled bay): nearest first, and of two as near, the one nearer the map's centre first. Only the
+    diagonal toward the centre was asked before; on the range it ran into the first walled bay, and the crew that came home
+    at (15, 9) found no cell for the install (ArchSmall rehearsal 2026-12-14)."""
     info = t.bridge_call("jawa/map_info") or {}
     if not info.get("sizeX") or not info.get("sizeZ"):
         return []
-    cx, cz = int(info.get("sizeX") or 0) // 2, int(info.get("sizeZ") or 0) // 2
-    sx = 1 if cx > at[0] else -1
-    sz = 1 if cz > at[1] else -1
-    cells = [(at[0] + sx * d, at[1] + sz * d) for d in range(4, reach + 1)]
+    w, h = int(info.get("sizeX") or 0), int(info.get("sizeZ") or 0)
+    cx, cz = w // 2, h // 2
+    cells = sorted(((x, z) for x in range(at[0] - reach, at[0] + reach + 1) for z in range(at[1] - reach, at[1] + reach + 1)
+                    if 4 <= max(abs(x - at[0]), abs(z - at[1])) and 0 <= x < w and 0 <= z < h),
+                   key=lambda c: (max(abs(c[0] - at[0]), abs(c[1] - at[1])), abs(c[0] - cx) + abs(c[1] - cz)))
     r = t.bridge_call("jawa/reach_edge", cells=";".join("%d,%d" % c for c in cells)) or {}
-    return [(row["x"], row["z"]) for row in r.get("cells") or []
-            if row.get("canReachEdge") is True and row.get("from") == {"x": row.get("x"), "z": row.get("z")}]
+    ok = {(row["x"], row["z"]) for row in r.get("cells") or []
+          if row.get("canReachEdge") is True and row.get("from") == {"x": row.get("x"), "z": row.get("z")}}
+    return [c for c in cells if c in ok]
 
 
 def _loaded_maps(reply):
@@ -2792,6 +2796,9 @@ PLAYER_ACT_FORMS = {
     "jawa/incident_queue_clear": lambda a: True,
     "jawa/pawn_need": lambda a: a.get("action") == "list",   # the harness's read of the colonists' food before each wait
     "jawa/wild_spawner_block": lambda a: a.get("action") in ("block", "get", "release"),  # the quiet site's wildlife hold
+    # the OK on the naming prompt that the game opens at 4.3 days for an unnamed colony (_foreign_save; the prompt paused
+    # the game and both journey runs read 'the range clock stopped', ArchSmall 2026-12-14). It names; it does no step.
+    "jawa/name_colony": lambda a: True,
 }
 # The harness's food top-up (suite._feed_low_colonists -> bland_world.feed_colonists): a need set full. It does no step of the
 # journey, so the control counts it by name (_top_ups) and the row lists it held. With it off the three colonists starved at

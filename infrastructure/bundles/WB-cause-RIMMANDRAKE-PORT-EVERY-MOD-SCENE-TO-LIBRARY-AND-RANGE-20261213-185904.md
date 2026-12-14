@@ -75,3 +75,12 @@ from_saves_of_play (both journey runs UNMEASURED, no SITE). switches_off 6/6; sm
 - sc_caravan_wreck_home: the crew fled and lay downed on the away map (FleeAndCower, Wait_Downed): its wild animals are
   removed with no death and the wild spawner blocked while the caravan runs.
 Next: fresh read, restamp, full rehearsal.
+
+Rehearsal 00:53-02:46 PST (12-14) on ArchSmall: INCOMPLETE only at wrecks_in_the_world (sc_caravan_wreck_home UNMEASURED).
+ancient_factory_floor 12/12, smelter_comes_home 12/12, switches_off 6/6; from_saves_of_play's runs passed every step but
+their controls read FAIL on jawa/name_colony ('a call play could not make'). Fixes:
+- jawa/name_colony is a play act (PLAYER_ACT_FORMS): the OK a player gives the naming prompt.
+- the caravan came home at (15, 9) and _home_cells_near (the diagonal toward the centre) ran into the first walled bay:
+  it now asks the square ring 4..12 steps on the map, nearest first, ties toward the centre (selftest_wm_home_cell
+  edge_strip red on the diagonal).
+Also 7a4b7f02e8: the fresh reader's cut test table keeps the bars' map and names itself a cut (two false FIX findings).

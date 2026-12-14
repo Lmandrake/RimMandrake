@@ -8,11 +8,15 @@ bridge's jawa/reach_edge, asked from that very cell) says it reaches the map's e
 origin, or answers False, or does not answer, is never a home cell.
 
 Cases (each also shown red on a planted fault in a copy of validation.py, below):
-  asks_the_ring     one reach_edge call naming exactly the cells 4..12 steps from the crew along the diagonal toward the centre
+  asks_the_ring     one reach_edge call naming exactly the map's cells 4..12 steps (the larger axis step) from the crew
   nearest_first     the answer keeps the nearest reachable cell first
   only_reachable    a cell the bridge says cannot reach the edge is dropped
   only_own_origin   a row whose `from` is another cell than its own is dropped
-  toward_centre     a crew right of / below the centre steps left / down, and a crew left of / above it steps right / up
+  toward_centre     of the reachable cells along a diagonal, the nearest comes first wherever the crew stands
+  tie_to_centre     of two reachable cells as near, the one nearer the map's centre comes first
+  on_the_map        a crew at the map's corner asks no cell off the map
+  edge_strip        a crew home at (15, 9) beside the walled bays finds a cell in the strip between the bays and the edge
+                    (the diagonal toward the centre ran into the first bay: ArchSmall rehearsal 2026-12-14)
   nothing_is_empty  an unanswered map_info or reach_edge gives [] and never raises
 Run: python3 src/RimMandrake/WreckedMachines/selftest_wm_home_cell.py
 """
@@ -57,8 +61,10 @@ def checks(mod):
     t = Fake(reach={(104, 104), (106, 106), (112, 112)})
     got = near(t, (100, 100))
     sent = [a["cells"] for tool, a in t.calls if tool == "jawa/reach_edge"]
-    want_ring = ";".join("%d,%d" % (100 + d, 100 + d) for d in range(4, 13))
-    out.append(("asks_the_ring", sent == [want_ring], "sent %s" % sent))
+    asked = [tuple(int(n) for n in c.split(",")) for c in sent[0].split(";")] if len(sent) == 1 else []
+    want = {(x, z) for x in range(88, 113) for z in range(88, 113) if max(abs(x - 100), abs(z - 100)) >= 4}
+    out.append(("asks_the_ring", len(sent) == 1 and set(asked) == want and len(asked) == len(want)
+                and max(abs(asked[0][0] - 100), abs(asked[0][1] - 100)) == 4, "sent %d calls, %d cells" % (len(sent), len(asked))))
     out.append(("nearest_first", got == [(104, 104), (106, 106), (112, 112)], "got %s" % got))
 
     t = Fake(reach={(104, 104), (105, 105)})
@@ -78,6 +84,20 @@ def checks(mod):
     got = near(t, (195, 5))
     out.append(("toward_centre_mixed", bool(got) and got[0] == (191, 9), "got %s" % got[:2]))
 
+    t = Fake(reach={(104, 100), (96, 100)})                                          # as near; centre (250, 250)
+    got = near(t, (100, 100))
+    out.append(("tie_to_centre", got == [(104, 100), (96, 100)], "got %s" % got))
+
+    t = Fake(size=(200, 200), reach={(9, 9)})
+    near(t, (5, 5))
+    asked = [c for tool, a in t.calls if tool == "jawa/reach_edge" for c in a["cells"].split(";")]
+    off = [c for c in asked if min(int(n) for n in c.split(",")) < 0 or max(int(n) for n in c.split(",")) >= 200]
+    out.append(("on_the_map", bool(asked) and not off, "off the map %s" % off[:3]))
+
+    t = Fake(size=(492, 492), reach={(19, 9), (20, 5), (27, 3)})                     # the strip under the bays, z < 10
+    got = near(t, (15, 9))
+    out.append(("edge_strip", bool(got) and got[0] == (19, 9), "got %s" % got[:3]))
+
     try:
         ti = Fake(reach={(100 - d, 100 - d) for d in range(4, 13)}, info=False)
         a = near(ti, (100, 100))
@@ -93,9 +113,11 @@ def checks(mod):
 PLANTS = [
     ("the reach answer is not read", 'row.get("canReachEdge") is True', 'True'),
     ("another origin's answer is taken", ' and row.get("from") == {"x": row.get("x"), "z": row.get("z")}', ''),
-    ("the ring starts at the crew's feet", "for d in range(4, reach + 1)", "for d in range(0, reach + 1)"),
-    ("the ring steps away from the centre", "sx = 1 if cx > at[0] else -1", "sx = -1 if cx > at[0] else 1"),
-    ("the ring is cut short", "for d in range(4, reach + 1)", "for d in range(4, 6)"),
+    ("the ring starts at the crew's feet", "if 4 <= max(abs(x - at[0]), abs(z - at[1]))", "if 0 <= max(abs(x - at[0]), abs(z - at[1]))"),
+    ("ties ignore the centre", "abs(c[0] - cx) + abs(c[1] - cz)))", "-abs(c[0] - cx) - abs(c[1] - cz)))"),
+    ("the ring is cut short", "for x in range(at[0] - reach, at[0] + reach + 1)", "for x in range(at[0] - 5, at[0] + 6)"),
+    ("cells off the map are asked", " and 0 <= x < w and 0 <= z < h", ""),
+    ("only the diagonal is asked", "for z in range(at[1] - reach, at[1] + reach + 1)\n", "for z in [at[1] + x - at[0]]\n"),
     ("an unanswered map_info still queries reach_edge",
      '    if not info.get("sizeX") or not info.get("sizeZ"):\n        return []\n', ''),
 ]
