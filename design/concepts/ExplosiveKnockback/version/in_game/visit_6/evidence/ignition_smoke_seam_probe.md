@@ -42,6 +42,19 @@ Picture: `ignition_smoke_seam_probe_second_run.jpg` (columns: texture, frame, te
   Ignition's smoke for the first section of the rect only. Its mechanism is the capture tool's to find
   (item RIMMANDRAKE_REPAIR_ARTBOARD_TEXTURE_CUTTING_SMOKE_AT_SECTIONS); until then, judge smoke from target `frame` or a screen shot.
 
+## Third run: the sections' smoke meshes at render time
+Probe at 3516b7421b on Steve3 with the companion built at f543e9a83f (new READ ONLY tool `jawa/section_layers`), 2026-12-14
+07:23 PST (run folder on SteveDesktop: `D:\RimTest\data\scratch\scene_runs\20261214T072355_scene_smoke_section_seam_probe_Steve3_43708`).
+Each tick read every section over the rect (its smoke layer and sub-meshes) before and after the texture capture.
+- Blast a: sections (0,2) and (0,3) both hold the smoke: (0,2) blob 28 vertices, flow sheets 72 + 72; (0,3) blob 12, sheets
+  28 + 28. Both are finalized, not disabled, render queue 3150, mesh bounds the section rect +-2 (centre y 0, height 1). (1,2) and
+  (1,3) have no smoke to paint (0 vertices, not finalized; smokeHead 0 there). The texture capture draws (0,2) and leaves (0,3) out.
+- Blast b: (1,2) blob 12, sheets 60 + 60; (2,2) blob 4, sheets 12 + 12; both finalized, alike in every field but content. The
+  texture capture draws (1,2) and leaves (2,2) out.
+- The readings before and after the texture capture are the same: nothing is rebuilt by the capture, and nothing was stale.
+- So the left-out section's mesh is built, finalized, enabled, in the same queue and inside the camera's view: the drop is inside
+  the texture path's single manual `cam.Render()` into a RenderTexture, which the game's own frame (target `frame`) does not share.
+
 ## smokeHead at tick 36 (rows z, top first; columns x from the rect's left edge)
 
 ```
