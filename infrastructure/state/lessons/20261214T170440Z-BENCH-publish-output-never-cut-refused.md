@@ -1,0 +1,2 @@
+Never filter the output of ./publish through head or a grep that can drop the REFUSED line: capture the whole output to a file, print the exit code, then grep the file. On 2026-12-14 a publish piped through 'grep ... | head -5' showed only door-budget lines; the REFUSED (two older selftests turned red) was cut, and the Conductor cleared a mod's stop and started a fresh read citing a commit that did not exist.
+home: skills/clone-landing-commits
