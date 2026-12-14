@@ -615,6 +615,22 @@ class Protocol(unittest.TestCase):
                 P.CHECK.check_arm('smother_claim',got)
                 self.assertIsNone(producer.capture);self.assertTrue(all(step<=30 for step in port.steps));producer.restore_settings();Protocol.cases+=18 if positive else 13
 
+    def test_claim_reload_preserves_frozen_clocks_after_native_load_tick(self):
+        class LoadTickPort(ClaimPort):
+            def reload(self,name):
+                super().reload(name)
+                self.tick+=1
+
+        port=LoadTickPort('default');producer=P.Producer(port,port.m)
+        raw=producer.run_arm('smother_claim','default',port.case)
+        row=P.normalize_claim('default',raw)
+        reload=raw['reload']
+        self.assertEqual(reload['after']['tick'],reload['before']['tick']+1)
+        for field in ('start','duration','scheduled_duration','due'):
+            self.assertEqual(row['reloaded_'+field],row[field],field)
+        P.CHECK.check_arm('smother_claim',row)
+        Protocol.cases+=1
+
     def test_missing_actual_claim_reload_refuses(self):
         port=ClaimPort('default','missing_reload');producer=P.Producer(port,port.m)
         with self.assertRaisesRegex(P.Unmeasured,'actual saved native capture reload'):producer.run_arm('smother_claim','default',port.case)

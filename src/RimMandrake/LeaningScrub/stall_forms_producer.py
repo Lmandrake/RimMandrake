@@ -512,8 +512,12 @@ class Producer:
     def reload_observation(self,name):
         before=self.sample();count=len(edge(self,'Read')['events']);self.p.save(name);self.p.reload(name)
         packet=edge(self,'Read');require(packet.get('capture')==self.capture and packet.get('reloads',0)>0,'no actual saved native capture reload')
-        after=packet['frame'];require(after['tick']==before['tick'] and after['map']==before['map'],'reload changed game clock/map')
+        after=packet['frame']
+        # Loading can execute one native tick before the first paused read.
+        require(type(after['tick']) is int and after['tick'] in (before['tick'],before['tick']+1) and after['map']==before['map'],'reload changed game clock/map')
         self.frames.append(copy.deepcopy(after))
+        if after['tick']>before['tick']:
+            self.phases.append(dict(name='native reload',tick_from=before['tick'],tick_to=after['tick'],limit=6000))
         return dict(actual=True,tick=before['tick'],before=before,after=after,wake_damage=[e for e in packet['events'][count:] if e.get('kind')=='damage' and e.get('wake_scope')])
 
     def queue_grounded_handoff(self,roles):
