@@ -14258,3 +14258,13 @@ Outcome: CLEAN
 - what: Read all three unread files whole beside `driver_lock.py`, `game_lock.py`, `detached_helper.py`, `maturation_dispatch.py`, `maturation.py`, `maturation_autonomy.py`, `cli.py`, and `selftest_game_kept_for_its_run.py`. Found a Reason 1 broken promise (`every-reading-agrees-with-the-take`, `the-dispatch-step-keeps-before-it-files`) in `maturation.py`. Under `rm-maturation-dispatch.service` (`maturation_dispatch.py tick`, no seat), `execute` keeps `row['game']` and passes `env={'RM_ATTEMPT_ID': attempt}` to `launch_mod`. `launch_mod` called `bridge_idle` without `attempt`, and `remote_idle` never checked `kept_for.attempt`. Every local and remote Claude in-game launch self-refused with `WAIT_MARK`, unkept the game, and looped in `launch_wait`. Added failing tests in `selftest_game_kept_for_its_run.py` first, plus a `refusal` gap check and temp-dir cleanup. Fixed `launch_mod`, `bridge_idle`, and `remote_idle` in `maturation.py`. Verified `selftest_game_kept_for_its_run.py` (both seats and `PLANT=no_keep`), `selftest_maturation.py --ingame`, `selftest_launch_wait_and_deploy.py`, `boundary_check.py` (8 of 8), `tests_name_their_part.py` (0 refused), and `style_door.py` (GREEN). Published the fix as `b3b573134ad0`, flagged `maturation.py`, and marked the four other files clean (`RESULT: 2 left of 2697 matched`).
 - landed: main b3b573134ad0 (code fix and test update); main (1 flag, 4 clean records, and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE walk-look-dusk-shadow-and-no-game-row (2 files)   Mon Dec 14 09:39:31 PST 2026
+- files: design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_no_game_held_at_launch.py.json
+- result: CLEAN
+- what: Read `boundary.md` whole beside `walk_look.py` and `selftest_walk_look.py`. Verified `boundary_check.py` (28 of 28), `code_review_status.py check walk_look.py` (CLEAN), and `style_door.py` (GREEN). Confirmed `the-brief-names-eastward-dusk-wall-shadows` matches `walk_look.py:252-256` and `selftest_walk_look.py` (PASS, 0 fail under both seats). Read `rimflow.selftest_no_game_held_at_launch.py.json` whole beside `selftest_no_game_held_at_launch.py`, `left_open_continue.py::no_game`, and `driver_lock.py::held_at`. Verified `tests_name_their_part.py file` (0 refused), `style_door.py` (GREEN), and `selftest_no_game_held_at_launch.py` (ALL PASS under both seats). Found no broken promise, test gap, wrong claim, or waste. Marked both files clean (`RESULT: 0 left of 2697 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
