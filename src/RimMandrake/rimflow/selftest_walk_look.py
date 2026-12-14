@@ -526,6 +526,23 @@ def t_a_crop_the_judge_skipped_is_asked_for_again():
               and all("_c01_" in c["prompt"] and "Read" in c["prompt"] for c in again),
               "%s %s" % (rec.get("lines"), [(c["resume"], c["prompt"][:160]) for c in again]))
 
+        class SkipsTwice(FakeJudge):
+            def __call__(self, spec, prompt, resume=None):
+                self.read_all = len(self.calls) == 2
+                return super().__call__(spec, prompt, resume)
+
+        with tempfile.TemporaryDirectory(prefix="st_walk_look_skip_twice_") as single:
+            single_doc = _folder(single, stations=STATIONS[:1])
+            fj = SkipsTwice(lambda n: _clean(single_doc))
+            with patch.object(WL, "_malformed_limit", return_value=2):
+                rec, _ = _judge(single, fj)
+            missing = os.path.join(fj.calls[0]["spec"]["cwd"], "t00_x16_z30_c01_x20_z30.png")
+            resumes = [c["resume"] for c in fj.calls]
+            check("a_crop_still_skipped_on_the_first_retry_is_asked_for_again",
+                  rec["state"] == WL.READY and resumes == [None, "sess-1", "sess-2"]
+                  and all(missing in c["prompt"] for c in fj.calls[1:]),
+                  "%s resumes=%s" % (rec.get("lines"), resumes))
+
         def fault_then_unreadable(n):
             if n % 2:
                 a = _clean(doc)
@@ -542,22 +559,24 @@ def t_a_crop_the_judge_skipped_is_asked_for_again():
               and any("never opened" in x for x in rec["lines"]), str(rec.get("lines"))[:400])
 
 
-def _screen_call(asked, shots, wide=13.33, tall=7.5):
+def _screen_call(asked, shots, wide=13.33, tall=7.5, current_root=24):
     """A fake bridge whose game window shows `wide` x `tall` cells at CAPTURE_PPC (Steve2: 1280 x 720 px at 96)."""
     def call(tool, **kw):
         if tool == "rimworld/screenshot_cell_rect":
-            root = float(kw.get("rootSize") or 24)
+            root = float(kw.get("rootSize") or current_root)
             ppc = WL.CAPTURE_PPC * 0.5 * 24 / root
             k = WL.CAPTURE_PPC * 0.5 * 24 / WL.CAPTURE_PPC        # the rootSize that gives CAPTURE_PPC
             asked.append((kw["fileName"], kw["x"], kw["z"], kw["width"], kw["height"], ppc))
             p = os.path.join(shots, kw["fileName"] + ".png")
             with open(p, "wb") as f:
                 f.write(b"png")
+            view_w, view_h = wide * root / k, tall * root / k
+            w, h = kw["width"], kw["height"]
             return {"success": True, "appliedRootSize": root, "path": p,
+                    "fullyVisible": w <= view_w and h <= view_h,
                     "paddedRect": {"width": kw["width"], "height": kw["height"]},
-                    "clipRect": {"width": kw["width"] * ppc, "height": kw["height"] * ppc},
-                    "cameraDuringCapture": {"rootSize": root, "viewRect": {"width": wide * root / k,
-                                                                           "height": tall * root / k}}}
+                    "clipRect": {"width": min(w, view_w) * ppc, "height": min(h, view_h) * ppc},
+                    "cameraDuringCapture": {"rootSize": root, "viewRect": {"width": view_w, "height": view_h}}}
         return {"success": True}
     return call
 
@@ -624,6 +643,25 @@ def t_a_tile_is_one_shot():
         check("a_tile_that_would_need_two_shots_is_refused_not_stitched",
               refused is not None and "one shot" in refused and not any("_b" in a[0] for a in asked2),
               "refused=%r asked=%s" % (refused, asked2))
+
+
+        asked3 = []
+        sess = WS._Session(_screen_call(asked3, shots, wide=1280 / 96, current_root=12))
+        cal = PZ.Calibration()
+        PZ.calibrate(sess, cal, (15, 29, 14, 11), "close_zoom", Fail)
+        fit = PZ.fit(cal, WL.CAPTURE_PPC)
+        try:
+            path = PZ.shoot(sess, cal, (16, 30, 8, 3), 1, WL.CAPTURE_PPC, "close_tile", Fail, one_shot=True)
+        except Fail as e:
+            path = str(e)
+        check("a_probe_at_capture_zoom_keeps_the_screen_fit_and_the_tile_shot",
+              fit == (11, 5) and path.endswith("close_tile.png") and abs(asked3[-1][5] - WL.CAPTURE_PPC) < 1,
+              "fit=%s result=%s asked=%s" % (fit, path, asked3))
+
+        clipped = {"fullyVisible": False, "appliedRootSize": 12,
+                   "clipRect": {"width": 1280, "height": 720}, "paddedRect": {"width": 14, "height": 11}}
+        cal = PZ.Calibration()
+        check("a_clipped_reply_cannot_teach_the_zoom", not cal.learn(clipped) and cal.k is None, "k=%s" % cal.k)
 
 
 def t_the_verdicts_are_written_beside_the_captures():

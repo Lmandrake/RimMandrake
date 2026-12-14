@@ -8,7 +8,8 @@ measured on the PNG (Graffiti_trial_plan.md 3.9), so the zoom here is MEASURED, 
   * px per cell is inversely proportional to rootSize, so K = ppc * rootSize is one number per window.
     K comes from the tool's own reply: clipRect px / paddedRect cells, times appliedRootSize.
   * The first rect shot of a context probes at the current zoom to learn K (and how many cells tall the
-    screen is per unit rootSize, from cameraDuringCapture.viewRect); every shot after reuses it.
+    screen is per unit rootSize, from cameraDuringCapture.viewRect); every shot after reuses it. If the rect
+    is clipped, probe its center cell instead.
   * Each real shot is taken with rootSize = K / ppc and its measured ppc is checked (TOL); off by more,
     K is re-learned from that reply and the shot retaken once; still off -> UNMEASURED.
   * A rect taller than one screen at that zoom is shot in bands (no padding between them) and stitched
@@ -36,6 +37,8 @@ class Calibration(object):
         self.wide = None        # visible cells wide per unit rootSize
 
     def learn(self, r):
+        if (r or {}).get("fullyVisible") is False:
+            return False
         ppc, root = measured_ppc(r), _num((r or {}).get("appliedRootSize"))
         if not ppc or not root:
             return False
@@ -130,11 +133,14 @@ def stitch(rows, out_path):
 
 
 def calibrate(session, cal, rect, fname, fail):
-    """Learn the zoom (cal.k) and the screen's size from one probe shot of `rect` at the current zoom, once."""
+    """Learn the zoom (cal.k) and the screen's size from a probe at the current zoom, once."""
     if cal.k is None:
         probe = _call(session, rect, None, fname + "_probe")
+        if probe.get("fullyVisible") is False:
+            x, z, w, h = rect
+            probe = _call(session, (x + w // 2, z + h // 2, 1, 1), None, fname + "_center_probe")
         if not cal.learn(probe):
-            raise fail("UNMEASURED: play-zoom calibration: the probe reply carries no clipRect/rootSize: %r"
+            raise fail("UNMEASURED: play-zoom calibration: the probe reply is clipped or carries no clipRect/rootSize: %r"
                        % (dict(probe or {}),))
     return cal
 
