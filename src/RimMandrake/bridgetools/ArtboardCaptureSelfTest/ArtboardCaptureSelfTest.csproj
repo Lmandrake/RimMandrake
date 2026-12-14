@@ -20,6 +20,7 @@
   <ItemGroup>
     <Compile Include="..\JawaBench.BridgeTools\JawaBenchArtboardTools.cs" />
     <Compile Include="..\JawaBench.BridgeTools\JawaBenchMainQueue.cs" />
+    <Compile Include="..\JawaBench.BridgeTools\JawaBenchArtboardVariants.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
 

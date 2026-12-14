@@ -14,6 +14,9 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import smoke_sections_reading as R  # noqa: E402
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Utils"))
+import scene_artboard_smoke_sections as S  # noqa: E402
+
 RECT, PPC = (8, 44, 16, 13), 8
 FAILS = []
 
@@ -78,6 +81,24 @@ def main():
     check("capture with no smoke at all reads FAIL", R.read(RECT, PPC, clean, whole, clean, clean), "FAIL")
     check("no smoke in the frame reads UNDECIDED", R.read(RECT, PPC, clean, clean, clean, whole), "UNDECIDED")
     check("a wrong-size picture reads UNDECIDED", R.read(RECT, PPC, clean, whole, clean, whole.resize((10, 10))), "UNDECIDED")
+    mixed = picture(smoke, dim_out_of=first)
+    missing = (1, 3)
+    mixed.paste(clean.crop(boxes[missing]), boxes[missing][:2])
+    check("a missing section takes priority over a dim one", R.read(RECT, PPC, clean, whole, clean, mixed), "FAIL",
+          lambda g: str(missing) in g["why"] and any(r["call"] == "between" for r in g["sections"]))
+
+    single = picture(smoke, clip=first)
+    size = (RECT[2] * S.PPC, RECT[3] * S.PPC)
+    plate = clean.resize(size, Image.Resampling.NEAREST)
+    clean_pair = {"frame": plate, "texture": plate}
+    for label, frame, texture, want in (
+        ("matching single-section pictures cannot prove the seam", single, single, "UNDECIDED"),
+        ("matching four-section pictures prove the seam", whole, whole, "PASS"),
+        ("a missing section still fails the proof", single, clean, "FAIL"),
+    ):
+        smoky_pair = {"frame": frame.resize(size, Image.Resampling.NEAREST),
+                      "texture": texture.resize(size, Image.Resampling.NEAREST)}
+        check(label, S.blast_rows(RECT, clean_pair, smoky_pair)["texture"], want)
     print("selftest_smoke_sections_reading: %s" % ("FAIL " + ", ".join(FAILS) if FAILS else "PASS"))
     return 1 if FAILS else 0
 

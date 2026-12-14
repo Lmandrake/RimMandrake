@@ -10,8 +10,8 @@ same two blasts on a paused tick, and for each blast and tick reads, against cle
   variants  jawa/artboard_variants, one PNG for each way of rendering the same rect (the instrument: which change draws it whole).
 A vanilla control: BlindSmoke gas (jawa/set_gas) over a section corner, read the same way.
 The reading of each pair is smoke_sections_reading.read (its two readings are written there, and its selftest runs them on made
-pictures). Verdict: PASS when every texture row of both blasts reads PASS; FAIL when any reads FAIL; else UNDECIDED (a look at
-the PNGs decides). Exit 0, 1 and 2. Kind A for the texture rows; the variant and control rows count for no bar.
+pictures). Verdict: PASS when every texture row of both blasts reads PASS with frame smoke in at least two sections per row;
+FAIL when any reads FAIL; else UNDECIDED (a look at the PNGs decides). Exit 0, 1 and 2. Kind A for the texture rows; the variant and control rows count for no bar.
 Run:
     python.exe src\\RimMandrake\\Utils\\scene.py accept src\\RimMandrake\\Ignition\\proof\\scene_artboard_smoke_sections.py --game <free game>
 It writes reading.json (every row) into the run folder.
@@ -82,40 +82,53 @@ def rows_of(rect, clean, smoky):
     return {k: pair(rect, clean, smoky, k) for k in kinds}
 
 
-with scene.open(GAME, contract=contract, needs={"mods": ["Ignition"], "map": STAGE, "calm": "standard"}) as s:
-    s.stage(station=STATION, terrain={"ground": dict(rect=(0, 0, STATION[2], STATION[3]), terrain="Soil")})
-    s.run(until=60, limit=120)
-    out = {"note": __doc__.splitlines()[0], "ppc": PPC, "blasts": {}, "control": None}
-    deciding = []
-    for key, (at, rect) in BLASTS.items():
-        s.focus(AWAY)
-        clean = grab(s, rect, "%s_clean" % key)
-        s.act.explode(at, radius=2.9, kind="Bomb", amount=1)
-        played, ticks = 0, {}
-        for t in TICKS:
-            s.run(until=t - played, limit=t - played + 60)
-            played = t
+def blast_rows(rect, clean, smoky):
+    rows = rows_of(rect, clean, smoky)
+    texture = rows["texture"]
+    if texture["verdict"] == "PASS" and sum(row["call"] == "drawn" for row in texture["sections"]) < 2:
+        texture.update(verdict="UNDECIDED", why="frame smoke does not span two sections")
+    return rows
+
+
+def main():
+    with scene.open(GAME, contract=contract, needs={"mods": ["Ignition"], "map": STAGE, "calm": "standard"}) as s:
+        s.stage(station=STATION, terrain={"ground": dict(rect=(0, 0, STATION[2], STATION[3]), terrain="Soil")})
+        s.run(until=60, limit=120)
+        out = {"note": __doc__.splitlines()[0], "ppc": PPC, "blasts": {}, "control": None}
+        deciding = []
+        for key, (at, rect) in BLASTS.items():
             s.focus(AWAY)
-            smoky = grab(s, rect, "%s_t%d" % (key, t))
-            rows = rows_of(rect, clean, smoky)
-            ticks[t] = {"pictures": smoky, "rows": rows}
-            deciding.append(rows["texture"]["verdict"])
-            print("blast %s t%d: %s" % (key, t, ", ".join("%s %s" % (k, r["verdict"]) for k, r in rows.items())), flush=True)
-        out["blasts"][key] = {"at": at, "rect": rect, "clean": clean, "ticks": ticks}
-    gas_cells, gas_rect = GAS
-    s.focus(AWAY)
-    clean = grab(s, gas_rect, "gas_clean")
-    try:
-        s.raw("jawa/set_gas", action="add", rect="%d,%d,%d,%d" % gas_cells, gasType="BlindSmoke", density=255)
-        smoky = grab(s, gas_rect, "gas_t0")
-        out["control"] = {"rect": gas_rect, "cells": gas_cells, "clean": clean, "pictures": smoky, "rows": rows_of(gas_rect, clean, smoky)}
-        print("vanilla gas: %s" % ", ".join("%s %s" % (k, r["verdict"]) for k, r in out["control"]["rows"].items()), flush=True)
-    except scene.Refused as e:
-        out["control"] = {"could_not_look": str(e)[:300]}
-    verdict = "FAIL" if "FAIL" in deciding else ("PASS" if deciding and all(v == "PASS" for v in deciding) else "UNDECIDED")
-    out["verdict"] = verdict
-    with open(os.path.join(s.run_dir, "reading.json"), "w") as f:
-        json.dump(out, f, indent=1, default=str)
-    print("READING", os.path.join(s.run_dir, "reading.json"))
-    print("VERDICT texture capture: %s (%s)" % (verdict, ", ".join(deciding)))
-sys.exit({"PASS": 0, "FAIL": 1}.get(verdict, 2))
+            clean = grab(s, rect, "%s_clean" % key)
+            s.act.explode(at, radius=2.9, kind="Bomb", amount=1)
+            played, ticks = 0, {}
+            for t in TICKS:
+                s.run(until=t - played, limit=t - played + 60)
+                played = t
+                s.focus(AWAY)
+                smoky = grab(s, rect, "%s_t%d" % (key, t))
+                rows = blast_rows(rect, clean, smoky)
+                ticks[t] = {"pictures": smoky, "rows": rows}
+                deciding.append(rows["texture"]["verdict"])
+                print("blast %s t%d: %s" % (key, t, ", ".join("%s %s" % (k, r["verdict"]) for k, r in rows.items())), flush=True)
+            out["blasts"][key] = {"at": at, "rect": rect, "clean": clean, "ticks": ticks}
+        gas_cells, gas_rect = GAS
+        s.focus(AWAY)
+        clean = grab(s, gas_rect, "gas_clean")
+        try:
+            s.raw("jawa/set_gas", action="add", rect="%d,%d,%d,%d" % gas_cells, gasType="BlindSmoke", density=255)
+            smoky = grab(s, gas_rect, "gas_t0")
+            out["control"] = {"rect": gas_rect, "cells": gas_cells, "clean": clean, "pictures": smoky, "rows": rows_of(gas_rect, clean, smoky)}
+            print("vanilla gas: %s" % ", ".join("%s %s" % (k, r["verdict"]) for k, r in out["control"]["rows"].items()), flush=True)
+        except scene.Refused as e:
+            out["control"] = {"could_not_look": str(e)[:300]}
+        verdict = "FAIL" if "FAIL" in deciding else ("PASS" if deciding and all(v == "PASS" for v in deciding) else "UNDECIDED")
+        out["verdict"] = verdict
+        with open(os.path.join(s.run_dir, "reading.json"), "w") as f:
+            json.dump(out, f, indent=1, default=str)
+        print("READING", os.path.join(s.run_dir, "reading.json"))
+        print("VERDICT texture capture: %s (%s)" % (verdict, ", ".join(deciding)))
+    return {"PASS": 0, "FAIL": 1}.get(verdict, 2)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

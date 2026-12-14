@@ -90,7 +90,7 @@ namespace JawaBench.BridgeTools
                 JawaArtboardCapture.Rect = rect;
                 JawaArtboardCapture.Armed = true;
                 JawaArtboardCapture.ToFrame = false;
-                Find.CameraDriver.StartCoroutine(ArtboardVariantsCo(token, rect, W, H, ppc, dir, prefix, wanted, frames, tcs));
+                Find.CameraDriver.StartCoroutine(ArtboardVariantsCo(token, map, rect, W, H, ppc, dir, prefix, wanted, frames, tcs));
                 return null;
             }, cancellationToken).ConfigureAwait(false);
             if (armErr != null) return armErr;
@@ -106,7 +106,7 @@ namespace JawaBench.BridgeTools
             return tcs.Task.Result;
         }
 
-        private static IEnumerator ArtboardVariantsCo(int token, CellRect rect, int W, int H, int ppc, string dir, string prefix,
+        private static IEnumerator ArtboardVariantsCo(int token, Map map, CellRect rect, int W, int H, int ppc, string dir, string prefix,
             List<string> wanted, int frames, TaskCompletionSource<object> tcs)
         {
             int armed = Time.frameCount;
@@ -114,6 +114,14 @@ namespace JawaBench.BridgeTools
             {
                 yield return null;
                 if (token != JawaArtboardCapture.Token) yield break;
+            }
+            if (token != JawaArtboardCapture.Token) yield break;
+            if (Find.CurrentMap != map || !WorldRendererUtility.DrawingMap)
+            {
+                JawaArtboardCapture.Armed = false;
+                artboardBusy = false;
+                tcs.TrySetResult(Fail("The current map or map view changed before rendering."));
+                yield break;
             }
             var renders = new List<object>();
             object camera;

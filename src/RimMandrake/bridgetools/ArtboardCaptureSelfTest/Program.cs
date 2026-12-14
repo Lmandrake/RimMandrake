@@ -107,6 +107,8 @@ internal static class Program
             await TestReadPixelsExceptionCleansUpTextureAndState(tmpDir);
             await TestTextureRendersInFrameOrder(tmpDir);
             await TestTextureRenderThrowRestoresEverything(tmpDir);
+            await TestVariantsMapChangeDoesNotRender(tmpDir, openWorldView: false);
+            await TestVariantsMapChangeDoesNotRender(tmpDir, openWorldView: true);
             await TestTextureReadPixelsThrowDestroysTexture(tmpDir);
         }
         finally
@@ -286,6 +288,7 @@ internal static class Program
         Check(File.Exists(png), "texture: PNG must be written");
         Check(JawaFrameOrderRender.Calls == 1 && ReferenceEquals(JawaFrameOrderRender.LastCamera, mainCam),
             "texture: the main camera must render once through JawaFrameOrderRender, got " + JawaFrameOrderRender.Calls);
+        Check(JawaFrameOrderRender.DepthRankAtRender, "texture: must use transparent depth ranks");
         Check(mainCam.RenderCalls == 0, "texture: the main camera must never Camera.Render() (raw submission order), got " + mainCam.RenderCalls);
         Check(waterCam.RenderCalls == 1, "texture: the WaterDepth subcamera must render once first, got " + waterCam.RenderCalls);
         Check(JawaFrameOrderRender.TargetAtRender != null && JawaFrameOrderRender.SizeAtRender == 9 / 2f,
@@ -295,6 +298,37 @@ internal static class Program
         Check(ReferenceEquals(RenderTexture.active, prevRt), "texture: RenderTexture.active must be restored");
         Check(Texture2D.CreatedCount == 1 && Texture2D.DestroyedCount == 1, "texture: the read-back Texture2D must be destroyed");
         Check(!JawaArtboardCapture.Armed, "texture: Armed must be cleared");
+    }
+
+    private static async Task TestVariantsMapChangeDoesNotRender(string tmpDir, bool openWorldView)
+    {
+        ResetWorld(out _, out var mainCam, out var waterCam, out _);
+        string prefix = openWorldView ? "variants_world_view" : "variants_map_changed";
+        Task<object> task = JawaBenchTerrainTools.ArtboardVariants(
+            new FakeContext(), CancellationToken.None, x: 26, z: 136, w: 9, h: 9, ppc: 64,
+            dir: tmpDir, prefix: prefix, variants: "framesort", frames: 4);
+        Check(JawaArtboardCapture.Armed, prefix + ": variants must arm before the view changes");
+        var driver = Find.CameraDriver;
+        Check(driver.LastCoroutine.MoveNext(), prefix + ": variants must wait for a frame");
+        if (openWorldView)
+            RimWorld.Planet.WorldRendererUtility.DrawingMap = false;
+        else
+            Find.CurrentMap = new Map();
+        DriveToCompletion(driver);
+        object res = await task;
+        Check(!PropBool(res, "success"), prefix + ": variants must refuse after the map view changes");
+        Check(!File.Exists(Path.Combine(tmpDir, prefix + "_framesort.png")), prefix + ": no PNG may be written");
+        Check(JawaFrameOrderRender.Calls == 0 && mainCam.RenderCalls == 0 && waterCam.RenderCalls == 0,
+            prefix + ": neither camera may render");
+        Check(!JawaArtboardCapture.Armed, prefix + ": Armed must be cleared");
+
+        RimWorld.Planet.WorldRendererUtility.DrawingMap = true;
+        Task<object> retry = JawaBenchTerrainTools.ArtboardVariants(
+            new FakeContext(), CancellationToken.None, x: 26, z: 136, w: 9, h: 9, ppc: 64,
+            dir: tmpDir, prefix: prefix + "_retry", variants: "framesort", frames: 4);
+        DriveToCompletion(driver);
+        Check(PropBool(await retry, "success"), prefix + ": variants must accept a new capture");
+        Check(File.Exists(Path.Combine(tmpDir, prefix + "_retry_framesort.png")), prefix + ": retry must write a PNG");
     }
 
     private static async Task TestTextureRenderThrowRestoresEverything(string tmpDir)
@@ -346,13 +380,16 @@ namespace JawaBench.BridgeTools
         public static UnityEngine.Camera LastCamera;
         public static UnityEngine.RenderTexture TargetAtRender;
         public static float SizeAtRender;
-        public static void Reset() { Calls = 0; Throw = false; LastCamera = null; TargetAtRender = null; SizeAtRender = 0f; }
+        public static bool DepthRankAtRender;
+        internal static int QueueOf(in Waylith.Rendering.MeshDrawCommand command) => 0;
+        public static void Reset() { Calls = 0; Throw = false; LastCamera = null; TargetAtRender = null; SizeAtRender = 0f; DepthRankAtRender = false; }
         internal static int Render(UnityEngine.Camera c, bool depthRank = true)
         {
             Calls++;
             LastCamera = c;
             TargetAtRender = c.targetTexture;
             SizeAtRender = c.orthographicSize;
+            DepthRankAtRender = depthRank;
             if (Throw) throw new InvalidOperationException("simulated frame-order render failure");
             return 7;
         }
@@ -360,6 +397,15 @@ namespace JawaBench.BridgeTools
 }
 
 // ── Minimal stubs for HarmonyLib, RimBridgeServer.Sdk, UnityEngine, RimWorld, Verse ──
+
+namespace Waylith.Rendering
+{
+    public struct MeshDrawCommand { }
+    public static class MeshDrawSubmission
+    {
+        public static void CopyPendingCommands(List<MeshDrawCommand> commands, int cullingMask) { }
+    }
+}
 
 namespace HarmonyLib
 {
@@ -422,7 +468,7 @@ namespace UnityEngine
         public float x, y, width, height;
         public Rect(float x, float y, float w, float h) { this.x = x; this.y = y; width = w; height = h; }
     }
-    public class Transform { public Vector3 position; }
+    public class Transform { public Vector3 position, eulerAngles; }
     public class Object
     {
         public static void Destroy(Object obj)
@@ -457,6 +503,9 @@ namespace UnityEngine
     {
         public Transform transform { get; } = new Transform();
         public float orthographicSize;
+        public int clearFlags, cullingMask;
+        public bool orthographic;
+        public float nearClipPlane, farClipPlane;
         public float aspect;
         public RenderTexture targetTexture;
         public int RenderCalls;
