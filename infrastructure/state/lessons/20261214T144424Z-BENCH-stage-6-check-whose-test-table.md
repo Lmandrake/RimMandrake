@@ -1,0 +1,2 @@
+A stage-6 check whose test-table entry carries a testq block can still be refused by the lane: 'testq.py submit Pyrelands --checks sc_smoke_weather_chokes' answered 'REFUSED: could not look: no program reads a verdict of this check from validation.py (entry smoke_weather_chokes)' (2026-12-14), because its sky clause needs a blind judge. Plan to drive such a check yourself on a free game (runner.sh plus judge_blind.py), not to hand it to the lane.
+item: RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_FIVE_RUN_THREE
