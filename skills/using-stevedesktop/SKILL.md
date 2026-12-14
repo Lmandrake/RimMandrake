@@ -8,6 +8,14 @@ description: "Use before ANY act on SteveDesktop (the second machine; games Stev
 The full reference is `infrastructure/stevedesktop/RUNBOOK.md`. Read its section "~/rm and ~/rmbig live on their own disks on the NVMe"
 before any act on a disk there. This skill holds the laws that an agent breaks when it has not read that section.
 
+## Do not reconfigure SteveDesktop's disks
+
+Do not move, grow, shrink, split, re-mount or re-place any disk, folder tree or `.vhdx` file of SteveDesktop, and do
+not "free room" by moving work to `D:`. The layout was studied once, picked by the user, and built on 2026-12-12 and
+2026-12-13. Read `design/specs/2026-12-12-machine-disk-layout/study.md` first. That study is a committed, protected
+page: write no second study. A shortage of room goes to the Conductor with a measurement (§A shortage of room is
+solved on the work disk). The configuration as built: `design/specs/2026-12-12-machine-disk-layout/steve_desktop_new_configuration_note.md`.
+
 ## The law of the two disks
 
 SteveDesktop has one fast disk and one slow disk.
