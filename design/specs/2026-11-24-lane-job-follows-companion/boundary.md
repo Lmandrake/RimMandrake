@@ -41,6 +41,12 @@ A pending testq job. Its `source_sha` is a commit that the run must include (`su
   (RIMMANDRAKE_FIX_COMPANION_BUILD_FAILS_ON_ARCHBIG_ONE_SEVEN). When no game reads that version, or no version can be
   read, the pass records `failed` with a reason that names each game and the version it reads, and runs no build.
 
+- **A failed build's output outlives the next build.** A build that fails or does not finish copies its output to
+  `companion_stage.failed.log`, and the failed record's reason and `log` name that file. No successful build overwrites
+  it; only the next failure does. On 2026-12-14 the steward's alarm cited `companion_stage.log`, which a success 15 min
+  later overwrote, and the failure's cause could not be read (STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_DBKZZP). Tested
+  in `selftest_companion_stage.py`.
+
 ## LIMITS
 
 - The 60 second timeout on the local `git rev-parse` is a hang guard.

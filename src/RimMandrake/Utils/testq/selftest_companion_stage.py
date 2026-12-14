@@ -468,6 +468,7 @@ def main():
     rec = C.run_pass()
     check(rec["state"] == "failed" and "build.py exit 1" in rec["reason"] and count("count") == 4, "a failed build: %s" % rec)
     check("failed" in (T.companion_hold() or ""), "a failed build holds the filler")
+    failed_rec = rec
     rec = C.run_pass()
     check(rec["state"] == "failed" and count("count") == 4, "not rebuilt every tick")
     since = rec["since"]
@@ -483,6 +484,13 @@ def main():
     os.remove(flags["wrong"])
     rec = C.run_pass(time.time() + 3 * C.RETRY_S + 3)
     check(rec["state"] == "staged" and T.companion_hold() is None, "the fix clears the hold")
+    # STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_DBKZZP: the steward's alarm cited companion_stage.log, which the next
+    # build (15 min later, a success) overwrote, so the failure's cause could not be read. The path that the failed
+    # record names keeps the failed build's output after later builds.
+    named = failed_rec.get("log") or ""
+    kept = open(named).read() if os.path.isfile(named) else ""
+    check("CS0103" in kept and named in failed_rec["reason"],
+          "a failed build's output outlives the next build, at the path its reason names: %s %r" % (named, kept[-80:]))
 
     commit(tool, "class E {}\n")
     open(flags["down"], "w").close()

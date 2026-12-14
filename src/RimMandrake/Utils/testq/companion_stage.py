@@ -31,6 +31,7 @@ import io
 import json
 import os
 import shlex
+import shutil
 import subprocess
 import sys
 import time
@@ -47,6 +48,10 @@ import testq as T  # noqa: E402
 CI = M.CI
 STATE = "companion_stage.json"
 LOG = "companion_stage.log"
+# The last FAILED build's output, which no later build overwrites: the failure cites it (a success 15 min after the
+# failure of 2026-12-14T08:43Z overwrote LOG and left the steward's alarm unreadable,
+# STEVE_LANE_UNSTICK_IDLE_UNOWNED_IDLEEMPTY_DBKZZP). One file: the next failure replaces it.
+FAILED_LOG = "companion_stage.failed.log"
 RECHECK = "companion_recheck.json"  # testq.admit saw origin/main's companion missing on SteveDesktop: probe, don't trust
 RETRY_S = 1800              # a build that failed is not retried every tick
 # budget: danger=a hung winbuild holds the testq tick (its queue on the shared stage lock included); never reached in the 14
@@ -135,8 +140,17 @@ def build():
         with open(T.q(LOG), "w") as f:
             r = subprocess.run(argv, stdout=f, stderr=subprocess.STDOUT, cwd=M.REPO, timeout=BUILD_TIMEOUT_S)
     except (subprocess.TimeoutExpired, OSError) as e:
-        return "build did not finish: %s" % str(e)[:200]
-    return None if r.returncode == 0 else "build.py exit %d (%s)" % (r.returncode, T.q(LOG))
+        return "build did not finish: %s (%s)" % (str(e)[:200], keep_failed_log())
+    return None if r.returncode == 0 else "build.py exit %d (%s)" % (r.returncode, keep_failed_log())
+
+
+def keep_failed_log():
+    """Copy LOG to FAILED_LOG -> the path that holds the failed build's output now (LOG itself if the copy failed)."""
+    try:
+        shutil.copyfile(T.q(LOG), T.q(FAILED_LOG))
+        return T.q(FAILED_LOG)
+    except OSError:
+        return T.q(LOG)
 
 
 def stage(want):
@@ -182,7 +196,7 @@ def decide(now, recheck=False):
     if got.get("inbox") == want:
         return dict(rec, state="staged", how="present", staged_at=S.utcnow())
     if prev.get("state") == "failed" and prev.get("want") == want and now - (prev.get("tried") or 0) < RETRY_S:
-        return dict(rec, state="failed", reason=prev.get("reason"), tried=prev.get("tried"), log=T.q(LOG))
+        return dict(rec, state="failed", reason=prev.get("reason"), tried=prev.get("tried"), log=prev.get("log"))
     try:
         here = CI.srchash_worktree(M.REPO)
     except OSError as e:
@@ -192,7 +206,7 @@ def decide(now, recheck=False):
     why = stage(want)
     if why:
         T.log("companion_stage: %s FAILED: %s" % (want[:12], why))
-        return dict(rec, state="failed", reason=why, tried=now, log=T.q(LOG))
+        return dict(rec, state="failed", reason=why, tried=now, log=T.q(FAILED_LOG) if T.q(FAILED_LOG) in why else T.q(LOG))
     T.log("companion_stage: staged %s (origin/main %s)" % (want[:12], sha))
     return dict(rec, inbox=want, state="staged", how="built", staged_at=S.utcnow())
 
