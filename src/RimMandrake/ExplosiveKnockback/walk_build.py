@@ -438,6 +438,12 @@ def main(argv):
         ops.append(reviewmap.sign_book(8, 128, "W0", "Notes", more=" ".join(lab["notes"])))
     placed = reviewmap.place_signs(B, ops)
     note("signs", {k: placed.get(k) for k in ("count", "refused")})
+    if placed.get("success") is not True or placed.get("refused") or placed.get("count") != len(ops):
+        print("REFUSED signs: expected %d sign books, placement returned %s" % (len(ops), placed))
+        rec["stations"] = stations
+        with open(os.path.join(out, "walk_build.json"), "w") as report:
+            json.dump(rec, report, indent=1)
+        return 1
     B.call("rimworld/pause_game", pause=True)
     if not any((f.get("thingId") or f.get("id")) == t_air["flyer"] for f in flyers()):
         print("REFUSED T1: the colonist landed before the save")
