@@ -65,13 +65,24 @@ class WalkOrder(unittest.TestCase):
         self.assertIn(post["title"], next(k["ops"] for t, k in calls if k.get("action") == "add"))
         import selftest_walk_stage as legacy
         placed, sizes, side = [], [], []
-        job.update(action="load", save="S", labels=[], stations=[dict(name="one", rect=[1, 1, 10, 10])])
+        stations = [dict(name="one", rect=[1, 1, 10, 10])]
+        labels, _ = W.walk_labels([("GimmeSomeSlack", dict(stations=stations))],
+                                  read=lambda m: (None, None, None))
+        job.update(action="load", save="S", labels=labels, stations=stations)
+        game = legacy._fake_label_game(placed, sizes, side)
+        saved_titles = []
+
+        def save_labels(tool, **kw):
+            if tool == "jawa/review_label" and kw.get("action") == "save_sidecar":
+                saved_titles.extend(label["text"] for label in placed)
+            return game(tool, **kw)
+
         with patch.object(W.time, "sleep"):
-            result = legacy._run_stage(job, legacy._fake_label_game(placed, sizes, side))
+            result = legacy._run_stage(job, save_labels)
         self.assertNotEqual(result.get("ok"), False, result)
         self.assertEqual(side, ["S"])
-        self.assertEqual(result["labels"], 1)
-        self.assertEqual(post["title"], placed[0]["text"])
+        self.assertCountEqual(saved_titles, [labels[0]["title"], post["title"]])
+        self.assertEqual(result["sidecar"], 2)
 
     def test_slack_stages_the_planned_cells(self):
         sys.path.insert(0, str(ROOT / "src/RimMandrake/GimmeSomeSlack/review"))

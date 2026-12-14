@@ -816,7 +816,7 @@ def t_a_failed_look_is_tried_again_on_changed_pipeline_code():
 
 
     start_failure = "COULD NOT LAUNCH: walk-look service could not start"
-    for code in ("tree-old", "tree-new"):
+    for code, tries, want_retry in (("tree-old", 1, False), ("tree-new", 1, True), ("tree-new", 2, False)):
         st = {"mods": {MOD: {}}}
         launch = route(root, stage="his_walk")
         A.walk_look_launch({"_code": "tree-old"}, st, [launch], launch, 90, {
@@ -826,13 +826,14 @@ def t_a_failed_look_is_tried_again_on_changed_pipeline_code():
         check("a-failed-look-is-tried-again-on-changed-pipeline-code: a failed start books its pipeline code",
               launch.get("decision") == "launch_failed" and booking.get("code") == "tree-old"
               and booking.get("failed") == start_failure, (launch, booking))
+        booking["tries"] = tries
         row = {"mod": MOD, "stage": "his_walk", "decision": "not_offline"}
         with patch.object(A, "_walk_prep", return_value=False), patch.object(A, "_cards_wait", return_value=False), \
                 patch.object(A.PC, "used", side_effect=lambda mod, resource, measured: measured), \
                 patch.object(A.PC, "limit", side_effect=lambda mod, resource, default: default):
             rows_out, launches_out = A.resolve(root, {"_code": code, "launch_tries": 2}, st, facts, [row], [], 100, fx)
-        want_retry = code != "tree-old"
-        check("a-failed-look-is-tried-again-on-changed-pipeline-code: failed start on tree-old, tick on %s" % code,
+        check("a-failed-look-is-tried-again-on-changed-pipeline-code: failed start on tree-old, tick on %s, %d of 2 tries"
+              % (code, tries),
               (MOD in launches_out) == want_retry
               and rows_out[0].get("decision") == ("autowalklook" if want_retry else "launch_failed"),
               (rows_out[0], launches_out))
