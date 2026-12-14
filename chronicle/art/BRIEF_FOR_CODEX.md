@@ -47,8 +47,8 @@ for each span `chronicle/art/pass2/<NN>/prompt.md` and `chronicle/art/pass2/<NN>
 
 ## What binds the pictures
 
-- The repo is public. Draw no real person's face from a photograph, no real name as text, no account id, and no
-  logo or trade dress of a company.
+- No sensitivity limit binds these pictures (the user's word, 2026-12-13): draw the people, names and things of the
+  record as you judge best.
 - The game is RimWorld modding of a desert world of our own; draw our own creatures, machines and maps, not another
   work's characters.
 - Keep every prompt and every picture: the set will be rendered again later with other intentions.
