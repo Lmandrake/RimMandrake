@@ -7,11 +7,13 @@ because Ignition's walk_stage.json declared `loads: ["RM_Stage_{game}_dense"]` a
 of walk_stage.json's rebuild removes any dependency on a pre-existing per-game dense stage save across ArchBig,
 ArchSmall, Steve1, Steve2, and Steve3.
 """
+import io
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
+from contextlib import redirect_stdout
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,6 +43,7 @@ class FakeBridge:
     def __init__(self, states):
         self.states = list(states)
         self.calls = []
+        self.events = []
         self.closed = False
 
     def call(self, tool, args=None, check=True):
@@ -49,6 +52,7 @@ class FakeBridge:
             nxt = self.states.pop(0) if len(self.states) > 1 else self.states[0]
             if isinstance(nxt, Exception):
                 raise nxt
+            self.events.append(nxt.get("state"))
             return nxt
         if tool == "rimworld/go_to_main_menu":
             return {"success": True}
@@ -121,6 +125,7 @@ def check_walk_dense_stage_module():
     made = []
 
     def fake_make(c, kind, size, save, say):
+        c.events.append("make")
         made.append((c, kind, size, save))
         return 0
 
@@ -132,9 +137,10 @@ def check_walk_dense_stage_module():
     check("playing_game_goes_to_main_menu_before_make",
           rc == 0
           and "rimworld/go_to_main_menu" in tools
+          and fb_play.events[-2:] == [{"programState": "Entry", "longEventPending": False}, "make"]
           and made == [(fb_play, "settlement", dense.DENSE_SIZE, "RM_Stage_ArchSmall_dense")]
           and fb_play.closed,
-          (rc, tools, made, fb_play.closed))
+          (rc, tools, fb_play.events, made, fb_play.closed))
 
     # 2. Game already at Entry skips go_to_main_menu and normalizes --game case.
     fb_entry = FakeBridge([
@@ -184,6 +190,22 @@ def check_walk_dense_stage_module():
     check("standalone_subprocess_imports_and_refuses_unknown_game",
           p.returncode == 1 and "REFUSED:" in p.stdout and "NotARealGame" in p.stdout and not p.stderr.strip(),
           (p.returncode, p.stdout, p.stderr))
+
+    # A bridge drop on the first read must still return COULD NOT LOOK and close the bridge.
+    fb_lost = FakeBridge([ConnectionResetError("lost on first state read")])
+    output = io.StringIO()
+    with patch.object(SM, "connect", return_value=fb_lost), \
+         patch.object(SM, "make", side_effect=AssertionError("must not build")), \
+         redirect_stdout(output):
+        try:
+            result = WDS.main(["--game", "ArchSmall"])
+        except ConnectionResetError as e:
+            result = repr(e)
+    message = output.getvalue()
+    check("first_state_read_failure_returns_could_not_look_exit_2",
+          result == 2 and "COULD NOT LOOK:" in message
+          and "lost on first state read" in message and fb_lost.closed,
+          (result, message, fb_lost.closed))
 
 
 def check_stays_green_stale_save_still_refused():

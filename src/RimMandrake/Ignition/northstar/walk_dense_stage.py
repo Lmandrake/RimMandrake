@@ -53,7 +53,10 @@ def resolve_game(raw):
 
 def ensure_entry(c, say, timeout_s=MENU_WAIT_S):
     """Ensure the game stands settled at the main menu (Entry) so stage_map.make always starts a fresh quicktest."""
-    st = stage_map.call(c, "rimworld/get_game_info")
+    try:
+        st = stage_map.call(c, "rimworld/get_game_info")
+    except Exception as e:  # bridge errors can occur after connecting
+        raise stage_map.Stop(2, "the game state could not be read: %s: %s" % (type(e).__name__, e)) from e
     if st.get("success") is False or not isinstance(st.get("state"), dict):
         raise stage_map.Stop(2, "the game state could not be read: %s" % str(st))
     state = st["state"]
