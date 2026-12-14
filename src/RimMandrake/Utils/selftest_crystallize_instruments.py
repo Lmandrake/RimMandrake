@@ -41,12 +41,16 @@ REF = "Blocked: `(no subagent_type)` runs on an unbounded context (1M window)"
 FULL = "slots_full: this role run already has 5 helper(s) running. Running: a1, reserved-1, reserved-1"
 open(os.path.join(root, "s1.jsonl"), "w").write(rec("2026-11-27T03:00:00Z", REF) + rec("2026-11-27T03:01:00Z", FULL))
 open(os.path.join(root, "s2.jsonl"), "w").write(rec("2026-11-27T03:00:00Z", REF) + rec("2026-11-27T03:05:00Z", FULL))
+ordinary_full = "slots_full: this role run already has 2 helper(s) running. Running: a1, a2"
+open(os.path.join(root, "s3.jsonl"), "w").write(
+    rec("2026-11-27T03:00:00Z", REF) + rec("2026-11-27T03:01:00Z", ordinary_full))
 import datetime as DT
 when = DT.datetime(2026, 11, 27, 3, 10, tzinfo=DT.timezone.utc).timestamp()
-for n in ("s1.jsonl", "s2.jsonl"):
+for n in ("s1.jsonl", "s2.jsonl", "s3.jsonl"):
     os.utime(os.path.join(root, n), (when, when))      # the instrument skips a transcript last written before the window
 rc, out = run("refused_spawn_slot_holds.py", "2026-11-27", "2026-11-27", "--root", os.path.join(t, "projects"))
-check("a slots_full 60 s after a type refusal is one event; one 300 s after is none", rc == 0 and "2 unbounded-type refusals, 1 slots_full" in out, out)
+check("only the slots_full with a reserved slot within 180 s is counted",
+      rc == 0 and "3 unbounded-type refusals, 1 slots_full" in out, out)
 rc, out = run("refused_spawn_slot_holds.py", "2026-12-20", "2026-12-21", "--root", os.path.join(t, "projects"))
 check("a window with no records is could-not-look, exit 2", rc == 2 and "COULD NOT LOOK" in out, (rc, out))
 sp = os.path.join(t, "tree"); os.makedirs(os.path.join(sp, "roles")); os.makedirs(os.path.join(sp, "design"))

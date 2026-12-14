@@ -8,6 +8,8 @@ A fixture test cannot catch the schedule drifting (Operations' row pointed back 
 flag dropped, token_notes_item renamed to a blind item); this one reads the shipped data."""
 import os
 import sys
+import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -55,6 +57,17 @@ def main():
                  "plain text with no figure"):               # not a closed-type blind note: diverted too
         to, out = D.route_note(sch, SHARED, text)
         check(to == OPS_ITEM and SHARED in out and out.startswith(text), "diverted off the shared item: %s" % text[:40])
+
+    # Drive the writer with the cap alarm produced when an economy pass is refused.
+    why = "Operations economy REFUSED: daily_token_cap 1650000, 1500000 used today + 550000 budget"
+    action = {"do": "alarm", "kind": "role:Operations:cap", "ticket": SHARED, "note": True, "why": why}
+    notes = []
+    fx = {"note": lambda item, text: notes.append((item, text)) or (True, ""),
+          "lock": lambda: open(os.devnull), "publish": lambda count: None}
+    with tempfile.TemporaryDirectory() as root, patch.object(D, "signal_alarm"):
+        D.execute([action], sch, {"alarms": {}}, root, True, 100.0, fx)
+    check(len(notes) == 1 and notes[0][0] == OPS_ITEM and why in notes[0][1] and SHARED in notes[0][1],
+          "the economy cap alarm is written only to Operations' item: %r" % (notes,))
 
     # a figure-bearing string passed AS blind_text is refused (closed type, not the word list, is the gate)
     to, _ = D.route_note(sch, SHARED, "x", blind_text="Operations run: budget 550000")
