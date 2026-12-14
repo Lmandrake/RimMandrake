@@ -1517,6 +1517,40 @@ def t_act_tune_writes_settings_and_extensions():
     refused("BAD_ARGS", s.act.tune, "ext:ThingDef/Gun_Revolver/RM_Ext", 123)
 
 
+def t_a_humanlike_cast_is_the_fixed_cast():
+    """s.stage gives each humanlike cast pawn the fixed cast (scene_cast.py: two backstories that disable no work, age 30,
+    read back), never a random colonist whose backstory or age disables the work the scene orders (LeaningScrub visit 1,
+    Steve1 2026-12-13: ChildStar74 disabled Hauling; a cast teenager). story='random' keeps the generated pawn; an animal
+    gets no backstory; a work type that stays disabled is a staging fault."""
+    import scene_cast
+    W, s = opened(world(run_until=True))
+    with s:
+        n = len(W.game.log)
+        s.stage(cast={"w": dict(kind="Colonist", at=(5, 5)), "r": dict(kind="Colonist", at=(6, 5), story="random"),
+                      "m": dict(kind="Muffalo", at=(7, 5), faction="none")}, station=(2, 2, 10, 10))
+        log = W.game.log[n:]
+        stories = [a for t, a in log if t == "jawa/set_pawn_backstory"]
+        must(len(stories) == 1 and stories[0].get("childhood") == scene_cast.KNOWN_GOOD["childhood"]
+             and stories[0].get("adulthood") == scene_cast.KNOWN_GOOD["adulthood"],
+             "the humanlike cast did not get the fixed backstory once (random and animal none): %s" % stories)
+        ages = [a for t, a in log if t == "jawa/set_pawn_age"]
+        must(len(ages) == 1 and ages[0].get("biologicalYears") == float(scene_cast.AGE_YEARS), "no fixed age: %s" % ages)
+        refused("BAD_ARGS", s.stage, cast={"x": dict(kind="Colonist", at=(8, 8), story="any")}, station=(2, 2, 10, 10))
+    W, s = opened(world(run_until=True))
+    real = W.game._do
+
+    def stuck(tool, a):
+        if tool == "jawa/set_pawn_backstory":
+            return {"success": True, "disabledWorkTypes": ["Hauling"]}
+        if tool == "jawa/pawn_traits":
+            return {"success": True, "traits": []}
+        return real(tool, a)
+    W.game._do = stuck
+    with s:
+        e = faulted("STAGING_FAULT", s.stage, cast={"w": dict(kind="Colonist", at=(5, 5))}, station=(2, 2, 10, 10))
+        must("still has disabled work types ['Hauling']" in str(e), "a stuck disabled work type was not a staging fault: %s" % e)
+
+
 def t_act_draft_fire_excavate_vent_gas_and_counts():
     """s.act.draft, fire, excavate, vent_gas, job(count=) and place(count=) route through jawa/act_batch with no EXPLORED stamp."""
     W, s = opened(world(run_until=True))
@@ -1618,6 +1652,7 @@ def main():
             t_trace_scene_breach_keeps_its_payload_kind,
             t_act_explode_sends_explosion_at, t_act_tune_writes_settings_and_extensions,
             t_act_draft_fire_excavate_vent_gas_and_counts, t_act_damage_allows_explicit_player_target,
+            t_a_humanlike_cast_is_the_fixed_cast,
             t_focus_and_screen_shot_capture_without_explored]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))

@@ -30,7 +30,10 @@ PAINT_AREA = "jawa/paint_area"
 # the scene's own colonists to roof the station or to take a roof off it mid-run
 ROOF_AREAS = ("roof", "noroof")
 # the keys that a stage spec takes (scene_contracts/stage.md); a fake session of a scene reads these to refuse what the stage refuses
-CAST_KEYS = frozenset({"kind", "at", "faction", "can"})
+CAST_KEYS = frozenset({"kind", "at", "faction", "can", "story"})
+# story: "fixed" (the default) gives each humanlike cast pawn the fixed cast (scene_cast.py: two backstories that disable
+# no work, an adult age, no work-disabling trait); "random" keeps the pawn the game generated, for a bar about that pawn.
+STORIES = ("fixed", "random")
 THING_KEYS = frozenset({"thing", "at", "stuff", "rot", "style", "faction"})
 TERRAIN_KEYS = frozenset({"terrain", "rect"})
 SESSION = "jawa/session"
@@ -444,6 +447,8 @@ def _plan_stage(s, cast, things, terrain, station):
                 continue
             if group == "cast":
                 _refuse_cut("PawnKindDef", d["kind"], "cast.%s kind" % alias)
+                if d.get("story", "fixed") not in STORIES:
+                    raise Refused("BAD_ARGS", "cast.%s story is 'fixed' (the default) or 'random', not %r" % (alias, d["story"]))
             else:
                 _refuse_cut("ThingDef", d["thing"], "things.%s thing" % alias)
                 _refuse_cut("ThingDef", d.get("stuff"), "things.%s stuff" % alias)
@@ -598,6 +603,21 @@ def stage(s, cast=None, things=None, terrain=None, station=None):
                         if k.get("key") != "kind":
                             bad.append("%s %s: %s is %s, not %s" % (alias, row["id"], k.get("key"), k.get("got"), k.get("want")))
             did.append("spawned %s: %d %s" % (alias, len([m for m in made if m.id]), d["kind"]))
+            if d.get("story", "fixed") == "fixed":
+                import scene_cast
+                human = scene_cast.humanlike(d["kind"])
+                if human is None:
+                    rec.could_not_look.append("the fixed cast was not given to %s: kind %s is not known offline; give "
+                                              "story='fixed' a kind the def facts know, or story='random'" % (alias, d["kind"]))
+                for m in made if human else []:
+                    if not m.id:
+                        continue
+                    try:
+                        fixed = scene_cast.fix(lambda tool, **a: s._call(tool, **a), m.id)
+                        did.append("fixed cast %s %s: %s, age %d, traits removed %s" % (
+                            alias, m.id, "/".join(fixed["backstory"].values()), fixed["age"], fixed["traits_removed"] or "none"))
+                    except scene_cast.CastFault as e:
+                        bad.append("%s %s: %s" % (alias, m.id, e))
             if d.get("can"):
                 rec.could_not_look.append("can=%s of %s was not checked: the cast asserts are %s" % (d["can"], alias, OWED_ORDER))
         out[alias] = made if many else made[0]

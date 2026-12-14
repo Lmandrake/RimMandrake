@@ -280,7 +280,7 @@ def summary_path(root, mod):
 def gate_summary(record):
     """The fields live-gate reads, small enough to commit: the full record (up to 9 MB) stays on the game's machine."""
     keep = ('schema', 'mod', 'fingerprint', 'state', 'at', 'written', 'game', 'command', 'rehearsal_speed',
-            'selected_scene', 'why','time_scope')
+            'selected_scene', 'why','time_scope', 'fault_list', 'stopped')
     out = {k: record[k] for k in keep if k in record}
     if isinstance(record.get('loaded_mods'), dict):
         out['loaded_mods'] = {'hash': record['loaded_mods'].get('hash')}
@@ -300,6 +300,19 @@ def gate_summary(record):
                                           ('readings', readings)) if v is not None}
     out['scenes'] = scenes
     return out
+
+
+def fault_lines(record):
+    """-> the rehearsal's whole fault list, one line each, for the run that repairs them all at once."""
+    rows = record.get('fault_list') or []
+    out = ['%d fault(s) in one pass%s' % (len(rows), '; STOPPED (%s): %s' % (
+        'poisoned' if (record.get('stopped') or {}).get('poisoned') else 'stop', record['stopped']['why'])
+        if record.get('stopped') else '')]
+    for row in rows:
+        out.append('  #%d %-7s %-16s %-24s %s%s' % (row['id'], row['class'], row['phase'], row.get('scene') or '-',
+                                                   'independent' if row['independent'] else 'after #' + ',#'.join(map(str, row['after'])),
+                                                   ': ' + str(row['why'])[:400]))  # cut-ok: a line that a person reads; the record keeps the whole text
+    return '\n'.join(out)
 
 
 def write_record(root, mod, path, record):
@@ -986,6 +999,7 @@ def main(argv=None):
                         out['control_renewals'] = driver.control_renewals
                 put(write_path, out)
                 print(json.dumps(out, indent=2))
+                print(fault_lines(out), flush=True)
                 success = 'PARTIAL' if selected is not None else 'COMPLETE'
                 return 0 if out['state'] == success or (args.verb == 'plant-fire' and out['state'] == 'SITE') else 1
             finally:

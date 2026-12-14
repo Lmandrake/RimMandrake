@@ -38,6 +38,9 @@ import control as _CONTROL           # noqa: E402
 _CONTROL.init(os.environ["RM_CONTROL_DB"])
 import mod_built as MB               # noqa: E402
 import report_cards as RC            # noqa: E402
+# These promises are about the mod-built reading: the offline stage check of the planted mod (which has no scenes) is
+# planted GREEN; its own promises are in selftest_report_cards.py and Utils/selftest_stage_check.py.
+RC.stage_check = lambda root, mod: {"state": "GREEN", "why": "planted: the offline stage check reads GREEN", "path": ""}
 RC.rehearsal_read = lambda root, mod, plan: {"state": "OK", "why": ["planted complete rehearsal"]}
 _REAL_READ = MB.read                 # selftest_maturation.stub_built replaces it in other selftests' processes
 

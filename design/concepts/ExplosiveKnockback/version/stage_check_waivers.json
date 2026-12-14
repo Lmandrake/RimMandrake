@@ -1,0 +1,14 @@
+[
+ {"file": "src/RimMandrake/ExplosiveKnockback/proof/scene_pawn_arc_bruise_sizes.py", "rule": "def_cut_literal", "match": "'Squirrel'",
+  "why": "staged and passed live in sc_pawn_arc_bruise_sizes of the complete in-game card (Cherry Picker leaves a cut ThingDef in the DefDatabase); the bar reads body size, and a swap to Hare (body size 0.2, in the game) reopens a passed check for no change the player sees; the Conductor may order the swap"},
+ {"file": "src/RimMandrake/ExplosiveKnockback/proof/scene_pawn_land_on_pawn_sizes.py", "rule": "def_cut_literal", "match": "'Squirrel'",
+  "why": "staged and passed live in sc_pawn_land_on_pawn_sizes of the complete in-game card; the same as the bruise-sizes scene"},
+ {"file": "src/RimMandrake/ExplosiveKnockback/proof/scene_lookup_sources.py", "rule": "def_cut_literal", "match": "'Gun_Revolver'",
+  "why": "staged and passed live in the lookup-sources scene of the complete in-game card; the scene gives the weapon a scene-only extension, so any weapon reads the same (Gun_ChargeRifle and Bullet_ChargeRifle are in the game); the Conductor may order the swap"},
+ {"file": "src/RimMandrake/ExplosiveKnockback/proof/stage_walk_colony.py", "rule": "def_cut_literal", "match": "'Gun_Autopistol'",
+  "why": "spawned as goods in the walk-colony frames of the complete in-game card; a frame budget does not read which gun lies on the shelf"},
+ {"file": "src/RimMandrake/ExplosiveKnockback/proof/stage_walk_colony.py", "rule": "def_cut_literal", "match": "'Gun_Revolver'",
+  "why": "spawned as goods in the walk-colony frames of the complete in-game card; a frame budget does not read which gun lies on the shelf"},
+ {"file": "src/RimMandrake/ExplosiveKnockback/proof/stage_walk_colony.py", "rule": "cast_random", "match": "humanlike Colonist",
+  "why": "each soldier is drafted at once (jawa/set_draft after the spawn); a drafted pawn takes no work, so no backstory disables what this scene orders"}
+]

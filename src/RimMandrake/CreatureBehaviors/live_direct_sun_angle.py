@@ -271,6 +271,8 @@ def adult_colonist(s, c):
         pid = ((p.get("pawns") or [{}])[0] or {}).get("id")
         if not pid:
             raise CouldNotLook("spawn_pawn at %s gave no id: %s" % (c, json.dumps(p)[:200]))
+        import scene_cast   # the fixed cast: a known-good adult (age 30), never a random colonist
+        scene_cast.fix(lambda tool, **a: call(s, tool, **a), pid)
         r = call(s, "jawa/read_paths", reads=json.dumps([{"of": "thing:" + pid, "path": "ageTracker.ageBiologicalTicksInt"}]))
         v = (r.get("values") or [{}])[0]
         if v.get("state") != "ok":

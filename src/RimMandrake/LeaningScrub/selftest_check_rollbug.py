@@ -90,7 +90,7 @@ class ScriptedGame:
             for r in __import__('json').loads(kw['reads']):
                 p=r['path']
                 if p=='listerThings.AllThings':v=[] if self.stage=='empty' else ['RM_Rollbug3','Corpse_Human1']
-                elif p=='equipment.Primary':v='Gun_Revolver2'
+                elif p=='equipment.Primary':v='Bow_Recurve2'
                 elif p=='def.race.body.corePart.parts.Count':v=2
                 elif p in ('def.race.body.corePart.parts[0].parts.Count','def.race.body.corePart.parts[1].parts.Count'):v=0
                 elif p=='CurJobDef':v='RM_RollCarrion' if self.stage=='carrying' else 'Wait_Wander'
@@ -111,8 +111,8 @@ class ScriptedGame:
             if kw['defName']=='Corpse_Human' and self.stage not in ('empty','finished'):
                 delivered=self.stage in ('delivered','biting')
                 if self.stage!='carrying':things=[dict(id='Corpse_Human1',x=100 if delivered else 110,z=100)]
-            if kw['defName']=='Gun_Revolver' and self.stage in ('delivered','biting','finished'):
-                things=[dict(id='Gun_Revolver2',x=100,z=100)]
+            if kw['defName']=='Bow_Recurve' and self.stage in ('delivered','biting','finished'):
+                things=[dict(id='Bow_Recurve2',x=100,z=100)]
                 if self.corrupt in ('gear_lost','slow_gear_lost'):things=[]
             return dict(success=True,things=things)
         if tool=='jawa/pawn_gear':return dict(success=True)

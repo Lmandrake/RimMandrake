@@ -19,7 +19,7 @@ Kind A (deterministic): the scene plants one grown tree on cleared ground, so on
 
 Run on the machine that hosts the game, with that game's environment:
     eval "$(python3 src/RimMandrake/Utils/game_instance.py env ArchSmall)"
-    python3 src/RimMandrake/CreatureBehaviors/live_tree_crowns.py [--cell 60,60] [--tree Plant_TreePine --drawn 3]
+    python3 src/RimMandrake/CreatureBehaviors/live_tree_crowns.py [--cell 60,60] [--tree Plant_TreeSnagroot --drawn 3]
     (a giant: --tree RM_Veluthar --drawn 11.5 --rf 0.95 --hf 0.78, its factors in Patches/RM_TreeCrowns_Giants.xml)
 Exit 0 PASS, 1 FAIL (MOD FAILURE), 2 COULD NOT LOOK (no map, an old companion, a cell that cannot hold the tree).
 
@@ -60,7 +60,7 @@ def _cnl(say, why):
     return {"verdict": "COULD NOT LOOK", "why": why, "fails": []}
 
 
-def crowns(s, cells, tree="Plant_TreePine", drawn=3.0, rf=0.8, hf=0.5, keep_tree=False, say=print):
+def crowns(s, cells, tree="Plant_TreeSnagroot", drawn=3.0, rf=0.8, hf=0.5, keep_tree=False, say=print):
     """The scene on the current map, through any session with `call` (a FastSession, or a modcheck chain's bridge on
     the quiet range: live_direct_sun_scenes.scene_crown_disc_and_felling). -> {"verdict": PASS | FAIL | COULD NOT LOOK,
     "fails", "why"}; keep_tree is the planted fault (no felling, so the check must read FAIL)."""
@@ -152,9 +152,9 @@ def main():
     ap.add_argument("--cell", default=grid,
                     help="root cells to try, ';'-separated (default: every 30 cells): the first whose cleared square "
                          "is open unshaded ground and takes the tree is used (a mountainous map hides most of them)")
-    ap.add_argument("--tree", default="Plant_TreePine", help="an evergreen plant drawn at least 1.5 cells grown "
+    ap.add_argument("--tree", default="Plant_TreeSnagroot", help="an evergreen plant drawn at least 1.5 cells grown "
                     "(a deciduous tree may be leafless, crown x 0.3)")
-    ap.add_argument("--drawn", type=float, default=3.0, help="its drawn size at growth 1 (pine: 1 x 3.0)")
+    ap.add_argument("--drawn", type=float, default=3.0, help="its drawn size at growth 1 (snagroot, as the cut pine: 1 x 3.0)")
     ap.add_argument("--rf", type=float, default=0.8, help="its crown radius factor (0.8 unless RM_TreeCrownExtension)")
     ap.add_argument("--hf", type=float, default=0.5, help="its crown height factor (0.5 unless RM_TreeCrownExtension)")
     ap.add_argument("--keep-tree", action="store_true", help="planted fault: skip the felling, so the disc must still "

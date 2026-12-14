@@ -215,12 +215,12 @@ def _anatomy_parts(t, inner):
 def _stage(t,V):
     """One corpse with a known weapon; only fixtures are killed or moved."""
     x,z=t.anchor
-    prior_gear=[r['id'] for r in _ok(t.bridge_call('jawa/list_things',defName='Gun_Revolver',limit=10000),'prior gear').get('things',[])]
+    prior_gear=[r['id'] for r in _ok(t.bridge_call('jawa/list_things',defName='Bow_Recurve',limit=10000),'prior gear').get('things',[])]
     bug=V._spawn(t,'RM_Rollbug',x,z)
     inner=V._spawn(t,'Colonist',x+10,z,faction='player')
     part_count=_anatomy_parts(t,inner)
     _ok(t.bridge_call('jawa/pawn_gear',pawn=inner,action='clear',clearWhat='all'),'clear generated fixture gear')
-    _ok(t.bridge_call('jawa/pawn_gear',pawn=inner,action='equip',**{'def':'Gun_Revolver'}),'fixture gear')
+    _ok(t.bridge_call('jawa/pawn_gear',pawn=inner,action='equip',**{'def':'Bow_Recurve'}),'fixture gear')
     _,items=_paths(t,[{'of':'thing:'+inner,'path':'equipment.Primary'}])
     gear=[items[0]] if items[0] else []
     if not isinstance(gear,list) or not gear:raise Unreadable('no exact fixture gear identities')
@@ -238,7 +238,7 @@ def _stage(t,V):
         if match:home=(int(match[1]),int(match[2]))
     if not home:raise Unreadable('larder position unreadable')
     return dict(bug=bug,inner=inner,corpse=corpse,corpse_def=corpse_rows[0]['defName'],gear=gear,
-                gear_defs=['Gun_Revolver'],larder=home,prior_gear=prior_gear,part_count=part_count)
+                gear_defs=['Bow_Recurve'],larder=home,prior_gear=prior_gear,part_count=part_count)
 
 
 def run(t,V):

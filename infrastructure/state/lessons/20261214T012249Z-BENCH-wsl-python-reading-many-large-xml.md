@@ -1,0 +1,1 @@
+WSL python reading many large XML files from /mnt/c can fail with OSError 12 (Cannot allocate memory) while 15 GB is free (def_index_build.py over the Steam folders, 2026-12-13; selftest_colony_walk passed when run again alone): rerun alone or run the reader under Windows python.exe before calling it a defect.

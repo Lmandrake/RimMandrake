@@ -272,6 +272,7 @@ def _hold_nonhome(p,frame,gen):
     made=p.call('jawa/spawn_pawn',kindDef='Colonist',x=at[0],z=at[1],faction='Player')
     G.need(made.get('success') is True and made.get('spawnedCount')==1 and len(made.get('pawns') or [])==1,'nonhome Camp keeper colonist not spawned')
     keeper=made['pawns'][0];x,z=keeper['x'],keeper['z']
+    import scene_cast;scene_cast.fix(p.call,keeper['id']) # the fixed cast: a known-good adult, never a random colonist
     G.need(all(E._distance([x,z],t)>3 for t in trees),'nonhome Camp keeper stands within reach of a generated tree')
     ring=';'.join('Wall:%d,%d'%(x+dx,z+dz) for dx in (-1,0,1) for dz in (-1,0,1) if (dx,dz)!=(0,0))
     G.need(p.call('jawa/build_batch',ops=ring,stuff='Steel',faction='player',wipeExisting=True).get('success') is True,'nonhome Camp keeper walls not built')

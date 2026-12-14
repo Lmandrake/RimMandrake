@@ -65,7 +65,7 @@ class CheckAcceptance(unittest.TestCase):
             root=Path(tmp);version=root/'design/concepts/Example/version';version.mkdir(parents=True)
             (version/'live_plan.md').write_text('original plan');(version/'test_table.json').write_text(json.dumps(table))
             with patch.object(L,'config',return_value=spec()),patch.object(LP,'parse',return_value={'scenarios':scenes}),patch.object(L,'input_hash',return_value='same'),patch.object(L,'newest_record',return_value=record),patch.object(L,'saved_file_matches',return_value=True):
-                def gate(check):return RC.acceptance_gate(root,'Example',check=check,fast_add=True,fx_plan=lambda mod:dict(state='OK',runs={'check_a':'quiet','check_ac':'quiet'}))
+                def gate(check):return RC.acceptance_gate(root,'Example',check=check,fast_add=True,fx_stage=lambda m: {'state': 'GREEN', 'why': 'planted: the offline stage check reads GREEN', 'path': ''},fx_plan=lambda mod:dict(state='OK',runs={'check_a':'quiet','check_ac':'quiet'}))
                 self.assertEqual(gate('check_a')['state'],RC.GATE_OPEN)
                 self.assertEqual(gate('check_ac')['state'],RC.GATE_REFUSED)
                 self.assertEqual(L.read_gate(root,'Example')['state'],'REFUSED')

@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-14T01:34:45Z",
+ "command": "python3 src/RimMandrake/Utils/stage_check.py run Pyrelands --write",
+ "facts": {
+  "builder": "src/RimMandrake/Utils/stage_check.py facts",
+  "captured_utc": "2026-11-27T16:32:44Z",
+  "defs_total": "59711",
+  "dump": "defs.sqlite"
+ },
+ "faults": [],
+ "fingerprint": "e0fd2a6b86bfe4aa93a8ba180d9cf2c2eb2c7da78f421ab4b068d29f8066cfac",
+ "mod": "Pyrelands",
+ "notes": [],
+ "schema": 1,
+ "seconds": 2.3,
+ "sources": [
+  "src/RimMandrake/Pyrelands/northstar_plan.py",
+  "src/RimMandrake/Pyrelands/preflight_pyrelands.py"
+ ],
+ "state": "GREEN"
+}

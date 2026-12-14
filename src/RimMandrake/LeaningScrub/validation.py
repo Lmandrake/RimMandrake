@@ -418,6 +418,9 @@ def _spawn(t, kind, x, z, faction="none"):
     if not pid:
         _fail("spawn_pawn(%s, %s) returned no pawn: %r" % (kind, faction, r))
     t.session.track("pawn", pid, x=x, z=z)
+    import scene_cast   # Utils, on sys.path with modcheck
+    if scene_cast.humanlike(kind):  # the fixed cast: no random backstory or age disables the work a scene orders
+        scene_cast.fix(lambda tool, **a: t.bridge_call(tool, **a), pid)
     return pid
 
 
@@ -649,7 +652,7 @@ def defs_chain(t):
             if r.get("foundCount") != len(SHIPPED):
                 _fail("get_defs foundCount %r != %d requested" % (r.get("foundCount"), len(SHIPPED)))
             # Sanity probe: the instrument must be able to say "absent".
-            probe = t.bridge_call("jawa/get_defs", defs="ThingDef/RM_LeaningScrub_NoSuchDef_Probe",
+            probe = t.bridge_call("jawa/get_defs", defs="ThingDef/RM_LeaningScrub_NoSuchDef_Probe",  # stage-check-ok: a negative control asks for an absent def on purpose
                                   fields="defName")
             if "RM_LeaningScrub_NoSuchDef_Probe" not in json.dumps((probe or {}).get("notFound")):
                 _fail("sanity probe: an absent def was not reported in notFound: %r" % probe)
@@ -2125,7 +2128,7 @@ def sweetline_chain(t):
             return str((r or {}).get("result", "")) or "no result: %r" % (r,)
         with _comp(t, "scratch_toggle_off_refused", toggle="sweetlineScratchingEnabled"):
             if _live(t):
-                _spawn(t, "Sheep", x + 3, z + 3, faction="player")
+                _spawn(t, "Muffalo", x + 3, z + 3, faction="player")   # Sheep's race is cut by Cherry Picker
                 with _setting(t, "sweetlineScratchingEnabled", False):
                     text = order_scratch((x + 3, z + 3))
                 _note(t, "scratch proof with scratching OFF", text)
@@ -2299,7 +2302,7 @@ SCENE_RECORD = _designer_stage    # the selftest swaps in a recorder: a fake run
 
 
 def _game_tick(t):
-    r = t.session.call("jawa/get_game_info") if t.session is not None else None
+    r = t.session.call("rimworld/get_game_info") if t.session is not None else None
     return (r or {}).get("ticksGame")
 
 

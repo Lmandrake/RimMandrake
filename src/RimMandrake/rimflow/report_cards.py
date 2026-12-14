@@ -322,6 +322,37 @@ def mod_built(root, mod, rec=_UNSET):
         return {"state": "COULD NOT LOOK", "faults": [], "notes": [], "why": "%s: %s" % (type(e).__name__, e)}
 
 
+# ------------------------------------------------------------------ the offline stage check (owner, 2026-12-13)
+# "So long as the offline tests are fast, they should always be checked to save the expensive live testing time." No
+# rehearsal and no visit takes a game while the mod's offline stage check (src/RimMandrake/Utils/stage_check.py: its
+# scenes read against the def data, the bridge tools and the scene library) is red or did not run on the build of now:
+# the Offline build card reads OPEN then, and the live gate refuses. Page: design/specs/2026-12-13-offline-stage-check/.
+STAGE_GREEN = "GREEN"
+
+
+def stage_check(root, mod):
+    """-> stage_check.read(root, mod): {state GREEN | RED | STALE | NOT RUN | COULD NOT LOOK, why, path}."""
+    try:
+        sys.path.insert(0, os.path.join(root, "src", "RimMandrake", "Utils"))
+        import stage_check as SC
+        return SC.read(root, mod)
+    except Exception as e:      # noqa: BLE001  could not look is never green
+        return {"state": CNL, "why": "the offline stage check could not be read: %s: %s" % (type(e).__name__, e),
+                "path": "python3 src/RimMandrake/Utils/stage_check.py run %s --write" % mod}
+
+
+def stage_on_card(st, why, reading, mod):
+    """-> (state, why) of the Offline build card with the offline stage check: a complete card reads OPEN while the check
+    is RED, STALE or NOT RUN, and COULD NOT LOOK while it cannot be read."""
+    s = (reading or {}).get("state")
+    if s == STAGE_GREEN:
+        return st, "%s; offline stage check GREEN" % why
+    line = "offline stage check %s: %s; path to pass: %s" % (s, (reading or {}).get("why"), (reading or {}).get("path"))
+    if st != COMPLETE:
+        return st, "%s; %s" % (why, line)
+    return (CNL if s == CNL else OPEN), "%s; %s" % (why, line)
+
+
 def built_on_card(st, why, built, mod):
     """-> (state, why) of the Offline build card with the mod-built reading: its why names the reading; a complete
     card reads OPEN while the mod reads NOT BUILT and COULD NOT LOOK while the reading cannot be made."""
@@ -351,7 +382,7 @@ def rehearsal_read(root, mod, plan, check=None):
     return range_live.read_gate(root, mod, plan, check=check)
 
 
-def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None, fx_built=None):
+def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None, fx_built=None, fx_stage=None):
     """The gate read on the clone now (impure; fx_* are a test's planted readers). fast_add None: read from the check's
     test-table row. A mod that does not read BUILT (mod_built.py) refuses the gate before the cards, except a fast
     add's row, which waits for neither."""
@@ -384,6 +415,19 @@ def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None
     except Exception as e:          # noqa: BLE001
         plan = {"state": CNL, "why": ["%s: %s" % (type(e).__name__, e)]}
     g = live_card_gate(states, plan, mod, fast_add, check)
+    owed = (states or {}).get("offline_build", (None, ""))[1] if not fast_add else ""
+    if g["state"] == GATE_REFUSED and "offline stage check " in str(owed) and "offline stage check GREEN" not in str(owed):
+        # the stage check's own command first: it is the cheapest owed act and names every fault at once
+        g = dict(g, path="; then ".join(x for x in ("python3 src/RimMandrake/Utils/stage_check.py run %s --write, then "
+                                                     "repair each fault it lists" % mod, g["path"]) if x))
+    if fast_add:
+        # A fast add waits for no card, but its live scene takes a game too: the offline stage check holds it.
+        sc = (fx_stage or (lambda m: stage_check(root, m)))(mod)
+        if sc.get("state") != STAGE_GREEN:
+            line = "offline stage check %s: %s" % (sc.get("state"), sc.get("why"))
+            state = CNL if sc.get("state") == CNL and g["state"] != GATE_REFUSED else GATE_REFUSED
+            g = {"state": state, "why": ([] if g["state"] == GATE_OPEN else g["why"]) + [line],
+                 "path": "; then ".join(x for x in (sc.get("path"), g["path"]) if x)}
     if built is None or built.get("state") == MB.BUILT:
         return g
     line = MB.summary(built, mod)
@@ -985,7 +1029,7 @@ def _bytecode_cache(path):
     return "__pycache__" in p.split("/") or p.endswith(".pyc")
 
 
-def read_states(root, mod, rec=None, tt=None, red=None, built=None):
+def read_states(root, mod, rec=None, tt=None, red=None, built=None, stage=None):
     """-> {card: (state, why)} for every card before his walk, read against the clone's HEAD. built: the mod-built
     reading (mod_built.read; None: read here), which the Offline build card names and which opens it when not BUILT."""
     import maturation as M
@@ -1016,6 +1060,7 @@ def read_states(root, mod, rec=None, tt=None, red=None, built=None):
                 out[c] = (COMPLETE, "%s; the reading it overrules: %s" % (CA.words(a), out[c][1]))
     st, why = out["offline_build"]
     out["offline_build"] = built_on_card(st, why, built if built is not None else mod_built(root, mod, rec=rec), mod)
+    out["offline_build"] = stage_on_card(*out["offline_build"], stage if stage is not None else stage_check(root, mod), mod)
     return out
 
 
@@ -1039,6 +1084,10 @@ def reread_met(root, mod, card, rec=None, built=None):
                 return {"met": False if gb["state"] == "none" else None,
                         "why": "%s game-side build: %s" % ("no loadable" if gb["state"] == "none" else
                                                            "could not look at the", gb["why"])}
+            sc = stage_check(root, mod)
+            if sc.get("state") != STAGE_GREEN:
+                return {"met": None if sc.get("state") == CNL else False,
+                        "why": "offline stage check %s: %s; path to pass: %s" % (sc.get("state"), sc.get("why"), sc.get("path"))}
             import judge_certificate as JC
             v = JC.certify(root, mod, "blind_challenge")
             if v.get("did_not_run"):

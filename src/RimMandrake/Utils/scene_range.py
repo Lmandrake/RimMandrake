@@ -193,11 +193,76 @@ def prepare(driver, spec, previous, current):
     return reading
 
 
+FAULT_CLASSES = ('HARNESS', 'SITE', 'MOD')
+# The census that tells whether a phase started from a range the rehearsal measured quiet. A fault that leaves fire, a
+# hostile, a downed pawn or a new error behind can act on the bays that come after it; the next phase that starts on such
+# a census is recorded as after that fault, never as independent.
+INDEPENDENCE_CENSUS = ['fire', 'hostile', 'downed', 'error']
+
+
+class Poisoned(RangeFault):
+    """A fault that poisons what follows: the game stopped answering, a range map was lost, or the saved range cannot be
+    made or loaded back. It is the one fault that ends a rehearsal."""
+
+
+def fault_class(exc):
+    """-> (class, basis). A fault names its class by its first word (SITE:, MOD:, HARNESS:); a fault raised by staging
+    or reading code that names none is the harness's until a repair shows otherwise (basis 'default')."""
+    text = str(exc).lstrip()
+    for name in FAULT_CLASSES:
+        if text.startswith(name + ':'):
+            return name, 'named'
+    return 'HARNESS', 'default'
+
+
+def _record_fault(record, phase, scene, why, klass, basis, after, summary=True):
+    """Add one fault to the rehearsal's list. after: the ids of the earlier faults whose leavings this phase started on
+    (empty: the phase started from a range the rehearsal measured quiet, so the fault is independent)."""
+    row = dict(id=len(record['fault_list']) + 1, phase=phase, scene=scene, why=why, **{'class': klass},
+               class_basis=basis, independent=not after, after=list(after))
+    record['fault_list'].append(row)
+    if summary:     # a read fault is summarised once, with the rest of its scene's row
+        record['faults'].append('%s: %s %s fault: %s' % (scene or phase, phase, klass, why))
+    return row
+
+
+def _census(driver, record, phase, scene=None):
+    """-> the driver's snapshot. A census that cannot be read means the game or a range map is gone: Poisoned."""
+    try:
+        return driver.snapshot()
+    except Exception as exc:
+        raise Poisoned('SITE: the range could not be read after %s%s, so nothing after it can be staged or read: %s: %s'
+                       % (phase, ' of ' + scene if scene else '', type(exc).__name__, exc)) from exc
+
+
+def _leftover(record, snap, declared=()):
+    """-> the ids of the recorded faults whose leavings this census shows (every fault so far when it shows any)."""
+    found = interferers(sorted(set(INDEPENDENCE_CENSUS) | set(declared)), snap)
+    return [row['id'] for row in record['fault_list']] if found else []
+
+
+def _restore(driver, save, ticks, spec):
+    """Load the saved range and run a null on it. -> the null reading (a dirty reading is returned, never raised); a load
+    or null run that fails is Poisoned."""
+    try:
+        driver.load(save)
+        driver.quiet()
+        hold(driver, spec or {})
+        return null_run(driver, ticks)
+    except Exception as exc:
+        raise Poisoned('SITE: original range restore failed: ' + type(exc).__name__ + ': ' + str(exc)) from exc
+
+
 def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None):
-    """Driver protocol is also implemented by range_live.LibraryDriver. Never judge the mod here."""
+    """Driver protocol is also implemented by range_live.LibraryDriver. Never judge the mod here.
+
+    One pass finds every fault (design/specs/2026-12-10-quiet-range/boundary.md, One pass): a scene whose staging, clear
+    census, read or restore fails is recorded in fault_list with its class and the rehearsal goes on to the next scene.
+    Only a Poisoned fault (the game or a map is gone, the save cannot be made or loaded) and a range that is not quiet
+    before any staging end it; `stopped` then names the cause."""
     validate(spec)
     record = dict(schema=1, mod=spec['mod'], fingerprint=current, state='INCOMPLETE', scenes={}, faults=[],
-                  save=save or 'RM_Range_' + spec['mod'], saved={}, at=time.time())
+                  fault_list=[], stopped=None, save=save or 'RM_Range_' + spec['mod'], saved={}, at=time.time())
     if spec.get('maps'):record['time_scope']='global'
     if scene_name is not None:
         if scene_name not in {row['name'] for row in spec['scenes']}:
@@ -205,56 +270,112 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
         record['selected_scene'] = scene_name
         if save is None:
             record['save'] += '_DIAGNOSTIC'
+    phase = 'prepare'
     try:
+        # A range that is not quiet before any staging stops here: each bay staged on it would stand in the interferer.
         record['null'] = prepare(driver, spec, previous, current)
         bays = {b['name']: b for b in M.layout(spec)}
         staged, stage_times = {}, {}
         reusable = previous and previous.get('fingerprint') == current and previous.get('staged') and previous.get('saved', {}).get('confirmed')
         for scene in spec['scenes']:
+            name = scene['name']
+            phase = 'stage'
             started = time.monotonic()
             if spec.get('maps'):driver.quiet(scene)
-            require_clear(scene['interferers'], driver.snapshot())
-            staged[scene['name']] = previous['staged'][scene['name']] if reusable else driver.stage(scene, bays[scene['name']])
+            snap = _census(driver, record, 'the census before staging', name)
+            after = _leftover(record, snap, scene['interferers'])
+            found = interferers(scene['interferers'], snap)
+            if found:
+                _record_fault(record, 'clear', name, 'SITE: ' + '; '.join(found), 'SITE', 'named', after)
+            try:
+                staged[name] = previous['staged'][name] if reusable else driver.stage(scene, bays[name])
+            except RangeFault as exc:
+                if isinstance(exc, Poisoned):raise
+                _record_fault(record, 'stage', name, str(exc), *fault_class(exc), after)
+            except Exception as exc:
+                _record_fault(record, 'stage', name, type(exc).__name__ + ': ' + str(exc), *fault_class(exc), after)
+            if any(row['phase'] == 'stage' and row['scene'] == name for row in record['fault_list']):
+                # The game must still answer and hold every range map for the next scene to stage.
+                _census(driver, record, 'the staging fault', name)
             # The quiet profile holds the needs of the pawns its arm saw: hold this bay's new cast through the later stages.
             driver.quiet()
             # A load closes the bridge session, and the bridge puts the driver's settings back: a stage that reloads lifts the hold.
             hold(driver, spec)
-            stage_times[scene['name']] = time.monotonic() - started
+            stage_times[name] = time.monotonic() - started
         record['staged'] = staged
+        phase = 'save'
         driver.quiet()
+        prior = [row['id'] for row in record['fault_list']]
         record['null_before_save'] = null_run(driver, spec['null_ticks'])
         if record['null_before_save']['state'] != 'PASS':
-            raise RangeFault('SITE: ' + '; '.join(record['null_before_save']['interferers']))
-        record['saved'] = confirmed_save(driver, record['save'])
-        record['null_before_first_scene'] = restore_range(driver, record['save'], spec['null_ticks'], spec=spec)
+            _record_fault(record, 'null_before_save', None, 'SITE: ' + '; '.join(record['null_before_save']['interferers']),
+                          'SITE', 'named', prior)
+        try:
+            record['saved'] = confirmed_save(driver, record['save'])
+        except Exception as exc:
+            raise Poisoned('SITE: the staged range could not be saved: %s: %s' % (type(exc).__name__, exc)) from exc
+        dirty = []      # ids of the faults whose dirty null after a load the next read starts on
+
+        def restored(row=None):
+            """Load the saved range and run its null. -> (the null reading, [the id of the fault it recorded when dirty])."""
+            reading = _restore(driver, record['save'], spec['null_ticks'], spec)
+            if row is not None:
+                row['null_after_load'] = reading
+            if reading['state'] != 'PASS':
+                return reading, [_record_fault(record, 'restore', row and row.get('scene'),
+                                               'SITE: ' + '; '.join(reading['interferers']), 'SITE', 'named', list(dirty))['id']]
+            return reading, []
+        phase = 'read'
+        record['null_before_first_scene'], dirty = restored()
         for scene in spec['scenes']:
             if scene_name is not None and scene['name'] != scene_name:
                 continue
+            name = scene['name']
             started = time.monotonic()
-            row = record['scenes'][scene['name']] = dict(readings={},faults=[])
+            row = record['scenes'][name] = dict(readings={},faults=[],scene=name)
+            if name not in staged:
+                row['faults'].append('not read: its staging faulted (fault_list)')
+                record['faults'].append(name + ': not read: its staging faulted')
+                row['wall_seconds'] = stage_times.get(name, 0.0)
+                continue
             try:
                 driver.quiet(scene)
                 lift(driver, spec)
-                readings = driver.read(scene, staged[scene['name']])
+                readings = driver.read(scene, staged[name])
                 if isinstance(readings,dict):row['readings']=readings
                 else:row['faults'].append('scene reader returned '+type(readings).__name__+' instead of bar readings')
-            except Exception as exc:
-                if isinstance(exc,RangeFault) and str(exc).startswith('SITE:'):raise
-                row['faults'].append(type(exc).__name__+': '+str(exc))
+            except Poisoned:
+                raise
+            except BaseException as exc:
+                if not isinstance(exc, Exception):     # a cancelled run still puts the saved range back
+                    row['wall_seconds'] = time.monotonic()-started+stage_times[name]
+                    restored(row)
+                    raise
+                why = type(exc).__name__+': '+str(exc)
+                row['faults'].append(why)
+                _record_fault(record, 'read', name, str(exc) if isinstance(exc, RangeFault) else why,
+                              *fault_class(exc), list(dirty), summary=False)
             finally:
-                row['wall_seconds']=time.monotonic()-started+stage_times[scene['name']]
-                restore_range(driver, record['save'], spec['null_ticks'], row=row, spec=spec)
+                row['wall_seconds']=time.monotonic()-started+stage_times[name]
+            dirty = restored(row)[1]
             readings=row['readings']
             missing = set(scene['bars']) - set(readings)
             unread = [bar for bar, reading in readings.items() if not isinstance(reading, dict)
                       or reading.get('value') in (None, 'UNMEASURED', 'UNRUN', 'INVALID', 'COULD NOT LOOK') or not reading.get('evidence')]
             if missing or unread:
                 row['faults'].append('missing readings %s; unread %s' % (sorted(missing), unread))
-            if row['faults']:record['faults'].append(scene['name']+': '+'; '.join(row['faults']))
-        # The last restore ran a clean null on the staged bays, after all scene acts.
+            if row['faults']:record['faults'].append(name+': '+'; '.join(row['faults']))
+        # The last restore ran a null on the staged bays, after all scene acts.
+        phase = 'final save'
         record['rehearsal_fixture'] = record['saved']
-        record['saved'] = confirmed_save(driver, record['save'])
-        record['null_after_final_load'] = restore_range(driver, record['save'], spec['null_ticks'], spec=spec)
+        try:
+            record['saved'] = confirmed_save(driver, record['save'])
+        except Exception as exc:
+            raise Poisoned('SITE: the final range save failed: %s: %s' % (type(exc).__name__, exc)) from exc
+        final = _restore(driver, record['save'], spec['null_ticks'], spec)
+        record['null_after_final_load'] = final
+        if final['state'] != 'PASS':
+            _record_fault(record, 'restore', None, 'SITE: ' + '; '.join(final['interferers']), 'SITE', 'named', list(dirty))
         if record['faults']:
             record['why']='; '.join(record['faults'])
         elif scene_name is None:
@@ -262,7 +383,8 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
         else:
             record.update(state='PARTIAL', why='single-scene instrument diagnostic')
     except RangeFault as exc:
-        record['why'] = str(exc)
+        record['stopped'] = dict(phase=phase, why=str(exc), poisoned=isinstance(exc, Poisoned))
+        record['why'] = '; '.join([str(exc)] + record['faults'])
         if str(exc).startswith('SITE:'):
             record['state'] = 'SITE'
     return record

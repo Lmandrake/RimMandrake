@@ -1382,6 +1382,9 @@ def t_split_spend_by_cards_precomputes_intervals():
               "got=%s; edge=%s" % (at_reads, 2 * len(acts), got, edge_got))
 
 
+GREEN_STAGE = {"state": "GREEN", "why": "planted: the offline stage check reads GREEN", "path": ""}
+
+
 def t_read_states_caches_git_diff_per_commit():
     """read_states runs one git diff per distinct completion commit across cards while keeping per-card touch and rename results."""
     import mod_built as MB
@@ -1412,7 +1415,7 @@ def t_read_states_caches_git_diff_per_commit():
         return real_run(cmd, *args, **kwargs)
 
     with patch.object(RC.subprocess, "run", side_effect=spy_run):
-        st_same = RC.read_states(root, MOD, rec=rec_same, tt=tt, built=built_ok)
+        st_same = RC.read_states(root, MOD, rec=rec_same, tt=tt, built=built_ok, stage=GREEN_STAGE)
     same_diffs = len(diffs)
 
     # Rename src/live.cs -> src/live_moved.cs: in_game must open even though the old path is renamed away
@@ -1420,7 +1423,7 @@ def t_read_states_caches_git_diff_per_commit():
     git(root, "commit", "-qm", "rename live")
     diffs.clear()
     with patch.object(RC.subprocess, "run", side_effect=spy_run):
-        st_ren = RC.read_states(root, MOD, rec=rec_same, tt=tt, built=built_ok)
+        st_ren = RC.read_states(root, MOD, rec=rec_same, tt=tt, built=built_ok, stage=GREEN_STAGE)
     ren_diffs = len(diffs)
 
     # Two distinct base commits (a and b) across 4 cards -> 2 git diff calls, not 4
@@ -1431,7 +1434,7 @@ def t_read_states_caches_git_diff_per_commit():
         RC.complete_card(rec_two, c, {"met": True}, b, NOW)
     diffs.clear()
     with patch.object(RC.subprocess, "run", side_effect=spy_run):
-        st_two = RC.read_states(root, MOD, rec=rec_two, tt=tt, built=built_ok)
+        st_two = RC.read_states(root, MOD, rec=rec_two, tt=tt, built=built_ok, stage=GREEN_STAGE)
     two_diffs = len(diffs)
 
     same_ok = (st_same["offline_build"][0] == RC.COMPLETE and st_same["blind_challenge"][0] == RC.OPEN
@@ -1513,6 +1516,35 @@ def t_states_with_rereads_and_live_gate_avoid_redundant_reads():
               "in_game_gate=%s (want False), lp_reads=%d (want 1), fa=(%s,%s), gate=%s" % (
                   loads_rereads, in_game_in_default, loads_gate, in_game_in_gate,
                   lp_reads_for_none, fa_true, fa_none, gate["state"]))
+
+
+def t_the_offline_stage_check_holds_the_offline_card_and_the_live_gate():
+    """No rehearsal and no visit takes a game while the mod's offline stage check is red or did not run on the build of
+    now (owner 2026-12-13: "So long as the offline tests are fast, they should always be checked to save the expensive
+    live testing time."). The Offline build card reads OPEN then (COULD NOT LOOK when the check cannot be read), and a
+    fast add, which waits for no card, is refused by the check itself."""
+    import mod_built as MB
+    reading = lambda state: {"state": state, "why": "planted %s" % state, "path": "python3 src/RimMandrake/Utils/stage_check.py run X --write"}
+    card = {st: RC.stage_on_card(RC.COMPLETE, "completed by program", reading(st), MOD)[0]
+            for st in ("GREEN", "RED", "STALE", "NOT RUN", RC.CNL)}
+    open_stays = RC.stage_on_card(RC.OPEN, "open", reading("GREEN"), MOD)[0]
+    plan_ok = {"state": "OK", "runs": {"FA1": "scene"}, "page": "live_plan.md"}
+    built_ok = {"state": MB.BUILT, "faults": [], "notes": [], "why": "ok"}
+    gates = {st: RC.live_gate(_TMP, MOD, fast_add=True, check="FA1", fx_plan=lambda _m: plan_ok,
+                              fx_built=lambda _m: built_ok, fx_stage=lambda _m, st=st: reading(st))
+             for st in ("GREEN", "RED", "NOT RUN")}
+    states = {c: (RC.COMPLETE, "planted") for c in RC.CARDS}
+    states["offline_build"] = RC.stage_on_card(RC.COMPLETE, "completed by program", reading("RED"), MOD)
+    states["_met"] = {}
+    card_gate = RC.live_gate(_TMP, MOD, fast_add=False, fx_states=lambda _m: states, fx_plan=lambda _m: plan_ok,
+                             fx_built=lambda _m: built_ok)
+    want = {"GREEN": RC.COMPLETE, "RED": RC.OPEN, "STALE": RC.OPEN, "NOT RUN": RC.OPEN, RC.CNL: RC.CNL}
+    return ok(card == want and open_stays == RC.OPEN
+              and gates["GREEN"]["state"] == RC.GATE_OPEN and gates["RED"]["state"] == RC.GATE_REFUSED
+              and gates["NOT RUN"]["state"] == RC.GATE_REFUSED and "stage_check.py run" in gates["RED"]["path"]
+              and card_gate["state"] == RC.GATE_REFUSED and card_gate["path"].startswith("python3 src/RimMandrake/Utils/stage_check.py run"),
+              "the-offline-stage-check-holds-the-offline-card-and-the-live-gate: card=%s open_stays=%s gates=%s card_gate=%s" % (
+                  card, open_stays, {k: v["state"] for k, v in gates.items()}, (card_gate["state"], card_gate["path"][:80])))
 
 
 def t_run_acts_reads_non_holder_writer():
@@ -6051,7 +6083,8 @@ def t_a_wait_for_a_game_reads_the_games():
 def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
-    tests = [t_a_wait_for_a_game_reads_the_games, t_completion_of_ignores_backward_moves, t_split_spend_by_cards_precomputes_intervals, t_read_states_caches_git_diff_per_commit, t_states_with_rereads_and_live_gate_avoid_redundant_reads, t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
+    tests = [t_a_wait_for_a_game_reads_the_games, t_completion_of_ignores_backward_moves, t_split_spend_by_cards_precomputes_intervals, t_read_states_caches_git_diff_per_commit, t_states_with_rereads_and_live_gate_avoid_redundant_reads,
+             t_the_offline_stage_check_holds_the_offline_card_and_the_live_gate, t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
              t_an_id_only_repair_does_not_hold_the_blind_look,
              t_bar_source_aliases_build_the_room, t_bar_source_labels_are_not_files,
              t_launchers_wait_for_the_report_card_switch,

@@ -527,9 +527,9 @@ def wrong_canopy_species_fails():
 
         def call(self, tool, **kw):
             if tool == "jawa/get_defs":
-                assert kw["defs"] == "ThingDef/Plant_TreePine", kw
+                assert kw["defs"] == "ThingDef/Plant_TreeSnagroot", kw
                 return {"success": True, "defs": [
-                    {"defName": "Plant_TreePine", "found": True, "label": "pine tree"}
+                    {"defName": "Plant_TreeSnagroot", "found": True, "label": "snagroot tree"}
                 ]}
             if tool == "jawa/set_plants":
                 self.planted = not kw["ops"].startswith("CLEAR:")
@@ -546,7 +546,7 @@ def wrong_canopy_species_fails():
                 return {"present": True, "shadeGrid": {"isDirectional": False, "shadowDirX": 0}, "cells": cells}
             raise AssertionError(tool)
 
-    for cause, expected in (("pine tree canopy", 0), ("oak canopy", 1)):
+    for cause, expected in (("snagroot tree canopy", 0), ("oak canopy", 1)):
         output = io.StringIO()
         with patch("northstar_driver.session.FastSession", return_value=contextlib.nullcontext(Grove(cause))), patch.object(
             sys, "argv", ["live_tree_crowns.py", "--cell", "60,60"]

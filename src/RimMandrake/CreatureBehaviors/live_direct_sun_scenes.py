@@ -755,7 +755,7 @@ if Suite is not None:
         call(s, "jawa/set_terrain_batch", ops="Sand:%d,%d,1,1" % sand)
         tree = (cx + 7, cz + 7)
         crop_open = (cx - 8, cz + 8)
-        call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1" % tree, growth=1.0)
+        call(s, "jawa/set_plants", ops="Plant_TreeSnagroot:%d,%d,1,1" % tree, growth=1.0)
         call(s, "jawa/set_plants", ops="Plant_Rice:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (crop_lee + crop_open), growth=0.3,
              clearFirst=False)
         looked(A.advance, s, RECOMPUTE)
@@ -1064,6 +1064,7 @@ if Suite is not None:
         return {"a": a, "b": b, "E": e}
 
     def watch_herd(s, kind, at, ticks=WATCH_TICKS):
+        # stage-check-ok: a herd of the animal kinds of HOT_HERDS, never a humanlike pawn
         sp = call(s, "jawa/spawn_pawn", kindDef=kind, x=at[0], z=at[1], faction="none", count=HERD)
         ids = [p.get("id") or p.get("thingId") for p in sp.get("pawns") or [] if isinstance(p, dict)]
         need(len(ids) == HERD, "the herd of %s did not spawn: %s" % (kind, json.dumps(sp)[:200]))
@@ -1094,7 +1095,8 @@ if Suite is not None:
         return {"dashed": dashed, "samples": sum(len(v) for v in jobs.values()), "jobs": {i: sorted(set(v)) for i, v in jobs.items()},
                 "seen": seen}
 
-    HOT_HERDS = ("Dromedary", "Deer", "Alpaca", "Muffalo")   # most heat-hardy first; Muffalo is the cold-adapted one
+    # most heat-hardy first; Muffalo is the cold-adapted one. Deer left (2026-12-13): Cherry Picker cuts its race.
+    HOT_HERDS = ("Dromedary", "Alpaca", "Muffalo")
 
     def open_sun_is_hot(s, pid):
         """The mod's own test of a dash's opportunity: RM_ShadeHop.OpenSunIsHot (felt open sun above the pawn's safe max)."""
@@ -1151,7 +1153,8 @@ if Suite is not None:
             looked(A.hold_sky_clear, s, "forest herd")
             assert_fixed_sun(s, E_HIGH)
             mi = call(s, "jawa/map_info")
-            got = watch_herd(s, "Deer", (int((mi.get("sizeX") or MAP_SIZE) / 2), int((mi.get("sizeZ") or MAP_SIZE) / 2)))
+            # Muffalo, not Deer: Cherry Picker cuts the Deer race (2026-12-13); the cold-adapted grazer is the hot one here
+            got = watch_herd(s, "Muffalo", (int((mi.get("sizeX") or MAP_SIZE) / 2), int((mi.get("sizeZ") or MAP_SIZE) / 2)))
             t._record("forest herd: %s" % got, got)
             need(got["samples"] > 0, "no census sample of the forest herd")
             need(got["dashed"], "no dash in the forest under a high sun in %d ticks (COULD NOT LOOK)" % WATCH_TICKS)
@@ -1997,7 +2000,7 @@ if Suite is not None:
                 lamp_cs = [(lee2[0], lee2[1] + 1), (lamp_open[0], lamp_open[1] + 1)]
                 call(s, "jawa/build_batch", ops="%s:%d,%d;%s:%d,%d;RM_ShadeTent:%d,%d" % (
                     (caster,) + w1 + (caster,) + w2 + tent), stuff="Steel", faction="player")
-                call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1" % tree, growth=1.0, clearFirst=False)
+                call(s, "jawa/set_plants", ops="Plant_TreeSnagroot:%d,%d,1,1" % tree, growth=1.0, clearFirst=False)
                 looked(A.advance, s, RECOMPUTE)
                 # Verify glow grid is untouched by cast shade (R_glow_untouched), before any lamp stands: a lit sun lamp
                 # lights the ground 14 cells around it above a low sun's sky glow, and the lamp row's lamp stands 10 cells
@@ -2053,7 +2056,7 @@ if Suite is not None:
                             tag, crop_def, rates["lamp"], rates["lamp_open"]))
                     last_crops = (slots, by_pos)    # the crop that still stands: the next sowing clears the one before
                 # Own-crown check: tree growth rate matches an unshaded tree (no self-shade inspect line)
-                tlist = call(s, "jawa/list_things", defName="Plant_TreePine", limit=10).get("things") or []
+                tlist = call(s, "jawa/list_things", defName="Plant_TreeSnagroot", limit=10).get("things") or []
                 tid = next((th.get("id") for th in tlist if (th.get("x"), th.get("z")) == tree), None)
                 need(tid is not None, "%s: wild tree missing" % tag)
                 t_lines = inspect_lines(s, tid)
@@ -2192,7 +2195,7 @@ if Suite is not None:
             call(s, "jawa/build_batch", ops="Wall:%d,%d;Wall:%d,%d;RM_ShadeTent:%d,%d;RM_LongShadeMast:%d,%d;SolarGenerator:%d,%d" % (
                 (c_roof[0], c_roof[1] - 1) + c_wall + c_tent + c_mast + m_pts[1]), stuff="Steel", faction="player")
             call(s, "jawa/set_roof_batch", ops="RoofConstructed:%d,%d,1,1" % c_roof)
-            call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (c_tree + c_lee), growth=0.8, clearFirst=False)
+            call(s, "jawa/set_plants", ops="Plant_TreeSnagroot:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (c_tree + c_lee), growth=0.8, clearFirst=False)
             sp = call(s, "jawa/spawn_pawn", kindDef="RM_Harrok", x=c_harrok[0], z=c_harrok[1], faction="player", count=1)
             need(sp.get("pawns"), "harrok failed to spawn")
             harrok = sp["pawns"][0].get("id") or sp["pawns"][0].get("thingId")
@@ -2410,7 +2413,7 @@ if Suite is not None:
             step_a = lambda: (sown.update(call(s, "jawa/set_plants", ops="Plant_Rice:%d,%d,1,1;Plant_Rice:%d,%d,1,1" % (
                                   c_band + c_open), growth=0.3, clearFirst=False)),
                               call(s, "jawa/build_batch", ops="Wall:%d,%d;RM_ShadeTent:%d,%d" % (c_wall + c_tent), stuff="Steel", faction="player"))
-            step_b = lambda: (call(s, "jawa/set_plants", ops="Plant_TreePine:%d,%d,1,1" % c_tree, growth=1.0, clearFirst=False),
+            step_b = lambda: (call(s, "jawa/set_plants", ops="Plant_TreeSnagroot:%d,%d,1,1" % c_tree, growth=1.0, clearFirst=False),
                               call(s, "jawa/build_batch", ops="SolarGenerator:%d,%d;SolarGenerator:%d,%d" % (
                                   (m_pts[2][0], m_pts[2][1] + 5) + (c_open[0], c_open[1] + 5)), stuff="Steel", faction="player"))
             (step_b() if second_order else step_a())

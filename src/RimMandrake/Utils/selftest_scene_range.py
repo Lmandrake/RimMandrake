@@ -61,7 +61,9 @@ class RangeTests(unittest.TestCase):
                 self.assertEqual(R.record_reading(out,spec(),'same')['state'],'REFUSED')
         self.assertEqual(R.rehearse(Game(),spec(),'same')['state'],'COMPLETE','measured FAIL remains a valid instrument run')
 
-    def test_rehearsal_stops_after_failed_restore(self):
+    def test_rehearsal_stops_only_on_a_fault_that_poisons(self):
+        """A restore whose load fails poisons every later read: the rehearsal stops and says so. A read that raises SITE
+        is recorded and the next scene is read from a fresh load of the saved range."""
         for fault in ('load','site','cancel'):
             class FailedRestore(Game):
                 def load(self,save):
@@ -77,10 +79,82 @@ class RangeTests(unittest.TestCase):
                 if fault=='cancel':
                     with self.assertRaises(KeyboardInterrupt):R.rehearse(game,spec(),'same')
                     self.assertEqual(sum(c[0]=='load' for c in game.calls),2)
-                else:
+                    self.assertEqual([c[1] for c in game.calls if c[0]=='read'],['quiet'])
+                elif fault=='load':
                     out=R.rehearse(game,spec(),'same');self.assertEqual(out['state'],'SITE')
-                    self.assertIn('restore' if fault=='load' else 'interfered',out['why'])
-                self.assertEqual([c[1] for c in game.calls if c[0]=='read'],['quiet'])
+                    self.assertIn('restore',out['why']);self.assertTrue(out['stopped']['poisoned'])
+                    self.assertEqual([c[1] for c in game.calls if c[0]=='read'],['quiet'])
+                else:
+                    out=R.rehearse(game,spec(),'same');self.assertEqual(out['state'],'INCOMPLETE')
+                    self.assertIsNone(out['stopped'])
+                    self.assertEqual([c[1] for c in game.calls if c[0]=='read'],['quiet','burn'])
+                    rows=[r for r in out['fault_list'] if r['phase']=='read']
+                    self.assertEqual([(r['scene'],r['class'],r['class_basis'],r['independent']) for r in rows],
+                                     [('quiet','SITE','named',True),('burn','SITE','named',True)])
+                    self.assertEqual(R.record_reading(out,spec(),'same')['state'],'REFUSED')
+
+    def test_one_rehearsal_records_every_staging_fault_and_goes_on(self):
+        """Every scene stages though an earlier one faulted; each fault carries its class; nothing faulted is read; the
+        record is never COMPLETE and never a fixture."""
+        class FaultyStages(Game):
+            def stage(self, scene, bay):
+                super().stage(scene, bay)
+                if scene['name'] == 'quiet':raise R.RangeFault('SITE: RM_Grellspine needs polluted ground')
+                raise ValueError('alias ls_cage_-1 is not letters, digits and _')
+        game = FaultyStages()
+        out = R.rehearse(game, spec(), 'same')
+        self.assertEqual([c[1] for c in game.calls if c[0] == 'stage'], ['quiet', 'burn'])
+        self.assertEqual([(r['scene'], r['phase'], r['class'], r['class_basis'], r['independent'], r['after'])
+                          for r in out['fault_list']],
+                         [('quiet', 'stage', 'SITE', 'named', True, []), ('burn', 'stage', 'HARNESS', 'default', True, [])])
+        self.assertEqual(out['state'], 'INCOMPLETE');self.assertIsNone(out['stopped'])
+        self.assertFalse(any(c[0] == 'read' for c in game.calls))
+        self.assertEqual(set(out['staged']), set())
+        self.assertIn('null_before_save', out);self.assertTrue(out['saved']['confirmed'])
+        self.assertEqual(R.record_reading(out, spec(), 'same')['state'], 'REFUSED')
+        self.assertEqual(R.record_reading(out, spec(), 'same', purpose='visit')['state'], 'REFUSED')
+        # One scene faults, the other stages and is read in the same pass.
+        class OneFaulty(Game):
+            def stage(self, scene, bay):
+                super().stage(scene, bay)
+                if scene['name'] == 'burn':raise R.RangeFault('MOD: the scorch plant refused its own soil')
+                return scene
+        game = OneFaulty();out = R.rehearse(game, spec(), 'same')
+        self.assertEqual([c[1] for c in game.calls if c[0] == 'read'], ['quiet'])
+        self.assertEqual([(r['scene'], r['class']) for r in out['fault_list']], [('burn', 'MOD')])
+        self.assertEqual(out['scenes']['burn']['faults'], ['not read: its staging faulted (fault_list)'])
+
+    def test_a_staging_fault_that_poisons_stops_and_says_so(self):
+        """A staging fault after which the game no longer answers (a dead game, a lost map) ends the rehearsal; the
+        record names the fault and the stop."""
+        class DeadAfterStage(Game):
+            dead = False
+            def stage(self, scene, bay):
+                super().stage(scene, bay);self.dead = True
+                raise RuntimeError('bridge connection reset')
+            def snapshot(self):
+                if self.dead:raise ConnectionError('the game does not answer')
+                return super().snapshot()
+        game = DeadAfterStage();out = R.rehearse(game, spec(), 'same')
+        self.assertEqual(out['state'], 'SITE');self.assertTrue(out['stopped']['poisoned'])
+        self.assertIn('could not be read after the staging fault of quiet', out['stopped']['why'])
+        self.assertEqual([c[1] for c in game.calls if c[0] == 'stage'], ['quiet'])
+        self.assertEqual([r['scene'] for r in out['fault_list']], ['quiet'])
+
+    def test_a_fault_that_leaves_an_interferer_makes_the_next_fault_dependent(self):
+        """A fault that leaves fire behind: the next scene's census shows it, so the next scene's faults are recorded
+        after the first, never as independent."""
+        class Burning(Game):
+            def stage(self, scene, bay):
+                super().stage(scene, bay)
+                if scene['name'] == 'quiet':self.state['fires'] = ['Fire1'];raise ValueError('torch spawned on the cast')
+                raise ValueError('second fault')
+            def load(self, save):
+                super().load(save);self.state = census()
+        out = R.rehearse(Burning(), spec(), 'same')
+        rows = [(r['scene'], r['phase'], r['independent'], r['after']) for r in out['fault_list']]
+        self.assertEqual(rows[:3], [('quiet', 'stage', True, []), ('burn', 'clear', False, [1]), ('burn', 'stage', False, [1])])
+
     def test_null_names_interferers(self):
         self.assertEqual(R.null_reading(census(), census())['state'], 'PASS')
         for key, name, value in [('fires', 'fire', ['Fire1']), ('hostiles', 'hostile', ['Raider1']),
@@ -299,9 +373,13 @@ class RangeTests(unittest.TestCase):
 
         game = BetweenSceneFireGame()
         record = R.rehearse(game, spec(), 'hash')
-        self.assertEqual(record['state'], 'SITE')
+        self.assertEqual(record['state'], 'INCOMPLETE')
         self.assertIn('between_scene_fire', record['why'])
-        self.assertEqual([call for call in game.calls if call[0] == 'read'], [('read', 'quiet')])
+        restore = [r for r in record['fault_list'] if r['phase'] == 'restore']
+        self.assertEqual((restore[0]['scene'], restore[0]['class']), ('quiet', 'SITE'))
+        # The next scene is read in the same pass, on a range whose null read dirty: its faults are not independent.
+        self.assertEqual([call for call in game.calls if call[0] == 'read'], [('read', 'quiet'), ('read', 'burn')])
+        self.assertEqual(R.record_reading(record, spec(), 'hash')['state'], 'REFUSED')
 
     def test_rehearsal_checks_the_null_interval_after_its_final_save(self):
         class FinalReloadFireGame(Game):
@@ -313,7 +391,8 @@ class RangeTests(unittest.TestCase):
 
         game = FinalReloadFireGame()
         record = R.rehearse(game, spec(), 'hash')
-        self.assertEqual(record['state'], 'SITE')
+        self.assertEqual(record['state'], 'INCOMPLETE')
+        self.assertEqual(record['null_after_final_load']['state'], 'SITE')
         self.assertIn('final_reload_fire', record['why'])
         self.assertEqual(R.record_reading(record, spec(), 'hash')['state'], 'REFUSED')
 
@@ -1454,9 +1533,9 @@ class RangeTests(unittest.TestCase):
         states = {card: (RC.COMPLETE, 'done') for card in RC.CARDS}
         plan = dict(state='OK', runs={'check': 'quiet'})
         with patch.object(RC, 'rehearsal_read', return_value=dict(state='REFUSED', why=['UNRUN quiet'], path='rehearse')):
-            red = RC.acceptance_gate('.', 'Example', fast_add=True, fx_plan=lambda m: plan)
+            red = RC.acceptance_gate('.', 'Example', fast_add=True, fx_plan=lambda m: plan, fx_stage=lambda m: {'state': 'GREEN', 'why': 'planted: the offline stage check reads GREEN', 'path': ''})
         with patch.object(RC, 'rehearsal_read', return_value=dict(state='OK', why=[])):
-            green = RC.acceptance_gate('.', 'Example', fast_add=True, fx_plan=lambda m: plan)
+            green = RC.acceptance_gate('.', 'Example', fast_add=True, fx_plan=lambda m: plan, fx_stage=lambda m: {'state': 'GREEN', 'why': 'planted: the offline stage check reads GREEN', 'path': ''})
         self.assertEqual(red['state'], RC.GATE_REFUSED)
         self.assertIn('UNRUN quiet', ' '.join(red['why']))
         self.assertEqual(green['state'], RC.GATE_OPEN)
@@ -1478,7 +1557,7 @@ class RangeTests(unittest.TestCase):
                  patch('live_plan.parse', return_value={'scenarios': spec()['scenes']}), \
                  patch.object(range_live, 'input_hash', return_value='same'), \
                  patch.object(range_live, 'record_path', return_value=root / 'rehearsal.json'):
-                result = RC.acceptance_gate(root, 'Example', fast_add=True, fx_plan=lambda mod: plan)
+                result = RC.acceptance_gate(root, 'Example', fast_add=True, fx_plan=lambda mod: plan, fx_stage=lambda m: {'state': 'GREEN', 'why': 'planted: the offline stage check reads GREEN', 'path': ''})
         self.assertEqual(result['state'], RC.GATE_REFUSED)
         self.assertEqual(result['path'],
                          'python3 src/RimMandrake/Utils/range_live.py rehearse Example --game <free-game>')
@@ -1776,8 +1855,8 @@ def t_test_rehearsal_continues_after_unread_scene():
     RangeTests('test_rehearsal_continues_after_unread_scene').debug()
 
 
-def t_test_rehearsal_stops_after_failed_restore():
-    RangeTests('test_rehearsal_stops_after_failed_restore').debug()
+def t_test_rehearsal_stops_only_on_a_fault_that_poisons():
+    RangeTests('test_rehearsal_stops_only_on_a_fault_that_poisons').debug()
 
 
 def main():
@@ -1790,7 +1869,7 @@ def main():
     t_test_fingerprint_changes()
     t_test_rehearsal_records_each_bar()
     t_test_rehearsal_continues_after_unread_scene()
-    t_test_rehearsal_stops_after_failed_restore()
+    t_test_rehearsal_stops_only_on_a_fault_that_poisons()
     t_test_failed_null_never_runs_scene()
     t_test_gate_requires_current_saved_rehearsals()
     t_test_interferer_refuses_before_stage()
