@@ -980,7 +980,7 @@ def t_about_read_waits_out_enomem():
 
 def t_a_committed_companion_tool_removal_deploys():
     r = subprocess.run([sys.executable, os.path.join(HERE, "..", "bridgetools", "selftest_build_deploy.py")],
-                       capture_output=True, text=True, timeout=300)     # a hang guard
+                       capture_output=True, text=True, timeout=120)  # budget: class=call
     check(r.returncode == 0 and "ok   committed_tool_removal_deploys_with_note" in r.stdout,
           "a-committed-companion-tool-removal-deploys: selftest_build_deploy.py (rc %d, %s)" % (
               r.returncode, (r.stdout + r.stderr)[-300:]))
