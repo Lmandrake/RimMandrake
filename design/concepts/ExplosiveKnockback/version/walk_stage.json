@@ -1,7 +1,7 @@
 {
   "mod": "ExplosiveKnockback",
   "why": "The walk of Explosive Knockback 0.3.0: one fresh quicktest map that src/RimMandrake/ExplosiveKnockback/walk_build.py builds on the release build of the small list (tier explosiveknockback_visit, which carries Ignition through RimMandrake: Baroque Biomes), with a station for each new or changed bar of 0.3.0 that his eye decides. blast_show_scales_with_damage and blast_smoke_and_soot_are_ignitions: a high-explosive shell beside an antigrain warhead, LIVE (countdowns that run when he presses play: the flash, fireball, shake and ripple last under 2 s and only a live blast shows them), AFTER and its START twin. blast_show_switches_off_clean: a sign, the Mod Settings screen is not on a map. landing_impact_survives_reload: a colonist thrown by a shell is in the air in this save and a second colonist stands where it comes down; the same throw played through before the save is its AFTER, with a START twin. On this list every blast carries impact factor 1, so the station shows a landing on a pawn across a reload; the zero-impact throw (a Kinetic Arms weapon, not on this list) is decided by T_LANDING_IMPACT_RELOAD_OFFLINE and sc_save_in_air. The 0.2.0 throw stations stand on the visit-4 walk save EK_V030_VISIT4_WALK_20261213 (21 stations, on ArchBig), unchanged in 0.3.0. No visit of 0.3.0 left a fault open (visit 4: strange_open 0). Rects are walk_build.py's on the quicktest's 250 x 250 map.",
-  "save": "EK_0.3.0_WALK_REBUILT_20261213_193944",
+  "save": "EK_0.3.0_WALK_REBUILT_20261214",
   "rebuild": {
     "why": "one fresh quicktest map, every station built by walk_build.py, which saves EK_0.3.0_WALK; the load step loads it back",
     "steps": [
@@ -35,8 +35,8 @@
         "Shell_HighExplosive",
         "Shell_AntigrainWarhead"
       ],
-      "look": "A high-explosive shell (west) and an antigrain warhead 26 cells east of it on bare soil, each with a countdown that runs only while the game plays.",
-      "test_now": "Put the view between the two and press play at speed 1. About 6 s in the shell goes off, about 16 s in the warhead. The warhead's flash, fireball, screen shake and ring of bent air are plainly bigger than the shell's, and it leaves the much wider crater. Each blast leaves one dark smoke and one soot on the ground, both Ignition's (it is on this list), never a second smoke or soot of Explosive Knockback's own. Load the save again to see it again."
+      "look": "A high-explosive shell (west) and an antigrain warhead 26 cells east of it on bare soil. Each carries an internal CompExplosive countdown timer with no on-map timer, bar or fuse marker while paused; the countdowns run only after you press play.",
+      "test_now": "Put the view between the two and press play at speed 1. About 6 s in the shell goes off, about 16 s in the warhead. The warhead's flash, fireball, screen shake and ring of bent air are plainly bigger than the shell's, and it leaves the much wider crater. Ignition (on this list) lays the single dark smoke and grey ash soot for Bomb blasts, never a second smoke or soot of Explosive Knockback's own. Load the save again to see it again."
     },
     {
       "number": 2,
@@ -50,8 +50,8 @@
         "RM_KnockbackBlastCrater_7Wide",
         "RM_KnockbackBlastCrater_20Wide"
       ],
-      "look": "The same two blasts, set off in the build and settled: the shell's crater beside the warhead's much wider one.",
-      "test_now": "Compare with station 3, the same site before the blasts. The warhead's crater is plainly the bigger; no vanilla blast mark lies under either, and no second soot of Explosive Knockback's own lies over Ignition's."
+      "look": "The same two blasts, set off in the build and settled: Explosive Knockback's small crater (surrounded by Ignition's scattered dark grey Filth_Ash soot blotches) beside the warhead's much wider crater.",
+      "test_now": "Compare with station 3, the same site before the blasts. The warhead's crater is plainly the bigger; no vanilla blast mark lies under either, and no second soot of Explosive Knockback's own lies over Ignition's ash (Ignition's blast hook currently handles Bomb and Flame rather than BombSuper, so only the HE shell carries Ignition's grey ash speckles)."
     },
     {
       "number": 3,
@@ -110,7 +110,7 @@
       "holds": [
         "Shell_HighExplosive"
       ],
-      "look": "Station 6 set up as it was before the shell: a shell and, two cells east of it, a colonist in the same flak armour where station 6's thrown colonist stood. It is another person (station 6's was thrown); nothing is armed. Station 6's second colonist is not here either: it was put on the landing cell while the first was in the air, as a colonist walking onto that cell would be.",
+      "look": "Station 6 set up as it was before the shell: a shell and, one cell east of it, a colonist in the same flak armour where station 6's thrown colonist stood. It is another person (station 6's was thrown); nothing is armed. Station 6's second colonist is not here either: it was put on the landing cell while the first was in the air, as a colonist walking onto that cell would be.",
       "test_now": "Nothing to press: this is the before picture of station 6."
     }
   ]

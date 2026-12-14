@@ -80,6 +80,9 @@ and the READY decision with a fake judge process and real small capture pictures
 - **the-look-runs-under-the-walk-hold.** The look needs no game and no entry in `judge_look_scenes.json`; it is routed
   as an offline judge (`judge_beside.look_route`, kind `walk_look`), so `pipe off game:<g>` for the user's walk does not
   refuse it.
+- **the-brief-exempts-walk-signboards.** The judge's brief exempts both the floating text signs and the walk's in-save
+  wooden signboard markers (`RM_StationSign`, carrying RimWorld's red forbidden X and `'norm'` quality label), so the
+  walk's own markers are never reported as stray or dropped items.
 
 ## The proof on the real tiles of 2026-12-13
 

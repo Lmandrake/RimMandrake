@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "052274951007b316960a245cf3d210794202c13a72599167de60c6363e5dad12",
+  "body_sha256": "7d5298064e70b1770f5f011a326aa063d693c6fec31b031c391ab791d11c5835",
   "reducer": 1,
   "shards": {
    "BACKFILL": 351426,
@@ -37,6 +37,7 @@
    "HOLDER.run-1797178606": 1211,
    "HOLDER.run-1797187506": 5220,
    "HOLDER.run-1797221847": 3980,
+   "HOLDER.run-1797230317": 1074,
    "JUDGE.judge-1794890427": 18837,
    "JUDGE.judge-1795437145": 6544,
    "JUDGE.judge-1795662842": 7876,
@@ -796,11 +797,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797221847",
-   "done": "in-game visit 5 on Steve3: 14 of 14 owed checks PASS, owed cases L1-NK1..3 stand on visit-1 PASS rows, walk save EK_0.3.0_WALK_REBUILT_20261213_193944 checked; pipeline fix a014e784a7 (game_lock inherited take); record a8ff502c061f",
-   "next": "Conductor: maturation.py advance ExplosiveKnockback --to pre_human --steward-confirms (exit met read on Archmagi)",
-   "ruled_out": "brown squares under burning vent gas are not EK (filed RIMMANDRAKE_IDENTIFY_BROWN_SQUARES_UNDER_BURNING_VENT_GAS)",
-   "ts": "2026-12-14T06:06:06Z"
+   "by": "HOLDER.run-1797230317",
+   "done": "walk_look_arrival_2 fixes: 1024px CraterLarge_1..3 for 14/20Wide scars; walk_build THROW_DX=1 + mid-arc step; walk_stage.json silent countdown, ash/crater wording, save bump; walk_look BRIEF wooden signboards; filed judge-error & Ignition BombSuper items",
+   "next": "Dispatch tick runs next walk-look unit on the new build",
+   "ruled_out": "Faults 7,10,11,12,13 are vanilla Core art/UI/noon shadows; Faults 3,6 blotches around HE crater are Ignition Filth_Ash (21 tiles), not EK soot",
+   "ts": "2026-12-14T07:07:24Z"
   },
   "decisions": {
    "bar:inv_items_teleport": {
@@ -996,7 +997,7 @@
     "ts": "2026-11-16T06:51:51Z"
    }
   },
-  "events": 961,
+  "events": 963,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -2635,7 +2636,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T06:40:24Z",
+   "last": "2026-12-14T07:07:24Z",
    "lease": "run-1797230317",
    "released": false,
    "token": 49
@@ -2696,6 +2697,7 @@
    "HOLDER.run-1797178606",
    "HOLDER.run-1797187506",
    "HOLDER.run-1797221847",
+   "HOLDER.run-1797230317",
    "JUDGE.judge-1794890427",
    "JUDGE.judge-1795437145",
    "JUDGE.judge-1795662842",

@@ -187,8 +187,10 @@ A part is wrong when the owner would say it looks off, for example:
 Report what you notice, not what you can explain: when your description of a part names something you could
 explain as maybe intended (an extra piece, a stub, a tuft, a different shade, a seam, a piece that shows from behind or
 under another, a joint unlike its neighbours), it is wrong: the owner decides what was intended, not you. Ordinary
-RimWorld art drawn as the base game draws it is not a fault. The floating text signs are the walk's own signs and
-are never a fault. Dirt, rubble, plants and terrain are not faults unless they hide the station's subject. A wish for a nicer colour or a better layout
+RimWorld art drawn as the base game draws it is not a fault. Both the floating text signs and the small wooden
+signboard markers on the ground (each carrying RimWorld's red forbidden X and a 'norm' quality label, placed as the
+walk's in-save signs) are the walk's own signs and are never a fault. Dirt, rubble, plants and terrain are not faults
+unless they hide the station's subject. A wish for a nicer colour or a better layout
 is not a fault: name only what looks wrong.
 
 Answer with only one JSON object and nothing else:

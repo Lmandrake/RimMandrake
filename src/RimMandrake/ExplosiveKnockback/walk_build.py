@@ -52,8 +52,10 @@ SCAR = "RM_KnockbackBlast"
 # warhead reaches another row
 SHOW_X, BIG_DX = 22, 26
 SHOW_Z = {"AFTER": 24, "START": 62, "LIVE": 100}
-# the throws: a shell and a colonist two cells east of it; three rows, each far outside the others' 2.9-cell blasts
-THROW_X, THROW_DX = 84, 2
+# the throws: a shell and a colonist one cell east of it (distance 1 from a 2.9-radius HE shell throws a 60 kg colonist
+# 3 cells, RM_KnockbackMath.ThrowCells calibration; distance 2 threw only 1 cell so the flyer overlapped the standing
+# colonist on walk_look arrival 2); three rows, each far outside the others' 2.9-cell blasts
+THROW_X, THROW_DX = 84, 1
 THROW_Z = {"AFTER": 24, "START": 62, "AIR": 100}
 # the countdowns of the LIVE site (CompExplosive.countdownTicksLeft, saved with the shell, one off each game tick): then
 # the shell's own wick (30-60 ticks for the shell, 60-120 for the warhead) burns before it goes off. Measured with 60 and
@@ -183,6 +185,20 @@ def main(argv):
                 return int(s[0]), int(s[-1])
         return None
 
+    def flight_ticks_of(fid):
+        """-> (ticksFlying, ticksFlightTime) as ints when both read as numbers, else (None, None)."""
+        vals = []
+        for path in ("ticksFlying", "ticksFlightTime"):
+            v = ((B.call("jawa/read_paths", of="thing:%s" % fid, path=path).get("values") or [{}])[0])
+            if v.get("state") == "ok" and isinstance(v.get("v"), (int, float, str)):
+                try:
+                    vals.append(int(float(v["v"])))
+                    continue
+                except (ValueError, TypeError):
+                    pass
+            return None, None
+        return vals[0], vals[1]
+
     def hurts(pid):
         """-> the pawn's hediffs as 'Bruise (Leg) 3.5', or None when jawa/pawn_get finds no such pawn (could not look)."""
         ps = B.call("jawa/pawn_get", pawn=pid).get("pawns") or []
@@ -279,6 +295,16 @@ def main(argv):
                 raise Died("thrown %s, standing %s" % (r["thrown_hurt"], r["standing_hurt"]))
             if not [h for h in r["standing_hurt"] if h.split()[0] in ("Bruise", "Crack")]:
                 raise Refused("throw at z %d: the landing bruised nobody: %s" % (z, r))
+        else:
+            # step the saved mid-air throw to the apex of its arc (walk_look arrival 2: saving at ticksFlying=1 left the
+            # flyer at ground height over its own shadow), keeping at least 4 ticks of margin before landing
+            flying, total = flight_ticks_of(fid)
+            if flying is not None and total is not None and total >= 6:
+                target = min(total // 2, total - 4)
+                step = target - flying
+                if step > 0:
+                    B.ticks(step)
+                    r.update(mid_air_step=step, ticks_flying=flying + step, ticks_flight_time=total)
         return r
 
     def show_site(z, armed):
@@ -385,7 +411,8 @@ def main(argv):
     except Refused as e:
         print("REFUSED %s" % e)
         rec["stations"] = stations
-        json.dump(rec, open(os.path.join(out, "walk_build.json"), "w"), indent=1)
+        with open(os.path.join(out, "walk_build.json"), "w", encoding="utf-8") as report:
+            json.dump(rec, report, indent=1)
         return 1
     src = "src/RimMandrake/ExplosiveKnockback/"
     show_in = [src + "Source/RM_KnockbackShow.cs", src + "Source/RM_KnockbackShowPlan.cs", src + "Defs"]
@@ -394,14 +421,15 @@ def main(argv):
     st = t_after.get("standing_hurt") or []
     signs = [
         ("B1", "Small and big blast, live", show_in, (SHOW_X, SHOW_Z["LIVE"]),
-         "A high-explosive shell and, 26 cells east, an antigrain warhead, each with a countdown that runs when you press "
-         "play: the shell goes off about 6 s in, the warhead about 16 s in (speed 1). The dark smoke after each blast is "
-         "Ignition's (on this list).",
+         "A high-explosive shell and, 26 cells east, an antigrain warhead, each with a hidden CompExplosive countdown "
+         "(no on-map timer, bar or fuse while paused) that runs when you press play: the shell goes off about 6 s in, "
+         "the warhead about 16 s in (speed 1). Ignition lays the smoke and grey ash soot (on this list).",
          "Is the warhead's blast plainly the bigger show in flash, fireball, shake, ripple and scar? One smoke, one soot "
          "(Ignition's), never doubled?"),
         ("B2", "Small and big blast AFTER", show_in, (SHOW_X, SHOW_Z["AFTER"]),
-         "The same two blasts, set off in the build and settled: the shell's crater beside the warhead's much wider one. "
-         "Compare with the START site (z %d)." % SHOW_Z["START"],
+         "The same two blasts, set off in the build and settled: Explosive Knockback's shell crater (with Ignition's "
+         "scattered grey Filth_Ash soot around it) beside the warhead's much wider crater. Compare with START (z %d)."
+         % SHOW_Z["START"],
          "Does the big scar read as the bigger blast? Any vanilla blast mark, or doubled soot?"),
         ("B2", "Small and big blast START", show_in, (SHOW_X, SHOW_Z["START"]),
          "As it stood before the blasts: the two shells; nothing is armed. The AFTER site is at z %d."
@@ -421,7 +449,7 @@ def main(argv):
                                           ", ".join(th) or "unhurt", ", ".join(st) or "unhurt"),
          "Compare with the colonists of the IN AIR site (z %d) once they land." % THROW_Z["AIR"]),
         ("T2", "Thrown onto a colonist START", throw_in, (THROW_X, THROW_Z["START"]),
-         "Set up as the AFTER site was before the shell: a colonist in flak armour two cells east of it (another person: the "
+         "Set up as the AFTER site was before the shell: a colonist in flak armour one cell east of it (another person: the "
          "AFTER site's was thrown); nothing is armed. The second colonist of the AFTER "
          "site (z %d) is not here: it was put on the landing cell while the first was in the air." % THROW_Z["AFTER"], ""),
     ]
@@ -456,7 +484,8 @@ def main(argv):
     note("recorded", LC.record(MOD, record_as, cells, root=REPO))
     rec["stations"] = stations
     rec["at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
-    json.dump(rec, open(os.path.join(out, "walk_build.json"), "w"), indent=1)
+    with open(os.path.join(out, "walk_build.json"), "w", encoding="utf-8") as report:
+        json.dump(rec, report, indent=1)
     print("BUILT %s: %d stations" % (save, len(stations)))
     return 0
 

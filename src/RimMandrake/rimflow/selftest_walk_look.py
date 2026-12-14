@@ -574,11 +574,25 @@ def t_the_stager_prints_ready_only_after_the_look():
     check("ready_is_printed_after_the_look", body.index("R.look()") < body.index('print("READY'))
 
 
+def t_the_brief_exempts_walk_signboards():
+    """The judge's brief exempts both the floating text signs and the walk's wooden signboard markers (RM_StationSign,
+    which carry RimWorld's red forbidden X and 'norm' quality label), while keeping the fault rules intact."""
+    brief = " ".join(WL.BRIEF.lower().split())
+    check("the_brief_exempts_walk_signboards",
+          "floating text signs" in brief and "wooden signboard" in brief and "forbidden x" in brief
+          and "'norm'" in brief and "never a fault" in brief,
+          "brief missing wooden signboard / red X / norm exemption")
+    check("the_brief_keeps_fault_rules",
+          "contradicts the look line" in brief and "ordinary rimworld art" in brief,
+          "brief lost core fault rules")
+
+
 def main():
     for t in (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
               t_an_absent_capture_is_a_staging_fault, t_the_judge_sees_only_the_pictures_and_the_lines,
               t_ready_only_with_every_verdict_and_no_fault, t_the_verdicts_are_written_beside_the_captures,
-              t_the_look_runs_under_the_walk_hold, t_the_stager_prints_ready_only_after_the_look):
+              t_the_look_runs_under_the_walk_hold, t_the_stager_prints_ready_only_after_the_look,
+              t_the_brief_exempts_walk_signboards):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run
