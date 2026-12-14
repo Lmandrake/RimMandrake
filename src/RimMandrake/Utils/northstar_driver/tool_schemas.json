@@ -208,6 +208,24 @@
    "required": [],
    "source": "csharp"
   },
+  "jawa/artboard_variants": {
+   "parameters": [
+    "dir",
+    "frames",
+    "h",
+    "layer",
+    "ppc",
+    "prefix",
+    "timeoutMs",
+    "uniqueMaterials",
+    "variants",
+    "w",
+    "x",
+    "z"
+   ],
+   "required": [],
+   "source": "csharp"
+  },
   "jawa/artifact_transfer": {
    "parameters": [
     "geneSource",
