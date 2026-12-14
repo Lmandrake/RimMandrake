@@ -380,11 +380,32 @@ def t_pool_reuse_skips_a_clone_that_borrows_another_clone():
             if dest.exists() and not borrower.exists():
                 dest.rename(borrower)
             alternates.write_text(store_line)
-            rec: dict = {}
-            reused = sc.pool_reuse(dest, rec=rec)
+            reused = sc.pool_reuse(dest)
             check(reused == dest, f"pool-reuse-skips-a-clone-that-borrows-another-clone: one that borrows the store is: {reused}")
-            check(rec.get("reused_from") == str(borrower) and rec.get("reused_alternates") == [str(store / "objects")],
-                  f"pool-reuse-records-the-clone-it-renamed: the use record names the source and its alternates: {rec}")
+
+
+def t_pool_reuse_records_the_clone_it_renamed():
+    """A reuse names the clone it renamed and that clone's alternates on its uses.jsonl record."""
+    with tempfile.TemporaryDirectory(prefix="pool_record_") as tmp:
+        base = Path(tmp)
+        store = base / "store.git"
+        git(base, "init", "-q", "--bare", "-b", "main", str(store))
+        root = base / "pool"
+        root.mkdir()
+        source = root / "warm-source"
+        git(base, "clone", "-q", "--shared", str(store), str(source))
+        dest = root / "next"
+        rec: dict = {}
+        with patch.dict(os.environ, {"RM_OBJSTORE": str(store)}), patch.object(sc, "pool_root", return_value=root), \
+                patch.object(sc, "pool_state_files", return_value=[]), \
+                patch.object(sc, "clone_idle_s", return_value=0), \
+                patch.object(sc, "clone_in_use", return_value=False), patch.object(sc, "clone_unpushed", return_value=[]), \
+                patch.object(sc, "refresh"), patch.object(sc, "git"), patch.object(sc, "shed"), \
+                patch.object(sc, "set_identity"):
+            reused = sc.pool_reuse(dest, rec=rec)
+        check(reused == dest and rec.get("reused_from") == str(source)
+              and [os.path.realpath(x) for x in rec.get("reused_alternates", [])] == [os.path.realpath(store / "objects")],
+              f"pool-reuse-records-the-clone-it-renamed: the use record names the source and its alternates: {rec}")
 
 
 def main() -> int:
@@ -394,7 +415,8 @@ def main() -> int:
               t_a_reading_under_the_floor_is_a_breach,
               t_a_reused_clone_sheds_what_the_last_run_left, t_pool_reuse_sheds_the_clone,
               t_the_sense_reading_walks_few_clones_a_pass, t_pool_reuse_respects_an_item_named_by_the_old_path,
-              t_reuse_ignores_archive_tags, t_pool_reuse_skips_a_clone_that_borrows_another_clone):
+              t_reuse_ignores_archive_tags, t_pool_reuse_skips_a_clone_that_borrows_another_clone,
+              t_pool_reuse_records_the_clone_it_renamed):
         try:
             t()
         except Exception as e:  # noqa: BLE001  a test that raises is a red, named
