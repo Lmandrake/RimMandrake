@@ -1,6 +1,7 @@
 """Offline staging checks; the mod's gameplay bars and checks are unchanged."""
 import unittest
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -218,6 +219,15 @@ class RotationPlan(unittest.TestCase):
                 col = [by_pair[(g, r)] for r in S.FACINGS]
                 self.assertEqual(len({c['x'] for c in col}), 1, (grid['line'], g))
                 self.assertTrue(all(a['z'] < b['z'] for a, b in zip(col, col[1:])), (grid['line'], g))
+
+    def test_smelter_facings_use_the_onboarded_def_for_each_grade(self):
+        table = ET.parse(S.MOD / 'Defs/MachineLines/MachineLines_WreckedMachines.xml')
+        row = table.find("./RimMandrake.WreckedMachines.RM_MachineLineDef[key='smelter']")
+        self.assertIsNotNone(row)
+        grid = next(grid for grid in S.plan(250, 250) if grid['line'] == 'smelter')
+        for cell in grid['cells']:
+            with self.subTest(grade=cell['grade'], facing=cell['rotation']):
+                self.assertEqual(cell['def'], row.findtext(cell['grade']))
 
     def test_grid_rects_disjoint_and_clear_of_sign_and_colonist(self):
         grids = S.plan(250, 250)
