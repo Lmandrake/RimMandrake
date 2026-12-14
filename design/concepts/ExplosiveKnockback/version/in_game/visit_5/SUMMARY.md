@@ -42,3 +42,9 @@ strange_open: 0
 savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\EK_0.3.0_WALK_REBUILT_20261213_193944.rws
 exit_met: true
 ```
+
+## What the pipeline's reader says (maturation.py next ExplosiveKnockback)
+- On SteveDesktop (22:01 PST): refused exit_met and build_match only because the walk build and the savegame are read on Archmagi ("the walk build is read on archmagi, where he walks; this is stevedesktop").
+- On Archmagi (~/rm/dispatch at 3e4c2ef3e0, which holds this visit's landing 2c174fc163; 22:03 PST): "exit tests passing: order, version, hold, road_back_items, exit_met, build_match, unrun_run"; "in-game visit 5: ... exit met: 68 of 68 in-game checks PASS on checked sites; ... strange things all explained or filed; savegame C:\Users\Mandrake\...\EK_0.3.0_WALK_REBUILT_20261213_193944.rws"; refused only steward_confirms (none in the request). The Conductor advances with --steward-confirms.
+- The pipeline fix a014e784a7: fresh_reader.py read reported "No paths need a fresh read." No mod fix was made, so fix_reviews.jsonl is not owed.
+- Steve3's bridge released 22:05 PST; Steve3 left running on the release build, tier explosiveknockback_visit.
