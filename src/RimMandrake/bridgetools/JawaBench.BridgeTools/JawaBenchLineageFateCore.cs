@@ -22,13 +22,18 @@ namespace JawaBench.BridgeTools
         internal static string Fate(IList<JawaLineageEvent> own)
         {
             if (own == null || own.Count == 0) return "UNRECORDED";
+            // A whole consumption ends this stack's lineage even if part of it went elsewhere earlier.
+            // Its nested destroy can be journalled first or missing.
+            var whole = own.LastOrDefault(e => e.whole && (e.kind == "absorb" || e.kind == "ingest"));
+            if (whole != null)
+                return (whole.kind == "absorb" ? "absorbedInto:" : "eatenBy:") + whole.otherId;
+
             var absorb = own.LastOrDefault(e => e.kind == "absorb");
             var ingest = own.LastOrDefault(e => e.kind == "ingest");
             var destroy = own.LastOrDefault(e => e.kind == "destroy");
-            // A whole consumption links the ingest or absorb to the destroy whatever their order (the engine's is destroy
-            // first); a partial one links only to a destroy that came after it.
-            return absorb != null && (absorb.whole || destroy != null && destroy.seq > absorb.seq) ? "absorbedInto:" + absorb.otherId
-                 : ingest != null && (ingest.whole || destroy != null && destroy.seq > ingest.seq) ? "eatenBy:" + ingest.otherId
+            // Preserve the partial-event fallback when a later destroy is recorded.
+            return absorb != null && destroy != null && destroy.seq > absorb.seq ? "absorbedInto:" + absorb.otherId
+                 : ingest != null && destroy != null && destroy.seq > ingest.seq ? "eatenBy:" + ingest.otherId
                  : destroy != null ? "destroyed:" + destroy.destroyMode
                  : "gone-after:" + own[own.Count - 1].kind;
         }

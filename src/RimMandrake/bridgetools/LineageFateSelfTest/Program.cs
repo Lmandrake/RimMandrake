@@ -30,6 +30,8 @@ internal static class Program
         Want("partial_ingest_then_destroyed_later", "eatenBy:Col1", Ev(5, "ingest", "Col1"), Ev(8, "destroy", mode: "Vanish"));
         Want("partial_merge_then_burned", "absorbedInto:Meat3", Ev(5, "absorb", "Meat3"), Ev(8, "destroy", mode: "KillFinalize"));
         Want("partial_ingest_destroy_before_is_not_eaten", "destroyed:Vanish", Ev(5, "destroy", mode: "Vanish"), Ev(6, "ingest", "Col1"));
+        Want("partial_merge_then_whole_ingest", "eatenBy:Col1",
+             Ev(5, "absorb", "Meal2"), Ev(8, "destroy", mode: "Vanish"), Ev(9, "ingest", "Col1", whole: true));
         Want("plain_destroy", "destroyed:KillFinalize", Ev(5, "split", "Meal2"), Ev(6, "destroy", mode: "KillFinalize"));
         Want("detached_and_gone", "gone-after:detach", Ev(5, "detach"));
         Want("no_events", "UNRECORDED");

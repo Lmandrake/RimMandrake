@@ -28,20 +28,26 @@ CORE = "JawaBenchLineageFateCore.cs"
 TOOL = "JawaBenchSituationalTools.cs"
 UNITS = ("meal_eaten_whole_engine_order", "stack_merged_whole_engine_order", "whole_meal_with_events_between",
          "whole_meal_destroy_not_journalled", "partial_ingest_then_destroyed_later", "partial_merge_then_burned",
-         "partial_ingest_destroy_before_is_not_eaten", "plain_destroy", "detached_and_gone", "no_events")
+         "partial_ingest_destroy_before_is_not_eaten", "partial_merge_then_whole_ingest", "plain_destroy", "detached_and_gone", "no_events")
 
 
 def source_findings(bridge):
     """The tool reads its fate from the core, and both postfixes mark a whole consumption."""
     code = (bridge / TOOL).read_text(encoding="utf-8-sig")
     need = {
-        "the tool takes its fate from JawaBenchLineageFateCore.Fate": "JawaBenchLineageFateCore.Fate(",
         "the ingest postfix marks a meal eaten whole": "whole: __instance.Destroyed)",
         "the absorb postfix marks a stack merged whole": "whole: other.Destroyed)",
         "a meal eaten whole counts its whole stack": "__instance.Destroyed ? __state.I0",
         "the event row carries whole": "e.whole",
     }
-    return [why for why, text in need.items() if text not in code]
+    findings = [why for why, text in need.items() if text not in code]
+    if not re.search(
+        r"if\s*\(t == null\)\s*\{\s*fate\s*=\s*JawaBenchLineageFateCore\.Fate\([^;]+\);\s*"
+        r"results\.Add\(new\s*\{\s*id,\s*found\s*=\s*false,\s*fate\s*,",
+        code,
+    ):
+        findings.append("the missing-item response uses the fate returned by JawaBenchLineageFateCore.Fate")
+    return findings
 
 
 def units(bridge):
