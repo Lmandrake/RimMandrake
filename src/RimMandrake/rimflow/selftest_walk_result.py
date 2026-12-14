@@ -98,7 +98,7 @@ def t_walk_result_records_not_passed(tmp):
     rec = M.load(root, MOD)
     got = json.load(open(wpath(root))) if os.path.isfile(wpath(root)) else {}
     check(r.get("ok") and rec["stage"] == "his_walk" and got.get("verdict") == "not_passed"
-          and got.get("fix") == [FIX_A, FIX_B] and got.get("pick") == [PICK] and got.get("next_version") == [NEXT]
+          and all(got.get(key) == value for key, value in lists().items())
           and got.get("owner_said", {}).get("tsn") == str(RELEASE) and os.path.isfile(wpath(root, ext="md"))
           and got.get("to") == "his_walk" and r.get("path") == M.rel(MOD, M.walk_result_rel(2)),
           "walk-result-records-not-passed", {"ok": r.get("ok"), "stage": rec["stage"], "file": got,

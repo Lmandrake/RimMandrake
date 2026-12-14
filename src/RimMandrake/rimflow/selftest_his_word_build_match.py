@@ -91,6 +91,17 @@ def run_case(root, block, what):
                                            "older-or-launched-word-leaves-build-match-refused",
                                            "move-records-checks-standing-on-his-word"))
     S.write_visit(root, P, 1, off_build="hash", off_build_all=True, block=block)
+    opened = M._ts(M.ingame_openings(M.load(root, P))[1])
+    between = int(opened) + 10
+    summary = os.path.join(M.mod_dir(root, P), "version", "in_game", "visit_1", "SUMMARY.md")
+    os.utime(summary, (between + 10, between + 10))
+    tsn = between * 10**9
+    with open(os.path.join(root, "infrastructure", "state", "ledger", "events", "OWNER.jsonl"), "a") as f:
+        f.write(json.dumps({"seat": "OWNER", "event": "note", "id": "SELFTEST", "tsn": tsn,
+                            "byCard": "Pyrelands → My ok: walk the current build"}) + "\n")
+    mid = "OWNER:%d" % tsn
+    old.append((refused_on(M.evaluate(root, P, "pre_human", steward=STEWARD, owner=mid), "build_match"),
+                "%s: his event after opening but before the newest evidence still refuses build_match" % what))
     bm = M.read_ingame_exit(root, P, 1).get("build_match")
     owed = list(bm["rerun"]) if bm else []
     new.append((not block or bool(owed), "the fixture of %s owes checks to run (%d)" % (what, len(owed))))
@@ -124,17 +135,18 @@ def run_case(root, block, what):
     rec_.append((bool(line) and all(line in o for o in out.values()),
                  "%s: maturation.py show and next print that line" % what))
     rec_.append((bool(line) and line in S.read(root, P, "journal.md"), "%s: the move's journal entry carries it" % what))
-    run_walk_case(root, what)
+    run_walk_case(root, what, mid)
 
 
-def run_walk_case(root, what):
+def run_walk_case(root, what, mid):
     """At pre_human (moved there on his word): the clause walk_checks_stand of the move to his_walk."""
     new, old, other, rec_ = (RESULTS[k] for k in WALK)
     wo = M.walk_owed(root, P)
     new.append((bool(wo["owed"] or wo["why"]), "the fixture of %s at pre_human owes checks or cannot read them (%s)"
                 % (what, wo)))
     for owner, who in ((None, "no OWNER event"), (OLDER, "his event older than the visit"),
-                       (LAUNCHED, "a launched run's OWNER event")):
+                       (LAUNCHED, "a launched run's OWNER event"),
+                       (mid, "his event after opening but before the newest evidence")):
         old.append((refused_on(M.evaluate(root, P, "his_walk", owner=owner), "walk_checks_stand"),
                     "%s, %s: walk_checks_stand refuses" % (who, what)))
     r = M.evaluate(root, P, "his_walk", owner=NEWER)

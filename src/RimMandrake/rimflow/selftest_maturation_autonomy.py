@@ -215,26 +215,37 @@ def live_steward_checks(root):
     preflight steward (rm-detached-bench-rimmandrake-steward-gimmesomeslack-prefl-1795220569, systemd active) read
     PAUSED steward_spent 24 min into its run, with an un-pause line that would launch a second steward beside it."""
     briefs = lambda w: [x[1] for x in w.launched if x[0] == "brief"]   # noqa: E731
+    concept(root, "LiveStewardPreflight", {"version/preflight.json": {
+        "version": "0.1.0", "verdict": "refuse", "refusals": [{"check": "fixture", "route": "stage 2"}]}})
     for stage, facts in (("in_game", lambda: ingame("A", "exit not met", why=["sc_ruins reads FAIL"])),
                          ("preflight", lambda: {"mod": "A", "stage": "preflight", "version": "0.1.0", "live_units": [],
                                                 "owed": "steward", "exit": {"state": "not_met", "why": ["-"]}})):
         fresh_state()
-        w = World({"A": facts()})
-        rd, g = run(w, ["A"], root)
-        first = g("A").get("decision")
+        mod = "A" if stage == "in_game" else "LiveStewardPreflight"
+        w = World({mod: dict(facts(), mod=mod)})
+        rd, g = run(w, [mod], root)
+        first = g(mod).get("decision")
         units = [x for x in briefs(w)]
-        w.facts["A"]["live_units"] = ["rm-fake-%d" % len(w.launched)]
-        rd, g = run(w, ["A"], root, now=CLOCK + 600)
-        ok(g("A").get("decision") != "steward_spent" and g("A").get("klass") == "wait" and len(briefs(w)) == len(units),
+        launched = len(units) == 1 and len(w.launched) == 1 and g(mod).get("klass") == "launch"
+        ok(launched, "live steward (%s): the first tick starts exactly one steward (read %s, %s)"
+           % (stage, first, w.launched))
+        if not launched:
+            continue
+        state_path = Path(os.environ["RM_MATURATION_DISPATCH_DIR"]) / "state.json"
+        booked = json.loads(state_path.read_text(encoding="utf-8"))["mods"][mod].get("steward") or {}
+        units_booked = [run["unit"] for run in booked.values() if run.get("unit")]
+        ok(units_booked == ["rm-fake-1"], "live steward (%s): the tick books the launched unit" % stage)
+        w.facts[mod]["live_units"] = units_booked
+        rd, g = run(w, [mod], root, now=CLOCK + 600)
+        ok(g(mod).get("decision") != "steward_spent" and g(mod).get("klass") == "wait" and len(briefs(w)) == len(units),
            "live steward (%s): its own unit live a tick later reads wait, never PAUSED steward_spent, no second launch "
-           "(first %s, read %s/%s: %s; briefs %d -> %d)" % (stage, first, g("A").get("klass"), g("A").get("decision"),
-                                                            str(g("A").get("status"))[:100], len(units), len(briefs(w))))
-        w.facts["A"]["live_units"] = []
-        rd, g = run(w, ["A"], root, now=CLOCK + 1200)
-        if units:
-            ok(g("A").get("decision") == "steward_spent",
-               "live steward (%s): once it ended unmoved the state is spent as before (read %s)" % (
-                   stage, g("A").get("decision")))
+           "(first %s, read %s/%s: %s; briefs %d -> %d)" % (stage, first, g(mod).get("klass"), g(mod).get("decision"),
+                                                            str(g(mod).get("status"))[:100], len(units), len(briefs(w))))
+        w.facts[mod]["live_units"] = []
+        rd, g = run(w, [mod], root, now=CLOCK + 1200)
+        ok(g(mod).get("decision") == "steward_spent" and len(briefs(w)) == 1,
+           "live steward (%s): once it ended unmoved the state is spent without another launch (read %s)"
+           % (stage, g(mod).get("decision")))
 
 
 def launch_retry_checks(root):

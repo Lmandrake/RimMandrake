@@ -2610,8 +2610,9 @@ def submit_main():
                 f.write(cwas)
 
         ro = os.path.join(root, "_readonly")
-        os.makedirs(ro)
-        os.chmod(ro, 0o500)
+        # A regular file cannot host a refusal store, even when the suite runs as root.
+        with open(ro, "w", encoding="utf-8"):
+            pass
         try:
             os.environ["RM_REFUSAL_DIR"] = ro
             r, s, _ = try_advance("unwritable store")
@@ -2626,7 +2627,6 @@ def submit_main():
             ok(rc == 0 and moved, "a passing move whose count cannot be written still stands, exit 0 (rc=%s, %s)"
                % (rc, M.load(root, "SpineTestMod")["stage"]))
         finally:
-            os.chmod(ro, 0o700)
             os.environ["RM_REFUSAL_DIR"] = store
 
         # ---- the pass path, counted: a pass row keeps the family's history from being all-refused ---------------

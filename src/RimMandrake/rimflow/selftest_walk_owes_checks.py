@@ -722,8 +722,8 @@ def t_a_late_verdict_after_the_exit_holds_one_decision_across_three_ticks():
         out.append(not wo["why"] and sorted(wo["owed"]) == sorted(run) == want)
         out.append(walk_build.called == (not kept))
         now = M.load(tr.root, MOD)
-        out.append(len(set(decisions)) == 1 and now["stage"] == was["stage"] == "pre_human"
-                   and len(now["moves"]) == len(was["moves"]) if kept else decisions[0][0] == "autovisit")
+        expected = ("cards_open", (), ()) if kept else ("autovisit", CHECKS, (MOD,))
+        out.append(decisions == [expected] * 3 and now == was)
     return all(x is True for x in out), out
 
 
