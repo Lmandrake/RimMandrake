@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-10-31-0807-58f0d565",
+ "record_path": "conversations/2026-10-31-0807-58f0d565.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T00:02:03-0800",
+   "seconds": 1305.2,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "0afaeeba2ac8961f7a0df3c812174909aad66724f272baa3bad1d18752ddb25d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"I stopped the game with the runner's `rw_game.sh down`. The next proof job, J20261031T082007Z-c775d5, cold-started and came back DONE with 12 PASS and 7 UNMEASURED, which released the brake.\", \"line\": 132},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Two native game crashes hit SteveDesktop back to back at 07:30 and 07:35 UTC, and the third run never got a map. I'm reading the stacks to see whether this is the mod or the machine.\", \"line\": 45},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The filler restarted on its own with J20261031T082759Z-f63063, so the lane is RUNNING. Closing the item and publishing the ledger.\", \"line\": 118}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 80,\n    \"hardware\": 20,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Test lane recovery\",\n    \"Damaged game process reuse\",\n    \"Queued proof jobs\",\n    \"Suspected hardware instability\",\n    \"Worker recovery gap\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The filler restarted on its own with J20261031T082759Z-f63063, so the lane is RUNNING. Closing the item and publishing the ledger.\",\n      \"line\": 118\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Bad RAM or CPU is my leading guess, but there are no hardware error (WHEA) events, no memory test has ever been run, and software causes aren't ruled out.\",\n      \"line\": 139\n    }\n  ],\n  \"project_state\": \"The automated test lane was restored by restarting a damaged game process, while suspected machine instability and a worker recovery defect remained unresolved.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9c766a18c5de8c2feac8e68bbff06e2ac7b45c11041e9ccda6d4cb39e0072081",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I stopped the game with the runner's `rw_game.sh down`. The next proof job, J20261031T082007Z-c775d5, cold-started and came back DONE with 12 PASS and 7 UNMEASURED, which released the brake.",
+    "line": 132
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two native game crashes hit SteveDesktop back to back at 07:30 and 07:35 UTC, and the third run never got a map. I'm reading the stacks to see whether this is the mod or the machine.",
+    "line": 45
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The filler restarted on its own with J20261031T082759Z-f63063, so the lane is RUNNING. Closing the item and publishing the ledger.",
+    "line": 118
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "Test lane recovery",
+   "Damaged game process reuse",
+   "Queued proof jobs",
+   "Suspected hardware instability",
+   "Worker recovery gap"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The filler restarted on its own with J20261031T082759Z-f63063, so the lane is RUNNING. Closing the item and publishing the ledger.",
+    "line": 118
+   },
+   {
+    "who": "agent",
+    "text": "Bad RAM or CPU is my leading guess, but there are no hardware error (WHEA) events, no memory test has ever been run, and software causes aren't ruled out.",
+    "line": 139
+   }
+  ],
+  "project_state": "The automated test lane was restored by restarting a damaged game process, while suspected machine instability and a worker recovery defect remained unresolved."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T00:02:03-0800",
+ "seconds": 1305.2,
+ "state": "good"
+}

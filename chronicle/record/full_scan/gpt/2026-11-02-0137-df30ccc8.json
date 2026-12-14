@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-02-0137-df30ccc8",
+ "record_path": "conversations/2026-11-02-0137-df30ccc8.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T00:49:53-0800",
+   "seconds": 896.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "3b768f9f56649acfe00741dd2d4e940e085bc22c7790879ce01bace7682812b2",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The re-review of the wave-80 fixes found two more bugs, and part 2 found two others. All four are fixed and their selftests pass:\", \"line\": 335},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The dirty set is still not empty, and each wave's fixes keep turning up new bugs in the files it just touched.\", \"line\": 333},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Wave 78 is done and published as `5348ce4e40`.\", \"line\": 94}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 7,\n    \"testing_and_debugging\": 3,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Repeated code review waves\",\n    \"Agent pipeline repairs\",\n    \"Ledger corruption and locking\",\n    \"Art decision remapping\",\n    \"FlowWorks definition fixes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Fresh AGENT FOUNDRY window from a fleet launch, boot or account switch: nobody typed this.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The dirty set is still not empty, and each wave's fixes keep turning up new bugs in the files it just touched.\",\n      \"line\": 333\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All four files stay dirty until a fresh full review passes them.\",\n      \"line\": 341\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Not verified:** I didn't run the selftests. `run_selftests.py --only check_config_errors` errored because the argument must name a test file, so that run proved nothing.\",\n      \"line\": 375\n    }\n  ],\n  \"project_state\": \"Automated review waves fixed many pipeline bugs but kept finding more, leaving the review backlog open while two published FlowWorks fixes still awaited game verification.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "94da61376e93ae7374afecdcb9a8edb376dc18c844a04906920432f319666e62",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The re-review of the wave-80 fixes found two more bugs, and part 2 found two others. All four are fixed and their selftests pass:",
+    "line": 335
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The dirty set is still not empty, and each wave's fixes keep turning up new bugs in the files it just touched.",
+    "line": 333
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Wave 78 is done and published as `5348ce4e40`.",
+    "line": 94
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 7,
+   "testing_and_debugging": 3,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Repeated code review waves",
+   "Agent pipeline repairs",
+   "Ledger corruption and locking",
+   "Art decision remapping",
+   "FlowWorks definition fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Fresh AGENT FOUNDRY window from a fleet launch, boot or account switch: nobody typed this.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The dirty set is still not empty, and each wave's fixes keep turning up new bugs in the files it just touched.",
+    "line": 333
+   },
+   {
+    "who": "agent",
+    "text": "All four files stay dirty until a fresh full review passes them.",
+    "line": 341
+   },
+   {
+    "who": "agent",
+    "text": "**Not verified:** I didn't run the selftests. `run_selftests.py --only check_config_errors` errored because the argument must name a test file, so that run proved nothing.",
+    "line": 375
+   }
+  ],
+  "project_state": "Automated review waves fixed many pipeline bugs but kept finding more, leaving the review backlog open while two published FlowWorks fixes still awaited game verification."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T00:49:53-0800",
+ "seconds": 896.0,
+ "state": "good"
+}
