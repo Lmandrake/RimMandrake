@@ -11,7 +11,9 @@
     user_at_keyboard: 'at the keyboard', user_by_phone: 'by phone', user_away: 'away'};
   const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   /* inline markdown the records use: `code` and **bold**, on already-escaped text */
-  const md = s => h(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  const md = s => h(s).replace(/`([^`]+)`|\*\*((?:`[^`]+`|[^*])+)\*\*/g,
+    (_, code, bold) => code !== undefined ? `<code>${code}</code>`
+      : `<b>${bold.replace(/`([^`]+)`/g, '<code>$1</code>')}</b>`);
 
   document.head.insertAdjacentHTML('beforeend', `<style id="RM_STYLE">
 :root{--bg:#1c140e;--panel:#2a1d14;--panel2:#22170f;--line:#4d3828;--ink:#f1e5d5;--dim:#bba68d;--accent:#e9a352;

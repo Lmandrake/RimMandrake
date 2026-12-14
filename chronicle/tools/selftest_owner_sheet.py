@@ -5,7 +5,8 @@
   the form   the page's level texts are FORM.md's own words
   blind      the built page carries no reader's name or rating outside the records' own text
   export     only a complete rating becomes owner/<record>.json in the readers' shape; a cleared rating loses its file
-Run: python3 chronicle/tools/selftest_owner_sheet.py   (exit 0 = pass)"""
+Run: python3 chronicle/tools/selftest_owner_sheet.py   (exit 0 = pass)
+Add --browser to exercise the renderer and sidecar with Playwright and Chromium installed."""
 import json
 import os
 import re
@@ -22,6 +23,54 @@ def check(ok, what):
     print(("PASS " if ok else "FAIL ") + what)
     if not ok:
         fails.append(what)
+
+
+def check_browser(sheet, dec, rid):
+    from http.server import ThreadingHTTPServer
+    from threading import Thread
+
+    from playwright.sync_api import expect, sync_playwright
+
+    sys.path.insert(0, os.path.dirname(OS.TEMPLATE))
+    import serve_sheet
+
+    serve_sheet.Ctx.sheet = sheet
+    serve_sheet.Ctx.root = os.path.dirname(sheet)
+    serve_sheet.Ctx.store = serve_sheet.DecisionsFile(dec)
+    serve_sheet.Ctx.token = ""
+    with ThreadingHTTPServer(("127.0.0.1", 0), serve_sheet.Handler) as server:
+        thread = Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch()
+                page = browser.new_page()
+                page.goto(f"http://127.0.0.1:{server.server_port}/")
+                row = page.locator(f'.row[data-id="{rid}"]')
+                for mood in OS.MOODS:
+                    row.locator(f'[data-rm="mood"][data-k="{mood}"][value="1"]').check()
+                row.locator('[data-rm="share"][data-k="pipeline"]').fill("100")
+                with page.expect_response(lambda r: r.request.method == "POST"
+                                          and r.url.endswith("/decisions"), timeout=5000) as saved:
+                    row.locator('[data-rm="pres"][value="user_away"]').check()
+                check(saved.value.ok, "the sidecar accepted the form save")
+                with open(dec, encoding="utf-8") as fh:
+                    stored = json.load(fh)["decisions"].get(rid, {})
+                check(stored.get("decision") == "rated" and stored.get("rating") == {
+                    "moods": dict.fromkeys(OS.MOODS, 1), "work_kind": {"pipeline": 100},
+                    "presence": "user_away",
+                }, "the sidecar saved the rating and its rated decision")
+                page.reload()
+                expect(row.locator("[data-rm-status]")).to_have_text("✓ rated")
+                expect(row.locator('[data-rm="mood"][value="1"]:checked')).to_have_count(4)
+                expect(row.locator('[data-rm="share"][data-k="pipeline"]')).to_have_value("100")
+                expect(row.locator('[data-rm="pres"][value="user_away"]')).to_be_checked()
+                rendered = page.evaluate("RM.recordHtml({text: 'Literal `**bold**` and **bold**'})")
+                check("<code>**bold**</code> and <b>bold</b>" in rendered,
+                      "inline code preserves literal bold markers")
+        finally:
+            server.shutdown()
+            thread.join()
 
 
 pk = OS.pick()
@@ -62,6 +111,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check(all(it.get("prefill") is None for it in items), "nothing is pre-filled")
     doc = json.load(open(dec, encoding="utf-8"))
     check(doc["decisions"] == {} and doc["reviewStatus"]["state"] == "prefill", "the decisions file starts empty")
+    if "--browser" in sys.argv:
+        check_browser(sheet, dec, recs[0]["id"])
     with open(dec, "w") as fh:
         fh.write('{"decisions": {"x": {}}}')
     OS.build(pk, out_dir=tmp, declare=False)
@@ -92,6 +143,20 @@ with tempfile.TemporaryDirectory() as tmp:
         json.dump({"decisions": rows}, fh)
     OS.export(dec, tmp)
     check(not os.path.exists(os.path.join(tmp, a + ".json")), "a cleared rating loses its exported file")
+
+    # A replacement pick may exclude a record whose previous export is still on disk.
+    rows[a] = {"decision": "rated", "rating": full}
+    with open(dec, "w", encoding="utf-8") as fh:
+        json.dump({"decisions": rows}, fh)
+    OS.export(dec, tmp)
+    unrelated = os.path.join(tmp, "distance.json")
+    with open(unrelated, "w", encoding="utf-8") as fh:
+        json.dump({"summary": True}, fh)
+    with open(os.path.join(tmp, "pick.json"), "w", encoding="utf-8") as fh:
+        json.dump(dict(pk, records=recs[1:]), fh)
+    OS.export(dec, tmp)
+    check(not os.path.exists(os.path.join(tmp, a + ".json")), "a record dropped from the pick loses its export")
+    check(os.path.exists(unrelated), "export preserves unrelated JSON")
 
 check(OS.check_rating(full) == [], "a complete rating has nothing missing")
 check(OS.check_rating({"moods": {}, "work_kind": {"other": 100}, "presence": "user_away"}) == OS.MOODS[:],

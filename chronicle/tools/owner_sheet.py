@@ -38,6 +38,7 @@ FORM = os.path.join(REPO, "chronicle", "record", "FORM.md")
 TEMPLATE = os.path.expanduser("~/.claude/skills/review-sheets/assets/sheet_template.html")
 NONART = os.path.join(REPO, "src", "RimMandrake", "Utils", "art", "nonart_sheet.py")
 SHEET = "rate_ten"
+EXPORT_SOURCE = "chronicle/record/calibration/owner/%s.decisions.json" % SHEET
 SEED = 20261213
 SIZE = 10
 MIN_DIFFER = 5
@@ -319,7 +320,8 @@ def export(dec_path, out_dir):
     file, so a deleted test rating leaves nothing behind. -> one line saying what was exported."""
     doc = json.load(open(dec_path, encoding="utf-8"))
     pk_path = os.path.join(out_dir, "pick.json")
-    pk = json.load(open(pk_path, encoding="utf-8")) if os.path.exists(pk_path) else {"records": []}
+    has_pick = os.path.exists(pk_path)
+    pk = json.load(open(pk_path, encoding="utf-8")) if has_pick else {"records": []}
     paths = {r["id"]: r["path"] for r in pk["records"]}
     rated, cant, partial = [], [], []
     for rid in paths:
@@ -329,7 +331,7 @@ def export(dec_path, out_dir):
         if row.get("decision") == "rated" and not miss:
             out = {"reader": "owner", "record": rid, "record_path": paths[rid], "form_version": 1,
                    "rated_at": row.get("decidedAt") or row.get("at"), "note": row.get("note") or "",
-                   "from": "chronicle/record/calibration/owner/%s.decisions.json" % SHEET,
+                   "from": EXPORT_SOURCE,
                    "rating": reader_shape(rid, paths[rid], row["rating"])}
             with open(f, "w", encoding="utf-8") as fh:
                 json.dump(out, fh, indent=1, ensure_ascii=False)
@@ -342,6 +344,18 @@ def export(dec_path, out_dir):
             cant.append(rid)
         elif row.get("rating"):
             partial.append("%s (%s)" % (rid, ", ".join(miss)))
+    for entry in os.scandir(out_dir) if has_pick else ():
+        rid, ext = os.path.splitext(entry.name)
+        if ext != ".json" or rid in paths or not entry.is_file(follow_symlinks=False):
+            continue
+        try:
+            with open(entry.path, encoding="utf-8") as fh:
+                old = json.load(fh)
+        except ValueError:
+            continue
+        if (isinstance(old, dict) and old.get("reader") == "owner"
+                and old.get("record") == rid and old.get("from") == EXPORT_SOURCE):
+            os.remove(entry.path)
     return ("owner export: %d rated, %d can't rate, %d unfinished%s, %d untouched, from %s"
             % (len(rated), len(cant), len(partial), (": " + "; ".join(partial)) if partial else "",
                len(paths) - len(rated) - len(cant) - len(partial), dec_path))

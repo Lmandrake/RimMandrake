@@ -120,6 +120,9 @@ def check_distance_from_owner():
             fails.append("share distance %r / %r (want 0.0 / 10.0)" % (pr["near"]["share_points"], pr["far"]["share_points"]))
         if (pr["near"]["presence_same"], pr["far"]["presence_same"]) != (2, 1):
             fails.append("presence agreement %r / %r (want 2 / 1)" % (pr["near"]["presence_same"], pr["far"]["presence_same"]))
+        overall = (pr["near"]["overall"], pr["far"]["overall"])
+        if overall != (0.0, round((0.5 / 3 + 10 / 100) / 2, 3)):
+            fails.append("overall distance %r does not weight moods and shares equally" % (overall,))
         if d["nearest"] != {"moods": ["near"], "shares": ["near"], "overall": ["near"]}:
             fails.append("nearest %r (want near on all three)" % d["nearest"])
         if "nearest reader: near" not in out.getvalue():

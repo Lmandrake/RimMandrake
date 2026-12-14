@@ -26,6 +26,8 @@ sys.path.insert(0, str(HERE))
 import scaled_review_gate as SG  # noqa: E402
 import sheet_live_guard as LIVE  # noqa: E402
 
+ITEMS_RE = re.compile(r'<script id="ITEMS"[^>]*>(.*?)</script>', re.S)
+ITEM_REF_KEYS = {"thumb", "img", "src", "pic", "image", "href"}
 KIND_RE = re.compile(r'<meta name="sheet-kind" content="([^"]*)">')
 SKILL_ASSETS = Path.home() / ".claude" / "skills" / "review-sheets" / "assets"
 VALID_STATES = {"prefill", "ruled"}
@@ -44,7 +46,7 @@ def declare(html: str) -> str:
 
 
 def _items(html: str):
-    m = re.search(r'<script id="ITEMS"[^>]*>(.*?)</script>', html, re.S)
+    m = ITEMS_RE.search(html)
     if not m:
         return None
     try:
@@ -66,8 +68,20 @@ FFAR_REF_RE = re.compile(r"""(?:\b(?:src|href|srcset|poster|data)\s*=\s*["']?|ur
                          r"""[^"'\s)>]*biome_ffar""", re.I)
 
 
+def _item_points_into_ffar(obj) -> bool:
+    if isinstance(obj, dict):
+        return any(
+            (key.lower() in ITEM_REF_KEYS and isinstance(value, str) and "biome_ffar" in value.lower())
+            or _item_points_into_ffar(value)
+            for key, value in obj.items()
+        )
+    if isinstance(obj, list):
+        return any(_item_points_into_ffar(value) for value in obj)
+    return False
+
+
 def points_into_ffar(html: str) -> bool:
-    return bool(FFAR_REF_RE.search(html))
+    return bool(FFAR_REF_RE.search(ITEMS_RE.sub("", html))) or _item_points_into_ffar(_items(html))
 
 
 def verify(sheet: Path, decisions: Path) -> tuple[bool, str]:
