@@ -112,10 +112,16 @@ Before: `rimflow bridge who` 5.0 s for ArchBig, 1.8 s for ArchSmall.
   `driver_lock.acquire` (what `rimflow bridge take` calls) reads HELD with its purpose; `host_guard.py release` frees it;
   `host_guard.py status` reads a claim made here.
 - **each-hold-leaves-a-history-line.** Each new hold of game g, by any door, appends one JSON line (`take`: seat,
-  purpose, generation, holder pid and host) to `<g's lock>.holds.jsonl`, and its release one more (`release`, with
+  purpose, generation, holder pid and host, and the `role_unit` and `clone` of the run that took it) to
+  `<g's lock>.holds.jsonl`, and its release one more (`release`, with
   `held_s`); a re-entrant claim adds none; a history that cannot be written never refuses the take. Past 4 MB the file
   moves to `.holds.jsonl.1`. (2026-12-13: the lock kept only its current holder, so three days of holds could be
   rebuilt only as a lower bound; RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE.)
+- **a-span-of-the-hold-history-is-read-or-said-unread.** `driver_lock.holds(path, since, until)` gives the history
+  lines of one span, oldest first, or None when the span cannot be read: no lock path, no history, a line or time it
+  cannot read, or a history whose first line is later than `since`. An empty list means no take or release in the
+  span. Its reader is `left_open_continue.no_game` (RIMMANDRAKE_A_VISIT_WHOSE_DRIVER_ENDED_BECAUSE_NO_GAME_WAS).
+  Test: the `history:` cases of `selftest_driver_lock.py`.
 - **release-frees-only-this-process-trees-hold.** `release` of another tree's live hold exits 75 and touches nothing;
   `--force "<why>"` cuts it; the holder or a child of it releases its own; a free game reads `already FREE`, exit 0.
 - **a-query-answers-under-100-ms.** On quiet WSL, `game_lock.py query a` takes under 100 ms as a fresh command.

@@ -1732,6 +1732,150 @@ def t_an_offline_fixer_whose_item_needs_the_game_starts_no_continuation():
           "rc %d %s %s" % (r.returncode, str(got)[:200], r.stderr[-300:]))
 
 
+# ---------------------------------------------------------------- a visit driver with no free game
+# DirectSun visit 2, 2026-12-13: continuation 1 (...1797217044) of RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_VISIT_TWO_RUN_TWO
+# started 6:57 PM PST with ArchBig and ArchSmall both held, could not rehearse, landed nothing in 4 minutes, and the
+# landed guard closed the chain for good (RIMMANDRAKE_A_VISIT_WHOSE_DRIVER_ENDED_BECAUSE_NO_GAME_WAS).
+DS_ITEM = "RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_VISIT_TWO_RUN_TWO"
+NO_GAME = ("LEFT OPEN: Rehearsal 9 did not run: ArchBig and ArchSmall were both held, and the brief says not to wait "
+           "for a game.")
+
+
+def game_gates(holds=None, free=(["ArchSmall"], None)):
+    """Gates of a visit driver's continuation: it landed nothing; `holds` is the hold history of its games in its life
+    ({shown game: rows, or None when unread}); `free` is the free-game reading now."""
+    g = Gates().as_dict()
+    g["landed"] = lambda rec, now: (0, "0 work commit(s) naming %s on origin/main" % rec["item"], [])
+    g["holds"] = lambda rec, since, until: dict({"ArchBig": [], "ArchSmall": []} if holds is None else holds)
+    g["games"] = lambda rec: free
+    return g
+
+
+def ds_run(at, **extra):
+    first = make_run(item=DS_ITEM, at=at - 97000)
+    return make_run(item=DS_ITEM, at=at, model="sonnet", continued_from=first["unit"], continue_root=first["unit"],
+                    continue_root_item=DS_ITEM, continue_n=1, **extra)
+
+
+def ds_plan(rec, gates):
+    return LOC.plan(rec, {"state": "doing", "notes": [dict(note(NO_GAME, rec["at"] + 240), id=DS_ITEM)]}, {},
+                    now=rec["at"] + 700, gates=gates)
+
+
+def take(at, unit=None, clone=None, seat="BENCH"):
+    row = {"event": "take", "at": DH.iso(at), "seat": seat, "purpose": "a test hold"}
+    if unit:
+        row["role_unit"] = unit
+    if clone:
+        row["clone"] = clone
+    return row
+
+
+def t_a_continuation_that_had_no_game_is_not_landed_nothing():
+    """A visit driver's continuation that landed no work commit, took no game in its life, and had no game free for it
+    is carried on (when a game frees); one that took a game, or had one free that nobody else took, is the alarm as
+    before; a hold history that cannot be read keeps the alarm."""
+    base = T0 + 97000
+    rec = ds_run(base)                                    # launched before the game gate: no reading at its launch
+    p = ds_plan(rec, game_gates())
+    check("a-continuation-that-had-no-game-is-not-landed-nothing: no game in its life, launched before the gate -> "
+          "continued", p["act"] == "continue" and "no game" in str(p.get("no_game")), str(p))
+    rec = ds_run(base + 1000)
+    p = ds_plan(rec, game_gates({"ArchBig": [], "ArchSmall": [take(base + 1100, unit=rec["unit"])]}))
+    check("a-continuation-that-had-no-game-is-not-landed-nothing: it took ArchSmall and landed nothing -> the alarm",
+          p["act"] == "alarm" and "landed no work commit" in p["why"] and "ArchSmall" in str(p.get("game")), str(p))
+    rec = ds_run(base + 2000, clone="/home/x/clones/ds.det")
+    p = ds_plan(rec, game_gates({"ArchBig": [take(base + 2100, clone="/home/x/clones/ds.det/")], "ArchSmall": []}))
+    check("a-continuation-that-had-no-game-is-not-landed-nothing: a take from its own clone is its own -> the alarm",
+          p["act"] == "alarm", str(p))
+    rec = ds_run(base + 3000)
+    p = ds_plan(rec, game_gates({"ArchBig": [take(base + 3100)], "ArchSmall": []}))
+    check("a-continuation-that-had-no-game-is-not-landed-nothing: a take no run is named on may be its own -> the alarm",
+          p["act"] == "alarm" and "not attributed" in str(p.get("game")), str(p))
+    rec = ds_run(base + 4000, continue_games_free=["ArchBig"])
+    p = ds_plan(rec, game_gates())
+    check("a-continuation-that-had-no-game-is-not-landed-nothing: ArchBig free at its launch, nobody took it -> the "
+          "alarm", p["act"] == "alarm" and "ArchBig" in str(p.get("game")), str(p))
+    rec = ds_run(base + 5000, continue_games_free=["ArchBig"])
+    p = ds_plan(rec, game_gates({"ArchBig": [take(base + 5060, unit="rm-detached-bench-another-1", clone="/home/y")],
+                                 "ArchSmall": []}))
+    check("a-continuation-that-had-no-game-is-not-landed-nothing: the game free at its launch was taken by another "
+          "run first -> continued", p["act"] == "continue" and "ArchBig" in str(p.get("no_game")), str(p))
+    rec = ds_run(base + 6000)
+    p = ds_plan(rec, game_gates({"ArchBig": None, "ArchSmall": []}))
+    check("a-continuation-that-had-no-game-is-not-landed-nothing: a hold history it could not read keeps the alarm",
+          p["act"] == "alarm" and "could not be read" in str(p.get("game")), str(p))
+
+
+def t_an_in_game_continuation_starts_only_when_a_game_is_free():
+    """The continuation step of an in-game run launches only when a game it may take is free, and records the free
+    games; with none free it waits (no skip); a reading it could not make is a named no; other runs never read games."""
+    base = T0 + 105000
+    rec = ds_run(base)
+    g = game_gates(free=([], "no game it may take is free (ArchBig: HELD by BENCH; ArchSmall: HELD by BENCH)"))
+    p = ds_plan(rec, g)
+    r = DH.read_record(rec["unit"])
+    r["continue_plan"] = p
+    DH.write_record(r)
+    del LAUNCHES[:]
+    res = LOC.run(rec["unit"], now=base + 730, launch_fn=fake_launch, gates=g, reader=open_reader("doing"))
+    saved = DH.read_record(rec["unit"])
+    check("an-in-game-continuation-starts-only-when-a-game-is-free: none free -> no launch, a wait on the game",
+          not LAUNCHES and (saved.get("continue_waits") or {}).get("on") == "game" and not saved.get("continue_skipped")
+          and "free game" in res.get("why", ""), "%s %s" % (res, saved.get("continue_waits")))
+    res = LOC.run(rec["unit"], now=base + 800, launch_fn=fake_launch, gates=game_gates(), reader=open_reader("doing"))
+    x = (LAUNCHES[0].get("extra") or {}) if LAUNCHES else {}
+    check("an-in-game-continuation-starts-only-when-a-game-is-free: a free game -> launched, the free games recorded",
+          len(LAUNCHES) == 1 and x.get("continue_games_free") == ["ArchSmall"], "%s %s" % (res, x))
+    rec = ds_run(base + 1000)
+    p = ds_plan(rec, game_gates())
+    r = DH.read_record(rec["unit"])
+    r["continue_plan"] = p
+    DH.write_record(r)
+    del LAUNCHES[:]
+    res = LOC.run(rec["unit"], now=base + 1730, launch_fn=fake_launch, reader=open_reader("doing"),
+                  gates=game_gates(free=(None, "ArchBig: COULD NOT LOOK: the lock is UNREADABLE")))
+    check("an-in-game-continuation-starts-only-when-a-game-is-free: a reading it could not make -> no launch, named",
+          not LAUNCHES and "COULD NOT LOOK" in res.get("why", "") and not DH.read_record(rec["unit"]).get("continue_waits"),
+          str(res))
+    other = make_run(at=base + 2000)
+    p = LOC.plan(other, {"state": "claimed", "notes": [note(LEFT, base + 2500)]}, {}, now=base + 2700,
+                 gates=Gates().as_dict())
+    r = DH.read_record(other["unit"])
+    r["continue_plan"] = p
+    DH.write_record(r)
+    del LAUNCHES[:]
+
+    def never(rec):
+        raise AssertionError("an offline run read the games")
+    res = LOC.run(other["unit"], now=base + 2730, launch_fn=fake_launch, reader=open_reader(),
+                  gates=dict(Gates().as_dict(), games=never))
+    check("an-in-game-continuation-starts-only-when-a-game-is-free: a run that is not in-game reads no game",
+          len(LAUNCHES) == 1 and "continue_games_free" not in (LAUNCHES[0].get("extra") or {}), str(res))
+    # the account plan's timed pass kicks a run that waits on the game only once a game is free
+    import control as C
+    kicks = []
+
+    class Ran:
+        returncode, stdout, stderr, refused, why = 0, "", "", False, ""
+    w = ds_run(base + 3000)
+    r = DH.read_record(w["unit"])
+    r.update(continue_plan=ds_plan(w, game_gates()), continue_waits={"at": base + 3700, "why": "game: none", "on": "game"})
+    DH.write_record(r)
+    real, C.launch_unit = C.launch_unit, lambda argv, spec, **k: kicks.append(spec) or Ran()
+    try:
+        LOC.kick_waiting(base + 3760, plan_dir=_plan_dir("plan_game1", {"state": "none", "at": DH.iso(base + 3760)}),
+                         gates=game_gates(free=([], "no game it may take is free (ArchBig: HELD)")))
+        check("an-in-game-continuation-starts-only-when-a-game-is-free: the timed pass does not kick it while no game "
+              "is free", not [k for k in kicks if k["unit"].startswith(w["unit"])], str(kicks))
+        LOC.kick_waiting(base + 3820, plan_dir=_plan_dir("plan_game2", {"state": "none", "at": DH.iso(base + 3820)}),
+                         gates=game_gates())
+        check("an-in-game-continuation-starts-only-when-a-game-is-free: the timed pass kicks it once a game is free",
+              [k["unit"] for k in kicks if k["unit"].startswith(w["unit"])] == [w["unit"] + "-continue"], str(kicks))
+    finally:
+        C.launch_unit = real
+
+
 def main():
     for t in (test_open_with_note, test_closed, test_lane, t_a_continuation_that_landed_is_continued_without_a_count,
               t_a_continuation_that_landed_nothing_is_an_alarm, test_capped, test_killed_voided, test_gates,
@@ -1761,7 +1905,9 @@ def main():
               t_finish_continues_a_restart_killed_run, t_the_tick_finishes_a_restart_killed_run_at_once,
               t_a_run_that_ended_its_own_work_starts_no_continuation,
               t_an_offline_fixer_whose_item_needs_the_game_starts_no_continuation,
-              t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows):
+              t_the_first_line_of_a_relaunch_brief_says_what_the_record_shows,
+              t_a_continuation_that_had_no_game_is_not_landed_nothing,
+              t_an_in_game_continuation_starts_only_when_a_game_is_free):
         try:
             t()
         except Exception as e:  # noqa: BLE001

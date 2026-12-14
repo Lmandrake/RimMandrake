@@ -1,6 +1,6 @@
 # BOUNDARY: what a detached run's end does with an item it left open, Design Version 0.1.0
 
-Code: `src/RimMandrake/rimflow/left_open_continue.py` (`plan`, `recheck`, `run`, `alarm`, `landed`, `read_states`) and
+Code: `src/RimMandrake/rimflow/left_open_continue.py` (`plan`, `recheck`, `run`, `alarm`, `landed`, `read_states`, `no_game`, `free_games`, `game_gate`, `kick_waiting`) and
 `detached_helper.owed_close` / `detached_helper.finish` / `detached_helper.restart_kill` / `detached_helper.boot_facts`
 (`src/RimMandrake/rimflow/detached_helper.py`), and `maturation_dispatch.reap_dead` / `maturation_dispatch.slow_chores`
 for a run that a machine restart killed.
@@ -37,6 +37,11 @@ The continuation's shared switch promise and test are on the [report-card bounda
 - **a-commit-that-does-not-name-its-item.** `landed` counts only commits whose subject names the run's item or its
   chain's first item. A run that publishes its work under other subjects reads as having landed nothing, and its next
   continuation is the alarm.
+- **a-free-game-lost-to-a-pipe-hold.** `no_game` reads lock takes only. A game that was free at a continuation's launch
+  and was then closed by his pipe hold (`pipe off game:<g>`), not taken, reads as a game the run had: it stays the
+  alarm.
+- **a-game-of-another-machine.** A run whose record names another machine's game cannot read that game here: its
+  continuation step reads "could not be read" (a named no), and `no_game` keeps the alarm.
 - **a-long-segment-that-publishes-nothing.** A continuation that works for its whole life without one publish (a
   long live pass, all of it unpublished) reads as having landed nothing, and its next continuation is the alarm.
 
@@ -129,6 +134,24 @@ The continuation's shared switch promise and test are on the [report-card bounda
   be read is the same alarm, its why naming it UNMEASURED. A chain's first run is not a continuation and is continued
   once whatever it landed. A stuck continuation climbs the effort ladder instead (the ladder's own end is the
   Conductor), and a context reload is never held by this guard.
+- **a-continuation-that-had-no-game-is-not-landed-nothing.** An in-game run (its item names `IN_GAME_VISIT` or
+  `IN_GAME_ACCEPTANCE`: a visit's driver or share) needs a game for its work. A continuation of one that landed no work
+  commit is not the alarm when it had no game in its whole life (`no_game`): the hold history of every game it may take
+  (`driver_lock.holds`) holds no take of its own in its life (its `role_unit` or its clone; a take that names no run may
+  be its own), and no game was free for it: its launch read none free (`continue_games_free`), or each game it read
+  free was taken by another holder before it ended, or it was launched before that reading existed. It is continued,
+  and its continuation step waits for a free game. A continuation that took a game, or had a free game that no other
+  holder took, and landed nothing stays the alarm; so does one whose hold history cannot be read. The alarm's plan
+  carries that reading in `game`. (2026-12-13: DirectSun's continuation 1, `...1797217044`, started at 6:57 PM PST with
+  ArchBig and ArchSmall both held, wrote "Rehearsal 9 did not run", landed nothing, and the alarm closed the visit's
+  chain; the tick then read `visit_unfinished` until the Conductor's hand.)
+- **an-in-game-continuation-starts-only-when-a-game-is-free.** The continuation step (`recheck`, last) of an in-game
+  run on its own item launches only when a game it may take is free (`free_games`: the game its record or launch names,
+  else every game of this machine; free by `game_lock.query`, not kept for another mod's visit, this machine not
+  closed). It records the free games on the new run (`continue_games_free`). With none free it writes `continue_waits`
+  on `game` and launches nothing; the tick's carry step (`carry`, which answers `waits`) or the account plan's timed
+  pass (`kick_waiting`, which kicks it only when a game is free) starts it later. A reading it could not make is a
+  named no (no launch, no wait). A run that is not in-game reads no game.
 - **an-alarm-whose-log-write-failed-is-retried.** When the Conductor-log write fails, the record does not get
   `continue_alarm`, so the next pass raises the alarm again; the step's answer is `alarm_failed`, with the cause.
 - **the-run-end-note-carries-no-spend-sentence.** `finish`'s item note quotes the run's result text with every spend

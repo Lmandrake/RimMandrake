@@ -2,7 +2,7 @@
 
 Code: `src/RimMandrake/rimflow/maturation_dispatch.py` (the `visit_unfinished` branch of `decide_ingame`, `last_driver`,
 `carry_step`, `carry_on_act`, the `visit_last` fact of `add_ingame`, `visit_games`), `src/RimMandrake/rimflow/left_open_continue.py`
-(`carry`, the `carry` command, the fresh header's clone line), `src/RimMandrake/rimflow/detached_helper.py`
+(`carry`, `before_game_rule`, `replan`, the `carry` command, the fresh header's clone line), `src/RimMandrake/rimflow/detached_helper.py`
 (`continuation_restore`, `restore_continued_bundle`), `src/RimMandrake/Utils/maturation_now.py` (`runs_for_mods`) and
 `src/RimMandrake/rimflow/list_dispatch.py` (the free-game take of a live check or a judge).
 Line: `RIMMANDRAKE_CARRY_STOPPED_VISIT_ON_BY_TICK_RESTORE_ITS_BUNDLE`. Tests: each promise has a test of its name in
@@ -70,6 +70,14 @@ one command's answer, and the tests give those as fixtures built from the record
   a game (`bridge_held` with `games_full`, or `driver_busy`). A game such a visit waits for is left to the tick, and the
   lane's row says which visit it waits behind. A reading that cannot be read leaves the lane free to take the game, and
   the row says that it could not look.
+- **the-carry-step-plans-a-dead-continuation-again.** A driver's record whose plan is the landed guard's alarm with no
+  `game` reading (written before `no_game` existed, `before_game_rule`) is planned again once by the carry step
+  (`replan`: `plan_again` with the step's gates), and the new plan is written to the record with the old one in
+  `continue_replanned`. A driver that had no game is then carried on: its step answers `waits` while no game is free
+  (the row reads `carry_waits`) and starts its continuation when one is. A driver that held a game stays the alarm,
+  and its plan now holds a `game` reading, so no later step plans it again. (DirectSun visit 2, 2026-12-13: the chain
+  of `...1797120349` ended at continuation 1 for no free game; the tick read `visit_unfinished` from 9:25 PM PST, and
+  `maturation_dispatch.py clear DirectSun` did not lift it; RIMMANDRAKE_A_VISIT_WHOSE_DRIVER_ENDED_BECAUSE_NO_GAME_WAS.)
 
 ## What stays
 

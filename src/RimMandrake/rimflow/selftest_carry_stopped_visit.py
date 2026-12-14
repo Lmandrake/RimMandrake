@@ -81,7 +81,7 @@ def ls_record(**kw):
 def gates(**kw):
     g = {"paused": lambda m: None, "held": lambda m: None, "not_advancing": lambda m: None,
          "voided": lambda u: True, "blocked": lambda s: None, "stopped": lambda u: STOP,
-         "ticket_switch": lambda rec, item: None}
+         "ticket_switch": lambda rec, item: None, "games": lambda rec: (["ArchBig"], None)}
     g.update(kw)
     return g
 
@@ -339,10 +339,83 @@ def t_a_free_game_goes_first_to_a_waiting_visit():
           % rows["A"].get("visit_games"))
 
 
+DS = "DirectSun"
+DS_ITEM = "RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_VISIT_TWO_RUN_TWO"
+D0 = "rm-detached-bench-rimmandrake-drive-directsun-in-game-visi-1797120349"
+D1 = "rm-detached-bench-rimmandrake-drive-directsun-in-game-visi-1797217044"
+D_ALARM = {"unit": D1, "item": DS_ITEM, "act": "alarm",
+           "why": "continuation 1 of %s landed no work commit, so the next one does not start: 0 work commit(s) naming "
+                  "%s on origin/main between 2026-12-13 06:57 PM PST and 2026-12-13 07:01 PM PST" % (DS_ITEM, DS_ITEM)}
+D_NOTE = {"event": "note", "id": DS_ITEM, "ts": "2026-12-14T03:01:00Z", "role_unit": D1,
+          "text": "LEFT OPEN: Rehearsal 9 did not run: ArchBig and ArchSmall were both held, and the brief says not to "
+                  "wait for a game."}
+NOW_DS = 1797221100.0                           # the tick of 10:25 PM PST 2026-12-13
+
+
+def ds_record(**kw):
+    """DirectSun's continuation 1 as Archmagi's record holds it: it ran 6:57 to 7:01 PM PST with no game free."""
+    r = {"unit": D1, "item": DS_ITEM, "status": "finished", "at": 1797217044.93, "ended": 1797217289.99,
+         "seat": "BENCH", "model": "sonnet", "result": "success (exited 0)", "continued_from": D0, "continue_root": D0,
+         "continue_root_item": DS_ITEM, "continue_n": 1, "continue_plan": dict(D_ALARM),
+         "continue_alarm": {"at": 1797217289.99, "why": D_ALARM["why"]},
+         "clone": "/home/mandrake/rm/runs/clones/%s.det" % DS_ITEM}
+    r.update(kw)
+    return r
+
+
+def t_the_carry_step_plans_a_dead_continuation_again():
+    root = records("dead")
+    DH.write_record(ds_record(), root)
+    landed, kicked = [], []
+
+    def g(free, holds=None):
+        return gates(stopped=lambda u: None, voided=lambda u: False, games=lambda rec: free,
+                     landed=lambda rec, now: landed.append(rec["unit"]) or (0, "0 work commit(s)", []),
+                     holds=lambda rec, since, until: holds or {"ArchBig": [], "ArchSmall": []})
+
+    def kick(r, p):
+        kicked.append(r["unit"])
+        return "continue kicked %s-continue (%s)" % (r["unit"], p.get("why"))
+    reader = lambda t: {"state": "doing", "notes": [D_NOTE]}     # noqa: E731
+    none_free = ([], "no game it may take is free (ArchBig: HIS HOLD: pipe off game:ArchBig; ArchSmall: HELD by BENCH)")
+    one = LOC.carry(D1, now=NOW_DS, root=root, gates=g(none_free), kicker=kick, reader=reader,
+                    plan_dir=records("plan_ds1"), live=lambda r: False)
+    rec = DH.read_record(D1, root)
+    check(one.get("act") == "waits" and "no game it may take is free" in one.get("why", "") and not kicked
+          and (rec.get("continue_plan") or {}).get("act") == "continue"
+          and (rec.get("continue_replanned") or {}).get("was", {}).get("act") == "alarm",
+          "the-carry-step-plans-a-dead-continuation-again: the alarm of a run that had no game is planned again, and "
+          "it waits for a game (%s; plan %s)" % (one, (rec.get("continue_plan") or {}).get("act")))
+    two = LOC.carry(D1, now=NOW_DS + 133, root=root, gates=g((["ArchSmall"], None)), kicker=kick, reader=reader,
+                    plan_dir=records("plan_ds2"), live=lambda r: False)
+    check(two.get("act") == "started" and kicked == [D1] and landed == [D1],
+          "the-carry-step-plans-a-dead-continuation-again: a free game starts it, planned only once (%s; kicked %s; "
+          "landed read %d time(s))" % (two, kicked, len(landed)))
+    row = {"carry_on": {"unit": D1, "item": DS_ITEM, "visit": 2, "record": "design/concepts/DirectSun/version/in_game/visit_2",
+                        "host": None}}
+    MD.carry_on_act(row, one)
+    check(row.get("decision") == "carry_waits" and not row.get("need"),
+          "the-carry-step-plans-a-dead-continuation-again: the tick's row reads a wait for a game, no Needs Conductor "
+          "line (%s)" % row.get("why"))
+    root = records("dead_held")
+    DH.write_record(ds_record(), root)
+    landed[:], kicked[:] = [], []
+    took = {"ArchBig": [], "ArchSmall": [{"event": "take", "at": "2026-12-14T02:58:00Z", "role_unit": D1}]}
+    got = LOC.carry(D1, now=NOW_DS, root=root, gates=g((["ArchBig"], None), took), kicker=kick, reader=reader,
+                    plan_dir=records("plan_ds3"), live=lambda r: False)
+    again = LOC.carry(D1, now=NOW_DS + 133, root=root, gates=g((["ArchBig"], None), took), kicker=kick, reader=reader,
+                      plan_dir=records("plan_ds4"), live=lambda r: False)
+    check(got.get("act") == "none" and "landed no work commit" in got.get("why", "") and again.get("act") == "none"
+          and not kicked and landed == [D1],
+          "the-carry-step-plans-a-dead-continuation-again: one that held a game stays the alarm, planned only once "
+          "(%s; landed read %d time(s))" % (got, len(landed)))
+
+
 def main():
     for t in (t_the_tick_carries_the_last_driver_on, t_the_step_answers_the_row, t_the_carry_step_follows_the_chain,
               t_the_continuation_guard_decides, t_a_lane_driver_of_the_visit_is_live,
-              t_a_continuation_restores_its_predecessor_s_bundle, t_a_free_game_goes_first_to_a_waiting_visit):
+              t_a_continuation_restores_its_predecessor_s_bundle, t_a_free_game_goes_first_to_a_waiting_visit,
+              t_the_carry_step_plans_a_dead_continuation_again):
         try:
             t()
         except Exception as e:      # noqa: BLE001  a crash is that promise's FAIL, the others still run

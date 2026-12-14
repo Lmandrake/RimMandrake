@@ -341,6 +341,116 @@ def continuation_switch(rec, item, gates=None):
     return RC.ticket_switch(item, (rec.get("env") or {}).get("RM_CONTROL_MOD"))
 
 
+# ---------------------------------------------------------------- an in-game run's game
+# An in-game run (a visit's driver or share) needs a game for all its work. Its continuation starts only when a game it
+# may take is free, and one that took no game and had none free is not counted as landing nothing
+# (RIMMANDRAKE_A_VISIT_WHOSE_DRIVER_ENDED_BECAUSE_NO_GAME_WAS: on 2026-12-13 DirectSun's continuation 1 started at
+# 6:57 PM PST with ArchBig and ArchSmall both held, landed nothing, and the landed guard closed the visit's chain).
+GAME_WAIT = "game: "    # recheck's answer for an in-game run's continuation while no game it may take is free
+
+
+def in_game_run(rec):
+    """True when the run's item is an in-game run's (DH.INGAME_ITEM: a visit's driver or share), whose work needs a game."""
+    return bool(DH.INGAME_ITEM.search(str((rec or {}).get("item") or "")))
+
+
+def run_games(rec):
+    """-> the letters of the games this machine's in-game run may take: the game its record or launch names, else every
+    game of this machine (a hand-launched driver takes whichever is free). Raises for a game of another machine."""
+    import game_lock as GL
+    g = rec.get("game") or (rec.get("env") or {}).get("RM_GAME_INSTANCE")
+    return [GL.check_game(g)] if g else list(GL.games())
+
+
+def free_games(rec):
+    """-> (free, why): the games (shown names) the run may take now and, when none is, why. free is None when it could
+    not look (why names it): a game whose lock or pipe hold cannot be read is never read as free. A game a deploy keeps
+    for another mod's visit, his hold and a closed machine are not free (game_lock.claim refuses each)."""
+    import game_lock as GL
+    try:
+        games = run_games(rec)
+        shut = GL.machine_closed_text()
+    except Exception as e:  # noqa: BLE001
+        return None, "the games it may take could not be read (%s: %s)" % (type(e).__name__, e)
+    if shut:
+        return [], "this machine is closed: %s" % shut
+    mod = (rec.get("env") or {}).get("RM_CONTROL_MOD")
+    free, held, blind = [], [], []
+    for g in games:
+        r = GL.query(g)
+        kept = (r.get("kept_for") or {}).get("mod")
+        if r.get("code") == GL.EX_FREE and not (kept and kept != mod):
+            free.append(GL.game_names.show(g))
+        else:
+            (blind if r.get("code") == GL.EX_BLIND else held).append(r.get("line") or "%s: %s" % (g, r.get("state")))
+    if free:
+        return free, None
+    if blind:
+        return None, "; ".join(blind + held)
+    return [], "no game it may take is free (%s)" % "; ".join(held)
+
+
+def game_gate(rec, gates=None):
+    """-> (free, why) for an in-game run, from the `games` gate (a test's) or free_games; (None, None) for any other."""
+    if not in_game_run(rec):
+        return None, None
+    try:
+        return ((gates or {}).get("games") or free_games)(rec)
+    except Exception as e:  # noqa: BLE001  could not look is a named no, never a free game
+        return None, "the free games could not be read (%s: %s)" % (type(e).__name__, e)
+
+
+def holds_in_life(rec, since, until):
+    """-> {shown game: the hold history rows of [since, until], or None when unread} for the games the run may take."""
+    import game_lock as GL
+    import driver_lock
+    return {GL.game_names.show(g): driver_lock.holds(GL.lock_path(g), since, until) for g in run_games(rec)}
+
+
+def _own_take(row, rec):
+    """-> True when a take row is this run's (its unit, or its clone), None when no run is named on it (it may be)."""
+    if not (row.get("role_unit") or row.get("clone")):
+        return None
+    import driver_lock
+    return row.get("role_unit") == rec.get("unit") or (
+        bool(rec.get("clone")) and driver_lock.clone_key(row.get("clone")) == driver_lock.clone_key(rec.get("clone")))
+
+
+def no_game(rec, now, gates=None):
+    """-> (why, reading): why is set when an in-game run had no game in its whole life, so landing nothing is not its
+    failure: it took none (its games' hold history), and none was free for it at its launch (continue_games_free empty,
+    or each game it lists was taken by another holder before the run ended, or the run was launched before that reading
+    existed). Otherwise why is None and reading says why the guard stands: it took a game, a game was free for it, it
+    is no in-game run, or the history could not be read."""
+    if not in_game_run(rec):
+        return None, "it is not an in-game run"
+    start, end = rec.get("at") or 0, rec.get("ended") or now
+    try:
+        hist = ((gates or {}).get("holds") or holds_in_life)(rec, start, end)
+    except Exception as e:  # noqa: BLE001
+        return None, "its games' hold history could not be read (%s: %s)" % (type(e).__name__, e)
+    unread = sorted(g for g, rows in hist.items() if rows is None)
+    if unread or not hist:
+        return None, "the hold history of %s could not be read" % (", ".join(unread) or "its games")
+    for g, rows in sorted(hist.items()):
+        for x in rows:
+            if x.get("event") == "take" and _own_take(x, rec) is not False:
+                return None, "it held %s (a take at %s%s)" % (g, x.get("at"), "" if _own_take(x, rec) else
+                                                               ", not attributed to a run, so it may be its own")
+    at_launch = rec.get("continue_games_free")
+    if at_launch is None:
+        return ("it took no game in its life, and no free game was read at its launch (it started before the game "
+                "gate)"), None
+    lost = []
+    for g in at_launch:
+        other = [x for x in hist.get(g) or [] if x.get("event") == "take"]
+        if not other:
+            return None, "%s was free at its launch and no other holder took it in its life" % g
+        lost.append("%s, free at its launch, was taken at %s by %s (%s)" % (
+            g, other[0].get("at"), other[0].get("seat"), other[0].get("purpose")))
+    return "it took no game in its life: %s" % ("; ".join(lost) or "no game it may take was free at its launch"), None
+
+
 def landed(rec, now, repo=None, fetch=True, runner=subprocess.run):
     """-> (n, why, shas): the work commits this run landed on origin/main. A work commit is one whose committer time
     lies between the run's start and its end (or now), whose subject names the run's item or its chain's first item
@@ -770,11 +880,14 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
     if ladder and ladder["step"] == "conductor" and not switch:
         return dict(base, act="raise", why=ladder["why"], ladder=ladder,
                     note={"ts": noted.get("ts"), "text": noted.get("text")} if noted else None)
+    nogame = None
     if kind != "reload" and rec.get("continued_from") and not ladder and not switch:
         n, lwhy, _ = ((gates or {}).get("landed") or landed)(rec, now)
-        if not n:       # 0 landed, or a look that failed: a named no
+        nogame, reading = no_game(rec, now, gates) if n == 0 else (None, None)
+        if not n and not nogame:       # 0 landed, or a look that failed: a named no
             return dict(base, act="alarm", why="continuation %s of %s landed no work commit, so the next one does not "
-                        "start: %s" % (rec.get("continue_n") or "?", rec.get("continue_root_item") or item, lwhy))
+                        "start: %s" % (rec.get("continue_n") or "?", rec.get("continue_root_item") or item, lwhy),
+                        **({"game": reading} if reading else {}))
     progress = progress_record(got.get("notes"), [x for x in (item, rec.get("continue_root_item")) if x],
                                chain_start(rec, root))
     if said:
@@ -784,12 +897,15 @@ def plan(rec, got, lane_states, now=None, gates=None, root=None):
     return dict(base, act="continue", target=target, open_lane=open_lane, capped=cap, kind=kind, progress=progress,
                 ladder=ladder, stopped=stopped, waits_on=(SWITCH_WAIT + no) if no else None,
                 **({"switch_hold": switch} if switch else {}),
+                **({"no_game": nogame} if nogame else {}),
                 **({"owed_alarm": owed_alarm} if owed_alarm else {}),
                 note={"ts": noted.get("ts"), "text": noted.get("text")} if noted else None,
                 n=int(rec.get("continue_n") or 0) + 1,
                 why=("stopped from outside; --continue-on-cap %d" % opt) if cap else
                     ("ended by stop order %s (%s), carried on once its cause is gone" % (
                         stopped["act"], stopped["mode"])) if stopped else
+                    ("it landed nothing because it had no game (%s): carried on when a game is free" % nogame)
+                    if nogame else
                     "context reload requested ('state saved, restart me')" if kind == "reload" else
                     "ended success with its item open and nothing said (OWED)" if kind == "owed" else
                     ("LEFT OPEN note" + (" in its result" if said else "") if noted and target == item
@@ -1141,9 +1257,10 @@ def read_target(target):
     return DH.read_item(DH.REPO, target)
 
 
-def recheck(rec, now, gates=None, root=None, reader=None):
+def recheck(rec, now, gates=None, root=None, reader=None, seen=None):
     """The continuation step's own look, minutes after finish planned it: the plan still stands? -> why not, or None.
-    The target is read again last (a close or a new dated wait since finish stops the launch)."""
+    The target is read again (a close or a new dated wait since finish stops the launch), then, for an in-game run on
+    its own item, its games: none free is GAME_WAIT and why; the free ones go in seen["games_free"]."""
     p = rec.get("continue_plan") or {}
     if p.get("act") != "continue":
         return "no continuation planned"
@@ -1169,7 +1286,17 @@ def recheck(rec, now, gates=None, root=None, reader=None):
     st = got.get("state")
     if not st or st in TERMINAL:
         return "the target %s is now %s" % (p["target"], st or "absent from the ledger")
-    return waiting(got, now)
+    parked = waiting(got, now)
+    if parked or p["target"] != rec.get("item"):
+        return parked
+    free, gwhy = game_gate(rec, gates)
+    if free is None and gwhy:       # could not look: a named no, never a wait that reads as fine
+        return "its free games could not be read: %s" % gwhy
+    if free is not None and not free:
+        return GAME_WAIT + gwhy
+    if seen is not None and free is not None:
+        seen["games_free"] = free
+    return None
 
 
 def continued_line(unit, rec, p, new, lad, sid, fresh_why):
@@ -1223,7 +1350,15 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
         switch = continuation_switch(rec, p["target"], gates)
         if switch:
             return wait_for_ticket_switch(rec, p["target"], now, switch, root)
-    why = recheck(rec, now, gates, root, reader)
+    seen = {}
+    why = recheck(rec, now, gates, root, reader, seen)
+    if why and why.startswith(GAME_WAIT):       # an in-game run with no game free: the tick's carry step, or the
+        old = rec.get("continue_waits") or {}   # timed pass, starts it when one frees
+        if old.get("why") != why:
+            rec["continue_waits"] = {"at": now, "why": why, "on": "game"}
+            DH.write_record(rec, root)
+            journal({"at": DH.iso(now), "unit": unit, "item": rec.get("item"), "act": "waits", "why": why}, root)
+        return {"unit": unit, "act": "none", "why": "waits for a free game: " + why[len(GAME_WAIT):][:200]}  # cut-ok: terminal display
     if why and why.startswith(SWITCH_WAIT):      # a stopped run: its stop's cause (a switch) is not gone yet
         rec["continue_waits"] = {"at": now, "why": why, "on": "switch"}
         DH.write_record(rec, root)
@@ -1275,6 +1410,8 @@ def run(unit, now=None, launch_fn=None, gates=None, root=None, log_path=None, re
         extra["continue_new_account_gate"] = True
     if p.get("kind"):
         extra["continue_kind"] = p["kind"]
+    if "games_free" in seen:
+        extra["continue_games_free"] = seen["games_free"]     # what no_game reads at this continuation's end
     extra["effort"] = lad.get("effort") or DH.effort_of(rec)      # not stuck: the same effort as the run it carries on
     if lad:
         extra["ladder_step"] = lad["step"]
@@ -1383,6 +1520,11 @@ def kick_waiting(now=None, root=None, runner=subprocess.run, plan_dir=None, gate
             rs = wait_for_ticket_switch(r, q["target"], now, switch, root)
             said.append("left_open: %s waits (%s)" % (r["unit"], rs["why"]))
             continue
+        if (r.get("continue_waits") or {}).get("on") == "game":
+            free, gwhy = game_gate(r, gates)
+            if not free:
+                said.append("left_open: %s waits (%s)" % (r["unit"], " ".join(str(gwhy).split())[:160]))  # cut-ok: terminal display
+                continue
         if needs_new_account_gate(q):
             if not looked:
                 new_gate, looked = account_end_wait(now, plan_dir, carried=False), True
@@ -1555,6 +1697,8 @@ def carry(unit, now=None, root=None, gates=None, kicker=None, reader=None, plan_
     if live(rec):
         return {"act": "live", "unit": u, "why": "%s is live%s" % (u, via)}
     p = rec.get("continue_plan") or {}
+    if before_game_rule(rec, p):
+        p = replan(rec, now, root, gates, reader)
     if p.get("act") != "continue":
         return {"act": "none", "unit": u, "why": "%s%s: %s" % (u, via, p.get("why") or "its finish wrote no plan to carry "
                                                                 "it on (act %s)" % (p.get("act") or "none"))}
@@ -1565,7 +1709,8 @@ def carry(unit, now=None, root=None, gates=None, kicker=None, reader=None, plan_
     if why and why.startswith("another continuation step"):
         return {"act": "started", "unit": u, "why": "%s%s: %s" % (u, via, why)}
     if why:
-        return {"act": "waits" if why.startswith(SWITCH_WAIT) else "none", "unit": u, "why": "%s%s: %s" % (u, via, why)}
+        return {"act": "waits" if why.startswith((SWITCH_WAIT, GAME_WAIT)) else "none", "unit": u,
+                "why": "%s%s: %s" % (u, via, why)}
     hold = account_end_wait(now, plan_dir, carried=not needs_new_account_gate(p))
     if hold:
         return {"act": "waits", "unit": u, "why": "%s%s: the account gate: %s" % (u, via, hold)}
@@ -1575,16 +1720,37 @@ def carry(unit, now=None, root=None, gates=None, kicker=None, reader=None, plan_
     return {"act": "none", "unit": u, "why": "%s%s: %s" % (u, via, line)}
 
 
-def plan_again(rec, now=None):
+def before_game_rule(rec, p):
+    """True for an in-game run whose finish raised the landed guard's alarm before no_game was read (its plan has no
+    `game` reading): the carry step plans it once again with that rule (DirectSun's ...1797217044, 2026-12-13)."""
+    return (p.get("act") == "alarm" and "game" not in p and in_game_run(rec) and bool(rec.get("continued_from"))
+            and "landed no work commit" in str(p.get("why")))
+
+
+def replan(rec, now, root=None, gates=None, reader=None):
+    """The carry step's one new plan of a run whose alarm came before the game rule: plan_again with the step's gates,
+    written to the record (the old plan kept in continue_replanned), so the next step reads it and plans nothing."""
+    q = plan_again(rec, now, gates, reader)
+    if q.get("act") == "alarm" and "game" not in q:
+        q["game"] = "planned again by the carry step at %s" % local(now)
+    rec["continue_replanned"] = {"at": now, "was": rec.get("continue_plan")}
+    rec["continue_plan"] = q
+    DH.write_record(rec, root)
+    journal({"at": DH.iso(now), "unit": rec["unit"], "item": rec.get("item"), "act": "replanned",
+             "now": q.get("act"), "why": q.get("why")}, root)
+    return q
+
+
+def plan_again(rec, now=None, gates=None, reader=None):
     """`plan --again`: what plan decides for this finished run now, read-only (no record written, nothing launched).
     -> plan, or act none with why it could not plan."""
     if not rec:
         return {"act": "none", "why": "no record"}
     if (rec.get("env") or {}).get("RM_WORK_BUNDLE"):
         return {"act": "none", "why": "a work bundle's run: its plan is work_bundle.loc_plan, read at finish only"}
-    got = DH.read_item(DH.REPO, rec.get("item"))
+    got = (reader or read_target)(rec.get("item"))
     lane = lane_tickets_of(rec)
-    return plan(rec, got, read_states(DH.REPO, lane) if lane else {}, now=now)
+    return plan(rec, got, read_states(DH.REPO, lane) if lane else {}, now=now, gates=gates)
 
 
 def main(argv=None):

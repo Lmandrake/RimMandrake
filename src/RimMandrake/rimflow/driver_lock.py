@@ -68,12 +68,43 @@ def _history(path, event, body, **extra):
         ident = (body or {}).get("identity") or {}
         row = {"at": _now(), "event": event, "seat": (body or {}).get("seat"), "purpose": (body or {}).get("purpose"),
                "generation": (body or {}).get("generation"), "pid": ident.get("pid"), "host": ident.get("host"),
-               "acquired": (body or {}).get("acquired")}
+               "acquired": (body or {}).get("acquired"), "role_unit": (body or {}).get("role_unit"),
+               "clone": (body or {}).get("clone")}
         row.update(extra)
         with open(h, "a", encoding="utf-8") as f:
             f.write(json.dumps(row, sort_keys=True) + "\n")
     except Exception:  # noqa: BLE001 - the history is a record, never a gate
         pass
+
+
+def holds(path, since, until):
+    """-> the hold history rows of lock `path` (its one old copy first) whose time lies in [since, until] (epochs),
+    oldest first; None when that span cannot be read: no lock path, no history, a line or time that cannot be read, or
+    a history that begins after `since` (what came before it is unknown). The history is a record, never a gate: its
+    reader decides what an unread span means (left_open_continue.no_game keeps its guard)."""
+    if not path:
+        return None
+    rows, first = [], None
+    for h in (path + HISTORY_SUFFIX + ".1", path + HISTORY_SUFFIX):
+        try:
+            with open(h, encoding="utf-8") as f:
+                lines = [ln for ln in f if ln.strip()]
+        except FileNotFoundError:
+            continue
+        except OSError:
+            return None
+        for ln in lines:
+            try:
+                row = json.loads(ln)
+                t = calendar.timegm(time.strptime(row["at"], "%Y-%m-%dT%H:%M:%SZ"))
+            except (ValueError, KeyError, TypeError):
+                return None
+            first = t if first is None else min(first, t)
+            if since <= t <= until:
+                rows.append(row)
+    if first is None or first > since:
+        return None
+    return rows
 
 
 class FenceBusy(Exception):
