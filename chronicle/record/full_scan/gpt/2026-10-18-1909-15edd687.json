@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-10-18-1909-15edd687",
+ "record_path": "conversations/2026-10-18-1909-15edd687.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:50:11-0800",
+   "seconds": 910.6,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "c85481f88fd887b611cdff9ac98c4f90a9b09c9f7e512c09c5a667803b482352",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"and we need to make some rulings now on how they get built (are they like free tiles you \\\"add on to\\\" like a wall is built? Or do they only come in certain widths and lengths and must simply fit? They should have guardrail vs. open designs too. And are cantilevers permitted?\",\n      \"line\": 114\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The Cauldron self-test passes all 83 checks, each deliberately broken check fails only its own row, and the new code is reviewed and marked clean.\",\n      \"line\": 1199\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"A bug surfaced on the way:** the tool that builds the species file refuses to run (\\\"331 genes would be lost\\\"). Worse, it overwrites other files before refusing, so the helper had to restore them.\",\n      \"line\": 716\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"the Linux disk went from 256 GB used to 195 GB.\",\n      \"line\": 205\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 30,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 25,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks bridge and trench design\",\n    \"Biome art pools and facings\",\n    \"Offline validation suites\",\n    \"Agent tooling and cleanup\",\n    \"FlowWorks completion handoff\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Please launch a subagent to scan git-health and drive health to do some cleanup.\",\n    \"line\": 71\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Dry thunderstorms are welcome in the cauldron. There is a roiling perpetual storm cloud in the sky there.\",\n      \"line\": 916\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"We are going to simply accept all art for the Biomes at this time and review them later, so there is no blocking. Art review is now a secondary priority.\",\n      \"line\": 1213\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"most of the depth rebuild is already built and tested in game by FOUNDRY, but the work queue still lists it as not started.\",\n      \"line\": 1311\n    }\n  ],\n  \"project_state\": \"FlowWorks had much of its depth rebuild proven but still needed pond-depth work, regression fixes and shipping checks; biome art review was deferred, and a completion-focused handoff was pushed.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "af098d077a659d9d089bc1448ccd17d379fcf1f3a5eeb042ad16784978ffd5de",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "and we need to make some rulings now on how they get built (are they like free tiles you \"add on to\" like a wall is built? Or do they only come in certain widths and lengths and must simply fit? They should have guardrail vs. open designs too. And are cantilevers permitted?",
+    "line": 114
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The Cauldron self-test passes all 83 checks, each deliberately broken check fails only its own row, and the new code is reviewed and marked clean.",
+    "line": 1199
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A bug surfaced on the way:** the tool that builds the species file refuses to run (\"331 genes would be lost\"). Worse, it overwrites other files before refusing, so the helper had to restore them.",
+    "line": 716
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "the Linux disk went from 256 GB used to 195 GB.",
+    "line": 205
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 20,
+   "pipeline": 25,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks bridge and trench design",
+   "Biome art pools and facings",
+   "Offline validation suites",
+   "Agent tooling and cleanup",
+   "FlowWorks completion handoff"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Please launch a subagent to scan git-health and drive health to do some cleanup.",
+   "line": 71
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Dry thunderstorms are welcome in the cauldron. There is a roiling perpetual storm cloud in the sky there.",
+    "line": 916
+   },
+   {
+    "who": "user",
+    "text": "We are going to simply accept all art for the Biomes at this time and review them later, so there is no blocking. Art review is now a secondary priority.",
+    "line": 1213
+   },
+   {
+    "who": "agent",
+    "text": "most of the depth rebuild is already built and tested in game by FOUNDRY, but the work queue still lists it as not started.",
+    "line": 1311
+   }
+  ],
+  "project_state": "FlowWorks had much of its depth rebuild proven but still needed pond-depth work, regression fixes and shipping checks; biome art review was deferred, and a completion-focused handoff was pushed."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:50:11-0800",
+ "seconds": 910.6,
+ "state": "good"
+}

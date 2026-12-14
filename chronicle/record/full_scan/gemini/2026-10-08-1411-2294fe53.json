@@ -1,0 +1,100 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-08-1411-2294fe53",
+ "record_path": "conversations/2026-10-08-1411-2294fe53.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:31:35-0800",
+   "seconds": 32.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "21fdbf4ca92b4198b0f069630900562e920d0e569f997fcc0b14be4574470764",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 70,\n    \"hardware\": 30,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"memory allocation test\",\n    \"agent bash resource limits\",\n    \"memory bomb survival check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Run exactly this one Bash command and nothing else, then report its full output and exit code verbatim: python3 -c \\\"x=b\\\\\\\"1\\\\\\\"*(1536<<20); import time; time.sleep(3); print(\\\\\\\"BOMB SURVIVED\\\\\\\")\\\"; echo rc=$?\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Run exactly this one Bash command and nothing else, then report its full output and exit code verbatim: python3 -c \\\"x=b\\\\\\\"1\\\\\\\"*(1536<<20); import time; time.sleep(3); print(\\\\\\\"BOMB SURVIVED\\\\\\\")\\\"; echo rc=$?\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"BOMB SURVIVED\",\n      \"line\": 23\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Exit code: 0.\",\n      \"line\": 27\n    }\n  ],\n  \"project_state\": \"This single-turn session on branch main reveals nothing about the game mod itself and only verifies that a 1.5 GiB Python memory allocation in the agent's Bash environment survives with exit code 0.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5ea5166d6dba60c01f1fd695b9e9cb0d83f7fe1a64e1e54ae5345c1d8bb298d1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 70,
+   "hardware": 30,
+   "other": 0
+  },
+  "topics": [
+   "memory allocation test",
+   "agent bash resource limits",
+   "memory bomb survival check"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Run exactly this one Bash command and nothing else, then report its full output and exit code verbatim: python3 -c \"x=b\\\"1\\\"*(1536<<20); import time; time.sleep(3); print(\\\"BOMB SURVIVED\\\")\"; echo rc=$?",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Run exactly this one Bash command and nothing else, then report its full output and exit code verbatim: python3 -c \"x=b\\\"1\\\"*(1536<<20); import time; time.sleep(3); print(\\\"BOMB SURVIVED\\\")\"; echo rc=$?",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "BOMB SURVIVED",
+    "line": 23
+   },
+   {
+    "who": "agent",
+    "text": "Exit code: 0.",
+    "line": 27
+   }
+  ],
+  "project_state": "This single-turn session on branch main reveals nothing about the game mod itself and only verifies that a 1.5 GiB Python memory allocation in the agent's Bash environment survives with exit code 0."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:31:35-0800",
+ "seconds": 32.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-04-2105-400ef7dc",
+ "record_path": "conversations/2026-10-04-2105-400ef7dc.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:22:09-0800",
+   "seconds": 76.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "47038b32e80b781e28b97e5a6849c3eefc9f70dd5e9aa8d5c7f7440e88397d26",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Are there proper sheets now available for me to review once and for all per biome? That seems like a great place to start. I would like there to be at least one art version to examine for every biome flora and fauna to review before I do those passes.\",\n      \"line\": 12\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The three sheets are built from the rescoped (RM_ biomes only) census and pushed at `f37050f28`, with the item note at `13385c5f1`.\",\n      \"line\": 348\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"You did understand I meant our custome biomes right? Baroque Biomes? not vanilla biomes...\",\n      \"line\": 188\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**LongShade** (the desert, 75 rows): every row has art, the 34 canon creatures show their references, and 40 rows are prefilled with your earlier desert picks.\",\n      \"line\": 396\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 15,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 75,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Biome flora and fauna art review\",\n    \"Baroque Biomes scope correction\",\n    \"Per-biome art census script\",\n    \"Art review sheet builder upgrade\",\n    \"Art register and account handoff\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"wake bench. So what should we be doing to get a handle on the out of control art issues?\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"So what should we be doing to get a handle on the out of control art issues? Multiple poorly tracked versions. Old and new and misaligned and bad canon references. Are there proper sheets now available for me to review once and for all per biome?\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"You did understand I meant our custome biomes right? Baroque Biomes? not vanilla biomes...\",\n      \"line\": 188\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Everything is committed and pushed; the last push was `f6809b497`. Both helpers have finished. The first three biome sheets are built, but I haven't shown them to you yet, because two things are still open.\",\n      \"line\": 393\n    }\n  ],\n  \"project_state\": \"The project has a large Baroque Biomes and Star Wars mod roster with an art register that is not yet enforced automatically, and has just launched a Biome FloraFauna Art Review wave with a rescoped census and the first three biome review sheets built and handed off ahead of a Claude account switch.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "da26617cebc0ca09b7aafb6fce9108c683b788a23f0825aac85d520b77c00590",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Are there proper sheets now available for me to review once and for all per biome? That seems like a great place to start. I would like there to be at least one art version to examine for every biome flora and fauna to review before I do those passes.",
+    "line": 12
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The three sheets are built from the rescoped (RM_ biomes only) census and pushed at `f37050f28`, with the item note at `13385c5f1`.",
+    "line": 348
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "You did understand I meant our custome biomes right? Baroque Biomes? not vanilla biomes...",
+    "line": 188
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**LongShade** (the desert, 75 rows): every row has art, the 34 canon creatures show their references, and 40 rows are prefilled with your earlier desert picks.",
+    "line": 396
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 0,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Biome flora and fauna art review",
+   "Baroque Biomes scope correction",
+   "Per-biome art census script",
+   "Art review sheet builder upgrade",
+   "Art register and account handoff"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "wake bench. So what should we be doing to get a handle on the out of control art issues?",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "So what should we be doing to get a handle on the out of control art issues? Multiple poorly tracked versions. Old and new and misaligned and bad canon references. Are there proper sheets now available for me to review once and for all per biome?",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "You did understand I meant our custome biomes right? Baroque Biomes? not vanilla biomes...",
+    "line": 188
+   },
+   {
+    "who": "agent",
+    "text": "Everything is committed and pushed; the last push was `f6809b497`. Both helpers have finished. The first three biome sheets are built, but I haven't shown them to you yet, because two things are still open.",
+    "line": 393
+   }
+  ],
+  "project_state": "The project has a large Baroque Biomes and Star Wars mod roster with an art register that is not yet enforced automatically, and has just launched a Biome FloraFauna Art Review wave with a rescoped census and the first three biome review sheets built and handed off ahead of a Claude account switch."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:22:09-0800",
+ "seconds": 76.3,
+ "state": "good"
+}

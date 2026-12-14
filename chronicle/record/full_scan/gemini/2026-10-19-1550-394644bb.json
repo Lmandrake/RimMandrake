@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-19-1550-394644bb",
+ "record_path": "conversations/2026-10-19-1550-394644bb.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:05:12-0800",
+   "seconds": 90.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4a65d420d541aedf51b47247876b0bafd914cf0bd60d01acb4fe70c358855e64",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Then I’d like a plan on how we can as quickly as possible free ourselves from these mods likely by remaking the world and then adding in lost functionality rather than our current process.\",\n   \"line\": 329\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"**Checks:** the build is clean, the new fuzz test of the binding and rooting logic passes, and the Cauldron script's offline selftest passes 88 of 88. Two art-list selftests are still red over old entries unrelated to this work. The item is `RHOSSAK_MIGRATE_ROOTS_TAKE_HOLD`, now built.\",\n   \"line\": 1078\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Are we on track to successfully release the art donors? I feel a bit mired behind all of this. Truly a painful experience. Clearly we should have replicated and retired the mod right off the bat rather than replicate after dependencies flourished.\",\n   \"line\": 237\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"**Wave 1 is done.** All 39 mods are off the live list, and the game cold-loaded on a 498-mod list. Our mods threw 0 errors and had 0 missing textures. A test save, `RM_TestSite_calm_v1_AREAFIX2`, loaded in 40 s and ran 10,228 ticks with no error storm.\",\n   \"line\": 960\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Wave 1 donor mod retirement\",\n  \"World remake plan and mod profiles\",\n  \"V1 scope cuts and testing bottleneck\",\n  \"PaleTree case-twin art pipeline fix\",\n  \"Live biome tests and Rhossak port\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Wake foundry and continue. Game is up.\",\n  \"line\": 16\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Are we on track to successfully release the art donors? I feel a bit mired behind all of this. Truly a painful experience. Clearly we should have replicated and retired the mod right off the bat rather than replicate after dependencies flourished.\",\n   \"line\": 237\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Main finding:** testing is the bottleneck, not code. Over the last 14 days we filed 992 items and closed 323. 874 items are open and 872 are marked v1. 438 are already built and wait only on 922 owed live checks. FlowWorks alone has 93k lines of C# and a 40k-line test harness.\",\n   \"line\": 621\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Wave 1 is done.** All 39 mods are off the live list, and the game cold-loaded on a 498-mod list. Our mods threw 0 errors and had 0 missing textures. A test save, `RM_TestSite_calm_v1_AREAFIX2`, loaded in 40 s and ran 10,228 ticks with no error storm.\",\n   \"line\": 960\n  }\n ],\n \"project_state\": \"The project is bogged down by 874 open tickets, 922 owed live checks, and donor-mod save dependencies, though Wave 1 just retired 39 mods cleanly to a 498-mod list and a decoupled world-remake plan (Option D) with major v1 scope cuts is ready for decisions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d150ce11f38e54dc96f6222eea33f9d60f44e850184afce77214906f6c6eeb57",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Then I’d like a plan on how we can as quickly as possible free ourselves from these mods likely by remaking the world and then adding in lost functionality rather than our current process.",
+    "line": 329
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Checks:** the build is clean, the new fuzz test of the binding and rooting logic passes, and the Cauldron script's offline selftest passes 88 of 88. Two art-list selftests are still red over old entries unrelated to this work. The item is `RHOSSAK_MIGRATE_ROOTS_TAKE_HOLD`, now built.",
+    "line": 1078
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Are we on track to successfully release the art donors? I feel a bit mired behind all of this. Truly a painful experience. Clearly we should have replicated and retired the mod right off the bat rather than replicate after dependencies flourished.",
+    "line": 237
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Wave 1 is done.** All 39 mods are off the live list, and the game cold-loaded on a 498-mod list. Our mods threw 0 errors and had 0 missing textures. A test save, `RM_TestSite_calm_v1_AREAFIX2`, loaded in 40 s and ran 10,228 ticks with no error storm.",
+    "line": 960
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 30,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Wave 1 donor mod retirement",
+   "World remake plan and mod profiles",
+   "V1 scope cuts and testing bottleneck",
+   "PaleTree case-twin art pipeline fix",
+   "Live biome tests and Rhossak port"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Wake foundry and continue. Game is up.",
+   "line": 16
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Are we on track to successfully release the art donors? I feel a bit mired behind all of this. Truly a painful experience. Clearly we should have replicated and retired the mod right off the bat rather than replicate after dependencies flourished.",
+    "line": 237
+   },
+   {
+    "who": "agent",
+    "text": "- **Main finding:** testing is the bottleneck, not code. Over the last 14 days we filed 992 items and closed 323. 874 items are open and 872 are marked v1. 438 are already built and wait only on 922 owed live checks. FlowWorks alone has 93k lines of C# and a 40k-line test harness.",
+    "line": 621
+   },
+   {
+    "who": "agent",
+    "text": "**Wave 1 is done.** All 39 mods are off the live list, and the game cold-loaded on a 498-mod list. Our mods threw 0 errors and had 0 missing textures. A test save, `RM_TestSite_calm_v1_AREAFIX2`, loaded in 40 s and ran 10,228 ticks with no error storm.",
+    "line": 960
+   }
+  ],
+  "project_state": "The project is bogged down by 874 open tickets, 922 owed live checks, and donor-mod save dependencies, though Wave 1 just retired 39 mods cleanly to a 498-mod list and a decoupled world-remake plan (Option D) with major v1 scope cuts is ready for decisions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:05:12-0800",
+ "seconds": 90.3,
+ "state": "good"
+}

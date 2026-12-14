@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-16-1218-9a5985c9",
+ "record_path": "conversations/2026-10-16-1218-9a5985c9.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:53:17-0800",
+   "seconds": 97.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "212d52b58e3a4ec6b785b3df943f663ba5e7cc6e01435b8ca79e6dd86fc826c8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Please improve the Dhoggur to take advantage of some of the old Crescendo anole concept: if you mess with it, it swells with violent chemical reactions that make it three times as big and spewing fire (firespit). Stays that way for 1/3 of a day, then it can't do it again for another day.\",\n   \"line\": 533\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"**Checks.** The C# builds clean. The offline selftest passes, including 9 new deliberate-break checks. The functional script is a new `dhoggur_swell` section in The Forge's `validation.py`.\",\n   \"line\": 645\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"A lot of stalled subagents. I have to keep killing them.\",\n   \"line\": 1615\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The art pipeline is back at 5 workers. It started at 10:58 and all 5 slots are working. Pending jobs are at 37, down from 54, so the single-worker run finished 17 jobs without a dialog.\",\n   \"line\": 1342\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Dhoggur swell mechanic and art\",\n  \"Donor-off live testing and bug fixes\",\n  \"Art pipeline UAC sandbox repair\",\n  \"Sprint art commissioning and reviews\",\n  \"Dirty file reviews and mod cleanup\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"continue with up to two sub-agents at a time. Keep yourself a light orchestrator.\",\n  \"line\": 48\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"swollen dhoggur is awesome. Braskeen is awesome. Firespit looks good.\",\n   \"line\": 807\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"It's stopped, and I'm sorry for the popups. Keep denying the dialog if it shows up again. I won't launch anything that can raise it until there's a verified fix.\",\n   \"line\": 1236\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"A lot of stalled subagents. I have to keep killing them.\",\n   \"line\": 1615\n  }\n ],\n \"project_state\": \"The project is pushing toward its Phase 0 donor-retirement gate with the donor-off test tier, Dhoggur swell mechanic, RimWorld 1.6 waterbody fix, dirty-file reviews, and a repaired 5-worker art pipeline all working, while a large sprint art queue renders and the remaining texture redraws, Alpha Biomes census, save rewrite, flight tests, and ikee swap still stand before final donor removal.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6446223ef70dffae20f5645da52a3396da187faf2f2dc09a3ea8745d2c9939f4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Please improve the Dhoggur to take advantage of some of the old Crescendo anole concept: if you mess with it, it swells with violent chemical reactions that make it three times as big and spewing fire (firespit). Stays that way for 1/3 of a day, then it can't do it again for another day.",
+    "line": 533
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Checks.** The C# builds clean. The offline selftest passes, including 9 new deliberate-break checks. The functional script is a new `dhoggur_swell` section in The Forge's `validation.py`.",
+    "line": 645
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "A lot of stalled subagents. I have to keep killing them.",
+    "line": 1615
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The art pipeline is back at 5 workers. It started at 10:58 and all 5 slots are working. Pending jobs are at 37, down from 54, so the single-worker run finished 17 jobs without a dialog.",
+    "line": 1342
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 25,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Dhoggur swell mechanic and art",
+   "Donor-off live testing and bug fixes",
+   "Art pipeline UAC sandbox repair",
+   "Sprint art commissioning and reviews",
+   "Dirty file reviews and mod cleanup"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "continue with up to two sub-agents at a time. Keep yourself a light orchestrator.",
+   "line": 48
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "swollen dhoggur is awesome. Braskeen is awesome. Firespit looks good.",
+    "line": 807
+   },
+   {
+    "who": "agent",
+    "text": "It's stopped, and I'm sorry for the popups. Keep denying the dialog if it shows up again. I won't launch anything that can raise it until there's a verified fix.",
+    "line": 1236
+   },
+   {
+    "who": "user",
+    "text": "A lot of stalled subagents. I have to keep killing them.",
+    "line": 1615
+   }
+  ],
+  "project_state": "The project is pushing toward its Phase 0 donor-retirement gate with the donor-off test tier, Dhoggur swell mechanic, RimWorld 1.6 waterbody fix, dirty-file reviews, and a repaired 5-worker art pipeline all working, while a large sprint art queue renders and the remaining texture redraws, Alpha Biomes census, save rewrite, flight tests, and ikee swap still stand before final donor removal."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:53:17-0800",
+ "seconds": 97.0,
+ "state": "good"
+}

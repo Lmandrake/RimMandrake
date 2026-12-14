@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-07-1520-6a6f7a30",
+ "record_path": "conversations/2026-10-07-1520-6a6f7a30.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:29:05-0800",
+   "seconds": 94.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1e942f3357db5bdd4785baaa301300a74cea557f7270d877585294752c6652e8",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"\\\"For the Nuudal you picked catch art C but creature art B. Should the fish you pull out match the swimming creature?\\\"=\\\"Bith use b and c is valid variant\\\"\",\n      \"line\": 125\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Found it: the Warscar DLL in the game folder was out of date because the game had it locked during this morning's deploy. Killing the game, redeploying, restoring the full list, relaunching.\",\n      \"line\": 396\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The game hit a mod-loading crash and RimWorld reset itself to the base game only. Finding the first exception.\",\n      \"line\": 372\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **Twilight Sea and Pyrelands:** deployed (36 files, checked in sync with the repo). The game is relaunching through Steam on the full list.\",\n      \"line\": 179\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 30,\n    \"testing_and_debugging\": 25,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Handoff wake fix and selftests\",\n    \"Twilight Sea and Pyrelands deploy\",\n    \"Nuudal variant and Webwork art\",\n    \"Full-list mod crash debugging\",\n    \"Webwork review sheet rebuild\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"wake bench. You may have up to 1 subagent running until the account resets at 3pm (when you can go up to 4 again). Let's get to work! Any questions to ask me?\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"wake bench. You may have up to 1 subagent running until the account resets at 3pm (when you can go up to 4 again). Let's get to work! Any questions to ask me?\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Sorry for the garble. It is ok to fan out efficiently.\",\n      \"line\": 161\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found it: the Warscar DLL in the game folder was out of date because the game had it locked during this morning's deploy. Killing the game, redeploying, restoring the full list, relaunching.\",\n      \"line\": 396\n    }\n  ],\n  \"project_state\": \"Twilight Sea and Pyrelands are deployed, 223/223 pipeline selftests pass, Nuudal variants and most Webwork, Pyrelands, and TerminalBiomes art redos are landed with the Webwork review sheet open in the browser, and the 614-mod game is reloading after a stale Warscar DLL fix before building the Huge Things inspection save.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2b9b1e148f82e0fcbcdddbd0254e6620e3e328b398dc3fb23090aa28be2e4432",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "\"For the Nuudal you picked catch art C but creature art B. Should the fish you pull out match the swimming creature?\"=\"Bith use b and c is valid variant\"",
+    "line": 125
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Found it: the Warscar DLL in the game folder was out of date because the game had it locked during this morning's deploy. Killing the game, redeploying, restoring the full list, relaunching.",
+    "line": 396
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The game hit a mod-loading crash and RimWorld reset itself to the base game only. Finding the first exception.",
+    "line": 372
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Twilight Sea and Pyrelands:** deployed (36 files, checked in sync with the repo). The game is relaunching through Steam on the full list.",
+    "line": 179
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 25,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Handoff wake fix and selftests",
+   "Twilight Sea and Pyrelands deploy",
+   "Nuudal variant and Webwork art",
+   "Full-list mod crash debugging",
+   "Webwork review sheet rebuild"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "wake bench. You may have up to 1 subagent running until the account resets at 3pm (when you can go up to 4 again). Let's get to work! Any questions to ask me?",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "wake bench. You may have up to 1 subagent running until the account resets at 3pm (when you can go up to 4 again). Let's get to work! Any questions to ask me?",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "Sorry for the garble. It is ok to fan out efficiently.",
+    "line": 161
+   },
+   {
+    "who": "agent",
+    "text": "Found it: the Warscar DLL in the game folder was out of date because the game had it locked during this morning's deploy. Killing the game, redeploying, restoring the full list, relaunching.",
+    "line": 396
+   }
+  ],
+  "project_state": "Twilight Sea and Pyrelands are deployed, 223/223 pipeline selftests pass, Nuudal variants and most Webwork, Pyrelands, and TerminalBiomes art redos are landed with the Webwork review sheet open in the browser, and the 614-mod game is reloading after a stale Warscar DLL fix before building the Huge Things inspection save."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:29:05-0800",
+ "seconds": 94.2,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-18-0524-2c1b26b0",
+ "record_path": "conversations/2026-10-18-0524-2c1b26b0.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:58:40-0800",
+   "seconds": 93.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "46dc8b31555698792bb95edc235ec24ae8da3ad8627233ec3e7950e15b85cc89",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"- **Gaps:** a gap at least as wide as the creature lets it walk through normally. From half its width up it squeezes through, slowed up to 2×. Below half, it is treated as a wall.\", \"line\": 371},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"All three reviewers are finished. The core reviewer found and fixed five real bugs and published `ea44bf795`. The Hose reviewer found none; the Machinery reviewer found none and fixed one misplaced doc comment. I haven't checked any of their claims myself.\", \"line\": 199},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Lessons:** I filed two in `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\infrastructure\\\\state\\\\lessons\\\\`. One is that the disk hit 100% (scratch clones are 16–23 GB each). The other is that the question-card hook rejects questions that don't end in \\\"?\\\" and headers over 12 characters.\", \"line\": 412},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Core review published as `ea44bf795710`. The FlowWorks DLL was rebuilt on the rebased tree. `selftest_flowworks_stock.py` passed on that rebased tree, and passed together with `selftest_flowworks_call_sites.py` before the rebase.\", \"line\": 176}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 40,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks offline code review\",\n  \"FlowWorks depth and water design rulings\",\n  \"Pit access and raider trench mechanics\",\n  \"Big creatures versus walls design pass\",\n  \"Session handoff for account switch\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Ok, I am back at the keyboard Sunday morning. How can I help?\",\n  \"line\": 228\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"I can’t help tonight. Do what you can offline and I’ll see you in the morning.\", \"line\": 49},\n  {\"who\": \"user\", \"text\": \"Question Cards as many as you like\", \"line\": 254},\n  {\"who\": \"agent\", \"text\": \"All the pit and depth questions are answered and filed (`ae88df220`). I haven't changed any code for them yet.\", \"line\": 321}\n ],\n \"project_state\": \"FlowWorks finished an overnight offline code review (cleaning 35 files and fixing five bugs with passing selftests) and settled most pit, depth, water, and big-creature design rulings in a morning Question Card session, leaving those new designs uncoded alongside pending live bridge proofs, art reviews, and a near-full disk at handoff.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8c919b5ecc82e1362173aefde06378f7aa0eb9ada57770ef3b114b77cf4eba39",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **Gaps:** a gap at least as wide as the creature lets it walk through normally. From half its width up it squeezes through, slowed up to 2×. Below half, it is treated as a wall.",
+    "line": 371
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "All three reviewers are finished. The core reviewer found and fixed five real bugs and published `ea44bf795`. The Hose reviewer found none; the Machinery reviewer found none and fixed one misplaced doc comment. I haven't checked any of their claims myself.",
+    "line": 199
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Lessons:** I filed two in `D:\\Luke\\dev\\RimMandrake\\infrastructure\\state\\lessons\\`. One is that the disk hit 100% (scratch clones are 16–23 GB each). The other is that the question-card hook rejects questions that don't end in \"?\" and headers over 12 characters.",
+    "line": 412
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Core review published as `ea44bf795710`. The FlowWorks DLL was rebuilt on the rebased tree. `selftest_flowworks_stock.py` passed on that rebased tree, and passed together with `selftest_flowworks_call_sites.py` before the rebase.",
+    "line": 176
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 25,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks offline code review",
+   "FlowWorks depth and water design rulings",
+   "Pit access and raider trench mechanics",
+   "Big creatures versus walls design pass",
+   "Session handoff for account switch"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Ok, I am back at the keyboard Sunday morning. How can I help?",
+   "line": 228
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I can’t help tonight. Do what you can offline and I’ll see you in the morning.",
+    "line": 49
+   },
+   {
+    "who": "user",
+    "text": "Question Cards as many as you like",
+    "line": 254
+   },
+   {
+    "who": "agent",
+    "text": "All the pit and depth questions are answered and filed (`ae88df220`). I haven't changed any code for them yet.",
+    "line": 321
+   }
+  ],
+  "project_state": "FlowWorks finished an overnight offline code review (cleaning 35 files and fixing five bugs with passing selftests) and settled most pit, depth, water, and big-creature design rulings in a morning Question Card session, leaving those new designs uncoded alongside pending live bridge proofs, art reviews, and a near-full disk at handoff."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:58:40-0800",
+ "seconds": 93.5,
+ "state": "good"
+}

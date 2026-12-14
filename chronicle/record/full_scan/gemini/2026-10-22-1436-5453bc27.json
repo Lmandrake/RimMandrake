@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-22-1436-5453bc27",
+ "record_path": "conversations/2026-10-22-1436-5453bc27.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:14:33-0800",
+   "seconds": 117.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ef954ae31c6b1df56e4b3c281845230c5875b627a4ea496c00ba75bbb7e8d44b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Nearly everything including art. An agent can absolutely ask another agent for an art ruling based on some prose constraints and requirements we can draft. It would catch most of what we look for anyway. Then we would do a review from a much stronger place.\",\n      \"line\": 1050\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Today that's 467 commits, 76 lessons filed today, the ledger entries recording your card picks, and the pinned plan and walk files.\",\n      \"line\": 1324\n    },\n    \"despair_and_frustration\": {\n      \"level\": 3,\n      \"quote\": \"This one has obvious problems everywhre, you obviously didn't check any graphics for connectors. Do we need to give up on this and just have hoses go under like pipes? I'm beginning to think so. And the hose is going under the battery and wall... we used to be better than this.\",\n      \"line\": 1591\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The hose fixes work in the game. I checked the before/after sheet myself and all 8 audit defects are fixed\",\n      \"line\": 2876\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 9,\n    \"coding_and_implementation\": 35,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 25,\n    \"hardware\": 1,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks proof belt and walkthrough\",\n    \"Canal overflow and fuel spills\",\n    \"Hose routing, connectors, and art\",\n    \"Agent harnesses, bottlenecks, and delegation\",\n    \"Compaction recovery and pre-review rule\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"I can occasionally answer question cards or review a few art png's (collections) on the phone but not much.\",\n    \"line\": 201\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"So what can we do to get the functionality as ready as possible to walk through it live together tonight productively? Take risks, be bold, let's get things working! And make that live walk as dense and productive as possible.\",\n      \"line\": 201\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"What held the day back was me. I sat **423 minutes inside open question cards**, because a card blocks me until you answer it. That included 09:56–13:41 and 13:42–15:17. From 10:06 to 14:44 the belt was the only helper running.\",\n      \"line\": 1138\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"This one has obvious problems everywhre, you obviously didn't check any graphics for connectors. Do we need to give up on this and just have hoses go under like pipes? I'm beginning to think so. And the hose is going under the battery and wall... we used to be better than this.\",\n      \"line\": 1591\n    }\n  ],\n  \"project_state\": \"FlowWorks is feature-rich and heavily tested offline and in-game—including new canal overflow, fuel spills, modern art, and repaired hose routing—but after an aborted walkthrough exposed glaring visual defects, the project is in a rapid repair-and-process-hardening phase with new delegation, compaction-recovery, and pre-review rules and about 14 fixes awaiting a consolidated live check.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "992a25bf47561469f393727e119d06b77af4c5705d82196f409cc179180e374d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Nearly everything including art. An agent can absolutely ask another agent for an art ruling based on some prose constraints and requirements we can draft. It would catch most of what we look for anyway. Then we would do a review from a much stronger place.",
+    "line": 1050
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Today that's 467 commits, 76 lessons filed today, the ledger entries recording your card picks, and the pinned plan and walk files.",
+    "line": 1324
+   },
+   "despair_and_frustration": {
+    "level": 3,
+    "quote": "This one has obvious problems everywhre, you obviously didn't check any graphics for connectors. Do we need to give up on this and just have hoses go under like pipes? I'm beginning to think so. And the hose is going under the battery and wall... we used to be better than this.",
+    "line": 1591
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The hose fixes work in the game. I checked the before/after sheet myself and all 8 audit defects are fixed",
+    "line": 2876
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 9,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 30,
+   "pipeline": 25,
+   "hardware": 1,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks proof belt and walkthrough",
+   "Canal overflow and fuel spills",
+   "Hose routing, connectors, and art",
+   "Agent harnesses, bottlenecks, and delegation",
+   "Compaction recovery and pre-review rule"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I can occasionally answer question cards or review a few art png's (collections) on the phone but not much.",
+   "line": 201
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "So what can we do to get the functionality as ready as possible to walk through it live together tonight productively? Take risks, be bold, let's get things working! And make that live walk as dense and productive as possible.",
+    "line": 201
+   },
+   {
+    "who": "agent",
+    "text": "What held the day back was me. I sat **423 minutes inside open question cards**, because a card blocks me until you answer it. That included 09:56–13:41 and 13:42–15:17. From 10:06 to 14:44 the belt was the only helper running.",
+    "line": 1138
+   },
+   {
+    "who": "user",
+    "text": "This one has obvious problems everywhre, you obviously didn't check any graphics for connectors. Do we need to give up on this and just have hoses go under like pipes? I'm beginning to think so. And the hose is going under the battery and wall... we used to be better than this.",
+    "line": 1591
+   }
+  ],
+  "project_state": "FlowWorks is feature-rich and heavily tested offline and in-game—including new canal overflow, fuel spills, modern art, and repaired hose routing—but after an aborted walkthrough exposed glaring visual defects, the project is in a rapid repair-and-process-hardening phase with new delegation, compaction-recovery, and pre-review rules and about 14 fixes awaiting a consolidated live check."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:14:33-0800",
+ "seconds": 117.5,
+ "state": "good"
+}

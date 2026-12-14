@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-22-0324-7f1a0b0c",
+ "record_path": "conversations/2026-10-22-0324-7f1a0b0c.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:14:44-0800",
+   "seconds": 146.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "018c592dfeaae8cd53b65bb6c792ebf386add050b1eab0acdb4e402ae069047f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- **No more gaps:** a set missing a facing now shows the in-game picture dimmed and tagged \\\"in game\\\", with west mirrored from east.\",\n   \"line\": 452\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"- **Review sweep:** about 25 review helpers cleared nearly every dirty C# and Python file in the code-review ledger and fixed about 60 real bugs, all pushed. They also marked about 475 of the 582 dirty XML files clean. 107 XML files stay dirty by design.\",\n   \"line\": 2670\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"I had already selected the Ummisk in the Forge creature. Those are my words. What is new to select? I have also already ruled on Retirement keep or cut. These are stale.\",\n   \"line\": 49\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"All the earlier work has landed on origin and this clone is in sync with it. I checked after the DLL conflict: the EnvironmentalHazards fix, the FlowWorks fixes and the lance checks are all there. The FlowWorks DLL pair is stamp-matched.\",\n   \"line\": 1162\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Review sheet audit and rationalization\",\n  \"World remake mod reinstate list\",\n  \"Overnight multi-agent code review sweep\",\n  \"Webworks and Rot biome audits\",\n  \"Mod bug and harness fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Wake foundry. I can review things now. Art sheets, question cards as per the skill, whatever you need I am here.\",\n  \"line\": 16\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"I had already selected the Ummisk in the Forge creature. Those are my words. What is new to select? I have also already ruled on Retirement keep or cut. These are stale.\",\n   \"line\": 49\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I need to go to bed/afk. Please continue your offline work ASAP to get the rest of these high priority mods in order. If you truly run out of work, start on the Webworks biome and Rot biome. Keep asking great challenging questions.\",\n   \"line\": 689\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Review sweep:** about 25 review helpers cleared nearly every dirty C# and Python file in the code-review ledger and fixed about 60 real bugs, all pushed. They also marked about 475 of the 582 dirty XML files clean. 107 XML files stay dirty by design.\",\n   \"line\": 2670\n  }\n ],\n \"project_state\": \"The RimWorld mod suite is deep into pre-deployment hardening and curation, with nearly all dirty C# and Python files and 475 of 582 XML files reviewed and about 60 bugs fixed offline while live deployments, in-game art checks, and queued owner design rulings wait for the user.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8fee0182fff239b0104523d0bfa7833bd173ea843a04d8f4aef7322c53f2f03f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **No more gaps:** a set missing a facing now shows the in-game picture dimmed and tagged \"in game\", with west mirrored from east.",
+    "line": 452
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Review sweep:** about 25 review helpers cleared nearly every dirty C# and Python file in the code-review ledger and fixed about 60 real bugs, all pushed. They also marked about 475 of the 582 dirty XML files clean. 107 XML files stay dirty by design.",
+    "line": 2670
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "I had already selected the Ummisk in the Forge creature. Those are my words. What is new to select? I have also already ruled on Retirement keep or cut. These are stale.",
+    "line": 49
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All the earlier work has landed on origin and this clone is in sync with it. I checked after the DLL conflict: the EnvironmentalHazards fix, the FlowWorks fixes and the lance checks are all there. The FlowWorks DLL pair is stamp-matched.",
+    "line": 1162
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 30,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Review sheet audit and rationalization",
+   "World remake mod reinstate list",
+   "Overnight multi-agent code review sweep",
+   "Webworks and Rot biome audits",
+   "Mod bug and harness fixes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Wake foundry. I can review things now. Art sheets, question cards as per the skill, whatever you need I am here.",
+   "line": 16
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I had already selected the Ummisk in the Forge creature. Those are my words. What is new to select? I have also already ruled on Retirement keep or cut. These are stale.",
+    "line": 49
+   },
+   {
+    "who": "user",
+    "text": "I need to go to bed/afk. Please continue your offline work ASAP to get the rest of these high priority mods in order. If you truly run out of work, start on the Webworks biome and Rot biome. Keep asking great challenging questions.",
+    "line": 689
+   },
+   {
+    "who": "agent",
+    "text": "- **Review sweep:** about 25 review helpers cleared nearly every dirty C# and Python file in the code-review ledger and fixed about 60 real bugs, all pushed. They also marked about 475 of the 582 dirty XML files clean. 107 XML files stay dirty by design.",
+    "line": 2670
+   }
+  ],
+  "project_state": "The RimWorld mod suite is deep into pre-deployment hardening and curation, with nearly all dirty C# and Python files and 475 of 582 XML files reviewed and about 60 bugs fixed offline while live deployments, in-game art checks, and queued owner design rulings wait for the user."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:14:44-0800",
+ "seconds": 146.2,
+ "state": "good"
+}

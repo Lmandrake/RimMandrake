@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-19-0157-ad1e252d",
+ "record_path": "conversations/2026-10-19-0157-ad1e252d.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:02:54-0800",
+   "seconds": 162.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7b8e96314b1594e91024c29dbf8228f13d60a3693a89d7cf8afd1399b47de63b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"please immediately launch a ticket and work it to draw pipes as though they are connected into the centers of all pipe-receiving items even if the actual pipe ends at the edge of their graphic (so that it appears to continue beneath them through any transparent boundaries they might have).\",\n   \"line\": 604\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Pass 2 of the live FlowWorks walk is done. The game is down on the full mod list and the bridge is free. Most of tonight's failures were faults in the test scripts, now fixed. The live runs found two real mod bugs, now filed:\",\n   \"line\": 4800\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"We have GOT to regenerate the art on that pump. It looks ridiculous.\",\n   \"line\": 604\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **Live pass 2 finished:** most failures were faults in the test scripts and are fixed. The settings fix is deployed, and the FlowWorks settings window shows all its sections again.\",\n   \"line\": 4979\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 8,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 12,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks depth, water, and art builds\",\n  \"Suspension bridges, ladders, and wall climbing\",\n  \"Big creatures walls and trench stride\",\n  \"Live RimWorld test passes and debugging\",\n  \"Code review and test harness fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am looking at the objects_strip_labeled.png image you shared with me BTW. Please tell me how ladders work.\",\n  \"line\": 171\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"We have GOT to regenerate the art on that pump. It looks ridiculous.\",\n   \"line\": 604\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Very well continue as a light orchestrator. Don’t bother handing off as I must now go afk to bed. Just keep going and try to get this working fully. Dave contextvwhej possible. You may use up to four subagents at a time.\",\n   \"line\": 2943\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm done with the game: it is down on the full mod list (542 mods) and the bridge is free. Of tonight's three fixes, only the dug-water freeze got its live check, and it passed. The rescue-ladder and fish checks did not run before the wrap-up.\",\n   \"line\": 5119\n  }\n ],\n \"project_state\": \"FlowWorks and HugeThings have all scoped features built, largely code-reviewed, and mostly verified across three live game passes alongside a repaired donor-free world save, leaving a few live checks, owner visual sign-offs on hose girth and depth standards, and donor-art retirement ahead.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d00fbbf7dac904de8d07af0e88a7ba51fc41710efb6b6aae28a8cca1af9bb0a1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "please immediately launch a ticket and work it to draw pipes as though they are connected into the centers of all pipe-receiving items even if the actual pipe ends at the edge of their graphic (so that it appears to continue beneath them through any transparent boundaries they might have).",
+    "line": 604
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Pass 2 of the live FlowWorks walk is done. The game is down on the full mod list and the bridge is free. Most of tonight's failures were faults in the test scripts, now fixed. The live runs found two real mod bugs, now filed:",
+    "line": 4800
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "We have GOT to regenerate the art on that pump. It looks ridiculous.",
+    "line": 604
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Live pass 2 finished:** most failures were faults in the test scripts and are fixed. The settings fix is deployed, and the FlowWorks settings window shows all its sections again.",
+    "line": 4979
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 8,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 45,
+   "pipeline": 12,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks depth, water, and art builds",
+   "Suspension bridges, ladders, and wall climbing",
+   "Big creatures walls and trench stride",
+   "Live RimWorld test passes and debugging",
+   "Code review and test harness fixes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am looking at the objects_strip_labeled.png image you shared with me BTW. Please tell me how ladders work.",
+   "line": 171
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "We have GOT to regenerate the art on that pump. It looks ridiculous.",
+    "line": 604
+   },
+   {
+    "who": "user",
+    "text": "Very well continue as a light orchestrator. Don’t bother handing off as I must now go afk to bed. Just keep going and try to get this working fully. Dave contextvwhej possible. You may use up to four subagents at a time.",
+    "line": 2943
+   },
+   {
+    "who": "agent",
+    "text": "I'm done with the game: it is down on the full mod list (542 mods) and the bridge is free. Of tonight's three fixes, only the dug-water freeze got its live check, and it passed. The rescue-ladder and fish checks did not run before the wrap-up.",
+    "line": 5119
+   }
+  ],
+  "project_state": "FlowWorks and HugeThings have all scoped features built, largely code-reviewed, and mostly verified across three live game passes alongside a repaired donor-free world save, leaving a few live checks, owner visual sign-offs on hose girth and depth standards, and donor-art retirement ahead."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:02:54-0800",
+ "seconds": 162.4,
+ "state": "good"
+}

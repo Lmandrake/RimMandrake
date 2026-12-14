@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-22-0212-d1bc134c",
+ "record_path": "conversations/2026-10-22-0212-d1bc134c.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:12:18-0800",
+   "seconds": 68.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3f366998f3437b49efc3cac36a31217b809514478e23a248345375cb666363d0",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Foundry is awake and I've started the crash repair. Two helpers are now finishing the work that died with the machine.\", \"line\": 28},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- The machine blue-screened at about 14:52 PDT on 2026-10-21. Foundry's previous session died with three helpers running.\", \"line\": 31},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The repo is healthy and in sync with origin. The biome rename is finished and pushed, but nothing is deployed and no save has been touched.\", \"line\": 249}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"post-crash repo recovery\",\n  \"biome defName rename migration\",\n  \"Titan passage and pipe-pole switches\",\n  \"Alpha Biomes donor migration cleanup\",\n  \"northstar driver code review fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I cannot review now but I will later tonight. For now you may use up to three subagents offline.\",\n  \"line\": 278\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"wake foundry and repair after the computer crash\", \"line\": 12},\n  {\"who\": \"agent\", \"text\": \"The repo is healthy and in sync with origin. The biome rename is finished and pushed, but nothing is deployed and no save has been touched.\", \"line\": 249},\n  {\"who\": \"user\", \"text\": \"I cannot review now but I will later tonight. For now you may use up to three subagents offline.\", \"line\": 278}\n ],\n \"project_state\": \"The repository has recovered cleanly from a computer blue-screen with the biome rename, Titan passage, pipe-pole switch, Alpha Biomes migrations, and northstar driver fixes committed and pushed offline, leaving rebuilt mods, three save re-stamps, live checks, and owner review items queued for the next game-down.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "55d9c2a6122b0bf0283ae76988e7d647ca267d999004f01f6db5fd540e30e67c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Foundry is awake and I've started the crash repair. Two helpers are now finishing the work that died with the machine.",
+    "line": 28
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The machine blue-screened at about 14:52 PDT on 2026-10-21. Foundry's previous session died with three helpers running.",
+    "line": 31
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The repo is healthy and in sync with origin. The biome rename is finished and pushed, but nothing is deployed and no save has been touched.",
+    "line": 249
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 20,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "post-crash repo recovery",
+   "biome defName rename migration",
+   "Titan passage and pipe-pole switches",
+   "Alpha Biomes donor migration cleanup",
+   "northstar driver code review fixes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I cannot review now but I will later tonight. For now you may use up to three subagents offline.",
+   "line": 278
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "wake foundry and repair after the computer crash",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "The repo is healthy and in sync with origin. The biome rename is finished and pushed, but nothing is deployed and no save has been touched.",
+    "line": 249
+   },
+   {
+    "who": "user",
+    "text": "I cannot review now but I will later tonight. For now you may use up to three subagents offline.",
+    "line": 278
+   }
+  ],
+  "project_state": "The repository has recovered cleanly from a computer blue-screen with the biome rename, Titan passage, pipe-pole switch, Alpha Biomes migrations, and northstar driver fixes committed and pushed offline, leaving rebuilt mods, three save re-stamps, live checks, and owner review items queued for the next game-down."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:12:18-0800",
+ "seconds": 68.3,
+ "state": "good"
+}

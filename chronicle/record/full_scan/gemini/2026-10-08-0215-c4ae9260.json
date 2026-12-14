@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-08-0215-c4ae9260",
+ "record_path": "conversations/2026-10-08-0215-c4ae9260.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:31:02-0800",
+   "seconds": 101.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e73d6cf9b2494ffbabf96ea15c1e0c917d0ff65c99fb66072cf731e30777e8ef",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"I think we should review Titanic Creatures and Huge Things together on the same walk experience for the human. They are highly related.I still think they might actually be a single mod. Please do a design pass to analyze the pro and con of combining them together or not.\", \"line\": 799},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"the fuzz passes every family (plants 50,500 cases, titans 8,500, the new seam and settings families 9,300). Lints pass 22/22 and 4/4, the footprint selftest 16/16, and walklint is clean. Mutations: 75 of 75 caught (18 new seam, 31 titan, 26 plant), after dropping one equivalent mutant.\", \"line\": 1150},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Leaning scrub is ruled. Please act on it immediately. ALL the venomvine was not generated and instead had this bizarre white pillar-like image there. Please please generate all the venomvines... there used to be art there, and now it's wired incorrectly. Fix it!\", \"line\": 1482},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Defects fixed** (`c9c5a5624`): the duplicate LampBlack is removed, and the slow modcheck test now has a longer time limit instead of being skipped. Selftests are 337/337.\", \"line\": 2117}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"HugeThings rework and TitanicCreatures merge\",\n  \"Biome art sheet review and regeneration\",\n  \"Geometric placeholder art detection guard\",\n  \"Venomvine and fish texture wiring fixes\",\n  \"Overnight subagent art and test cleanup\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Ok, I'm going to bed, AFK. Keep yourself busy. Two subagents. Maintain your own context simply as orchestrator and reactor. Good luck.\",\n  \"line\": 1545\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"I started to review the Miasma. Lots of issues. I'm shocked at all the art that wasn't regenerated. I saw so much canon simply not even attempted or attempted wrong.\", \"line\": 576},\n  {\"who\": \"user\", \"text\": \"Ok, I'm going to bed, AFK. Keep yourself busy. Two subagents. Maintain your own context simply as orchestrator and reactor. Good luck.\", \"line\": 1545},\n  {\"who\": \"agent\", \"text\": \"The placeholder guard itself is done. Placeholders can no longer be picked on a sheet, kept as a variant, installed, or shipped in a creature or plant. It caught all 21 known circles, plus 45 more placeholders across animals, items and buildings, and wrongly flagged none of 161 real drawings.\", \"line\": 1662}\n ],\n \"project_state\": \"The project is in an active, large-scale stabilization and art-overhaul phase with 614 mods and 337/337 passing selftests, where HugeThings and TitanicCreatures have been reworked and merged into one tested but not yet deployed mod, geometric placeholder art is now blocked across the pipeline, and hundreds of biome art redraws—especially missing canon creatures—are queued while FOUNDRY holds the live game bridge.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bb87c780ee574d6bc22121d6abbe9ebab983a4ee83b1c17434403a36486ba7dc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "I think we should review Titanic Creatures and Huge Things together on the same walk experience for the human. They are highly related.I still think they might actually be a single mod. Please do a design pass to analyze the pro and con of combining them together or not.",
+    "line": 799
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "the fuzz passes every family (plants 50,500 cases, titans 8,500, the new seam and settings families 9,300). Lints pass 22/22 and 4/4, the footprint selftest 16/16, and walklint is clean. Mutations: 75 of 75 caught (18 new seam, 31 titan, 26 plant), after dropping one equivalent mutant.",
+    "line": 1150
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Leaning scrub is ruled. Please act on it immediately. ALL the venomvine was not generated and instead had this bizarre white pillar-like image there. Please please generate all the venomvines... there used to be art there, and now it's wired incorrectly. Fix it!",
+    "line": 1482
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Defects fixed** (`c9c5a5624`): the duplicate LampBlack is removed, and the slow modcheck test now has a longer time limit instead of being skipped. Selftests are 337/337.",
+    "line": 2117
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 20,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "HugeThings rework and TitanicCreatures merge",
+   "Biome art sheet review and regeneration",
+   "Geometric placeholder art detection guard",
+   "Venomvine and fish texture wiring fixes",
+   "Overnight subagent art and test cleanup"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Ok, I'm going to bed, AFK. Keep yourself busy. Two subagents. Maintain your own context simply as orchestrator and reactor. Good luck.",
+   "line": 1545
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I started to review the Miasma. Lots of issues. I'm shocked at all the art that wasn't regenerated. I saw so much canon simply not even attempted or attempted wrong.",
+    "line": 576
+   },
+   {
+    "who": "user",
+    "text": "Ok, I'm going to bed, AFK. Keep yourself busy. Two subagents. Maintain your own context simply as orchestrator and reactor. Good luck.",
+    "line": 1545
+   },
+   {
+    "who": "agent",
+    "text": "The placeholder guard itself is done. Placeholders can no longer be picked on a sheet, kept as a variant, installed, or shipped in a creature or plant. It caught all 21 known circles, plus 45 more placeholders across animals, items and buildings, and wrongly flagged none of 161 real drawings.",
+    "line": 1662
+   }
+  ],
+  "project_state": "The project is in an active, large-scale stabilization and art-overhaul phase with 614 mods and 337/337 passing selftests, where HugeThings and TitanicCreatures have been reworked and merged into one tested but not yet deployed mod, geometric placeholder art is now blocked across the pipeline, and hundreds of biome art redraws—especially missing canon creatures—are queued while FOUNDRY holds the live game bridge."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:31:02-0800",
+ "seconds": 101.3,
+ "state": "good"
+}

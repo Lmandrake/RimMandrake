@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-10-0049-58eabd09",
+ "record_path": "conversations/2026-10-10-0049-58eabd09.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:37:01-0800",
+   "seconds": 62.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "99dccbddc97627bea99f78f38de1ff366ed842dedb6f3b395ffa27bb24cf0d24",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Redesign into a sith line among the empire as well as lurking in the Crags biome rarely. But none of the buildings are buildable by the player nor can they convert others to their line.\",\n      \"line\": 343\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"I've sent the Silooth back for a v6 with the mandibles fixed, and told the agent to check them against the canon pictures before showing you. When it's done it goes next to v4 and v5 at `D:\\\\Luke\\\\dev\\\\_rmscratch\\\\silooth_v4_v5_v6.png`. The 66-pick sheet is still being applied.\",\n      \"line\": 151\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Still rendering or failed:** the Peko Peko male replacement (its south view failed), and redraws for the Krayt, Blixus, Opee juvenile and Gawpsack, which failed and were re-filed. The male's old pictures get deleted once its replacement is in.\",\n      \"line\": 191\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All 66 decisions from the conflict sheet are applied. An independent check of every row against the files on disk found all 66 correct. The audit is at `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\Transient\\\\sheet_conflicts_enact_audit_2026-10-09.md` and the work is pushed.\",\n      \"line\": 189\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 45,\n    \"coding_and_implementation\": 30,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"66-decision art conflict sheet\",\n    \"Silooth creature render iterations\",\n    \"Phone question-card design rulings\",\n    \"The Forge biome and zersium lore\",\n    \"Stale owner blocker cleanup\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"What questions can I answer on the phone for you? Question cards.\",\n    \"line\": 202\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"What questions can I answer on the phone for you? Question cards.\",\n      \"line\": 202\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Add a line to The Firge biome description that it is also called that because the ancients went there to make the toughest alloys.\",\n      \"line\": 325\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I won't restart the game: the other agent has it right now for a full-list test run. So tonight's undeployed art waits for its next restart. That covers the Silooth, the weather-stone items, the biome-mod changes from the sheet, and the change to the Star Wars creature mod.\",\n      \"line\": 451\n    }\n  ],\n  \"project_state\": \"The RimWorld Star Wars mod suite is in active multi-agent art, biome, and content integration—having enacted and audited a 66-decision art sheet, installed Silooth v6 and weather-stone art, and logged 20 owner design rulings—while new assets wait for a game restart after another agent's full-list test run and an unexplained drop from 622 to 613 active mods remains flagged.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f08ebbc3b401c312f3fc7cb999bb6d3124806aeab98794a745b74ffe7cdc0c54",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Redesign into a sith line among the empire as well as lurking in the Crags biome rarely. But none of the buildings are buildable by the player nor can they convert others to their line.",
+    "line": 343
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I've sent the Silooth back for a v6 with the mandibles fixed, and told the agent to check them against the canon pictures before showing you. When it's done it goes next to v4 and v5 at `D:\\Luke\\dev\\_rmscratch\\silooth_v4_v5_v6.png`. The 66-pick sheet is still being applied.",
+    "line": 151
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Still rendering or failed:** the Peko Peko male replacement (its south view failed), and redraws for the Krayt, Blixus, Opee juvenile and Gawpsack, which failed and were re-filed. The male's old pictures get deleted once its replacement is in.",
+    "line": 191
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All 66 decisions from the conflict sheet are applied. An independent check of every row against the files on disk found all 66 correct. The audit is at `D:\\Luke\\dev\\RimMandrake\\Transient\\sheet_conflicts_enact_audit_2026-10-09.md` and the work is pushed.",
+    "line": 189
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 45,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 5,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "66-decision art conflict sheet",
+   "Silooth creature render iterations",
+   "Phone question-card design rulings",
+   "The Forge biome and zersium lore",
+   "Stale owner blocker cleanup"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "What questions can I answer on the phone for you? Question cards.",
+   "line": 202
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "What questions can I answer on the phone for you? Question cards.",
+    "line": 202
+   },
+   {
+    "who": "user",
+    "text": "Add a line to The Firge biome description that it is also called that because the ancients went there to make the toughest alloys.",
+    "line": 325
+   },
+   {
+    "who": "agent",
+    "text": "I won't restart the game: the other agent has it right now for a full-list test run. So tonight's undeployed art waits for its next restart. That covers the Silooth, the weather-stone items, the biome-mod changes from the sheet, and the change to the Star Wars creature mod.",
+    "line": 451
+   }
+  ],
+  "project_state": "The RimWorld Star Wars mod suite is in active multi-agent art, biome, and content integration—having enacted and audited a 66-decision art sheet, installed Silooth v6 and weather-stone art, and logged 20 owner design rulings—while new assets wait for a game restart after another agent's full-list test run and an unexplained drop from 622 to 613 active mods remains flagged."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:37:01-0800",
+ "seconds": 62.9,
+ "state": "good"
+}

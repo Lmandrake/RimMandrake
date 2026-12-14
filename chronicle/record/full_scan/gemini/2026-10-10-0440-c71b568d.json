@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-10-0440-c71b568d",
+ "record_path": "conversations/2026-10-10-0440-c71b568d.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:37:44-0800",
+   "seconds": 89.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e90d0940c2e12d926ae26789bcd0ded04f9e0df231d89a6c8a86dd7a252c1868",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Two helpers are running now. One is drafting the design for one map-maker per biome plus our own landform modifiers. The other is preparing tomorrow's story sitting as question cards.\",\n   \"line\": 1277\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Both sheets are fully enacted and checked. A final dry run shows no unfinished notes, no conflicts and nothing left to purge on either sheet (`6101b07cd`). What was done beyond the first pass:\",\n   \"line\": 527\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"RimWorld then reset your mod list to 6 mods. I restored your 565-mod list and closed the game, but the game folder still holds that code, so every launch will crash until FOUNDRY fixes it. That's my mistake: I should have deployed only the mods I'd changed.\",\n   \"line\": 1547\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The firehawks look good, accept their art. But do keep tracking the low TPS.\",\n   \"line\": 976\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 25,\n  \"coding_and_implementation\": 30,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Sith adept line design spec\",\n  \"Cracked Lands and Wastes art enactment\",\n  \"Firehawk live flight and TPS profiling\",\n  \"Overnight subagent builds and design prep\",\n  \"Full-deploy load crash diagnosis\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I'm back at the keyboard\",\n  \"line\": 207\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Cracked lands sheet is done. Use your efficient sheet to act on this right away completely. COMPLETELY.\",\n   \"line\": 308\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The camera is on four firehawks beside your colonist Shiro. Keep the RimWorld window in view: I'm making them take off now, and they'll stay airborne for about 25 seconds.\",\n   \"line\": 945\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I am going to bed, AFK. Keep going as far as you can as a thin orchestration layer. Use up to two sub-agents to keep things going. When you run out of things, handoff. Goodnight\",\n   \"line\": 1182\n  }\n ],\n \"project_state\": \"The RimWorld Star Wars mod project is in active content production and biome art review across 565 active mods with multi-agent orchestration, having completed the Sith adept design, two biome art sheets, firehawk flight acceptance, and overnight designs and builds, though origin/main currently crashes on load due to an unresolved material-merge bug left for FOUNDRY.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "84906e25c1e71148bee191929728249ccf8babddde96ee32efafec553659ff07",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Two helpers are running now. One is drafting the design for one map-maker per biome plus our own landform modifiers. The other is preparing tomorrow's story sitting as question cards.",
+    "line": 1277
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Both sheets are fully enacted and checked. A final dry run shows no unfinished notes, no conflicts and nothing left to purge on either sheet (`6101b07cd`). What was done beyond the first pass:",
+    "line": 527
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "RimWorld then reset your mod list to 6 mods. I restored your 565-mod list and closed the game, but the game folder still holds that code, so every launch will crash until FOUNDRY fixes it. That's my mistake: I should have deployed only the mods I'd changed.",
+    "line": 1547
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The firehawks look good, accept their art. But do keep tracking the low TPS.",
+    "line": 976
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 25,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Sith adept line design spec",
+   "Cracked Lands and Wastes art enactment",
+   "Firehawk live flight and TPS profiling",
+   "Overnight subagent builds and design prep",
+   "Full-deploy load crash diagnosis"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I'm back at the keyboard",
+   "line": 207
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Cracked lands sheet is done. Use your efficient sheet to act on this right away completely. COMPLETELY.",
+    "line": 308
+   },
+   {
+    "who": "agent",
+    "text": "The camera is on four firehawks beside your colonist Shiro. Keep the RimWorld window in view: I'm making them take off now, and they'll stay airborne for about 25 seconds.",
+    "line": 945
+   },
+   {
+    "who": "user",
+    "text": "I am going to bed, AFK. Keep going as far as you can as a thin orchestration layer. Use up to two sub-agents to keep things going. When you run out of things, handoff. Goodnight",
+    "line": 1182
+   }
+  ],
+  "project_state": "The RimWorld Star Wars mod project is in active content production and biome art review across 565 active mods with multi-agent orchestration, having completed the Sith adept design, two biome art sheets, firehawk flight acceptance, and overnight designs and builds, though origin/main currently crashes on load due to an unresolved material-merge bug left for FOUNDRY."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:37:44-0800",
+ "seconds": 89.5,
+ "state": "good"
+}

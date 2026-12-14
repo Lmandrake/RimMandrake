@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-20-0159-a8c39c8e",
+ "record_path": "conversations/2026-10-20-0159-a8c39c8e.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:07:03-0800",
+   "seconds": 111.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "93fe6e28cc5cca2f44195efe6e606a068d6c59e07ff33dd8af41753ffb8eedcd",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Please do a design pass in the background to make Drawbridges parallel to suspension bridges. Come up with three potential implementations to consider with tradeoffs\",\n      \"line\": 1373\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The four FlowWorks bar fixes are built offline, each with a test that fails on the old code. One in-game check per fix waits until FOUNDRY frees the game. The builder also fixed the one self-test that was already failing: a settings table was missing a field the code had gained.\",\n      \"line\": 1866\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I've stopped reviewing the last four test files one bug at a time. Three fresh reviews in a row each found more of the same bug, which by your rule means the approach isn't working.\",\n      \"line\": 728\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**Test-script cleanup is finished.** The fix to how the test harness scores a failed test setup (it now reads \\\"unmeasured\\\" rather than \\\"fail\\\") held up. After two more fresh reviews, all the affected files are reviewed clean. Their live re-run waits for the game.\",\n      \"line\": 949\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 40,\n    \"coding_and_implementation\": 30,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks completion and bar fixes\",\n    \"Baroque Biomes experience descriptions\",\n    \"Drawbridge design and offline build\",\n    \"Pipes across pits and water levelling\",\n    \"Leaning Scrub wind and art pipeline\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"I can only review at on iPhone right now. No sheets alas. Keep working on something.\",\n    \"line\": 1141\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"All 25 experience lines are written into the Baroque Biomes design files, plus Warscar as a bonus. Your seven bars answers are recorded and turned into work items, all pushed.\",\n      \"line\": 927\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Send the new pipe and hose drawbridge and pit crossing logic to GPT for review and skeptical improvement\",\n      \"line\": 1565\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Ok, no new work. Finish what you got, then handoff. Time to reset context for bedtime\",\n      \"line\": 2270\n    }\n  ],\n  \"project_state\": \"While FOUNDRY held the running game for mod retirement all day, FlowWorks, Gimme Some Slack, and the Baroque Biomes advanced rapidly through offline builds, design rulings, art commissioning, and green self-tests, leaving a large batch of completed work queued for a single deploy and live verification once the game is free.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5f16f338c5043b6d74259eedcb537157caf955644a9a7d7842c4f9cba7dbe75d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Please do a design pass in the background to make Drawbridges parallel to suspension bridges. Come up with three potential implementations to consider with tradeoffs",
+    "line": 1373
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The four FlowWorks bar fixes are built offline, each with a test that fails on the old code. One in-game check per fix waits until FOUNDRY frees the game. The builder also fixed the one self-test that was already failing: a settings table was missing a field the code had gained.",
+    "line": 1866
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I've stopped reviewing the last four test files one bug at a time. Three fresh reviews in a row each found more of the same bug, which by your rule means the approach isn't working.",
+    "line": 728
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Test-script cleanup is finished.** The fix to how the test harness scores a failed test setup (it now reads \"unmeasured\" rather than \"fail\") held up. After two more fresh reviews, all the affected files are reviewed clean. Their live re-run waits for the game.",
+    "line": 949
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 20,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks completion and bar fixes",
+   "Baroque Biomes experience descriptions",
+   "Drawbridge design and offline build",
+   "Pipes across pits and water levelling",
+   "Leaning Scrub wind and art pipeline"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I can only review at on iPhone right now. No sheets alas. Keep working on something.",
+   "line": 1141
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All 25 experience lines are written into the Baroque Biomes design files, plus Warscar as a bonus. Your seven bars answers are recorded and turned into work items, all pushed.",
+    "line": 927
+   },
+   {
+    "who": "user",
+    "text": "Send the new pipe and hose drawbridge and pit crossing logic to GPT for review and skeptical improvement",
+    "line": 1565
+   },
+   {
+    "who": "user",
+    "text": "Ok, no new work. Finish what you got, then handoff. Time to reset context for bedtime",
+    "line": 2270
+   }
+  ],
+  "project_state": "While FOUNDRY held the running game for mod retirement all day, FlowWorks, Gimme Some Slack, and the Baroque Biomes advanced rapidly through offline builds, design rulings, art commissioning, and green self-tests, leaving a large batch of completed work queued for a single deploy and live verification once the game is free."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:07:03-0800",
+ "seconds": 111.5,
+ "state": "good"
+}

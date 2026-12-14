@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-18-0524-52bb863f",
+ "record_path": "conversations/2026-10-18-0524-52bb863f.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:58:40-0800",
+   "seconds": 93.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a382b4ac4d4dd5aa3741dd0ec72bbde78b2888d5825d0b9d23bc48cfd2a41d63",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"Titanic trees should be seen only as the solid trunk, though I'd also like to investigate the ability to \\\"scroll out\\\" from the map enough that only the top forest canopy is seen to show players just where they actually are on heavily forested maps.\", \"line\": 355},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"1. **Sizes — done.** 39 trees now have a full-growth size inside his tier (Small 3–5, Big 5–8, Giant 8–12; Sweetline is Titanic at 12.3~16). `RM_VaultRoot`'s drawSize 2 is gone, so it really draws as a Small tree.\", \"line\": 699},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Please check the \\\"four new dragon snake\\\" sheet you offered me. I think you'll see what's wrong.\", \"line\": 576},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The def half of the tree tiers sheet is enacted, committed and published (`9a8fc0edfb`), and selftests are green (23/23). Deploy is still owed, and the item stays open for the art half.\", \"line\": 697}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 18,\n  \"hardware\": 2,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight queue triage and live tests\",\n  \"FlowWorks thirst and sprinkler regressions\",\n  \"Tree size tiers and canopy zoom\",\n  \"Dragonsnake albino split and variants\",\n  \"Art review sheet fixes and handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Ok. I am back at the keyboard Sunday morning. How can I help?\",\n  \"line\": 271\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"I can’t help tonight. I’ll see you in the morning. Do what you can until then.\", \"line\": 56},\n  {\"who\": \"user\", \"text\": \"Please check the \\\"four new dragon snake\\\" sheet you offered me. I think you'll see what's wrong.\", \"line\": 576},\n  {\"who\": \"agent\", \"text\": \"I checked the tree art sheet before showing it to you, and it had a mistake. The Thulvane row's \\\"in game\\\" picture was the rejected grub-tank render.\", \"line\": 684}\n ],\n \"project_state\": \"The project is in active multi-agent production across multiple RimWorld mods, closing four queue items overnight and enacting major tree-tier and dragonsnake-variant updates, while FlowWorks thirst/sprinkler regressions, pending art picks, and blocked Biome/Bestiary deploys remain open for the next session.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a1020adab79f959449f348f69753e6339b5cac3365228a1f507602e3fd64697e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Titanic trees should be seen only as the solid trunk, though I'd also like to investigate the ability to \"scroll out\" from the map enough that only the top forest canopy is seen to show players just where they actually are on heavily forested maps.",
+    "line": 355
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "1. **Sizes — done.** 39 trees now have a full-growth size inside his tier (Small 3–5, Big 5–8, Giant 8–12; Sweetline is Titanic at 12.3~16). `RM_VaultRoot`'s drawSize 2 is gone, so it really draws as a Small tree.",
+    "line": 699
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Please check the \"four new dragon snake\" sheet you offered me. I think you'll see what's wrong.",
+    "line": 576
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The def half of the tree tiers sheet is enacted, committed and published (`9a8fc0edfb`), and selftests are green (23/23). Deploy is still owed, and the item stays open for the art half.",
+    "line": 697
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 20,
+   "pipeline": 18,
+   "hardware": 2,
+   "other": 0
+  },
+  "topics": [
+   "Overnight queue triage and live tests",
+   "FlowWorks thirst and sprinkler regressions",
+   "Tree size tiers and canopy zoom",
+   "Dragonsnake albino split and variants",
+   "Art review sheet fixes and handoff"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Ok. I am back at the keyboard Sunday morning. How can I help?",
+   "line": 271
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I can’t help tonight. I’ll see you in the morning. Do what you can until then.",
+    "line": 56
+   },
+   {
+    "who": "user",
+    "text": "Please check the \"four new dragon snake\" sheet you offered me. I think you'll see what's wrong.",
+    "line": 576
+   },
+   {
+    "who": "agent",
+    "text": "I checked the tree art sheet before showing it to you, and it had a mistake. The Thulvane row's \"in game\" picture was the rejected grub-tank render.",
+    "line": 684
+   }
+  ],
+  "project_state": "The project is in active multi-agent production across multiple RimWorld mods, closing four queue items overnight and enacting major tree-tier and dragonsnake-variant updates, while FlowWorks thirst/sprinkler regressions, pending art picks, and blocked Biome/Bestiary deploys remain open for the next session."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:58:40-0800",
+ "seconds": 93.5,
+ "state": "good"
+}

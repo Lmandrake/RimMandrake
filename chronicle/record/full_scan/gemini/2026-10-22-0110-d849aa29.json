@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-22-0110-d849aa29",
+ "record_path": "conversations/2026-10-22-0110-d849aa29.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:11:10-0800",
+   "seconds": 56.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d23f9e551831be14df75d8ca37a4cabf7407849652140a420f8340934d517ce8",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"- **Automatic restart is on** (`AutoReboot: True`). A future crash will reboot by itself in a minute or two instead of leaving the machine dead for hours.\",\n      \"line\": 72\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The computer was found off for the past ~3 hours. I need to know what happened.\",\n      \"line\": 12\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I've done all three. The short version: no program or driver is to blame. The crash happened inside Windows' own core code, and together with this machine's history that points to a hardware stability problem, most likely RAM or CPU settings.\",\n      \"line\": 69\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 30,\n    \"hardware\": 70,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Windows BSOD crash investigation\",\n    \"WinDbg kernel minidump analysis\",\n    \"DDR5 XMP and BIOS instability\",\n    \"ASUS Z890-E BIOS update instructions\",\n    \"Hestia handoff and Lodestar drift\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"The computer was found off for the past ~3 hours. I need to know what happened.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Turn on automatic restarts now. Install WinDbg. Solve the mystery.\",\n      \"line\": 47\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've done all three. The short version: no program or driver is to blame. The crash happened inside Windows' own core code, and together with this machine's history that points to a hardware stability problem, most likely RAM or CPU settings.\",\n      \"line\": 69\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"handoff, Hestia will take this from here\",\n      \"line\": 144\n    }\n  ],\n  \"project_state\": \"Automated full-mod RimWorld pile-validation proofs and BENCH/FOUNDRY agent sessions were interrupted mid-run by a Windows BSOD traced to likely RAM/BIOS hardware instability, leaving proofs to be rerun, the local Lodestar checkout drifted from GitHub, and BIOS-update follow-up handed off to Hestia under ticket HEST-1.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "74e7f50085aa183b6add678ef2e3e8f60769c5a34e977cef378c5ba149e71473",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Automatic restart is on** (`AutoReboot: True`). A future crash will reboot by itself in a minute or two instead of leaving the machine dead for hours.",
+    "line": 72
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The computer was found off for the past ~3 hours. I need to know what happened.",
+    "line": 12
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I've done all three. The short version: no program or driver is to blame. The crash happened inside Windows' own core code, and together with this machine's history that points to a hardware stability problem, most likely RAM or CPU settings.",
+    "line": 69
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 30,
+   "hardware": 70,
+   "other": 0
+  },
+  "topics": [
+   "Windows BSOD crash investigation",
+   "WinDbg kernel minidump analysis",
+   "DDR5 XMP and BIOS instability",
+   "ASUS Z890-E BIOS update instructions",
+   "Hestia handoff and Lodestar drift"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "The computer was found off for the past ~3 hours. I need to know what happened.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Turn on automatic restarts now. Install WinDbg. Solve the mystery.",
+    "line": 47
+   },
+   {
+    "who": "agent",
+    "text": "I've done all three. The short version: no program or driver is to blame. The crash happened inside Windows' own core code, and together with this machine's history that points to a hardware stability problem, most likely RAM or CPU settings.",
+    "line": 69
+   },
+   {
+    "who": "user",
+    "text": "handoff, Hestia will take this from here",
+    "line": 144
+   }
+  ],
+  "project_state": "Automated full-mod RimWorld pile-validation proofs and BENCH/FOUNDRY agent sessions were interrupted mid-run by a Windows BSOD traced to likely RAM/BIOS hardware instability, leaving proofs to be rerun, the local Lodestar checkout drifted from GitHub, and BIOS-update follow-up handed off to Hestia under ticket HEST-1."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:11:10-0800",
+ "seconds": 56.3,
+ "state": "good"
+}

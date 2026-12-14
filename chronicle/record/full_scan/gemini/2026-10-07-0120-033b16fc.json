@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-07-0120-033b16fc",
+ "record_path": "conversations/2026-10-07-0120-033b16fc.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:27:31-0800",
+   "seconds": 97.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5ad22a2c5faf86218e5958a9e107ea18d4fbb50c9d6a3a5edf1b86cf38b34a78",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"Thump cannons throw farther... and I can see a whole class of weaponry to create that create Kinetic Blast-type attacks that are unusually cool! We should commission such a range of projective kinetic blasts\", \"line\": 1647},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Good. Your approval of the scorch is recorded on the item and pushed (`d292e00d5`). That finishes this FlowWorks looks round. Tar, water and scorch are all checked in game, and the map stays live as `RM_fw_review_20261006g`.\", \"line\": 1184},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"So many things wrong with this image. 1) you should have labeled each of them by the Race I'm supposed to recognize, not by random names. 2) they are looking away from the camera, making it even harder to recognize.\", \"line\": 90},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Explosive Knockback is built and passes all 18 scenes live (`VERDICT PASS`).\", \"line\": 1613}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 25,\n  \"coding_and_implementation\": 30,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks visuals, scorch, and bug fixes\",\n  \"Explosive Knockback mod design and build\",\n  \"Kinetic Arms Rakatan weapon range design\",\n  \"Gimme Some Slack testing and fixes\",\n  \"Biome art sheets and testing pipeline\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Please look at the game right now and note the poorly rendered Muffalo near the pit\",\n  \"line\": 1270\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Reviewing FlowWorks sheet: Dirty Oil looks EXCELLENT in the pit. Dirty slime as well. Scorched dirt and stone doesn't look like anything at all, it needs blast marks and blackened bits. The Stone Tar looks oddly blue. It should not be blue, it should be dark grey no matter what.\",\n   \"line\": 490\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I'm afraid you're going to have to work with GPT or something to get some concept art for valid scorched pits post-fire... those look ridiculous.\",\n   \"line\": 918\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **The runner and fuzz clearly pay.** Together they found every real code bug today, at seconds per run.\",\n   \"line\": 468\n  }\n ],\n \"project_state\": \"The project is in an active multi-agent build, visual-review, and testing-pipeline expansion phase, shipping FlowWorks visual and bug fixes, a working Explosive Knockback mod, Gimme Some Slack fixes, a new Kinetic Arms mod design, and 21 of 27 regenerated biome art review sheets while remaining fixes, art jobs, and sheets continue in parallel.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ef8b2ce368717affedcf729f5e1d6a9362c446b0c9397d81fb29e1e208f7e70e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Thump cannons throw farther... and I can see a whole class of weaponry to create that create Kinetic Blast-type attacks that are unusually cool! We should commission such a range of projective kinetic blasts",
+    "line": 1647
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Good. Your approval of the scorch is recorded on the item and pushed (`d292e00d5`). That finishes this FlowWorks looks round. Tar, water and scorch are all checked in game, and the map stays live as `RM_fw_review_20261006g`.",
+    "line": 1184
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "So many things wrong with this image. 1) you should have labeled each of them by the Race I'm supposed to recognize, not by random names. 2) they are looking away from the camera, making it even harder to recognize.",
+    "line": 90
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Explosive Knockback is built and passes all 18 scenes live (`VERDICT PASS`).",
+    "line": 1613
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 20,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks visuals, scorch, and bug fixes",
+   "Explosive Knockback mod design and build",
+   "Kinetic Arms Rakatan weapon range design",
+   "Gimme Some Slack testing and fixes",
+   "Biome art sheets and testing pipeline"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Please look at the game right now and note the poorly rendered Muffalo near the pit",
+   "line": 1270
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Reviewing FlowWorks sheet: Dirty Oil looks EXCELLENT in the pit. Dirty slime as well. Scorched dirt and stone doesn't look like anything at all, it needs blast marks and blackened bits. The Stone Tar looks oddly blue. It should not be blue, it should be dark grey no matter what.",
+    "line": 490
+   },
+   {
+    "who": "user",
+    "text": "I'm afraid you're going to have to work with GPT or something to get some concept art for valid scorched pits post-fire... those look ridiculous.",
+    "line": 918
+   },
+   {
+    "who": "agent",
+    "text": "- **The runner and fuzz clearly pay.** Together they found every real code bug today, at seconds per run.",
+    "line": 468
+   }
+  ],
+  "project_state": "The project is in an active multi-agent build, visual-review, and testing-pipeline expansion phase, shipping FlowWorks visual and bug fixes, a working Explosive Knockback mod, Gimme Some Slack fixes, a new Kinetic Arms mod design, and 21 of 27 regenerated biome art review sheets while remaining fixes, art jobs, and sheets continue in parallel."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:27:31-0800",
+ "seconds": 97.9,
+ "state": "good"
+}

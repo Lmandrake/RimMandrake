@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-13-1146-7444c21a",
+ "record_path": "conversations/2026-10-13-1146-7444c21a.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:47:18-0800",
+   "seconds": 85.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fb47ba495cf59e9217e381042ce088f1333dcc17857f277f7bd4047d6439df21",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"Opt in ratchet. You take all items including foundry item during this experiment. I approve ratchet plan. Live checks now. Show me the hollow options. Make tall tanks too that double the storage. Yes to art sheet redesign.\", \"line\": 58},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The 320-unit extra-tall cargo tank is built (`f1e858e042`). It sits on the same 2×2 base as the other tanks and costs 400 steel and 7 components. The small code change keeps every existing tank loading exactly as before. All tests pass except the ledger-ordering test I already filed.\", \"line\": 469},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"<summary>Agent \\\"Pond bed hollow step 2\\\" failed: Agent terminated early due to an API error: You've hit your weekly limit · resets Oct 14, 4pm (America/Los_Angeles) (error type rate_limit, HTTP 429, request id req_011CfzFSCkrcrZxwjE1gqXBK, model sent to the API: claude-opus-5-5)</summary>\", \"line\": 484},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Round 1 passed both checks, and both items are closed (`2805423442`):\", \"line\": 327}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Live checks and ratchet pilot\",\n  \"Slopes-never-trap pit pocket grid build\",\n  \"Pond hollow mockup and lakebed art\",\n  \"Tall and extra-tall tank variants\",\n  \"Burrower, bridge fixes, and rate limit\"\n ],\n \"presence\": {\"value\": \"user_at_keyboard\", \"evidence\": \"I am at keyboard.\", \"line\": 29},\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Opt in ratchet. You take all items including foundry item during this experiment. I approve ratchet plan. Live checks now. Show me the hollow options. Make tall tanks too that double the storage. Yes to art sheet redesign.\", \"line\": 58},\n  {\"who\": \"agent\", \"text\": \"Everything you approved is now recorded on the ledger and pushed (`1bf84c0efe`). Six helpers are working in the background; nothing has finished yet.\", \"line\": 74},\n  {\"who\": \"agent\", \"text\": \"The lakebed art is made and installed, and the item is closed (`b15b89ddc1`). The comparison picture is open in Explorer with look (b) redrawn from the real tiles: `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\Transient\\\\pond_hollow_looks_2026-10-13\\\\pond_hollow_lakebed_final.png`\", \"line\": 367}\n ],\n \"project_state\": \"The RimWorld mod suite is in active multi-agent development with FlowWorks, Pyrelands, and bridge tools landing multiple C# builds, procedural lakebed art, and passing round-1 live checks until all remaining helpers—round-2 live tests, the ratchet pilot, pond hollow wiring, and tall tank art—were halted by hitting the weekly API rate limit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "44de874aacc3dad900c40f1ccfd031336f2b6bcf6e5877ad819de2be8c1359a7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Opt in ratchet. You take all items including foundry item during this experiment. I approve ratchet plan. Live checks now. Show me the hollow options. Make tall tanks too that double the storage. Yes to art sheet redesign.",
+    "line": 58
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The 320-unit extra-tall cargo tank is built (`f1e858e042`). It sits on the same 2×2 base as the other tanks and costs 400 steel and 7 components. The small code change keeps every existing tank loading exactly as before. All tests pass except the ledger-ordering test I already filed.",
+    "line": 469
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "<summary>Agent \"Pond bed hollow step 2\" failed: Agent terminated early due to an API error: You've hit your weekly limit · resets Oct 14, 4pm (America/Los_Angeles) (error type rate_limit, HTTP 429, request id req_011CfzFSCkrcrZxwjE1gqXBK, model sent to the API: claude-opus-5-5)</summary>",
+    "line": 484
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Round 1 passed both checks, and both items are closed (`2805423442`):",
+    "line": 327
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 25,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Live checks and ratchet pilot",
+   "Slopes-never-trap pit pocket grid build",
+   "Pond hollow mockup and lakebed art",
+   "Tall and extra-tall tank variants",
+   "Burrower, bridge fixes, and rate limit"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am at keyboard.",
+   "line": 29
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Opt in ratchet. You take all items including foundry item during this experiment. I approve ratchet plan. Live checks now. Show me the hollow options. Make tall tanks too that double the storage. Yes to art sheet redesign.",
+    "line": 58
+   },
+   {
+    "who": "agent",
+    "text": "Everything you approved is now recorded on the ledger and pushed (`1bf84c0efe`). Six helpers are working in the background; nothing has finished yet.",
+    "line": 74
+   },
+   {
+    "who": "agent",
+    "text": "The lakebed art is made and installed, and the item is closed (`b15b89ddc1`). The comparison picture is open in Explorer with look (b) redrawn from the real tiles: `D:\\Luke\\dev\\RimMandrake\\Transient\\pond_hollow_looks_2026-10-13\\pond_hollow_lakebed_final.png`",
+    "line": 367
+   }
+  ],
+  "project_state": "The RimWorld mod suite is in active multi-agent development with FlowWorks, Pyrelands, and bridge tools landing multiple C# builds, procedural lakebed art, and passing round-1 live checks until all remaining helpers—round-2 live tests, the ratchet pilot, pond hollow wiring, and tall tank art—were halted by hitting the weekly API rate limit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:47:18-0800",
+ "seconds": 85.6,
+ "state": "good"
+}

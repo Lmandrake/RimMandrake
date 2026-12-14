@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-12-0024-db9d8bc8",
+ "record_path": "conversations/2026-10-12-0024-db9d8bc8.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:43:28-0800",
+   "seconds": 53.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "23a2f39f53984d0e5a1b7976cc4c654281b04fe21cb7ffa02a64c4e064ae0bf4",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"All three cards are recorded, the stale flags are cleared, and the handoff is written. Everything is pushed (`2cba93633`) and the tree is clean.\",\n      \"line\": 111\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"After we finish these questions, record them, ticket anything that needs it or update what needs it, then handoff. We need to stop burning tokens now.\",\n      \"line\": 69\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"All three cards are recorded, the stale flags are cleared, and the handoff is written. Everything is pushed (`2cba93633`) and the tree is clean.\",\n      \"line\": 111\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"git commit, rebase, and push\",\n    \"FOUNDRY owner question cards\",\n    \"clearing stale needs:owner flags\",\n    \"relics, health recorder, and fauna rulings\",\n    \"FOUNDRY session handoff\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Please ensure that this clone is fully git committed and pushed to main to a rebase level.\",\n    \"line\": 16\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Anything I've already ruled on shouldn't still say \\\"needs owner\\\" unless it's for something other than the rulings provided.\",\n      \"line\": 57\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"After we finish these questions, record them, ticket anything that needs it or update what needs it, then handoff. We need to stop burning tokens now.\",\n      \"line\": 69\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All three cards are recorded, the stale flags are cleared, and the handoff is written. Everything is pushed (`2cba93633`) and the tree is clean.\",\n      \"line\": 111\n    }\n  ],\n  \"project_state\": \"The FOUNDRY clone is clean and pushed to main, the remaining owner question cards are answered and stale needs:owner flags are cleared (leaving only look/listen/approval items for Lukas and queued offline/bridge work), and the session is handed off to stop token burn.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "16df9efac2487d6dee6fe2b291bb63c2b311769842b536b6c68435ac14e0aa59",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "All three cards are recorded, the stale flags are cleared, and the handoff is written. Everything is pushed (`2cba93633`) and the tree is clean.",
+    "line": 111
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "After we finish these questions, record them, ticket anything that needs it or update what needs it, then handoff. We need to stop burning tokens now.",
+    "line": 69
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "All three cards are recorded, the stale flags are cleared, and the handoff is written. Everything is pushed (`2cba93633`) and the tree is clean.",
+    "line": 111
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "git commit, rebase, and push",
+   "FOUNDRY owner question cards",
+   "clearing stale needs:owner flags",
+   "relics, health recorder, and fauna rulings",
+   "FOUNDRY session handoff"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Please ensure that this clone is fully git committed and pushed to main to a rebase level.",
+   "line": 16
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Anything I've already ruled on shouldn't still say \"needs owner\" unless it's for something other than the rulings provided.",
+    "line": 57
+   },
+   {
+    "who": "user",
+    "text": "After we finish these questions, record them, ticket anything that needs it or update what needs it, then handoff. We need to stop burning tokens now.",
+    "line": 69
+   },
+   {
+    "who": "agent",
+    "text": "All three cards are recorded, the stale flags are cleared, and the handoff is written. Everything is pushed (`2cba93633`) and the tree is clean.",
+    "line": 111
+   }
+  ],
+  "project_state": "The FOUNDRY clone is clean and pushed to main, the remaining owner question cards are answered and stale needs:owner flags are cleared (leaving only look/listen/approval items for Lukas and queued offline/bridge work), and the session is handed off to stop token burn."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:43:28-0800",
+ "seconds": 53.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-14-0337-c7981846",
+ "record_path": "conversations/2026-10-14-0337-c7981846.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:49:17-0800",
+   "seconds": 118.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ac8b0981b9bc95ae2f3a8219e102407ecd6efc7925b725efcc63eb3292a99d8e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Then there’s astrofuel. That should simply be a massive explosion that burns all of it up almost instantly, not really even a burning moat anymore. An ultimate spatially continuous bomb with shockwaves and intense heat.\",\n   \"line\": 3884\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"All offline work is finished and pushed, and the handoff is written. Nothing has been deployed since this morning's live session, so every fix since then (about 80 commits) has passed offline tests only and none has run in the game yet.\",\n   \"line\": 4187\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"The pawns that emerge from an ancient danger (hidden site on the map) may not be there before you open it, not sure. You just spent an entire night testing. Please assess whether a new method of testing is needed here. This is extremely slow.\",\n   \"line\": 3093\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"**Live session 1 is done.** All three clean saved test maps built and read back clean. Every suite now starts within about 10 seconds of loading its save, against 1–2 hours of fighting random maps last night.\",\n   \"line\": 3906\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ratchet pilot three-mod release push\",\n  \"FlowWorks ponds, pits, ladders, fuel moats\",\n  \"Live test rounds and saved maps\",\n  \"Art sheet freshness and tank perspective\",\n  \"Code reviews and GPT bug hunts\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"i am away from the computer afk but I still check in on the phone. You can show me images in the chat, but not whole art sheets.\",\n  \"line\": 3535\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"What can we do for the next 8 hours of testing that will get us all the way to deploy/release on these three mods? That's today's #1 goal. No withheld functionality. Build it all, test it all, get it all working. Need tonight to be about the NEXT phase, not this one.\",\n   \"line\": 3118\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Then there’s astrofuel. That should simply be a massive explosion that burns all of it up almost instantly, not really even a burning moat anymore. An ultimate spatially continuous bomb with shockwaves and intense heat.\",\n   \"line\": 3884\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All offline work is finished and pushed, and the handoff is written. Nothing has been deployed since this morning's live session, so every fix since then (about 80 commits) has passed offline tests only and none has run in the game yet.\",\n   \"line\": 4187\n  }\n ],\n \"project_state\": \"The three ratchet-pilot mods (GimmeSomeSlack, FlowWorks, and Pyrelands) have passed full offline code reviews, GPT bug hunts, and feature builds—including deep ponds, fuel moats, refreshed art, and clean saved test maps—and await a final live deployment, test verification, walkthrough-map build, and owner sign-off before release.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a0a40dc2c8651e481a3c0f9f94ba705e34bad4c94ce44c6d2f51db37003f5c95",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Then there’s astrofuel. That should simply be a massive explosion that burns all of it up almost instantly, not really even a burning moat anymore. An ultimate spatially continuous bomb with shockwaves and intense heat.",
+    "line": 3884
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All offline work is finished and pushed, and the handoff is written. Nothing has been deployed since this morning's live session, so every fix since then (about 80 commits) has passed offline tests only and none has run in the game yet.",
+    "line": 4187
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "The pawns that emerge from an ancient danger (hidden site on the map) may not be there before you open it, not sure. You just spent an entire night testing. Please assess whether a new method of testing is needed here. This is extremely slow.",
+    "line": 3093
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Live session 1 is done.** All three clean saved test maps built and read back clean. Every suite now starts within about 10 seconds of loading its save, against 1–2 hours of fighting random maps last night.",
+    "line": 3906
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 30,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ratchet pilot three-mod release push",
+   "FlowWorks ponds, pits, ladders, fuel moats",
+   "Live test rounds and saved maps",
+   "Art sheet freshness and tank perspective",
+   "Code reviews and GPT bug hunts"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "i am away from the computer afk but I still check in on the phone. You can show me images in the chat, but not whole art sheets.",
+   "line": 3535
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "What can we do for the next 8 hours of testing that will get us all the way to deploy/release on these three mods? That's today's #1 goal. No withheld functionality. Build it all, test it all, get it all working. Need tonight to be about the NEXT phase, not this one.",
+    "line": 3118
+   },
+   {
+    "who": "user",
+    "text": "Then there’s astrofuel. That should simply be a massive explosion that burns all of it up almost instantly, not really even a burning moat anymore. An ultimate spatially continuous bomb with shockwaves and intense heat.",
+    "line": 3884
+   },
+   {
+    "who": "agent",
+    "text": "All offline work is finished and pushed, and the handoff is written. Nothing has been deployed since this morning's live session, so every fix since then (about 80 commits) has passed offline tests only and none has run in the game yet.",
+    "line": 4187
+   }
+  ],
+  "project_state": "The three ratchet-pilot mods (GimmeSomeSlack, FlowWorks, and Pyrelands) have passed full offline code reviews, GPT bug hunts, and feature builds—including deep ponds, fuel moats, refreshed art, and clean saved test maps—and await a final live deployment, test verification, walkthrough-map build, and owner sign-off before release."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:49:17-0800",
+ "seconds": 118.5,
+ "state": "good"
+}

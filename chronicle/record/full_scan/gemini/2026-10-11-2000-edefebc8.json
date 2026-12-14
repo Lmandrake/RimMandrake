@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-11-2000-edefebc8",
+ "record_path": "conversations/2026-10-11-2000-edefebc8.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:43:23-0800",
+   "seconds": 75.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d3868c6c8da517a274e9973dd34bb72e14c7bd8975330d5c0235996493266710",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"First is \\\"help design a better workflow that semi-monotonically gets us ratcheting towards release much more efficiently, transparently, and with less wasted human review time than what we're doing now\\\"\",\n      \"line\": 1210\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"It will deploy all of today's GimmeSomeSlack, FlowWorks and telemetry work, run every owed live check (including your new clamp on the enemy wire), and then load the three mods together once to record the pilot's starting point.\",\n      \"line\": 1472\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"So what is this sheet anyway? there's only four things on it, and they seem old. I'm confused and disturbed. And I don't even know what GimmeSomeSlack + FlowWorks: your walk is supposed to do. am I supposed to rule on this somehow? Based on what?\",\n      \"line\": 671\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Go ahead. This looks great so far. Well done.\",\n      \"line\": 1619\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 15,\n    \"coding_and_implementation\": 25,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 35,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"WSL move and telemetry stack build\",\n    \"FlowWorks liquid network design and build\",\n    \"GimmeSomeSlack art sheet and clamp redraw\",\n    \"Ratchet workflow and token burst design\",\n    \"Live mod deploy and validation pilot\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Rimpulse looks pretty sick in the upper left corner of my screen showing only errors.\",\n    \"line\": 42\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"STOP THE GRAFANA WINDOWS\",\n      \"line\": 306\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"The art review sheets and process are a perfect example of a process that's become mired in confusion and parallelism in my way.\",\n      \"line\": 1197\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **We produce faster than we finish.** 8,726 commits, 1,882 items filed against 1,172 ended, and only 1 of 73 mods passes our checks fully (GimmeSomeSlack). Files waiting for code review grew from about 100 to about 4,265.\",\n      \"line\": 1406\n    }\n  ],\n  \"project_state\": \"The project is producing code far faster than it converges—with only 1 of 73 mods fully passing checks and ~4,265 files awaiting code review—while WSL migration, telemetry, GimmeSomeSlack, and most of FlowWorks reached live-tested milestones and a new ratchet-workflow pilot combining Pyrelands, FlowWorks, and GimmeSomeSlack was initiated.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ede138ccf475b2b349350921cae2ef159b27e32744d736f74f30d4a43db62a35",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "First is \"help design a better workflow that semi-monotonically gets us ratcheting towards release much more efficiently, transparently, and with less wasted human review time than what we're doing now\"",
+    "line": 1210
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "It will deploy all of today's GimmeSomeSlack, FlowWorks and telemetry work, run every owed live check (including your new clamp on the enemy wire), and then load the three mods together once to record the pilot's starting point.",
+    "line": 1472
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "So what is this sheet anyway? there's only four things on it, and they seem old. I'm confused and disturbed. And I don't even know what GimmeSomeSlack + FlowWorks: your walk is supposed to do. am I supposed to rule on this somehow? Based on what?",
+    "line": 671
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Go ahead. This looks great so far. Well done.",
+    "line": 1619
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 20,
+   "pipeline": 35,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "WSL move and telemetry stack build",
+   "FlowWorks liquid network design and build",
+   "GimmeSomeSlack art sheet and clamp redraw",
+   "Ratchet workflow and token burst design",
+   "Live mod deploy and validation pilot"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Rimpulse looks pretty sick in the upper left corner of my screen showing only errors.",
+   "line": 42
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "STOP THE GRAFANA WINDOWS",
+    "line": 306
+   },
+   {
+    "who": "user",
+    "text": "The art review sheets and process are a perfect example of a process that's become mired in confusion and parallelism in my way.",
+    "line": 1197
+   },
+   {
+    "who": "agent",
+    "text": "- **We produce faster than we finish.** 8,726 commits, 1,882 items filed against 1,172 ended, and only 1 of 73 mods passes our checks fully (GimmeSomeSlack). Files waiting for code review grew from about 100 to about 4,265.",
+    "line": 1406
+   }
+  ],
+  "project_state": "The project is producing code far faster than it converges—with only 1 of 73 mods fully passing checks and ~4,265 files awaiting code review—while WSL migration, telemetry, GimmeSomeSlack, and most of FlowWorks reached live-tested milestones and a new ratchet-workflow pilot combining Pyrelands, FlowWorks, and GimmeSomeSlack was initiated."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:43:23-0800",
+ "seconds": 75.4,
+ "state": "good"
+}

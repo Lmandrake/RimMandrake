@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-06-1305-ecebcb6f",
+ "record_path": "conversations/2026-10-06-1305-ecebcb6f.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:25:52-0800",
+   "seconds": 108.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ee98461a9475cb34ffb4d91cad44d6d7d83ec1fadb3ba7d0d903acdeca4a9b2f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"And there it feels like taking very rich screenshots that can test MANY items at once and be segmented down into individual checks MIGHT be a way forward. That's a whole new thrust for you to explore for efficiency and problem discovery.\",\n   \"line\": 986\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"The campaign is running (`bbdc94a7b`). The two liquid fixes landed as you ruled them (`45d720097`): touching liquids stay separate, and the last drop goes by map position. All 197 selftests pass. Four streams are now in flight:\",\n   \"line\": 1041\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"I am pretty desperate and need a very strong new approach that will allow an automated playtesting process to get me most of the way there and make human reviews VERY productive.\",\n   \"line\": 314\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"It ran 59 of 59 green while the liquid merge and the ladder problem existed. A found both in its first 7-second run, and B pinned the liquid bugs without starting the game. That's the strongest result of the day: the new approaches aren't just faster, they test things the old one didn't.\",\n   \"line\": 973\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 45,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Chill biome art sheet review\",\n  \"FlowWorks automated playtesting approaches\",\n  \"Testing session time attribution\",\n  \"FlowWorks liquid and pit fixes\",\n  \"Rich screenshot art pre-review\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Wake Bench. You do not have bride. Much art is being regenerated. What can you do in the meantime?\",\n  \"line\": 16\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"The current methods is insanely slow and mostly slowly grinds improvements on its own process and test harness rather than the game improvement itself.\",\n   \"line\": 314\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I measured both questions, and neither the bridge nor screenshots are where the time goes. The time goes to the AI agent thinking between steps.\",\n   \"line\": 719\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Please don't go down deep rabbit holes chasing very time-expensive statistics, however. It's much more important to make progress finding and fixing bugs, revealing actual gameplay functionality, and building out the mods to their fully functional state.\",\n   \"line\": 986\n  }\n ],\n \"project_state\": \"The RimWorld mod project had active art regeneration and Chill biome review underway while its FlowWorks automated playtesting underwent a major overhaul, introducing a 35x faster in-game scenario runner, an offline liquid-kernel fuzzer, and a rich-screenshot art pre-review tool that immediately surfaced and helped fix real liquid and pit-pathing bugs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "04c9ea4dd36f9788a8622f1fbd371d56d6e53ab4cdfc996abeaeaed93e5f4fca",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "And there it feels like taking very rich screenshots that can test MANY items at once and be segmented down into individual checks MIGHT be a way forward. That's a whole new thrust for you to explore for efficiency and problem discovery.",
+    "line": 986
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The campaign is running (`bbdc94a7b`). The two liquid fixes landed as you ruled them (`45d720097`): touching liquids stay separate, and the last drop goes by map position. All 197 selftests pass. Four streams are now in flight:",
+    "line": 1041
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "I am pretty desperate and need a very strong new approach that will allow an automated playtesting process to get me most of the way there and make human reviews VERY productive.",
+    "line": 314
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "It ran 59 of 59 green while the liquid merge and the ladder problem existed. A found both in its first 7-second run, and B pinned the liquid bugs without starting the game. That's the strongest result of the day: the new approaches aren't just faster, they test things the old one didn't.",
+    "line": 973
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 25,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Chill biome art sheet review",
+   "FlowWorks automated playtesting approaches",
+   "Testing session time attribution",
+   "FlowWorks liquid and pit fixes",
+   "Rich screenshot art pre-review"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Wake Bench. You do not have bride. Much art is being regenerated. What can you do in the meantime?",
+   "line": 16
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "The current methods is insanely slow and mostly slowly grinds improvements on its own process and test harness rather than the game improvement itself.",
+    "line": 314
+   },
+   {
+    "who": "agent",
+    "text": "I measured both questions, and neither the bridge nor screenshots are where the time goes. The time goes to the AI agent thinking between steps.",
+    "line": 719
+   },
+   {
+    "who": "user",
+    "text": "Please don't go down deep rabbit holes chasing very time-expensive statistics, however. It's much more important to make progress finding and fixing bugs, revealing actual gameplay functionality, and building out the mods to their fully functional state.",
+    "line": 986
+   }
+  ],
+  "project_state": "The RimWorld mod project had active art regeneration and Chill biome review underway while its FlowWorks automated playtesting underwent a major overhaul, introducing a 35x faster in-game scenario runner, an offline liquid-kernel fuzzer, and a rich-screenshot art pre-review tool that immediately surfaced and helped fix real liquid and pit-pathing bugs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:25:52-0800",
+ "seconds": 108.3,
+ "state": "good"
+}

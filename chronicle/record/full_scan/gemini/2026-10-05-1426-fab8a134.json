@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-05-1426-fab8a134",
+ "record_path": "conversations/2026-10-05-1426-fab8a134.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:24:05-0800",
+   "seconds": 115.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9eaeca4d55ec5d4bf3fc6b46eecabaf09b87d68473b478de88b3b94548ba4873",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"I want you to make a subset of the review sheet skill right now that’s for reviewing in game art. It has the requirements of the sheet we used this morning.\", \"line\": 881},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"**Tonight's sheets are applied and pushed.** That's 11 sittings across 10 sheets: Leaning Scrub, Nightside Ice, Rust Cathedral, Abyss (second sitting), Blue Desert (third), Slime, Lantern Deeps, The Scald, The Sump, Contagion, Warscar, Pyrelands and Stillsand (second).\", \"line\": 2296},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"On The Slime yet again you have failed to include scaling imagery\", \"line\": 1241},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All of tonight's stuck work is now on GitHub, pushed as `eeef480c9`. That covers the requirement checks, Rust Cathedral, the Abyss second sitting, Slime, and your raw Lantern Deeps and Scald decisions.\", \"line\": 1644}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 18,\n  \"coding_and_implementation\": 34,\n  \"testing_and_debugging\": 6,\n  \"pipeline\": 40,\n  \"hardware\": 2,\n  \"other\": 0\n },\n \"topics\": [\n  \"Biome art review sheet ingestions\",\n  \"Scaled game image review skill\",\n  \"Art pipeline scaling and triage\",\n  \"Placeholder art detection and gates\",\n  \"Nightside Ice and Abyss creature design\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Please open all the review sheets in my browser now for review.\",\n  \"line\": 853\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Please note that any remaining MLIE, donor, alpha animals, alpha biomes, etc. art MUST be regenerated at least once for me tonight and wired into the sheets, ok? I don't want to review donor art. We're not keeping any.\", \"line\": 476},\n  {\"who\": \"user\", \"text\": \"Ok, I did half the Grey Sea... something very wrong with that sheet. Most of the images look like nothing, trivially simple imagery, or cactus. Please investigate and repair.\", \"line\": 1424},\n  {\"who\": \"agent\", \"text\": \"- **Lost hours to git:** too many agents shared one working copy, so finished work sat unpushed for hours. It's all on GitHub now, and the handoff carries the method that fixes it.\", \"line\": 2308}\n ],\n \"project_state\": \"The RimMandrake mod collection is in heavy biome art-review and polish mode, replacing all donor and placeholder sprites across 27 biomes while hardening its automated art-rendering, review-sheet gating, and multi-agent git workflows ahead of a deferred game deploy.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6ff89ba57580d3ac1fe210892b2d08fd1cb189ea1c5d4d233b38eff35dd0daf7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "I want you to make a subset of the review sheet skill right now that’s for reviewing in game art. It has the requirements of the sheet we used this morning.",
+    "line": 881
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**Tonight's sheets are applied and pushed.** That's 11 sittings across 10 sheets: Leaning Scrub, Nightside Ice, Rust Cathedral, Abyss (second sitting), Blue Desert (third), Slime, Lantern Deeps, The Scald, The Sump, Contagion, Warscar, Pyrelands and Stillsand (second).",
+    "line": 2296
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "On The Slime yet again you have failed to include scaling imagery",
+    "line": 1241
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All of tonight's stuck work is now on GitHub, pushed as `eeef480c9`. That covers the requirement checks, Rust Cathedral, the Abyss second sitting, Slime, and your raw Lantern Deeps and Scald decisions.",
+    "line": 1644
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 18,
+   "coding_and_implementation": 34,
+   "testing_and_debugging": 6,
+   "pipeline": 40,
+   "hardware": 2,
+   "other": 0
+  },
+  "topics": [
+   "Biome art review sheet ingestions",
+   "Scaled game image review skill",
+   "Art pipeline scaling and triage",
+   "Placeholder art detection and gates",
+   "Nightside Ice and Abyss creature design"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Please open all the review sheets in my browser now for review.",
+   "line": 853
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please note that any remaining MLIE, donor, alpha animals, alpha biomes, etc. art MUST be regenerated at least once for me tonight and wired into the sheets, ok? I don't want to review donor art. We're not keeping any.",
+    "line": 476
+   },
+   {
+    "who": "user",
+    "text": "Ok, I did half the Grey Sea... something very wrong with that sheet. Most of the images look like nothing, trivially simple imagery, or cactus. Please investigate and repair.",
+    "line": 1424
+   },
+   {
+    "who": "agent",
+    "text": "- **Lost hours to git:** too many agents shared one working copy, so finished work sat unpushed for hours. It's all on GitHub now, and the handoff carries the method that fixes it.",
+    "line": 2308
+   }
+  ],
+  "project_state": "The RimMandrake mod collection is in heavy biome art-review and polish mode, replacing all donor and placeholder sprites across 27 biomes while hardening its automated art-rendering, review-sheet gating, and multi-agent git workflows ahead of a deferred game deploy."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:24:05-0800",
+ "seconds": 115.9,
+ "state": "good"
+}

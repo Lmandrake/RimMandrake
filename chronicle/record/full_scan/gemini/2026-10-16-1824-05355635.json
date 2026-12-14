@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-16-1824-05355635",
+ "record_path": "conversations/2026-10-16-1824-05355635.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:53:53-0800",
+   "seconds": 103.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b47f961e5bbb464ae7c5a37e051b71f21f71fc626447200fbeb26b39677ee570",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"A Typical plant on this world's dry biomes will quickly grow, might produce fruit, make many sprouts, and possibly rupture (die impressively). The wet biomes grow less swiftly, fruit prolifically, and then wither with just a few sprouts.\",\n   \"line\": 100\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"I found why the fix failed in the game, and a corrected build is being deployed now. The game will restart again shortly.\",\n   \"line\": 741\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Check the map yourself\",\n   \"line\": 524\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Everything is deployed, and the water-levelling fix now works in the game. FlowWorks is closed as far as it can go without you. What's left is your look at the stations and a run of decisions.\",\n   \"line\": 1008\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 30,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks deployment and live testing\",\n  \"Water level-set flow algorithm fix\",\n  \"Explosive growth design rulings\",\n  \"Natural pond partial depth design\",\n  \"Review map walk save preparation\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"I had to go afk. I’m on the phone. Do offline work for now and release the bridge as a save game for me to return to later. Or do other live work now. Either way.\",\n  \"line\": 267\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"DEPLOY! Everything you can. Restart. Let's close out FlowWorks as far as we can, ok?\",\n   \"line\": 45\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I'm noting that the water is still not flowing smoothly across the terrain. Please select an algorithm that will allow the fluid to levelset down to a smooth 0 or 1 across a too-wide field like this, not 0, deep, 0\",\n   \"line\": 502\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The levelling fix now passes in the game. On your walk map, after a full 1,500-tick run, there are no more one-wet, one-dry stripes and no deep steps at either station.\",\n   \"line\": 783\n  }\n ],\n \"project_state\": \"The project's recent builds are deployed cleanly on the 21-mod test list with FlowWorks' automated checks and new water-levelling algorithm passing live, leaving visual review-station walk checks, 17 open explosive-growth spec questions, four pond-depth cards, and an ongoing creature-facing redraw batch awaiting Lukas.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0cd543043628e6ca4c9b3ee7822d5686ca838985bf15c8fee437f97c498275af",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "A Typical plant on this world's dry biomes will quickly grow, might produce fruit, make many sprouts, and possibly rupture (die impressively). The wet biomes grow less swiftly, fruit prolifically, and then wither with just a few sprouts.",
+    "line": 100
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "I found why the fix failed in the game, and a corrected build is being deployed now. The game will restart again shortly.",
+    "line": 741
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Check the map yourself",
+    "line": 524
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Everything is deployed, and the water-levelling fix now works in the game. FlowWorks is closed as far as it can go without you. What's left is your look at the stations and a run of decisions.",
+    "line": 1008
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 40,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks deployment and live testing",
+   "Water level-set flow algorithm fix",
+   "Explosive growth design rulings",
+   "Natural pond partial depth design",
+   "Review map walk save preparation"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I had to go afk. I’m on the phone. Do offline work for now and release the bridge as a save game for me to return to later. Or do other live work now. Either way.",
+   "line": 267
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "DEPLOY! Everything you can. Restart. Let's close out FlowWorks as far as we can, ok?",
+    "line": 45
+   },
+   {
+    "who": "user",
+    "text": "I'm noting that the water is still not flowing smoothly across the terrain. Please select an algorithm that will allow the fluid to levelset down to a smooth 0 or 1 across a too-wide field like this, not 0, deep, 0",
+    "line": 502
+   },
+   {
+    "who": "agent",
+    "text": "The levelling fix now passes in the game. On your walk map, after a full 1,500-tick run, there are no more one-wet, one-dry stripes and no deep steps at either station.",
+    "line": 783
+   }
+  ],
+  "project_state": "The project's recent builds are deployed cleanly on the 21-mod test list with FlowWorks' automated checks and new water-levelling algorithm passing live, leaving visual review-station walk checks, 17 open explosive-growth spec questions, four pond-depth cards, and an ongoing creature-facing redraw batch awaiting Lukas."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:53:53-0800",
+ "seconds": 103.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-09-1308-818639f9",
+ "record_path": "conversations/2026-10-09-1308-818639f9.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:35:57-0800",
+   "seconds": 92.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "11331ada0e7bd0efc209406836ff3f36edac10bbda3067638777edc24c4ea66d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"Capturing then freeing a mandalorian bounty hunter is the preferred way. Alternative path later is to receive a quest to help them break out a mandalorian from a small prison run by the empire. Cool quest destination and very direct. I like this quest. Raises your heat a lot.\", \"line\": 1231},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The Cauldron follow-through is done and pushed. Everything left over is cleared: the dry run went from 25 undone and 10 conflicts to 0 and 0. Selftests pass.\", \"line\": 765},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Any finished art sheets to review? And I do mean finished: I don't want to see a single art sheet that still has my past decisions sitting unprocessed.\", \"line\": 405},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The art pipeline is fixed and back to passing jobs. The fix is pushed (`2a84f5851`).\", \"line\": 336}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 35,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Art pipeline and Lodestar sync fixes\",\n  \"Canon Must-show checklist rollout\",\n  \"Cauldron art sheet enactment and audit\",\n  \"Star Wars canon materials economy design\",\n  \"Blackstar Mandalorian armorer quest design\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"On phone can’t look yet.\",\n  \"line\": 1231\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Any finished art sheets to review? And I do mean finished: I don't want to see a single art sheet that still has my past decisions sitting unprocessed.\",\n   \"line\": 405\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"A planet filled with old broken salvage from massive mining companies and ANCIENT war fleets. And trying to make one of those ancient ships actually fly: hard enough!\",\n   \"line\": 475\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The idea that ties them together is **assemblies**. Restoring a big ancient machine takes all four rare ones: a durasteel shell, a plasteel housing, a duranium frame and a doonium core. Each has a job in the same build, and none competes with another.\",\n   \"line\": 847\n  }\n ],\n \"project_state\": \"The large Star Wars RimWorld mod suite (~622 active mods and 212 canon creature entries) is in active multi-agent production, with its art generation pipeline and Lodestar sync stabilized, biome art sheets being enacted and audited, and core canon materials and quest systems being finalized for implementation.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e2ce8b0c9c0b570ed6dab3ff3eb0656ba8dadcb3d308bcd891fa55b589b86fc9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Capturing then freeing a mandalorian bounty hunter is the preferred way. Alternative path later is to receive a quest to help them break out a mandalorian from a small prison run by the empire. Cool quest destination and very direct. I like this quest. Raises your heat a lot.",
+    "line": 1231
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The Cauldron follow-through is done and pushed. Everything left over is cleared: the dry run went from 25 undone and 10 conflicts to 0 and 0. Selftests pass.",
+    "line": 765
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Any finished art sheets to review? And I do mean finished: I don't want to see a single art sheet that still has my past decisions sitting unprocessed.",
+    "line": 405
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The art pipeline is fixed and back to passing jobs. The fix is pushed (`2a84f5851`).",
+    "line": 336
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 35,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 10,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Art pipeline and Lodestar sync fixes",
+   "Canon Must-show checklist rollout",
+   "Cauldron art sheet enactment and audit",
+   "Star Wars canon materials economy design",
+   "Blackstar Mandalorian armorer quest design"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "On phone can’t look yet.",
+   "line": 1231
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Any finished art sheets to review? And I do mean finished: I don't want to see a single art sheet that still has my past decisions sitting unprocessed.",
+    "line": 405
+   },
+   {
+    "who": "user",
+    "text": "A planet filled with old broken salvage from massive mining companies and ANCIENT war fleets. And trying to make one of those ancient ships actually fly: hard enough!",
+    "line": 475
+   },
+   {
+    "who": "agent",
+    "text": "The idea that ties them together is **assemblies**. Restoring a big ancient machine takes all four rare ones: a durasteel shell, a plasteel housing, a duranium frame and a doonium core. Each has a job in the same build, and none competes with another.",
+    "line": 847
+   }
+  ],
+  "project_state": "The large Star Wars RimWorld mod suite (~622 active mods and 212 canon creature entries) is in active multi-agent production, with its art generation pipeline and Lodestar sync stabilized, biome art sheets being enacted and audited, and core canon materials and quest systems being finalized for implementation."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:35:57-0800",
+ "seconds": 92.2,
+ "state": "good"
+}

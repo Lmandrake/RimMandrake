@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-17-1422-0fdd99bf",
+ "record_path": "conversations/2026-10-17-1422-0fdd99bf.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:56:13-0800",
+   "seconds": 87.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5b0e90d5e1ecac93c18c7e4ed8a0c89e1808d8d1d9e5453a43207bb55d11c77f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"(make a ticket to add bridges to the redesign of FlowWorks, generalized over water or non-water, or even grated ones that would allow fire up through them, or even at non-surface altitudes within a larger area)\", \"line\": 1134},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The Bestiary follow-up is finished and pushed (`87d0b588bc`, `d22b147d11`). The albino Dragonsnake's settings switch is built, and all ten unreviewed files from the Dragonsnake and Taozin builds were reviewed and fixed.\", \"line\": 1060},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"FOUNDRY pushed FlowWorks again during the run, so against today's latest build those rows read as unmeasured once more. I'm stopping the chase while FOUNDRY is actively changing FlowWorks. The bridge is released, and the game is paused on the creatures save.\", \"line\": 1691},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Titanoslime:** six of its seven checks pass. A bug where a vanished slime stayed stuck in the map grid was traced to the Large Pawns mod, fixed and proven.\", \"line\": 1860}\n },\n \"work_kind\": {\"design_and_inspiration\": 25, \"coding_and_implementation\": 35, \"testing_and_debugging\": 30, \"pipeline\": 10, \"hardware\": 0, \"other\": 0},\n \"topics\": [\n  \"Thirst and fluids system\",\n  \"Tree burst plant mechanics\",\n  \"Star Wars canon and art\",\n  \"AFK live testing and debugging\",\n  \"Titanoslime vanish grid bug\"\n ],\n \"presence\": {\"value\": \"user_at_keyboard\", \"evidence\": \"Wake Bench. Show me anything that needs to be reviewed at this  time. I am at the keyboard.\", \"line\": 12},\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"You have 10 minutes to ask me questions. I will be away AFK all day. I'd like you to be very productive.\", \"line\": 784},\n  {\"who\": \"user\", \"text\": \"I would suggest the grub to be terra cotta in coloration until it is soaked in the brine for a long period, whereupon it turns white\", \"line\": 107},\n  {\"who\": \"agent\", \"text\": \"The AFK day is finished: everything is committed and pushed, the bridge is released, and the game is paused on the creatures save.\", \"line\": 1852}\n ],\n \"project_state\": \"The RimWorld mod suite is in active multi-agent development with thirst, tree bursts, Dragonsnake variants, Taozin brine tanks, and Titanoslime fixes built and passing live checks, while five staged saves, pending art picks, and new bridge and canal-cover designs await Lukas's in-game review and rulings.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ca907a0120854a407a20ae448cf5b4275021264c79b88361ddd72e618f9ed058",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "(make a ticket to add bridges to the redesign of FlowWorks, generalized over water or non-water, or even grated ones that would allow fire up through them, or even at non-surface altitudes within a larger area)",
+    "line": 1134
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The Bestiary follow-up is finished and pushed (`87d0b588bc`, `d22b147d11`). The albino Dragonsnake's settings switch is built, and all ten unreviewed files from the Dragonsnake and Taozin builds were reviewed and fixed.",
+    "line": 1060
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "FOUNDRY pushed FlowWorks again during the run, so against today's latest build those rows read as unmeasured once more. I'm stopping the chase while FOUNDRY is actively changing FlowWorks. The bridge is released, and the game is paused on the creatures save.",
+    "line": 1691
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Titanoslime:** six of its seven checks pass. A bug where a vanished slime stayed stuck in the map grid was traced to the Large Pawns mod, fixed and proven.",
+    "line": 1860
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 30,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Thirst and fluids system",
+   "Tree burst plant mechanics",
+   "Star Wars canon and art",
+   "AFK live testing and debugging",
+   "Titanoslime vanish grid bug"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Wake Bench. Show me anything that needs to be reviewed at this  time. I am at the keyboard.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You have 10 minutes to ask me questions. I will be away AFK all day. I'd like you to be very productive.",
+    "line": 784
+   },
+   {
+    "who": "user",
+    "text": "I would suggest the grub to be terra cotta in coloration until it is soaked in the brine for a long period, whereupon it turns white",
+    "line": 107
+   },
+   {
+    "who": "agent",
+    "text": "The AFK day is finished: everything is committed and pushed, the bridge is released, and the game is paused on the creatures save.",
+    "line": 1852
+   }
+  ],
+  "project_state": "The RimWorld mod suite is in active multi-agent development with thirst, tree bursts, Dragonsnake variants, Taozin brine tanks, and Titanoslime fixes built and passing live checks, while five staged saves, pending art picks, and new bridge and canal-cover designs await Lukas's in-game review and rulings."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:56:13-0800",
+ "seconds": 87.5,
+ "state": "good"
+}

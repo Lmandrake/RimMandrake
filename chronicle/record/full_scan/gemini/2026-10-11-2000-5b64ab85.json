@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-11-2000-5b64ab85",
+ "record_path": "conversations/2026-10-11-2000-5b64ab85.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:42:35-0800",
+   "seconds": 75.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c986a5d5ec055807b8300d83024d12fb333cef45eff68183de7422b7d29521d6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"- **I changed one thing from the spec:** rest panels use the same transcribe job and Intellectual gate as the set panels, not a separate study mechanic. That keeps one job, one gate and one chalk-mark path.\", \"line\": 860},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Stillsand is done: the last two missing pieces of `STILLSAND_SOLAR_STILL_1` are built, and it's recorded as built with 5 checks owed live. It's pushed as `8b7442ef5` and nothing has been tested in the game.\", \"line\": 779},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"It's asking me to choose between \\\"Body\\\" vs \\\"No longer needed.\\\" Four unrelated items are in a single choice... what is this? Try again on these with question cards now that I've seen it, and take notes that this is NOT a successful human interaction.\", \"line\": 242},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The desert wraps agent finished: the wrap matrix is now 66 of 66 cells. Nothing needs your eyes yet.\", \"line\": 482}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Art review sheets and enactment\",\n  \"FlowWorks and GimmeSomeSlack live sitting\",\n  \"Desert wraps art matrix completion\",\n  \"Offline Baroque biome content builds\",\n  \"Selftest triage and bridge handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"open the non-biome art review sheets that are ready for review. I know there were at least two. It's ok if they aren't of the \\\"new version\\\" yet as long as the art is complete for review.\",\n  \"line\": 180\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"It's asking me to choose between \\\"Body\\\" vs \\\"No longer needed.\\\" Four unrelated items are in a single choice... what is this? Try again on these with question cards now that I've seen it, and take notes that this is NOT a successful human interaction.\", \"line\": 242},\n  {\"who\": \"user\", \"text\": \"Ok, finish up testing of flowworks and gimme some slack here quickly, Bench is going to take over those mod checkouts. I need you to be working on other things and release the Bridge soon, ok?\", \"line\": 316},\n  {\"who\": \"agent\", \"text\": \"The handoff and the conversation record are on origin/main (`91923ffdd`) and the clone is level with origin. `handoff.py --check` passed and every subagent has reported. The bridge is free. The game is still up on the 17-mod `fw_gss_sitting` list, because the bridge agent never restored it.\", \"line\": 1002}\n ],\n \"project_state\": \"The project is actively progressing through art reviews, desert-wrap art completion (66/66), and offline implementation of Baroque biome features (Pyrelands, Stillsand, Warscar, Greentide, Scald), while live in-game verification of FlowWorks, GimmeSomeSlack, and the newly built biome items remains pending alongside several selftest failures and open owner balance decisions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e979d417fbae8ddc72054a1c088166375ab09cc3227e6e009e5024e314969ff9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **I changed one thing from the spec:** rest panels use the same transcribe job and Intellectual gate as the set panels, not a separate study mechanic. That keeps one job, one gate and one chalk-mark path.",
+    "line": 860
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Stillsand is done: the last two missing pieces of `STILLSAND_SOLAR_STILL_1` are built, and it's recorded as built with 5 checks owed live. It's pushed as `8b7442ef5` and nothing has been tested in the game.",
+    "line": 779
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "It's asking me to choose between \"Body\" vs \"No longer needed.\" Four unrelated items are in a single choice... what is this? Try again on these with question cards now that I've seen it, and take notes that this is NOT a successful human interaction.",
+    "line": 242
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The desert wraps agent finished: the wrap matrix is now 66 of 66 cells. Nothing needs your eyes yet.",
+    "line": 482
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 25,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Art review sheets and enactment",
+   "FlowWorks and GimmeSomeSlack live sitting",
+   "Desert wraps art matrix completion",
+   "Offline Baroque biome content builds",
+   "Selftest triage and bridge handoff"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "open the non-biome art review sheets that are ready for review. I know there were at least two. It's ok if they aren't of the \"new version\" yet as long as the art is complete for review.",
+   "line": 180
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "It's asking me to choose between \"Body\" vs \"No longer needed.\" Four unrelated items are in a single choice... what is this? Try again on these with question cards now that I've seen it, and take notes that this is NOT a successful human interaction.",
+    "line": 242
+   },
+   {
+    "who": "user",
+    "text": "Ok, finish up testing of flowworks and gimme some slack here quickly, Bench is going to take over those mod checkouts. I need you to be working on other things and release the Bridge soon, ok?",
+    "line": 316
+   },
+   {
+    "who": "agent",
+    "text": "The handoff and the conversation record are on origin/main (`91923ffdd`) and the clone is level with origin. `handoff.py --check` passed and every subagent has reported. The bridge is free. The game is still up on the 17-mod `fw_gss_sitting` list, because the bridge agent never restored it.",
+    "line": 1002
+   }
+  ],
+  "project_state": "The project is actively progressing through art reviews, desert-wrap art completion (66/66), and offline implementation of Baroque biome features (Pyrelands, Stillsand, Warscar, Greentide, Scald), while live in-game verification of FlowWorks, GimmeSomeSlack, and the newly built biome items remains pending alongside several selftest failures and open owner balance decisions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:42:35-0800",
+ "seconds": 75.6,
+ "state": "good"
+}

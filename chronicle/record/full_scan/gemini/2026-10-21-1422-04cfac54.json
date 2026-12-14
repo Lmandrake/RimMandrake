@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-21-1422-04cfac54",
+ "record_path": "conversations/2026-10-21-1422-04cfac54.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:09:57-0800",
+   "seconds": 53.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "732f999ea2323c6006a4f6d676826de5ad668a8c5c0f1d00377df507988805f8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Keep 1 cell but cutting it keeps summoning the terrible spiders. At first solitary. Then in larger numbers. A heat concept.\",\n   \"line\": 115\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"The art helper restarted its job feeder with the pause built in, so queued jobs now wait while the image service is rate-limiting instead of failing. It's still waiting on the next jobs to finish and on its list of art that's genuinely missing.\",\n   \"line\": 252\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The art helper has paused 76 queued jobs while the image service keeps refusing requests for going too fast (HTTP 429). It is sending test requests to see when the service accepts work again. It is also still building the list of art that is genuinely missing.\",\n   \"line\": 234\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 25,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 60,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Bench handoff and bridge takeover\",\n  \"Offline mod pile deploy and proofs\",\n  \"Phone-based design question card decisions\",\n  \"Webwork silk spider heat mechanic\",\n  \"Art pipeline HTTP 429 rate limits\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"I am on my phone and not keyboard.\",\n  \"line\": 66\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"I am on my phone and not keyboard. You may ask questions now. You may use up to three subagents. Keep the art pipeline going.\",\n   \"line\": 66\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Keep 1 cell but cutting it keeps summoning the terrible spiders. At first solitary. Then in larger numbers. A heat concept.\",\n   \"line\": 115\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've stopped and won't do anything else until you say how to proceed. The command you rejected only read the ledger note syntax; it would have been followed by writing your four answers onto the ledger.\",\n   \"line\": 140\n  }\n ],\n \"project_state\": \"An overnight batch of offline mod builds across FlowWorks, GSS, StarWarsRaces, CreatureBehaviors, Webwork, and smaller mods was awaiting deployment and live proofs from a background agent, while Lukas answered four design questions from his phone before pausing the main agent and the art pipeline stalled on image-service HTTP 429 rate limits.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f943cacae5d17cb383aa44804b956ee18ac502689ec4db62bb612db5326a7554",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Keep 1 cell but cutting it keeps summoning the terrible spiders. At first solitary. Then in larger numbers. A heat concept.",
+    "line": 115
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The art helper restarted its job feeder with the pause built in, so queued jobs now wait while the image service is rate-limiting instead of failing. It's still waiting on the next jobs to finish and on its list of art that's genuinely missing.",
+    "line": 252
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The art helper has paused 76 queued jobs while the image service keeps refusing requests for going too fast (HTTP 429). It is sending test requests to see when the service accepts work again. It is also still building the list of art that is genuinely missing.",
+    "line": 234
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Bench handoff and bridge takeover",
+   "Offline mod pile deploy and proofs",
+   "Phone-based design question card decisions",
+   "Webwork silk spider heat mechanic",
+   "Art pipeline HTTP 429 rate limits"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I am on my phone and not keyboard.",
+   "line": 66
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I am on my phone and not keyboard. You may ask questions now. You may use up to three subagents. Keep the art pipeline going.",
+    "line": 66
+   },
+   {
+    "who": "user",
+    "text": "Keep 1 cell but cutting it keeps summoning the terrible spiders. At first solitary. Then in larger numbers. A heat concept.",
+    "line": 115
+   },
+   {
+    "who": "agent",
+    "text": "I've stopped and won't do anything else until you say how to proceed. The command you rejected only read the ledger note syntax; it would have been followed by writing your four answers onto the ledger.",
+    "line": 140
+   }
+  ],
+  "project_state": "An overnight batch of offline mod builds across FlowWorks, GSS, StarWarsRaces, CreatureBehaviors, Webwork, and smaller mods was awaiting deployment and live proofs from a background agent, while Lukas answered four design questions from his phone before pausing the main agent and the art pipeline stalled on image-service HTTP 429 rate limits."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:09:57-0800",
+ "seconds": 53.6,
+ "state": "good"
+}

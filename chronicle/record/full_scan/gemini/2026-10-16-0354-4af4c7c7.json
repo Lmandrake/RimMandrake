@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-16-0354-4af4c7c7",
+ "record_path": "conversations/2026-10-16-0354-4af4c7c7.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:50:22-0800",
+   "seconds": 65.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bf434b8c7617a989d023254cd0c4be39e65c0cd19a1497928f433885d4d707ed",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"I like your Fleet Flier, but alas it must be much more alien. Longer wings, strange colors, elongated face, to look less avian.\",\n      \"line\": 419\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"**What's in the game now:** the new reel outlet, the alien Fleet Flier, the Murrelith, the three creature size fixes and FOUNDRY's accepted art. The game loaded with no errors. Each new picture matches what was committed.\",\n      \"line\": 1269\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"alien Fleet Flier sheet done. Murrelith done. Man, the sheet was messed up. Clicking anything on the Murrelith kept closing their art as \\\"already ruled\\\" and I had to re-open it each time. A real pain.\",\n      \"line\": 566\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"GimmeSomeSlack all looks great! Verified.\",\n      \"line\": 837\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 30,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"GimmeSomeSlack and FlowWorks review tours\",\n    \"Mod release packaging for 1.0.0\",\n    \"Creature and hose reel art redraws\",\n    \"ExplosiveGrowth merge and biome sprint setup\",\n    \"Art sheet bug and overnight tooling\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"wake bench and continue. As a subagent, complete the packaging for the ratchet experiment mods. Meanwhile, let's tour the gimmesomeslack and flowworks savegames\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"alien Fleet Flier sheet done. Murrelith done. Man, the sheet was messed up. Clicking anything on the Murrelith kept closing their art as \\\"already ruled\\\" and I had to re-open it each time. A real pain.\",\n      \"line\": 566\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"I must go to bed/AFK. Feel free to get a head start on the next sprint cycle while I sleep. I will finish these reviews tomorrow morning. If you don't need the bridge tonight after the saves are prepared, let Foundry go for its donor retirement items too.\",\n      \"line\": 903\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Your open map:** 155 things were removed while you watched: 25 reels with their hoses, 10 hose sign books, 118 hose-maze walls, a tank and one plant. Nothing was reloaded and the camera didn't move.\",\n      \"line\": 690\n    }\n  ],\n  \"project_state\": \"GimmeSomeSlack is verified with its north star locked, three mods have initial 1.0.0 packaging (with GimmeSomeSlack needing repackaging after new settings switches), new creature and hose-reel art are deployed with a rebuilt FlowWorks walkthrough save ready for morning review, and offline day-0 tooling is prepared for the upcoming three-biome plus ExplosiveGrowth sprint.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0164cdccf635ba9a883edfe5dc52d6cf8ff0559c89aaa927a6c4edea18ab5be4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "I like your Fleet Flier, but alas it must be much more alien. Longer wings, strange colors, elongated face, to look less avian.",
+    "line": 419
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "**What's in the game now:** the new reel outlet, the alien Fleet Flier, the Murrelith, the three creature size fixes and FOUNDRY's accepted art. The game loaded with no errors. Each new picture matches what was committed.",
+    "line": 1269
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "alien Fleet Flier sheet done. Murrelith done. Man, the sheet was messed up. Clicking anything on the Murrelith kept closing their art as \"already ruled\" and I had to re-open it each time. A real pain.",
+    "line": 566
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "GimmeSomeSlack all looks great! Verified.",
+    "line": 837
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 35,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack and FlowWorks review tours",
+   "Mod release packaging for 1.0.0",
+   "Creature and hose reel art redraws",
+   "ExplosiveGrowth merge and biome sprint setup",
+   "Art sheet bug and overnight tooling"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "wake bench and continue. As a subagent, complete the packaging for the ratchet experiment mods. Meanwhile, let's tour the gimmesomeslack and flowworks savegames",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "alien Fleet Flier sheet done. Murrelith done. Man, the sheet was messed up. Clicking anything on the Murrelith kept closing their art as \"already ruled\" and I had to re-open it each time. A real pain.",
+    "line": 566
+   },
+   {
+    "who": "user",
+    "text": "I must go to bed/AFK. Feel free to get a head start on the next sprint cycle while I sleep. I will finish these reviews tomorrow morning. If you don't need the bridge tonight after the saves are prepared, let Foundry go for its donor retirement items too.",
+    "line": 903
+   },
+   {
+    "who": "agent",
+    "text": "- **Your open map:** 155 things were removed while you watched: 25 reels with their hoses, 10 hose sign books, 118 hose-maze walls, a tank and one plant. Nothing was reloaded and the camera didn't move.",
+    "line": 690
+   }
+  ],
+  "project_state": "GimmeSomeSlack is verified with its north star locked, three mods have initial 1.0.0 packaging (with GimmeSomeSlack needing repackaging after new settings switches), new creature and hose-reel art are deployed with a rebuilt FlowWorks walkthrough save ready for morning review, and offline day-0 tooling is prepared for the upcoming three-biome plus ExplosiveGrowth sprint."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:50:22-0800",
+ "seconds": 65.8,
+ "state": "good"
+}

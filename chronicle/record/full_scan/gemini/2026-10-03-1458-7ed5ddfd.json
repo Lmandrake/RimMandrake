@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-03-1458-7ed5ddfd",
+ "record_path": "conversations/2026-10-03-1458-7ed5ddfd.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:21:00-0800",
+   "seconds": 94.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3b1d0fe4cc5a221d5a131afd4fce9e2ec7869a50c7b09856037c7b41e85345eb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 3, \"quote\": \"I love this! And I am having visions of rooms filled with \\\"salvage pieces awaiting sorting, stripping, processing\\\" back in the ship. SUPER Jawa. I really didn't like how vanilla rimworld just popped out components or metal or \\\"chunks\\\" that you lugged back. This is so much better.\", \"line\": 224},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"imported 8,266 current files, 8,206 git blobs (740 pictures existed only in history and are now stored), 2,543 artpipe renders, 1,553 donor sprites and 583 canon images. The CLI has status, variants, install (saves the old picture first), purge (your delete) and ingest; selftests pass.\", \"line\": 1152},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Please don't replace older art that's actually better with some of these. We clearly need some kind of art wrangling to bring this all together. Likely different versions of art are now racing. I even saw some older art I liked being replaced for reasons I don't understand.\", \"line\": 824},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All the cards are done: the 17 drafted sittings, the 9 older cards, and the follow-ups. Everything you ruled is recorded and pushed, and the build work has gone to FOUNDRY.\", \"line\": 775}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 55,\n  \"coding_and_implementation\": 7,\n  \"testing_and_debugging\": 3,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Biome and mod design decisions\",\n  \"Jawa scavenging and Solar Mirrors\",\n  \"Art pipeline crisis and ledger\",\n  \"Mineral abundance and river mechanics\",\n  \"Canon creature library gap fill\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Wake bench and ask questions.\",\n  \"line\": 16\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"I love this! And I am having visions of rooms filled with \\\"salvage pieces awaiting sorting, stripping, processing\\\" back in the ship. SUPER Jawa. I really didn't like how vanilla rimworld just popped out components or metal or \\\"chunks\\\" that you lugged back. This is so much better.\", \"line\": 224},\n  {\"who\": \"user\", \"text\": \"I am a bit baffled. These images appear older. Most of them appear uninformed by much of our biome work. Many of the canon star wars creatures appear uninformed by the canon library. Some is cartoonish. Many have different faces being different creatures.\", \"line\": 824},\n  {\"who\": \"agent\", \"text\": \"- **The \\\"current art\\\" column showed corpses.** The sheet builder grabbed each creature's last texture path, which is the dried-carcass texture. 65 of 109 rows showed `_Dessicated` art: those were your \\\"crude skeletons\\\".\", \"line\": 912}\n ],\n \"project_state\": \"The RimWorld Star Wars and Jawa mod suite is deep in active biome, mechanic, and mod design—routing 26+ ruled design sittings (including Jawa Scavenging, River Works, Solar Mirrors, and a 37-biome mineral registry) to FOUNDRY—while simultaneously rescuing and rebuilding its fractured art pipeline with a newly snapshotted art ledger, permanent ruling storage, and a gap-filled canon library.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "589c5257484b42e31e0632bc401127f439f4f806faca2ca3796b5a7e636329b0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 3,
+    "quote": "I love this! And I am having visions of rooms filled with \"salvage pieces awaiting sorting, stripping, processing\" back in the ship. SUPER Jawa. I really didn't like how vanilla rimworld just popped out components or metal or \"chunks\" that you lugged back. This is so much better.",
+    "line": 224
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "imported 8,266 current files, 8,206 git blobs (740 pictures existed only in history and are now stored), 2,543 artpipe renders, 1,553 donor sprites and 583 canon images. The CLI has status, variants, install (saves the old picture first), purge (your delete) and ingest; selftests pass.",
+    "line": 1152
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Please don't replace older art that's actually better with some of these. We clearly need some kind of art wrangling to bring this all together. Likely different versions of art are now racing. I even saw some older art I liked being replaced for reasons I don't understand.",
+    "line": 824
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All the cards are done: the 17 drafted sittings, the 9 older cards, and the follow-ups. Everything you ruled is recorded and pushed, and the build work has gone to FOUNDRY.",
+    "line": 775
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 55,
+   "coding_and_implementation": 7,
+   "testing_and_debugging": 3,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Biome and mod design decisions",
+   "Jawa scavenging and Solar Mirrors",
+   "Art pipeline crisis and ledger",
+   "Mineral abundance and river mechanics",
+   "Canon creature library gap fill"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Wake bench and ask questions.",
+   "line": 16
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I love this! And I am having visions of rooms filled with \"salvage pieces awaiting sorting, stripping, processing\" back in the ship. SUPER Jawa. I really didn't like how vanilla rimworld just popped out components or metal or \"chunks\" that you lugged back. This is so much better.",
+    "line": 224
+   },
+   {
+    "who": "user",
+    "text": "I am a bit baffled. These images appear older. Most of them appear uninformed by much of our biome work. Many of the canon star wars creatures appear uninformed by the canon library. Some is cartoonish. Many have different faces being different creatures.",
+    "line": 824
+   },
+   {
+    "who": "agent",
+    "text": "- **The \"current art\" column showed corpses.** The sheet builder grabbed each creature's last texture path, which is the dried-carcass texture. 65 of 109 rows showed `_Dessicated` art: those were your \"crude skeletons\".",
+    "line": 912
+   }
+  ],
+  "project_state": "The RimWorld Star Wars and Jawa mod suite is deep in active biome, mechanic, and mod design—routing 26+ ruled design sittings (including Jawa Scavenging, River Works, Solar Mirrors, and a 37-biome mineral registry) to FOUNDRY—while simultaneously rescuing and rebuilding its fractured art pipeline with a newly snapshotted art ledger, permanent ruling storage, and a gap-filled canon library."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:21:00-0800",
+ "seconds": 94.5,
+ "state": "good"
+}

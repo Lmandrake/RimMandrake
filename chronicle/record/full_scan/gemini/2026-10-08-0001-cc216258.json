@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-08-0001-cc216258",
+ "record_path": "conversations/2026-10-08-0001-cc216258.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:29:21-0800",
+   "seconds": 68.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5755edff0cceea9ae31f97440c59040100e29787a94f3451d22f5b84f9a7d3b9",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"The tooke-trap job had failed because the art was drawn about 20% too small and off-centre, so the size checker rejected it. I added an exact size requirement to its prompt and put it back in the queue.\",\n      \"line\": 44\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The handoff says how the old BENCH terminal died: its limit is 10G, and a fetch of the 5.5 GiB pack used about 4.9 GB of shmem.\",\n      \"line\": 118\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Checked:** every giant has its trunk built around it at the size the mod gives it, and that still held after I reloaded the save. No existing save was changed.\",\n      \"line\": 80\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Huge Things Rot test save\",\n    \"BENCH window pickup and handoff\",\n    \"Tooke-trap art job requeue\",\n    \"Git duplicate commit cleanup\",\n    \"Aluun and Hessal art check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a program-generated <task-notification> for the finished subagent.\",\n    \"line\": 51\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm a different window from the one that went idle. I've picked up its work and checked the helper's three tasks:\",\n      \"line\": 41\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Not checked:** the trunk sizes are still guesses taken from how wide each plant is drawn. They couldn't be judged against the art at that zoom, so that's the main thing to look at in game.\",\n      \"line\": 82\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Main warning for the new window:** don't run `git fetch` or `git pull` from a window with a capped memory limit until that's fixed. The handoff says how the old BENCH terminal died: its limit is 10G, and a fetch of the 5.5 GiB pack used about 4.9 GB of shmem.\",\n      \"line\": 118\n    }\n  ],\n  \"project_state\": \"The Huge Things Rot-walk test save and grid key are built and pushed for in-game trunk-size review, the failed tooke-trap art redo is requeued, and BENCH work has been handed off cleanly despite 143 leftover uncommitted paths and a memory-capped git fetch hazard.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c04bc43ca0aee87532fb990b87478d4fe14cfa16f942fccb1173c0d756750dde",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The tooke-trap job had failed because the art was drawn about 20% too small and off-centre, so the size checker rejected it. I added an exact size requirement to its prompt and put it back in the queue.",
+    "line": 44
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The handoff says how the old BENCH terminal died: its limit is 10G, and a fetch of the 5.5 GiB pack used about 4.9 GB of shmem.",
+    "line": 118
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Checked:** every giant has its trunk built around it at the size the mod gives it, and that still held after I reloaded the save. No existing save was changed.",
+    "line": 80
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 35,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Huge Things Rot test save",
+   "BENCH window pickup and handoff",
+   "Tooke-trap art job requeue",
+   "Git duplicate commit cleanup",
+   "Aluun and Hessal art check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a program-generated <task-notification> for the finished subagent.",
+   "line": 51
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm a different window from the one that went idle. I've picked up its work and checked the helper's three tasks:",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "- **Not checked:** the trunk sizes are still guesses taken from how wide each plant is drawn. They couldn't be judged against the art at that zoom, so that's the main thing to look at in game.",
+    "line": 82
+   },
+   {
+    "who": "agent",
+    "text": "- **Main warning for the new window:** don't run `git fetch` or `git pull` from a window with a capped memory limit until that's fixed. The handoff says how the old BENCH terminal died: its limit is 10G, and a fetch of the 5.5 GiB pack used about 4.9 GB of shmem.",
+    "line": 118
+   }
+  ],
+  "project_state": "The Huge Things Rot-walk test save and grid key are built and pushed for in-game trunk-size review, the failed tooke-trap art redo is requeued, and BENCH work has been handed off cleanly despite 143 leftover uncommitted paths and a memory-capped git fetch hazard."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:29:21-0800",
+ "seconds": 68.9,
+ "state": "good"
+}

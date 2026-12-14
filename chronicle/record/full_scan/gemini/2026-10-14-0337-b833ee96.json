@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-14-0337-b833ee96",
+ "record_path": "conversations/2026-10-14-0337-b833ee96.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:47:18-0800",
+   "seconds": 69.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3403abe9bbb27a3aa0d19002d1e27ac212709463b962e901115fb1cece1e1f7e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"- **How it was made:** The agent generated the wings and the body as separate pieces and joined them with a new script, `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\src\\\\RimMandrake\\\\Utils\\\\aiwha_composite.py`. Its geometry selftest passes.\",\n   \"line\": 1297\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"All 40 species are installed, deployed to the game copy of SWBestiary, and published as `78f55b91b`. It covers 120 facings and includes the colour alternates of Rancor, Tukata and TetnissCrab, which were in what you saw.\",\n   \"line\": 1758\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Aiwha sheet done. Force Jungle Rancor D. I note your sheets have no scale information nor cell width information, that's a problem. Your Aiwha is supposed to be like 10 cells wide, and the face still looks pretty bad. Why is this one so hard for you?\",\n   \"line\": 1427\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The Aiwha wing-first redraw worked, and nothing is installed. The wingspan on the east view is 5.5 body lengths, which none of the earlier whole-animal renders reached.\",\n   \"line\": 1295\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 50,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Star Wars animal donor pack port\",\n  \"Art pipeline outage and creature regeneration\",\n  \"Offline health metrics and relic repair\",\n  \"Biome ground cover plant draw layers\",\n  \"Donor-off live load verification\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"i am afk but available on the phone. I can't review art unless you show me specific images here in the chat.\",\n  \"line\": 1601\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Aiwha sheet done. Force Jungle Rancor D. I note your sheets have no scale information nor cell width information, that's a problem. Your Aiwha is supposed to be like 10 cells wide, and the face still looks pretty bad. Why is this one so hard for you?\",\n   \"line\": 1427\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Accept every one you showed me. Good job.\",\n   \"line\": 1731\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The Star Wars donor-off load came up clean and the game is closed. The bridge is free for BENCH. I didn't spawn any of the ported species or run the AridShrubland, Rot or Webwork maps.\",\n   \"line\": 1791\n  }\n ],\n \"project_state\": \"The Star Wars animal donor pack is ported offline with 40 regenerated species and Nysillin deployed and a clean donor-off live load completed, while health metrics, ground-cover draw-layer changes, relic save repairs, a few retrying art facings, and in-game spawn and map checks still await live verification alongside BENCH's ongoing Ratchet pilot.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e81eec82c897d92bbbd9e92dc09faeb23113ddc63349aa0ddeeefcca1d8a59bd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **How it was made:** The agent generated the wings and the body as separate pieces and joined them with a new script, `D:\\Luke\\dev\\RimMandrake\\src\\RimMandrake\\Utils\\aiwha_composite.py`. Its geometry selftest passes.",
+    "line": 1297
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All 40 species are installed, deployed to the game copy of SWBestiary, and published as `78f55b91b`. It covers 120 facings and includes the colour alternates of Rancor, Tukata and TetnissCrab, which were in what you saw.",
+    "line": 1758
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Aiwha sheet done. Force Jungle Rancor D. I note your sheets have no scale information nor cell width information, that's a problem. Your Aiwha is supposed to be like 10 cells wide, and the face still looks pretty bad. Why is this one so hard for you?",
+    "line": 1427
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The Aiwha wing-first redraw worked, and nothing is installed. The wingspan on the east view is 5.5 body lengths, which none of the earlier whole-animal renders reached.",
+    "line": 1295
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 50,
+   "testing_and_debugging": 15,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Star Wars animal donor pack port",
+   "Art pipeline outage and creature regeneration",
+   "Offline health metrics and relic repair",
+   "Biome ground cover plant draw layers",
+   "Donor-off live load verification"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "i am afk but available on the phone. I can't review art unless you show me specific images here in the chat.",
+   "line": 1601
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Aiwha sheet done. Force Jungle Rancor D. I note your sheets have no scale information nor cell width information, that's a problem. Your Aiwha is supposed to be like 10 cells wide, and the face still looks pretty bad. Why is this one so hard for you?",
+    "line": 1427
+   },
+   {
+    "who": "user",
+    "text": "Accept every one you showed me. Good job.",
+    "line": 1731
+   },
+   {
+    "who": "agent",
+    "text": "The Star Wars donor-off load came up clean and the game is closed. The bridge is free for BENCH. I didn't spawn any of the ported species or run the AridShrubland, Rot or Webwork maps.",
+    "line": 1791
+   }
+  ],
+  "project_state": "The Star Wars animal donor pack is ported offline with 40 regenerated species and Nysillin deployed and a clean donor-off live load completed, while health metrics, ground-cover draw-layer changes, relic save repairs, a few retrying art facings, and in-game spawn and map checks still await live verification alongside BENCH's ongoing Ratchet pilot."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:47:18-0800",
+ "seconds": 69.6,
+ "state": "good"
+}

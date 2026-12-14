@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-04-2219-962263b0",
+ "record_path": "conversations/2026-10-04-2219-962263b0.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:22:30-0800",
+   "seconds": 90.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8e05f44ac61b4c6aa5ee5adee6ca6ad5f963b97500b503f07ea15601e18e5340",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"3. **A canon check after every render:** a vision model will grade each finished render against the canon images and every Must show line. A render that fails gets one retry with the failed points added to the prompt; if it fails again, the sheet shows it as failed.\",\n   \"line\": 931\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"- **Selftests:** `selftest_subject.py` passes, including the live wraid / `bluedesert_` sanity probe. `selftest_artpipe.py` passes 481 checks, including 12 new binding checks. `run_selftests.py` is 173/176. None of the 3 failures touch my files:\",\n   \"line\": 375\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Please find the source of this regular \\\"sheet failed to find the art\\\" problem. It's almost ubiquitous. I'd like to improve that process at this time so I don't keep reviewing inappropriate art links or being told things don't exist please.\",\n   \"line\": 196\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **\\\"No art\\\" rows:** 102 across all 34 biomes before, 0 now. Abyss went from 20 to 0, Cauldron from 19 to 0 and Contagion from 1 to 0. Thunderox now correctly shows our override art as the in-game picture, with the Alpha Animals original beside it.\",\n   \"line\": 1604\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 55,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Biome flora and fauna art review\",\n  \"Review sheet layout and scale panels\",\n  \"Shared art resolver and donor ingestion\",\n  \"Canon briefs and vision check gate\",\n  \"Overnight art regens and structural rulings\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"User typed directly (e.g., \\\"wake bench and read handoff, we're in the middle of something\\\") and reviewed sheets in his local browser; no mention of phone or Remote Control.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Your review sheets are poorly constructed. Please render them and take a look\",\n   \"line\": 86\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've rendered and looked at the sheets. You're right, and the build gate passed all three, so it missed every one of these problems:\",\n   \"line\": 108\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Go ahead and do the moves and cuts now please. I'm going to bed. See how far you can get. When you reach a full stopping point and all the biome review sheets are done and ready for review, then handoff.\",\n   \"line\": 1515\n  }\n ],\n \"project_state\": \"The RimMandrake and RimStarWars mod project is in an intensive biome flora-and-fauna art overhaul, with all 27 populated biome review sheets built and verified on a newly unified art-resolution and vision-checked artpipe pipeline, Blue Desert picks installed, Long Shade and Stillsand structural rulings deployed, and overnight redraws ready for a second review pass.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bc8120684bea262ebf6aeef54d3fa2bf4d0fa30209f00a9c9256559bc01d7ae5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "3. **A canon check after every render:** a vision model will grade each finished render against the canon images and every Must show line. A render that fails gets one retry with the failed points added to the prompt; if it fails again, the sheet shows it as failed.",
+    "line": 931
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Selftests:** `selftest_subject.py` passes, including the live wraid / `bluedesert_` sanity probe. `selftest_artpipe.py` passes 481 checks, including 12 new binding checks. `run_selftests.py` is 173/176. None of the 3 failures touch my files:",
+    "line": 375
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Please find the source of this regular \"sheet failed to find the art\" problem. It's almost ubiquitous. I'd like to improve that process at this time so I don't keep reviewing inappropriate art links or being told things don't exist please.",
+    "line": 196
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **\"No art\" rows:** 102 across all 34 biomes before, 0 now. Abyss went from 20 to 0, Cauldron from 19 to 0 and Contagion from 1 to 0. Thunderox now correctly shows our override art as the in-game picture, with the Alpha Animals original beside it.",
+    "line": 1604
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 5,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Biome flora and fauna art review",
+   "Review sheet layout and scale panels",
+   "Shared art resolver and donor ingestion",
+   "Canon briefs and vision check gate",
+   "Overnight art regens and structural rulings"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "User typed directly (e.g., \"wake bench and read handoff, we're in the middle of something\") and reviewed sheets in his local browser; no mention of phone or Remote Control.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Your review sheets are poorly constructed. Please render them and take a look",
+    "line": 86
+   },
+   {
+    "who": "agent",
+    "text": "I've rendered and looked at the sheets. You're right, and the build gate passed all three, so it missed every one of these problems:",
+    "line": 108
+   },
+   {
+    "who": "user",
+    "text": "Go ahead and do the moves and cuts now please. I'm going to bed. See how far you can get. When you reach a full stopping point and all the biome review sheets are done and ready for review, then handoff.",
+    "line": 1515
+   }
+  ],
+  "project_state": "The RimMandrake and RimStarWars mod project is in an intensive biome flora-and-fauna art overhaul, with all 27 populated biome review sheets built and verified on a newly unified art-resolution and vision-checked artpipe pipeline, Blue Desert picks installed, Long Shade and Stillsand structural rulings deployed, and overnight redraws ready for a second review pass."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:22:30-0800",
+ "seconds": 90.1,
+ "state": "good"
+}

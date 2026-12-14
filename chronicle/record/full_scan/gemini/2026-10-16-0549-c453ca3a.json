@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-16-0549-c453ca3a",
+ "record_path": "conversations/2026-10-16-0549-c453ca3a.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:51:40-0800",
+   "seconds": 77.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0a829f06583cb9e2478ab70578b61f5cac46282e99111a8cfacfdfcbf08293e2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"After we finish retiring the donor mods we really need to do a deep scan of the art sizes for flora and fauna.\", \"line\": 184},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Round 5 of all three suites is running with the roof-collapse fixes and the redeployed Leaning Scrub DLL. All seven earlier failures traced to the test site (rock roofs collapsing on the test areas) or harness bugs, not mod bugs. I'll read the counts when it finishes.\", \"line\": 1338},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Gross. No. That does not look like a dead version of the other. They almost looks like human teeth. Please use the previous to inspire the husk version.\", \"line\": 244},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Round 3 (no donors):** 254 pass, 9 fail, 4 unmeasured, up from 44 pass and 218 fail.\", \"line\": 797}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 30,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Donor mod retirement testing\",\n  \"Art review and scale fixes\",\n  \"Offline biome mechanics builds\",\n  \"Overnight live modcheck debugging\",\n  \"Combined art review sheet\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"Q30, the Jogan tree, is on your phone as full-res, true-scale and facings images.\",\n  \"line\": 154\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Continue Foundry. Push to completely finish the donor art/mod retirement item. I am AFK now. See you in the morning. The bridge will eventually be released by Bench. Then it will be yours.\",\n   \"line\": 16\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"If that is x4 size why does it still look tiny? Excellent art though. But make it four times as tall as that person.\",\n   \"line\": 263\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Round 5 of all three suites is running with the roof-collapse fixes and the redeployed Leaning Scrub DLL. All seven earlier failures traced to the test site (rock roofs collapsing on the test areas) or harness bugs, not mod bugs. I'll read the counts when it finishes.\",\n   \"line\": 1338\n  }\n ],\n \"project_state\": \"The project is deep in pre-retirement stabilization: four biome mechanics packages are built and the Cauldron, Contagion, and Leaning Scrub live test suites are down to zero failures after extensive harness and site fixes, while final donor-mod retirement still waits on installing the newly ruled remaining art and one clean donor-off round.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e1fc7d85512e86a1bfe8b1a48ed321bdc66b8367b3997500510cbffbc6bda880",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "After we finish retiring the donor mods we really need to do a deep scan of the art sizes for flora and fauna.",
+    "line": 184
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Round 5 of all three suites is running with the roof-collapse fixes and the redeployed Leaning Scrub DLL. All seven earlier failures traced to the test site (rock roofs collapsing on the test areas) or harness bugs, not mod bugs. I'll read the counts when it finishes.",
+    "line": 1338
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Gross. No. That does not look like a dead version of the other. They almost looks like human teeth. Please use the previous to inspire the husk version.",
+    "line": 244
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Round 3 (no donors):** 254 pass, 9 fail, 4 unmeasured, up from 44 pass and 218 fail.",
+    "line": 797
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 35,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Donor mod retirement testing",
+   "Art review and scale fixes",
+   "Offline biome mechanics builds",
+   "Overnight live modcheck debugging",
+   "Combined art review sheet"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Q30, the Jogan tree, is on your phone as full-res, true-scale and facings images.",
+   "line": 154
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Continue Foundry. Push to completely finish the donor art/mod retirement item. I am AFK now. See you in the morning. The bridge will eventually be released by Bench. Then it will be yours.",
+    "line": 16
+   },
+   {
+    "who": "user",
+    "text": "If that is x4 size why does it still look tiny? Excellent art though. But make it four times as tall as that person.",
+    "line": 263
+   },
+   {
+    "who": "agent",
+    "text": "Round 5 of all three suites is running with the roof-collapse fixes and the redeployed Leaning Scrub DLL. All seven earlier failures traced to the test site (rock roofs collapsing on the test areas) or harness bugs, not mod bugs. I'll read the counts when it finishes.",
+    "line": 1338
+   }
+  ],
+  "project_state": "The project is deep in pre-retirement stabilization: four biome mechanics packages are built and the Cauldron, Contagion, and Leaning Scrub live test suites are down to zero failures after extensive harness and site fixes, while final donor-mod retirement still waits on installing the newly ruled remaining art and one clean donor-off round."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:51:40-0800",
+ "seconds": 77.0,
+ "state": "good"
+}

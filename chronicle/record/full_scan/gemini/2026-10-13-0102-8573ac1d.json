@@ -1,0 +1,88 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-13-0102-8573ac1d",
+ "record_path": "conversations/2026-10-13-0102-8573ac1d.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:46:09-0800",
+   "seconds": 16.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4dc1a7a997e752553e1e55400fb07a1cc46a9ddfe875679d0b664443fc30e70d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 100\n  },\n  \"topics\": [\n    \"clearing the session\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"_(ran /clear)_\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"_(ran /clear)_\",\n      \"line\": 12\n    }\n  ],\n  \"project_state\": \"The session was on the main branch and consisted solely of running /clear with no replies or actions, revealing nothing about the project's state.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 1,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "29b5382ec9458648b6887243f09963884cea8070a6c0e86791df2d148a812338",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 100
+  },
+  "topics": [
+   "clearing the session"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "_(ran /clear)_",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "_(ran /clear)_",
+    "line": 12
+   }
+  ],
+  "project_state": "The session was on the main branch and consisted solely of running /clear with no replies or actions, revealing nothing about the project's state."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 1,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:46:09-0800",
+ "seconds": 16.2,
+ "state": "good"
+}

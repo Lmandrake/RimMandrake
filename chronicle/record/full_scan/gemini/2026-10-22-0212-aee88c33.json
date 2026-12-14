@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-22-0212-aee88c33",
+ "record_path": "conversations/2026-10-22-0212-aee88c33.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:12:35-0800",
+   "seconds": 125.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7ac54d90967b7430a0cdf0c3e68c98ed36474235cdd2a4dec20a539422bd3b6d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Ask a design Opus 5.5 to design a bunch of interesting, complex examples that thoroughly demonstrate and exercise Flowworks for human review. Each one should test many things simply by its existence, rather than each little iterative trial as now.\",\n   \"line\": 523\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"The live runs caught a real bug in the new code first: every new wall forced an immediate rebuild of the reach map, 436 rebuilds in 463 ticks. Now only an actual breach forces one, otherwise at most once a second.\",\n   \"line\": 926\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"The Pipe, reel, etc. sheet wasn't built right. Just accept the art and go on. You had it so that I had to choose between \\\"use this\\\" for each art style... when actually all four art styles could be chosen together. Bad sheet design, but just accept and move on.\",\n   \"line\": 1056\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Everything is finished, committed and pushed. The FlowWorks walkthrough is up in the game for your morning walk.\",\n   \"line\": 2132\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 13,\n  \"hardware\": 2,\n  \"other\": 0\n },\n \"topics\": [\n  \"Crash recovery and FlowWorks completion\",\n  \"Reachability map design and live proof\",\n  \"Live walks and twelve review scenarios\",\n  \"Bridge, pipe, hose, and creature art\",\n  \"Canal overflow, digging, and UX fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Crap. I accidentally closed the Art Pipeline. Please launch only the art pipeline window from its shortcut and get it started again.\",\n  \"line\": 1643\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You may use now up to three subagents for your purposes. Push Flowworks all the way to completion. I can review question cards as per the skill. I can review art sheets. Whatever you need. In game walks live. Whatever.\",\n   \"line\": 271\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Try to keep working and get as close. As you can to a final flowworks walkthrough for tomorrow morning. I believe in you. Goodnight.\",\n   \"line\": 1944\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Everything is finished, committed and pushed. The FlowWorks walkthrough is up in the game for your morning walk.\",\n   \"line\": 2132\n  }\n ],\n \"project_state\": \"Recovered cleanly after a computer crash, the RimWorld mod project—centered on pushing FlowWorks toward 1.0 alongside SWBestiary art—has landed major fixes (wall-aware reachability, 2 m colonist and machine digging, concealed pits, pipe/hose/drawbridge art, and UX polish) and staged a 10-scenario live walkthrough save, while canal overflow implementation, river scenarios, remaining live soak/dig checks, and morning art and design decisions are still open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "335fa5935ab8d9ec9518a01846136a9501e03f59d83e618b0758dd309ff08fed",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Ask a design Opus 5.5 to design a bunch of interesting, complex examples that thoroughly demonstrate and exercise Flowworks for human review. Each one should test many things simply by its existence, rather than each little iterative trial as now.",
+    "line": 523
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The live runs caught a real bug in the new code first: every new wall forced an immediate rebuild of the reach map, 436 rebuilds in 463 ticks. Now only an actual breach forces one, otherwise at most once a second.",
+    "line": 926
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "The Pipe, reel, etc. sheet wasn't built right. Just accept the art and go on. You had it so that I had to choose between \"use this\" for each art style... when actually all four art styles could be chosen together. Bad sheet design, but just accept and move on.",
+    "line": 1056
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Everything is finished, committed and pushed. The FlowWorks walkthrough is up in the game for your morning walk.",
+    "line": 2132
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 30,
+   "pipeline": 13,
+   "hardware": 2,
+   "other": 0
+  },
+  "topics": [
+   "Crash recovery and FlowWorks completion",
+   "Reachability map design and live proof",
+   "Live walks and twelve review scenarios",
+   "Bridge, pipe, hose, and creature art",
+   "Canal overflow, digging, and UX fixes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Crap. I accidentally closed the Art Pipeline. Please launch only the art pipeline window from its shortcut and get it started again.",
+   "line": 1643
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You may use now up to three subagents for your purposes. Push Flowworks all the way to completion. I can review question cards as per the skill. I can review art sheets. Whatever you need. In game walks live. Whatever.",
+    "line": 271
+   },
+   {
+    "who": "user",
+    "text": "Try to keep working and get as close. As you can to a final flowworks walkthrough for tomorrow morning. I believe in you. Goodnight.",
+    "line": 1944
+   },
+   {
+    "who": "agent",
+    "text": "Everything is finished, committed and pushed. The FlowWorks walkthrough is up in the game for your morning walk.",
+    "line": 2132
+   }
+  ],
+  "project_state": "Recovered cleanly after a computer crash, the RimWorld mod project—centered on pushing FlowWorks toward 1.0 alongside SWBestiary art—has landed major fixes (wall-aware reachability, 2 m colonist and machine digging, concealed pits, pipe/hose/drawbridge art, and UX polish) and staged a 10-scenario live walkthrough save, while canal overflow implementation, river scenarios, remaining live soak/dig checks, and morning art and design decisions are still open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:12:35-0800",
+ "seconds": 125.8,
+ "state": "good"
+}

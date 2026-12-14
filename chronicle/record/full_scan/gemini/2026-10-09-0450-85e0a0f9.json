@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-09-0450-85e0a0f9",
+ "record_path": "conversations/2026-10-09-0450-85e0a0f9.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:34:54-0800",
+   "seconds": 103.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "18e3f757ad428e9b9d69afe554c45b7847a348ef04c0cfb34b89533ae31ee90c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"- **Approaches:** situational genes (e.g. Geonosians better near kin); species Needs and mood; culture via ideoligion and traits. I recommend situational genes: each replaces its aptitude one-for-one and shows on the stat tooltip.\",\n      \"line\": 1513\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Not in the game yet:** all of tonight's work waits for the next restart. That includes the Anomaly block, the Force wording, the Greentide art, the species gene removals, the surnames and the Twilight and Scald plants.\",\n      \"line\": 2799\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"You shouldn't leave my notes AFTER you follow the notes... it can produce accidental multiple firings\",\n      \"line\": 405\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"All 12 failing sheets were stale, not tool defects, so no code changed. The gate now passes 27 of 27 (was 15 of 27). Published as `a5f966b31`.\",\n      \"line\": 2645\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 15,\n    \"coding_and_implementation\": 20,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 50,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Overnight AFK subagent orchestration\",\n    \"Art review sheets and pipeline fixes\",\n    \"Star Wars species canon and genes\",\n    \"Sketto and Hawkbat flyer art pipeline\",\n    \"Biome flora and Utinni Anomaly suppression\"\n  ],\n  \"presence\": {\n    \"value\": \"user_by_phone\",\n    \"evidence\": \"Ask me question cards. Nan on my phone remotely at the moment.\",\n    \"line\": 826\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"I'm going to bed. AFK. Keep at least 1 subagent going as long as you can. Become a thin orchestrator.\",\n      \"line\": 552\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Ask me question cards. Nan on my phone remotely at the moment.\",\n      \"line\": 826\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"One worrying finding: last night's Hawkbat drawings passed the automatic canon check 6 of 6 despite missing canon that badly, so the check can wave through badly wrong art. I'll raise it with you in the morning. The species-abilities agent is still running.\",\n      \"line\": 1015\n    }\n  ],\n  \"project_state\": \"The RimWorld Star Wars mod project is in heavy active development across multiple biomes, species, and an automated art-and-review pipeline, with a large batch of overnight code, art, and tooling changes pushed with green self-tests and 27/27 passing biome sheets, all awaiting a game restart and owner review while Sketto east locking and Lodestar's board sync remain stuck.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9beed2dc40720c33fcf2b2bb89472caeab75997ecffdd8256bd5cebcfee1ff40",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **Approaches:** situational genes (e.g. Geonosians better near kin); species Needs and mood; culture via ideoligion and traits. I recommend situational genes: each replaces its aptitude one-for-one and shows on the stat tooltip.",
+    "line": 1513
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Not in the game yet:** all of tonight's work waits for the next restart. That includes the Anomaly block, the Force wording, the Greentide art, the species gene removals, the surnames and the Twilight and Scald plants.",
+    "line": 2799
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "You shouldn't leave my notes AFTER you follow the notes... it can produce accidental multiple firings",
+    "line": 405
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All 12 failing sheets were stale, not tool defects, so no code changed. The gate now passes 27 of 27 (was 15 of 27). Published as `a5f966b31`.",
+    "line": 2645
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 15,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Overnight AFK subagent orchestration",
+   "Art review sheets and pipeline fixes",
+   "Star Wars species canon and genes",
+   "Sketto and Hawkbat flyer art pipeline",
+   "Biome flora and Utinni Anomaly suppression"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Ask me question cards. Nan on my phone remotely at the moment.",
+   "line": 826
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I'm going to bed. AFK. Keep at least 1 subagent going as long as you can. Become a thin orchestrator.",
+    "line": 552
+   },
+   {
+    "who": "user",
+    "text": "Ask me question cards. Nan on my phone remotely at the moment.",
+    "line": 826
+   },
+   {
+    "who": "agent",
+    "text": "One worrying finding: last night's Hawkbat drawings passed the automatic canon check 6 of 6 despite missing canon that badly, so the check can wave through badly wrong art. I'll raise it with you in the morning. The species-abilities agent is still running.",
+    "line": 1015
+   }
+  ],
+  "project_state": "The RimWorld Star Wars mod project is in heavy active development across multiple biomes, species, and an automated art-and-review pipeline, with a large batch of overnight code, art, and tooling changes pushed with green self-tests and 27/27 passing biome sheets, all awaiting a game restart and owner review while Sketto east locking and Lodestar's board sync remain stuck."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:34:54-0800",
+ "seconds": 103.9,
+ "state": "good"
+}

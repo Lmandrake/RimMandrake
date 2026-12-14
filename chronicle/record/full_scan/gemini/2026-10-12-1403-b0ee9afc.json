@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-12-1403-b0ee9afc",
+ "record_path": "conversations/2026-10-12-1403-b0ee9afc.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:45:38-0800",
+   "seconds": 93.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b92a8a511a860a71cdf7330eda8a931aea9caf0b185dc5af87712677f275ef55",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Ramps are an interesting idea here... ramps & stairs could descend swiftly (but not instantly) without movement penalty. A ramp could take up 1 square but go down up to 3 levels at a time without movement penalty.\",\n   \"line\": 44\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"- **Offline fixes since pass 6:** deep ash is now repainted to cover more of the ground, and the test that left scorch-fruit behind is fixed. The settings test is updated, and the deploy tool now removes files deleted from the repo. All selftests pass (413 of 415, 0 failing, 2 skipped).\",\n   \"line\": 938\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Right now it requires TWO passes to retire art currently in use. Inefficient and forces repeat cycles. My Gimme Some Slack sheet feedback is done. I also HATE the \\\"accept unchanged.\\\"\",\n   \"line\": 393\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"All selftests now pass: 320 pass, 0 fail, 94 skipped (`a275b5980c`). The failure wasn't only out-of-date counts. It was also a real bug: the report that matches test results to the required-check list couldn't find FlowWorks' result files because they're named differently.\",\n   \"line\": 637\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 25,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Design rulings and backlog triage\",\n  \"Pyrelands ash rework and live testing\",\n  \"Stale art review sheet failure\",\n  \"Ratchet pilot exit run passes\",\n  \"Build, deploy, and permission-hook fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I have returned, good morning Bench. Wake bench. Let's do all the question cards awaiting ruling now.\",\n  \"line\": 16\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"We need to deeply reconsider how the art sheets are handled. Even in this reduced setting of the Experiment, it's failing. I'm not sure what to do about it yet, but it needs some kind of hook or ensurance that it's not serving stale information.\",\n   \"line\": 272\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"So there’s nothing for you to advance in the experiment without me? That seems odd. Please check that. I am now at work and can only check in periodically. I will return home at around 6pm.\",\n   \"line\": 486\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The pilot is one passing Pyrelands live run away from finishing its full cycle. Everything from today is committed and pushed; the game is down, the bridge is free, and your full mod list is back.\",\n   \"line\": 936\n  }\n ],\n \"project_state\": \"The three-mod ratchet pilot is one passing Pyrelands live run away from completing a full cycle—with GimmeSomeSlack and FlowWorks passing live, the Pyrelands ash rework built and offline pass-6 fixes landed (413/415 selftests passing), and the design backlog cut from 50 to 19—while stale art-review sheets remain slated for a post-Wednesday redesign.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1a25953353f77946318665518491a0dfb2cb596c859d00cf289dfca2c17846d4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Ramps are an interesting idea here... ramps & stairs could descend swiftly (but not instantly) without movement penalty. A ramp could take up 1 square but go down up to 3 levels at a time without movement penalty.",
+    "line": 44
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Offline fixes since pass 6:** deep ash is now repainted to cover more of the ground, and the test that left scorch-fruit behind is fixed. The settings test is updated, and the deploy tool now removes files deleted from the repo. All selftests pass (413 of 415, 0 failing, 2 skipped).",
+    "line": 938
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Right now it requires TWO passes to retire art currently in use. Inefficient and forces repeat cycles. My Gimme Some Slack sheet feedback is done. I also HATE the \"accept unchanged.\"",
+    "line": 393
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All selftests now pass: 320 pass, 0 fail, 94 skipped (`a275b5980c`). The failure wasn't only out-of-date counts. It was also a real bug: the report that matches test results to the required-check list couldn't find FlowWorks' result files because they're named differently.",
+    "line": 637
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 25,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Design rulings and backlog triage",
+   "Pyrelands ash rework and live testing",
+   "Stale art review sheet failure",
+   "Ratchet pilot exit run passes",
+   "Build, deploy, and permission-hook fixes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I have returned, good morning Bench. Wake bench. Let's do all the question cards awaiting ruling now.",
+   "line": 16
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "We need to deeply reconsider how the art sheets are handled. Even in this reduced setting of the Experiment, it's failing. I'm not sure what to do about it yet, but it needs some kind of hook or ensurance that it's not serving stale information.",
+    "line": 272
+   },
+   {
+    "who": "user",
+    "text": "So there’s nothing for you to advance in the experiment without me? That seems odd. Please check that. I am now at work and can only check in periodically. I will return home at around 6pm.",
+    "line": 486
+   },
+   {
+    "who": "agent",
+    "text": "The pilot is one passing Pyrelands live run away from finishing its full cycle. Everything from today is committed and pushed; the game is down, the bridge is free, and your full mod list is back.",
+    "line": 936
+   }
+  ],
+  "project_state": "The three-mod ratchet pilot is one passing Pyrelands live run away from completing a full cycle—with GimmeSomeSlack and FlowWorks passing live, the Pyrelands ash rework built and offline pass-6 fixes landed (413/415 selftests passing), and the design backlog cut from 50 to 19—while stale art-review sheets remain slated for a post-Wednesday redesign."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:45:38-0800",
+ "seconds": 93.5,
+ "state": "good"
+}

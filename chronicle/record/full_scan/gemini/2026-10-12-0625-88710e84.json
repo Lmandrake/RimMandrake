@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-12-0625-88710e84",
+ "record_path": "conversations/2026-10-12-0625-88710e84.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:44:28-0800",
+   "seconds": 59.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2d3f7c0b2020b023a87d543c7bec6e23c3f0dd866e101c507b1fcc4318e29a31",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Yes, please do a deep design dive on the feasibility of natural bodies of water becoming the same thing as filled canals. I think there's a lot to think about here, but also a lot of promise.\",\n   \"line\": 193\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Good morning. The ratchet pilot ran all night: four live passes, nine items closed, and the machine is back to normal (game down, your 550-mod list restored, bridge free).\",\n   \"line\": 1171\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"**Mishap:** to stop a stuck probe, the agent closed every Windows `python.exe`, not just that one. Any other Python program running on Windows at that moment would have been closed too. I've recorded the lesson.\",\n   \"line\": 718\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Live pass 2 is done. All of tonight's fixes worked in the game, it found no new mod bugs, and the machine is restored: game down, your mod list back, bridge released.\",\n   \"line\": 988\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight ratchet pilot live testing\",\n  \"Natural ponds as hollow canals\",\n  \"Relative-depth pit climbing design\",\n  \"FlowWorks river and pump fixes\",\n  \"Pyrelands biome bugs and harness\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"You may ask me the question cards now. Then I must go back to bed. Go ahead.\",\n  \"line\": 536\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Yes, please do a deep design dive on the feasibility of natural bodies of water becoming the same thing as filled canals. I think there's a lot to think about here, but also a lot of promise.\",\n   \"line\": 193\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"You may ask me the question cards now. Then I must go back to bed. Go ahead.\",\n   \"line\": 536\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Good morning. The ratchet pilot ran all night: four live passes, nine items closed, and the machine is back to normal (game down, your 550-mod list restored, bridge free).\",\n   \"line\": 1171\n  }\n ],\n \"project_state\": \"The project is in active multi-mod live integration testing under the ratchet pilot, with GimmeSomeSlack and FlowWorks largely green after nine overnight fixes, Pyrelands partially passing with an ash-ladder bug and provisional art pending review, and new FlowWorks designs for hollow drained ponds and relative-depth pit climbing awaiting owner decisions.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "73e8ad3c7cf2d93bd16945c3cafd9d918eb0906c5a04be55c71b141d99a9ea10",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Yes, please do a deep design dive on the feasibility of natural bodies of water becoming the same thing as filled canals. I think there's a lot to think about here, but also a lot of promise.",
+    "line": 193
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Good morning. The ratchet pilot ran all night: four live passes, nine items closed, and the machine is back to normal (game down, your 550-mod list restored, bridge free).",
+    "line": 1171
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Mishap:** to stop a stuck probe, the agent closed every Windows `python.exe`, not just that one. Any other Python program running on Windows at that moment would have been closed too. I've recorded the lesson.",
+    "line": 718
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Live pass 2 is done. All of tonight's fixes worked in the game, it found no new mod bugs, and the machine is restored: game down, your mod list back, bridge released.",
+    "line": 988
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 45,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Overnight ratchet pilot live testing",
+   "Natural ponds as hollow canals",
+   "Relative-depth pit climbing design",
+   "FlowWorks river and pump fixes",
+   "Pyrelands biome bugs and harness"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "You may ask me the question cards now. Then I must go back to bed. Go ahead.",
+   "line": 536
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Yes, please do a deep design dive on the feasibility of natural bodies of water becoming the same thing as filled canals. I think there's a lot to think about here, but also a lot of promise.",
+    "line": 193
+   },
+   {
+    "who": "user",
+    "text": "You may ask me the question cards now. Then I must go back to bed. Go ahead.",
+    "line": 536
+   },
+   {
+    "who": "agent",
+    "text": "Good morning. The ratchet pilot ran all night: four live passes, nine items closed, and the machine is back to normal (game down, your 550-mod list restored, bridge free).",
+    "line": 1171
+   }
+  ],
+  "project_state": "The project is in active multi-mod live integration testing under the ratchet pilot, with GimmeSomeSlack and FlowWorks largely green after nine overnight fixes, Pyrelands partially passing with an ash-ladder bug and provisional art pending review, and new FlowWorks designs for hollow drained ponds and relative-depth pit climbing awaiting owner decisions."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:44:28-0800",
+ "seconds": 59.5,
+ "state": "good"
+}

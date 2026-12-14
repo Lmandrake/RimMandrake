@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-20-1408-182141ac",
+ "record_path": "conversations/2026-10-20-1408-182141ac.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T19:07:35-0800",
+   "seconds": 138.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1284d5620369b1a7594ed13568052b03c80843083ea508fb38763e46bf2f41fb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Abyss I had envisioned as far darker still with eerie swirling within it. The Rot should have a lot more texture and swirls of wild colors. Longshade awesome. Can we study the other worldmap graphics mods to see what they do and how they do it? Maybe we just need to get some inspiration.\",\n   \"line\": 4504\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Everything deployed and both cold loads were clean. Three things still fail in game: the seasons aren't flat, the alien head sizes don't match the offline fit, and the rivers draw as dashes. I started a diagnosis agent on each, and I sent you three images.\",\n   \"line\": 3342\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Be careful with the flying remake. You've failed on this several times. Get early feedback on how you're doing. You will absolutely need a way to identify where the body is to ensure it's being level. Simple stats about the entire image won't work.\",\n   \"line\": 2912\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The live agent finished three cold loads. Everything deployed, and nearly every check passed. The game is up on the 325-mod list (Rings on), paused on the new save `ASHKARR_DEV_START_2026-10-20_PARITY_QUIET_R2`, and the bridge is free.\",\n   \"line\": 4343\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Ash'karr world-map visual overhaul\",\n  \"Mod retirement Wave 4\",\n  \"Tidal lock, daylight, and seasons\",\n  \"Alien head and flier art alignment\",\n  \"Unwanted factions and world parity\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"I can only review graphics you show me in an iPhone compatible manner right now. Ask me questions or to review a few pics now if useful.\",\n  \"line\": 1085\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Yes the honeycomb looks bizarre. Let’s keep working on these biome and mountain and river and road issues. It is absolutely. It ready yet. Go find out for yourself now.\",\n   \"line\": 1111\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Honeycomb and grey hexes.** Our sea-floor layer sits at exactly the same size and position as the surface layer. The game draws a layer's terrain and hill pictures even when you aren't viewing it, so the two compete on every tile and the floor often wins.\",\n   \"line\": 1237\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Mountains don't look like mountains they look like farm fields or something. Any chance mountains could actually look like mountains? Definitely prefer the softer landmarks. Stillsand is awesome. Umbra awesome.\",\n   \"line\": 4504\n  }\n ],\n \"project_state\": \"Following Wave 1–4 mod retirement down to 325 live mods including Rings, the repainted tidally-locked Ash'karr dev world has reached parity on physics, factions, roads, rivers, labels, and alien head scaling (`PARITY_QUIET_R3`), while sun-lit mountain peaks, select biome faces (Abyss, The Rot, Rust Cathedral), remaining flier rebuilds, and a few red selftests remain before promoting it to canonical.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "002487671f15b801cec2e9c2179cebda5676da4879cb330540e6370d2f6de881",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Abyss I had envisioned as far darker still with eerie swirling within it. The Rot should have a lot more texture and swirls of wild colors. Longshade awesome. Can we study the other worldmap graphics mods to see what they do and how they do it? Maybe we just need to get some inspiration.",
+    "line": 4504
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Everything deployed and both cold loads were clean. Three things still fail in game: the seasons aren't flat, the alien head sizes don't match the offline fit, and the rivers draw as dashes. I started a diagnosis agent on each, and I sent you three images.",
+    "line": 3342
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Be careful with the flying remake. You've failed on this several times. Get early feedback on how you're doing. You will absolutely need a way to identify where the body is to ensure it's being level. Simple stats about the entire image won't work.",
+    "line": 2912
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The live agent finished three cold loads. Everything deployed, and nearly every check passed. The game is up on the 325-mod list (Rings on), paused on the new save `ASHKARR_DEV_START_2026-10-20_PARITY_QUIET_R2`, and the bridge is free.",
+    "line": 4343
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 35,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Ash'karr world-map visual overhaul",
+   "Mod retirement Wave 4",
+   "Tidal lock, daylight, and seasons",
+   "Alien head and flier art alignment",
+   "Unwanted factions and world parity"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I can only review graphics you show me in an iPhone compatible manner right now. Ask me questions or to review a few pics now if useful.",
+   "line": 1085
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Yes the honeycomb looks bizarre. Let’s keep working on these biome and mountain and river and road issues. It is absolutely. It ready yet. Go find out for yourself now.",
+    "line": 1111
+   },
+   {
+    "who": "agent",
+    "text": "**Honeycomb and grey hexes.** Our sea-floor layer sits at exactly the same size and position as the surface layer. The game draws a layer's terrain and hill pictures even when you aren't viewing it, so the two compete on every tile and the floor often wins.",
+    "line": 1237
+   },
+   {
+    "who": "user",
+    "text": "Mountains don't look like mountains they look like farm fields or something. Any chance mountains could actually look like mountains? Definitely prefer the softer landmarks. Stillsand is awesome. Umbra awesome.",
+    "line": 4504
+   }
+  ],
+  "project_state": "Following Wave 1–4 mod retirement down to 325 live mods including Rings, the repainted tidally-locked Ash'karr dev world has reached parity on physics, factions, roads, rivers, labels, and alien head scaling (`PARITY_QUIET_R3`), while sun-lit mountain peaks, select biome faces (Abyss, The Rot, Rust Cathedral), remaining flier rebuilds, and a few red selftests remain before promoting it to canonical."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T19:07:35-0800",
+ "seconds": 138.3,
+ "state": "good"
+}

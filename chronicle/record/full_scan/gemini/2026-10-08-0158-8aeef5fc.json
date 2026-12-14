@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-08-0158-8aeef5fc",
+ "record_path": "conversations/2026-10-08-0158-8aeef5fc.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:29:59-0800",
+   "seconds": 54.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7ed79f12717137e82d2bc58ea6f8b2fc51a7f33405077493dd54315d8e54982c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"I've queued a third with a tighter target (about 198×195 inside the 210×207 reference box): `D:\\\\Luke\\\\dev\\\\_artpipe\\\\pending\\\\webwork_tooketrap_redo_v3.json`.\",\n      \"line\": 51\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Woken; 3 of 4 handoff pointers checked. Tooke trap redo failed again (now 3% too *big*); sorting the rest.\",\n      \"line\": 29\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I committed and pushed the files a def or the code actually uses, as `2c5e2f4c4`: 38 textures plus 2 Grey Floor run records. None of those textures has an art-ledger entry, so a def using it was the only reason to keep it.\",\n      \"line\": 89\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 35,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 50,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Handoff wake and status check\",\n    \"Tooke trap art redo retry\",\n    \"Sorting and committing uncommitted textures\",\n    \"Holding bridge for Rot walk\",\n    \"Pending Webwork art sheet picks\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only ## Lukas turn is an automated <task-notification> from a finished background agent.\",\n    \"line\": 59\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Woken; 3 of 4 handoff pointers checked. Tooke trap redo failed again (now 3% too *big*); sorting the rest.\",\n      \"line\": 29\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Holding: the bridge, waiting on your walk. Needed from you: the Rot walk and the Webwork picks.\",\n      \"line\": 55\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I committed and pushed the files a def or the code actually uses, as `2c5e2f4c4`: 38 textures plus 2 Grey Floor run records. None of those textures has an art-ledger entry, so a def using it was the only reason to keep it.\",\n      \"line\": 89\n    }\n  ],\n  \"project_state\": \"The project was paused waiting on Lukas for an in-game Huge Things Rot walk test and Webwork art picks while the agent woke cleanly after a crash, re-queued a failed Tooke trap texture redo, and committed 40 referenced textures and run records out of 143 uncommitted files.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "12aa7eb8c104cff4f07edc89181deca2fce021c198fba88bce349a28fc72b27f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I've queued a third with a tighter target (about 198×195 inside the 210×207 reference box): `D:\\Luke\\dev\\_artpipe\\pending\\webwork_tooketrap_redo_v3.json`.",
+    "line": 51
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Woken; 3 of 4 handoff pointers checked. Tooke trap redo failed again (now 3% too *big*); sorting the rest.",
+    "line": 29
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I committed and pushed the files a def or the code actually uses, as `2c5e2f4c4`: 38 textures plus 2 Grey Floor run records. None of those textures has an art-ledger entry, so a def using it was the only reason to keep it.",
+    "line": 89
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 15,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Handoff wake and status check",
+   "Tooke trap art redo retry",
+   "Sorting and committing uncommitted textures",
+   "Holding bridge for Rot walk",
+   "Pending Webwork art sheet picks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only ## Lukas turn is an automated <task-notification> from a finished background agent.",
+   "line": 59
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Woken; 3 of 4 handoff pointers checked. Tooke trap redo failed again (now 3% too *big*); sorting the rest.",
+    "line": 29
+   },
+   {
+    "who": "agent",
+    "text": "Holding: the bridge, waiting on your walk. Needed from you: the Rot walk and the Webwork picks.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "I committed and pushed the files a def or the code actually uses, as `2c5e2f4c4`: 38 textures plus 2 Grey Floor run records. None of those textures has an art-ledger entry, so a def using it was the only reason to keep it.",
+    "line": 89
+   }
+  ],
+  "project_state": "The project was paused waiting on Lukas for an in-game Huge Things Rot walk test and Webwork art picks while the agent woke cleanly after a crash, re-queued a failed Tooke trap texture redo, and committed 40 referenced textures and run records out of 143 uncommitted files."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:29:59-0800",
+ "seconds": 54.1,
+ "state": "good"
+}

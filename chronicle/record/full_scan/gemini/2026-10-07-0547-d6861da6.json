@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-07-0547-d6861da6",
+ "record_path": "conversations/2026-10-07-0547-d6861da6.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:28:12-0800",
+   "seconds": 91.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "81408ce23e45f661928f3548619dd11741f2105f7d35e8734cd317df65b882df",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"Yes. I've told the agent to build it as its own standalone mod that handles huge plants and huge animals together. The Rot and TitanicCreatures then just switch it on for their giants. Any size handling already in TitanicCreatures moves into the new mod, and it goes into your full mod list.\", \"line\": 1378},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"A restart will show this along with today's Huge Things, kinetic fixes, the Webwork and the Scald. The Twilight Sea and Pyrelands work also needs a deploy, which waits on the other window's uncommitted work in this clone: wreck, Slime plant, Duumma and FlowWorks pictures. No agents are running.\", \"line\": 1882},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"I looked at the Scald again. Some of my recommendations from before weren't yet done. That's surprising. Could you please execute all of the Scald sheet results completely for me before asking me to look at it again?\", \"line\": 1524},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Kinetic Arms is fixed, and the live re-run passed all 26 scenes twice with no setup errors. The changes are pushed (latest `d2bbc2c95`), and the bridge is released.\", \"line\": 1779}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 50,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Biome art sheet closures\",\n  \"Kinetic Arms build and live fixes\",\n  \"FlowWorks container material rules\",\n  \"Huge Things mod and cord diving\",\n  \"OOM recovery and bridge lock races\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"[Image #1] Wake Bench. You appear to have been \\\"killed\\\" during debugging. I took a screenshot. What happened?\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"I am going afk. Go as far as you can. No more than one subagent at a time.\", \"line\": 848},\n  {\"who\": \"user\", \"text\": \"I looked at the Scald again. Some of my recommendations from before weren't yet done. That's surprising. Could you please execute all of the Scald sheet results completely for me before asking me to look at it again?\", \"line\": 1524},\n  {\"who\": \"agent\", \"text\": \"Kinetic Arms is fixed, and the live re-run passed all 26 scenes twice with no setup errors. The changes are pushed (latest `d2bbc2c95`), and the bridge is released.\", \"line\": 1779}\n ],\n \"project_state\": \"The large RimWorld mod suite (~614 active mods) is in active parallel feature development, live integration testing, and biome art curation across multiple agent windows, with new mods and mechanics built and tested while some art deploys, rerenders, and cross-window pipeline bugs remain pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "05284c54213eacddf97f9991d8088168ef66af4b9d5ff9e10517f1fff0a9bc3f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Yes. I've told the agent to build it as its own standalone mod that handles huge plants and huge animals together. The Rot and TitanicCreatures then just switch it on for their giants. Any size handling already in TitanicCreatures moves into the new mod, and it goes into your full mod list.",
+    "line": 1378
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "A restart will show this along with today's Huge Things, kinetic fixes, the Webwork and the Scald. The Twilight Sea and Pyrelands work also needs a deploy, which waits on the other window's uncommitted work in this clone: wreck, Slime plant, Duumma and FlowWorks pictures. No agents are running.",
+    "line": 1882
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "I looked at the Scald again. Some of my recommendations from before weren't yet done. That's surprising. Could you please execute all of the Scald sheet results completely for me before asking me to look at it again?",
+    "line": 1524
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Kinetic Arms is fixed, and the live re-run passed all 26 scenes twice with no setup errors. The changes are pushed (latest `d2bbc2c95`), and the bridge is released.",
+    "line": 1779
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 50,
+   "testing_and_debugging": 20,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Biome art sheet closures",
+   "Kinetic Arms build and live fixes",
+   "FlowWorks container material rules",
+   "Huge Things mod and cord diving",
+   "OOM recovery and bridge lock races"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "[Image #1] Wake Bench. You appear to have been \"killed\" during debugging. I took a screenshot. What happened?",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I am going afk. Go as far as you can. No more than one subagent at a time.",
+    "line": 848
+   },
+   {
+    "who": "user",
+    "text": "I looked at the Scald again. Some of my recommendations from before weren't yet done. That's surprising. Could you please execute all of the Scald sheet results completely for me before asking me to look at it again?",
+    "line": 1524
+   },
+   {
+    "who": "agent",
+    "text": "Kinetic Arms is fixed, and the live re-run passed all 26 scenes twice with no setup errors. The changes are pushed (latest `d2bbc2c95`), and the bridge is released.",
+    "line": 1779
+   }
+  ],
+  "project_state": "The large RimWorld mod suite (~614 active mods) is in active parallel feature development, live integration testing, and biome art curation across multiple agent windows, with new mods and mechanics built and tested while some art deploys, rerenders, and cross-window pipeline bugs remain pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:28:12-0800",
+ "seconds": 91.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-07-0059-c857706d",
+ "record_path": "conversations/2026-10-07-0059-c857706d.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:26:40-0800",
+   "seconds": 47.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "446a807dfcbc672ace026dc15ddf95cf65015017630c58ca49a441b16db4c691",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Found 8 unpushed BENCH commits from 11:29–12:07 today plus uncommitted ledger/art state. Committing and pushing now.\",\n      \"line\": 24\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Wake bench. You appeared to be logged out. Please check work and state before continuing\",\n      \"line\": 12\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Everything is cleaned up and pushed, and I did no new work. I have no questions for you.\",\n      \"line\": 84\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 85,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Post-logout session recovery\",\n    \"Committing and pushing leftover work\",\n    \"Checking game and mod state\",\n    \"Preparing bench reboot handoff\",\n    \"Untracked biome sheet images\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Do not do work, just clean up and prepare to handoff. I just want you to clean any outstanding work or ask questions before handoff\",\n    \"line\": 54\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Wake bench. You appeared to be logged out. Please check work and state before continuing\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Do not do work, just clean up and prepare to handoff. I just want you to clean any outstanding work or ask questions before handoff\",\n      \"line\": 54\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Everything is cleaned up and pushed, and I did no new work. I have no questions for you.\",\n      \"line\": 84\n    }\n  ],\n  \"project_state\": \"After an unexpected agent logout, the repository is cleanly synced with origin/main and a reboot handoff is ready with five open work items, including a running RimWorld instance missing the Grey Sea floor-density fix, offline biome sheet rebuilds, pending art reviews, and an incomplete playtest campaign log.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9fa820ab2d3baa58ebe64ec0f81ab177fd996f97cb21fc1a33ca9a3bc5120bb9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Found 8 unpushed BENCH commits from 11:29–12:07 today plus uncommitted ledger/art state. Committing and pushing now.",
+    "line": 24
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Wake bench. You appeared to be logged out. Please check work and state before continuing",
+    "line": 12
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Everything is cleaned up and pushed, and I did no new work. I have no questions for you.",
+    "line": 84
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Post-logout session recovery",
+   "Committing and pushing leftover work",
+   "Checking game and mod state",
+   "Preparing bench reboot handoff",
+   "Untracked biome sheet images"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Do not do work, just clean up and prepare to handoff. I just want you to clean any outstanding work or ask questions before handoff",
+   "line": 54
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Wake bench. You appeared to be logged out. Please check work and state before continuing",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "Do not do work, just clean up and prepare to handoff. I just want you to clean any outstanding work or ask questions before handoff",
+    "line": 54
+   },
+   {
+    "who": "agent",
+    "text": "Everything is cleaned up and pushed, and I did no new work. I have no questions for you.",
+    "line": 84
+   }
+  ],
+  "project_state": "After an unexpected agent logout, the repository is cleanly synced with origin/main and a reboot handoff is ready with five open work items, including a running RimWorld instance missing the Grey Sea floor-density fix, offline biome sheet rebuilds, pending art reviews, and an incomplete playtest campaign log."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:26:40-0800",
+ "seconds": 47.1,
+ "state": "good"
+}

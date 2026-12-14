@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-11-0052-2f152d1c",
+ "record_path": "conversations/2026-10-11-0052-2f152d1c.md",
+ "span": 5,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:39:57-0800",
+   "seconds": 104.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fd060a59579444bed5085144f55ec15a6d0b8219f8727eea20b8bf1a0767d630",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Then there's the new concept of implementing many, many metrics about the game state, a debug test's state, the disk's state, memory... telemetry. Implementing telemetry time series so we can more easily monitor, detect, react to, debug, and resolve game issues and changes.\",\n   \"line\": 1947\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Stage 6 is done: the hose now lives in FlowWorks. All nine increments are published and the offline tests are green. FlowWorks passes 157/157 and the hose checks 332/332, of which 257 moved over from GimmeSomeSlack and 75 are new; GimmeSomeSlack passes 628/628.\",\n   \"line\": 1507\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Are you actually finding bugs tonight in the settings? Or has this been primarily ceremony?\",\n   \"line\": 867\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The hose port program you ordered is finished: GimmeSomeSlack and FlowWorks both pass live on your full list with 0 failures.\",\n   \"line\": 1857\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 8,\n  \"coding_and_implementation\": 22,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 40,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"GimmeSomeSlack build-out and live proofs\",\n  \"FlowWorks flexible hose port\",\n  \"Art pipeline and review sheet fixes\",\n  \"Weekly system cleaning and skill grooming\",\n  \"Disk cleanup and WSL migration\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I'm back at the keyboard. Update RimPulse\",\n  \"line\": 624\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Are you actually finding bugs tonight in the settings? Or has this been primarily ceremony?\",\n   \"line\": 867\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The hose port program you ordered is finished: GimmeSomeSlack and FlowWorks both pass live on your full list with 0 failures.\",\n   \"line\": 1857\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I have a different question. How many instances do we have of an agent falsely claim to be me? If that never happens, let's stop being paranoid and drop most of these guards. If it is happening, let's examine them and build the defenses we actually need.\",\n   \"line\": 2546\n  }\n ],\n \"project_state\": \"GimmeSomeSlack and FlowWorks (with the newly ported flexible hose system) both pass live validation on the full 550-mod list, a deep weekly grooming has shrunk configs, removed redundant guards, hardened art review sheets and git tooling, and freed ~570 GB of disk space, and the workstation is mid-migration moving WSL to E: before building the planned telemetry stack.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6184a8c576db415ad0a3f3b4cbac7849f591f7e662258a282c4eb6ec29411089",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Then there's the new concept of implementing many, many metrics about the game state, a debug test's state, the disk's state, memory... telemetry. Implementing telemetry time series so we can more easily monitor, detect, react to, debug, and resolve game issues and changes.",
+    "line": 1947
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Stage 6 is done: the hose now lives in FlowWorks. All nine increments are published and the offline tests are green. FlowWorks passes 157/157 and the hose checks 332/332, of which 257 moved over from GimmeSomeSlack and 75 are new; GimmeSomeSlack passes 628/628.",
+    "line": 1507
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Are you actually finding bugs tonight in the settings? Or has this been primarily ceremony?",
+    "line": 867
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The hose port program you ordered is finished: GimmeSomeSlack and FlowWorks both pass live on your full list with 0 failures.",
+    "line": 1857
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 8,
+   "coding_and_implementation": 22,
+   "testing_and_debugging": 20,
+   "pipeline": 40,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack build-out and live proofs",
+   "FlowWorks flexible hose port",
+   "Art pipeline and review sheet fixes",
+   "Weekly system cleaning and skill grooming",
+   "Disk cleanup and WSL migration"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I'm back at the keyboard. Update RimPulse",
+   "line": 624
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Are you actually finding bugs tonight in the settings? Or has this been primarily ceremony?",
+    "line": 867
+   },
+   {
+    "who": "agent",
+    "text": "The hose port program you ordered is finished: GimmeSomeSlack and FlowWorks both pass live on your full list with 0 failures.",
+    "line": 1857
+   },
+   {
+    "who": "user",
+    "text": "I have a different question. How many instances do we have of an agent falsely claim to be me? If that never happens, let's stop being paranoid and drop most of these guards. If it is happening, let's examine them and build the defenses we actually need.",
+    "line": 2546
+   }
+  ],
+  "project_state": "GimmeSomeSlack and FlowWorks (with the newly ported flexible hose system) both pass live validation on the full 550-mod list, a deep weekly grooming has shrunk configs, removed redundant guards, hardened art review sheets and git tooling, and freed ~570 GB of disk space, and the workstation is mid-migration moving WSL to E: before building the planned telemetry stack."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:39:57-0800",
+ "seconds": 104.8,
+ "state": "good"
+}

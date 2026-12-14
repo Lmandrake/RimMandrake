@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-10-16-0044-cccc4587",
+ "record_path": "conversations/2026-10-16-0044-cccc4587.md",
+ "span": 6,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-13T18:50:02-0800",
+   "seconds": 70.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "41e08192cb9ef18cea8ed46c6c435d6eda8b46c694c69f60711ffc05fa38a381",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"3. A phone review builder that makes single images per art question: the full-resolution picture, a to-scale composite with footprint in cells and a ruler, and a facings and variants strip. The agent will run it on the six new donor items and check the output by eye.\", \"line\": 396},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The Alpha Animals name gates are migrated and the generators are hooked, pushed as `1efb88307` (gates) and `dedf53988` (generators). The four selftests the agent ran pass.\", \"line\": 1317},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Sandlion: This is supposed to be a VERY alien creature, burrowing under the sand with terrifying speed. Not an actual lion. Try again. The four items are accepted.\", \"line\": 614},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Phase 0 offline work:** it is all landed. Ports, patches, the save copy with its restore note, and the art installs for batches 1 to 4 are pushed.\", \"line\": 2029}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Art registry and pipeline review\",\n  \"Phone art review batch workflow\",\n  \"Donor mod retirement Phase 0\",\n  \"Creature porting and C# mechanics\",\n  \"Canonical save cleanup and L1 prep\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"Ok, I am on my phone but available, keep going\",\n  \"line\": 124\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Sandlion: This is supposed to be a VERY alien creature, burrowing under the sand with terrifying speed. Not an actual lion. Try again. The four items are accepted.\", \"line\": 614},\n  {\"who\": \"user\", \"text\": \"Please keep going, keep the art pipeline running, get through this extremely lengthy donor mod retirement!\", \"line\": 1337},\n  {\"who\": \"agent\", \"text\": \"Everything I can run in parallel is now running. The art pipeline is healthy: the daemon is active and idle, and all 81 jobs filed since 17:00 finished with none failed or pending. The game is down and the bridge is free.\", \"line\": 1348}\n ],\n \"project_state\": \"All Phase 0 offline donor-retirement work—including art pipeline and ledger upgrades, creature and plant ports, patch migrations, save rewrites, and art batches 1–4—has landed, leaving retirement gated on remaining owner art rulings (batch 5, batch 6, six ideoligion icons, and the Forge slot pick) and the live donor-off test round once RimWorld is free.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a1000459d2c9540fb1ff53dc574116b55af878a7a365339fc51bc206b8bae433",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "3. A phone review builder that makes single images per art question: the full-resolution picture, a to-scale composite with footprint in cells and a ruler, and a facings and variants strip. The agent will run it on the six new donor items and check the output by eye.",
+    "line": 396
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The Alpha Animals name gates are migrated and the generators are hooked, pushed as `1efb88307` (gates) and `dedf53988` (generators). The four selftests the agent ran pass.",
+    "line": 1317
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Sandlion: This is supposed to be a VERY alien creature, burrowing under the sand with terrifying speed. Not an actual lion. Try again. The four items are accepted.",
+    "line": 614
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Phase 0 offline work:** it is all landed. Ports, patches, the save copy with its restore note, and the art installs for batches 1 to 4 are pushed.",
+    "line": 2029
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 10,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Art registry and pipeline review",
+   "Phone art review batch workflow",
+   "Donor mod retirement Phase 0",
+   "Creature porting and C# mechanics",
+   "Canonical save cleanup and L1 prep"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Ok, I am on my phone but available, keep going",
+   "line": 124
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Sandlion: This is supposed to be a VERY alien creature, burrowing under the sand with terrifying speed. Not an actual lion. Try again. The four items are accepted.",
+    "line": 614
+   },
+   {
+    "who": "user",
+    "text": "Please keep going, keep the art pipeline running, get through this extremely lengthy donor mod retirement!",
+    "line": 1337
+   },
+   {
+    "who": "agent",
+    "text": "Everything I can run in parallel is now running. The art pipeline is healthy: the daemon is active and idle, and all 81 jobs filed since 17:00 finished with none failed or pending. The game is down and the bridge is free.",
+    "line": 1348
+   }
+  ],
+  "project_state": "All Phase 0 offline donor-retirement work—including art pipeline and ledger upgrades, creature and plant ports, patch migrations, save rewrites, and art batches 1–4—has landed, leaving retirement gated on remaining owner art rulings (batch 5, batch 6, six ideoligion icons, and the Forge slot pick) and the live donor-off test round once RimWorld is free."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-13T18:50:02-0800",
+ "seconds": 70.3,
+ "state": "good"
+}
