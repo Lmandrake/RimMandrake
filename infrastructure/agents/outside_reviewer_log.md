@@ -14278,3 +14278,13 @@ Outcome: CLEAN
 - what: Read `walk-order/boundary.md` whole beside `walk_save.py`, `walk_order.py`, and `selftest_walk_order.py`. Verified `boundary_check.py` (6 of 6), `code_review_status.py check walk_order.py` (CLEAN), `style_door.py` (GREEN), and `selftest_walk_order.py` (PASS under both seats). Confirmed `walk_clear_unroofs_first_and_chunks_destroy` matches `walk_save.py:49-83`. Read `walk-brief-card-needs-the-look/boundary.md` whole beside `maturation.py` (`_walk_rebuild_scripts`, `walk_look_build`) and `selftest_walk_look_gate.py`. Verified `boundary_check.py` (25 of 25), `style_door.py` (GREEN), and `selftest_walk_look_gate.py` (PASS under both seats). Confirmed `a-changed-rebuild-script-is-a-new-build` matches `maturation.py:8329-8422`. Found no broken promise, test gap, wrong claim, or waste. Marked both files clean (`RESULT: 0 left of 2697 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Mon Dec 14 10:13:24 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED c106796ae -> 905531767`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 4 left of 2697 matched`: `design/specs/2026-11-19-failed-before-reads/boundary.md`, `design/specs/2026-11-19-run-end-continue/boundary.md`, `design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_launch_wait_and_deploy.py.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
