@@ -1,0 +1,187 @@
+{
+  "key": "VFEFactory_AutomatedCrematorium",
+  "defName": "VFEFactory_AutomatedCrematorium",
+  "line": "crematorium",
+  "short": "ConveyorCrematorium",
+  "tiers": [
+    "wrecked",
+    "kludged"
+  ],
+  "kind": "crematorium: a squat rust-brown furnace box with a grey double door at the front, a control box in the top corner, an intake belt at the top",
+  "dead": "the double door hangs open on one hinge and the box is cold and soot-black inside",
+  "alive": "the door is shut and bolted with a plate of different metal and a warm glow shows at its seam",
+  "belts": true,
+  "canvas_scale": 1,
+  "owner": {
+    "packageId": "VanillaExpanded.VFEFactory",
+    "mod_dir": "3686924415"
+  },
+  "thingDef": {
+    "def_file": "1.6/Defs/ThingDefs_Buildings/Buildings_Factories.xml",
+    "label": "conveyor crematorium",
+    "texPath": "Things/Building/Factories/ConveyorCrematorium/ConveyorCrematorium",
+    "graphicClass": "Graphic_Multi",
+    "drawSize": "(4,4)",
+    "size": "(3,3)",
+    "research": [
+      "VFE_BasicFactories"
+    ],
+    "costList": {
+      "Steel": "260",
+      "ComponentIndustrial": "6"
+    }
+  },
+  "expected_files": [
+    "ConveyorCrematorium_north.png",
+    "ConveyorCrematorium_east.png",
+    "ConveyorCrematorium_south.png",
+    "ConveyorCrematorium_west.png"
+  ],
+  "facing_fallbacks": {},
+  "unfilled": [],
+  "other_layers": [],
+  "restored_present": [
+    "ConveyorCrematorium_north.png",
+    "ConveyorCrematorium_east.png",
+    "ConveyorCrematorium_south.png",
+    "ConveyorCrematorium_west.png"
+  ],
+  "measurements": {
+    "ConveyorCrematorium_north.png": {
+      "file": "ConveyorCrematorium_north.png",
+      "width": 512,
+      "height": 512,
+      "bbox": [
+        66,
+        52,
+        447,
+        459
+      ],
+      "bbox_wh": [
+        382,
+        408
+      ],
+      "opaque_px": 148330,
+      "semi_px": 1530,
+      "coverage_pct": 57.17,
+      "coloured_px": 62484,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 6.6,
+      "light_pct": 0.0,
+      "detached_px": 0,
+      "body_bbox": [
+        66,
+        52,
+        447,
+        459
+      ],
+      "body_bbox_wh": [
+        382,
+        408
+      ]
+    },
+    "ConveyorCrematorium_east.png": {
+      "file": "ConveyorCrematorium_east.png",
+      "width": 512,
+      "height": 512,
+      "bbox": [
+        49,
+        63,
+        445,
+        447
+      ],
+      "bbox_wh": [
+        397,
+        385
+      ],
+      "opaque_px": 146274,
+      "semi_px": 1301,
+      "coverage_pct": 56.3,
+      "coloured_px": 59201,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 6.8,
+      "light_pct": 0.0,
+      "detached_px": 0,
+      "body_bbox": [
+        49,
+        63,
+        445,
+        447
+      ],
+      "body_bbox_wh": [
+        397,
+        385
+      ]
+    },
+    "ConveyorCrematorium_south.png": {
+      "file": "ConveyorCrematorium_south.png",
+      "width": 512,
+      "height": 512,
+      "bbox": [
+        66,
+        48,
+        447,
+        447
+      ],
+      "bbox_wh": [
+        382,
+        400
+      ],
+      "opaque_px": 145495,
+      "semi_px": 1514,
+      "coverage_pct": 56.08,
+      "coloured_px": 67086,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 6.9,
+      "light_pct": 0.0,
+      "detached_px": 0,
+      "body_bbox": [
+        66,
+        48,
+        447,
+        447
+      ],
+      "body_bbox_wh": [
+        382,
+        400
+      ]
+    },
+    "ConveyorCrematorium_west.png": {
+      "file": "ConveyorCrematorium_west.png",
+      "width": 512,
+      "height": 512,
+      "bbox": [
+        65,
+        62,
+        458,
+        447
+      ],
+      "bbox_wh": [
+        394,
+        386
+      ],
+      "opaque_px": 145903,
+      "semi_px": 1185,
+      "coverage_pct": 56.11,
+      "coloured_px": 60231,
+      "is_greyscale": false,
+      "has_real_alpha": true,
+      "black_pct": 6.7,
+      "light_pct": 0.0,
+      "detached_px": 0,
+      "body_bbox": [
+        65,
+        62,
+        458,
+        447
+      ],
+      "body_bbox_wh": [
+        394,
+        386
+      ]
+    }
+  }
+}

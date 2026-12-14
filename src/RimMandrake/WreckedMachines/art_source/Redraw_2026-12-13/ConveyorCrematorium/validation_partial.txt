@@ -1,0 +1,239 @@
+Pristine_west.png
+ConveyorCrematorium_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.1%   solid px 147,076
+  subject   394x386 at (65,62)  aspect 1.021
+  centroid  (257,256)
+  alpha mix clear 43.89% | fringe 0.00% | mid 0.44% | solid 55.66%
+  corners   [0, 0, 0, 0]
+  sha256    5ccbccba795105c6
+
+Pristine_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  55.4%   solid px 145,354
+  subject   389x386 at (66,62)  aspect 1.008
+  centroid  (256,257)
+  alpha mix clear 44.19% | fringe 0.36% | mid 0.55% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    8491de6ff6e772af
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.36% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_south.png
+ConveyorCrematorium_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.0%   solid px 146,767
+  subject   380x400 at (66,48)  aspect 0.950
+  centroid  (255,254)
+  alpha mix clear 43.92% | fringe 0.09% | mid 0.48% | solid 55.50%
+  corners   [0, 0, 0, 0]
+  sha256    1d0afbde635aaad6
+
+Wrecked_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  53.7%   solid px 140,773
+  subject   376x400 at (68,48)  aspect 0.940
+  centroid  (254,258)
+  alpha mix clear 45.25% | fringe 1.05% | mid 0.56% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    60d984f8d4e9ed8b
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.05% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Refurbished_south.png
+ConveyorCrematorium_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.0%   solid px 146,767
+  subject   380x400 at (66,48)  aspect 0.950
+  centroid  (255,254)
+  alpha mix clear 43.92% | fringe 0.09% | mid 0.48% | solid 55.50%
+  corners   [0, 0, 0, 0]
+  sha256    1d0afbde635aaad6
+
+Refurbished_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  53.7%   solid px 140,889
+  subject   373x400 at (69,48)  aspect 0.932
+  centroid  (255,258)
+  alpha mix clear 45.79% | fringe 0.46% | mid 0.55% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    2999e1a61ea90754
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.46% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_east.png
+ConveyorCrematorium_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.2%   solid px 147,337
+  subject   396x385 at (49,63)  aspect 1.029
+  centroid  (252,256)
+  alpha mix clear 43.70% | fringe 0.09% | mid 0.40% | solid 55.80%
+  corners   [0, 0, 0, 0]
+  sha256    0f2cfca865353716
+
+Wrecked_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  54.6%   solid px 143,135
+  subject   394x385 at (50,63)  aspect 1.023
+  centroid  (253,258)
+  alpha mix clear 44.91% | fringe 0.49% | mid 0.56% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    ff7c960343edf5cb
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.49% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_west.png
+ConveyorCrematorium_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.1%   solid px 147,076
+  subject   394x386 at (65,62)  aspect 1.021
+  centroid  (257,256)
+  alpha mix clear 43.89% | fringe 0.00% | mid 0.44% | solid 55.66%
+  corners   [0, 0, 0, 0]
+  sha256    5ccbccba795105c6
+
+Wrecked_west.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  54.9%   solid px 143,908
+  subject   390x386 at (66,62)  aspect 1.010
+  centroid  (256,257)
+  alpha mix clear 44.47% | fringe 0.63% | mid 0.59% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    0446b937e74d4239
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.63% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_south.png
+ConveyorCrematorium_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.0%   solid px 146,767
+  subject   380x400 at (66,48)  aspect 0.950
+  centroid  (255,254)
+  alpha mix clear 43.92% | fringe 0.09% | mid 0.48% | solid 55.50%
+  corners   [0, 0, 0, 0]
+  sha256    1d0afbde635aaad6
+
+Pristine_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  54.5%   solid px 142,822
+  subject   376x400 at (68,48)  aspect 0.940
+  centroid  (256,257)
+  alpha mix clear 44.93% | fringe 0.59% | mid 0.56% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    da362b33f89d1882
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.59% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_east.png
+ConveyorCrematorium_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.2%   solid px 147,337
+  subject   396x385 at (49,63)  aspect 1.029
+  centroid  (252,256)
+  alpha mix clear 43.70% | fringe 0.09% | mid 0.40% | solid 55.80%
+  corners   [0, 0, 0, 0]
+  sha256    0f2cfca865353716
+
+Pristine_east.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  55.5%   solid px 145,448
+  subject   394x385 at (49,63)  aspect 1.023
+  centroid  (252,257)
+  alpha mix clear 43.88% | fringe 0.63% | mid 0.59% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    e105f72d4210b1da
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.63% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Pristine_north.png
+ConveyorCrematorium_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  57.1%   solid px 149,600
+  subject   380x408 at (66,52)  aspect 0.931
+  centroid  (255,253)
+  alpha mix clear 42.83% | fringe 0.10% | mid 0.48% | solid 56.58%
+  corners   [0, 0, 0, 0]
+  sha256    391e9dd82dd6a02f
+
+Pristine_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.9%   solid px 149,133
+  subject   380x407 at (66,52)  aspect 0.934
+  centroid  (256,253)
+  alpha mix clear 42.56% | fringe 0.55% | mid 0.58% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    84fb708c0f940954
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.55% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Wrecked_north.png
+ConveyorCrematorium_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  57.1%   solid px 149,600
+  subject   380x408 at (66,52)  aspect 0.931
+  centroid  (255,253)
+  alpha mix clear 42.83% | fringe 0.10% | mid 0.48% | solid 56.58%
+  corners   [0, 0, 0, 0]
+  sha256    391e9dd82dd6a02f
+
+Wrecked_north.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  55.6%   solid px 145,781
+  subject   380x402 at (66,55)  aspect 0.945
+  centroid  (256,253)
+  alpha mix clear 43.61% | fringe 0.78% | mid 0.53% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    2633ab2a0221df0f
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.78% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+Kludged_south.png
+ConveyorCrematorium_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  56.0%   solid px 146,767
+  subject   380x400 at (66,48)  aspect 0.950
+  centroid  (255,254)
+  alpha mix clear 43.92% | fringe 0.09% | mid 0.48% | solid 55.50%
+  corners   [0, 0, 0, 0]
+  sha256    1d0afbde635aaad6
+
+Kludged_south.png
+  canvas    512x512   aspect 1.000
+  alpha     yes
+  coverage  53.9%   solid px 141,170
+  subject   377x400 at (67,48)  aspect 0.943
+  centroid  (254,258)
+  alpha mix clear 45.67% | fringe 0.47% | mid 0.56% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    c0ff61f580428a59
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.47% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

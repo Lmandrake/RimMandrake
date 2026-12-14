@@ -4,92 +4,112 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_east.png",
-   "sha": "ad2d3cfc6770fe87e1c0ce5163ea310e7e8ce7d9966b084d58c544c3b7b129f6",
-   "tier": "kludged",
-   "facing": "east",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium_south.png",
+   "sha": "daeff467da45d43ca828afc10d101f8549dbafceeb86bb1ec9e1780a919e4a38",
+   "tier": "pristine",
+   "facing": "south"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_north.png",
-   "sha": "16fb61b28ed3b91c55d76566e25c34591e9980980f909582a0134a85791e19bc",
-   "tier": "kludged",
-   "facing": "north",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium_east.png",
+   "sha": "b70f0d301dbb895b8cc20c4f6aa02d3ade2b58a7bab97a36b17b5d1a180b8353",
+   "tier": "pristine",
+   "facing": "east"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_south.png",
-   "sha": "a62951f568b0edbeb74d978d1f525c88abb58505115346fac240d4ce86f229da",
-   "tier": "kludged",
-   "facing": "south",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium_north.png",
+   "sha": "c42552079debbf2792e81f54caa46d6efe8ee9be24a23f5c213567a87b57ac7e",
+   "tier": "pristine",
+   "facing": "north"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_west.png",
-   "sha": "419a4c4518bd62746df99fda886996bde7fae2d3363d40a7acdc04c49000c825",
-   "tier": "kludged",
-   "facing": "west",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_east.png",
-   "sha": "893109a680bd20bce9bf91d91bf7ee81bb971b66a5243d43aebd31ac21d6e854",
-   "tier": "wrecked",
-   "facing": "east",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_north.png",
-   "sha": "caa35b1436b7f5968da0a381dcdac89ed31f871dd620f340b7a25604baa671f0",
-   "tier": "wrecked",
-   "facing": "north",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium_west.png",
+   "sha": "9f5eaf2c8ce6c839283e3bc8372c8325b07ccfca5d78f5cc84fa15a0b7a0c0df",
+   "tier": "pristine",
+   "facing": "west"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_south.png",
-   "sha": "ad833103db0bb78d5e6f346873e38e8c173ade790317b2534cca8034b74d2681",
+   "sha": "b38b172a3f45eb1f0f51f628be3670cf1d73645b0bbd60e2494736fb9d7a16da",
    "tier": "wrecked",
-   "facing": "south",
-   "filled_from": null
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_east.png",
+   "sha": "1987afe01d093ce6522a84dce8d905256ce53cc61d2e23cd5d83619a9046d646",
+   "tier": "wrecked",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_north.png",
+   "sha": "99e8acaa50cf3f250bf6cce5fbdd9f8f3dd9e12770662fc48b7e57be05b21a26",
+   "tier": "wrecked",
+   "facing": "north"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_west.png",
-   "sha": "b66496ab0a0c31873f2d57bffa0403741e0d97f2025c65d8c8b7228057e16048",
+   "sha": "33f99b686a0202e2efffd5270d3d8c375ccfdc4c07bf979b72ebfa95b70f16bb",
    "tier": "wrecked",
-   "facing": "west",
-   "filled_from": null
+   "facing": "west"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_south.png",
+   "sha": "f5d519edca527807b9f400011ab55b21680f001285d34908a5158e34161f43b2",
+   "tier": "kludged",
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_east.png",
+   "sha": "c8054c9eba8f20ba16a3479b0e4c28e71a87589b0a8742ea55bb0d1f0a0fcf9c",
+   "tier": "kludged",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_north.png",
+   "sha": "5262847edff5599dbbb5894b22324e6d1ceb9d79620c15f0e7a2f2c710f2fa26",
+   "tier": "kludged",
+   "facing": "north"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_west.png",
+   "sha": "e35c2e5bc9fe9e41d9c3d85cb4c6483d7638d8ba1e7e666d1dca34f238b47123",
+   "tier": "kludged",
+   "facing": "west"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium_south.png",
+   "sha": "ff6ce80e343ba959fd901dc15a9f963c3ff9124caa107d077c938f9c4b7b989a",
+   "tier": "refurbished",
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium_east.png",
+   "sha": "00a3822955b2c8030c974b67e434e93121061a6a5a41c04ff87946ce2837602a",
+   "tier": "refurbished",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium_north.png",
+   "sha": "3a30b42189bd2535c020ebb3f801339dda83dd2839f4b39226a3ee99af72d2d1",
+   "tier": "refurbished",
+   "facing": "north"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium_west.png",
+   "sha": "cbacbf2d9bca0ee4ea05c0fe1e7b31b640d3c244bab9c5d621ad436dcf06a16d",
+   "tier": "refurbished",
+   "facing": "west"
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "rm-judge/opus",
+  "agent": "independent Gemini blind read",
   "brief": "design/RimMandrake/art_judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-11-27T16:57:07Z"
+  "judged_at": "2026-12-14T01:19:12.715818+00:00"
  },
  "maker": {
-  "agent": "rm-builder/opus with the Codex image door",
-  "tool": "src/RimMandrake/WreckedMachines/Source/facing.py"
+  "agent": "Codex",
+  "tool": "built-in image_gen; existing conformance tools"
  },
- "constraints": [
-  "B1",
-  "B1a",
-  "B2",
-  "B3",
-  "B4",
-  "B5",
-  "C2",
-  "C3",
-  "C6",
-  "D1",
-  "D2",
-  "D3",
-  "D4",
-  "E1",
-  "E2",
-  "E3",
-  "E4"
- ],
- "reasons": "All eight pictures keep the donor's outline, facing and parts (hull with double door, control box, intake belt with its arrow, grille, base plate) and are drawn in the painted, rust-weathered register of the smelter sibling, with no drawn keyline. Wrecked reads as dead: doors torn open, holes punched through panels and belt, nothing lit. Kludged reads as patched back into service: riveted patch plates, spliced cables, one strapped-on motor or canister per facing, a few small lamps, doors closed and sealed, belts clear on every facing, so both of the owner's smelter corrections (E4) are met; the orange glow is a thin seam line, not an open breach of fire. At 32 px/cell every picture reads as a dark rust-brown block with a clear door, belt and grille, well apart from the sandy ground (B2), and the four facings agree in size. The conveyor lip pokes about 0.1 cell past the 3x3 footprint on every facing, exactly where the donor's own belt does; it is the donor's outline that the pictures were asked to keep, so it is not counted as a D3 overflow.",
- "notes": []
+ "reasons": "Per-picture grades and facings read against Smelter: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/judge.json"
 }

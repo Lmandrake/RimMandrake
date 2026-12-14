@@ -1,0 +1,21 @@
+{
+  "subject": "VFEFactory_AutomatedCrematorium",
+  "short": "ConveyorCrematorium",
+  "line": "crematorium",
+  "kind": "thing",
+  "drawSize": [
+    4,
+    4
+  ],
+  "footprint": [
+    3,
+    3
+  ],
+  "all_facing_canvas": [
+    512,
+    512
+  ],
+  "pixels_per_cell": 128,
+  "no_star_wars_canon": true,
+  "source_xml": "1.6/Defs/ThingDefs_Buildings/Buildings_Factories.xml"
+}

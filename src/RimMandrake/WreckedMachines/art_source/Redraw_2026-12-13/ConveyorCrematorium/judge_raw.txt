@@ -1,0 +1,409 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/design/RimMandrake/art_judge_brief.md@4f342cef230d5eb90d72858323f1396ac9480587",
+  "subject": "VFEFactory_AutomatedCrematorium",
+  "verdicts": [
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+      "grade": "Pristine",
+      "facing": "south",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA brushed dark steel crematorium matching donor south layout: top intake conveyor flowing down with horizontal transverse cleats, amber side rails, overhead arrow bridge with downward amber triangle, cold dark furnace mouth with no orange heat; lower-center chamfered furnace with twin brushed-steel hinged doors, lower front louver grille, left and right side louvered exhausts; upper-left control cabinet with two dials, two unlit indicator beads, and bronze conduit connecting down into furnace; beveled upper-right pad corner and south base plinth; no exterior black outline; clean alpha.",
+      "notes": "Passes B1, B1a, B2, B3, B4, B5, C2, C3, C3a, C6, D1-D4, E1, E2, E4. Strong painterly steel-and-bronze upgrade matching Smelter Pristine material register; reads crisply at 128px and 32px/cell."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_east.png",
+      "grade": "Pristine",
+      "facing": "east",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA genuine east drawing (not rotated): bottom base plinth and orthographic ~35-degree perspective with consistent top-left lighting; left intake conveyor flowing right with vertical transverse cleats on both exposed and inner belt sections, amber side rails, overhead arrow bridge with rightward amber triangle, cold dark furnace mouth; furnace on right with two vertically stacked brushed-steel doors, right back louver grille, and foreshortened top/bottom vents; lower-left slanted control cabinet with two dials connected horizontally right via bronze duct into furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses. Genuine east perspective with accurate donor geometry and crisp legibility at 32px/cell."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_north.png",
+      "grade": "Pristine",
+      "facing": "north",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA genuine north drawing (not rotated): bottom base plinth and top-left lighting; furnace at top with twin side-by-side brushed-steel hinged doors, left and right louvered exhausts, and downward-facing beveled furnace mouth completely cold and dark inside; bottom intake conveyor flowing up with horizontal transverse cleats on both exposed lower and inner upper belt sections, amber side rails, overhead bridge with upward amber triangle; lower-right control cabinet with two dials and two unlit beads connected vertically up via curved bronze duct into furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses. Upper furnace bevel carries a slightly warmer gunmetal sheen than south/east/west but stays cohesive within the brushed-steel palette at 128px and 32px/cell."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_west.png",
+      "grade": "Pristine",
+      "facing": "west",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA genuine west drawing (not rotated or mirrored from east): bottom base plinth, right-side-up orthographic perspective on bridge/vents/cabinet, and top-left lighting; right intake conveyor flowing left with vertical transverse cleats on both exposed and inner sections, amber side rails, overhead bridge with leftward amber triangle, cold dark furnace mouth; furnace on left with vertically stacked brushed-steel doors, left back louver grille, top/bottom vents; upper-right slanted control cabinet with two dials and two unlit beads connected horizontally left via bronze duct into furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses. Exact donor west geometry and cohesive brushed-steel/bronze finish."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_south.png",
+      "grade": "Wrecked",
+      "facing": "south",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA heavily rusted, dead crematorium in donor south layout: smashed top intake belt with broken horizontal slats, weathered downward amber triangle on damaged bridge, cold dark mouth; peeled-back left door and torn right door exposing internal brickwork and collapsed metal struts, gaping right flank hole, buckled front lower louvers, corroded upper-right base cutout; wrecked upper-left cabinet with crushed dials, exposed wires, and cracked vertical duct connecting to furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses. Matches Smelter Wrecked rust/corroded material language and separates cleanly from the floor with clear architectural shapes at 32px/cell."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_east.png",
+      "grade": "Wrecked",
+      "facing": "east",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA genuine east drawing (not rotated): bottom plinth and consistent top-left lighting; shattered left intake conveyor with broken vertical slats on outer and inner sections, weathered rightward amber triangle, cold dark mouth; right furnace with torn vertically stacked doors revealing brick/rubble interior, damaged right louvers and top/bottom vents; smashed lower-left control box with crushed dials, exposed wiring, and cracked horizontal duct connecting right into furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses. Genuine east perspective, dead/broken Wrecked read, legible silhouette and internal shapes at 32px/cell."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_north.png",
+      "grade": "Wrecked",
+      "facing": "north",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA genuine north drawing (not rotated): bottom plinth and top-left lighting; upper furnace with peeled/torn twin doors and brick interior, torn cold dark mouth surround facing down; bottom intake conveyor with collapsed/broken horizontal slats and rubble chunks across both exposed and inner runs, weathered upward amber triangle; smashed lower-right control box with exposed wiring, damaged dials, and cracked vertical duct connecting up into furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses. Accurate donor north layout, clear dead/broken Wrecked grade, no grey mud at 32px/cell."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_west.png",
+      "grade": "Wrecked",
+      "facing": "west",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA genuine west drawing (not rotated or mirrored): bottom plinth, right-side-up vents/bridge/cabinet, and top-left lighting; right intake conveyor with smashed vertical slats on outer and inner runs, weathered leftward amber triangle, cold dark mouth; left furnace with torn vertically stacked doors showing brick/rubble, damaged left louvers and top/bottom vents; shattered upper-right control box with exposed wiring, crushed dials, and cracked horizontal duct connecting left into furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses. Cohesive Wrecked material treatment and clear architectural read at 128px and 32px/cell."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_south.png",
+      "grade": "Kludged",
+      "facing": "south",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA rusted, jerry-rigged south facing: complete, clear, usable top intake conveyor with horizontal transverse slats (perpendicular to downward flow) and chain edges on both exposed upper section and inner section visible beneath the overhead arrow bridge into the cold dark furnace mouth; twin doors crudely patched with holed rusted corrugated iron tied with rope and scrap plates; crooked mismatched salvage grille bolted across lower front; gaping brick-exposing holes remaining on right flank and upper-right deck; half-patched upper-left control cabinet with single crude knob, exposed wires, and weathered vertical duct to furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses and E4 Kludged direction: clearly looks obviously wrong and barely working while keeping both exposed and inner conveyor sections complete, unobstructed, and perpendicular-slatted."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_east.png",
+      "grade": "Kludged",
+      "facing": "east",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA genuine east Kludged drawing: bottom plinth and top-left lighting; left intake conveyor complete, clear, and usable across both exposed left section and inner section between bridge and cold dark furnace mouth with vertical transverse slats perpendicular to rightward flow, intact amber rails, and rightward amber triangle on weathered bridge; right furnace doors covered in holed rusted corrugated iron lashed with rope and riveted scrap corners, with exposed brickwork and bolted scrap patches across damaged upper-left deck and casing; crookedly patched lower-left control cabinet with single makeshift dial, exposed wires, and intact horizontal duct to furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses and E4 Kludged direction. Minor rail patch sits strictly on the outer frame flange and never obstructs the belt; clearly distinct from Wrecked at 32px/cell."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_north.png",
+      "grade": "Kludged",
+      "facing": "north",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA genuine north Kludged drawing: bottom plinth and top-left lighting; bottom intake conveyor complete, clear, and usable across both exposed lower section and inner upper section entering the cold dark furnace mouth, with horizontal transverse slats perpendicular to upward flow, amber rails, and upward amber triangle on patched overhead bridge; upper twin doors patched with holed rusted corrugated iron tied with rope and scrap plates; broken casing/deck patches exposing brickwork on right flank and lower-left deck; lower-right control box crudely covered by a skewed corrugated patch with single knob, exposed wires, and intact vertical duct up into furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses and E4 Kludged direction. Belt is unobstructed and unmistakably usable while the body remains visibly battered and jerry-rigged."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_west.png",
+      "grade": "Kludged",
+      "facing": "west",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA genuine west Kludged drawing (distinct from east, not rotated/mirrored): bottom plinth, right-side-up vents/bridge/cabinet, and top-left lighting; right intake conveyor complete, clear, and usable across both exposed right section and inner section into cold dark furnace mouth, with vertical transverse slats perpendicular to leftward flow, amber rails, and leftward amber triangle on weathered bridge; left furnace doors patched with holed corrugated iron tied with rope and scrap plates; broken casing and lower-right base exposing brickwork alongside bolted scrap patches; upper-right control box crudely patched with crooked corrugated plate, single knob, exposed wires, and intact horizontal duct left into furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses and E4 Kludged direction. Cohesive with south/east/north Kludged views and cleanly readable at 32px/cell."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png",
+      "grade": "Refurbished",
+      "facing": "south",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA competent, permanent wrong-tech south rebuild: cream refractory firebrick masonry set inside salvaged reinforced iron outer frame with corner gussets and riveted brass/bronze strapping; twin dark cast-iron firebox doors with ornate brass hinges and central brass latch bar; brass-framed lower front and side louvered vents; top intake conveyor flowing down with clean horizontal transverse slats and chain edges on both exposed and inner runs, brass side rails, brass overhead bridge with downward amber/bronze triangle, cold dark furnace mouth; upper-left copper/cream control box with analog pressure gauge and rotary dial connected down into furnace via flanged copper pipe; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses and E4 Refurbished direction. Clearly wrong-tech masonry/brass/copper/cast-iron craftsmanship rather than Pristine reused; crisp high-contrast read at 128px and 32px/cell."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_east.png",
+      "grade": "Refurbished",
+      "facing": "east",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA genuine east Refurbished drawing (not rotated): bottom base plinth, right-side-up analog gauge/vents/bridge, and consistent top-left lighting; left intake conveyor flowing right with clean vertical transverse slats across both exposed and inner sections, brass rails, firebrick-and-brass bridge with rightward amber/bronze triangle, cold dark furnace mouth; right firebrick-and-brass furnace with vertically stacked cast-iron doors, brass hinges, central brass latch bar, right vertical louver grille, and top/bottom vents; lower-left copper/cream control cabinet with analog gauge and rotary switch connected horizontally right via flanged copper pipe into furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses. Genuine east perspective, unified wrong-tech masonry/brass craftsmanship, strong legibility at 32px/cell."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_north.png",
+      "grade": "Refurbished",
+      "facing": "north",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA genuine north Refurbished drawing (not rotated): bottom base plinth and top-left lighting; upper firebrick-and-brass furnace with twin side-by-side cast-iron doors, brass hinges, brass latch bar, left/right side louvers, and beveled bronze cold dark furnace mouth facing down; bottom intake conveyor flowing up with clean horizontal transverse slats and chain edges on both exposed lower and inner upper runs, brass rails, brass bridge with upward amber/bronze triangle; lower-right copper/cream control cabinet with analog gauge and rotary switch connected vertically up via curved flanged copper pipe into furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses. Faithful donor north layout executed in permanent wrong-tech firebrick/brass/copper materials with crisp 32px/cell legibility."
+    },
+    {
+      "picture": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_west.png",
+      "grade": "Refurbished",
+      "facing": "west",
+      "verdict": "KEEP",
+      "seen": "512x512 RGBA genuine west Refurbished drawing (not rotated or mirrored from east): bottom base plinth, right-side-up analog gauge/vents/bridge, and top-left lighting; right intake conveyor flowing left with clean vertical transverse slats across both exposed and inner runs, brass rails, brass bridge with leftward amber/bronze triangle, cold dark furnace mouth; left firebrick-and-brass furnace with vertically stacked cast-iron doors, brass hinges, central brass latch bar, left back louver grille, and top/bottom vents; upper-right copper/cream control cabinet with analog gauge and rotary switch connected horizontally left via flanged copper pipe into furnace; no black outline; clean alpha.",
+      "notes": "Passes all applied clauses. Cohesive wrong-tech material palette, exact donor west geometry, and clear play-zoom readability."
+    }
+  ],
+  "overall": "KEEP (16/16 KEEP, 0 REDO, 0 UNSURE). Every one of the 16 native 512x512 RGBA facings and both true-scale review panels (128px/cell and 32px/cell beside a vanilla human) satisfies the applicable art judge brief clauses, verbatim owner notes, donor geometry/def facts, and Smelter grade separation. All 16 images are genuine orthographic drawings (no rotated images), cold/unlit with zero donor orange glow, free of exterior black outlines, with clean alpha and accurate 3x3 footprint/4x4 drawSize alignment. Grade separation is unmistakable at both 128px and 32px/cell: Pristine delivers crisp brushed-steel/bronze craftsmanship, Wrecked is authentically dead and gutted, Kludged looks obviously wrong and barely working while keeping all exposed and inner conveyor runs complete, clear, and perpendicular-slatted, and Refurbished achieves a competent, permanent, beautiful wrong-tech firebrick/cast-iron/brass/copper rebuild without reusing Pristine art. Acceptance criteria assessment: all applied criteria (B1, B1a, B2, B3, B4, B5, C2, C3, C3a, C6, D1, D2, D3, D4, E1, E2, E4) are sound, clear, and attainable for this four-facing, four-grade unanimated industrial building, and the brief appropriately excludes inapplicable Star Wars/creature/flyer/pawn rules (A1-A5, B6, C1, C4, C5, C5a, F1) and waives exact cross-facing damage correspondence; one minor criteria refinement is proposed for D3 regarding intentional conveyor-port overhangs when drawSize exceeds footprint.",
+  "proposals": [
+    "Clarify clause D3 for conveyor-linked industrial buildings whose drawSize (4x4) exceeds their physical footprint (3x3) so that an intentional donor conveyor intake stub protruding ~11-16px past the footprint border to mate with adjacent conveyor tiles is explicitly distinguished from unintended footprint overflow.",
+    "Non-blocking observation (not a REDO): Pristine_north.png shows a slightly warmer taupe-gunmetal highlight on the upper furnace chamfer than the cooler steel of Pristine_south/east/west; if stricter cross-facing specular hue uniformity is ever desired, it could be codified as an explicit C2 sub-note, though current lighting variation reads naturally."
+  ],
+  "not_seen": [
+    "In-game live RimWorld rendering on varied terrain biomes or connected to adjacent VFEFactory conveyor belts",
+    "Any separate runtime working/glow/fire overlay textures (only permanent cold/unlit base art was supplied)",
+    "Maker PLAN, generation prompts, acceptance logs, validation logs, or prior verdicts (excluded by blind-judge rules)",
+    "Star Wars canon reference folder (none exists; def_facts.json confirms no_star_wars_canon: true)",
+    "Other WreckedMachines building redraws beyond the four supplied Smelter prototype reference images"
+  ],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "d4bfc914ad78ed56b86312bf1e961125ad02f921cf986161cc13ffe4fcbc2053",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_west.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_south.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/review_32.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/review_128.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B5",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png"
+        ]
+      },
+      {
+        "clause": "C2",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/review_128.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/review_32.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_south.png"
+        ]
+      },
+      {
+        "clause": "C3a",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_west.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_west.png"
+        ]
+      },
+      {
+        "clause": "C6",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/review_128.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/review_32.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/def_facts.json"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/def_facts.json",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/def_facts.json",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/review_128.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/review_32.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_west.png"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_west.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_east.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_north.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_west.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/review_128.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/review_32.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/def_facts.json",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+          "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_south.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_east.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_north.png",
+          "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/crematorium_source/ConveyorCrematorium/restored/ConveyorCrematorium_west.png"
+        ]
+      }
+    ],
+    "refusals": []
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "judge": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/judge.json",
+  "patch": "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_ConveyorCrematoriumRedraw.xml",
+  "slots": [
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium_south.png",
+      "sha": "daeff467da45d43ca828afc10d101f8549dbafceeb86bb1ec9e1780a919e4a38",
+      "tier": "pristine",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_south.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium_east.png",
+      "sha": "b70f0d301dbb895b8cc20c4f6aa02d3ade2b58a7bab97a36b17b5d1a180b8353",
+      "tier": "pristine",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_east.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium_north.png",
+      "sha": "c42552079debbf2792e81f54caa46d6efe8ee9be24a23f5c213567a87b57ac7e",
+      "tier": "pristine",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_north.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium_west.png",
+      "sha": "9f5eaf2c8ce6c839283e3bc8372c8325b07ccfca5d78f5cc84fa15a0b7a0c0df",
+      "tier": "pristine",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Pristine_west.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Pristine/ConveyorCrematorium_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_south.png",
+      "sha": "b38b172a3f45eb1f0f51f628be3670cf1d73645b0bbd60e2494736fb9d7a16da",
+      "tier": "wrecked",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_south.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_east.png",
+      "sha": "1987afe01d093ce6522a84dce8d905256ce53cc61d2e23cd5d83619a9046d646",
+      "tier": "wrecked",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_east.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_north.png",
+      "sha": "99e8acaa50cf3f250bf6cce5fbdd9f8f3dd9e12770662fc48b7e57be05b21a26",
+      "tier": "wrecked",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_north.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_west.png",
+      "sha": "33f99b686a0202e2efffd5270d3d8c375ccfdc4c07bf979b72ebfa95b70f16bb",
+      "tier": "wrecked",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Wrecked_west.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Wrecked/ConveyorCrematorium_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_south.png",
+      "sha": "f5d519edca527807b9f400011ab55b21680f001285d34908a5158e34161f43b2",
+      "tier": "kludged",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_south.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_east.png",
+      "sha": "c8054c9eba8f20ba16a3479b0e4c28e71a87589b0a8742ea55bb0d1f0a0fcf9c",
+      "tier": "kludged",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_east.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_north.png",
+      "sha": "5262847edff5599dbbb5894b22324e6d1ceb9d79620c15f0e7a2f2c710f2fa26",
+      "tier": "kludged",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_north.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_west.png",
+      "sha": "e35c2e5bc9fe9e41d9c3d85cb4c6483d7638d8ba1e7e666d1dca34f238b47123",
+      "tier": "kludged",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Kludged_west.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Kludged/ConveyorCrematorium_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium_south.png",
+      "sha": "ff6ce80e343ba959fd901dc15a9f963c3ff9124caa107d077c938f9c4b7b989a",
+      "tier": "refurbished",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_south.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium_east.png",
+      "sha": "00a3822955b2c8030c974b67e434e93121061a6a5a41c04ff87946ce2837602a",
+      "tier": "refurbished",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_east.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium_north.png",
+      "sha": "3a30b42189bd2535c020ebb3f801339dda83dd2839f4b39226a3ee99af72d2d1",
+      "tier": "refurbished",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_north.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium_west.png",
+      "sha": "cbacbf2d9bca0ee4ea05c0fe1e7b31b640d3c244bab9c5d621ad436dcf06a16d",
+      "tier": "refurbished",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/ConveyorCrematorium/Refurbished_west.png",
+      "target": "WreckedMachines/Factories/ConveyorCrematorium/Refurbished/ConveyorCrematorium_west.png"
+    }
+  ]
+}

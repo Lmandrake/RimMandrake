@@ -1,0 +1,117 @@
+{
+  "generator": "builtin image_gen",
+  "outputs": [
+    {
+      "grade": "Pristine",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-bb53c3b3-5a74-47f8-97e0-bab415541bd1.png",
+      "prompt": "Pristine_south.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-5fb105de-976f-48ac-a00a-635400e4ea9d.png",
+      "prompt": "Pristine_east.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-98dea870-0366-4320-b805-718565f6347b.png",
+      "prompt": "Pristine_north.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Pristine",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-30019eee-83c9-495b-b7a0-35e7273e585d.png",
+      "prompt": "Pristine_west.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-9b7e4dfd-4fe0-4dc0-a26e-246b36b54edd.png",
+      "prompt": "Wrecked_south.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-bb1adad5-287a-4925-acfd-f9d738771808.png",
+      "prompt": "Wrecked_east.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-b6c46f4d-3099-4ab7-9615-26d650bd3561.png",
+      "prompt": "Wrecked_north.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-f0ab258d-3b31-4ec7-87b6-7533c2385b80.png",
+      "prompt": "Wrecked_west.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-d14f7d20-0266-45af-93d6-232dfb40bb30.png",
+      "prompt": "Kludged_south.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-7b534729-c428-464a-a020-227f163fdc04.png",
+      "prompt": "Kludged_east.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-678d6159-9c67-421c-aa51-9b7c38dd6d6d.png",
+      "prompt": "Kludged_north.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-582babd4-42f9-4d53-93d4-7bf81687ade2.png",
+      "prompt": "Kludged_west.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "south",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-7b81dc8e-8e0e-4e69-929a-f238a82f567a.png",
+      "prompt": "Refurbished_south.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-2237e42f-ea20-40fc-8bf8-a6f17bbba8b3.png",
+      "prompt": "Refurbished_east.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-794859ad-ca46-4557-8d77-39e149626a01.png",
+      "prompt": "Refurbished_north.prompt.txt",
+      "selected": true
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "west",
+      "path": "/home/mandrake/.codex/generated_images/01a27187-6e0d-75a1-ae54-b60c92247ecc/exec-9bc3edfa-0ca2-40fb-a8cf-f2e2b41fd6de.png",
+      "prompt": "Refurbished_west.prompt.txt",
+      "selected": true
+    }
+  ]
+}
