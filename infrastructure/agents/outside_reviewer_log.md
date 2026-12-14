@@ -13570,3 +13570,10 @@ Outcome: CLEAN
 - what: Read all 7 files whole beside `held_idle.py`, `game_lock.py`, `driver_lock.py`, `now.py`, `idle_assets_check.py`, `judge_beside.py`, and `selftest_held_game_use.py`. Verified `boundary_check.py` across all 4 pages (13/13, 25/25, 5/5, 11/11), `style_door.py` (GREEN), `selftest_boundary_check.py` (PASS), and `selftest_shared_lists.py` (ALL PASS). Ran `selftest_held_game_use.py` (0 failed under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`), `selftest_now.py` (5/5), `selftest_idle_assets_check.py` (15/15), and `selftest_game_lock.py` (0 failed). Verified all 9 test inputs and `measurement.md` exist. Found no broken promise, test gap, wrong claim, or waste. Marked all 7 files clean (`RESULT: 0 left of 2689 matched`).
 - landed: main (7 clean records and this log entry)
 - machine: nothing
+
+## SCAN_UNREAD_PIPELINE bridge-v2-and-walk-look (2 files)   Sun Dec 13 21:12:40 PST 2026
+- files: design/specs/2026-11-23-bridge-v2/boundary.md, design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md
+- result: CLEAN
+- what: Read both updated boundary pages whole beside `JawaBenchSceneTick.cs`, `JawaBenchJobTools.cs`, `maturation_dispatch.py`, `selftest_scene_tick_wiring.py`, `selftest_stage_ops.py`, and `selftest_walk_look_gate.py`. Verified `boundary_check.py` (11 of 11; 14 of 14) and `style_door.py` (GREEN). Ran `selftest_scene_tick_wiring.py` (11/11, plants all red), `selftest_stage_ops.py` (6/6, plants all red), and `selftest_walk_look_gate.py` (PASS under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`). Confirmed `jawa/scene_slice` busy guard, `jawa/set_work_priority` `stageReadBack`, and `walk_look_unit` `DH.machine_setenv()` match their pages. Found no broken promise, test gap, wrong claim, or waste. Marked both clean (`RESULT: 0 left of 2689 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
