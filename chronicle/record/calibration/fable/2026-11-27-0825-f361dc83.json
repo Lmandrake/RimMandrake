@@ -1,0 +1,70 @@
+{
+ "reader": "fable",
+ "model": "claude-fable-5-2",
+ "record": "2026-11-27-0825-f361dc83",
+ "record_path": "conversations/2026-11-27-0825-f361dc83.md",
+ "form_version": 1,
+ "prompt_sha256": "63bb407d87444ef283a0a529a42977e84b224ac236106d58c6caf9b12019f379",
+ "seconds": null,
+ "exit": 0,
+ "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"Item re-shaped and published. Last step: a dated wait on the Stillsand hold plus the final state note.\",\n   \"line\": 87\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"I couldn't do the comparison I was asked for, because the re-bake with the legs protected does not exist.\",\n   \"line\": 93\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Soorrak flying east frame\",\n  \"wing tip flaw judged\",\n  \"owner keep protects frame\",\n  \"Stillsand mod owner hold\",\n  \"item re-shaped and left open\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I couldn't do the comparison I was asked for, because the re-bake with the legs protected does not exist.\",\n   \"line\": 93\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"2. **The flaw is real, and I wrote it in the verdict's notes.** In frame 3 the lowest wing tip is a thin stretched sliver that ends in a short dark stub that looks detached.\",\n   \"line\": 96\n  }\n ],\n \"project_state\": \"Creature art repairs ran as detached helper jobs under rules that protect pictures the owner kept, and the Stillsand mod was on the owner's hold, so this repair could only be judged and parked.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Item re-shaped and published. Last step: a dated wait on the Stillsand hold plus the final state note.",
+    "line": 87
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I couldn't do the comparison I was asked for, because the re-bake with the legs protected does not exist.",
+    "line": 93
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Soorrak flying east frame",
+   "wing tip flaw judged",
+   "owner keep protects frame",
+   "Stillsand mod owner hold",
+   "item re-shaped and left open"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached RimMandrake helper. Your whole task (your brief, the item packet and your command lines) is in the file whose path is in the environment variable RM_BRIEF, written for you by the launcher on the Conductor's order.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I couldn't do the comparison I was asked for, because the re-bake with the legs protected does not exist.",
+    "line": 93
+   },
+   {
+    "who": "agent",
+    "text": "2. **The flaw is real, and I wrote it in the verdict's notes.** In frame 3 the lowest wing tip is a thin stretched sliver that ends in a short dark stub that looks detached.",
+    "line": 96
+   }
+  ],
+  "project_state": "Creature art repairs ran as detached helper jobs under rules that protect pictures the owner kept, and the Stillsand mod was on the owner's hold, so this repair could only be judged and parked."
+ },
+ "note": "Rated by the detached helper of line RIMMANDRAKE_RATE_TEN_CHRONICLE_RECORDS_BY_FABLE_IN_HIS_PLACE from the record file read whole with line numbers and FORM.md, before any other reader's rating was opened; not sent through rate_records.py."
+}

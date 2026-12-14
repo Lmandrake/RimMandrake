@@ -1,0 +1,74 @@
+{
+ "reader": "fable",
+ "model": "claude-fable-5-2",
+ "record": "2026-10-11-1934-f086ce1a",
+ "record_path": "conversations/2026-10-11-1934-f086ce1a.md",
+ "form_version": 1,
+ "prompt_sha256": "ede6454fb8f97292eaa5082f57a5b4d77e2d677f6259ae4f950981f9d4a8f834",
+ "seconds": null,
+ "exit": 0,
+ "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 0,\n   \"quote\": \"\",\n   \"line\": 0\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"The move stopped on a false alarm. Fixing the check now.\",\n   \"line\": 24\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"a false alarm in my own move script. It recorded the disk image's size while Linux was still running, and the size changed after shutdown and the backup.\",\n   \"line\": 52\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"The check now compares against the size at that moment (`731b286`). The launcher can now skip the backup step (`3661d7e`). Both are pushed.\",\n   \"line\": 52\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 10,\n  \"hardware\": 90,\n  \"other\": 0\n },\n \"topics\": [\n  \"WSL disk move to E:\",\n  \"move script false alarm fixed\",\n  \"rerun without a new backup\",\n  \"handoff before WSL shutdown\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"We were in the process of a major move. Please read D:\\\\Luke\\\\dev\\\\_rmscratch\\\\wslmove\\\\move.log to understand what happened and check your own handoff notes.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"We were in the process of a major move.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The move stopped on a false alarm. Fixing the check now.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've restarted the move without a new backup. WSL will shut down in about 90 seconds and this session will end with it.\",\n   \"line\": 50\n  }\n ],\n \"project_state\": \"The project's Linux environment was halfway through a move to another drive, and game work (a telemetry build, hose questions, an art review sheet) waited on that move.\"\n}",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The move stopped on a false alarm. Fixing the check now.",
+    "line": 24
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "a false alarm in my own move script. It recorded the disk image's size while Linux was still running, and the size changed after shutdown and the backup.",
+    "line": 52
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The check now compares against the size at that moment (`731b286`). The launcher can now skip the backup step (`3661d7e`). Both are pushed.",
+    "line": 52
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 10,
+   "hardware": 90,
+   "other": 0
+  },
+  "topics": [
+   "WSL disk move to E:",
+   "move script false alarm fixed",
+   "rerun without a new backup",
+   "handoff before WSL shutdown"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "We were in the process of a major move. Please read D:\\Luke\\dev\\_rmscratch\\wslmove\\move.log to understand what happened and check your own handoff notes.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "We were in the process of a major move.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "The move stopped on a false alarm. Fixing the check now.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "I've restarted the move without a new backup. WSL will shut down in about 90 seconds and this session will end with it.",
+    "line": 50
+   }
+  ],
+  "project_state": "The project's Linux environment was halfway through a move to another drive, and game work (a telemetry build, hose questions, an art review sheet) waited on that move."
+ },
+ "note": "Rated by the detached helper of line RIMMANDRAKE_RATE_TEN_CHRONICLE_RECORDS_BY_FABLE_IN_HIS_PLACE from the record file read whole with line numbers and FORM.md, before any other reader's rating was opened; not sent through rate_records.py."
+}
