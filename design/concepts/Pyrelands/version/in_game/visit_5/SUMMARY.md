@@ -24,12 +24,12 @@ Captures looked at: `screenshots/swc_clear_before_v5.jpg`, `swc_smoke_full_v5.jp
 
 ## The labelled savegame
 
-No new walk save from this visit: the walk save is rebuilt from scratch at his walk by `walk_stage.py` (`version/walk_stage.json`: `walk_build.py` builds `PYRELANDS_0.3.0_WALK` on any game host). The newest built copy is on ArchBig (28758358 bytes, 2026-12-14 01:57).
+No new walk save from this visit: the walk save is rebuilt from scratch at his walk by `walk_stage.py` (`version/walk_stage.json`: `walk_build.py` builds `PYRELANDS_0.3.0_WALK` on any game host). The newest built copy of `PYRELANDS_0.3.0_WALK` is on SteveDesktop's Steve2 (28758358 bytes, 2026-12-14 01:57), not where he walks; the newest walk save on ArchBig, where he walks, is visit 2's (31121679 bytes, 2026-12-13 17:09), cited below as visit 4 cited it.
 
 ## Exit
 ```
 ingame_rows: {P_mapgen_log: pass, sc_smoke_weather_chokes: pass}
 strange_open: 0
-savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\PYRELANDS_0.3.0_WALK.rws
+savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\PYRELANDS_0.3.0_VISIT2_WALK_SIGNED.rws
 exit_met: true
 ```
