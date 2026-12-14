@@ -30,15 +30,22 @@ and every one of the 304 grade/facing machines plus all four single-facing psych
 existing visibility/calibration checks and stitching. Every crop, full-frame/probe file, camera reply and paused
 tick read is retained. `rotation_walk.json` includes all eighty runtime ThingDef graphicData/size/rotatable bindings
 and actual `jawa/thing_graphic` material/texture reads, including the psychic emanator and static Original routes.
+The public static AutofarmerBaseGraphic/AutofarmerMachineGraphic fields are read separately through the existing
+read-only `mod_settings_field` getter; these are actual loaded graphic values, not a guessed def route.
 Overrides of Print are reported by that API; the photographs show what finally rendered.
 
-The unique review keeper is verified by `reviewmap.save_keeper` and copied into `keepers/` with its sign sidecar.
+The unique review keeper is verified by `reviewmap.save_keeper` and copied into `keepers/` with its sign sidecar,
+before the dump/capture boundary. The staged map and `rotation_walk.json` survive a later transport failure.
 These are state comparisons, with no event aftermath, so no owner-facing START/AFTER twin is owed. The original
 walk builder's unique `_BASE` save is independently verified as a staging intermediate. It is not the review keeper.
 
 `jawa/rimdefdump_run(mode='all')` proves a newly published full capture. Its actual manifest and def files are copied
 under `DefDump/captures/<capture>/`. This is a verification capture of the named tooling tier, not a replacement for
 the frozen official design dump. No source-XML fallback is labelled a measured size.
+The bridge's 60-second capability waiter can expire while the producer still writes. In that case the script never
+reissues the dump: it polls for one newly published full capture, rejecting old, incomplete or ambiguous directories,
+and opens a fresh bridge connection after completion. The original timeout reply stays in the audit record. A producer
+that publishes nothing is refused after the local hang guard. No global bridge timeout changes.
 
 At completion, `proof_A1.log` prints `ARTIFACT_BUNDLE_WSL <absolute zip path>`. Testq's result JSON contains the
 remote proof-log artifact path. Read that log over `mandrake@stevedesktop-wsl`, then return the named ZIP with

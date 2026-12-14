@@ -104,19 +104,60 @@ def place_grid(bridge, grid):
     return {'build': built, 'things': stood}
 
 
-def fresh_dump(bridge, out):
-    """The supported bridge endpoint proves a new capture was published, not a silent void return."""
-    r = bridge.call('jawa/rimdefdump_run', mode='all')
-    src = Path(r.get('capturePath') or '')
-    if not src.exists():
-        src = Path(portable_path(src))
-    if r.get('success') is not True or not r.get('capture') or r.get('manifestPresent') is not True or not (
-            (src / 'manifest.json').is_file() and (src / 'defs/ThingDef.json').is_file()
-            and (src / 'defs/ThingDef.json').stat().st_size):
-        raise RuntimeError('no published full capture: ' + str(r))
-    relative = Path('DefDump') / 'captures' / r['capture']
+def fresh_dump(bridge, out, captures=None, sleep=time.sleep, now=time.monotonic, reopen=None):
+    """Request once; a capability timeout ends the waiter, not the producer's atomic publication."""
+    if captures is None:
+        import game_paths
+        captures = Path(game_paths.DUMP_ROOT) / 'captures'
+    before = {p.name for p in captures.iterdir()} if captures.exists() else set()
+    recovered = False
+    def complete(p):
+        return ((p / 'manifest.json').is_file() and (p / 'defs/ThingDef.json').is_file()
+                and (p / 'defs/ThingDef.json').stat().st_size > 0)
+    try:
+        r = bridge.call('jawa/rimdefdump_run', mode='all')
+    except RuntimeError as error:
+        if 'capability.timed_out' not in str(error):
+            raise
+        r = {'success': False, 'transport_error': str(error)}
+        # A failed producer must not hold the game indefinitely. The observed 8.5 GB full capture
+        # completed after its 60 s bridge waiter; allow 900 s for publication without reissuing it.
+        end = now() + 900
+        while True:
+            candidates = [p for p in captures.iterdir() if p.name not in before and not p.name.startswith('.')
+                          and complete(p)] if captures.exists() else []
+            if len(candidates) > 1:
+                raise RuntimeError('ambiguous new full captures: ' + str(candidates))
+            if candidates:
+                src = candidates[0]
+                break
+            if now() >= end:
+                raise RuntimeError('dump timed out without a new full capture: ' + str(r))
+            sleep(1)
+        recovered = True
+        if reopen:
+            reopen()
+    else:
+        src = Path(r.get('capturePath') or '')
+        if not src.exists():
+            src = Path(portable_path(src))
+        if r.get('success') is not True or not r.get('capture') or r.get('manifestPresent') is not True or not (
+                complete(src) and src.name not in before):
+            raise RuntimeError('no published full capture: ' + str(r))
+    relative = Path('DefDump') / 'captures' / src.name
     shutil.copytree(src, out / relative)
-    return {'readback': r, 'relative': relative.as_posix()}
+    return {'readback': r, 'relative': relative.as_posix(), 'capturePath': str(src), 'recovered_timeout': recovered}
+
+
+def static_autofarmer_graphics(bridge):
+    reads = {}
+    for field in ('AutofarmerBaseGraphic', 'AutofarmerMachineGraphic'):
+        r = bridge.call('jawa/mod_settings_field', typeName='VanillaFurnitureExpandedFactory.Building_Autofarmer',
+                        action='get', field=field)
+        if r.get('success') is not True or not r.get('value'):
+            raise RuntimeError('static autofarmer graphic unreadable: ' + str(r))
+        reads[field] = r
+    return reads
 
 
 def require_review_mods(reply):
@@ -385,7 +426,7 @@ def stage(out, save):
             singles.append(dict(line=key, grade=grade, **{'def': d}, thingId=actual['id'], x=x, z=z,
                                 rotation=('north', 'east', 'south', 'west')[row['rot']]))
             match_cell(singles[-1], [row])
-    dump = fresh_dump(bridge, out)
+    static_graphics = static_autofarmer_graphics(bridge)
     bridge.call('rimworld/pause_game', pause=True)
     saved = keeper(bridge, save, out, reviewmap)
     record = {'save': saved, 'twins_required': False,
@@ -393,10 +434,14 @@ def stage(out, save):
               'base_verified': base_saved, 'map': info, 'grids': grids,
               'reads': reads, 'signs': sign_result, 'view': view, 'running': running,
               'runtime_defs': bound, 'bindings': bindings, 'runtime_graphics_all_lines': world_graphics,
-              'fresh_dump': dump, 'single_facing_cells': singles,
+              'static_autofarmer_graphics': static_graphics, 'single_facing_cells': singles,
               'texture_ids_south_only': V._proof(t, 'TextureIds'),
               'calls_before_capture': list(bridge.calls),
               'original_walk': str(out / 'main_walk/walk_build.json')}
+    (out / 'rotation_walk.json').write_text(json.dumps(record, indent=2) + '\n')
+    # Keep the complete staged scene and its readbacks even if the dump or later capture fails.
+    record['fresh_dump'] = fresh_dump(bridge, out, reopen=lambda: setattr(bridge, 'bridge', reviewmap.LiveBridge()))
+    record['calls_before_capture'] = list(bridge.calls)
     (out / 'rotation_walk.json').write_text(json.dumps(record, indent=2) + '\n')
     stations = json.loads((out / 'main_walk/walk_build.json').read_text())['stations']
     bridge.call('jawa/screenshot_mode', enabled=True)

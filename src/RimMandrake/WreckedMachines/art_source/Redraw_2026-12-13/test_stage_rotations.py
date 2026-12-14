@@ -52,6 +52,82 @@ class RotationPlan(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'full capture'):
                 S.fresh_dump(b, out)
 
+    def test_dump_timeout_waits_for_new_complete_capture_without_reissuing(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            caps = root / 'captures'
+            stale = caps / 'old'
+            (stale / 'defs').mkdir(parents=True)
+            (stale / 'manifest.json').write_text('{}')
+            (stale / 'defs/ThingDef.json').write_text('old')
+            fresh = caps / 'new'
+            out = root / 'out'
+            out.mkdir()
+            calls, reopened = [], []
+            class Fake:
+                def call(self, tool, **kw):
+                    calls.append(tool)
+                    (fresh / 'defs').mkdir(parents=True)
+                    raise RuntimeError('capability.timed_out: operation did not finish within 60000 ms')
+            def publish(_):
+                (fresh / 'defs/ThingDef.json').write_text('actual complete defs')
+                (fresh / 'manifest.json').write_text('{}')
+            got = S.fresh_dump(Fake(), out, captures=caps, sleep=publish, reopen=lambda: reopened.append(True))
+            self.assertEqual(calls, ['jawa/rimdefdump_run'])
+            self.assertEqual(reopened, [True])
+            self.assertTrue(got['recovered_timeout'])
+            self.assertEqual((out / got['relative'] / 'defs/ThingDef.json').read_text(), 'actual complete defs')
+
+    def test_dump_timeout_cannot_adopt_stale_or_unpublished_capture(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            caps = root / 'captures'
+            old = caps / 'old'
+            (old / 'defs').mkdir(parents=True)
+            (old / 'manifest.json').write_text('{}')
+            (old / 'defs/ThingDef.json').write_text('old')
+            clock = iter([0, 1000])
+            class Fake:
+                def call(self, *a, **kw):
+                    raise RuntimeError('capability.timed_out')
+            with self.assertRaisesRegex(RuntimeError, 'new full capture'):
+                S.fresh_dump(Fake(), root / 'out', captures=caps, sleep=lambda _: None, now=lambda: next(clock))
+
+    def test_static_autofarmer_graphics_are_actual_public_field_reads(self):
+        class Fake:
+            def __init__(self): self.calls = []
+            def call(self, tool, **kw):
+                self.calls.append((tool, kw))
+                return {'success': True, 'value': 'Graphic_Multi(Things/AutofarmerBase)'}
+        b = Fake()
+        r = S.static_autofarmer_graphics(b)
+        self.assertEqual(set(r), {'AutofarmerBaseGraphic', 'AutofarmerMachineGraphic'})
+        self.assertTrue(all(tool == 'jawa/mod_settings_field' and kw['action'] == 'get' for tool, kw in b.calls))
+
+    def test_keeper_and_runtime_receipt_survive_dump_failure(self):
+        class Fake:
+            def call(self, tool, **kw):
+                if tool == 'jawa/map_info': return {'mapId': 1, 'sizeX': 250, 'sizeZ': 250}
+                if tool == 'jawa/thing_graphic': return {'success': True, 'isCompleteList': True, 'things': []}
+                return {'success': True, 'defs': []}
+        modules = {
+            'walk_build': SimpleNamespace(main=lambda _: 0, _Stage=lambda *_: None),
+            'reviewmap': SimpleNamespace(LiveBridge=Fake, saves_stat=lambda: {}, judge_save=lambda *_: {'ok': True}),
+            'validation': SimpleNamespace(_machines=lambda _: {}, _proof=lambda *_: []),
+        }
+        with TemporaryDirectory() as tmp, patch.dict(sys.modules, modules), \
+                patch.object(S, 'plan', return_value=[]), patch.object(S, 'require_review_mods', return_value={}), \
+                patch.object(S, 'prepare_view', return_value={}), patch.object(S, 'static_autofarmer_graphics', return_value={}), \
+                patch.object(S, 'keeper', return_value={'ok': True}) as kept, \
+                patch.object(S, 'fresh_dump', side_effect=RuntimeError('producer failed')):
+            with self.assertRaisesRegex(RuntimeError, 'producer failed'):
+                S.stage(Path(tmp), 'review')
+            kept.assert_called_once()
+            import json
+            receipt = json.loads((Path(tmp) / 'rotation_walk.json').read_text())
+            self.assertEqual(receipt['save'], {'ok': True})
+            self.assertEqual(receipt['map']['mapId'], 1)
+
     def test_base_walk_missing_grade_is_refused_before_grid_staging(self):
         grades = {grade: 'Smelter_' + grade for grade in S.GRADES}
 
