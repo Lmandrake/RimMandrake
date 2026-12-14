@@ -869,6 +869,24 @@
    "stage": 5,
    "what": "judge_look",
    "why": "run rm-role-designercodex-1797205874: the stage-5 coverage judge rm-coverage-judge-1797205967 answered covered; next: nothing chained: the advisory verdict waits for a calibrated coverage brief; its rejection spends no retry"
+  },
+  {
+   "at": "2026-12-14T00:07:17Z",
+   "stage": 5,
+   "what": "over_budget",
+   "why": "4513163 of 4000000 spent; run rm-role-designercodex-1797206814 goes on with 4000000 (advisory)"
+  },
+  {
+   "at": "2026-12-14T00:07:17Z",
+   "stage": 5,
+   "what": "open",
+   "why": "run rm-role-designercodex-1797206814, stage 5, budget 4000000"
+  },
+  {
+   "at": "2026-12-14T00:09:51Z",
+   "stage": 5,
+   "what": "retry",
+   "why": "run rm-role-designercodex-1797206814 result rejected: no result.json (a closing message is not a result); Codex transport failed: no Codex transport result"
   }
  ],
  "item": "RIMMANDRAKE_ADMIT_GELATINOUSSLIME_DESIGNER_ON_CODEX_FOURTH",
@@ -1235,6 +1253,16 @@
    "why": [
     "no result.json (a closing message is not a result)"
    ]
+  },
+  {
+   "at": "2026-12-14T00:09:51Z",
+   "outcome": "rejected",
+   "run": "rm-role-designercodex-1797206814",
+   "stage": 5,
+   "why": [
+    "no result.json (a closing message is not a result)",
+    "Codex transport failed: no Codex transport result"
+   ]
   }
  ],
  "runner": "codex",
@@ -1413,6 +1441,11 @@
   },
   {
    "run": "rm-role-designercodex-1797205874",
+   "runner": "codex",
+   "usage": "UNMEASURED"
+  },
+  {
+   "run": "rm-role-designercodex-1797206814",
    "runner": "codex",
    "usage": "UNMEASURED"
   }
