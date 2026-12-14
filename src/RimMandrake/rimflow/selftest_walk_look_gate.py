@@ -569,15 +569,20 @@ def t_a_multiline_staging_fault_still_lands_not_ready():
     bn = M.walk_look_build(root, MOD)[0]
     p = os.path.join(root, "design", "concepts", MOD, M.WALK_LOOK % 1)
 
-    multiline_stdout = (
-        "step list 0.1s 20 mods\n"
-        "first exception: SaveableFromNode exception: System.ArgumentException: Can't load abstract class Verse.MapComponent\n"
+    final_verdict = (
         "NOT READY %s on ArchBig: exception: SaveableFromNode exception: System.ArgumentException: "
         "Can't load abstract class Verse.MapComponent\r\n"
         "[Ref 4AA1F715]\n"
         "   at Verse.ScribeExtractor.SaveableFromNode[T](XmlNode subNode, Object[] ctorArgs)\n"
         "Subnode:\n"
         "<li Class=\"RimMandrake.EnvironmentalHazards.RM_MapComponent_ThresholdSmokeColumn\" /> (tick 677500)\n" % MOD
+    )
+
+    multiline_stdout = (
+        "step list 0.1s 20 mods\n"
+        "NOT READY WalkGate on ArchBig: probe: earlier diagnostic\n"
+        "first exception: SaveableFromNode exception: System.ArgumentException: Can't load abstract class Verse.MapComponent\n"
+        + final_verdict
     )
 
     def run_worker(rc, stdout, stderr=""):
@@ -599,13 +604,9 @@ def t_a_multiline_staging_fault_still_lands_not_ready():
         return res, rec
 
     res, rec = run_worker(1, multiline_stdout)
-    line0 = (rec.get("lines") or [""])[0]
-    check("a-multiline-staging-fault-still-lands-not-ready: exit 1 multi-line NOT READY lands NOT READY with full single-line fault",
+    check("a-multiline-staging-fault-still-lands-not-ready: exit 1 lands the full final verdict only",
           res["state"] == "ok" and res["look"] == "NOT READY" and rec.get("state") == "NOT READY"
-          and rec.get("build") == bn and len(rec.get("lines") or []) == 1
-          and line0.startswith("NOT READY %s on ArchBig: exception: " % MOD)
-          and "SaveableFromNode exception" in line0 and "RM_MapComponent_ThresholdSmokeColumn" in line0
-          and "\n" not in line0 and "\r" not in line0, (res, rec))
+          and rec.get("build") == bn and rec.get("lines") == [" ".join(final_verdict.split())], (res, rec))
     row = route(root)
     check("a-multiline-staging-fault-still-lands-not-ready: the landed NOT READY routes to the builder fault steward",
           row.get("aut") == "steward" and row.get("steward_kind") == "walk_look_faults"

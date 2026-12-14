@@ -1139,13 +1139,13 @@ def t_a_not_ready_line_stays_one_line():
     rc, out, rec = run_stop(W.Stop("exception", multiline_why, W.EX_FAULT))
     lines = [ln for ln in out.splitlines() if ln.strip()]
     last = lines[-1] if lines else ""
+    expected = "NOT READY Pyrelands on ArchBig: exception: " + " ".join(multiline_why.split())
     check("multiline_exception_prints_single_not_ready_line",
-          rc == W.EX_FAULT and last.startswith("NOT READY Pyrelands on ArchBig: exception: ")
-          and "SaveableFromNode exception" in last and "RM_MapComponent_ThresholdSmokeColumn" in last,
+          rc == W.EX_FAULT and last == expected,
           "rc=%s last=%r out=%r" % (rc, last, out))
     check("walk_stage_json_keeps_raw_multiline_why",
-          isinstance(rec, dict) and rec.get("ok") is False and "\n" in str(rec.get("why") or "")
-          and "RM_MapComponent_ThresholdSmokeColumn" in str(rec.get("why") or ""), str(rec))
+          isinstance(rec, dict) and rec.get("ok") is False and rec.get("why") == "exception: " + multiline_why,
+          str(rec))
 
     rc2, out2, _ = run_stop(W.Stop("stations", "every station is bare", W.EX_FAULT))
     lines2 = [ln for ln in out2.splitlines() if ln.strip()]
