@@ -13454,3 +13454,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-11-23-scene-library/boundary.md` whole beside `scene_world.py` (`wait_out_enomem`, `_TraceSegment`, `read_trace`, `save`) and `selftest_scene_library.py`. Verified `boundary_check.py` covers 27 of 27 promises and `code_review_status.py check scene.py` reads CLEAN across 5 pages. Ran `selftest_scene_library.py` (22/22 + 67/67 passed under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`), `selftest_scene_conversion.py` (21/21), and `selftest_scene_stage_station.py` (7/7). Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2684 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE borrowers-dedupe (1 file)   Sun Dec 13 19:38:24 PST 2026
+- files: design/specs/2026-11-26-borrowers-dedupe/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-26-borrowers-dedupe/boundary.md` whole beside `scratch_clone.py` (`repack_store`, `REPACK_STORE_TIMEOUT_S`, `REPACK_STORE_GIT`, `sample`) and `selftest_scratch_dedupe.py`. Verified `boundary_check.py` covers 2 of 2 promises. Ran `selftest_scratch_dedupe.py` (`RESULT: GREEN` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`). Confirmed geometric repack keeps unreachable objects, lock skips concurrent repack, and `sample()` records `repack_*` or `repack_error`. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2684 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
