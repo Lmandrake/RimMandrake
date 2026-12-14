@@ -1131,6 +1131,16 @@ def _nightly_left(queue):
           file=sys.stderr, flush=True)
 
 
+def _room_to_start(n_inflight):
+    """-> True when the mod pool may start one more test beside n_inflight running ones. In a nightly the machine's
+    launch line decides past the first (nightly_room: nightly_yields_to_the_machine_line); otherwise the pool's own
+    width does."""
+    if _NIGHTLY[0] is None:
+        return True
+    import nightly_room
+    return nightly_room.shared().may_start(n_inflight)
+
+
 def _hour_too_short(path):
     """True when the nightly's hour has less left than this test's median run. Starting it would only end it at the
     hour (UNMEASURED, and a red alarm for a test that nothing was wrong with: selftest_flowworks_stock, 2026-12-06,
@@ -1551,6 +1561,8 @@ def _suite(args) -> int:
                     if end is not None and time.monotonic() >= end:
                         _defer(queue)
                         queue.clear()
+                        break
+                    if not _room_to_start(len(inflight)):    # the machine is at its line: no second test now
                         break
                     busy = {lane[f] for f in inflight}
                     pick = next((t for t in queue

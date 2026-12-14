@@ -11,7 +11,8 @@ Code: `src/RimMandrake/Utils/test_budget.py` (the record, the fit, the setting),
 pointer), `src/RimMandrake/Utils/tip_check.py` (the tip check), `src/RimMandrake/Utils/tip_eject.py` (the tip check's
 ejection of a break: the revert, its landing, the ejection setting and record), the budget parts
 of `src/RimMandrake/Utils/publish.py` (`door_checks`, `_run_tree_checks`, `_take_lane`), `src/RimMandrake/Utils/treecheck_slots.py`
-(`Gate.take` deadline), `src/RimMandrake/Utils/run_selftests.py` (the nightly), `src/RimMandrake/Utils/nightly_scope.py`
+(`Gate.take` deadline), `src/RimMandrake/Utils/run_selftests.py` (the nightly), `src/RimMandrake/Utils/nightly_room.py`
+(the nightly's yield to the machine line), `src/RimMandrake/Utils/nightly_scope.py`
 (`run --remainder`), `src/RimMandrake/Utils/known_reds.py` (the weekly remainder route), the weekly parts of
 `src/RimMandrake/Utils/ops_watch.py` (`nightly_news`, `red_groups`, `RerunGate`), `src/RimMandrake/rimflow/red_dispatch.py`
 (`night_details`), `src/RimMandrake/Utils/seat_sync.py` (the
@@ -450,6 +451,18 @@ A check holds a place inside a budget by its record: real catches per second of 
   is written to `<RM_ROOT>/test-budgets/nightly_left_out.json`. Before this, the fit on six workers kept all 448 door
   checks and 378 mod tests on 2026-12-06 while the check line ran one at a time; 295 mod tests never started, and the
   unit ran 3,660 s.
+- **nightly_yields_to_the_machine_line.** The nightly (and the weekly remainder pass, which runs the same runner) keeps
+  one check of its own running always, so it moves. It starts a second or later check, a door check or a mod test, only
+  while the machine load (`machine_line.read_local`: the larger of the 1 and 5 minute averages) plus the room of one
+  launch (`ticket_lane.load_per_run`) is under the launch line (`machine_line.line_of`: `ticket_lane.machine_load_per_core`
+  times the cores). So a launch of mod work still fits beside the sweep. A load or a setting that cannot be read is said
+  once in the log, and the sweep runs on its own bound. A door check that waits for room past the hour is deferred like
+  any check the hour left out, and goes to the weekly remainder pass. A held sweep says so in its log at most every
+  `nightly_room.SAY_S`, and says when it starts more again. Before this, on 2026-12-14 at 3:30 AM PST, the sweep ran six
+  checks at once in `rm-harness.slice` and used 7.1 of Archmagi's 13.3 busy CPUs in one minute (cgroup `cpu.stat`); the
+  machine load stayed over its line of 17.5 from 3:06 AM, and the Gemini fix runs of GimmeSomeSlack and Pyrelands read
+  `whole_job_queued` for about an hour. The unit's own `CPU:` line (about 3 to 4 min) counts only the runner: each
+  test runs in its own `rm-harness-<pid>-<n>.scope` and each door check in `rm-door-checks.slice`, outside the unit.
 - **left_out_goes_to_the_weekly_pass.** The weekly remainder pass (`nightly_scope.py run --remainder` ->
   `run_selftests.py --nightly --remainder`, unit `rm-selftests-weekly`, Sunday 05:00) runs only the latest left-out list
   on the same clean origin/main clone the nightly uses (`/home/mandrake/rm/nightly`), with no budget, logging to BENCH's
@@ -497,6 +510,8 @@ A check holds a place inside a budget by its record: real catches per second of 
 - **NIGHTLY_BUDGET_S = 3600** (the owner's number). Danger: a nightly that never ends, and holds the machine into the
   working day. Evidence: the mod sweep alone took 3,902.9 s on 2026-11-30; the whole nightly took about 48 minutes on
   2026-12-04 (03:00 to 03:48 PST, `Transient/selftests_nightly.log` in the seat clone).
+- **`nightly_room.READ_S` = 15 s, `POLL_S` = 5 s, `SAY_S` = 300 s.** Ends no work: a reading of the machine stands for
+  READ_S, a waiting door-check thread looks again after POLL_S, and a held sweep says so at most every SAY_S.
 - **POINTER_FRESH_S = 3600.** Ends no work: it decides only whether the door's budget line says the pointer guards.
   Evidence: the tip check normally has a 600 s budget and starts again 120 s after it ends. An hour allows several
   runs at that pace, but fewer if a check runs alone past the budget. The tick syncs the runner clone at each applying

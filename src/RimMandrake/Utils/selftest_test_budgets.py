@@ -3693,6 +3693,69 @@ def t_maturation_page_shows_door_time():
        "the Maturation page carries the door time line (exit %d): %s" % (r.returncode, r.stderr[-300:]))
 
 
+def t_nightly_yields_to_the_machine_line():
+    """nightly_yields_to_the_machine_line: the nightly keeps one check running always, and starts another only while the
+    machine load plus one launch's room is under the launch line; the door phase and the mod pool both ask. 2026-12-14
+    3:30 AM PST: six at a time took 7.1 of Archmagi's 13.3 busy CPUs and held two mods' fix runs behind the line."""
+    import threading
+    import nightly_room as NR
+    cfg = {"machine_load_per_core": 1.25, "load_per_run": 2}
+    under = {"load1": 10.0, "load5": 15.0, "load15": 15.0, "cores": 14}         # 15 + 2 = 17 < 17.5
+    near = {"load1": 10.0, "load5": 15.6, "load15": 15.0, "cores": 14}          # 17.6: a launch would not fit
+    ok(NR.room(under, cfg)[0] is True and NR.room(near, cfg)[0] is False,
+       "room: under the line by one launch's room, else not: %s / %s" % (NR.room(under, cfg), NR.room(near, cfg)))
+    ok(NR.room({"could_not_look": "x"}, cfg)[0] is None and NR.room(under, {"machine_load_per_core": 1.25})[0] is None,
+       "room: a reading or a load_per_run that cannot be read is no verdict")
+    now = [0.0]
+    box = {"r": near}
+    y = NR.Yield(read=lambda: box["r"], cfg=cfg, clock=lambda: now[0], out=io.StringIO(), poll_s=0.01)
+    ok(y.may_start(0), "the floor: with nothing of its own running the sweep starts one even at the line")
+    ok(not y.may_start(1), "at the line the sweep starts no second check")
+    box["r"], now[0] = under, now[0] + NR.READ_S
+    ok(y.may_start(1) and y.may_start(5), "under the line by a launch's room the sweep starts more")
+    box["r"], now[0] = {"could_not_look": "fixture"}, now[0] + NR.READ_S
+    ok(y.may_start(3), "a load that cannot be read is said and the sweep runs on its own bound")
+    # the door phase: threads wait for their turn; the deadline defers
+    box["r"], now[0] = near, now[0] + NR.READ_S
+    y2 = NR.Yield(read=lambda: box["r"], cfg=cfg, out=io.StringIO(), poll_s=0.01)
+    ok(y2.enter(None), "the first door check enters at once")
+    ok(not y2.enter(time.monotonic() + 0.1), "a second door check at the line waits, and the deadline defers it")
+    y2.leave()
+    ok(y2.enter(time.monotonic() + 0.1), "when the first leaves, the next enters (the floor)")
+    y2.leave()
+    # wiring: the mod pool asks the shared yield only in a nightly; the door phase of a nightly runs one at a time at
+    # the line
+    held = NR.Yield(read=lambda: near, cfg=cfg, out=io.StringIO(), poll_s=0.05)
+    room_to_start = getattr(RS, "_room_to_start", None)
+    ok(room_to_start is not None, "run_selftests has _room_to_start, the mod pool's question")
+    if room_to_start is not None:
+        with mock.patch.object(NR, "_SHARED", [held]), mock.patch.object(RS, "_NIGHTLY", [{"deadline": None}]):
+            ok(room_to_start(0) and not room_to_start(1), "the nightly's mod pool holds at one running at the line")
+        with mock.patch.object(NR, "_SHARED", [held]), mock.patch.object(RS, "_NIGHTLY", [None]):
+            ok(room_to_start(4), "outside a nightly the pool is not held by the line")
+    fresh_root()
+    tree = os.path.join(TMP, "nightly_room")
+    os.makedirs(tree, exist_ok=True)
+    log = os.path.join(tree, "spans.log")
+    body = ("t0 = time.time(); time.sleep(0.4)\n"
+            "open(%r, 'a').write('%%f %%f\\n' %% (t0, time.time()))\n" % log)
+    checks = [check_script(tree, "n%d.py" % i, body) for i in range(3)]
+    for wide, yld in (("at the line", held), ("under the line", NR.Yield(read=lambda: under, cfg=cfg,
+                                                                           out=io.StringIO(), poll_s=0.05))):
+        if os.path.exists(log):
+            os.remove(log)
+        with mock.patch.object(NR, "_SHARED", [yld]), mock.patch.object(TS, "checks_n", return_value=3):
+            quiet(P._run_tree_checks, tree, {"checks": list(checks)}, nightly=True, max_workers=3)
+        spans = [tuple(map(float, ln.split())) for ln in open(log).read().split("\n") if ln.strip()]
+        most = max(sum(1 for a, b in spans if a <= s < b) for s, _e in spans) if spans else 0
+        if wide == "at the line":
+            ok(len(spans) == 3 and most == 1, "a nightly's door checks at the line run one at a time: %d ran, %d at "
+               "once" % (len(spans), most))
+        else:
+            ok(len(spans) == 3 and most >= 2, "a nightly's door checks under the line run beside each other: %d ran, "
+               "%d at once" % (len(spans), most))
+
+
 def main():
     tests = [t_door_fits_its_budget, t_door_fits_the_shortest_first, t_door_runs_the_checks_near_the_change_first, t_door_skips_red_on_main, t_door_never_waits_for_a_slot,
              t_door_runs_a_class_guard_first, t_door_never_defers_a_cheap_class_guard, t_door_cuts_a_check_at_the_budget, t_door_never_defers_an_edited_check, t_a_red_at_the_door_still_refuses,
@@ -3719,7 +3782,7 @@ def main():
              t_a_runner_read_never_sees_head_bytes_during_sync,
              t_runner_sync_reports_overlay_write_failure, t_nightly_ends_a_running_mod_test_at_the_deadline,
              t_nightly_does_not_start_a_test_the_hour_cannot_hold,
-             t_nightly_fits_one_hour, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
+             t_nightly_fits_one_hour, t_nightly_yields_to_the_machine_line, t_left_out_goes_to_the_weekly_pass, t_weekly_service_reports_failure,
              t_weekly_reds_route_to_build_cop,
              t_record_skips_malformed_tip_line, t_nightly_catch_requires_previous_night_pass, t_record_counts_catches_not_noise,
              t_pointer_pull_copies_the_project_pointer, t_maturation_page_shows_door_time]

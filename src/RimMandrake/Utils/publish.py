@@ -3501,7 +3501,23 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
         s = estimate(c["test"])
         return s is not None and time.monotonic() + s > end
 
+    room = None
+    if nightly:                         # nightly_yields_to_the_machine_line: one check always, more under the line
+        import nightly_room
+        room = nightly_room.shared()
+
     def one(c, tree=top, budgeted=True, bypass_cache=False):
+        if room is None:
+            return _one_slotted(c, tree, budgeted, bypass_cache)
+        if not room.enter(deadline if budgeted and not c.get(NEVER_DEFERRED) else None):
+            deferred.add(c["test"])
+            return c, None, "deferred: the machine stayed at its line until the budget ended", 0.0
+        try:
+            return _one_slotted(c, tree, budgeted, bypass_cache)
+        finally:
+            room.leave()
+
+    def _one_slotted(c, tree=top, budgeted=True, bypass_cache=False):
         # RIMMANDRAKE_BOUND_PUBLISH_CHECKS_ACROSS_RUNS_LOAD_NEAR_FIFTY: the six at a time of each publish wait here for a
         # machine-wide check slot (treecheck_slots.checks_n()), so three publishes no longer run 18 checks at once
         end = deadline if budgeted and not c.get(NEVER_DEFERRED) else None    # door_never_defers_an_edited_check
