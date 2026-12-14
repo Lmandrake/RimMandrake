@@ -138,6 +138,12 @@ def t_the_store_keeps_every_object_in_few_packs():
         lost.append(lone)
     loose = subprocess.run(["git", "-C", str(st), "hash-object", "-w", "--stdin"], input="loose and unreachable",
                            capture_output=True, text=True, check=True).stdout.strip()
+    # A loose duplicate would let a repack discard a packed object without losing it in this test.
+    g("-C", str(st), "prune-packed")
+    for oid in lost:
+        assert not (st / "objects" / oid[:2] / oid[2:]).exists(), oid
+        g("-C", str(st), "cat-file", "-e", oid)
+    assert (st / "objects" / loose[:2] / loose[2:]).is_file(), loose
     every = g("-C", str(st), "cat-file", "--batch-all-objects", "--batch-check=%(objectname)").split()
     packs_before = len(list((st / "objects" / "pack").glob("*.pack")))
     rec = sc.repack_store()

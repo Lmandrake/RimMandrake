@@ -479,10 +479,36 @@ def t_an_ended_jobs_kept_clone_is_returned_once_clean():
         check("gate: once that commit's patch is on origin/main the clone may go", J.retry_gate(str(real), jobdir, NoBorrows) is None)
 
 
+
+def t_return_all_retries_an_ended_jobs_clean_clone():
+    import detached_helper
+    import job_clone_return
+    import whole_jobs
+
+    with job_fixture() as (job, clone, _):
+        (job / "done.json").write_text(json.dumps({
+            "clone": str(clone),
+            "clone_return": {"status": "kept", "reason": "borrowed by a publish check tree"},
+        }))
+        cwd = Path.cwd()
+        output = io.StringIO()
+        try:
+            with patch.object(whole_jobs, "job_root", return_value=job.parent), \
+                    patch.object(detached_helper, "return_all", return_value=(0, "no detached runs")), \
+                    patch.object(job_clone_return, "return_strays", return_value=[]), \
+                    contextlib.redirect_stdout(output):
+                assert detached_helper.main(["return", "--all", "--no-publish-ledger"]) == 0
+        finally:
+            os.chdir(cwd)
+        assert not clone.exists(), output.getvalue()
+        receipt = json.loads((job / "clone_retry.json").read_text())
+        assert receipt["status"] == "freed", receipt
+
+
 def main():
     for test in (t_an_owned_clone_returns_with_its_work_saved, t_a_clone_stays_when_return_is_unsafe,
                  t_job_end_return_survives_hook_cleanup_failure, t_an_object_lender_stays_for_its_borrower,
-                 t_an_ended_jobs_kept_clone_is_returned_once_clean,
+                 t_an_ended_jobs_kept_clone_is_returned_once_clean, t_return_all_retries_an_ended_jobs_clean_clone,
                  t_a_job_that_starts_during_preservation_keeps_the_clone,
                  t_codex_substitutes_paths_literally, t_a_borrowed_directory_stays, t_whole_jobs_get_the_hang_guard,
                  t_whole_job_clones_fetch_current_source, t_codex_entry_point_passes_the_named_sandbox,
