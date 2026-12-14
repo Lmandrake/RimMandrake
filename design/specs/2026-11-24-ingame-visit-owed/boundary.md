@@ -56,6 +56,12 @@ The parent took 70.54 ms median on the waiting fixture and 65.17 ms on the activ
   GimmeSomeSlack, Pyrelands and UtilityCreatures owed bridge checks at `slots_full` on 2026-12-09 (Archmagi load 20.67
   over its 17.5 launch line, cap 0), and this alarm reopened `OPS_INGAME_VISIT_DRIVE_DPOF` once more, 66 notes deep,
   on a true capacity wait that a Work run cannot move.
+- **carry-wait-is-driven.** A visit whose dispatch row reads decision `carry_waits` for that visit has a driver: the
+  tick's carry step holds its driver waiting (a free game, a switch, the account gate) and carries it on when the wait
+  lifts. With nothing else waiting the point reads measured zero `queued`. A `carry_waits` row of another visit leaves
+  the visit waiting, and `visit_unfinished` (the Conductor's line) still waits; the no-progress clock still counts.
+  Why: DirectSun visit 2's driver continuation found every game held on 2026-12-13 and this alarm rang "no driver"
+  (`selftest_ingame_visit_owed.py`, `t_carry_wait_is_driven`).
 - **pointer-landing-wait-is-driven.** A visit whose dispatch row reads decision `repairing` with a landing record
   (`landing`, written by `maturation_dispatch.landing_wait`) whose `held` is false has a driver: its form repair run
   ended done, the tip check moves the verified pointer, and the tick launches once the code it runs holds the fix.

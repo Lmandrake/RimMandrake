@@ -688,6 +688,36 @@ def t_game_queue_is_driven():
           % ((s.get("x") or {}).get("state"), s.get("v")))
 
 
+def t_carry_wait_is_driven():
+    """2026-12-13 7:01 PM PST: DirectSun visit 2's driver continuation found every game held and landed nothing; the
+    tick's carry step stopped the visit (visit_unfinished) and INGAME_VISIT_NO_DRIVER rang at 30 min. The continuation
+    now waits for a free game (left_open_continue GAME_WAIT, bec442c37e), and the tick's row reads `carry_waits` naming the ended
+    run in waits_on. A visit the carry step holds waiting (a free game, a switch, the account gate) has a driver, the
+    tick, which carries it on when the wait lifts: 0 queued. A carry_waits row of another visit leaves the visit
+    waiting, and visit_unfinished (the Conductor's line) still waits."""
+    unit = "rm-detached-bench-rimmandrake-drive-flowworks-in-game-visi-1797217044"
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="carry_waits", waits_on="%s: switch: no game of this machine reads free "
+                                   "for FlowWorks: a HELD; b HELD" % unit)
+    p = waited(rd, 60)
+    check(p.get("m") == "MEASURED" and p.get("v") == 0 and state(p) == "queued"
+          and (p.get("x") or {}).get("queued") == "FlowWorks",
+          "carry-wait-is-driven: a visit the carry step holds waiting reads 0 queued naming FlowWorks (%s/%s/%r)"
+          % (state(p), p.get("v"), (p.get("x") or {}).get("queued")))
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="carry_waits", waits_on=unit, visit=1)
+    p = waited(rd, 60)
+    check(state(p) == "waiting" and p.get("v") == 60,
+          "carry-wait-is-driven: a carry_waits row of another visit leaves this visit waiting (%s/%s)"
+          % (state(p), p.get("v")))
+    rd = dispatch()
+    rd["mods"]["FlowWorks"].update(decision="visit_unfinished", why="nothing is live; the carry step of %s: none" % unit)
+    p = waited(rd, 60)
+    check(state(p) == "waiting" and p.get("v") == 60,
+          "carry-wait-is-driven: a visit the carry step left for the Conductor still waits (%s/%s)"
+          % (state(p), p.get("v")))
+
+
 def t_queued_whole_job_is_driven():
     """2026-12-13 2:44 AM PST: GimmeSomeSlack visit 3 owed 13 bridge checks at decision `live`: its steward whole job
     RIMMANDRAKE_ROUTE_GIMMESOMESLACK_VISIT_THREE_FAILURES_RUN_TWO (Gemini) sat in codex_lane state `queued` (Archmagi load
@@ -768,7 +798,7 @@ def main():
         t_far_whole_job_is_busy()
     except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
         check(False, "t_far_whole_job_is_busy raised %s: %s" % (type(e).__name__, e))
-    for t in (t_game_queue_is_driven, t_queued_whole_job_is_driven):
+    for t in (t_game_queue_is_driven, t_queued_whole_job_is_driven, t_carry_wait_is_driven):
         try:
             t()
         except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest

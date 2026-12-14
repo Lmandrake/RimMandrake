@@ -4260,8 +4260,8 @@ def ingame_visit_owed(now, rd, last, rules):
     planned stop (`planned_stop`) waits by plan: it reads like a held one. A visit the tick holds at slots_full is driven
     by the tick: with nothing else waiting it reads 0 `queued`, and so does a visit it holds `repairing` until the
     verified pointer holds its repair's fix (maturation_dispatch.landing_wait), one it holds `bridge_held` with every game it
-    tried taken (the row's games_full), and one whose named unit is a whole job the lane holds queued (the row's
-    whole_queued: maturation_dispatch.queued_whole_jobs). A named unit that runs on another host (`far_run`, or a whole job in
+    tried taken (the row's games_full), one whose driver the carry step holds waiting (`carry_waits`), and one whose named
+    unit is a whole job the lane holds queued (the row's whole_queued: maturation_dispatch.queued_whole_jobs). A named unit that runs on another host (`far_run`, or a whole job in
     the row's far_live: maturation_dispatch.far_live) is a driver."""
     unit = "min of visit with bridge checks owed"
     at = epoch(rd.get("at"))
@@ -4344,6 +4344,13 @@ def ingame_visit_owed(now, rd, last, rules):
             # every game the tick tried is held: it launches when one frees, so the tick is the driver. A game that
             # never frees starves it: ingame_visit_stuck's (ExplosiveKnockback and LeaningScrub rang "no driver" on
             # 2026-12-13 with ArchBig, ArchSmall, Steve1 and Steve2 all held by live runs)
+            del waiting[mod]
+            queued.append(mod)
+            continue
+        if row.get("decision") == "carry_waits":
+            # the tick's carry step holds the visit's driver waiting (a free game, a switch, the account gate) and carries
+            # it on when the wait lifts: the tick is the driver. A wait that never lifts starves it: ingame_visit_stuck's
+            # (DirectSun visit 2's continuation found every game held on 2026-12-13 and this alarm rang "no driver")
             del waiting[mod]
             queued.append(mod)
             continue
