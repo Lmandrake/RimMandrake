@@ -95,6 +95,23 @@ def t_the_floor_is_the_disk_low_line():
     check(floor == slot * GB and low == [slot], f"the-floor-is-the-disk-low-line: floor {floor / GB} GB, slot {slot}, DISK_LOW {low}")
 
 
+    import control
+    import control_settings
+
+    with tempfile.TemporaryDirectory(prefix="pool_floor_store_") as tmp:
+        db = str(Path(tmp) / "control.db")
+        key = "slot_allocator.ops.disk_brake_free_gb"
+        control.init(db, seed_settings=True)
+        control_settings.set_values({key: 230}, "pool floor test", p=db)
+        root = pool_of(12, 10)
+        free_is(225)
+        with patch.object(sc, "SLOT_RULES", sc._DEFAULT_SLOT_RULES), \
+                patch.dict(os.environ, {"RM_CONTROL_DB": db, "RM_UNDER_SELFTEST": "1"}):
+            os.environ.pop("RM_CONTROL_SNAPSHOT", None)
+            why = sc.pool_admit(root / "new") or ""
+        check("230 GB floor" in why and key in why,
+              f"the-floor-is-the-disk-low-line: admission refuses at the configured control-store floor -> {why!r}")
+
 def t_an_unreadable_floor_refuses_by_name():
     root = pool_of(1, 5)
     free_is(900)
