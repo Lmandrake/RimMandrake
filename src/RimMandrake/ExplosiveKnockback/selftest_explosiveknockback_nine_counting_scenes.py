@@ -14,6 +14,7 @@ import runpy
 import sys
 import tempfile
 import types
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -51,25 +52,49 @@ def t_nine_scenes_call_no_raw():
         must(not raw_calls, "%s (%s) still calls .raw() at lines %s" % (check, fname, raw_calls))
 
 
-def t_nine_scenes_use_settlement_stage():
-    for check, (fname, _overlay) in NINE.items():
-        path = os.path.join(HERE, "proof", fname)
-        text = open(path, encoding="utf-8").read()
-        must('STAGE = "RM_Stage_ExplosiveKnockback"' in text, "%s (%s) does not use RM_Stage_ExplosiveKnockback" % (check, fname))
-        must('"fresh:quicktest"' not in text and "'fresh:quicktest'" not in text,
-             "%s (%s) still opens fresh:quicktest (gives no map_kind)" % (check, fname))
-
-
-def t_test_table_claim_overlays_match():
+def t_nine_scenes_open_claimed_stage_and_overlay():
     tt_path = os.path.join(REPO, "design", "concepts", "ExplosiveKnockback", "version", "test_table.json")
-    tt = json.load(open(tt_path, encoding="utf-8"))
+    with open(tt_path, encoding="utf-8") as stream:
+        specs = json.load(stream)["tests"]
+
+    class OpenReached(Exception):
+        """Stop at the session boundary before contacting the game."""
+
+    def capture_open(game, contract=None, needs=None, **kwargs):
+        raise OpenReached(needs or {})
+
     for check, (fname, want_overlay) in NINE.items():
-        spec = tt["tests"][check]
-        got_overlay = spec.get("claim_overlay")
-        must(got_overlay == want_overlay, "%s: test_table claim_overlay=%r, want %r" % (check, got_overlay, want_overlay))
-        if want_overlay is not None:
-            text = open(os.path.join(HERE, "proof", fname), encoding="utf-8").read()
-            must('"%s"' % want_overlay in text, "%s (%s) does not declare overlay name %r" % (check, fname, want_overlay))
+        claim_overlay = specs[check].get("claim_overlay")
+        must(claim_overlay == want_overlay, "%s: test_table claim_overlay=%r, want %r"
+             % (check, claim_overlay, want_overlay))
+        with patch.object(REAL_SCENE, "open", capture_open), patch.object(REAL_SCENE, "plant", return_value=None):
+            try:
+                runpy.run_path(os.path.join(HERE, "proof", fname), run_name="__main__")
+            except OpenReached as opened:
+                needs = opened.args[0]
+            else:
+                raise AssertionError("%s never opened a scene session" % check)
+        must(needs.get("map") == "RM_Stage_ExplosiveKnockback",
+             "%s opened the wrong stage: %r" % (check, needs.get("map")))
+        overlay = needs.get("overlay")
+        if claim_overlay is None:
+            matches = overlay in (None, "none")
+        else:
+            matches = isinstance(overlay, dict) and overlay.get("name") == claim_overlay
+        must(matches, "%s opened with overlay %r, want %r" % (check, overlay, claim_overlay))
+
+
+def _assert_exit_veto(check, spec, cases):
+    mod = "ExplosiveKnockback"
+    with tempfile.TemporaryDirectory() as tmp:
+        ledger = SV.path(tmp, mod)
+        os.makedirs(os.path.dirname(ledger))
+        for label, run, expected in cases:
+            with open(ledger, "w", encoding="utf-8") as stream:
+                stream.write(json.dumps(run) + "\n")
+            veto, _ = SV.exit_veto(tmp, mod, [(check, spec)], {check: "pass"})
+            counts = {test: count for test, (count, _) in veto.items()}
+            must(counts == expected, "%s %s exit veto was %r, want %r" % (check, label, veto, expected))
 
 
 def t_bar_refusal_accepts_counting_runs_and_refuses_tainted_or_explored():
@@ -100,6 +125,12 @@ def t_bar_refusal_accepts_counting_runs_and_refuses_tainted_or_explored():
 
         planted = dict(clean, stamps=sorted(set(clean["stamps"]) | {"PLANTED foo"}))
         must(SV.bar_refusal(planted, spec) is not None, "%s PLANTED run must stay refused" % check)
+
+        _assert_exit_veto(check, spec, (
+            ("eligible", clean, {}),
+            ("EXPLORED", explored, {check: "spoiled"}),
+            ("PLANTED", planted, {check: "spoiled"}),
+        ))
 
         wrong_ov = dict(clean, overlay="other_overlay 0123456789ab", stamps=["SAVE_DIRTY", "TUNED"], tainted=True)
         must(SV.bar_refusal(wrong_ov, spec) is not None, "%s wrong overlay must stay refused" % check)
@@ -1063,8 +1094,7 @@ def t_blast_show_lanes_and_ignition_plants_turn_red():
 def main():
     tests = [
         t_nine_scenes_call_no_raw,
-        t_nine_scenes_use_settlement_stage,
-        t_test_table_claim_overlays_match,
+        t_nine_scenes_open_claimed_stage_and_overlay,
         t_bar_refusal_accepts_counting_runs_and_refuses_tainted_or_explored,
         t_sandbag_no_contact_plant_binds_exposure_alias,
         t_blast_show_sooted_unread_path_fails,
