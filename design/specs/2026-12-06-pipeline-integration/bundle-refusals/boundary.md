@@ -31,10 +31,14 @@ ledger prerequisite with `item:<ID>` so the block lifts when that item closes.
 - **a-remote-bundle-delivers-once.** The host leaves its refusal in the bundle
   record. The Archmagi lane copies it to the journal. A delivery retry preserves
   the existing record even when the lane has already settled it.
-- **a-refusal-on-a-parked-ticket-is-settled-with-its-park.** When the ticket
-  already holds a wait or a block (most often the bundle's own), the lane writes
-  no second park and settles the record with an act that starts `already parked
-  (<kind>)`. An unsettled record would pass its inbox limit and read to the
-  Conductor as a late receiver. Tests: `t_owner_act_on_a_ticket_the_bundle_already_waited_is_settled`,
-  `t_held_on_a_blocked_ticket_is_settled`, `t_other_mod_naming_no_mod_on_a_blocked_ticket_is_settled`
-  in `selftest_handoff_record_bundle.py`.
+
+A refusal on a ticket that already holds a wait or a block (most often the
+bundle's own) is settled with that park: the lane writes no second park, and
+the settle act starts `already parked (<kind>)`. Unsettled, the record would
+pass its inbox limit and read to the Conductor as a late receiver. Three cases:
+
+- **owner-act-on-a-ticket-the-bundle-already-waited-is-settled.** The ticket
+  holds the bundle's own dated wait, in other words than the lane's.
+- **held-on-a-blocked-ticket-is-settled.** The ticket is blocked already.
+- **other-mod-naming-no-mod-on-a-blocked-ticket-is-settled.** The refusal names
+  no `mod:<name>`, and the ticket is blocked already.
