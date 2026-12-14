@@ -1,0 +1,43 @@
+{
+  "criterion": "C2",
+  "assessment": "sound",
+  "needs_change": false,
+  "new_text": null,
+  "class": "none",
+  "why": "Clause C2 verbatim ('Facings agree on size, proportions and palette. If one facing looks huge or small, that is REDO. West mirrors east unless a west file exists. A diagonal south or north facing of a long body (C1) shows a shorter silhouette than the side view, because the body is foreshortened. That alone is not REDO.') cleanly serves the source requirements (same machine redrawn across Wrecked/Kludged/Refurbished/Original with genuine facings after the Smelter prototype in RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE.md, and readable functional belts/material-flow cues in MACHINES.md without reinstating the waived 2026-08-12 cross-facing damage-site correspondence) and cleanly distinguishes the two attainable calibration cases without loosening any user bar or inventing a preference. Against the known-good controls P01.png (Wrecked south) and P13.png (Wrecked north), C2's palette-agreement requirement directly fails P10.png (old Wrecked east), where the upper input port's side rails carry the green output paint while its arrow is amber, conflicting with both its own arrow and the machine's 3-orange/bronze-input and 1-green-output port palette. The same wording cleanly passes the repaired Wrecked_east.png, which agrees on canvas/silhouette size, structural proportions, material palette, and port colour-coding (3 orange/bronze input ports with amber inward arrows and 1 left green output port with green outward arrow) while allowing normal waived variation in damage sites. Because C2 already separates both cases accurately as a general cross-facing clause for creatures and buildings, no wording change is warranted. Note: the requested donor file Transient/wm_redraw_donors/AutomatedMachiningBay/restored/AutomatedMachiningBay_east.png was absent on disk (recorded in unread_inputs), but cross-facing C2 calibration is fully decidable from the four inspected PNGs.",
+  "calibration": {
+    "known_bad": {
+      "inputs": [
+        "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P10.png",
+        "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P01.png",
+        "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P13.png"
+      ],
+      "expected": "FAIL",
+      "observed": "FAIL",
+      "reason": "Direct PNG inspection shows P10.png (768x768 RGBA, drawn bbox 662x647) matches controls P01.png (768x768, bbox 665x658) and P13.png (768x768, bbox 665x657) on overall size, square frame proportions, rusted brown deck, riveted steel rim, torn central conveyor trough, and twin broken slate-blue machining pods, but breaks cross-facing palette agreement on functional port coding. P01.png (south) and P13.png (north) consistently code exactly one output port in weathered green (green side rails plus green outward triangle arrow: top on P01.png with 1006 green pixels; bottom on P13.png with 615 green pixels) and three input ports in orange/bronze rails with amber inward arrows. In P10.png (old Wrecked east), the left output port has green rails (649 green pixels) and a green outward arrow, and the right and bottom inputs are orange/bronze with amber inward arrows, but the upper (top) input port's vertical side rails are painted the same weathered green (423 green pixels) while its inward-pointing triangle arrow is amber. That creates two green-railed ports on east that contradict both the port's own amber input arrow and the south/north controls, failing C2 ('Facings agree on size, proportions and palette')."
+    },
+    "known_good": {
+      "inputs": [
+        "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_east.png",
+        "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P01.png",
+        "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P13.png"
+      ],
+      "expected": "PASS",
+      "observed": "PASS",
+      "reason": "Direct PNG inspection shows final Wrecked_east.png (768x768 RGBA, drawn bbox 662x649) agrees closely with controls P01.png (bbox 665x658) and P13.png (bbox 665x657) on size, proportions, fixed-camera lighting, material palette (rusted brown deck, dark riveted steel frame, dusty slate-blue machining pods, shredded dark central belt), and port colour-coding. Only the left output port carries weathered green side rails (634 green pixels) paired with a green outward-pointing triangle arrow; all three input ports (top, right, bottom) carry clean orange/bronze side rails (0 green pixels on the upper input rails) paired with amber inward-pointing arrows. Variation in exact tear/hole locations across facings is explicitly waived by MACHINES.md (2026-08-12) and does not violate C2. Donor east (Transient/wm_redraw_donors/AutomatedMachiningBay/restored/AutomatedMachiningBay_east.png) was not present on disk and is recorded in unread_inputs."
+    }
+  },
+  "inputs_read": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/rimflow/roles/criteria_fixer.md",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/design/RimMandrake/art_judge_brief.md",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/infrastructure/state/items/RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE.md",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/MACHINES.md",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P01.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P13.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/judge_packet/full/P10.png",
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedMachiningBay/Wrecked_east.png"
+  ],
+  "unread_inputs": [
+    "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/Transient/wm_redraw_donors/AutomatedMachiningBay/restored/AutomatedMachiningBay_east.png (not present on disk; Transient/wm_redraw_donors/ contains only AutomatedAmmunitionPress, AutomatedBiofuelRefinery, AutomatedDistillery, AutomatedDrillPlatform, and MedicineGranulator)"
+  ]
+}

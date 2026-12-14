@@ -1,0 +1,42 @@
+{
+  "criterion": "C2",
+  "supplement_type": "reference_completeness",
+  "preserves_original_report": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/evidence/criteria_C2_neutral_read.json",
+  "original_report_sha256": "b864f3a818f319deac47820e75809c183ccdc94fd5a7a2244ac631fd99b472ed",
+  "corrected_donor_reference": {
+    "actual_path": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_east.png",
+    "sha256": "182ff784b74e808e21d200411011e7d235fc99c46a2a3ab4b3ca760785d06775",
+    "bytes": 99318,
+    "dimensions": [
+      768,
+      768
+    ],
+    "mode": "RGBA",
+    "alpha_bbox": [
+      53,
+      51,
+      715,
+      716
+    ],
+    "drawn_size": [
+      662,
+      665
+    ],
+    "replaces_broken_alias": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/Transient/wm_redraw_donors/AutomatedMachiningBay/restored/AutomatedMachiningBay_east.png"
+  },
+  "what_was_seen": "Direct PNG inspection of the restored AutomatedMachiningBay east donor (768x768 RGBA, alpha bbox [53, 51, 715, 716], drawn size 662x665) shows an intact square industrial machine frame with a thick black outer outline, dark-gray metallic rim, and recessed darker taupe-gray corner deck panels. A central horizontal dark conveyor trough spans between two vertical gray structural housings, flanked above and below by twin symmetrical horizontal machining pods (dark slate-teal/blue-gray central housings with stepped collars, left-pointing tapered gray spindle/piston assemblies on parallel rails, and right-side vented gray motor blocks with round gray caps and vertical blue-teal end brackets). Four centered conveyor ports protrude slightly from the four edges with unambiguous functional colour-coding: the left output port has ribbed gray belting, bright green top/bottom side rails, and a green outward-pointing (left) triangle arrow; the top, right, and bottom input ports all have ribbed gray belting, orange/bronze side rails, and amber/orange inward-pointing triangle arrows (down at top, left at right, up at bottom). The top input port's side rails are cleanly orange/bronze with no green paint.",
+  "assessment_status": "remains_supported",
+  "existing_assessment": "sound",
+  "needs_change": false,
+  "new_contradiction": null,
+  "assessment_impact": "Inspecting the actual restored east donor does not change or contradict the existing C2 assessment (assessment='sound', needs_change=false) in criteria_C2_neutral_read.json; it directly corroborates it and closes the report's single unread-donor gap. The donor's canvas/footprint (768x768, drawn bbox 662x665) matches the proportions and silhouette size reported for the Wrecked facings (P01 665x658, P13 665x657, P10 662x647, Wrecked_east 662x649), and its port palette confirms the exact 1-green-output (left) and 3-orange/bronze-input (top, right, bottom) east-facing convention. In particular, the donor's top input port carries orange/bronze side rails with an amber downward arrow, confirming that the green upper-port rails in P10.png were a genuine cross-facing palette defect rather than donor-inherited colouring, and that repaired Wrecked_east.png agrees with both the south/north controls and the restored east donor under C2.",
+  "inputs_read": [
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/evidence/criteria_C2_neutral_read.json",
+    "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedMachiningBay/restored/AutomatedMachiningBay_east.png"
+  ],
+  "unread_inputs": [],
+  "not_reopened_by_scope": [
+    "The 8 inputs already read and cited in criteria_C2_neutral_read.json (criteria_fixer.md, art_judge_brief.md, RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE.md, MACHINES.md, P01.png, P13.png, P10.png, Wrecked_east.png) were not re-read in this focused supplement.",
+    "No other candidates, donor facings, or criteria were inspected or reopened."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "detail": {
+    "clauses": {
+      "C2": 3,
+      "C3a": 1,
+      "E4": 1
+    },
+    "repair_due": [
+      "C2"
+    ]
+  },
+  "family": "art_judge_brief",
+  "first_at": "2026-12-14T00:44:04Z",
+  "id": "REFUSAL_NOTHING_COULD_EVER_PASS",
+  "last_at": "2026-12-14T00:44:04Z",
+  "open": false,
+  "releases": [
+    {
+      "at": "2026-12-14T01:17:25Z",
+      "by": "BENCH",
+      "why": "Conductor read 2026-12-14 01:2xZ of all 13 art_judge_brief records: the 3 C2 refusals (22:55Z P08/P10 output conveyor drawn in input palette; 00:40Z and 00:44Z port colour and placement on Kludged facings) each name a real cross-facing fault, criterion_verdict sound, fix attainable by rerun; every verdict since 00:48Z passes C2 (latest 00:57Z passes all 22 clauses incl. WM_*). Clause C2 does not misread level art: no criteria repair. The redraw (rm-codex-job-05cc117a, still running) goes on."
+    }
+  ],
+  "subject": "item:RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "told_at": "2026-12-14T00:44:04Z",
+  "trips": 1,
+  "why": "4 refused verdicts (limit 4); clause C2 refused 3 times: criteria repair due"
+}

@@ -1,0 +1,11 @@
+{
+  "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "observed": "Whole-item aggregate reached4 refused verdicts and3 C2 clauses across separate machine subjects. Named defects are genuine per independently read source/picture evidence, fixed in focused single repair reads, with unchanged KEEPs sealed.",
+  "source": "src/RimMandrake/rimflow/refusal_contract.py lines27-30: alarm tells and blocks nothing; no production caller asks may_judge.",
+  "criterion_assessment": "C2 agreement on size/proportions/palette remains sound. Actual refused amber/green port coding and an invented extra part are attainable corrections; no user constraint is weakened or changed.",
+  "action": "Retain alarm/counter history. No criteria-fixer run: role criteria_fixer.md applies only to a flawed/unattainable clause that the judge could not repair; reports declare sound clauses. Review final source sets before releasing only the open alarm record with a concrete reason.",
+  "final_release": "release command returned exit10 NOTHING OPEN; existing release preserved and actual open=false/may_judge=true verified in refusal_alarm_final_state.json; counters and history unchanged",
+  "native_audit": "native_audit.json PASS20subjects312slots; all19 newsource sets independentlyaccepted; no native REDO remains",
+  "independent_criterion_assessment": "criteria_C2_neutral_read.json sound/needs_change=false; knownbadFAIL, knowngoodPASS; corrected actual donor verified in criteria_C2_reference_supplement.json with no contradiction and no unread inputs",
+  "work_assessment": "Additional neutral review was redundant: Conductor had already released the alarm at2026-12-14T01:17:25Z, before root commissioned the extra read from a stale checkpoint. Lesson filed to reread live alarm state before commissioning more work. No criteria or art was altered."
+}

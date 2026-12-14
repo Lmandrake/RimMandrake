@@ -1,0 +1,3 @@
+Before commissioning a neutral read for a refusal alarm, reread the current alarm record rather than relying on the earlier trip snapshot. In WreckedMachines redraw the Conductor had released the aggregate C2 alarm at01:17Z after reading the actual refusal records, but the root run commissioned an additional neutral read at01:39Z from its stale open-alarm checkpoint. The added read and corrected-reference supplement agreed with the existing sound-criterion decision and changed no art or criteria; both calls were avoidable. Preserve the release history and use the live open field/may_judge reading before new work.
+item: RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE
+home: src/RimMandrake/rimflow/refusal_contract.py
