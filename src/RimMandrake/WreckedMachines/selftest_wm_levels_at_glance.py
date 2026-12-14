@@ -12,7 +12,12 @@ the Kludged psychic emanator as the same small rust-brown tripod at play zoom, w
 THE READING. Each level's picture (south, or the single picture of a machine that does not turn) is drawn at its def's
 drawSize at GLANCE samples a cell, over each ground of GROUNDS. Each sample is about one 8 x 8 px block of the screen at play
 zoom (64 px a cell), the smallest spot a player sees at a glance. A sample differs when its CIE Lab distance between the two
-levels is more than SPOT_DE. The reading is the area, in cells, of the samples that differ, on the ground where it is smallest.
+levels is more than SPOT_DE. The reading is the area, in cells, of the samples that differ, on the ground where it is smallest
+and at the overall shade where it is smallest: the Wrecked picture is also drawn at SHADES shades between 1/k and k, k the
+planted row's shade, because a whole picture lighter or darker by no more than the planted row is the difference that the
+planted row says a player does not read as another level (on a mid-tone picture, mean L* about 30, a 1.35 shade alone moves
+most samples past SPOT_DE: the redrawn distillery, granulator and machining bay of 2026-12-13 read their planted row at 0.875,
+1.547 and 1.156 cells, above the works reading, and the check called them FAIL the wrong way round).
 
 THE TWO READINGS (src/RimMandrake/Utils/two_readings.py), both measured in this run:
   works  the smallest reading of the other lines that the same look saw read apart at play zoom (SEEN_APART), or the
@@ -20,6 +25,7 @@ THE TWO READINGS (src/RimMandrake/Utils/two_readings.py), both measured in this 
          of itself, so a small machine must differ over most of its body (a player tells a small thing apart by colour).
   fails  the planted row of sc_three_looks_rows on this line: the Wrecked picture against itself drawn lighter
          (RM_WreckedMachinesProof.PlantLighten), the row that a reader must call not told apart.
+When `fails` is not below `works`, the two readings do not order the scale and the line is UNDECIDED (the look decides).
 A line PASSES when its reading stands clearly on the works side and FAILS when it stands clearly on the fails side. A reading
 between them is UNDECIDED: the look that decides it is the rows capture of sc_three_looks_rows read by a fresh judge.
 
@@ -39,12 +45,16 @@ sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
 
 GLANCE = 8            # samples a cell: one sample is an 8 x 8 px block of the screen at play zoom (64 px a cell)
 SPOT_DE = 15.0        # CIE Lab distance of one sample that a player sees differ at a glance (about three just-noticeable steps
-                      # of 5; the planted lighter row's samples stand mostly below it, a patch against a hole far above it)
+                      # of 5; a patch against a hole stands far above it. A whole picture's shade change is taken out by
+                      # SHADES, not by this distance: on mid-tone art a 1.35 shade alone stands above it)
 COVER = 0.5           # a sample is part of the machine when either picture covers at least half of it (a sample mostly of
                       # ground reads as ground: the emanator's legs are one sample wide, and its whole picture, seen apart
                       # from the Wrecked one by the look, read 0.14 cells over 0.67 with a quarter, 0.14 over 0.39 with a half)
 GROUNDS = {"sand": (176, 150, 112), "soil": (112, 90, 66), "rock_floor": (58, 54, 58)}   # sRGB of the scene's grounds
 PLANT_LIGHTEN = 1.35  # RM_WreckedMachinesProof.PlantLighten: the planted row's shade (read from the C# when it can be)
+SHADES = 33           # overall shades of the Wrecked picture tried between 1/k and k, k the planted row's shade (1 included).
+                      # The reading is a least over the shades, so a coarse grid reads high: 2026-12-14, against 129 shades,
+                      # 9 read a line up to 7% high, 17 to 65 at most 3%; no verdict moved from 9 to 129 (33: about 4 s a run)
 LOOK = "the rows capture of sc_three_looks_rows, read by a fresh judge"
 # The lines that LOOK-WreckedMachines-live_game-1-668060 (2026-12-13, captures rows_02_05 to rows_16_20) saw read apart at play
 # zoom: the controls of `works`. The emanator is not one: that look saw its Wrecked and Kludged pictures as the same.
@@ -149,22 +159,28 @@ def footprint(a, ds):
     return float((np.asarray(glance(a, ds))[..., 3] >= COVER * 255).sum()) / (GLANCE * GLANCE)
 
 
-def reading(a, b, ds):
-    """Cells of the machine whose glance samples differ by more than SPOT_DE, on the ground where that area is smallest."""
+def _over(g, rgb, k=1.0):
+    """Lab of the glance picture g, its colour times k, drawn over a ground of sRGB rgb."""
     import numpy as np
-    from PIL import Image
+    a = np.asarray(g, dtype=float)
+    col, al = np.clip(a[..., :3] * k, 0, 255), a[..., 3:] / 255.0
+    return _lab(col * al + np.array(rgb, dtype=float) * (1 - al))
+
+
+def reading(a, b, ds, k=PLANT_LIGHTEN):
+    """Cells of the machine whose glance samples differ by more than SPOT_DE, on the ground and at the overall shade of the
+    picture a (SHADES shades from 1/k to k) where that area is smallest."""
+    import numpy as np
     ga, gb = glance(a, ds), glance(b, ds)
     cover = np.maximum(np.asarray(ga)[..., 3], np.asarray(gb)[..., 3]) >= COVER * 255
+    shades = sorted(set([1.0] + [float(x) for x in np.geomspace(1.0 / k, k, SHADES)])) if k > 1 else [1.0]
     least = None
     for rgb in GROUNDS.values():
-        labs = []
-        for g in (ga, gb):
-            bg = Image.new("RGBA", g.size, rgb + (255,))
-            bg.alpha_composite(g)
-            labs.append(_lab(np.asarray(bg.convert("RGB"), dtype=float)))
-        de = np.linalg.norm(labs[0] - labs[1], axis=-1)
-        cells = float(((de > SPOT_DE) & cover).sum()) / (GLANCE * GLANCE)
-        least = cells if least is None else min(least, cells)
+        lb = _over(gb, rgb)
+        for s in shades:
+            de = np.linalg.norm(_over(ga, rgb, s) - lb, axis=-1)
+            cells = float(((de > SPOT_DE) & cover).sum()) / (GLANCE * GLANCE)
+            least = cells if least is None else min(least, cells)
     return least
 
 
@@ -192,7 +208,7 @@ def readings(mod, plant=None):
             kl = w
         elif plant == "lighter":
             kl = lighter(w, k)
-        got[ln["key"]] = (reading(w, kl, ds), reading(w, lighter(w, k), ds), ds, footprint(w, ds))
+        got[ln["key"]] = (reading(w, kl, ds, k), reading(w, lighter(w, k), ds, k), ds, footprint(w, ds))
     return got
 
 
@@ -209,7 +225,12 @@ def verdicts(got, works_from=None, verbose=False):
     for key, (r, f, ds, fp) in sorted(got.items()):
         others = [v[0] for kk, v in base.items() if kk != key and kk in SEEN_APART]
         works = min(min(others), fp) if others else None
-        verdict, why = decide(r, works, f, LOOK, what="%s: the area that reads apart (cells)" % key)
+        what = "%s: the area that reads apart (cells)" % key
+        if works is not None and f >= works:
+            verdict, why = "UNDECIDED", ("UNDECIDED: %s %.3f: the planted row reads %.3f, not below the reading when it works (%.3f), "
+                                         "so the two readings do not order it; the look that decides it: %s" % (what, r, f, works, LOOK))
+        else:
+            verdict, why = decide(r, works, f, LOOK, what=what)
         out.append((key, verdict, why))
         if verbose:
             print("  %-15s drawSize %-10s footprint %6.3f  reading %.3f  works %.3f  fails %.3f  %s"
