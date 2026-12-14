@@ -1216,9 +1216,10 @@ def t_the_brief_names_the_base_games_fire():
     RIMMANDRAKE_RECORD_PYRELANDS_WALK_LOOK_JUDGE_MISREADS)."""
     brief = " ".join(WL.BRIEF.lower().split())
     check("the_brief_names_the_base_games_fire",
-          "burning cell's fire" in brief and "teardrop" in brief and "flame column" in brief
+          re.search(r"burning cell's fire[^.]*teardrop[^.]*flame column[^.]*: "
+                    r"that is ordinary rimworld art and never a fault;", brief) is not None
           and "how many fires burn and where is judged by the look line" in brief,
-          "brief missing the base game's fire line")
+          "brief must exempt both vanilla fire sprites while judging their count and placement")
     check("the_brief_still_judges_a_mark_on_a_fire",
           "a ring, caption or mark drawn on a fire is a thing" in brief and "placeholder or missing texture" in brief,
           "brief lost the rule that a mod's mark on a fire is judged")
