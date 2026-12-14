@@ -337,6 +337,15 @@ def t_the_unit_reaches_windows():
     check("the-unit-reaches-windows: the unit gets a working interop socket and the Windows dirs on its PATH",
           rc == 0 and "WSL_INTEROP=/run/WSL/9_interop" in argv
           and "PATH=/usr/bin:/mnt/c/Users/x/AppData/Local/Microsoft/WindowsApps" in argv, argv)
+    fake = Launched()
+    with patch.object(C, "launch_unit", fake), patch.dict(os.environ, {
+            "RM_BIG_ROOT": "/home/mandrake/rmbig", "RM_BIG_KINDS": "scratch,helper,mod",
+            "RM_GAME_USERDATA": "/mnt/c/Users/sjlewis/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios"}):
+        MD.walk_look_unit(MOD, "b", "BENCH", now=7)
+    argv = fake.calls[0][0] if fake.calls else []
+    check("the-unit-carries-the-machine-settings: the unit carries the machine's own settings (its clone pool's disk, its "
+          "game paths), as a detached run does", "RM_BIG_ROOT=/home/mandrake/rmbig" in argv
+          and "RM_BIG_KINDS=scratch,helper,mod" in argv and any(a.startswith("RM_GAME_USERDATA=") for a in argv), argv)
 
 
 def t_a_walk_look_takes_a_freed_game_first():

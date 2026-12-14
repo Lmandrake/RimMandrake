@@ -4831,7 +4831,9 @@ def walk_look_unit(mod, game, seat="BENCH", now=None, runner=subprocess.run):
     """Start `maturation_dispatch.py walk-look-unit MOD --game G` as its own transient user unit. -> (rc, text, unit).
     Another machine's game (Steve2 read on Archmagi): the unit starts on that machine (walk_look_remote_start), whose
     stager drives its own game. The unit gets a working WSL interop socket and the Windows dirs on its PATH: walk_stage.py
-    runs python.exe for each bridge phase, and the tick's service has neither."""
+    runs python.exe for each bridge phase, and the tick's service has neither. It carries the machine's own settings
+    (detached_helper.machine_setenv): without RM_BIG_ROOT a unit on SteveDesktop took its clone on the full disk and was
+    refused (POOL REFUSED, 4.44 GB free, 2026-12-13 9:05 PM PST)."""
     if _GN.elsewhere(game):
         return walk_look_remote_start(mod, game, seat, runner=runner)
     unit = "rm-walk-look-%s-%d" % (re.sub(r"[^a-z0-9]+", "-", mod.lower()).strip("-"), int(now or time.time()))
@@ -4841,7 +4843,7 @@ def walk_look_unit(mod, game, seat="BENCH", now=None, runner=subprocess.run):
             "-p", "StandardOutput=append:" + log, "-p", "StandardError=append:" + log, "--working-directory", REPO,
             "--setenv", "PATH=" + DH.unit_path(os.environ.get("PATH", "/usr/bin:/bin"), sys.executable),
             *(["--setenv", "WSL_INTEROP=" + soc] if soc else []), "--setenv", "RM_MATURATION_DISPATCH_DIR=" + sdir(),
-            "--", sys.executable, os.path.abspath(__file__), "walk-look-unit", mod, "--game", game, "--seat", seat,
+            *DH.machine_setenv(), "--", sys.executable, os.path.abspath(__file__), "walk-look-unit", mod, "--game", game, "--seat", seat,
             "--unit", unit]
     import control as C     # the one admission point (control.py)
     try:

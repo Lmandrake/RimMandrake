@@ -59,6 +59,10 @@ is named at the end of this section.
 - **the-unit-reaches-windows.** The unit gets a working WSL interop socket (`detached_helper.unit_interop`) and the
   Windows dirs on its PATH (`detached_helper.unit_path`): `walk_stage.py` runs `python.exe` for each bridge phase, and the
   tick's own service has neither (its PATH is `~/.local/bin:/usr/local/bin:/usr/bin:/bin`, read 2026-12-13).
+- **the-unit-carries-the-machine-settings.** The unit carries the machine's own settings
+  (`detached_helper.machine_setenv`: its clone pool's disk, its game paths), as a detached run does. Without them the
+  first unit on Steve2 took its clone on SteveDesktop's full disk and ended `POOL REFUSED` (4.44 GB free, 2026-12-13
+  9:05 PM PST).
 - **a-walk-look-takes-a-freed-game-first.** Before the tick starts its launches, each walk look it owes (`his_walk`
   first) picks its game; a free game that this tick gave a row of a mod at an earlier stage goes to the walk look, and
   that row reads `launch_wait` with the walk look named, so the next tick places it again (2026-12-13 7:52 PM PST: the
