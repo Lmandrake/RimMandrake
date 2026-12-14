@@ -766,7 +766,7 @@ def t_a_switch_is_data_and_delivers_only_what_it_wrote_live():
 
 
 def t_a_machine_failure_with_no_ticket_goes_to_the_conductor():
-    # 2026-12-14: 4 ticket-less no-tool and launch-failed records sat a week in the work router's inbox, where "give the
+    # 2026-12-14: 5 ticket-less no-tool and launch-failed records sat a week in the work router's inbox, where "give the
     # ticket another machine" has no ticket to move and no program reads them
     for reason, kind, writer in (("no-tool", "provider job failed, no fallback", "whole_jobs"),
                                  ("launch-failed", "seat has no window", "dispatcher")):
