@@ -1,0 +1,23 @@
+[
+ {
+  "test": "P_mapgen_log",
+  "label": "mapgen_v5",
+  "site": "registered",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 5 on Steve2 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed at 5740b44805 by maturation.py game-repair (mod_sha b1beb8f83b), runner tag pass_v5a"
+ },
+ {
+  "test": "sc_smoke_weather_chokes",
+  "label": "swc_v5",
+  "site": "registered",
+  "identity": "identity_pyrelands.json",
+  "note": "visit 5 on Steve2 (SteveDesktop), tier pyrelands (20 mods, all five DLC), deployed at 5740b44805 by maturation.py game-repair (mod_sha b1beb8f83b), runner tag pass_v5a; sky clause: fresh blind GPT judge (scripts/judge_blind.py swc; judge_beside.py has no readable scene contract for this mod: version/judge_look_scenes.json absent) read CHOKING SMOKE, high confidence",
+  "judges": [
+   {
+    "file": "judges/swc_v5_sky.txt",
+    "want": "WEATHER:\\s*CHOKING SMOKE",
+    "replaces": "smoke_sky_reads_as_smoke"
+   }
+  ]
+ }
+]

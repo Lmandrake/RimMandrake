@@ -1,0 +1,35 @@
+# Pyrelands 0.3.0 in-game visit 5
+
+Driver: RIMMANDRAKE_DRIVE_PYRELANDS_IN_GAME_VISIT_FIVE_RUN_THREE (detached run rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797254281, seat BENCH), game Steve2 (SteveDesktop, instance b), tier `pyrelands` (20 mods, all five DLC), identity `evidence/identity_pyrelands.json` (mod_sha b1beb8f83b).
+
+## What ran
+
+- `rerun_relation.py --mod Pyrelands` named 2 of 42 checks: P_mapgen_log (a whole-mod check; files changed under the mod since visit 3) and sc_smoke_weather_chokes (Ignition `Source/Game/Air.cs` changed). The other 40 keep their PASS.
+- 05:20 PST: claimed, took the Steve2 bridge. `maturation.py game-repair Pyrelands --game Steve2` state ok (deployed at 5740b44805). Steve2 was on a 37-mod list; swapped to tier `pyrelands` with `modset_builder.py --tier pyrelands --apply` and relaunched (05:33).
+- 05:37-05:42 PST: `scripts/runner.sh pass_v5a` (visit 3's runner), each chain on a fresh reload of the registered site `NS_Pyrelands_site_1_417df172fdb5_v030` (tile 4326, RM_Pyrelands; Steve2's copy 30043254 bytes): `mapgen_log` (mapgen_log_clean PASS); `smoke_weather_chokes` (stage, reads, chokes outdoors, mask helps, spares roofed, puts out no fire, no error line: 7 PASS; the sky clause owed a judge).
+- Sky clause: a fresh blind GPT judge (`scripts/judge_blind.py swc`; `judge_beside.py` has no readable scene contract for this mod, as `version/judge_look_scenes.json` is absent) shown only the full-smoke capture read `WEATHER: CHOKING SMOKE / CONFIDENCE: high` (`evidence/judges/swc_v5_sky.txt`).
+- Site asserted after the runs: reload plus `preflight_pyrelands.py --gate B --tile 4326`: GATE B CLEAN, 5 rows (`evidence/gateB_v030.json`).
+- Rows written with `scripts/rows.py` through `maturation.py visit-row`: P_mapgen_log PASS SUCCESS, sc_smoke_weather_chokes PASS SUCCESS. No FAIL, no UNMEASURED, no fix in the sitting, no check removed.
+- Bridge released 05:50 PST; Steve2 left up on the pyrelands tier, healthy.
+
+## The owed cases
+
+- Blind challenge cycle 1, the three FIXED problems (RIMMANDRAKE_ADD_PYRE_SWITCH_FOR_THREE_WEATHERS, RIMMANDRAKE_FIX_PYRE_FRONT_LINE_READS_IGNITION_BEARING, RIMMANDRAKE_PIN_PYRE_THREE_SKIES_WRITTEN_WEIGHT) and the twelve Lane 1 UNSETTLED rows: each names checks that stand PASS in visit 2 on a build that holds the fixes ad3a7ae21a and e0c169ec9a; the relation keeps them (untouched), so none ran again, as in visits 3 and 4. NK_SMOKE_CHOKES ran again here with sc_smoke_weather_chokes: PASS.
+- Polish RIMMANDRAKE_NOTE_PYRE_WARNING_DIRECTION_UNCHECKED_OFFLINE: none needed (its scene sc_burn_comes_from_upwind stands PASS).
+- Road back `sc_full_list_smoke` (item RIMMANDRAKE_SPEND_CODEX_ALLOWANCE_BEFORE_TUESDAY_RESET_48_LEFT): not run. No chain `full_list_smoke` exists in `northstar_plan.py` or `validation.py` and no such check is in the test table (grep counts 0, 0, 0 at this visit), and full-list testing is retired until the integration phase (standing_rulings.md §Mod development runs on small lists); as visits 3 and 4 found.
+
+## Beyond the checks
+
+Captures looked at: `screenshots/swc_clear_before_v5.jpg`, `swc_smoke_full_v5.jpg`, `swc_smoke_end_v5.jpg` (originals `D:\ClaudeWork\rimmandrake\instances\b\Screenshots\swc_*_179725*.png`), and two wide looks of the site `screenshots/pyre_v5_look_*.jpg`. Strange things: 5. Four are explained in `strange.jsonl`: the fire-start marks of a script-lit spark line, R's old gunshot scar, the support colonists fighting the fire, and the harness overlay. One is filed: a sealed vacsuit helmet gives no eye protection in Ignition's Breathing.cs ReadGear (Ignition's fault, not Pyrelands'; filed RIMMANDRAKE_SHIELD_IGNITION_EYES_UNDER_SEALED_HELMET with its acceptance test; Ignition 0.2.0 is at his walk and its walk-look fixers were committing to Ignition this morning).
+
+## The labelled savegame
+
+No new walk save from this visit: the walk save is rebuilt from scratch at his walk by `walk_stage.py` (`version/walk_stage.json`: `walk_build.py` builds `PYRELANDS_0.3.0_WALK` on any game host). The newest built copy is on ArchBig (28758358 bytes, 2026-12-14 01:57).
+
+## Exit
+```
+ingame_rows: {P_mapgen_log: pass, sc_smoke_weather_chokes: pass}
+strange_open: 0
+savegame: C:\Users\Mandrake\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves\PYRELANDS_0.3.0_WALK.rws
+exit_met: true
+```
