@@ -231,7 +231,7 @@ def run(fault=None):
         want = tuple(point["drum_centre_px"] + [point["radius_px"]])
         check(row is not None and row[0] == want and row[1] == point["end_on"],
               "runtime drum differs from the final picture measurement: " + key)
-        fixed_east = {"Timber_Industrial/east", "Timber_Modern/east", "Timber_Futuristic/east"}
+        fixed_east = {"Timber_Industrial/east", "Timber_Modern/east", "Timber_Futuristic/east", "Steel_Industrial/east"}
         want_attach = tuple(point["upper_surface_px"]) if not point["end_on"] or key in fixed_east else None
         actual_attach = tuple(float(v) for v in row[2].split(", ")) if row and row[2] else None
         check(actual_attach == want_attach, "runtime attachment differs from the measured visible surface: " + key)

@@ -72,6 +72,7 @@ WINCH_ATTACH = {
     ('Steel', 'south'): (192, 168),
     ('Steel', 'north'): (189, 97),
     ('Steel_Industrial', 'south'): (160, 193),
+    ('Steel_Industrial', 'east'): (216, 170),
     ('Steel_Industrial', 'north'): (189, 54),
     ('Steel_Modern', 'south'): (148, 103),
     ('Steel_Modern', 'north'): (232, 102),
