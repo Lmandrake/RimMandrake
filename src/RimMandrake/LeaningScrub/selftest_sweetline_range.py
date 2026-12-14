@@ -115,20 +115,17 @@ class Sweetline(unittest.TestCase):
         self.assertEqual(self.M._stack_op('Kibble',[109,21],75.0),'Kibble:109,21,75')
         for bad in (75.5,0,None,'75'):
             with self.assertRaises(self.M.G.Unmeasured):self.M._stack_op('Kibble',[109,21],bad)
-    def test_stage_never_rebuilds_the_range_perimeter(self):
-        """Steve1, 2026-12-13: the range already walls every bay rect (scene_range.wall_cells); a second shell on the
-        same ring made 0 of 890 walls and stopped the range STAGING_FAULT."""
-        import ast
-        tree=ast.parse(self.M.__loader__.get_source(self.M.__name__))
-        stage=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='stage')
-        for call in ast.walk(stage):
-            if isinstance(call,ast.Call) and ast.unparse(call.func).endswith('_shell'):
-                self.assertNotEqual(ast.unparse(call.args[2]),'rect',ast.unparse(call))
     def test_stage_selects_open_bay_workers_outside_scratch_shells(self):
         from unittest.mock import patch
         from types import SimpleNamespace
         import json
+        from scene_range import wall_cells
         M=self.M
+        bay = dict(name='sweet', rect=[0, 0, 224, 224])
+        # The live range builds this ring before Sweetline staging. Rebuilding
+        # it made zero new walls and stopped staging on Steve1 (2026-12-13).
+        perimeter = set(wall_cells(bay))
+        assert_is_none = self.assertIsNone
         class Session:
             game='offline'
             def __init__(self):self.serial=0;self.positions={};self.trees={};self.disabled=set()
@@ -136,6 +133,11 @@ class Sweetline(unittest.TestCase):
                 out={}
                 for group in ('cast','things'):
                     for alias,spec in (kw.get(group) or {}).items():
+                        if group == 'things' and spec.get('thing') == 'Wall':
+                            at = spec['at']
+                            cells = [at] if isinstance(at[0], int) else at
+                            duplicate = next((cell for cell in map(tuple, cells) if cell in perimeter), None)
+                            assert_is_none(duplicate, f'{alias} rebuilds the bay perimeter')
                         self.serial+=1;tid=group[:1].upper()+str(self.serial)
                         if group=='cast':self.positions[tid]=list(spec['at'])
                         out[alias]=SimpleNamespace(id=tid,state='ok')
@@ -173,7 +175,7 @@ class Sweetline(unittest.TestCase):
                 return res
             session.stage=stage_wrap
             with patch.object(self.M,'_stage_generation',return_value=dict(records=[],retained=[],ordinary={})):
-                m=self.M.stage(session,dict(name='sweet',rect=[0,0,224,224]))
+                m=self.M.stage(session,bay)
             scratch_workers={r['worker'] for r in m['scratch'].values()}
             shells=[r['rect'] for r in m['scratch'].values()]
             self.assertNotEqual(m['worker'],m['fail_worker'])
