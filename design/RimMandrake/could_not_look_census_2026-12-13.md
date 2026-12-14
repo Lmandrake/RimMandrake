@@ -19,7 +19,7 @@ Words used below:
   same day was 2,646 rows and 488 COULD NOT LOOK; rows were added since.)
 - A COULD NOT LOOK row means a game ran, or tried to run, a check and got no reading that counts. A COULD NOT LOOK
   row decides nothing, so each such row is game time spent for no answer.
-- The lane's own record of finished jobs (`/mnt/d/ClaudeWork/rimmandrake/testq/done/`, 2,093 jobs) for game time and
+- The lane's own record of finished jobs (`/mnt/d/ClaudeWork/rimmandrake/testq/done/`, 2,097 jobs) for game time and
   for each job's source commit.
 - The census script is `design/RimMandrake/could_not_look_census_2026-12-13.py`, run from the repo root. With no
   argument it prints the table below. With `--lane` it prints the lane numbers of this page (87 jobs and 23.4 hours,
@@ -75,11 +75,11 @@ stop them for good). "Still newest" is how many checks still have this as their 
 
 | cause | rows | mods | last seen | checks hit, later counted, still newest | what was done |
 |---|---|---|---|---|---|
-| Lane ran a visit check as a modcheck chain, on no tier's list | 111 | Pyrelands 69, WreckedMachines 24, FlowWorks 18 | 2026-12-12 | 111, 72, 39 | Fixed: refused at submit; the reading gives these checks to the visit's driver. |
-| Check needs a judge's look; no judge ran | 80 | GimmeSomeSlack 71, Graffiti 5, WreckedMachines 2, FlowWorks 1, Pyrelands 1 | 2026-12-13 | 13, 8, 4 | Fixed for the 5 checks the judge-look files name. GimmeSomeSlack `sc_look_menu_icons` and `sc_pole_south_of_tree` (27 rows) are in no judge-look file, so the lane still takes them; the new wait-for-a-change stops their repeats. The 16 rows by drivers are right and stay: they say the look is owed, and a judge decides it beside the game. |
+| Lane ran a visit check as a modcheck chain, on no tier's list | 111 | Pyrelands 69, WreckedMachines 24, FlowWorks 18 | 2026-12-12 | 111, 106, 5 | Fixed: refused at submit; the reading gives these checks to the visit's driver. |
+| Check needs a judge's look; no judge ran | 80 | GimmeSomeSlack 71, Graffiti 5, WreckedMachines 2, FlowWorks 1, Pyrelands 1 | 2026-12-13 | 13, 9, 3 | Fixed for the 5 checks the judge-look files name. GimmeSomeSlack `sc_look_menu_icons` and `sc_pole_south_of_tree` (27 rows) are in no judge-look file, so the lane still takes them; the new wait-for-a-change stops their repeats. The 16 rows by drivers are right and stay: they say the look is owed, and a judge decides it beside the game. |
 | FlowWorks staging: a game tool refused the scene's call (screenshot timed out 31, companion refused undeclared arguments 20, destroy_batch never removes pawns 15, 1 other) | 67 | FlowWorks 67 | 2026-12-11 | 13, 13, 0 | Stopped. 271d320d4c (2026-12-07) repaired the scenes' bridge calls (the undeclared arguments and destroy_batch). The 31 screenshot timeouts, on Steve1 2026-12-07, stopped after that day; no commit found names their fix, and 9e77f13f2b only makes a later timeout say why. The last row (2026-12-11) is a different fault: `set_work_priority` refused because Mining is off for that pawn; one row, the check counted later. |
 | FlowWorks staging check did not pass ("rows not all PASS") | 34 | FlowWorks 34 | 2026-12-09 | 16, 16, 0 | Already repaired: the same staging faults seen through the scene's own assert; every check counted later. |
-| Site not usable (hostiles on the map, map not fresh, site hold refused) | 28 | GimmeSomeSlack 13, Pyrelands 13, FlowWorks 2 | 2026-12-12 | 17, 16, 1 | Stays: this is the site check doing its job (a dirty site would give a false verdict). Its repeats on an unchanged build are now held. |
+| Site not usable (hostiles on the map, map not fresh, site hold refused) | 28 | GimmeSomeSlack 13, Pyrelands 13, FlowWorks 2 | 2026-12-12 | 17, 17, 0 | Stays: this is the site check doing its job (a dirty site would give a false verdict). Its repeats on an unchanged build are now held. |
 | One part of a multi-part proof read UNMEASURED (for example the multilink one-frame read, 8 runs on one build) | 25 | GimmeSomeSlack 20, FlowWorks 5 | 2026-12-12 | 7, 7, 0 | Already repaired (every check counted later). The repeats on one build are what the new hold stops. |
 | GimmeSomeSlack gravship staging refused (keep-wires setting scenes) | 24 | GimmeSomeSlack 24 | 2026-12-10 | 3, 3, 0 | Already repaired: no row since 2026-12-10; every check counted later. |
 | The proof wrote no row of the check's name | 22 | GimmeSomeSlack 22 | 2026-12-12 | 5, 5, 0 | Already repaired: every check counted later. |
@@ -88,7 +88,7 @@ stop them for good). "Still newest" is how many checks still have this as their 
 | DirectSun reading unreadable (camera state, glow grid, rice rates) | 10 | DirectSun 10 | 2026-12-11 | 3, 0, 1 | Stays with DirectSun's own line: these rows were classed and sent back for repair on 2026-12-11 (2597d82657); visit 2 has no rows yet. |
 | A FlowWorks proof that reads no game state (its pass says nothing) | 10 | FlowWorks 10 | 2026-12-07 | 5, 5, 0 | Right, and stays as history: the driver classed the proof as unable to decide; every check counted later by another run. |
 | A proof class missing from the game's DLL (`RM_FirefoamAimProof`) | 9 | Pyrelands 9 | 2026-12-07 | 1, 0, 1 | Stays as history: the check `P_firefoam_aim` is not in Pyrelands' current test table. Its 9 runs were on one build, which the new hold stops. |
-| The run was damaged mid-way (a colonist downed, a colony off the map, an earlier part failed) | 9 | Pyrelands 9 | 2026-12-11 | 9, 3, 1 | Stays: the harness correctly refused to read a damaged run. |
+| The run was damaged mid-way (a colonist downed, a colony off the map, an earlier part failed) | 9 | Pyrelands 9 | 2026-12-11 | 9, 9, 0 | Stays: the harness correctly refused to read a damaged run. |
 | Row with no cause in any field | 7 | FlowWorks 7 | 2026-12-10 | 4, 4, 0 | Fixed: a COULD NOT LOOK row with no cause is now refused. (60 more rows had an empty `detail` but a cause in another field; the writer now copies it in.) |
 | Causes under 8 rows each (a safe_advance stop or timeout 7, no tick ran 4, check removed 3, no Archmagi game free 2, a test pawn lost 2, screenshot timeout 2, a save missing 2, stopped by its driver 2, WSL receipt timeout 1, other 7) | 32 | several | 2026-12-13 | - | Not worked one by one (under the 8-row line). |
 
