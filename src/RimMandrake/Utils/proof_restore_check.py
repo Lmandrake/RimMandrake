@@ -28,7 +28,11 @@ A poke is RESTORED when
     chain's finally (marker `_restore_touched_settings`);
   - (Py) it is a `jawa/mod_settings_field` set reaching the game through a modcheck TestContext `t` in a suite file,
     and every chain's session records the prior of such writes (marker `_SettingsTrackingSession`); a Settings reset
-    there is covered once `t.remember_settings(...)` names its fields first.
+    there is covered once `t.remember_settings(...)` names its fields first;
+  - (Py) it sits in a `try` with a catch-all handler (bare `except:` or `except BaseException`) that writes settings
+    back: a throw runs that handler as surely as a finally. A `jawa/mod_settings_field` action=revert (the bridge puts
+    every field the session changed back to its prior), or a call to a function of the file that sends one, is a
+    settings write there and in a finally.
 A restore that writes a LITERAL (true/false/a number/a default reset) is itself a hit: it must put back the PRIOR value.
 A reviewed exception carries `restore-check: ok <why>` on the hit's line or the line above.
 
@@ -492,10 +496,15 @@ def _value_is_literal(call: ast.Call, env=None, setter_params=None) -> bool:
     return False
 
 
+def _is_revert(call: ast.Call) -> bool:
+    """`jawa/mod_settings_field` action=revert: the bridge puts every field the session changed back to its prior."""
+    return any(_const(a) == "jawa/mod_settings_field" for a in call.args) and _const(_kw(call, "action")) == "revert"
+
+
 def _has_settings_write(nodes, setters=()) -> bool:
     for n in nodes:
         for c in ast.walk(n):
-            if isinstance(c, ast.Call) and py_poke_kind(c) is not None:
+            if isinstance(c, ast.Call) and (py_poke_kind(c) is not None or _is_revert(c)):
                 return True
             if isinstance(c, ast.Call) and isinstance(c.func, (ast.Name, ast.Attribute)):
                 nm = c.func.id if isinstance(c.func, ast.Name) else c.func.attr
@@ -551,10 +560,18 @@ def _chain_of(node, parents):
     return chain
 
 
+def _catches_all(h: ast.ExceptHandler) -> bool:
+    """A bare `except:` or one naming BaseException: it runs on every throw, KeyboardInterrupt and SystemExit included."""
+    names = h.type.elts if isinstance(h.type, ast.Tuple) else [h.type]
+    return h.type is None or any(isinstance(n, ast.Name) and n.id == "BaseException" for n in names)
+
+
 def _guarded(chain, setters) -> bool:
-    """The poke sits in a try whose finally writes settings back, or the statement right after the poke's statement is
-    such a try."""
-    if any(isinstance(p, ast.Try) and ch in p.body and p.finalbody and _has_settings_write(p.finalbody, setters)
+    """The poke sits in a try whose finally, or whose catch-all handler, writes settings back (a throw runs either), or
+    the statement right after the poke's statement is a try whose finally does."""
+    if any(isinstance(p, ast.Try) and ch in p.body and (p.finalbody and _has_settings_write(p.finalbody, setters) or
+                                                        any(_catches_all(h) and _has_settings_write(h.body, setters)
+                                                            for h in p.handlers))
            for p, ch in chain):
         return True
     stmt = next(((p, ch) for p, ch in chain if isinstance(ch, ast.stmt)), None)
@@ -636,6 +653,9 @@ def check_py(rel: str, text: str, harness_restores: bool, harness_tracks: bool =
                 if vp:
                     setter_params[fn.name] = (names, vp)
                 grew = True
+    # a function whose body sends a revert is a restore wherever a finally or a catch-all handler calls it
+    # (range_live.guard_load_tick's end_hold)
+    restorers = set(setters) | {f.name for f in fns if any(isinstance(c, ast.Call) and _is_revert(c) for c in ast.walk(f))}
     for c in ast.walk(tree):
         if not isinstance(c, ast.Call):
             continue
@@ -667,7 +687,7 @@ def check_py(rel: str, text: str, harness_restores: bool, harness_tracks: bool =
             if kind == "reset" or (kind.startswith("raw") and _value_is_literal(c, _locals(fn), setter_params.get(getattr(c.func, "id", None)))) or (kind == "harness" and _value_is_literal(c)):
                 hits.append({"path": rel, "line": line, "kind": "restores-fixed-value", "target": kind, "text": src})
             continue
-        guarded = _guarded(chain, setters)
+        guarded = _guarded(chain, restorers)
         if not guarded and fn is not None:
             # one level of closures: a poke inside a function nested in another is judged at that function's call
             # sites in its enclosing function; guarded when there is one and every one is guarded or in a finally
@@ -676,7 +696,7 @@ def check_py(rel: str, text: str, harness_restores: bool, harness_tracks: bool =
                          None)
             sites = [s for s in ast.walk(outer) if isinstance(s, ast.Call) and isinstance(s.func, ast.Name)
                      and s.func.id == fn.name] if outer is not None else []
-            guarded = bool(sites) and all(_guarded(_chain_of(s, parents), setters) or
+            guarded = bool(sites) and all(_guarded(_chain_of(s, parents), restorers) or
                                           any(isinstance(p, ast.Try) and ch in p.finalbody for p, ch in _chain_of(s, parents))
                                           for s in sites)
         if kind == "reset" and not guarded:

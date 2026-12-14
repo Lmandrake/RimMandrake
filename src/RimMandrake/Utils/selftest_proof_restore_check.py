@@ -334,6 +334,37 @@ check("py: harness set_setting is guarded only when suite.py restores",
       kinds(py("def c(t):\n    t.set_setting(T, {'on': False})\n", harness=False)) == ["unrestored-on-throw"])
 check("py: a `restore-check: ok` waiver on the line above silences one hit",
       py("def run(b):\n    # restore-check: ok -- caller restores\n    %s\n" % RAW) == [])
+# A throw's restore can live in a catch-all handler, and a revert of the session's deviations is a restore: range_live's
+# load-tick hold writes inside `try: ... except BaseException: end_hold(); raise`, and end_hold() sends
+# `jawa/mod_settings_field` action=revert. The check read neither and rang the tip check red five times on 2026-12-14
+# (RIMMANDRAKE_FIX_TIP_CHECK_RED_DAF43402).
+HELD = '''
+         def guard(session, rows):
+             def end_hold():
+                 session._call("jawa/mod_settings_field", action="revert")
+             def held_load(p):
+                 try:
+                     for row in rows:
+                         session._call("jawa/mod_settings_field", typeName=row["type"], action="set", field=row["field"],
+                                       value=str(row["value"]))
+                 %s
+                 return load(p)
+         '''
+check("py: a write whose catch-all handler runs a helper that reverts is restored on a throw (range_live load-tick hold)",
+      py(HELD % "except BaseException:\n                     end_hold()\n                     raise") == [])
+check("py: a bare `except:` that reverts restores a throw too",
+      py(HELD % "except:\n                     end_hold()\n                     raise") == [])
+check("py: a handler that does not catch every throw (`except Exception`) is still a hit",
+      kinds(py(HELD % "except Exception:\n                     end_hold()\n                     raise")) == ["unrestored-on-throw"])
+check("py: a catch-all handler that writes nothing back is still a hit",
+      kinds(py(HELD % "except BaseException:\n                     log(p)\n                     raise")) == ["unrestored-on-throw"])
+check("py: a finally that sends the revert itself restores the write",
+      py('def run(b):\n    try:\n        %s\n        scenes(b)\n    finally:\n'
+         '        b.call("jawa/mod_settings_field", action="revert")\n' % RAW) == [])
+check("py: a finally that calls a helper which only READS a setting is still a hit",
+      kinds(py('def peek(b):\n    return b.call("jawa/mod_settings_field", typeName=T, action="get", field="on")\n'
+               'def run(b):\n    try:\n        %s\n        scenes(b)\n    finally:\n        peek(b)\n' % RAW))
+      == ["unrestored-on-throw"])
 
 # ---------------------------------------------------------------- 3. suite.py restores the PRIOR value
 from modcheck import suite as S  # noqa: E402
