@@ -521,6 +521,24 @@ class LiveMapProtocol(unittest.TestCase):
                 self.assertEqual(driver.control_renewals,renewals+1,disturbs)
                 session.pin_ids=[];session.time_on=False;driver._renew_before=0.0  # the lease lapsed: both pins gone, a fault
                 with self.assertRaisesRegex(R.RangeFault,'pins expired'):driver.refresh_environment()
+    def test_renewal_refuses_when_only_the_inactive_map_loses_temperature(self):
+        import range_maps
+        import stage_map
+
+        session, spec, driver = self.driver()
+        with patch.dict(os.environ, ENV), patch.object(stage_map, 'empty_map', return_value=None):
+            driver.build(range_maps.layout(spec))
+            driver.quiet(spec['scenes'][1])
+
+        # The current map and global clock still look pinned despite the lost weather-slot pin.
+        session.free_temperature = driver.slot_maps['weather']['mapId']
+        driver._renew_before = 0.0
+        session.calls.clear()
+        with self.assertRaisesRegex(R.RangeFault, 'pins expired'):
+            driver.refresh_environment()
+        self.assertFalse(any(call[0] in ('jawa/range_environment', 'jawa/calm_profile')
+                             and call[1].get('action') == 'renew' for call in session.calls))
+
     def test_active_bay_releases_only_its_map_needs(self):
         import stage_map
         session,spec,driver=self.driver()

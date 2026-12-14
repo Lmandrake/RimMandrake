@@ -113,6 +113,20 @@ class RangeTests(unittest.TestCase):
         self.assertIn('null_before_save', out);self.assertTrue(out['saved']['confirmed'])
         self.assertEqual(R.record_reading(out, spec(), 'same')['state'], 'REFUSED')
         self.assertEqual(R.record_reading(out, spec(), 'same', purpose='visit')['state'], 'REFUSED')
+        import json
+        import range_live
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            range_live.write_record(root, 'Example', root / 'rehearsal.json', out)
+            summary = json.loads(range_live.summary_path(root, 'Example').read_text(encoding='utf-8'))
+        self.assertEqual(summary['fault_list'], out['fault_list'])
+        lines = range_live.fault_lines(out).splitlines()
+        self.assertEqual(len(lines), 1 + len(out['fault_list']))
+        for line, fault in zip(lines[1:], out['fault_list']):
+            self.assertTrue(line.lstrip().startswith(f"#{fault['id']} "), line)
+            self.assertIn(fault['why'], line)
+
         # One scene faults, the other stages and is read in the same pass.
         class OneFaulty(Game):
             def stage(self, scene, bay):
