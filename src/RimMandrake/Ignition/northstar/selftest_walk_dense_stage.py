@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""selftest_walk_dense_stage.py - offline selftest of Ignition's self-contained dense stage rebuild.
+
+No game, no bridge. Danger guarded: walk_look arrival 1 on ArchSmall (2026-12-14) ended NOT READY at decide
+because Ignition's walk_stage.json declared `loads: ["RM_Stage_{game}_dense"]` and ArchSmall's RM_Stage_ArchSmall_dense.rws
+(saved 2026-12-03) still named 3 classes removed in Ignition 0.2.0. Building RM_Stage_<game>_dense fresh at step 0
+of walk_stage.json's rebuild removes any dependency on a pre-existing per-game dense stage save across ArchBig,
+ArchSmall, Steve1, Steve2, and Steve3.
+"""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from unittest.mock import patch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+IGN = os.path.dirname(HERE)
+REPO = os.path.abspath(os.path.join(IGN, "..", "..", ".."))
+UTILS = os.path.join(REPO, "src", "RimMandrake", "Utils")
+RIMFLOW = os.path.join(REPO, "src", "RimMandrake", "rimflow")
+for _p in (HERE, os.path.join(IGN, "scenes"), UTILS, RIMFLOW):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+import dense  # noqa: E402
+import stage_map as SM  # noqa: E402
+import walk_stage as WS  # noqa: E402
+
+RESULTS = []
+
+
+def check(name, ok, detail=""):
+    RESULTS.append((name, ok))
+    print("%-4s %-70s %s" % ("PASS" if ok else "FAIL", name, "" if ok else str(detail)[:400]))
+
+
+class FakeBridge:
+    """In-memory RimBridge fake for walk_dense_stage.py."""
+
+    def __init__(self, states):
+        self.states = list(states)
+        self.calls = []
+        self.closed = False
+
+    def call(self, tool, args=None, check=True):
+        self.calls.append((tool, dict(args or {})))
+        if tool == "rimworld/get_game_info":
+            nxt = self.states.pop(0) if len(self.states) > 1 else self.states[0]
+            if isinstance(nxt, Exception):
+                raise nxt
+            return nxt
+        if tool == "rimworld/go_to_main_menu":
+            return {"success": True}
+        return {"success": True}
+
+    def close(self):
+        self.closed = True
+
+
+def check_walk_stage_config():
+    cfg = WS.load_config("Ignition")
+    rb = cfg.get("rebuild") or {}
+    steps = rb.get("steps") or []
+
+    for game in ("ArchBig", "ArchSmall", "Steve1", "Steve2", "Steve3"):
+        loads = WS.rebuild_loads(rb, game)
+        check("ignition_rebuild_loads_no_preexisting_save_" + game,
+              loads == [],
+              "expected [], got %r" % (loads,))
+
+    step0 = steps[0] if len(steps) >= 1 else {}
+    step1 = steps[1] if len(steps) >= 2 else {}
+    step2 = steps[2] if len(steps) >= 3 else {}
+    check("step0_runs_walk_dense_stage_with_no_loads",
+          step0.get("run") == "src/RimMandrake/Ignition/northstar/walk_dense_stage.py"
+          and "--game" in (step0.get("args") or [])
+          and step0.get("loads") == [],
+          repr(step0))
+    check("step1_runs_walk_turn_north_with_no_loads",
+          step1.get("run") == "src/RimMandrake/Utils/scene.py"
+          and "src/RimMandrake/Ignition/northstar/walk_turn_north.py" in (step1.get("args") or [])
+          and "--game" in (step1.get("args") or [])
+          and step1.get("loads") == [],
+          repr(step1))
+    check("step2_loads_ignition_0_1_0_walk",
+          step2 == {"load": "IGNITION_0.1.0_WALK"},
+          repr(step2))
+
+    rewritten = WS.on_game(rb, "Steve1")["steps"]
+    s0_args = rewritten[0].get("args") or [] if len(rewritten) >= 1 else []
+    s1_args = rewritten[1].get("args") or [] if len(rewritten) >= 2 else []
+    check("on_game_rewrites_game_flag_for_both_run_steps",
+          len(rewritten) >= 2
+          and "--game" in s0_args and s0_args[s0_args.index("--game") + 1] == "Steve1"
+          and "--game" in s1_args and s1_args[s1_args.index("--game") + 1] == "Steve1",
+          (s0_args, s1_args))
+
+    digest = WS.rebuild_digest(cfg, REPO)
+    check("rebuild_digest_is_nonempty",
+          bool(digest) and len(digest) == 64,
+          repr(digest))
+
+
+def check_walk_dense_stage_module():
+    try:
+        import walk_dense_stage as WDS
+    except ImportError as e:
+        check("walk_dense_stage_module_importable", False, str(e))
+        return
+    check("walk_dense_stage_module_importable", True)
+
+    # 1. Playing game (even with 1 map) is sent to Entry before stage_map.make runs;
+    #    transient bridge errors during menu transition are tolerated.
+    fb_play = FakeBridge([
+        {"success": True, "state": {"programState": "Playing", "longEventPending": False}},
+        RuntimeError("transient bridge drop while leaving map"),
+        {"success": True, "state": {"programState": "Playing", "longEventPending": True}},
+        {"success": True, "state": {"programState": "Entry", "longEventPending": False}},
+    ])
+    made = []
+
+    def fake_make(c, kind, size, save, say):
+        made.append((c, kind, size, save))
+        return 0
+
+    with patch.object(SM, "connect", return_value=fb_play), \
+         patch.object(SM, "make", side_effect=fake_make), \
+         patch.object(WDS.time, "sleep", return_value=None):
+        rc = WDS.main(["--game", "archsmall"])
+    tools = [t for t, _ in fb_play.calls]
+    check("playing_game_goes_to_main_menu_before_make",
+          rc == 0
+          and "rimworld/go_to_main_menu" in tools
+          and made == [(fb_play, "settlement", dense.DENSE_SIZE, "RM_Stage_ArchSmall_dense")]
+          and fb_play.closed,
+          (rc, tools, made, fb_play.closed))
+
+    # 2. Game already at Entry skips go_to_main_menu and normalizes --game case.
+    fb_entry = FakeBridge([
+        {"success": True, "state": {"programState": "Entry", "longEventPending": False}},
+    ])
+    made2 = []
+    with patch.object(SM, "connect", return_value=fb_entry), \
+         patch.object(SM, "make", side_effect=lambda c, k, s, sv, say: (made2.append((k, s, sv)) or 0)):
+        rc2 = WDS.main(["--game", "steve1"])
+    tools2 = [t for t, _ in fb_entry.calls]
+    check("entry_game_skips_main_menu_and_normalizes_game_name",
+          rc2 == 0
+          and "rimworld/go_to_main_menu" not in tools2
+          and made2 == [("settlement", 200, dense.dense_save("Steve1"))]
+          and fb_entry.closed,
+          (rc2, tools2, made2, fb_entry.closed))
+
+    # 3. stage_map.Stop closes bridge and returns its exit code.
+    fb_err = FakeBridge([
+        {"success": True, "state": {"programState": "Entry", "longEventPending": False}},
+    ])
+    with patch.object(SM, "connect", return_value=fb_err), \
+         patch.object(SM, "make", side_effect=SM.Stop(1, "simulated mapgen refusal")):
+        rc3 = WDS.main(["--game", "ArchSmall"])
+    check("stop_closes_bridge_and_propagates_exit_code",
+          rc3 == 1 and fb_err.closed,
+          (rc3, fb_err.closed))
+
+    # 4. Bridge connect failure returns exit 2 (COULD NOT LOOK).
+    with patch.object(SM, "connect", side_effect=ConnectionRefusedError("down")):
+        rc4 = WDS.main(["--game", "ArchSmall"])
+    check("connect_failure_returns_could_not_look_exit_2", rc4 == 2, rc4)
+
+    # 5. Unknown game name is refused before touching the bridge.
+    with patch.object(SM, "connect", side_effect=AssertionError("must not connect")):
+        rc5 = WDS.main(["--game", "NotARealGame"])
+    check("unknown_game_refused_before_bridge_connect", rc5 == 1, rc5)
+
+    # 6. Running walk_dense_stage.py directly in a clean subprocess resolves REPO/Utils/rimflow imports cleanly.
+    p = subprocess.run(
+        [sys.executable, os.path.join(HERE, "walk_dense_stage.py"), "--game", "NotARealGame"],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    check("standalone_subprocess_imports_and_refuses_unknown_game",
+          p.returncode == 1 and "REFUSED:" in p.stdout and "NotARealGame" in p.stdout and not p.stderr.strip(),
+          (p.returncode, p.stdout, p.stderr))
+
+
+def check_stays_green_stale_save_still_refused():
+    """Guard: walk_stage.check_loads must still refuse a save naming a removed class."""
+    d = tempfile.mkdtemp(prefix="ign_walk_dense_guard_")
+    try:
+        saves = os.path.join(d, "Saves")
+        os.makedirs(saves)
+        with open(os.path.join(saves, "RM_Stage_ArchSmall_dense.rws"), "w", encoding="utf-8") as f:
+            f.write(
+                "<savegame><meta><modIds><li>ludeon.rimworld</li></modIds></meta>"
+                "<game><components><li Class=\"RimMandrake.EnvironmentalHazards.RM_MapComponent_ThresholdSmokeColumn\" />"
+                "</components></game></savegame>"
+            )
+        caught = None
+        try:
+            WS.check_loads(["RM_Stage_ArchSmall_dense"], saves)
+        except WS.Stop as e:
+            caught = e
+        check("stays_green_check_loads_still_refuses_removed_class_save",
+              caught is not None and caught.code == WS.EX_FAULT
+              and "RM_MapComponent_ThresholdSmokeColumn" in caught.why,
+              str(caught))
+    finally:
+        shutil.rmtree(d)
+
+
+def main():
+    check_walk_stage_config()
+    check_walk_dense_stage_module()
+    check_stays_green_stale_save_still_refused()
+    bad = [n for n, ok in RESULTS if not ok]
+    print("selftest_walk_dense_stage: %s (%d of %d)" % (
+        "FAIL" if bad else "PASS", len(RESULTS) - len(bad), len(RESULTS)))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
