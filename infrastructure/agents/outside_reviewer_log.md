@@ -14326,3 +14326,18 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 56b658e2b -> 9ffa4db0b`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 3 left of 2697 matched`: `src/RimMandrake/Utils/selftest_account_plan.py`, `design/specs/2026-12-05-account-kill-carry-on/boundary.md`, `design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE selftest-account-plan (1 file)   Mon Dec 14 11:23:30 PST 2026
+- files: src/RimMandrake/Utils/selftest_account_plan.py
+- result: CLEAN
+- what: Read `selftest_account_plan.py` whole beside `2026-11-24-account-plan-one-file/boundary.md` and `account_plan.py`. Verified `boundary_check.py` (90 of 90 and 14 of 14 on `account-line-schedule`) and `style_door.py` (GREEN). Ran `selftest_account_plan.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (0 FAIL). Confirmed both new follower-status and retry-switch checks match `account_plan.py`. Temp-dir cleanup is already on `polish.md`. Found no broken promise, test gap, wrong claim, or waste. Marked clean.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+## SCAN_UNREAD_PIPELINE account-kill-carry-on-and-tick-carry (4 files)   Mon Dec 14 11:23:30 PST 2026
+- files: design/specs/2026-12-05-account-kill-carry-on/boundary.md, design/specs/2026-12-13-tick-carries-stopped-visit-on/boundary.md, src/RimMandrake/rimflow/stop_resume.py, src/RimMandrake/rimflow/selftest_account_kill_carry_on.py
+- result: PROBLEM
+- what: Read both boundary pages whole beside `stop_resume.py`, `detached_helper.py`, `control.py`, `account_plan_machines.py`, `maturation_dispatch.py`, `left_open_continue.py`, and their selftests. Found a Reason 1 broken promise (`an-account-end-kill-is-its-own-stop`) in `stop_resume.py`. Under `account-plan.timer` (`./acct pass`), `rm-detached-*-return`, and `rm-maturation-dispatch.timer` (`maturation_dispatch.py tick`), `stop_resume.scan` returned `[]` on `if not stops` before checking `own_stop`. On a following machine with no recent switch in `acct_log`, an escalated account-end kill was never parked or resumed. `carry_killed` then returned `none`, pausing the visit as `visit_unfinished`. Added failing tests in `selftest_account_kill_carry_on.py` first, plus a kept-clone check. Fixed `stop_resume.scan` to inspect `recent_records` for `own_stop` when `stops` is empty. Verified `selftest_account_kill_carry_on.py` (both seats), `selftest_stop_resume.py`, `selftest_carry_stopped_visit.py`, `boundary_check.py` (10 of 10 each), and `style_door.py` (GREEN). Published the fix as `116ce76b1bc7`, flagged `stop_resume.py`, and marked the other three files clean (`RESULT: 1 left of 2697 matched`).
+- landed: main 116ce76b1bc7 (code fix and test update); main (1 flag, 3 clean records, and this log entry)
+- machine: nothing
