@@ -661,6 +661,50 @@ class RangeTests(unittest.TestCase):
         self.assertEqual({name for action, name in game.calls if action in ('save', 'load')},
                          {'RM_Range_Example_DIAGNOSTIC'})
 
+    def test_selected_rehearsal_generates_only_its_explicit_slot(self):
+        from contextlib import nullcontext, redirect_stdout
+        from io import StringIO
+        from unittest.mock import patch
+        import json
+        import os
+        import range_live
+        from selftest_range_maps import ENV, LiveMapProtocol
+
+        session, configuration, prototype = LiveMapProtocol().driver()
+        driver_class = range_live.LibraryDriver
+
+        def driver_for(session, selected, **kwargs):
+            driver = driver_class(session, selected, **kwargs)
+            driver.module = prototype.module
+            driver.daylight = prototype.daylight
+            driver.defs = prototype.defs
+            return driver
+
+        with tempfile.TemporaryDirectory() as tmp:
+            record = Path(tmp) / 'rehearsal.json'
+            with (patch.dict(os.environ, ENV),
+                  patch('report_cards.live_gate', return_value={'state': 'OPEN'}),
+                  patch.object(range_live, 'config', return_value=configuration),
+                  patch.object(range_live, 'input_hash', return_value='current'),
+                  patch.object(range_live, 'record_path', return_value=record),
+                  patch.object(range_live, 'runtime_mod_list', return_value={'hash': 'list'}),
+                  patch.object(range_live, 'put_back_standalone_settings'),
+                  patch.object(range_live, 'empty_stage_reusable', return_value=True),
+                  patch.object(range_live, 'range_mods', return_value=[]),
+                  patch('scene.open', return_value=nullcontext(session)),
+                  patch('stage_map.empty_map'),
+                  patch.object(range_live, 'LibraryDriver', side_effect=driver_for),
+                  redirect_stdout(StringIO()) as output):
+                rc = range_live.main(['rehearse', 'Example', '--game', 'Steve1', '--scene', 'colony'])
+            self.assertEqual(rc, 0, output.getvalue())
+            diagnostic = json.loads(record.with_name('diagnostic.json').read_text())
+
+        self.assertEqual([call[1]['tile'] for call in session.calls
+                          if call[0] == 'jawa/world_tile_map_generate'], [456])
+        self.assertEqual(set(diagnostic['saved']['maps']), {'colony'})
+        self.assertEqual(set(diagnostic['staged']), {'colony'})
+        self.assertEqual([call[1] for call in session.calls if call[0] == 'read'], ['colony'])
+
     def test_changed_loaded_defs_refuse_before_old_load(self):
         from types import SimpleNamespace
         from unittest.mock import Mock

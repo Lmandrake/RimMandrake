@@ -41,6 +41,7 @@ class FixtureVisits(unittest.TestCase):
         original=self.incomplete();mutations=[]
         for state in ('SITE','UNRUN','PARTIAL'):mutations.append(lambda r,state=state:r.update(state=state))
         mutations += [lambda r:r.update(fingerprint='other'),lambda r:r.update(saved={}),lambda r:r.pop('staged'),lambda r:r['staged'].pop('burn'),lambda r:r['scenes'].pop('burn')]
+        mutations.append(lambda r: r['saved'].update(confirmed=False))
         for key in ('null','null_before_save','null_before_first_scene','null_after_final_load'):
             mutations.append(lambda r,key=key:r[key].update(state='SITE'))
         for value in (None,float('nan'),float('inf'),True,-1):mutations.append(lambda r,value=value:r['scenes']['burn'].update(wall_seconds=value))

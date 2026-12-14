@@ -75,6 +75,16 @@ class CheckAcceptance(unittest.TestCase):
                     self.assertEqual(L.read_gate(root,'Example',check=check)['state'],'REFUSED')
                 record['scenes']['burn']['readings']['c']=dict(value='PASS',evidence='actual permitted original native observation')
                 self.assertEqual(gate('check_ac')['state'],RC.GATE_OPEN)
+                record['fingerprint'] = 'old-global'
+                record['scene_fingerprints'] = {'quiet': 'quiet-current', 'burn': 'burn-old'}
+                hashes = {'quiet': 'quiet-current', 'burn': 'burn-current'}
+                with patch.object(L, 'scene_fingerprints', return_value=hashes):
+                    self.assertEqual(gate('check_a')['state'], RC.GATE_OPEN)
+                    self.assertEqual(gate('check_ac')['state'], RC.GATE_REFUSED)
+                    record['scene_fingerprints']['burn'] = 'burn-current'
+                    self.assertEqual(gate('check_ac')['state'], RC.GATE_OPEN)
+                record.pop('scene_fingerprints')
+                record['fingerprint'] = 'same'
                 # The real acceptance entry point gates all scenes of a check's deciding bars.
                 x,z,_,_=R.layout(spec()['scenes'])[1]['rect']
                 record['null_before_save'].update(state='SITE',interferers=["before downed: ['pawn']"],positions={'pawn':[x+1,z+1]})

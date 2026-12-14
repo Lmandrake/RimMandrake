@@ -178,14 +178,17 @@ class Preparation(unittest.TestCase):
             module=root/'src/Example/preparation.py';module.parent.mkdir(parents=True);module.write_text('import source_helper\ndef prepare(session,spec):return {}\n')
             helper=module.with_name('source_helper.py');helper.write_text('ORIGINAL=1\n')
             data=root/'source.json';data.write_text('{"sha":"first"}')
-            spec=dict(scenes=[],preparation=dict(module='src/Example/preparation.py',inputs=['source.json']))
+            secondary = root / 'source_metadata.json'
+            secondary.write_text('{"source": "second"}')
+            spec=dict(scenes=[],preparation=dict(module='src/Example/preparation.py',
+                                                 inputs=['source.json', secondary.name]))
             source=root/'src/RimMandrake';source.mkdir(parents=True)
             (source/'Utils').symlink_to(L.HERE,target_is_directory=True)
             (source/'bridgetools').symlink_to(L.HERE.parent/'bridgetools',target_is_directory=True)
             with patch.object(L,'HERE',source/'Utils'),patch.object(L,'local_mod_dirs',return_value=[]):
                 first=L.input_hash(root,'Example',spec)
                 self.assertEqual(first,L.input_hash(root,'Example',spec))
-                for file in (module,helper,data):
+                for file in (module, helper, data, secondary):
                     before=file.read_text();file.write_text(before+'\n')
                     self.assertNotEqual(first,L.input_hash(root,'Example',spec),file.name)
                     file.write_text(before)

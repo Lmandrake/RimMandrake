@@ -397,12 +397,18 @@ class LiveMapProtocol(unittest.TestCase):
             reply = original(tool, **args)
             if tool == 'jawa/calm_profile' and args['action'] == 'arm':
                 self.assertEqual(set(args['mapIds'].split(',')), {'1', '2'})
-                reply['mapIds'] = [session.current]
+                if wrong_field == 'mapIds':
+                    reply['mapIds'] = [session.current]
+                else:
+                    self.assertEqual(args['weatherExceptMapId'], 2)
+                    reply['weatherExceptMapId'] = 1
             return reply
 
-        with patch.object(session, '_call', side_effect=call):
-            with self.assertRaisesRegex(R.RangeFault, 'actual calm map/weather scope differs'):
-                driver.quiet(spec['scenes'][1])
+        scene = dict(spec['scenes'][1], disturbs=['weather'])
+        for wrong_field in ('mapIds', 'weatherExceptMapId'):
+            with self.subTest(wrong_field=wrong_field), patch.object(session, '_call', side_effect=call):
+                with self.assertRaisesRegex(R.RangeFault, 'actual calm map/weather scope differs'):
+                    driver.quiet(scene)
 
     def driver(self):
         import range_live
