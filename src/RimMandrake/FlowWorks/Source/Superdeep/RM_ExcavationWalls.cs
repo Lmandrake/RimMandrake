@@ -77,7 +77,8 @@ namespace RimMandrake.FlowWorks
 				{
 					if (material && BordersOpenCut(map, eng, c))
 					{
-						Collar(map, c, y - 0.001f);
+						// Stay strictly below SectionLayer_RMSheetWater (TerrainScatter + 0.0025f) so damp ground never Z-fights with Collar.
+						Collar(map, c, y - 0.002f);
 					}
 					if (scorch != null)
 					{
@@ -208,6 +209,7 @@ namespace RimMandrake.FlowWorks
 				float ew = RM_UnderLiquid.SideFace(ed);
 				if (relief)
 				{
+					lipDry = note == 0;
 					ReliefCell(map, eng, c, d, sp, south, sw, se, note == 0 || sheet, sc, y, ground != null);
 					continue;
 				}
@@ -353,6 +355,7 @@ namespace RimMandrake.FlowWorks
 		// upper floor at a lip gets a pale band; a fixed north-west sun casts each face's shadow onto the floor past its foot.
 
 		private readonly int[] win = new int[49];
+		private bool lipDry;
 
 		private void ReliefCell(Map map, RM_MapComponent_Excavation eng, IntVec3 c, int d, RM_PitReliefMath.StepPlan sp, int south, int sw, int se,
 			bool dry, float sc, float y, bool onGround)
@@ -389,7 +392,10 @@ namespace RimMandrake.FlowWorks
 			{
 				return;
 			}
-			LipBands(c, d, sp, south, sw, se, y + 0.0005f, onGround);
+			if (lipDry)
+			{
+				LipBands(c, d, sp, south, sw, se, y + 0.0005f, onGround);
+			}
 			FloorShadeStep(c, RM_PitReliefMath.StepFloorShade(d, onGround), sp, y + 0.0012f);
 			CastShadow(map, eng, c, d, sp, y + 0.0013f);
 		}
@@ -417,29 +423,8 @@ namespace RimMandrake.FlowWorks
 			}
 		}
 
-		private void SideFaceStep(Map map, RM_MapComponent_Excavation eng, IntVec3 c, RM_PitReliefMath.StepPlan sp, bool east, float y, float scorch)
+		private void SideFaceQuad(TerrainDef ground, IntVec3 c, Vector3[] q, float[] off, float full, bool east, int zTop, float scorch)
 		{
-			float full = east ? sp.R : sp.L, top = east ? sp.Rt : sp.Lt, hv = east ? sp.HvR : sp.HvL, t = sp.T;
-			Vector3[] q;
-			float[] off;
-			float cw = east ? sp.CneW : sp.CnwW, ch = east ? sp.CneH : sp.CnwH;
-			if (t <= 0f && cw > 0f)
-			{
-				// below a corner piece (a channel's mouth, RM_PitReliefMath.PlanStep): the strip starts along the piece's mitred foot
-				off = new[] { 0f, 0f, full, full };
-				q = new[] { At(c, 0f, 1f, y), At(c, 0f, ch, y), At(c, full, ch - Mathf.Min(cw, ch) * full / cw, y), At(c, full, 1f, y) };
-			}
-			else if (t <= 0f)
-			{
-				off = new[] { 0f, 0f, full, full };
-				q = new[] { At(c, 0f, 1f, y), At(c, 0f, 0f, y), At(c, full, 0f, y), At(c, full, 1f, y) };
-			}
-			else
-			{
-				// x in from the wall's edge: the upper part beside the north face (top wide, straight down by hv), the mitre, the strip
-				off = new[] { 0f, 0f, top, top, full, full };
-				q = new[] { At(c, 0f, 1f, y), At(c, 0f, 0f, y), At(c, top, 0f, y), At(c, top, hv, y), At(c, full, t, y), At(c, full, 1f, y) };
-			}
 			float[] frac = new float[q.Length];
 			for (int i = 0; i < q.Length; i++)
 			{
@@ -454,13 +439,54 @@ namespace RimMandrake.FlowWorks
 				System.Array.Reverse(q);
 				System.Array.Reverse(frac);
 			}
-			TerrainDef ground = RM_FaceMaterial.GroundBeside(map, eng, c, east ? c + IntVec3.East : c + IntVec3.West, out bool _);
 			Fan(RM_FaceMaterial.FaceMat(ground), q, null, false, c.z);
-			FaceShadeStep(q, frac, RM_PitReliefMath.StepK(east ? sp.Ze : sp.Zw), RM_PitReliefMath.FaceLight(east ? 2 : 1, sunHere), c.z);
+			FaceShadeStep(q, frac, RM_PitReliefMath.StepK(zTop), RM_PitReliefMath.FaceLight(east ? 2 : 1, sunHere), c.z);
 			if (scorch > 0f)
 			{
 				byte st = (byte)(255f * RM_WallFaceMath.FaceSoot(scorch, 0.3f, 0.5f));
 				Fan(RM_FaceMaterial.SootMat, Lift(q, 0.0007f), Uniform(q.Length, new Color32(255, 255, 255, st)), false, c.z);
+			}
+		}
+
+		private void SideFaceStep(Map map, RM_MapComponent_Excavation eng, IntVec3 c, RM_PitReliefMath.StepPlan sp, bool east, float y, float scorch)
+		{
+			float full = east ? sp.R : sp.L, top = east ? sp.Rt : sp.Lt, hv = east ? sp.HvR : sp.HvL, t = sp.T;
+			float cw = east ? sp.CneW : sp.CnwW, ch = east ? sp.CneH : sp.CnwH;
+			TerrainDef ground = RM_FaceMaterial.GroundBeside(map, eng, c, east ? c + IntVec3.East : c + IntVec3.West, out bool _);
+			int zTop = east ? sp.Ze : sp.Zw;
+			if (t <= 0f && cw > 0f)
+			{
+				// below a corner piece (a channel's mouth, RM_PitReliefMath.PlanStep): the strip starts along the piece's mitred foot
+				SideFaceQuad(ground, c,
+					new[] { At(c, 0f, 1f, y), At(c, 0f, ch, y), At(c, full, ch - Mathf.Min(cw, ch) * full / cw, y), At(c, full, 1f, y) },
+					new[] { 0f, 0f, full, full }, full, east, zTop, scorch);
+				return;
+			}
+			if (t <= 0f)
+			{
+				SideFaceQuad(ground, c,
+					new[] { At(c, 0f, 1f, y), At(c, 0f, 0f, y), At(c, full, 0f, y), At(c, full, 1f, y) },
+					new[] { 0f, 0f, full, full }, full, east, zTop, scorch);
+				return;
+			}
+			// Partition the stepped side face into convex quads so east-mirroring never produces a non-convex fan that culls or overdraws NorthFaceStep.
+			if (top > 1e-5f && hv > 1e-5f)
+			{
+				SideFaceQuad(ground, c,
+					new[] { At(c, 0f, hv, y), At(c, 0f, 0f, y), At(c, top, 0f, y), At(c, top, hv, y) },
+					new[] { 0f, 0f, top, top }, full, east, zTop, scorch);
+			}
+			if (t > hv + 1e-5f)
+			{
+				SideFaceQuad(ground, c,
+					new[] { At(c, 0f, t, y), At(c, 0f, hv, y), At(c, top, hv, y), At(c, full, t, y) },
+					new[] { 0f, 0f, top, full }, full, east, zTop, scorch);
+			}
+			if (t < 1f - 1e-5f)
+			{
+				SideFaceQuad(ground, c,
+					new[] { At(c, 0f, 1f, y), At(c, 0f, t, y), At(c, full, t, y), At(c, full, 1f, y) },
+					new[] { 0f, 0f, full, full }, full, east, zTop, scorch);
 			}
 		}
 
@@ -1534,6 +1560,11 @@ namespace RimMandrake.FlowWorks
 				return;
 			}
 			int dq = eng.HollowDepthAt(q);
+			// Do not darken a dug step's pale lip band with WetBandMat (St 1 dry 3 m strip east edge lip band).
+			if (dq > 0)
+			{
+				return;
+			}
 			RM_PitReliefMath.StepPlan qp = RM_PitReliefMath.PlanStep(dq, NeighbourLevel(map, eng, q + IntVec3.North, dq),
 				NeighbourLevel(map, eng, q + IntVec3.South, dq), NeighbourLevel(map, eng, q + IntVec3.West, dq),
 				NeighbourLevel(map, eng, q + IntVec3.East, dq), NeighbourLevel(map, eng, q + IntVec3.North + IntVec3.West, dq),

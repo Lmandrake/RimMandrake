@@ -791,10 +791,10 @@ namespace RimMandrake.FlowWorks
 					: new Cut(susp + "RM_SuspensionDeck_Timber", 256, 256, 26, 0, 230, 256),
 				PadTurn = steel ? 90f : 0f,
 				Moor = new Cut(Dir + "RM_DrawbridgePeg_" + peg, 256, 384, 0, 0, 256, 384),
-				MoorW = 0.225f,
-				MoorH = 0.3375f,
-				RingUp = (1f - PegRingYPx(peg) / 384f) * 0.3375f,
-				RingRight = (PegRingXPx(peg) / 256f - 0.5f) * 0.225f,
+				MoorW = 0.42f,
+				MoorH = 0.63f,
+				RingUp = (1f - PegRingYPx(peg) / 384f) * 0.63f,
+				RingRight = (PegRingXPx(peg) / 256f - 0.5f) * 0.42f,
 				// the material posts' 300 px (72..372) stand PostH; a taller look post is drawn whole at the same px scale
 				PostScale = (372f - top) / 300f,
 			};

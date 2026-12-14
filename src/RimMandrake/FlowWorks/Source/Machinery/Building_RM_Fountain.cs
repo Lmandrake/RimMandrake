@@ -282,6 +282,15 @@ namespace RimMandrake.FlowWorks.Machinery
 
 		private static Color Rgb(byte[] c, float a) => new Color(c[0] / 255f, c[1] / 255f, c[2] / 255f, a);
 
+		private bool HasSouthDitch()
+		{
+			if (!Spawned || Map == null) return false;
+			IntVec3 south = Position + IntVec3.South;
+			if (!south.InBounds(Map)) return false;
+			RM_MapComponent_Excavation eng = Map.GetComponent<RM_MapComponent_Excavation>();
+			return eng != null && eng.HollowDepthAt(south) > 0;
+		}
+
 		protected override void DrawAt(Vector3 drawLoc, bool flip = false)
 		{
 			base.DrawAt(drawLoc, flip);
@@ -314,7 +323,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			// the basin pools as the liquid's own surface
 			DrawPicture(c, y0, Picture(letter, "pool"), Rgb(look.SurfLight, 0.94f));
 			// the moving liquid
-			RM_FountainJetMath.Frame(jetQuads, Design, DrawnProfile.Kind, lastSupplyRatio, maxHeadCells, tick);
+			RM_FountainJetMath.Frame(jetQuads, Design, DrawnProfile.Kind, lastSupplyRatio, maxHeadCells, tick, HasSouthDitch());
 			float yRing = y0 + Altitudes.AltInc * 0.1f, yBody = y0 + Altitudes.AltInc * 0.2f, yCore = y0 + Altitudes.AltInc * 0.3f,
 				yPiece = y0 + Altitudes.AltInc * 0.4f;
 			foreach (RM_FountainJetMath.Quad q in jetQuads)

@@ -1,7 +1,7 @@
 {
   "mod": "FlowWorks",
   "why": "Written 2026-12-11 for FlowWorks 0.2.0 at stage pre_human. The map is the 250 x 250 walk map of src/RimMandrake/FlowWorks/northstar/walk_map.py (97 stations, each with its own sign book; station numbers here are the map's). This file lists the stations that show a bar new in 0.2.0 (the older stations he passed in 0.1.0 and that no 0.2.0 bar touches are on the map and not listed). Rebuild: stage_walk_save.py copies the calm test site, runs the map builder under save_guard and saves FLOWWORKS_0.2.0_WALK_STAGED; the load step then reads it back. Station rects are the plan's (selftest_walk_map.py checks this file against it). Bars the map cannot show by a look are listed in walk_principles.NOT_ON_THE_WALK.",
-  "save": "FLOWWORKS_0.2.0_WALK_REBUILT_20261214_R2",
+  "save": "FLOWWORKS_0.2.0_WALK_REBUILT_20261214_R4",
   "rebuild": {
     "steps": [
       {
@@ -425,7 +425,7 @@
         "inv_bridges",
         "steel_bridge_pawn_planted"
       ],
-      "look": "A steel bridge over a 4 m pit; one colonist on the pit floor south of the deck, one on the ground west of the bridge. Order the one in the pit to its north end and the other to the ground east of the bridge; unpause. The pit edge is one thin black line. The pit is lit by the game's own sun; Abby's long slanting shadow is the base game's under a low sun.",
+      "look": "A steel bridge over a 4 m pit; one colonist on the pit floor south of the deck, one on the ground west of the bridge. Order the one in the pit to its north end and the other to the ground east of the bridge; unpause. The pit edge is one thin black line. The pit is lit by the game's own sun; the west colonist's long slanting shadow is the base game's under a low sun, and the pit colonist casts no ground shadow by design.",
       "test_now": "NEW in 0.2.0: a colonist crossing a steel bridge now stands on its deck, the near railing covering her legs; each look has its own cable."
     },
     {
@@ -524,7 +524,7 @@
       "bars": [
         "hidden_body_shows_still_sign"
       ],
-      "look": "A pit with 2 m of tar holding a dead colonist, a dead muffalo and a living colonist; beside it a pit of clear water with a dead colonist. Look at the still signs over the bodies in the tar, the living colonist's own sign, and the body in clear water.",
+      "look": "A pit with 2 m of opaque near-black tar holding a dead colonist, a dead muffalo and a living colonist; beside it a pit of clear water with a dead colonist. Look at the still signs over the bodies in the tar, the living colonist's own sign, and the body in clear water.",
       "test_now": "NEW in 0.2.0: a body under tar now shows a still sign."
     },
     {
@@ -539,7 +539,7 @@
       "bars": [
         "pipe_follows_pit_floor_and_wall"
       ],
-      "look": "A pumped pipe on the ground between two tanks, crossing a 1 m pit with a 2 m cut under the pipe. Look at the pipe in the pit. Unpause for a while: the far tank gains water.",
+      "look": "A pumped pipe on the ground between two tanks, crossing a 1 m pit with a 2 m cut under the pipe. Look at the pipe in the pit. Unpause for a while: the far tank gains water. The inner 2 m cut carries a pale step lip band inside its black edge, and Scrapper pipes carry occasional repair clamps.",
       "test_now": "NEW in 0.2.0: a pipe across a dug pit now follows the wall and floor and keeps carrying liquid. Inspect the pipe: its text names the liquid on its pipe network."
     },
     {
@@ -590,7 +590,7 @@
       "bars": [
         "fountain_liquid_reads_by_motion"
       ],
-      "look": "Four fountains, each fed by its own tank (north-west to south-east: water, chemfuel, green slime, tar). Unpause for a moment and compare how each jet moves.",
+      "look": "Four fountains, each fed by its own tank (north-west to south-east: water, chemfuel, green slime, tar). Unpause for a moment and compare how each jet moves. Scrapper pipes carry occasional repair clamps, and Scrapper power cords use colour-taped salvage cable.",
       "test_now": "NEW in 0.2.0: a fountain's liquid now reads by its motion: clear water, thin chemfuel, clumped mucus, oozing tar. Inspect a fountain: its text names the liquid on its pipe network.",
       "open": [
         "Fountain water art (sprinkles, the triangular pour) waits for your pick of options."

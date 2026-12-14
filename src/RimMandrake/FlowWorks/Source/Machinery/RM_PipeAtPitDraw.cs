@@ -25,8 +25,8 @@ namespace RimMandrake.FlowWorks.Machinery
 		private static readonly Dictionary<(Material, int), Material> shaded = new Dictionary<(Material, int), Material>();
 		private static readonly Vector2[] uvs = new Vector2[4];
 
-		/// <summary>The fitting band: its length along the pipe and how much wider than the bore it is drawn.</summary>
-		private const float FittingLength = 0.14f, FittingGirth = 1.45f;
+		/// <summary>The fitting band: slim collar hugging the bore rather than an oversized dark square.</summary>
+		private const float FittingLength = 0.09f, FittingGirth = 0.95f;
 
 		private static bool Prefix(SectionLayer layer, Thing thing, float extraRotation)
 		{

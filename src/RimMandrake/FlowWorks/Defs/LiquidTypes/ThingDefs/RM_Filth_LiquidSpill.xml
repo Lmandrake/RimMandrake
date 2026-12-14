@@ -33,4 +33,52 @@
       </placementMask>
     </filth>
   </ThingDef>
+
+  <ThingDef ParentName="BaseFilth">
+    <defName>RM_Filth_ChemfuelSpill</defName>
+    <label>spilled chemfuel</label>
+    <description>Amber chemfuel that splashed or drained onto the ground.</description>
+    <statBases>
+      <Beauty>-12</Beauty>
+      <Cleanliness>-4</Cleanliness>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Filth/Spatter</texPath>
+      <color>(195, 150, 58, 155)</color>
+    </graphicData>
+    <filth>
+      <disappearsInDays>6~10</disappearsInDays>
+      <rainWashes>true</rainWashes>
+      <cleaningWorkToReduceThickness>50</cleaningWorkToReduceThickness>
+      <canFilthAttach>true</canFilthAttach>
+      <cleaningSound>Interact_CleanFilth_Fluid</cleaningSound>
+      <placementMask>
+        <li>Unnatural</li>
+      </placementMask>
+    </filth>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseFilth">
+    <defName>RM_Filth_SlimeGreenSpill</defName>
+    <label>spilled green slime</label>
+    <description>Thick green slime that splashed or drained onto the ground.</description>
+    <statBases>
+      <Beauty>-14</Beauty>
+      <Cleanliness>-5</Cleanliness>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Filth/Spatter</texPath>
+      <color>(76, 158, 52, 170)</color>
+    </graphicData>
+    <filth>
+      <disappearsInDays>6~10</disappearsInDays>
+      <rainWashes>true</rainWashes>
+      <cleaningWorkToReduceThickness>55</cleaningWorkToReduceThickness>
+      <canFilthAttach>true</canFilthAttach>
+      <cleaningSound>Interact_CleanFilth_Fluid</cleaningSound>
+      <placementMask>
+        <li>Unnatural</li>
+      </placementMask>
+    </filth>
+  </ThingDef>
 </Defs>

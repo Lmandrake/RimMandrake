@@ -501,8 +501,8 @@ namespace RimMandrake.FlowWorks.Machinery
 		/// <summary>Riser strokes are printed in this many steps, each shaded at its own height, so the climb reads as a wall.</summary>
 		public const int RiserSteps = 3;
 
-		/// <summary>A fitting's shade against the pipe's at its point: a darker band reads as a joint.</summary>
-		public const float FittingShade = 0.68f;
+		/// <summary>A fitting's shade against the pipe's at its point: a subtly darker collar reads as a joint without going flat black.</summary>
+		public const float FittingShade = 0.84f;
 
 		/// <summary>The pipe's shade at a height in notches below ground: 1 on the ground, DarkenFactor on a dug floor.</summary>
 		public static float ShadeAt(float heightNotches)

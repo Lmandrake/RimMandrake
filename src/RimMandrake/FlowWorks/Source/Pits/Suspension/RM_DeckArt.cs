@@ -39,9 +39,9 @@ namespace RimMandrake.FlowWorks.Pits
 		public float hangerPitch = 0.5f;
 		public float hangerFactor = 0.45f;
 		/// <summary>Where a backstay lands behind its post, as a share of the post's distance out from the centre line.</summary>
-		public float backstayOut = 0.9f;
+		public float backstayOut = 0.72f;
 		/// <summary>Where a backstay lands behind the anchor square's centre (cells), and how high (a bollard's head).</summary>
-		public float backstayBack = 0.42f;
+		public float backstayBack = 0.39f;
 		public float backstayFootH = 0.04f;
 		/// <summary>RIMMANDRAKE_REDRAW_ROPE_BRIDGE_AS_ROPES_AND_SPARSE_SLATS: a railed square draws rope netting (diagonals this
 		/// far apart, cells along the run) between the side rope and the hand rope, in place of the railing picture. 0: none.</summary>
@@ -376,7 +376,7 @@ namespace RimMandrake.FlowWorks.Pits
 			foreach (EndRun run in e.runs)
 			{
 				runs.Add((new Vector3((float)run.px, 0f, (float)run.pz), (float)run.h, new Vector3((float)run.qx, 0f, (float)run.qz),
-					(float)run.g, (float)run.w, RM_SuspensionMath.RopeOverPawns(sideZ, run.s == 0 ? -1f : 1f)));
+					(float)run.g, (float)run.w, run.k != EndRunKind.Hanger && RM_SuspensionMath.RopeOverPawns(sideZ, run.s == 0 ? -1f : 1f)));
 			}
 			// posts: upright, rising north from the foot, the northern one first so the southern one covers it
 			if (post != null)
@@ -386,7 +386,7 @@ namespace RimMandrake.FlowWorks.Pits
 				foreach (Vector3 p in feet[0].z >= feet[1].z ? feet : new[] { feet[1], feet[0] })
 				{
 					Vector3 at = p;
-					at.z += H * 1.06f * 0.5f - 0.02f;
+					at.z += H * 1.06f * 0.5f + 0.02f;
 					at.y = postY;
 					postY += Altitudes.AltInc * 0.1f;
 					Printer_Plane.PrintPlane(layer, at, new Vector2(pw, H * 1.06f), post);

@@ -30,7 +30,7 @@ namespace RimMandrake.FlowWorks.Pits
 		public int fan = 1;
 		public bool doubled;
 		public double sagLow = 0.22, hangerPitch = 0.5, hangerFactor = 0.45;
-		public double backstayOut = 0.9, backstayBack = 0.42, backstayFootH = 0.04;
+		public double backstayOut = 0.72, backstayBack = 0.39, backstayFootH = 0.04;
 	}
 
 	/// <summary>The posts and cables one end of a bridge or jetty draws: the two post feet (the posts stand upright on them,
@@ -89,7 +89,7 @@ namespace RimMandrake.FlowWorks.Pits
 				{
 					px = e.footX[s], pz = e.footZ[s], h = H,
 					qx = backX + sideX * off * x.backstayOut * sg, qz = backZ + sideZ * off * x.backstayOut * sg, g = x.backstayFootH,
-					w = x.cableThick * 0.8, s = s, k = EndRunKind.Backstay,
+					w = x.cableThick, s = s, k = EndRunKind.Backstay,
 				});
 			}
 			if (!cables)

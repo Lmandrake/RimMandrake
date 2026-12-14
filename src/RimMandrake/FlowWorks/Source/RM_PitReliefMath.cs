@@ -898,15 +898,20 @@ namespace RimMandrake.FlowWorks
 			return lit <= 0f ? 0f : (lit >= 1f ? 1f : lit);
 		}
 
+		private static readonly double FixedAmbientRatio = WallAmbient / (Ambient + Direct * Math.Sin(Elevation(FixedSun)));
+
 		/// <summary>A face's light against a lit floor under <paramref name="sun"/>: the sky light a wall always sees, plus the sun's
-		/// direct light by its facing, times the strength. At strength 0 every face draws as a face in shade.</summary>
+		/// direct light by its facing, times the strength. At strength 0 every face draws as a face in shade. Capped at
+		/// <see cref="FixedAmbientRatio"/> so a shaded face (dot &lt;= 0) stays &lt; 1 at low morning/evening sun elevations
+		/// instead of lifting into lit white ShadeMat.</summary>
 		public static float FaceLight(int facing, PitSun sun)
 		{
 			double e = Elevation(sun), ce = Math.Cos(e);
 			double sx = ce * sun.Dx, sy = -ce * sun.Dy, sz = Math.Sin(e);
 			double nx = facing == 1 ? 1.0 : (facing == 2 ? -1.0 : 0.0), ny = facing == 0 ? -1.0 : 0.0;
 			double flat = Ambient + Direct * sz;
-			return (float)((WallAmbient + Direct * Clamp01(sun.Strength) * Math.Max(0.0, nx * sx + ny * sy)) / flat);
+			double amb = Math.Min(WallAmbient / flat, FixedAmbientRatio);
+			return (float)(amb + Direct * Clamp01(sun.Strength) * Math.Max(0.0, nx * sx + ny * sy) / flat);
 		}
 
 		/// <summary>The black alpha of a full cast shadow under <paramref name="sun"/> (0 at strength 0).</summary>

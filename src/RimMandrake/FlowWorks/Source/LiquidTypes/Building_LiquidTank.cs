@@ -267,18 +267,19 @@ namespace RimMandrake.FlowWorks.LiquidTypes
             glassSheenMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.95f, 0.98f, 1.00f, 0.24f));
             tubeEdgeShadeMat ??= SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.04f, 0.04f, 0.05f, 0.34f));
             float y = drawLoc.y + Altitudes.AltInc * 1.5f;
+            float dy = Altitudes.AltInc * 0.05f;
             Vector3 framePos = new Vector3(drawLoc.x + q.OffsetX, y, drawLoc.z + q.OffsetZ);
-            // dark recessed seat behind the metal bezel, plus top/bottom mounting caps so the gauge reads as fitted into the shell
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y - 0.0008f, framePos.z - 0.008f), Quaternion.identity,
-                new Vector3(q.FrameWidth + 0.075f, 1f, q.FrameHeight + 0.075f)), bezelShadowMat, 0);
+            // dark recessed seat behind the metal bezel, plus flush top/bottom mounting caps so the gauge reads as fitted into the shell
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y - dy * 2f, framePos.z - 0.006f), Quaternion.identity,
+                new Vector3(q.FrameWidth + 0.07f, 1f, q.FrameHeight + 0.07f)), bezelShadowMat, 0);
             // the bezel in the look's metal (art_source/NextArt_2026-11-29/g6_tank_gauge.py METAL), so the window reads as fitted
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y - 0.0005f, framePos.z), Quaternion.identity,
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y - dy, framePos.z), Quaternion.identity,
                 new Vector3(q.FrameWidth + 0.05f, 1f, q.FrameHeight + 0.05f)), BezelMat(look), 0);
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(framePos, Quaternion.identity, new Vector3(q.FrameWidth, 1f, q.FrameHeight)), gaugeFrameMat, 0);
             if (q.FillHeight > 0.002f)
             {
                 float fillZ = framePos.z - (q.FrameHeight - q.FillHeight) * 0.5f;
-                Vector3 fillPos = new Vector3(framePos.x, y + 0.001f, fillZ);
+                Vector3 fillPos = new Vector3(framePos.x, y + dy, fillZ);
                 Material fillMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(q.R, q.G, q.B, q.A));
                 Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(fillPos, Quaternion.identity, new Vector3(q.FrameWidth * 0.76f, 1f, q.FillHeight)), fillMat, 0);
                 // the lit surface line at the level (g6 design: "the liquid below its level with a lit surface line"): a dark
@@ -286,28 +287,29 @@ namespace RimMandrake.FlowWorks.LiquidTypes
                 float topZ = framePos.z - q.FrameHeight * 0.5f + q.FillHeight;
                 Color lit = Color.Lerp(new Color(q.R, q.G, q.B), Color.white, 0.55f);
                 lit.a = 0.95f;
-                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.002f, topZ - 0.014f), Quaternion.identity,
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + dy * 2f, topZ - 0.014f), Quaternion.identity,
                     new Vector3(q.FrameWidth * 0.76f, 1f, 0.028f)), SolidColorMaterials.SimpleSolidColorMaterial(lit), 0);
             }
             // cylindrical glass shading: dark inner-edge bands along west/east/top/bottom walls + specular highlight strip
             float edgeW = Mathf.Max(0.014f, q.FrameWidth * 0.14f);
             float edgeH = Mathf.Max(0.022f, q.FrameHeight * 0.08f);
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x - q.FrameWidth * 0.5f + edgeW * 0.5f, y + 0.0023f, framePos.z), Quaternion.identity,
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x - q.FrameWidth * 0.5f + edgeW * 0.5f, y + dy * 3f, framePos.z), Quaternion.identity,
                 new Vector3(edgeW, 1f, q.FrameHeight)), tubeEdgeShadeMat, 0);
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x + q.FrameWidth * 0.5f - edgeW * 0.5f, y + 0.0023f, framePos.z), Quaternion.identity,
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x + q.FrameWidth * 0.5f - edgeW * 0.5f, y + dy * 3f, framePos.z), Quaternion.identity,
                 new Vector3(edgeW, 1f, q.FrameHeight)), tubeEdgeShadeMat, 0);
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.0024f, framePos.z + q.FrameHeight * 0.5f - edgeH * 0.5f), Quaternion.identity,
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + dy * 3.5f, framePos.z + q.FrameHeight * 0.5f - edgeH * 0.5f), Quaternion.identity,
                 new Vector3(q.FrameWidth, 1f, edgeH)), tubeEdgeShadeMat, 0);
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.0024f, framePos.z - q.FrameHeight * 0.5f + edgeH * 0.5f), Quaternion.identity,
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + dy * 3.5f, framePos.z - q.FrameHeight * 0.5f + edgeH * 0.5f), Quaternion.identity,
                 new Vector3(q.FrameWidth, 1f, edgeH)), tubeEdgeShadeMat, 0);
             float sheenW = Mathf.Max(0.020f, q.FrameWidth * 0.18f);
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x - q.FrameWidth * 0.24f, y + 0.0025f, framePos.z), Quaternion.identity,
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x - q.FrameWidth * 0.24f, y + dy * 4f, framePos.z), Quaternion.identity,
                 new Vector3(sheenW, 1f, q.FrameHeight * 0.88f)), glassSheenMat, 0);
-            float capH = 0.035f;
-            float capW = q.FrameWidth + 0.06f;
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.0028f, framePos.z + q.FrameHeight * 0.5f + capH * 0.35f), Quaternion.identity,
+            // Flush dark metal end caps tucked cleanly inside the bezel silhouette (no protruding rust block above the gauge).
+            float capH = 0.024f;
+            float capW = q.FrameWidth + 0.05f;
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + dy * 5f, framePos.z + q.FrameHeight * 0.5f + capH * 0.5f), Quaternion.identity,
                 new Vector3(capW, 1f, capH)), CapMat(look), 0);
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + 0.0028f, framePos.z - q.FrameHeight * 0.5f - capH * 0.35f), Quaternion.identity,
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(new Vector3(framePos.x, y + dy * 5f, framePos.z - q.FrameHeight * 0.5f - capH * 0.5f), Quaternion.identity,
                 new Vector3(capW, 1f, capH)), CapMat(look), 0);
         }
 
@@ -322,7 +324,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
                 Color c = key == "Industrial" ? new Color32(86, 90, 96, 255)
                     : key == "Modern" ? new Color32(196, 200, 204, 255)
                     : key == "Futuristic" ? new Color32(236, 240, 244, 255)
-                    : new Color32(122, 82, 52, 255);
+                    : new Color32(66, 48, 36, 255);
                 m = SolidColorMaterials.SimpleSolidColorMaterial(c);
                 bezelMats[key] = m;
             }
@@ -337,7 +339,7 @@ namespace RimMandrake.FlowWorks.LiquidTypes
                 Color c = key == "Industrial" ? new Color32(54, 58, 64, 255)
                     : key == "Modern" ? new Color32(128, 134, 140, 255)
                     : key == "Futuristic" ? new Color32(160, 170, 180, 255)
-                    : new Color32(78, 50, 32, 255);
+                    : new Color32(52, 36, 26, 255);
                 m = SolidColorMaterials.SimpleSolidColorMaterial(c);
                 capMats[key] = m;
             }

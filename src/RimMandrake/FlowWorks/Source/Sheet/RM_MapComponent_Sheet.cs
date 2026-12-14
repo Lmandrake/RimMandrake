@@ -1280,6 +1280,12 @@ namespace RimMandrake.FlowWorks.Sheet
 		internal State ProofState => state;
 		internal World ProofWorld => world;
 		internal RM_FilmMath.Cause[] ProofFilmCause => filmCause;
+		internal RM_FilmMath.Cause CauseAt(IntVec3 c)
+		{
+			if (filmCause == null || !c.InBounds(map)) return RM_FilmMath.Cause.None;
+			int idx = map.cellIndices.CellToIndex(c);
+			return idx >= 0 && idx < filmCause.Length ? filmCause[idx] : RM_FilmMath.Cause.None;
+		}
 		internal Params ProofParams { get { Ensure(); return prm; } }
 
 		/// <summary>CANAL_OVERFLOW round 4 diag: TicksGame of the last kernel pulse (not saved: -1 until the first pulse after a

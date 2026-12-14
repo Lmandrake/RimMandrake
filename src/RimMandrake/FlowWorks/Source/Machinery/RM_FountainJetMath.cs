@@ -146,7 +146,7 @@ namespace RimMandrake.FlowWorks.Machinery
 		public static readonly Design C = new Design
 		{
 			Key = 'C', Wcx = 129, Wcy = 252, Wa = 100, Wb = 50, Spring = new float[] { 130, 92, 13 },
-			Relief = new Stream { Kind = StreamKind.Jet, Ox = 130, Oy = 96, Vz = 275, ZLand = -12f, Width = 5f, Land = Landing.Bowl, Sid = 3, StartsAbove = 1f },
+			Relief = new Stream { Kind = StreamKind.Jet, Ox = 130, Oy = 96, Vz = 275, ZLand = -12f, Width = 5f, Land = Landing.Bowl, Sid = 3, StartsAbove = 0.25f },
 			Streams = new[]
 			{
 				new Stream { Kind = StreamKind.Path, Ox = 130, Oy = 96, Width = 14f, Sid = 1, Path = new float[]
@@ -223,7 +223,7 @@ namespace RimMandrake.FlowWorks.Machinery
 
 		/// <summary>The whole frame at this tick: the pieces of liquid to draw, in canvas pixels. Reads only (tick mod the
 		/// period), the design, the liquid, the flow drawn (the supply ratio; 1 = full) and the player's maximum head.</summary>
-		public static List<Quad> Frame(List<Quad> into, FountainDesign design, FountainMotionKind kind, float flow, float maxHeadCells, int tick)
+		public static List<Quad> Frame(List<Quad> into, FountainDesign design, FountainMotionKind kind, float flow, float maxHeadCells, int tick, bool spillToDitch = false)
 		{
 			into ??= new List<Quad>();
 			into.Clear();
@@ -237,7 +237,7 @@ namespace RimMandrake.FlowWorks.Machinery
 			{
 				int i0 = into.Count;
 				if (st.Kind == StreamKind.Path) PathStream(into, d, st, lq, flow, t);
-				else if (st.Kind == StreamKind.Spill) Outlet(into, d, st, lq, flow, t);
+				else if (st.Kind == StreamKind.Spill) Outlet(into, d, st, lq, flow, t, spillToDitch);
 				else BallisticStream(into, d, st, lq, flow, maxHeadCells, t);
 				Tag(into, i0, st.Kind);
 			}
@@ -497,7 +497,7 @@ namespace RimMandrake.FlowWorks.Machinery
 				for (int i = 0; i < n; i++)
 				{
 					float h1 = (float)Hash01(kn, st.Sid, i, 31), h2 = (float)Hash01(kn, st.Sid, i, 32);
-					float vx = (h1 - 0.5f) * 2f * st.Width * 2.2f;
+					float vx = (h1 - 0.5f) * 2f * st.Width * 1.0f;
 					float vz = 40f + 80f * h2 * (1f - lq.Theta);
 					float z = vz * age - 0.5f * G * age * age;
 					if (z >= -0.5f) Add(q, QuadKind.Blob, x + vx * age, y - z + 2f, rr, 0f, rr, rr, col);
@@ -505,10 +505,12 @@ namespace RimMandrake.FlowWorks.Machinery
 			}
 		}
 
-		private static void Outlet(List<Quad> q, Design d, Stream st, Look lq, float supply, float t)
+		private static void Outlet(List<Quad> q, Design d, Stream st, Look lq, float supply, float t, bool spillToDitch)
 		{
-			// the notch feeds a single tapering sheet, with a narrow point and splash at its foot
-			float end = FlightTime(0f, st.ZLand);
+			// the notch feeds a single tapering sheet, with a narrow point and splash at its foot; when a ditch lies directly
+			// south (py >= 384), extend the fall cleanly across the rim into the ditch water instead of stopping short on dirt
+			float zLand = spillToDitch ? Math.Min(st.ZLand, -(402f - st.Oy)) : st.ZLand;
+			float end = FlightTime(0f, zLand);
 			const int n = 15;
 			var xs = new float[n]; var ys = new float[n]; var ws = new float[n];
 			float forward = st.Vy * (float)Math.Sqrt(supply) * lq.VScale;

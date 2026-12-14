@@ -740,14 +740,14 @@ namespace RimMandrake.FlowWorks.SelfTest
                     DrawbridgeArtPaths.FrameArt art = DrawbridgeArtPaths.Frame(timber ? SuspensionTier.Timber : SuspensionTier.Steel, timber ? "Modern" : point.Item1);
                     Assert(art.Moor.Path == DrawbridgeArtPaths.Dir + "RM_DrawbridgePeg_" + point.Item1,
                         "the far bank uses its own material/style ring peg: " + point.Item1);
-                    Assert(Math.Abs(art.MoorW - 0.225) < 1e-6 && Math.Abs(art.MoorH - 0.3375) < 1e-6,
+                    Assert(Math.Abs(art.MoorW - 0.42) < 1e-6 && Math.Abs(art.MoorH - 0.63) < 1e-6,
                         "the whole peg canvas has uniform scale");
                     Assert(art.Moor.U0 == 0 && art.Moor.V0 == 0 && art.Moor.U1 == 1 && art.Moor.V1 == 1,
                         "the full dedicated peg picture is drawn");
                     Assert(rightField != null, "the off-centre Scrapper ring needs a horizontal print offset");
                     double right = Convert.ToDouble(rightField.GetValue(art));
-                    double ringUp = (1 - point.Item3 / 384) * 0.3375;
-                    double ringRight = (point.Item2 / 256 - 0.5) * 0.225;
+                    double ringUp = (1 - point.Item3 / 384) * 0.63;
+                    double ringRight = (point.Item2 / 256 - 0.5) * 0.42;
                     Assert(Math.Abs(art.RingUp - ringUp) < 1e-6 && Math.Abs(right - ringRight) < 1e-6,
                         "the peg print uses its measured ring, including horizontal offset: " + point.Item1);
                     foreach (var ring in new[] { new DrawbridgeFrameMath.P { X = -3, Z = 7 }, new DrawbridgeFrameMath.P { X = 12, Z = -4 } })

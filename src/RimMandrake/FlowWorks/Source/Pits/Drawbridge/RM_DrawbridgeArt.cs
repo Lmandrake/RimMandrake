@@ -341,10 +341,12 @@ namespace RimMandrake.FlowWorks.Pits
 			Vector3 o = Lip(r, l, step);
 			int length = l.Span.Length;
 			double deg = DrawbridgeLeafPose.AngleDegrees(step.x, step.z, (double)l.progress / full);
-			float y = AltitudeLayer.PawnUnused.AltitudeFor() + Altitudes.AltInc;
+			float y = AltitudeLayer.PawnState.AltitudeFor();
+			bool steel = RM_DrawbridgeMath.IsSteel(r.tier);
 			bool farBank = l.hingeAtFirst ? l.last == r.length - 2 : l.first == 1;   // a tip that meets another leaf moors to nothing
 			for (int sgn = -1; sgn <= 1; sgn += 2)
 			{
+				DrawbridgeFrameMath.P sheave = DrawbridgeFrameMath.Sheave(step.x, step.z, side.x, side.z, r.width, sgn);
 				if (w != null)
 				{
 					Vector3 c = w.TrueCenter() - o;
@@ -356,12 +358,52 @@ namespace RimMandrake.FlowWorks.Pits
 					{
 						Line(o, pts[i], pts[i + 1], mat, mesh, tile, y);
 					}
+					DrawPulley(o, sheave, steel, y + Altitudes.AltInc * 0.1f);
 				}
 				if (farBank && DrawbridgeFrameMath.Hitch(step.x, step.z, side.x, side.z, r.width, length, sgn, deg, out DrawbridgeFrameMath.P a, out DrawbridgeFrameMath.P b))
 				{
 					Line(o, a, b, mat, mesh, tile, y);
 				}
 			}
+		}
+
+		private static Material pulleyTimberMat, pulleySteelMat;
+
+		private static Material PulleyMat(bool steel)
+		{
+			Material m = steel ? pulleySteelMat : pulleyTimberMat;
+			if (m != null) return m;
+			const int S = 32;
+			var tex = new Texture2D(S, S, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+			Color rim = new Color(0.14f, 0.12f, 0.10f, 1f);
+			Color wheel = steel ? new Color(0.46f, 0.48f, 0.50f, 1f) : new Color(0.56f, 0.42f, 0.24f, 1f);
+			Color hub = new Color(0.24f, 0.22f, 0.20f, 1f);
+			for (int ix = 0; ix < S; ix++)
+			{
+				for (int iz = 0; iz < S; iz++)
+				{
+					float dx = (ix + 0.5f) / S * 2f - 1f, dz = (iz + 0.5f) / S * 2f - 1f;
+					float dist = Mathf.Sqrt(dx * dx + dz * dz);
+					Color c = dist > 0.92f ? Color.clear
+						: dist > 0.72f ? rim
+						: dist > 0.30f ? wheel
+						: hub;
+					tex.SetPixel(ix, iz, c);
+				}
+			}
+			tex.Apply();
+			m = MaterialPool.MatFrom(new MaterialRequest(tex, ShaderDatabase.Cutout, Color.white));
+			if (steel) pulleySteelMat = m;
+			else pulleyTimberMat = m;
+			return m;
+		}
+
+		private static void DrawPulley(Vector3 o, DrawbridgeFrameMath.P sheave, bool steel, float y)
+		{
+			Material m = PulleyMat(steel);
+			if (m == null) return;
+			Vector3 pos = new Vector3(o.x + (float)sheave.X, y, o.z + (float)sheave.Z);
+			Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(0.16f, 1f, 0.16f)), m, 0);
 		}
 
 		/// <summary>Where a hauling line meets this winch house's drum (DrawbridgeWinchDrums, per picture and facing), the winch's

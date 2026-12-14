@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "08f3b1e72fb285d5e8cc7e7ed610e199435a695d18df3ad2802f573075e95126",
+  "body_sha256": "a5ecb6521fb325bd11210185deb9c1ecc6759aec35983e73203b7bdb1ecc0d0d",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905894,
@@ -63,6 +63,7 @@
    "HOLDER.run-1796977593": 1504,
    "HOLDER.run-1797015734": 4388,
    "HOLDER.run-1797227939": 1476,
+   "HOLDER.run-1797265806": 1545,
    "JUDGE.judge-1794833810": 53964,
    "JUDGE.judge-1794849236": 35843,
    "JUDGE.judge-1795134433": 11686,
@@ -1471,11 +1472,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797227939",
-   "done": "Landed walk_look arrival 4 fixes at a47fc1e7d596 (drawbridge shadow, bridge shade quads, tank gauge, industrial winch anchor, walk_stage label hide, walk_map/walk_stage.json); filed judge-error & Codex-art items; closed ticket",
-   "next": "Dispatch tick walk-look unit rebuilds FLOWWORKS_0.2.0_WALK_REBUILT_20261214 and judges a47fc1e7d596 after pipe off FlowWorks (ct_001013) lifts",
-   "ruled_out": "Vanilla Battery (St 91-92), Thin pawn/decal (St 2), NE-sun pit corner shade (St 3-7,86), lifted sluice (St 28), 2.5D drawbridge frame/pegs (St 31,97), N-S oblique towers (St 64-67), corpse no-label (St 90) are judge errors",
-   "ts": "2026-12-14T06:43:03Z"
+   "by": "HOLDER.run-1797265806",
+   "done": "Fixed Run 4 walk_look C#/XML/staging faults (pit sun/east-quad/Collar/lips, feathered sheet/spills, bridge hangers/posts/backstays, drawbridge pegs/pulleys, tank gauge, PipeAtPit collars, fountain ditch/cairn/filth, walk_map St 64-67/83/91-94/96/97, walk_stage R4); DLL built; 28/28 R4 & 164/164 C# green",
+   "next": "Dispatch tick walk-look unit rebuilds FLOWWORKS_0.2.0_WALK_REBUILT_20261214_R4 and judges the new build",
+   "ruled_out": "Vanilla pebbles (St 60,86,88,97), Male shirt hem (St 2), St 88 swapped monitor/sprinkler, St 78 owner-ruled shadows, St 1 t38 ridge framing, St 90 pinned tar, St 88/91-94 pinned pipe clamps & taped cords, St 91 2m lip, St 62 near cable are judge errors",
+   "ts": "2026-12-14T17:41:53Z"
   },
   "decisions": {
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
@@ -1927,7 +1928,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2324,
+  "events": 2327,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8173,7 +8174,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T16:31:29Z",
+   "last": "2026-12-14T17:41:53Z",
    "lease": "run-1797265806",
    "released": false,
    "token": 90
@@ -8316,6 +8317,7 @@
    "HOLDER.run-1796977593",
    "HOLDER.run-1797015734",
    "HOLDER.run-1797227939",
+   "HOLDER.run-1797265806",
    "JUDGE.judge-1794833810",
    "JUDGE.judge-1794849236",
    "JUDGE.judge-1795134433",

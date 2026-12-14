@@ -14,4 +14,22 @@
       </value>
     </match>
   </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RimMandrake.FlowWorks.LiquidTypes.LiquidDef[defName="RM_Liquid_Chemfuel"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RimMandrake.FlowWorks.LiquidTypes.LiquidDef[defName="RM_Liquid_Chemfuel"]</xpath>
+      <value>
+        <spillFilth>RM_Filth_ChemfuelSpill</spillFilth>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/RimMandrake.FlowWorks.LiquidTypes.LiquidDef[defName="RM_Liquid_SlimeGreen"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/RimMandrake.FlowWorks.LiquidTypes.LiquidDef[defName="RM_Liquid_SlimeGreen"]</xpath>
+      <value>
+        <spillFilth>RM_Filth_SlimeGreenSpill</spillFilth>
+      </value>
+    </match>
+  </Operation>
 </Patch>

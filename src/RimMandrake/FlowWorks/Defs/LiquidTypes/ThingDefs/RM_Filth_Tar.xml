@@ -86,6 +86,7 @@
       <cleaningSound>Interact_CleanFilth_Dirt</cleaningSound>
       <placementMask>
         <li>Terrain</li>
+        <li>Unnatural</li>
       </placementMask>
       <cleaningWorkToReduceThickness>60</cleaningWorkToReduceThickness>
       <canFilthAttach>true</canFilthAttach>

@@ -375,6 +375,7 @@ def row_bridges_ns(s, o):
     for look, (x, z0, lane) in zip(("Scrapper", "Industrial", "Modern", "Futuristic"), look_slots):
         R.span_pit_ns(s, x, z0)
         s.proof(R.SUSP, "ProofLook", "%s;%d,%d;%d,%d" % (look, x, z0, x, z0 + 5))
+        s.pawn((x, z0 + 2), "on %s N-S deck" % look)
         regs.insert(("Scrapper", "Industrial", "Modern", "Futuristic").index(look),
                     ((x - 1, z0, 3, 6), "A steel bridge laid north-south over a 4 m pit, in the %s look." % look, lane,
                      "N-S %s" % look, "bridge_looks", "Compare the four looks."))
@@ -678,8 +679,8 @@ def row_hose(s, o):
     # mover): live 2026-11-28 the station's pump read "nothing beside it the tank can take" and its hose never plumped. A pool on
     # its free north side is what it draws from (the realflow proof's channel, proof_hose.Rig.water)
     s.basin(pump[0] - 1, pump[1] + 1, 2, 2, 4)
-    s.fill_m((pump[0] - 1, pump[1] + 1), 1.5)
-    relevel_later(s, (pump[0] - 1, pump[1] + 1), 1.5)
+    s.fill_m((pump[0] - 1, pump[1] + 1), 2.0)
+    relevel_later(s, (pump[0] - 1, pump[1] + 1), 2.0)
     # and the pipe's tank truly full (a 2x2 tank holds 160,000 units): the pump pours into the net's first tank with room, so a
     # tank staged at 100,000 took the pool's water and the hose carried none (live 2026-11-28)
     s.store(n["tanks"][0], 160000)
@@ -811,7 +812,12 @@ def row_pipe_pit(s, o):
         ops += ["%s:%d,%d" % ("RM_BuriedPipe" if c in R_["buried"] else "RM_UniversalPipe", c[0], c[1]) for c in R_["pipes"]]
         ops += ["RM_LiquidTank:%d,%d" % R_["tank1"], "RM_LiquidTank:%d,%d" % R_["tank2"]]
     s.build(ops, "pipes and tanks of both runs")
-    s.build([op for R_ in runs for op in ("RM_LiquidPump:%d,%d" % R_["pump"], "Battery:%d,%d,0" % R_["battery"])], "pumps and batteries")
+    s.build([op for R_ in runs for op in (
+        "RM_LiquidPump:%d,%d" % R_["pump"],
+        "Battery:%d,%d,0" % R_["battery"],
+        "PowerConduit:%d,%d" % R_["battery"],
+        "PowerConduit:%d,%d" % (R_["pump"][0], R_["battery"][1]),
+    )], "pumps and batteries")
     s.ticks(2)
     for R_ in runs:
         s.charge(R_["battery"])
@@ -843,7 +849,9 @@ def row_fountains(s, o):
     s.fill_m((ox + 4, bz + 2), 0.75)
     relevel_later(s, (ox + 4, bz + 2), 0.75)
     # Tank at ox (2x1: ox..ox+1) leaves ox+2 as a clean straight pipe between tank and pump at ox+3 (no pipe under tank).
-    s.build(["Battery:%d,%d,0" % (ox + 3, bz + 5), "RM_LiquidTank:%d,%d" % (ox, bz + 3), "RM_LiquidPump:%d,%d" % (ox + 3, bz + 3),
+    s.build(["Battery:%d,%d,0" % (ox + 3, bz + 5), "PowerConduit:%d,%d" % (ox + 3, bz + 5),
+             "PowerConduit:%d,%d" % (ox + 3, bz + 4), "PowerConduit:%d,%d" % (ox + 4, bz + 4),
+             "RM_LiquidTank:%d,%d" % (ox, bz + 3), "RM_LiquidPump:%d,%d" % (ox + 3, bz + 3),
              "RM_PoolIntake:%d,%d" % (ox + 4, bz + 2), "RM_Fountain_TieredBowl:%d,%d" % (ox + 6, bz + 3),
              "RM_Fountain_SpoutPillar:%d,%d" % (ox + 9, bz + 3), "RM_Fountain_CairnSpring:%d,%d" % (ox + 12, bz + 3)] +
             ["RM_UniversalPipe:%d,%d" % (x, bz + 3) for x in range(ox + 2, ox + 13)], "three fountains on one pumped tank")
@@ -858,8 +866,10 @@ def row_fountains(s, o):
         # k=0,1 (water, chemfuel) in the north row (lz+6), k=2,3 (green slime, tar) in the south row (lz+0): NW to SE;
         # Tank at rx (2x1: rx..rx+1) leaves rx+2 as a clean pipe to pump at rx+3; horizontal battery (rot=1) at rz+2 stays clear of pump.
         rx, rz = ox + (k % 2) * 10, lz + (1 - k // 2) * 6
-        s.build(["Battery:%d,%d,1" % (rx + 3, rz + 2), "RM_LiquidTank:%d,%d" % (rx, rz), "RM_LiquidPump:%d,%d" % (rx + 3, rz),
-                 "RM_Fountain_TieredBowl:%d,%d" % (rx + 6, rz)] + ["RM_UniversalPipe:%d,%d" % (x, rz) for x in range(rx + 2, rx + 6)],
+        s.build(["Battery:%d,%d,1" % (rx + 3, rz + 2), "PowerConduit:%d,%d" % (rx + 3, rz + 2),
+                 "PowerConduit:%d,%d" % (rx + 3, rz + 1), "RM_LiquidTank:%d,%d" % (rx, rz),
+                 "RM_LiquidPump:%d,%d" % (rx + 3, rz), "RM_Fountain_TieredBowl:%d,%d" % (rx + 6, rz)]
+                + ["RM_UniversalPipe:%d,%d" % (x, rz) for x in range(rx + 2, rx + 6)],
                 "the %s fountain" % name)
         s.charge((rx + 3, rz + 2))
         s.tank((rx, rz), liquid, 60000)
@@ -916,8 +926,11 @@ def row_works(s, o):
               do="Compare each work with its other two grades, then mouse over a repaired one: its name reads Refurbished.")
     tz = oz + 16
     for rot in range(4):
-        s.build(["RM_DesalPlant_Repaired:%d,%d,%d" % (ox + 3 + 7 * rot, tz + 3, rot),
-                 "RM_TarRefinery_Repaired:%d,%d,%d" % (ox + 3 + 7 * rot, tz + 11, rot)], "the works turned %d" % rot)
+        # Align Position z per rotation so all 4 facings share identical minZ (desal: tz+2, tar: tz+10) under GenAdj.AdjustForRotation.
+        desal_z = tz + (4 if rot == 1 else 3)
+        tar_z = tz + (10, 12, 11, 11)[rot]
+        s.build(["RM_DesalPlant_Repaired:%d,%d,%d" % (ox + 3 + 7 * rot, desal_z, rot),
+                 "RM_TarRefinery_Repaired:%d,%d,%d" % (ox + 3 + 7 * rot, tar_z, rot)], "the works turned %d" % rot)
     s.station("works_turned", (ox, tz, 29, 15), "The desalination plant (south row) and the tar refinery (north row) in each of four "
               "turns.", short="works turned four ways", shows="works_turned",
               do="Compare the four turns of each work: same footprint, ports on the middle of each side.")
@@ -932,12 +945,14 @@ def row_drawbridges(s, o):
     s.say("ROW drawbridges: a timber and four steel drawbridges over a 4 m trench")
     if not s.dry:
         s.chk("shore floor", s.w.call("jawa/set_terrain_batch", ops="SterileTile:%d,%d,%d,%d" % (ox, oz, 12, 26)))
-    s.basin(X + 1, z0 - 2, 4, zs[-1] - z0 + 5, 8)
+    # Keep the trench strictly inside SterileTile (1-cell tile margin on both south and north ends, no jutting edge pad).
+    s.basin(X + 1, z0 - 2, 4, zs[-1] - z0 + 4, 8)
     for i, z in enumerate(zs):
         arg = "%d,%d;%d,%d;%s" % (X, z, X + 5, z - 1, "timber" if i == 0 else "steel")
         if i:
             arg += ";" + DB_LOOKS[i - 1]
         s.proof(DP, "ProofOneDrag", arg)
+        s.proof(R.SUSP, "ProofRails", "%d,%d;on" % (X + 2, z))
     s.station("drawbridges", (ox, oz, 12, 26), "Five drawbridges lowered over a 4 m trench, south to north: timber, then steel in the "
               "Scrapper, Industrial, Modern and Futuristic looks, on a pale floor.", short="five drawbridges", shows="drawbridge_looks",
               do="Look at each bridge's shores, pegs and winch: nothing bare or loose shows on the pale floor.")
