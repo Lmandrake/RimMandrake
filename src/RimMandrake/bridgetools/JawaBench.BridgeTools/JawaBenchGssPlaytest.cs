@@ -217,7 +217,14 @@ namespace JawaBench.BridgeTools
                 if (reel == null) return "no hose reel at " + at;
                 var rc = reel.TryGetComp<GHose.CompHoseReel>();
                 if (kv.TryGetValue("look", out string look) && look.Length > 0) rc.SetLook(look);
-                if (kv.TryGetValue("end", out string end)) rc.end = end == "nozzle" ? GHose.HoseEnd.Nozzle : end == "cap" ? GHose.HoseEnd.EndCap : GHose.HoseEnd.Open;
+                if (kv.TryGetValue("end", out string end))
+                {
+                    // Only the three ends exist; an unknown word is refused, never laid as Open.
+                    if (end == "nozzle") rc.end = GHose.HoseEnd.Nozzle;
+                    else if (end == "cap") rc.end = GHose.HoseEnd.EndCap;
+                    else if (end == "open") rc.end = GHose.HoseEnd.Open;
+                    else return "unknown hose end '" + end + "' (open | nozzle | cap)";
+                }
                 if (kv.ContainsKey("tx"))
                 {
                     string why = rc.DevLayInstant(new IntVec3(I("tx"), 0, I("tz")));
@@ -418,6 +425,8 @@ namespace JawaBench.BridgeTools
 
             private void EndScenario()
             {
+                // A scene that threw or ran to its end is disposed too: its finally blocks run once, here.
+                try { it?.Dispose(); } catch (Exception e) { Log.Warning("[JawaBench.gss_playtest] disposing the scene threw: " + e.Message); }
                 cur.clock.Book();
                 if (cur.status == null) cur.Invalid("scenario ended without a verdict");
                 // a scene that passed while the game logged red errors is not a pass
@@ -442,6 +451,10 @@ namespace JawaBench.BridgeTools
             {
                 if (state != "running") return;
                 error = why; state = "aborted";
+                // Dispose the scene iterator first, so its finally blocks (soak's weather restore, the ui scene's settings and
+                // tab restore) run before the cleanup: a dropped iterator leaves those fields changed in the live game.
+                try { it?.Dispose(); } catch (Exception e) { Log.Warning("[JawaBench.gss_playtest] disposing the aborted scene threw: " + e.Message); }
+                it = null;
                 try { if (cur != null) GssCleanup(cur); } catch { /* best effort */ }
                 try { WriteEnd(false); } catch (Exception e) { Log.Warning("[JawaBench.gss_playtest] could not write run_end: " + e.Message); }
             }
@@ -1040,6 +1053,7 @@ namespace JawaBench.BridgeTools
             // ── every settings field: flip, Apply, two frames, restore (red errors are counted by the scene)
             c.Phase("exec");
             var flips = new List<string>();
+            var notRead = new List<string>();   // fields of a type this flip does not drive, or that could not be changed
             foreach (Type st in new[] { typeof(GSS.GimmeSomeSlackSettings), typeof(GHose.RM_HoseSettings), typeof(GAer.AerialSettings) })
             {
                 MethodInfo apply = st.GetMethod("Apply", BindingFlags.Public | BindingFlags.Static);
@@ -1047,21 +1061,31 @@ namespace JawaBench.BridgeTools
                 {
                     object was = f.GetValue(null), now;
                     if (f.FieldType == typeof(bool)) now = !(bool)was;
-                    else if (f.FieldType == typeof(float)) now = (float)was * 0.5f + 0.25f;
-                    else if (f.FieldType == typeof(int)) now = Math.Max(1, (int)was / 2);
+                    else if (f.FieldType == typeof(float)) { now = (float)was * 0.5f + 0.25f; if (Equals(now, was)) now = (float)was + 0.25f; }
+                    else if (f.FieldType == typeof(int)) { now = Math.Max(1, (int)was / 2); if (Equals(now, was)) now = (int)was + 1; }
                     else if (f.FieldType.IsEnum) { Array vals = Enum.GetValues(f.FieldType); now = vals.GetValue((Array.IndexOf(vals, was) + 1) % vals.Length); }
-                    else continue;
+                    else { notRead.Add(st.Name + "." + f.Name + " (" + f.FieldType.Name + ": not flipped)"); continue; }
+                    if (Equals(now, was)) { notRead.Add(st.Name + "." + f.Name + " (no other value)"); continue; }
                     int e0 = c.errors;
                     f.SetValue(null, now);
-                    try { apply?.Invoke(null, null); m.GetComponent<GSS.RM_MapComponent_CordGraph>()?.Notify_SettingsChanged(); } catch (Exception ex) { flips.Add(st.Name + "." + f.Name + " Apply threw " + ex.GetType().Name); }
-                    foreach (PWait x in GFrames(2)) yield return x;
-                    f.SetValue(null, was);
-                    try { apply?.Invoke(null, null); m.GetComponent<GSS.RM_MapComponent_CordGraph>()?.Notify_SettingsChanged(); } catch { /* reported above */ }
+                    try
+                    {
+                        try { apply?.Invoke(null, null); m.GetComponent<GSS.RM_MapComponent_CordGraph>()?.Notify_SettingsChanged(); } catch (Exception ex) { flips.Add(st.Name + "." + f.Name + " Apply threw " + ex.GetType().Name); }
+                        foreach (PWait x in GFrames(2)) yield return x;
+                    }
+                    finally
+                    {
+                        // restored even when the run aborts during the two frames (the iterator is disposed)
+                        f.SetValue(null, was);
+                        try { apply?.Invoke(null, null); m.GetComponent<GSS.RM_MapComponent_CordGraph>()?.Notify_SettingsChanged(); } catch { /* reported above */ }
+                    }
                     if (c.errors > e0) flips.Add(st.Name + "." + f.Name + " -> " + now + ": " + (c.errors - e0) + " red error(s)");
                 }
             }
             foreach (PWait x in GFrames(2)) yield return x;
-            Check("every settings field flipped and restored without a red error", flips.Count == 0, flips);
+            // The check names what it drove: bool, float, int and enum fields, each to a value that differs. Others are listed NOT READ.
+            Check("every bool, float, int and enum settings field changed and restored without a red error", flips.Count == 0,
+                new { flips, notRead });
 
             // ── the settings window, drawn by the game on each tab
             var mod = LoadedModManager.GetMod<GSS.GimmeSomeSlackMod>();

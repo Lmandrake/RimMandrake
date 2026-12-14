@@ -199,6 +199,8 @@ namespace JawaBench.BridgeTools
                 "sumDl (excavated cells only), cellsDepthChanged, cellsDlChanged, rawWaterAboveDepth, sinkTransferredTotal, " +
                 "overflowDestroyedTotal, bodies[] (when includeBodies)}], nextPulseTickBefore/After " +
                 "(must be equal - proves the scheduler was not advanced), nextPulseTickUntouched, " +
+                "sheetPulsedEachPulse (true: spilled sheet water moved once per pulse; false: the FlowWorks build has no " +
+                "sheetPulsedFor, so sheet water moved at most once in the call), " +
                 "pulseIntervalTicks, flowPerPulse, depthEngineEnabled, gamePaused, ticksBefore, " +
                 "ticksGame (equal: 0 ticks spent).")]
         public static async Task<object> FlowWorksPulse(
@@ -245,6 +247,10 @@ namespace JawaBench.BridgeTools
                 MethodInfo finishPulse = type.GetMethod("FinishPulse", FwInst, null, Type.EmptyTypes, null);
                 if (finishPulse == null)
                     return Fail("RM_MapComponent_Excavation.FinishPulse() (no parameters) not found by reflection - a sliced pulse could not be completed. Nothing was run.");
+                // DoPulse moves spilled sheet water only when sheetPulsedFor != pulseDueTick, and this tool never advances
+                // pulseDueTick: without a reset, N tool pulses moved sheet water once. Marking the sheet unpulsed before each
+                // pulse makes N tool pulses move it N times, as N scheduled pulses do.
+                FieldInfo sheetPulsedFor = type.GetField("sheetPulsedFor", FwInst);
 
                 Type settings = GenTypes.GetTypeInAnyAssembly(FwSettingsTypeName);
                 if (settings == null) return Fail(FwSettingsTypeName + " not resolvable.");
@@ -275,6 +281,7 @@ namespace JawaBench.BridgeTools
                 {
                     try
                     {
+                        sheetPulsedFor?.SetValue(comp, int.MaxValue);
                         doPulse.Invoke(comp, null);
                         finishPulse.Invoke(comp, null);
                     }
@@ -305,6 +312,7 @@ namespace JawaBench.BridgeTools
                     nextPulseTickBefore = nextBefore,
                     nextPulseTickAfter = prev.nextPulseTick,
                     nextPulseTickUntouched = nextBefore == prev.nextPulseTick,
+                    sheetPulsedEachPulse = sheetPulsedFor != null,
                     pulseIntervalTicks = (int)intervalObj,
                     flowPerPulse = flowObj,
                     depthEngineEnabled = enabled,

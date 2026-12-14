@@ -297,13 +297,16 @@ namespace JawaBench.BridgeTools
                     catch (Exception e) { row["state"] = "could not look"; row["detail"] = e.Message; }
                     differences.Add(row);
                 }
+                // Read first: a debt an earlier process left on disk, or a journal that could not be read, is not clean.
+                string prior = PriorJournal;
                 return new Dictionary<string, object>
                 {
                     ["entries"] = _live.Select(LiveRow).ToList(), ["overlay"] = OverlayStamp ?? "none",
-                    ["clean"] = !Tainted && !Spoiled && !ProcessDirty && !SaveDirty && !_stationDirty && _live.Count == 0,
+                    ["clean"] = !Tainted && !Spoiled && !ProcessDirty && !SaveDirty && !_stationDirty && _live.Count == 0
+                                && string.IsNullOrEmpty(prior) && _journalError == null,
                     ["tainted"] = Tainted, ["spoiled"] = Spoiled, ["saveDirty"] = SaveDirty,
                     ["processDirty"] = ProcessDirty, ["stationDirty"] = _stationDirty,
-                    ["priorJournal"] = PriorJournal, ["journalCouldNotLook"] = _journalError, ["differsFromDefault"] = differences
+                    ["priorJournal"] = prior, ["journalCouldNotLook"] = _journalError, ["differsFromDefault"] = differences
                 };
             }
         }

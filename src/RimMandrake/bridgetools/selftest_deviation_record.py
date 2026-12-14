@@ -113,6 +113,11 @@ def t_none_with_taint_is_not_clean(units):
             or wired(HANDS, "JawaBenchDeviations.Revert(") or units.get("none"))
 
 
+def t_a_prior_journal_is_not_clean(units):
+    # deviation-clean-ignores-journal: session open overlay=none reads `clean`; a debt on disk must keep it false.
+    return wired(LIVE, 'Equals(Record.Receipt()["clean"], true)') or units.get("prior_journal")
+
+
 def t_receipt_lists_four_kinds_and_their_classes(units):
     return (wired(HANDS, 'd["deviation"] = JawaBenchDeviations.Record.Receipt()')
             or wired(LIVE, 'Widgets.Label(', '"OVERLAY "') or units.get("receipt"))
@@ -223,6 +228,7 @@ def main():
         t_failed_revert_marks_spoiled,
         t_taint_stays_after_revert,
         t_none_with_taint_is_not_clean,
+        t_a_prior_journal_is_not_clean,
         t_receipt_lists_four_kinds_and_their_classes,
         t_save_dirt_clears_on_fixture_load,
         t_process_dirt_survives_fixture_load,

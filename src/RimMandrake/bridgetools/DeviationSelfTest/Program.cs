@@ -84,6 +84,15 @@ internal static class Program
             var receipt = r.Receipt();
             Need(Equals(receipt["overlay"], "none") && Equals(receipt["clean"], false), "an empty overlay made a tainted process clean");
         });
+        // deviation-clean-ignores-journal (Bridge code review 2026-12-13): a debt left on disk by an earlier process is not clean.
+        Check("prior_journal", () =>
+        {
+            Need(Equals(Fresh().Receipt()["clean"], true), "a fresh record with no journal is not clean");
+            File.WriteAllText(path, "{\"entries\":[{\"target\":\"x\"}]}");
+            var r = new D.Record(() => path);
+            Need(Equals(r.Receipt()["clean"], false), "a prior journal on disk read clean");
+            File.Delete(path);
+        });
         Check("receipt", () =>
         {
             var r = Fresh();

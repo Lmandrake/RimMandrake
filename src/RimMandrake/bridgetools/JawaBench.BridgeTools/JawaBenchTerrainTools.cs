@@ -4664,7 +4664,7 @@ namespace JawaBench.BridgeTools
                 "(default 1). 'None' or 'Clear' removes the roof.")]
             string ops,
             [ToolParameter(Description =
-                "Default RoofDef for ops that do not name one. Optional.",
+                "Default RoofDef for ops that do not name one. Without it such an op is refused; pass 'None' to remove.",
                 DefaultValue = null)]
             string roofDef = null,
             [ToolParameter(Description =
@@ -4677,7 +4677,8 @@ namespace JawaBench.BridgeTools
 
             List<ParsedOp> parsed;
             var parseErrors = new List<string>();
-            if (!TryParseOps(ops, roofDef ?? "None", out parsed, parseErrors))
+            // An op that names no roof takes roofDef; with roofDef omitted it is refused, never read as None (which removes roofs).
+            if (!TryParseOps(ops, roofDef, out parsed, parseErrors))
                 return Fail("Could not parse ops.", new { errors = parseErrors });
 
             long totalCells = 0;
@@ -5252,6 +5253,8 @@ namespace JawaBench.BridgeTools
                 // deep=true now serialises it instead of losing it outright;
                 // deep=false keeps the old silence for back-compat.
                 if (deep) outp[f.Name] = DeepSerializeValue(v, 3);
+                // A field the caller NAMED exists: say what it holds instead of leaving it to read "(no such field)".
+                else if (want != null && want.Contains(f.Name)) outp[f.Name] = "(object " + t.Name + "; pass deep=true)";
             }
             // 🔴 A NAMED field that is PRIVATE is still a real field, and used to
             // come back as "(no such field)" -- which reads as "this def has no

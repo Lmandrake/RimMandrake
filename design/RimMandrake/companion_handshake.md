@@ -50,7 +50,7 @@ slowdown it explains. The real verdict needs the C0-C5 restart protocol
 |---|---|---|
 | authoring and read (everything not listed below) | **available** | spawn, edit, terrain, world, pawn, incidents, raids, lords, inhabited, zones, research, render and review, and all read tools |
 | `debug-invoke` | refused | `static_call`, `debug_actions`, `debug_action_yielders`, `debug_settings`, `hot_reload_defs`, `stat_cache_bust` |
-| `test-only` | refused | `tps_test_block`, `tps_test_attribution`, `playtest_*`, `gss_playtest_*`, `gss_stage`, `oracle_selftest`, `oracle_test_ohm_letter`, `load_stall_probe`, `flowworks_job_probe`, `research_reinvented_reset` (it zeroes every research project of the save, and it also needs `confirm=true`) |
+| `test-only` | refused | `tps_test_block`, `tps_test_attribution`, `playtest_*`, `gss_playtest_*`, `gss_stage`, `oracle_selftest`, `oracle_test_ohm_letter`, `load_stall_probe`, `flowworks_job_probe`, `flowworks_spawn_flood` (it places a test flood), `research_reinvented_reset` (it zeroes every research project of the save, and it also needs `confirm=true`) |
 | `heavy-diagnostic` | refused | `type_visibility`, `startup_types`, `forecast_incidents`, `world_cache_audit`, `tile_cache_audit`, `texture_audit`, `biome_art_audit`, `pawnkind_audit`, `world_mutators_audit`, `world_lint`, `rimdefdump_run`, `export_things` |
 | `quiet-world` | refused | `wild_spawner_block` |
 

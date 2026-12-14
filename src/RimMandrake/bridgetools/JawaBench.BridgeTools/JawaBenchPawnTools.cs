@@ -51,6 +51,7 @@ namespace JawaBench.BridgeTools
             // One match pass, run over each population in turn. Same order and rules
             // everywhere: thingIDNumber, then ThingID, then any of the name forms.
             var searchId = id;
+            string ambiguous = null;   // set when a NAME matches more than one pawn of a pool: refused, never the first
             Func<List<Pawn>, Pawn> pick = pool =>
             {
                 if (pool == null || pool.Count == 0) return null;
@@ -62,10 +63,17 @@ namespace JawaBench.BridgeTools
                 }
                 var byThingId = pool.FirstOrDefault(p => string.Equals(p.ThingID, searchId, StringComparison.OrdinalIgnoreCase));
                 if (byThingId != null) return byThingId;
-                return pool.FirstOrDefault(p => p.Name != null &&
+                var byName = pool.Where(p => p.Name != null &&
                     (string.Equals(p.Name.ToStringShort, searchId, StringComparison.OrdinalIgnoreCase) ||
                      string.Equals(p.Name.ToStringFull, searchId, StringComparison.OrdinalIgnoreCase) ||
-                     string.Equals(p.LabelShort, searchId, StringComparison.OrdinalIgnoreCase)));
+                     string.Equals(p.LabelShort, searchId, StringComparison.OrdinalIgnoreCase))).Take(8).ToList();
+                if (byName.Count > 1)
+                {
+                    ambiguous = "Refused: '" + searchId + "' would match more than one pawn (" +
+                                string.Join(", ", byName.Select(p => p.ThingID)) + "); pass one thingID.";
+                    return null;
+                }
+                return byName.FirstOrDefault();
             };
 
             var maps = Find.Maps ?? new List<Map>();
@@ -73,6 +81,7 @@ namespace JawaBench.BridgeTools
             foreach (var m in maps) all.AddRange(m.mapPawns.AllPawnsSpawned);
             var spawnedHit = pick(all);
             if (spawnedHit != null) return spawnedHit;
+            if (ambiguous != null) { err = ambiguous; return null; }
 
             // 🔑 CONTAINED PAWNS (2026-09-03 opus code review): a pawn in a cryptosleep
             // casket, a growth vat, a biosculpter, a loaded transport pod or shuttle, or
@@ -92,6 +101,7 @@ namespace JawaBench.BridgeTools
             }
             var heldHit = pick(held);
             if (heldHit != null) return heldHit;
+            if (ambiguous != null) { err = ambiguous; return null; }
 
             // 🔑 OFF-MAP FALLBACK (BRIDGE_PAWN_THOUGHTS_CARAVAN_GAP_1): a caravan member (or
             // any other pawn currently "passed to world" - a prisoner in transit, a pawn on
@@ -103,6 +113,7 @@ namespace JawaBench.BridgeTools
             var world = Find.WorldPawns != null ? Find.WorldPawns.AllPawnsAlive : null;
             var worldHit = pick(world);
             if (worldHit != null) return worldHit;
+            if (ambiguous != null) { err = ambiguous; return null; }
 
             err = "No pawn matching '" + id + "'. " + all.Count + " pawns are spawned, "
                   + held.Count + " are held on a map (caskets, growth vats, pods, carried), "

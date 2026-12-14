@@ -118,7 +118,12 @@ namespace JawaBench.BridgeTools
         {
             if (map == null || string.IsNullOrEmpty(saveName)) return 0;
             var mine = Labels.Where(l => l.MapId == map.uniqueID && l.Game == Current.Game).ToList();
-            if (mine.Count == 0) return 0;
+            if (mine.Count == 0)
+            {
+                // A resave with no labels removes the old sidecar, or the next load would bring back labels the save no longer has.
+                try { if (File.Exists(SidecarPath(saveName))) File.Delete(SidecarPath(saveName)); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+                return 0;
+            }
             Directory.CreateDirectory(SidecarDir);
             var lines = new List<string> { "# map " + map.uniqueID.ToString(CultureInfo.InvariantCulture) };
             lines.AddRange(mine.Select(OpLine));

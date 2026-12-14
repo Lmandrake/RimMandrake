@@ -702,6 +702,10 @@ namespace JawaBench.BridgeTools
                 {
                     // Activate applies EffectComps ONLY. No verb, no projectile.
                     accepted = castAbility.Activate(target, LocalTargetInfo.Invalid);
+                    // A refused Activate is reported before the unpause: no wait is played for an effect that never ran.
+                    if (!accepted)
+                        refusedBy = "Ability.Activate returned false: no EffectComp was applied (the ability refused the target, " +
+                                    "or its comps refused). Nothing was cast and no ticks were played.";
                 }
                 else if (M == "verb")
                 {

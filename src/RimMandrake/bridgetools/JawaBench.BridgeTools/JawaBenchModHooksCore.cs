@@ -205,11 +205,12 @@ namespace JawaBench.BridgeTools
             /// <summary>Each mod's sink says through `say(mod, name, key, value)`. Answers the number of sinks set.</summary>
             public int Arm(Action<string, string, string, string> say)
             {
+                // Counted BEFORE Leave: Leave clears every sink, so a count after it could never leave 0.
+                foreach (var m in Mods) if (m.Sink != null && m.Sink.GetValue(null) != null) StaleAtArm++;
                 Leave();
                 foreach (var m in Mods)
                 {
                     if (m.Sink == null) continue;
-                    if (m.Sink.GetValue(null) != null) StaleAtArm++;
                     string mod = m.Name;
                     Action<string, string, string> sink = (n, k, v) => { Said++; say(mod, n, k, v); };
                     m.Sink.SetValue(null, sink);

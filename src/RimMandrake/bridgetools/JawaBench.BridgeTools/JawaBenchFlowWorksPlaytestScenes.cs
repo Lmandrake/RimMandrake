@@ -126,7 +126,6 @@ namespace JawaBench.BridgeTools
         private static Faction QFriendFaction() =>
             Find.FactionManager.RandomNonHostileFaction(allowHidden: false, allowDefeated: false, allowNonHumanlike: false);
 
-        private static void QSetExpectedFail(PCtx c, string item) => c.expectedFailUntil = item;
 
         // ════════════════════════════════════════════════════════════════
         // depth_fill: every legal (D,F), D1-D4, created and read back; path cost and a crossing per state
@@ -685,10 +684,10 @@ namespace JawaBench.BridgeTools
                 }
             }
             finally { QVanish(door); foreach (var kv in pondsToRestore) m.terrainGrid.SetTerrain(kv.Key, kv.Value); }
-            QSetExpectedFail(c, "FLOWWORKS_SLUICE_TWO_DOORS_1");
-            if (unexpected.Count > 0) { c.expectedFailUntil = null; c.Defect(string.Join("; ", unexpected) + (sealedFailed ? "; and the shut sluice passed liquid" : "")); }
-            else if (sealedFailed) c.Defect("shut sealed sluice passed liquid (ruled: holds) - expected until FLOWWORKS_SLUICE_TWO_DOORS_1 is built");
-            else c.Pass("grate passes, shut sluice holds, open sluice passes (XPASS: FLOWWORKS_SLUICE_TWO_DOORS_1 looks built)");
+            // FLOWWORKS_SLUICE_TWO_DOORS_1 is built and closed: a shut sluice that passes liquid is a plain FAIL, never an expected one.
+            if (unexpected.Count > 0) c.Defect(string.Join("; ", unexpected) + (sealedFailed ? "; and the shut sluice passed liquid" : ""));
+            else if (sealedFailed) c.Defect("shut sealed sluice passed liquid (ruled: holds)");
+            else c.Pass("grate passes, shut sluice holds, open sluice passes");
         }
 
         // ════════════════════════════════════════════════════════════════

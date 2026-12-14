@@ -298,6 +298,9 @@ namespace JawaBench.BridgeTools
                         string.Equals(p.def != null ? p.def.defName : null, wanted, StringComparison.OrdinalIgnoreCase)
                         || (p.def != null && p.def.defName != null && p.def.defName.IndexOf(wanted, StringComparison.OrdinalIgnoreCase) >= 0)
                         || (p.Label ?? "").IndexOf(wanted, StringComparison.OrdinalIgnoreCase) >= 0)).ToList();
+                    // An exact defName wins over substring matches: 'Funeral' names Funeral, not also AM_FuneralNoCorpse.
+                    var exact = matches.Where(p => p.def != null && string.Equals(p.def.defName, wanted, StringComparison.OrdinalIgnoreCase)).ToList();
+                    if (exact.Count == 1) matches = exact;
 
                     if (matches.Count == 0)
                         return Fail("'" + wanted + "' matches no precept on ideo '" + target.name + "'.",

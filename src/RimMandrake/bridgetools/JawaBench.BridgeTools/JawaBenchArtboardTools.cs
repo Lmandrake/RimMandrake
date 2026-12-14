@@ -108,7 +108,7 @@ namespace JawaBench.BridgeTools
                 "pawns are given a long Wait job and their rotation is set after it. killHostiles destroys every pawn " +
                 "hostile to the player on the map.",
             ResultDescription =
-                "success (every op ok), phase, ground{cleared, refusedCells[]}, ops[{id, kind, ok, error, requested, " +
+                "success (every op ok and, with phase=all, no ground cell refused), phase, ground{cleared, refusedCells[]}, ops[{id, kind, ok, error, requested, " +
                 "actual{x,z}, def, thingId, drawRect{x,z,w,h} world units, readBack}], refused count, ticksGame.")]
         public static async Task<object> ArtboardStage(
             IRimBridgeContext ctx,
@@ -162,6 +162,7 @@ namespace JawaBench.BridgeTools
                         if (p.HostileTo(Faction.OfPlayer)) { p.Destroy(DestroyMode.Vanish); hostilesKilled++; }
 
                 object groundResult = null;
+                int groundRefusedCount = 0;
                 if (ph != "subjects")
                 {
                     if (!TryParseRect(clearRect, out CellRect cr)) return Fail("phase " + ph + " needs clearRect 'x,z,w,h'.");
@@ -210,6 +211,7 @@ namespace JawaBench.BridgeTools
                         }
                     }
                     groundResult = new { rect = RectObj(cr), ground = gdef?.defName, destroyed, refusedCells };
+                    groundRefusedCount = refusedCells.Count;
                     if (refusedCells.Count > 0 && ph == "ground")
                         return Fail("ground could not be fully cleared", groundResult);
                 }
@@ -267,9 +269,11 @@ namespace JawaBench.BridgeTools
 
                 if (pause && Find.TickManager != null) Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
                 int refused = results.Count(r => !(bool)r["ok"]);
+                // phase=all: a ground cell left excavated is a failure too, as it is for phase=ground.
+                int groundRefused = groundRefusedCount;
                 return (object)new
                 {
-                    success = refused == 0,
+                    success = refused == 0 && groundRefused == 0,
                     phase = ph,
                     hostilesKilled,
                     ground = groundResult,

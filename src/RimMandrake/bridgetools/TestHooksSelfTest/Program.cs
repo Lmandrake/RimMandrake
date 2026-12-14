@@ -187,6 +187,20 @@ namespace JawaBench.BridgeTools
                 Clear("B");
             });
 
+            // stale-sink-counter-never-counts (Bridge code review 2026-12-13): Arm used to clear every sink before it counted,
+            // so a sink left set (a mod's own, or a run that never ended) read 0 and prove_mod_hooks' stale check could not fail.
+            Check("a_sink_left_set_is_counted_stale_at_arm", () =>
+            {
+                Clear("A");
+                var reg = Reg("A");
+                ModOf(reg, "A").Sink.SetValue(null, (Action<string, string, string>)((n, k, v) => { }));
+                reg.Arm((mod, n, k, v) => { });
+                Eq(reg.StaleAtArm, 1, "the sink found set at the arm is counted");
+                reg.Leave();
+                Eq(ModOf(reg, "A").Sink.GetValue(null), null, "the leave clears it");
+                Clear("A");
+            });
+
             Check("a_proof_build_hook_is_refused_for_an_acceptance_run", () =>
             {
                 var reg = Reg("A", "Proof", "None");

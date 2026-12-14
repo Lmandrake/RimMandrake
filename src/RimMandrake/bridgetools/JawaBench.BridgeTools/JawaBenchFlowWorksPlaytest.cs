@@ -372,7 +372,7 @@ namespace JawaBench.BridgeTools
             public object exc;
             public PhaseClock clock = new PhaseClock("setup");
             public string status;          // PASS / FAIL / INVALID / ERROR / PENDING (save_reload awaiting its resume)
-            public string expectedFailUntil; // item id whose build is expected to turn a FAIL green; null = none
+            public string expectedFailUntil = null; // item id whose build is expected to turn a FAIL green; null = none (no scene sets one since the sluice was built; the XFAIL verdict still reads it)
             public string reason;
             public readonly Dictionary<string, object> ev = new Dictionary<string, object>();
             public double waitWall; public int waitTicks; public int waitFrames;

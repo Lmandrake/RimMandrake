@@ -118,6 +118,7 @@ namespace JawaBench.BridgeTools
             ["jawa/gss_playtest_start"] = FTestOnly, ["jawa/gss_playtest_collect"] = FTestOnly, ["jawa/gss_playtest_status"] = FTestOnly,
             ["jawa/gss_stage"] = FTestOnly, ["jawa/oracle_selftest"] = FTestOnly, ["jawa/oracle_test_ohm_letter"] = FTestOnly,
             ["jawa/load_stall_probe"] = FTestOnly, ["jawa/flowworks_job_probe"] = FTestOnly, ["jawa/map_comp_timing"] = FTestOnly, ["jawa/game_comp_timing"] = FTestOnly,
+            ["jawa/flowworks_spawn_flood"] = FTestOnly,   // it says TEST-ONLY: a flood is a fixture, never a campaign act
             ["jawa/telemetry_tier"] = FTestOnly,      // owner 2026-10-11: campaign never runs the T0/T1 test tier
             ["jawa/run_scenes"] = FTestOnly,         // the shared scene runner (RIMMANDRAKE_BUILD_SHARED_SCENE_RUNNER_FIRST_SLICE): stages and ticks test scenes
             ["jawa/scene_slice"] = FTestOnly,         // BRIDGE v2.0 slice (RIMMANDRAKE_WIRE_COND_RUN_INTO_TICK_BUILT_NEVER_JOINED): runs the clock and hurts a pawn

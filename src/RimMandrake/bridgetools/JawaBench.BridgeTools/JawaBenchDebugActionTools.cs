@@ -410,9 +410,10 @@ namespace JawaBench.BridgeTools
                     yieldersInvoked++;
                     if (produced == null) continue;
 
+                    // Every row of a type is kept (as jawa/debug_actions does): the limit is checked at the type boundary above,
+                    // so resumeFromType never skips rows a break here would have dropped.
                     foreach (var row in produced)
                     {
-                        if (limit > 0 && matches.Count >= limit) break;
                         string label = row[0], category = row[1], actionType = row[2];
 
                         if (q != null &&

@@ -21,7 +21,7 @@ Verdict rule (same as the C# collect, re-derived here from the file): INCOMPLETE
 record is run_end with completed=true and every scenario is PASS/FAIL/INVALID (an ERROR always comes
 with completed=false; PENDING is a save_reload awaiting its resume half); then FAIL if any scenario
 FAILed without an expectedFailUntil item, INVALID if any was INVALID, XFAIL if the only FAILs are
-expected ones (e.g. sluice until FLOWWORKS_SLUICE_TWO_DOORS_1), else PASS.
+expected ones (a scene that marks expectedFailUntil with the item that will turn it green), else PASS.
 
 Recipes: pilot (fluids,dig,pit), full (every scene; save_reload last), or a comma list of scene names (SCENES below,
 which mirrors PlaytestKnown in the C#; the hose's scenes hose_bend and hose_carry moved here from the GSS runner at the

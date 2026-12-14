@@ -146,7 +146,10 @@ def t_a_raw_job_is_recorded_as_raw():
 
 
 def t_a_successful_think_order_reports_the_target_comparison():
-    return unit("a_successful_think_order_reports_the_target_comparison")
+    # target-comparison-test-cannot-fail (Bridge code review 2026-12-13): the fake host hands the core a reason that already
+    # holds the comparison, so the unit alone stays green when the live host drops it; the wired line is read here.
+    return both(wired("JawaBenchForce.cs", "res.Job.targetA == t", "Reason = JobText(res.Job) + onTarget"),
+                unit("a_successful_think_order_reports_the_target_comparison"))
 
 
 def t_a_work_order_reports_only_a_newly_queued_job():

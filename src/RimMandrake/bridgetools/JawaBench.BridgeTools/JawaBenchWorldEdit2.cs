@@ -221,9 +221,11 @@ namespace JawaBench.BridgeTools
             string thing = null,
             [ToolParameter(Description = "'setPct' (0-1), 'add' (watt-days) or 'draw' (watt-days). Default 'setPct'.")]
             string mode = "setPct",
-            [ToolParameter(Description = "Value for the chosen mode. Required.")]
-            float value = 0f)
+            [ToolParameter(Description = "Value for the chosen mode. Required: an omitted value is refused, never read as 0 (which empties the battery under setPct).")]
+            float? value = null)
         {
+            if (value == null) return Fail("value is required (setPct 0-1, add or draw in watt-days): nothing was changed.");
+            float v = value.Value;
             return await ctx.MainThread.InvokeAsync<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
@@ -239,12 +241,12 @@ namespace JawaBench.BridgeTools
                 {
                     // Clamp 0-1 (2026-09-09 hardening): sibling modes add/draw clamp their
                     // input, setPct did not, so an out-of-range pct passed through unguarded.
-                    comp.SetStoredEnergyPct(value < 0f ? 0f : (value > 1f ? 1f : value));
+                    comp.SetStoredEnergyPct(v < 0f ? 0f : (v > 1f ? 1f : v));
                 }
                 else if (string.Equals(m, "add", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (value < 0f) return Fail("'add' requires a non-negative value; CompPowerBattery.AddEnergy logs an error on negative input.");
-                    comp.AddEnergy(value);
+                    if (v < 0f) return Fail("'add' requires a non-negative value; CompPowerBattery.AddEnergy logs an error on negative input.");
+                    comp.AddEnergy(v);
                 }
                 else if (string.Equals(m, "draw", StringComparison.OrdinalIgnoreCase))
                 {
@@ -254,10 +256,10 @@ namespace JawaBench.BridgeTools
                     // storedEnergy past storedEnergyMax - which then powers the base off a
                     // battery the UI reports as over-full until a save/load clamps it in
                     // PostExposeData. 'add' already refuses negatives; so does this now.
-                    if (value < 0f)
+                    if (v < 0f)
                         return Fail("'draw' requires a non-negative value; CompPowerBattery.DrawPower would ADD it " +
                                     "unclamped, past storedEnergyMax. Use mode='add' to charge.");
-                    comp.DrawPower(value);
+                    comp.DrawPower(v);
                 }
                 else
                 {

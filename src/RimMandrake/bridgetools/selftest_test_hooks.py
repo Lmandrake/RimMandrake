@@ -22,7 +22,7 @@ HOOKS = os.path.join(REPO, "src", "RimMandrake", "_Shared", "TestHooks", "RMTest
 PROJ = os.path.join(HERE, "TestHooksSelfTest", "TestHooksSelfTest.csproj")
 FIXTURES = os.path.join(HERE, "TestHooksSelfTest", "Fixtures")
 FIXTURE_SRC = os.path.join(FIXTURES, "Fixtures.cs")
-N_UNITS = 8                     # fewer printed = the harness did not run whole
+N_UNITS = 9                     # fewer printed = the harness did not run whole
 
 
 class Unmeasured(Exception):
@@ -74,7 +74,7 @@ def units(texts):
         raise Unmeasured("the harness build failed (rc %s), log %s" % (rc, log))
     stage_proj = winbuild.staged_win(rec, os.path.dirname(PROJ))
     dll = stage_proj + "\\bin\\Release\\net8.0\\TestHooksSelfTest.dll"
-    # hang guard, far above a real run (the 8 units take seconds): a harness that never returns would hold the selftest forever
+    # hang guard, far above a real run (the 9 units take seconds): a harness that never returns would hold the selftest forever
     pr = winbuild.run_interop_captured([winbuild.dotnet_exe(), dll, stage_proj + "\\Fixtures"], capture_output=True, text=True,
                                        cwd="/mnt/d/Luke/dev", timeout=300)
     out = {}

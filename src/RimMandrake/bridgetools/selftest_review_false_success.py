@@ -392,5 +392,69 @@ class TapFixtureOwners(unittest.TestCase):
         self.assertFalse(any('rimmandrake.'.startswith(p) or p == '' for p in prefixes))
 
 
+class BehaviourBatch(unittest.TestCase):
+    """Batch 3: the behaviour Problems of units cs01 to cs18 in tools with a caller, and the two caller errors."""
+
+    def test_precept_exact_defname_wins(self):  # precept-edit-exact-name-refused-as-ambiguous
+        self.assertIn('if (exact.Count == 1) matches = exact;', tool('jawa/ideo_precept_edit', 'SocietyTools'))
+
+    def test_spawn_flood_is_test_only(self):  # spawn-flood-test-only-not-gated
+        self.assertIn('["jawa/flowworks_spawn_flood"] = FTestOnly', source('SafetyCore'))
+
+    def test_effect_refusal_stops_before_the_wait(self):  # effect-mode-false-still-runs-the-wait
+        body = tool('jawa/pawn_use_ability', 'AbilityTools')
+        after = body.split('accepted = castAbility.Activate(target, LocalTargetInfo.Invalid);', 1)[1].split('else if (M == "verb")', 1)[0]
+        self.assertRegex(after, r'if \(!accepted\)\s*refusedBy =')
+
+    def test_settings_flip_changes_each_field_and_names_the_rest(self):  # settings-flip-check-cannot-fail-for-unchanged-fields
+        text = source('GssPlaytest')
+        self.assertIn('if (Equals(now, was)) now = (int)was + 1;', text)
+        self.assertIn('notRead.Add(', text)
+        self.assertIn('new { flips, notRead }', text)
+
+    def test_aborted_scene_is_disposed(self):  # aborted-scene-iterator-never-disposed
+        text = source('GssPlaytest')
+        abort = text.split('public void Abort(string why)', 1)[1].split('private void WriteEnd', 1)[0]
+        self.assertIn('it?.Dispose()', abort)
+        self.assertLess(abort.index('it?.Dispose()'), abort.index('GssCleanup(cur)'))
+
+    def test_hose_end_word_is_checked(self):  # gss-stage-end-typo-becomes-open
+        self.assertIn('else return "unknown hose end', source('GssPlaytest'))
+
+    def test_sheet_water_moves_each_pulse(self):  # flowworks-pulse-moves-sheet-water-once-per-call
+        body = tool('jawa/flowworks_pulse', 'FlowWorksPulseTools')
+        self.assertRegex(body, r'sheetPulsedFor\?\.SetValue\(comp, int\.MaxValue\);\s*doPulse\.Invoke')
+
+    def test_artboard_all_counts_the_ground(self):  # artboard-stage-all-success-ignores-ground
+        self.assertIn('success = refused == 0 && groundRefused == 0,', tool('jawa/artboard_stage', 'ArtboardTools'))
+
+    def test_get_defs_names_an_object_field(self):  # get-defs-names-existing-object-field-as-absent
+        self.assertIn('pass deep=true)', source('TerrainTools').split('private static Dictionary<string, object> Scalars(', 1)[1].split('CompScalars', 1)[0])
+
+    def test_yielder_keeps_every_row_of_a_type(self):  # yielder-limit-drops-rows-past-resume
+        body = tool('jawa/debug_action_yielders', 'DebugActionTools')
+        loop = body.split('foreach (var row in produced)', 1)[1][:200]
+        self.assertNotIn('matches.Count >= limit', loop)
+
+    def test_find_pawn_refuses_a_shared_name(self):  # find-pawn-ambiguous-name-first-wins
+        self.assertIn('match more than one pawn', source('PawnTools'))
+
+    def test_sluice_fail_is_a_plain_fail(self):  # sluice-scene-still-expected-fail
+        self.assertNotIn('QSetExpectedFail', source('FlowWorksPlaytestScenes'))
+
+    def test_empty_label_set_removes_the_sidecar(self):  # review-label-stale-sidecar-on-empty-resave
+        body = source('ReviewLabels').split('internal static int WriteSidecar(', 1)[1].split('internal static int ReadSidecar', 1)[0]
+        self.assertRegex(body, r'if \(mine\.Count == 0\)\s*\{[^}]*File\.Delete\(SidecarPath\(saveName\)\)')
+
+    def test_battery_value_is_required(self):  # battery-set-omitted-value-empties-battery
+        body = tool('jawa/battery_set', 'WorldEdit2')
+        self.assertIn('float? value = null', body)
+        self.assertIn('if (value == null) return Fail(', body)
+
+    def test_roof_op_must_name_its_roof(self):  # set-roof-batch-unnamed-op-removes-roof
+        body = tool('jawa/set_roof_batch', 'TerrainTools')
+        self.assertIn('TryParseOps(ops, roofDef, out parsed, parseErrors)', body)
+
+
 if __name__ == '__main__':
     unittest.main()
