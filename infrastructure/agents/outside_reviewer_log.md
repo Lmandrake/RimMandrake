@@ -14071,3 +14071,12 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole beside `walk_look.py` and `selftest_walk_look.py`. Verified `boundary_check.py` (26 of 26), `code_review_status.py check walk_look.py` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_walk_look.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (PASS, 0 fail). Confirmed `a-route-withheld-for-room-is-asked-again` matches `ROUTE_WAIT_S` (41890 s), `ROUTE_ASK_S` (60 s), `ROOM_CAUSE`, and `_route_with_room`. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2691 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE failure-counter-list-and-accept-records-row (2 files)   Mon Dec 14 05:46:43 PST 2026
+- files: src/RimMandrake/Utils/failure_counter_list.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_accept_records_stand_alone.py.json
+- result: CLEAN
+- what: Read `failure_counter_list.json` whole beside `job_result.py::_fetch` and `failure_counter_lint.py`. Confirmed both new `job_result.py::_fetch` retry entries match lines 996 and 1001 and charge no work trial. Verified `failure_counter_lint.py` (94 listed counters, OK) and `selftest_failure_counter_lint.py` (OK). Read `rimflow.selftest_accept_records_stand_alone.py.json` whole beside `selftest_accept_records_stand_alone.py`. Ran `selftest_accept_records_stand_alone.py` under both seats (ALL PASS, 0 failures), `selftest_publish_delta.py` (PASS), and `style_door.py` (GREEN). Found no broken promise, test gap, wrong claim, or waste. Marked both files clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
