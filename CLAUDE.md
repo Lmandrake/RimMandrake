@@ -107,7 +107,7 @@ These rules apply in every session, whatever the work.
 
 ### Any provider can do any pipeline job
 
-- Build every pipeline component and joint so Claude, Codex, and Gemini can run it under `./acct`, recording any evidence-backed provider reservation where enforced. A ticket's `provider` field is the user's order only with his words (`--owner-said`, `--by-card`). The router leaves a `provider` field without his words when that provider has had no room for over a day. Full text: `design/RimMandrake/standing_rulings.md` §Any provider can do any pipeline job.
+- Build every pipeline component and joint so Claude, Codex, and Gemini can run it under `./acct`, recording any evidence-backed provider reservation where enforced. A ticket's `provider` field is the user's order only with the user's words (`--owner-said`, `--by-card`). The router leaves a `provider` field without the user's words when that provider has a measured meter with no room above its line and its reset is more than 24 hours away. Full text: `design/RimMandrake/standing_rulings.md` §Any provider can do any pipeline job.
 
 ### A record that a pipeline component writes stands alone
 
@@ -258,7 +258,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### If it flies in the fiction, it flies in the game
 
-- Give touched flyers real flight (`MaxFlightTime`, directional flip-book) verified via `Pawn_FlightTracker`; live flight tests stay human-only (`delegation_policy.md` §2.1). Full text: `design/RimMandrake/standing_rulings.md` §If it flies in the fiction, it flies in the game.
+- Give touched flyers real flight (`MaxFlightTime`, directional flip-book) verified via `Pawn_FlightTracker`; live flight tests stay human-only (`design/RimMandrake/delegation_policy.md` §2.1). Full text: `design/RimMandrake/standing_rulings.md` §If it flies in the fiction, it flies in the game.
 
 ### Draw order
 
@@ -288,7 +288,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### There are several live games; a busy game is not a reason to wait
 
-- Name ArchBig, ArchSmall, Steve1, and Steve2 explicitly, send work to any free game, and never write "waiting for the live game". Full text: `design/RimMandrake/standing_rulings.md` §There are several live games; a busy game is not a reason to wait.
+- Name ArchBig, ArchSmall, Steve1, Steve2, and Steve3 explicitly, send work to any free game, and never write "waiting for the live game". Full text: `design/RimMandrake/standing_rulings.md` §There are several live games; a busy game is not a reason to wait.
 
 ### The bridge is passed through one file
 
