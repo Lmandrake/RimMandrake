@@ -514,29 +514,36 @@ namespace RimMandrake.Ignition.SelfTest
                 // his words at the Ignition 0.2.0 walk, 2026-12-11: "Good god the tar smoke is absolutely midnight black. Way
                 // too black. There's no texture or anything." The dissolve of 2026-12-05 painted every shown texel of tar at
                 // 0.05 black, 4 passes deep (a walk capture read 13/9/5 over ground 61/38/23). Tar reads as smoke: dark, with
-                // visible structure, edges that thin out, lighter than pure black. Read over the whole density range
-                // (VisibleThreshold .. 5), 2500 cells each.
+                // visible structure, edges that thin out, lighter than pure black. Read the mean at each density so
+                // a few faint wisps cannot hide a hard edge.
                 int tar = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar), grass = RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Grass);
                 double Lum(int m) { RM_SmokePaint.ColorOf(m, out double r, out double g, out double b); return 0.3 * r + 0.59 * g + 0.11 * b; }
-                double bank = RM_SmokePaint.Opacity(0.22, tar), faintest = 1.0, faintestD = 0;
-                for (double d = IgnitionMath.VisibleThreshold * 1.01; d <= 5.0; d *= 1.15)
+                double MeanPaint(double density)
                 {
-                    double op = RM_SmokePaint.Opacity(d, tar);
-                    for (int i = 0; i < 2500; i++)
-                    {
-                        double a = RM_SmokePaint.Wisp(op, i % 50, i / 50 + 3);
-                        if (a > 0 && a < faintest) { faintest = a; faintestD = d; }
-                    }
+                    const int cells = 2500;
+                    double op = RM_SmokePaint.Opacity(density, tar), sum = 0.0;
+                    for (int i = 0; i < cells; i++)
+                        sum += RM_SmokePaint.Wisp(op, i % 50, i / 50 + 3);
+                    return sum / cells;
                 }
+                double bank = MeanPaint(0.22), last = bank;
+                foreach (double density in new[] { IgnitionMath.VisibleThreshold * 10, IgnitionMath.VisibleThreshold * 5,
+                                                   IgnitionMath.VisibleThreshold * 2.5, IgnitionMath.VisibleThreshold * 1.25 })
+                {
+                    double mean = MeanPaint(density);
+                    TestRunner.AssertTrue(mean > 0.0 && mean < last,
+                        $"tar thins toward its edge: mean paint at density {density:G3} is {mean:F3}, against {last:F3} closer to the bank");
+                    last = mean;
+                }
+                TestRunner.AssertTrue(last <= 0.5 * bank, $"the outer fringe paints {last:F3}, more than half the bank's {bank:F3}");
                 // the billows: under the two panned flow sheets, where both read clear the cloud alone shows (a lighter
                 // gap); where both read dense the cell shows darker than its mean
                 double dense = RM_SmokePaint.Opacity(5.0, tar), gap = RM_SmokePaint.BlobAlphaUnderFlow(dense);
                 double s = RM_SmokePaint.FlowSheetAlpha(dense), peak = 1.0 - (1.0 - gap) * (1.0 - s) * (1.0 - s);
-                Console.WriteLine($"  tar as smoke: colour luminance {Lum(tar):F3} (from 0.08: lighter than the 0.05 of the walk; grass {Lum(grass):F3}); most opaque {RM_SmokePaint.MaxAlphaOf(tar):F2} (at most 0.85); faintest painted cell {faintest:F3} at density {faintestD:G3} (at most half the bank's {bank:F3}); dense bank between billows {gap:F3} .. {peak:F3} (spread at least 0.10)");
+                Console.WriteLine($"  tar as smoke: colour luminance {Lum(tar):F3} (from 0.08: lighter than the 0.05 of the walk; grass {Lum(grass):F3}); most opaque {RM_SmokePaint.MaxAlphaOf(tar):F2} (at most 0.85); outer fringe mean {last:F3} (at most half the bank's {bank:F3}); dense bank between billows {gap:F3} .. {peak:F3} (spread at least 0.10)");
                 TestRunner.AssertTrue(Lum(tar) >= 0.08, $"tar paints {Lum(tar):F3}: midnight black, not smoke");
                 TestRunner.AssertTrue(Lum(tar) + 0.2 < Lum(grass), "tar still reads dark beside grass smoke");
                 TestRunner.AssertTrue(RM_SmokePaint.MaxAlphaOf(tar) <= 0.85, $"a tar bank paints {RM_SmokePaint.MaxAlphaOf(tar):F2} opaque: a flat fill that hides the ground");
-                TestRunner.AssertTrue(faintest <= 0.5 * bank, $"thin tar paints {faintest:F3}, as dark as its bank {bank:F3}: the edge does not thin out");
                 TestRunner.AssertTrue(peak - gap >= 0.10, $"the flow sheets vary a dense tar bank by {peak - gap:F3}: no texture");
             });
             t.RunCase("game_rules/smoke_paint_two_kinds_meet_softly", () =>
