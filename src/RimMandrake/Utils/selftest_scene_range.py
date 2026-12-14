@@ -169,6 +169,8 @@ class RangeTests(unittest.TestCase):
         writes = []
 
         class Fake(L._SingleMapDriver):
+            ignore_restore = False
+
             def call(self, tool, **a):
                 if tool == 'jawa/range_environment' and a['action'] == 'release':
                     return dict(success=True)
@@ -181,7 +183,9 @@ class RangeTests(unittest.TestCase):
                     if a.get('driver') != 'drv':
                         raise R.RangeFault('NOT_THE_DRIVER: a settings write without the session driver')
                     writes.append((key, a['value']))
-                    settings[key] = a['value'] if a['field'] != 'stuck' else 'True'
+                    # A successful reply can leave the hold active when a scene is about to read.
+                    if not (self.ignore_restore and key == ('T', 'contact') and a['value'] == 'True'):
+                        settings[key] = a['value'] if a['field'] != 'stuck' else 'True'
                     return dict(success=True)
                 return dict(success=True, value=settings.get(key, 'True'))
         from types import SimpleNamespace
@@ -194,6 +198,10 @@ class RangeTests(unittest.TestCase):
         self.assertEqual(settings[('T', 'contact')], 'True')
         d.hold_settings(rows)
         self.assertEqual(settings[('T', 'contact')], 'False')
+        d.ignore_restore = True
+        with self.assertRaisesRegex(R.RangeFault, r'SITE: setting T\.contact read back'):
+            d.lift_settings()
+        d.ignore_restore = False
         d.close()
         self.assertEqual(settings[('T', 'contact')], 'True')
 
