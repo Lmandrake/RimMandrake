@@ -39,6 +39,7 @@ SCHEMA = 1
 FRESH_RE = re.compile(r'<script id="FRESHNESS" type="application/json">(.*?)</script>', re.S)
 ITEMS_RE = re.compile(r'<script id="ITEMS"[^>]*>(.*?)</script>', re.S)
 EXIT_STALE = 5
+RUNTIME_INPUTS = {"runtime_database", "runtime_mods_config"}
 
 _SHA: dict = {}
 
@@ -203,8 +204,9 @@ def build_manifest(items: list, sheet_dir: Path, census_rows: list, inputs: dict
     for k, p in (inputs or {}).items():
         p = Path(p)
         if p.is_file():
+            digest = L.sha256_file(p) if runtime_bindings and k in RUNTIME_INPUTS else _sha_file(p)
             ins[k] = {"path": str(p.relative_to(L.REPO_ROOT)) if p.is_relative_to(L.REPO_ROOT) else str(p),
-                      "sha256": _sha_file(p)}
+                      "sha256": digest}
     return {"schema": SCHEMA, "built": L.now(), "git_head": _git_head(), "rows": rows, "thumbs": thumbs, "inputs": ins, "runtime_bindings": runtime_bindings}
 
 
@@ -319,8 +321,9 @@ def verify_items(items: list, sheet_dir: Path, ctx: Ctx, manifest: dict | None =
         # bytes are all on the row already (identical files folded by the build's de-duplication) is shown.
         miss = sorted(tp for tp in want - have
                       if (inst := set(installed(tp, ctx.roots).values())) and not inst <= set(shown))
-        if miss and have:
-            bad(rid, f"our defs ({', '.join(defs)}) draw {miss} (src XML now); the row shows {sorted(have)}")
+        if miss and (have or runtime):
+            origin = "captured post-patch runtime" if runtime else "src XML now"
+            bad(rid, f"our defs ({', '.join(defs)}) draw {miss} ({origin}); the row shows {sorted(have)}")
         # 3. thumbnails
         for rel in (it.get("thumbs") or {}).values():
             p = Path(sheet_dir) / rel
@@ -332,7 +335,9 @@ def verify_items(items: list, sheet_dir: Path, ctx: Ctx, manifest: dict | None =
         p = L.REPO_ROOT / v["path"] if not os.path.isabs(v["path"]) else Path(v["path"])
         if not p.is_file():
             bad("_sheet", f"input {k} ({v['path']}) is gone")
-        elif _sha_file(p) != v["sha256"]:
+            continue
+        digest = L.sha256_file(p) if runtime and k in RUNTIME_INPUTS else _sha_file(p)
+        if digest != v["sha256"]:
             bad("_sheet", f"input {k} ({v['path']}) changed since the build")
     return stale
 

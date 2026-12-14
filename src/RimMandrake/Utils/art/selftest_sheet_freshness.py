@@ -16,6 +16,7 @@ import sys
 import tempfile
 from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import artledger as L  # noqa: E402
@@ -192,14 +193,42 @@ def main() -> int:
         p3, _ = sheet(d, ctx, foo_sha, render_sha, beast, beast_res="swanimals/Beast/Beast")
         check("RM_Beast" in FR.verify_html(p3, ctx)["stale"],
               "the same pictures labelled IN GAME under the old texPath are flagged too (no file there holds them)")
-        gb = Path(A.__file__).read_text()
-        import ast
-        calls = [n for n in ast.walk(ast.parse(gb)) if isinstance(n, ast.Call)]
-        refreshed = any(isinstance(n.func, ast.Attribute) and n.func.attr == "fresh_resources"
-                        and len(n.args) >= 2 and ast.unparse(n.args[0]) == "r"
-                        and ast.unparse(n.args[1]) == "_fw" for n in calls)
-        check(refreshed and "FR.embed(" in gb,
-              "art_sheet.generate_biome re-resolves every row from its selected source and embeds the FRESHNESS block before the gate")
+        import scale_panel
+        biome = "SUBJECTS_freshness_fixture"
+        stale_plant.update(kind="flora", label="Fixture plant", canon={"entry": None})
+        census = d / "census.json"
+        census.write_text(json.dumps({"biomes": {biome: {"subjects": True, "rows": [stale_plant]}}}))
+        texture = "Things/Plant/RM_Foo"
+        old_texture = stale_plant["art"]["resources"][0]["res"]
+        idx = L.Index(events=[
+            {"type": "variant", "kind": "repo", "res": res, "sha": sha}
+            for res, sha in ((texture, foo_sha), (old_texture, render_sha))
+        ] + [
+            {"type": "live", "mod": "Fixture", "rel": f"{res}.png", "sha": sha}
+            for res, sha in ((texture, foo_sha), (old_texture, render_sha))
+        ])
+        with (
+            patch.dict("os.environ", {"ARTPIPE_STATE_DIR": str(d)}),
+            patch.object(A, "BIOME_OUT", d),
+            patch.object(A, "_world", return_value=ctx.world),
+            patch.object(L, "ledger_dir", return_value=d),
+            patch.object(L, "Index", return_value=idx),
+            patch.object(L, "ensure_stored", return_value=False),
+            patch.object(L, "scan_def_slots", return_value={}),
+            patch.object(A, "_def_slots", return_value=[]),
+            patch.object(A, "game_extra_texpaths", return_value={}),
+            patch.object(A, "canon_base", return_value=({}, "")),
+            patch.object(SG, "artpipe_dir", return_value=d),
+            patch.object(scale_panel, "Resolver", return_value=None),
+            patch.object(SG, "enforce", return_value=[]) as gate,
+            patch.object(SG, "commit"),
+        ):
+            A.generate_biome(biome, census, d / "build_sheet_fixture.html", sheet_only=True)
+        built_html = gate.call_args.args[0]
+        item = next(it for it in FR.read_items(built_html) if it["id"] == stale_plant["key"])
+        routes = {g["res"] for g in item["graphics"]}
+        check(texture in routes and old_texture not in routes and FR.read_manifest(built_html),
+              f"generate_biome emits the refreshed XML route and embeds the manifest before the gate ({sorted(routes)})")
         kept = A._kept_cols([{"letter": "A"}], {"columns": {"B": {"south": "x"}}, "labels": {"B": "IN GAME — ModX"}}, {"B"})
         check(kept and not kept[0]["label"].startswith("IN GAME"), "a kept set no longer installed never says IN GAME")
 
