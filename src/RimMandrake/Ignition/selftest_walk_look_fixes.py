@@ -26,8 +26,11 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 FIXTURES_XML = os.path.join(HERE, "Defs", "Fixtures", "RM_IgnitionFixtures.xml")
+SOOT_COLOR_XML = os.path.join(HERE, "Defs", "ColorDefs", "RM_Ignition_Soot.xml")
 SMOKE_PAINT_CS = os.path.join(HERE, "Source", "Kernel", "RM_SmokePaint.cs")
 SMOKE_PAINT_GAME_CS = os.path.join(HERE, "Source", "Game", "SmokePaint.cs")
+AIR_GAME_CS = os.path.join(HERE, "Source", "Game", "Air.cs")
+ASH_COVER_LOOK_CS = os.path.join(HERE, "Source", "Kernel", "RM_AshCoverLook.cs")
 SOOT_KERNEL_CS = os.path.join(HERE, "Source", "Kernel", "RM_SootKernel.cs")
 SOOT_GAME_CS = os.path.join(HERE, "Source", "Game", "Soot.cs")
 COMPS_GAME_CS = os.path.join(HERE, "Source", "Game", "Comps.cs")
@@ -153,14 +156,19 @@ def check_walk_stage_prose():
           "open entry" not in s1_low and "open entry" not in s1["test_now"].lower(),
           s1["look"])
     check("station1_whole_fire_names_ash_fall_and_no_marked_stack",
-          "marked steel stack" not in s1_low and "ash fall at (148, 15) drift east" in s1_low,
+          "marked steel stack" not in s1_low and "(148, 15)" in s1_low and "(149, 15)" in s1_low,
           s1["look"])
-    check("station1_whole_fire_names_flagstone_break_far_grass_mark_and_embers",
-          ("flagstone" in s1_low or "stone firebreak" in s1_low)
+    check("station1_whole_fire_names_granite_tile_break_far_grass_mark_and_embers",
+          "granite tile firebreak" in s1_low
           and "134..136" in s1_low
           and "fire-start mark" in s1_low
           and "ember" in s1_low,
           s1["look"])
+
+    s8 = by_name["Foam path"]["look"].lower()
+    check("station8_foam_path_notes_sprayer_equipped_drawn_when_drafted",
+          "firefoam sprayer" in s8 and "drafted" in s8,
+          s8)
 
     s2 = by_name["Plumes"]["look"].lower()
     check("station2_plumes_names_lit_grass_fire_start_mark",
@@ -224,16 +232,55 @@ def check_pawn_soot_head_and_animal():
     mh = re.search(r"HeadTintAlpha\s*=\s*([0-9.]+)", ktxt)
     ma = re.search(r"AnimalTintAlpha\s*=\s*([0-9.]+)", ktxt)
     check("pawn_soot_defines_gentler_head_and_animal_tint",
-          mh is not None and float(mh.group(1)) <= 0.60
-          and ma is not None and float(ma.group(1)) <= 0.75
+          mh is not None and float(mh.group(1)) <= 0.50
+          and ma is not None and float(ma.group(1)) <= 0.55
           and "HeadTint" in ktxt and "AnimalTint" in ktxt,
           "HeadTintAlpha=%s AnimalTintAlpha=%s" % (mh and mh.group(1), ma and ma.group(1)))
+    ms = re.search(r"SmudgeDust\s*=\s*([0-9.]+)", ktxt)
+    check("pawn_soot_dust_allows_visible_streak_contrast",
+          ms is not None and float(ms.group(1)) <= 0.68,
+          "SmudgeDust=%s, expected <= 0.68" % (ms and ms.group(1)))
     check("pawn_soot_drawer_applies_head_and_animal_tints",
           "HeadTint" in gtxt and "AnimalTint" in gtxt and "HeadGraphic == null" in gtxt,
           "RM_PawnSootDrawer.WriteCache must distinguish head and animal overlays")
+    mtiles = re.search(r"TextureTiles\s*=\s*([0-9.]+)f", gtxt)
+    check("pawn_soot_drawer_tiles_streaks_and_modulates_dust_vs_streaks",
+          mtiles is not None and float(mtiles.group(1)) >= 2.0
+          and "AnimalSmudgeTex" in gtxt
+          and "new Color32(255, 255, 255," not in gtxt,
+          "TextureTiles=%s AnimalSmudgeTex=%s" % (mtiles and mtiles.group(1), "AnimalSmudgeTex" in gtxt))
     check("pawn_soot_smudge_uses_diagonal_not_flat_horizontal_bars",
-          "Lattice(u, v + u, 6, 2," in ktxt or "Lattice(u + 2 * v" in ktxt,
+          "Lattice(u, v + u," in ktxt or "Lattice(u + 2 * v" in ktxt,
           "SmudgeAlpha still uses horizontal Lattice(u + v, v, 2, 6, ...)")
+
+
+def check_soot_wall_paint_colors():
+    root = ET.parse(SOOT_COLOR_XML).getroot()
+    colors = {}
+    for cd in root.findall("ColorDef"):
+        dn = (cd.findtext("defName") or "").strip()
+        col = (cd.findtext("color") or "").strip().strip("()")
+        if dn and col:
+            colors[dn] = tuple(int(p.strip()) for p in col.split(",")[:3])
+    sm = colors.get("RM_IgnitionSoot_Smudged")
+    ch = colors.get("RM_IgnitionSoot_Charred")
+    check("soot_smudged_wall_color_is_darker_warm_charcoal_not_green_grey",
+          sm is not None and ch is not None
+          and ch[0] < sm[0] <= 82 and ch[1] < sm[1] <= 75 and ch[2] < sm[2] <= 72
+          and (sm[0] - sm[1]) >= 5 and sm[1] >= sm[2],
+          "Smudged=%r Charred=%r (want darker warm charcoal between charred and granite)" % (sm, ch))
+
+
+def check_campfire_and_ash_cover():
+    atxt = open(AIR_GAME_CS, encoding="utf-8").read()
+    mc = re.search(r"CampfireSmokePerStep\s*=\s*([0-9.]+)", atxt)
+    check("campfire_smoke_per_step_paints_continuous_near_plume",
+          mc is not None and float(mc.group(1)) >= 0.55,
+          "CampfireSmokePerStep=%s, expected >= 0.55 so (6,6)/(7,6) exceed WispAlpha" % (mc and mc.group(1)))
+    ctxt = open(ASH_COVER_LOOK_CS, encoding="utf-8").read()
+    check("ash_cover_texture_has_visible_granular_contrast",
+          "void SubQuadUV(" in ctxt and "cinder" in ctxt and "fleck" in ctxt,
+          "RM_AshCoverLook.cs missing SubQuadUV or powdery cinder/fleck relief")
 
 
 def check_ember_textures_no_border_wrap():
@@ -256,10 +303,32 @@ def check_ember_textures_no_border_wrap():
             if max_border_a > 0:
                 bad.append("%s:border_alpha=%d" % (fn, max_border_a))
         check("ember_textures_have_2px_transparent_border", not bad, bad)
+        sm_im = Image.open(os.path.join(td, "RM_EmberSmoke.png")).convert("RGBA")
+        sm_px = [p for p in getattr(sm_im, "get_flattened_data", sm_im.getdata)() if p[3] >= 40]
+        mean_lum = sum((0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2]) / 255.0 for p in sm_px) / max(1, len(sm_px))
+        max_sm_a = max((p[3] for p in sm_px), default=0)
+        check("ember_smoke_streamer_is_readable_grey_over_soil",
+              mean_lum >= 0.55 and max_sm_a >= 190,
+              "RM_EmberSmoke mean_lum=%.3f max_alpha=%d (want >=0.55, >=190)" % (mean_lum, max_sm_a))
+        st_im = Image.open(os.path.join(td, "RM_EmberStreak.png")).convert("RGBA")
+        max_st_a = max((p[3] for p in getattr(st_im, "get_flattened_data", st_im.getdata)()), default=0)
+        check("ember_streak_is_soft_not_hard_saturated_spike",
+              max_st_a <= 200,
+              "RM_EmberStreak max_alpha=%d (want <= 200 to prevent hard blown-out spikes)" % max_st_a)
     ctxt = open(COMPS_GAME_CS, encoding="utf-8").read()
     check("ember_draw_sets_texture_wrap_clamp",
           "TextureWrapMode.Clamp" in ctxt,
           "Comps.cs RM_IgnitionDraw does not clamp ember texture wrapMode")
+    mhs = re.search(r"HeadSize\s*=\s*([0-9.]+)f", ctxt)
+    mtw = re.search(r"TailWidth\s*=\s*([0-9.]+)f", ctxt)
+    mht = re.search(r"HeightToScreen\s*=\s*([0-9.]+)f", ctxt)
+    check("ember_draw_uses_postlight_smoke_and_compact_sparks",
+          "TransparentPostLight" in ctxt and "SetEmberSmokeBrightness" in ctxt
+          and mhs is not None and float(mhs.group(1)) <= 0.28
+          and mtw is not None and float(mtw.group(1)) <= 0.18
+          and mht is not None and float(mht.group(1)) >= 0.25,
+          "HeadSize=%s TailWidth=%s HeightToScreen=%s postlight=%s"
+          % (mhs and mhs.group(1), mtw and mtw.group(1), mht and mht.group(1), "TransparentPostLight" in ctxt))
 
 
 def check_fire_start_mark_organic():
@@ -290,16 +359,32 @@ def check_fire_start_mark_organic():
                     if hue <= 1 / 6 and s >= 0.5 and v >= 0.6:
                         ember += 1
             share = ember / float(w * h)
-            check("fire_start_mark_has_clean_border_and_ember_share",
-                  border_a == 0 and share >= 0.16,
-                  "border_alpha=%d ember_share=%.3f" % (border_a, share))
+            cx, cy = (w - 1) / 2.0, (h - 1) / 2.0
+            core_ember = 0
+            core_total = 0
+            for y in range(h):
+                for x in range(w):
+                    if ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= 0.25 * (w / 2.0):
+                        core_total += 1
+                        r, g, b, a = px[x, y]
+                        if a / 255.0 >= 0.5:
+                            hue, s, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+                            if hue <= 1 / 6 and s >= 0.5 and v >= 0.6:
+                                core_ember += 1
+            core_share = core_ember / float(max(1, core_total))
+            check("fire_start_mark_has_clean_border_and_hollow_ember_ring",
+                  border_a == 0 and 0.16 <= share <= 0.30 and core_share <= 0.12,
+                  "border_alpha=%d ember_share=%.3f core_ember_share=%.3f (want ring 0.16..0.30, hollow core <=0.12)"
+                  % (border_a, share, core_share))
 
 
 def main():
     check_fixtures()
     check_tar_smoke_colour()
     check_tar_billow_contrast()
+    check_soot_wall_paint_colors()
     check_pawn_soot_head_and_animal()
+    check_campfire_and_ash_cover()
     check_ember_textures_no_border_wrap()
     check_fire_start_mark_organic()
     check_walk_stage_prose()

@@ -66,27 +66,32 @@ def build():
             n_fine = _vnoise(dx + 7.3, dy + 5.9, 14.0, 53)
 
             # Irregular charred ash/soot ground scorch fading smoothly into soil
-            rr = r + 0.18 * n_edge
-            scorch = _smooth((0.92 - rr) / 0.28)
+            rr = r + 0.14 * n_edge
+            scorch = _smooth((0.92 - rr) / 0.24)
             if scorch <= 0.01:
                 continue
 
-            # Natural glowing coal bed in the scorch + mottled smoldering ember cracks around the rim
-            center_coals = _smooth((0.50 - (r + 0.10 * n_edge)) / 0.36) * (0.52 + 0.48 * n_coal)
-            rim_band = _smooth(1.0 - abs(rr - 0.59) / 0.25)
-            rim_embers = rim_band * _smooth((n_coal - 0.20) / 0.34)
-            flecks = _smooth((0.84 - rr) / 0.25) * _smooth((n_fine - 0.60) / 0.26) * 0.90
+            # Hollow dark-charred center with a cohesive outer scorched-ember crack ring (r ~ 0.52..0.80):
+            # avoids a bright solid orange disc/badge or glowing halo burst over burning grass, while staying
+            # clearly legible as an organic ground scorch ring on both bare soil and blast-charred grass.
+            ring_dist = abs(rr - 0.62)
+            ring_band = _smooth(1.0 - ring_dist / 0.27)
+            # Organic charcoal cracks breaking the ring subtly without creating a hard vector circle
+            cracks = 0.74 + 0.26 * _smooth((n_coal - 0.16) / 0.42)
+            inner_fade = _smooth((rr - 0.30) / 0.15)
+            flecks = _smooth((0.88 - rr) / 0.18) * inner_fade * _smooth((n_fine - 0.64) / 0.22) * 0.80
 
-            ember = _clamp(max(center_coals * 1.15, rim_embers * 1.05, flecks))
-            alpha = _clamp(max(scorch * (0.68 + 0.16 * n_coal), ember * 0.92))
+            ember = _clamp(max(ring_band * cracks * inner_fade, flecks))
+            # Soft charred soot ground beneath the ring, fading smoothly in the middle so flames/soil breathe through
+            center_soot = _smooth((0.88 - rr) / 0.28) * (0.36 + 0.18 * n_coal)
+            alpha = _clamp(max(center_soot * scorch, ember * 0.92))
             if alpha <= 0.01:
                 continue
 
-            # Dark charred soot/ash (34, 24, 19) transitioning organically into warm glowing coal orange/amber
-            hot = _smooth((ember - 0.55) / 0.45) * _smooth((0.55 - r) / 0.45)
-            cr = 34 + (238 - 34) * ember + 17 * hot
-            cg = 24 + (108 - 24) * ember + 78 * hot
-            cb = 19 + (20 - 19) * ember + 28 * hot
+            # Dark charred soot/ash (32, 24, 20) warming into muted smoldering coal-orange (224, 98, 20), no neon yellow disc
+            cr = 32 + (224 - 32) * ember
+            cg = 24 + (98 - 24) * ember
+            cb = 20 + (20 - 20) * ember
             px[x, y] = (int(_clamp(cr, 0, 255)), int(_clamp(cg, 0, 255)), int(_clamp(cb, 0, 255)),
                         int(_clamp(alpha * 255, 0, 255)))
 

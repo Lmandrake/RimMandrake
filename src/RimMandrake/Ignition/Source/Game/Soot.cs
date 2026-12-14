@@ -241,9 +241,10 @@ namespace RimMandrake.Ignition
     [StaticConstructorOnStartup]
     public class RM_PawnSootDrawer : PawnOverlayDrawer
     {
-        // PawnFirefoamDrawer's own scale and tiling (RimWorld 1.6/1.7 source)
+        // Tiled 2.4x so multiple diagonal soot streaks sweep across a pawn torso or muffalo body instead of reading as
+        // one uniform dark wash (walk_look_arrival_1, Station 6 Blast).
         private const float TextureScaleFactor = 2.8f;
-        private const float TextureTiles = 1.4f;
+        private const float TextureTiles = 2.4f;
         private static readonly Color SootTint = new Color((float)RM_PawnSootKernel.Tint[0], (float)RM_PawnSootKernel.Tint[1],
                                                            (float)RM_PawnSootKernel.Tint[2], (float)RM_PawnSootKernel.TintAlpha);
         private static readonly Color HeadTint = new Color((float)RM_PawnSootKernel.HeadTint[0], (float)RM_PawnSootKernel.HeadTint[1],
@@ -251,9 +252,11 @@ namespace RimMandrake.Ignition
         private static readonly Color AnimalTint = new Color((float)RM_PawnSootKernel.AnimalTint[0], (float)RM_PawnSootKernel.AnimalTint[1],
                                                              (float)RM_PawnSootKernel.AnimalTint[2], (float)RM_PawnSootKernel.AnimalTintAlpha);
         private static Texture2D smudgeTex;
+        private static Texture2D animalSmudgeTex;
 
-        /// <summary>The smudge texture, made once from RM_PawnSootKernel.SmudgeAlpha: white, its alpha the smudge (the tint
-        /// colours it), wrapping, so the tiled overlay has no seam.</summary>
+        /// <summary>The smudge texture, made once from RM_PawnSootKernel.SmudgeAlpha: alpha matches SmudgeAlpha bit-for-bit,
+        /// while RGB modulates from lighter dusting (255) down to dark charcoal streaks (45) so streaks read visibly over
+        /// the dusting instead of a flat single-colour wash, wrapping seamlessly.</summary>
         private static Texture2D SmudgeTex
         {
             get
@@ -261,12 +264,48 @@ namespace RimMandrake.Ignition
                 if (smudgeTex != null) return smudgeTex;
                 int n = RM_PawnSootKernel.SmudgeTexSize;
                 double[] alpha = RM_PawnSootKernel.SmudgeAlpha();
+                double lo = 1.0;
+                for (int i = 0; i < alpha.Length; i++) if (alpha[i] < lo) lo = alpha[i];
+                double span = System.Math.Max(0.01, 1.0 - lo);
                 var tex = new Texture2D(n, n, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear, name = "RM_IgnitionPawnSoot" };
                 var px = new Color32[n * n];
-                for (int i = 0; i < px.Length; i++) px[i] = new Color32(255, 255, 255, (byte)System.Math.Round(255 * alpha[i]));
+                for (int i = 0; i < px.Length; i++)
+                {
+                    double s = System.Math.Max(0.0, System.Math.Min(1.0, (alpha[i] - lo) / span));
+                    byte shade = (byte)System.Math.Round(255.0 - 210.0 * s);
+                    px[i] = new Color32(shade, shade, shade, (byte)System.Math.Round(255 * alpha[i]));
+                }
                 tex.SetPixels32(px);
                 tex.Apply(true, true);
                 return smudgeTex = tex;
+            }
+        }
+
+        /// <summary>Animal smudge texture (e.g. muffalo): remaps the dusting floor to a translucent soot veil (0.18) while
+        /// keeping darker diagonal charcoal streaks (up to 0.95) so wool colour and facial features remain clear beneath
+        /// the soot dusting.</summary>
+        private static Texture2D AnimalSmudgeTex
+        {
+            get
+            {
+                if (animalSmudgeTex != null) return animalSmudgeTex;
+                int n = RM_PawnSootKernel.SmudgeTexSize;
+                double[] alpha = RM_PawnSootKernel.SmudgeAlpha();
+                double lo = 1.0;
+                for (int i = 0; i < alpha.Length; i++) if (alpha[i] < lo) lo = alpha[i];
+                double span = System.Math.Max(0.01, 1.0 - lo);
+                var tex = new Texture2D(n, n, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear, name = "RM_IgnitionAnimalSoot" };
+                var px = new Color32[n * n];
+                for (int i = 0; i < px.Length; i++)
+                {
+                    double s = System.Math.Max(0.0, System.Math.Min(1.0, (alpha[i] - lo) / span));
+                    byte shade = (byte)System.Math.Round(240.0 - 195.0 * s);
+                    byte a = (byte)System.Math.Round(255.0 * (0.18 + 0.77 * s));
+                    px[i] = new Color32(shade, shade, shade, a);
+                }
+                tex.SetPixels32(px);
+                tex.Apply(true, true);
+                return animalSmudgeTex = tex;
             }
         }
 
@@ -292,7 +331,7 @@ namespace RimMandrake.Ignition
                 Material mat = MaterialPool.MatFrom(new MaterialRequest
                 {
                     maskTex = (Texture2D)graphic.MatAt(rot).mainTexture,
-                    mainTex = SmudgeTex,
+                    mainTex = isAnimal ? AnimalSmudgeTex : SmudgeTex,
                     color = tint,
                     shader = ShaderDatabase.FirefoamOverlay,
                 });

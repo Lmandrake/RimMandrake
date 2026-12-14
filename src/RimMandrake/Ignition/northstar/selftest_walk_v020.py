@@ -214,9 +214,9 @@ def whole_fire_and_red_sun_cases():
         stray = [c for c in ((0, 29), (39, 29)) if (o[0] + c[0], o[1] + c[1]) in wall_cells]
         case("wk_whole_fire omits stray north-corner anchor walls", not stray, stray)
         brk = fs.specs.get("wk_whole_fire_break")
-        case("wk_whole_fire stages full-length FlagstoneGranite break (z 4..23)",
+        case("wk_whole_fire stages full-length TileGranite break (z 4..23, no Road soil bleed)",
              brk is not None and brk[0] == "terrain"
-             and brk[1].get("terrain") == "FlagstoneGranite"
+             and brk[1].get("terrain") == "TileGranite"
              and brk[1].get("rect") == (19, 4, 2, 20),
              brk)
     if "wk_red_sun" in W.MEMBERS:
@@ -247,6 +247,19 @@ def ash_storm_and_incoming_cases():
     case("wk_ash_storm holds its sweeper waiting and facing south before the save",
          any(who == "sweeper" and job == "Wait" and cell == want_cell for _t, who, job, cell in jobs),
          (jobs, want_cell))
+
+    import wk_foam_path as WFP
+    fs_fp = TimedSession()
+    got_fp, _clock = dense.collect_all(fs_fp, [WFP], real_run=fs_fp.play, margin=W.MARGIN)
+    case("wk_foam_path runs with no error", not got_fp[WFP.SCENE][2], got_fp[WFP.SCENE][2])
+    o_fp = fs_fp.rect[:2]
+    tag_fp = WFP.SCENE + "_"
+    fp_jobs = [(t, a[0][len(tag_fp):], a[1], k.get("cell")) for t, verb, a, k in fs_fp.timed
+               if t < V.SAVE_AT and verb == "job" and len(a) > 1 and str(a[0]).startswith(tag_fp)]
+    want_fp = (o_fp[0] + WFP.SRC.START[0], o_fp[1] + WFP.SRC.START[1] - 1)
+    case("wk_foam_path leaves carrier waiting and facing south before the save",
+         bool(fp_jobs) and fp_jobs[-1][1:] == ("carrier", "Wait", want_fp),
+         (fp_jobs[-2:], want_fp))
 
     import wk_incoming_fire as WI
     fs_in = TimedSession()

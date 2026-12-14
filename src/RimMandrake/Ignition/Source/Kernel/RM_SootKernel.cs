@@ -259,30 +259,32 @@ namespace RimMandrake.Ignition
         // northstar/live_pawn_soot_darkening.py). So the overlay is laid near-opaque: the outline drawn by the body texture
         // and the lighter dusting between the streaks keep the pawn's shape.
 
-        /// <summary>The soot's colour on a humanlike body: dark charcoal grey (luminance 0.11), never warm and never a
+        /// <summary>The soot's colour on a humanlike body: dark charcoal grey (luminance 0.14), never warm and never a
         /// pitch-black silhouette.</summary>
-        public static readonly double[] Tint = { 0.11, 0.11, 0.11 };
+        public static readonly double[] Tint = { 0.14, 0.14, 0.14 };
         /// <summary>The overlay's opacity at a texel of alpha 1 on a humanlike body (the game shows about two thirds of it).</summary>
         public const double TintAlpha = 1.0;
         /// <summary>Gentler soot over a colonist's head so eyes and facial features remain readable beneath dusty soot
         /// instead of reading as a dark mask bar (walk_look_arrival_1, Station 6 Blast).</summary>
         public static readonly double[] HeadTint = { 0.14, 0.14, 0.14 };
-        public const double HeadTintAlpha = 0.52;
-        /// <summary>Charcoal-grey soot dusting on animals (e.g. muffalo) so wool and eyes read beneath grey soot and
-        /// darker streaks rather than turning into a solid black silhouette (walk_look_arrival_1, Station 6 Blast).</summary>
-        public static readonly double[] AnimalTint = { 0.16, 0.16, 0.16 };
-        public const double AnimalTintAlpha = 0.68;
-        /// <summary>The smudge texture's side in texels (it tiles 1.4 times across a body, as vanilla's firefoam does).</summary>
+        public const double HeadTintAlpha = 0.45;
+        /// <summary>Charcoal-grey soot dusting on animals (e.g. muffalo) paired with AnimalSmudgeTex so wool and eyes read
+        /// beneath grey soot and darker diagonal streaks rather than turning into a flat dark wash (walk_look_arrival_1,
+        /// Station 6 Blast).</summary>
+        public static readonly double[] AnimalTint = { 0.12, 0.12, 0.12 };
+        public const double AnimalTintAlpha = 0.50;
+        /// <summary>The smudge texture's side in texels (it tiles 2.4 times across a body so multiple streaks show).</summary>
         public const int SmudgeTexSize = 128;
         /// <summary>The dusting every texel keeps, and the share the fine grain takes off it. A 0.18 dusting read as faint at
-        /// play zoom (look LOOK-Ignition-live_game-1-6a20dc), and a 0.45 dusting as no soot (look LOOK-Ignition-live_game-1-ae9fbb).</summary>
-        public const double SmudgeDust = 0.75, SmudgeGrain = 0.10;
+        /// play zoom (look LOOK-Ignition-live_game-1-6a20dc), and a 0.45 dusting as no soot (look LOOK-Ignition-live_game-1-ae9fbb);
+        /// 0.65 with 0.07 grain keeps the lightest texel >= 0.60 while widening the range for crisp darker streaks.</summary>
+        public const double SmudgeDust = 0.65, SmudgeGrain = 0.07;
         private static double[] smudge;
 
         /// <summary>The smudge texture: SmudgeTexSize^2 alphas (index v * size + u) that wrap both ways. Two octaves of value
-        /// noise on a lattice elongated vertically and sheared diagonally (6 x 2 cells, then 12 x 4) so soot streaks slant
+        /// noise on a lattice elongated vertically and sheared diagonally (8 x 2 cells, then 16 x 4) so soot streaks slant
         /// down the body instead of cutting a horizontal mask bar across faces; thresholded softly over the dusting, then a
-        /// fine grain (16 x 16).</summary>
+        /// fine grain (24 x 24).</summary>
         public static double[] SmudgeAlpha()
         {
             if (smudge != null) return smudge;
@@ -291,10 +293,10 @@ namespace RimMandrake.Ignition
             for (int v = 0; v < n; v++)
                 for (int u = 0; u < n; u++)
                 {
-                    double streak = (Lattice(u, v + u, 6, 2, 91) + 0.5 * Lattice(u, v + u, 12, 4, 92)) / 1.5;
-                    double t = Math.Max(0.0, Math.Min(1.0, (streak - 0.34) / 0.44));
+                    double streak = (Lattice(u, v + u, 8, 2, 91) + 0.5 * Lattice(u, v + u, 16, 4, 92)) / 1.5;
+                    double t = Math.Max(0.0, Math.Min(1.0, (streak - 0.36) / 0.38));
                     double dark = SmudgeDust + (1.0 - SmudgeDust) * Smooth(t);
-                    a[v * n + u] = Math.Max(0.0, Math.Min(1.0, dark * (1.0 - SmudgeGrain + SmudgeGrain * Lattice(u, v, 16, 16, 77))));
+                    a[v * n + u] = Math.Max(0.0, Math.Min(1.0, dark * (1.0 - SmudgeGrain + SmudgeGrain * Lattice(u, v, 24, 24, 77))));
                 }
             return smudge = a;
         }

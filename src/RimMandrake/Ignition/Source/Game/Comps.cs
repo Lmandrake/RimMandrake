@@ -199,6 +199,7 @@ namespace RimMandrake.Ignition
         public static void EmberGlow(Map map, RM_EmberKernel embers, int t, Func<IntVec3, WindSample> windAt)
         {
             if (embers == null || embers.Flights.Count == 0) return;
+            if (map?.skyManager != null) SetEmberSmokeBrightness(map.skyManager.CurSkyGlow);
             CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(2);
             for (int k = 0; k < Pictures; k++) glowMatrices[k].Clear();
             foreach (EmberFlight fl in embers.Flights.Values)
@@ -211,6 +212,29 @@ namespace RimMandrake.Ignition
                 WindSample over = windAt(new IntVec3((int)Math.Round(p.X), 0, (int)Math.Round(p.Y)));
                 Vector3 tailAt = DrawPoint(embers.TrailPosition(fl, t, TailTicks, over));
                 Vector3 smokeAt = DrawPoint(embers.TrailPosition(fl, t, SmokeTicks, over));
+                // Separate co-launched embers within a cell by a deterministic per-flight offset so paired embers never fuse
+                // into dumbbell orbs or forked spikes, and anchor weak-wind tails smoothly behind the wind + rise vector so
+                // opposite scatter never sends two sparks into an unnatural V spike (walk_look_arrival_1, St 1 & 2).
+                uint h = unchecked((uint)fl.Serial * 2654435761u);
+                float jx = (((h & 0xFFu) / 255f) - 0.5f) * 0.44f;
+                float jz = ((((h >> 8) & 0xFFu) / 255f) - 0.5f) * 0.36f;
+                var sep = new Vector3(jx, 0f, jz);
+                headAt += sep;
+                tailAt += sep;
+                smokeAt += sep;
+                if (over.Strength > 0.05)
+                {
+                    Vector3 flow = new Vector3((float)(over.Vx / over.Strength), 0f, (float)(over.Vy / over.Strength) + 0.55f);
+                    float flowMag = flow.magnitude;
+                    if (flowMag > 0.001f)
+                    {
+                        Vector3 flowDir = flow / flowMag;
+                        float tailLen = Mathf.Max(TailMinLength, Vector3.Distance(headAt, tailAt));
+                        float smokeLen = Mathf.Max(SmokeMinLength, Vector3.Distance(headAt, smokeAt));
+                        tailAt = Vector3.Lerp(tailAt, headAt - flowDir * tailLen, 0.70f);
+                        smokeAt = Vector3.Lerp(smokeAt, headAt - flowDir * smokeLen, 0.70f);
+                    }
+                }
                 AddStreak(glowMatrices[SmokePicture], smokeAt, headAt, SmokeWidth, SmokeMinLength, SmokeAlt);
                 AddStreak(glowMatrices[TailPicture], tailAt, headAt, TailWidth, TailMinLength, TailAlt);
                 glowMatrices[HeadPicture].Add(Matrix4x4.TRS(new Vector3(headAt.x, HeadAlt, headAt.z), Quaternion.identity,
@@ -245,23 +269,33 @@ namespace RimMandrake.Ignition
         }
 
         /// <summary>How far up the screen one unit of flight height draws (the flight rises toward the top of the view).</summary>
-        private const float HeightToScreen = 0.15f;
+        private const float HeightToScreen = 0.32f;
         private const int TailTicks = 10, SmokeTicks = 36;
-        private const float HeadSize = 0.42f, TailWidth = 0.26f, SmokeWidth = 0.5f, TailMinLength = 0.55f, SmokeMinLength = 1.1f;
+        private const float HeadSize = 0.24f, TailWidth = 0.14f, SmokeWidth = 0.50f, TailMinLength = 0.30f, SmokeMinLength = 0.95f;
         private const int SmokePicture = 0, TailPicture = 1, HeadPicture = 2, Pictures = 3;
         private static readonly float SmokeAlt = AltitudeLayer.MoteOverhead.AltitudeFor();
         private static readonly float TailAlt = AltitudeLayer.MoteOverhead.AltitudeFor() + 0.01f;
         private static readonly float HeadAlt = AltitudeLayer.MoteOverhead.AltitudeFor() + 0.02f;
         private static readonly List<Matrix4x4>[] glowMatrices = { new List<Matrix4x4>(), new List<Matrix4x4>(), new List<Matrix4x4>() };
-        /// <summary>The three pictures of an ember (Textures/Things/Mote/, make_ember_textures.py): smoke on the alpha shader,
-        /// tail and head on the glow shader. The colour is white, so the pictures' own orange, yellow and grey show.
-        /// Clamped so bilinear filtering at u=0 never wraps bright head pixels onto the trailing edge.</summary>
+        private static float emberSmokeBrightness = 1f;
+        /// <summary>The three pictures of an ember (Textures/Things/Mote/, make_ember_textures.py): smoke on the post-light
+        /// alpha shader so grey streamers stay readable over firelight and dawn soil without tinting orange, dimmed only by
+        /// sky glow; tail and head on the glow shader. Clamped so bilinear filtering never wraps bright pixels.</summary>
         private static readonly Material[] EmberMat =
         {
-            MaterialPool.MatFrom("Things/Mote/RM_EmberSmoke", ShaderDatabase.Transparent, Color.white),
+            new Material(MaterialPool.MatFrom("Things/Mote/RM_EmberSmoke", ShaderDatabase.TransparentPostLight, Color.white)),
             MaterialPool.MatFrom("Things/Mote/RM_EmberStreak", ShaderDatabase.MoteGlow, Color.white),
             MaterialPool.MatFrom("Things/Mote/RM_EmberHead", ShaderDatabase.MoteGlow, Color.white),
         };
+
+        /// <summary>Dim the ember smoke streamers to the sky's glow, matching SectionLayer_RMSmoke.SetBrightness.</summary>
+        public static void SetEmberSmokeBrightness(float skyGlow)
+        {
+            float b = (float)RM_SmokePaint.Brightness(skyGlow);
+            if (Mathf.Abs(b - emberSmokeBrightness) < 0.01f) return;
+            emberSmokeBrightness = b;
+            if (EmberMat[SmokePicture] != null) EmberMat[SmokePicture].color = new Color(b, b, b, 1f);
+        }
 
         static RM_IgnitionDraw()
         {

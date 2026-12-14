@@ -52,64 +52,77 @@ def _clear_border(img, margin=2):
 
 
 def head(n=64):
+    """Compact glowing fire spark: hot yellow-white core, warm orange halo, smooth fade, clean transparent border."""
     img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
     px = img.load()
     c = (n - 1) / 2.0
-    max_r = c - 2.5
-    stops = [(0.0, (255, 250, 200, 255)), (0.22, (255, 215, 90, 255)), (0.5, (255, 130, 25, 220)),
-             (0.8, (200, 50, 10, 90)), (1.0, (120, 20, 5, 0))]
+    max_r = c - 4.0
+    stops = [(0.0, (255, 248, 195, 245)), (0.20, (255, 205, 80, 225)), (0.48, (245, 120, 22, 175)),
+             (0.78, (185, 45, 8, 65)), (1.0, (110, 18, 4, 0))]
     for y in range(2, n - 2):
         for x in range(2, n - 2):
             r = math.hypot(x - c, y - c) / max_r
             if r <= 1.0:
                 px[x, y] = tuple(int(v) for v in ramp(stops, r))
-    return _clear_border(img, 2)
+    return _clear_border(img.filter(ImageFilter.GaussianBlur(0.6)), 2)
 
 
 def streak(w=128, h=32, seed=7):
-    """Glowing tail: bright near the right (head end) with a soft fade before the texture edge, tapering to a point at left."""
+    """Soft rounded glowing wake behind the spark: gentle organic oval taper with no sharp triangle or flat right edge."""
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     px = img.load()
     mid = (h - 1) / 2.0
-    max_half = mid - 2.5
-    stops = [(0.0, (110, 18, 4, 0)), (0.3, (200, 55, 10, 110)), (0.62, (255, 125, 25, 200)),
-             (0.88, (255, 200, 70, 245)), (1.0, (255, 245, 190, 255))]
+    max_half = mid - 3.5
+    stops = [(0.0, (115, 22, 4, 0)), (0.25, (205, 62, 12, 85)), (0.58, (245, 120, 22, 155)),
+             (0.84, (255, 175, 50, 178)), (1.0, (255, 225, 120, 145))]
     for x in range(2, w - 2):
         t = (x - 2) / float(w - 5)
-        edge_fade = min(1.0, (w - 3 - x) / 5.0)
-        half = max_half * (0.12 + 0.88 * t ** 0.8)
+        # Smooth rounded cap at the head (right) and long soft taper at the tail (left)
+        right_cap = math.sin(min(1.0, (1.0 - t) / 0.18) * (math.pi * 0.5))
+        left_taper = t ** 0.75
+        half = max_half * (0.16 + 0.74 * math.sin(t * math.pi * 0.85))
+        wobble = 0.8 * math.sin(t * 9.0 + seed)
         for y in range(2, h - 2):
-            d = abs(y - mid) / max(half, 0.5)
+            d = abs((y - mid) - wobble) / max(half, 0.5)
             if d <= 1.0:
                 r, g, b, a = ramp(stops, t)
-                px[x, y] = (int(r), int(g), int(b), int(a * (1.0 - d * d) * edge_fade))
-    return _clear_border(img, 2)
+                radial = (1.0 - d * d) ** 1.4
+                px[x, y] = (int(r), int(g), int(b), int(a * radial * right_cap * left_taper))
+    return _clear_border(img.filter(ImageFilter.GaussianBlur(1.0)), 2)
 
 
 def smoke(w=256, h=64, seed=11):
-    """Smoke streamer: thick near the right, thinning and fading to the left, with soft puffs and clean transparent borders."""
+    """Readable billowing grey smoke streamer: wispy rounded puffs trailing from the spark, bright enough over soil."""
     rnd = random.Random(seed)
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     px = img.load()
     mid = (h - 1) / 2.0
-    puffs = [(rnd.uniform(0.08, 0.90), rnd.uniform(-0.24, 0.24), rnd.uniform(0.10, 0.18)) for _ in range(9)]
+    puffs = [(rnd.uniform(0.14, 0.84), rnd.uniform(-0.16, 0.16), rnd.uniform(0.09, 0.15)) for _ in range(14)]
     for x in range(3, w - 3):
         t = (x - 3) / float(w - 7)
-        edge_fade = min(1.0, (w - 4 - x) / 10.0) * min(1.0, (x - 2) / 6.0)
+        # Smooth rounded taper at both ends: soft wispy fade on left (tail) and gentle pinch into the spark on right (head)
+        left_fade = (t / 0.28) ** 1.3 if t < 0.28 else 1.0
+        right_fade = ((1.0 - t) / 0.16) ** 0.9 if t > 0.84 else 1.0
+        env_x = min(1.0, left_fade) * min(1.0, right_fade)
+        sway = 0.12 * math.sin(t * 9.0 + 0.6) * (0.4 + 0.6 * (1.0 - t))
         for y in range(3, h - 3):
             v = (y - mid) / (mid - 3.0)
-            y_fade = max(0.0, min(1.0, (1.0 - abs(v)) * 4.0))
-            body = max(0.0, 1.0 - (abs(v) / (0.12 + 0.52 * t)) ** 2) * (t ** 0.9)
+            # Soft radial vertical bell so smoke never hits a flat top/bottom border
+            y_bell = max(0.0, 1.0 - v * v) ** 1.8
+            width = 0.16 + 0.36 * math.sin(t * math.pi * 0.88)
+            dv = abs(v - sway) / max(width, 0.08)
+            body = max(0.0, 1.0 - dv * dv) ** 1.5 * (0.35 + 0.65 * t)
             puff = 0.0
             for (pt, pv, pr) in puffs:
-                dd = math.hypot((t - pt) * 2.0, (v - pv * (0.4 + t)) * 1.0) / (pr * 2.5)
+                dd = math.hypot((t - pt) * 2.2, (v - (pv * (0.4 + 0.6 * t) + sway)) * 1.15) / (pr * 2.2)
                 if dd < 1.0:
-                    puff = max(puff, (1.0 - dd) ** 1.5 * (0.35 + 0.65 * t))
-            a = min(1.0, (body * 0.75 + puff * 0.55) * edge_fade * y_fade)
+                    puff = max(puff, (1.0 - dd * dd) ** 1.6 * (0.45 + 0.55 * t))
+            a = min(1.0, (body * 0.72 + puff * 0.78) * env_x * y_bell)
             if a > 0.0:
-                shade = int(lerp(95, 62, t))
-                px[x, y] = (shade + 10, shade, shade - 12, int(a * 170))
-    return _clear_border(img.filter(ImageFilter.GaussianBlur(1.1)), 2)
+                # Warm-neutral light-to-mid smoke grey (196..154), never green-led (R >= G >= B)
+                shade = int(lerp(154, 196, 0.35 * (1.0 - t) + 0.65 * puff))
+                px[x, y] = (min(255, shade + 4), shade, max(0, shade - 4), int(a * 225))
+    return _clear_border(img.filter(ImageFilter.GaussianBlur(1.4)), 2)
 
 
 def main(out):

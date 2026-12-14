@@ -34,11 +34,11 @@
       "bars": [
         "whole_fire"
       ],
-      "look": "A young green grass bank (x 117..131) lit at (121, 12) burns east toward a full-length granite flagstone firebreak (x 132..133), with a control far grass strip beyond the break (x 134..136) that stays unlit to prove the break holds; the origin cell carries a fire-start mark ('Lit by order (...)'), glowing embers with smoke streamers rise from the burning grass, and the wind turns north about 900 ticks after this save. Watch the front turn, pull the crew waiting at (123, 26) and (125, 26) into a refuge (A: near granite door on its west wall; B: solid west wall, door on its far east wall), and watch the point ash fall at (148, 15) drift east (dusting the soil east of it) then turn north to bury the loose steel stack at (148, 18) for you to sweep after the fall ends.",
+      "look": "A young green grass bank (x 117..131) lit at (121, 12) burns east toward a full-length granite tile firebreak (x 132..133), with a control far grass strip beyond the break (x 134..136) that stays unlit to prove the break holds; the origin cell carries a fire-start mark ('Lit by order (...)'), glowing embers with smoke streamers rise from the burning grass, and the wind turns north about 900 ticks after this save. Watch the front turn, pull the crew waiting at (123, 26) and (125, 26) into a refuge (A: near granite door on its west wall; B: solid west wall, door on its far east wall), and watch the point ash fall emitted at (148, 15) drift east with the wind (depositing grey ash across (149, 15) eastward) then turn north to bury the loose steel stack at (148, 18) for you to sweep after the fall ends.",
       "holds": [
         "Door"
       ],
-      "test_now": "Press play at speed 1. The grass bank burns east toward the granite flagstone firebreak (the far grass strip beyond the break stays unlit); about 15 seconds in the wind turns north and the front turns with it. Draft the two colonists waiting north of the bank and move one into each refuge (A has its door on the near west side, B has a solid west wall and its door on the far east side); in clean air their smoke stage falls. Run on at speed 3 for about a minute until the ash stops falling, then right-click the ash mound over the steel stack at (148, 18): Sweep the ash here. The steel comes back whole."
+      "test_now": "Press play at speed 1. The grass bank burns east toward the granite tile firebreak (the far grass strip beyond the break stays unlit); about 15 seconds in the wind turns north and the front turns with it. Draft the two colonists waiting north of the bank and move one into each refuge (A has its door on the near west side, B has a solid west wall and its door on the far east side); in clean air their smoke stage falls. Run on at speed 3 for about a minute until the ash stops falling, then right-click the ash mound over the steel stack at (148, 18): Sweep the ash here. The steel comes back whole."
     },
     {
       "name": "Plumes",
@@ -156,7 +156,7 @@
       "bars": [
         "foam_path_through_fire"
       ],
-      "look": "A walled lane with a burning grass line across its middle. A colonist at its west end carries the firefoam sprayer; a cowboy hat lies beyond the fire and a duster lies behind him.",
+      "look": "A walled lane with a burning grass line across its middle. A colonist at its west end has the firefoam sprayer equipped (drawn in hand when drafted or foaming, as vanilla weapons are); a cowboy hat lies beyond the fire and a duster lies behind him.",
       "test_now": "Before you press play: select the colonist with the sprayer, right-click the cowboy hat beyond the fire: Wear. Press play at speed 1. The colonist foams a way through the burning line, puts the hat on and is not burned (Health tab). Then right-click the duster behind the start: Wear, and the colonist crosses back (if the line has burned out, relight it with Dev mode, General, Attach fire). Last, in Mod Settings, Ignition, switch off 'Firefoam path (automatic foam)': the colonist no longer foams unasked, but drafted you can still aim the sprayer at a fire by hand.",
       "holds": [
         "RM_IgnitionFixture_OutsideHome"

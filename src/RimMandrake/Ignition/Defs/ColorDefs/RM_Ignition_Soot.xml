@@ -13,7 +13,7 @@
   <ColorDef>
     <defName>RM_IgnitionSoot_Smudged</defName>
     <label>soot-smudged</label>
-    <color>(93, 90, 88)</color>
+    <color>(74, 67, 64)</color>
     <colorType>Misc</colorType>
   </ColorDef>
 </Defs>

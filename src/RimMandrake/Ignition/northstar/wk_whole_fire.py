@@ -3,8 +3,8 @@ the walk (same STATION size and member slot so every walk station keeps its allo
 
 Improvements over sc_whole_fire's Stage 6 test site for the live walk (walk_look_arrival_1.json, 2026-12-14):
 - omits the two lone 1x1 granite corner anchor walls at (0, 29) and (39, 29);
-- extends the firebreak to the full north-south length of BANK (z 4..23, h=20) and lays FlagstoneGranite so it reads
-  clearly as a stone firebreak rather than muddy brown soil;
+- extends the firebreak to the full north-south length of BANK (z 4..23, h=20) and lays TileGranite (cut stone tile,
+  no Road tag so Soil never bleeds inward over its edges) so the 2-cell firebreak reads cleanly as full-width stone;
 - relies on wk_incoming_fire's single map-wide RM_IgnitionFixture_WindScript_TurnNorth (no duplicate wind script), and
   ends cleanly at SAVE_AT (+600) with zero acts at or after the save tick.
 """
@@ -45,7 +45,7 @@ def collect(s, rd):
                   "crewA": dict(kind="Colonist", at=SRC.CREW["A"]),
                   "crewB": dict(kind="Colonist", at=SRC.CREW["B"])},
             terrain={"soil": dict(rect=(0, 0, 40, 30), terrain="Soil"),
-                     "break": dict(rect=BREAK_RECT, terrain="FlagstoneGranite")})
+                     "break": dict(rect=BREAK_RECT, terrain="TileGranite")})
     rd.put("station.origin", K.ok(list(rd.origin)))
     s.act.job("lighter", "RM_IgnitionLightFire", cell=rd.at(SRC.IGNITE))
     for name, cell in (("crewA", SRC.CREW["A"]), ("crewB", SRC.CREW["B"])):

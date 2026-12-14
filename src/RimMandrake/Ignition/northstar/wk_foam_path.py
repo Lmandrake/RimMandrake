@@ -44,7 +44,8 @@ def collect(s, rd):
     c.to(V.LIGHT_AT - 200)
     s.act.job("carrier", "Wait", cell=rd.at(SRC.START))
     c.to(V.LIGHT_AT - 5)
-    s.act.job("carrier", "Goto", cell=rd.at(SRC.START))
+    # Wait facing south so the colonist stands clearly front-on at the save instead of sideways in a Thin profile
+    s.act.job("carrier", "Wait", cell=rd.at((SRC.START[0], SRC.START[1] - 1)))
     c.to(V.SAVE_AT)
     rd.cells("diag.save.fire", "fireNow", list(SRC.FIRE_LINE))
     rd.pos("diag.save.carrier", "carrier")

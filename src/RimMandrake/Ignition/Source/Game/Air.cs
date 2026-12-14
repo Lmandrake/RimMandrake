@@ -31,7 +31,9 @@ namespace RimMandrake.Ignition
 
     public partial class RM_IgnitionMapComponent
     {
-        public const double CampfireSmokePerStep = 0.30;
+        // Raised from 0.30 to 0.62 so a lone campfire's near downwind cells exceed RM_SmokePaint.WispAlpha (0.35)
+        // reliably regardless of cell hash parity, painting a continuous plume from (6,6) that still thins and ends downwind.
+        public const double CampfireSmokePerStep = 0.62;
 
         internal RM_GameIgnitionMap gameMap;
         internal RM_PlumeKernel plumes;
