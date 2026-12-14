@@ -4,92 +4,112 @@
  "verdict": "keep",
  "slots": [
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_east.png",
-   "sha": "efdc0508e15ede971cf1cbbbf12f8561cd3f4be2e9783ad7d3baf700589d4c57",
-   "tier": "kludged",
-   "facing": "east",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator_south.png",
+   "sha": "4bdccb6a14d703887ebf3f0e7623120f4dadcbd40fcb186decca8fc9d7b3ca18",
+   "tier": "pristine",
+   "facing": "south"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_north.png",
-   "sha": "8392e1c7ebecc5bbfb4abd88914f57ee2777b3b98016b0a3f71319c8041ecdbe",
-   "tier": "kludged",
-   "facing": "north",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator_east.png",
+   "sha": "c28c55df6236ea81244832b17cd151c8d4238a52e893f204358fca274fc6ccbf",
+   "tier": "pristine",
+   "facing": "east"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_south.png",
-   "sha": "dae7329613c3aa34d71aa54f784e5b2f9bac7c8c1d661665e0d7519c76f5e043",
-   "tier": "kludged",
-   "facing": "south",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator_north.png",
+   "sha": "0b4fac64a076a61e18f56204701cc84ee8efc217c1504c55864b47c06fc01fe6",
+   "tier": "pristine",
+   "facing": "north"
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_west.png",
-   "sha": "857b10cf800611be35d6233c4f8bcdfebbc65aa16c5cf46af628d30550554d3e",
-   "tier": "kludged",
-   "facing": "west",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_east.png",
-   "sha": "e041f1cefc01a36a02fb3f1fa53563bd1156fe612262772ca3bf0da8d52fe4dd",
-   "tier": "wrecked",
-   "facing": "east",
-   "filled_from": null
-  },
-  {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_north.png",
-   "sha": "da37ab82b69ea6f7ceb0633656b9f18bfe9e1c1d564682300a52789ec02f13d8",
-   "tier": "wrecked",
-   "facing": "north",
-   "filled_from": null
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator_west.png",
+   "sha": "b6d52a92dec7d02bb56f559fec00f6f4a78d349000452bb7821a077fb7c56c35",
+   "tier": "pristine",
+   "facing": "west"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_south.png",
-   "sha": "f70798482b824caf0950cf76a1d66e166cb6228b0c1d60ad651e85afed757dfa",
+   "sha": "f65ebd5d155c9a2168455109539e129d1808e7892e5aafd3cf5ed88b5ec88e36",
    "tier": "wrecked",
-   "facing": "south",
-   "filled_from": null
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_east.png",
+   "sha": "4dcf32ad29c1ee60d21dc3f3a4394b69eedb440597a7edb4aca5dca026dbeec0",
+   "tier": "wrecked",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_north.png",
+   "sha": "30b6e28a0163bfb5fbc60ee560ddedd319baf3a8f6744b355c1153f4bb2d43c9",
+   "tier": "wrecked",
+   "facing": "north"
   },
   {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_west.png",
-   "sha": "4b14ac3f215c33b98556cf8b86d7d5aa6ac59873b340667a688d9ec90c478441",
+   "sha": "b80a551ee8f36dc064e577260a205160b990d81d02815516fa7869462351b0ca",
    "tier": "wrecked",
-   "facing": "west",
-   "filled_from": null
+   "facing": "west"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_south.png",
+   "sha": "a8871c3584652d7c8c37255bc29147c5fd711b8dde6a0afc99dc752b27c6e112",
+   "tier": "kludged",
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_east.png",
+   "sha": "157d7b97a806bbfc78537b3eddee69ca2954a5d785046bcfb6122e734326cb2b",
+   "tier": "kludged",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_north.png",
+   "sha": "1f436a51e76bfcde0f7813976c8d09f2b60a5d981c2b7fd09eac3a4ac8878399",
+   "tier": "kludged",
+   "facing": "north"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_west.png",
+   "sha": "a8309041ed71e887ba79e70eac369c71bbcdef3e9c59a5c49cf20ad7c0520485",
+   "tier": "kludged",
+   "facing": "west"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator_south.png",
+   "sha": "c015398ff49365b8ee1a3568ab43ce5137cbf4a731596ef45d10d51d8751b526",
+   "tier": "refurbished",
+   "facing": "south"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator_east.png",
+   "sha": "697ea26c057768fe00264e098ff8ec49e4f369d08172e272831a3daeb1bebf82",
+   "tier": "refurbished",
+   "facing": "east"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator_north.png",
+   "sha": "e3e9f93851d36605e6f19e14b91d309e2c4f3e503ae76a2b818187a97601bd25",
+   "tier": "refurbished",
+   "facing": "north"
+  },
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator_west.png",
+   "sha": "131ca5979103849ed14170e76e7351dd4534a4627eb08ed025bff5fdf17d0962",
+   "tier": "refurbished",
+   "facing": "west"
   }
  ],
  "not_kept": [],
  "judge": {
-  "agent": "rm-judge/opus",
+  "agent": "independent Gemini blind read",
   "brief": "design/RimMandrake/art_judge_brief.md",
   "made_it": false,
-  "judged_at": "2026-11-27T18:18:05Z"
+  "judged_at": "2026-12-14T01:23:24.840198+00:00"
  },
  "maker": {
-  "agent": "rm-builder/opus with the Codex image door",
-  "tool": "src/RimMandrake/WreckedMachines/Source/facing.py"
+  "agent": "Codex",
+  "tool": "built-in image_gen; existing conformance tools"
  },
- "constraints": [
-  "B1",
-  "B1a",
-  "B2",
-  "B3",
-  "B4",
-  "B5",
-  "C2",
-  "C3",
-  "C6",
-  "D1",
-  "D2",
-  "D3",
-  "D4",
-  "E1",
-  "E2",
-  "E3",
-  "E4"
- ],
- "reasons": "All eight pictures keep the donor's outline, facing and parts (drum with rotor, side canisters, coil posts, ring pairs, three output belts plus input belt) in a painted, weathered register with no drawn keyline, matching the smelter sibling set. Wrecked reads as dead and broken open (shattered empty drum, torn plates, nothing lit); Kludged reads as patched and running (riveted plates, spliced cables, one strapped-on box, a few amber lamps, glowing cyan drum). The owner's Kludged corrections hold on every facing: the belts are clear and the machine is sealed with no fire-filled breach. At 32 px/cell both tiers sit as bold dark shapes clearly apart from the tan ground, and every facing fills the 5x3 footprint box at the same size, with only the donor's own belt tabs reaching past it. No backdrop, halo or ground shadow; the donor art is not copied.",
- "notes": []
+ "reasons": "Per-picture grades and facings read against Smelter: src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/judge.json"
 }

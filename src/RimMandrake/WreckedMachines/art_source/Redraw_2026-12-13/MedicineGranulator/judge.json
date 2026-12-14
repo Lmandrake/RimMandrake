@@ -1,0 +1,296 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e45e5acda52a2fe49bf7fc960157277",
+  "ticket": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+  "subject": "VFEFactory_MedicineGranulator",
+  "canon": "No Star Wars canon applies.",
+  "owner_requirements_verbatim": "Wrecked Machines walk: Refurbished devices should NOT look like the original, they should be beautifully re-rendered as still \"repaired with the wrong tech\" but competently. They should NOT just be the original art re-used, as that looks cartoonish. In general, your Kludged artwork looks more like Refurbished, and the Kludged should look obviously wrong or even having extended problems remaining (barely working). The original art should also be redone to be improved as was in the Smelter example, that is the prototype excellent example to follow. Otherwise all tests pass. Walk done. It would be wise to look at the rotations in similar grids when they are available, ok if they are not yet.",
+  "inputs_read": [
+    "design/RimMandrake/art_judge_brief.md",
+    "infrastructure/state/items/RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE.md",
+    "infrastructure/state/ledger/events/OWNER.jsonl (filing event for RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE)",
+    "src/RimMandrake/WreckedMachines/MACHINES.md",
+    "design/specs/2026-11-12-refusal-contract-for-judges-and-gates.md",
+    "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_grades/pictures/Smelter_Wrecked_south.png",
+    "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Kludged_south_cold.png",
+    "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Refurbished_south_cold.png",
+    "src/RimMandrake/WreckedMachines/art_source/NextArt_2026-11-30/smelter_lights/bases/Smelter_Pristine_south_cold.png",
+    "Transient/wm_redraw_donors/MedicineGranulator/restored/MedicineGranulator_{south,east,north,west}.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/{Wrecked,Kludged}/MedicineGranulator_{south,east,north,west}.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/{Pristine,Wrecked,Kludged,Refurbished}_{south,east,north,west}.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Refurbished_{south,east,north,west}_master.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/review_{south,east,north,west}_128.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/review_{south,east,north,west}_32.png",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/scale_facts.json",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/validation.txt",
+    "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/reference_cleanup.json"
+  ],
+  "unread_inputs": [
+    "Maker PLAN, *.prompt.txt, PREJUDGE_REPAIR, raw outputs, and rejected _r1 drafts (intentionally excluded to preserve blind-read independence).",
+    "Pristine/Wrecked/Kludged *_master.png and per-sprite *_scale.png / *_scale_full.png (unnecessary because all 16 native final 128px/cell PNGs, all 4 Refurbished masters for motor/leadscrew coupling verification, and all 8 review_*_{128,32}.png human strips were inspected directly)."
+  ],
+  "verdicts": [
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Pristine_south.png",
+      "sha256": "4bdccb6a14d703887ebf3f0e7623120f4dadcbd40fcb186decca8fc9d7b3ca18",
+      "grade": "Pristine",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Freshly drawn, improved brushed-steel industrial MedicineGranulator following Smelter_Pristine_south_cold.png (B1, B1a no black outline, B3, B4, E1, E4). Cold and unlit matte pale-teal granular vat with 4-spoke agitator, 4 white ceramic dosing cups, twin dark ribbed press columns, twin internal teal dual-tray bays, corner white cartridges, and bottom-left papers. Exact donor topology: 3 clear orange bottom intake conveyors with upward orange triangles and 1 clear green top output conveyor with upward green triangle; no extra ports. Orthographic ~35-deg building camera (C3), clean 768x512 alpha (D2, D4; validation.txt PASS, 0.61% faint pixels strictly within silhouette, corners [0,0,0,0]), fits 5x3 footprint cleanly and reads crisply off terrain at 128px/cell and 32px/cell (B2, D1, D3)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Pristine_east.png",
+      "sha256": "c28c55df6236ea81244832b17cd151c8d4238a52e893f204358fca274fc6ccbf",
+      "grade": "Pristine",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "True independent east building-camera drawing, not a 2D rotation (C3, C3a): central cylindrical vat and top/bottom press columns stand upright with bottom vertical wall and front apron, matching Pristine_south materials and palette (C2). Exact east donor topology: 3 clear orange right intake belts (left-pointing orange triangles), 1 clear green left output belt (left-pointing green triangle), 2 left hooded vertical teal dual-tray bays, top/bottom-left horizontal cartridges, bottom-right papers; no extra ports. Cold and unlit. Native 512x768 canvas passes validation.txt against the clean east registration reference (159 detached raw donor specks removed per reference_cleanup.json; 0.41% faint within-silhouette pixels, corners [0,0,0,0]), sits squarely inside 3x5 footprint, legible at 128px/cell and 32px/cell (B2, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Pristine_north.png",
+      "sha256": "0b4fac64a076a61e18f56204701cc84ee8efc217c1504c55864b47c06fc01fe6",
+      "grade": "Pristine",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "True independent north building-camera drawing, not a 2D rotation (C3, C3a): upright cylindrical vat, vertical front apron at bottom edge, consistent top-front lighting, exact material/scale cohesion with south/east/west (C2). Exact north donor topology: 3 clear orange top intake conveyors (downward orange triangles), 1 clear green bottom output conveyor (downward green triangle), flanking lidded teal hoppers, bottom corner white cartridges, top-right papers; no extra ports. Cold and unlit brushed steel with matte teal granules. Native 768x512 passes validation.txt (0.89% faint within-silhouette pixels, corners [0,0,0,0]), clean 5x3 footprint fit and crisp legibility at 128px/cell and 32px/cell (B1-B4, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Pristine_west.png",
+      "sha256": "b6d52a92dec7d02bb56f559fec00f6f4a78d349000452bb7821a077fb7c56c35",
+      "grade": "Pristine",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "True independent west building-camera drawing, not a 2D rotation (C3, C3a): upright cylindrical vat and vertical top/bottom press columns, bottom dark front apron, consistent lighting and brushed-steel finish matching all other Pristine facings (C2). Exact west donor topology: 3 clear orange left intake conveyors (right-pointing orange triangles), 1 clear green right output conveyor (right-pointing green triangle), flanking right hooded vertical dual-tray bays, right corner horizontal cartridges, top-left papers; no extra ports. Cold and unlit. Native 512x768 passes validation.txt (1.12% faint within-silhouette pixels, corners [0,0,0,0]), sits cleanly inside 3x5 footprint and reads boldly at 128px/cell and 32px/cell (B1-B4, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Wrecked_south.png",
+      "sha256": "f65ebd5d155c9a2168455109539e129d1808e7892e5aafd3cf5ed88b5ec88e36",
+      "grade": "Wrecked",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Clearly dead, rusted, and broken open after Smelter_Wrecked_south.png (B3, E4, MACHINES.md). Damage removes real material revealing dark interiors: jagged breach in central vat front wall with dry cracked interior and twisted 4-spoke agitator, ripped rubber bellows on both press columns exposing bent rods/springs, broken dosing cups, peeled left reagent hood, middle bottom intake belt torn to bare rollers, and large jagged breach in bottom-right deck exposing structural struts. Completely cold and unlit, recognizable south MedicineGranulator topology (3 orange bottom intakes, 1 green top output), no black outline (B1a), orthographic building camera (C3), native 768x512 PASS in validation.txt (0.95% faint within-silhouette pixels, corners [0,0,0,0]), clean 5x3 footprint fit and bold play-zoom read at 32px/cell (B2, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Wrecked_east.png",
+      "sha256": "4dcf32ad29c1ee60d21dc3f3a4394b69eedb440597a7edb4aca5dca026dbeec0",
+      "grade": "Wrecked",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Dead, corroded, broken-open east facing drawn from true building camera (C3, C3a). Material visibly removed: breached central vat rim showing dark cavity and bent agitator, torn top/bottom bellows exposing bent rods, shattered ceramic dosing cups, ripped upper-left reagent hood, middle right intake belt torn open to rollers, and bottom-right corner deck torn open showing pipes underneath. Completely cold and unlit, exact east donor topology (3 orange right intakes, 1 green left output). Native 512x768 PASS in validation.txt against clean east registration reference (1.10% faint within-silhouette pixels, corners [0,0,0,0]), sits cleanly within 3x5 footprint and reads distinctly off ground at 128px/cell and 32px/cell (B1-B4, C2, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Wrecked_north.png",
+      "sha256": "30b6e28a0163bfb5fbc60ee560ddedd319baf3a8f6744b355c1153f4bb2d43c9",
+      "grade": "Wrecked",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Dead, corroded, broken-open north facing drawn from true building camera (C3, C3a). Material visibly removed: large front-right breach in central vat wall with bent agitator and dry cracked interior, torn bellows exposing coiled springs, chipped dosing cups, peeled-open right hopper lid, collapsed middle top intake belt, torn bottom green output belt, and top-left deck corner torn open exposing curved structural framing. Completely cold and unlit, matches north donor topology (3 orange top intakes, 1 green bottom output). Native 768x512 PASS in validation.txt (1.24% faint within-silhouette pixels, corners [0,0,0,0]), fits 5x3 footprint cleanly and stays legible at 128px/cell and 32px/cell (B1-B4, C2, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Wrecked_west.png",
+      "sha256": "b80a551ee8f36dc064e577260a205160b990d81d02815516fa7869462351b0ca",
+      "grade": "Wrecked",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Dead, corroded, broken-open west facing drawn from true building camera (C3, C3a). Material visibly removed: breached central vat rim with bent agitator and dry cracked bed, ripped top/bottom bellows exposing bent rods, broken ceramic dosing cups, torn upper-right reagent hood, middle left intake belt ripped apart to rollers and tattered flap, and bottom-left corner deck ripped open exposing broken struts. Completely cold and unlit, matches west donor topology (3 orange left intakes, 1 green right output). Native 512x768 PASS in validation.txt (1.22% faint within-silhouette pixels, corners [0,0,0,0]), fits 3x5 footprint cleanly and reads crisply off terrain at 128px/cell and 32px/cell (B1-B4, C2, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Kludged_south.png",
+      "sha256": "a8871c3584652d7c8c37255bc29147c5fd711b8dde6a0afc99dc752b27c6e112",
+      "grade": "Kludged",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Meets owner requirement and Smelter_Kludged_south_cold.png prototype: obviously wrong, precarious, barely working with unresolved damage still in view (E4, B3, MACHINES.md). Broad play-scale-legible jury-rigs: yellow hydraulic bottle jack under a wooden block replacing left press column, rusted perforated corrugated tin wrapped in rope on right column, green corrugated tin lashed with rope patching central vat wall, scrap paddle bolted onto bent agitator blade, buckled straps holding cracked dosing cups, stitched leather-and-wood-slat middle intake belt, rusty red patch flap on left reagent hood, cracked unfixed cartridges, and mismatched scrap plates lashed down with plank and rope over bottom-right deck. Completely cold and unlit (dull matte grey vat contents). All 3 orange bottom inputs and 1 green top output are clear with visible directional triangles; no extra ports. Native 768x512 PASS in validation.txt (0.74% faint within-silhouette pixels, corners [0,0,0,0]), clean 5x3 fit, strong contrast at 32px/cell (B1-B4, C3, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Kludged_east.png",
+      "sha256": "157d7b97a806bbfc78537b3eddee69ca2954a5d785046bcfb6122e734326cb2b",
+      "grade": "Kludged",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Obviously wrong, precarious, barely working east facing drawn from true building camera, not a 2D rotation (C3, C3a, E4). Same cohesive jury-rigged machine as Kludged_south (C2): yellow bottle jack under wood block at top press, perforated corrugated tin wrapped with rope at bottom press, green corrugated tin and rope patching vat wall, bolted scrap agitator paddle, strapped cracked dosing cups, stitched leather-and-wood-slat middle right intake belt, rusty red patch flap on upper-left reagent bay (note: the recessed inner trays under that patched upper-left hood appear horizontal vs vertical in the lower-left bay, a minor detail that does not impair recognizability, ports, or any bound rule), chipped cartridges, and lashed plank/scrap patch at bottom-right. Completely cold and unlit; all 3 orange right inputs and 1 green left output are clear with directional arrows; no extra ports. Native 512x768 PASS in validation.txt against clean east reference (0.89% faint within-silhouette pixels, corners [0,0,0,0]), clean 3x5 fit and bold 32px/cell read (B1-B4, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Kludged_north.png",
+      "sha256": "1f436a51e76bfcde0f7813976c8d09f2b60a5d981c2b7fd09eac3a4ac8878399",
+      "grade": "Kludged",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Obviously wrong, precarious, barely working north facing drawn from true building camera, not a 2D rotation (C3, C3a, E4). Cohesive with other Kludged facings (C2): perforated corrugated tin and rope on left press column, yellow bottle jack under wood block on right press column, green corrugated tin lashed with rope around central vat, strapped cracked dosing cups, stitched leather-and-wood-slat middle top intake belt, rusty red patch on left hopper, chipped cartridges, and lashed plank/scrap patch at bottom-right deck. Completely cold and unlit; all 3 orange top inputs and 1 green bottom output are clear with directional triangles; no extra ports. Native 768x512 PASS in validation.txt (0.66% faint within-silhouette pixels, corners [0,0,0,0]), clean 5x3 footprint fit and crisp 32px/cell legibility (B1-B4, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Kludged_west.png",
+      "sha256": "a8309041ed71e887ba79e70eac369c71bbcdef3e9c59a5c49cf20ad7c0520485",
+      "grade": "Kludged",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Obviously wrong, precarious, barely working west facing drawn from true building camera, not a 2D rotation (C3, C3a, E4). Cohesive with other Kludged facings (C2): perforated corrugated tin and rope on top press column, yellow bottle jack under wood block on bottom press column, green corrugated tin lashed with rope on vat wall, bolted scrap agitator paddle, strapped cracked dosing cups, stitched leather-and-wood-slat middle left intake belt, rusty red patch flap on upper-right reagent bay, chipped cartridges, and lashed plank/scrap patch at bottom-right corner. Completely cold and unlit; all 3 orange left inputs and 1 green right output are clear with directional triangles; no extra ports. Native 512x768 PASS in validation.txt (0.90% faint within-silhouette pixels, corners [0,0,0,0]), clean 3x5 footprint fit and bold 32px/cell read (B1-B4, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Refurbished_south.png",
+      "sha256": "c015398ff49365b8ee1a3568ab43ce5137cbf4a731596ef45d10d51d8751b526",
+      "grade": "Refurbished",
+      "facing": "south",
+      "verdict": "KEEP",
+      "notes": "Beautiful, competent permanent repair made with unmistakably different wrong-technology craft (verdigris/olive patinated cast-iron chassis, brass corner brackets and rivets, riveted copper vat, 3-blade brass agitator, brass-strapped cream ceramic dosing cups and cartridges, hinged brass-latched reagent covers), clearly distinct from Pristine_south and Smelter-aligned (E4, B1-B4, MACHINES.md). Verified on final PNG and Refurbished_south_master.png: both twin brass leadscrew presses sit on heavy 4-bolt brass baseplates with twin curved solid brass yoke arches supporting an upper collar, continuous vertical threaded brass leadscrews, and flanged bronze shaft couplings connected solidly into the underside of each copper-finned horizontal electric motor (physically continuous and supported, zero floating pieces). Completely cold and unlit (matte olive-grey granules). All 3 orange bottom inputs and 1 green top output are clear; no extra ports. Native 768x512 PASS in validation.txt (0.76% faint within-silhouette pixels, corners [0,0,0,0]), clean 5x3 fit and crisp 32px/cell separation (C3, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Refurbished_east.png",
+      "sha256": "697ea26c057768fe00264e098ff8ec49e4f369d08172e272831a3daeb1bebf82",
+      "grade": "Refurbished",
+      "facing": "east",
+      "verdict": "KEEP",
+      "notes": "Beautiful, competent wrong-technology east facing drawn from true building camera, not a 2D rotation (C3, C3a, E4), matching Refurbished_south palette and materials exactly (C2) and sharply distinct from Pristine_east. Verified on final PNG and Refurbished_east_master.png: both top and bottom brass screw-presses have bolted brass baseplates, twin curved brass yoke arches supporting upper collars, continuous vertical threaded brass leadscrews, and flanged bronze shaft couplings rigidly joining the copper-finned horizontal electric motors (physically continuous and supported, zero floating pieces). Note: both left internal reagent bays use top-hinged brass lids over horizontal trays rather than side-hinged lids; this does not affect silhouette, ports, camera, or any bound constraint. Completely cold and unlit; all 3 orange right inputs and 1 green left output are clear with directional arrows; no extra ports. Native 512x768 PASS in validation.txt against clean east reference (0.60% faint within-silhouette pixels, corners [0,0,0,0]), fits 3x5 footprint and reads crisply at 128px/cell and 32px/cell (B1-B4, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Refurbished_north.png",
+      "sha256": "e3e9f93851d36605e6f19e14b91d309e2c4f3e503ae76a2b818187a97601bd25",
+      "grade": "Refurbished",
+      "facing": "north",
+      "verdict": "KEEP",
+      "notes": "Beautiful, competent wrong-technology north facing drawn from true building camera, not a 2D rotation (C3, C3a, E4), cohesive with all other Refurbished facings (C2) and unmistakable from Pristine_north. Verified on final PNG and Refurbished_north_master.png: both left and right brass screw-presses have bolted brass baseplates, twin curved brass yoke arches supporting upper collars, continuous vertical threaded brass leadscrews, and flanged bronze shaft couplings rigidly joined to the copper-finned electric motors (physically continuous and supported, zero floating pieces). Completely cold and unlit (matte olive-grey granules), flanking brass-latched hoppers match north topology, all 3 orange top inputs and 1 green bottom output are clear with directional arrows; no extra ports. Native 768x512 PASS in validation.txt (0.27% faint within-silhouette pixels, corners [0,0,0,0]), fits 5x3 footprint and reads cleanly at 128px/cell and 32px/cell (B1-B4, D1-D4)."
+    },
+    {
+      "picture": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Refurbished_west.png",
+      "sha256": "131ca5979103849ed14170e76e7351dd4534a4627eb08ed025bff5fdf17d0962",
+      "grade": "Refurbished",
+      "facing": "west",
+      "verdict": "KEEP",
+      "notes": "Beautiful, competent wrong-technology west facing drawn from true building camera, not a 2D rotation (C3, C3a, E4), cohesive with all other Refurbished facings (C2) and sharply distinct from Pristine_west. Verified on final PNG and Refurbished_west_master.png: both top and bottom brass screw-presses have bolted brass baseplates, twin curved brass yoke arches supporting upper collars, continuous vertical threaded brass leadscrews, and flanged bronze shaft couplings rigidly joined to the copper-finned electric motors (physically continuous and supported, zero floating pieces). Note: both right internal reagent bays use top-hinged brass lids over horizontal trays rather than side-hinged lids; this does not affect silhouette, ports, camera, or any bound constraint. Completely cold and unlit; all 3 orange left inputs and 1 green right output are clear with directional arrows; no extra ports. Native 512x768 PASS in validation.txt (0.68% faint within-silhouette pixels, corners [0,0,0,0]), fits 3x5 footprint and reads crisply at 128px/cell and 32px/cell (B1-B4, D1-D4)."
+    }
+  ],
+  "proposals": [],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "0cbed41c93cc0f190afbd929c32b5a88c3489c26",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "review_south_32.png", "review_east_32.png", "review_north_32.png", "review_west_32.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C2",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "C3a",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "review_south_128.png", "review_east_128.png", "review_north_128.png", "review_west_128.png",
+          "review_south_32.png", "review_east_32.png", "review_north_32.png", "review_west_32.png",
+          "scale_facts.json"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "scale_facts.json", "validation.txt"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "review_south_128.png", "review_east_128.png", "review_north_128.png", "review_west_128.png",
+          "validation.txt", "reference_cleanup.json"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "validation.txt",
+          "review_south_128.png", "review_east_128.png", "review_north_128.png", "review_west_128.png"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "Pristine_south.png", "Pristine_east.png", "Pristine_north.png", "Pristine_west.png",
+          "Wrecked_south.png", "Wrecked_east.png", "Wrecked_north.png", "Wrecked_west.png",
+          "Kludged_south.png", "Kludged_east.png", "Kludged_north.png", "Kludged_west.png",
+          "Refurbished_south.png", "Refurbished_east.png", "Refurbished_north.png", "Refurbished_west.png",
+          "Refurbished_south_master.png", "Refurbished_east_master.png", "Refurbished_north_master.png", "Refurbished_west_master.png"
+        ]
+      }
+    ],
+    "refusals": []
+  }
+}

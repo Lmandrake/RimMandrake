@@ -1,0 +1,134 @@
+{
+  "judge": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/judge.json",
+  "patch": "src/RimMandrake/WreckedMachines/Patches/WreckedMachines_MedicineGranulatorRedraw.xml",
+  "slots": [
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator_south.png",
+      "sha": "4bdccb6a14d703887ebf3f0e7623120f4dadcbd40fcb186decca8fc9d7b3ca18",
+      "tier": "pristine",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Pristine_south.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator_east.png",
+      "sha": "c28c55df6236ea81244832b17cd151c8d4238a52e893f204358fca274fc6ccbf",
+      "tier": "pristine",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Pristine_east.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator_north.png",
+      "sha": "0b4fac64a076a61e18f56204701cc84ee8efc217c1504c55864b47c06fc01fe6",
+      "tier": "pristine",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Pristine_north.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator_west.png",
+      "sha": "b6d52a92dec7d02bb56f559fec00f6f4a78d349000452bb7821a077fb7c56c35",
+      "tier": "pristine",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Pristine_west.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Pristine/MedicineGranulator_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_south.png",
+      "sha": "f65ebd5d155c9a2168455109539e129d1808e7892e5aafd3cf5ed88b5ec88e36",
+      "tier": "wrecked",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Wrecked_south.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_east.png",
+      "sha": "4dcf32ad29c1ee60d21dc3f3a4394b69eedb440597a7edb4aca5dca026dbeec0",
+      "tier": "wrecked",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Wrecked_east.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_north.png",
+      "sha": "30b6e28a0163bfb5fbc60ee560ddedd319baf3a8f6744b355c1153f4bb2d43c9",
+      "tier": "wrecked",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Wrecked_north.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_west.png",
+      "sha": "b80a551ee8f36dc064e577260a205160b990d81d02815516fa7869462351b0ca",
+      "tier": "wrecked",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Wrecked_west.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Wrecked/MedicineGranulator_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_south.png",
+      "sha": "a8871c3584652d7c8c37255bc29147c5fd711b8dde6a0afc99dc752b27c6e112",
+      "tier": "kludged",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Kludged_south.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_east.png",
+      "sha": "157d7b97a806bbfc78537b3eddee69ca2954a5d785046bcfb6122e734326cb2b",
+      "tier": "kludged",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Kludged_east.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_north.png",
+      "sha": "1f436a51e76bfcde0f7813976c8d09f2b60a5d981c2b7fd09eac3a4ac8878399",
+      "tier": "kludged",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Kludged_north.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_west.png",
+      "sha": "a8309041ed71e887ba79e70eac369c71bbcdef3e9c59a5c49cf20ad7c0520485",
+      "tier": "kludged",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Kludged_west.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Kludged/MedicineGranulator_west.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator_south.png",
+      "sha": "c015398ff49365b8ee1a3568ab43ce5137cbf4a731596ef45d10d51d8751b526",
+      "tier": "refurbished",
+      "facing": "south",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Refurbished_south.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator_south.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator_east.png",
+      "sha": "697ea26c057768fe00264e098ff8ec49e4f369d08172e272831a3daeb1bebf82",
+      "tier": "refurbished",
+      "facing": "east",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Refurbished_east.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator_east.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator_north.png",
+      "sha": "e3e9f93851d36605e6f19e14b91d309e2c4f3e503ae76a2b818187a97601bd25",
+      "tier": "refurbished",
+      "facing": "north",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Refurbished_north.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator_north.png"
+    },
+    {
+      "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator_west.png",
+      "sha": "131ca5979103849ed14170e76e7351dd4534a4627eb08ed025bff5fdf17d0962",
+      "tier": "refurbished",
+      "facing": "west",
+      "source": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/MedicineGranulator/Refurbished_west.png",
+      "target": "WreckedMachines/Factories/MedicineGranulator/Refurbished/MedicineGranulator_west.png"
+    }
+  ]
+}

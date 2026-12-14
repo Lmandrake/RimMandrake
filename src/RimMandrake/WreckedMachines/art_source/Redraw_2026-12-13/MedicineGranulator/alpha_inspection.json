@@ -1,0 +1,121 @@
+{
+  "symptom": "Native preview looked gray outside machine; actual alpha and fitted game-ground view checked",
+  "readings": [
+    {
+      "facing": "south",
+      "native": [
+        1536,
+        1024
+      ],
+      "corners": [
+        [
+          39,
+          38,
+          36,
+          0
+        ],
+        [
+          37,
+          37,
+          34,
+          0
+        ],
+        [
+          5,
+          6,
+          4,
+          1
+        ],
+        [
+          5,
+          6,
+          5,
+          0
+        ]
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ]
+    },
+    {
+      "facing": "north",
+      "native": [
+        1536,
+        1024
+      ],
+      "corners": [
+        [
+          26,
+          26,
+          25,
+          0
+        ],
+        [
+          23,
+          23,
+          22,
+          0
+        ],
+        [
+          15,
+          15,
+          15,
+          0
+        ],
+        [
+          15,
+          17,
+          16,
+          0
+        ]
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ]
+    },
+    {
+      "facing": "east",
+      "native": [
+        1024,
+        1536
+      ],
+      "corners": [
+        [
+          20,
+          21,
+          20,
+          0
+        ],
+        [
+          20,
+          20,
+          18,
+          0
+        ],
+        [
+          2,
+          3,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      "alpha_extrema": [
+        0,
+        254
+      ]
+    }
+  ],
+  "status": "No background-extraction edit required: all four Pristine validators pass; standard tan-ground human panel is clean",
+  "checks": [
+    "validation_pristine_r1.txt",
+    "Pristine_south_scale_full.png"
+  ]
+}

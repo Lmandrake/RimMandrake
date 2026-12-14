@@ -1,0 +1,264 @@
+MedicineGranulator_south.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  62.6%   solid px 246,321
+  subject   632x410 at (68,50)  aspect 1.541
+  centroid  (384,258)
+  alpha mix clear 37.35% | fringe 0.00% | mid 0.50% | solid 62.13%
+  corners   [0, 0, 0, 0]
+  sha256    eb9983d47ee5fa47
+
+Pristine_south.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  61.6%   solid px 242,261
+  subject   632x407 at (68,49)  aspect 1.553
+  centroid  (384,258)
+  alpha mix clear 37.78% | fringe 0.61% | mid 0.38% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    b4164827410df12f
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.61% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+MedicineGranulator_east.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.3%   solid px 248,714
+  subject   408x640 at (52,62)  aspect 0.637
+  centroid  (258,383)
+  alpha mix clear 36.75% | fringe 0.00% | mid 0.33% | solid 62.92%
+  corners   [0, 0, 0, 0]
+  sha256    9d7f274f153d881a
+
+Pristine_east.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.3%   solid px 248,931
+  subject   403x640 at (59,62)  aspect 0.630
+  centroid  (261,387)
+  alpha mix clear 36.29% | fringe 0.41% | mid 0.35% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    efd1da1935c5d7d3
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.41% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+MedicineGranulator_north.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  63.0%   solid px 247,824
+  subject   635x408 at (66,52)  aspect 1.556
+  centroid  (383,254)
+  alpha mix clear 36.97% | fringe 0.01% | mid 0.33% | solid 62.69%
+  corners   [0, 0, 0, 0]
+  sha256    63587dc63e00e308
+
+Pristine_north.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  60.9%   solid px 239,630
+  subject   616x408 at (75,48)  aspect 1.510
+  centroid  (383,253)
+  alpha mix clear 38.17% | fringe 0.89% | mid 0.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    112255ccbc24ef74
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.89% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+MedicineGranulator_west.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.4%   solid px 249,259
+  subject   410x640 at (50,62)  aspect 0.641
+  centroid  (252,383)
+  alpha mix clear 36.61% | fringe 0.00% | mid 0.36% | solid 63.02%
+  corners   [0, 0, 0, 0]
+  sha256    0394fbda33585725
+
+Pristine_west.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.1%   solid px 248,153
+  subject   410x640 at (48,62)  aspect 0.641
+  centroid  (250,386)
+  alpha mix clear 35.77% | fringe 1.12% | mid 0.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    68ed59c5747218db
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.12% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+MedicineGranulator_south.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  62.6%   solid px 246,321
+  subject   632x410 at (68,50)  aspect 1.541
+  centroid  (384,258)
+  alpha mix clear 37.35% | fringe 0.00% | mid 0.50% | solid 62.13%
+  corners   [0, 0, 0, 0]
+  sha256    eb9983d47ee5fa47
+
+Wrecked_south.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  61.2%   solid px 240,623
+  subject   632x406 at (68,50)  aspect 1.557
+  centroid  (384,258)
+  alpha mix clear 37.85% | fringe 0.95% | mid 0.50% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    f380289633e0ab1e
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.95% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+MedicineGranulator_east.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.3%   solid px 248,714
+  subject   408x640 at (52,62)  aspect 0.637
+  centroid  (258,383)
+  alpha mix clear 36.75% | fringe 0.00% | mid 0.33% | solid 62.92%
+  corners   [0, 0, 0, 0]
+  sha256    9d7f274f153d881a
+
+Wrecked_east.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.4%   solid px 245,419
+  subject   399x640 at (61,62)  aspect 0.623
+  centroid  (261,387)
+  alpha mix clear 36.48% | fringe 1.10% | mid 0.45% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    46c0f269e163b2e5
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.10% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+MedicineGranulator_north.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  63.0%   solid px 247,824
+  subject   635x408 at (66,52)  aspect 1.556
+  centroid  (383,254)
+  alpha mix clear 36.97% | fringe 0.01% | mid 0.33% | solid 62.69%
+  corners   [0, 0, 0, 0]
+  sha256    63587dc63e00e308
+
+Wrecked_north.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  61.2%   solid px 240,625
+  subject   622x408 at (73,46)  aspect 1.525
+  centroid  (384,253)
+  alpha mix clear 37.57% | fringe 1.24% | mid 0.44% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    de768c3d8ff313f8
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.24% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+MedicineGranulator_west.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.4%   solid px 249,259
+  subject   410x640 at (50,62)  aspect 0.641
+  centroid  (252,383)
+  alpha mix clear 36.61% | fringe 0.00% | mid 0.36% | solid 63.02%
+  corners   [0, 0, 0, 0]
+  sha256    0394fbda33585725
+
+Wrecked_west.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  61.0%   solid px 239,977
+  subject   410x625 at (50,66)  aspect 0.656
+  centroid  (252,384)
+  alpha mix clear 37.75% | fringe 1.22% | mid 0.47% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    15269f7a7fcc42c8
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.22% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+MedicineGranulator_south.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  62.6%   solid px 246,321
+  subject   632x410 at (68,50)  aspect 1.541
+  centroid  (384,258)
+  alpha mix clear 37.35% | fringe 0.00% | mid 0.50% | solid 62.13%
+  corners   [0, 0, 0, 0]
+  sha256    eb9983d47ee5fa47
+
+Kludged_south.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  61.1%   solid px 240,299
+  subject   625x410 at (71,47)  aspect 1.524
+  centroid  (383,257)
+  alpha mix clear 38.15% | fringe 0.74% | mid 0.49% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    ad91c2fd22743512
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.74% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+MedicineGranulator_east.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.3%   solid px 248,714
+  subject   408x640 at (52,62)  aspect 0.637
+  centroid  (258,383)
+  alpha mix clear 36.75% | fringe 0.00% | mid 0.33% | solid 62.92%
+  corners   [0, 0, 0, 0]
+  sha256    9d7f274f153d881a
+
+Kludged_east.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  62.7%   solid px 246,635
+  subject   402x640 at (60,62)  aspect 0.628
+  centroid  (262,389)
+  alpha mix clear 36.38% | fringe 0.89% | mid 0.50% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    8393a23c76757041
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.89% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+MedicineGranulator_north.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  63.0%   solid px 247,824
+  subject   635x408 at (66,52)  aspect 1.556
+  centroid  (383,254)
+  alpha mix clear 36.97% | fringe 0.01% | mid 0.33% | solid 62.69%
+  corners   [0, 0, 0, 0]
+  sha256    63587dc63e00e308
+
+Kludged_north.png
+  canvas    768x512   aspect 1.500
+  alpha     yes
+  coverage  58.6%   solid px 230,488
+  subject   599x408 at (84,48)  aspect 1.468
+  centroid  (383,255)
+  alpha mix clear 40.72% | fringe 0.66% | mid 0.50% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    fcd5241f14ac171c
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.66% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+MedicineGranulator_west.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  63.4%   solid px 249,259
+  subject   410x640 at (50,62)  aspect 0.641
+  centroid  (252,383)
+  alpha mix clear 36.61% | fringe 0.00% | mid 0.36% | solid 63.02%
+  corners   [0, 0, 0, 0]
+  sha256    0394fbda33585725
+
+Kludged_west.png
+  canvas    512x768   aspect 0.667
+  alpha     yes
+  coverage  61.5%   solid px 241,769
+  subject   410x629 at (49,64)  aspect 0.652
+  centroid  (251,382)
+  alpha mix clear 37.61% | fringe 0.90% | mid 0.45% | solid 0.00%
+  corners   [0, 0, 0, 0]
+  sha256    cbe9e2e890b914c9
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.90% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.

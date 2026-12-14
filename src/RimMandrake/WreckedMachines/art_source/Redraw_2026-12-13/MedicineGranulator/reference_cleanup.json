@@ -1,0 +1,38 @@
+{
+  "algorithm": "existing Source/check_sprite.py::read_donor (donor_body)",
+  "purpose": "remove detached donor specks from registration measurement, retain full native canvas and unchanged machine body",
+  "facings": [
+    {
+      "facing": "south",
+      "donor": "Transient/wm_redraw_donors/MedicineGranulator/restored/MedicineGranulator_south.png",
+      "registration_reference": "Transient/wm_redraw_donors/MedicineGranulator/registration_references/MedicineGranulator_south.png",
+      "dropped_detached_pixels": 0,
+      "donor_sha256": "0727bd76d514bf983a73079371b79fd61715f32e2edea633e68ca70426f2d7bb",
+      "reference_sha256": "3dc585f730adeda4abe07ad045a4e5ed88e85c59f12e4855813c7669909fb4ae"
+    },
+    {
+      "facing": "east",
+      "donor": "Transient/wm_redraw_donors/MedicineGranulator/restored/MedicineGranulator_east.png",
+      "registration_reference": "Transient/wm_redraw_donors/MedicineGranulator/registration_references/MedicineGranulator_east.png",
+      "dropped_detached_pixels": 159,
+      "donor_sha256": "15af3e10f522837e3d8e1bb8b8a5da7c915cbe5da10f88cd1b6b33e8f634f6ed",
+      "reference_sha256": "c5ceacbd9a10af0c8bcad12527182e6b9fdc9696a54e8b91771c5f1f194fa7f1"
+    },
+    {
+      "facing": "north",
+      "donor": "Transient/wm_redraw_donors/MedicineGranulator/restored/MedicineGranulator_north.png",
+      "registration_reference": "Transient/wm_redraw_donors/MedicineGranulator/registration_references/MedicineGranulator_north.png",
+      "dropped_detached_pixels": 0,
+      "donor_sha256": "6381c35ce5380a384a9583e544b48f4bb1cee3df949ce76ce66100d008494313",
+      "reference_sha256": "5c513d9ca8edf1ee189917b8ffd53f489d953cfc452e3ed3d4eb59bef88c18de"
+    },
+    {
+      "facing": "west",
+      "donor": "Transient/wm_redraw_donors/MedicineGranulator/restored/MedicineGranulator_west.png",
+      "registration_reference": "Transient/wm_redraw_donors/MedicineGranulator/registration_references/MedicineGranulator_west.png",
+      "dropped_detached_pixels": 0,
+      "donor_sha256": "a2dcc1c1b8d62ee4d2e25d99f77f6b1d12766dfbb07600b6e9ec0c6f9ac6a312",
+      "reference_sha256": "b5b8219d3c8588ce913b2383c7b57e892089cfee484f1ff77ace1bb59c0bfc0c"
+    }
+  ]
+}
