@@ -12,7 +12,7 @@
       "subjects": true,
       "ground_terrain": "Soil",
       "title": "WreckedMachines redraw \u2014 19 machines, all four grades",
-      "lead_html": "<p><b>Installed WreckedMachines redraw.</b> Look through 19 machines and 76 grade rows, grouped by machine. Wrecked, Kludged, Refurbished and Original are four stages that ship together, not competing options. Review each installed appearance and put requested revisions in its note box or request a redraw. An untouched row on your returned sheet means accepted; no accept-unchanged action is needed. Stop and resume whenever you wish.</p><p>The Smelter is retained read-only prototype context beside the Autoloom grades, not another decision. Autofarmer working grades draw a moving upper over a shared static foundation: their installed upper remains selectable, with a read-only complete resting assembly alongside it. Wrecked Autofarmer is already a complete picture. Sizes and descriptions come from the verified runtime capture of all installed redraws.</p>",
+      "lead_html": "<p><b>Installed WreckedMachines redraw.</b> Look through 19 machines and 76 grade rows, grouped by machine. Wrecked, Kludged, Refurbished and Original are four stages that ship together, not competing options. Review each installed appearance and put requested revisions in its note box or request a redraw. An untouched row on your returned sheet means accepted; no accept-unchanged action is needed. Stop and resume whenever you wish.</p><p>The Smelter is retained read-only prototype context beside the Autoloom grades, not another decision. Autofarmer working grades draw a moving upper over a shared static foundation: their installed upper remains selectable, with a read-only complete resting assembly alongside it. Wrecked Autofarmer is already a complete picture. Sizes and descriptions come from the verified runtime capture of all installed redraws.</p><p>The Kludged psychic emanator is omitted: its previous picture failed the play-zoom distinction check. The repair redraw is judged independently before installation.</p>",
       "rows": [
         {
           "key": "RM_WM_Autoloom_Wrecked",
@@ -4268,58 +4268,6 @@
           },
           "reopen": true,
           "layer": "Dead broken machine. Review its installed appearance and request changes in notes."
-        },
-        {
-          "key": "RM_WM_PsychicEmanator_Kludged",
-          "kind": "building",
-          "port": null,
-          "donors": [],
-          "pairing": {},
-          "placements": [],
-          "label": "psychic emanator \u2014 Kludged",
-          "defNames": [
-            "RM_WM_PsychicEmanator_Kludged"
-          ],
-          "commonality_max": null,
-          "twins": [
-            {
-              "defName": "RM_WM_PsychicEmanator_Wrecked",
-              "relation": "same_machine_other_grade"
-            },
-            {
-              "defName": "RM_WM_PsychicEmanator_Refurbished",
-              "relation": "same_machine_other_grade"
-            },
-            {
-              "defName": "PsychicEmanator",
-              "relation": "same_machine_other_grade"
-            }
-          ],
-          "artpipe_state_jobs": [],
-          "canon": {
-            "entry": null,
-            "match": null,
-            "images": [],
-            "has_must_show": false,
-            "ruled": false,
-            "wookieepedia": null,
-            "canon_missing_entry": false
-          },
-          "art": {
-            "resources": [
-              {
-                "res": "WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator",
-                "role": "body",
-                "joined_by": "def",
-                "subjects": [
-                  "RM_WM_PsychicEmanator_Kludged"
-                ]
-              }
-            ],
-            "searched": "Verified post-patch runtime ThingDef RM_WM_PsychicEmanator_Kludged; full capture 2026-12-14T01-53-45Z, exact 23-mod Config, all-art fb12f0730d0bfded7bdde48b56fe6e6698459833"
-          },
-          "reopen": true,
-          "layer": "Barely working improvised repair. Review its installed appearance and request changes in notes."
         },
         {
           "key": "RM_WM_PsychicEmanator_Refurbished",

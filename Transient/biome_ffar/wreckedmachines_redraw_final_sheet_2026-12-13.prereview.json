@@ -1,8 +1,8 @@
 {
   "sheet": "wreckedmachines_redraw_final_sheet_2026-12-13.html",
   "looked_by": "seat:BENCH",
-  "when": "2026-12-13T19:23:07.450673-08:00",
-  "caught": "Fixed runtime/source route mismatch, foreign sibling clutter, misleading review copy, Autofarmer/Smelter captions, prefill navigation/counters, redo state ordering and first-click confirmation. All76 corrected row visuals read independently; exact final first/second click closure PASS; unmodified served QA verified all292 native assets and kept real owner file untouched. No art pixels or historical rulings changed.",
+  "when": "2026-12-14T07:01:01-0800",
+  "caught": "Fixed runtime/source route mismatch, foreign sibling clutter, misleading review copy, Autofarmer/Smelter captions, prefill navigation/counters, redo state ordering and first-click confirmation. All76 corrected row visuals read independently; exact final first/second click closure PASS; unmodified served QA verified all292 native assets and kept real owner file untouched. No art pixels or historical rulings changed. Removed the failed graphite Kludged psychic emanator row and its untouched prefill; retained the other grades and their prior review.",
   "criteria": [
     "renders, and is recognisable as the named thing",
     "every candidate in a question depicts the same object",
@@ -350,18 +350,13 @@
       "verdict": "FIXED",
       "note": "Independent corrected-clip visual read: Visual read OK; four labelled facings and scale visible. Shared right-hand transition repaired: actual sidecar first/second click, redo/hold, note/reload and native zoom PASS; exact final-HTML R1 independent confirmation PASS. Real owner file remains untouched prefill."
     },
-    "RM_WM_PsychicEmanator_Wrecked": {
-      "fp": "42a2be7d8f47ff57",
-      "verdict": "FIXED",
-      "note": "Independent corrected-clip visual read: Single image readable; Graphic_Single treatment and device wording OK. Shared right-hand transition repaired: actual sidecar first/second click, redo/hold, note/reload and native zoom PASS; exact final-HTML R1 independent confirmation PASS. Real owner file remains untouched prefill."
-    },
-    "RM_WM_PsychicEmanator_Kludged": {
-      "fp": "1c1e6e33108e164c",
-      "verdict": "FIXED",
-      "note": "Independent corrected-clip visual read: Single image readable; Graphic_Single treatment and device wording OK. Shared right-hand transition repaired: actual sidecar first/second click, redo/hold, note/reload and native zoom PASS; exact final-HTML R1 independent confirmation PASS. Real owner file remains untouched prefill."
-    },
     "RM_WM_PsychicEmanator_Refurbished": {
       "fp": "15534b21521b3b41",
+      "verdict": "FIXED",
+      "note": "Independent corrected-clip visual read: Single image readable; Graphic_Single treatment and device wording OK. Shared right-hand transition repaired: actual sidecar first/second click, redo/hold, note/reload and native zoom PASS; exact final-HTML R1 independent confirmation PASS. Real owner file remains untouched prefill."
+    },
+    "RM_WM_PsychicEmanator_Wrecked": {
+      "fp": "42a2be7d8f47ff57",
       "verdict": "FIXED",
       "note": "Independent corrected-clip visual read: Single image readable; Graphic_Single treatment and device wording OK. Shared right-hand transition repaired: actual sidecar first/second click, redo/hold, note/reload and native zoom PASS; exact final-HTML R1 independent confirmation PASS. Real owner file remains untouched prefill."
     },
@@ -391,5 +386,10 @@
       "note": "Independent corrected-clip visual read: Four facings readable; scale and mobile device wording OK. Shared right-hand transition repaired: actual sidecar first/second click, redo/hold, note/reload and native zoom PASS; exact final-HTML R1 independent confirmation PASS. Real owner file remains untouched prefill."
     }
   },
-  "dropped": []
+  "dropped": [
+    {
+      "row": "RM_WM_PsychicEmanator_Kludged",
+      "why": "The previous graphite Kludged picture failed the unchanged play-zoom distinction test. Removed its row and untouched agent prefill; independent redraw review is separate."
+    }
+  ]
 }

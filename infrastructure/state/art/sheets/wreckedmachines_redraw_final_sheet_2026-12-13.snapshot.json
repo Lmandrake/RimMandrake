@@ -1,6 +1,6 @@
 {
  "biome": "SUBJECTS_wreckedmachines_redraw_final",
- "built": "2026-12-13T19:11:53-0800",
+ "built": "2026-12-14T07:00:25-0800",
  "census": "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/Review/census.final.json",
  "census_git_head": null,
  "droppedAllRuled": [],
@@ -1277,26 +1277,6 @@
    "shownBase": [],
    "subject_key": "wm_powercell_wrecked"
   },
-  "RM_WM_PsychicEmanator_Kludged": {
-   "columns": {
-    "A": {
-     "single": "ca0d98d0b269ab6cdac5209e60843ed3865c9f0cfe786f9119595995dbed4cff"
-    }
-   },
-   "graphic_of": {
-    "A": "WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator"
-   },
-   "labels": {
-    "A": "IN GAME \u2014 WreckedMachines"
-   },
-   "pools": [],
-   "res": "WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator",
-   "reserved": [
-    "A"
-   ],
-   "shownBase": [],
-   "subject_key": "wm_psychicemanator_kludged"
-  },
   "RM_WM_PsychicEmanator_Refurbished": {
    "columns": {
     "A": {
@@ -1753,5 +1733,5 @@
   }
  },
  "sheetId": "wreckedmachines_redraw_final_sheet_2026-12-13",
- "snapshotId": "c9a9dec1cfe2281c"
+ "snapshotId": "475fb38100e18df3"
 }

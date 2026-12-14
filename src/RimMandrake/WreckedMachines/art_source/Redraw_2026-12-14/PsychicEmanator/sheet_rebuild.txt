@@ -1,0 +1,25 @@
+/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-kludged-ema-a8f8a3b3-1797259676/src/RimMandrake/Utils/art/art_sheet.py:2659: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  px = [q for q in Image.open(f).convert("RGBA").getdata() if q[3] > 8]
+WARNING --sheet-only: columns changed (snapshot c9a9dec1cfe2281c -> 475fb38100e18df3) and wreckedmachines_redraw_final_sheet_2026-12-13.decisions.json was NOT rewritten — its letters may now point at different sets
+{
+ "biome": "SUBJECTS_wreckedmachines_redraw_final",
+ "html": "Transient/biome_ffar/wreckedmachines_redraw_final_sheet_2026-12-13.html",
+ "decisions": "Transient/biome_ffar/wreckedmachines_redraw_final_sheet_2026-12-13.decisions.json",
+ "wrote_decisions": false,
+ "gate": "PASS v1",
+ "snapshot": "infrastructure/state/art/sheets/wreckedmachines_redraw_final_sheet_2026-12-13.snapshot.json",
+ "snapshotId": "475fb38100e18df3",
+ "census_rows": 75,
+ "rows": 75,
+ "ruled_rows_gone_kept_in_snapshot": [],
+ "collapsed_ruled_elsewhere": 0,
+ "dropped_all_ruled": [],
+ "canon_rows": 0,
+ "canon_rows_with_images": 0,
+ "canon_rows_with_must_show": 0,
+ "linked_rows": 75,
+ "prefilled_sit1": 0,
+ "no_art": [],
+ "sets": 75,
+ "images": 287
+}

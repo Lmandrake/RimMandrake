@@ -2,7 +2,7 @@
  "sheetId": "wreckedmachines_redraw_final_sheet_2026-12-13",
  "posture": "pick-one",
  "snapshot": "infrastructure/state/art/sheets/wreckedmachines_redraw_final_sheet_2026-12-13.snapshot.json",
- "snapshotId": "c9a9dec1cfe2281c",
+ "snapshotId": "475fb38100e18df3",
  "criterion": "Rows group the four coexisting grades of each machine. Each row reviews its currently installed set.",
  "biome": "SUBJECTS_wreckedmachines_redraw_final",
  "reviewStatus": {
@@ -373,11 +373,6 @@
    "prefill": "A"
   },
   "RM_WM_PsychicEmanator_Wrecked": {
-   "decision": "A",
-   "note": "",
-   "prefill": "A"
-  },
-  "RM_WM_PsychicEmanator_Kludged": {
    "decision": "A",
    "note": "",
    "prefill": "A"
