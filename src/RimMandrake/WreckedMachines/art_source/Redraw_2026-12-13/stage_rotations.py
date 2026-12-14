@@ -313,6 +313,14 @@ def stage(out, save):
     grids = plan(width, height)
     t = W._Stage(bridge, (width // 2, height // 2))
     machines = V._machines(t)
+    wanted = sorted({m[g] for m in machines.values() for g in GRADES})
+    graphic_query = dict(rect='0,0,%d,%d' % (width, height), defs=','.join(wanted),
+                         mapId=info['mapId'], limit=2000)
+    base_graphics = bridge.call('jawa/thing_graphic', **graphic_query)
+    base_rows = resolved_graphics(base_graphics, [r['id'] for r in base_graphics.get('things') or []])
+    missing = set(wanted) - {r['defName'] for r in base_rows}
+    if missing:
+        raise RuntimeError('the original walk lacks a machine grade: ' + str(sorted(missing)))
     signs, reads = [], []
     for grid in grids:
         key = grid['line']
@@ -356,15 +364,13 @@ def stage(out, save):
     bridge.call('jawa/set_fog', action='unfog', rect='0,0,%d,%d' % (width, height))
     bridge.call('jawa/map_commit')
     # Include the single-facing psychic emanator and every Original/static-base route too.
-    wanted = sorted({m[g] for m in machines.values() for g in GRADES})
     bound = bridge.call('jawa/get_defs', defs=';'.join('ThingDef/' + d for d in wanted),
                         fields='graphicData,rotatable,size', deep=True, limit=len(wanted))
     bindings = texture_bindings(bound, wanted)
-    world_graphics = bridge.call('jawa/thing_graphic', rect='0,0,%d,%d' % (width, height),
-                                 defs=','.join(wanted), mapId=info['mapId'], limit=2000)
+    world_graphics = bridge.call('jawa/thing_graphic', **graphic_query)
     resolved_graphics(world_graphics, [r['id'] for r in world_graphics.get('things') or []])
     if {r['defName'] for r in world_graphics['things']} != set(wanted):
-        raise RuntimeError('the original walk lacks a machine grade: ' + str(
+        raise RuntimeError('the finished review map lacks a machine grade: ' + str(
             sorted(set(wanted) - {r['defName'] for r in world_graphics['things']})))
     singles = []
     for key in sorted(set(machines) - {g['line'] for g in grids}):

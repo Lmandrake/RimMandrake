@@ -3,6 +3,7 @@ import unittest
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import stage_rotations as S
@@ -50,6 +51,34 @@ class RotationPlan(unittest.TestCase):
             (src / 'defs/ThingDef.json').unlink()
             with self.assertRaisesRegex(RuntimeError, 'full capture'):
                 S.fresh_dump(b, out)
+
+    def test_base_walk_missing_grade_is_refused_before_grid_staging(self):
+        grades = {grade: 'Smelter_' + grade for grade in S.GRADES}
+
+        class Fake:
+            def call(self, tool, **kw):
+                if tool == 'jawa/running_mods':
+                    return {}
+                if tool == 'jawa/map_info':
+                    return {'mapId': 1, 'sizeX': 250, 'sizeZ': 250}
+                if tool == 'jawa/thing_graphic':
+                    rows = [{'id': d + '1', 'defName': d, 'badTex': False,
+                             'textureName': d, 'textureSize': {'w': 512, 'h': 512}}
+                            for grade, d in grades.items() if grade != 'refurbished']
+                    return {'success': True, 'isCompleteList': True, 'things': rows}
+                raise AssertionError('incomplete walk reached staging call ' + tool)
+
+        modules = {
+            'walk_build': SimpleNamespace(main=lambda _: 0, _Stage=lambda *_: None),
+            'reviewmap': SimpleNamespace(LiveBridge=Fake, saves_stat=lambda: {},
+                                         judge_save=lambda *_: {'ok': True}),
+            'validation': SimpleNamespace(_machines=lambda _: {'smelter': grades}),
+        }
+        with TemporaryDirectory() as tmp, patch.dict(sys.modules, modules), \
+                patch.object(S, 'require_review_mods'), patch.object(S, 'prepare_view'), \
+                patch.object(S, 'lines', return_value={'smelter': grades}):
+            with self.assertRaisesRegex(RuntimeError, 'original walk lacks.*Smelter_refurbished'):
+                S.stage(Path(tmp), 'review')
 
     def test_runtime_graphic_refuses_bad_texture_or_incomplete_read(self):
         row = {'id': 'M1', 'badTex': False, 'textureName': 'Machine_west', 'textureSize': {'w': 512, 'h': 512}}
@@ -192,7 +221,8 @@ class RotationPlan(unittest.TestCase):
 
     def test_capture_proves_pause_and_keeps_raw_camera_replies_and_image_bytes(self):
         class Fake:
-            def __init__(self, drift=False):
+            def __init__(self, drift=False, map_id=1):
+                self.map_id = map_id
                 self.drift, self.tick, self.calls = drift, 42, []
             def call(self, tool, **kw):
                 self.calls.append((tool, kw))
@@ -200,7 +230,7 @@ class RotationPlan(unittest.TestCase):
                     self.tick += int(self.drift)
                     return {'ticksGame': self.tick}
                 if tool == 'rimworld/get_camera_state':
-                    return {'mapId': 1, 'rootSize': 6}
+                    return {'mapId': self.map_id, 'rootSize': 6}
                 return {'success': True}
         def shoot(b, cal, rect, padding, ppc, name, fail):
             b.call('jawa/clear_ui')
@@ -212,12 +242,18 @@ class RotationPlan(unittest.TestCase):
             Image.new('RGB', (672, 672), 'tan').save(source)
             shot = {'key': 'R1_south_original', 'kind': 'machine', 'rect': [1, 2, 7, 7], 'ppc': 96}
             b = Fake()
-            got = S.capture(b, Path(tmp) / 'out', [shot], shoot=shoot, calibration=object(), sleep=lambda _: None)
+            got = S.capture(b, Path(tmp) / 'out', [shot], shoot=shoot, calibration=object(),
+                            sleep=lambda _: None, map_id=1)
             self.assertEqual(Path(got[0]['file']).read_bytes(), source.read_bytes())
             self.assertEqual(got[0]['tick_before'], got[0]['tick_after'])
             self.assertEqual(got[0]['camera']['mapId'], 1)
             self.assertTrue(any(r['tool'] == 'rimworld/screenshot_cell_rect' for r in got[0]['calls']))
             self.assertFalse(any('focus' in tool or 'fullscreen' in tool for tool, _ in b.calls))
+            wrong_map = Path(tmp) / 'wrong_map'
+            with self.assertRaisesRegex(RuntimeError, 'camera is on another map'):
+                S.capture(Fake(map_id=2), wrong_map, [shot], shoot=shoot, calibration=object(),
+                          sleep=lambda _: None, map_id=1)
+            self.assertFalse((wrong_map / (shot['key'] + '.png')).exists())
             with self.assertRaisesRegex(RuntimeError, 'paused'):
                 S.capture(Fake(True), Path(tmp) / 'drift', [shot], shoot=shoot, calibration=object(), sleep=lambda _: None)
 
