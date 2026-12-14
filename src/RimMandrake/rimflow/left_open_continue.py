@@ -407,6 +407,17 @@ def holds_in_life(rec, since, until):
     return {GL.game_names.show(g): driver_lock.holds(GL.lock_path(g), since, until) for g in run_games(rec)}
 
 
+def held_at_launch(rec, shown, t):
+    """-> the take row of the hold that stood on the run's game `shown` (its shown name) at epoch t, or None when the
+    game was free then. Raises when that cannot be known (driver_lock.held_at)."""
+    import game_lock as GL
+    import driver_lock
+    for g in run_games(rec):
+        if GL.game_names.show(g) == shown:
+            return driver_lock.held_at(GL.lock_path(g), t)
+    raise ValueError("%s is not a game this run may take" % shown)
+
+
 def _own_take(row, rec):
     """-> True when a take row is this run's (its unit, or its clone), None when no run is named on it (it may be)."""
     if not (row.get("role_unit") or row.get("clone")):
@@ -445,7 +456,20 @@ def no_game(rec, now, gates=None):
     for g in at_launch:
         other = [x for x in hist.get(g) or [] if x.get("event") == "take"]
         if not other:
-            return None, "%s was free at its launch and no other holder took it in its life" % g
+            # No take in the run's life is not "free": a holder from before the launch has no row in that span
+            # (2026-12-14: ArchSmall, held since 5:27 AM, read "free" for a run of 8:37 AM and Pyrelands was stopped).
+            try:
+                # a test that gives its own hold history (gates["holds"]) never reads the real locks here
+                probe = (gates or {}).get("held_at") or (
+                    (lambda *_: None) if (gates or {}).get("holds") else held_at_launch)
+                before = probe(rec, g, start)
+            except Exception as e:  # noqa: BLE001  could not look keeps the guard
+                return None, "the hold of %s at its launch could not be read (%s: %s)" % (g, type(e).__name__, e)
+            if before is None:
+                return None, "%s was free at its launch and no other holder took it in its life" % g
+            lost.append("%s was held at its launch, since %s by %s (%s)" % (
+                g, before.get("at"), before.get("seat"), before.get("purpose")))
+            continue
         lost.append("%s, free at its launch, was taken at %s by %s (%s)" % (
             g, other[0].get("at"), other[0].get("seat"), other[0].get("purpose")))
     return "it took no game in its life: %s" % ("; ".join(lost) or "no game it may take was free at its launch"), None

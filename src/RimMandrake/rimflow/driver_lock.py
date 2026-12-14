@@ -115,6 +115,33 @@ class _Moved(Exception):
     """The lock changed between the unfenced liveness judgment and the fenced re-read: judge again."""
 
 
+def held_at(path, t):
+    """-> the take row of the hold that stood on lock `path` at epoch `t` (the last history row at or before t, when it
+    is a take), or None when the last row before t is a release. Raises ValueError when that cannot be known: no lock
+    path, no history, an unreadable line, or no row at or before t (what stood then is unknown). `holds` gives only the
+    rows inside a span, so a game held from before a run's launch to after its end shows no row there."""
+    if not path:
+        raise ValueError("no lock path")
+    last = None
+    for h in (path + HISTORY_SUFFIX + ".1", path + HISTORY_SUFFIX):
+        try:
+            with open(h, encoding="utf-8") as f:
+                lines = [ln for ln in f if ln.strip()]
+        except FileNotFoundError:
+            continue
+        for ln in lines:
+            try:
+                row = json.loads(ln)
+                when = calendar.timegm(time.strptime(row["at"], "%Y-%m-%dT%H:%M:%SZ"))
+            except (ValueError, KeyError, TypeError) as e:
+                raise ValueError("a history line of %s cannot be read (%s)" % (h, e))
+            if when <= t and (last is None or when >= last[0]):
+                last = (when, row)
+    if last is None:
+        raise ValueError("the history of %s has no row at or before that time" % path)
+    return last[1] if last[1].get("event") == "take" else None
+
+
 def lock_path():
     env = os.environ.get("RIMFLOW_DRIVER_LOCK")
     if env is not None:

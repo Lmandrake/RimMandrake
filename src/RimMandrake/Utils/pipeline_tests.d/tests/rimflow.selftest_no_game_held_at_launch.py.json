@@ -1,0 +1,8 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_no_game_held_at_launch.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/left_open_continue.py",
+    "src/RimMandrake/rimflow/driver_lock.py"
+  ]
+}
