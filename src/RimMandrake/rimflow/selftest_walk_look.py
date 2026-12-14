@@ -169,6 +169,14 @@ def t_a_capture_is_cut_into_crops_shown_close():
               and corners == (_colour(9, 23), _colour(14, 19)) and c0["ppc_seen"] == SHOW
               and [c["rect"] for c in got][-1] == [18, 26, 4, 3],
               "n=%d c0=%s size=%s corners=%s want=%s" % (len(got), c0, im.size, corners, (_colour(9, 23), _colour(14, 19))))
+        tiny = os.path.join(d, "tiny.png")
+        _capture(tiny, [10, 20, 1, 1], 0)
+        default_got = WL.crops(tiny, [10, 20, 1, 1], 0, d, "def")
+        with Image.open(os.path.join(d, default_got[0]["room"])) as default_im:
+            default_size = default_im.size
+        check("default_crops_show_at_192_px_per_cell",
+              len(default_got) == 1 and default_size == (192, 192) and default_got[0]["ppc_seen"] == 192.0,
+              "got=%s size=%s" % (default_got, default_size))
 
 
 def t_the_count_is_the_count_of_files():
@@ -504,7 +512,7 @@ def t_the_stager_prints_ready_only_after_the_look():
             patch.object(WS, "walk_labels", return_value=([], [])),
             patch.object(WS, "test_now_stale", return_value=None),
             patch.object(WS, "_win", side_effect=str),
-            patch.object(WS, "guard_off", return_value="offline guard"),
+            patch.object(WS, "guard_off", return_value="offline guard") as guard_off,
             patch.object(WS.Run, "deploy"),
             patch.object(WS.Run, "game_up"),
             patch.object(WS.Run, "stage", return_value={"save": "S"}) as stage,
@@ -514,9 +522,40 @@ def t_the_stager_prints_ready_only_after_the_look():
             rc = WS.main(["M", "--game", "ArchBig", "--out", d, "--stage-only"])
         lines = out.getvalue().splitlines()
         check("stage_only_stages_without_a_look_and_prints_staged",
-              rc == WS.EX_OK and stage.call_count == 1 and look.call_count == 0
+              rc == WS.EX_OK and stage.call_count == 1 and look.call_count == 0 and guard_off.call_count == 0
               and any(line.startswith("STAGED ") for line in lines)
               and not any(line.startswith("READY ") for line in lines), out.getvalue())
+
+        for case_name, stop_err, want_rc, want_text in (
+            ("fault_look_keeps_launch_guard_on",
+             WS.Stop("look", "1 fault(s) a fresh judge saw, 1 line(s) in all", WS.EX_FAULT),
+             WS.EX_FAULT, "NOT READY M on ArchBig: look: 1 fault(s)"),
+            ("blind_look_keeps_launch_guard_on",
+             WS.Stop("look", "COULD NOT LOOK: no route", WS.EX_BLIND),
+             WS.EX_BLIND, "NOT READY M on ArchBig: look: COULD NOT LOOK: no route"),
+        ):
+            out = io.StringIO()
+            with (
+                patch.dict(os.environ, env),
+                patch.object(game_lock, "check_game", return_value="a"),
+                patch.object(game_lock, "run", side_effect=AssertionError("offline test must not take the game lock")),
+                patch.object(WS, "load_config", return_value=cfg),
+                patch.object(WS, "walk_labels", return_value=([], [])),
+                patch.object(WS, "test_now_stale", return_value=None),
+                patch.object(WS, "_win", side_effect=str),
+                patch.object(WS, "guard_off", return_value="offline guard") as guard_off,
+                patch.object(WS.Run, "deploy"),
+                patch.object(WS.Run, "game_up"),
+                patch.object(WS.Run, "stage", return_value={"save": "S"}),
+                patch.object(WS.Run, "look", side_effect=stop_err),
+                contextlib.redirect_stdout(out),
+            ):
+                rc = WS.main(["M", "--game", "ArchBig", "--out", d])
+            lines = out.getvalue().splitlines()
+            check(case_name,
+                  rc == want_rc and guard_off.call_count == 0 and any(want_text in line for line in lines)
+                  and not any(line.startswith("READY ") for line in lines),
+                  "rc=%s guard_off=%d text=%r" % (rc, guard_off.call_count, out.getvalue()))
     with open(os.path.join(UTILS, "walk_stage.py"), encoding="utf-8") as f:
         body = f.read().split("def stage_main(a):")[1].split("\ndef ")[0]
     check("ready_is_printed_after_the_look", body.index("R.look()") < body.index('print("READY'))
