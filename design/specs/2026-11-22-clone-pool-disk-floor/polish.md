@@ -12,3 +12,6 @@
   `git ls-remote --tags origin` only when a tag reaches past the remote refs, and add each tag that origin holds at the
   same object to the walk's `--not` side (1.3 s on that clone; LIVE_RESTORE_RM_LIST_DISPATCH, not landed because
   2bc3f9e33c fixed the reuse path first).
+- `src/RimMandrake/Utils/selftest_pool_floor.py` leaves `tempfile.mkdtemp` folders (`pool_floor_*`, `pool_floor_rules_*`,
+  `pool_sizes_*`, `pool_shed_*`) on exit (`pool_of`, `t_an_unreadable_floor_refuses_by_name`,
+  `t_the_sense_reading_walks_few_clones_a_pass`, `shed_fixture`).

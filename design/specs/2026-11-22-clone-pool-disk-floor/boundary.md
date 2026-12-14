@@ -9,9 +9,9 @@ in `src/RimMandrake/Utils/selftest_pool_floor.py`.
 - **The disk line.** The danger is a full root disk (`/`, the WSL ext4 disk). On 2026-11-22 its virtual size was
   1007 GB and its file `E:\WSL\Ubuntu\ext4.vhdx` was on a drive with 2965 GB free, so `/` itself is the first thing
   to fill. A new pool clone is refused when the free space on the pool's disk, less the largest clone in the pool,
-  would be under the floor. The floor is the `DISK_LOW` line: `ops.disk_brake_free_gb` in
-  `src/RimMandrake/Utils/slot_rules.json` (210 GB, one worst day of scratch growth, 207 GB measured 2026-10-26). The
-  slot allocator's disk brake reads the same key. Nothing else holds the number.
+  would be under the floor. The floor is the `DISK_LOW` line: `slot_allocator.ops.disk_brake_free_gb` in the control
+  store (moved there from `src/RimMandrake/Utils/slot_rules.json`; 210 GB, one worst day of scratch growth, 207 GB
+  measured 2026-10-26). The slot allocator's disk brake reads the same key. Nothing else holds the number.
 - **The count line.** 16 clones (the owner's card of 2026-11-02, "8 workers, 16 clones / 70 GB"). It guards clones
   that multiply with nobody to watch them (owner, 2026-10-31: "They seem to propagate prolifically"). The disk line
   does not guard that danger, so the count line stays.
@@ -31,14 +31,16 @@ in `src/RimMandrake/Utils/selftest_pool_floor.py`.
   wrote into the clone. Every later item that got that clone carried it.
 - Each ledger write adds a 5 MB loose blob of the 17 MB seat shard. Clones held 1.0 to 1.6 GB of loose objects, most
   of them also in a pack.
-- `./publish` keeps one full checkout per clone for its checks (`.git/rm-treecheck-kept`, 3.4 to 4.6 GB) and reuses it
-  (`design/specs/2026-11-25-treecheck-kept-tree/boundary.md`). A random-named one (`.git/rm-treecheck-<random>`) is made
-  only beside it, and a publish killed with SIGKILL leaves that one.
+- `./publish` used to keep one full checkout per clone for its checks (`.git/rm-treecheck-kept`, 3.4 to 4.6 GB); it now
+  keeps its check trees per machine outside the clone (`design/specs/2026-11-25-treecheck-kept-tree/boundary.md`). A
+  random-named one (`.git/rm-treecheck-<random>`) is made only when all kept trees are held, and a publish killed with
+  SIGKILL leaves that one.
 
 ## ACCEPTS (the only inputs this is built for)
 
 - **a-pool-root.** A directory of clones, each a git work tree (`<name>/.git`).
-- **slot-rules.** `slot_rules.json` with a number at `disk_brake_free_gb`, or `RM_POOL_FLOOR_GB` set.
+- **slot-rules.** `slot_allocator.ops.disk_brake_free_gb` in the control store (or a custom `SLOT_RULES` file with a
+  number at `ops.disk_brake_free_gb`), or `RM_POOL_FLOOR_GB` set.
 
 ## DOES NOT SURVIVE (not promised)
 
@@ -54,15 +56,17 @@ in `src/RimMandrake/Utils/selftest_pool_floor.py`.
 - **a-near-full-disk-refuses-a-new-clone.** Free space less the largest clone under the floor: the clone is refused,
   and the refusal names the free space, the floor and the key that holds the floor.
 - **the-clone-count-limit-still-refuses.** 16 clones: a new clone is refused, whatever the free space.
-- **the-floor-is-the-disk-low-line.** The floor is `ops.disk_brake_free_gb` in `slot_rules.json`, and that value equals
-  the `DISK_LOW` alarm line on `disk.root_free_gb` in `ops_watch_rules.json`.
+- **the-floor-is-the-disk-low-line.** The floor is `slot_allocator.ops.disk_brake_free_gb` in the control store (or
+  `ops.disk_brake_free_gb` in a custom `SLOT_RULES` fixture), and that value equals the `DISK_LOW` alarm line on
+  `disk.root_free_gb` in `ops_watch_rules.json`.
 - **an-unreadable-floor-refuses-by-name.** When the floor cannot be read, a new clone is refused, and the refusal names
   the cause. It never falls back to a number.
 - **a-reading-under-the-floor-is-a-breach.** `pool_reading` gives the free space, the floor and the margin; a margin
   under zero counts one breach, which `disk.pool_breach` reads.
 - **a-reused-clone-sheds-what-the-last-run-left.** `shed` on a clone removes every ignored and untracked file, every
-  random-named `.git/rm-treecheck-*` folder and every loose object that a pack holds. A tracked file, a commit and the
-  kept check tree (`.git/rm-treecheck-kept`, which the next run's publish makes exact before use) stay.
+  `.git/rm-treecheck-*` entry (both random-named checkouts and any old-layout `.git/rm-treecheck-kept` tree and lock;
+  the machine's kept check trees live outside the clone) and every loose object that a pack holds. A tracked file and a
+  commit stay.
 - **pool-reuse-sheds-the-clone.** `pool_reuse` calls `shed` on the clone it gives.
 - **the-sense-reading-walks-few-clones-a-pass.** `pool_reading(cached_sizes=True)` walks each clone with no size on
   record, each size older than `SIZE_MAX_AGE_S`, and the `SIZE_WALKS_PER_PASS` oldest of the rest. It uses no size older
