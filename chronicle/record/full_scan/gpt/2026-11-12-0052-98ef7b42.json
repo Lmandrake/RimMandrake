@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-12-0052-98ef7b42",
+ "record_path": "conversations/2026-11-12-0052-98ef7b42.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T08:34:59-0800",
+   "seconds": 901.5,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "9f935f766135db596cd5ab97837736c87ce5092b9fbdd391791b7ca99e488356",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Just put a bomb into a storeroom with people in it beside a pit. Shows some items falling into the pit and some people as well.\",\n      \"line\": 1423\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The ticket check now runs as a script before any model call. It is published as b2872c5995, with lessons in a55a0bdab5. The three whittle selftests pass after the rebase.\",\n      \"line\": 812\n    },\n    \"despair_and_frustration\": {\n      \"level\": 3,\n      \"quote\": \"Oh dear. I'm not seeing a whole lot of closing... WTF you're using a huge amount of tokens!!!\",\n      \"line\": 923\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The move finished with nothing lost (all 13 copies of the repo checked). C: now has 121 GB free instead of 2.6 GB.\",\n      \"line\": 904\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 1,\n    \"testing_and_debugging\": 7,\n    \"pipeline\": 65,\n    \"hardware\": 7,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Whittle fleet deployment and repair\",\n    \"Agent costs and runaway spending\",\n    \"Progress dashboards and account tracking\",\n    \"SteveDesktop WSL disk migration\",\n    \"Explosive Knockback design\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Returned to keyboard, good morning. Where do we stand?\",\n    \"line\": 1746\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"That's a terrifyingly expensive startup just to check a ticket. Please improve that immediately... check the tickets deterministically first.\",\n      \"line\": 459\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Just put a bomb into a storeroom with people in it beside a pit. Shows some items falling into the pit and some people as well.\",\n      \"line\": 1423\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the Explosive Knockback Designer pass is nearly done, but I've stopped it for the night. It spent far too much.\",\n      \"line\": 1727\n    }\n  ],\n  \"project_state\": \"Whittle produced some verified FlowWorks closes amid costly setup failures and overruns, offline agents were winding down, and Explosive Knockback's expanded design still needed four coverage fixes before certification as the Conductor handed off.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "98c120859c80381ca3d5cbe0d64348e88df09a7b79ae17ea602ffa9b9c8f422e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Just put a bomb into a storeroom with people in it beside a pit. Shows some items falling into the pit and some people as well.",
+    "line": 1423
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The ticket check now runs as a script before any model call. It is published as b2872c5995, with lessons in a55a0bdab5. The three whittle selftests pass after the rebase.",
+    "line": 812
+   },
+   "despair_and_frustration": {
+    "level": 3,
+    "quote": "Oh dear. I'm not seeing a whole lot of closing... WTF you're using a huge amount of tokens!!!",
+    "line": 923
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The move finished with nothing lost (all 13 copies of the repo checked). C: now has 121 GB free instead of 2.6 GB.",
+    "line": 904
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 1,
+   "testing_and_debugging": 7,
+   "pipeline": 65,
+   "hardware": 7,
+   "other": 0
+  },
+  "topics": [
+   "Whittle fleet deployment and repair",
+   "Agent costs and runaway spending",
+   "Progress dashboards and account tracking",
+   "SteveDesktop WSL disk migration",
+   "Explosive Knockback design"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Returned to keyboard, good morning. Where do we stand?",
+   "line": 1746
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "That's a terrifyingly expensive startup just to check a ticket. Please improve that immediately... check the tickets deterministically first.",
+    "line": 459
+   },
+   {
+    "who": "user",
+    "text": "Just put a bomb into a storeroom with people in it beside a pit. Shows some items falling into the pit and some people as well.",
+    "line": 1423
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the Explosive Knockback Designer pass is nearly done, but I've stopped it for the night. It spent far too much.",
+    "line": 1727
+   }
+  ],
+  "project_state": "Whittle produced some verified FlowWorks closes amid costly setup failures and overruns, offline agents were winding down, and Explosive Knockback's expanded design still needed four coverage fixes before certification as the Conductor handed off."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T08:34:59-0800",
+ "seconds": 901.5,
+ "state": "good"
+}
