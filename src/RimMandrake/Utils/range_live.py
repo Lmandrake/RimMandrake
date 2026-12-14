@@ -670,7 +670,9 @@ class _SingleMapDriver:
             self._write_setting(key, value)
 
     def _write_setting(self, key, value):
-        self.call('jawa/mod_settings_field', typeName=key[0], action='set', field=key[1], value=str(value))
+        # A write without the session's driver is a standalone write, which the bridge refuses (NOT_THE_DRIVER, Steve1
+        # 2026-12-13, rehearsal 47 attempt 7) and whose deviation record would refuse each later write of the session.
+        self.call('jawa/mod_settings_field', typeName=key[0], action='set', field=key[1], value=str(value), driver=self.s.id)
         back = self.call('jawa/mod_settings_field', typeName=key[0], action='get', field=key[1]).get('value')
         if str(back).lower() != str(value).lower():
             raise R.RangeFault('SITE: setting %s.%s read back %r, not %r' % (key[0], key[1], back, value))

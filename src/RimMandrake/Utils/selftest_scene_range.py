@@ -157,11 +157,14 @@ class RangeTests(unittest.TestCase):
                     raise AssertionError(tool)
                 key = (a['typeName'], a['field'])
                 if a['action'] == 'set':
+                    if a.get('driver') != 'drv':
+                        raise R.RangeFault('NOT_THE_DRIVER: a settings write without the session driver')
                     writes.append((key, a['value']))
                     settings[key] = a['value'] if a['field'] != 'stuck' else 'True'
                     return dict(success=True)
                 return dict(success=True, value=settings.get(key, 'True'))
-        d = Fake(None, dict(scenes=[]))
+        from types import SimpleNamespace
+        d = Fake(SimpleNamespace(id='drv'), dict(scenes=[]))
         rows = [dict(type='T', field='contact', value='False', why='x')]
         d.hold_settings(rows); d.hold_settings(rows)
         self.assertEqual(settings[('T', 'contact')], 'False')
