@@ -681,6 +681,9 @@ def t_film():
     # last 1 dL of the 2 it owes
     check("film losses: soak, drink and dry each carry their own remainder: 10 dL reads 9,6,3,1,0", seen == [9, 6, 3, 1, 0],
           str(seen))
+    check("film losses: 2 dL drunk and 1 dL evaporated",
+          o.film.drunk == 2 and o.film.evaporated == 1,
+          "drunk %d evaporated %d" % (o.film.drunk, o.film.evaporated))
     check("film losses: a dried square forgets its remainders", (3, 3) not in o.film.soak_rem and (3, 3) not in o.film.dl)
     # conservation to the dL every pulse, film on, on the P2 site run long and on random scenes
     bad = []
