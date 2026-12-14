@@ -262,8 +262,19 @@ a picture whose building is out of the picture: a straight upright or slanting s
 lighter, with the ground's grain and specks running on unchanged across it, is that shadow and never a fault. The
 ground's own texture repeats across the map, and where the texture repeats a faint straight line can show, the same
 grain on both sides: that is ordinary terrain. A haze, smoke, ash or soot of the station that stops in a straight line,
-so that it is there on one side and gone on the other, is a fault. The base game's windswept sand (Odyssey) is a soft,
-pale patch blended into the ground with blurred edges and no outline: that is ordinary RimWorld art. The close tiles
+so that it is there on one side and gone on the other, is a fault. A low sun's shadow edge, and a bright beam of sun
+through a gap between buildings or an open door, crosses haze, smoke or a weather bank as it crosses the ground: where
+the haze goes on across that straight line, only darker or lighter on one side, the line is a shadow and never a fault.
+The base game's windswept sand (Odyssey) is a soft, pale patch blended into the ground with blurred edges and no
+outline: that is ordinary RimWorld art. A small windswept sand patch can look squarish, set on the map's cells, with
+faint straight creases along the cell lines inside it where its shading turns: that is ordinary RimWorld art too.
+Natural ground draws a soft, rough edge about a quarter cell onto a built floor beside it, so a floor strip shows its
+tiles a little narrower than its cells, with fuzzy edges: that is ordinary RimWorld terrain. The base game's small
+label font leaves a wider gap after some letters (such as a lowercase l before an e): a word in a label or caption that
+has every letter right but such a gap is the font and never a fault; a wrong or missing letter is a fault. A single
+item lying alone (a stack of 1) is drawn as one small chunk with a '1' under it, in its own art's colours shifted by
+the station's light (one steel is a mottled, rusty-looking metal chunk): that is ordinary RimWorld art; what the item
+should be is judged by the LOOK line. The close tiles
 overlap, so a floor, building or patch cut by the edge of the picture shows whole in the next tile: judge it in the
 tile that shows it whole, and never call it a box or a cut-off patch for where the picture's edge cuts it. A colonist
 who is not drafted shows no weapon or tool that it carries (the base game draws it only while drafted or at work with
