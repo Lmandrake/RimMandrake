@@ -3,14 +3,1388 @@
  "arrival": 2,
  "state": "NOT READY",
  "lines": [
-  "NOT READY GimmeSomeSlack on Steve3: rebuild: src/RimMandrake/GimmeSomeSlack/review/walk_save.py exit 1: raise RuntimeError(\"%s refused: %s\" % (tool, result)) | RuntimeError: jawa/destroy_batch refused: {'success': False, 'message': 'The operation did not finish within 60000 ms.', 'exception': 'System.TimeoutException: The operation did not finish within 60000 ms.', 'operation': {'OperationId': 'op_a998b60bd80148f2972de30f0887c44b', 'Status': 'TimedOut', 'Success': False, 'DurationMs': 60004, 'Error': {'Code': 'capability.timed_out', 'Message': 'The operation did not finish within 60000 ms.', 'ExceptionType': 'System.TimeoutException', 'Details': 'System.TimeoutException: The operation did not finish within 60000 ms.'}}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 1}} | [bridge split] 89.3 s wall: load 8.4 / ticks 0.0 / reads 4.6 / other 61.1 / outside calls 15.2 s"
+  "DEFECT station 9 wire_work_is_a_colonist_job [named by 3 of 3: pass 1,2,3] overrun: battery cord thin, does not reach south-west mast insulator: A thin grey cord comes straight out of the battery's east outline with no plug, and its other end disappears behind the south west mast's trunk about one cell above the foot, so it never visibly connects to the mast. (tile look/09_wire_work_is_a_colonist_job/t00_x211_z30.png, cells 211,30,4,3)",
+  "DEFECT station 5 rejoined_cut_wire_leaves_ground [named by 3 of 3: pass 1,2,3] join: overhead wire merged and laid across crossarm, not seated on insulators: At pole 1's crossarm the three-strand overhead wire merges into one thick line. That line runs from the green west insulator across the cream insulator and the pole's top post, and leaves the rust insulator bare, so the strands are not each seated on an insulator. Poles 2 and 3 show the same merged line, crossing in front of pole 2's top and stopping against the side of pole 3's rust insulator. (tile look/05_rejoined_cut_wire_leaves_ground/t00_x106_z63.png, cells 110,69,4,3)",
+  "DEFECT station 6 fallen_wire_curves_onto_ground [named by 3 of 3: pass 1,2,3] join: battery cord joins left pole with no plug or insulator, unlike the other wires: Between the battery and the left Scrapper pole, a short, thinner cord comes straight out of the battery's right edge with no plug and stops against the side of the pole, while the pole's three other wires all join it through crossarm insulators. So this one device has two different kinds of wire join, and this cord looks stuck on. (tile look/06_fallen_wire_curves_onto_ground/t00_x154_z30.png, cells 154,36,4,3)",
+  "DEFECT station 8 live_wire_electrifies_water [named by 3 of 3: pass 1,2,3] join: shore pole feed cord enters the base with no fitting, unlike the span cords: At the sea's shore pole (and the same at the pond's, in t00_x154_z105_c04), the thin black feed cord from the switch goes straight into the wire wraps at the foot of the pole with no fitting, while the three hanging cords join through crossarm insulators, so one pole takes its cords in two different ways. (tile look/08_live_wire_electrifies_water/t03_x154_z114.png, cells 158,117,4,3)",
+  "DEFECT station 3 wall_lamps_four_looks [named by 3 of 3: pass 1,2,3] art: stray white glowing blob on the ground at the east end: Near the top right there is a stray bright white glowing blob with a blue-grey centre. It looks nothing like the pale sand patches around it and has no source under it, so it reads as a stray painted blob or a leftover effect on the ground at the east end of the station. (tile look/03_wall_lamps_four_looks/t11_x76_z133.png, cells 76,136,4,2)",
+  "DEFECT station 5 rejoined_cut_wire_leaves_ground [named by 3 of 3: pass 1,2,3] station: battery ground cord missing at pole foot: No ground cord runs from the battery (left edge) to pole 1's foot plate beside it. The LOOK line says the battery's ground cord should join the pole at the foot of its base, but there is only bare soil between them. (tile look/05_rejoined_cut_wire_leaves_ground/t00_x106_z63.png, cells 110,66,4,3)",
+  "DEFECT station 7 shock_floor_zaps_crossers [named by 3 of 3: pass 1,2,3] station: battery cord patched with green and cream stretches: The spliced cord shows olive-green stretches and pale cream-yellow bands, repeated many times round the loop beside the white bands and copper stretches. That does not match the single dark-rubber, white-tape, copper splice the LOOK line describes. (tile look/07_shock_floor_zaps_crossers/t00_x154_z72.png, cells 154,72,4,3)",
+  "DEFECT station 1 ground_cords_modern [named by 3 of 3: pass 1,2,3]: At strip 4's cut cord end (left of centre, about x620 y420), a small dull brown-red speck floats just past the blunt blue tip without touching it, like a stray blob, and it does not look like the bright spark on the other live end in the same picture. (tile look/01_ground_cords_modern/t01_x28_z30.png, cells 28,33,4,3)",
+  "DEFECT station 2 industrial_pole_wire_ends [named by 2 of 3: pass 1,2] overrun: north-west pole: wires run over insulators and down the shaft past the base instead of ending at insulator tops: At the west-north pole, the three wires from the south are painted up over the pole's base plate, the full shaft (middle wire right down the shaft's centre), the crossarm and the middle of each insulator to reach the caps. At the south pole on the same run, the same wires end neatly on top of the insulators, so here they look pasted over the pole rather than meeting it. (tile look/02_industrial_pole_wire_ends/t09_x16_z90.png, cells 20,96,4,3)",
+  "DEFECT station 2 industrial_pole_wire_ends [named by 2 of 3: pass 1,2] overrun: north-east pole: wires run over insulators and down the shaft past the base instead of ending at insulator tops: At the east-north pole, the middle wire runs over the base plate and up the whole shaft, and the outer wires cross the insulator bodies (t10_c07) to their caps. The east-south pole's wires end on the insulator tops instead, so the same wire run joins its two poles in different ways. (tile look/02_industrial_pole_wire_ends/t10_x28_z90.png, cells 36,93,4,3)",
+  "DEFECT station 3 wall_lamps_four_looks [named by 2 of 3: pass 2,3] join: lamp drop cords plug into the lit diffuser instead of a mount: The vertical drop cord from the junction box runs straight into the middle of the Modern lamp's glowing diffuser at the top of the picture (the caged and bell lamps' drops do the same into their lit ends), so the power cord looks plugged into the light itself. (tile look/03_wall_lamps_four_looks/t01_x28_z124.png, cells 28,130,4,3)",
+  "DEFECT station 7 shock_floor_zaps_crossers [named by 2 of 3: pass 1,2] join: cord ends joined differently: bare at battery, plug at switch: The cord's copper end butts bare into the right edge of the battery near its top corner, with no plug or fitting, while its other end enters the switch through a black plug. The two ends of the same cord are joined in different ways. (tile look/07_shock_floor_zaps_crossers/t00_x154_z72.png, cells 154,78,4,3)",
+  "DEFECT station 3 wall_lamps_four_looks [named by 2 of 3: pass 1,2] art: small slack loops look like closed rings stuck under the cord, not coils: Between the two right-hand junction boxes, the small slack loop is a closed circle hanging tangent under a straight cord with no crossover, and its right side runs into the east junction's west fitting, so it looks like a separate ring stuck on the line rather than a coil of the cord, unlike the large loops. (tile look/03_wall_lamps_four_looks/t01_x28_z124.png, cells 36,130,4,3)",
+  "DEFECT station 8 live_wire_electrifies_water [named by 2 of 3: pass 1,3] station: sea crackle reaches no farther than the pond's: The sea's crackle specks end at the column about x168 (the right-most speck column in this tile), exactly where the pond's specks end in t01_x166_z105_c00/c03, so the sea does not visibly carry the live tip farther than the pond, as the LOOK line says it should. (tile look/08_live_wire_electrifies_water/t04_x166_z114.png, cells 166,117,4,3)",
+  "DEFECT station 8 live_wire_electrifies_water [named by 1 of 3: pass 2] mismatch: water pole foot sits on a pasted dirt disc on open water: The east water pole's foot (right of centre) stands on a round brown dirt-and-gravel disc drawn on open water, which looks like a ground patch pasted onto the pond (the same disc shows on the sea pole in t03_x154_z114_c05_x162_z117.png). (tile look/08_live_wire_electrifies_water/t00_x154_z105.png, cells 162,108,4,3)",
+  "DEFECT station 9 wire_work_is_a_colonist_job [named by 1 of 3: pass 2] mismatch: overhead cords taper in thickness along length: The overhead cords taper: each is about 18-20 px thick where it leaves an insulator but only about 12 px at its frayed loose end (compare t03_x211_z39_c02), so one cord changes width along its length. (tile look/09_wire_work_is_a_colonist_job/t04_x223_z39.png, cells 227,39,4,3)",
+  "DEFECT station 3 wall_lamps_four_looks [named by 1 of 3: pass 3] join: battery cord leaves below the side port with no fitting: At the top left, the cord leaves the battery's east edge with no fitting, and about one cord width below the centre of the battery's dark side port, so it does not line up with the port it should come out of. (tile look/03_wall_lamps_four_looks/t00_x16_z124.png, cells 20,130,4,3)",
+  "DEFECT station 3 wall_lamps_four_looks [named by 1 of 3: pass 3] art: battery cord has a straight run with a hard corner, unlike the smooth slack curves: The cord leaving the battery is a straight slanted segment that turns flat with a hard corner at about x330 before the first junction, unlike the smooth slack curves of the rest of the line. (tile look/03_wall_lamps_four_looks/t06_x16_z133.png, cells 20,133,4,3)",
+  "DEFECT station 6 fallen_wire_curves_onto_ground [named by 1 of 3: pass 3] layering: fallen wires drawn over left pole's iron foot flange: At the left pole's foot (upper left of the picture), the two fallen wires are drawn on top of the iron foot's right flange, so they look like they clip through the pole's base instead of lying on the ground beside it. (tile look/06_fallen_wire_curves_onto_ground/t00_x154_z30.png, cells 158,36,4,3)",
+  "DEFECT station 6 fallen_wire_curves_onto_ground [named by 1 of 3: pass 3] layering: fallen wire drawn over right pole's iron foot flange: At the right pole's foot (upper right of the picture), the fallen wire is drawn across the iron foot's right flange in the same way, clipping over the base. (tile look/06_fallen_wire_curves_onto_ground/t02_x178_z30.png, cells 178,36,4,3)",
+  "DEFECT station 9 wire_work_is_a_colonist_job [named by 1 of 3: pass 1] layering: north-east mast wire drawn over its foot plate: Near the bottom right of the picture, the north east mast's red-insulator wire runs across the tip of the mast's right foot plate and is drawn on top of it instead of lying on the ground beside it. (tile look/09_wire_work_is_a_colonist_job/t04_x223_z39.png, cells 227,39,4,3)",
+  "DEFECT station 5 rejoined_cut_wire_leaves_ground [named by 1 of 3: pass 3] station: overhead wire drawn as three stacked strands, not exactly one wire: The overhead wire between the poles is drawn as three parallel strands that fan out from one cord and merge back into one at each pole. It looks like stacked duplicate wires, not exactly one rejoined wire. (tile look/05_rejoined_cut_wire_leaves_ground/t00_x106_z63.png, cells 110,69,4,3)",
+  "KIND mismatch (thicker, thinner, another colour, texture or angle than the thing it belongs to; pasted on): 2 defect(s) at station(s) 8, 9; check this kind at their sibling stations too",
+  "KIND overrun (sticks out past, shows from under, floats, ends in the wrong place or does not reach what it joins): 3 defect(s) at station(s) 2, 9; check this kind at their sibling stations too",
+  "KIND join (a joint or join unlike its kind; cords that join one device in different ways): 6 defect(s) at station(s) 3, 5, 6, 7, 8; check this kind at their sibling stations too",
+  "KIND art (art unlike its neighbours of the same kind; a stray line or blob; a placeholder; a plain bar, square or box): 3 defect(s) at station(s) 3; check this kind at their sibling stations too",
+  "KIND layering (drawn over or under another thing wrongly; clipping): 3 defect(s) at station(s) 6, 9; check this kind at their sibling stations too",
+  "KIND station (contradicts the LOOK line, or would stop the TEST NOW step): 4 defect(s) at station(s) 5, 7, 8; check this kind at their sibling stations too"
  ],
- "why": "a staging step failed before the look",
- "build": "74b62543ffac8986aa94fe63b05c74079f92919a",
- "sha": "219c13281fc2efbb7eba624127187ed4849af9d2",
- "game": "Steve3",
- "captures": "/mnt/d/RimTest/data/showings/walk_look_GimmeSomeSlack_20261214_085857_rm_walk_look_gimmesomeslack_1797267525",
- "model": null,
- "unit": "rm-walk-look-gimmesomeslack-1797267525",
- "at": "2026-12-14T09:07:02-08:00"
+ "why": "NOT READY GimmeSomeSlack on ArchSmall: look: 22 defect(s) (named by 3 of 3: 8, 2 of 3: 6, 1 of 3: 8); 0 of the last look's 0 defect(s) still named (each above; D:\\ClaudeWork\\rimmandrake\\showings\\walk_look_GimmeSomeSlack_20261214_095045_rm_walk_look_gimmesomeslack_1797270615\\walk_look.md)",
+ "build": "33d1c0f1803c0df4d2de8db276fc77b96fdfac3e",
+ "sha": "8c7b673e967906d49e64d370be9cb1f49466aa0f",
+ "game": "ArchSmall",
+ "captures": "/mnt/d/ClaudeWork/rimmandrake/showings/walk_look_GimmeSomeSlack_20261214_095045_rm_walk_look_gimmesomeslack_1797270615",
+ "model": "opus",
+ "unit": "rm-walk-look-gimmesomeslack-1797270615",
+ "at": "2026-12-14T10:06:37-08:00",
+ "passes": 3,
+ "pass_states": [
+  "NOT READY",
+  "NOT READY",
+  "NOT READY"
+ ],
+ "defects": [
+  {
+   "station": "wire_work_is_a_colonist_job",
+   "n": 9,
+   "tile": "look/09_wire_work_is_a_colonist_job/t00_x211_z30.png",
+   "cells": [
+    211,
+    30,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     211,
+     30,
+     4,
+     3
+    ],
+    [
+     211,
+     33,
+     4,
+     3
+    ]
+   ],
+   "thing": "battery cord thin, does not reach south-west mast insulator",
+   "kind": "overrun",
+   "what": "A thin grey cord comes straight out of the battery's east outline with no plug, and its other end disappears behind the south west mast's trunk about one cell above the foot, so it never visibly connects to the mast.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "A thin grey cord comes straight out of the battery's east outline with no plug, and its other end disappears behind the south west mast's trunk about one cell above the foot, so it never visibly connects to the mast.",
+     "file": "look/09_wire_work_is_a_colonist_job/t00_x211_z30.png",
+     "cells": [
+      211,
+      30,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The battery's cord is a thin plain black arc that comes out from under the battery's east edge, not from its connector notches, and tucks behind the pole's lower wraps without reaching any insulator or the conduit, so it looks pasted on next to the thick insulator-mounted cords on the other masts.",
+     "file": "look/09_wire_work_is_a_colonist_job/t00_x211_z30.png",
+     "cells": [
+      211,
+      30,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The cord from the battery to the south-west mast is a thin dark arc, much thinner than the mast cords; it comes straight out of the battery's east edge and vanishes into the pole's lower shaft beside the collar instead of reaching an insulator on the crossarm, so it looks pasted on next to the cords tied to insulators at the north masts.",
+     "file": "look/09_wire_work_is_a_colonist_job/t00_x211_z30.png",
+     "cells": [
+      211,
+      33,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "rejoined_cut_wire_leaves_ground",
+   "n": 5,
+   "tile": "look/05_rejoined_cut_wire_leaves_ground/t00_x106_z63.png",
+   "cells": [
+    110,
+    69,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     110,
+     69,
+     4,
+     3
+    ],
+    [
+     126,
+     69,
+     4,
+     3
+    ]
+   ],
+   "thing": "overhead wire merged and laid across crossarm, not seated on insulators",
+   "kind": "join",
+   "what": "At pole 1's crossarm the three-strand overhead wire merges into one thick line. That line runs from the green west insulator across the cream insulator and the pole's top post, and leaves the rust insulator bare, so the strands are not each seated on an insulator. Poles 2 and 3 show the same merged line, crossing in front of pole 2's top and stopping against the side of pole 3's rust insulator.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "At pole 1's crossarm the three-strand overhead wire merges into one thick line. That line runs from the green west insulator across the cream insulator and the pole's top post, and leaves the rust insulator bare, so the strands are not each seated on an insulator. Poles 2 and 3 show the same merged line, crossing in front of pole 2's top and stopping against the side of pole 3's rust insulator.",
+     "file": "look/05_rejoined_cut_wire_leaves_ground/t00_x106_z63.png",
+     "cells": [
+      110,
+      69,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "At the west pole's crossarm (upper left), the three-strand overhead wire collapses into one thick line. That line is drawn over the pole top and over the white and rusty insulators and ends at the green insulator, so none of the strands is seated on its own insulator.",
+     "file": "look/05_rejoined_cut_wire_leaves_ground/t00_x106_z63.png",
+     "cells": [
+      110,
+      69,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "At the east pole (upper left), the merged wire is drawn over the green insulator, the pole top and the white insulator and stops at the rusty insulator. It lies across the crossarm instead of joining it at an insulator.",
+     "file": "look/05_rejoined_cut_wire_leaves_ground/t01_x118_z63.png",
+     "cells": [
+      126,
+      69,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "At the third pole the wire runs over the green and white insulators and ends at the east rust-brown one. At the first pole (t00 c07) it ends at the west green insulator. At the middle pole (t01 c06) it lies across the whole crossarm and in front of the post top. So the poles do not take the wire the same way, and the wire lies on top of insulators instead of being tied to them.",
+     "file": "look/05_rejoined_cut_wire_leaves_ground/t01_x118_z63.png",
+     "cells": [
+      126,
+      69,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "fallen_wire_curves_onto_ground",
+   "n": 6,
+   "tile": "look/06_fallen_wire_curves_onto_ground/t00_x154_z30.png",
+   "cells": [
+    154,
+    36,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     154,
+     36,
+     4,
+     3
+    ],
+    [
+     154,
+     39,
+     4,
+     3
+    ]
+   ],
+   "thing": "battery cord joins left pole with no plug or insulator, unlike the other wires",
+   "kind": "join",
+   "what": "Between the battery and the left Scrapper pole, a short, thinner cord comes straight out of the battery's right edge with no plug and stops against the side of the pole, while the pole's three other wires all join it through crossarm insulators. So this one device has two different kinds of wire join, and this cord looks stuck on.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "Between the battery and the left Scrapper pole, a short, thinner cord comes straight out of the battery's right edge with no plug and stops against the side of the pole, while the pole's three other wires all join it through crossarm insulators. So this one device has two different kinds of wire join, and this cord looks stuck on.",
+     "file": "look/06_fallen_wire_curves_onto_ground/t00_x154_z30.png",
+     "cells": [
+      154,
+      36,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "Bottom middle of the picture: the battery's cord comes straight out of the battery's right edge with no plug, looks a little thinner than the fallen wires, and vanishes behind the pole trunk at mid-height with no fitting, while every other wire joins this pole through a crossarm insulator.",
+     "file": "look/06_fallen_wire_curves_onto_ground/t03_x154_z39.png",
+     "cells": [
+      154,
+      39,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The cord from the battery to the pole is a short stub, thinner than the other wires, that comes straight out of the battery's right edge and runs into the side of the pole shaft at mid-height with no fitting, while all the pole's other wires join it at crossarm insulators.",
+     "file": "look/06_fallen_wire_curves_onto_ground/t00_x154_z30.png",
+     "cells": [
+      154,
+      36,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "live_wire_electrifies_water",
+   "n": 8,
+   "tile": "look/08_live_wire_electrifies_water/t03_x154_z114.png",
+   "cells": [
+    158,
+    117,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     158,
+     117,
+     4,
+     3
+    ],
+    [
+     154,
+     108,
+     4,
+     3
+    ]
+   ],
+   "thing": "shore pole feed cord enters the base with no fitting, unlike the span cords",
+   "kind": "join",
+   "what": "At the sea's shore pole (and the same at the pond's, in t00_x154_z105_c04), the thin black feed cord from the switch goes straight into the wire wraps at the foot of the pole with no fitting, while the three hanging cords join through crossarm insulators, so one pole takes its cords in two different ways.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "At the sea's shore pole (and the same at the pond's, in t00_x154_z105_c04), the thin black feed cord from the switch goes straight into the wire wraps at the foot of the pole with no fitting, while the three hanging cords join through crossarm insulators, so one pole takes its cords in two different ways.",
+     "file": "look/08_live_wire_electrifies_water/t03_x154_z114.png",
+     "cells": [
+      158,
+      117,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "At the shore pole, right of the battery and switch: the thin switch feed cord runs straight into the left side of the pole at its wire-wrapped base with no fitting, while the pole's three span cords all attach through crossarm insulators, so one pole takes cords in two unmatched ways (same on the sea rig in t03_x154_z114_c03_x154_z117.png).",
+     "file": "look/08_live_wire_electrifies_water/t00_x154_z105.png",
+     "cells": [
+      154,
+      108,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "At the shore pole, the three cords hang from crossarm insulators, but the feed cord from the switch box runs straight into the bare side of the pole base with no fitting, so the pole's cords join it in two different ways (the pond's shore pole in t00_x154_z105_c04 is the same).",
+     "file": "look/08_live_wire_electrifies_water/t03_x154_z114.png",
+     "cells": [
+      158,
+      117,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "wall_lamps_four_looks",
+   "n": 3,
+   "tile": "look/03_wall_lamps_four_looks/t11_x76_z133.png",
+   "cells": [
+    76,
+    136,
+    4,
+    2
+   ],
+   "cells_all": [
+    [
+     76,
+     136,
+     4,
+     2
+    ]
+   ],
+   "thing": "stray white glowing blob on the ground at the east end",
+   "kind": "art",
+   "what": "Near the top right there is a stray bright white glowing blob with a blue-grey centre. It looks nothing like the pale sand patches around it and has no source under it, so it reads as a stray painted blob or a leftover effect on the ground at the east end of the station.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "Near the top right there is a stray bright white glowing blob with a blue-grey centre. It looks nothing like the pale sand patches around it and has no source under it, so it reads as a stray painted blob or a leftover effect on the ground at the east end of the station.",
+     "file": "look/03_wall_lamps_four_looks/t11_x76_z133.png",
+     "cells": [
+      76,
+      136,
+      4,
+      2
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "A bright white glowing blob with a blue-grey core floats over empty ground at the top right of the tile (top left of t11_x76_z133_c03_x80_z136.png, and top right of whole.png). It does not match the tan sand patches around it, and nothing nearby could be its source, so it reads as a stray painted blob or a leftover effect.",
+     "file": "look/03_wall_lamps_four_looks/t11_x76_z133.png",
+     "cells": [
+      76,
+      136,
+      4,
+      2
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "A bright white glowing blob with a bluish-grey core sits on the bare ground in the upper right of the tile (the top-right corner of whole.png); it does not match the tan windswept sand around it and belongs to no part of the station, so it looks like a stray drawn blob.",
+     "file": "look/03_wall_lamps_four_looks/t11_x76_z133.png",
+     "cells": [
+      76,
+      136,
+      4,
+      2
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "rejoined_cut_wire_leaves_ground",
+   "n": 5,
+   "tile": "look/05_rejoined_cut_wire_leaves_ground/t00_x106_z63.png",
+   "cells": [
+    110,
+    66,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     110,
+     66,
+     4,
+     3
+    ]
+   ],
+   "thing": "battery ground cord missing at pole foot",
+   "kind": "station",
+   "what": "No ground cord runs from the battery (left edge) to pole 1's foot plate beside it. The LOOK line says the battery's ground cord should join the pole at the foot of its base, but there is only bare soil between them.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "No ground cord runs from the battery (left edge) to pole 1's foot plate beside it. The LOOK line says the battery's ground cord should join the pole at the foot of its base, but there is only bare soil between them.",
+     "file": "look/05_rejoined_cut_wire_leaves_ground/t00_x106_z63.png",
+     "cells": [
+      110,
+      66,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The battery stands right beside the west pole's foot (upper left) but no ground cord joins it to the base of the pole. The LOOK line says the battery's ground cord should be there, so after the rejoin it is missing.",
+     "file": "look/05_rejoined_cut_wire_leaves_ground/t00_x106_z63.png",
+     "cells": [
+      110,
+      66,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The battery has no ground cord. Nothing joins the first pole at its foot: the soil between the battery's east edge and the pole's base plate is bare, though the LOOK says the battery's ground cord must join there.",
+     "file": "look/05_rejoined_cut_wire_leaves_ground/t00_x106_z63.png",
+     "cells": [
+      110,
+      66,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "shock_floor_zaps_crossers",
+   "n": 7,
+   "tile": "look/07_shock_floor_zaps_crossers/t00_x154_z72.png",
+   "cells": [
+    154,
+    72,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     154,
+     72,
+     4,
+     3
+    ],
+    [
+     158,
+     72,
+     4,
+     3
+    ]
+   ],
+   "thing": "battery cord patched with green and cream stretches",
+   "kind": "station",
+   "what": "The spliced cord shows olive-green stretches and pale cream-yellow bands, repeated many times round the loop beside the white bands and copper stretches. That does not match the single dark-rubber, white-tape, copper splice the LOOK line describes.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The spliced cord shows olive-green stretches and pale cream-yellow bands, repeated many times round the loop beside the white bands and copper stretches. That does not match the single dark-rubber, white-tape, copper splice the LOOK line describes.",
+     "file": "look/07_shock_floor_zaps_crossers/t00_x154_z72.png",
+     "cells": [
+      154,
+      72,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The coiled cord on the left is patched all over with several white and cream bands, several copper stretches and two olive-green stretches. The LOOK line describes one splice (dark rubber, a white tape band, then copper), and green is not one of the colours it names.",
+     "file": "look/07_shock_floor_zaps_crossers/t00_x154_z72.png",
+     "cells": [
+      158,
+      72,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The Scrapper cord coiled beside the battery has olive-green stretches (on the upper arc and on the left side of the loop) and pale cream bands mixed in with the white tape and copper. That makes it look like a patchwork of different cords rather than the dark-rubber, white-tape, copper cord the LOOK line describes.",
+     "file": "look/07_shock_floor_zaps_crossers/t00_x154_z72.png",
+     "cells": [
+      154,
+      72,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "ground_cords_modern",
+   "n": 1,
+   "tile": "look/01_ground_cords_modern/t01_x28_z30.png",
+   "cells": [
+    28,
+    33,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     28,
+     33,
+     4,
+     3
+    ]
+   ],
+   "thing": null,
+   "kind": null,
+   "what": "At strip 4's cut cord end (left of centre, about x620 y420), a small dull brown-red speck floats just past the blunt blue tip without touching it, like a stray blob, and it does not look like the bright spark on the other live end in the same picture.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "At strip 4's cut cord end (left of centre, about x620 y420), a small dull brown-red speck floats just past the blunt blue tip without touching it, like a stray blob, and it does not look like the bright spark on the other live end in the same picture.",
+     "file": "look/01_ground_cords_modern/t01_x28_z30.png",
+     "cells": [
+      28,
+      33,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The cut cord end left of the east strip (upper middle of the picture, about x620 z415) ends in a dull dark-brown frayed tuft a little wider than the cord. It looks like a dirt smudge stuck on the blue cord, not a cut end that matches the cord or the clean live end.",
+     "file": "look/01_ground_cords_modern/t01_x28_z30.png",
+     "cells": [
+      28,
+      33,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The dead cut end left of the east strip (upper middle, about x620 y420) ends in a dark brown frayed blob with tiny brown flecks lying loose on the ground beside it, so it looks like a stray painted blob rather than a clean end of the blue cord.",
+     "file": "look/01_ground_cords_modern/t01_x28_z30.png",
+     "cells": [
+      28,
+      33,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "industrial_pole_wire_ends",
+   "n": 2,
+   "tile": "look/02_industrial_pole_wire_ends/t09_x16_z90.png",
+   "cells": [
+    20,
+    96,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     20,
+     96,
+     4,
+     3
+    ],
+    [
+     20,
+     99,
+     4,
+     1
+    ],
+    [
+     20,
+     93,
+     4,
+     3
+    ]
+   ],
+   "thing": "north-west pole: wires run over insulators and down the shaft past the base instead of ending at insulator tops",
+   "kind": "overrun",
+   "what": "At the west-north pole, the three wires from the south are painted up over the pole's base plate, the full shaft (middle wire right down the shaft's centre), the crossarm and the middle of each insulator to reach the caps. At the south pole on the same run, the same wires end neatly on top of the insulators, so here they look pasted over the pole rather than meeting it.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "At the west-north pole, the three wires from the south are painted up over the pole's base plate, the full shaft (middle wire right down the shaft's centre), the crossarm and the middle of each insulator to reach the caps. At the south pole on the same run, the same wires end neatly on top of the insulators, so here they look pasted over the pole rather than meeting it.",
+     "file": "look/02_industrial_pole_wire_ends/t09_x16_z90.png",
+     "cells": [
+      20,
+      96,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "The north-west pole shows the same fault: all three wires run over the front of their insulators to the cap tips instead of meeting them at the side or neck, and the centre wire covers the middle of the shaft.",
+     "file": "look/02_industrial_pole_wire_ends/t12_x16_z99.png",
+     "cells": [
+      20,
+      99,
+      4,
+      1
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "At the north-west pole on the left, the three wires coming from the south are drawn down over the front of the white insulators and the crossarm instead of ending at the insulator tops, and the middle wire runs down the whole post to the base, so the pole looks skewered by painted wires.",
+     "file": "look/02_industrial_pole_wire_ends/t09_x16_z90.png",
+     "cells": [
+      20,
+      96,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "At the top left, the middle overhead wire crosses the north-west pole's bolted base plate and runs on over the soil south of it, like a stray wire painted across the pole's foot.",
+     "file": "look/02_industrial_pole_wire_ends/t09_x16_z90.png",
+     "cells": [
+      20,
+      93,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "industrial_pole_wire_ends",
+   "n": 2,
+   "tile": "look/02_industrial_pole_wire_ends/t10_x28_z90.png",
+   "cells": [
+    36,
+    93,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     36,
+     93,
+     4,
+     3
+    ],
+    [
+     36,
+     96,
+     4,
+     3
+    ],
+    [
+     32,
+     96,
+     4,
+     3
+    ]
+   ],
+   "thing": "north-east pole: wires run over insulators and down the shaft past the base instead of ending at insulator tops",
+   "kind": "overrun",
+   "what": "At the east-north pole, the middle wire runs over the base plate and up the whole shaft, and the outer wires cross the insulator bodies (t10_c07) to their caps. The east-south pole's wires end on the insulator tops instead, so the same wire run joins its two poles in different ways.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "At the east-north pole, the middle wire runs over the base plate and up the whole shaft, and the outer wires cross the insulator bodies (t10_c07) to their caps. The east-south pole's wires end on the insulator tops instead, so the same wire run joins its two poles in different ways.",
+     "file": "look/02_industrial_pole_wire_ends/t10_x28_z90.png",
+     "cells": [
+      36,
+      93,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "At each insulator on the pole's crossarm and top, the overhead wire does not tie onto the insulator: it is laid as a black stripe straight over the front of the white insulator and up onto the black cap's tip, and the centre wire goes on as a stripe down the whole shaft and over the base plate, so the wire ends look painted on the pole instead of attached to it.",
+     "file": "look/02_industrial_pole_wire_ends/t10_x28_z90.png",
+     "cells": [
+      36,
+      96,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "At the top centre, the north-east pole's base plate and post have the middle wire painted straight down across them, and all three wires run on south over the soil past the foot, the same skewered look as the north-west pole.",
+     "file": "look/02_industrial_pole_wire_ends/t10_x28_z90.png",
+     "cells": [
+      36,
+      93,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "At the right edge, the north-east pole's left wire runs down over the front of its capped insulator and the crossarm end instead of ending at the insulator top.",
+     "file": "look/02_industrial_pole_wire_ends/t10_x28_z90.png",
+     "cells": [
+      32,
+      96,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "Where each wire leaves the pole, the black wire is painted straight over the white insulator from its cap tip down through the middle of the fitting instead of attaching to it, and the centre wire then runs down the full pole shaft and over the foot plate, so it looks like a stray wire painted down the pole.",
+     "file": "look/02_industrial_pole_wire_ends/t10_x28_z90.png",
+     "cells": [
+      36,
+      96,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "wall_lamps_four_looks",
+   "n": 3,
+   "tile": "look/03_wall_lamps_four_looks/t01_x28_z124.png",
+   "cells": [
+    28,
+    130,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     28,
+     130,
+     4,
+     3
+    ],
+    [
+     28,
+     133,
+     4,
+     3
+    ],
+    [
+     20,
+     133,
+     4,
+     3
+    ]
+   ],
+   "thing": "lamp drop cords plug into the lit diffuser instead of a mount",
+   "kind": "join",
+   "what": "The vertical drop cord from the junction box runs straight into the middle of the Modern lamp's glowing diffuser at the top of the picture (the caged and bell lamps' drops do the same into their lit ends), so the power cord looks plugged into the light itself.",
+   "words": [
+    {
+     "pass": 2,
+     "what": "The vertical drop cord from the junction box runs straight into the middle of the Modern lamp's glowing diffuser at the top of the picture (the caged and bell lamps' drops do the same into their lit ends), so the power cord looks plugged into the light itself.",
+     "file": "look/03_wall_lamps_four_looks/t01_x28_z124.png",
+     "cells": [
+      28,
+      130,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "On every lamp along the north wall, the black drop cord from the junction box runs straight up into the lamp's lit, downward-facing light opening (the centre of the Modern sconce's glowing diffuser at the top centre here, the glowing mouth of the bell lamp in c07_x20_z130, the bottom of the cage in c08_x24_z130, and the tip of the tube in c07_x32_z130) instead of meeting the lamp at a mount or fitting.",
+     "file": "look/03_wall_lamps_four_looks/t01_x28_z124.png",
+     "cells": [
+      28,
+      130,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The drop cord from the junction box runs straight up and ends in the middle of the Modern sconce's glowing diffuser, so it looks plugged into the light rather than into the housing.",
+     "file": "look/03_wall_lamps_four_looks/t07_x28_z133.png",
+     "cells": [
+      28,
+      133,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The cone sconce's drop cord ends in the lit open mouth of the cone with no fitting; the cage and tube sconces in t06_c02 and t07_c01 do the same, so every lamp's cord meets the lamp at its light end.",
+     "file": "look/03_wall_lamps_four_looks/t06_x16_z133.png",
+     "cells": [
+      20,
+      133,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "shock_floor_zaps_crossers",
+   "n": 7,
+   "tile": "look/07_shock_floor_zaps_crossers/t00_x154_z72.png",
+   "cells": [
+    154,
+    78,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     154,
+     78,
+     4,
+     3
+    ],
+    [
+     154,
+     72,
+     4,
+     3
+    ]
+   ],
+   "thing": "cord ends joined differently: bare at battery, plug at switch",
+   "kind": "join",
+   "what": "The cord's copper end butts bare into the right edge of the battery near its top corner, with no plug or fitting, while its other end enters the switch through a black plug. The two ends of the same cord are joined in different ways.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The cord's copper end butts bare into the right edge of the battery near its top corner, with no plug or fitting, while its other end enters the switch through a black plug. The two ends of the same cord are joined in different ways.",
+     "file": "look/07_shock_floor_zaps_crossers/t00_x154_z72.png",
+     "cells": [
+      154,
+      78,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "Two problems at the top right of the battery: the cord has no plug or fitting there and comes straight out of the battery's corner from under its outline, while its other end at the switch goes in through a black plug, so the cord's two ends do not match.",
+     "file": "look/07_shock_floor_zaps_crossers/t00_x154_z72.png",
+     "cells": [
+      154,
+      72,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "wall_lamps_four_looks",
+   "n": 3,
+   "tile": "look/03_wall_lamps_four_looks/t01_x28_z124.png",
+   "cells": [
+    36,
+    130,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     36,
+     130,
+     4,
+     3
+    ],
+    [
+     24,
+     130,
+     4,
+     3
+    ]
+   ],
+   "thing": "small slack loops look like closed rings stuck under the cord, not coils",
+   "kind": "art",
+   "what": "Between the two right-hand junction boxes, the small slack loop is a closed circle hanging tangent under a straight cord with no crossover, and its right side runs into the east junction's west fitting, so it looks like a separate ring stuck on the line rather than a coil of the cord, unlike the large loops.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "Between the two right-hand junction boxes, the small slack loop is a closed circle hanging tangent under a straight cord with no crossover, and its right side runs into the east junction's west fitting, so it looks like a separate ring stuck on the line rather than a coil of the cord, unlike the large loops.",
+     "file": "look/03_wall_lamps_four_looks/t01_x28_z124.png",
+     "cells": [
+      36,
+      130,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "Just left of the junction box, the small slack loop is the same closed ring tangent under the straight cord with no crossover, pressed against the box's lower-left corner, so it looks pasted on rather than coiled.",
+     "file": "look/03_wall_lamps_four_looks/t00_x16_z124.png",
+     "cells": [
+      24,
+      130,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "Between the two junction boxes (and again left of the box in t00_x16_z124_c08), a small closed ring of cord hangs tangent under the straight run, and its top merges into the cord with no crossing, so it looks like a separate ring pasted under the cord instead of a coil of slack like the big loops.",
+     "file": "look/03_wall_lamps_four_looks/t01_x28_z124.png",
+     "cells": [
+      36,
+      130,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "live_wire_electrifies_water",
+   "n": 8,
+   "tile": "look/08_live_wire_electrifies_water/t04_x166_z114.png",
+   "cells": [
+    166,
+    117,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     166,
+     117,
+     4,
+     3
+    ]
+   ],
+   "thing": "sea crackle reaches no farther than the pond's",
+   "kind": "station",
+   "what": "The sea's crackle specks end at the column about x168 (the right-most speck column in this tile), exactly where the pond's specks end in t01_x166_z105_c00/c03, so the sea does not visibly carry the live tip farther than the pond, as the LOOK line says it should.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The sea's crackle specks end at the column about x168 (the right-most speck column in this tile), exactly where the pond's specks end in t01_x166_z105_c00/c03, so the sea does not visibly carry the live tip farther than the pond, as the LOOK line says it should.",
+     "file": "look/08_live_wire_electrifies_water/t04_x166_z114.png",
+     "cells": [
+      166,
+      117,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The sea's crackling gold specks end about two cells east of the dead pole, the same column where the pond's end (t01_x166_z105_c00), so the sea carries the live tip no farther than the pond, against what LOOK asks.",
+     "file": "look/08_live_wire_electrifies_water/t04_x166_z114.png",
+     "cells": [
+      166,
+      117,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "live_wire_electrifies_water",
+   "n": 8,
+   "tile": "look/08_live_wire_electrifies_water/t00_x154_z105.png",
+   "cells": [
+    162,
+    108,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     162,
+     108,
+     4,
+     3
+    ]
+   ],
+   "thing": "water pole foot sits on a pasted dirt disc on open water",
+   "kind": "mismatch",
+   "what": "The east water pole's foot (right of centre) stands on a round brown dirt-and-gravel disc drawn on open water, which looks like a ground patch pasted onto the pond (the same disc shows on the sea pole in t03_x154_z114_c05_x162_z117.png).",
+   "words": [
+    {
+     "pass": 2,
+     "what": "The east water pole's foot (right of centre) stands on a round brown dirt-and-gravel disc drawn on open water, which looks like a ground patch pasted onto the pond (the same disc shows on the sea pole in t03_x154_z114_c05_x162_z117.png).",
+     "file": "look/08_live_wire_electrifies_water/t00_x154_z105.png",
+     "cells": [
+      162,
+      108,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "wire_work_is_a_colonist_job",
+   "n": 9,
+   "tile": "look/09_wire_work_is_a_colonist_job/t04_x223_z39.png",
+   "cells": [
+    227,
+    39,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     227,
+     39,
+     4,
+     3
+    ]
+   ],
+   "thing": "overhead cords taper in thickness along length",
+   "kind": "mismatch",
+   "what": "The overhead cords taper: each is about 18-20 px thick where it leaves an insulator but only about 12 px at its frayed loose end (compare t03_x211_z39_c02), so one cord changes width along its length.",
+   "words": [
+    {
+     "pass": 2,
+     "what": "The overhead cords taper: each is about 18-20 px thick where it leaves an insulator but only about 12 px at its frayed loose end (compare t03_x211_z39_c02), so one cord changes width along its length.",
+     "file": "look/09_wire_work_is_a_colonist_job/t04_x223_z39.png",
+     "cells": [
+      227,
+      39,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "wall_lamps_four_looks",
+   "n": 3,
+   "tile": "look/03_wall_lamps_four_looks/t00_x16_z124.png",
+   "cells": [
+    20,
+    130,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     20,
+     130,
+     4,
+     3
+    ]
+   ],
+   "thing": "battery cord leaves below the side port with no fitting",
+   "kind": "join",
+   "what": "At the top left, the cord leaves the battery's east edge with no fitting, and about one cord width below the centre of the battery's dark side port, so it does not line up with the port it should come out of.",
+   "words": [
+    {
+     "pass": 3,
+     "what": "At the top left, the cord leaves the battery's east edge with no fitting, and about one cord width below the centre of the battery's dark side port, so it does not line up with the port it should come out of.",
+     "file": "look/03_wall_lamps_four_looks/t00_x16_z124.png",
+     "cells": [
+      20,
+      130,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "wall_lamps_four_looks",
+   "n": 3,
+   "tile": "look/03_wall_lamps_four_looks/t06_x16_z133.png",
+   "cells": [
+    20,
+    133,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     20,
+     133,
+     4,
+     3
+    ]
+   ],
+   "thing": "battery cord has a straight run with a hard corner, unlike the smooth slack curves",
+   "kind": "art",
+   "what": "The cord leaving the battery is a straight slanted segment that turns flat with a hard corner at about x330 before the first junction, unlike the smooth slack curves of the rest of the line.",
+   "words": [
+    {
+     "pass": 3,
+     "what": "The cord leaving the battery is a straight slanted segment that turns flat with a hard corner at about x330 before the first junction, unlike the smooth slack curves of the rest of the line.",
+     "file": "look/03_wall_lamps_four_looks/t06_x16_z133.png",
+     "cells": [
+      20,
+      133,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "fallen_wire_curves_onto_ground",
+   "n": 6,
+   "tile": "look/06_fallen_wire_curves_onto_ground/t00_x154_z30.png",
+   "cells": [
+    158,
+    36,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     158,
+     36,
+     4,
+     3
+    ]
+   ],
+   "thing": "fallen wires drawn over left pole's iron foot flange",
+   "kind": "layering",
+   "what": "At the left pole's foot (upper left of the picture), the two fallen wires are drawn on top of the iron foot's right flange, so they look like they clip through the pole's base instead of lying on the ground beside it.",
+   "words": [
+    {
+     "pass": 3,
+     "what": "At the left pole's foot (upper left of the picture), the two fallen wires are drawn on top of the iron foot's right flange, so they look like they clip through the pole's base instead of lying on the ground beside it.",
+     "file": "look/06_fallen_wire_curves_onto_ground/t00_x154_z30.png",
+     "cells": [
+      158,
+      36,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "fallen_wire_curves_onto_ground",
+   "n": 6,
+   "tile": "look/06_fallen_wire_curves_onto_ground/t02_x178_z30.png",
+   "cells": [
+    178,
+    36,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     178,
+     36,
+     4,
+     3
+    ]
+   ],
+   "thing": "fallen wire drawn over right pole's iron foot flange",
+   "kind": "layering",
+   "what": "At the right pole's foot (upper right of the picture), the fallen wire is drawn across the iron foot's right flange in the same way, clipping over the base.",
+   "words": [
+    {
+     "pass": 3,
+     "what": "At the right pole's foot (upper right of the picture), the fallen wire is drawn across the iron foot's right flange in the same way, clipping over the base.",
+     "file": "look/06_fallen_wire_curves_onto_ground/t02_x178_z30.png",
+     "cells": [
+      178,
+      36,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "wire_work_is_a_colonist_job",
+   "n": 9,
+   "tile": "look/09_wire_work_is_a_colonist_job/t04_x223_z39.png",
+   "cells": [
+    227,
+    39,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     227,
+     39,
+     4,
+     3
+    ]
+   ],
+   "thing": "north-east mast wire drawn over its foot plate",
+   "kind": "layering",
+   "what": "Near the bottom right of the picture, the north east mast's red-insulator wire runs across the tip of the mast's right foot plate and is drawn on top of it instead of lying on the ground beside it.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "Near the bottom right of the picture, the north east mast's red-insulator wire runs across the tip of the mast's right foot plate and is drawn on top of it instead of lying on the ground beside it.",
+     "file": "look/09_wire_work_is_a_colonist_job/t04_x223_z39.png",
+     "cells": [
+      227,
+      39,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    1
+   ],
+   "carried": false
+  },
+  {
+   "station": "rejoined_cut_wire_leaves_ground",
+   "n": 5,
+   "tile": "look/05_rejoined_cut_wire_leaves_ground/t00_x106_z63.png",
+   "cells": [
+    110,
+    69,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     110,
+     69,
+     4,
+     3
+    ]
+   ],
+   "thing": "overhead wire drawn as three stacked strands, not exactly one wire",
+   "kind": "station",
+   "what": "The overhead wire between the poles is drawn as three parallel strands that fan out from one cord and merge back into one at each pole. It looks like stacked duplicate wires, not exactly one rejoined wire.",
+   "words": [
+    {
+     "pass": 3,
+     "what": "The overhead wire between the poles is drawn as three parallel strands that fan out from one cord and merge back into one at each pole. It looks like stacked duplicate wires, not exactly one rejoined wire.",
+     "file": "look/05_rejoined_cut_wire_leaves_ground/t00_x106_z63.png",
+     "cells": [
+      110,
+      69,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 1,
+   "passes": [
+    3
+   ],
+   "carried": false
+  }
+ ],
+ "named_by": {
+  "3": 8,
+  "2": 6,
+  "1": 8
+ },
+ "carried": {
+  "last_defects": 0,
+  "still_named": 0,
+  "not_named": 0
+ },
+ "could_not_look": [],
+ "last": {
+  "path": "design/concepts/GimmeSomeSlack/version/walk_brief/walk_look_arrival_2.json",
+  "state": "NOT READY",
+  "at": "2026-12-14T09:07:02-08:00",
+  "sha": "219c13281fc2efbb7eba624127187ed4849af9d2"
+ },
+ "tokens": 7330646
 }
