@@ -652,16 +652,19 @@ def t_an_owed_pool_refusal_owes_no_repair():
          "the walk look of GimmeSomeSlack on this build was tried (%s\n) and no READY or NOT READY look record of it "
          "stands; `maturation_dispatch.py clear GimmeSomeSlack --why ...` un-pauses it" % POOL_FLOOR),
     ):
-        st = {"mods": {"FakeFlow": {}}}
-        FF.owe_repair(st["mods"]["FakeFlow"], text, "FakeFlow %s" % label, NOW, book="cert_rerun", key="k")
+        s = {}
+        st = {"mods": {"FakeFlow": s}}
+        FF.owe_repair(s, text, "FakeFlow %s" % label, NOW, book="cert_rerun", key="k")
         calls = []
         fx = {"repair_launch": lambda *a, **k: (calls.append(a), (True, "DETACHED rm-r", "rm-r"))[1],
               "record": lambda u: None, "live": lambda r: "running"}
         rows = [{"mod": "FakeFlow", "decision": "launch", "why": "owed"}]
         la = MD.form_repair_step("/nonexistent", {}, st, rows, ["FakeFlow"], NOW, True, fx)
-        check(la == ["FakeFlow"] and not calls and FF.open_repair(st["mods"]["FakeFlow"]) is None,
-              "an-owed-pool-refusal-owes-no-repair (%s): launches %s, repair launches %d, open %s" % (
-                  label, la, len(calls), FF.open_repair(st["mods"]["FakeFlow"])))
+        records = [(r.get("fp"), r.get("state")) for r in s.get("form_repairs", [])]
+        check(la == ["FakeFlow"] and not calls and FF.open_repair(s) is None
+              and records == [(FF.fingerprint(text), "wait")],
+              "an-owed-pool-refusal-owes-no-repair (%s): launches %s, repair launches %d, records %s" % (
+                  label, la, len(calls), records))
 
 
 def t_a_pool_refused_cert_rerun_starts_again():

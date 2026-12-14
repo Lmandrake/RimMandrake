@@ -234,12 +234,12 @@ def t_no_free_game_is_a_wait():
     root = fixture("wait")
     row = route(root)
     st = {"mods": {MOD: {}}}
-    fx = {"pick_game": lambda cfg, bridge, purpose, held=None, only=None: (None, ["ArchBig: driven by rm-x", "ArchSmall: his hold"]),
-          "walk_look_unit": lambda *a: (_ for _ in ()).throw(AssertionError("no unit without a game"))}
-    A.walk_look_launch({}, st, [row], row, 100, fx)
+    reasons = ["ArchBig: driven by rm-x", "ArchSmall: his hold"]
+    A.walk_look_launch({}, st, [row], row, 100, {"pick_game": lambda *a, **k: (None, reasons),
+        "walk_look_unit": lambda *a: (_ for _ in ()).throw(AssertionError("no unit without a game"))})
     check("no-free-game-is-a-wait: no free game reads launch_wait with each game's reason, nothing booked",
-          row.get("decision") == "launch_wait" and "launch_wait" in A.WAIT and "ArchSmall: his hold" in row.get("why", "")
-          and not st["mods"][MOD].get("steward") and not st["mods"][MOD].get("walk_look_unit"), (row, st))
+          row.get("decision") == "launch_wait" and "launch_wait" in A.WAIT and all(r in row.get("why", "") for r in reasons)
+          and not any(st["mods"][MOD].get(k) for k in ("steward", "walk_look_unit")), (row, st))
     s = {"steward": {"k": {"unit": "u1", "failed": None, "tries": 1}},
          "walk_look_unit": {"unit": "u1", "game": "a", "key": "k"}}
     r2 = {"mod": MOD, "aut": "autowalklook", "steward_key": "k"}
