@@ -239,14 +239,36 @@ def t_each_launch_that_names_a_game_keeps_it():
 def t_the_dispatch_step_keeps_before_it_files():
     """The in-game launch passes RM_ATTEMPT_ID to the run and drops the keep when the launch fails."""
     import maturation_dispatch as MD
-    import inspect
-    src = inspect.getsource(MD.execute)
-    i = src.find("attempt = keep_chosen_game(row, mod")
-    j = src.find("launch_counted(", i)
-    check("the in-game launch keeps the game before it files the item (launch_counted files, then launches)",
-          0 < i < j, (i, j))
-    check("its launch carries the attempt to the run", '"RM_ATTEMPT_ID": attempt' in src[i:i + 2500])
-    check("a launch that started no run drops the keep", "if attempt and not ok:" in src and "unkeep_game" in src)
+    events = []
+    mod, game = "Pyrelands", "b"
+
+    def keep(chosen, attempt, purpose, for_mod):
+        events.append(("keep", chosen, attempt, for_mod))
+        return True, "KEPT"
+
+    def file_item(item, title, why, needs):
+        events.append(("file", item))
+        return True, "filed"
+
+    def launch(chosen_mod, cap, item, *, game, env):
+        events.append(("launch", item, game, env.get("RM_ATTEMPT_ID")))
+        return 1, "systemd-run refused the launch", None
+
+    def unkeep(chosen, attempt):
+        events.append(("unkeep", chosen, attempt))
+        return True
+
+    row = {"mod": mod, "stage": "in_game", "visit": 6, "cap": 1000, "game": game}
+    fx = {"keep": keep, "unkeep": unkeep, "file": file_item, "launch": launch, "known": set}
+    with tempfile.TemporaryDirectory(prefix="dispatch_keep_") as root:
+        MD.execute(root, {"stage_hosts": False}, {"mods": {mod: {}}}, [row], [mod], 100, fx=fx)
+    attempt = events[0][2] if events and events[0][0] == "keep" else None
+    item = events[1][1] if len(events) > 1 and events[1][0] == "file" else None
+    check("Dispatch keeps before filing, passes the attempt, and unkeeps when the launch fails",
+          attempt and item and row.get("decision") == "launch_failed" and events == [
+              ("keep", game, attempt, mod), ("file", item),
+              ("launch", item, game, attempt), ("unkeep", game, attempt),
+          ], (row, events))
 
 
 def main():

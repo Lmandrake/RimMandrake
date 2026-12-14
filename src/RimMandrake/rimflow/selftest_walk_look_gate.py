@@ -750,6 +750,7 @@ def t_a_fix_run_that_landed_no_fix_is_run_again_not_looked_at():
         return row, gate
     for name, end in (("a runner error", {"outcome": "error", "why": "[Errno 7] Argument list too long: agy"}),
                       ("a void", {"outcome": "void", "why": "its unit is gone with no result"}),
+                      ("a kill", {"outcome": "killed", "why": "the runner was stopped before landing"}),
                       ("a start that never came", {"outcome": "void", "never_started": True, "why": "handed back"})):
         row, gate = at(end)
         check("a-fix-run-that-landed-no-fix-is-run-again-not-looked-at: a fix run that ended with %s starts no look; "
