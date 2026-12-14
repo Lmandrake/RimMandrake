@@ -128,7 +128,7 @@ def judge_r1(singles, copies_wall, launches, breaches, stopped):
     if bad:
         return "%d given copies did not succeed: %s" % (len(bad), bad[:3])
     if len(given) < COPIES // 2:
-        return "only %d of %d orders were given: the stage is wrong" % (len(given), COPIES)
+        return "COULD NOT LOOK: only %d of %d orders were given: the stage is wrong" % (len(given), COPIES)
     if len(singles) < SINGLES:
         return "%d of %d single runs ran" % (len(singles), SINGLES)
     if not copies_wall < sum(singles):
@@ -140,7 +140,7 @@ def judge_r2(breaches, lines, plant=None):
     """None when the planted order was taken, it put launch 1's rescuer on launch 2's station (a BREACH), and both ledger lines
     read UNRESOLVED. A breach from anything but the plant (a wander) does not count: the plant is what the row tests."""
     if plant is not None and plant.get("success") is not True:
-        return "the planted order was not taken: %s" % short(plant)
+        return "COULD NOT LOOK: the planted order was not taken: %s" % short(plant)
     breaches = [b for b in breaches if re.match(r"BREACH: rescuer_\S+ of launch 1 was at .* on launch 2's station", b)]
     if not breaches:
         return "no BREACH for a rescuer ordered onto the other copy's station"
@@ -210,8 +210,11 @@ def selfcheck():
     s.ended(l1, "SUCCESS", True, cells={"rescuer_1": [(11, 12), (25, 12), (31, 12)]})
     s.ended(l2, "SUCCESS", True, cells={"rescuer_2": [(30, 12)]})
     ok.append(judge_r2(s.crosstalk(c), s.ledger_lines({}), {"success": True}) is None)
-    ok.append(judge_r2(["BREACH: rescuer_1 of launch 1 was at (31, 12), on launch 2's station (29, 10, 7, 5) (margin 6)"],
-                       [{"outcome": "UNRESOLVED"}] * 2, {"success": False}) is not None)    # the plant not taken: no verdict for the row
+    ok.append((judge_r2(["BREACH: rescuer_1 of launch 1 was at (31, 12), on launch 2's station (29, 10, 7, 5) (margin 6)"],
+                       [{"outcome": "UNRESOLVED"}] * 2, {"success": False}) or "").startswith("COULD NOT LOOK"))   # the plant not taken: no verdict
+    # a stage whose orders were mostly refused gives no verdict, never a FAIL (bridge code review 2026-12-13)
+    faulted = [{"launch": i, "outcome": "APPARATUS FAULT"} for i in range(1, 16)] + good[15:]
+    ok.append(str(judge_r1([30.0] * 3, 60.0, faulted, [], None)).startswith("COULD NOT LOOK"))
     s = SR.Series("sc", claim="c", build="b", plan="p", distance=DISTANCE)
     c = s.cluster()
     l1 = s.stamp(("d", None), {}, rect=(10, 10, 7, 5), cluster=c)

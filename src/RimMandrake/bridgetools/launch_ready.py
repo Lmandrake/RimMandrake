@@ -18,7 +18,8 @@ READY requires ALL of, in order:
   4. a 'Bridge token:' line (a named game's port line) in a Player.log written after the launch, while that process
      stays alive                                                                         else PROCESS_EXITED /
                                                                                               DEADLINE_ALIVE
-  5. the bridge port's LISTENING socket is owned by that PID                              else LISTENER_NOT_OURS
+  5. the bridge port's LISTENING socket is owned by that PID                              else LISTENER_NOT_OURS /
+                                                                                              LISTENER_UNKNOWN (no pid read)
   6. rimbridge/ping answers through python.exe with this run's token                    else DISPATCHER_SILENT
   7. an audit of THIS run's log: 'Resetting mods config' -> MODS_RESET; the ModsConfig after load holding only
      ludeon.* -> CORE_ONLY. The first exception is recorded in the receipt, never fatal by itself.
@@ -223,7 +224,7 @@ def _run(env, pol, kill_existing, log, r):
         if owner == proc["pid"]:
             break
         if env.now() - t_d > pol["bridge_to_dispatcher_s"]:
-            return done("LISTENER_NOT_OURS", "could not identify the listener on port %s" % r["port"])
+            return done("LISTENER_UNKNOWN", "could not look: no listener pid could be read on port %s" % r["port"])
         env.sleep(POLL_S)
 
     while True:

@@ -161,6 +161,10 @@ def main():
     good.append(case("listener owned by another pid -> LISTENER_NOT_OURS", r["verdict"] == "LISTENER_NOT_OURS",
                      r["verdict"]))
 
+    f, r = run(listener=None)
+    good.append(case("listener pid never readable -> LISTENER_UNKNOWN (could not look), not LISTENER_NOT_OURS",
+                     r["verdict"] == "LISTENER_UNKNOWN", r["verdict"]))
+
     f, r = run(ping_ok=False)
     good.append(case("dispatcher silent -> DISPATCHER_SILENT", r["verdict"] == "DISPATCHER_SILENT", r["verdict"]))
 

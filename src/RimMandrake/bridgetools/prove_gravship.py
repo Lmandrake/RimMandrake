@@ -91,8 +91,12 @@ def calm_site():
     import atexit
     c = call("jawa/quiet_site", action="calm", clear=True, minutes=30)
     atexit.register(lambda: call("jawa/quiet_site", action="release"))
-    need(c.get("success") is True and c.get("verdict") == "CALM",
-         "fresh quicktest calmed (no hostile, hive or predator left): %s" % (c.get("verdict") or c.get("error")))
+    if not (c.get("success") is True and c.get("verdict") == "CALM"):
+        # the site, not the gravship, failed: UNMEASURED, never a FAIL (bridge code review 2026-12-13)
+        print("UNMEASURED: the quicktest site did not calm (hostile, hive or predator left): %s"
+              % (c.get("verdict") or c.get("error")))
+        sys.exit(2)
+    print("ok: fresh quicktest calmed (no hostile, hive or predator left)")
 
 
 # -- 1. author a minimal ship ------------------------------------------------
