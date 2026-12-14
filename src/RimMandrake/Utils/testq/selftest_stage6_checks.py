@@ -544,7 +544,8 @@ def rec(checks, verdicts, outcome="DONE", cause=None, fin=NOW - 100, mod="FlowWo
                        "rows": [{"chain": "checks", "row": k, "verdict": v} for k, v in verdicts.items()]}}
 
 
-def t_a_check_that_could_not_look_waits_for_a_change(fw):
+def t_a_check_that_could_not_look_waits_for_a_change():
+    fw = {"tier": "flowworks", "build": "release"}
     """2026-12-06..12: 203 of 308 lane COULD NOT LOOK rows were the same check run again on the same mod_sha (GSS
     sc_wall_lamp_looks 18 times, P_GSN_prelaunch_cords_fail_on_landed_map 15). The filler held such a chain since
     2026-11-29 (repeat_guard.done_hold); the visit feed sent it again after each wait."""
@@ -598,7 +599,6 @@ def t_the_feed_sends_one_tier_at_a_time():
     check(b2["FlowWorks"]["a"] > bo["FlowWorks"]["a"], n + "and doubles its wait")
     w, _, _ = feed({"a": fw}, [rec(["a"], {"a": "UNMEASURED"}, fin=NOW - 3000)])
     check("FlowWorks" in w, n + "and is sent again after it")
-    t_a_check_that_could_not_look_waits_for_a_change(fw)
     w, sp, _ = feed({"a": fw}, [rec(["a"], {}, "REFUSED", "PREFLIGHT"), rec(["a"], {}, "REFUSED", "PREFLIGHT")])
     check(w == {} and sp["FlowWorks"]["a"] == 2, n + "two refusals of the job's own form spend it (%s)" % sp)
     for k, v in (("held", True), ("blocked", ["x"]), ("owed", "exit met"), ("owed", "exit not met")):
@@ -1082,7 +1082,9 @@ def main():
               t_a_look_check_is_never_sent, t_no_entry_point_is_could_not_look, t_a_paused_raid_is_never_sent, t_the_verdict_is_the_checks_own_row,
               t_one_run_serves_all_its_checks, t_the_job_form_is_checked, t_a_visit_job_runs_on_its_tier_only,
               t_the_worker_publishes_each_check,
-              t_the_proof_build_never_touches_the_clone, t_the_feed_sends_one_tier_at_a_time, t_a_visit_row_is_written_once,
+              t_the_proof_build_never_touches_the_clone, t_the_feed_sends_one_tier_at_a_time,
+              t_a_check_that_could_not_look_waits_for_a_change,
+              t_a_visit_row_is_written_once,
               t_a_late_lane_row_joins_the_next_visit_as_an_early_row, t_a_lane_row_never_opens_a_visit,
               t_could_not_look_never_replaces_a_row, t_the_filler_does_not_repeat_a_chain_in_flight,
               t_a_mutant_must_exit_nonzero, t_a_passed_guard_stands_on_the_one_relation, t_the_wind_burn_scene_goes_to_the_lane,
