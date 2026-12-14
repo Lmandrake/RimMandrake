@@ -227,7 +227,7 @@ namespace JawaBench.BridgeTools
                     storyteller = teller,
                     weatherDefs = listDefs ? DefDatabase<WeatherDef>.AllDefsListForReading.Select(d => d.defName).ToList() : null,
                     conditionDefs = listDefs ? DefDatabase<GameConditionDef>.AllDefsListForReading.Select(d => d.defName).ToList() : null,
-                    note = "TransitionTo does not HOLD - WeatherDecider rerolls when the duration expires. Use jawa/weather_set lock=true.",
+                    note = "TransitionTo does not HOLD - WeatherDecider rerolls when the duration expires. Use jawa/weather_set lockWeather=true.",
                     ticksGame = TicksGameSafe(),
                 };
             });
@@ -238,9 +238,9 @@ namespace JawaBench.BridgeTools
             Description =
                 "Resolve what a raid WOULD be without firing it: the storyteller's default " +
                 "parameters, the hostile factions available, and every RaidStrategyDef and " +
-                "PawnsArrivalModeDef that `CanUseWith` accepts for those parms. Read-only. " +
+                "PawnsArrivalModeDef (arrival modes are listed whole, not filtered). Read-only: the faction pick runs inside Rand.PushState. " +
                 "Use before jawa/fire_raid so the parameters are chosen, not guessed.",
-            ResultDescription = "success, defaultParms, hostileFactions[], strategies[], arrivalModes[].")]
+            ResultDescription = "success, defaultParms, currentThreatPoints, hostileFactions[], usableStrategies[], allStrategies[] {def, usable, error}, arrivalModes[] (every PawnsArrivalModeDef, not filtered), resolvedNotes, note.")]
         public static async Task<object> RaidPreview(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -262,10 +262,15 @@ namespace JawaBench.BridgeTools
                 var resolvedNote = new List<string>();
                 if (parms.faction == null)
                 {
-                    parms.faction = Find.FactionManager.AllFactionsVisible
-                        .Where(f => f != Faction.OfPlayer && f.HostileTo(Faction.OfPlayer)
-                                    && !f.def.pawnGroupMakers.NullOrEmpty() && f.def.canStageAttacks)
-                        .RandomElementWithFallback(null);
+                    Rand.PushState();   // a read-only preview must not move the game's RNG stream
+                    try
+                    {
+                        parms.faction = Find.FactionManager.AllFactionsVisible
+                            .Where(f => f != Faction.OfPlayer && f.HostileTo(Faction.OfPlayer)
+                                        && !f.def.pawnGroupMakers.NullOrEmpty() && f.def.canStageAttacks)
+                            .RandomElementWithFallback(null);
+                    }
+                    finally { Rand.PopState(); }
                     resolvedNote.Add(parms.faction != null
                         ? "faction was null; resolved to " + parms.faction.def.defName + " so CanUseWith is meaningful"
                         : "NO hostile faction in this world can stage attacks - that is why nothing is usable");
@@ -317,7 +322,7 @@ namespace JawaBench.BridgeTools
             Description =
                 "*** ACTS ON THE LIVE COLONY *** Change the weather. " +
                 "🔴 A plain transition does NOT hold - WeatherDecider rerolls once " +
-                "curWeatherAge passes curWeatherDuration. Pass lock=true to register a " +
+                "curWeatherAge passes curWeatherDuration. Pass lockWeather=true to register a " +
                 "permanent GameCondition_ForceWeather instead, which is the ONLY durable " +
                 "weather control in the game. unlock=true removes that condition again.",
             ResultDescription = "success, before/after weather, and whether a lock is in force.")]
@@ -1271,7 +1276,7 @@ namespace JawaBench.BridgeTools
                 "🔴 `respectTimetable` is NOT bypassable: a forced party during a Work block " +
                 "starts and stays EMPTY. Attendees are PULL, not push - the lord begins with " +
                 "zero pawns and colonists self-join.",
-            ResultDescription = "success, started, the gathering, and the lord count after.")]
+            ResultDescription = "success (the gathering started), gathering, forced, notes, organizer, lordsBefore, lordsAfter, hint.")]
         public static async Task<object> SocialGatheringStart(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,

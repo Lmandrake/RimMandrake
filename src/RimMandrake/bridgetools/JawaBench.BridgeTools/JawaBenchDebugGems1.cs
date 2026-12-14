@@ -512,7 +512,9 @@ namespace JawaBench.BridgeTools
         [Tool(
             "jawa/hot_reload_defs",
             Description =
-                "⭐ PlayDataLoader.HotReloadDefs() - the engine's OWN mechanism for reloading " +
+                "RETIRED by the owner 2026-09-03 (it hung a 589-mod game for 5 minutes and broke pawn generation); " +
+                "rimbridge_client refuses it and CAMPAIGN refuses it as debug-invoke. Restart on the minimal list instead. " +
+                "What it calls: PlayDataLoader.HotReloadDefs() - the engine's OWN mechanism for reloading " +
                 "every active mod's Defs from XML on a LIVE running game, no restart. Read in " +
                 "full from source: it re-loads all active mods (LoadedModManager." +
                 "LoadAllActiveMods(hotReload:true)), re-resolves cross-references, regenerates " +

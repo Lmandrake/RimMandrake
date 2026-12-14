@@ -27,10 +27,10 @@ namespace JawaBench.BridgeTools
 
         internal sealed class ControlDef
         {
-            internal string Name, Class, Counts, CertLine, Reach;
+            internal string Name, Class, Counts, CertLine;
             internal bool Destructive;
-            internal ControlDef(string name, string cls, string counts, string certLine = null, bool destructive = false, string reach = null)
-            { Name = name; Class = cls; Counts = counts; CertLine = certLine; Destructive = destructive; Reach = reach; }
+            internal ControlDef(string name, string cls, string counts, string certLine = null, bool destructive = false)
+            { Name = name; Class = cls; Counts = counts; CertLine = certLine; Destructive = destructive; }
         }
 
         /// <summary>The named, versioned profiles. A new control or a changed class is a new version.</summary>
@@ -47,7 +47,7 @@ namespace JawaBench.BridgeTools
                     new ControlDef(Queue, GivenBack, Scheduling), new ControlDef(Wild, PutBack, Attempts),
                     new ControlDef(Weather, PutBack, NoCount), new ControlDef(Letters, PutBack, NoCount),
                     new ControlDef(NeedsHold, PutBack, NoCount),
-                    new ControlDef(ClearSite, NotUndone, NoCount, null, true, "save"),
+                    new ControlDef(ClearSite, NotUndone, NoCount, null, true),
                 },
             },
         };
@@ -209,10 +209,9 @@ namespace JawaBench.BridgeTools
             internal const int MaxRows = 200;    // the danger: a mod that tries one incident each tick fills the memory; counts stay exact
             private readonly object _gate = new object();
             private readonly LinkedList<Breach> _rows = new LinkedList<Breach>();
-            private readonly Dictionary<string, long> _byClass = new Dictionary<string, long>(), _byKind = new Dictionary<string, long>();
+            private readonly Dictionary<string, long> _byClass = new Dictionary<string, long>();
             private long _seq, _dropped;
             internal Func<ICastSink> Sink;
-            internal long SinkFaults;
 
             internal void Add(string cls, string kind, long tick, string what)
             {
@@ -220,7 +219,6 @@ namespace JawaBench.BridgeTools
                 lock (_gate)
                 {
                     long n; _byClass.TryGetValue(cls, out n); _byClass[cls] = n + 1;
-                    _byKind.TryGetValue(kind, out n); _byKind[kind] = n + 1;
                     b = new Breach { Seq = ++_seq, Class = cls, Kind = kind, Tick = tick, What = what };
                     _rows.AddLast(b);
                     if (_rows.Count > MaxRows) { _rows.RemoveFirst(); _dropped++; }
@@ -230,15 +228,13 @@ namespace JawaBench.BridgeTools
                     var s = Sink == null ? null : Sink();
                     if (s != null) s.EmitTap("breach", "\"class\":" + Q(cls) + ",\"kind\":" + Q(kind) + ",\"what\":" + Q(what) + ",\"bseq\":" + b.Seq + ",\"btick\":" + tick);
                 }
-                catch { SinkFaults++; }
+                catch { /* the breach row stays in the ring above: Since() and Reply's breaches block still read it */ }
             }
 
             internal long OfClass(string cls) { lock (_gate) { long n; _byClass.TryGetValue(cls, out n); return n; } }
-            internal long OfKind(string kind) { lock (_gate) { long n; _byKind.TryGetValue(kind, out n); return n; } }
             internal long Dropped { get { lock (_gate) return _dropped; } }
             internal long LastSeq { get { lock (_gate) return _seq; } }
             internal List<Breach> Since(long seq) { lock (_gate) return _rows.Where(x => x.Seq > seq).ToList(); }
-            internal void Clear() { lock (_gate) { _rows.Clear(); _byClass.Clear(); _byKind.Clear(); _dropped = 0; } }
 
             private static string Q(string s)
             {

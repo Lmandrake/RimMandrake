@@ -58,7 +58,7 @@ red result blindly):
          check and `Recipe_DWMemoryWipe.ApplyOnPawn`'s quirk roll are both
          C# recipe workers with no bridge tool that runs `ApplyOnPawn`
          directly; driving them for real needs a bill+doctor pipeline
-         (`jawa/bill_add_legacy`+`jawa/configure_bill`+`jawa/ordered_job`)
+         (`jawa/bill_add`+`jawa/configure_bill`+`jawa/ordered_job`)
          not attempted here.
        - `CompDWServiceRecord.TryDrift`'s own doc comment admits "this
          mechanic cannot be tested live in any reasonable session" (the

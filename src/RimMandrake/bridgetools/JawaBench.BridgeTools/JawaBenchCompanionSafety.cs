@@ -51,7 +51,6 @@ namespace JawaBench.BridgeTools
         private static readonly Dictionary<MethodBase, int> ActionArg = new Dictionary<MethodBase, int>();    // the place of `action`
         private static readonly Dictionary<MethodBase, int> MethodArg = new Dictionary<MethodBase, int>();    // jawa/static_call: its action is type.method
         private static readonly HashSet<MethodBase> DeclaredReads = new HashSet<MethodBase>();
-        internal static long LockRefusals;
         internal static string GateStatus = "not installed", GateDetail;
         internal static int Guarded;
         internal static readonly List<string> Unguarded = new List<string>();
@@ -251,7 +250,6 @@ namespace JawaBench.BridgeTools
                     var run = JawaBenchSceneTick.LockHolder();
                     if (run == null) return null;
                     string no = JawaBenchRunLockCore.Refuse(tool, read, act, run.Id, JawaBenchSceneTick.InsideAct > 0, run.Lock);
-                    if (no != null) Interlocked.Increment(ref LockRefusals);
                     return no;
                 }
                 Interlocked.Increment(ref Refusals);

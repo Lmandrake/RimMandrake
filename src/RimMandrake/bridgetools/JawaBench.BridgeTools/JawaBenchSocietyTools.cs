@@ -1405,7 +1405,8 @@ namespace JawaBench.BridgeTools
                 "the pawn does not have does nothing (only a positive offset creates one). " +
                 "🔴 AdjustSeverity NEVER CALLS Pawn_HealthTracker.CheckForStateChange ITSELF - a " +
                 "severity push into death or downed range is NOT re-evaluated unless something calls " +
-                "it. THIS TOOL CALLS CheckForStateChange(null, hediff) IMMEDIATELY AFTER, every time.",
+                "it. THIS TOOL CALLS CheckForStateChange(null, hediff) IMMEDIATELY AFTER, every time the hediff remains; " +
+                "a negative offset that REMOVES the hediff returns removed=true without that call.",
             ResultDescription =
                 "success (= severity actually MOVED, read back), severityChanged, pawn, hediff, " +
                 "existedBefore, severityBefore, severityAfter, wasCreated, stateChangeChecked, " +

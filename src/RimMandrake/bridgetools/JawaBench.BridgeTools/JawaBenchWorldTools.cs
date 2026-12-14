@@ -2020,13 +2020,12 @@ namespace JawaBench.BridgeTools
                             // Both survived a shared category => AddMutator took its
                             // lower-priority branch, logged a red error and left the tile in
                             // a state worldgen never builds. Worth naming, not just counting.
-                            if (afterSet != null)
-                                foreach (var d in defs)
-                                    foreach (var old in beforeSet)
-                                        if (old != d && afterSet.Contains(old) && afterSet.Contains(d)
-                                            && old.categories != null && d.categories != null
-                                            && d.categories.Any(c => old.categories.Contains(c)))
-                                            conflictedN++;
+                            // Counted once per TILE, as unresolvedCategoryConflicts promises, not once per pair.
+                            bool conflictedTile = afterSet != null && defs.Any(d => beforeSet.Any(old =>
+                                old != d && afterSet.Contains(old) && afterSet.Contains(d)
+                                && old.categories != null && d.categories != null
+                                && d.categories.Any(c => old.categories.Contains(c))));
+                            if (conflictedTile) conflictedN++;
                         }
                         else
                         {
@@ -2135,7 +2134,7 @@ namespace JawaBench.BridgeTools
                     offenderCount,
                     offenders,
                     mutatorHistogram = histogram
-                        ? hist.OrderByDescending(k => k.Value).Take(60).ToDictionary(k => k.Key, k => k.Value)
+                        ? hist.OrderByDescending(k => k.Value).ToDictionary(k => k.Key, k => k.Value)   // every mutator: a cut list read absence as zero
                         : null,
                     ticksGame = TicksGameSafe(),
                 };

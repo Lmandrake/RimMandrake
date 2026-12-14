@@ -170,7 +170,6 @@ namespace JawaBench.BridgeTools
                 }
             }
 
-            public IList<object> Reconciled { get { return _reconciled; } }
 
             static string R(double v) { return Math.Round(v, 4).ToString(CultureInfo.InvariantCulture); }
 

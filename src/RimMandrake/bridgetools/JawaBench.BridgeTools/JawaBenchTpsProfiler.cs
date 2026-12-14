@@ -133,7 +133,6 @@ namespace JawaBench.BridgeTools
         // disables attribution and is reported; none escapes into the tick.
         internal static volatile bool Disabled;
         internal static string RuntimeError;
-        internal static int MainThreadId = -1;
         internal static readonly JawaBenchHookGuard GTick = new JawaBenchHookGuard("DoSingleTick", false);
         internal static readonly JawaBenchHookGuard GStage = new JawaBenchHookGuard("stages", true);
         internal static JawaBenchHookGuard[] Guards => new[] { GTick, GStage };

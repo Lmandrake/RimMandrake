@@ -253,7 +253,6 @@ namespace JawaBench.BridgeTools
 
             if (!ValidLayer(layer))
                 return Fail($"layer must be 'top', 'under' or 'foundation', got '{layer}'.");
-            var wantUnder = IsLayer(layer, "under");
 
             List<ParsedOp> parsed;
             var parseErrors = new List<string>();
@@ -905,8 +904,7 @@ namespace JawaBench.BridgeTools
                     thingsShort,
                     stacksOverLimit = overLimit,
                     cellsOutOfBounds = outOfBounds,
-                    perDef = perDef.OrderByDescending(kv => kv.Value)
-                                   .Take(12).ToDictionary(kv => kv.Key, kv => kv.Value),
+                    perDef = perDef.OrderByDescending(kv => kv.Value).ToDictionary(kv => kv.Key, kv => kv.Value),   // every def: a cut list read absence as zero
                     errors,
                     ticksGame = TicksGameSafe()
                 };
@@ -1588,7 +1586,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Body part defName to target. Optional.", DefaultValue = null)]
             string bodyPart = null,
             [ToolParameter(Description =
-                "Safety rail: refuse to damage player colonists unless this is true.",
+                "Safety rail: refuse to damage any PLAYER-FACTION pawn (colonists, and the player's animals and mechs) unless this is true.",
                 DefaultValue = false)]
             bool allowColonists = false,
             [ToolParameter(Description =
@@ -2554,7 +2552,8 @@ namespace JawaBench.BridgeTools
             ResultDescription =
                 "Returns per pawn a before/after value for every field touched, read back off " +
                 "the pawn after the write. success is false unless every requested field reads " +
-                "back as the value asked for.")]
+                "back as the value asked for, except hairColor: its ok is the write, because the getter filters the " +
+                "colour on a corpse or mutant, so a differing read-back is reported, not failed.")]
         public static async Task<object> SetPawnStyle(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,

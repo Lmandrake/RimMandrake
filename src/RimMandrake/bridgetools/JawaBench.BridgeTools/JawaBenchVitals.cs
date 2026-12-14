@@ -650,7 +650,7 @@ namespace JawaBench.BridgeTools
                         if (++newThisPass > 8) { suppressed++; continue; }                                                  // a landing cluster: 8 rows, then a count
                         Latch1(new V.Trigger { Kind = V.KThreatStructure, Severity = V.SThreat, Tick = tick, Mono = Mono, SubjectId = b.thingIDNumber,
                                                Subject = b.def?.defName, Map = map.uniqueID,
-                                               Detail = (ThreatTotal < 0 ? "present at arm: " : "new hostile structure: ") + desc });
+                                               Detail = "new hostile structure: " + desc });   // a structure present at arm took the summary branch above
                     }
                 }
             }
@@ -770,7 +770,6 @@ namespace JawaBench.BridgeTools
             internal V.Trigger StopBy;
             internal string AbortWhy;
             internal bool TimeException;
-            internal TimeSpeed PrevSpeed;
             internal int SettledFrames;
             internal long Frames;
             internal int PerFrameTickCap;  // 0 = unlimited (TICKBURST_PROVE_MANY_TICKS_ONE_FRAME)

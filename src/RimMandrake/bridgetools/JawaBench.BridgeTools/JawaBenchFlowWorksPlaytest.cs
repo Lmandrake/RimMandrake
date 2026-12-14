@@ -972,7 +972,7 @@ namespace JawaBench.BridgeTools
         internal sealed class JobWatch
         {
             private readonly Map map; private readonly JobDef def; private readonly IntVec3 cell;
-            public string taker; public int tick = -1; public bool playerForced; public bool drafted; public int colonistsSeenWithJob;
+            public string taker; public int tick = -1; public bool playerForced; public bool drafted;
             public JobWatch(Map map, JobDef def, IntVec3 cell) { this.map = map; this.def = def; this.cell = cell; }
             public void Look()
             {
@@ -982,7 +982,6 @@ namespace JawaBench.BridgeTools
                     Job j = p.CurJob;
                     if (j == null || j.def != def || j.targetA.Cell != cell) continue;
                     taker = p.LabelShort + " (" + p.ThingID + ")"; tick = TicksGameSafe(); playerForced = j.playerForced; drafted = p.Drafted;
-                    colonistsSeenWithJob++;
                     return;
                 }
             }

@@ -337,8 +337,7 @@ namespace JawaBench.BridgeTools
                 "success, mapId, rect{x,z,w,h}, cellCount (rows returned), cellsScanned, " +
                 "rows[{x,z,d,dEff,dl,waterM,fluid,isExcavated,isSource,isSink,terrain}] (dl: exact water in decilitres, " +
                 "WaterDlAt; fluid: the recorded FluidDef defName, FluidAt, null when dry/unrecorded), sumDl (water over " +
-                "excavated rows, decilitres), excavatedInRect, sourceInRect, sinkInRect, getterDisagreements " +
-                "(excavated rows where dEff/fEff differ from raw - F above D), excavatedCellCount " +
+                "excavated rows, decilitres), excavatedInRect, sourceInRect, sinkInRect, excavatedCellCount " +
                 "(map), sinkTransferredTotal, overflowDestroyedTotal, ticksGame.")]
         public static async Task<object> FlowWorksExcavationRect(
             IRimBridgeContext ctx,
@@ -380,7 +379,7 @@ namespace JawaBench.BridgeTools
 
                 long sumDl = 0;
                 var rows = new List<object>();
-                int scanned = 0, exc = 0, srcN = 0, sinkN = 0, disagree = 0;
+                int scanned = 0, exc = 0, srcN = 0, sinkN = 0;
                 CellIndices ci = map.cellIndices;
                 for (int dz = 0; dz < h; dz++)
                     for (int dx = 0; dx < w; dx++)
@@ -394,7 +393,7 @@ namespace JawaBench.BridgeTools
                         long dl = (long)mDl.Invoke(comp, a);
                         string fluid = (mFluid.Invoke(comp, a) as Def)?.defName;
                         scanned++;
-                        if (d > 0) { exc++; sumDl += dl; if (dEff != d) disagree++; }
+                        if (d > 0) { exc++; sumDl += dl; }
                         if (isSrc) srcN++;
                         if (isSink) sinkN++;
                         if (onlyNonZero && d == 0 && dl == 0 && !isSrc) continue;
@@ -417,7 +416,6 @@ namespace JawaBench.BridgeTools
                     excavatedInRect = exc,
                     sourceInRect = srcN,
                     sinkInRect = sinkN,
-                    getterDisagreements = disagree,
                     excavatedCellCount = (int)type.GetProperty("ExcavatedCellCount").GetValue(comp),
                     sinkTransferredTotal = (float)type.GetProperty("SinkTransferredTotal").GetValue(comp),
                     overflowDestroyedTotal = (float)type.GetProperty("OverflowDestroyedTotal").GetValue(comp),

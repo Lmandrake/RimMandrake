@@ -34,7 +34,7 @@ the item was actually produced by a COOKING JOB that recorded real
 ingredients -- a bare `jawa/spawn_batch` spawn (this suite family's usual
 spawn primitive) never populates that list, so it can only ever exercise
 the FALLBACK branch (`ingredients.NullOrEmpty()` -> unchanged label).
-Driving a real bill through a Campfire needs `jawa/bill_add_legacy` +
+Driving a real bill through a Campfire needs `jawa/bill_add` +
 `jawa/configure_bill` + `jawa/ordered_job`, the exact combination
 `Droidworks/validation.py`'s own docstring names and explicitly declines
 to attempt ("not attempted here") for its own, structurally simpler

@@ -149,7 +149,7 @@ namespace JawaBench.BridgeTools
                 "nothing is saved, and the next game load forgets it. Picks nothing when neither key is given.",
             ResultDescription =
                 "success, ticksGame, setQueue, sectionsRead, materials[] {material, materialId, shader, shaderQueue, before, " +
-                "after, subMeshes (how many sub-meshes of the map draw with it)}, refused (why a set was refused, else null).")]
+                "after, subMeshes (how many sub-meshes of the map draw with it)}. A refused set fails the call with the reason.")]
         public static async Task<object> MaterialQueue(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -215,7 +215,6 @@ namespace JawaBench.BridgeTools
                     setQueue,
                     sectionsRead = read,
                     materials = rows,
-                    refused = (string)null,
                 };
             }, cancellationToken);
         }

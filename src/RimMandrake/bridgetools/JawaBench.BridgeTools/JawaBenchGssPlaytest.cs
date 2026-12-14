@@ -98,7 +98,6 @@ namespace JawaBench.BridgeTools
                     if (!force) return Fail("A GSS playtest run is active: " + gRun.id + ". Pass force=true to abort it.");
                     gRun.Abort("aborted by a new gss_playtest_start force=true");
                 }
-                if (pRun != null && pRun.state == "running") return Fail("A FlowWorks playtest run is active: " + pRun.id + "; one runner at a time.");
                 string mode = (tickMode ?? "batch").Trim().ToLowerInvariant();
                 if (mode != "batch" && mode != "speed") return Fail("tickMode must be batch or speed.");
                 List<string> names = GssParseRecipe(recipe, out string bad);

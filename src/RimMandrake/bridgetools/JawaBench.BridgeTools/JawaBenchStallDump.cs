@@ -110,7 +110,6 @@ namespace JawaBench.BridgeTools
 
         private static string Dir() => Path.GetDirectoryName(WD.HeartbeatPath ?? "") is string d && d.Length > 0 ? d : W.Dir;
 
-        internal static string Write(double quiet, int episodeDump) => Write(quiet, episodeDump, Dir(), false);
 
         /// <summary>warm = the main thread's start-up rehearsal: same code path, no record row, counters untouched.</summary>
         internal static string Write(double quiet, int episodeDump, string dir, bool warm)

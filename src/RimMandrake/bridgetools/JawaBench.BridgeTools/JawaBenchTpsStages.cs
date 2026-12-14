@@ -37,7 +37,6 @@ namespace JawaBench.BridgeTools
         internal JawaBenchTpsTierCore.TickTier Tier;
 
         internal long Total(int c) => _total[c];
-        internal long Count(int c) => _count[c];
 
         private double Ms(long ticks) => ticks * 1000.0 / _freq;
 

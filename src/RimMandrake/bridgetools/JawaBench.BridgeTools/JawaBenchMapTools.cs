@@ -357,7 +357,8 @@ namespace JawaBench.BridgeTools
                     }
                 }
 
-                try { if (map.substructureGrid != null) map.substructureGrid.MarkDirty(); } catch { }
+                bool markedDirty = false;
+                try { if (map.substructureGrid != null) { map.substructureGrid.MarkDirty(); markedDirty = true; } } catch { }
 
                 var back = new List<object>();
                 foreach (var c in r)
@@ -376,7 +377,8 @@ namespace JawaBench.BridgeTools
                     refusedCount = refusedTotal,
                     refusedListTruncated = refusedTotal > refused.Count,
                     refused,
-                    note = "substructureGrid.MarkDirty() called. Run jawa/map_commit for regions, pathing and the mesh.",
+                    note = markedDirty ? "substructureGrid.MarkDirty() called. Run jawa/map_commit for regions, pathing and the mesh."
+                                       : "substructureGrid.MarkDirty() did NOT run (no grid, or it threw). Run jawa/map_commit for regions, pathing and the mesh.",
                     cells = back,
                     ticksGame = TicksGameSafe(),
                 };
@@ -1760,7 +1762,7 @@ namespace JawaBench.BridgeTools
                 "refuses with a reason rather than half-placing. faction assigns ownership " +
                 "of everything spawned. blueprint=true places BLUEPRINTS instead of finished " +
                 "things, so colonists build it themselves. Call jawa/map_commit after.",
-            ResultDescription = "success, placed, spawnedCount, and a read-back of what landed.")]
+            ResultDescription = "success, prefab, placedAt {x, z}, rot, spawnedCount, and a read-back of what landed.")]
         public static async Task<object> PrefabPlace(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,

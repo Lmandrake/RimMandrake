@@ -31,7 +31,8 @@ namespace JawaBench.BridgeTools
                 "a pawn that leaves the spawned set is 'departed'; only the Kill hook writes a death.",
             ResultDescription =
                 "success, armed, row, ttlLeftS, autoArmed (armed by safe_advance: its TTL restarts at each advance and never lapses mid-advance), critical, specimens, latched{first, count, seq}, clock{processed, discontinuities, " +
-                "declared}, rollup, threats, modalMaxAgeS, gameEnding, channels{on, calls, cost, meanUs}, hooks, driver, counters; " +
+                "declared}, rollup, threats, modalMaxAgeS, gameEnding, channels{on, calls, cost, meanUs}, hooks, driver, rows{written, dropped, writerRunning}, " +
+                "faults, lastFault, tickHookCalls, tickSkipped, tickOrphans; " +
                 "events: triggers[], tombs[]; sample: pawns[].")]
         public static async Task<object> Vitals(
             IRimBridgeContext ctx, CancellationToken cancellationToken,
@@ -253,7 +254,7 @@ namespace JawaBench.BridgeTools
                     Requested = ticks, Chunk = chunk, FrameBudgetMs = Math.Max(5, Math.Min(200, frameBudgetMs)), Stop = kinds, PerFrameTickCap = perFrameTickCap,
                     StartSeq = VT.Latch.Seq, StartTick = tm.TicksGame, EndTick = tm.TicksGame, StartMono = VT.Mono,
                     MaxWallS = Math.Max(60, (timeoutMs == 0 ? DefaultSafeAdvanceWaitMs : timeoutMs) / 1000.0 * 4),
-                    TimeException = exc, PrevSpeed = tm.CurTimeSpeed,
+                    TimeException = exc,
                     Game = Current.Game, Map = Find.CurrentMap, MapId = Find.CurrentMap.uniqueID, Scene = scene,
                 };
                 SA.Cur = run;
@@ -268,12 +269,10 @@ namespace JawaBench.BridgeTools
             var sw = System.Diagnostics.Stopwatch.StartNew();
             while ((run.State == "running" || (run.Scene != null && run.Scene.Stage != "closed")) && sw.ElapsedMilliseconds < timeoutMs)
                 await Task.Delay(100, cancellationToken).ConfigureAwait(false);
-            int waited = timeoutMs;     // captured on purpose (see above)
             bool wantFs = frameSamples, wantRaw = raw;
             return await ctx.MainThread.InvokeAsync<object>(() =>
             {
                 var r = run;
-                if (waited < 0) return null;
                 var trig = VT.Latch.Since(r.StartSeq);
                 return new
                 {

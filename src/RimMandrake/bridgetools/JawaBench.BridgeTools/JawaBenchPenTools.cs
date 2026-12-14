@@ -34,7 +34,7 @@ namespace JawaBench.BridgeTools
 {
     public sealed partial class JawaBenchTerrainTools
     {
-        private sealed class PenStash { public IntVec3 cell; public Rot4 rot; public int releasedTick; public int mapId; }
+        private sealed class PenStash { public IntVec3 cell; public Rot4 rot; public int mapId; }
 
         // Where each released animal stood and faced when it was let go, so pen_pin can put it back.
         // Weak keys: a destroyed or garbage-collected pawn drops out by itself. Not saved with the game.
@@ -171,7 +171,7 @@ namespace JawaBench.BridgeTools
                     {
                         released++;
                         PenStashes.Remove(p);
-                        PenStashes.Add(p, new PenStash { cell = cell, rot = rot, releasedTick = TicksGameSafe(), mapId = map.uniqueID });
+                        PenStashes.Add(p, new PenStash { cell = cell, rot = rot, mapId = map.uniqueID });
                     }
                     rows.Add(new { pawn = p.ThingID, kind = p.kindDef?.defName, x = cell.x, z = cell.z, jobAfter = after, giverAfter = giver });
                 }

@@ -188,7 +188,6 @@ namespace JawaBench.BridgeTools
             internal bool Present;
             internal string Profile, Error;
             internal string[] CampaignSaves = new string[0];
-            internal DateTime? ExpiresUtc;
 
             /// <summary>{"profile": "test"|"gm"|"campaign", "expiresUtc": "ISO-8601", "campaignSaves": "a, b"} (flat JSON).
             /// Null or empty = no file. Anything unreadable is an Error, and an Error is CAMPAIGN.</summary>
@@ -209,9 +208,10 @@ namespace JawaBench.BridgeTools
                             else if (f.Profile == "gm") f.Profile = Test;      // alias
                             break;
                         case "expiresUtc":
-                            if (p.Value is string s && DateTime.TryParse(s, CultureInfo.InvariantCulture,
-                                    DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var t)) f.ExpiresUtc = t;
-                            else f.Error = "expiresUtc is not an ISO-8601 time";
+                            // Checked for validity only: expiresUtc ends nothing (the header says so), so its value is not kept.
+                            if (!(p.Value is string s && DateTime.TryParse(s, CultureInfo.InvariantCulture,
+                                    DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out _)))
+                                f.Error = "expiresUtc is not an ISO-8601 time";
                             break;
                         case "campaignSaves":
                             if (p.Value is string cs)
@@ -308,7 +308,6 @@ namespace JawaBench.BridgeTools
                 }
             }
 
-            internal int Last { get { lock (_gate) return _epoch; } }
         }
 
         /// <summary>Call arguments the companion reserves on EVERY jawa tool (read by the binder hook, never declared by

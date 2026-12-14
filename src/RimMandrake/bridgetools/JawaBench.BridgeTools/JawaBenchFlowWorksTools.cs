@@ -12,10 +12,9 @@
 // 🔴 RULING 24 (owner, 2026-09-16) DELETED CompFluidReservoir AND
 // RM_FluidSpring_Test. A source is not a building: it is a SUPERDEEP cell at
 // F = D. Everything this file used to read off a reservoir is gone, and
-// `jawa/canal_dig` - whose entire job was to call
-// CompFluidReservoir.Notify_CanalCellOpened - is a STUB that fails loudly
-// rather than a tool that quietly does half of what its name says. Its
-// replacement is jawa/flowworks_excavation_drive (below), which digs through
+// `jawa/canal_dig` (it called CompFluidReservoir.Notify_CanalCellOpened) was
+// deleted on 2026-12-13 after living as a stub that always failed. Dig with
+// jawa/flowworks_excavation_drive (below), which digs through
 // RM_MapComponent_Excavation's depth grid.
 //
 // COUPLING: strictly by reflection. The companion must load and register on a
@@ -49,34 +48,6 @@ namespace JawaBench.BridgeTools
     public sealed partial class JawaBenchTerrainTools
     {
         private const string FluidFloodTypeName = "RimMandrake.FlowWorks.Flood_FlowWorks";
-
-        [Tool(
-            "jawa/canal_dig",
-            Description =
-                "REMOVED BY RULING 24 (owner, 2026-09-16) - this tool always fails and " +
-                "does nothing. It existed to call CompFluidReservoir.Notify_CanalCellOpened " +
-                "after setting a cell to RM_Channel_Empty, priming an RM_FluidSpring_Test " +
-                "building next to it. Both the comp and the building are DELETED: a source " +
-                "is not a building, it is a SUPERDEEP cell at F = D. The replacement digs " +
-                "through RM_MapComponent_Excavation's depth grid: jawa/flowworks_excavation_drive. " +
-                "Kept as a loud stub rather than deleted " +
-                "so a caller gets the reason instead of 'no such tool'.",
-            ResultDescription =
-                "Always success=false with an error naming ruling 24. Never mutates the map.")]
-        public static Task<object> CanalDig(
-            IRimBridgeContext ctx,
-            CancellationToken cancellationToken,
-            [ToolParameter(Description = "Map cell X. Ignored - this tool does nothing.")]
-            int x,
-            [ToolParameter(Description = "Map cell Z. Ignored - this tool does nothing.")]
-            int z)
-        {
-            return Task.FromResult(Fail(
-                "jawa/canal_dig was removed by owner ruling 24 (2026-09-16): " +
-                "CompFluidReservoir and RM_FluidSpring_Test no longer exist, so there is " +
-                "nothing to prime. Nothing was changed on the map. Dig with " +
-                "jawa/flowworks_excavation_drive (RM_MapComponent_Excavation's depth grid)."));
-        }
 
         [Tool(
             "jawa/canal_cell_report",

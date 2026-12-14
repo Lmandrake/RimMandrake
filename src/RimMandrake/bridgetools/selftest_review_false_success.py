@@ -515,5 +515,83 @@ class BehaviourBatch(unittest.TestCase):
         self.assertIn('TryParseOps(ops, roofDef, out parsed, parseErrors)', body)
 
 
+class DescriptionsSayWhatIsReturned(unittest.TestCase):
+    """Step 5: description mismatches in the files this part changed. Each test reads the text a caller reads."""
+
+    def test_hot_reload_says_retired(self):  # hot-reload-description-sells-retired-tool
+        self.assertIn('"RETIRED by the owner 2026-09-03', tool('jawa/hot_reload_defs', 'DebugGems1'))
+
+    def test_gathering_names_no_started_field(self):  # gathering-start-result-description-names-started-not-returned
+        self.assertNotIn('"success, started,', tool('jawa/social_gathering_start', 'EventTools'))
+
+    def test_raid_preview_names_its_strategy_lists(self):  # raid-preview-result-description-names-strategies-not-returned
+        body = tool('jawa/raid_preview', 'EventTools')
+        self.assertIn('usableStrategies[]', body)
+        self.assertIn('allStrategies[]', body)
+
+    def test_raid_preview_keeps_the_rng(self):  # read-only-raid-preview-advances-verse-rand
+        body = tool('jawa/raid_preview', 'EventTools')
+        self.assertRegex(body, r'Rand\.PushState\(\);[^\n]*\s*try\s*\{[^}]*RandomElementWithFallback')
+
+    def test_weather_names_lock_weather(self):  # weather-set-description-names-a-missing-parameter
+        self.assertNotIn(' lock=true', source('EventTools'))
+
+    def test_work_priority_refuses_before_writing(self):  # work-priority-initializes-before-refusal
+        body = tool('jawa/set_work_priority', 'JobTools')
+        self.assertLess(body.index('if (priority != 0 && disabled)'), body.index('EnableAndInitializeIfNotAlreadyInitialized()'))
+
+    def test_prefab_place_names_placed_at(self):  # prefab-place-result-description-names-placed-not-returned
+        self.assertIn('placedAt', tool('jawa/prefab_place', 'MapTools').split('public static', 1)[0])
+
+    def test_substructure_note_follows_mark_dirty(self):  # substructure-markdirty-note-unconditional
+        self.assertIn('markedDirty ?', source('MapTools'))
+
+    def test_vitals_names_its_counters(self):  # vitals-result-description-names-counters-not-returned
+        head = tool('jawa/vitals', 'VitalsTools').split('public static', 1)[0]
+        self.assertNotIn('driver, counters;', head)
+        self.assertIn('tickHookCalls', head)
+
+    def test_mutator_conflicts_count_tiles(self):  # mutator-conflict-count-unit
+        self.assertIn('conflictedTile', tool('jawa/world_mutators_set', 'WorldTools'))
+
+    def test_mutator_histogram_is_whole(self):  # mutator-histogram-capped-at-sixty
+        self.assertNotIn('.Take(60)', tool('jawa/world_mutators_audit', 'WorldTools'))
+
+class DeadCodeAndRemovedTools(unittest.TestCase):
+    """Step 4: the two tools that said they were removed, and the dead members of the merged report (Candidate 2)."""
+
+    def test_removed_tools_are_gone(self):
+        allsrc = '\n'.join(p.read_text(encoding='utf-8-sig') for p in SOURCE.glob('*.cs'))
+        self.assertNotIn('"jawa/canal_dig"', allsrc)
+        self.assertNotIn('"jawa/bill_add_legacy"', allsrc)
+
+    def test_dead_members_are_gone(self):
+        gone = {'CastCore': 'IList<object> Reconciled', 'CalmProfileCore': 'internal long OfKind(', 'PenTools': 'releasedTick',
+                'CompanionSafety': 'LockRefusals', 'StallDump': 'Write(double quiet, int episodeDump) =>',
+                'TpsStages': 'internal long Count(int c)', 'TpsProfiler': 'MainThreadId', 'Vitals': 'internal TimeSpeed PrevSpeed;',
+                'VitalsTools': 'if (waited < 0) return null;', 'PawnRenderTools': 'refused = (string)null',
+                'GssPlaytest': '"; one runner at a time."', 'SafetyCore': 'ExpiresUtc', 'FlowWorksPlaytest': 'colonistsSeenWithJob',
+                'FlowWorksPulseTools': 'getterDisagreements'}
+        for f, text in gone.items():
+            self.assertNotIn(text, source(f), f)
+        self.assertNotIn('"present at arm: " :', source('Vitals'))
+
+
+class DescriptionsSayWhatIsDone(unittest.TestCase):
+    """Step 5, second group: the text a caller reads matches what the tool does."""
+
+    def test_damage_rail_names_player_faction(self):  # damage-skips-all-player-faction
+        self.assertIn('any PLAYER-FACTION pawn', tool('jawa/damage', 'TerrainTools'))
+
+    def test_hair_colour_ok_is_the_write(self):  # set-pawn-style-haircolor-always-ok
+        self.assertIn('except hairColor', tool('jawa/set_pawn_style', 'TerrainTools'))
+
+    def test_spawn_batch_per_def_is_whole(self):  # spawn-batch-per-def-top-12
+        self.assertNotIn('.Take(12)', tool('jawa/spawn_batch', 'TerrainTools'))
+
+    def test_severity_says_when_it_skips_the_state_check(self):  # severity-state-check-claim-overstated
+        self.assertIn('REMOVES the hediff returns removed=true without that call', source('SocietyTools'))
+
+
 if __name__ == '__main__':
     unittest.main()

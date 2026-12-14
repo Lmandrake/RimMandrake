@@ -278,20 +278,6 @@
    ],
    "required": []
   },
-  "jawa/bill_add_legacy": {
-   "parameters": [
-    "recipeDefName",
-    "repeatCount",
-    "repeatMode",
-    "suspended",
-    "targetCount",
-    "thingId"
-   ],
-   "required": [
-    "recipeDefName",
-    "thingId"
-   ]
-  },
   "jawa/bill_list": {
    "parameters": [
     "thingId"
@@ -389,16 +375,6 @@
    "source": "csharp"
   },
   "jawa/canal_cell_report": {
-   "parameters": [
-    "x",
-    "z"
-   ],
-   "required": [
-    "x",
-    "z"
-   ]
-  },
-  "jawa/canal_dig": {
    "parameters": [
     "x",
     "z"

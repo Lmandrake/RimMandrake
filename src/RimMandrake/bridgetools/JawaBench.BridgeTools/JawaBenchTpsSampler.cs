@@ -444,7 +444,6 @@ namespace JawaBench.BridgeTools
             try
             {
                 if (!GRoot.TryEnter(main, out __state)) return;
-                if (JawaBenchTpsProfiler.MainThreadId < 0) JawaBenchTpsProfiler.MainThreadId = Thread.CurrentThread.ManagedThreadId;
                 if (RuntimeError != null) return;
                 double now = WD.Now;
                 Explained.RootPre(now);

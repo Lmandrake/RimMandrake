@@ -1518,9 +1518,7 @@ namespace JawaBench.BridgeTools
 
                 if (pawn.workSettings == null)
                     return Fail($"'{pawnId}' has no Pawn_WorkSettings (not a work-eligible pawn).");
-                var rb = StageReadBack.Open("jawa/set_work_priority", UnityEngine.Time.frameCount);
-                pawn.workSettings.EnableAndInitializeIfNotAlreadyInitialized();
-
+                // The refusal comes before any write, so "Nothing was written" is true.
                 var disabled = pawn.WorkTypeIsDisabled(wd);
                 if (priority != 0 && disabled)
                     return Fail(
@@ -1530,6 +1528,8 @@ namespace JawaBench.BridgeTools
                         {
                             disabledWorkTypes = pawn.GetDisabledWorkTypes().Select(d => d.defName).ToList()
                         });
+                var rb = StageReadBack.Open("jawa/set_work_priority", UnityEngine.Time.frameCount);
+                pawn.workSettings.EnableAndInitializeIfNotAlreadyInitialized();
 
                 if (manualPriorities.HasValue && Find.PlaySettings != null)
                     Find.PlaySettings.useWorkPriorities = manualPriorities.Value;
