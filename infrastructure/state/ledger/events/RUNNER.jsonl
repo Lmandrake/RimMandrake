@@ -16283,3 +16283,4 @@
 {"seat":"RUNNER","event":"live","id":"OPS_SCRATCH_DIRT_MEASURE_AT_END_YOGQ","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-14T03:03:37Z","tsn":1797217417841549370}
 {"seat":"RUNNER","event":"live","id":"OPS_SEAT_CLONE_DIRT_RESTORE_VTLF","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-14T03:03:47Z","tsn":1797217427785171398}
 {"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-14T03:03:57Z","tsn":1797217437487766676}
+{"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_6D665FD7","text":"ops_watch: cleared at 2026-12-14T03:08:09+00:00: src/RimMandrake/rimflow/selftest_work_bundle.py read green on the tip check at origin/main 64cd2d59e381","ts":"2026-12-14T03:08:13Z","tsn":1797217693858933894}
