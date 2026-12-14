@@ -155,6 +155,14 @@ and the READY decision with a fake judge process and real small capture pictures
   translucent sun shadows (with stepped corners where walls meet or break) as ordinary RimWorld rendering, never a
   fault. Evidence: Pyrelands look arrival 3 (2026-12-14, station 5, tile `t05_x24_z61.png`) flagged unmodified vanilla
   granite Wall sun shadows as "hard-edged grey boxes on the ash" (`RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_RUN_THREE`).
+- **the-brief-names-eastward-dusk-wall-shadows.** The delivered judge prompt names unmodified vanilla
+  `SectionLayer_SunShadows` wall shadows cast eastward at afternoon/dusk and westward at dawn across ground, ash or
+  smoke as base-game shadows, never a smoke/soot overrun defect. A straight brightness boundary alone does not show
+  that smoke ends; a station overlay that actually stops in a straight line stays a fault. Evidence: Ignition
+  Station 6 Blast, `RIMMANDRAKE_CALIBRATE_WALK_LOOK_JUDGE_DUSK_SHADOW_RUN_FIVE`: the two close tiles and overview
+  match the shed wall projection to x=18.79, z=66..71 and the south room projection to x=23.79; the ticket records
+  uniform Soil and smoke/ash ending west of the brightness boundary. The offline test checks the delivered prompt,
+  including the retained cutoff rule; judge accuracy on pictures still needs the next real look.
 - **the-brief-names-base-game-roofed-room-darkness.** The judge's brief names base-game unlit roofed-room indoor
   darkness (an unlit interior darkened uniformly to the walls with a straight edge along the walls) as ordinary RimWorld
   indoor lighting, never a fault, while keeping hard-edged overlays over open ground a fault. Evidence: Pyrelands look

@@ -1426,6 +1426,21 @@ def t_the_brief_names_run_four_base_game_looks():
           "brief must keep a mod's overlay that ends in a straight edge, and a misspelt caption, a fault")
 
 
+def t_the_brief_names_eastward_dusk_wall_shadows():
+    """The delivered prompt distinguishes eastward dusk wall shadows from a smoke overlay that really ends."""
+    part = dict(STATIONS[0], part=1, parts=1, crops=[], overview_room=None)
+    brief = " ".join(WL.prompt(part, "/judge_room").lower().split())
+    check("the_brief_names_eastward_dusk_wall_shadows",
+          re.search(r"unmodified vanilla sectionlayer_sunshadows[^.]*eastward[^.]*afternoon[^.]*dusk"
+                    r"[^.]*westward[^.]*dawn[^.]*ground, ash or smoke[^.]*never a smoke/soot overrun defect",
+                    brief) is not None,
+          "delivered prompt must exempt vanilla wall shadows in both sun directions across ground, ash and smoke")
+    check("the_brief_keeps_real_smoke_cutoffs_a_fault",
+          re.search(r"haze, smoke, ash or soot[^.]*stops in a straight line[^.]*there on one side and gone on the other"
+                    r"[^.]*is a fault", brief) is not None,
+          "delivered prompt must still reject a smoke overlay that really ends at a straight boundary")
+
+
 def t_the_brief_names_base_game_roofed_room_darkness():
     """The judge's brief names base-game unlit roofed-room indoor darkness (uniformly darkened interior ending along
     the walls) as ordinary RimWorld lighting, never a fault, while keeping hard-edged overlays over open ground a fault
@@ -1455,7 +1470,7 @@ def main():
              t_the_brief_names_the_base_games_no_power_bolt, t_the_brief_names_the_base_games_fire,
              t_the_brief_names_base_game_wall_sun_shadows, t_the_brief_names_base_game_upright_draws_and_low_sun,
              t_the_brief_names_run_three_base_game_looks, t_the_brief_names_run_four_base_game_looks,
-             t_the_brief_names_base_game_roofed_room_darkness)
+             t_the_brief_names_base_game_roofed_room_darkness, t_the_brief_names_eastward_dusk_wall_shadows)
     for name in sorted(set(sys.argv[1:]) - {t.__name__ for t in cases}):  # a named case that does not exist ran nothing: red
         check(name, False, "no such case in selftest_walk_look")
     for t in cases:

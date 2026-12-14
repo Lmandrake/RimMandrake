@@ -249,7 +249,11 @@ yellow charge bar, and a young plant is a tiny sprout set anywhere in its cell, 
 RimWorld art. A base-game wall is a plain bevelled block in the colour of its material (dark grey for steel)
 with a black outline: that is ordinary RimWorld art. Base-game walls and buildings cast angled, hard-edged translucent
 sun shadows onto the ground beside and below them (with stepped corners where walls meet or break): those are ordinary
-RimWorld sun shadows, never a fault. The base game draws a pulsing yellow lightning bolt over a
+RimWorld sun shadows, never a fault. Unmodified vanilla SectionLayer_SunShadows wall shadows cast eastward in the
+afternoon or at dusk, as well as westward at dawn, across ground, ash or smoke are base-game shadows, never a smoke/soot
+overrun defect. A straight brightness boundary, even partway across a soil cell far east of a wall, does not show that
+smoke or soot ends there: compare the ground texture across it and the wall's shadow in the whole picture and adjacent
+tiles before calling an overlay cut off. The base game draws a pulsing yellow lightning bolt over a
 building that has no power (a lamp, a heater, any powered device): it is often faint or half seen, as a pale yellow
 streak or column over the building, and it is never a fault; a building that should have power is judged by the
 LOOK line, not by the bolt. The base game draws a burning cell's fire as a small animated flame, a yellow teardrop in
