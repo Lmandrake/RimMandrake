@@ -381,36 +381,6 @@ def t_conductor_reasoned_act_folds_by_itself():
         _hands_done(root, saved)
 
 
-def _hands_section(name):
-    """Run one section of selftest_maturation_hands.py (the cases of a promise) and -> (rc, output)."""
-    import subprocess
-    r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_maturation_hands.py"), "--only", "lane_and_resume"],
-                       capture_output=True, text=True)
-    return r.returncode, r.stdout + r.stderr
-
-
-def _hands_cases(prefixes):
-    rc, out = _hands_section("lane_and_resume")
-    lines = [ln for ln in out.splitlines() if any(ln.startswith("PASS  " + p) or ln.startswith("FAIL  " + p) for p in prefixes)]
-    check(len(lines) >= len(prefixes) and all(ln.startswith("PASS") for ln in lines) and "FAIL" not in out and rc == 0,
-          "the cases %s of selftest_maturation_hands.py lane_and_resume pass" % (prefixes,), out[-300:])
-
-
-def t_lane_whole_job_of_a_direct_line_is_no_hand_run():
-    """state.json codex_lane.items.<ID>.unit of a direct line is the lane's run (lane_units); no unit or no direct stays out."""
-    _hands_cases(["lane 2", "lane 3", "lane 4"])
-
-
-def t_resumed_run_is_no_hand_run():
-    """A run whose record holds resumed_from (stop_resume.py's launch) is a program's: collect records no hand run for it."""
-    _hands_cases(["resume 1", "resume 2"])
-
-
-def t_rm_attempt_marker_is_no_run():
-    """The rm-attempt-<id> marker of a remote launch is no run: collect records no hand run for it."""
-    _hands_cases(["attempt 1"])
-
-
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     only = set(argv[argv.index("--only") + 1:]) if "--only" in argv else None
@@ -419,9 +389,7 @@ def main(argv=None):
               t_blind_ledger_on_road_back_is_named, t_unreadable_prior_verdict_is_no_baseline,
               t_unreadable_run_record_spend_is_unmeasured, t_hand_run_the_books_now_own_is_folded,
               t_lane_launched_run_is_no_hand_run, t_stage_move_time_reads_its_offset,
-              t_pass_on_his_recorded_words_folds, t_conductor_reasoned_act_folds_by_itself,
-              t_lane_whole_job_of_a_direct_line_is_no_hand_run, t_resumed_run_is_no_hand_run,
-              t_rm_attempt_marker_is_no_run):
+              t_pass_on_his_recorded_words_folds, t_conductor_reasoned_act_folds_by_itself):
         if only is not None and t.__name__ not in only:
             continue
         print("== %s" % t.__name__)

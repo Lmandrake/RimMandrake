@@ -189,17 +189,14 @@ def _act(aid, at, kind, mod, what, why="", **more):
 
 
 def continued_from(unit, fx=None):
-    """The run that left_open_continue.py continued, or stop_resume.py resumed, as `unit`, or None (no parent, or its record
-    cannot be read: then the run still counts as a hand's). A continuation or a resume is a program's launch, never a hand
-    act."""
+    """The run that left_open_continue.py continued as `unit`, or None (no parent, or its record cannot be read: then the
+    run still counts as a hand's). A continuation is a program's launch, never a hand act."""
     get = (fx or {}).get("record")
     if get is None:
         import detached_helper as DH
         get = DH.read_record
     rec = get(unit)
-    # stop_resume.py writes resumed_from on the run it starts after an account switch or a fleet stop killed its
-    # predecessor: also a program's launch (2026-12-13: DirectSun's resume read as a hand run)
-    return (rec.get("continued_from") or rec.get("resumed_from")) if rec else None
+    return rec.get("continued_from") if rec else None
 
 
 def tick_units(s):
@@ -267,12 +264,6 @@ def lane_units(fx=None):
         books = [it.get("attempts")] + [c.get("attempts") for c in it.get("cleared") or [] if isinstance(c, dict)]
         for b in books:
             units.update(x.get("unit") for x in b or [] if isinstance(x, dict))
-    # the lane's whole jobs (Gemini, Codex) are booked apart: codex_lane.items.<ID>.unit. A job of a direct line is the lane's
-    # own send; a send without `direct` may be a hand's (codex_lane.send), so only the direct ones count
-    # (2026-12-13: ExplosiveKnockback's and Pyrelands visit 2's lane Gemini jobs read as hand runs)
-    for it in ((st.get("codex_lane") or {}).get("items") or {}).values():
-        if isinstance(it, dict) and it.get("direct"):
-            units.add(it.get("unit"))
     units.discard(None)
     return units
 
@@ -356,8 +347,6 @@ def collect(root, cfg, st, facts, now, fx=None):
             # a launch record that never ran (launch_failed) worked on nothing: no run, no hand
             if r["unit"] in units or r.get("ran") is False or not isinstance(at, (int, float)) or at <= since:
                 continue
-            if str(r["unit"]).startswith("rm-attempt-"):
-                continue        # the pending-receipt marker of a remote launch: its real unit is a run of its own
             if lane and r["unit"] in lane:
                 continue        # the Workshop lane launched it: a program's run, no hand
             if item not in queue and not MD._is_blind_item(item) and not MD._is_ingame_item(item):
