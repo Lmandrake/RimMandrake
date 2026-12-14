@@ -36,8 +36,9 @@ This page covers only these parts; the rest of the file has its own pages.
   live on its mod when its record names no mod. A judge's run counts as a holder's does.
 - **a-live-run-holds-the-mod-at-every-stage.** A live ledger run holds its mod at the steward stages (`preflight`,
   `pre_human`) as at the others: no launch that takes a slot starts, and a launch refused only for a slot is not granted
-  again. A cooperative stop voids the trial, and the unit keeps holding the mod until it ends. An act of the pipeline
-  and a zero-token certificate rerun grant no lease and are left alone.
+  again. A cooperative stop voids the trial, and the unit keeps holding the mod until it ends, a tick that cannot read
+  its record included. A voided run whose record is gone frees the mod only when its unit is measured gone too. An act
+  of the pipeline and a zero-token certificate rerun grant no lease and are left alone.
 - **an-ended-holder-frees-the-mod.** A unit whose record reads finished, whose unit is measured gone, or whose end is
   recorded in the book, is not live: the next tick launches what is owed. With launch gates open, the first tick after
   an offline road-back holder finishes and settles launches the independently owed build if the holder closed its last

@@ -2055,7 +2055,9 @@ def own_live(st, facts, record, status=None):
                 rec = record(u)
             except Exception:       # noqa: BLE001  could not look is never "ended"
                 rec = None
-            if rec is None and r in voided:     # an old void whose record is pruned holds no mod for good
+            # a void's record read as nothing is pruned only when its unit is gone too; a pending cooperative stop's
+            # record that one tick cannot read still holds the mod (its unit works on to its stopping point)
+            if rec is None and r in voided and status({"unit": u, "status": "running"}) not in ("launching", "running"):
                 continue
             if not isinstance(rec, dict) or not rec.get("status"):
                 unread.append(u)

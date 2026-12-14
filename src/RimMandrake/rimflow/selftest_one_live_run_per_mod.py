@@ -272,11 +272,31 @@ def t_a_live_run_holds_the_mod_at_every_stage():
     out.append(("cooperative stop pending", None, pending.get("decision") == "live" and unit in pending.get("live", [])
                 and not w.completed and len(w.launched) == grants == 1, "pre_human read %s with %d launches and %d leases" % (
                     pending.get("decision"), len(w.launched), grants)))
+    # the same unit's record cannot be read on the next tick while it still works: still no second run or lease
+    w.unreadable.add(unit)
+    blind = w.tick(NOW + 90)
+    w.unreadable.discard(unit)
+    out.append(("cooperative stop pending, record unreadable", None, blind.get("decision") == "live"
+                and not w.completed and len(w.launched) == len(w.grants()) == grants,
+                "pre_human read %s with %d launches and %d leases" % (blind.get("decision"), len(w.launched),
+                                                                     len(w.grants()))))
     w.recs[unit].update(status="finished", ended=NOW + 100, result="success (exited 0)")
     ended = w.tick(NOW + 120)
     out.append(("cooperative stop ended", None, w.completed == [program_acts["pre_human"]]
                 and len(w.launched) == len(w.grants()) == grants,
                 "pre_human read %s with %d leases and acts %s" % (ended.get("decision"), len(w.grants()), w.completed)))
+    # an old void whose record is pruned and whose unit is gone holds the mod no longer
+    w = World()
+    w.open.clear()
+    w.tick(NOW)
+    unit = w.launched[0][1]
+    w.stage = "pre_human"
+    control.void_books(unit, MOD, "stopped (at-easy-spot): fixture", None, "fixture-stop")
+    w.recs.pop(unit)
+    w.gone.add(unit)
+    freed = w.tick(NOW + 60)
+    out.append(("pruned void, unit gone", None, w.completed == [program_acts["pre_human"]],
+                "pre_human read %s with acts %s" % (freed.get("decision"), w.completed)))
     return all(x[2] for x in out), [x for x in out if not x[2]]
 
 
