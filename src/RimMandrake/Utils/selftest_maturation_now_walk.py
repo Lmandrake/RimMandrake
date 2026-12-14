@@ -150,6 +150,10 @@ def t_run_says_what_it_is(M):
     w = M.waits_text(m)
     check("4 the wait he reads names no unit and no command",
           "rm-walk-look" not in w and "walk_stage.py" not in w and "a fresh judge looks" in w, repr(w))
+    w = M.plain_wait("waiting: the walk-look unit rm-walk-look-ignition-1797230251 stages Ignition's walk and a fresh "
+                     "judge looks")
+    check("4 the tick's walk-look wait he reads names no unit", "rm-walk-look" not in w and "stages Ignition's walk" in w,
+          repr(w))
     check("2 the column head of Stage 8 does not say the walk is his", not HIS.search(M.COL_NAME["8"] + " " +
                                                                                M.stage_title("8")), M.stage_title("8"))
 

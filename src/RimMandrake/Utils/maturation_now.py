@@ -2793,6 +2793,7 @@ def plain_wait(w):
     """A "waits on" text with no unit name, command or quoted hold: what he reads. MATURATION_DETAIL has the whole text.
     A live run leads with what it does in words (run_words), never with its unit name."""
     w = re.sub(r":\s*STARTED rm-\S+?:.*$", "", str(w), flags=re.S)     # the tick's launch line: a unit and a command
+    w = re.sub(r" rm-walk-look-[a-z0-9-]*?-\d{6,}\b", "", w)      # "the walk-look unit <name> stages ...": a unit name
     x = re.match(r"waiting: (rm-\S+?(?:, rm-\S+?)*) is live on it \(([^)]*)\)(.*)$", w, re.S)
     if x:
         units = x.group(1).split(", ")
