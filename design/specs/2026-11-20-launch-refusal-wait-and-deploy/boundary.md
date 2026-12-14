@@ -123,9 +123,16 @@ because the composed Baroque Biomes copy differed from the repo, by one dev scri
   its own (`design/specs/2026-11-24-game-deploy-own-unit/boundary.md`). A held game is a wait that spends no try; a failed deploy, or a reading still stale after it, pauses the mod by name.
   With any other reason beside it, the steward reads the visit.
 - **a-build-match-that-could-not-look-is-a-wait.** An ended in-game visit whose build match could not look (a read of
-  an installed mod that keeps failing for want of memory, `modset_builder.AboutUnreadable`) launches no steward and no
+  an installed mod that keeps failing for want of memory, `modset_builder.AboutUnreadable`, or a deployed folder walk
+  that keeps failing with `ENOMEM`) launches no steward and no
   deploy, whatever other reasons stand beside it: the row waits, and the next tick reads it again. A build match that
   cannot run for any other cause still brings the steward.
+- **a-card-advance-blind-on-enomem-is-a-wait.** `maturation.evaluate` reads `read_ingame_exit` once for both `exit_met`
+  and `build_match`, and when `maturation_autonomy._move_and_land` (including `card_and_land`) hits an advance refusal
+  whose clauses all refused only because `read_ingame_exit` could not look on `ENOMEM` (`BLIND_MATCH`), the raised
+  refusal carries `WAIT_MARK` and the observed text: `wait_refusal` and `form_fault.fault_class` class it as a wait
+  (no form repair, no system fault, retried on the next tick). A real refusal (non-ENOMEM `exit_met`, or another clause
+  beside `BLIND_MATCH`) stays a non-wait refusal naming its observed text and still owes a form repair.
 - **about-read-waits-out-enomem.** `modset_builder.scan` reads a file or a folder again while it raises ENOMEM, and then
   raises; it never returns a map with that mod left out
   (its check: `src/RimMandrake/Utils/selftest_modset_about_enomem.py`). A malformed About.xml still reads "not installed".

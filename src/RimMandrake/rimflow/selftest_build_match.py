@@ -1200,6 +1200,86 @@ def _field_ignored(field, real=B.judge_row):
     return f
 
 
+def t_transient_walk_and_stat_enomem_retried():
+    """RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_SIXTEEN (measured 2026-12-14 00:03 PST): drvfs raised
+    [Errno 12] Cannot allocate memory during os.scandir on Biomes/FloodedCanyon/Defs/GameConditionDefs inside
+    build_match._files, which had no retry (only _digest_file retried). Every directory walk, stat, and metadata
+    read in deployed hashing retries TRANSIENT_READ; persistent ENOMEM marks walk_build could_not_look."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = os.path.join(tmp, "repo")
+        mods_dir = os.path.join(tmp, "Mods")
+        d = os.path.join(mods_dir, "RimMandrake.Biomes")
+        sub = os.path.join(d, "Biomes", "FloodedCanyon", "Defs", "GameConditionDefs")
+        write(os.path.join(root, "src", "RimMandrake", "TestMod", "About", "About.xml"), ABOUT % "mandrake.rm.testmod")
+        write(os.path.join(d, "About", "About.xml"), ABOUT % "mandrake.rm.testmod")
+        target = os.path.join(sub, "cond.xml")
+        write(target, "<Defs/>")
+        vt = os.path.join(tmp, "Version.txt")
+        write(vt, "1.6.4871 rev590\n")
+        sv = os.path.join(tmp, "walk.rws")
+        write(sv, "<?xml version=\"1.0\"?>\n<savegame><meta><gameVersion>1.6.4871 rev590</gameVersion>"
+                  "<modIds><li>ludeon.rimworld</li><li>mandrake.rm.testmod</li></modIds></meta></savegame>\n")
+        cache = os.path.join(tmp, "cache")
+        expected = B.deployed_hash(d)
+        check(bool(expected and expected.startswith("sha256:")), "baseline deployed_hash succeeds")
+
+        real_scandir = os.scandir
+        scandir_fails = {"n": 1}
+
+        def flaky_scandir(path):
+            if os.path.abspath(str(path)) == os.path.abspath(sub) and scandir_fails["n"] > 0:
+                scandir_fails["n"] -= 1
+                raise OSError(errno.ENOMEM, "Cannot allocate memory", path)
+            return real_scandir(path)
+
+        with patch.object(B.os, "scandir", side_effect=flaky_scandir), patch.object(B, "RETRY_PAUSE_S", 0):
+            got = B.deployed_hash(d)
+        check(got == expected and scandir_fails["n"] == 0,
+              "transient ENOMEM in _files os.scandir is retried and returns the same hash (%s)" % (got,))
+
+        real_stat = os.stat
+        stat_fails = {"dir": 1, "file": 1}
+
+        def flaky_stat(path, *a, **kw):
+            ap = os.path.abspath(str(path))
+            if ap == os.path.abspath(d) and stat_fails["dir"] > 0:
+                stat_fails["dir"] -= 1
+                raise OSError(errno.ENOMEM, "Cannot allocate memory", path)
+            if ap == os.path.abspath(target) and stat_fails["file"] > 0:
+                stat_fails["file"] -= 1
+                raise OSError(errno.ENOMEM, "Cannot allocate memory", path)
+            return real_stat(path, *a, **kw)
+
+        with patch.object(B.os, "stat", side_effect=flaky_stat), patch.object(B, "RETRY_PAUSE_S", 0):
+            got2, err2 = B.deployed_hash_why(d, cache_dir=cache)
+        check(got2 == expected and err2 is None and stat_fails == {"dir": 0, "file": 0},
+              "transient ENOMEM on folder/file os.stat is retried and never reads as 'no folder' (%s, %s)" % (got2, err2))
+
+        def always_enomem(path):
+            if os.path.abspath(str(path)) == os.path.abspath(sub):
+                raise OSError(errno.ENOMEM, "Cannot allocate memory", path)
+            return real_scandir(path)
+
+        with patch.object(B.os, "scandir", side_effect=always_enomem), patch.object(B, "RETRY_PAUSE_S", 0):
+            wb = B.walk_build(root, "TestMod", sv, host="Archmagi", mods_dir=mods_dir, version_txt=vt)
+        check(wb.get("could_not_look") is True and wb.get("why") and "could not be read" in " ".join(wb["why"]),
+              "persistent ENOMEM in walk_build sets could_not_look while keeping readable why (%s)" % (wb,))
+
+        def always_eacces(path):
+            if os.path.abspath(str(path)) == os.path.abspath(sub):
+                raise PermissionError(errno.EACCES, "Permission denied", path)
+            return real_scandir(path)
+
+        with patch.object(B.os, "scandir", side_effect=always_eacces), patch.object(B, "RETRY_PAUSE_S", 0):
+            wb_perm = B.walk_build(root, "TestMod", sv, host="Archmagi", mods_dir=mods_dir, version_txt=vt)
+        check(not wb_perm.get("could_not_look") and wb_perm.get("why") and "could not be read" in " ".join(wb_perm["why"]),
+              "non-ENOMEM OSError (EACCES) in walk_build is not could_not_look (%s)" % (wb_perm,))
+
+        h_miss, err_miss = B.deployed_hash_why(os.path.join(tmp, "no_such_dir"))
+        check(h_miss is None and err_miss == "no folder",
+              "a missing folder still returns (None, 'no folder'): %r" % ((h_miss, err_miss),))
+
+
 MUTANTS = {
     "links_and_errors_skipped": lambda: setattr(B, "_files", _old_files),
     "cache_key_size_mtime": lambda: setattr(B, "_cache_key", _old_key),
@@ -1273,6 +1353,7 @@ def main():
         t_list_mate_relation_is_lazy()
         t_planned_list_uses_other_install()
         t_nested_walk_does_not_stamp()
+        t_transient_walk_and_stat_enomem_retried()
         io_checks(tmp)
         compare_checks()
         if "--mutant" not in sys.argv:

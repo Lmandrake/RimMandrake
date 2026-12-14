@@ -108,13 +108,34 @@ READ_TRIES = 10
 RETRY_PAUSE_S = 0.5
 
 
+def _retry_read(fn, *args):
+    """Run one drvfs read/stat/directory call, retrying transient kernel-memory or signal errnos."""
+    for attempt in range(READ_TRIES):
+        try:
+            return fn(*args)
+        except OSError as e:
+            if e.errno not in TRANSIENT_READ or attempt == READ_TRIES - 1:
+                raise
+            time.sleep(RETRY_PAUSE_S)
+
+
+def _scandir_entries(d):
+    with os.scandir(d) as it:
+        return list(it)
+
+
+def _enomem_text(text):
+    t = str(text or "")
+    return ("[Errno %d]" % errno.ENOMEM) in t or os.strerror(errno.ENOMEM) in t
+
+
 def _digest_file(path, h):
     """A plain file's size and bytes. Anything else raises OSError, so the folder hashes to None: a pipe or device is
     never opened (a pipe would wait for a writer), and a file whose read length is not its size (a /proc file reads
     bytes at size 0) is refused, so every hash the cache keeps was read from bytes its size key describes (third GPT
     review, 2026-11-17). A read that fails with a transient errno is read again from its start; the bytes go into h
     only after one whole read, returning a streamed copy so a retry never changes the caller's hash."""
-    if not stat.S_ISREG(os.stat(path).st_mode):
+    if not stat.S_ISREG(_retry_read(os.stat, path).st_mode):
         raise OSError("not a plain file: %s" % path)
     for attempt in range(READ_TRIES):
         try:
@@ -145,16 +166,15 @@ def _files(folder):
     an ancestor spelt in another case was hashed once more (third GPT review; inode equal across case on /mnt/d,
     measured 2026-11-17)."""
     out = []
-    st = os.stat(folder)
+    st = _retry_read(os.stat, folder)
     stack = [(folder, "", frozenset(((st.st_dev, st.st_ino),)))]
     while stack:
         d, rel, chain = stack.pop()
-        with os.scandir(d) as it:
-            entries = list(it)
+        entries = _retry_read(_scandir_entries, d)
         for e in entries:
             r = rel + e.name
-            if e.is_dir():                              # follows a link, as the game does
-                s = e.stat()
+            if _retry_read(e.is_dir):                  # follows a link, as the game does
+                s = _retry_read(e.stat)
                 ident = (s.st_dev, s.st_ino)
                 if ident not in chain:                  # every directory down this path is in chain: no loop
                     stack.append((e.path, r + "/", chain | {ident}))
@@ -177,7 +197,15 @@ def deployed_hash(folder, cache_dir=None):
 def deployed_hash_why(folder, cache_dir=None):
     """(hash, None), or (None, why): why is "no folder" when there is none, else the read error, so a deployed folder
     that cannot be read is never reported as not deployed."""
-    if not folder or not os.path.isdir(folder):
+    if not folder:
+        return None, "no folder"
+    try:
+        st = _retry_read(os.stat, folder)
+    except (FileNotFoundError, NotADirectoryError):
+        return None, "no folder"
+    except OSError as e:
+        return None, "a part of %s could not be read: %s" % (folder, e)
+    if not stat.S_ISDIR(st.st_mode):
         return None, "no folder"
     try:
         return _hash_files(folder, _files(folder), cache_dir), None
@@ -307,9 +335,9 @@ def stamp_by_tick(folder, cache_dir=None):
 def _cache_key(folder, files, cache_dir):
     """Each part is one JSON line: a name may hold a newline, and JSON escapes it, so no two
     folders serialize alike (third GPT review, 2026-11-17). A part that is not a plain file has no key."""
-    sig = hashlib.sha256(json.dumps(os.path.realpath(folder)).encode("ascii") + b"\n")
+    sig = hashlib.sha256(json.dumps(_retry_read(os.path.realpath, folder)).encode("ascii") + b"\n")
     for r, p in files:
-        st = os.stat(p)
+        st = _retry_read(os.stat, p)
         if not stat.S_ISREG(st.st_mode):
             raise OSError("not a plain file: %s" % p)
         sig.update(json.dumps([r, st.st_size, st.st_mtime_ns, st.st_ctime_ns]).encode("ascii") + b"\n")
@@ -351,23 +379,25 @@ def _keep(key, out):
 def active_mods(config):
     """ModsConfig.xml's activeMods, parsed (never grepped: a commented-out line is not a mod), in order; None unread."""
     try:
-        node = ET.parse(config).getroot().find("activeMods")
+        node = _retry_read(ET.parse, config).getroot().find("activeMods")
     except (OSError, ET.ParseError):
         return None
     return [(li.text or "").strip() for li in node.findall("li")] if node is not None else None
 
 
 def game_build(version_txt):
-    try:
-        with open(version_txt, encoding="utf-8", errors="replace") as f:
+    def _read_first(p):
+        with open(p, encoding="utf-8", errors="replace") as f:
             return f.readline().strip() or None
+    try:
+        return _retry_read(_read_first, version_txt)
     except OSError:
         return None
 
 
 def _first_package_id(about):
     try:
-        r = ET.parse(about).getroot()
+        r = _retry_read(ET.parse, about).getroot()
     except (OSError, ET.ParseError):
         return None
     n = r.find("packageId")
@@ -451,7 +481,7 @@ def deployed_folder(mods_dir, pid, mod):
     if pid and _first_package_id(os.path.join(first, "About", "About.xml")) == pid:
         return first
     try:
-        names = sorted(os.listdir(mods_dir))
+        names = sorted(_retry_read(os.listdir, mods_dir))
     except OSError:
         return None
     for n in names:
@@ -883,6 +913,8 @@ def walk_build(root, mod, savegame, host=None, mods_dir=None, version_txt=None, 
         out["mod_hash"], err = deployed_hash_why(folder, cache_dir=cache_dir)
     out["game_build"] = game_build(version_txt)
     if not out["mod_hash"]:
+        if err != "no folder" and _enomem_text(err):
+            out["could_not_look"] = True
         out["why"].append("%s is not deployed in %s" % (mod, mods_dir) if err == "no folder"
                           else "%s is deployed, but %s; read it again" % (mod, err))
     if not out["game_build"]:
@@ -1338,6 +1370,8 @@ def compare(tests, last_rows, walk, tiers, relation=None, deploy=None):
            "unreadable": list((relation or {}).get("unreadable") or []), "new": (relation or {}).get("new")}
     if walk.get("deploy_stamp"):
         out["walk"]["deploy_stamp"] = walk["deploy_stamp"]
+    if walk.get("could_not_look"):
+        out["walk"]["could_not_look"] = True
     for t, spec in tests:
         ok, why = judge_row(t, spec, last_rows.get(t), walk, tiers, relation, deploy)
         # relation: what the source change relation says of the row (None: not read); walk_owed reads it

@@ -840,6 +840,113 @@ def t_a_build_match_that_could_not_look_is_a_wait():
           % r.get("aut"))
 
 
+def t_a_card_advance_blind_on_enomem_is_a_wait():
+    """RIMMANDRAKE_REPAIR_PYRELANDS_FORM_REFUSAL_AT_THE_RUN_SIXTEEN (2026-12-14 00:03 PST): card_and_land hit an
+    ENOMEM walk_build inside maturation.evaluate; exit_met refused while build_match ran a second read, and
+    _move_and_land stripped observed so wait_refusal saw only ["exit_met"] and booked a form repair."""
+    import form_fault as FF
+    from unittest.mock import patch
+
+    root = tempfile.mkdtemp(prefix="card_blind_enomem_")
+    was = ST.isolate(root)
+    try:
+        ST.copy_ingame(root)
+        ST.write_ledger(root)
+        # 1. evaluate calls read_ingame_exit ONCE for both exit_met and build_match, and propagates BLIND_MATCH on walk ENOMEM
+        blind_bm = {
+            "read": 1, "count": 0, "rerun": [], "waiting": ["sc_1"], "worst": "sc_1: walk build unreadable",
+            "walk_why": ["Pyrelands is deployed, but a part of /mnt/c/.../RimMandrake.Biomes could not be read: "
+                         "[Errno 12] Cannot allocate memory: '.../GameConditionDefs'; read it again"],
+            "walk": {"game": "archmagi", "mod_hash": None, "game_build": "1.6", "active_mods": [],
+                     "standin": None, "could_not_look": True},
+            "deploy": None, "undeclared": [], "unreadable": [], "unmatched": 0, "rows": {},
+        }
+        calls = []
+
+        def fake_read(r, m, n, tt=None, **kw):
+            calls.append((m, n))
+            return {"state": "not_met", "build_match": blind_bm,
+                    "why": ["%s(%s): no in-game check counts until build_match.py reads it" % (
+                        M.BLIND_MATCH, "; ".join(blind_bm["walk_why"]))]}
+
+        with patch.object(M, "read_ingame_exit", side_effect=fake_read):
+            ev = M.evaluate(root, P, "pre_human", steward="program reading", by="RUNNER", why="card", check_by=True)
+        refs = (ev.get("verdict") or {}).get("refusals") or []
+        clauses = {r.get("clause"): r.get("observed", "") for r in refs}
+        check(len(calls) == 1,
+              "a-card-advance-blind-on-enomem-is-a-wait: evaluate calls read_ingame_exit once (%d)" % len(calls))
+        check(not ev["ok"] and "exit_met" in clauses and "build_match" in clauses
+              and M.BLIND_MATCH in clauses["exit_met"] and M.BLIND_MATCH in clauses["build_match"],
+              "a-card-advance-blind-on-enomem-is-a-wait: both exit_met and build_match carry BLIND_MATCH (%s)" % (clauses,))
+
+        # 2. _move_and_land / card_and_land marks an all-BLIND_MATCH refusal with WAIT_MARK and observed text
+        blind_res = {"ok": False, "verdict": {"refusals": [
+            {"clause": "exit_met", "observed": "in-game visit 4 exit not_met: %s(ENOMEM)" % M.BLIND_MATCH},
+            {"clause": "build_match", "observed": "%s(ENOMEM)" % M.BLIND_MATCH},
+        ]}}
+        err_blind = None
+        try:
+            AUT.card_and_land(root, P, "in_game", "pre_human", "exit met", now=1000.0,
+                              advance=lambda *a, **k: blind_res, head=lambda r: "a" * 40, stage="in_game")
+        except RuntimeError as e:
+            err_blind = str(e)
+        check(bool(err_blind) and M.WAIT_MARK in err_blind and M.BLIND_MATCH in err_blind
+              and AUT.wait_refusal(err_blind) and FF.fault_class(err_blind) == "wait",
+              "a-card-advance-blind-on-enomem-is-a-wait: all-BLIND_MATCH refusal is WAIT_MARK/wait (%r)" % (err_blind,))
+
+        # 3. STAYS GREEN: a real (non-ENOMEM) exit_met refusal is NOT a wait, carries observed text, and is a form fault
+        real_res = {"ok": False, "verdict": {"refusals": [
+            {"clause": "exit_met", "observed": "in-game visit 4 exit not_met: check sc_x FAIL (classed MOD)"},
+        ]}}
+        err_real = None
+        try:
+            AUT.card_and_land(root, P, "in_game", "pre_human", "exit met", now=1000.0,
+                              advance=lambda *a, **k: real_res, head=lambda r: "a" * 40, stage="in_game")
+        except RuntimeError as e:
+            err_real = str(e)
+        check(bool(err_real) and M.WAIT_MARK not in err_real and "sc_x FAIL" in err_real
+              and not AUT.wait_refusal(err_real) and FF.fault_class(err_real) == "form",
+              "a-card-advance-blind-on-enomem-is-a-wait: real exit_met refusal stays form with observed (%r)" % (err_real,))
+
+        # 4. STAYS GREEN: a BLIND_MATCH refusal beside another real clause stays a form refusal (never masked as wait)
+        mixed_res = {"ok": False, "verdict": {"refusals": [
+            {"clause": "exit_met", "observed": "in-game visit 4 exit not_met: %s(ENOMEM)" % M.BLIND_MATCH},
+            {"clause": "unrun_run", "observed": "still UNRUN: sc_y"},
+        ]}}
+        err_mixed = None
+        try:
+            AUT.card_and_land(root, P, "in_game", "pre_human", "exit met", now=1000.0,
+                              advance=lambda *a, **k: mixed_res, head=lambda r: "a" * 40, stage="in_game")
+        except RuntimeError as e:
+            err_mixed = str(e)
+        check(bool(err_mixed) and M.WAIT_MARK not in err_mixed and "sc_y" in err_mixed
+              and not AUT.wait_refusal(err_mixed) and FF.fault_class(err_mixed) == "form",
+              "a-card-advance-blind-on-enomem-is-a-wait: BLIND_MATCH beside real clause stays form (%r)" % (err_mixed,))
+
+        # 5. read_ingame_exit translates walk.could_not_look into BLIND_MATCH (and leaves non-ENOMEM walk_why alone)
+        non_blind_bm = dict(blind_bm, walk=dict(blind_bm["walk"], could_not_look=False))
+        vdir = os.path.join(M.mod_dir(root, P), M.INGAME_DIR, "visit_1")
+        os.makedirs(vdir, exist_ok=True)
+        sv_path = os.path.join(root, "walk.rws")
+        with open(sv_path, "w") as f:
+            f.write("<savegame><meta/></savegame>\n")
+        with open(os.path.join(vdir, "SUMMARY.md"), "w") as f:
+            f.write("# Visit 1\n\n## Exit\n```\ningame_rows: {}\nstrange_open: 0\nsavegame: %s\nexit_met: true\n```\n" % sv_path)
+        with open(os.path.join(vdir, "rows.jsonl"), "w"):
+            pass
+        with open(os.path.join(vdir, "strange.jsonl"), "w"):
+            pass
+        with patch.object(M.BM, "check_visit", return_value=blind_bm):
+            ex_blind = M.read_ingame_exit(root, P, 1)
+        with patch.object(M.BM, "check_visit", return_value=non_blind_bm):
+            ex_other = M.read_ingame_exit(root, P, 1)
+        check(bool(AUT._blind_match({"exit": ex_blind})) and not AUT._blind_match({"exit": ex_other}),
+              "a-card-advance-blind-on-enomem-is-a-wait: read_ingame_exit marks walk could_not_look as BLIND_MATCH only "
+              "(blind=%r, other=%r)" % (ex_blind.get("why"), ex_other.get("why")))
+    finally:
+        ST.restore(was)
+
+
 def t_about_read_waits_out_enomem():
     import subprocess
     r = subprocess.run([sys.executable, os.path.join(HERE, "..", "Utils", "selftest_modset_about_enomem.py")],
@@ -866,6 +973,7 @@ def main():
     for t in (t_drain_refusals_count_no_fault, t_a_never_started_launch_owes_a_repair, t_the_tick_waits_on_a_drain,
               t_a_visit_item_name_passes_the_spawn_guard, t_a_stale_walk_build_is_the_ticks_deploy,
               t_a_build_match_that_could_not_look_is_a_wait,
+              t_a_card_advance_blind_on_enomem_is_a_wait,
               t_about_read_waits_out_enomem):
         safe(lambda: t() is None, t.__name__[2:] + " ran")
     print("%d failed" % len(FAILS))

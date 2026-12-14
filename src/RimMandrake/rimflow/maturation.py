@@ -1174,6 +1174,7 @@ def exit_met_clause(root, mod, rec, cur, owner, clause, rec_ref, req_ref, game_o
                "wrong is repaired as a Convergent fix of the reader", cost="rerun",
            why_sound="decision of 2026-11-15 under RIMMANDRAKE_ENACT_EVIDENCE_FOR_ASK_VERSION_ASKED_EVERY_TIME: a "
                      "not-met exit goes back, it does not go forward (spec section 4, his Stage 4/5 words)")
+    return ex if cur == "in_game" and ex.get("state") != "unreadable" else None
 
 
 def conductor_decides(text, env=None):
@@ -1512,22 +1513,27 @@ def evaluate(root, mod, to, steward=None, conductor=None, owner=None, by=None, w
                    would_pass="--steward-confirms naming the run and the verdict read",
                    fix="the Conductor reads the stage's evidence and passes --steward-confirms", cost="owner",
                    why_sound="the stage's exit is not settled as a program check (plan section 3)")
+            ingame_reading = None
             if forward:
-                exit_met_clause(root, mod, rec, cur, owner, clause, rec_ref, req_ref, game_only_bars=go_bars,
-                                conductor=conductor)
+                ingame_reading = exit_met_clause(root, mod, rec, cur, owner, clause, rec_ref, req_ref,
+                                                 game_only_bars=go_bars, conductor=conductor)
             if cur == "in_game":
                 # the BUILD MATCH (owner, 2026-11-17, narrowed 2026-11-21): a row counts on the build he walks when its
                 # game build matches and neither the mod-list change nor the source change touches what it reads or
                 # exercises (build_match.py, read by read_ingame_exit)
                 n = max(1, len(ingame_openings(rec)))
-                reading = read_ingame_exit(root, mod, n)
+                reading = ingame_reading if ingame_reading is not None else read_ingame_exit(root, mod, n)
                 bm = reading.get("build_match")
+                bm_blind = bool(((bm or {}).get("walk") or {}).get("could_not_look")) or any(
+                    str(w).startswith(BLIND_MATCH) for w in reading.get("why") or [])
                 if reading.get("builder_rows"):
                     bm_read = reasons_said(reading["why"])
                     bm_good = reading["state"] == "met"
                 else:
                     bm_read = BM.summary(bm) if bm else "visit %d has no Exit block to read" % n
                     bm_good = bool(bm) and bm["read"] > 0 and not bm["rerun"] and not bm.get("deploy") and not bm.get("walk_why")
+                    if not bm_good and bm_blind and BLIND_MATCH not in bm_read:
+                        bm_read = "%s(%s)" % (BLIND_MATCH, bm_read)
                 bm_how = "none in the request"
                 if not bm_good and owner:   # his word passes it under exit_met's own rule (owner_override)
                     ev, bm_how = owner_override(root, mod, owner, ingame_openings(rec).get(n),
@@ -7165,8 +7171,9 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     if bm and bm.get("deploy"):
         why.append("%s%s" % (STALE_WALK, bm["deploy"]))
     if bm and bm.get("walk_why"):
-        why.append("the walk build is unreadable (%s): no in-game check counts until build_match.py reads it" % "; ".join(
-            bm["walk_why"]))
+        head = BLIND_MATCH if (bm.get("walk") or {}).get("could_not_look") else "the walk build is unreadable "
+        why.append("%s(%s): no in-game check counts until build_match.py reads it" % (
+            head, "; ".join(bm["walk_why"])))
     elif bm:
         why.extend("in-game check %s does not count on the walk build (%s): re-run it" % (t, bm["rows"][t]["why"])
                    for t in bm_rerun)

@@ -712,9 +712,15 @@ def _move_and_land(root, mod, what, move, subject, land=None, stage=None, extra=
             gone = _left_stage(root, mod, stage, what)
             if gone:
                 raise gone
-            raise RuntimeError("%s of %s was refused: %s" % (what, mod, json.dumps(
-                {k: res.get(k) for k in ("malformed", "moved_meanwhile", "submit_error", "why") if res.get(k)} or
-                [r.get("clause") for r in ((res.get("verdict") or {}).get("refusals") or [])])))
+            top = {k: res.get(k) for k in ("malformed", "moved_meanwhile", "submit_error", "why") if res.get(k)}
+            refs = [r for r in ((res.get("verdict") or {}).get("refusals") or []) if isinstance(r, dict)]
+            clauses = [r.get("clause") for r in refs]
+            obs = "; ".join("%s: %s" % (r.get("clause") or "?", str(r.get("observed") or "").strip()[:240])
+                            for r in refs if r.get("observed"))
+            all_blind = bool(not top and refs and all(M.BLIND_MATCH in str(r.get("observed") or "") for r in refs))
+            detail = json.dumps(top or clauses) + (" — %s" % obs if not top and obs else "")
+            prefix = "%s " % M.WAIT_MARK if all_blind else ""
+            raise RuntimeError("%s%s of %s was refused: %s" % (prefix, what, mod, detail))
         now_files = snap()
         rels = sorted(os.path.relpath(p, root).replace(os.sep, "/") for p in was.keys() | now_files.keys()
                       if was.get(p) != now_files.get(p))
