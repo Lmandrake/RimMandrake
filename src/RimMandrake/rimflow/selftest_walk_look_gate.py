@@ -59,7 +59,7 @@ def commit(root, msg="x"):
     return git(root, "rev-parse", "HEAD")
 
 
-def fixture(name, stage="pre_human"):
+def fixture(name, stage="pre_human", arrivals=1):
     root = os.path.join(TMP, name)
     os.makedirs(root)
     git(root, "init", "-q", "-b", "main")
@@ -74,16 +74,16 @@ def fixture(name, stage="pre_human"):
     put(root, v + "walk_stage.json", CONFIG)
     put(root, v + "small_list.json", {"tier": "small"})
     put(root, v + "VERSION.json", {"version": VER})
-    put(root, v + "stage_record.json", {"mod": MOD, "version": VER, "stage": stage, "pre_human_arrivals": 1,
+    put(root, v + "stage_record.json", {"mod": MOD, "version": VER, "stage": stage, "pre_human_arrivals": arrivals,
                                         "moves": [], "cycles": {"visit": 0, "total": 0}})
     commit(root, "fixture")
     return root
 
 
-def record(root, state, build=None, lines=(), captures="D:\\ClaudeWork\\rimmandrake\\showings\\walk_look_x"):
+def record(root, state, build=None, lines=(), arrival=1, captures="D:\\ClaudeWork\\rimmandrake\\showings\\walk_look_x"):
     b = build if build is not None else M.walk_look_build(root, MOD)[0]
-    put(root, "design/concepts/%s/%s" % (MOD, M.WALK_LOOK % 1),
-        {"mod": MOD, "arrival": 1, "state": state, "lines": list(lines), "why": None, "build": b, "sha": "abc1234",
+    put(root, "design/concepts/%s/%s" % (MOD, M.WALK_LOOK % arrival),
+        {"mod": MOD, "arrival": arrival, "state": state, "lines": list(lines), "why": None, "build": b, "sha": "abc1234",
          "game": "ArchSmall", "captures": captures, "model": "opus", "unit": "rm-walk-look-x", "at": "now"})
 
 
@@ -143,6 +143,16 @@ def t_the_walk_needs_a_ready_look_on_the_build_of_now():
         got = M.walk_look_read(root, MOD)
     check("the-walk-needs-a-ready-look-on-the-build-of-now: a build that cannot be read is not met",
           not got["ready"] and any("could not be read" in w for w in got["why"]), got["why"])
+
+    root = fixture("second_arrival", arrivals=2)
+    record(root, "READY")
+    ev = M.evaluate(root, MOD, "his_walk", by="CONDUCTOR", why="x")
+    check("the-walk-needs-a-ready-look-on-the-build-of-now: arrival 1 READY cannot satisfy arrival 2",
+          not M.walk_look_read(root, MOD)["ready"] and "walk_look" in clauses(ev), clauses(ev))
+    record(root, "READY", arrival=2)
+    ev = M.evaluate(root, MOD, "his_walk", by="CONDUCTOR", why="x")
+    check("the-walk-needs-a-ready-look-on-the-build-of-now: arrival 2 READY satisfies arrival 2",
+          M.walk_look_read(root, MOD)["ready"] and "walk_look" not in clauses(ev), clauses(ev))
 
 
 def t_open_lines_refuse_nothing():

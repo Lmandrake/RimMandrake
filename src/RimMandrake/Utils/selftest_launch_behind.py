@@ -91,7 +91,7 @@ def unguarded_starts(source):
         n, deferred = node, False
         while n in parent:
             p = parent[n]
-            deferred = deferred or isinstance(p, ast.Lambda)
+            deferred = deferred or (isinstance(p, ast.Lambda) and n is p.body)
             if _is_guarded_call(p) and n is not p.func and deferred:
                 return True
             n = p
@@ -185,6 +185,10 @@ def _planted_paths_red():
               "%s" % (unguarded_starts(e) if e != src else "the plant did not apply"))
     b = src + "\n\ndef quick_start(flags=()):\n    _start_direct_a(list(flags))\n"
     check("planted_public_direct_start", bool(unguarded_starts(b)), "%s" % unguarded_starts(b))
+    eager = src + ("\n\ndef quick_start():\n"
+                   "    return launch_behind.guarded(lambda started=_start_direct_a([]): started, 'L')\n")
+    hits = unguarded_starts(eager)
+    check("planted_lambda_default_start_eager", any(name == "quick_start" for name, _, _ in hits), "%s" % hits)
     c = src.replace("launch_behind.guarded(lambda: _fire_a(sleep, clock, front), a_player_log(), front, game=DEFAULT)",
                     "(_fire_a(sleep, clock, front), 'unguarded')")
     check("planted_steam_route_unguarded", c != src and bool(unguarded_starts(c)),
