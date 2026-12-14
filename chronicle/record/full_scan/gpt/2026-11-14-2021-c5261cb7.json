@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-14-2021-c5261cb7",
+ "record_path": "conversations/2026-11-14-2021-c5261cb7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T12:04:53-0800",
+   "seconds": 900.7,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "cf7cab70eeab6f52ccbd27c4eb49acbe27b15a167268784b10bad6148a04ad59",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"A stage run more than once must be visibly marked as cycled, with the count.\",\n      \"line\": 20\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"All 8 planted faults caught. Updating the docstring, then running it for real and publishing.\",\n      \"line\": 157\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"All images read cleanly at phone width. Filing the one finding (run cost lost from result files), then the final note.\",\n      \"line\": 174\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The Maturation Now page has all four additions, and it still runs as a program with no model and no tokens.\",\n      \"line\": 195\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Maturation Now dashboard\",\n    \"Conductor intervention tracking\",\n    \"Stage cycling and reaction lists\",\n    \"Phone image generation\",\n    \"Missing run cost records\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole prompt is a detached-helper launch brief containing quoted owner instructions.\",\n    \"line\": 29\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Make sure I can see what's operationally going on, and especially focus on any cycling or multiple restaging that's happened at each moment.\",\n      \"line\": 16\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Selftest all green (103 checks). Now planting faults to watch the new checks go red.\",\n      \"line\": 151\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The Maturation Now page has all four additions, and it still runs as a program with no model and no tokens.\",\n      \"line\": 195\n    }\n  ],\n  \"project_state\": \"Several mod helpers were active while the operational dashboard gained published intervention tracking, cycling counts, reaction lists and phone images, with validation passing but run spending still unmeasurable.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "597065cce853cafd2873f3821757db4b790f2a5199008a8f35fc5f152ef32e1b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "A stage run more than once must be visibly marked as cycled, with the count.",
+    "line": 20
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All 8 planted faults caught. Updating the docstring, then running it for real and publishing.",
+    "line": 157
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "All images read cleanly at phone width. Filing the one finding (run cost lost from result files), then the final note.",
+    "line": 174
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The Maturation Now page has all four additions, and it still runs as a program with no model and no tokens.",
+    "line": 195
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Maturation Now dashboard",
+   "Conductor intervention tracking",
+   "Stage cycling and reaction lists",
+   "Phone image generation",
+   "Missing run cost records"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole prompt is a detached-helper launch brief containing quoted owner instructions.",
+   "line": 29
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Make sure I can see what's operationally going on, and especially focus on any cycling or multiple restaging that's happened at each moment.",
+    "line": 16
+   },
+   {
+    "who": "agent",
+    "text": "Selftest all green (103 checks). Now planting faults to watch the new checks go red.",
+    "line": 151
+   },
+   {
+    "who": "agent",
+    "text": "The Maturation Now page has all four additions, and it still runs as a program with no model and no tokens.",
+    "line": 195
+   }
+  ],
+  "project_state": "Several mod helpers were active while the operational dashboard gained published intervention tracking, cycling counts, reaction lists and phone images, with validation passing but run spending still unmeasurable."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T12:04:53-0800",
+ "seconds": 900.7,
+ "state": "good"
+}

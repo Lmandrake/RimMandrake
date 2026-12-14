@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-14-2015-94d9a4e7",
+ "record_path": "conversations/2026-11-14-2015-94d9a4e7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T11:49:52-0800",
+   "seconds": 904.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "746b57be482ba8ff0ff98ada11ad0139a95297111351448b6031178123713141",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"All five offline tests green. Building the mod DLL (kernel + flyer changed) and rerunning the existing EK tests before landing batch 1.\", \"line\": 130},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The restore-check red is the pre-existing known leak set (no baseline entry for Knockback; none of the flagged lines are mine). Updating the test table next.\", \"line\": 224},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Stage 3 is done as far as it can go offline. The preflight still refuses, but 6 refusals are left out of 26.\", \"line\": 298}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 35,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback offline acceptance tests\",\n    \"In-game proof scenes\",\n    \"Maturation pipeline preflight fixes\",\n    \"Pawn landing behavior\",\n    \"Locked acceptance criteria\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 21\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"K-21 green (152/152) and the planted mutant goes red. Now the hook-scope static test.\", \"line\": 84},\n    {\"who\": \"agent\", \"text\": \"Stage 3 is done as far as it can go offline. The preflight still refuses, but 6 refusals are left out of 26.\", \"line\": 298},\n    {\"who\": \"agent\", \"text\": \"The pawn arc scene says the colonist drops its stack at takeoff, but the mod throws the pawn with the stack. Which is right?\", \"line\": 330}\n  ],\n  \"project_state\": \"ExplosiveKnockback's offline build advanced through six commits with five passing offline tests and 11 compiled but unrun game scenes, while six preflight refusals and several specification questions remained.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d89da334b22b94c2695a8aa899e45c7cf52311ba8084895e5fc82f7a6f78cec1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All five offline tests green. Building the mod DLL (kernel + flyer changed) and rerunning the existing EK tests before landing batch 1.",
+    "line": 130
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The restore-check red is the pre-existing known leak set (no baseline entry for Knockback; none of the flagged lines are mine). Updating the test table next.",
+    "line": 224
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Stage 3 is done as far as it can go offline. The preflight still refuses, but 6 refusals are left out of 26.",
+    "line": 298
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 45,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback offline acceptance tests",
+   "In-game proof scenes",
+   "Maturation pipeline preflight fixes",
+   "Pawn landing behavior",
+   "Locked acceptance criteria"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 21
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "K-21 green (152/152) and the planted mutant goes red. Now the hook-scope static test.",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "Stage 3 is done as far as it can go offline. The preflight still refuses, but 6 refusals are left out of 26.",
+    "line": 298
+   },
+   {
+    "who": "agent",
+    "text": "The pawn arc scene says the colonist drops its stack at takeoff, but the mod throws the pawn with the stack. Which is right?",
+    "line": 330
+   }
+  ],
+  "project_state": "ExplosiveKnockback's offline build advanced through six commits with five passing offline tests and 11 compiled but unrun game scenes, while six preflight refusals and several specification questions remained."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T11:49:52-0800",
+ "seconds": 904.0,
+ "state": "good"
+}
