@@ -68,6 +68,27 @@ def young_pile(d: dict):
           "rm_scratch_gb is a reading at both ends, not a line")
 
 
+def pool_belongs_to_pool_breach():
+    """The pool's count cap and disk floor have one decider, ops_watch disk.pool_breach (scratch_clone.pool_reading
+    `breach`), read live each pass. The cleaner judging them again rang three alarms on one dip: SCRATCH_DIRTY_START
+    2026-12-14 00:40Z (pool_floor_margin_gb -4.57), CLONE_POOL_BREACH 00:41Z and SCRATCH_DIRTY_END 00:55Z, each raising
+    a fixer; and again at the start of 02:00Z (-3.09). In the cleaner they are readings."""
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import scratch_reap as SR
+    seen = {"pool_clones": 10, "pool_clones_cap": 16, "pool_gb": 41.71, "pool_floor_margin_gb": -3.09,
+            "rm_scratch_clones": 34, "rm_scratch_gb": 89.06, "refused_gb": 14.11, "root_disk_pct": 74.9}
+    for phase, extra in (("start", {}), ("end", {"rm_scratch_left": 0})):
+        m = dict(seen, **extra)
+        for case, over in (("under the disk floor (02:00Z: -3.09)", {}),
+                           ("over the pool cap", {"pool_clones": 17}),
+                           ("with no pool reading", {"pool_clones": None, "pool_clones_cap": None, "pool_gb": None,
+                                                     "pool_floor_margin_gb": None})):
+            got = [p for p in SR.judge_sanity(phase, dict(m, **over)) if p.startswith("pool_")]
+            check(got == [], "%s: the pool %s is ops_watch disk.pool_breach's to decide, not a cleaner line: %s"
+                  % (phase, case, got))
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if "--at" in argv:
@@ -87,6 +108,7 @@ def main(argv=None) -> int:
     for key in dangers:
         check(key in keys, "_dangers entry %s has a line (a danger with no line is stale text)" % key)
     young_pile(d)
+    pool_belongs_to_pool_breach()
     print("selftest_scratch_reap_sanity_dangers: %s" % ("FAIL %d" % len(FAILS) if FAILS else "PASS"))
     return 1 if FAILS else 0
 

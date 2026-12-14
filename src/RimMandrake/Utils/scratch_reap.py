@@ -4164,14 +4164,8 @@ def judge_sanity(phase: str, m: dict) -> list[str]:
     """-> every line this reading is over, by the limits of that end of the run. No reading is a problem, never a pass."""
     lim = sanity_limits()[phase]
     out = []
-    if m.get("pool_clones") is None:
-        out.append("pool_clones: no reading")
-    elif m["pool_clones"] > m["pool_clones_cap"]:
-        out.append(f"pool_clones {m['pool_clones']} over the pool cap {m['pool_clones_cap']}")
-    if m.get("pool_floor_margin_gb") is None:       # the pool's GB line is the disk floor (scratch_clone.pool_admit)
-        out.append("pool_floor_margin_gb: no reading")
-    elif m["pool_floor_margin_gb"] < 0:
-        out.append(f"pool_floor_margin_gb {m['pool_floor_margin_gb']}: under the pool's disk floor")
+    # The pool's count cap and disk floor are readings here: ops_watch disk.pool_breach decides them live, and judging
+    # them again rang three alarms on one dip (2026-12-14 00:40Z; OPS_SCRATCH_DIRT_MEASURE_AT_START_SANF).
     for key, line in lim.items():
         if m.get(key) is None:
             out.append(f"{key}: no reading")

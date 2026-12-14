@@ -196,11 +196,12 @@ def _run_sanity(td: Path):
     check(run_heard() == [], "a clean state is silent at both ends")
     check(json.loads((sd / "last_run.json").read_text()).get("oldest_h") is not None, "the record carries its oldest item")
 
-    # no reading is a problem, never a pass
-    R.pool_measures = lambda: dict(POOL, pool_clones=None)
-    check("pool_clones: no reading" in R.judge_sanity("start", R.measure(time.time(), [], {})), "no pool reading is a problem")
+    # the pool's cap and floor are readings here; ops_watch disk.pool_breach decides them
+    # (selftest_scratch_reap_sanity_dangers.py pool_belongs_to_pool_breach)
     R.pool_measures = lambda: dict(POOL, pool_clones=11)
-    check(any("over the pool cap" in p for p in R.judge_sanity("start", R.measure(time.time(), [], {}))), "over the pool cap")
+    m = R.measure(time.time(), [], {})
+    check(m["pool_clones"] == 11 and not any(p.startswith("pool_") for p in R.judge_sanity("start", m)),
+          "the pool count is read into the record and judged by no cleaner line")
     R.pool_measures = lambda: dict(POOL)
     (td / "rm_scratch" / "BENCH" / "c" / ".git" / "objects").mkdir(parents=True)
     limits(lim, rm_scratch_clones=0)
