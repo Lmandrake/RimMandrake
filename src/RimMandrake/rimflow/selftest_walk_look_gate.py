@@ -454,6 +454,8 @@ def t_the_unit_lands_what_it_saw():
              ("NOT READY", 1, None, "NOT READY WalkGate on ArchSmall: list: a needed mod is not installed: X",
               ["NOT READY WalkGate on ArchSmall: list: a needed mod is not installed: X"]),
              ("COULD NOT LOOK", 2, None, "NOT READY WalkGate on ArchSmall: look: COULD NOT LOOK: no judge", []),
+             ("COULD NOT LOOK", 2, {"state": "READY", "lines": []},
+              "NOT READY WalkGate on ArchSmall: look: COULD NOT LOOK: staging failed", []),
              ("COULD NOT LOOK", 0, {"state": "NOT READY", "lines": []}, "READY?", None)]
     for k, (want, rc, look, last, lines) in enumerate(cases):
         landed, staged = [], []
