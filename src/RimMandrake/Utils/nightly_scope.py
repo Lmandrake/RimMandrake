@@ -126,8 +126,9 @@ def refresh_clone(clone, origin):
     return None
 
 
-def run(root=REPO, clone=None, origin=None, runner=subprocess.run, out=sys.stdout, remainder=False):
-    """The nightly sweep (or --remainder, the weekly remainder pass). -> exit code."""
+def run(root=REPO, clone=None, origin=None, runner=subprocess.run, out=sys.stdout, remainder=False, line_reader=None):
+    """The nightly sweep (or --remainder, the weekly remainder pass). -> exit code. line_reader: a stand-in for
+    nightly_room.line_env."""
     if not remainder and not tests_for(root)["tests"]:
         print(nothing_line(), file=out, flush=True)
         return 0
@@ -141,6 +142,15 @@ def run(root=REPO, clone=None, origin=None, runner=subprocess.run, out=sys.stdou
         return 1
     env = dict(os.environ)
     env["PATH"] = os.path.expanduser("~/.local/bin") + os.pathsep + env.get("PATH", "")
+    # nightly_yields_to_the_machine_line: the runner is a test process and reads only fixture settings, so the live
+    # launch line is read here and handed down
+    import nightly_room
+    line, why = (line_reader or nightly_room.line_env)()
+    if line is None:
+        print("nightly room: the machine's line could not be read (%s); the sweep runs on its own bound" % why,
+              file=out, flush=True)
+    else:
+        env[nightly_room.ENV] = line
     argv = [sys.executable, os.path.join(clone, "src", "RimMandrake", "Utils", "run_selftests.py"), "--nightly"]
     if remainder:
         argv.append("--remainder")

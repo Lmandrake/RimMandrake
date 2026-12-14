@@ -3749,6 +3749,43 @@ def t_nightly_yields_to_the_machine_line():
     sampling = NR.Yield(read=slow_read, cfg=cfg, clock=lambda: now[0], out=io.StringIO())
     ok(sampling.enter(None), "the fixture starts one door check before the load sample")
     ok(not sampling.enter(100.0) and sampling.live == 1, "a load sample crossing the deadline admits no check")
+    # the line comes from the store through nightly_scope, never from the runner's own (fixture) settings: 2026-12-14
+    # 4:01 AM PST the first hand sweep held at a line of 14 (the fixture's 1.0 per core) while the store said 17.5
+    with mock.patch.dict(os.environ, {NR.ENV: ""}):
+        blind = NR.Yield(read=lambda: under, out=io.StringIO())
+        got = blind.reading()
+        ok(got[0] is None and NR.ENV in got[1] and blind.may_start(3),
+           "with no line handed down the yield could not look and the sweep runs on its own bound: %s" % (got,))
+    with mock.patch.dict(os.environ, {NR.ENV: json.dumps({"machine_load_per_core": 1.25, "load_per_run": 2})}):
+        ok(NR.Yield(read=lambda: under, out=io.StringIO()).reading()[0] is True
+           and NR.Yield(read=lambda: near, out=io.StringIO()).reading()[0] is False,
+           "the yield reads the line handed down in %s" % NR.ENV)
+    store = {"ticket_lane.machine_load_per_core": 1.25, "ticket_lane.load_per_run": 2.0}
+    text, why = NR.line_env(setting=store.__getitem__)
+    ok(text is not None and json.loads(text) == {"machine_load_per_core": 1.25, "load_per_run": 2.0},
+       "line_env reads both numbers from the store: %s %s" % (text, why))
+    ok(NR.line_env(setting=lambda name: {}[name])[0] is None, "a store that cannot be read is no line")
+    import nightly_scope as NS
+    seen = []
+    with mock.patch.object(NS, "refresh_clone", return_value=None):
+        quiet(NS.run, ROOT, clone=os.path.join(TMP, "nightly_clone"), origin="/nonexistent", remainder=True,
+              runner=lambda argv, **kw: seen.append(kw["env"].get(NR.ENV)) or types.SimpleNamespace(returncode=0),
+              line_reader=lambda: ('{"machine_load_per_core": 1.25, "load_per_run": 2.0}', None))
+    ok(seen and seen[0] and json.loads(seen[0])["machine_load_per_core"] == 1.25,
+       "nightly_scope.run hands the store's line to the runner: %s" % seen)
+    # the log: a floor start says nothing; a hold and its end are said at most once a SAY_S
+    log = io.StringIO()
+    t = [0.0]
+    box2 = {"r": near}
+    y3 = NR.Yield(read=lambda: box2["r"], cfg=cfg, clock=lambda: t[0], out=log)
+    for i in range(6):
+        y3.may_start(0)
+        y3.may_start(1)
+        t[0] += NR.READ_S
+        box2["r"] = under if i % 2 else near
+        y3.may_start(1)
+        t[0] += NR.READ_S
+    ok(log.getvalue().count("\n") <= 2, "a flapping line says at most a hold and its end per SAY_S: %r" % log.getvalue())
     # wiring: the mod pool asks the shared yield only in a nightly; the door phase of a nightly runs one at a time at
     # the line
     held = NR.Yield(read=lambda: near, cfg=cfg, out=io.StringIO(), poll_s=0.05)

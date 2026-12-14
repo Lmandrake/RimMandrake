@@ -13,7 +13,7 @@ ejection of a break: the revert, its landing, the ejection setting and record), 
 of `src/RimMandrake/Utils/publish.py` (`door_checks`, `_run_tree_checks`, `_take_lane`), `src/RimMandrake/Utils/treecheck_slots.py`
 (`Gate.take` deadline), `src/RimMandrake/Utils/run_selftests.py` (the nightly), `src/RimMandrake/Utils/nightly_room.py`
 (the nightly's yield to the machine line), `src/RimMandrake/Utils/nightly_scope.py`
-(`run --remainder`), `src/RimMandrake/Utils/known_reds.py` (the weekly remainder route), the weekly parts of
+(`run --remainder`, and the hand-down of the machine line), `src/RimMandrake/Utils/known_reds.py` (the weekly remainder route), the weekly parts of
 `src/RimMandrake/Utils/ops_watch.py` (`nightly_news`, `red_groups`, `RerunGate`), `src/RimMandrake/rimflow/red_dispatch.py`
 (`night_details`), `src/RimMandrake/Utils/seat_sync.py` (the
 runner clone's sync), and the units `rm-tip-check.{service,timer}`, `rm-selftests-weekly.{service,timer}` and, on SteveDesktop,
@@ -455,10 +455,12 @@ A check holds a place inside a budget by its record: real catches per second of 
   one check of its own running always, so it moves. It starts a second or later check, a door check or a mod test, only
   while the machine load (`machine_line.read_local`: the larger of the 1 and 5 minute averages) plus the room of one
   launch (`ticket_lane.load_per_run`) is under the launch line (`machine_line.line_of`: `ticket_lane.machine_load_per_core`
-  times the cores). So a launch of mod work still fits beside the sweep. A load or a setting that cannot be read is said
-  once in the log, and the sweep runs on its own bound. A door check that waits for room past the hour is deferred like
-  any check the hour left out, and goes to the weekly remainder pass. A held sweep says so in its log at most every
-  `nightly_room.SAY_S`, and says when it starts more again. Before this, on 2026-12-14 at 3:30 AM PST, the sweep ran six
+  times the cores). So a launch of mod work still fits beside the sweep. The two numbers are read from the control store
+  by `nightly_scope.run`, which is no test process, and handed to the runner in `RM_NIGHTLY_LINE`: the runner is a test
+  process, and its own settings reads get the frozen fixture (1.0 per core; the first hand sweep of 2026-12-14 held at a
+  line of 14 while the store said 17.5). A load or a line that cannot be read is said once in the log, and the sweep
+  runs on its own bound. A hold and its end are said at most once a `nightly_room.SAY_S`. A door check that waits for room past the hour is deferred like
+  any check the hour left out, and goes to the weekly remainder pass. Before this, on 2026-12-14 at 3:30 AM PST, the sweep ran six
   checks at once in `rm-harness.slice` and used 7.1 of Archmagi's 13.3 busy CPUs in one minute (cgroup `cpu.stat`); the
   machine load stayed over its line of 17.5 from 3:06 AM, and the Gemini fix runs of GimmeSomeSlack and Pyrelands read
   `whole_job_queued` for about an hour. The unit's own `CPU:` line (about 3 to 4 min) counts only the runner: each

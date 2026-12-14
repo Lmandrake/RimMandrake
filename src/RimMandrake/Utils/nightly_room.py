@@ -15,7 +15,14 @@ a launch of mod work still fits beside the sweep.
     Yield().enter(deadline) -> bool        a door-check thread's wait for its turn (False: the deadline came first)
     Yield().leave()                        that thread's check ended
     room(reading, cfg) -> (True|False|None, why)   pure: None is could not look (said once; the sweep runs on its own bound)
+    line_env(setting=None) -> (text, None) | (None, why)   nightly_scope.run's reading of the live line, handed down in ENV
+
+The runner (run_selftests.py) is a test process (test_process.under_test), so every settings read inside it gets the
+frozen fixture (1.0 per core, not the store's value): read 2026-12-14 4:01 AM PST, the first hand sweep held at a line
+of 14 while the store said 17.5. So nightly_scope.py, which is no test process, reads the store and hands the two
+numbers down in ENV; the Yield reads only ENV (or a cfg its caller gives).
 """
+import json
 import math
 import os
 import sys
@@ -30,6 +37,30 @@ READ_S = 15
 POLL_S = 5
 # budget: danger=a held sweep that fills its log; ends no work: it says it is held at most this often
 SAY_S = 300
+ENV = "RM_NIGHTLY_LINE"         # {"machine_load_per_core": x, "load_per_run": y}, from the control store
+
+
+def line_env(setting=None):
+    """-> (the ENV text, None), or (None, why) when the store cannot be read. setting: a stand-in for
+    control_settings.setting. Call it outside a test process (nightly_scope.run): inside one it reads fixtures."""
+    try:
+        get = setting or _ml()._store_settings().setting
+        cfg = {"machine_load_per_core": get("ticket_lane.machine_load_per_core"),
+               "load_per_run": get("ticket_lane.load_per_run")}
+    except Exception as e:  # noqa: BLE001 - a store that cannot be read is said; the sweep runs on its own bound
+        return None, "the control store could not be read: %s: %s" % (type(e).__name__, e)
+    return json.dumps(cfg), None
+
+
+def _env_cfg():
+    """-> the line handed down in ENV. Raises ValueError with the cause when it is absent or not an object."""
+    text = os.environ.get(ENV, "").strip()
+    if not text:
+        raise ValueError("no line was handed down in %s (nightly_scope.run sets it)" % ENV)
+    cfg = json.loads(text)
+    if not isinstance(cfg, dict):
+        raise ValueError("%s holds %r, not an object" % (ENV, text))
+    return cfg
 
 
 def room(reading, cfg):
@@ -58,8 +89,8 @@ def _ml():
 
 
 class Yield:
-    """One sweep's yield to the machine line. read: a stand-in for machine_line.read_local; cfg: a stand-in for
-    machine_line.lane_cfg(); clock: a stand-in for time.monotonic. Thread-safe."""
+    """One sweep's yield to the machine line. read: a stand-in for machine_line.read_local; cfg: the line (default: the
+    one handed down in ENV); clock: a stand-in for time.monotonic. Thread-safe."""
 
     def __init__(self, read=None, cfg=None, clock=time.monotonic, out=None, poll_s=POLL_S):
         self._read, self._cfg, self.clock, self.poll_s = read, cfg, clock, poll_s
@@ -67,7 +98,7 @@ class Yield:
         self._lock = threading.Lock()
         self.live = 0                   # the door checks of this sweep inside enter/leave
         self._at, self._room = None, (None, None)
-        self._held_since, self._said_at, self._blind_said = None, None, False
+        self._held_since, self._said_at, self._blind_said, self._hold_said = None, None, False, False
         self.held_s = 0.0               # seconds this sweep ran narrower than its pool because the machine was at its line
 
     def _say(self, text):
@@ -80,7 +111,7 @@ class Yield:
             return self._room
         try:
             ML = _ml()
-            cfg = self._cfg if self._cfg is not None else ML.lane_cfg()
+            cfg = self._cfg if self._cfg is not None else _env_cfg()
             got = room((self._read or ML.read_local)(), cfg)
         except Exception as e:  # noqa: BLE001 - a reader that broke could not look; the sweep goes on on its own bound
             got = None, "%s: %s" % (type(e).__name__, e)
@@ -90,7 +121,6 @@ class Yield:
     def _free(self, own_live):
         """-> True when one more check may start beside own_live of this sweep's own."""
         if own_live <= 0:
-            self._release()
             return True                 # the floor: the sweep always keeps one check running, so it moves
         free, why = self.reading()
         if free is None:
@@ -106,16 +136,19 @@ class Yield:
         if self._held_since is None:
             self._held_since = now
         if self._said_at is None or now - self._said_at >= SAY_S:
-            self._said_at = now
+            self._said_at, self._hold_said = now, True
             self._say("holds at %d running: %s" % (own_live, why))
         return False
 
     def _release(self):
+        """A reading with room ends a hold; its end is said only when its start was (at most two lines a SAY_S)."""
         if self._held_since is not None:
             held = self.clock() - self._held_since
             self.held_s += held
-            self._held_since, self._said_at = None, None
-            self._say("starts more again after %d s held" % held)
+            self._held_since = None
+            if self._hold_said:
+                self._hold_said = False
+                self._say("starts more again after %d s held" % held)
 
     def may_start(self, own_live):
         """The mod-test pool's question: may one more test start beside own_live running ones?"""
