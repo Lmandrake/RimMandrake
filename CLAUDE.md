@@ -290,6 +290,10 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 - Name ArchBig, ArchSmall, Steve1, Steve2, and Steve3 explicitly, send work to any free game, and never write "waiting for the live game". Full text: `design/RimMandrake/standing_rulings.md` §There are several live games; a busy game is not a reason to wait.
 
+### A saved test map stands until a reason changes it
+
+- Load each mod's standing save for its live tests, and rebuild or change it only for a reason of the closed list (`range_saves.py saves`). Full text: `design/RimMandrake/standing_rulings.md` §A saved test map stands until a reason changes it.
+
 ### The bridge is passed through one file
 
 - Claim each game's bridge only through `game_lock.py` or `rimflow bridge`, obeying OWNER holds. Full text: `design/RimMandrake/standing_rulings.md` §The bridge is passed through one file.

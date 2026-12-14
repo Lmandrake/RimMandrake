@@ -340,6 +340,31 @@
 - Checked by: `src/RimMandrake/rimflow/selftest_game_names.py` and `src/RimMandrake/rimflow/selftest_game_names_prose.py`.
 - Root line: `CLAUDE.md` §There are several live games.
 
+## A saved test map stands until a reason changes it
+
+- Every mod under development keeps the maps of its live tests as saved games. Each rehearsal and visit of the quiet
+  range loads the standing save (`range_live.py`); a mod whose scenes are not on the range yet keeps its sitting's keeper
+  saves as standing saves (`range_saves.py adopt`). A test that loads the same map reads the same cast and
+  ground each time, so a failure can be checked again without the random number generator or a new event changing it,
+  and a person can load the map later to look.
+- A standing save is rebuilt or changed only for a reason of a closed list (`range_saves.REASONS`): the save fails to
+  load or logs a load error; its null run or quiet scan names an interferer; a change moves the place of a bay that
+  exists (name the bay), or a new bay has no room; a mod the save records is not loaded. A change of scene code, a def,
+  the plan or the shared harness is no reason.
+- A new or changed scene stages its own bay into the loaded save, and the save is written again; no other bay is staged
+  again. Each change writes a record: reason, evidence, what changed, who.
+- The record is `design/concepts/<Mod>/version/range_saves.json`: each save with its path, game, build, bays (place
+  name, landmark, the revision that last staged it), last null and last scan. A copy of each standing save goes to
+  ArchBig's saves folder (`range_saves.py copy <Mod> --to ArchBig`) so the user can load it.
+- `report_cards.py live-gate` refuses a live scene read of a mod under development that has no standing save, with the
+  REPAIR that makes one; `python3 src/RimMandrake/Utils/range_saves.py saves` lists each such mod with its saves or
+  NONE. Scan a save before a round with `range_saves.py scan <Mod> --record`; a mitigation it names is applied to a save
+  only with a change record.
+- Scope: every live scene of a mod under development, the quiet range, and every keeper save a sitting makes.
+- Checked by: `src/RimMandrake/Utils/selftest_range_saves.py`. Page: `design/specs/2026-12-10-quiet-range/boundary.md`
+  §Standing saves.
+- Root line: `CLAUDE.md` §A saved test map stands until a reason changes it.
+
 ## The bridge is passed through one file
 
 - One process drives each game at a time for attributability, coordinated through that game's driver lock file (`design/specs/2026-11-21-one-game-lock/boundary.md`):

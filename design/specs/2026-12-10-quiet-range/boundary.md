@@ -3,11 +3,12 @@
 Item: RIMMANDRAKE_BUILD_QUIET_TEST_MAPS_SAVED_AFTER_REHEARSAL.
 Design: ../2026-12-10-lean-live-visits/design.md, Parts A and B.
 Code: `src/RimMandrake/Utils/scene_range.py`, `src/RimMandrake/Utils/range_live.py`,
+`src/RimMandrake/Utils/range_saves.py`, `src/RimMandrake/Utils/save_scan.py`,
 `src/RimMandrake/Utils/prove_quiet_range.py`, `src/RimMandrake/Utils/stage_map.py` and
 `src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchRangeTools.cs`,
 `design/specs/2026-12-10-quiet-range/boundary.md`.
 Gate: `src/RimMandrake/rimflow/report_cards.py`.
-Tests: `src/RimMandrake/Utils/selftest_scene_range.py`.
+Tests: `src/RimMandrake/Utils/selftest_scene_range.py`, `src/RimMandrake/Utils/selftest_range_saves.py`.
 
 Offline simulation: yes for the layout, null comparison, fingerprints and record reader;
 no for a real save, the null interval or scene staging. A fake driver proves the Python
