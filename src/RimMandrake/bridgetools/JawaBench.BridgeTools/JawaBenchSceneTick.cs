@@ -287,7 +287,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "start: more tracks, a JSON object name -> probe.")] string tracks = null,
             [ToolParameter(Description = "start: Normal, Fast, Superfast or Ultrafast.")] string speed = "Normal")
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string a = (action ?? "").Trim().ToLowerInvariant();

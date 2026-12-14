@@ -397,7 +397,7 @@ namespace JawaBench.BridgeTools
             object game;
             try
             {
-                var t = ctx.MainThread.InvokeAsync<object>(() => GameBlock(), cancellationToken);
+                var t = ctx.OnMain<object>(() => GameBlock(), cancellationToken);
                 var done = await Task.WhenAny(t, Task.Delay(5000, cancellationToken)).ConfigureAwait(false);
                 game = done == t ? await t.ConfigureAwait(false) : new { available = false, why = "the main thread did not answer within 5 s" };
             }

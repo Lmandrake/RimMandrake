@@ -74,7 +74,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "kind=trader: the faction defName that makes the stock; default the first faction that uses this trader kind, else none.")]
             string faction = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -175,7 +175,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cell Z.")] int z = -1,
             [ToolParameter(Description = "Rotation: north/east/south/west, n/e/s/w, or 0-3. Default north.")] string rot = "north")
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err;
@@ -252,7 +252,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Or a ThingID; its def (the inner def of a minified thing) is read.")] string thing = null,
             [ToolParameter(Description = "read | reset (this def's record) | reset_all (every record; def optional).", DefaultValue = "read")] string action = "read")
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null || Find.AnalysisManager == null) return Fail("No game loaded.");
@@ -368,7 +368,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Read only: report the rows and fill nothing.")] bool dryRun = false,
             [ToolParameter(Description = "How many more runs a repeat-count process may make from now (its target becomes made + runs). 0 leaves its count as it is.")] int runs = 0)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (runs < 0) return Fail("runs must be 0 or more (got " + runs + ").");
@@ -519,7 +519,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Comma-separated pawn ids (colonists and pack animals).")] string pawns = null,
             [ToolParameter(Description = "Comma-separated ids of the things to load.")] string things = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -556,7 +556,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Comma-separated ids of the things to load.")] string things = null,
             [ToolParameter(Description = "The world tile to travel to (e.g. the home map's tile).")] int destTile = -1)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -620,7 +620,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "PassDoors (default), NoPassClosedDoors or NoPassClosedDoorsOrWater.")]
             string mode = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err;

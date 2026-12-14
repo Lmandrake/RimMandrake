@@ -153,7 +153,7 @@ namespace JawaBench.BridgeTools
                 .Split(new[] { ',', ';', '\n' }, StringSplitOptions.RemoveEmptyEntries)
                 .Select(q => q.Trim()).Where(q => q.Length > 0).ToList();
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
@@ -316,7 +316,7 @@ namespace JawaBench.BridgeTools
                     readTheDefNotTheInstance = true,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // One stat, read off the DEF, as the {value, explicitInDef} pair every row

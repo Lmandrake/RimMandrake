@@ -225,7 +225,7 @@ namespace JawaBench.BridgeTools
         {
             if (count < 1 || count > FwMaxPulses)
                 return Fail("count must be 1-" + FwMaxPulses + " (got " + count + "). Nothing was run.");
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = FwResolveMap(mapId, out string merr);
                 if (map == null) return Fail(merr);
@@ -320,7 +320,7 @@ namespace JawaBench.BridgeTools
                     ticksBefore,
                     ticksGame = ticksAfter
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -355,7 +355,7 @@ namespace JawaBench.BridgeTools
         {
             if (w < 1 || h < 1) return Fail("w and h must both be >= 1 (got " + w + "x" + h + ").");
             if ((long)w * h > FwMaxRectCells) return Fail("rect " + w + "x" + h + " exceeds the " + FwMaxRectCells + "-cell cap.");
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = FwResolveMap(mapId, out string merr);
                 if (map == null) return Fail(merr);
@@ -421,7 +421,7 @@ namespace JawaBench.BridgeTools
                     overflowDestroyedTotal = (float)type.GetProperty("OverflowDestroyedTotal").GetValue(comp),
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -452,7 +452,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Map uniqueID; -1 (default) = the current map.", DefaultValue = -1)]
             int mapId = -1)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = FwResolveMap(mapId, out string merr);
                 if (map == null) return Fail(merr);
@@ -586,7 +586,7 @@ namespace JawaBench.BridgeTools
                     },
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

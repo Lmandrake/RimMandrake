@@ -611,7 +611,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "The condition tree as JSON (one node).")] string tree = null,
             [ToolParameter(Description = "Map uniqueID to pin every spatial probe to. -1 = current map.")] int mapId = -1)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null || Find.Maps == null) return Fail("No game loaded.");
@@ -630,7 +630,7 @@ namespace JawaBench.BridgeTools
                 res["evalMs"] = sw.Elapsed.TotalMilliseconds;
                 res["ticksGame"] = (double)TicksGameSafe();
                 return res;
-            });
+            }, cancellationToken);
         }
     }
 }

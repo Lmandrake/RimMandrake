@@ -5,10 +5,10 @@ The defect: rimworld/execute_debug_action opened a debug action's FloatMenu ('Ta
 liquid)'), and it was gone before the next bridge call, so its options could never be read or picked. The fix is the
 companion tool jawa/debug_action_menu, whose whole point is that the action runs, the menu is read and the option is
 picked in ONE main-thread slice - no frame passes in which the menu can vanish. A refactor that splits that slice (a
-second InvokeAsync, or the read moved after it) silently brings the bug back, so this pins it from the source:
+second ctx.OnMain, or the read moved after it) silently brings the bug back, so this pins it from the source:
 
   * the tool is declared, GM-classed (debug-invoke family) and on the must-be-off-in-campaign tripwire;
-  * its body holds exactly ONE MainThread.InvokeAsync, and the action invoke, the FloatMenu read and the option's
+  * its body holds exactly ONE ctx.OnMain (the main-thread door, JawaBenchMainQueue.cs), and the action invoke, the FloatMenu read and the option's
     action all sit inside that lambda; a menu left standing is pinned (vanishIfMouseDistant false);
   * the live proof's constants name the two real FlowWorks debug actions, and its inspect-string parser reads the
     FlowWorks key text (Languages/English/Keyed/LiquidTank_Keys.xml) correctly, full and part-full;
@@ -57,9 +57,9 @@ def main():
     body_m = re.search(r"public static async Task<object> DebugActionMenu\((.*)", tool_src, re.S)
     body = body_m.group(1) if body_m else ""
     check(bool(body), "tool_method_found")
-    n_hops = body.count("MainThread.InvokeAsync")
+    n_hops = body.count("ctx.OnMain")
     check(n_hops == 1, "exactly_one_main_thread_slice", n_hops)
-    hop = body.find("MainThread.InvokeAsync")
+    hop = body.find("ctx.OnMain")
     inv = body.find("method.Invoke(null, null)")
     read_menu = body.find("OfType<FloatMenu>()", inv if inv >= 0 else 0)
     pick = body.find("chosen.action()")

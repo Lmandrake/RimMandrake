@@ -123,7 +123,7 @@ namespace JawaBench.BridgeTools
                 return Fail("A thing tick timing session is already running; one at a time (the timers are shared).");
             try
             {
-                object setup = await ctx.MainThread.InvokeAsync(() =>
+                object setup = await ctx.OnMain(() =>
                 {
                     if (Current.Game == null || Find.CurrentMap == null) return Fail("No current map.");
                     MethodInfo m = typeof(Thing).GetMethod("DoTick", BindingFlags.Public | BindingFlags.Instance, null, Type.EmptyTypes, null);
@@ -150,7 +150,7 @@ namespace JawaBench.BridgeTools
                     startTick = Find.TickManager.TicksGame;
                     JawaBenchThingTickTimer.Armed = patched;
                     return null;
-                });
+                }, cancellationToken);
                 if (setup != null) return setup;
 
                 string waitEnded = "not armed";
@@ -160,7 +160,7 @@ namespace JawaBench.BridgeTools
                     waitEnded = ended;
                 }
 
-                return await ctx.MainThread.InvokeAsync(() =>
+                return await ctx.OnMain(() =>
                 {
                     JawaBenchThingTickTimer.Armed = false;
                     if (Current.Game == null || Find.TickManager == null || JawaBenchThingTickTimer.Target == null || !Find.Maps.Contains(JawaBenchThingTickTimer.Target))
@@ -202,13 +202,13 @@ namespace JawaBench.BridgeTools
                         defs = rows.Take(Math.Max(1, top)).ToList(),
                         spikes,
                     };
-                });
+                }, cancellationToken);
             }
             finally
             {
                 JawaBenchThingTickTimer.Armed = false;
                 JawaBenchThingTickTimer.Target = null;
-                try { await ctx.MainThread.InvokeAsync(() => { new Harmony(JawaBenchThingTickTimer.HarmonyId).UnpatchAll(JawaBenchThingTickTimer.HarmonyId); return 0; }); }
+                try { await ctx.OnMainEvenIfCancelled(() => { new Harmony(JawaBenchThingTickTimer.HarmonyId).UnpatchAll(JawaBenchThingTickTimer.HarmonyId); return 0; }); }
                 catch (Exception e) { try { Log.Warning("[JawaBench] thing_tick_timing could not unpatch its timer: " + e.GetType().Name + ": " + e.Message); } catch { } }
                 Interlocked.Exchange(ref JawaBenchThingTickTimer.Busy, 0);
             }

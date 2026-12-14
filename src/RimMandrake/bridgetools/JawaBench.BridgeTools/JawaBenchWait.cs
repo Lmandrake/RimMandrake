@@ -23,7 +23,7 @@ namespace JawaBench.BridgeTools
             var wall = Stopwatch.StartNew();
             var deadlineClock = clock ?? wall;
             long budgetMs = (long)timeoutSeconds * 1000;
-            var sample = await ctx.MainThread.InvokeAsync(() => Read(), cancellationToken).ConfigureAwait(false);
+            var sample = await ctx.OnMain(() => Read(), cancellationToken).ConfigureAwait(false);
             var previous = sample;
             var pausedDuringWait = sample.paused;
             var polls = 0;
@@ -43,7 +43,7 @@ namespace JawaBench.BridgeTools
                 await Task.Delay((int)Math.Min(pollMs, leftMs), cancellationToken).ConfigureAwait(false);
                 polls++;
                 previous = sample;
-                sample = await ctx.MainThread.InvokeAsync(() =>
+                sample = await ctx.OnMain(() =>
                 {
                     onPoll?.Invoke();
                     return Read();

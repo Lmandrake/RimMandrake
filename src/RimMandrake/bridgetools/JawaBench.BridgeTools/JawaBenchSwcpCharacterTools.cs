@@ -205,7 +205,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Only include characters that have been drawn/tracked at least once this game (a UniqueCharacter entry exists). Default false = list every authored CharacterDef.")]
             bool trackedOnly = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
@@ -281,7 +281,7 @@ namespace JawaBench.BridgeTools
                     characters = rows,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -321,7 +321,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(character))
                 return Fail("Give 'character' - a SWCP CharacterDef defName. jawa/swcp_character_roster lists them.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; Map map = MapOrNull(out err);
@@ -435,7 +435,7 @@ namespace JawaBench.BridgeTools
                     moved,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

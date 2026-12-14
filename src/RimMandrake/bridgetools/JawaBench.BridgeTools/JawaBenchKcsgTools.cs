@@ -131,7 +131,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "tiled/symbol: cell 'x,z'.")]
             string point = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -300,7 +300,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return Fail("layoutType must be 'structure', 'settlement', 'tiled' or 'symbol'.");
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -321,7 +321,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Landing cell 'x,z'. Required.")]
             string point = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -352,7 +352,7 @@ namespace JawaBench.BridgeTools
                 catch (Exception e) { return Fail("GenSpawn.Spawn threw " + e.GetType().Name + ": " + e.Message); }
 
                 return new { success = true, defName = layoutDef.defName, at = new { x = cell.x, z = cell.z }, thingId = thing.ThingID, ticksGame = TicksGameSafe() };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -374,7 +374,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Must be true: the reset zeroes every research project of the loaded save and cannot be undone.")] bool confirm = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Find.ResearchManager == null) return Fail("No active ResearchManager - is a game loaded?");
@@ -385,7 +385,7 @@ namespace JawaBench.BridgeTools
                 catch (Exception e) { return Fail("ResetAllProgress threw " + e.GetType().Name + ": " + e.Message); }
 
                 return new { success = true, projectsResetCount = count, ticksGame = TicksGameSafe() };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

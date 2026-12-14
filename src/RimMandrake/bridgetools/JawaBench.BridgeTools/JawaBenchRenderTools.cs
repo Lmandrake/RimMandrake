@@ -82,7 +82,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Skip GenConstruct.CanPlaceBlueprintAt and spawn regardless of what it says.")]
             bool ignoreValidity = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string merr;
@@ -161,7 +161,7 @@ namespace JawaBench.BridgeTools
                     placementCheck = new { accepted = check.Accepted, reason = check.Reason },
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -191,7 +191,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Pawn id/name to credit as the worker who finished it. Required - CompleteConstruction NREs on null.")]
             string worker = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -244,7 +244,7 @@ namespace JawaBench.BridgeTools
                     resultThings,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>jawa/power_net's `net` block; null when unconnected. Shared with
@@ -294,7 +294,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Set CompPowerTrader.PowerOn on THIS building. Omit to only read.")]
             bool? forcePowerOn = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -337,7 +337,7 @@ namespace JawaBench.BridgeTools
                     energyOutputPerTick = trader != null ? (float?)trader.EnergyOutputPerTick : null,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -361,7 +361,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Suppress the level-change notification/signal.")]
             bool silent = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -395,7 +395,7 @@ namespace JawaBench.BridgeTools
                     changed = beforeLevel != afterLevel,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -475,7 +475,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Anomaly Knowledge amount passed to CompStudiable.Study. Default 0 (let the comp's own rate apply).")]
             float anomalyKnowledgeAmount = 0f)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -545,7 +545,7 @@ namespace JawaBench.BridgeTools
                     },
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -577,7 +577,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Show the player the 'colony abandoned/map removed' notification.")]
             bool notifyPlayer = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -640,7 +640,7 @@ namespace JawaBench.BridgeTools
                     mapCountAfter = countAfter,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -692,7 +692,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "kind=xenotype, mode=save: XenotypeIconDef defName. Omit for the default icon.")]
             string iconDef = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -862,7 +862,7 @@ namespace JawaBench.BridgeTools
                     loaded,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -897,7 +897,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Call PortraitsCache.SetDirty(pawn) first to bypass the ~1s cache.")]
             bool forceDirty = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -941,7 +941,7 @@ namespace JawaBench.BridgeTools
                     fileSizeBytes = size,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -972,7 +972,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "mode=dump: absolute output folder.")]
             string folder = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -1039,7 +1039,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return Fail("mode must be 'refresh' or 'dump', got '" + mode + "'.");
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -1071,7 +1071,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "mode=set: target temperature in °C. mode=push: energy to add (negative to remove).")]
             float value = 0f)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string merr;
@@ -1129,7 +1129,7 @@ namespace JawaBench.BridgeTools
                     directRoom = direct != null ? (object)new { id = direct.ID, temperature = direct.Temperature } : null,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -1157,7 +1157,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Comma-separated StatDef defNames.")]
             string stats = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -1223,7 +1223,7 @@ namespace JawaBench.BridgeTools
                     refused,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

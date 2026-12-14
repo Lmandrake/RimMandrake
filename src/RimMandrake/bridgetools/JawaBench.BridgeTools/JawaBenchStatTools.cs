@@ -95,7 +95,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cap on returned rows when 'stats' is empty. Default 60. Named stats are never capped.")]
             int limit = 60)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -208,7 +208,7 @@ namespace JawaBench.BridgeTools
                     readTheInstance = true,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -250,7 +250,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cap on distinct rooms returned. Default 40.")]
             int limit = 40)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var map = Find.CurrentMap;
@@ -360,7 +360,7 @@ namespace JawaBench.BridgeTools
                     recomputedNotCached = true,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -429,7 +429,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cap on stat rows per thing when 'stats' is empty. Default 40. Named stats are never capped.")]
             int limit = 40)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -683,7 +683,7 @@ namespace JawaBench.BridgeTools
                     readTheInstance = true,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

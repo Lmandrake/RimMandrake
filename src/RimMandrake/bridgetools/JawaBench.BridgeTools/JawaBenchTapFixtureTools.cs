@@ -52,7 +52,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "arm: comma list of names let through; empty = hold every call.")] string allow = "",
             [ToolParameter(Description = "release: why, for the gate's own record.")] string why = "released by jawa/scene_gate")
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 string a = (action ?? "").Trim().ToLowerInvariant();
                 long t = TicksGameSafe();
@@ -70,7 +70,7 @@ namespace JawaBench.BridgeTools
                 }
                 if (a == "state") return new { success = true, action = a, summary = JawaBenchGates.Summary(), ticksGame = t };
                 return Fail("action must be arm, release or state, not '" + action + "'");
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -99,7 +99,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "fire_attach: fire size.")] float size = 0.5f,
             [ToolParameter(Description = "reserve_unforced: the claimant pawn (ThingID or id number); thingId is the target.")] string pawnId = "")
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 string a = (action ?? "").Trim().ToLowerInvariant();
                 long t = TicksGameSafe();
@@ -189,7 +189,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return Fail("action must be unpatch, quest_add_again, fire_attach, explode or reserve_unforced, not '" + action + "'");
-            });
+            }, cancellationToken);
         }
 #endif
     }

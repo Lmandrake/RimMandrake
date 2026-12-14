@@ -17,6 +17,7 @@ sys.path.insert(0, str(HERE.parent / "Utils"))
 CS = HERE / "JawaBench.BridgeTools"
 CORE = CS / "JawaBenchWaitCore.cs"
 WAITER = CS / "JawaBenchWait.cs"
+MAIN_QUEUE = CS / "JawaBenchMainQueue.cs"   # the waiter reaches the main thread through ctx.OnMain
 FLIGHT_CORE = CS / "JawaBenchFlightCore.cs"
 WAIT_TOOLS = {
     "JawaBenchJobTools.cs": ("OrderedJob", "DoBillNow"),
@@ -116,12 +117,14 @@ namespace RimBridgeServer.Sdk
         public (int ticks, bool paused, int pending)[] Samples;
         public int Reads, Pending;
 
-        public Task<T> InvokeAsync<T>(Func<T> read, CancellationToken token)
+        public Task<T> InvokeAsync<T>(Func<T> read, CancellationToken token = default)
         {
             token.ThrowIfCancellationRequested();
             (Find.TickManager.TicksGame, Find.TickManager.Paused, Pending) = Samples[Reads++];
             return Task.FromResult(read());
         }
+
+        public Task InvokeAsync(Action act, CancellationToken token = default) { act(); return Task.CompletedTask; }   // the wrapper's Action door
     }
 }
 
@@ -149,7 +152,7 @@ def tool(filename, name):
     return re.split(r"^        \[Tool\(", code.split(f"Task<object> {name}(", 1)[1], maxsplit=1, flags=re.M)[0]
 
 
-def core_case(case, sources=(CORE, WAITER, FLIGHT_CORE)):
+def core_case(case, sources=(CORE, WAITER, MAIN_QUEUE, FLIGHT_CORE)):
     for source in sources:
         if not source.is_file():
             return f"{source.name} is missing"

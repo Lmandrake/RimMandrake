@@ -47,7 +47,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "The ladderId, e.g. \"Scarlands\".")] string ladderId)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Type compType = LoreStageComponentType();
                 if (compType == null)
@@ -69,7 +69,7 @@ namespace JawaBench.BridgeTools
                 }
                 int stage = (int)getStageMethod.Invoke(current, new object[] { ladderId });
                 return (object)new { success = true, present = true, ladderId, stage, ticksGame = TicksGameSafe() };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -87,7 +87,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "The ladderId, e.g. \"Scarlands\".")] string ladderId,
             [ToolParameter(Description = "The rung to set. Clamped to [0, table.maxStage].")] int stage)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Type compType = LoreStageComponentType();
                 if (compType == null)
@@ -111,7 +111,7 @@ namespace JawaBench.BridgeTools
                 bool changed = (bool)setStageMethod.Invoke(current, new object[] { ladderId, stage });
                 int readBack = (int)getStageMethod.Invoke(current, new object[] { ladderId });
                 return (object)new { success = true, present = true, ladderId, stage = readBack, changed, ticksGame = TicksGameSafe() };
-            });
+            }, cancellationToken);
         }
     }
 }

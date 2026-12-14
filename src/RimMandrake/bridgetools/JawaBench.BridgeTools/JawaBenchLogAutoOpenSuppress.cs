@@ -176,7 +176,7 @@ namespace JawaBench.BridgeTools
                                 "This is a refusal, not a silent no-op.",
                         new { installError = JawaBenchLogAutoOpenSuppress.InstallError });
 
-                await ctx.MainThread.InvokeAsync(() =>
+                await ctx.OnMain(() =>
                 {
                     devMode = Prefs.DevMode;
                     before = JawaBenchLogAutoOpenSuppress.Suppressions;
@@ -185,7 +185,7 @@ namespace JawaBench.BridgeTools
                     after = JawaBenchLogAutoOpenSuppress.Suppressions;
                     fired = true;
                     return (object)null;
-                }).ConfigureAwait(false);
+                }, cancellationToken).ConfigureAwait(false);
             }
 
             return await Task.FromResult<object>(new

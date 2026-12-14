@@ -152,7 +152,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -286,7 +286,7 @@ namespace JawaBench.BridgeTools
                     playerSettlementsOnThisTile = playerHere,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
         [Tool(
             "jawa/set_current_map",
@@ -307,7 +307,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Map.uniqueID of a loaded map to make current.")]
             int mapId)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null) return Fail("No game is loaded.");
                 var maps = Find.Maps;
@@ -346,7 +346,7 @@ namespace JawaBench.BridgeTools
                     previousMapId = prev,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         private static int SafeTileId(Map m)

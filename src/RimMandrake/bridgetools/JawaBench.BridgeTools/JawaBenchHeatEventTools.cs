@@ -18,7 +18,7 @@ namespace JawaBench.BridgeTools
             ResultDescription = "success, modLoaded, events[{tick,faction,amount,source}]; modLoaded false means no such component, not zero heat.")]
         public static async Task<object> HeatEvents(IRimBridgeContext ctx, CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Current.Game == null) return new { success = false, message = "No game is loaded." };
                 System.Type t = AccessTools.TypeByName("RimMandrake.Utinni.BeskarArmorer.RM_HeatEvents");

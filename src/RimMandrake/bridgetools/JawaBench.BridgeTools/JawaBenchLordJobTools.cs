@@ -302,7 +302,7 @@ namespace JawaBench.BridgeTools
                 "name or its FactionDef defName; an IntVec3 takes 'x,z'.")]
             string args = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -558,7 +558,7 @@ namespace JawaBench.BridgeTools
                         : null,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 #endif
     }

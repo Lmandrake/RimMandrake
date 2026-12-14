@@ -50,7 +50,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Thing id (e.g. Blueprint_RM_SuspensionTower17163).")] string thing = null,
             [ToolParameter(Description = "WorkGiverDef defName (default ConstructDeliverResourcesToBlueprints).")] string workGiver = "ConstructDeliverResourcesToBlueprints")
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Pawn p = FindPawn(pawn, out string perr);
                 if (p == null) return Fail(perr);

@@ -827,7 +827,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "take: the text of the dead driver, as action=state says it. Not needed after its lease has ended.")] string from = null,
             [ToolParameter(Description = "open: none to require a clean game, or a JSON object with name and ordered settings entries.")] string overlay = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 return JawaBenchHands.Session(action, driver, leaseS, bindings, from, overlay);
@@ -862,7 +862,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "start: the most ms that reading one tick (tracks and condition) may take; over it the run ends in state budget and names the costliest value. 0 = no bound.")] double tickBudgetMs = 0,
             [ToolParameter(Description = "start: a decimal Rand.StateCompressed to write back at arm, in the arming hop (the `rand` of an earlier run's open record); the reply says randWritten. Empty = none.")] string randState = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 return JawaBenchHands.RunUntil(action, driver, request, until, limit, speed, record, acts, tickBudgetMs, randState);
@@ -886,7 +886,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "One path, with `of` or `rect`.")] string path = null,
             [ToolParameter(Description = "The target of `path`.")] string of = "map")
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 return JawaBenchHands.ReadPaths(reads, rect, path, of);
@@ -911,7 +911,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "The session's driver.")] string driver = null,
             [ToolParameter(Description = "A JSON list of {id, tool, args}.")] string acts = null)
         {
-            return await JawaBenchHandsCore.OneHop(f => ctx.MainThread.InvokeAsync(f, cancellationToken), () =>
+            return await JawaBenchHandsCore.OneHop(f => ctx.OnMain(f, cancellationToken), () =>
             {
                 if (action == "census") return JawaBenchHands.BatchCensus();
                 if (action != "do") return JawaBenchHandsCore.Refusal("BAD_ARGS", "action is do or census, not '" + action + "'", "correct it");

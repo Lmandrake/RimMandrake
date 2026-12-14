@@ -37,7 +37,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 (string label, string text, bool expectPass)[] fixtures =
                 {
@@ -66,7 +66,7 @@ namespace JawaBench.BridgeTools
                     cases,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 #if JAWA_GM_TOOLS
@@ -90,7 +90,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Timeout in seconds.")] int? timeoutSeconds = null,
             [ToolParameter(Description = "Gods budget per in-game day.")] int? godsBudgetPerDay = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var s = OracleMod.Settings;
                 if (s == null) return Fail("OracleMod.Settings is null - is mandrake.rm.oracle active?");
@@ -112,7 +112,7 @@ namespace JawaBench.BridgeTools
                     },
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -133,7 +133,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Context the model reacts to.")] string context = "The crew just repaired a damaged hull plate near the reactor. React to it in your voice.",
             [ToolParameter(Description = "Text delivered if the call fails, times out, or is rejected.")] string fallback = "[FALLBACK] My spine settles where you touched it. Good work, small hands.")
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null) return Fail("No game loaded.");
                 var comp = Current.Game.GetComponent<OracleGameComponent>();
@@ -151,7 +151,7 @@ namespace JawaBench.BridgeTools
                            "string above proves the real path fired; the fallback text proves it did not.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 #endif // JAWA_GM_TOOLS
     }

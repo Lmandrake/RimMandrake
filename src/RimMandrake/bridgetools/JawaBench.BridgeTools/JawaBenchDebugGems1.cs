@@ -90,7 +90,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "true = report only, destroy nothing. Default true.")]
             bool dryRun = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -134,7 +134,7 @@ namespace JawaBench.BridgeTools
                     notDestroyed,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -159,7 +159,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "ThingDef defName to spawn at every cell. Required.")]
             string thingDef = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -191,7 +191,7 @@ namespace JawaBench.BridgeTools
                     failed,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -219,7 +219,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Roof RoofDef defName. Default 'RoofConstructed'.")]
             string roofDef = "RoofConstructed")
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -277,7 +277,7 @@ namespace JawaBench.BridgeTools
                     cellsFloored = floored,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -302,7 +302,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "true = report only, destroy nothing. Default true.")]
             bool dryRun = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -333,7 +333,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return new { success = true, dryRun = false, filter = f, matchedCount = matched.Count, destroyed = rows, ticksGame = TicksGameSafe() };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -370,7 +370,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Optional ThingDef defName set as the explosion's projectile (Explosion.projectile), e.g. Bullet_Revolver.")]
             string projectile = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -414,7 +414,7 @@ namespace JawaBench.BridgeTools
                     chanceToStartFire,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 #endif
 
@@ -445,7 +445,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "remove: RitualObligation.ID from a prior 'list' call.", DefaultValue = -1)]
             int obligationId = -1)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!ModsConfig.IdeologyActive) return Fail("Ideology is NOT active. There are no ritual obligations.");
@@ -502,7 +502,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return Fail("action must be 'list' or 'remove'.");
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -537,7 +537,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 try { PlayDataLoader.HotReloadDefs(); }
@@ -550,7 +550,7 @@ namespace JawaBench.BridgeTools
                            "Verify with a read of something you just changed in XML, not this result alone.",
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -583,7 +583,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "set: true or false.")]
             bool value = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var t = typeof(DebugSettings);
@@ -616,7 +616,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return Fail("action must be 'list' or 'set'.");
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

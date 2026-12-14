@@ -387,7 +387,7 @@ namespace JawaBench.BridgeTools
                     // never freezes the game. The node fields are read in the same hop.
                     List<string[]> produced;
                     string failure;
-                    var hop = await ctx.MainThread.InvokeAsync(() =>
+                    var hop = await ctx.OnMain(() =>
                     {
                         try
                         {
@@ -475,7 +475,7 @@ namespace JawaBench.BridgeTools
                 completenessWarning = truncated
                     ? "TRUNCATED (" + stopReason + "). matches[] is a FLOOR, not a complete list. Re-call with resumeFromType and resumeFromMethod to continue."
                     : null,
-                ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false)
+                ticksGame = await ctx.OnMain(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false)
             }).ConfigureAwait(false);
         }
     }

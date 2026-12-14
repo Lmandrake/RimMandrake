@@ -131,7 +131,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "read: only rows with seq > this.", DefaultValue = -1)] long sinceSeq = -1,
             [ToolParameter(Description = "read: max rows returned (newest kept); byCaller counts all.", DefaultValue = 200)] int limit = 200)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 string a = (action ?? "read").Trim().ToLowerInvariant();
                 if (a == "arm")

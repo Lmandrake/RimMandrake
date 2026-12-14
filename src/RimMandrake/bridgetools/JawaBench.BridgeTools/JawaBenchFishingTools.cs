@@ -55,7 +55,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Pawn id/name: adds fishCell/standSpot/jobTicks to read; required for roll.")] string pawn = null,
             [ToolParameter(Description = "roll only: how many dry rolls, 1-50.", DefaultValue = 10)] int rolls = 10)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -208,7 +208,7 @@ namespace JawaBench.BridgeTools
                     rollNote = A == "roll" ? "DRY rolls: nothing spawned, population unchanged, Rand consumed, negative outcomes skipped" : null,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

@@ -67,7 +67,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "close: play the window's own close sound. Default true.")]
             bool doCloseSound = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var stack = Find.WindowStack;
@@ -160,7 +160,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return Fail("action must be 'list' or 'close'.");
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -179,7 +179,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "true to enable, false to disable. Omit to just read the current state.")]
             bool? enabled = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Find.UIRoot == null) return Fail("No active UIRoot - is the game running?");
@@ -196,7 +196,7 @@ namespace JawaBench.BridgeTools
                     activeAfter = handler.Active,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

@@ -275,7 +275,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "floor | census | sanity", DefaultValue = "floor")] string action = "floor",
             [ToolParameter(Description = "census: how many of the largest collections to return", DefaultValue = 800)] int top = 800)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var a = (action ?? "floor").Trim().ToLowerInvariant();
                 if (a == "floor") return JawaBenchHeapCensus.Floor();

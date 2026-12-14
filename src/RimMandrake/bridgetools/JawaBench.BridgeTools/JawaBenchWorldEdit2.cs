@@ -88,7 +88,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "'Male', 'Female' or 'None'. Required.")]
             string gender = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var p = FindPawn(pawn, out err);
@@ -125,7 +125,7 @@ namespace JawaBench.BridgeTools
                     rendererDirtied = dirtied,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -155,7 +155,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Skip the dissolution effecter/opportunity teaching this tick. Default true (silent).")]
             bool silent = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -194,7 +194,7 @@ namespace JawaBench.BridgeTools
                     totalPollutionPercentAfter = map.pollutionGrid.TotalPollutionPercent,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -226,7 +226,7 @@ namespace JawaBench.BridgeTools
         {
             if (value == null) return Fail("value is required (setPct 0-1, add or draw in watt-days): nothing was changed.");
             float v = value.Value;
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var t = FindLiveThingById(thing, out err);
@@ -277,7 +277,7 @@ namespace JawaBench.BridgeTools
                     storedEnergyPctAfter = comp.StoredEnergyPct,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -323,7 +323,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "When dryRun=false: minify/refund what is wiped rather than destroying it outright. Default true.")]
             bool refund = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -418,7 +418,7 @@ namespace JawaBench.BridgeTools
                     affected = hit.Select((o, i) => new { row = o, refunded = refund && hitRefundable[i] }).ToList(),
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -453,7 +453,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Max cells to return per list. Default 2000.")]
             int maxCells = 2000)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!ModsConfig.OdysseyActive) return Fail("Odyssey is not active - Building_GravEngine does not exist.");
@@ -525,7 +525,7 @@ namespace JawaBench.BridgeTools
                     cellsTruncated = valid.Count > maxCells || connected.Count > maxCells,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -558,7 +558,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Restrict to the current map's incident targets. Default true.")]
             bool currentMapOnly = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null || Current.Game.storyteller == null) return Fail("No active game/storyteller.");
@@ -657,7 +657,7 @@ namespace JawaBench.BridgeTools
                     incidentsTruncated = allIncidents.Count > cap,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

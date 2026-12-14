@@ -160,7 +160,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Resolve and report without firing. Default true - opt in to fire for real.")]
             bool dryRun = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -246,7 +246,7 @@ namespace JawaBench.BridgeTools
                             : "TryFire returned false - CanFireNow or TryExecute refused these parms.",
                     ticksGame = TicksGameSafe(),
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -279,7 +279,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "DifficultyDef name, e.g. Rough, Merciless, Custom. Omit to leave unchanged.")]
             string difficultyDef = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -368,7 +368,7 @@ namespace JawaBench.BridgeTools
                     note = string.Join(" ", notes.ToArray()),
                     ticksGame = TicksGameSafe(),
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 #endif // JAWA_GM_TOOLS
 
@@ -404,7 +404,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "For 'end': play the completion sound. Default true.")]
             bool playSound = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -536,7 +536,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Passed to ForceRecount - allow recounting during game init. Default false, matching the engine's own default.")]
             bool allowDuringInit = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -624,7 +624,7 @@ namespace JawaBench.BridgeTools
                         : "'before' is null - WealthWatcher's private field layout has changed, so no honest pre-recount reading could be taken. 'after' is still real.",
                     ticksGame = ticksNow,
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -781,7 +781,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Add the flee-when-outmatched toil. Default true, matching the engine default.")]
             bool addFleeToil = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -862,7 +862,7 @@ namespace JawaBench.BridgeTools
                     notAdded,
                     ticksGame = TicksGameSafe(),
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -900,7 +900,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Allow raiders to pick up better weapons dropped on the ground.")]
             bool canPickUpOpportunisticWeapons = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -963,7 +963,7 @@ namespace JawaBench.BridgeTools
                     notAdded,
                     ticksGame = TicksGameSafe(),
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 #endif // JAWA_GM_TOOLS
 
@@ -1000,7 +1000,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Threat points. <=0 uses the storyteller's current default for this map.")]
             float points = 0f)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -1041,7 +1041,7 @@ namespace JawaBench.BridgeTools
                         : "No aggressive-animal PawnKindDef qualifies at these points on this map's biome(s) - that is a real answer, not a bridge failure.",
                     ticksGame = TicksGameSafe(),
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -1092,7 +1092,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "mode='gatherable', gatherNow=true only: pawn credited with gathering (affects the AnimalGatherYield roll). Empty picks a free colonist.")]
             string doer = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -1264,7 +1264,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return Fail("mode must be 'egg' or 'gatherable'.");
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

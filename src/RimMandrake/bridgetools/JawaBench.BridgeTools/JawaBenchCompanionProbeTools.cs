@@ -90,7 +90,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Substring of the comp type name.")] string comp,
             [ToolParameter(Description = "Comma list of members; blank = all instance fields.")] string members = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.ProgramState != ProgramState.Playing) return Fail("Not in a loaded game.");
                 Thing t = ProbeFindThing(thing, out string how);
@@ -133,7 +133,7 @@ namespace JawaBench.BridgeTools
                     }
                 }
                 return (object)new { success = true, thing = t.ThingID, resolvedBy = how, compType = ct.FullName, values, missing, ticksGame = TicksGameSafe() };
-            });
+            }, cancellationToken);
         }
 
         private static string ProbeRenderOwner(object v) =>
@@ -172,7 +172,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "The field's name.")] string member,
             [ToolParameter(Description = "The value, as text.")] string value)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.ProgramState != ProgramState.Playing) return Fail("Not in a loaded game.");
                 Thing t = ProbeFindThing(thing, out string how);
@@ -185,7 +185,7 @@ namespace JawaBench.BridgeTools
                 if (err != null) return Fail(err);
                 return (object)new { success = true, thing = t.ThingID, resolvedBy = how, compType = hits[0].GetType().FullName, member,
                                      before = ProbeRender(before), after = ProbeRender(after), ticksGame = TicksGameSafe() };
-            });
+            }, cancellationToken);
         }
 #endif
 
@@ -230,7 +230,7 @@ namespace JawaBench.BridgeTools
                     return Fail("rect must be 'x,z,w,h', got '" + rect + "'.");
                 box = new CellRect(rx, rz, rw, rh);
             }
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Current.ProgramState != ProgramState.Playing) return Fail("Not in a loaded game.");
                 Map map = Find.CurrentMap;
@@ -293,7 +293,7 @@ namespace JawaBench.BridgeTools
                     });
                 }
                 return (object)new { success = true, rows, matched, truncated = matched > rows.Count, limit, ticksGame = TicksGameSafe() };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -310,7 +310,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "ThingID or defName.")] string thing)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.ProgramState != ProgramState.Playing) return Fail("Not in a loaded game.");
                 Thing t = ProbeFindThing(thing, out string how);
@@ -324,7 +324,7 @@ namespace JawaBench.BridgeTools
                     success = true, thing = t.ThingID, resolvedBy = how, cell = t.Position.ToString(),
                     ambient, cellTemp, cellTempOk = ok, outdoor, delta = ambient - cellTemp, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 #if JAWA_GM_TOOLS
@@ -364,7 +364,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Method name.")] string method,
             [ToolParameter(Description = "'|'-separated arguments.")] string args = "")
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 // the LIVE copy, never a pre-Prepatcher twin (see ResolveLiveType, RHOSSAK A3 2026-10-20)
                 Type ty = ResolveLiveType(type, out _, out _);
@@ -452,7 +452,7 @@ namespace JawaBench.BridgeTools
                     string top = string.Join(" <- ", frames.Take(6).Select(f => f.Trim()));
                     return Fail("Invoke threw " + inner.GetType().Name + ": " + inner.Message + (top.Length > 0 ? " | at " + top : ""));
                 }
-            });
+            }, cancellationToken);
         }
 #endif
     }

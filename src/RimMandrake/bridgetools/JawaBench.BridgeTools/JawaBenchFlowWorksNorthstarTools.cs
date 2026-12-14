@@ -137,7 +137,7 @@ namespace JawaBench.BridgeTools
                 DefaultValue = true)]
             bool classify = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -184,7 +184,7 @@ namespace JawaBench.BridgeTools
                     activeFluidRaw = raw,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -205,7 +205,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -247,7 +247,7 @@ namespace JawaBench.BridgeTools
                     mapId = map.uniqueID,
                     ticksGame = now
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -279,7 +279,7 @@ namespace JawaBench.BridgeTools
             bool allowAfterClassification = false)
         {
             if (string.IsNullOrWhiteSpace(fluidDefName)) return Fail("fluidDefName is required.");
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -337,7 +337,7 @@ namespace JawaBench.BridgeTools
                     mapId = map.uniqueID,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         // ── loaded-assembly identity (plan 3.2 / 6.12, preflight P-E6) ────────────

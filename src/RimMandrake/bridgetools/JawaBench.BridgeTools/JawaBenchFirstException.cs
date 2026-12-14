@@ -185,7 +185,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "plant: 'caught' (thrown in a post-long-event action, which the game catches and logs) | 'unity' (Debug.LogException) | 'unhook' (take the hooks named by label off, to see that the readers say so)", DefaultValue = "caught")] string kind = "caught",
             [ToolParameter(Description = "plant: then log this many different messages (0-12000) to flood the log", DefaultValue = 0)] int flood = 0)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var a = (action ?? "read").Trim().ToLowerInvariant();

@@ -97,7 +97,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "At the main menu, open the scenario page if none is open. Default true.")]
             bool openIfAbsent = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var page = Find.WindowStack.Windows.OfType<Page_SelectScenario>().FirstOrDefault();
                 bool opened = false;
@@ -158,7 +158,7 @@ namespace JawaBench.BridgeTools
                     nextPage = nextPage?.GetType().Name,
                     windows = StartFlowWindows(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ================================================================ start tile
@@ -189,7 +189,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Centre the world camera on the chosen tile. Default true.")]
             bool jumpCamera = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var page = Find.WindowStack.Windows.OfType<Page_SelectStartingSite>().FirstOrDefault();
                 if (page == null)
@@ -266,7 +266,7 @@ namespace JawaBench.BridgeTools
                     common.biome, common.hilliness, common.landmark,
                     advanced = true, nextPage = nextPage?.GetType().Name, windows = StartFlowWindows(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ================================================================ .rid ideoligion
@@ -303,7 +303,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Load and describe the file only; register nothing, advance nothing. Default false.")]
             bool dryRun = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string abs = Core.ResolveRidPath(path, GenFilePaths.AbsPathForIdeo, out string perr);
                 if (abs == null) return Fail(perr);
@@ -379,7 +379,7 @@ namespace JawaBench.BridgeTools
                     windows = StartFlowWindows(),
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

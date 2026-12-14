@@ -68,7 +68,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cell 'x,z'. Required.")]
             string at = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -98,7 +98,7 @@ namespace JawaBench.BridgeTools
                     threw,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -119,7 +119,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "GenStepDef defName. Required.")]
             string genStepDef = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -142,7 +142,7 @@ namespace JawaBench.BridgeTools
                     threw,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -167,7 +167,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Rect 'x,z,w,h'. Required.")]
             string rect = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -198,7 +198,7 @@ namespace JawaBench.BridgeTools
                            "map did not change.",
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -213,7 +213,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -232,7 +232,7 @@ namespace JawaBench.BridgeTools
                     cellsCleared = before - after,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

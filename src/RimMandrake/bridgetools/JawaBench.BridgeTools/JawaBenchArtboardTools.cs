@@ -127,7 +127,7 @@ namespace JawaBench.BridgeTools
                 try { text = File.ReadAllText(opsPath); }
                 catch (Exception e) { return Fail("Could not read opsPath '" + opsPath + "': " + e.Message); }
             }
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 Map map = Find.CurrentMap;
@@ -283,7 +283,7 @@ namespace JawaBench.BridgeTools
                     paused = Find.TickManager?.Paused,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         private static string Get(Dictionary<string, string> kv, string k) => kv.TryGetValue(k, out string v) ? v : null;
@@ -549,7 +549,7 @@ namespace JawaBench.BridgeTools
             object armErr;
             try
             {
-                armErr = await ctx.MainThread.InvokeAsync<object>(() =>
+                armErr = await ctx.OnMain<object>(() =>
                 {
                     if (armTok.IsCancellationRequested) return Fail("the caller gave up before the capture was armed.");
                     Map map = Find.CurrentMap;
@@ -812,7 +812,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Include filth, motes, blueprints and frames.")] bool includeMinor = false,
             [ToolParameter(Description = "Maximum rows. Default 2000.")] int limit = 2000)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -842,7 +842,7 @@ namespace JawaBench.BridgeTools
                     if (truncated) break;
                 }
                 return (object)new { success = true, rect = RectObj(rect), ppc, count = rows.Count, truncated, things = rows, ticksGame = TicksGameSafe() };
-            });
+            }, cancellationToken);
         }
     }
 }

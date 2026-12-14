@@ -126,7 +126,7 @@ namespace JawaBench.BridgeTools
         {
             if (string.IsNullOrWhiteSpace(faction)) return Fail("faction is required - IdeoGenerationParms needs a forFaction.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!ModsConfig.IdeologyActive) return Fail("Ideology is NOT active. There is no IdeoGenerator to run.");
@@ -211,7 +211,7 @@ namespace JawaBench.BridgeTools
                     note = "The ideo has NO IdeoDef and no faction yet - use jawa/ideo_set_primary to attach it.",
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -247,7 +247,7 @@ namespace JawaBench.BridgeTools
             var A = (action ?? "add").Trim().ToLowerInvariant();
             if (A != "add" && A != "remove") return Fail("action must be add|remove.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!ModsConfig.IdeologyActive) return Fail("Ideology is NOT active. There are no runtime precepts to edit.");
@@ -332,7 +332,7 @@ namespace JawaBench.BridgeTools
                         ticksGame = TicksGameSafe()
                     };
                 }
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -365,7 +365,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(ideo)) return Fail("ideo is required - a numeric id or a substring of its name, per jawa/ideo_of.");
             if (string.IsNullOrWhiteSpace(ritual)) return Fail("ritual is required.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!ModsConfig.IdeologyActive) return Fail("Ideology is NOT active. There are no ritual obligations.");
@@ -428,7 +428,7 @@ namespace JawaBench.BridgeTools
                           "ritual is currently inactive - the engine does not say which.",
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -469,7 +469,7 @@ namespace JawaBench.BridgeTools
             var A = (action ?? "list").Trim().ToLowerInvariant();
             if (A != "list" && A != "add" && A != "remove" && A != "icon") return Fail("action must be list|add|remove|icon.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!ModsConfig.IdeologyActive) return Fail("Ideology is NOT active. There is no Ideo to style.");
@@ -586,7 +586,7 @@ namespace JawaBench.BridgeTools
                     colorDef = target.colorDef != null ? target.colorDef.defName : null,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -654,7 +654,7 @@ namespace JawaBench.BridgeTools
                 return Fail("sizeX and sizeZ must be given TOGETHER - one alone is ignored and the world's " +
                             "initialMapSize is used instead. Give both, or neither.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var grid = Find.WorldGrid;
@@ -889,7 +889,7 @@ namespace JawaBench.BridgeTools
                     mapFinalize = new { failedSteps = finalizeFailed, steps = finalizeSteps },
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -926,7 +926,7 @@ namespace JawaBench.BridgeTools
             var M = (mode ?? "settlement").Trim().ToLowerInvariant();
             if (M != "settlement" && M != "map") return Fail("mode must be settlement|map.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -1024,7 +1024,7 @@ namespace JawaBench.BridgeTools
                         ticksGame = TicksGameSafe()
                     };
                 }
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -1068,7 +1068,7 @@ namespace JawaBench.BridgeTools
         {
             if (string.IsNullOrWhiteSpace(pawns)) return Fail("Give 'pawns' - comma-separated ids/names.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var grid = Find.WorldGrid;
@@ -1178,7 +1178,7 @@ namespace JawaBench.BridgeTools
                     pathed = resultCaravan.pather != null && resultCaravan.pather.Moving,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -1214,7 +1214,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Proceed even if PawnWouldDieFromReimplanting(caster) is true.")] bool force = false,
             [ToolParameter(Description = "Report what would happen and change nothing.")] bool dryRun = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -1287,7 +1287,7 @@ namespace JawaBench.BridgeTools
                     note = "Notify_GenesChanged already re-rolled the recipient's head type - do any appearance edit now, not before.",
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -1314,7 +1314,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Report what would happen and change nothing.")]
             bool dryRun = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -1382,7 +1382,7 @@ namespace JawaBench.BridgeTools
                     note = appliedToPawn != null ? "Notify_GenesChanged already re-rolled the pawn's head type - do any appearance edit now, not before." : null,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -1424,7 +1424,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(hediff)) return Fail("hediff is required.");
             if (offset == 0f) return Fail("offset is 0 - HealthUtility.AdjustSeverity does nothing on a zero offset. Give a nonzero value.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -1510,7 +1510,7 @@ namespace JawaBench.BridgeTools
                     pawnDownedAfter = p.Downed,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

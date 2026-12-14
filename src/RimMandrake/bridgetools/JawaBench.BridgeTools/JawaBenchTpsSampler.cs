@@ -936,13 +936,13 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Seconds to block the main thread (0.5-120).")] double seconds = 5)
         {
             double s = Math.Max(0.5, Math.Min(120, seconds));
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 string u0 = W.Utc();
                 var sw = System.Diagnostics.Stopwatch.StartNew();
                 Thread.Sleep((int)(s * 1000));
                 return new { success = true, requestedS = s, blockedS = Math.Round(sw.Elapsed.TotalSeconds, 3), utcStart = u0, utcEnd = W.Utc() };
-            });
+            }, cancellationToken);
         }
 
         /// <summary>

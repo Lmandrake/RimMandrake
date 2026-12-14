@@ -46,7 +46,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cell z.")] int z,
             [ToolParameter(Description = "Optional ThingID at that cell to pick; blank = the first candidate that passes.")] string thing = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");

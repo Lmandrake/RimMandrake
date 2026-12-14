@@ -69,7 +69,7 @@ namespace JawaBench.BridgeTools
                     new { damageAmountBase = ProjDamageAmountBaseField != null,
                           armorPenetrationBase = ProjArmorPenetrationBaseField != null });
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var rows = new List<object>();
                 var notFound = new List<string>();

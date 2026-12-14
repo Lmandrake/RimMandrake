@@ -312,17 +312,17 @@ namespace JawaBench.BridgeTools
             maxSeconds = Math.Max(1, Math.Min(3600, maxSeconds));
             spikeCap = Math.Max(0, Math.Min(1000, spikeCap));
             if (mode == "read")
-                return await ctx.MainThread.InvokeAsync(() => session > 0 && JawaBenchGameCompTimer.Session != session
+                return await ctx.OnMain(() => session > 0 && JawaBenchGameCompTimer.Session != session
                     ? Fail("session " + session + " is gone: the current session is " + JawaBenchGameCompTimer.Session + ".")
-                    : JawaBenchGameCompTimer.Report(top, mode));
+                    : JawaBenchGameCompTimer.Report(top, mode), cancellationToken);
             if (mode == "disarm")
-                return await ctx.MainThread.InvokeAsync(() =>
+                return await ctx.OnMain(() =>
                 {
                     if (session > 0 && JawaBenchGameCompTimer.Session != session)
                         return Fail("session " + session + " is gone: the current session is " + JawaBenchGameCompTimer.Session + "; its timers are left to it.");
                     string err = JawaBenchGameCompTimer.Uninstall();   // first, so the reply reads armed=false
                     return err != null ? Fail(err) : JawaBenchGameCompTimer.Report(top, mode);
-                });
+                }, cancellationToken);
             if (mode != "arm" && mode != "run") return Fail("mode must be run, arm, read or disarm (got '" + mode + "').");
 
             int token = 0;
@@ -330,13 +330,13 @@ namespace JawaBench.BridgeTools
             try
             {
                 string err = null;
-                token = await ctx.MainThread.InvokeAsync(() => JawaBenchGameCompTimer.Install(spikeMs, spikeCap, maxSeconds, out err));
+                token = await ctx.OnMain(() => JawaBenchGameCompTimer.Install(spikeMs, spikeCap, maxSeconds, out err), cancellationToken);
                 if (token == 0) return Fail(err ?? "install failed");
                 if (mode == "arm")
                 {
-                    object armed = await ctx.MainThread.InvokeAsync(() => JawaBenchGameCompTimer.Session == token
+                    object armed = await ctx.OnMain(() => JawaBenchGameCompTimer.Session == token
                         ? JawaBenchGameCompTimer.Report(top, mode)
-                        : Fail("superseded: another arm started session " + JawaBenchGameCompTimer.Session + " before this one reported."));
+                        : Fail("superseded: another arm started session " + JawaBenchGameCompTimer.Session + " before this one reported."), cancellationToken);
                     keep = true;   // only now: a failed report above leaves the finally to remove this session's timers
                     return armed;
                 }
@@ -348,14 +348,14 @@ namespace JawaBench.BridgeTools
                 while (Volatile.Read(ref core.TicksObserved) < ticks && sw.Elapsed.TotalSeconds < maxSeconds
                        && Volatile.Read(ref JawaBenchGameCompTimer.Session) == token)
                     await Task.Delay(250, cancellationToken).ConfigureAwait(false);
-                return await ctx.MainThread.InvokeAsync(() =>
+                return await ctx.OnMain(() =>
                 {
                     if (JawaBenchGameCompTimer.Session != token)
                         return Fail("superseded: another arm started session " + JawaBenchGameCompTimer.Session + " while this run waited; its timers are left to it.");
                     // Remove first, so a failed UnpatchAll is the reply rather than a success that hides it.
                     string uerr = JawaBenchGameCompTimer.Uninstall();
                     return uerr != null ? Fail(uerr) : JawaBenchGameCompTimer.Report(top, mode);
-                });
+                }, cancellationToken);
             }
             finally
             {
@@ -363,7 +363,7 @@ namespace JawaBench.BridgeTools
                 {
                     try
                     {
-                        await ctx.MainThread.InvokeAsync(() =>
+                        await ctx.OnMainEvenIfCancelled(() =>
                         {
                             if (JawaBenchGameCompTimer.Session == token) JawaBenchGameCompTimer.Uninstall();
                             return 0;

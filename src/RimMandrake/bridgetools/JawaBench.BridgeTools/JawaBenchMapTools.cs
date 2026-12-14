@@ -167,7 +167,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Redraw map meshes. Default true.")] bool redraw = true,
             [ToolParameter(Description = "Use RegenerateEverythingNow instead of a targeted WholeMapChanged.")] bool full = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -184,7 +184,7 @@ namespace JawaBench.BridgeTools
                     steps,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ================================================================
@@ -206,7 +206,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Max cells returned. Default 200.")] int limit = 200,
             [ToolParameter(Description = "Only cells that carry a foundation.")] bool onlyFoundation = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -268,7 +268,7 @@ namespace JawaBench.BridgeTools
                     cells = outp,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -290,7 +290,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Leave rubble when removing. Default true.")] bool doLeavings = true,
             [ToolParameter(Description = "Read back at most this many cells. Default 6.")] int readBack = 6)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (!ModsConfig.OdysseyActive)
                     return Fail("Odyssey is not active. Substructure does not exist in this game - TerrainDefOf.Substructure would be null.");
@@ -382,7 +382,7 @@ namespace JawaBench.BridgeTools
                     cells = back,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -406,7 +406,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Leave rubble on removeTop. Default true.")] bool doLeavings = true,
             [ToolParameter(Description = "Read back at most this many cells. Default 6.")] int readBack = 6)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -529,7 +529,7 @@ namespace JawaBench.BridgeTools
                     note = "Run jawa/map_commit.",
                     cells = back, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ================================================================
@@ -554,7 +554,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cell 'x,z' for floodUnfog.")] string cell = null,
             [ToolParameter(Description = "Send the discovery letters on floodUnfog. Default false.")] bool sendLetters = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -622,7 +622,7 @@ namespace JawaBench.BridgeTools
                     foggedCellsNow = fogged, mapArea = map.Area,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -644,7 +644,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Depth 0-1 (set) or delta (add/radial).")] float depth = 0.5f,
             [ToolParameter(Description = "Read back at most this many cells. Default 5.")] int readBack = 5)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -788,7 +788,7 @@ namespace JawaBench.BridgeTools
                     odysseyActive = ModsConfig.OdysseyActive,
                     cells = back, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -807,7 +807,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Count per cell. Capped at ushort.")] int count = 300,
             [ToolParameter(Description = "Read back at most this many cells. Default 5.")] int readBack = 5)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -878,7 +878,7 @@ namespace JawaBench.BridgeTools
                     problems,
                     cells = back, ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
 
@@ -948,7 +948,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "REFUSE any op that would destroy something already standing, instead of wiping it. Off by default, because a door legitimately replaces the wall in its cell. Turn it on when a generator's output must not eat itself.")] bool refuseIfDisplaces = false,
             [ToolParameter(Description = "A ThingStyleDef defName: the look of every op's thing, set after the spawn as the build menu's pick does, and read back. Empty = the def's own look.")] string style = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -1291,7 +1291,7 @@ namespace JawaBench.BridgeTools
                     readBack = stageBack,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1313,7 +1313,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Test as god mode. Default false.")] bool godMode = false,
             [ToolParameter(Description = "Max cells. Default 50.")] int limit = 50)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -1366,7 +1366,7 @@ namespace JawaBench.BridgeTools
                     godMode, cells,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // 🔴 DESIGNATE_BATCH_OVER_DESIGNATES_1 (owner ruling 2026-09-04: "Fix
@@ -1495,7 +1495,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "FORCE targeting the things in each cell. Leave false: the DesignationDef's own targetType already decides, and this tool follows it.")] bool onThings = false,
             [ToolParameter(Description = "Max rows returned. Default 40.")] int limit = 40)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -1633,7 +1633,7 @@ namespace JawaBench.BridgeTools
                     totalNow = dm.AllDesignations.Count(),
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 
@@ -1684,7 +1684,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Also capture terrain. Default true.")] bool copyTerrain = true,
             [ToolParameter(Description = "Overwrite an existing capture of the same name.")] bool overwrite = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -1751,7 +1751,7 @@ namespace JawaBench.BridgeTools
                     note = "Session-only. Not in DefDatabase; does not survive a restart.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1774,7 +1774,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Check only, do not place.")] bool checkOnly = false,
             [ToolParameter(Description = "Read back at most this many things. Default 8.")] int readBack = 8)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -1857,7 +1857,7 @@ namespace JawaBench.BridgeTools
                     note = "Run jawa/map_commit.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1872,7 +1872,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Max shipped defs listed. Default 60.")] int limit = 60)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var caps = JawaPrefabs.Select(kv => new
                 {
@@ -1896,7 +1896,7 @@ namespace JawaBench.BridgeTools
                     shipped,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 
@@ -1919,7 +1919,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "ToxGas | BlindSmoke | RotStink | DeadlifeDust.")] string gasType = "ToxGas",
             [ToolParameter(Description = "Density 1-255.")] int density = 255)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -2044,7 +2044,7 @@ namespace JawaBench.BridgeTools
                     validGasTypes = Enum.GetNames(typeof(GasType)),
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -2075,7 +2075,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "For paintArea/paintZone: true adds, false removes.")] bool value = true,
             [ToolParameter(Description = "Plant def for a growing zone.")] string plant = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -2391,7 +2391,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return Fail("action must be listZones|createZone|paintZone|deleteZone|listAreas|paintArea.");
-            });
+            }, cancellationToken);
         }
 
 
@@ -2450,7 +2450,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Faction to own what is laid. Default player.")] string faction = null,
             [ToolParameter(Description = "Compute and report without placing. Default TRUE.")] bool dryRun = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -2790,7 +2790,7 @@ namespace JawaBench.BridgeTools
                     note = "Run jawa/map_commit. For power, consumers within 6 cells auto-connect; conduits themselves must be CONTIGUOUS, which the 4-connected route guarantees.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
     }

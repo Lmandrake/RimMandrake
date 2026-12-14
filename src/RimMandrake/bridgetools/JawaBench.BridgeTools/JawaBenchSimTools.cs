@@ -105,7 +105,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cell 'x,z'. Omit if 'pawn' is given.")] string cell = null,
             [ToolParameter(Description = "Pawn id, thingId or name - reads at its position. Omit if 'cell' is given.")] string pawn = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -143,7 +143,7 @@ namespace JawaBench.BridgeTools
                           "thing to read around at this cell (rock, or a cell with no room); 'temperature' is null, not the 21C default.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -166,7 +166,7 @@ namespace JawaBench.BridgeTools
             string incidentDef = null,
             [ToolParameter(Description = "List every IncidentCategoryDef name too.")] bool listCategories = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -216,7 +216,7 @@ namespace JawaBench.BridgeTools
                         : null,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 #if JAWA_GM_TOOLS
@@ -234,7 +234,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -257,7 +257,7 @@ namespace JawaBench.BridgeTools
                         : "No weather lock active - the roll used the map's normal commonality weights.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -277,7 +277,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "How many ticks from now rain stays suppressed. Must be > 0.")]
             int ticks = 60000)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -303,7 +303,7 @@ namespace JawaBench.BridgeTools
                            "falling is unaffected; this only stops rain from being ROLLED again.",
                     ticksGame = nowTicks,
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -329,7 +329,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Lerp duration in real seconds for targetBrightness. Default 5, matching the engine default.")]
             float lerpSeconds = 5f)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -373,7 +373,7 @@ namespace JawaBench.BridgeTools
                     brightness = brightnessResult,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ======================================================================
@@ -410,7 +410,7 @@ namespace JawaBench.BridgeTools
         {
             if (string.IsNullOrWhiteSpace(incidentDef)) return Fail("incidentDef is required.");
 
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -479,7 +479,7 @@ namespace JawaBench.BridgeTools
                         : "Fires only while the game is TICKING (IncidentQueueTick runs on the map/world tick).",
                     ticksGame = now,
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -501,7 +501,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Colonist mood offset from difficulty. Omit to leave unchanged.")] float? colonistMoodOffset = null,
             [ToolParameter(Description = "Trade price factor loss from difficulty. Omit to leave unchanged.")] float? tradePriceFactorLoss = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null) return Fail("No game loaded.");
                 var d = Find.Storyteller != null ? Find.Storyteller.difficulty : null;
@@ -537,7 +537,7 @@ namespace JawaBench.BridgeTools
                     difficultyDef = Find.Storyteller.difficultyDef != null ? Find.Storyteller.difficultyDef.defName : null,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -560,7 +560,7 @@ namespace JawaBench.BridgeTools
         {
             if (string.IsNullOrWhiteSpace(tag)) return Fail("tag is required.");
 
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null) return Fail("No game loaded.");
                 if (Find.SignalManager == null) return Fail("Find.SignalManager is null.");
@@ -601,7 +601,7 @@ namespace JawaBench.BridgeTools
                           "state (jawa/fire_quest / the save) for the effect.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ======================================================================
@@ -627,7 +627,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Trainer pawn id or name. Optional - may assign Master on Obedience.")] string trainer = null,
             [ToolParameter(Description = "Complete every remaining step at once. False advances by one step only.")] bool complete = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -669,7 +669,7 @@ namespace JawaBench.BridgeTools
                     },
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -689,7 +689,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "true = wanted (and recursively want every prerequisite). false = not wanted (and recursively un-want every dependent).")]
             bool wanted = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -747,7 +747,7 @@ namespace JawaBench.BridgeTools
                     after,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -768,7 +768,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "The animal's pawn id, thingId or name.")] string pawn = null,
             [ToolParameter(Description = "Comma-separated TrainableDef names. Omit for every TrainableDef.")] string trainables = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -817,7 +817,7 @@ namespace JawaBench.BridgeTools
                     rows,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -841,7 +841,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Show the mote/message/letter a real success would. Default false for a quiet bridge write.")]
             bool audiovisual = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var recruitee = FindPawn(pawn, out err);
                 if (recruitee == null) return Fail(err);
@@ -871,7 +871,7 @@ namespace JawaBench.BridgeTools
                     pawn = PawnSnapshot(recruitee),
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -892,7 +892,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "The animal pawn id or name.")] string animal = null,
             [ToolParameter(Description = "Bond chance 0..1. 1.0 (default) forces it past the RNG roll.")] float chance = 1f)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var human = FindPawn(pawn, out err);
                 if (human == null) return Fail(err);
@@ -931,7 +931,7 @@ namespace JawaBench.BridgeTools
                     why,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 #endif
     }

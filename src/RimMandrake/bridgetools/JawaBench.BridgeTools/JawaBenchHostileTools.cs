@@ -40,7 +40,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "List what would be killed, kill nothing. Default false.")] bool dryRun = false,
             [ToolParameter(Description = "Also destroy the corpses. Default true.")] bool destroyCorpses = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 Map map = FwResolveMap(mapId, out string merr);
                 if (map == null) return Fail(merr ?? "No map.");
@@ -102,7 +102,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Inclusive range 'from-to'. Combines with 'tiles'.")] string range = null,
             [ToolParameter(Description = "Reset every surface tile. Default false; tiles/range are required otherwise.")] bool all = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (FiHillinessLabelCached == null || FiCachedMinTemp == null || FiCachedMaxTemp == null
                     || FiTmpHasSecondaryBiome == null || FiTmpSecondaryBiome == null)

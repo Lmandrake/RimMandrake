@@ -324,7 +324,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(plantDef))
                 return Fail("plantDef is required, e.g. 'Plant_Potato'.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -433,7 +433,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(giverId))
                 return Fail("giverId is required: the ThingID of the workbench.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -629,7 +629,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Label for the new area. Omit for the game's default 'Area N'.")]
             string label = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -751,7 +751,7 @@ namespace JawaBench.BridgeTools
             if (totalCells > MaxCells)
                 return Fail($"Too many cells: {totalCells} > {MaxCells}. Split the call.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -939,7 +939,7 @@ namespace JawaBench.BridgeTools
             string jdefName = null;
             string plantDefName = null;
 
-            var setup = await ctx.MainThread.InvokeAsync<object>(() =>
+            var setup = await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -1064,7 +1064,7 @@ namespace JawaBench.BridgeTools
                 ctx, cancellationToken, startTicks, waitTicks, timeoutSeconds).ConfigureAwait(false);
             var ticksElapsed = ticksNow - startTicks;
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 string perr;
                 var pawn = FindPawn(pawnId, out perr);
@@ -1209,7 +1209,7 @@ namespace JawaBench.BridgeTools
             int issuedJobId = -1;
             string jobDefFromJobOnThing = null;
 
-            var setup = await ctx.MainThread.InvokeAsync<object>(() =>
+            var setup = await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -1323,7 +1323,7 @@ namespace JawaBench.BridgeTools
                 ctx, cancellationToken, startTicks, waitTicks, timeoutSeconds).ConfigureAwait(false);
             var ticksElapsed = ticksNow - startTicks;
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 string perr;
                 var pawn = FindPawn(pawnId, out perr);
@@ -1409,7 +1409,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Return the ended job to the pool for reuse.", DefaultValue = true)]
             bool canReturnToPool = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -1499,7 +1499,7 @@ namespace JawaBench.BridgeTools
             if (priority < 0 || priority > 4)
                 return Fail($"priority must be 0-4, got {priority}.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -1591,7 +1591,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Fire-at-will (true) or wait-for-target (false). Omit to leave unchanged.")]
             bool? fireAtWill = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -1708,7 +1708,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(assignment))
                 return Fail("assignment is required, e.g. 'Anything', 'Work', 'Sleep'.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -1792,7 +1792,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "HostilityResponseMode: Ignore, Flee, Attack.")]
             string hostilityResponse = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");

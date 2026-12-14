@@ -163,7 +163,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Census only: max beds to return (default 100).")]
             int limit = 0)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
@@ -288,7 +288,7 @@ namespace JawaBench.BridgeTools
                     prisonerIntakeBlockers = BedPrisonerIntakeBlockers(bed, map),
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

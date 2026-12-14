@@ -29,7 +29,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Faction name. Default 'Northstar Test Colony'.")] string factionName = null,
             [ToolParameter(Description = "Settlement name. Default 'Northstar Base'.")] string settlementName = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Find.World == null || Find.FactionManager == null)
                     return new { success = false, message = "No game is loaded." };

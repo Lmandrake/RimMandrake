@@ -117,7 +117,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Optional pawn id/name/thingId credited with the completion tale. Omit for none.")]
             string researcher = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null) return Fail("No game loaded.");
 
@@ -155,7 +155,7 @@ namespace JawaBench.BridgeTools
                     researcher = researcherPawn != null ? researcherPawn.LabelShortCap : null,
                     result = ResearchProjectSnapshot(proj),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -191,7 +191,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Optional pawn id/name/thingId credited as the source. 'add' only.")]
             string source = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null) return Fail("No game loaded.");
 
@@ -251,7 +251,7 @@ namespace JawaBench.BridgeTools
                     currentProject = current != null ? current.defName : null,
                     result = ResearchProjectSnapshot(proj),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -283,7 +283,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Techprints to add. Must be >= 0. Clamped by THIS TOOL to whatever the project still needs, because AddTechprints itself only clamps once an entry already exists.")]
             int amount)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null) return Fail("No game loaded.");
 
@@ -317,7 +317,7 @@ namespace JawaBench.BridgeTools
                     reapplyUnlocksCalled = true,
                     result = ResearchProjectSnapshot(proj),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -343,7 +343,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "'finish_all', 'reset_all' or 'drop_missing' (drop entries of ResearchProjectDefs missing from the database, now and inside each later save; for fixtures that must load clean).")]
             string mode)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null) return Fail("No game loaded.");
 
@@ -390,7 +390,7 @@ namespace JawaBench.BridgeTools
                     anyProjectAvailable = Find.ResearchManager.AnyProjectIsAvailable,
                     reapplyUnlocksCalled = true,
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -408,7 +408,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null) return Fail("No game loaded.");
 
@@ -421,7 +421,7 @@ namespace JawaBench.BridgeTools
                     finishedProjectCount = finishedCount,
                     reapplyUnlocksCalled = true,
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -451,7 +451,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "ResearchProjectDef defName.")]
             string project)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null) return Fail("No game loaded.");
 
@@ -486,7 +486,7 @@ namespace JawaBench.BridgeTools
                         : new List<string>(),
                     result = ResearchProjectSnapshot(proj),
                 };
-            });
+            }, cancellationToken);
         }
 
         // =====================================================================
@@ -507,7 +507,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null || Find.TickManager == null) return Fail("No game loaded.");
                 var tm = Find.TickManager;
@@ -523,7 +523,7 @@ namespace JawaBench.BridgeTools
                     curTimeSpeed = tm.CurTimeSpeed.ToString(),
                     paused = tm.Paused,
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -550,7 +550,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "why the clock is being reassigned (recorded in the monitor's clock ledger)", DefaultValue = null)]
             string why = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null || Find.TickManager == null) return Fail("No game loaded.");
                 // TELEMETRY_COLONY_VITALS_BUILD_SPEC_SAID_SO: a live clock reassignment on a map with colonists decayed the
@@ -578,7 +578,7 @@ namespace JawaBench.BridgeTools
                     ticksGameAfter = tm.TicksGame,
                     note = "The clock jumped. Nothing was simulated - no incidents, needs, jobs or growth ran for the skipped span.",
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -605,7 +605,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Absolute tick to read the date at. Omit for the current moment (TickManager.TicksAbs).")]
             long? ticksAbs = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null || Find.TickManager == null) return Fail("No game loaded.");
 
@@ -649,7 +649,7 @@ namespace JawaBench.BridgeTools
                     season = GenDate.Season(abs, location).ToString(),
                     source,
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -667,7 +667,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null || Find.TickManager == null) return Fail("No game loaded.");
                 var tm = Find.TickManager;
@@ -678,7 +678,7 @@ namespace JawaBench.BridgeTools
                     forcedNormalSpeedAfter = tm.slower.ForcedNormalSpeed,
                     ticksGameAtCall = tm.TicksGame,
                 };
-            });
+            }, cancellationToken);
         }
 
         // TICKBURST_PROVE_MANY_TICKS_ONE_FRAME: every throughput arm reads UltraSpeedBoost back (1.6 TickManager.cs:13,
@@ -708,7 +708,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null || Find.TickManager == null) return Fail("No game loaded.");
                 var tm = Find.TickManager;
@@ -722,7 +722,7 @@ namespace JawaBench.BridgeTools
                     paused = tm.Paused,
                     ultraSpeedBoost = UltraSpeedBoostRead(),
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

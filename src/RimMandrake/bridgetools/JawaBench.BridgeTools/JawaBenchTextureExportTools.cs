@@ -42,7 +42,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Absolute output PNG path ending in .png; its folder must exist.")] string path = null,
             [ToolParameter(Description = "true replaces a file that already exists at path. Default false: an existing file is refused.")] bool overwrite = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string tp = (texPath ?? "").Trim();

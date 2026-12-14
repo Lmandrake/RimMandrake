@@ -257,7 +257,7 @@ namespace JawaBench.BridgeTools
             string key = null,
             [ToolParameter(Description = "Session driver for set or revert while a session is open.")] string driver = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
@@ -399,7 +399,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return Fail("action must be 'list', 'get' or 'set'.");
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

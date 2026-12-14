@@ -36,7 +36,7 @@ namespace JawaBench.BridgeTools
             string t = (tier ?? "").Trim().ToLowerInvariant();
             if (t != C.TierTest && t != C.TierCampaign)
                 return Task.FromResult<object>(new { success = false, error = "tier must be 'test' or 'campaign', got '" + tier + "'" });
-            return ctx.MainThread.InvokeAsync<object>(() =>
+            return ctx.OnMain<object>(() =>
                 t == C.TierTest ? JawaBenchTpsTier.Arm(ttl_min, "bridge", why) : JawaBenchTpsTier.Disarm("tool"), cancellationToken);
         }
 
@@ -54,7 +54,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "What is happening at this moment of the test.")] string why = null,
             [ToolParameter(Description = "Also dump the flight ring (test tier only).", DefaultValue = false)] bool dump = false)
         {
-            return ctx.MainThread.InvokeAsync<object>(() =>
+            return ctx.OnMain<object>(() =>
             {
                 if (!JawaBenchTpsSampler.Installed || !W.Running)
                     return new { success = false, seq = -1L, tier = JawaBenchTpsTier.TierName, dump = (string)null, error = "TPS sampler not running" };

@@ -90,8 +90,8 @@ def tool_body(text, tool):
 
 
 def hop(body):
-    """The text of the tool's one main-thread lambda: from InvokeAsync to its closing `}, cancellationToken)` or `});`."""
-    i = body.find("MainThread.InvokeAsync")
+    """The text of the tool's one main-thread lambda: from ctx.OnMain (JawaBenchMainQueue.cs) to its closing `}, cancellationToken)` or `});`."""
+    i = body.find("ctx.OnMain")
     if i < 0:
         return ""
     m = re.compile(r"\n            \}(, cancellationToken)?\)").search(body, i)
@@ -180,7 +180,7 @@ def wiring_sources():
 
 def pawn_wiring(tool, body, write, pats):
     h = hop(body)
-    if body.count("MainThread.InvokeAsync") != 1 or not h:
+    if body.count("ctx.OnMain") != 1 or not h:
         return "%s must have one main-thread hop" % tool
     block = "stageReadBack" if tool == "jawa/set_work_priority" else "readBack"
     frame = "UnityEngine.Time.frameCount" if block == "stageReadBack" else "Time.frameCount"

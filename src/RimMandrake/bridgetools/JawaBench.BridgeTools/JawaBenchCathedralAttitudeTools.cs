@@ -53,7 +53,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "The stage to set: 0 WARY, 1 TOLERATED, 2 VOUCHED (or any int the def's own stageParams key on).")] int stage)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null)
@@ -101,7 +101,7 @@ namespace JawaBench.BridgeTools
                     rawBand,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

@@ -89,7 +89,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Index into the 'list' rows - the Lord to attach into. Required for attach; ignored for detach.")]
             int lordIndex = -1)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -164,7 +164,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return Fail("action must be 'list', 'attach' or 'detach'.");
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
 #if JAWA_GM_TOOLS
@@ -190,7 +190,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "The memo string. Required for 'memo'.")] string memo = null,
             [ToolParameter(Description = "The signal tag. Required for 'signal'.")] string signalTag = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -252,7 +252,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return Fail("action must be 'memo' or 'signal'.");
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -284,7 +284,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "0..1 chance raiders' apparel is biocoded to them. -1 leaves the storyteller default.")] float biocodeApparelChance = -1f,
             [ToolParameter(Description = "Resolve and REPORT without firing. Default true - you must opt in to the raid.")] bool dryRun = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -391,7 +391,7 @@ namespace JawaBench.BridgeTools
                             : "TryExecute returned false - the worker refused these parms."),
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 #endif // JAWA_GM_TOOLS
 
@@ -425,7 +425,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(faction)) return Fail("faction is required.");
             if (string.IsNullOrWhiteSpace(other)) return Fail("other is required.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Find.FactionManager == null) return Fail("No FactionManager. This needs a GAME loaded.");
@@ -470,7 +470,7 @@ namespace JawaBench.BridgeTools
                     note = "Use this before jawa/faction_relations_set to avoid a write that the engine's own goodwill events will refuse to sustain.",
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -498,7 +498,7 @@ namespace JawaBench.BridgeTools
             if (!hidden.HasValue && !defeated.HasValue && !temporary.HasValue && !dryRun)
                 return Fail("Nothing to do: pass hidden, defeated and/or temporary.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var fd = DefDatabase<FactionDef>.GetNamedSilentFail(faction.Trim());
@@ -518,7 +518,7 @@ namespace JawaBench.BridgeTools
                 var now = snapshot();
 
                 return new { success = true, dryRun, faction = f.def.defName, was, now, ticksGame = TicksGameSafe() };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -548,7 +548,7 @@ namespace JawaBench.BridgeTools
         {
             if (tile < 0) return Fail("Give 'tile', a valid world tile id.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var grid = Find.WorldGrid;
@@ -603,7 +603,7 @@ namespace JawaBench.BridgeTools
                     note = "AddNewHome does not generate a map. limitReached is informational only - it is a UI cap, not one AddNewHome enforces.",
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -630,7 +630,7 @@ namespace JawaBench.BridgeTools
         {
             if (string.IsNullOrWhiteSpace(pawns)) return Fail("Give 'pawns' - comma-separated ids/names.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var grid = Find.WorldGrid;
@@ -730,7 +730,7 @@ namespace JawaBench.BridgeTools
                     refused,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
 #if JAWA_GM_TOOLS
@@ -765,7 +765,7 @@ namespace JawaBench.BridgeTools
             if (caravanId < 0) return Fail("Give 'caravanId'.");
             if (settlementId < 0) return Fail("Give 'settlementId'.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var car = Find.WorldObjects.AllWorldObjects.OfType<Caravan>().FirstOrDefault(c => c.ID == caravanId);
@@ -825,7 +825,7 @@ namespace JawaBench.BridgeTools
                         : "🔴 QUEUED, NOT DONE. The settlement had no map, so Attack() only enqueued a LongEvent - the map generation, the caravan entering and the goodwill hit all run on the next LongEventHandler update, after this call returned. afterKind/afterGoodwill/goodwillHitApplied are null because nothing has happened yet; re-read with jawa/faction_relations_get once the loading screen clears.",
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 #endif // JAWA_GM_TOOLS
 
@@ -878,7 +878,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(faction)) return Fail("faction is required.");
             if (string.IsNullOrWhiteSpace(ideo)) return Fail("ideo is required - a numeric id or a substring of its name, per jawa/ideo_of.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!ModsConfig.IdeologyActive)
@@ -918,7 +918,7 @@ namespace JawaBench.BridgeTools
                     note = "SetPrimary carried no side effects - existing believers were not migrated.",
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -945,7 +945,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(pawn)) return Fail("pawn is required.");
             if (string.IsNullOrWhiteSpace(role)) return Fail("role is required.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!ModsConfig.IdeologyActive) return Fail("Ideology is NOT active. There are no ideo roles to assign.");
@@ -1000,7 +1000,7 @@ namespace JawaBench.BridgeTools
                     nowAssigned,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -1027,7 +1027,7 @@ namespace JawaBench.BridgeTools
             if (addPoints < 0) return Fail("addPoints must be >= 0 - TryAddDevelopmentPoints itself refuses <= 0, and there is no subtract path in 1.6 source.");
             if (addPoints == 0 && !reform && !dryRun) return Fail("Nothing to do: pass addPoints and/or reform=true.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!ModsConfig.IdeologyActive) return Fail("Ideology is NOT active. There is no IdeoDevelopmentTracker to touch.");
@@ -1074,7 +1074,7 @@ namespace JawaBench.BridgeTools
                         : null,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

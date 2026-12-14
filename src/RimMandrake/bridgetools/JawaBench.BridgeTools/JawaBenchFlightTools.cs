@@ -353,7 +353,7 @@ namespace JawaBench.BridgeTools
             var speedChanged = false;
             var speedRestored = false;
 
-            var setup = await ctx.MainThread.InvokeAsync<object>(() =>
+            var setup = await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -535,18 +535,18 @@ namespace JawaBench.BridgeTools
                 {
                     try
                     {
-                        await ctx.MainThread.InvokeAsync(() =>
+                        await ctx.OnMainEvenIfCancelled(() =>
                         {
                             var tm = Find.TickManager;
                             if (tm != null) { tm.CurTimeSpeed = speedBefore; speedRestored = true; }
                             return 0;
-                        }, CancellationToken.None).ConfigureAwait(false);
+                        }).ConfigureAwait(false);
                     }
                     catch { /* the restore is best-effort; speedRestored reports the truth */ }
                 }
             }
 
-            var rowsAfter = await ctx.MainThread.InvokeAsync(() =>
+            var rowsAfter = await ctx.OnMain(() =>
             {
                 var rows = new List<object>();
                 foreach (var p in targets) rows.Add(FlightRow(p));
@@ -554,7 +554,7 @@ namespace JawaBench.BridgeTools
             }, cancellationToken).ConfigureAwait(false);
 
             var flyingAtEnd = 0;
-            await ctx.MainThread.InvokeAsync(() =>
+            await ctx.OnMain(() =>
             {
                 foreach (var p in targets) if (p != null && !p.Dead && p.Flying) flyingAtEnd++;
                 return 0;

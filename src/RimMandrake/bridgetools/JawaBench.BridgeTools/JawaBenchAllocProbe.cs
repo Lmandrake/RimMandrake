@@ -477,7 +477,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "calibrate: GC-free trials per probe (5-25, default 9)", DefaultValue = 9)] int trials = 9,
             [ToolParameter(Description = "read: rows shown besides our own (default 40)", DefaultValue = 40)] int top = 40)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var a = (action ?? "read").Trim().ToLowerInvariant();
                 if (a == "calibrate")

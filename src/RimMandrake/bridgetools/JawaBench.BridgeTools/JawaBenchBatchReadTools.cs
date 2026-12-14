@@ -97,7 +97,7 @@ namespace JawaBench.BridgeTools
                 return Fail($"No ThingRequestGroup named '{group}'.",
                     new { valid = Enum.GetNames(typeof(ThingRequestGroup)) });
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -179,7 +179,7 @@ namespace JawaBench.BridgeTools
             if (queries.Count == 0) return Fail("pawns is required, e.g. 'Human101,Human102'.");
             if (queries.Count > MaxBatchIds) return Fail($"Too many pawns: {queries.Count} > {MaxBatchIds}.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Find.Maps == null || Find.Maps.Count == 0) return Fail("No map loaded.");
                 var rows = new List<object>(queries.Count);
@@ -232,7 +232,7 @@ namespace JawaBench.BridgeTools
             if (queries.Count == 0) return Fail("things is required, e.g. 'Battery1234,SolarGenerator88'.");
             if (queries.Count > MaxBatchIds) return Fail($"Too many things: {queries.Count} > {MaxBatchIds}.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Current.Game == null) return Fail("No game loaded.");
                 var nets = new List<PowerNet>();

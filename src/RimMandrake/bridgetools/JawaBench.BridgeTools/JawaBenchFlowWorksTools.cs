@@ -77,7 +77,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Map cell Z (RimWorld's second horizontal axis; not height).")]
             int z)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -125,7 +125,7 @@ namespace JawaBench.BridgeTools
                     mapTile = map.Tile.ToString(),
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         private const string FluidDefTypeName = "RimMandrake.FlowWorks.FluidDef";
@@ -162,7 +162,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Reservoir volume handed to Configure(). Small (8-15) for a fast test.")]
             float volume = 10f)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -209,7 +209,7 @@ namespace JawaBench.BridgeTools
                     flowWorksLoaded = true,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -249,7 +249,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(typeName))
                 return Fail("typeName is required.");
 
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string name = typeName.Trim();
                 Type t = GenTypes.GetTypeInAnyAssembly(name);
@@ -336,7 +336,7 @@ namespace JawaBench.BridgeTools
                     },
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         // ════════════════════════════════════════════════════════════════
@@ -391,7 +391,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Map cell X.")] int x,
             [ToolParameter(Description = "Map cell Z.")] int z)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -428,7 +428,7 @@ namespace JawaBench.BridgeTools
                     excavatedCellCount,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -465,7 +465,7 @@ namespace JawaBench.BridgeTools
             // the depth, so a huge count only freezes the game. 64 is far past any real depth.
             if (deepenLevels < 0 || deepenLevels > 64 || fillInLevels < 0 || fillInLevels > 64)
                 return Fail("deepenLevels and fillInLevels must each be 0..64 (got " + deepenLevels + ", " + fillInLevels + ").");
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -527,7 +527,7 @@ namespace JawaBench.BridgeTools
                     bodyDl,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

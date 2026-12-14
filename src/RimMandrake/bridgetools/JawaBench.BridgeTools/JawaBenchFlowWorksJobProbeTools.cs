@@ -69,7 +69,7 @@ namespace JawaBench.BridgeTools
                                          "Default false = the pawn's own unprompted scan.", DefaultValue = false)]
             bool forced = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 Map map = Find.CurrentMap;
@@ -185,7 +185,7 @@ namespace JawaBench.BridgeTools
                 {
                     return Fail("probe threw " + e.GetType().Name + ": " + e.Message, new { stack = e.StackTrace });
                 }
-            });
+            }, cancellationToken);
         }
     }
 }

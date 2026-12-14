@@ -36,7 +36,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "switch: true = on", DefaultValue = true)] bool on = true,
             [ToolParameter(Description = "status: merge the minute windows that ended in the last N minutes (default 10)", DefaultValue = 10)] double sinceMinutes = 10)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var a = (action ?? "status").Trim().ToLowerInvariant();
                 string note = null;
@@ -113,7 +113,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "start: preset (own = our mods' map-component ticks)", DefaultValue = null)] string preset = null,
             [ToolParameter(Description = "start: minutes (default 10, max 60)", DefaultValue = 10)] double minutes = 10)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var a = (action ?? "status").Trim().ToLowerInvariant();
                 if (a == "start")

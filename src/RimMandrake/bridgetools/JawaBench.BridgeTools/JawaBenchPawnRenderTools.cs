@@ -52,7 +52,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "the pawn's ThingID (e.g. Human1234)")] string pawnId = "",
             [ToolParameter(Description = "a height (world y) to read each draw against, e.g. a sub-mesh's bounds centre; -1 = none", DefaultValue = -1f)] float probeY = -1f)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 Map map = Current.Game == null ? null : Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -157,7 +157,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "a case-blind part of the material name, used only when materialId is 0", DefaultValue = "")] string nameContains = "",
             [ToolParameter(Description = "-2 read only, -1 the shader's own queue, 0..5000 set", DefaultValue = -2)] int setQueue = -2)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 Map map = Current.Game == null ? null : Find.CurrentMap;
                 if (map == null) return Fail("No current map.");

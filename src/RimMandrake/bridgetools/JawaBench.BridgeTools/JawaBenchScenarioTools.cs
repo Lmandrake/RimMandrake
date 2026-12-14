@@ -78,7 +78,7 @@ namespace JawaBench.BridgeTools
         public static async Task<object> ScenarioPartsGet(
             IRimBridgeContext ctx, CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null || Find.Scenario == null)
                     return Fail("No game / scenario is loaded.");
@@ -94,7 +94,7 @@ namespace JawaBench.BridgeTools
                     parts = all.Select(DescribePart).ToList(),
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 #if JAWA_GM_TOOLS
@@ -128,7 +128,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Report what would happen without mutating. Default TRUE.")]
             bool dryRun = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.Game == null || Find.Scenario == null)
                     return Fail("No game / scenario is loaded.");
@@ -276,7 +276,7 @@ namespace JawaBench.BridgeTools
                            "save; verify by saving and grepping the .rws for the class name.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 #endif // JAWA_GM_TOOLS
     }

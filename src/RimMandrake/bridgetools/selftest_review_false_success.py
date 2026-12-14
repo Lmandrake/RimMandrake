@@ -418,7 +418,7 @@ class BehaviourBatch(unittest.TestCase):
             with self.subTest(tool=name):
                 body = tool(name, 'AbilityTools')
                 self.assertRegex(body, r'try\s*\{\s*var setup = await SetupCast\(')
-                self.assertIn('CancellationToken.None', body.rsplit('finally', 1)[1])
+                self.assertIn('ctx.OnMainEvenIfCancelled(', body.rsplit('finally', 1)[1])   # the restore takes no token
 
     def test_depth_fill_fence_is_owned_before_crossing(self):
         body = source('FlowWorksPlaytestScenes').split('ScnDepthFill(', 1)[1].split('ScnFire(', 1)[0]

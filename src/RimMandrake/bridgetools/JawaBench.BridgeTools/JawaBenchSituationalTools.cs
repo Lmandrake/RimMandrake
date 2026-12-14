@@ -719,7 +719,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cap on returned rows (1-2000). Default 500.")]
             int limit = 500)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -819,7 +819,7 @@ namespace JawaBench.BridgeTools
                     pawns = rows,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -856,7 +856,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cap on returned rows (1-2000). Default 500.")]
             int limit = 500)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -936,7 +936,7 @@ namespace JawaBench.BridgeTools
                     pawns = rows,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -996,7 +996,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var list = QueueBackingList(out err);
@@ -1005,7 +1005,7 @@ namespace JawaBench.BridgeTools
                 var rows = new List<object>();
                 for (int i = 0; i < list.Count; i++) rows.Add(QueuedRow(list[i], i, now));
                 return new { success = true, count = rows.Count, queue = rows, ticksGame = now };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
 #if JAWA_GM_TOOLS
@@ -1029,7 +1029,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Default true: report what WOULD be removed and change nothing.")]
             bool dryRun = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (string.IsNullOrWhiteSpace(defName) && fireTick < 0)
@@ -1076,7 +1076,7 @@ namespace JawaBench.BridgeTools
                     remaining,
                     ticksGame = now
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 #endif
 
@@ -1123,7 +1123,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cap on returned events (1-4096), newest kept. Default 500.")]
             int limit = 500)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var act = (action ?? "read").Trim().ToLowerInvariant();
@@ -1184,7 +1184,7 @@ namespace JawaBench.BridgeTools
                     events = ret.Select(DamageRow).ToList(),
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -1239,7 +1239,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Include the journal events naming each id. Default true.")]
             bool includeEvents = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -1329,7 +1329,7 @@ namespace JawaBench.BridgeTools
                     results,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

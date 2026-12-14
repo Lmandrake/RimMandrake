@@ -166,7 +166,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Only return components that are DAMAGED, i.e. healthPercent below 1.0 - the same test Vehicle Framework's own NeedsRepairs uses. Counts always cover all of them. Default false.")]
             bool damagedOnly = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.CurrentMap == null) return Fail("No current map - is a game loaded?");
 
@@ -258,7 +258,7 @@ namespace JawaBench.BridgeTools
                     returned = rows.Count,
                     components = rows,
                 };
-            });
+            }, cancellationToken);
         }
 
         /// <summary>

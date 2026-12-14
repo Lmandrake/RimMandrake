@@ -72,7 +72,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "'get' | 'set'.")] string action = "get",
             [ToolParameter(Description = "'blank'|'mindless'|'programmable'|'sapient'. Required for action='set'.")] string tier = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -110,7 +110,7 @@ namespace JawaBench.BridgeTools
                     needs = p.needs?.AllNeeds?.Select(n => n.def.defName).ToList(),
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

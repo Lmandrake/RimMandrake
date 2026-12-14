@@ -116,7 +116,7 @@ namespace JawaBench.BridgeTools
             if (!Enum.TryParse((builtGroup ?? "").Trim(), true, out ThingRequestGroup bg) || bg == ThingRequestGroup.Undefined)
                 return Fail("No ThingRequestGroup named '" + builtGroup + "'.", new { valid = Enum.GetNames(typeof(ThingRequestGroup)) });
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null || Find.World == null) return Fail("No game loaded.");
@@ -249,7 +249,7 @@ namespace JawaBench.BridgeTools
                     dropError,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

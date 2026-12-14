@@ -63,7 +63,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Driver that owns the lease for arm or renew.", DefaultValue = null)] string driver = null,
             [ToolParameter(Description = "Explicit loaded map uniqueIDs to protect; empty = current map only. A temperature disturbance releases only the current map. Absolute date remains one global game clock.", DefaultValue = null)] string mapIds = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 lock (RangeGate)
@@ -130,7 +130,7 @@ namespace JawaBench.BridgeTools
                         absoluteTick = rangeAbsolute,
                         outdoorTemperature = rangeDegrees, expiresUtc = rangeUntil.ToString("O") };
                 }
-            });
+            }, cancellationToken);
         }
     }
 }

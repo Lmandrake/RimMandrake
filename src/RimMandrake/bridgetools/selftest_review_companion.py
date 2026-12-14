@@ -32,7 +32,7 @@ class SceneOwnership(unittest.TestCase):
 
     def test_advance_reply_keeps_the_run_created_in_its_dispatch(self):
         advance = source('VitalsTools').split('public static async Task<object> SafeAdvance(', 1)[1]
-        self.assertRegex(advance, r'SA\.Run run = null;[\s\S]+?InvokeAsync[\s\S]+?run = new SA\.Run')
+        self.assertRegex(advance, r'SA\.Run run = null;[\s\S]+?OnMain[\s\S]+?run = new SA\.Run')
         self.assertNotIn('var run = SA.Cur', advance)
         self.assertIn('timeoutMs == 0 ? DefaultSafeAdvanceWaitMs : timeoutMs', advance)
 

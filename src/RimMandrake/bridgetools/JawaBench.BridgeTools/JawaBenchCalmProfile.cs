@@ -463,7 +463,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "arm: explicit loaded map uniqueIDs for weather/arrival scope; empty = current map only", DefaultValue = null)] string mapIds = null,
             [ToolParameter(Description = "arm: one scoped map whose scene owns weather; -1 = weather held on all scoped maps", DefaultValue = -1)] int weatherExceptMapId = -1)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var S = JawaBenchCalmProfile.S;

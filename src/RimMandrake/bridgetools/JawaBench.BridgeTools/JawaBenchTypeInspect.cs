@@ -105,7 +105,7 @@ namespace JawaBench.BridgeTools
             if (!wantStaticCtor && !wantModSubclass)
                 return Fail("kind must be 'staticctor', 'modsubclass' or 'both' - got '" + kind + "'.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
@@ -238,7 +238,7 @@ namespace JawaBench.BridgeTools
                         ? "No row matched. Either nothing of this kind is loaded, or 'filter'/'kind' did not match - check spelling."
                         : null
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

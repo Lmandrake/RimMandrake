@@ -45,7 +45,7 @@ namespace JawaBench.BridgeTools
         {
             string bad = JawaBenchRenderCore.Refusal(limit, depth);
             if (bad != null) return Fail(bad);
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.ProgramState != ProgramState.Playing) return Fail("Not in a loaded game.");
                 Map map = Find.CurrentMap;
@@ -95,7 +95,7 @@ namespace JawaBench.BridgeTools
                     }
                 }
                 return (object)new { success = true, compType = ct.FullName, values, missing, cut = cutMembers, limit, depth, ticksGame = TicksGameSafe() };
-            });
+            }, cancellationToken);
         }
 
 #if JAWA_GM_TOOLS
@@ -116,7 +116,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "The field's name.")] string member,
             [ToolParameter(Description = "The value, as text.")] string value)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Current.ProgramState != ProgramState.Playing) return Fail("Not in a loaded game.");
                 Map map = Find.CurrentMap;
@@ -128,7 +128,7 @@ namespace JawaBench.BridgeTools
                 if (err != null) return Fail(err);
                 return (object)new { success = true, compType = hits[0].GetType().FullName, member,
                                      before = ProbeRender(before), after = ProbeRender(after), ticksGame = TicksGameSafe() };
-            });
+            }, cancellationToken);
         }
 #endif
     }

@@ -68,7 +68,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null)
                     return Fail("No world is loaded. Generate or load a world first.");
@@ -112,7 +112,7 @@ namespace JawaBench.BridgeTools
                     layers,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ================================================================
@@ -215,7 +215,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cap on returned rows. Default 200.")]
             int limit = 200)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null)
                     return Fail("No world is loaded.");
@@ -250,7 +250,7 @@ namespace JawaBench.BridgeTools
                     tiles = outp,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -279,7 +279,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Pollution 0-1.")] float? pollution = null,
             [ToolParameter(Description = "Read back at most this many rows. Default 10.")] int readBack = 10)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null)
                     return Fail("No world is loaded.");
@@ -382,7 +382,7 @@ namespace JawaBench.BridgeTools
                     tiles = back,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 
@@ -417,7 +417,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Recalculate world path costs. Default true.")] bool recalcPaths = true,
             [ToolParameter(Description = "Use SetAllLayersDirty instead of targeted RegenerateNow. Async, cheaper, next frame.")] bool lazy = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null)
                     return Fail("No world is loaded.");
@@ -498,7 +498,7 @@ namespace JawaBench.BridgeTools
                     steps,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 
@@ -531,7 +531,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Rotate so north is up.")]
             bool northUp = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null) return Fail("No world is loaded.");
 
@@ -607,7 +607,7 @@ namespace JawaBench.BridgeTools
                     northUp,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 
@@ -741,7 +741,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Stop after this many rows. 0 = all.")] int maxRows = 0,
             [ToolParameter(Description = "Rows to echo back. Default 3.")] int sampleRows = 3)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null)
                     return Fail("No world is loaded.");
@@ -917,7 +917,7 @@ namespace JawaBench.BridgeTools
                     sample,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -943,7 +943,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Max diff rows to return. Default 25.")] int limit = 25,
             [ToolParameter(Description = "Stop after this many rows. 0 = all.")] int maxRows = 0)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null)
                     return Fail("No world is loaded.");
@@ -1064,7 +1064,7 @@ namespace JawaBench.BridgeTools
                     errors,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 
@@ -1133,7 +1133,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Only return tiles that HAVE at least one link.")] bool onlyLinked = false,
             [ToolParameter(Description = "Max rows. Default 100.")] int limit = 100)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
 
@@ -1167,7 +1167,7 @@ namespace JawaBench.BridgeTools
                     limit = Math.Max(1, limit),
                     hiddenByBiomeCount = hidden, errors, tiles = outp, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1192,7 +1192,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "RiverDef (Creek|River|LargeRiver|HugeRiver) or RoadDef (DirtPath|DirtRoad|StoneRoad|AncientAsphaltRoad|AncientAsphaltHighway).")] string def = null,
             [ToolParameter(Description = "Read back at most this many tiles. Default 8.")] int readBack = 8)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
                 var grid = Find.WorldGrid;
@@ -1282,7 +1282,7 @@ namespace JawaBench.BridgeTools
                     note = "Overlay* refuses a lower-priority def silently - such pairs are in refused[] with refusedByPriority. Nothing is visible until jawa/world_commit.",
                     tiles = back, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1307,7 +1307,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "With exactly ONE tile in 'tiles', remove only the segment between them (both directions). Refused with 2+ tiles.")] int to = -1,
             [ToolParameter(Description = "Read back at most this many tiles. Default 8.")] int readBack = 8)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
                 bool doRivers = kind == "both" || string.Equals(kind, "river", StringComparison.OrdinalIgnoreCase);
@@ -1403,7 +1403,7 @@ namespace JawaBench.BridgeTools
                     note = "Both endpoints were cleared. Nothing is visible until jawa/world_commit.",
                     tiles = back, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // 🔴 `requireTileColumn: false` is why this wrapper exists at all.
@@ -1443,7 +1443,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Refuse unless WorldGrid.TilesCount equals this. 0 = no check.")] int expectTiles = 0,
             [ToolParameter(Description = "Clear existing links on every touched tile first.")] bool clearFirst = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
                 var grid = Find.WorldGrid;
@@ -1646,7 +1646,7 @@ namespace JawaBench.BridgeTools
                     note = apply ? "Written. Call jawa/world_commit." : "DRY RUN - pass apply=true.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1670,7 +1670,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Optional links CSV to compare against.")] string path = null,
             [ToolParameter(Description = "Max examples per category. Default 15.")] int limit = 15)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
                 var grid = Find.WorldGrid;
@@ -1814,7 +1814,7 @@ namespace JawaBench.BridgeTools
                     asymmetric = asym, nonAdjacent = nonAdj, hiddenByBiome = hidden,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 
@@ -1885,7 +1885,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Only tiles carrying at least one mutator.")] bool onlyWithMutators = false,
             [ToolParameter(Description = "Max rows. Default 100.")] int limit = 100)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
                 var errors = new List<string>();
@@ -1914,7 +1914,7 @@ namespace JawaBench.BridgeTools
                     odysseyActive = ModsConfig.OdysseyActive,
                     errors, tiles = outp, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1937,7 +1937,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Inclusive range 'from-to'.")] string range = null,
             [ToolParameter(Description = "Read back at most this many tiles. Default 8.")] int readBack = 8)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
                 bool add = string.Equals(action, "add", StringComparison.OrdinalIgnoreCase);
@@ -2067,7 +2067,7 @@ namespace JawaBench.BridgeTools
                     note = "Nothing is visible until jawa/world_commit.",
                     tiles = back, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -2087,7 +2087,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Max offender rows. Default 30.")] int limit = 30,
             [ToolParameter(Description = "Also return the full mutator histogram. Default true.")] bool histogram = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
                 var grid = Find.WorldGrid; int n = grid.TilesCount;
@@ -2138,7 +2138,7 @@ namespace JawaBench.BridgeTools
                         : null,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -2157,7 +2157,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Only landmarks of this LandmarkDef.")] string def = null,
             [ToolParameter(Description = "Max rows. Default 100.")] int limit = 100)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null) return Fail("No world is loaded.");
                 var wl = Find.World.landmarks;
@@ -2186,7 +2186,7 @@ namespace JawaBench.BridgeTools
                     success = true, odysseyActive = ModsConfig.OdysseyActive,
                     count = total, returned = outp.Count, landmarks = outp, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -2214,7 +2214,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Bypass LandmarkDef validity (AddLandmark 'forced').")] bool forced = false,
             [ToolParameter(Description = "Report IsValidTile for each tile before acting.")] bool checkValid = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
                 if (!ModsConfig.OdysseyActive)
@@ -2326,7 +2326,7 @@ namespace JawaBench.BridgeTools
                            "displaces conflicting ones destructively - see displacedMutators. Call jawa/world_commit.",
                     tiles = back, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 
@@ -2416,7 +2416,7 @@ namespace JawaBench.BridgeTools
                 "textures{expandingIcon (zoomed out), materialTexture (zoomed in), and the def's two paths}. Off by " +
                 "default: reading them loads each texture, and a def path with no PNG logs a red error.")] bool textures = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldObjects == null) return Fail("No world is loaded.");
 
@@ -2467,7 +2467,7 @@ namespace JawaBench.BridgeTools
                     objects = outp,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -2490,7 +2490,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Faction defName to assign.")] string faction = null,
             [ToolParameter(Description = "New name (settlements only).")] string name = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldObjects == null) return Fail("No world is loaded.");
 
@@ -2579,7 +2579,7 @@ namespace JawaBench.BridgeTools
                     note = "Call jawa/world_commit - FastTileFinder caches settlement tiles.",
                     objects = back, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -2596,7 +2596,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Max examples per category. Default 15.")] int limit = 15)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldObjects == null) return Fail("No world is loaded.");
                 var grid = Find.WorldGrid;
@@ -2664,7 +2664,7 @@ namespace JawaBench.BridgeTools
                     onWater = onWater, onImpassable = onImpass, stacked,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 
@@ -2698,7 +2698,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Include up to this many member tile ids per feature. Default 0.")] int sampleTiles = 0,
             [ToolParameter(Description = "Max features. Default 100.")] int limit = 100)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
                 var wf = Find.World.features;
@@ -2754,7 +2754,7 @@ namespace JawaBench.BridgeTools
                     features = outp,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -2784,7 +2784,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Comma-separated tile ids to assign to this feature.")] string tiles = null,
             [ToolParameter(Description = "Inclusive range 'from-to' to assign.")] string range = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
                 var wf = Find.World.features;
@@ -2895,7 +2895,7 @@ namespace JawaBench.BridgeTools
                     note = "textsCreated set false so the label rebuilds. Call jawa/world_commit for the terrain layers.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ================================================================
@@ -2916,7 +2916,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.World.info == null) return Fail("No world is loaded.");
                 var w = Find.World.info;
@@ -2944,7 +2944,7 @@ namespace JawaBench.BridgeTools
                     notPersistedNote = "WorldInfo.ExposeData does not scribe these two. Whatever they read now, they revert on the next load.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -2972,7 +2972,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Permit writing the two non-persisted fields.")] bool allowNonPersistent = false,
             [ToolParameter(Description = "Square home-map size for maps generated from now on (200/225/250/275/300/325). 0 = unchanged.")] int initialMapSize = 0)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.World.info == null) return Fail("No world is loaded.");
                 var w = Find.World.info;
@@ -3046,7 +3046,7 @@ namespace JawaBench.BridgeTools
                                  landmarkDensity = w.landmarkDensity.ToString() },
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 
@@ -3087,7 +3087,7 @@ namespace JawaBench.BridgeTools
             string lushBiomes = null,
             [ToolParameter(Description = "Max examples per check. Default 12.")] int limit = 12)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
                 var grid = Find.WorldGrid; int n = grid.TilesCount;
@@ -3297,7 +3297,7 @@ namespace JawaBench.BridgeTools
                     },
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 
@@ -3322,7 +3322,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "FactionDef that owns it. Required for settlements.")] string faction = null,
             [ToolParameter(Description = "Name for a settlement. Empty lets the game name it.")] string name = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null) return Fail("No world is loaded.");
                 var grid = Find.WorldGrid;
@@ -3388,7 +3388,7 @@ namespace JawaBench.BridgeTools
                     note = "Run jawa/world_commit - FastTileFinder caches settlement tiles.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -3403,7 +3403,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Comma-separated world object ids.")] string ids = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldObjects == null) return Fail("No world is loaded.");
                 // A typo'd token used to be dropped silently (review 2026-10-20 D6). This is
@@ -3459,7 +3459,7 @@ namespace JawaBench.BridgeTools
                     totalWorldObjects = Find.WorldObjects.AllWorldObjects.Count,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ================================================================
@@ -3650,7 +3650,7 @@ namespace JawaBench.BridgeTools
                 "Include defeated factions.", DefaultValue = false)]
             bool includeDefeated = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var fm = Find.FactionManager;
                 if (fm == null) return Fail("No FactionManager. This needs a GAME loaded.");
@@ -3862,7 +3862,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(faction)) return Fail("faction is required.");
             if (string.IsNullOrWhiteSpace(other)) return Fail("other is required.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var fm = Find.FactionManager;
                 if (fm == null) return Fail("No FactionManager. This needs a GAME loaded.");
@@ -4056,7 +4056,7 @@ namespace JawaBench.BridgeTools
                 "Include kinds that are fine, for a full census. Off by default.", DefaultValue = false)]
             bool includeHealthy = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 // The pair table is private static and is built by
                 // PawnWeaponGenerator.Reset() at startup. Reflection is the only
@@ -4298,7 +4298,7 @@ namespace JawaBench.BridgeTools
                 "thousands of paths; the sweep is fast but not free.", DefaultValue = 0)]
             int maxPaths = 0)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var missing = new List<object>();
                 var unjudged = new List<object>();
@@ -4522,7 +4522,7 @@ namespace JawaBench.BridgeTools
                 "what an authored import wants. Turn it on for a clean roster.", DefaultValue = false)]
             bool clearExisting = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var grid = Find.WorldGrid;
                 if (grid == null) return Fail("No WorldGrid. This needs a WORLD loaded.");
@@ -4841,7 +4841,7 @@ namespace JawaBench.BridgeTools
                 "design/Jawa/worldbuilding/parity_causes_2026-10-20.md U1). Omit for the old behaviour.")]
             string featuresPath = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var grid = Find.WorldGrid;
                 if (grid == null) return Fail("No WorldGrid. This needs a WORLD loaded.");
@@ -5165,7 +5165,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null)
                     return Fail("No world is loaded. Generate or load a world first.");
@@ -5216,7 +5216,7 @@ namespace JawaBench.BridgeTools
                         ? layer.zoomOutToLayer.Def.defName : null,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
     }

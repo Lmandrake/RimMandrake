@@ -95,7 +95,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Session driver for add or remove while a session is open.")]
             string driver = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string a = (action ?? "list").Trim().ToLowerInvariant();

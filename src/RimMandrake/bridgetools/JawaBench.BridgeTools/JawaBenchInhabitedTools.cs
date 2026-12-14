@@ -76,7 +76,7 @@ namespace JawaBench.BridgeTools
             if (tile < 0) return Fail("Give 'tile', a valid world tile id.");
             if (string.IsNullOrWhiteSpace(manifest)) return Fail("Give 'manifest', a SettlementManifestDef defName.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
@@ -155,7 +155,7 @@ namespace JawaBench.BridgeTools
                     },
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

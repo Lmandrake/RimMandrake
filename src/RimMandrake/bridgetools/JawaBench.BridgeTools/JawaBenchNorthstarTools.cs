@@ -214,7 +214,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Max things returned in rect mode (default 500).")]
             int limit = 500)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -273,7 +273,7 @@ namespace JawaBench.BridgeTools
                     refused,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ================================================================
@@ -309,7 +309,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Map uniqueID to assert/use. -1 = current map.")]
             int mapId = -1)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err;
@@ -382,7 +382,7 @@ namespace JawaBench.BridgeTools
                     variantPaths = paths,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ================================================================
@@ -417,7 +417,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Also return `loaded`, the receipt of loaded code: 'ours', or a comma list of packageIds. Empty skips.")]
             string loadedOf = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var all = LoadedModManager.RunningModsListForReading;
@@ -483,7 +483,7 @@ namespace JawaBench.BridgeTools
                     loaded,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ================================================================
@@ -509,7 +509,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Map uniqueID to assert/use. -1 = current map.")]
             int mapId = -1)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err;
@@ -558,7 +558,7 @@ namespace JawaBench.BridgeTools
                     refused,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ================================================================
@@ -612,7 +612,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Map uniqueID to assert/use. -1 = current map.")]
             int mapId = -1)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err;
@@ -752,7 +752,7 @@ namespace JawaBench.BridgeTools
                     reservationsInRect = site.HasValue ? resInRect : null,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

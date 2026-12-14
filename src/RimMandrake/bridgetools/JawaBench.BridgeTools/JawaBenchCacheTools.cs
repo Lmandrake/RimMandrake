@@ -135,7 +135,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "AFTER measuring, touch the public getters so empty caches become populated. CHANGES STATE - off by default. A tile with no cache cannot go stale, so this is how you arm a before/after test: populate, repaint, audit again. Never combine with a measurement you intend to trust as 'before'.")]
             bool populate = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (FiHillinessLabelCached == null || FiTmpHasSecondaryBiome == null
                     || FiCachedMinTemp == null || FiCachedMaxTemp == null)
@@ -340,7 +340,7 @@ namespace JawaBench.BridgeTools
                             : "Temperature caches were NOT checked - pass includeTemps=true. A non-zero staleTotal means a RELOAD or jawa/world_tile_cache_reset is required.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

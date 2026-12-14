@@ -132,7 +132,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Comma-separated packageIds to report in full (case-insensitive). Empty = the top `limit` mods by GPU bytes.")] string packageIds = null,
             [ToolParameter(Description = "Mods reported when packageIds is empty; also the size of each top[] and of other[]. Default 25.")] int limit = 25)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 limit = Math.Max(1, Math.Min(limit, 500));
                 var want = new HashSet<string>((packageIds ?? "").Split(',').Select(s => s.Trim().ToLowerInvariant()).Where(s => s.Length > 0));
@@ -254,7 +254,7 @@ namespace JawaBench.BridgeTools
                     errors = listErrors.Take(50).ToList(),
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

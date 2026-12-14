@@ -54,7 +54,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "switch: metric id (aware.*)", DefaultValue = null)] string metric = null,
             [ToolParameter(Description = "switch: true = on", DefaultValue = true)] bool on = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 AW.EnsureInstalled();
                 var a = (action ?? "status").Trim().ToLowerInvariant();
@@ -123,7 +123,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "block | release | get", DefaultValue = "get")] string action = "get",
             [ToolParameter(Description = "block: minutes until the block releases itself unless renewed (default 30, max 240)", DefaultValue = 30)] double minutes = 30)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var a = (action ?? "get").Trim().ToLowerInvariant();
                 if (a == "block")
@@ -156,7 +156,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Only rows with aseq > this.", DefaultValue = -1)] long sinceSeq = -1,
             [ToolParameter(Description = "Max rows (newest kept).", DefaultValue = 200)] int limit = 200)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 AW.EnsureInstalled();
                 var all = AW.Rec.Incidents.Snapshot();
@@ -201,7 +201,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Comma-separated pawn ThingIDs (bare or Thing_ prefixed).", DefaultValue = null)] string ids = null,
             [ToolParameter(Description = "Cap on rows.", DefaultValue = 500)] int limit = 500)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 AW.EnsureInstalled();
                 int ep = AW.Rec.EpochFor(Current.Game);
@@ -274,7 +274,7 @@ namespace JawaBench.BridgeTools
         {
             var problem = A.SelectorProblem(id, cell, name, selected);
             if (problem != null) return Fail(problem);
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
                 try

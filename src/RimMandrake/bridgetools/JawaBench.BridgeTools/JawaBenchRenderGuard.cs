@@ -346,7 +346,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "read | on | off | simulate_display_off | clear_display_off", DefaultValue = "read")]
             string action = "read")
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string act = (action ?? "read").Trim().ToLowerInvariant();
@@ -392,7 +392,7 @@ namespace JawaBench.BridgeTools
                     guard = rs.GuardObject(),
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

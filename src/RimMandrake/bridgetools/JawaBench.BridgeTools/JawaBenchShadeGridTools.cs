@@ -58,7 +58,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Cells as 'x,z;x,z;...' (max 200). Empty reads only the map-level values.")] string cells = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null)
@@ -161,7 +161,7 @@ namespace JawaBench.BridgeTools
                     badTokens,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

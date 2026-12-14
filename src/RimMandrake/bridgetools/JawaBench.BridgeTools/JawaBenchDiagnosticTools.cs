@@ -104,7 +104,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Ask as if landing a gravship.")] bool forGravship = false,
             [ToolParameter(Description = "Max example rows per reason on a sweep. Default 8.")] int examplesPerReason = 8)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var grid = Find.WorldGrid;
                 if (Find.World == null || grid == null) return Fail("No world is loaded.");
@@ -158,7 +158,7 @@ namespace JawaBench.BridgeTools
                     tiles = sweep ? null : (object)rows,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ====================================================================
@@ -189,7 +189,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Comma-separated tile ids. Empty sweeps the planet.")] string tiles = null,
             [ToolParameter(Description = "Max example rows. Default 20.")] int limit = 20)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var grid = Find.WorldGrid;
                 if (Find.World == null || grid == null) return Fail("No world is loaded.");
@@ -273,7 +273,7 @@ namespace JawaBench.BridgeTools
                     examples = rows,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ====================================================================
@@ -297,7 +297,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Only biomes actually painted on a tile. Default true.")] bool onlyInUse = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var grid = Find.WorldGrid;
                 if (Find.World == null || grid == null) return Fail("No world is loaded.");
@@ -362,7 +362,7 @@ namespace JawaBench.BridgeTools
                     biomes = rows,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ====================================================================
@@ -390,7 +390,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Comma-separated FactionDef names. Empty reports all.")] string factions = null,
             [ToolParameter(Description = "Include hidden factions. Default false.")] bool includeHidden = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.FactionManager == null) return Fail("No faction manager - is a game loaded?");
                 var want = new HashSet<string>((factions ?? "")
@@ -467,7 +467,7 @@ namespace JawaBench.BridgeTools
                     rows,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

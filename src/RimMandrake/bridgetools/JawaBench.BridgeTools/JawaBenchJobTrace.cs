@@ -123,7 +123,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "arm | disarm | read | clear.", DefaultValue = "read")] string action = "read",
             [ToolParameter(Description = "read: only rows with seq > this.", DefaultValue = -1)] long sinceSeq = -1)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 string a = (action ?? "read").Trim().ToLowerInvariant();
                 if (a == "arm")

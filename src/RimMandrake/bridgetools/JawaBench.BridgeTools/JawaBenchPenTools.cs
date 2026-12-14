@@ -142,7 +142,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "true: every animal on the current map in a directly started Wait.")] bool allMap = false,
             [ToolParameter(Description = "Also release humanlike pawns in the selection (default false).")] bool includeHumanlike = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -192,7 +192,7 @@ namespace JawaBench.BridgeTools
                     pawns = rows,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -217,7 +217,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Wait length in ticks, 1-600000 (default 60000).")] int ticks = 60000,
             [ToolParameter(Description = "Also pin humanlike pawns in the selection (default false).")] bool includeHumanlike = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -271,7 +271,7 @@ namespace JawaBench.BridgeTools
                     pawns = rows,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

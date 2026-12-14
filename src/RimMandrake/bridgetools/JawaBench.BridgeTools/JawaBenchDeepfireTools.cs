@@ -64,7 +64,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cell X.")] int x = 0,
             [ToolParameter(Description = "Cell Z.")] int z = 0)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -80,7 +80,7 @@ namespace JawaBench.BridgeTools
                     visual = new { r = (int)vis.r, g = (int)vis.g, b = (int)vis.b, a = (int)vis.a },
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -95,7 +95,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Thing id (as jawa/list_things reports it).")] string thing = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var t = FindLiveThingById(thing, out var terr);
                 if (t == null) return Fail(terr);
@@ -108,7 +108,7 @@ namespace JawaBench.BridgeTools
                 bool canAdd = canAddProp != null && (bool)canAddProp.GetValue(comp);
 
                 return (object)new { success = true, present = true, coats, canAddCoat = canAdd };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -126,7 +126,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Thing id.")] string thing = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var t = FindLiveThingById(thing, out var terr);
                 if (t == null) return Fail(terr);
@@ -142,7 +142,7 @@ namespace JawaBench.BridgeTools
 
                 // A refused coat (the fourth) leaves the count alone: success is the count read back, never the call.
                 return (object)new { success = after > before, present = true, coatsBefore = before, coatsAfter = after };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -156,7 +156,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Thing id.")] string thing = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var t = FindLiveThingById(thing, out var terr);
                 if (t == null) return Fail(terr);
@@ -171,7 +171,7 @@ namespace JawaBench.BridgeTools
                 int after = coatsField != null ? (int)coatsField.GetValue(comp) : -1;
 
                 return (object)new { success = after == 0, present = true, coatsBefore = before, coatsAfter = after };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -188,7 +188,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Thing id.")] string thing = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var t = FindLiveThingById(thing, out var terr);
                 if (t == null) return Fail(terr);
@@ -205,7 +205,7 @@ namespace JawaBench.BridgeTools
                 map.designationManager.AddDesignation(new Designation(t, def));
                 bool designated = map.designationManager.DesignationOn(t, def) != null;
                 return (object)new { success = designated, alreadyDesignated = false, designated };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -223,7 +223,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Thing id.")] string thing = null,
             [ToolParameter(Description = "ColorDef defName, e.g. Blue.")] string colorDef = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var t = FindLiveThingById(thing, out var terr);
                 if (t == null) return Fail(terr);
@@ -235,7 +235,7 @@ namespace JawaBench.BridgeTools
                 building.ChangePaint(cd);
                 Color dc = building.DrawColor;
                 return (object)new { success = building.PaintColorDef == cd, paintColorDef = building.PaintColorDef != null ? building.PaintColorDef.defName : null, colorDef = cd.defName, drawColor = new { r = dc.r, g = dc.g, b = dc.b, a = dc.a } };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -257,7 +257,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Pawn id (as jawa/list_pawns or rimworld/list_colonists reports it).")] string pawn = null,
             [ToolParameter(Description = "Target thing id.")] string thing = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var p = FindPawn(pawn, out var perr);
                 if (p == null) return Fail(perr);
@@ -285,7 +285,7 @@ namespace JawaBench.BridgeTools
                 Job job = (Job)jobObj;
                 p.jobs.StartJob(job, JobCondition.InterruptForced);
                 return (object)new { success = p.CurJob == job, curJobDefName = p.CurJobDef != null ? p.CurJobDef.defName : null, jobDefName = job.def.defName, reportString = job.GetReport(p) };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -303,7 +303,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Thing id to test against.")] string thing = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var t = FindLiveThingById(thing, out var terr);
                 if (t == null) return Fail(terr);
@@ -360,7 +360,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return (object)new { success = true, pawns = results };
-            });
+            }, cancellationToken);
         }
 
         private static Type HarmonyLibTypeByName(string fullName)

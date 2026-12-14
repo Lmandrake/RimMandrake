@@ -108,7 +108,7 @@ namespace JawaBench.BridgeTools
 
             // Everything below touches the live Map, so all of it runs on the
             // main thread and none of it runs anywhere else.
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null)
@@ -271,7 +271,7 @@ namespace JawaBench.BridgeTools
             if (totalCells > MaxCells)
                 return Fail($"Too many cells: {totalCells} > {MaxCells}. Split the call.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 // RIMMANDRAKE_VALIDATE_BEFORE_BRIDGE_DESTROYS (GPT x.X3): the write takes the map the read took
                 var map = mapId < 0 ? Find.CurrentMap : Find.Maps.FirstOrDefault(m => m.uniqueID == mapId);
@@ -481,7 +481,7 @@ namespace JawaBench.BridgeTools
             if (totalCells > MaxCells)
                 return Fail($"Too many cells: {totalCells} > {MaxCells}. Split the call.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = mapId < 0 ? Find.CurrentMap
                     : Find.Maps.FirstOrDefault(m => m.uniqueID == mapId);
@@ -627,7 +627,7 @@ namespace JawaBench.BridgeTools
             if (parsed.Count > MaxOps)
                 return Fail($"Too many ops: {parsed.Count} > {MaxOps}. Split the call.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null)
@@ -987,7 +987,7 @@ namespace JawaBench.BridgeTools
             if (totalCells > MaxCells)
                 return Fail($"Too many cells: {totalCells} > {MaxCells}. Split the call.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null)
@@ -1138,7 +1138,7 @@ namespace JawaBench.BridgeTools
                 rw = parsedRect[0].W; rh = parsedRect[0].H;
             }
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null)
@@ -1387,7 +1387,7 @@ namespace JawaBench.BridgeTools
             if (totalCells > MaxCells)
                 return Fail($"Too many cells: {totalCells} > {MaxCells}. Split the call.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null)
@@ -1619,7 +1619,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(thingId) && (x < 0 || z < 0))
                 return Fail("Give either thingId, or both x and z.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -1829,7 +1829,7 @@ namespace JawaBench.BridgeTools
         {
             if (string.IsNullOrWhiteSpace(defName)) return Fail("defName is required.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var type = GenTypes.GetTypeInAnyAssembly(defType)
                            ?? GenTypes.GetTypeInAnyAssembly("Verse." + defType)
@@ -2009,7 +2009,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Only messages containing this substring.", DefaultValue = null)]
             string contains = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 object gate = JawaBenchSessionHealth.LogGate;
                 if (gate == null) return Fail("The game log's writer lock could not be read.");
@@ -2066,7 +2066,7 @@ namespace JawaBench.BridgeTools
             if ((long)parsed[0].W * parsed[0].H > MaxCells)
                 return Fail($"Too many cells: {(long)parsed[0].W * parsed[0].H} > {MaxCells}. Split the call.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -2141,7 +2141,7 @@ namespace JawaBench.BridgeTools
                 return Fail("xenotype needs Biotech. Refusing rather than spawning a " +
                             "baseliner and calling it the xenotype you asked for.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -2629,7 +2629,7 @@ namespace JawaBench.BridgeTools
                     return Fail($"skinColor '{skinColor}' is not a colour: {why}.");
             }
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -2879,7 +2879,7 @@ namespace JawaBench.BridgeTools
                                        "n", "e", "s", "w", "0", "1", "2", "3", "unlock" }
                 });
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -3007,7 +3007,7 @@ namespace JawaBench.BridgeTools
                             "returns when it is absent. Refusing rather than reporting a " +
                             "change that cannot happen.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -3261,7 +3261,7 @@ namespace JawaBench.BridgeTools
             var speedChanged = false;
             var speedRestored = false;
 
-            var setup = await ctx.MainThread.InvokeAsync<object>(() =>
+            var setup = await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -3381,7 +3381,7 @@ namespace JawaBench.BridgeTools
                     .ConfigureAwait(false);
                 var timedOut = waitEnded == "timeout";
 
-                return await ctx.MainThread.InvokeAsync<object>(() =>
+                return await ctx.OnMain<object>(() =>
                 {
                     var tm = Find.TickManager;
                     if (speedChanged && tm != null)
@@ -3529,7 +3529,7 @@ namespace JawaBench.BridgeTools
                 {
                     try
                     {
-                        await ctx.MainThread.InvokeAsync(() =>
+                        await ctx.OnMainEvenIfCancelled(() =>
                         {
                             var tmRestore = Find.TickManager;
                             if (tmRestore != null) tmRestore.CurTimeSpeed = speedBefore;
@@ -3602,7 +3602,7 @@ namespace JawaBench.BridgeTools
         {
             if (minBodySize < 1) return Fail($"minBodySize must be >= 1, got {minBodySize}.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 // 🔴 Current.CreatingWorld is the whole point of this fallback.
                 // The owner's sea problem is "generate, look, keep or discard",
@@ -3926,7 +3926,7 @@ namespace JawaBench.BridgeTools
             // doing it inside InvokeAsync would stall the simulation and the
             // renderer for the whole write. So the tiles come out as a plain
             // array of value structs and the main thread is released.
-            var gathered = await ctx.MainThread.InvokeAsync<object>(() =>
+            var gathered = await ctx.OnMain<object>(() =>
             {
                 // Same fallback as jawa/world_stats, for the same reason: the
                 // moment a world is worth exporting is often the world-creation
@@ -4194,7 +4194,7 @@ namespace JawaBench.BridgeTools
             var want = new HashSet<string>((fields ?? "")
                 .Split(',').Select(q => q.Trim()).Where(q => q.Length > 0));
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var rows = new List<object>();
                 var notFound = new List<string>();
@@ -4365,7 +4365,7 @@ namespace JawaBench.BridgeTools
         {
             if (string.IsNullOrWhiteSpace(questDef)) return Fail("questDef is required.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Find.CurrentMap == null) return Fail("No current map. Load a game first.");
 
@@ -4520,7 +4520,7 @@ namespace JawaBench.BridgeTools
         {
             if (string.IsNullOrWhiteSpace(incidentDef)) return Fail("incidentDef is required.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -4609,7 +4609,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(label)) return Fail("label is required.");
             if (string.IsNullOrWhiteSpace(text)) return Fail("text is required.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var stack = Current.Game == null ? null : Find.LetterStack;
                 if (stack == null) return Fail("No letter stack. This needs a game loaded.");
@@ -4687,7 +4687,7 @@ namespace JawaBench.BridgeTools
             if (totalCells > MaxCells)
                 return Fail($"Too many cells: {totalCells} > {MaxCells}. Split the call.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -4830,7 +4830,7 @@ namespace JawaBench.BridgeTools
             if (totalCells > MaxCells)
                 return Fail($"Too many cells: {totalCells} > {MaxCells}. Split the call.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");
@@ -5390,7 +5390,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cap on returned factions.", DefaultValue = 500)]
             int limit = 500)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 // World-level, NOT map-level: this deliberately works at the world
                 // map with no map loaded, because that is where the faction
@@ -5493,7 +5493,7 @@ namespace JawaBench.BridgeTools
                                     "includeHidden to see them."
                                   : "")
                 };
-            });
+            }, cancellationToken);
         }
 
         // 🔴 THE FINDING THAT FORCED THIS TOOL, measured 2026-08-14 by looking at
@@ -5567,7 +5567,7 @@ namespace JawaBench.BridgeTools
                 DefaultValue = 20)]
             int hideHudSeconds = 20)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var stack = Find.WindowStack;
                 if (stack == null)
@@ -5747,7 +5747,7 @@ namespace JawaBench.BridgeTools
                         new { valid = Enum.GetNames(typeof(ThingRequestGroup)) });
             }
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null)
@@ -5887,7 +5887,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cap on ideos returned.", DefaultValue = 50)]
             int limit = 50)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 // Loud, and deliberately not "0 ideoligions". An absent DLC and
                 // an empty result are different answers, and the trap this
@@ -6144,7 +6144,7 @@ namespace JawaBench.BridgeTools
                 .Split(',').Select(q => q.Trim()).Where(q => q.Length > 0),
                 StringComparer.OrdinalIgnoreCase);
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var wanted = (biomes ?? "").Split(',')
                     .Select(q => q.Trim()).Where(q => q.Length > 0).ToList();
@@ -6423,7 +6423,7 @@ namespace JawaBench.BridgeTools
                 box = new CellRect(rx, rz, rw, rh);
             }
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -6565,7 +6565,7 @@ namespace JawaBench.BridgeTools
         {
             if (string.IsNullOrWhiteSpace(faction)) return Fail("faction is required.");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var fm = Find.FactionManager;
                 if (fm == null)
@@ -7117,7 +7117,7 @@ namespace JawaBench.BridgeTools
             // a refusal). Only the grid READ needs the main thread. Formatting the
             // rows and pushing them at a disk touches no game state, so the main
             // thread is released first and the simulation and renderer keep going.
-            var gathered = await ctx.MainThread.InvokeAsync<object>(() =>
+            var gathered = await ctx.OnMain<object>(() =>
             {
                 if (Find.World == null || Find.WorldGrid == null)
                     return Fail("No world is loaded. Load or generate a world first.");
@@ -7217,8 +7217,8 @@ namespace JawaBench.BridgeTools
                 degrees = harvest.Degrees.OrderBy(kv => kv.Key)
                                  .Select(kv => new { neighbours = kv.Key, tiles = kv.Value })
                                  .ToList(),
-                ticksGame = await ctx.MainThread.InvokeAsync(
-                    () => TicksGameSafe()).ConfigureAwait(false),
+                ticksGame = await ctx.OnMain(
+                    () => TicksGameSafe(), cancellationToken).ConfigureAwait(false),
             };
         }
 

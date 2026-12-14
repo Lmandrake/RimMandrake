@@ -78,7 +78,7 @@ namespace JawaBench.BridgeTools
             string fallback = null)
         {
             var req = new OrderReq { Actor = actor, Level = level, Giver = giver, JobDef = jobDef, Target = target, Fallback = fallback };
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Current.Game == null || Find.CurrentMap == null) return FC.Refusal("NO_GAME", "no map is loaded", "load a game first");
                 return FC.Order(req, TheForceHost, ForceLog, JawaBenchHands.SessionId);
@@ -105,7 +105,7 @@ namespace JawaBench.BridgeTools
             string args = null)
         {
             var req = new MotiveReq { Actor = actor, LordJob = lordJob, Args = args };
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Current.Game == null || Find.CurrentMap == null) return FC.Refusal("NO_GAME", "no map is loaded", "load a game first");
                 return FC.SetMotive(req, TheForceHost, ForceLog, JawaBenchHands.SessionId);

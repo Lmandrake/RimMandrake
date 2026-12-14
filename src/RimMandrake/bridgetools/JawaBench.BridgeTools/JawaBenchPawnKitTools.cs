@@ -96,7 +96,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Bypass the daily xpSinceMidnight tracking used for the 'learning saturated' check.")] bool direct = false,
             [ToolParameter(Description = "Skip the passion/learn-rate multiplier - xp is applied exactly as given.")] bool ignoreLearnRate = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -147,7 +147,7 @@ namespace JawaBench.BridgeTools
                     xpRequiredForLevelUp = rec.XpRequiredForLevelUp,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -170,7 +170,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "The subject pawn.")] string pawn = null,
             [ToolParameter(Description = "The other pawn.")] string other = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -204,7 +204,7 @@ namespace JawaBench.BridgeTools
                     compatibilityOfPawnWithOther = compat,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -236,7 +236,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Pawn id, thingId or name.")] string pawn = null,
             [ToolParameter(Description = "AbilityDef defName, e.g. 'PsychicScream', 'Speech'.")] string ability = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -280,7 +280,7 @@ namespace JawaBench.BridgeTools
                     abilityCountAfter = countAfter,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -305,7 +305,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Send the normal inspiration-started letter.")] bool sendLetter = true,
             [ToolParameter(Description = "If the pawn is already inspired, end that inspiration first instead of refusing.")] bool force = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -360,7 +360,7 @@ namespace JawaBench.BridgeTools
                     sendLetter,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -382,7 +382,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Pawn id, thingId or name.")] string pawn = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -405,7 +405,7 @@ namespace JawaBench.BridgeTools
                     currentPsyfocus = t.CurrentPsyfocus,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -424,7 +424,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Pawn id, thingId or name.")] string pawn = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -454,7 +454,7 @@ namespace JawaBench.BridgeTools
                     endogeneCountUnchanged = endoBefore == endoAfter,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -480,7 +480,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "hemogen only: amount to add (negative to drain).")] float offset = 0f,
             [ToolParameter(Description = "hemogen only: apply the HemogenGainFactor stat to a positive offset, same as the vanilla eating path.")] bool applyStatFactor = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -540,7 +540,7 @@ namespace JawaBench.BridgeTools
                     };
                 }
                 return Fail("mode must be 'hemogen' or 'chemical', got '" + mode + "'.");
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -566,7 +566,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "true to lock, false to unlock.")] bool locked = true,
             [ToolParameter(Description = "Apply to every worn item via LockAll()/UnlockAll() instead of one named item.")] bool all = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -641,7 +641,7 @@ namespace JawaBench.BridgeTools
                     isLockedNow,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -680,7 +680,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "remove mode: destroy the removed things (default) vs merely detach them (they leak - only ever pass false if you immediately re-add them elsewhere).")] bool destroy = true,
             [ToolParameter(Description = "add mode: clear the CompForbiddable flag on success, so the pawn's own AI will use it. Default true.")] bool unforbid = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -852,7 +852,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return Fail("mode must be 'add' or 'remove', got '" + mode + "'.");
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -879,7 +879,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "How many to peel off. Must be at least 1 and strictly less than the stack's current count.")] int count = 0,
             [ToolParameter(Description = "Target cell 'x,z' to place near. Omit to place near the source's current position.")] string at = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -965,7 +965,7 @@ namespace JawaBench.BridgeTools
                     },
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         private static Pawn FindHolderPawn(Thing t)

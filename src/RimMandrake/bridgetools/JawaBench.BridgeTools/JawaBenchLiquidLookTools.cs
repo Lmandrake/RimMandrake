@@ -97,7 +97,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "LiquidDef/FluidDef defName, or a short name such as tar.")]
             string liquid = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Type proof = LlResolve(liquid, out string defName, out string error);
                 if (proof == null) return Fail(error);
@@ -113,7 +113,7 @@ namespace JawaBench.BridgeTools
                     liquidSurfaceMotionEnabled = LlSetting("liquidSurfaceMotionEnabled"),
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -144,7 +144,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "'field=value;field=value', e.g. 'rippleDensity=0.6;tint=(0.2,0.2,0.2)'.")]
             string spec = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Type proof = LlResolve(liquid, out string defName, out string error);
                 if (proof == null) return Fail(error);
@@ -196,7 +196,7 @@ namespace JawaBench.BridgeTools
                     note = applied == 0 ? "the look reached no terrain: no FlowWorks terrain wears this liquid's look" : null,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -214,7 +214,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "LiquidDef/FluidDef defName, or a short name such as tar.")]
             string liquid = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Type proof = LlResolve(liquid, out string defName, out string error);
                 if (proof == null) return Fail(error);
@@ -224,7 +224,7 @@ namespace JawaBench.BridgeTools
                 if (missing.Count > 0) return Fail("FlowWorks members missing (stale DLL?): " + string.Join(", ", missing));
                 if (xml == null) return Fail(defName + " has no surface look.");
                 return (object)new { success = true, defName, xml, generatorEntry = entry, ticksGame = TicksGameSafe() };
-            });
+            }, cancellationToken);
         }
     }
 }

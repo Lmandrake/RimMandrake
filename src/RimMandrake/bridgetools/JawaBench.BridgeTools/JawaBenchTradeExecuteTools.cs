@@ -76,7 +76,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Trader pawn id, bare or Thing_-prefixed. Default: the first non-player trader pawn spawned on the current map.")] string traderPawnId = null,
             [ToolParameter(Description = "Player negotiator pawn id, bare or Thing_-prefixed. Default: the free colonist with the highest TradePriceImprovement.")] string negotiatorPawnId = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -300,7 +300,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return result;
-            });
+            }, cancellationToken);
         }
 
         /// <summary>

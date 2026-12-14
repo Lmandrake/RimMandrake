@@ -135,7 +135,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Also list every WeatherDef and GameConditionDef.")] bool listDefs = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -230,7 +230,7 @@ namespace JawaBench.BridgeTools
                     note = "TransitionTo does not HOLD - WeatherDecider rerolls when the duration expires. Use jawa/weather_set lockWeather=true.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -246,7 +246,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Points to test against. -1 uses the storyteller's current default.")] float points = -1f)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -313,7 +313,7 @@ namespace JawaBench.BridgeTools
                            "CanUseWith needs a non-null faction or every strategy reports unusable.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 #if JAWA_GM_TOOLS
@@ -333,7 +333,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Register a permanent forcing condition instead of a transition.")] bool lockWeather = false,
             [ToolParameter(Description = "Remove any existing weather lock.")] bool unlock = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -394,7 +394,7 @@ namespace JawaBench.BridgeTools
                     gamePaused = paused2,
                     notes, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -417,7 +417,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Make it permanent.")] bool permanent = false,
             [ToolParameter(Description = "Apply world-wide instead of to this map.")] bool worldWide = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -484,7 +484,7 @@ namespace JawaBench.BridgeTools
                         : null,
                     activeConditions = active, ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -518,7 +518,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Friendly raid instead of hostile.")] bool friendly = false,
             [ToolParameter(Description = "Resolve and REPORT without firing. Default true - you must opt in to the raid.")] bool dryRun = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -701,7 +701,7 @@ namespace JawaBench.BridgeTools
                                   + "delays entry can legitimately show 0 pawns this instant.")),
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 #endif // JAWA_GM_TOOLS
 
@@ -753,7 +753,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Screen shake multiplier. Clamped 0-1.")] float screenShake = 1f,
             [ToolParameter(Description = "Just list the valid damage types and do nothing.")] bool listTypes = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -837,7 +837,7 @@ namespace JawaBench.BridgeTools
                     explosiveDamageDefs = available,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         /// <summary>When RimMandrake: Ignition is loaded, jawa/map_fire(action='extinguish') must also remove
@@ -955,7 +955,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Rect 'x,z,w,h'.")] string rect = null,
             [ToolParameter(Description = "Fire size 0.1-1.75. Above 1.0 spreads readily.")] float fireSize = 0.5f)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -1047,7 +1047,7 @@ namespace JawaBench.BridgeTools
                         : null,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1070,7 +1070,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Optional ThingDef to carry inside.")] string innerThing = null,
             [ToolParameter(Description = "Stack count of innerThing.")] int count = 1)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -1161,7 +1161,7 @@ namespace JawaBench.BridgeTools
                     notes,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 #endif // JAWA_GM_TOOLS
 
@@ -1196,7 +1196,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -1258,7 +1258,7 @@ namespace JawaBench.BridgeTools
                     activeLords = map.lordManager.lords.Count,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 #if JAWA_GM_TOOLS
@@ -1284,7 +1284,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Organizer pawn id. Empty lets the game pick.")] string organizer = null,
             [ToolParameter(Description = "Bypass the game-condition gates. Default true.")] bool force = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -1338,7 +1338,7 @@ namespace JawaBench.BridgeTools
                     hint = "Attendees self-join over the next ticks - step time to see them gather. jawa/social_cancel clears a stuck one.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1362,7 +1362,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Second pawn id or name.")] string otherPawn = null,
             [ToolParameter(Description = "Run the wedding gathering. false marries instantly.")] bool ceremony = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var a = FindPawn(pawn, out err);
                 if (a == null) return Fail(err);
@@ -1425,7 +1425,7 @@ namespace JawaBench.BridgeTools
                     lords = map?.lordManager.lords.Count,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1451,7 +1451,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Target thing id (a grave for a funeral, an altar for a festival). Empty uses the organizer's cell.")] string targetThingId = null,
             [ToolParameter(Description = "Organizer pawn id. Empty picks a colonist.")] string organizer = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 // 🔴 CORRECTED 2026-08-20: rituals are NOT all Ideology-only. `FuneralBase`
                 // carries <classic>true</classic>, and IdeoGenerator.GenerateClassicIdeo adds
@@ -1542,7 +1542,7 @@ namespace JawaBench.BridgeTools
                           + "this tool ran, and it returns without a word when that refuses.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         /// <summary>Auto-fill ritual roles. Isolated so a signature change is one edit.</summary>
@@ -1576,7 +1576,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Remove every gathering/ritual lord.")] bool all = false,
             [ToolParameter(Description = "Lord index from 'list'.")] int index = -1)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -1652,7 +1652,7 @@ namespace JawaBench.BridgeTools
                     lordsBefore = rows.Count, lordsAfter = lm.lords.Count,
                     lords = rows, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 #endif // JAWA_GM_TOOLS
 

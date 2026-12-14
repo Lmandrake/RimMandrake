@@ -101,7 +101,7 @@ namespace JawaBench.BridgeTools
             var problems = new List<string>();
             SceneRunState st = null;
 
-            object refused = await ctx.MainThread.InvokeAsync<object>(() =>
+            object refused = await ctx.OnMain<object>(() =>
             {
                 if (Halt() != null) return Fail("Not started: " + Halt() + ".");
                 if (Current.Game == null || Find.CurrentMap == null) return Fail("No game/map loaded.");
@@ -141,7 +141,7 @@ namespace JawaBench.BridgeTools
                 JawaBenchSceneTick.StepOwner = SceneRunnerTool;
                 st = new SceneRunState { until = stopWhen.Trim().Length > 0 ? stopWhen : null, suite = t, specs = chosen, origins = origins, game = Current.Game, map = map, begin = bm, end = em };
                 return null;
-            });
+            }, cancellationToken);
             if (refused != null) return refused;
 
             var rows = new List<SR.Row>();
@@ -176,7 +176,7 @@ namespace JawaBench.BridgeTools
             {
                 // A cancelled RPC may return while this callback is queued. It still owns the clock until it restores
                 // the suite, and it uses no token so the dispatcher cannot cancel the restoration.
-                var cleanup = ctx.MainThread.InvokeAsync<object>(() =>
+                var cleanup = ctx.OnMainEvenIfCancelled<object>(() =>
                 {
                     try
                     {
@@ -217,7 +217,7 @@ namespace JawaBench.BridgeTools
         private static async Task<object> SceneDispatch(IRimBridgeContext ctx, Func<object> f, long msLeft, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            Task<object> t = ctx.MainThread.InvokeAsync<object>(f);
+            Task<object> t = ctx.OnMain<object>(f, cancellationToken);
             int wait = (int)Math.Max(1, Math.Min(int.MaxValue, msLeft));
             if (await Task.WhenAny(t, Task.Delay(wait, cancellationToken)).ConfigureAwait(false) != t)
                 return new SceneStop(cancellationToken.IsCancellationRequested ? "the call was cancelled" : "the main thread did not answer before timeoutMs");

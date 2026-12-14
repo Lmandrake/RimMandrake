@@ -35,7 +35,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Only return rows that are NOT drawn. Default false.")] bool onlyHidden = false,
             [ToolParameter(Description = "Max rows returned (counts are never truncated). Default 400.")] int limit = 400)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Current.Game == null) return Fail("No game is loaded.");
                 if (limit <= 0) limit = 400;

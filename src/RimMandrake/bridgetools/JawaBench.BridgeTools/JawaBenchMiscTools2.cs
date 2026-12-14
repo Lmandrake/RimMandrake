@@ -68,7 +68,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "File name, no extension (a '.png' is appended). Omit for an auto-numbered 'screenshotN.png'.")]
             string fileName = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string folder;
@@ -131,7 +131,7 @@ namespace JawaBench.BridgeTools
                            "filePath cannot be reconstructed.",
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -152,7 +152,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -188,7 +188,7 @@ namespace JawaBench.BridgeTools
                         : "Nothing was dirty - the call was a legitimate no-op, not a failure.",
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

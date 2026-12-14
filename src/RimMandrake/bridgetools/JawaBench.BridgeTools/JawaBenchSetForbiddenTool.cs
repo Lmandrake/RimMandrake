@@ -29,7 +29,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "true forbids, false allows.", DefaultValue = true)] bool forbidden = true,
             [ToolParameter(Description = "Optional comma list of thingIDNumber: set only these things of the rect. Omitted: every thing of the rect.")] string ids = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var map = Find.CurrentMap;
                 if (map == null) return Fail("No current map. Load a game first.");

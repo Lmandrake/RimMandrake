@@ -87,7 +87,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cap on returned factions.", DefaultValue = 500)]
             int limit = 500)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Find.World == null)
                     return Fail("No world loaded. Load or generate a game first.");
@@ -149,7 +149,7 @@ namespace JawaBench.BridgeTools
                           "carry no authored name to go back to.",
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -201,7 +201,7 @@ namespace JawaBench.BridgeTools
                 "Report only. Nothing is written unless this is false.", DefaultValue = true)]
             bool dryRun = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Find.World == null)
                     return Fail("No world loaded. Load or generate a game first.");
@@ -346,7 +346,7 @@ namespace JawaBench.BridgeTools
                         : $"{changed} faction(s) renamed, {refused} refused.",
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -391,7 +391,7 @@ namespace JawaBench.BridgeTools
                 "Report only. Nothing is created unless this is false.", DefaultValue = true)]
             bool dryRun = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Find.World == null)
                     return Fail("No world loaded. Load or generate a game first.");
@@ -495,7 +495,7 @@ namespace JawaBench.BridgeTools
                               "SAVE the game or this is lost.",
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

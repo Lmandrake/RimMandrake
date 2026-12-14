@@ -47,7 +47,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "events: return triggers with seq above this", DefaultValue = 0L)] long sinceSeq = 0,
             [ToolParameter(Description = "events/sample: max rows", DefaultValue = 200)] int limit = 200)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 string a = (action ?? "status").Trim().ToLowerInvariant();
                 if (a == "arm")
@@ -94,7 +94,7 @@ namespace JawaBench.BridgeTools
                 }
                 else if (a != "status") return Fail("action must be status, arm, disarm, events or sample");
                 return Status();
-            });
+            }, cancellationToken);
         }
 
         // Explicit loops: written while JawaBenchTerrainTools' shared <>c (every NON-capturing lambda of every file) held
@@ -212,12 +212,12 @@ namespace JawaBench.BridgeTools
                 if (a == "cancel") await Task.Delay(200, cancellationToken).ConfigureAwait(false);
                 string act = a;     // captured on purpose: a NON-capturing lambda lands in the partial class's shared <>c, which fails to load when an optional mod's types (GSS) are absent
                 bool fs = frameSamples, rw = raw;     // captured on purpose (see above)
-                return await ctx.MainThread.InvokeAsync<object>(() => new { success = act != null, advance = AdvanceJson(SA.Cur), frameStats = fs ? FrameStats(SA.Cur, rw) : null, ticksGame = TicksGameSafe() });
+                return await ctx.OnMain<object>(() => new { success = act != null, advance = AdvanceJson(SA.Cur), frameStats = fs ? FrameStats(SA.Cur, rw) : null, ticksGame = TicksGameSafe() }, cancellationToken);
             }
             if (a != "start") return Fail("action must be start, cancel or status");
             if (timeoutMs < 0) return Fail("timeoutMs must be >= 0 (0 = start and return at once; poll action=status)");
             SA.Run run = null;
-            object err = await ctx.MainThread.InvokeAsync<object>(() =>
+            object err = await ctx.OnMain<object>(() =>
             {
                 if (Current.Game == null || Find.TickManager == null || Find.CurrentMap == null) return Fail("No game/map loaded.");
                 string held = JawaBenchSceneTick.RefuseStep();
@@ -264,14 +264,14 @@ namespace JawaBench.BridgeTools
                                               ",\"timeException\":" + V.B(exc) + ",\"autoArmed\":" + V.B(armedHere) + ",\"armAction\":" + V.J(armAct));
                 if (scene != null) { JawaBenchSceneTick.ArmStep(scene, Find.CurrentMap); SA.EndedByScene(run); }
                 return null;
-            });
+            }, cancellationToken);
             if (err != null) return err;
             // The next advance can replace SA.Cur before this continuation resumes.
             var sw = System.Diagnostics.Stopwatch.StartNew();
             while ((run.State == "running" || (run.Scene != null && run.Scene.Stage != "closed")) && sw.ElapsedMilliseconds < timeoutMs)
                 await Task.Delay(100, cancellationToken).ConfigureAwait(false);
             bool wantFs = frameSamples, wantRaw = raw;
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var r = run;
                 var trig = VT.Latch.Since(r.StartSeq);
@@ -288,7 +288,7 @@ namespace JawaBench.BridgeTools
                     note = r.State == "running" ? "still running after timeoutMs: poll action=status or cancel" : null,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

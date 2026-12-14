@@ -90,7 +90,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "save_reload_b only: the runId of the save_reload run whose checkpoint (and save) this run continues.")]
             string resume = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 Map map = Find.CurrentMap;
@@ -131,7 +131,7 @@ namespace JawaBench.BridgeTools
                     driver,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -145,12 +145,12 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Run id from playtest_start; empty = latest.")] string runId = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 PlayRun run = PlaytestFind(runId);
                 if (run == null) return Fail("No such playtest run: " + (runId ?? "(latest)"));
                 return (object)run.StatusObject();
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -165,7 +165,7 @@ namespace JawaBench.BridgeTools
             CancellationToken cancellationToken,
             [ToolParameter(Description = "Run id from playtest_start; empty = latest.")] string runId = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 PlayRun run = PlaytestFind(runId);
                 if (run == null) return Fail("No such playtest run: " + (runId ?? "(latest)"));
@@ -186,7 +186,7 @@ namespace JawaBench.BridgeTools
                     summary = run.StatusObject(),
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         // ════════════════════════════════════════════════════════════════

@@ -92,7 +92,7 @@ namespace JawaBench.BridgeTools
             string setValue = null,
             [ToolParameter(Description = "Session driver for writes while a session is open.")] string driver = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 Type settingsType = ResolveLiveType(typeName, out string resolvedVia, out int copies);
@@ -198,7 +198,7 @@ namespace JawaBench.BridgeTools
                     typeIdentity,
                     ticksGame = TicksGameSafe(),
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

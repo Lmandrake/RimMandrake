@@ -351,7 +351,7 @@ def slice_status_is_available(s):
     # Status must return before either session guard, including while Busy covers closing.
     _, _, body = s.partition("> SceneTickSlice(")
     return re.search(
-        r"InvokeAsync<object>\(\(\) =>\s*\{\s*"
+        r"OnMain<object>\(\(\) =>\s*\{\s*"
         r"cancellationToken\.ThrowIfCancellationRequested\(\);\s*"
         r'string a = \(action \?\? ""\)\.Trim\(\)\.ToLowerInvariant\(\);\s*'
         r'if \(a == "status"\) return SceneTickStatus\(\);',
@@ -394,7 +394,7 @@ def t_the_slice_tool_still_passes():
 
 def t_no_frame_inside_a_batch():
     """Also: the tool makes its whole batch one hop, and a tool body inside it runs on this hop's own main thread."""
-    return wired("JawaBenchHandsCore.OneHop(f => ctx.MainThread.InvokeAsync(f", "class InlineMainThread : IRimBridgeMainThread") or unit("no_frame_inside_a_batch")
+    return wired("JawaBenchHandsCore.OneHop(f => ctx.OnMain(f, cancellationToken)", "class InlineMainThread : IRimBridgeMainThread") or unit("no_frame_inside_a_batch")
 
 
 def t_a_repeated_id_returns_the_first_reply():

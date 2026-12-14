@@ -286,7 +286,7 @@ namespace JawaBench.BridgeTools
                 DefaultValue = false)]
             bool jumpCamera = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -407,7 +407,7 @@ namespace JawaBench.BridgeTools
                     cameraJumped = jumpCamera && (A == "select" || A == "add"),
                     ticksGame = TicksGameSafe(),
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -525,7 +525,7 @@ namespace JawaBench.BridgeTools
             var hadDrafter = false;
             object preCast = null;
 
-            Task<object> SetupCast() => ctx.MainThread.InvokeAsync<object>(() =>
+            Task<object> SetupCast() => ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -737,7 +737,7 @@ namespace JawaBench.BridgeTools
                 if (setup != null) return setup;
 
                 if (A == "list")
-                    return new { success = true, action = "list", result = preCast, ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false) };
+                    return new { success = true, action = "list", result = preCast, ticksGame = await ctx.OnMain(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false) };
 
                 if (refusedBy != null && !accepted)
                 {
@@ -750,14 +750,14 @@ namespace JawaBench.BridgeTools
                         preCast,
                         speedRestored,
                         ticksElapsed = 0,
-                        ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false),   // c07.F24: never off the main thread
+                        ticksGame = await ctx.OnMain(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false),   // c07.F24: never off the main thread
                     };
                 }
 
                 var (ticksNow, _, waitEnded, _, _) = await WaitForGameTicks(
                     ctx, cancellationToken, startTicks, waitTicks, timeoutSeconds, speedChanged).ConfigureAwait(false);
 
-                return await ctx.MainThread.InvokeAsync<object>(() =>
+                return await ctx.OnMain<object>(() =>
                 {
                     var tm = Find.TickManager;
                     if (speedChanged && tm != null) { tm.CurTimeSpeed = speedBefore; speedRestored = true; }
@@ -817,12 +817,12 @@ namespace JawaBench.BridgeTools
                 {
                     try
                     {
-                        await ctx.MainThread.InvokeAsync(() =>
+                        await ctx.OnMainEvenIfCancelled(() =>
                         {
                             var tm = Find.TickManager;
                             if (tm != null) tm.CurTimeSpeed = speedBefore;
                             return 0;
-                        }, CancellationToken.None).ConfigureAwait(false);
+                        }).ConfigureAwait(false);
                     }
                     catch (Exception) { /* the restore is best-effort on a dying call */ }
                 }
@@ -906,7 +906,7 @@ namespace JawaBench.BridgeTools
             string refusedBy = null;
             object preCast = null;
 
-            Task<object> SetupCast() => ctx.MainThread.InvokeAsync<object>(() =>
+            Task<object> SetupCast() => ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null) return Fail("No game loaded.");
@@ -1021,7 +1021,7 @@ namespace JawaBench.BridgeTools
                 if (setup != null) return setup;
 
                 if (A == "list")
-                    return new { success = true, action = "list", result = preCast, ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false) };
+                    return new { success = true, action = "list", result = preCast, ticksGame = await ctx.OnMain(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false) };
 
                 if (!accepted)
                 {
@@ -1034,14 +1034,14 @@ namespace JawaBench.BridgeTools
                         preCast,
                         speedRestored,
                         ticksElapsed = 0,
-                        ticksGame = await ctx.MainThread.InvokeAsync(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false),   // c07.F24: never off the main thread
+                        ticksGame = await ctx.OnMain(() => TicksGameSafe(), cancellationToken).ConfigureAwait(false),   // c07.F24: never off the main thread
                     };
                 }
 
                 var (ticksNow, _, waitEnded, _, _) = await WaitForGameTicks(
                     ctx, cancellationToken, startTicks, waitTicks, timeoutSeconds, speedChanged).ConfigureAwait(false);
 
-                return await ctx.MainThread.InvokeAsync<object>(() =>
+                return await ctx.OnMain<object>(() =>
                 {
                     var tm = Find.TickManager;
                     if (speedChanged && tm != null) { tm.CurTimeSpeed = speedBefore; speedRestored = true; }
@@ -1080,12 +1080,12 @@ namespace JawaBench.BridgeTools
                 {
                     try
                     {
-                        await ctx.MainThread.InvokeAsync(() =>
+                        await ctx.OnMainEvenIfCancelled(() =>
                         {
                             var tm = Find.TickManager;
                             if (tm != null) tm.CurTimeSpeed = speedBefore;
                             return 0;
-                        }, CancellationToken.None).ConfigureAwait(false);
+                        }).ConfigureAwait(false);
                     }
                     catch (Exception) { /* best-effort on a dying call */ }
                 }

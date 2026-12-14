@@ -140,7 +140,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "The Lord's loadID. Optional; if given it must match or the call is refused.", DefaultValue = -1)]
             int loadID = -1)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -170,7 +170,7 @@ namespace JawaBench.BridgeTools
                     lordsRemaining = lm.lords.Count,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -195,7 +195,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "New defend point, 'x,z'. Required.")]
             string point = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -229,7 +229,7 @@ namespace JawaBench.BridgeTools
                     dutiesReissued = true,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -254,7 +254,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "New destination, 'x,z'. Required.")]
             string dest = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -288,7 +288,7 @@ namespace JawaBench.BridgeTools
                     dutiesReissued = true,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -320,7 +320,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Waypoints, '|'-separated 'x,z' pairs, e.g. '10,10|40,10|40,40|10,40'. At least 2 required.")]
             string waypoints = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -373,7 +373,7 @@ namespace JawaBench.BridgeTools
                     refused,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 #endif
     }

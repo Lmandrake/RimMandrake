@@ -85,7 +85,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Spawn cell z. Default: see x.")] int z = -1,
             [ToolParameter(Description = "Destination world tile id on the surface layer. Default -1 = this map's own tile, which makes the flight self-contained.")] int destinationTile = -1)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -285,7 +285,7 @@ namespace JawaBench.BridgeTools
                     skyfallerDefName = skyfallerDef?.defName,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         /// <summary>Why this cell cannot hold a launchable pod, or null when it can.</summary>

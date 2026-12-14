@@ -57,7 +57,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Semicolon-separated ThingDef names to report. Default: every tradeable, capped by maxRows.")] string defNames = null,
             [ToolParameter(Description = "Maximum price rows returned. Default 40.")] int maxRows = 40)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -154,7 +154,7 @@ namespace JawaBench.BridgeTools
                     prices = rows,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         /// <summary>Bare or Thing_-prefixed id, else the first pawn matching the fallback predicate.</summary>

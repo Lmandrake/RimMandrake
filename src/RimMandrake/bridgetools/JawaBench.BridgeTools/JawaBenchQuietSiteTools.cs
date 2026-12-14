@@ -66,7 +66,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "calm/reassert/read: map uniqueID. -1 = current map", DefaultValue = -1)] int mapId = -1,
             [ToolParameter(Description = "calm/reassert/read: return breach rows with seq above this", DefaultValue = 0L)] long sinceSeq = 0)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var a = (action ?? "status").Trim().ToLowerInvariant();

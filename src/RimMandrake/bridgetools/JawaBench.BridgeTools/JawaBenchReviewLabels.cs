@@ -318,7 +318,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "clear: only labels with this tag (empty = all on this map); add: default tag for ops without one")] string tag = null,
             [ToolParameter(Description = "save_sidecar / load_sidecar: the save name (no .rws) whose sign sidecar to write from / read onto this map")] string saveName = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 JawaBenchReviewLabelDrawer.Install();
                 Map map = Find.CurrentMap;
@@ -386,7 +386,7 @@ namespace JawaBench.BridgeTools
                     labels = act == "list" ? mine.Select(l => new { x = l.X, z = l.Z, text = l.Text, sub = l.Sub, tag = l.Tag }).ToList() : null,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         // ---------------------------------------------------------------------------------------- review signs
@@ -417,7 +417,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "place: newline-separated 'x|z|title|body'")] string ops = null,
             [ToolParameter(Description = "clear/list: title prefix that marks a sign (default 'SIGN ')")] string prefix = "SIGN ")
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -498,7 +498,7 @@ namespace JawaBench.BridgeTools
                     signs = act == "list" ? now.Select(b => new { id = b.ThingID, x = b.Position.x, z = b.Position.z, title = b.Title }).ToList() : null,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

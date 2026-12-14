@@ -64,7 +64,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Optional IncidentDef defName to count, e.g. AnimaTreeSpawn.")]
             string find = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string needle = string.IsNullOrWhiteSpace(find) ? null : "IncidentDef:" + find.Trim();
@@ -107,7 +107,7 @@ namespace JawaBench.BridgeTools
                     findHitsDefs = hitsDefs,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

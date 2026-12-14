@@ -73,7 +73,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var readout = Find.Alerts;
@@ -101,7 +101,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return new { success = true, count = rows.Count, alerts = rows, ticksGame = TicksGameSafe() };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -125,7 +125,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cap on returned rows. Default 200.")]
             int limit = 200)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Find.TaleManager == null) return Fail("No active TaleManager - is a game loaded?");
@@ -153,7 +153,7 @@ namespace JawaBench.BridgeTools
                 }).ToList();
 
                 return new { success = true, totalCount = all.Count, returned = rows.Count, tales = rows, ticksGame = TicksGameSafe() };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -184,7 +184,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Free text to attach as the tale's customLabel. Optional.")]
             string customLabel = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Find.TaleManager == null) return Fail("No active TaleManager - is a game loaded?");
@@ -228,7 +228,7 @@ namespace JawaBench.BridgeTools
                     shortSummary = tale.ShortSummary,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -253,7 +253,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null || Find.StoryWatcher == null) return Fail("No active game/StoryWatcher.");
@@ -274,7 +274,7 @@ namespace JawaBench.BridgeTools
                     totalThreatPointsFactor = adapt?.TotalThreatPointsFactor,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -307,7 +307,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "FactionDef defName. Required.")]
             string faction = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Find.FactionManager == null) return Fail("No active FactionManager - is a game loaded?");
@@ -351,7 +351,7 @@ namespace JawaBench.BridgeTools
                     }).ToList(),
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

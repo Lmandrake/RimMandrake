@@ -162,7 +162,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (!ModsConfig.OdysseyActive) return Fail("Odyssey is not active.");
                 var engines = new List<object>();
@@ -214,7 +214,7 @@ namespace JawaBench.BridgeTools
                     currentMapParent = Find.CurrentMap?.Parent?.def?.defName,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -236,7 +236,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Engine ThingID to assert, e.g. 'GravEngine64276'. Optional when only one engine exists.")] string expectEngineId = null,
             [ToolParameter(Description = "SEABED_DESCENT_ASCENT_1: PlanetLayerDef defName of the destination layer (e.g. RM_SeabedLayer, Orbit). Empty = the surface.")] string layer = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (!ModsConfig.OdysseyActive) return Fail("Odyssey is not active.");
                 if (WorldComponent_GravshipController.CutsceneInProgress) return Fail("A gravship cutscene is in progress.");
@@ -263,7 +263,7 @@ namespace JawaBench.BridgeTools
                     maxDistance = maxDist,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 #if JAWA_GM_TOOLS
@@ -294,7 +294,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Engine ThingID to assert, e.g. 'GravEngine64276'. Optional when only one engine exists.")] string expectEngineId = null,
             [ToolParameter(Description = "SEABED_DESCENT_ASCENT_1: PlanetLayerDef defName of the destination layer (e.g. RM_SeabedLayer, Orbit). Empty = the surface.")] string layer = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (!ModsConfig.OdysseyActive) return Fail("Odyssey is not active.");
                 var ctrl = Find.GravshipController;
@@ -348,7 +348,7 @@ namespace JawaBench.BridgeTools
                     nextState = "cutscene -> travel -> landing marker; poll jawa/gravship_status, then jawa/gravship_land",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -372,7 +372,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Optional rotation 0..3 (N/E/S/W).")] int rot = -1,
             [ToolParameter(Description = "Place directly without the vanilla cutscene (DEFAULT TRUE; the cutscene wedges under automation).")] bool skipCutscene = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (!ModsConfig.OdysseyActive) return Fail("Odyssey is not active.");
                 var ctrl = Find.GravshipController;
@@ -533,7 +533,7 @@ namespace JawaBench.BridgeTools
                     nextState = "ship placed synchronously; verify with jawa/gravship_status and rimworld/list_colonists",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -552,7 +552,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cell Z offset on the current map.")] int dz = 0,
             [ToolParameter(Description = "Engine ThingID to assert, e.g. 'GravEngine64276'. Optional when only one engine exists.")] string expectEngineId = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (!ModsConfig.OdysseyActive || ThingDefOf.GravEngine == null || TerrainDefOf.Substructure == null)
                     return Fail("Odyssey gravship defs are not active.");

@@ -61,7 +61,7 @@ namespace JawaBench.BridgeTools
             cancellationToken.ThrowIfCancellationRequested();
             if (string.IsNullOrWhiteSpace(thingId)) return Fail("thingId is required.");
 
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var thing = FindLiveThingById(thingId, out var findErr);
                 if (thing == null) return Fail(findErr ?? "No thing '" + thingId + "'.");
@@ -100,7 +100,7 @@ namespace JawaBench.BridgeTools
                     bills = rows,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -124,7 +124,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(thingId)) return Fail("thingId is required.");
             if (!confirmRemove) return Fail("confirmRemove must be true - this removal cannot be undone.");
 
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var thing = FindLiveThingById(thingId, out var findErr);
                 if (thing == null) return Fail(findErr ?? "No thing '" + thingId + "'.");
@@ -150,7 +150,7 @@ namespace JawaBench.BridgeTools
                     billCountAfter = billGiver.BillStack.Count,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

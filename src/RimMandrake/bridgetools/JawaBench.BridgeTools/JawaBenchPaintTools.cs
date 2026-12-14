@@ -58,7 +58,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Clear paint instead of applying one.")] bool removePaint = false,
             [ToolParameter(Description = "Only touch buildings of this ThingDef (e.g. GravshipHull). Empty = every paintable building in scope.")] string defName = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var map = MapOrNull(out err);
                 if (map == null) return Fail(err);
@@ -160,7 +160,7 @@ namespace JawaBench.BridgeTools
                     perDef,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

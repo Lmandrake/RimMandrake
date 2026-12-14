@@ -124,7 +124,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Type holderType = GenTypes.GetTypeInAnyAssembly("Vehicles.World.VehicleWorldObjectsHolder");
                 Type aerialType = GenTypes.GetTypeInAnyAssembly("Vehicles.World.AerialVehicleInFlight");
@@ -286,7 +286,7 @@ namespace JawaBench.BridgeTools
                     landedOnMap,
                     errors = errors.Count == 0 ? null : errors,
                 };
-            });
+            }, cancellationToken);
         }
 
         /// <summary>
@@ -335,7 +335,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "kind='paratrooper' only: pawn id, thingId or name of the free colonist to drop. Required for that kind.")]
             string pawn = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (string.IsNullOrEmpty(kind) || (kind != "package" && kind != "paratrooper"))
                     return Fail("'kind' must be 'package' or 'paratrooper'.");
@@ -482,7 +482,7 @@ namespace JawaBench.BridgeTools
                 {
                     return Fail("MakeAirdrop threw: " + (ex.InnerException ?? ex).Message);
                 }
-            });
+            }, cancellationToken);
         }
 
         private static Thing MakeStacked(ThingDef def)

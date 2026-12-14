@@ -146,7 +146,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Cap on generic-dump rows per unverified framework. Default 40.")]
             int maxGenericFields = 40)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -195,7 +195,7 @@ namespace JawaBench.BridgeTools
                     dubsBadHygiene = hygieneResult,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

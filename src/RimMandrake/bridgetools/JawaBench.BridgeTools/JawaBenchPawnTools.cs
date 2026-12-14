@@ -212,7 +212,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Pawn id, thingId or name. Empty lists all spawned pawns briefly.")] string pawn = null,
             [ToolParameter(Description = "Max pawns in a list. Default 20.")] int limit = 20)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.Maps == null || Find.Maps.Count == 0) return Fail("No map loaded.");
 
@@ -248,7 +248,7 @@ namespace JawaBench.BridgeTools
                 string err; var pw = FindPawn(pawn, out err);
                 if (pw == null) return Fail(err);
                 return (object)new { success = true, count = 1, pawns = new List<object> { PawnSnapshot(pw) }, ticksGame = TicksGameSafe() };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -271,7 +271,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Single name instead of a triple.")] string single = null,
             [ToolParameter(Description = "Custom title - the pawn's only free text.")] string title = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -315,7 +315,7 @@ namespace JawaBench.BridgeTools
                     note = "`title` is the only free text a pawn has - there are no notes in 1.6.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -336,7 +336,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Childhood BackstoryDef.")] string childhood = null,
             [ToolParameter(Description = "Adulthood BackstoryDef. 'none' clears it.")] string adulthood = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -406,7 +406,7 @@ namespace JawaBench.BridgeTools
                     disabledWorkTypesError,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -429,7 +429,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Trait degree. Default 0.")] int degree = 0,
             [ToolParameter(Description = "Add even if it conflicts.")] bool force = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -508,7 +508,7 @@ namespace JawaBench.BridgeTools
                     note = "There is no trait cap in TraitSet and GainTrait checks nothing - the refusal above is ours.",
                     traits = now, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -531,7 +531,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "None|Minor|Major. Empty leaves it.")] string passion = null,
             [ToolParameter(Description = "Zero xpSinceLastLevel after setting. Default true.")] bool resetXp = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -582,7 +582,7 @@ namespace JawaBench.BridgeTools
                     note = "levelEffective includes aptitudes; levelRaw is what was written. Compare against levelRaw.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -608,7 +608,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Hair colour 'r,g,b' 0-1.")] string hairColor = null,
             [ToolParameter(Description = "Skin colour 'r,g,b' 0-1 (uses the SAVED override).")] string skinColor = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -706,7 +706,7 @@ namespace JawaBench.BridgeTools
                     note = "Nothing here validates gender or life stage - an off-gender head works.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         // ================================================================
@@ -768,7 +768,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Stack count for inventory. Default 1.")] int count = 1,
             [ToolParameter(Description = "For clear: 'equipment' | 'apparel' | 'inventory' | 'all'.")] string clearWhat = "all")
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -955,7 +955,7 @@ namespace JawaBench.BridgeTools
                     success = (bool)readBack["ok"], action = A, displaced, notes, readBack,
                     pawn = snap, ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         private static bool IsOnPartOrChild(BodyPartRecord affected, BodyPartRecord part)
@@ -996,7 +996,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Severity for 'add'. -1 uses the def default.")] float severity = -1f,
             [ToolParameter(Description = "Required for 'restore' and 'healAll' - they are destructive.")] bool confirmDestructive = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -1146,7 +1146,7 @@ namespace JawaBench.BridgeTools
                     hediffs,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1168,7 +1168,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "ThoughtDef name for 'thought'.")] string thought = null,
             [ToolParameter(Description = "Other pawn id for a social thought.")] string otherPawn = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -1232,7 +1232,7 @@ namespace JawaBench.BridgeTools
 
                 var readBack = StageReadBack.Reply(rb, Time.frameCount);
                 return (object)new { success = (bool)readBack["ok"], action = A, notes, needs, memories, readBack, ticksGame = TicksGameSafe() };
-            });
+            }, cancellationToken);
         }
 
 
@@ -1258,7 +1258,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "FactionDef name. 'none' makes it factionless. 'player' is the colony.")] string faction = null,
             [ToolParameter(Description = "Use RecruitUtility.Recruit instead of raw SetFaction.")] bool recruit = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -1299,7 +1299,7 @@ namespace JawaBench.BridgeTools
                     notes,
                     pawn = PawnSnapshot(p), ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1321,7 +1321,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Certainty offset, e.g. 0.2 or -0.3.")] float certaintyOffset = 0f,
             [ToolParameter(Description = "Precept role label for action='role'. 'none' unassigns.")] string role = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (!ModsConfig.IdeologyActive)
                     return Fail("Ideology is not active. Ideoligions do not exist in this game - this is a loud failure, not a count of zero.");
@@ -1398,7 +1398,7 @@ namespace JawaBench.BridgeTools
                     availableIdeos = available,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1419,7 +1419,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "The other pawn's id or name.")] string otherPawn = null,
             [ToolParameter(Description = "Add a love relation even though the pawn already holds one. RimWorld does not enforce exclusivity; this tool does.")] bool force = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -1492,7 +1492,7 @@ namespace JawaBench.BridgeTools
                     relationCount = rels.Count, relations = rels,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1520,7 +1520,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "XenotypeDef name for action='xenotype'.")] string xenotype = null,
             [ToolParameter(Description = "Add as a xenogene rather than an endogene. Default true.")] bool xenogene = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (!ModsConfig.BiotechActive)
                     return Fail("Biotech is not active. Genes and xenotypes do not exist in this game.");
@@ -1564,7 +1564,7 @@ namespace JawaBench.BridgeTools
                     endogenes = endo, xenogenes = xeno,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1587,7 +1587,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Chronological age in years. -1 leaves it.")] float chronologicalYears = -1f,
             [ToolParameter(Description = "Permit aging DOWN. DebugSetAge is forward-only, so this uses the raw setter and SKIPS every birthday.")] bool allowBackwards = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -1700,7 +1700,7 @@ namespace JawaBench.BridgeTools
                         : null,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
 
@@ -1736,7 +1736,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Clear all neural heat (entropy).")] bool clearEntropy = false,
             [ToolParameter(Description = "List only psycasts when reporting abilities.")] bool psycastsOnly = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -1847,7 +1847,7 @@ namespace JawaBench.BridgeTools
                     abilityCount = abil.Count, abilities = abil,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1871,7 +1871,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Gestation 0-1 for 'progress'. 1 begins labour.")] float progress = -1f,
             [ToolParameter(Description = "For 'end': true force-ends quietly, false terminates with the mood hit.")] bool quiet = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (!ModsConfig.BiotechActive)
                     return Fail("Biotech is not active. Pregnancy does not exist in this game.");
@@ -1963,7 +1963,7 @@ namespace JawaBench.BridgeTools
                     note = "Gestation IS the hediff severity - there is no separate progress field.",
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -1990,7 +1990,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Another pawn, for social states.")] string otherPawn = null,
             [ToolParameter(Description = "Max defs listed. Default 60.")] int limit = 60)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -2053,7 +2053,7 @@ namespace JawaBench.BridgeTools
                     states = defs,
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -2076,7 +2076,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "The other pawn.")] string otherPawn = null,
             [ToolParameter(Description = "ThoughtDef for action='memory'.")] string thought = null)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; var a = FindPawn(pawn, out err);
                 if (a == null) return Fail(err);
@@ -2143,7 +2143,7 @@ namespace JawaBench.BridgeTools
                         .Select(r => new { def = r.def.defName, with = r.otherPawn != null ? r.otherPawn.LabelShort : null }).ToList(),
                     ticksGame = TicksGameSafe(),
                 };
-            });
+            }, cancellationToken);
         }
 
     }

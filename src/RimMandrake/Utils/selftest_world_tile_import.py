@@ -20,7 +20,11 @@ using System.Threading.Tasks;
 using JawaBench.BridgeTools;
 
 class MainThread { public Task<object> InvokeAsync(Func<object> run) => Task.FromResult(run()); }
-class IRimBridgeContext { public MainThread MainThread = new MainThread(); }
+class IRimBridgeContext {
+    public MainThread MainThread = new MainThread();
+    // the companion's main-thread door (JawaBenchMainQueue.cs), run inline
+    public Task<T> OnMain<T>(Func<T> run, CancellationToken token) => Task.FromResult(run());
+}
 class ToolAttribute : Attribute {
     public ToolAttribute(string name) {}
     public string Description { get; set; }
@@ -91,7 +95,8 @@ def main():
         (root / "Program.cs").write_text(STUBS + parser + csv + importer + "}", encoding="utf-8")
         shutil.copyfile(BRIDGE / "JawaBenchWorldArgsCore.cs", root / "JawaBenchWorldArgsCore.cs")
         return subprocess.run([dotnet, "run", "--project", str(root), "--", str(root / "tiles.csv")],
-                              cwd=root, env={**os.environ, "DOTNET_CLI_TELEMETRY_OPTOUT": "1"}).returncode
+                              cwd=root, env={**os.environ, "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+                                                   "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"})   # a Linux SDK with no libicu dies before the build (SteveDesktop, 2026-12-13).returncode
 
 
 if __name__ == "__main__":

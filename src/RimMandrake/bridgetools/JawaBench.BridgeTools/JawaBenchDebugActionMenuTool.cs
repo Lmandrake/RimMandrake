@@ -181,7 +181,7 @@ namespace JawaBench.BridgeTools
             else if (!wantPick)
                 return Fail("Give path (run a debug action) or pick/pickIndex (choose on the newest open FloatMenu).");
 
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 var actionInfo = method == null ? null : new
                 {
@@ -267,7 +267,7 @@ namespace JawaBench.BridgeTools
                     pinned,
                     ticksGame = Find.TickManager?.TicksGame ?? -1
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

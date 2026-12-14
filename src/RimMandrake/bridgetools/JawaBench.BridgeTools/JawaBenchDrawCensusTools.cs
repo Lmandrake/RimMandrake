@@ -56,7 +56,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "substring filter on the layer type name; empty = every layer", DefaultValue = "")] string layerFilter = "",
             [ToolParameter(Description = "a height (world y) to read each draw against, e.g. a pawn node's drawn y; -1 = none", DefaultValue = -1f)] float probeY = -1f)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 Map map = Current.Game == null ? null : Find.CurrentMap;
                 if (map == null) return Fail("No current map.");

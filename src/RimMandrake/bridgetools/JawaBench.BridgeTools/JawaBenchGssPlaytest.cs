@@ -83,7 +83,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "save_reload_b only: the runId of the save_reload run it continues.")]
             string resume = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 Map map = Find.CurrentMap;
@@ -111,7 +111,7 @@ namespace JawaBench.BridgeTools
                 gRuns[run.id] = run;
                 run.Begin();
                 return (object)new { success = true, runId = run.id, journalPath = run.journalPath, scenarios = names, tickMode = mode, frameBudgetMs = run.frameBudgetMs, driver, ticksGame = TicksGameSafe() };
-            });
+            }, cancellationToken);
         }
 
         [Tool("jawa/gss_playtest_status", Description = "State of a GSS playtest run and the records so far. Empty runId = latest.",
@@ -119,12 +119,12 @@ namespace JawaBench.BridgeTools
         public static async Task<object> GssPlaytestStatus(IRimBridgeContext ctx, CancellationToken cancellationToken,
             [ToolParameter(Description = "Run id; empty = latest.")] string runId = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 GRun run = string.IsNullOrEmpty(runId) ? gRun : (gRuns.TryGetValue(runId, out GRun r) ? r : null);
                 if (run == null) return Fail("No such GSS playtest run: " + (runId ?? "(latest)"));
                 return (object)run.StatusObject();
-            });
+            }, cancellationToken);
         }
 
         [Tool("jawa/gss_playtest_collect", Description = "Report for a GSS playtest run: journal path and a verdict RE-DERIVED FROM THE FILE (same rule as jawa/playtest_collect).",
@@ -132,7 +132,7 @@ namespace JawaBench.BridgeTools
         public static async Task<object> GssPlaytestCollect(IRimBridgeContext ctx, CancellationToken cancellationToken,
             [ToolParameter(Description = "Run id; empty = latest.")] string runId = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 GRun run = string.IsNullOrEmpty(runId) ? gRun : (gRuns.TryGetValue(runId, out GRun r) ? r : null);
                 if (run == null) return Fail("No such GSS playtest run: " + (runId ?? "(latest)"));
@@ -144,7 +144,7 @@ namespace JawaBench.BridgeTools
                     scenarioLines = lines.Count(l => l.Contains("\"type\":\"scenario\"")), hasRunEnd = last.Contains("\"type\":\"run_end\""),
                     state = run.state, summary = run.StatusObject()
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -161,7 +161,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Path of an ops file (one op per line).")] string opsPath = null,
             [ToolParameter(Description = "Ops inline, separated by ';;' (when no file).")] string ops = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -181,7 +181,7 @@ namespace JawaBench.BridgeTools
                 comp?.Rebuild();
                 if (comp != null) foreach (GCore.LaidPiece pc in comp.Pieces) map.mapDrawer.MapMeshDirty(GSS.CordWorldAdapter.I(pc.Owner), GSS.GimmeSomeSlackDefOf.RM_MessyCords);
                 return (object)PD("success", rows.All(r => (bool)r["ok"]), "ops", rows, "ticksGame", TicksGameSafe());
-            });
+            }, cancellationToken);
         }
 
         private static string GssStageOp(Map map, Dictionary<string, string> kv)

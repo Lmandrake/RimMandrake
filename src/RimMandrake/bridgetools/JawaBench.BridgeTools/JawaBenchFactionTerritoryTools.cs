@@ -154,7 +154,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Call FactionTerritoriesUtility.RequestRegenerateInternal(clearCache:true) after any change - the mod's own SYNCHRONOUS, pause-safe live-refresh path (MapModeComponent.RegenerateNow()), not the settings window's tick-gated RequestRegenerate. Default true.")]
             bool regenerate = true)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Type modType = FtType("FactionTerritories.FactionTerritoriesMod");
                 if (modType == null)
@@ -376,7 +376,7 @@ namespace JawaBench.BridgeTools
                     regenerateNote,
                     ticksGame = TicksGameSafe(),
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

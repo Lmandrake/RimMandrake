@@ -277,7 +277,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "read: the most rows returned.")] int maxRows = 20000,
             [ToolParameter(Description = "arm: methods whose draws are held off the global stream, 'Namespace.Type:Method' comma-separated; empty: none.")] string isolate = "")
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string a = (action ?? "read").Trim().ToLowerInvariant();
@@ -294,7 +294,7 @@ namespace JawaBench.BridgeTools
                 if (a == "off") { JawaBenchRandTrace.Off(); return new { success = true, state = JawaBenchRandTrace.State }; }
                 if (a == "read") return JawaBenchRandTrace.Read(Math.Max(1, maxRows));
                 return new { success = false, message = "BAD_ACTION: action must be 'arm', 'read' or 'off'" };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

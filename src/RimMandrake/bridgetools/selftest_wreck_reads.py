@@ -144,10 +144,10 @@ def wiring(tools_text):
         if not body:
             bad.append("%s is not declared in %s" % (tool, TOOLS))
             continue
-        if body.count("MainThread.InvokeAsync") != 1:
+        if body.count("ctx.OnMain") != 1:
             bad.append("%s must have exactly one main-thread hop" % tool)
             continue
-        hop = body[body.index("MainThread.InvokeAsync"):]
+        hop = body[body.index("ctx.OnMain"):]
         for p in pats:
             if not re.search(p, hop):
                 bad.append("%s lacks /%s/ in its main-thread hop" % (tool, p))

@@ -36,7 +36,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "World tile id carrying the landmark.")] int tile = -1,
             [ToolParameter(Description = "The new name, verbatim.")] string name = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Find.World == null) return new { success = false, message = "No world is loaded." };
                 if (tile < 0 || string.IsNullOrWhiteSpace(name))

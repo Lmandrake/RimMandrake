@@ -81,7 +81,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "admit: acceptance or explore.")] string purpose = "explore",
             [ToolParameter(Description = "prove: clean or dirty.")] string step = "")
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 return JawaBenchModHooks.Act(action, mod, scope, purpose, step);

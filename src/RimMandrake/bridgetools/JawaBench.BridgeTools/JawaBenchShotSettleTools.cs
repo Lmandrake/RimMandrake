@@ -109,7 +109,7 @@ namespace JawaBench.BridgeTools
                 "between this call and the capture.", DefaultValue = false)]
             bool pauseFirst = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 if (Current.Game == null || Find.TickManager == null)
                     return Fail("No game is running.");
@@ -159,7 +159,7 @@ namespace JawaBench.BridgeTools
                     maxShiftCells = maxShift,
                     mapIndex = map.Index,
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -180,7 +180,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "comma list of ThingIDs; empty = every spawned pawn of the current map", DefaultValue = "")] string pawnIds = "",
             [ToolParameter(Description = "keep | on | off", DefaultValue = "keep")] string autoSettle = "keep")
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 Map map = Current.Game == null ? null : Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -220,7 +220,7 @@ namespace JawaBench.BridgeTools
                                        resets = JawaBenchDrawSettle.Resets, faults = JawaBenchDrawSettle.Faults },
                     pawns = rows, notFound = missing,
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

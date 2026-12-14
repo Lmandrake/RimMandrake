@@ -82,7 +82,7 @@ namespace JawaBench.BridgeTools
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string m = (mode ?? "all").Trim().ToLowerInvariant();
                 if (m != "all" && m != "animals")
@@ -147,7 +147,7 @@ namespace JawaBench.BridgeTools
                     extraNewCaptures = after.Count > 1 ? after.Count - 1 : 0,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>

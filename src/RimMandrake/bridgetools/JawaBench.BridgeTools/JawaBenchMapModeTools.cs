@@ -137,7 +137,7 @@ namespace JawaBench.BridgeTools
                 "task; the default false reproduces exactly what clicking the button does.")]
             bool forceDirect = false)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 if (Find.World == null) return Fail("No world is loaded - a game must be running.");
 
@@ -324,7 +324,7 @@ namespace JawaBench.BridgeTools
                     tilesToPrepare,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

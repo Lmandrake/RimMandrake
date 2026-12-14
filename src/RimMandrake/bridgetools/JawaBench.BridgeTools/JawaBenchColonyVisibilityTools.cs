@@ -72,7 +72,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 object comp = ResolveColonyVisibilityComponent(out Type type, out string err);
                 if (comp == null) return Fail(err);
@@ -117,7 +117,7 @@ namespace JawaBench.BridgeTools
                     tileMemory = entries,
                     ticksGame = nowTicks,
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -144,7 +144,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "How many ticks ago the departure happened (0 = just now, no decay).")]
             int ticksAgo)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 object comp = ResolveColonyVisibilityComponent(out Type type, out string err);
                 if (comp == null) return Fail(err);
@@ -170,7 +170,7 @@ namespace JawaBench.BridgeTools
                     departedTick,
                     ticksGame = nowTicks,
                 };
-            });
+            }, cancellationToken);
         }
     }
 }

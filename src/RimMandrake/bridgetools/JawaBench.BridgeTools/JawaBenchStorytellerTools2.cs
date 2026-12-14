@@ -97,7 +97,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Let the cluster's defend Lord also assault the colony, not just defend itself. Default false.")]
             bool canAssaultColony = false)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var map = MapOrNull(out err);
@@ -125,7 +125,7 @@ namespace JawaBench.BridgeTools
                     spawnedThings = spawned.Select(t => new { thingId = t.ThingID, def = t.def != null ? t.def.defName : null, label = t.LabelCap }).ToList(),
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -145,7 +145,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Current.Game == null || Find.Storyteller == null) return Fail("No active game/storyteller.");
@@ -172,7 +172,7 @@ namespace JawaBench.BridgeTools
                     cleared,
                     ticksGame = now
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 #endif
 
@@ -193,7 +193,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "'Paused', 'Normal', 'Fast', 'Superfast' or 'Ultrafast'. Required.")]
             string speed = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var tm = Find.TickManager;
@@ -228,7 +228,7 @@ namespace JawaBench.BridgeTools
                         "landing-area confirmation in progress, or Game.PlayerHasControl false).",
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -246,7 +246,7 @@ namespace JawaBench.BridgeTools
             IRimBridgeContext ctx,
             CancellationToken cancellationToken)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Find.LetterStack == null) return Fail("No active LetterStack - is a game loaded?");
@@ -270,7 +270,7 @@ namespace JawaBench.BridgeTools
                     letters = rows,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
 #if JAWA_GM_TOOLS
@@ -297,7 +297,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Play the letter's arrival sound when it actually arrives. Default true.")]
             bool playSound = true)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 if (Find.LetterStack == null) return Fail("No active LetterStack - is a game loaded?");
@@ -321,7 +321,7 @@ namespace JawaBench.BridgeTools
                     arriveAtTick = now + delayTicks,
                     ticksGame = now
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 #endif
 
@@ -353,7 +353,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "fleck: cell 'x,z'. Required for mode=fleck.")]
             string at = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string m = (mode ?? "").Trim().ToLowerInvariant();
@@ -398,7 +398,7 @@ namespace JawaBench.BridgeTools
                 }
 
                 return Fail("mode must be 'song', 'shake' or 'fleck'.");
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -432,7 +432,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "ThingStyleDef defName. Omit to leave unchanged.")]
             string style = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var t = FindLiveThingById(thing, out err);
@@ -526,7 +526,7 @@ namespace JawaBench.BridgeTools
                     styleDefAfter = sAfter != null && sAfter.styleDef != null ? sAfter.styleDef.defName : null,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // ================================================================
@@ -561,7 +561,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Host FactionDef defName. Omit/'null'/'none' for no host (only valid for Guest).")]
             string hostFaction = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string err; var p = FindPawn(pawn, out err);
@@ -618,7 +618,7 @@ namespace JawaBench.BridgeTools
                         "newHost == pawn.Faction.",
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

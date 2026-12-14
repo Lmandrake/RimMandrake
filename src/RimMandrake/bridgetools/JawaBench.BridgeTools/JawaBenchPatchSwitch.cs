@@ -255,7 +255,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Session driver for off and on while a session is open.")]
             string driver = null)
         {
-            return await ctx.MainThread.InvokeAsync<object>(() =>
+            return await ctx.OnMain<object>(() =>
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 string a = (action ?? "list").Trim().ToLowerInvariant();
@@ -316,7 +316,7 @@ namespace JawaBench.BridgeTools
                     return Fail("COULD_NOT_LOOK: " + a + " failed in Harmony: " + e.GetType().Name + ": " + e.Message,
                         new { patch = JawaBenchPatchSwitch.Wire(spec), deviation = JawaBenchDeviations.Record.Receipt() });
                 }
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

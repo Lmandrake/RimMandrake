@@ -97,7 +97,7 @@ namespace JawaBench.BridgeTools
                 return Fail("confirmReplace must be true - this replaces the faction's " +
                             "current primaryIdeo, which this tool cannot undo.");
 
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 // ChooseOrGenerateIdeo's FIRST branch is `!ModsConfig.IdeologyActive ||
                 // parms.forceNoExpansionIdeo` -> GenerateNoExpansionIdeo -> GenerateClassicIdeo,
@@ -164,7 +164,7 @@ namespace JawaBench.BridgeTools
                     newIdeoClassicMode = newIdeo.classicMode,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         [Tool(
@@ -185,7 +185,7 @@ namespace JawaBench.BridgeTools
             if (string.IsNullOrWhiteSpace(factionDefName))
                 return Fail("factionDefName is required.");
 
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var fd = DefDatabase<FactionDef>.GetNamedSilentFail(factionDefName.Trim());
                 if (fd == null)
@@ -229,7 +229,7 @@ namespace JawaBench.BridgeTools
                     believerCount = believers,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
 
         // =====================================================================
@@ -294,7 +294,7 @@ namespace JawaBench.BridgeTools
             if (limit <= 0)
                 return Fail("limit must be > 0.");
 
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 var fd = DefDatabase<FactionDef>.GetNamedSilentFail(factionDefName.Trim());
                 if (fd == null)
@@ -370,7 +370,7 @@ namespace JawaBench.BridgeTools
                     results,
                     ticksGame = TicksGameSafe()
                 };
-            }).ConfigureAwait(false);
+            }, cancellationToken).ConfigureAwait(false);
         }
     }
 }

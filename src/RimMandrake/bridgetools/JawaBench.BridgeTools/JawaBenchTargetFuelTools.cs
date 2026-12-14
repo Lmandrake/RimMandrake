@@ -35,7 +35,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Pawn id or name (any faction).")] string pawn = null,
             [ToolParameter(Description = "Search radius, cells. Default 60.", DefaultValue = 60f)] float maxDist = 60f)
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 string err; Pawn p = FindPawn(pawn, out err);
                 if (p == null) return Fail(err);
@@ -63,7 +63,7 @@ namespace JawaBench.BridgeTools
                     primaryVerbRanged = verb != null && !verb.IsMeleeAttack,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
 
         [Tool(
@@ -82,7 +82,7 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Fuel to add; 0 = read only.", DefaultValue = 0f)] float amount = 0f,
             [ToolParameter(Description = "Comma-separated instance field names to read off the thing.", DefaultValue = "")] string fields = "")
         {
-            return await ctx.MainThread.InvokeAsync(() =>
+            return await ctx.OnMain(() =>
             {
                 Map map = Find.CurrentMap;
                 if (map == null) return Fail("No current map.");
@@ -120,7 +120,7 @@ namespace JawaBench.BridgeTools
                     missing,
                     ticksGame = TicksGameSafe()
                 };
-            });
+            }, cancellationToken);
         }
     }
 }
