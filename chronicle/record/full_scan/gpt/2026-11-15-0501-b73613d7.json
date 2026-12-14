@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-15-0501-b73613d7",
+ "record_path": "conversations/2026-11-15-0501-b73613d7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T14:19:56-0800",
+   "seconds": 892.1,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "3ab7ed88e2abf39152e7e84f7c6be0b5d925ccdaa845b3730cb65f3612c5b699",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"3. **Guard rails (his condition: no automated reject/cycle loops)**:\",\n      \"line\": 41\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Dispatch now launches the offline builders itself, and the first live run launched one.\",\n      \"line\": 274\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Measured the same evening: all four advancing mods sat at Stage 3 (offline build) for 6 to 9 hours with no builder on them,\",\n      \"line\": 22\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"No double launch on the second tick; the timer is on a 10-minute cadence and the page regenerated at 9:16 PM.\",\n      \"line\": 238\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Automatic offline builder dispatch\",\n    \"Builder retry and spending limits\",\n    \"Operations idle alarms\",\n    \"Pipeline selftests\",\n    \"Live timer deployment\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a detached-helper launch brief containing a quoted earlier owner request.\",\n    \"line\": 67\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"because every launch was a Conductor hand step.\",\n      \"line\": 23\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Dispatcher seat can't `file`; switching to the path ops_watch uses (RUNNER `spawn` under the ingest lock, published by testq's ingest).\",\n      \"line\": 197\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"First live tick launched one FlowWorks builder. The timer fired a second tick straight away; checking that one saw the run and didn't double up.\",\n      \"line\": 231\n    }\n  ],\n  \"project_state\": \"Automatic offline builder dispatch was deployed and launched FlowWorks successfully, with passing new selftests, while several lifecycle safeguards and alarm filing still awaited live verification.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "559b216e7296c209c3318bb61b1f661423e56ff89c2fcbb0b5832ba2806c3a25",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "3. **Guard rails (his condition: no automated reject/cycle loops)**:",
+    "line": 41
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Dispatch now launches the offline builders itself, and the first live run launched one.",
+    "line": 274
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Measured the same evening: all four advancing mods sat at Stage 3 (offline build) for 6 to 9 hours with no builder on them,",
+    "line": 22
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "No double launch on the second tick; the timer is on a 10-minute cadence and the page regenerated at 9:16 PM.",
+    "line": 238
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Automatic offline builder dispatch",
+   "Builder retry and spending limits",
+   "Operations idle alarms",
+   "Pipeline selftests",
+   "Live timer deployment"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a detached-helper launch brief containing a quoted earlier owner request.",
+   "line": 67
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "because every launch was a Conductor hand step.",
+    "line": 23
+   },
+   {
+    "who": "agent",
+    "text": "Dispatcher seat can't `file`; switching to the path ops_watch uses (RUNNER `spawn` under the ingest lock, published by testq's ingest).",
+    "line": 197
+   },
+   {
+    "who": "agent",
+    "text": "First live tick launched one FlowWorks builder. The timer fired a second tick straight away; checking that one saw the run and didn't double up.",
+    "line": 231
+   }
+  ],
+  "project_state": "Automatic offline builder dispatch was deployed and launched FlowWorks successfully, with passing new selftests, while several lifecycle safeguards and alarm filing still awaited live verification."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T14:19:56-0800",
+ "seconds": 892.1,
+ "state": "good"
+}
