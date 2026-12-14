@@ -1,0 +1,90 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-04-1500-3d950944",
+ "record_path": "conversations/2026-11-04-1500-3d950944.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T03:04:50-0800",
+   "seconds": 897.1,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "3b96dc5b0164d7f013bdc08343a8645d339b43a8fda9a5ff58048a8ed06b05d1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Throttle band: FLOOR (account runway 0.00 MEASURED, week left 0% MEASURED; ops_watch status at 2026-11-04T14:52:10Z).\",\n      \"line\": 18\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\"Automated operations dispatch\", \"Account runway alarm\", \"Resource throttling\"],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793804429]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Throttle band: FLOOR (account runway 0.00 MEASURED, week left 0% MEASURED; ops_watch status at 2026-11-04T14:52:10Z).\",\n      \"line\": 18\n    }\n  ],\n  \"project_state\": \"The automated operations pipeline dispatched a low account runway alarm at FLOOR throttle, but the record contains no agent response or action.\"\n}",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f4b0b8c91d2edbdd5feb1d6eb1925a4921d824bd2e4ebb68be12db0f96dba744",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Throttle band: FLOOR (account runway 0.00 MEASURED, week left 0% MEASURED; ops_watch status at 2026-11-04T14:52:10Z).",
+    "line": 18
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Automated operations dispatch",
+   "Account runway alarm",
+   "Resource throttling"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1793804429]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Throttle band: FLOOR (account runway 0.00 MEASURED, week left 0% MEASURED; ops_watch status at 2026-11-04T14:52:10Z).",
+    "line": 18
+   }
+  ],
+  "project_state": "The automated operations pipeline dispatched a low account runway alarm at FLOOR throttle, but the record contains no agent response or action."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T03:04:50-0800",
+ "seconds": 897.1,
+ "state": "good"
+}
