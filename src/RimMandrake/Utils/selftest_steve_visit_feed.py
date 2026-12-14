@@ -529,8 +529,10 @@ def t_the_feed_runs_after_reconcile_before_admission():
     finally:
         for k, v in saved.items():
             setattr(T, k, v)
-    ok = "feed" in order and "reconcile" in order and "admit" in order and \
-        order.index("reconcile") < order.index("feed") < order.index("admit")
+    ok = all(k in order for k in ("reconcile", "outbox", "feed", "admit")) and (
+        max(i for i, step in enumerate(order) if step in ("reconcile", "outbox"))
+        < order.index("feed") < order.index("admit")
+    )
     check(ok, "the-feed-runs-after-reconcile-before-admission: %s" % order)
     order.clear()
     try:

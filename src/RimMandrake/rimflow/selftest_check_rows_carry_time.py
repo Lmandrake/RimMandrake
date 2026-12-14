@@ -96,8 +96,9 @@ def t_a_lane_row_carries_its_time():
 def t_an_early_row_carries_its_time():
     root = root_at_visit_1()
     r = dict(S.row("c1"), outcome="SUCCESS", evidence="Transient/x.log", held=[], **IDENT)
-    w = M.record_early_row(root, MOD, "RIMMANDRAKE_FIX_SELFTEST_LINE_ONE_OF_ONE", r)
-    return timed(w) is not None, w.get("at")
+    M.record_early_row(root, MOD, "RIMMANDRAKE_FIX_SELFTEST_LINE_ONE_OF_ONE", r)
+    rows = M._jsonl(os.path.join(M.mod_dir(root, MOD), M.EARLY_FILE)) or []
+    return len(rows) == 1 and rows[0].get("test") == "c1" and timed(rows[0]) is not None, rows
 
 
 def t_a_could_not_look_row_names_its_cause():

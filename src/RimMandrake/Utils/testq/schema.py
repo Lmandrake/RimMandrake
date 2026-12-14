@@ -389,6 +389,18 @@ def json_schema():
             "row_items": {"type": "object", "additionalProperties": name},
             "submitted": {"type": "string", "description": "UTC time make_job stamped"},
         },
+        "if": {"required": ["visit"], "properties": {"visit": {"type": "integer"}}},
+        "then": {
+            "required": ["profile", "lane"],
+            "properties": {
+                "profile": {"pattern": TIER_RE.pattern},
+                "lane": {"const": "stevedesktop"},
+                "selector": {
+                    "required": ["checks"], "additionalProperties": False,
+                    "properties": {"checks": {**names, "minItems": 1}},
+                },
+            },
+        },
         "defaults": DEFAULTS,
     }
     row = {"type": "object", "required": ["chain", "row", "verdict"],

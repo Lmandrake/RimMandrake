@@ -9,6 +9,7 @@
     and how many reruns had nothing the check reads changed (the visit feed's new hold)
 A row fits the first rule its cause text matches; `other` is a row no rule matched."""
 import json,glob,collections,re,sys,os,importlib.util
+from datetime import datetime, timezone
 LANE='--lane' in sys.argv
 if LANE: sys.argv.remove('--lane')
 rows=[]
@@ -21,6 +22,18 @@ for f in sorted(glob.glob('design/concepts/*/version/in_game/visit_*/rows.jsonl'
         r['_mod']=mod; r['_visit']=v; rows.append(r)
 CAUSE=('detail','reading','error','why','observed','note','spoiled_by','unrepaired')
 def text(r): return ' | '.join(str(r.get(k)) for k in CAUSE if r.get(k) not in (None,'','None'))
+
+
+def row_time(row):
+    try:
+        value = datetime.fromisoformat(str(row.get("at")).replace("Z", "+00:00"))
+    except ValueError:
+        return float("-inf")
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.timestamp()
+
+
 RULES=[
  ('chain_job', r"chain job runs on modcheck's own mod list"),
  ('no_cause', r"^$"),
@@ -57,7 +70,7 @@ for r in rows: c[cls(r)].append(r)
 print(len(rows))
 for k,v in sorted(c.items(),key=lambda x:-len(x[1])):
     mods=collections.Counter(r['_mod'] for r in v)
-    print(len(v), k, dict(mods), 'last', max(r.get('at','') for r in v)[:16], 'lane' if all(r.get('by')=='testq/visit_rows.py' for r in v) else collections.Counter(r.get('by','')[:20] for r in v))
+    print(len(v), k, dict(mods), 'last', max(v, key=row_time).get('at', '')[:16], 'lane' if all(r.get('by')=='testq/visit_rows.py' for r in v) else collections.Counter(r.get('by','')[:20] for r in v))
 if len(sys.argv)>1:
     for r in c[sys.argv[1]][:int(sys.argv[2]) if len(sys.argv)>2 else 30]:
         print(' -',r['_mod'],r['_visit'],r['test'],r.get('at','')[:16],text(r)[:400].replace('\n',' '))
@@ -74,10 +87,10 @@ for k,v in sorted(c.items(),key=lambda x:-len(x[1])):
     keys={(r['_mod'],r['_visit'],r['test']) for r in v}
     later=0; newest=0
     for key in keys:
-        mine=max(r.get('at','') for r in v if (r['_mod'],r['_visit'],r['test'])==key)
+        mine=max(row_time(r) for r in v if (r['_mod'],r['_visit'],r['test'])==key)
         rs=allrows[key]
-        if any(r.get('at','')>mine and r.get('outcome') in('SUCCESS','UNRESOLVED','MOD FAILURE') for r in rs): later+=1
-        last=max(rs,key=lambda r:r.get('at',''))
+        if any(row_time(r)>mine and r.get('outcome') in('SUCCESS','UNRESOLVED','MOD FAILURE') for r in rs): later+=1
+        last=max(rs,key=row_time)
         if last.get('outcome')=='COULD NOT LOOK' and cls(dict(last,_mod=key[0]))==k: newest+=1
     print(k,len(v),len(keys),later,newest)
 
@@ -117,7 +130,7 @@ def lane_numbers(done='/mnt/d/ClaudeWork/rimmandrake/testq/done'):
     held = ran = unk = 0
     memo = {}
     for k, rs in allr.items():
-        rs.sort(key=lambda r: r.get('at', ''))
+        rs.sort(key=row_time)
         for a, b in zip(rs, rs[1:]):
             if a.get('outcome') != 'COULD NOT LOOK':
                 continue

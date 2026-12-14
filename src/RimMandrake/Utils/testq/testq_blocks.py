@@ -98,7 +98,7 @@ def derive_chains(tests, chains, scripts):
         if len(served) == 1:
             got[tid] = served[0]
             continue
-        named = re.search(r"--chains (\w+)(?![\w,])", str(t.get("command") or ""))
+        named = re.search(r"(?<!\S)--chains\s+(\S+)", str(t.get("command") or ""))
         if named and named.group(1) in chains:
             got[tid] = named.group(1)
     return got

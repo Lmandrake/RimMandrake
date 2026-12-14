@@ -153,6 +153,29 @@ def t_each_clause_goes_to_its_own_list():
           and got[2][0] == {"mods__base": ["A1"]} and got[3] == ({}, None) and all(bad), "each clause goes to its own list %s %s" % (got, bad))
 
 
+def t_ask_submits_once_per_tier():
+    from pathlib import Path
+    from unittest.mock import patch
+    import companion_stage as CS
+    import stage6_checks as SC
+    import testq as T
+
+    sent = []
+    with tempfile.TemporaryDirectory() as root:
+        proof = Path(root) / "infrastructure/state/live_proofs/I.txt"
+        proof.parent.mkdir(parents=True)
+        proof.write_text("live-tier: flowworks\nlive-tier A2: bridge\n"
+                         "live-proof A1: x\nlive-proof A2: y\nlive-proof A3: z\n", encoding="utf-8")
+        with (patch.object(T, "REPO", root), patch.object(T, "mod_pids", return_value={}.get),
+              patch.object(HF, "read", return_value={"facts": F, "stale": False}),
+              patch.object(HF, "need_of", return_value={"mods": ["a.b"]}),
+              patch.object(SC, "deploys", return_value=[]), patch.object(CS, "wanted", return_value=None),
+              patch.object(T, "cmd_submit", side_effect=lambda a: sent.append((a.profile, a.proofs)) or 0)):
+            rc = T.main(["ask", "I", "--purpose", "fix", "--sha", "abcdef1"])
+    check(rc == 0 and sorted(sent) == [("tier:bridge", "A2"), ("tier:flowworks", "A1,A3")],
+          "each clause goes to its own list: one submit per tier (%s)" % (sent,))
+
+
 def t_a_held_companion_is_queued_not_dropped():
     import contextlib
     import io
@@ -225,7 +248,7 @@ def t_facts_written_during_a_pass_are_never_read_as_stale():
 def main():
     os.environ["TESTQ_QUEUE_SSH"] = ""          # a submit here never leaves this fixture
     for t in (t_an_unread_part_is_never_absent, t_unread_workshop_does_not_mean_absent, t_a_refresh_that_fails_writes_nothing, t_each_clause_goes_to_its_own_list,
-              t_a_held_companion_is_queued_not_dropped, t_a_check_the_host_cannot_run_is_not_sent,
+              t_ask_submits_once_per_tier, t_a_held_companion_is_queued_not_dropped, t_a_check_the_host_cannot_run_is_not_sent,
               t_old_facts_are_stale, t_facts_written_during_a_pass_are_never_read_as_stale, t_absent_is_measured, t_stale_never_says_absent, t_no_driver_is_cannot, t_a_missing_tier_mod_is_cannot,
               t_stale_facts_are_could_not_look, t_an_ask_is_the_whole_line, t_a_login_low_on_time_is_named):
         t()

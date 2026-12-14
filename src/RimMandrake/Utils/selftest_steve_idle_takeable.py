@@ -447,7 +447,12 @@ def t_could_not_look_is_unmeasured():
     reset()
     cases.append(("no dispatch reading", read("no dispatch reading")))
     reset()
-    dispatch(today(), age=OW.MATURATION_READING_MAX_AGE_S + 60)
+    dispatch(today(), age=30 * 60)
+    p = read("dispatch reading exactly 30 min old")
+    check(p.get("m") == "MEASURED" and (p.get("x") or {}).get("state") == "waiting",
+          "could-not-look-is-unmeasured: a dispatch reading exactly 30 min old still reads")
+    reset()
+    dispatch(today(), age=30 * 60 + 1)
     cases.append(("a stale dispatch reading", read("a stale dispatch reading")))
     reset()
     dispatch(today(), drop=True)

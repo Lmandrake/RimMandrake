@@ -20,6 +20,16 @@
     "validity": true,
     "visit": null
    },
+   "if": {
+    "properties": {
+     "visit": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "visit"
+    ]
+   },
    "properties": {
     "canary": {
      "type": "boolean"
@@ -209,6 +219,36 @@
     "requested_by",
     "source_sha"
    ],
+   "then": {
+    "properties": {
+     "lane": {
+      "const": "stevedesktop"
+     },
+     "profile": {
+      "pattern": "^tier:[a-z0-9_]+$"
+     },
+     "selector": {
+      "additionalProperties": false,
+      "properties": {
+       "checks": {
+        "items": {
+         "pattern": "^[A-Za-z0-9_.-]+$",
+         "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+       }
+      },
+      "required": [
+       "checks"
+      ]
+     }
+    },
+    "required": [
+     "profile",
+     "lane"
+    ]
+   },
    "type": "object"
   },
   "result": {

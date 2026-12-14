@@ -70,6 +70,11 @@ def main():
     check(committed == json.loads(json.dumps(S.json_schema())),
           "testq_schema.json is the committed form of schema.py (regenerate: python3 schema.py --emit)")
     jd, rd = committed["$defs"]["job"], committed["$defs"]["result"]
+    visit_form = jd.get("then", {})
+    check(jd.get("if") == {"required": ["visit"], "properties": {"visit": {"type": "integer"}}}
+          and set(visit_form.get("required", [])) == {"profile", "lane"}
+          and visit_form.get("properties", {}).get("selector", {}).get("required") == ["checks"],
+          "the emitted schema requires the tier checks form for a visit")
     check(set(jd["required"]) <= set(j) and set(j) <= set(jd["properties"]),
           "a made job carries every required key and only declared ones: %s" % sorted(set(j) - set(jd["properties"])))
     check(set(rd["required"]) <= set(res) and jd["properties"]["purpose"]["enum"] == list(S.PURPOSES)

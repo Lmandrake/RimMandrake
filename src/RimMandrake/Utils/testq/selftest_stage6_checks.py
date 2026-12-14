@@ -144,6 +144,13 @@ def t_no_entry_point_is_could_not_look():
     check(got["gone"] is None and why["gone"].startswith("could not look: "), "no-entry-point-is-could-not-look: derive says it")
 
 
+def t_a_chain_argument_matches_the_whole_name():
+    tests = {"c": concept(entry="scene", command="modcheck run FlowWorks --chains burn-line --canary")}
+    for chains in (["burn-line"], ["burn", "burn-line"]):
+        got = B.derive_chains(tests, chains, {})
+        check(got == {"c": "burn-line"}, "a chain argument matches the whole name (%s)" % got)
+
+
 def t_a_paused_raid_is_never_sent():
     raid = concept(stages_raid="a raid")
     check(SC.place("FlowWorks", {"a": raid}, root=ROOT, paused=True)["a"][0] == SC.NOT_LANE,
@@ -1079,7 +1086,8 @@ def main():
         return mutants()
     TABLES.update(tables())
     for t in (t_each_check_is_placed_once, t_the_four_mods_are_takeable, t_a_full_list_check_is_never_sent,
-              t_a_look_check_is_never_sent, t_no_entry_point_is_could_not_look, t_a_paused_raid_is_never_sent, t_the_verdict_is_the_checks_own_row,
+              t_a_look_check_is_never_sent, t_no_entry_point_is_could_not_look, t_a_chain_argument_matches_the_whole_name,
+              t_a_paused_raid_is_never_sent, t_the_verdict_is_the_checks_own_row,
               t_one_run_serves_all_its_checks, t_the_job_form_is_checked, t_a_visit_job_runs_on_its_tier_only,
               t_the_worker_publishes_each_check,
               t_the_proof_build_never_touches_the_clone, t_the_feed_sends_one_tier_at_a_time,
