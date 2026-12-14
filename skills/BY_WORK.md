@@ -18,9 +18,10 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
   also refuses a registration column that disagrees with `.claude/skills/`.
 
 ## Live debugging and proofs
-- `skills/live-acceptance-design/SKILL.md`: design and steer a mod's whole live acceptance pass so it is cheap to fail:
-  independent scenes, a fixed cast, held hazards, the cheap offline checks first, one-pass repair batches, the stop
-  rule, cost per verdict. Name it in every brief that rehearses, visits or plans live tests.
+- `skills/live-acceptance-design/SKILL.md`: design and steer a mod's whole live acceptance pass so that its faults are
+  seen, explained and fixed fast: faults printed with their reason as they happen, the cause reading taken at the fault,
+  each fix proven by a probe first, a person who knows RimWorld asked on game behaviour, a fixed cast, held hazards, the
+  cheap offline checks first, one-pass repair batches, the stop rule. Name it in every brief that rehearses, visits or plans live tests.
 - `skills/live-debugging-proof-harness/SKILL.md`: write, run and read a live proof (`proof_all`, `validation_v2`,
   `LogTap`).
 - `skills/rimworld-debug-testing/SKILL.md`: test in a throwaway quicktest colony. The skill says what a quicktest can and

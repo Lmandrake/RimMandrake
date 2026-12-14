@@ -1,69 +1,96 @@
 # What we learned about testing mods in the game (2026-12-14)
 
-Your questions of 2026-12-14, answered in your order. Most of it comes from LeaningScrub's first in-game visit. That
-visit used one game and one Opus run for 26 hours, made 60 attempts to set its scenes up, and wrote no verdict. Each
-point below says where the rule now lives, so the next run reads it before it starts.
+Your questions of 2026-12-14, answered in your order, with your two rulings of the same morning applied. Most of it
+comes from LeaningScrub's first in-game visit. That visit used one game and one Opus run for 26 hours, made 60 attempts
+to set its scenes up, and wrote no verdict. Each point below says where the rule now lives, so the next run reads it
+before it starts.
 
-The new skill is `D:\Luke\dev\RimMandrake\skills\live-acceptance-design\SKILL.md`. It covers how to design a live test
-pass that is cheap to fail. The rules that hold outside RimWorld went into
+The skill is `D:\Luke\dev\RimMandrake\skills\live-acceptance-design\SKILL.md`. It covers how to run a live test pass
+whose faults are seen, explained and fixed fast. The rules that hold outside RimWorld went into
 `D:\Luke\dev\MandrakeWorkflows\skills\test-pilot-sitting\SKILL.md`.
+
+**What your rulings changed.** The scenes share one range, one save and its maps because you asked for efficient use of
+the game. That stays, and the verdict still comes from the whole shared range. The first version of this page blamed
+the sharing ("one fault anywhere stopped everything") and made separate scenes a goal. That text is deleted. The real
+fault was how slowly each fault was seen, explained and fixed. Part 1 measures that.
 
 ## 1. What are the lessons?
 
-- **Our own test apparatus fails far more often than the mod.** LeaningScrub's 60 attempts found 66 root faults. Only 2
-  were in the mod: one 99-second game tick, and one save that wrote bad keys. The other 64 were in our scripts, our
-  staging, our records or the machines. In October, an earlier overnight run found 1 mod fault in 12 findings.
-- **One fault anywhere stopped everything.** All seven scenes shared one big save of 24 maps. One hurt pawn on one map
-  held back all 80 checks. One code stamp covered every scene, so a fix to one scene made all seven out of date.
-- **Random pawns were a fault source, not a test.** 12 of the 66 faults came from generated colonists, animals or maps.
-  Examples: a colonist whose backstory forbids hauling, a teenager, an old gunshot wound, wild animals on side maps.
-- **The mod's own dangers acted on the test setup between scenes.** Venom vines scratched the staged residents, and a
-  sleeper woke. Even the single tick that the game runs after each load did it: 30 of 48 residents were scratched on
-  each load until we held the dangers off over that tick.
-- **Our own process moved under a running test.** The run's own record writes moved its copy of the code, and the
-  judge then refused 4 scenes. A deploy shipped a test cache folder, and the judge refused 6 of 7 scenes. Another queue
-  took the game during a 4-minute gap. Out-of-date record files blocked the gates.
-- **Stopping at the first fault found one fault per attempt.** 40 attempts of 3 to 21 minutes each. Listing every
-  fault in one pass found 6, 5 and 2 faults per pass.
-- **Most of a full pass is loading.** A full pass took 1 to 2.5 hours. In one pass, 103 of its 136 minutes went to
-  reloading the 115 MB save before each scene.
+**How slow it was.** For each of 64 faults, I timed three spans from the visit's run folders and its driver's 561
+messages: from the start of the attempt to the fault being seen, from seen to the cause known, and from the cause known
+to a run on the game proving the fix.
+
+| how the attempts ran | faults | seen (typical, worst) | cause known (typical, worst) | fix proven (typical, worst) |
+|---|---|---|---|---|
+| each attempt stopped at its first fault (overnight) | 34 | 6.5 min, 19 min | 1 min, 15 min | 9 min, 37 min |
+| each pass listed every fault (afternoon to morning) | 30 | 65 min, 154 min | 10.5 min, 133 min | 208 min, 440 min |
+
+"Typical" is the median. 2 causes were never named at the time, and 14 fixes were not yet proven or could not be timed.
+
+- **Overnight, each fault was quick, but they came one at a time.** 34 faults in 7 hours.
+- **Later, each pass found 1 to 7 faults, but saw them late and proved the fixes much later.**
+  - **Seen late:** a pass printed nothing until its record at the end (60 to 90 minutes of silence). The driver wrote
+    "the rehearsal prints nothing while it stages, which is normal" after 74 minutes. Twice a whole scene failed and its
+    reason arrived 81 and 97 minutes later, with the record.
+  - **Explained late:** the reading that names the cause was not taken when the fault happened. A downed-pawn refusal
+    did not name the pawn, and its cause (a frail generated resident) was found 13 hours later. Nothing recorded which
+    event put the held venom setting back, so five more attempts over 14 hours found the five places one at a time.
+    Twice the driver read a finished attempt only after another long wait (56 and 113 minutes).
+  - **Proven late:** the only proof of a fix was the next full pass, after publish, deploy, gate records and fresh
+    reads: 223 to 440 minutes. The two fixes proven by a direct test of the fault on the game took 10 minutes each.
+- **Our own test apparatus fails far more often than the mod.** 66 root faults in 60 attempts; only 2 in the mod (a
+  99-second game tick and a save that wrote bad keys). In October an earlier overnight run found 1 mod fault in 12.
+- **Random pawns were a fault source, not a test.** 12 of 66 faults came from generated colonists, animals or maps.
+- **The mod's own dangers acted on the test setup between scenes.** Venom vines scratched staged residents; even the
+  single tick the game runs after each load scratched 30 of 48 residents until we held the danger off over that tick.
+- **Our own process moved under a running test.** Record writes moved the run's copy of the code (4 scenes refused); a
+  deploy shipped a test cache folder (6 of 7 refused); another queue took the game in a 4-minute gap.
+- **Listing every fault in one pass beats stopping at the first.** It found 6, 7, 2, at least 4, 2 and 1 faults per pass.
+  A pass that can no longer give a verdict should still go on listing faults: two passes found 6 more and 1 more after
+  their first failed scene.
 
 Where it holds: every mod with many scenes and dangers that act on their own. DirectSun, a small mod with no such
-dangers, had a clean setup run in about an hour. Skill: `live-acceptance-design`, §The lessons.
+dangers, had a clean setup run in about an hour. Skill: §The lessons, §Fast to see, §Fast to explain, §Fast to fix; the
+fault-by-fault table is in `D:\Luke\dev\RimMandrake\skills\live-acceptance-design\references\history.md`.
 
 ## 2. What should never be done?
 
 - Never test on random pawns, animals or map content that we did not fix, heal or clear first.
-- Never let one scene's fault hold another scene's checks.
-- Never rerun the whole range to test a fix to one scene.
+- Never wait for the end of a pass to learn why a fault you have already seen happened.
+- Never let a refusal drop the reading that names its cause.
+- Never wait for the next full pass to learn whether a fix works: test the fault itself on the game first.
+- Never guess the same piece of game behaviour twice: after one wrong guess, ask you.
 - Never restart a long attempt for each single fault.
 - Never write records from the copy of the code that a running test depends on.
 - Never trust that a held setting survives a load or a map switch.
 - Never use a guessed item name in a scene, or an item that our curated list cuts: the game drops it with no error.
 - Never rerun checks only because a stamp changed, without first looking at what the game returned.
-- Never send a judge to a scene whose setup has not run clean.
+- Never send a judge to a setup that has not run clean.
 
-Skill: `live-acceptance-design`, §NEVER.
+Skill: §NEVER.
 
 ## 3. What should always be done?
 
 In this order:
 
 1. Run the fast offline checks before taking a game. This is your rule of 2026-12-13.
-2. Make the scenes independent of one another. Each scene has its own maps and its own pawns, and a fault blocks only
-   that scene.
-3. Use a fixed set of test colonists, healed, with fixed gear, and clear the wild animals.
-4. Hold the mod's dangers off between scenes, and turn them on only while a scene is read. Write the hold again after
+2. Use a fixed set of test colonists, healed, with fixed gear, and clear the wild animals.
+3. Hold the mod's dangers off between scenes, and turn them on only while a scene is read. Write the hold again after
    every load.
-5. Rehearse the setup alone, with no judge, until it runs clean. To test one scene, rehearse only that scene.
-6. List every fault in one pass, then fix them all at once, each with a test that fails first. This is also your rule
-   of 2026-12-13.
-7. Freeze our own process while a test runs: one hold on the game for the whole sequence, and no code moves in that
+4. Rehearse the setup with no judge. One pass lists every fault, and prints each fault with its reason the moment it
+   happens.
+5. Take the reading that names the cause at the fault: what hurt the pawn, what put the setting back, the refusal's own
+   text.
+6. Prove each fix on the game in minutes first (test the fault alone, or set up only its scene), then fix all the faults
+   of the pass at once, each with a test that fails first. This is also your rule of 2026-12-13. The next whole pass
+   gives the verdict.
+7. Ask you when the cause is how the game behaves and our first explanation failed (part 7), and go on meanwhile.
+8. Freeze our own process while a test runs: one hold on the game for the whole sequence, and no code moves in that
    copy.
-8. After each attempt, write down its minutes, its faults by kind, and the verdicts it gave. Then apply the stop rule
-   (§6).
+9. Write one line per fault: its kind and its four clock times (start, seen, cause known, fix proven). Then apply the
+   stop rule (part 6).
 
-Skill: `live-acceptance-design`, §ALWAYS.
+Skill: §ALWAYS.
 
 ## 4. Which cheap checks should be run?
 
@@ -78,42 +105,90 @@ These were timed today:
 | one planted fault per new check | one extra scene run | a check that cannot fail: 5 FlowWorks checks computed their answer from fixed numbers |
 | one screenshot before blaming a scene | seconds | a game that has stopped drawing |
 
-Skill: `live-acceptance-design`, §Cheap checks.
+Skill: §Cheap checks.
 
 ## 5. Which checks are not worth their cost?
 
 | check | cost | what it bought |
 |---|---|---|
-| a full rehearsal to test a fix to one scene | 1 to 2.5 hours | 51 of 66 faults lived in one scene each |
+| the next whole pass as the only proof of a fix | 4 to 7 hours from cause to proof | a proof that a 10-minute test of the fault would have given |
 | stop-at-first-fault attempts | 40 attempts | one fault each |
+| waiting for the record to explain a fault already seen | 81 and 97 minutes | nothing the fault's own line could not have said |
 | rerunning checks that a stamp voided | 1,047 reruns on Ignition | no verdict changed |
 | a full rerun after a small fix to shared code during a visit | 30 Graffiti verdicts thrown away | nothing the fix needed |
 | a guard job rerun when nothing it reads changed | 4 runs in 100 minutes, all the same | nothing new |
 | a second look at a build already known to be flawed | one game | you stopped it on 2026-12-13 |
-| a judge on a scene whose setup is not clean | one judge per scene | refusals of our staging, not of the mod |
+| a judge on a setup that is not clean | one judge per scene | refusals of our staging, not of the mod |
 | another game for every run | the machine's capacity | your word: "solving the symptom" |
 
-Skill: `live-acceptance-design`, §Checks not worth their cost.
+Skill: §Checks not worth their cost.
 
 ## 6. Which bad outcomes do we avoid, and how?
 
 | outcome | how we avoid it |
 |---|---|
-| a day of attempts with no verdict | each scene is checked on its own; one bad map no longer holds the rest (landed today, not yet run in a game) |
+| a day of attempts with no verdict | each fault printed with its reason as it happens; the cause reading taken at the fault; each fix proven by a direct test in minutes; you asked about game behaviour |
 | a scene spoiled by its own random pawns | fixed colonists, healed at setup, saved once and reused |
 | the mod's dangers spoiling the setup | the dangers are held off between scenes and after every load |
 | our own record writes moving the code under a test | records are written from a separate copy |
 | another queue taking the game | one hold over the whole sequence; the queue now honours a kept game |
-| fixes that never converge | the stop rule: when the same kind of fault comes back, fix the kind, not the case; after three attempts with no mod fault, stop and change the design of the test |
+| fixes that never converge | the stop rule: when the same kind of fault comes back, fix the kind, not the case, and ask you what else of that kind there is; after three attempts with no mod fault, stop and change how the test is run |
 
-Skill: `live-acceptance-design`, §Bad outcomes and §The stop rule.
+Skill: §Bad outcomes and §The stop rule.
+
+## 7. When should a stuck live test call you in, and with what?
+
+**Where one question to you would have saved attempts:**
+
+| attempts | the question | what it would have saved |
+|---|---|---|
+| a generated colonist could not haul (attempt 11), then plants, teenagers, old animals, hunting, an unhealthy pawn | "What about a generated colonist or animal can differ in a way that stops a staged job?" | 7 attempts (about 80 minutes) and two faults of a later 76-minute pass; our fixed colonists covered backstory, age and traits but not old wounds and chronic conditions |
+| a colonist refused to sow a reachable cell (attempts 17 to 19) | "Why would a colonist refuse to sow a cell beside a tree?" | 2 attempts and two wrong guesses |
+| a killed pawn's knife went missing (attempts 23 to 25) | "When a pawn dies, where does its weapon go?" | 2 attempts and one wrong guess |
+| power armor was never worn, then the replacement rifle's name did not exist (attempts 41 to 42) | "Which armor and guns does our curated list cut, and what does vanilla call its rifle?" | 1 attempt |
+| wild animals on generated maps (attempts 9 and 49) | "What does a generated map bring that acts by itself?" | probably one fault of a later pass |
+
+The venom setting lost at every load (5 attempts over 14 hours) came from engine and bridge internals; I cannot say
+whether a question would have helped there.
+
+**The trigger, now a rule in the skill.** The run asks you when:
+
+- the cause of a fault is how the game behaves (vanilla, an expansion, another mod, our curated lists, or what the mod
+  is meant to do), not our code, and our first explanation failed: one wrong guess, or the same fault again;
+- a kind of fault comes back after its fix: "what else of this kind is there?";
+- three attempts in a row found no fault in the mod.
+
+**The question holds** what we saw with its evidence, one picture or one reading, two or three options in plain words
+with our recommendation, and what the run will do if you do not answer. The run posts it as a note on its item, and
+the Conductor brings it to you as a card.
+
+**The run goes on while it waits.** It acts on its default at once, works the other faults, and reads your answer
+before its next attempt.
+
+Skill: §Call in a person who knows the game.
 
 ## Machinery that still lets this happen
 
-The rules alone cannot prevent these. None was fixed in this run.
+The rules alone cannot prevent these. None was fixed in this run: the running LeaningScrub visit holds the range code,
+and a change to it would make that visit's current rehearsal out of date.
 
-- **The per-scene check, the one-scene rehearsal and the saved colonists have never run in a game.** They landed this
-  morning. Known fix: run them once on LeaningScrub, and time the one-scene rehearsal.
+- **The standing rule on asks kept the runs from asking you.** `design/RimMandrake/delegation_policy.md` §1
+  (Evidence-for-Ask, and `CLAUDE.md` §Stops that the work did not cause) makes a mod-or-harness call one that agents
+  decide alone, and says to take the obvious answer instead of pausing. The runs read a question as a pause and their
+  own guess as the obvious answer. The same rule allows a question that carries "concrete evidence ... that the user's
+  knowledge would give a much better answer". A failed explanation of game behaviour (a wrong guess, a fault that comes
+  back) is that evidence, and the question is not a pause because the run goes on. The skill now says so. Known fix:
+  the rule itself names game knowledge as evidence and says that a question does not stop the run. That is a change to
+  the delegation policy, for the Conductor to decide.
+- **No program brings a run's question to you.** A `QUESTION FOR HIM:` note reaches you only if the Conductor reads it.
+  Known fix: the Conductor's status view lists open `QUESTION FOR HIM:` notes.
+- **A pass prints nothing until its record at the end.** Each fault's reason comes with the record, up to 2.5 hours
+  after the start. Known fix: the range code prints each step and each fault with its reason as it happens.
+- **A refusal does not carry the reading that names its cause.** A downed pawn's refusal names no hediffs; a refusal
+  drops the frame's failure text; nothing logs which event put a held setting back. Known fix: each refusal carries its
+  reading, and the bridge logs every settings revert with its cause.
+- **The one-scene setup and the saved colonists have never run in a game.** They landed this morning. They are the
+  fast repair tools of rule 6. Known fix: run them once on LeaningScrub, and time the one-scene setup.
 - **Nothing stops a run from writing records from the copy of the code that its test depends on.** The LeaningScrub
   run worked around this by hand. Known fix: the record tools refuse in a copy that holds a running rehearsal or visit,
   or write from a separate copy on their own.
@@ -125,15 +200,11 @@ The rules alone cannot prevent these. None was fixed in this run.
 - **The game puts every held setting back whenever a load or a map switch ends the bridge session.** The range now
   writes the hold again at each known point, but any new step that loads or switches maps must remember to do the same.
   Known fix: a hold that the bridge itself keeps across loads. Not designed yet.
-- **Every scene read reloads one large save.** Known fix: a separate, smaller save for each scene. The study measured
-  this but did not build it.
-- **No program groups the faults by kind across attempts, or applies the stop rule.** Each rehearsal lists its faults
-  with their class, but whether attempts converge is judged by hand. Known fix: the rehearsal record also names each
-  fault's kind, and a check reads the last attempts and says "converging" or "not converging". A stop rule should be a
-  script, not a request.
+- **No program records the three times or applies the stop rule.** Whether attempts converge is judged by hand. Known
+  fix: the rehearsal record names each fault's kind and its clock times, and a check reads the last attempts and says
+  "converging" or "not converging". A stop rule should be a script, not a request.
 - **SteveDesktop cannot run some offline tests.** Three LeaningScrub tests need a source tree that exists only on
-  Archmagi. Its .NET also needs a special setting before it builds. So those tests fail there for the machine, not the
-  mod. Known fix: such a test reports that it could not look, instead of a failure.
-- **The cleanup after a failed attempt can raise a second error that hides the first.** The rule says to read the
-  first fault in the record, but the error printed last is still the cleanup's. Known fix: the rehearsal prints its
-  first fault last. Not built.
+  Archmagi. So those tests fail there for the machine, not the mod. Known fix: such a test reports that it could not
+  look, instead of a failure.
+- **The cleanup after a failed attempt can raise a second error that hides the first.** Known fix: the rehearsal
+  prints its first fault last. Not built.

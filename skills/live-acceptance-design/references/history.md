@@ -35,6 +35,97 @@ been learned about testing RimWorld mods, the LeaningScrub visit first.
   fingerprint by scene, `--scene` that stages one scene, the saved cast (a44ed666ff, b79e589202). None of the last was
   run live by 2026-12-14 07:40 PST.
 
+## The three times, fault by fault (LeaningScrub visit 1, read 2026-12-14 08:30 PST)
+
+Sources: the start (`spec.json`) and end (`out`) times of every attempt folder under
+`/mnt/d/RimTest/data/waitalive/rm-detached-bench-rimmandrake-drive-leaningscrub-in-game-a-*/` on SteveDesktop, and the
+time of each message of the driver's two transcripts (`~/.claude/projects/*DRIVE-LEANINGSCRUB*`, 561 messages). "Seen" is
+the end of the attempt, or an earlier progress line where the fault showed before the end (rehearsals 50 and 51b).
+"Cause" is the first message that names the cause. "Proven" is the end of the first attempt that got past the fault, or a
+direct live probe of it. A dash: not timed (the cause was never named at the time, or no later attempt had proven the fix
+by 08:27). Minutes; a root that took several attempts is timed from its first.
+
+| fault | start to seen | seen to cause | cause to proven |
+|---|---|---|---|
+| r1 get_game_info | 1 | 1 | 1 |
+| r2 load tick+1 | 1 | 1 | 2 |
+| r3 load filth wipe | 1 | 2 | 2 |
+| r4 hidden field | 1 | 0 | 2 |
+| r5 bark-warden text | 1 | 0 | 11 |
+| r6-7 lean plant facts | 4 | 1 | 11 |
+| r8 mech Food | 4 | 0 | 4 |
+| r9 flying wildlife | 3 | 1 | 4 |
+| r10 arg shapes | 3 | 1 | 4 |
+| r11 no Hauling | 4 | 1 | 4 |
+| r12 battery row | 4 | 0 | 5 |
+| r15 no Plants | 3 | 1 | 7 |
+| r16 edge granite | 4 | 0 | 4 |
+| r17 Sow false | 3 | 1 | 7 |
+| r18-19 adjacent sow | 6 | 8 | 9 |
+| r20 set_plants | 7 | 0 | 6 |
+| r21-22 island regen | 5 | 8 | 9 |
+| r23-25 dropped knife | 6 | 15 | 9 |
+| r26-27 same Wait | 8 | 8 | 8 |
+| r28-29 teenager | 7 | 10 | 8 |
+| r30 shell | 8 | 1 | 10 |
+| r31 selftest ran none | 9 | 1 | 11 |
+| r32 pen_pin ticks | 11 | 0 | 11 |
+| r33 old animal | 10 | 0 | 11 |
+| r34 float stack | 10 | 0 | 13 |
+| r35 seed tiles | 11 | 0 | 15 |
+| r36-37 herd faction | 13 | 14 | 16 |
+| r38 thing_read | 14 | 0 | 20 |
+| r39 arm-eaters | 16 | 1 | 16 |
+| r40 fuzz on Sand | 16 | 0 | 20 |
+| r41-42 cut armor, guessed def | 19 | 2 | 37 |
+| r43 negative alias | 18 | 0 | 18 |
+| r44 no Hunting | 17 | 0 | — |
+| r45 census order | 16 | 1 | — |
+| 47 gate NOT BUILT | 0 | 56 | 5 |
+| 47b orphan session | 0 | 113 | 24 |
+| r47c MOD 99.7 s tick | 21 | 57 | 10 |
+| r47d unhealthy cast | 17 | — | — |
+| r47e Camp removed | 19 | 6 | 34 |
+| r47f hazards in null | 20 | 4 | 440 |
+| r47g NOT_THE_DRIVER | 3 | 20 | 24 |
+| r47h stage reload drops hold | 20 | 2 | — |
+| r48 map switch drops hold | 20 | 3 | 349 |
+| r49 hoard keys MOD | 65 | 1 | 242 |
+| r49 census nulls | 65 | 3 | 240 |
+| r49 conduits | 65 | 6 | 237 |
+| r49 wildlife | 65 | 14 | 229 |
+| r49 pin expiry | 65 | 19 | 224 |
+| r49 bind timeout | 65 | 20 | 223 |
+| r50 identity Steve1/a | 55 | 88 | — |
+| r50 own publishes | 136 | 2 | 295 |
+| r50 StartRoute N.0 | 136 | 10 | — |
+| r50 vine idle | 136 | 12 | — |
+| r50 wrap | 136 | 15 | 185 |
+| r51 NO_GAME | 2 | 12 | — |
+| r51b .pytest_cache | 57 | 100 | 94 |
+| r51b reloads drop vine hold | 154 | 11 | 194 |
+| r52 producer hashes | 77 | 2 | — |
+| r52 frail resident | 77 | 1 | — |
+| r52 Hare gunshot | 77 | 2 | — |
+| r52 scene moved | 77 | — | — |
+| r53 load tick | 68 | 5 | 10 |
+| r53 slow read, pins | 68 | 133 | — |
+| r54 packet size | 100 | 4 | — |
+
+- All 64: seen median 15 min (64 timed); explained median 2 min (62 timed, 2 not); proven median 11 min (50 timed, 14 not).
+- Stop-at-first era, 34 faults: 6.5 / 1 / 9 min medians; worst 19 / 15 / 37. One-pass era, 30 faults: 65 / 10.5 / 208 min
+  medians; worst 154 / 133 / 440.
+- The slow "explained" times share one of: the reason was held until the record at the end (r50 identity 88 min, r51b
+  `.pytest_cache` 100); the reading that names the cause was not taken at the fault (r47c 57, r47d never, r53 slow read
+  133); the read of a finished attempt waited behind another wait (47 gate 56, 47b orphan session 113, r47g 20); a wrong
+  guess about game behaviour (sow, knife, herd faction, teenager: 8 to 15).
+- The slow "proven" times share one thing: the next full pass was the only proof, after a cycle of publish, deploy, gate
+  records, fresh reads and redeploy (r49's six fixes: publish 20:06, deploy 20:13, gate refused on `build_state.md` 20:14,
+  idle 20:26 to 21:14 waiting for readers, rehearsal 50 21:25 to 23:41). The two faults proven by a direct probe took 10
+  minutes each.
+- Faults per attempt: 1 in the stop-at-first era by construction; 6 (r49), 7 (r50), 1 and 2 (r51, r51b), at least 4 (r52,
+  poisoned), 2 (r53), 1 (r54, poisoned) in the one-pass era.
+
 ## The user's words
 
 - 2026-12-13, about 4:36 PM PST (on items `RIMMANDRAKE_FIND_ALL_STAGING_FAULTS_IN_ONE_PASS_OFFLINE_FIRST` and two
@@ -44,6 +135,13 @@ been learned about testing RimWorld mods, the LeaningScrub visit first.
   three games on this machine now, that's perfectly acceptable. Even 4 would be, so long as we're efficiently using the
   time. But I have a feeling this is solving the symptom. We should make more efficient use of the game, not just kludge
   it by giving everyone their own game. But sure, if it helps, do it."
+- 2026-12-14, on `RIMMANDRAKE_DISTILL_MOD_TESTING_LESSONS_FROM_LEANINGSCRUB_VISIT`: "Sounds like human review or
+  assistance was also not called in appropriately. This is a complex game. I'm sure I could have helped."
+- 2026-12-14, on the same item: "I'm not convinced learning that large test scores are bad is the right idea. Stopping
+  one or stopping all tests does the same thing: the mod can't advance. You're treating one vs all stopped as
+  comparable. It's not. And I told it to make efficient use of scenes so I caused that by design. What is wrong is the
+  inability to swiftly diagnose what's wrong and do something about it." The first version of this skill made scene
+  independence a goal; that text was deleted on this ruling.
 - 2026-12-14, about 7:30 AM PST: "Leaning scrub seems totally messed up. Tell me why we shouldn't shut it down."
 - 2026-12-13, 10:30 PM PST: "Please stop the redundant game that's looking at what's already know flawed."
 

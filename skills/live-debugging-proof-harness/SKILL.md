@@ -34,8 +34,9 @@ So the job has two halves, and you owe both:
    each run taught you into the mod's functional script, `validation.py`.
 
 🔴 **Before you plan, rehearse or steer a whole live pass, read `skills/live-acceptance-design/SKILL.md`.** That skill
-holds the design of a pass that is cheap to fail: independent scenes, a fixed cast, held hazards, the cheap offline
-checks first, one-pass repair batches, the stop rule and cost per verdict. LeaningScrub's first visit spent 26 hours and
+holds the design of a pass whose faults are seen, explained and fixed fast: each fault printed with its reason as it
+happens, the cause reading taken at the fault, each fix proven by a probe first, a person who knows RimWorld asked on game
+behaviour, a fixed cast, held hazards, the cheap offline checks first, one-pass repair batches and the stop rule. LeaningScrub's first visit spent 26 hours and
 60 rehearsals on one game with no counted row, and 64 of its 66 root faults were not in the mod. Evidence of this skill:
 `references/history.md`.
 
@@ -158,8 +159,7 @@ Run pipeline visits with
 The visit requires live-gate authorization and the current saved range, then loads and replays the saved stages. A
 visit with `--scene` reads only the selected scenes' code stamps and the null readings that touch them. Every scene
 must still have its timed attempt in the rehearsal record (a44ed666ff;
-`design/specs/2026-12-12-range-check-acceptance/boundary.md`). So visit each scene whose own gate is clean while the
-others are repaired. Use standalone
+`design/specs/2026-12-12-range-check-acceptance/boundary.md`). Use standalone
 scene commands in the live plan as recipes and context for individual collectors.
 Use the visit's separate bar readings and captures in the existing live judgement
 process. Give the fresh judge the evidence and the bar through `judge_beside.py`
