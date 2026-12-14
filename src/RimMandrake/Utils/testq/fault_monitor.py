@@ -663,6 +663,18 @@ def state_streak(prev_at, now):
     return max(1, int((now - epoch(prev_at) + 30) // TICK_S)) if prev_at else 1
 
 
+FIRST_STATE_FAILURE = "fault_first_state_failure.json"
+
+
+def first_state_failure_streak():
+    """Count failed writes before there is a successful state timestamp to read."""
+    n = (T.read_json(T.q(FIRST_STATE_FAILURE)) or {}).get("ticks", 0) + 1
+    bad = write_json_try(FIRST_STATE_FAILURE, {"ticks": n})
+    if bad:
+        print("%s: NOT WRITTEN this tick: %s" % (bad["label"], bad["why"]))
+    return n
+
+
 def io_lines(fails, streak, mirror):
     """The tick's words on its writes -> (lines, dead). One line for each failed write, then the four answers for the
     mirror. A label is dead at WRITE_DEAD_TICKS ticks in a row."""
@@ -734,7 +746,10 @@ def tick(now=None):
         state_bad = write_json_try("fault_state.json", st)
         if state_bad:
             fails.append(state_bad)
-            streak["fault_state.json"] = state_streak(prev_at, now)
+            streak["fault_state.json"] = state_streak(prev_at, now) if prev_at else first_state_failure_streak()
+        elif not prev_at:
+            with contextlib.suppress(OSError):
+                os.remove(T.q(FIRST_STATE_FAILURE))
         out_lines, dead = io_lines(fails, streak, mirror)
         print(json.dumps({k: st.get(k) for k in ("phase", "open_window", "last_cycle", "clean_through", "alarm", "blind")}))
         print("\n".join(out_lines + dead))

@@ -160,6 +160,35 @@ def t_each_game_is_judged_by_the_copies_it_deploys_from(e):
         os.remove(e.T.q("pending", os.listdir(e.T.q("pending"))[0]))
 
 
+def t_steve3_is_judged_by_its_own_copy(e):
+    root = e.T.INSTANCES_WSL
+    remote = e.T.remote
+    e.T.INSTANCES_WSL = os.path.join(e.repo, "instances")
+    e.T.remote = lambda *a, **kw: (0, {"attempt": "C1"})
+    game = os.path.join(e.T.INSTANCES_WSL, "c", "game", "BridgeTools", "JawaBench", e.CI.DLL_NAME)
+    with open(e.game_dll, "rb") as f:
+        kept = f.read()
+    try:
+        want = e.C.wanted(e.sha1)
+        e.CI.write_fixture(e.game_dll, want)
+        j = _tied(e, e.sha1, {"selector": {"proofs": ["A1"]}})
+        e.T.admit({}, host=e.T.STEVE3)
+        check(e.T.where(j["id"]) == "cancelled", "Steve1's copy alone cannot admit a job to Steve3")
+        with open(e.game_dll, "wb") as f:
+            f.write(kept)
+        e.CI.write_fixture(game, want)
+        j = _tied(e, e.sha1, {"selector": {"proofs": ["A1"]}})
+        e.T.admit({}, host=e.T.STEVE3)
+        check(e.T.where(j["id"]) == "running" and e.ran_at(j["id"]) == e.sha1,
+              "Steve3's own copy admits a job at its original sha")
+    finally:
+        with open(e.game_dll, "wb") as f:
+            f.write(kept)
+        e.T.INSTANCES_WSL, e.T.remote = root, remote
+        j = _tied(e, e.sha1, {})
+        os.remove(e.T.q("pending", j["id"] + ".json"))
+
+
 def t_a_build_tied_job_whose_companion_left_origin_main_is_cancelled_unspent(e):
     # OPS_STEVE_DIAGNOSE_INVALID_SHARE_UKDG: 4 such jobs of 2026-11-24/26 were sent and died INVALID DEPLOY `companion
     # STALE` (the stager stages origin/main's companion only), and two of them stopped Steve1 for 30 min
@@ -540,6 +569,7 @@ def main():
     sha_new = t_a_follower_waits_for_its_companion(e)
     t_a_build_tied_job_keeps_its_sha(e)
     t_each_game_is_judged_by_the_copies_it_deploys_from(e)
+    t_steve3_is_judged_by_its_own_copy(e)
     t_a_build_tied_job_whose_companion_left_origin_main_is_cancelled_unspent(e)
     started.clear()
     j = pending(sha_new, T.FILLER)

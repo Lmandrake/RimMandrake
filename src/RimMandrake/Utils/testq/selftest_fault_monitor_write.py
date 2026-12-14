@@ -154,6 +154,23 @@ def t_a_write_that_fails_every_try_fails_the_unit_with_its_cause(tmp):
         r.close()
 
 
+def t_state_write_failure_before_first_success(tmp):
+    r = Rig(tmp)
+    try:
+        r.fail("fault_state.json", DEAD)
+        codes = [r.tick() for _ in range(DEAD)]
+        rc, out = codes[-1]
+        check(all(code == 0 for code, _ in codes[:-1]) and rc == 1
+              and "FAIL fault_state.json not written for %d ticks in a row" % DEAD in out
+              and "ENOMEM" in out,
+              "a fresh queue fails on the tenth failed state write: %s" % [code for code, _ in codes])
+        check(r.tick()[0] == 0, "the first successful state write recovers the fresh queue")
+        r.fail("fault_state.json", 1)
+        check(r.tick()[0] == 0, "a failure after recovery begins a new streak")
+    finally:
+        r.close()
+
+
 def t_a_good_write_is_as_today(tmp):
     r = Rig(tmp)
     try:
@@ -243,6 +260,7 @@ def main():
     try:
         for fn in (t_one_failed_write_does_not_kill_the_unit_and_the_output_says_so,
                    t_a_write_that_fails_every_try_fails_the_unit_with_its_cause,
+                   t_state_write_failure_before_first_success,
                    t_a_good_write_is_as_today,
                    t_a_mirror_that_cannot_be_read_says_could_not_look,
                    t_a_failed_write_of_the_state_files_does_not_kill_the_unit_either,

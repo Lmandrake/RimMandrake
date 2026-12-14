@@ -82,6 +82,49 @@ def t_an_unread_part_is_never_absent():
           "an unread part is never absent %s" % words)
 
 
+def t_unread_workshop_does_not_mean_absent():
+    import contextlib
+    import errno
+    import io
+    import subprocess
+    from pathlib import Path
+    from unittest.mock import patch
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        steam, instances, data = (root / name for name in ("steamapps", "instances", "data"))
+        workshop = str(steam / "workshop/content/294100")
+        game = steam / "common/RimWorld"
+        about = game / "Mods/kept/About/About.xml"
+        about.parent.mkdir(parents=True)
+        about.write_text("<ModMetaData><packageId>a.b</packageId></ModMetaData>")
+        for directory in (game / "Data", data / "Saves", instances / "b/game/Mods",
+                          instances / "b/game/Data", instances / "b/Saves", Path(workshop)):
+            directory.mkdir(parents=True)
+
+        def deny_workshop(scan):
+            def listing(path):
+                if os.fspath(path).rstrip("/") == workshop:
+                    raise PermissionError(errno.EACCES, "permission denied", workshop)
+                return scan(path)
+            return listing
+
+        def run(code):
+            out = io.StringIO()
+            with patch.dict(os.environ, RM_STEAMAPPS=str(steam), RM_INSTANCES_ROOT=str(instances),
+                            RM_GAME_USERDATA=str(data)), patch("os.scandir", deny_workshop(os.scandir)), \
+                    patch("os.listdir", deny_workshop(os.listdir)), \
+                    patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, "{}")), \
+                    contextlib.redirect_stdout(out):
+                exec(code, {})
+            return out.getvalue()
+
+        facts = HF.collect(run)
+        check(HF.lacks({"mods": ["a.b", "workshop.only"]}, facts, False)
+              == [("mods", "workshop.only", "could not look")] and workshop in str(facts["unread"]),
+              "unread Workshop leaves known mods present and unseen mods unmeasured")
+
+
 def t_a_refresh_that_fails_writes_nothing():
     p = os.path.join(tempfile.mkdtemp(), "f.json")
 
@@ -181,7 +224,7 @@ def t_facts_written_during_a_pass_are_never_read_as_stale():
 
 def main():
     os.environ["TESTQ_QUEUE_SSH"] = ""          # a submit here never leaves this fixture
-    for t in (t_an_unread_part_is_never_absent, t_a_refresh_that_fails_writes_nothing, t_each_clause_goes_to_its_own_list,
+    for t in (t_an_unread_part_is_never_absent, t_unread_workshop_does_not_mean_absent, t_a_refresh_that_fails_writes_nothing, t_each_clause_goes_to_its_own_list,
               t_a_held_companion_is_queued_not_dropped, t_a_check_the_host_cannot_run_is_not_sent,
               t_old_facts_are_stale, t_facts_written_during_a_pass_are_never_read_as_stale, t_absent_is_measured, t_stale_never_says_absent, t_no_driver_is_cannot, t_a_missing_tier_mod_is_cannot,
               t_stale_facts_are_could_not_look, t_an_ask_is_the_whole_line, t_a_login_low_on_time_is_named):

@@ -33,19 +33,33 @@ PYTHON = ("numpy", "lxml", "PIL")       # Windows python: each was missing once 
 
 # Runs in SteveDesktop's WSL, whose ~/.bashrc sources testcentre_env.sh. A part that cannot be read is null, never empty.
 PROBE = r"""
-import glob, json, os, shutil, subprocess, xml.etree.ElementTree as ET
-out = {"games": {}, "unread": []}
+import json, os, shutil, subprocess, xml.etree.ElementTree as ET
+out = {"games": {}, "unread": [], "mods_partial": False}
 steam = os.environ["RM_STEAMAPPS"] + "/common/RimWorld"
 b = os.environ["RM_INSTANCES_ROOT"] + "/b"
 c = os.environ["RM_INSTANCES_ROOT"] + "/c"
 def ids(dirs):
     got = set()
     for d in dirs:
-        for p in glob.glob(d + "/*/About/About.xml"):
+        try:
+            names = os.listdir(d)
+        except FileNotFoundError:
+            continue
+        except OSError as e:
+            out["mods_partial"] = True
+            out["unread"].append("%s: %s" % (d, e))
+            continue
+        for name in names:
+            if name.startswith("."):
+                continue
+            p = os.path.join(d, name, "About", "About.xml")
             try:
                 t = [e.text for e in ET.parse(p).getroot() if e.tag.lower() == "packageid"]
                 got.add(t[0].strip().lower())
+            except (FileNotFoundError, NotADirectoryError):
+                continue
             except Exception as e:
+                out["mods_partial"] = True
                 out["unread"].append("%s (%s)" % (p, type(e).__name__))
     return sorted(got)
 for name, root, data, extra in (
@@ -158,10 +172,11 @@ def collect(run):
     seen = [g for g in games.values() if g]
     for kind in ("mods", "saves"):
         d[kind] = sorted({x for g in seen for x in g[kind]}) if seen else None
+    mods_partial = d.pop("mods_partial", False)
     d["partial"] = []                   # a name not seen in a part that was not read whole is not `absent`
     if len(seen) < len(games):
         d["partial"] = ["mods", "saves"]
-    elif any("About.xml" in u for u in d["unread"]):
+    elif mods_partial or any("About.xml" in u for u in d["unread"]):
         d["partial"] = ["mods"]
     return d
 

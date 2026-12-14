@@ -58,6 +58,23 @@ def t_a_game_in_use_is_never_stopped():
         I.step(T, now=T0 + dt, run=run)
     check(sent == [], "a-game-in-use-is-never-stopped: a ready pending job keeps both games up %s" % sent)
 
+    I, sent, run = fresh()
+    I.step(T, now=T0, run=run)
+    put("running", {"job": job, "host": T.STEVE, "attempt": job["id"] + ".a1"}, job["id"])
+    started = T0 + I.IDLE_STOP_S + 1
+    I.step(T, now=started, run=run)
+    os.remove(T.q("running", job["id"] + ".json"))
+    sent.clear()
+    finished = started + 60
+    prefix = "cd %s &&" % T.REMOTE_RUNNER
+    I.step(T, now=finished, run=run)
+    I.step(T, now=finished + I.IDLE_STOP_S - 1, run=run)
+    check(not any(c.startswith(prefix) for c in sent),
+          "a running job clears Steve1's idle clock, giving it the full idle interval after the job")
+    sent.clear()
+    I.step(T, now=finished + I.IDLE_STOP_S, run=run)
+    check(any(c.startswith(prefix) for c in sent), "Steve1 stops when the new idle interval expires")
+
 
 def t_an_idle_game_is_stopped_after_the_idle_time():
     I, sent, run = fresh()
