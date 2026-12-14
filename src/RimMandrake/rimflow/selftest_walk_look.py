@@ -1432,7 +1432,7 @@ def t_the_brief_names_eastward_dusk_wall_shadows():
     brief = " ".join(WL.prompt(part, "/judge_room").lower().split())
     check("the_brief_names_eastward_dusk_wall_shadows",
           re.search(r"unmodified vanilla sectionlayer_sunshadows[^.]*eastward[^.]*afternoon[^.]*dusk"
-                    r"[^.]*westward[^.]*dawn[^.]*ground, ash or smoke[^.]*never a smoke/soot overrun defect",
+                    r"[^.]*westward[^.]*dawn[^.]*ground, ash or smoke[^.]*never a smoke/soot overrun defect\.",
                     brief) is not None,
           "delivered prompt must exempt vanilla wall shadows in both sun directions across ground, ash and smoke")
     check("the_brief_keeps_real_smoke_cutoffs_a_fault",
