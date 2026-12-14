@@ -219,7 +219,9 @@ def stevedesktop_by_its_lock(tmp, base):
         f.write("{not json")
     g = probe(env_a, "BENCH")
     check(g.startswith("REFUSE") and "could not look" in g, "Steve1 local: unreadable lock refuses: " + g)
-    os.remove(lock_a)
+    # Give Steve1 a live holder that conflicts with the remote ArchBig ledger.
+    with open(lock_a, "w") as f:
+        json.dump(dict(cur, seat="FOUNDRY"), f)
 
     # Remote ArchBig checked from SteveDesktop stays judged by the ledger (never Steve1's lock)
     g = probe(env_a, "BENCH", "'archmagi'")
