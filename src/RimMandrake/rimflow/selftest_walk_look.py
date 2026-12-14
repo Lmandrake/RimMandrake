@@ -1208,6 +1208,22 @@ def t_the_brief_names_the_base_games_no_power_bolt():
     check("the_brief_still_names_art_unlike_its_neighbours",
           "art that does not match its neighbours" in brief and "the owner decides what was intended" in brief,
           "brief lost a fault rule")
+def t_the_brief_names_the_base_games_fire():
+    """The judge's brief names the base game's fire (a small yellow teardrop flame in an orange glow on each burning
+    cell, a taller flame column for a larger fire) as ordinary art, while the number and place of the fires stay the
+    LOOK line's and a ring or caption on a fire stays a thing (Pyrelands walk look arrival 3, station 6: vanilla Fire
+    named "flat placeholder sticker icons" by 3 of 3 passes in two looks running:
+    RIMMANDRAKE_RECORD_PYRELANDS_WALK_LOOK_JUDGE_MISREADS)."""
+    brief = " ".join(WL.BRIEF.lower().split())
+    check("the_brief_names_the_base_games_fire",
+          "burning cell's fire" in brief and "teardrop" in brief and "flame column" in brief
+          and "how many fires burn and where is judged by the look line" in brief,
+          "brief missing the base game's fire line")
+    check("the_brief_still_judges_a_mark_on_a_fire",
+          "a ring, caption or mark drawn on a fire is a thing" in brief and "placeholder or missing texture" in brief,
+          "brief lost the rule that a mod's mark on a fire is judged")
+
+
 def main():
     cases = (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close,
              t_a_cut_that_runs_out_of_memory_is_cut_again, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
@@ -1220,7 +1236,7 @@ def main():
              t_no_reader_reads_progress_from_two_counts, t_a_pass_that_could_not_look_is_never_clean,
              t_a_crop_the_judge_skipped_is_asked_for_again, t_a_tile_is_one_shot,
              t_the_brief_names_base_game_walls_shadows_and_the_whole_pictures_scale,
-             t_the_brief_names_the_base_games_no_power_bolt)
+             t_the_brief_names_the_base_games_no_power_bolt, t_the_brief_names_the_base_games_fire)
     for name in sorted(set(sys.argv[1:]) - {t.__name__ for t in cases}):  # a named case that does not exist ran nothing: red
         check(name, False, "no such case in selftest_walk_look")
     for t in cases:

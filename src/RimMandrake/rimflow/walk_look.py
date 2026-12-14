@@ -243,7 +243,10 @@ while a pawn flies). A base-game wall is a plain bevelled block in the colour of
 with a black outline: that is ordinary RimWorld art. The base game draws a pulsing yellow lightning bolt over a
 building that has no power (a lamp, a heater, any powered device): it is often faint or half seen, as a pale yellow
 streak or column over the building, and it is never a fault; a building that should have power is judged by the
-LOOK line, not by the bolt. A soft darker band on the ground under an overhead wire, span or
+LOOK line, not by the bolt. The base game draws a burning cell's fire as a small animated flame, a yellow teardrop in
+a soft orange glow, the same on every burning cell, and a larger fire as a taller, brighter flame column over its glow:
+that is ordinary RimWorld art and never a fault; how many fires burn and where is judged by the LOOK line, and a ring,
+caption or mark drawn on a fire is a thing, judged as one. A soft darker band on the ground under an overhead wire, span or
 roof, along its line, that the ground texture shows through, is that thing's shadow; a line with a hard edge or a
 colour of its own is a thing, and judged as one. Dirt, rubble, plants and terrain are not faults
 unless they hide the station's subject. A wish for a nicer colour or a better layout

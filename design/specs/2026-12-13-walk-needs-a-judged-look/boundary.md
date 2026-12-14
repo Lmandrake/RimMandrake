@@ -130,6 +130,18 @@ and the READY decision with a fake judge process and real small capture pictures
   that run (mismatched Scrapper insulators, taped-cable bands, the Modern north wall lamp, the bare cord ends at the
   pump corners, the unsparking dead half, a straight cord read as thinner: 3 to 4 px against 4 px at 1:1) are calls of
   intent or of what the owner sees, and stay the owner's at the walk.
+- **the-brief-names-the-base-games-fire.** The judge's brief names the base game's fire as ordinary art: a small
+  animated flame (a yellow teardrop in a soft orange glow) on each burning cell, and a taller, brighter flame column for
+  a larger fire. How many fires burn and where is judged by the LOOK line, and a ring, caption or mark drawn on a fire
+  is a thing, judged as one. Evidence: Pyrelands look arrival 3 (2026-12-14, station 6, tiles `t10_x60_z62.png` and
+  `t15_x60_z65.png`) named unmodified vanilla Fire "flat placeholder sticker icons" in 3 of 3 passes, in two looks
+  running (`RIMMANDRAKE_RECORD_PYRELANDS_WALK_LOOK_JUDGE_MISREADS`). A re-judge of stations 2 and 6 of that look with
+  this brief (3 passes, 970,351 weighted tokens, 2026-12-14,
+  `D:\ClaudeWork\scratch\rimmandrake\rejudge_pyrelands_misreads_20261214\walk_look.md`) named the sprites in 0 of 3
+  passes. It still named the eleven fires that stand where one spark should, their uneven sizes, and the ring and
+  caption on one fire, each in 3 of 3 passes. A mod-specific art exception goes on its station's LOOK line, never in
+  this brief: the same re-judge, with Pyrelands station 2's LOOK line naming the user's ullai-only outline pick of
+  2026-11-23, named "no outline, unlike the ullai" in 0 of 3 passes, against 2 of 3 before.
 
 ### One look is three judging passes, read as one list of defects
 

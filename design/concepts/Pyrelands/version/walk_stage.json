@@ -63,7 +63,7 @@
     "RM_FurnaceBeast",
     "RM_Ashwallow"
    ],
-   "look": "Six wild ullai, one furnace-beast, and two ashwallows standing on open deep ash.",
+   "look": "Six wild ullai, one furnace-beast, and two ashwallows standing on open deep ash. By the owner's pick of 2026-11-23, only the ullai carry a medium black outline; the furnace-beast and the ashwallows have no outline (the house style).",
    "test_now": "Look while paused (once unpaused they wander): confirm all three Pyrelands creature kinds read cleanly on deep ash."
   },
   {
