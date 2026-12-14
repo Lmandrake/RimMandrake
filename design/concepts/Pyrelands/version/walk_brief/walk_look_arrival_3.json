@@ -3,35 +3,43 @@
  "arrival": 3,
  "state": "NOT READY",
  "lines": [
-  "DEFECT station 2 02_creatures [named by 3 of 3: pass 1,2,3] mismatch: furnace-beast and ashwallows have no outline, unlike the ullai: The furnace-beast (and the ashwallows in t19) have no dark outline, while the ullai in t06 have a crisp black outline, so the three Pyrelands creatures don't share one art style. (tile look/02_02_creatures/t17_x68_z29.png, cells 68,29,4,3)",
-  "DEFECT station 2 02_creatures [named by 3 of 3: pass 1,2,3] overrun: ashwallow sprites cut off by a straight bottom edge: Both ashwallows (left and centre of the tile) end in a hard, perfectly straight horizontal edge under the dome and its curled lobes, so the sprite looks cropped and pasted onto the ash, not like a creature standing on it. (tile look/02_02_creatures/t19_x76_z29.png, cells 76,29,4,3)",
-  "DEFECT station 8 07_grass_under_ash [named by 3 of 3: pass 1,2,3] overrun: ash spills past patch edge in streaks with hard line: Around the deep-ash bare patch, the edge has dark per-cell blots down the left and right sides, a hard pale horizontal line along the top boundary, and comb-like vertical streaks fading into the soil above. (tile look/08_07_grass_under_ash/t16_x116_z65.png, cells 116,65,4,3)",
-  "DEFECT station 1 01_burn_front [named by 3 of 3: pass 1,2,3] art: pale straw-coloured grass tufts in a different style mixed into the ember grass: The field described as fresh ember grass is mixed through with pale straw-coloured wispy tufts of a different plant art, which look dried or dead among the bright red-orange ember grass, all across the tile and the whole field. (tile look/01_01_burn_front/t07_x28_z23.png, cells 28,23,4,3)",
-  "DEFECT station 8 07_grass_under_ash [named by 3 of 3: pass 1,2,3] art: ash drawn as tiled dark blots per cell with pale seams: In the ash strip between patch 3 and patch 4 (middle column), the ash is drawn as a repeating stack of dark star-shaped blots, one per cell, split by thin pale horizontal seam lines at each cell boundary, so it looks like a tiled texture glitch, not ash. (tile look/08_07_grass_under_ash/t08_x108_z62.png, cells 108,62,4,3)",
-  "DEFECT station 4 04_roofed_grass_START [named by 3 of 3: pass 1,2,3] station: dry straw-tan tufts mixed into the fresh ember grass of both patches: The 'fresh' roofed patch already has many pale straw-tan, dried-looking tufts among the orange ember grass (bottom row in this tile), and the open patch has the same (t10, t11). Before the day even runs, both patches look partly wilted, which goes against the LOOK line and makes it hard to see the roofed patch die while the open one stays healthy. (tile look/04_04_roofed_grass_START/t00_x132_z23.png, cells 132,23,4,3)",
-  "DEFECT station 7 06_one_spark [named by 3 of 3: pass 1,2,3] station: about a dozen fires in a grid instead of one small spark: The LOOK line asks for one small fire, but the upper-left area shows about eleven identical round flame badges in an even grid, one per cell, plus a taller flame stacked on one of them. It reads as many pasted icons, not one spark burning in the grass. (tile look/07_06_one_spark/t10_x60_z62.png, cells 60,62,4,3)",
-  "DEFECT station 8 07_grass_under_ash [named by 3 of 3: pass 1,2,3] station: light and deep ash on grass look the same: Patch 2 (light ash, right side) shows as much flat grey ash between its plants as patch 3 (deep ash), so light and deep ash on grass cannot be told apart. (tile look/08_07_grass_under_ash/t07_x104_z62.png, cells 104,62,4,3)",
-  "DEFECT station 3 03_scorch_fruit [named by 2 of 3: pass 1,3] mismatch: pale mound under pods mismatches dark deep ash: The mound under every pod is a pale whitish-pink pile with a hard outline, much lighter than the dark brown deep ash around it, so each pod looks pasted onto a white patch instead of standing in the ash. (tile look/03_03_scorch_fruit/t04_x104_z25.png, cells 104,25,4,3)",
-  "DEFECT station 3 03_scorch_fruit [named by 2 of 3: pass 1,2] overrun: ash pile off-centre under closed-bud pods: In the top row of four leaning closed pods, the pale mound is shifted to each pod's left side and only a thin strip reaches under its right side. The mound does not sit centred under the pod the way it does for the open and small-cap pods next to them. (tile look/03_03_scorch_fruit/t07_x104_z28.png, cells 104,28,4,3)",
-  "DEFECT station 7 06_one_spark [named by 2 of 3: pass 2,3] art: tall bright flame stacked on a round flame disc: In the middle of the fire group (about x670, y230-300) a tall bright flame is drawn stacked on top of a round flame disc in the same cell, making an odd hourglass shape unlike the fires next to it. (tile look/07_06_one_spark/t10_x60_z62.png, cells 60,62,4,3)",
-  "DEFECT station 1 01_burn_front [named by 1 of 3: pass 1] art: fire front flames in a regular stamped grid: The fire front looks stamped rather than burning: down the left side, identical large flames sit in two perfect columns, one per cell, and two more columns of identical small flames sit in the same rows, so the edge reads as a placed grid, not a natural fire line. (tile look/01_01_burn_front/t10_x20_z26.png, cells 20,26,4,3)",
-  "DEFECT station 3 03_scorch_fruit [named by 1 of 3: pass 3] art: medium bloom heap smooth plate unlike speckled heaps: The heap under the medium bloom in the third column of every row is a smooth flat bright plate, while every other pod's heap is speckled and lumpy, so the base art does not match its neighbours. (tile look/03_03_scorch_fruit/t07_x104_z28.png, cells 104,28,4,3)",
-  "DEFECT station 7 06_one_spark [named by 1 of 3: pass 3] art: flames drawn as flat sticker icons in circles: The flames are flat yellow icons in soft orange circles, in different sizes, sitting on top of the grass like stickers rather than looking like fire burning in the grass (lower half of the tile). (tile look/07_06_one_spark/t15_x60_z65.png, cells 60,65,4,3)",
-  "DEFECT station 7 06_one_spark [named by 1 of 3: pass 3] art: leftover 'Started from an unknown cause' label: A floating label 'Started from an unknown cause' sits among the flames in the middle of the tile, which looks like leftover debug text and contradicts the spark the station placed on purpose. (tile look/07_06_one_spark/t10_x60_z62.png, cells 60,62,4,3)",
-  "DEFECT station 8 07_grass_under_ash [named by 1 of 3: pass 3] art: stray yellow-green grass tufts in dark gap: Two small yellow-green grass tufts sit alone in the dark gap below the patches, unlike the ember grass around them. (tile look/08_07_grass_under_ash/t02_x108_z59.png, cells 108,59,4,3)",
-  "KIND mismatch (thicker, thinner, another colour, texture or angle than the thing it belongs to; pasted on): 2 defect(s) at station(s) 2, 3; check this kind at their sibling stations too",
-  "KIND overrun (sticks out past, shows from under, floats, ends in the wrong place or does not reach what it joins): 3 defect(s) at station(s) 2, 3, 8; check this kind at their sibling stations too",
-  "KIND art (art unlike its neighbours of the same kind; a stray line or blob; a placeholder; a plain bar, square or box): 8 defect(s) at station(s) 1, 3, 7, 8; check this kind at their sibling stations too",
-  "KIND station (contradicts the LOOK line, or would stop the TEST NOW step): 3 defect(s) at station(s) 4, 7, 8; check this kind at their sibling stations too"
+  "DEFECT station 3 03_scorch_fruit [named by 3 of 3: pass 1,2,3] art: pods drawn in mismatched designs, sizes and feet: The sixteen pods of one plant use three different designs: a tall pointed flame-cracked pod on a forked stalk (whole top row), a round pod with a single lava crack (left of the middle row), and a wide open husk around a smooth pumpkin-like orange fruit (third column). They differ in outline, size, glow colour and foot, so the patch reads as three different plants, not one crop. (tile look/03_03_scorch_fruit/t07_x104_z28.png, cells 104,28,4,3)",
+  "DEFECT station 7 06_one_spark [named by 3 of 3: pass 1,2,3] art: fire drawn as flat placeholder sticker icons: The flames are flat identical cartoon icons (a yellow teardrop in an orange glowing blob) pasted over the grass, and the one in the middle has a tall white-yellow flare column unlike the others; they look like placeholder icons, not RimWorld fire. (tile look/07_06_one_spark/t10_x60_z62.png, cells 60,62,4,3)",
+  "DEFECT station 8 07_grass_under_ash [named by 3 of 3: pass 1,2,3] art: dark vertical stripe left of bare ash patch: A dark, almost black vertical stripe runs the full height of the tile left of the ash rectangle; it is darker than any of the surrounding soil and looks like a painted seam, not ground. (tile look/08_07_grass_under_ash/t10_x116_z62.png, cells 116,62,4,3)",
+  "DEFECT station 8 07_grass_under_ash [named by 3 of 3: pass 1,2,3] art: dark halo framing bare ash patch edges: A dark inverted-L band wraps the top and left of the bare ash rectangle, and there is a visible straight horizontal step in shade near the rectangle's top edge, so the ash overlay shows hard cell seams and a dark halo. (tile look/08_07_grass_under_ash/t16_x116_z65.png, cells 116,65,4,3)",
+  "DEFECT station 7 06_one_spark [named by 3 of 3: pass 1,2,3] layering: one tall bright flame stacked on a flame disc: The flames are flat identical cartoon icons (a yellow teardrop in an orange glowing blob) pasted over the grass, and the one in the middle has a tall white-yellow flare column unlike the others; they look like placeholder icons, not RimWorld fire. (tile look/07_06_one_spark/t10_x60_z62.png, cells 60,62,4,3)",
+  "DEFECT station 7 06_one_spark [named by 3 of 3: pass 1,2,3] station: about a dozen fires in a grid instead of one small spark: Instead of the one small spark the LOOK line asks for, about eleven flame markers sit in a regular 4-by-3 grid over the grass at the west edge, one per cell, so the owner sees a block of fire already burning, not a single spark that has to catch. (tile look/07_06_one_spark/t10_x60_z62.png, cells 60,62,4,3)",
+  "DEFECT station 8 07_grass_under_ash [named by 3 of 3: pass 1,2,3] station: light and deep ash on grass look identical: The light-ash (0.05) grass patch on the right shows the same solid grey fill between its tufts as the deep-ash patch (compare t08), so light and deep ash cannot be told apart, which goes against the LOOK line. (tile look/08_07_grass_under_ash/t07_x104_z62.png, cells 104,62,4,3)",
+  "DEFECT station 2 02_creatures [named by 2 of 3: pass 1,2] mismatch: furnace-beast has no outline, unlike the ullai: The furnace-beast (left half of the tile) has no black outline and soft painted shading, so it does not match the thick-outlined ullai of the same station; the creature kinds look like they come from different art sets. (tile look/02_02_creatures/t17_x68_z29.png, cells 68,29,4,3)",
+  "DEFECT station 2 02_creatures [named by 2 of 3: pass 1,2] mismatch: ashwallows have no outline, unlike the ullai: The ashwallow at the right of the tile also has no outline, unlike the ullai, which adds to the mismatched art style between the creature kinds. (tile look/02_02_creatures/t18_x72_z29.png, cells 72,29,4,3)",
+  "DEFECT station 8 07_grass_under_ash [named by 2 of 3: pass 1,3] mismatch: ash edges blur past bare patch but end sharply on grass: The soil gap between grass patches 2 and 3 holds a dark vertical stripe down its centre, darker than the open soil, and the flat grey ash under the grass stops sharply at the patch edge instead of fading out like the ash rectangle does. (tile look/08_07_grass_under_ash/t08_x108_z62.png, cells 108,62,4,3)",
+  "DEFECT station 8 07_grass_under_ash [named by 2 of 3: pass 1,2] join: horizontal seam across bare ash fill: A dark inverted-L band wraps the top and left of the bare ash rectangle, and there is a visible straight horizontal step in shade near the rectangle's top edge, so the ash overlay shows hard cell seams and a dark halo. (tile look/08_07_grass_under_ash/t16_x116_z65.png, cells 116,65,4,3)",
+  "DEFECT station 2 02_creatures [named by 2 of 3: pass 1,2] art: ashwallow sprites cut off by a straight bottom edge, with no head or legs: The two ashwallows (left and centre of the tile) are plain scaly domes cut off by a hard, straight bottom edge, with no head, legs or face, so they read as rocks or pinecones on the ash rather than creatures. (tile look/02_02_creatures/t19_x76_z29.png, cells 76,29,4,3)",
+  "DEFECT station 6 05_charred_ruin [named by 2 of 3: pass 1,2] art: deep ash ground is a flat untextured placeholder fill: The deep ash ground around the walls is a flat, textureless tan fill that looks like a missing or placeholder texture next to the detailed soil, so it does not read as an ash layer. (tile look/06_05_charred_ruin/t06_x28_z61.png, cells 28,61,4,3)",
+  "DEFECT station 6 05_charred_ruin [named by 2 of 3: pass 2,3] art: ash layer has a hard straight seam forming a rectangular pasted-on edge: A hard straight seam runs right across the ash pad a little below the middle of the tile, where the pad's shade steps, and the pad ends in a straight rectangular blur instead of a natural ash edge. (tile look/06_05_charred_ruin/t13_x24_z67.png, cells 24,67,4,3)",
+  "DEFECT station 7 06_one_spark [named by 2 of 3: pass 2,3] art: orange ring around only one fire mark: The ringed fire carries a stray 'Started from an unknown cause' caption on a dark strip that lies over the grass and is cut off at the bottom of the tile, and the thin orange ring around that one mark is broken on one side. (tile look/07_06_one_spark/t15_x60_z65.png, cells 60,65,4,3)",
+  "DEFECT station 8 07_grass_under_ash [named by 2 of 3: pass 1,2] art: dark stripe in gap between light and deep ash grass patches: The soil gap between grass patches 2 and 3 holds a dark vertical stripe down its centre, darker than the open soil, and the flat grey ash under the grass stops sharply at the patch edge instead of fading out like the ash rectangle does. (tile look/08_07_grass_under_ash/t08_x108_z62.png, cells 108,62,4,3)",
+  "DEFECT station 8 07_grass_under_ash [named by 2 of 3: pass 2,3] art: bare ash patch is flat textureless placeholder box: The bare deep-ash patch fills the middle of the picture as a featureless, blurred grey-beige box with no ground texture, so it looks like a placeholder overlay rather than ash on the ground. (tile look/08_07_grass_under_ash/t10_x116_z62.png, cells 116,62,4,3)",
+  "DEFECT station 2 02_creatures [named by 1 of 3: pass 1] mismatch: ullai black legs look pasted on at the hip: Each ullai's legs are solid black and meet the pale cream body at a hard, straight line at the hip, so the legs look pasted on under the body instead of belonging to it. (tile look/02_02_creatures/t06_x64_z23.png, cells 64,23,4,3)",
+  "DEFECT station 3 03_scorch_fruit [named by 1 of 3: pass 1] mismatch: pods cast no shadow, look pasted on ash: The pod feet do not match each other or the ground: the narrow pods in the bottom row stand on visible forked stalks, the round pods sit on flat leaf rosettes, and the open pumpkin-like pods end in a small point. None casts a shadow, so they look pasted onto the ash, not growing out of it. (tile look/03_03_scorch_fruit/t04_x104_z25.png, cells 104,25,4,3)",
+  "DEFECT station 6 05_charred_ruin [named by 1 of 3: pass 2] art: wall shadows drawn as hard-edged grey boxes on the ash: Wall shadows fall on the flat pad as stark hard-edged grey slabs with slanted sides and stepped, notched corners where they overlap (centre-left and top of the tile), so they read as grey boxes painted on the floor. (tile look/06_05_charred_ruin/t05_x24_z61.png, cells 24,61,4,3)",
+  "DEFECT station 7 06_one_spark [named by 1 of 3: pass 2] art: leftover 'Started from an unknown cause' caption: The ringed fire carries a stray 'Started from an unknown cause' caption on a dark strip that lies over the grass and is cut off at the bottom of the tile, and the thin orange ring around that one mark is broken on one side. (tile look/07_06_one_spark/t15_x60_z65.png, cells 60,65,4,3)",
+  "DEFECT station 1 01_burn_front [named by 1 of 3: pass 1] station: scorch-fruit plant missing from field: No scorch-fruit plant appears anywhere in the field (this middle tile, like every other tile, shows only identical ember-grass tufts), so the owner cannot check the TEST NOW step that the fire leaves scorch-fruit standing. (tile look/01_01_burn_front/t12_x28_z26.png, cells 28,26,4,3)",
+  "DEFECT station 8 07_grass_under_ash [named by 1 of 3: pass 2] station: surrounding ground has no deep ash: The ground around the patches is plain dark soil with no ash, which contradicts the LOOK line's 'patches on deep ash'. (tile look/08_07_grass_under_ash/t12_x100_z65.png, cells 100,65,4,3)",
+  "KIND mismatch (thicker, thinner, another colour, texture or angle than the thing it belongs to; pasted on): 5 defect(s) at station(s) 2, 3, 8; check this kind at their sibling stations too",
+  "KIND join (a joint or join unlike its kind; cords that join one device in different ways): 1 defect(s) at station(s) 8; check this kind at their sibling stations too",
+  "KIND art (art unlike its neighbours of the same kind; a stray line or blob; a placeholder; a plain bar, square or box): 12 defect(s) at station(s) 2, 3, 6, 7, 8; check this kind at their sibling stations too",
+  "KIND layering (drawn over or under another thing wrongly; clipping): 1 defect(s) at station(s) 7; check this kind at their sibling stations too",
+  "KIND station (contradicts the LOOK line, or would stop the TEST NOW step): 4 defect(s) at station(s) 1, 7, 8; check this kind at their sibling stations too"
  ],
- "why": "NOT READY Pyrelands on Steve3: look: 16 defect(s) (named by 3 of 3: 8, 2 of 3: 3, 1 of 3: 5); 0 of the last look's 0 defect(s) still named (each above; D:\\RimTest\\data\\showings\\walk_look_Pyrelands_20261214_015348_rm_walk_look_pyrelands_1797242012\\walk_look.md)",
- "build": "6c477dc2bcb2ea339b9206fbfe8e6254954f0480",
- "sha": "36f44def061d8c4895f65982295a69a2f3be926f",
- "game": "Steve3",
- "captures": "/mnt/d/RimTest/data/showings/walk_look_Pyrelands_20261214_015348_rm_walk_look_pyrelands_1797242012",
+ "why": "NOT READY Pyrelands on Steve2: look: 23 defect(s) (named by 3 of 3: 7, 2 of 3: 10, 1 of 3: 6); 4 of the last look's 16 defect(s) still named (each above; D:\\RimTest\\data\\showings\\walk_look_Pyrelands_20261214_030707_rm_walk_look_pyrelands_1797246423\\walk_look.md)",
+ "build": "183e3aff5a1ae8620bc733383eed99a4dde3df77",
+ "sha": "cbf00b0ae557de1758b558c23581d348c5813204",
+ "game": "Steve2",
+ "captures": "/mnt/d/RimTest/data/showings/walk_look_Pyrelands_20261214_030707_rm_walk_look_pyrelands_1797246423",
  "model": "opus",
- "unit": "rm-walk-look-pyrelands-1797242012",
- "at": "2026-12-14T02:02:11-08:00",
+ "unit": "rm-walk-look-pyrelands-1797246423",
+ "at": "2026-12-14T03:17:48-08:00",
  "passes": 3,
  "pass_states": [
   "NOT READY",
@@ -40,56 +48,95 @@
  ],
  "defects": [
   {
-   "station": "02_creatures",
-   "n": 2,
-   "tile": "look/02_02_creatures/t17_x68_z29.png",
+   "station": "03_scorch_fruit",
+   "n": 3,
+   "tile": "look/03_03_scorch_fruit/t07_x104_z28.png",
    "cells": [
-    68,
-    29,
+    104,
+    28,
     4,
     3
    ],
    "cells_all": [
     [
-     68,
-     29,
+     104,
+     28,
+     4,
+     3
+    ],
+    [
+     104,
+     25,
      4,
      3
     ]
    ],
-   "thing": "furnace-beast and ashwallows have no outline, unlike the ullai",
-   "kind": "mismatch",
-   "what": "The furnace-beast (and the ashwallows in t19) have no dark outline, while the ullai in t06 have a crisp black outline, so the three Pyrelands creatures don't share one art style.",
+   "thing": "pods drawn in mismatched designs, sizes and feet",
+   "kind": "art",
+   "what": "The sixteen pods of one plant use three different designs: a tall pointed flame-cracked pod on a forked stalk (whole top row), a round pod with a single lava crack (left of the middle row), and a wide open husk around a smooth pumpkin-like orange fruit (third column). They differ in outline, size, glow colour and foot, so the patch reads as three different plants, not one crop.",
    "words": [
     {
      "pass": 1,
-     "what": "The furnace-beast (and the ashwallows in t19) have no dark outline, while the ullai in t06 have a crisp black outline, so the three Pyrelands creatures don't share one art style.",
-     "file": "look/02_02_creatures/t17_x68_z29.png",
+     "what": "The sixteen pods of one plant use three different designs: a tall pointed flame-cracked pod on a forked stalk (whole top row), a round pod with a single lava crack (left of the middle row), and a wide open husk around a smooth pumpkin-like orange fruit (third column). They differ in outline, size, glow colour and foot, so the patch reads as three different plants, not one crop.",
+     "file": "look/03_03_scorch_fruit/t07_x104_z28.png",
      "cells": [
-      68,
-      29,
+      104,
+      28,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 1,
+     "what": "The pod feet do not match each other or the ground: the narrow pods in the bottom row stand on visible forked stalks, the round pods sit on flat leaf rosettes, and the open pumpkin-like pods end in a small point. None casts a shadow, so they look pasted onto the ash, not growing out of it.",
+     "file": "look/03_03_scorch_fruit/t04_x104_z25.png",
+     "cells": [
+      104,
+      25,
       4,
       3
      ]
     },
     {
      "pass": 2,
-     "what": "The furnace-beast here, and the ashwallows in t18/t19, are drawn with no dark outline, while every ullai (t06) has a thick black outline, so the three Pyrelands creature kinds on this station do not look like they belong to the same art set.",
-     "file": "look/02_02_creatures/t17_x68_z29.png",
+     "what": "The sixteen pods use three designs that don't look like one plant. Next to the glowing, cracked, stalked teardrop pods, the open pods in the third column show a smooth, flat-shaded pumpkin-like orange fruit, are noticeably wider, and have only a small stub instead of the rooted stalk. They read as art from a different set.",
+     "file": "look/03_03_scorch_fruit/t04_x104_z25.png",
      "cells": [
-      68,
-      29,
+      104,
+      25,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "In the second and third rows, the open pods (pumpkin fruit in column 3, segmented fruit in columns 1 and 4) sit beside the tall stalked flame pods with a clearly different size, base and surface finish, so the grid looks like a mix of mismatched sprites rather than one crop.",
+     "file": "look/03_03_scorch_fruit/t07_x104_z28.png",
+     "cells": [
+      104,
+      28,
       4,
       3
      ]
     },
     {
      "pass": 3,
-     "what": "The furnace-beast here, like the ashwallows in t19, is drawn with no outline, while the ullai in t07 have a thick black outline, so the three Pyrelands creature kinds do not look like one consistent art set on the same ash.",
-     "file": "look/02_02_creatures/t17_x68_z29.png",
+     "what": "The sixteen pods are drawn in four styles that don't match: round husks with a glowing crack, open husks over orange lobes and pumpkin-like open fruit (e.g. top row cols 1, 3, 4) sit next to narrower, flame-painted teardrop pods on thin root-like stalks (top row col 2, bottom row cols 2-4), so neighbouring pods look like different plants of different sizes.",
+     "file": "look/03_03_scorch_fruit/t04_x104_z25.png",
      "cells": [
-      68,
-      29,
+      104,
+      25,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The whole top row is the smaller, darker flame-teardrop pod on a root stalk, and directly below it are the wider round open-husk and pumpkin-fruit pods on leafy rosettes; the two rows do not look like one kind of pod.",
+     "file": "look/03_03_scorch_fruit/t07_x104_z28.png",
+     "cells": [
+      104,
+      28,
       4,
       3
      ]
@@ -104,56 +151,126 @@
    "carried": false
   },
   {
-   "station": "02_creatures",
-   "n": 2,
-   "tile": "look/02_02_creatures/t19_x76_z29.png",
+   "station": "06_one_spark",
+   "n": 7,
+   "tile": "look/07_06_one_spark/t10_x60_z62.png",
    "cells": [
-    76,
-    29,
+    60,
+    62,
     4,
     3
    ],
    "cells_all": [
     [
-     76,
-     29,
+     60,
+     62,
      4,
      3
     ]
    ],
-   "thing": "ashwallow sprites cut off by a straight bottom edge",
-   "kind": "overrun",
-   "what": "Both ashwallows (left and centre of the tile) end in a hard, perfectly straight horizontal edge under the dome and its curled lobes, so the sprite looks cropped and pasted onto the ash, not like a creature standing on it.",
+   "thing": "fire drawn as flat placeholder sticker icons",
+   "kind": "art",
+   "what": "The flames are flat identical cartoon icons (a yellow teardrop in an orange glowing blob) pasted over the grass, and the one in the middle has a tall white-yellow flare column unlike the others; they look like placeholder icons, not RimWorld fire.",
    "words": [
     {
      "pass": 1,
-     "what": "Both ashwallows (left and centre of the tile) end in a hard, perfectly straight horizontal edge under the dome and its curled lobes, so the sprite looks cropped and pasted onto the ash, not like a creature standing on it.",
-     "file": "look/02_02_creatures/t19_x76_z29.png",
+     "what": "The flames are flat identical cartoon icons (a yellow teardrop in an orange glowing blob) pasted over the grass, and the one in the middle has a tall white-yellow flare column unlike the others; they look like placeholder icons, not RimWorld fire.",
+     "file": "look/07_06_one_spark/t10_x60_z62.png",
      "cells": [
-      76,
-      29,
+      60,
+      62,
       4,
       3
      ]
     },
     {
      "pass": 2,
-     "what": "Both ashwallow domes (left and middle of the tile) end in a hard, perfectly straight horizontal bottom edge that cuts through their lowest row of rounded scales, so they look sliced off and pasted onto the ash instead of sitting on it.",
-     "file": "look/02_02_creatures/t19_x76_z29.png",
+     "what": "The fire marks are identical flat round blobs (yellow core, orange rim) on a regular grid, which looks like a pasted placeholder icon more than a flame. One cell in the middle row, third column, has a taller bright flame column that matches none of its neighbours.",
+     "file": "look/07_06_one_spark/t10_x60_z62.png",
      "cells": [
-      76,
-      29,
+      60,
+      62,
       4,
       3
      ]
     },
     {
      "pass": 3,
-     "what": "Both ashwallows end in a hard, perfectly straight horizontal cut along their bottom edge (left and centre of the picture), so they look like a sprite chopped off at its frame instead of an animal resting on the ash.",
-     "file": "look/02_02_creatures/t19_x76_z29.png",
+     "what": "The flame markers are flat round orange discs with a yellow flame glyph. They look like UI icons pasted on the grass, not RimWorld fire art. They come in different sizes (the top-right one is about half size) and do not match the one real animated flame drawn on the middle-row badge right of centre.",
+     "file": "look/07_06_one_spark/t10_x60_z62.png",
      "cells": [
-      76,
-      29,
+      60,
+      62,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": true
+  },
+  {
+   "station": "07_grass_under_ash",
+   "n": 8,
+   "tile": "look/08_07_grass_under_ash/t10_x116_z62.png",
+   "cells": [
+    116,
+    62,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     116,
+     62,
+     4,
+     3
+    ],
+    [
+     116,
+     65,
+     4,
+     3
+    ]
+   ],
+   "thing": "dark vertical stripe left of bare ash patch",
+   "kind": "art",
+   "what": "A dark, almost black vertical stripe runs the full height of the tile left of the ash rectangle; it is darker than any of the surrounding soil and looks like a painted seam, not ground.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "A dark, almost black vertical stripe runs the full height of the tile left of the ash rectangle; it is darker than any of the surrounding soil and looks like a painted seam, not ground.",
+     "file": "look/08_07_grass_under_ash/t10_x116_z62.png",
+     "cells": [
+      116,
+      62,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "A near-black vertical line runs the full height of the picture near the left edge, in the gap between the deep-ash grass patch and the bare patch, with a band darker than the normal soil on each side of it.",
+     "file": "look/08_07_grass_under_ash/t10_x116_z62.png",
+     "cells": [
+      116,
+      62,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "A dark, fairly hard-edged stripe runs down the left of the bare ash patch (also seen in t10 and t04), and a dark band frames its top and right edges like a stray outline around the ash box.",
+     "file": "look/08_07_grass_under_ash/t16_x116_z65.png",
+     "cells": [
+      116,
+      65,
       4,
       3
      ]
@@ -183,60 +300,26 @@
      65,
      4,
      3
-    ],
-    [
-     112,
-     59,
-     4,
-     3
-    ],
-    [
-     116,
-     59,
-     4,
-     3
     ]
    ],
-   "thing": "ash spills past patch edge in streaks with hard line",
-   "kind": "overrun",
-   "what": "Around the deep-ash bare patch, the edge has dark per-cell blots down the left and right sides, a hard pale horizontal line along the top boundary, and comb-like vertical streaks fading into the soil above.",
+   "thing": "dark halo framing bare ash patch edges",
+   "kind": "art",
+   "what": "A dark inverted-L band wraps the top and left of the bare ash rectangle, and there is a visible straight horizontal step in shade near the rectangle's top edge, so the ash overlay shows hard cell seams and a dark halo.",
    "words": [
     {
      "pass": 1,
-     "what": "Around the deep-ash bare patch, the edge has dark per-cell blots down the left and right sides, a hard pale horizontal line along the top boundary, and comb-like vertical streaks fading into the soil above.",
+     "what": "A dark inverted-L band wraps the top and left of the bare ash rectangle, and there is a visible straight horizontal step in shade near the rectangle's top edge, so the ash overlay shows hard cell seams and a dark halo.",
      "file": "look/08_07_grass_under_ash/t16_x116_z65.png",
      "cells": [
       116,
       65,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 1,
-     "what": "Below patch 3 the ash fades out as a row of vertical, finger-like streaks one cell apart, with a hard horizontal seam where the patch ends, instead of a smooth falloff.",
-     "file": "look/08_07_grass_under_ash/t03_x112_z59.png",
-     "cells": [
-      112,
-      59,
       4,
       3
      ]
     },
     {
      "pass": 2,
-     "what": "Below the deep-ash patch, the ash leaks onto the soil in a row of narrow vertical light streaks, one per cell, under a hard horizontal light line, instead of fading out softly.",
-     "file": "look/08_07_grass_under_ash/t04_x116_z59.png",
-     "cells": [
-      116,
-      59,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The deep-ash field spills past its outline in soft vertical streaks into the bare ground above, and a thin bright horizontal line runs along its top edge.",
+     "what": "A dark ring, darker than the plain soil, frames the bare ash patch on its top and side edges, and a faint straight horizontal seam crosses the top of the grey fill.",
      "file": "look/08_07_grass_under_ash/t16_x116_z65.png",
      "cells": [
       116,
@@ -247,11 +330,11 @@
     },
     {
      "pass": 3,
-     "what": "Below the grass and bare patches, the ash runs down past the patch edge as uneven vertical streaks and smears instead of ending at the edge.",
-     "file": "look/08_07_grass_under_ash/t03_x112_z59.png",
+     "what": "A dark, fairly hard-edged stripe runs down the left of the bare ash patch (also seen in t10 and t04), and a dark band frames its top and right edges like a stray outline around the ash box.",
+     "file": "look/08_07_grass_under_ash/t16_x116_z65.png",
      "cells": [
-      112,
-      59,
+      116,
+      65,
       4,
       3
      ]
@@ -266,62 +349,56 @@
    "carried": false
   },
   {
-   "station": "01_burn_front",
-   "n": 1,
-   "tile": "look/01_01_burn_front/t07_x28_z23.png",
+   "station": "06_one_spark",
+   "n": 7,
+   "tile": "look/07_06_one_spark/t10_x60_z62.png",
    "cells": [
-    28,
-    23,
+    60,
+    62,
     4,
     3
    ],
    "cells_all": [
     [
-     28,
-     23,
-     4,
-     3
-    ],
-    [
-     32,
-     20,
+     60,
+     62,
      4,
      3
     ]
    ],
-   "thing": "pale straw-coloured grass tufts in a different style mixed into the ember grass",
-   "kind": "art",
-   "what": "The field described as fresh ember grass is mixed through with pale straw-coloured wispy tufts of a different plant art, which look dried or dead among the bright red-orange ember grass, all across the tile and the whole field.",
+   "thing": "one tall bright flame stacked on a flame disc",
+   "kind": "layering",
+   "what": "The flames are flat identical cartoon icons (a yellow teardrop in an orange glowing blob) pasted over the grass, and the one in the middle has a tall white-yellow flare column unlike the others; they look like placeholder icons, not RimWorld fire.",
    "words": [
     {
      "pass": 1,
-     "what": "The field described as fresh ember grass is mixed through with pale straw-coloured wispy tufts of a different plant art, which look dried or dead among the bright red-orange ember grass, all across the tile and the whole field.",
-     "file": "look/01_01_burn_front/t07_x28_z23.png",
+     "what": "The flames are flat identical cartoon icons (a yellow teardrop in an orange glowing blob) pasted over the grass, and the one in the middle has a tall white-yellow flare column unlike the others; they look like placeholder icons, not RimWorld fire.",
+     "file": "look/07_06_one_spark/t10_x60_z62.png",
      "cells": [
-      28,
-      23,
+      60,
+      62,
       4,
       3
      ]
     },
     {
      "pass": 2,
-     "what": "Across the whole field, tan straw-coloured tufts with no outline are mixed in with the black-outlined red-orange ember grass clumps. They look like a different, withered plant drawn in another style, not the 'fresh ember grass' the LOOK line describes (clearest along the bottom row of this tile).",
-     "file": "look/01_01_burn_front/t03_x32_z20.png",
+     "what": "The fire marks are identical flat round blobs (yellow core, orange rim) on a regular grid, which looks like a pasted placeholder icon more than a flame. One cell in the middle row, third column, has a taller bright flame column that matches none of its neighbours.",
+     "file": "look/07_06_one_spark/t10_x60_z62.png",
      "cells": [
-      32,
-      20,
+      60,
+      62,
       4,
       3
      ]
     },
     {
      "pass": 3,
-     "what": "Pale tan feathery grass tufts with no outline are mixed all through the field (for example at the top centre and middle left of this tile); they clash with the outlined red ember grass around them, so the field does not read as one kind of fresh ember grass.",
-     "file": "look/01_01_burn_front/t07_x28_z23.png",
+     "what": "The flame markers are flat round orange discs with a yellow flame glyph. They look like UI icons pasted on the grass, not RimWorld fire art. They come in different sizes (the top-right one is about half size) and do not match the one real animated flame drawn on the middle-row badge right of centre.",
+     "file": "look/07_06_one_spark/t10_x60_z62.png",
      "cells": [
-      28,
-      23,
+      60,
+      62,
       4,
       3
      ]
@@ -330,6 +407,568 @@
    "named_by": 3,
    "passes": [
     1,
+    2,
+    3
+   ],
+   "carried": true
+  },
+  {
+   "station": "06_one_spark",
+   "n": 7,
+   "tile": "look/07_06_one_spark/t10_x60_z62.png",
+   "cells": [
+    60,
+    62,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     60,
+     62,
+     4,
+     3
+    ]
+   ],
+   "thing": "about a dozen fires in a grid instead of one small spark",
+   "kind": "station",
+   "what": "Instead of the one small spark the LOOK line asks for, about eleven flame markers sit in a regular 4-by-3 grid over the grass at the west edge, one per cell, so the owner sees a block of fire already burning, not a single spark that has to catch.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "Instead of the one small spark the LOOK line asks for, about eleven flame markers sit in a regular 4-by-3 grid over the grass at the west edge, one per cell, so the owner sees a block of fire already burning, not a single spark that has to catch.",
+     "file": "look/07_06_one_spark/t10_x60_z62.png",
+     "cells": [
+      60,
+      62,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "LOOK asks for one small spark, but the west edge already shows about 11 fire marks laid out in a neat 4-by-3-cell grid (rows of 4, 4 and 3), so the owner sees a fire that has already spread or was seeded many times, not a single spark to watch catch.",
+     "file": "look/07_06_one_spark/t10_x60_z62.png",
+     "cells": [
+      60,
+      62,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The LOOK line asks for one small fire at the west edge, but the left half of the tile shows 11 flame markers in a 4-4-3 grid exactly one cell apart, so this does not read as a single spark.",
+     "file": "look/07_06_one_spark/t10_x60_z62.png",
+     "cells": [
+      60,
+      62,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": true
+  },
+  {
+   "station": "07_grass_under_ash",
+   "n": 8,
+   "tile": "look/08_07_grass_under_ash/t07_x104_z62.png",
+   "cells": [
+    104,
+    62,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     104,
+     62,
+     4,
+     3
+    ],
+    [
+     108,
+     62,
+     4,
+     3
+    ]
+   ],
+   "thing": "light and deep ash on grass look identical",
+   "kind": "station",
+   "what": "The light-ash (0.05) grass patch on the right shows the same solid grey fill between its tufts as the deep-ash patch (compare t08), so light and deep ash cannot be told apart, which goes against the LOOK line.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The light-ash (0.05) grass patch on the right shows the same solid grey fill between its tufts as the deep-ash patch (compare t08), so light and deep ash cannot be told apart, which goes against the LOOK line.",
+     "file": "look/08_07_grass_under_ash/t07_x104_z62.png",
+     "cells": [
+      104,
+      62,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The light-ash patch (left) and the deep-ash patch (right) show the same flat mid-grey between the grass tufts, so 0.05 and 0.75 ash look identical.",
+     "file": "look/08_07_grass_under_ash/t08_x108_z62.png",
+     "cells": [
+      108,
+      62,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The light-ash patch (left, 0.05) shows the same solid mid-grey ash between its tufts as the deep-ash patch (right, 0.75), so the two ash depths look the same, which contradicts the LOOK line.",
+     "file": "look/08_07_grass_under_ash/t08_x108_z62.png",
+     "cells": [
+      108,
+      62,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 3,
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "carried": true
+  },
+  {
+   "station": "02_creatures",
+   "n": 2,
+   "tile": "look/02_02_creatures/t17_x68_z29.png",
+   "cells": [
+    68,
+    29,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     68,
+     29,
+     4,
+     3
+    ]
+   ],
+   "thing": "furnace-beast has no outline, unlike the ullai",
+   "kind": "mismatch",
+   "what": "The furnace-beast (left half of the tile) has no black outline and soft painted shading, so it does not match the thick-outlined ullai of the same station; the creature kinds look like they come from different art sets.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The furnace-beast (left half of the tile) has no black outline and soft painted shading, so it does not match the thick-outlined ullai of the same station; the creature kinds look like they come from different art sets.",
+     "file": "look/02_02_creatures/t17_x68_z29.png",
+     "cells": [
+      68,
+      29,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The furnace-beast has no dark outline: its stone body has soft edges painted straight onto the ash. The ullai in the row below all have crisp black outlines, so the two creature kinds look drawn in different styles.",
+     "file": "look/02_02_creatures/t17_x68_z29.png",
+     "cells": [
+      68,
+      29,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    2
+   ],
+   "carried": true
+  },
+  {
+   "station": "02_creatures",
+   "n": 2,
+   "tile": "look/02_02_creatures/t18_x72_z29.png",
+   "cells": [
+    72,
+    29,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     72,
+     29,
+     4,
+     3
+    ],
+    [
+     76,
+     29,
+     4,
+     3
+    ]
+   ],
+   "thing": "ashwallows have no outline, unlike the ullai",
+   "kind": "mismatch",
+   "what": "The ashwallow at the right of the tile also has no outline, unlike the ullai, which adds to the mismatched art style between the creature kinds.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The ashwallow at the right of the tile also has no outline, unlike the ullai, which adds to the mismatched art style between the creature kinds.",
+     "file": "look/02_02_creatures/t18_x72_z29.png",
+     "cells": [
+      72,
+      29,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "Both ashwallows (the left half of the tile) also have no outline, unlike the ullai. The bottom of each dome is an almost straight line between two curled lobes, so the sprite looks cut off and reads as a scaled rock, not a standing creature.",
+     "file": "look/02_02_creatures/t19_x76_z29.png",
+     "cells": [
+      76,
+      29,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    2
+   ],
+   "carried": true
+  },
+  {
+   "station": "07_grass_under_ash",
+   "n": 8,
+   "tile": "look/08_07_grass_under_ash/t08_x108_z62.png",
+   "cells": [
+    108,
+    62,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     108,
+     62,
+     4,
+     3
+    ],
+    [
+     116,
+     62,
+     4,
+     3
+    ]
+   ],
+   "thing": "ash edges blur past bare patch but end sharply on grass",
+   "kind": "mismatch",
+   "what": "The soil gap between grass patches 2 and 3 holds a dark vertical stripe down its centre, darker than the open soil, and the flat grey ash under the grass stops sharply at the patch edge instead of fading out like the ash rectangle does.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The soil gap between grass patches 2 and 3 holds a dark vertical stripe down its centre, darker than the open soil, and the flat grey ash under the grass stops sharply at the patch edge instead of fading out like the ash rectangle does.",
+     "file": "look/08_07_grass_under_ash/t08_x108_z62.png",
+     "cells": [
+      108,
+      62,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The bare deep-ash patch is a flat, smooth, textureless taupe box whose edges blur out about a cell past the patch, while the ash on the grass patches ends sharply at their edges, so the same ash layer is drawn two different ways.",
+     "file": "look/08_07_grass_under_ash/t10_x116_z62.png",
+     "cells": [
+      116,
+      62,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    3
+   ],
+   "carried": true
+  },
+  {
+   "station": "07_grass_under_ash",
+   "n": 8,
+   "tile": "look/08_07_grass_under_ash/t16_x116_z65.png",
+   "cells": [
+    116,
+    65,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     116,
+     65,
+     4,
+     3
+    ]
+   ],
+   "thing": "horizontal seam across bare ash fill",
+   "kind": "join",
+   "what": "A dark inverted-L band wraps the top and left of the bare ash rectangle, and there is a visible straight horizontal step in shade near the rectangle's top edge, so the ash overlay shows hard cell seams and a dark halo.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "A dark inverted-L band wraps the top and left of the bare ash rectangle, and there is a visible straight horizontal step in shade near the rectangle's top edge, so the ash overlay shows hard cell seams and a dark halo.",
+     "file": "look/08_07_grass_under_ash/t16_x116_z65.png",
+     "cells": [
+      116,
+      65,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "A dark ring, darker than the plain soil, frames the bare ash patch on its top and side edges, and a faint straight horizontal seam crosses the top of the grey fill.",
+     "file": "look/08_07_grass_under_ash/t16_x116_z65.png",
+     "cells": [
+      116,
+      65,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "02_creatures",
+   "n": 2,
+   "tile": "look/02_02_creatures/t19_x76_z29.png",
+   "cells": [
+    76,
+    29,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     76,
+     29,
+     4,
+     3
+    ]
+   ],
+   "thing": "ashwallow sprites cut off by a straight bottom edge, with no head or legs",
+   "kind": "art",
+   "what": "The two ashwallows (left and centre of the tile) are plain scaly domes cut off by a hard, straight bottom edge, with no head, legs or face, so they read as rocks or pinecones on the ash rather than creatures.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The two ashwallows (left and centre of the tile) are plain scaly domes cut off by a hard, straight bottom edge, with no head, legs or face, so they read as rocks or pinecones on the ash rather than creatures.",
+     "file": "look/02_02_creatures/t19_x76_z29.png",
+     "cells": [
+      76,
+      29,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "Both ashwallows (the left half of the tile) also have no outline, unlike the ullai. The bottom of each dome is an almost straight line between two curled lobes, so the sprite looks cut off and reads as a scaled rock, not a standing creature.",
+     "file": "look/02_02_creatures/t19_x76_z29.png",
+     "cells": [
+      76,
+      29,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    2
+   ],
+   "carried": true
+  },
+  {
+   "station": "05_charred_ruin",
+   "n": 6,
+   "tile": "look/06_05_charred_ruin/t06_x28_z61.png",
+   "cells": [
+    28,
+    61,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     28,
+     61,
+     4,
+     3
+    ]
+   ],
+   "thing": "deep ash ground is a flat untextured placeholder fill",
+   "kind": "art",
+   "what": "The deep ash ground around the walls is a flat, textureless tan fill that looks like a missing or placeholder texture next to the detailed soil, so it does not read as an ash layer.",
+   "words": [
+    {
+     "pass": 1,
+     "what": "The deep ash ground around the walls is a flat, textureless tan fill that looks like a missing or placeholder texture next to the detailed soil, so it does not read as an ash layer.",
+     "file": "look/06_05_charred_ruin/t06_x28_z61.png",
+     "cells": [
+      28,
+      61,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 2,
+     "what": "The 'deep ash' around the walls is a flat, untextured tan fill, like a placeholder colour pasted over the ground, next to the textured dark soil.",
+     "file": "look/06_05_charred_ruin/t06_x28_z61.png",
+     "cells": [
+      28,
+      61,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "05_charred_ruin",
+   "n": 6,
+   "tile": "look/06_05_charred_ruin/t13_x24_z67.png",
+   "cells": [
+    24,
+    67,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     24,
+     67,
+     4,
+     3
+    ]
+   ],
+   "thing": "ash layer has a hard straight seam forming a rectangular pasted-on edge",
+   "kind": "art",
+   "what": "A hard straight seam runs right across the ash pad a little below the middle of the tile, where the pad's shade steps, and the pad ends in a straight rectangular blur instead of a natural ash edge.",
+   "words": [
+    {
+     "pass": 2,
+     "what": "A hard straight seam runs right across the ash pad a little below the middle of the tile, where the pad's shade steps, and the pad ends in a straight rectangular blur instead of a natural ash edge.",
+     "file": "look/06_05_charred_ruin/t13_x24_z67.png",
+     "cells": [
+      24,
+      67,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "The ash layer shows a hard, straight horizontal seam across the tile at about y\u2248480, where the flat beige fill meets its soft fade. With the same crease on the other sides (t00, t03, t04, t07), it draws a ruler-straight rectangular frame inside the ash, so the ash looks like a pasted-on square overlay and not a natural drift.",
+     "file": "look/06_05_charred_ruin/t13_x24_z67.png",
+     "cells": [
+      24,
+      67,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    2,
+    3
+   ],
+   "carried": false
+  },
+  {
+   "station": "06_one_spark",
+   "n": 7,
+   "tile": "look/07_06_one_spark/t15_x60_z65.png",
+   "cells": [
+    60,
+    65,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     60,
+     65,
+     4,
+     3
+    ]
+   ],
+   "thing": "orange ring around only one fire mark",
+   "kind": "art",
+   "what": "The ringed fire carries a stray 'Started from an unknown cause' caption on a dark strip that lies over the grass and is cut off at the bottom of the tile, and the thin orange ring around that one mark is broken on one side.",
+   "words": [
+    {
+     "pass": 2,
+     "what": "The ringed fire carries a stray 'Started from an unknown cause' caption on a dark strip that lies over the grass and is cut off at the bottom of the tile, and the thin orange ring around that one mark is broken on one side.",
+     "file": "look/07_06_one_spark/t15_x60_z65.png",
+     "cells": [
+      60,
+      65,
+      4,
+      3
+     ]
+    },
+    {
+     "pass": 3,
+     "what": "A thick orange ring is drawn around only one badge in the bottom row (lower left of the tile), and nothing like it appears around the other badges.",
+     "file": "look/07_06_one_spark/t15_x60_z65.png",
+     "cells": [
+      60,
+      65,
+      4,
+      3
+     ]
+    }
+   ],
+   "named_by": 2,
+   "passes": [
     2,
     3
    ],
@@ -353,31 +992,19 @@
      3
     ],
     [
-     116,
+     108,
      65,
-     4,
-     3
-    ],
-    [
-     116,
-     62,
-     4,
-     3
-    ],
-    [
-     112,
-     62,
      4,
      3
     ]
    ],
-   "thing": "ash drawn as tiled dark blots per cell with pale seams",
+   "thing": "dark stripe in gap between light and deep ash grass patches",
    "kind": "art",
-   "what": "In the ash strip between patch 3 and patch 4 (middle column), the ash is drawn as a repeating stack of dark star-shaped blots, one per cell, split by thin pale horizontal seam lines at each cell boundary, so it looks like a tiled texture glitch, not ash.",
+   "what": "The soil gap between grass patches 2 and 3 holds a dark vertical stripe down its centre, darker than the open soil, and the flat grey ash under the grass stops sharply at the patch edge instead of fading out like the ash rectangle does.",
    "words": [
     {
      "pass": 1,
-     "what": "In the ash strip between patch 3 and patch 4 (middle column), the ash is drawn as a repeating stack of dark star-shaped blots, one per cell, split by thin pale horizontal seam lines at each cell boundary, so it looks like a tiled texture glitch, not ash.",
+     "what": "The soil gap between grass patches 2 and 3 holds a dark vertical stripe down its centre, darker than the open soil, and the flat grey ash under the grass stops sharply at the patch edge instead of fading out like the ash rectangle does.",
      "file": "look/08_07_grass_under_ash/t08_x108_z62.png",
      "cells": [
       108,
@@ -387,19 +1014,49 @@
      ]
     },
     {
-     "pass": 1,
-     "what": "Around the deep-ash bare patch, the edge has dark per-cell blots down the left and right sides, a hard pale horizontal line along the top boundary, and comb-like vertical streaks fading into the soil above.",
-     "file": "look/08_07_grass_under_ash/t16_x116_z65.png",
+     "pass": 2,
+     "what": "The gap in the middle between the light-ash and deep-ash grass patches shows a dark band with a black centre line, darker than the open soil above it, like a stray outline between the ash patches.",
+     "file": "look/08_07_grass_under_ash/t14_x108_z65.png",
      "cells": [
-      116,
+      108,
       65,
       4,
       3
      ]
-    },
+    }
+   ],
+   "named_by": 2,
+   "passes": [
+    1,
+    2
+   ],
+   "carried": false
+  },
+  {
+   "station": "07_grass_under_ash",
+   "n": 8,
+   "tile": "look/08_07_grass_under_ash/t10_x116_z62.png",
+   "cells": [
+    116,
+    62,
+    4,
+    3
+   ],
+   "cells_all": [
+    [
+     116,
+     62,
+     4,
+     3
+    ]
+   ],
+   "thing": "bare ash patch is flat textureless placeholder box",
+   "kind": "art",
+   "what": "The bare deep-ash patch fills the middle of the picture as a featureless, blurred grey-beige box with no ground texture, so it looks like a placeholder overlay rather than ash on the ground.",
+   "words": [
     {
      "pass": 2,
-     "what": "Along the left edge of the deep-ash bare patch, the ash is drawn as a column of dark square blotches, one per cell, each with an X-shaped dark centre. Hard light horizontal seams cross the column at every cell boundary, so the ash looks like a broken tiled texture.",
+     "what": "The bare deep-ash patch fills the middle of the picture as a featureless, blurred grey-beige box with no ground texture, so it looks like a placeholder overlay rather than ash on the ground.",
      "file": "look/08_07_grass_under_ash/t10_x116_z62.png",
      "cells": [
       116,
@@ -409,265 +1066,61 @@
      ]
     },
     {
-     "pass": 2,
-     "what": "The gap between the light-ash and deep-ash grass patches is filled with stacked dark per-cell blotches separated by light horizontal bars, a clear grid artifact in the ash layer.",
-     "file": "look/08_07_grass_under_ash/t08_x108_z62.png",
-     "cells": [
-      108,
-      62,
-      4,
-      3
-     ]
-    },
-    {
      "pass": 3,
-     "what": "The strip between the two grass patches shows a column of black star-shaped blotches with bright horizontal seams, repeating every cell like a tiled texture, instead of an even ash surface.",
-     "file": "look/08_07_grass_under_ash/t08_x108_z62.png",
+     "what": "The bare deep-ash patch is a flat, smooth, textureless taupe box whose edges blur out about a cell past the patch, while the ash on the grass patches ends sharply at their edges, so the same ash layer is drawn two different ways.",
+     "file": "look/08_07_grass_under_ash/t10_x116_z62.png",
      "cells": [
-      108,
-      62,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The same per-cell black blotches and bright horizontal seam lines run down the left edge of the bare deep-ash patch, next to the grass.",
-     "file": "look/08_07_grass_under_ash/t09_x112_z62.png",
-     "cells": [
-      112,
+      116,
       62,
       4,
       3
      ]
     }
    ],
-   "named_by": 3,
+   "named_by": 2,
    "passes": [
-    1,
     2,
     3
    ],
    "carried": false
   },
   {
-   "station": "04_roofed_grass_START",
-   "n": 4,
-   "tile": "look/04_04_roofed_grass_START/t00_x132_z23.png",
+   "station": "02_creatures",
+   "n": 2,
+   "tile": "look/02_02_creatures/t06_x64_z23.png",
    "cells": [
-    132,
+    64,
     23,
     4,
     3
    ],
    "cells_all": [
     [
-     132,
+     64,
      23,
      4,
      3
-    ],
-    [
-     140,
-     29,
-     4,
-     3
-    ],
-    [
-     144,
-     29,
-     1,
-     3
-    ],
-    [
-     144,
-     26,
-     1,
-     3
     ]
    ],
-   "thing": "dry straw-tan tufts mixed into the fresh ember grass of both patches",
-   "kind": "station",
-   "what": "The 'fresh' roofed patch already has many pale straw-tan, dried-looking tufts among the orange ember grass (bottom row in this tile), and the open patch has the same (t10, t11). Before the day even runs, both patches look partly wilted, which goes against the LOOK line and makes it hard to see the roofed patch die while the open one stays healthy.",
+   "thing": "ullai black legs look pasted on at the hip",
+   "kind": "mismatch",
+   "what": "Each ullai's legs are solid black and meet the pale cream body at a hard, straight line at the hip, so the legs look pasted on under the body instead of belonging to it.",
    "words": [
     {
      "pass": 1,
-     "what": "The 'fresh' roofed patch already has many pale straw-tan, dried-looking tufts among the orange ember grass (bottom row in this tile), and the open patch has the same (t10, t11). Before the day even runs, both patches look partly wilted, which goes against the LOOK line and makes it hard to see the roofed patch die while the open one stays healthy.",
-     "file": "look/04_04_roofed_grass_START/t00_x132_z23.png",
+     "what": "Each ullai's legs are solid black and meet the pale cream body at a hard, straight line at the hip, so the legs look pasted on under the body instead of belonging to it.",
+     "file": "look/02_02_creatures/t06_x64_z23.png",
      "cells": [
-      132,
+      64,
       23,
       4,
       3
      ]
-    },
-    {
-     "pass": 2,
-     "what": "The 'fresh ember grass' patches mix two plant arts that do not match. Black-outlined bright-orange spiky rosettes stand next to unoutlined, wispy, straw-tan tufts that already look dry or dead. You can see this in the top rows of the right patch here and all through both patches.",
-     "file": "look/04_04_roofed_grass_START/t10_x140_z29.png",
-     "cells": [
-      140,
-      29,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "Pale straw-coloured wispy tufts with seed heads stand among the orange clumps, here along the top row of the open patch. They look like dead, dried grass in a fine, unoutlined style that does not match the bold outlined orange clumps beside them.",
-     "file": "look/04_04_roofed_grass_START/t11_x144_z29.png",
-     "cells": [
-      144,
-      29,
-      1,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The open control patch, which should be healthy, is already full of these straw-tan dried-looking tufts, as is the roofed patch in t04_x132_z26. The start does not show 'fresh' grass, and after a day the owner could not tell the roofed patch's dead grass from these tufts.",
-     "file": "look/04_04_roofed_grass_START/t07_x144_z26.png",
-     "cells": [
-      144,
-      26,
-      1,
-      3
-     ]
     }
    ],
-   "named_by": 3,
+   "named_by": 1,
    "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "06_one_spark",
-   "n": 7,
-   "tile": "look/07_06_one_spark/t10_x60_z62.png",
-   "cells": [
-    60,
-    62,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     60,
-     62,
-     4,
-     3
-    ]
-   ],
-   "thing": "about a dozen fires in a grid instead of one small spark",
-   "kind": "station",
-   "what": "The LOOK line asks for one small fire, but the upper-left area shows about eleven identical round flame badges in an even grid, one per cell, plus a taller flame stacked on one of them. It reads as many pasted icons, not one spark burning in the grass.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The LOOK line asks for one small fire, but the upper-left area shows about eleven identical round flame badges in an even grid, one per cell, plus a taller flame stacked on one of them. It reads as many pasted icons, not one spark burning in the grass.",
-     "file": "look/07_06_one_spark/t10_x60_z62.png",
-     "cells": [
-      60,
-      62,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "Instead of one small spark there are about a dozen fire spots in an even grid across the left half of the tile (and into t15/t11/t16), which goes against 'one small fire' and makes the single-spark test useless.",
-     "file": "look/07_06_one_spark/t10_x60_z62.png",
-     "cells": [
-      60,
-      62,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The station is meant to start from one small spark, but about a dozen separate flame icons already fill a block of roughly 4 by 3 cells at the west edge (upper half of the tile), so there is no single spark to watch catch.",
-     "file": "look/07_06_one_spark/t10_x60_z62.png",
-     "cells": [
-      60,
-      62,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "07_grass_under_ash",
-   "n": 8,
-   "tile": "look/08_07_grass_under_ash/t07_x104_z62.png",
-   "cells": [
-    104,
-    62,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     104,
-     62,
-     4,
-     3
-    ]
-   ],
-   "thing": "light and deep ash on grass look the same",
-   "kind": "station",
-   "what": "Patch 2 (light ash, right side) shows as much flat grey ash between its plants as patch 3 (deep ash), so light and deep ash on grass cannot be told apart.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "Patch 2 (light ash, right side) shows as much flat grey ash between its plants as patch 3 (deep ash), so light and deep ash on grass cannot be told apart.",
-     "file": "look/08_07_grass_under_ash/t07_x104_z62.png",
-     "cells": [
-      104,
-      62,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "The grass under light ash (right side) shows grey ash between the tufts about as strongly as the deep-ash grass patch, so the 0.25 and 0.75 patches do not read as different amounts of ash.",
-     "file": "look/08_07_grass_under_ash/t07_x104_z62.png",
-     "cells": [
-      104,
-      62,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The ash is drawn under fully opaque grass and only shows as flat grey in the gaps, so the light-ash (0.25) and deep-ash (0.75) grass patches look the same and deep ash makes no visible difference to the grass.",
-     "file": "look/08_07_grass_under_ash/t07_x104_z62.png",
-     "cells": [
-      104,
-      62,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 3,
-   "passes": [
-    1,
-    2,
-    3
+    1
    ],
    "carried": false
   },
@@ -689,173 +1142,17 @@
      3
     ]
    ],
-   "thing": "pale mound under pods mismatches dark deep ash",
+   "thing": "pods cast no shadow, look pasted on ash",
    "kind": "mismatch",
-   "what": "The mound under every pod is a pale whitish-pink pile with a hard outline, much lighter than the dark brown deep ash around it, so each pod looks pasted onto a white patch instead of standing in the ash.",
+   "what": "The pod feet do not match each other or the ground: the narrow pods in the bottom row stand on visible forked stalks, the round pods sit on flat leaf rosettes, and the open pumpkin-like pods end in a small point. None casts a shadow, so they look pasted onto the ash, not growing out of it.",
    "words": [
     {
      "pass": 1,
-     "what": "The mound under every pod is a pale whitish-pink pile with a hard outline, much lighter than the dark brown deep ash around it, so each pod looks pasted onto a white patch instead of standing in the ash.",
+     "what": "The pod feet do not match each other or the ground: the narrow pods in the bottom row stand on visible forked stalks, the round pods sit on flat leaf rosettes, and the open pumpkin-like pods end in a small point. None casts a shadow, so they look pasted onto the ash, not growing out of it.",
      "file": "look/03_03_scorch_fruit/t04_x104_z25.png",
      "cells": [
       104,
       25,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "Each pod sits on a bright off-white outlined heap that clearly does not match the dark brown deep ash around it, so the pods look like they are standing on pasted-on pale piles rather than in the bare ash.",
-     "file": "look/03_03_scorch_fruit/t04_x104_z25.png",
-     "cells": [
-      104,
-      25,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 2,
-   "passes": [
-    1,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "03_scorch_fruit",
-   "n": 3,
-   "tile": "look/03_03_scorch_fruit/t07_x104_z28.png",
-   "cells": [
-    104,
-    28,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     104,
-     28,
-     4,
-     3
-    ]
-   ],
-   "thing": "ash pile off-centre under closed-bud pods",
-   "kind": "overrun",
-   "what": "In the top row of four leaning closed pods, the pale mound is shifted to each pod's left side and only a thin strip reaches under its right side. The mound does not sit centred under the pod the way it does for the open and small-cap pods next to them.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "In the top row of four leaning closed pods, the pale mound is shifted to each pod's left side and only a thin strip reaches under its right side. The mound does not sit centred under the pod the way it does for the open and small-cap pods next to them.",
-     "file": "look/03_03_scorch_fruit/t07_x104_z28.png",
-     "cells": [
-      104,
-      28,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 2,
-     "what": "On all four closed-bud pods in the top row (and the closed buds in t04), the pale ash pile sits off-centre: it heaps up to the left of the bud and trails a thin tail out to the right. The bud looks set beside its pile rather than standing in it, unlike the open-bloom and mound pods, whose piles are centred beneath them.",
-     "file": "look/03_03_scorch_fruit/t07_x104_z28.png",
-     "cells": [
-      104,
-      28,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 2,
-   "passes": [
-    1,
-    2
-   ],
-   "carried": false
-  },
-  {
-   "station": "06_one_spark",
-   "n": 7,
-   "tile": "look/07_06_one_spark/t10_x60_z62.png",
-   "cells": [
-    60,
-    62,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     60,
-     62,
-     4,
-     3
-    ]
-   ],
-   "thing": "tall bright flame stacked on a round flame disc",
-   "kind": "art",
-   "what": "In the middle of the fire group (about x670, y230-300) a tall bright flame is drawn stacked on top of a round flame disc in the same cell, making an odd hourglass shape unlike the fires next to it.",
-   "words": [
-    {
-     "pass": 2,
-     "what": "In the middle of the fire group (about x670, y230-300) a tall bright flame is drawn stacked on top of a round flame disc in the same cell, making an odd hourglass shape unlike the fires next to it.",
-     "file": "look/07_06_one_spark/t10_x60_z62.png",
-     "cells": [
-      60,
-      62,
-      4,
-      3
-     ]
-    },
-    {
-     "pass": 3,
-     "what": "The fire near the top middle has a tall bright white flame stacked on top of a round flame icon, so it looks like two mismatched pieces pasted together, unlike the plain flame icons around it.",
-     "file": "look/07_06_one_spark/t10_x60_z62.png",
-     "cells": [
-      60,
-      62,
-      4,
-      3
-     ]
-    }
-   ],
-   "named_by": 2,
-   "passes": [
-    2,
-    3
-   ],
-   "carried": false
-  },
-  {
-   "station": "01_burn_front",
-   "n": 1,
-   "tile": "look/01_01_burn_front/t10_x20_z26.png",
-   "cells": [
-    20,
-    26,
-    4,
-    3
-   ],
-   "cells_all": [
-    [
-     20,
-     26,
-     4,
-     3
-    ]
-   ],
-   "thing": "fire front flames in a regular stamped grid",
-   "kind": "art",
-   "what": "The fire front looks stamped rather than burning: down the left side, identical large flames sit in two perfect columns, one per cell, and two more columns of identical small flames sit in the same rows, so the edge reads as a placed grid, not a natural fire line.",
-   "words": [
-    {
-     "pass": 1,
-     "what": "The fire front looks stamped rather than burning: down the left side, identical large flames sit in two perfect columns, one per cell, and two more columns of identical small flames sit in the same rows, so the edge reads as a placed grid, not a natural fire line.",
-     "file": "look/01_01_burn_front/t10_x20_z26.png",
-     "cells": [
-      20,
-      26,
       4,
       3
      ]
@@ -868,34 +1165,34 @@
    "carried": false
   },
   {
-   "station": "03_scorch_fruit",
-   "n": 3,
-   "tile": "look/03_03_scorch_fruit/t07_x104_z28.png",
+   "station": "05_charred_ruin",
+   "n": 6,
+   "tile": "look/06_05_charred_ruin/t05_x24_z61.png",
    "cells": [
-    104,
-    28,
+    24,
+    61,
     4,
     3
    ],
    "cells_all": [
     [
-     104,
-     28,
+     24,
+     61,
      4,
      3
     ]
    ],
-   "thing": "medium bloom heap smooth plate unlike speckled heaps",
+   "thing": "wall shadows drawn as hard-edged grey boxes on the ash",
    "kind": "art",
-   "what": "The heap under the medium bloom in the third column of every row is a smooth flat bright plate, while every other pod's heap is speckled and lumpy, so the base art does not match its neighbours.",
+   "what": "Wall shadows fall on the flat pad as stark hard-edged grey slabs with slanted sides and stepped, notched corners where they overlap (centre-left and top of the tile), so they read as grey boxes painted on the floor.",
    "words": [
     {
-     "pass": 3,
-     "what": "The heap under the medium bloom in the third column of every row is a smooth flat bright plate, while every other pod's heap is speckled and lumpy, so the base art does not match its neighbours.",
-     "file": "look/03_03_scorch_fruit/t07_x104_z28.png",
+     "pass": 2,
+     "what": "Wall shadows fall on the flat pad as stark hard-edged grey slabs with slanted sides and stepped, notched corners where they overlap (centre-left and top of the tile), so they read as grey boxes painted on the floor.",
+     "file": "look/06_05_charred_ruin/t05_x24_z61.png",
      "cells": [
-      104,
-      28,
+      24,
+      61,
       4,
       3
      ]
@@ -903,7 +1200,7 @@
    ],
    "named_by": 1,
    "passes": [
-    3
+    2
    ],
    "carried": false
   },
@@ -925,13 +1222,13 @@
      3
     ]
    ],
-   "thing": "flames drawn as flat sticker icons in circles",
+   "thing": "leftover 'Started from an unknown cause' caption",
    "kind": "art",
-   "what": "The flames are flat yellow icons in soft orange circles, in different sizes, sitting on top of the grass like stickers rather than looking like fire burning in the grass (lower half of the tile).",
+   "what": "The ringed fire carries a stray 'Started from an unknown cause' caption on a dark strip that lies over the grass and is cut off at the bottom of the tile, and the thin orange ring around that one mark is broken on one side.",
    "words": [
     {
-     "pass": 3,
-     "what": "The flames are flat yellow icons in soft orange circles, in different sizes, sitting on top of the grass like stickers rather than looking like fire burning in the grass (lower half of the tile).",
+     "pass": 2,
+     "what": "The ringed fire carries a stray 'Started from an unknown cause' caption on a dark strip that lies over the grass and is cut off at the bottom of the tile, and the thin orange ring around that one mark is broken on one side.",
      "file": "look/07_06_one_spark/t15_x60_z65.png",
      "cells": [
       60,
@@ -943,39 +1240,39 @@
    ],
    "named_by": 1,
    "passes": [
-    3
+    2
    ],
-   "carried": false
+   "carried": true
   },
   {
-   "station": "06_one_spark",
-   "n": 7,
-   "tile": "look/07_06_one_spark/t10_x60_z62.png",
+   "station": "01_burn_front",
+   "n": 1,
+   "tile": "look/01_01_burn_front/t12_x28_z26.png",
    "cells": [
-    60,
-    62,
+    28,
+    26,
     4,
     3
    ],
    "cells_all": [
     [
-     60,
-     62,
+     28,
+     26,
      4,
      3
     ]
    ],
-   "thing": "leftover 'Started from an unknown cause' label",
-   "kind": "art",
-   "what": "A floating label 'Started from an unknown cause' sits among the flames in the middle of the tile, which looks like leftover debug text and contradicts the spark the station placed on purpose.",
+   "thing": "scorch-fruit plant missing from field",
+   "kind": "station",
+   "what": "No scorch-fruit plant appears anywhere in the field (this middle tile, like every other tile, shows only identical ember-grass tufts), so the owner cannot check the TEST NOW step that the fire leaves scorch-fruit standing.",
    "words": [
     {
-     "pass": 3,
-     "what": "A floating label 'Started from an unknown cause' sits among the flames in the middle of the tile, which looks like leftover debug text and contradicts the spark the station placed on purpose.",
-     "file": "look/07_06_one_spark/t10_x60_z62.png",
+     "pass": 1,
+     "what": "No scorch-fruit plant appears anywhere in the field (this middle tile, like every other tile, shows only identical ember-grass tufts), so the owner cannot check the TEST NOW step that the fire leaves scorch-fruit standing.",
+     "file": "look/01_01_burn_front/t12_x28_z26.png",
      "cells": [
-      60,
-      62,
+      28,
+      26,
       4,
       3
      ]
@@ -983,39 +1280,39 @@
    ],
    "named_by": 1,
    "passes": [
-    3
+    1
    ],
    "carried": false
   },
   {
    "station": "07_grass_under_ash",
    "n": 8,
-   "tile": "look/08_07_grass_under_ash/t02_x108_z59.png",
+   "tile": "look/08_07_grass_under_ash/t12_x100_z65.png",
    "cells": [
-    108,
-    59,
+    100,
+    65,
     4,
     3
    ],
    "cells_all": [
     [
-     108,
-     59,
+     100,
+     65,
      4,
      3
     ]
    ],
-   "thing": "stray yellow-green grass tufts in dark gap",
-   "kind": "art",
-   "what": "Two small yellow-green grass tufts sit alone in the dark gap below the patches, unlike the ember grass around them.",
+   "thing": "surrounding ground has no deep ash",
+   "kind": "station",
+   "what": "The ground around the patches is plain dark soil with no ash, which contradicts the LOOK line's 'patches on deep ash'.",
    "words": [
     {
-     "pass": 3,
-     "what": "Two small yellow-green grass tufts sit alone in the dark gap below the patches, unlike the ember grass around them.",
-     "file": "look/08_07_grass_under_ash/t02_x108_z59.png",
+     "pass": 2,
+     "what": "The ground around the patches is plain dark soil with no ash, which contradicts the LOOK line's 'patches on deep ash'.",
+     "file": "look/08_07_grass_under_ash/t12_x100_z65.png",
      "cells": [
-      108,
-      59,
+      100,
+      65,
       4,
       3
      ]
@@ -1023,27 +1320,27 @@
    ],
    "named_by": 1,
    "passes": [
-    3
+    2
    ],
    "carried": false
   }
  ],
  "named_by": {
-  "3": 8,
-  "2": 3,
-  "1": 5
+  "3": 7,
+  "2": 10,
+  "1": 6
  },
  "carried": {
-  "last_defects": 0,
-  "still_named": 0,
-  "not_named": 0
+  "last_defects": 16,
+  "still_named": 4,
+  "not_named": 12
  },
  "could_not_look": [],
  "last": {
-  "path": "design/concepts/Pyrelands/version/walk_brief/walk_look_arrival_2.json",
+  "path": "design/concepts/Pyrelands/version/walk_brief/walk_look_arrival_3.json",
   "state": "NOT READY",
-  "at": "2026-12-13T22:24:42-08:00",
-  "sha": "f31a7fb7a3ca234ea6c984cdd11c9039c476a522"
+  "at": "2026-12-14T02:02:11-08:00",
+  "sha": "36f44def061d8c4895f65982295a69a2f3be926f"
  },
- "tokens": 2672939
+ "tokens": 2747454
 }
