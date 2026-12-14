@@ -1,0 +1,5 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_maturation_now_walk.py",
+  "seconds": 3,
+  "_why": "the board shows a mod at Stage 8 as his walk only when the walk look reads READY (RIMMANDRAKE_THE_BOARD_SHOWS_A_WALK_AS_HIS_ONLY_WHEN)"
+}

@@ -1664,7 +1664,7 @@ def t_shared_page_blocks_render_once():
     import hashlib
     outputs, counts = scan_render_outputs()
     hashes = [hashlib.sha256(s.encode()).hexdigest() for s in outputs]
-    check("scan page rendering preserves recorded Markdown and HTML", hashes == ['e1b82f860d1d025b22a818622a1630d0963dbaf94eec59eb5b08c5130e3f7023', '4952f7e44b18c8940b0c81daae948464f31fb3c68e4e5557fad63579a57751e9', '1f2f46a06052d88f5fa1125677c65c9c2feab02bdff8c23d8841472e2100a81e', '5834d380f0c99102fb2c97fc63325c386dc197c24dc2df250aee8f81abdfed4f'], repr(hashes))
+    check("scan page rendering preserves recorded Markdown and HTML", hashes == ['548f0590b77e238aea1401c452e109371b0b7ef451584bd05ee8ee35242b6dd5', '18798a5a0bf3a8eef63868c74f32200fb1499be6cb27a07a855912a0a01ef90b', '5bf53351aafcc70ebc81b0bf369b76f3e6d0630a851fa360f4aba1d726470a64', '9c6e05bd6f6f70b3bfc98f84500052be3dd665d6794d2cac5a9922baca400aa1'], repr(hashes))
     expected = {"needs_panel": 1, "picture": 1, "pipeline_line": 1, "concepts_line": 2, "summary_rows": 1,
                 "offs_md": 1, "top_chips": 1, "unread_lines": 1, "card": 1, "trend": 1, "nonmod": 1}
     check("scan shared page blocks render once per build", counts == expected, repr(counts))

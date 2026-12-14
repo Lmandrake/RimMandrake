@@ -103,10 +103,19 @@ RECORD_COL = {"intake": "intake", "designer": "1", "preflight": "2", "offline_bu
               "in_game": "6", "pre_human": "7", "his_walk": "8", "passed": "passed"}
 COL_NUM = {"intake": "IN", "1": "1", "2": "2", "3": "3", "4+5": "4+5", "6": "6", "7": "7", "8": "8", "passed": "✓"}
 COL_NAME = {"intake": "Intake", "1": "Designer", "2": "Preflight", "3": "Offline build", "4+5": "Tests first",
-            "6": "In-game", "7": "Walk brief", "8": "His walk", "passed": "Passed"}
+            "6": "In-game", "7": "Walk brief", "8": "Walk", "passed": "Passed"}
 COL_LONG = {"intake": "ideas waiting", "1": "vision, bars, lock", "2": "spec checked", "3": "code + tests",
-            "4+5": "blind judge", "6": "dense maps", "7": "evidence check", "8": "Mandrake looks",
+            "4+5": "blind judge", "6": "dense maps", "7": "evidence check", "8": "checked first",
             "passed": "the mod rests"}
+# Stage 8 is his walk only once the pipeline's own walk look reads READY on the build of now; before that the pipeline
+# stages the walk on a free game and a fresh judge looks at every station (RIMMANDRAKE_THE_BOARD_SHOWS_A_WALK_AS_HIS_ONLY_WHEN:
+# the owner, 2026-12-13, took three mods at "Stage 8 His walk" with a run mark for three walks waiting for him).
+WALK_READY_WORDS, WALK_CHECK_WORDS = "His walk (ready for you)", "Walk check (not yet for you)"
+# what a run on a mod at Stage 8 is, from its item or unit: (pattern, mark, plain words)
+WALK_RUNS = ((re.compile(r"^rm-walk-look-|LOOK_AT_WALK"), "walk look",
+              "the walk check: the pipeline stages the walk on a free game and a fresh judge looks at every station"),
+             (re.compile(r"WALK_LOOK_FAULTS"), "walk fix", "a builder fixes what the walk check found"),
+             (re.compile(r"(?i)repair"), "repair", "a repair of a fault in the pipeline's own walk check"))
 DESIGNER_STEPS = {0: "Read", 1: "Argue the idea", 2: "Argue the edge", 3: "Write", 4: "Exam", 5: "Lock"}  # fallback only
 
 # Palette: the owner's warm dark brown (the maturity dashboard, CODEBASE_NOW).
@@ -496,6 +505,8 @@ def read_mod(root, folder, names, live=True, tick=False):
         m["_journal"] = j
         return m
     m["owner_lock"] = bool(m["versionless"] and str(m["designer_status"]).lower().startswith("locked"))
+    if m["column"] == "8":
+        m["walk"] = walk_reading(root, folder)
     m["waits_on"], m["next"], m["who"], m["act"], m["tick"] = mod_next_text(
         root, folder, m["state"] if m["held"] else None, live)
     if m["versionless"] and not re.match(r"(held|off|paused|UNMEASURED)\b", m["waits_on"]):   # a hold outranks the Designer
@@ -535,6 +546,39 @@ def read_mod(root, folder, names, live=True, tick=False):
                   ("journal.md", "version/VERSION.json", "stage.json", "version/test_table.md")
                   if os.path.exists(os.path.join(c, p))]
     return m
+
+
+def walk_reading(root, folder):
+    """-> {"ready": bool, "why": str}: whether the newest walk look of the build of now reads READY. The one decider is
+    maturation.walk_look_read, which the dispatcher's walk_look_route reads too; a reading that fails is not READY."""
+    try:
+        import maturation as MAT    # noqa: E402  only for a mod at Stage 8
+        wl = MAT.walk_look_read(root, folder)
+    except Exception as e:      # noqa: BLE001  could not look is never READY
+        return {"ready": False, "why": "the walk check could not be read (%s: %s)" % (type(e).__name__, e)}
+    return {"ready": wl.get("ready") is True, "why": "; ".join(str(x) for x in wl.get("why") or [])}
+
+
+def walk_ready(m):
+    return m.get("column") == "8" and (m.get("walk") or {}).get("ready") is True
+
+
+def walk_run(m):
+    """-> (mark, plain words) of what is running on a mod at Stage 8 that is not yet his walk, or None: the walk-look unit
+    the tick names in its wait (the tick's own act of now), else a live run (its item or unit)."""
+    if m.get("column") != "8" or walk_ready(m):
+        return None
+    live = [r for r in m["runs"] if r.get("live")] if isinstance(m.get("runs"), list) else []
+    keys = ["%s %s" % (r.get("unit") or "", r.get("item") or "") for r in live]
+    if re.search(r"\brm-walk-look-", str(m.get("waits_on") or "")):
+        keys = ["rm-walk-look-"]
+    if not keys:
+        return None
+    for rx, mark, words in WALK_RUNS:
+        if any(rx.search(x) for x in keys[0].split()):
+            return mark, words
+    words = re.sub(r"^rimmandrake ", "", str(live[0].get("item") or "").lower().replace("_", " ")).split()
+    return (words[0] if words else "other"), "a run: %s" % (" ".join(words) or "its item is not recorded")
 
 
 def tweak_lines(root, folder):
@@ -1087,7 +1131,13 @@ def badge_of(m):
 
 def status_word(m, short=False):
     """The word on a mod's badge: for a live run, what it does (its stage, else its item); with none, the next step (rests
-    or waiting: wait_reason). short: for the chip in a stage column of the picture, where about 14 characters fit."""
+    or waiting: wait_reason). short: for the chip in a stage column of the picture, where about 14 characters fit. At
+    Stage 8 the word says whether the walk is his yet, and a run says what it is (walk_run)."""
+    if walk_ready(m) and m["status"] in ("waiting", "helper", "rests"):
+        return "ready for you" if short else "your walk is ready for you"
+    wr = walk_run(m) if m["status"] in ("waiting", "helper") else None
+    if wr:
+        return ("run: " + wr[0]) if short else "run live: %s (not yet for you)" % wr[1]
     if m["status"] in ("waiting", "rests") and m.get("status_what"):
         st, long_, short_ = wait_reason(m)
         return short_ if short else long_
@@ -2065,6 +2115,8 @@ def where_word(m):
     if c == UNM:
         return "stage UNMEASURED"
     base = "Intake" if c == "intake" else ("Passed" if c == "passed" else "Stage %s %s" % (c, COL_NAME[c]))
+    if c == "8":
+        base = "Stage 8 " + (WALK_READY_WORDS if walk_ready(m) else WALK_CHECK_WORDS)
     return ("at the door of " + base) if m["at_door"] else ("held at " + base if m["held"] else base)
 
 
@@ -2204,6 +2256,10 @@ def card(m):
         needs = "<br>".join("<b>%s</b>: %s" % (esc(x["item"]), esc(clip(x["q"], 220))) for x in his)
     else:
         needs = "nothing on his list names this mod"
+    if walk_ready(m):
+        needs = "<b>Your walk</b>: the walk is ready for you" + ("" if not his or his == UNM else "<br>" + needs)
+    elif m["column"] == "8" and not his:
+        needs += "; not yet for you: the pipeline checks the walk first"
     if m["questions"]:
         needs += '<br><span style="color:%s">journal:</span> %s' % (DIM, esc(clip(m["questions"], 220)))
     rows.append(row("Needs you", needs))
@@ -2706,6 +2762,10 @@ def summary_rows(d):
     for m in d["mods"]:
         his = m["his"]
         needs = UNM if his == UNM else (", ".join(x["item"] for x in his) if his else "nothing")
+        if walk_ready(m):
+            needs = "your walk (it is ready)" + ("" if needs in ("nothing", UNM) else ", " + needs)
+        elif m["column"] == "8" and needs == "nothing":
+            needs = "nothing yet: the pipeline checks the walk first"
         badge = level_badge(m.get("level"))
         if m.get("versionless"):
             ver = "no Design Version named yet" + (" (the lock is the owner's)" if m["owner_lock"] else "")
@@ -2729,7 +2789,7 @@ def run_words(unit):
 def plain_wait(w):
     """A "waits on" text with no unit name, command or quoted hold: what he reads. MATURATION_DETAIL has the whole text.
     A live run leads with what it does in words (run_words), never with its unit name."""
-    w = str(w)
+    w = re.sub(r":\s*STARTED rm-\S+?:.*$", "", str(w), flags=re.S)     # the tick's launch line: a unit and a command
     x = re.match(r"waiting: (rm-\S+?(?:, rm-\S+?)*) is live on it \(([^)]*)\)(.*)$", w, re.S)
     if x:
         units = x.group(1).split(", ")
