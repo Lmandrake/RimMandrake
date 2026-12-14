@@ -14357,3 +14357,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED ca4d21183 -> 6e48ba674`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2697 matched`: `design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md`, `infrastructure/state/judge_calibration/operations_alarm_stop.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE walk-look-and-ops-alarm-cal (2 files)   Mon Dec 14 12:01:39 PST 2026
+- files: design/specs/2026-12-13-walk-needs-a-judged-look/boundary.md, infrastructure/state/judge_calibration/operations_alarm_stop.json
+- result: CLEAN
+- what: Read `walk-needs-a-judged-look/boundary.md` whole beside `walk_look.py`, `selftest_walk_look.py`, and FlowWorks `walk_stage.json`. Verified `boundary_check.py` (32 of 32), `style_door.py` (GREEN), and `selftest_walk_look.py` (PASS under both seats). Confirmed the shirt-hem slit and FlowWorks run-five station calibrations match the code and tests. Read `operations_alarm_stop.json` whole beside `stop_rule_calibration.py`, `selftest_stop_rule_calibration.py`, and both judge-calibration boundary pages. Verified `refusal_contract.status` (`CALIBRATED`, hash `7745b3cbb3c009db`), `style_door.py` (GREEN), and all four calibration selftests (PASS under both seats). The stale `note` line is already on `polish.md`. Found no broken promise, test gap, wrong claim, or waste. Marked both files clean (`RESULT: 0 left of 2697 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
