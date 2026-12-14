@@ -10,3 +10,5 @@ From the one fresh reader, 2026-11-23. The reader found nothing significant.
 - `run_alive.last_message`: a resumed run that dies before it speaks shows the earlier session's message.
 - `run_alive.commits_of`: another seat's commit that names the item counts as the run's.
 - src/RimMandrake/rimflow/run_alive.py: CMD_S is 300 s in the code and 120 s in the page's LIMITS; facts() tells a remote run by socket.gethostname() alone while relay_host_ends() honours RM_HOST first.
+
+- design/specs/2026-11-23-run-alive/boundary.md: promise a-lane-hang-ends-only-a-windows-child-that-never-ran still says "On NO SIGN OF WORK", while LIMITS and code end it at NEVER_RAN_AGE_S (996 s).

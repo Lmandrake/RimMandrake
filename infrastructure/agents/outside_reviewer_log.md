@@ -14163,3 +14163,13 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole beside `red_dispatch.py`, `work_bundle.py`, and `selftest_red_dispatch_build_live.py`. Verified `boundary_check.py` (21 of 21), `code_review_status.py check` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_red_dispatch_build_live.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (GREEN, 0 fail). Upstream closed the `gather()` bundle test gap via `bundle_tick` before landing. Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 1 left of 2692 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE run-alive-selftest (1 file)   Mon Dec 14 07:23:24 PST 2026
+- files: src/RimMandrake/rimflow/selftest_run_alive.py
+- result: CLEAN
+- what: Read `selftest_run_alive.py` whole beside `design/specs/2026-11-23-run-alive/boundary.md` and `run_alive.py`. Verified `boundary_check.py` (24 of 24), `code_review_status.py check run_alive.py` (CLEAN), and `style_door.py` (GREEN). Ran `selftest_run_alive.py` under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (PASS 152/152). Confirmed `NEVER_RAN_AGE_S` early-end checks match `run_alive.py:771` and write nothing outside `TMP`. Noted the stale `On NO SIGN OF WORK` wording on `polish.md`. Marked clean (`RESULT: 0 left of 2692 matched`).
+- landed: main (1 polish line, 1 clean record, and this log entry)
+- machine: nothing
