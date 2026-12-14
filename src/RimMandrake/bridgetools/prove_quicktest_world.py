@@ -42,7 +42,11 @@ sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '
 from await_lifecycle import await_lifecycle  # noqa: E402
 lc = await_lifecycle(call, "map_ready", 90)
 st = lc.last or {}
-if not lc.ok: print("UNMEASURED:", lc.reason)
+if not lc.ok:  # a failed start leaves the old map: stop before touching it
+    import os as _pe_os
+    sys.path.insert(0, _pe_os.path.dirname(_pe_os.path.abspath(__file__)))   # runpy does not add it
+    import proof_exit
+    proof_exit.could_not_look(lc.reason)
 print("programState:", st.get("programState"), "after %.0fs" % (time.time() - t0))
 gi = call("rimworld/get_game_info")
 print("get_game_info:", json.dumps(gi)[:400])

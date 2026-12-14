@@ -30,6 +30,7 @@ PROOFS = {
     "prove_true_tool_outcomes.py": [], "prove_thing_tick_timing.py": [], "prove_terrain_overlays_cleared.py": [],
     "prove_excavation_rect_fields.py": [], "prove_list_pawns_hostile_mad.py": [], "prove_colony_holds.py": [],
     "prove_stage_ops.py": [], "nulltex_probe.py": ["--live", "A1"], "prove_flowworks_pulse.py": [],
+    "prove_startup_types.py": [],
 }
 FAILS = []
 
@@ -80,6 +81,21 @@ def in_process():
 
     import rimbridge_client as rb
 
+    def unreadable_token_file(*a):
+        raise PermissionError(13, "Permission denied", "token")
+    keep, rb.resolve_endpoint = rb.resolve_endpoint, unreadable_token_file
+    out = io.StringIO()
+    try:
+        with redirect_stdout(out):
+            proof_exit.connect()
+        code = None
+    except SystemExit as e:
+        code = e.code
+    finally:
+        rb.resolve_endpoint = keep
+    case("connect: an endpoint that cannot be read (OSError) exits 2", code == 2 and "UNMEASURED" in out.getvalue(),
+         (code, out.getvalue()))
+
     def broken():
         raise rb.RimBridgeTransportError("socket closed")
     out = io.StringIO()
@@ -120,6 +136,35 @@ def nulltex_bad_reply():
          code == 2 and "INSTRUMENT ERROR" in out.getvalue(), (code, out.getvalue()))
 
 
+def lifecycle_failures_stop():
+    """A proof whose start (await_lifecycle) failed stops there. prove_venomvine_flyer printed UNMEASURED and went on to
+    destroy every wild animal and clear 30x30 on whatever map was loaded (bridge code review 2026-12-13,
+    proofs-drive-old-map-after-failed-start). Every `if not <r>.ok:` on an await_lifecycle result must exit, return or
+    raise in its branch."""
+    import ast
+    import glob
+    STOPS = ("exit", "could_not_look", "blind", "_blind", "fail_exit")
+    bad = []
+    for path in sorted(glob.glob(os.path.join(HERE, "*.py"))):
+        try:
+            tree = ast.parse(open(path, encoding="utf-8").read())
+        except (SyntaxError, UnicodeDecodeError):
+            continue
+        lc_names = {t.id for n in ast.walk(tree) if isinstance(n, ast.Assign) and isinstance(n.value, ast.Call)
+                    and getattr(n.value.func, "id", getattr(n.value.func, "attr", None)) == "await_lifecycle"
+                    for t in n.targets if isinstance(t, ast.Name)}
+        for n in ast.walk(tree):
+            if not (isinstance(n, ast.If) and isinstance(n.test, ast.UnaryOp) and isinstance(n.test.op, ast.Not)
+                    and isinstance(n.test.operand, ast.Attribute) and n.test.operand.attr == "ok"
+                    and isinstance(n.test.operand.value, ast.Name) and n.test.operand.value.id in lc_names):
+                continue
+            stops = any(isinstance(m, (ast.Return, ast.Raise)) or (isinstance(m, ast.Call) and getattr(
+                m.func, "attr", getattr(m.func, "id", None)) in STOPS) for b in n.body for m in ast.walk(b))
+            if not stops:
+                bad.append("%s:%d" % (os.path.basename(path), n.lineno))
+    case("every failed await_lifecycle start stops the proof", not bad, bad)
+
+
 def children():
     tmp = tempfile.mkdtemp(prefix="selftest_proof_exit_")
     for name, args in sorted(PROOFS.items()):
@@ -137,6 +182,7 @@ def children():
 if __name__ == "__main__":
     in_process()
     nulltex_bad_reply()
+    lifecycle_failures_stop()
     children()
     print("selftest_proof_exit: %s" % ("PASS" if not FAILS else "FAIL %d: %s" % (len(FAILS), ", ".join(FAILS))))
     sys.exit(1 if FAILS else 0)

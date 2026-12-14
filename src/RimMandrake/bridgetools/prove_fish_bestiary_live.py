@@ -316,14 +316,34 @@ def try_shore(call, label, tile):
         name, (x, z, w, h) = sea[0]
         fr = call("jawa/fishing", action="read", x=x, z=z)
         body = fr.get("body") if isinstance(fr.get("body"), dict) else {}
-        got = set(str(f) for f in (body.get("commonFish") or []) + (body.get("uncommonFish") or []))
-        hit = sorted(got & want)
-        verdict = "PASS" if hit else ("UNMEASURED" if not body.get("hasBody") or not body.get("hasFish") else "FAIL")
-        print(f"    {name} @({x},{z}) body={json.dumps(body)[:300]}")
-        print(f"    VERDICT: {verdict} (sea catches on the shore: {hit or 'none'}; want any of {sorted(want)})")
-        return {"tile": tile, "water": True, "verdict": verdict, "catches": hit, "body": body}
+        return shore_reading(tile, name, x, z, body, want)
     finally:
         cleanup(call, tile)
+
+
+def shore_reading(tile, name, x, z, body, want):
+    """One shore water's verdict. No body, or a body whose fish roll came up empty, is no reading: UNMEASURED with its
+    reason, which exits 2 and lets the next shore tile be tried (bridge code review 2026-12-13,
+    exit-one-fish-bestiary-unmeasured-shore: it exited 1, a FAIL of the sea's catch)."""
+    got = set(str(f) for f in (body.get("commonFish") or []) + (body.get("uncommonFish") or []))
+    hit = sorted(got & want)
+    verdict = "PASS" if hit else ("UNMEASURED" if not body.get("hasBody") or not body.get("hasFish") else "FAIL")
+    print(f"    {name} @({x},{z}) body={json.dumps(body)[:300]}")
+    print(f"    VERDICT: {verdict} (sea catches on the shore: {hit or 'none'}; want any of {sorted(want)})")
+    r = {"tile": tile, "water": True, "verdict": verdict, "catches": hit, "body": body}
+    if verdict == "UNMEASURED":
+        r["unmeasured"] = "the water at (%d,%d) has %s" % (x, z, "no fish body" if not body.get("hasBody") else "no fish")
+    return r
+
+
+def keep_reading(kept, r):
+    """-> (the reading to keep, whether to try the next tile). A measured water ends the search; a water that could not
+    be read is kept over a dry tile, and the next tile is tried."""
+    if r and r.get("water") and "unmeasured" not in r:
+        return r, False
+    if r and r.get("water") or not (kept and kept.get("water")):
+        return r, True
+    return kept, True
 
 
 def check_biome_defs(call):
@@ -356,8 +376,9 @@ def main():
                 results[label] = {"unmeasured": "no land tile beside %s on this planet" % biome}
                 continue
         for tile in tiles:
-            result = try_shore(call, label, tile) if mode == "shore" else try_tile(call, label, biome, tile, mode)
-            if result and result.get("water"):
+            result, more = keep_reading(result, try_shore(call, label, tile) if mode == "shore"
+                                        else try_tile(call, label, biome, tile, mode))
+            if not more:
                 break
         results[label] = result
     print("\n=== SUMMARY ===")

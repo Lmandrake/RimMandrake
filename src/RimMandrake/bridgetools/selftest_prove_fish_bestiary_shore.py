@@ -66,6 +66,25 @@ def main():
                       ({"A": {"water": True, "verdict": "FAIL"}, "B": {"unmeasured": "x"}}, 1), ({}, 2), ({"A": None}, 1)):
         if P.exit_code(res) != want:
             bad.append("exit_code(%s) = %s, want %s" % (res, P.exit_code(res), want))
+    # a shore read whose body or fish roll is absent is no reading: exit 2, and the next shore tile is tried
+    # (bridge code review 2026-12-13, exit-one-fish-bestiary-unmeasured-shore)
+    want = {"RM_ACatch"}
+    no_fish = P.shore_reading(1, "W", 0, 0, {"hasBody": True, "hasFish": False}, want)
+    no_body = P.shore_reading(1, "W", 0, 0, {"hasBody": False}, want)
+    caught = P.shore_reading(2, "W", 0, 0, {"hasBody": True, "hasFish": True, "commonFish": ["RM_ACatch"]}, want)
+    missed = P.shore_reading(2, "W", 0, 0, {"hasBody": True, "hasFish": True, "commonFish": ["Other"]}, want)
+    for r, code in ((no_fish, 2), (no_body, 2), (caught, 0), (missed, 1)):
+        if P.exit_code({"A": r}) != code:
+            bad.append("a shore reading %s exits %s, want %s" % (r, P.exit_code({"A": r}), code))
+    dry = {"tile": 3, "water": False}
+    for seq, want_r in (([no_fish, caught], caught), ([no_fish, dry], no_fish), ([dry, no_fish], no_fish),
+                        ([caught, no_fish], caught), ([dry], dry)):
+        got, more = None, True
+        for r in seq:
+            if more:
+                got, more = P.keep_reading(got, r)
+        if got is not want_r:
+            bad.append("shore tiles %s keep %s, want %s" % (seq, got, want_r))
     for b in bad:
         print("FAIL:", b)
     print("RESULT:", "FAIL" if bad else "PASS")

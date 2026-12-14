@@ -144,8 +144,11 @@ def main():
     sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'Utils'))
     from await_lifecycle import await_lifecycle  # noqa: E402
     lc = await_lifecycle(call, "map_ready", 120)
-    if not lc.ok:
-        say("UNMEASURED: %s" % lc.reason)
+    if not lc.ok:  # a failed start leaves the old map: stop before touching it
+        import os as _pe_os
+        sys.path.insert(0, _pe_os.path.dirname(_pe_os.path.abspath(__file__)))   # runpy does not add it
+        import proof_exit
+        proof_exit.could_not_look(lc.reason)
     say("programState: %s" % call("rimworld/get_ui_state").get("programState"))
     call("rimworld/set_time_speed", speed="Paused")
 

@@ -186,7 +186,7 @@ def main():
     try:
         outcomes = units() if CORE.is_file() and PROGRAM.is_file() else {}
     except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
-        print(f"COULD NOT LOOK at the patch switch core: {exc}")
+        print(f"COULD NOT LOOK at the patch switch core: {exc} - UNMEASURED, not a pass or a fail")   # run_selftests.UNMEASURED_PHRASE
         return 1
     passed = 0
     for test in tests:

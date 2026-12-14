@@ -193,10 +193,9 @@ def census(s):
     """Which companion tools this game registered. THE gate check."""
     expected = set(ALL_TOOLS)
     if not expected:
-        # Not a pass and not a fail: the yardstick itself is missing.
-        check("companion census", False,
-              "CANNOT MEASURE -- could not read %s" % GAME_DLL)
-        return set()
+        # Not a pass and not a fail: the yardstick itself is missing, so exit 2 (UNMEASURED), never a FAIL.
+        import proof_exit
+        proof_exit.could_not_look("companion census: could not read %s, so there is no expected tool set" % GAME_DLL)
 
     print("\n0. deploy census -- expected set DERIVED from the deployed DLL "
           "(%d tools), not from a list in this file" % len(expected))
@@ -1103,40 +1102,76 @@ def _run_all(s, letter=True, walk=True):
     prove_pawns(s, have, 10, 10, walk=walk)
 
 
+# The selftest's tool list: a fixed fixture, never the deployed DLL. Read from the DLL, the selftest failed on every
+# machine with no game install, and the stale scenario's slice of the sorted list named none of the old seven, so the
+# stale diagnosis could be deleted with the selftest green (bridge code review 2026-12-13,
+# selftest-takes-tool-list-from-the-game).
+SELFTEST_TOOLS = sorted(OLD_SEVEN | {
+    "jawa/drain_log", "jawa/fire_incident", "jawa/get_def", "jawa/get_roof_batch", "jawa/list_factions",
+    "jawa/order_pawn", "jawa/refresh_rect", "jawa/send_letter", "jawa/set_pawn_rotation", "jawa/set_pawn_style",
+    "jawa/set_pawn_xenotype", "jawa/set_roof_batch", "jawa/spawn_pawn", "jawa/damage"})
+
+
 def selftest():
-    """Exercise the GOOD path and the three bad ones.
+    """Exercise the GOOD path and the three bad ones, on the fixed SELFTEST_TOOLS.
 
     A stub that answers yes to everything only proves the happy path parses.
     The output that actually earns its keep is what this prints when the deploy
     did NOT take -- so those branches get run too, and the run fails if a
-    scenario that should produce failures produces none.
+    scenario that should produce failures produces none, or does not print its diagnosis.
     """
+    import io
+    from contextlib import redirect_stdout
     global RESULTS
+    keep = ALL_TOOLS
+    globals()["ALL_TOOLS"] = SELFTEST_TOOLS
     scenarios = [
-        ("all 22 registered", dict(), 0, None),
-        ("STALE companion -- only the old 7", dict(tools=ALL_TOOLS[:7]), 1,
-         "old seven"),
-        ("bundle never loaded -- 0 jawa tools", dict(tools=[]), 1, "0 jawa"),
-        ("cleanup FAILED -- hostile survived", dict(hostile_survives=True), 1,
-         "still alive"),
+        ("all %d registered" % len(SELFTEST_TOOLS), dict(), 0, "every tool in the deployed DLL registered"),
+        ("STALE companion -- only the old 7", dict(tools=sorted(OLD_SEVEN)), 1, "STALE companion"),
+        ("bundle never loaded -- 0 jawa tools", dict(tools=[]), 1, "RimBridgeServer did not load the bundle"),
+        ("cleanup FAILED -- hostile survived", dict(hostile_survives=True), 1, "STILL ALIVE"),
     ]
     bad = 0
-    for name, kw, want_failures, _ in scenarios:
-        print("\n" + "=" * 68)
-        print("SELFTEST SCENARIO: %s" % name)
-        print("=" * 68)
+    try:
+        for name, kw, want_failures, said in scenarios:
+            print("\n" + "=" * 68)
+            print("SELFTEST SCENARIO: %s" % name)
+            print("=" * 68)
+            RESULTS = []
+            out = io.StringIO()
+            with redirect_stdout(out):
+                _run_all(_StubSession(**kw))
+            print(out.getvalue(), end="")
+            failed = [n for n, v in RESULTS if v is False]
+            if want_failures and not failed:
+                print("\n  SELFTEST BUG: this scenario should have produced "
+                      "failures and produced none.")
+                bad += 1
+            elif not want_failures and failed:
+                print("\n  SELFTEST BUG: the good path should pass cleanly.")
+                bad += 1
+            elif said not in out.getvalue():
+                print("\n  SELFTEST BUG: the scenario did not print its diagnosis %r." % said)
+                bad += 1
+            else:
+                print("\n  scenario behaved as intended (%d failure(s))" % len(failed))
+
+        # An unreadable deployed DLL leaves no expected tool set: the census could not look, exit 2, never a FAIL
+        # (bridge code review 2026-12-13, exit-one-new-tools-census-unreadable-dll).
         RESULTS = []
-        _run_all(_StubSession(**kw))
-        failed = [n for n, v in RESULTS if v is False]
-        if want_failures and not failed:
-            print("\n  SELFTEST BUG: this scenario should have produced "
-                  "failures and produced none.")
-            bad += 1
-        elif not want_failures and failed:
-            print("\n  SELFTEST BUG: the good path should pass cleanly.")
+        globals()["ALL_TOOLS"] = []
+        try:
+            census(_StubSession())
+            code = None
+        except SystemExit as e:
+            code = e.code
+        if code != 2:
+            print("\n  SELFTEST BUG: an unreadable DLL gave %r, not exit 2 (UNMEASURED)" % (code,))
             bad += 1
         else:
-            print("\n  scenario behaved as intended (%d failure(s))" % len(failed))
+            print("\n  unreadable DLL: the census exits 2 (UNMEASURED), as intended")
+    finally:
+        globals()["ALL_TOOLS"] = keep
 
     print("\n" + "=" * 68)
     print("SELFTEST %s -- %d scenario(s) misbehaved"

@@ -35,7 +35,12 @@ def _rb():
 def connect(timeout=600.0, host=None, port=None, token=None):
     """-> a connected RimBridge on the resolved endpoint; exit 2 when there is no token or the connect fails."""
     rb = _rb()
-    host, port, token = rb.resolve_endpoint(host, port, token)
+    try:
+        # the bare call when nothing is given: callers' fakes of resolve_endpoint take no arguments
+        host, port, token = (rb.resolve_endpoint() if host is None and port is None and token is None
+                             else rb.resolve_endpoint(host, port, token))
+    except OSError as e:          # an unreadable Player.log or token file: no endpoint was read
+        could_not_look("the bridge endpoint could not be read: %s: %s" % (type(e).__name__, str(e)[:300]))
     if not token:
         could_not_look("no bridge token (no game is up, or it is still loading)")
     b = rb.RimBridge(host=host, port=port, token=token, timeout=timeout)

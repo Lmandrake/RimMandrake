@@ -44,7 +44,11 @@ if st.get("programState") != "Playing":
     from await_lifecycle import await_lifecycle  # noqa: E402
     lc = await_lifecycle(call, "map_ready", 120)
     st = lc.last or {}
-    if not lc.ok: print("UNMEASURED:", lc.reason)
+    if not lc.ok:  # a failed start leaves the old map: stop before touching it
+        import os as _pe_os
+        sys.path.insert(0, _pe_os.path.dirname(_pe_os.path.abspath(__file__)))   # runpy does not add it
+        import proof_exit
+        proof_exit.could_not_look(lc.reason)
 print("programState:", st.get("programState"))
 
 # 2. an RM_Wastes map

@@ -31,8 +31,48 @@ def main():
     ok = ok_rc and ok_msg
     print("%s prove_startup_types.py --selftest offline: rc=%d stdout=%r stderr=%r"
           % ("ok  " if ok else "FAIL", pr.returncode, pr.stdout.strip(), pr.stderr.strip()[:240]))
+    ok = sweep_cases() and ok
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
+
+
+def sweep_cases():
+    """The sweep keeps the loaded game unless --new-game is given, and a failed jawa/startup_types exits 2, never 0
+    (bridge code review 2026-12-13, startup-types-replaces-the-loaded-game)."""
+    import tempfile
+    sys.path.insert(0, HERE)
+    import prove_startup_types as P
+    P.OUT = os.path.join(tempfile.mkdtemp(prefix="selftest_startup_types_"), "sweep.json")
+    good = {"success": True, "count": 1, "types": [{"typeName": "X.BiomeWorker", "modName": "M", "modPackageId": "m"}]}
+
+    def fake(reply, ready=True):
+        seen = []
+
+        def call(tool, **p):
+            seen.append(tool)
+            if tool == "rimworld/get_ui_state":
+                return {"success": True, "programState": "Playing" if ready else "Entry"}
+            return reply if tool == "jawa/startup_types" else {"success": True}
+        return call, seen
+
+    def run(reply, new_game):
+        call, seen = fake(reply)
+        try:
+            rc = P.sweep(call, new_game=new_game, lifecycle=lambda c: True)
+        except SystemExit as e:
+            rc = e.code
+        return rc, seen
+    rows = []
+    rc, seen = run(good, False)
+    rows.append(("no --new-game: the loaded game is read, never replaced", rc == 0
+                 and "rimworld/start_debug_game_ready" not in seen, (rc, seen)))
+    rc, seen = run(good, True)
+    rows.append(("--new-game starts the quicktest game", rc == 0 and "rimworld/start_debug_game_ready" in seen, (rc, seen)))
+    rc, seen = run({"success": False, "message": "boom"}, False)
+    rows.append(("a failed jawa/startup_types exits 2 (UNMEASURED), not 0", rc == 2, (rc, seen)))
+    for name, ok, detail in rows:
+        print("%s %s %s" % ("ok  " if ok else "FAIL", name, str(detail)[:300]))
+    return all(ok for _, ok, _ in rows)
 
 
 if __name__ == "__main__":

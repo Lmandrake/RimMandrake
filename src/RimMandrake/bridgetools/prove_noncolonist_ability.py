@@ -58,8 +58,11 @@ def main():
          readiness="mapData", pauseIfNeeded=True)
     lc = await_lifecycle(call, "map_ready", 180)
     state = (lc.last or {}).get("programState")
-    if not lc.ok:
-        print("UNMEASURED: %s" % lc.reason, flush=True)
+    if not lc.ok:  # a failed start leaves the old map: stop before touching it
+        import os as _pe_os
+        sys.path.insert(0, _pe_os.path.dirname(_pe_os.path.abspath(__file__)))   # runpy does not add it
+        import proof_exit
+        proof_exit.could_not_look(lc.reason)
     print("programState = %s" % state, flush=True)
     if state != "Playing":
         record("game reaches Playing", False, "programState=%r" % state)

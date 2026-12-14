@@ -16,6 +16,9 @@ the session becomes "run this and look at the images".
     python.exe src/RimMandrake/bridgetools/load_session.py --phase fresh
     python3     src/RimMandrake/bridgetools/load_session.py --selftest
 
+Exit 0 = no row FAILed or could not look, 1 = a row FAILed, 2 = UNMEASURED (the session did not complete, or a row's
+call did not answer: ERROR).
+
 WHAT THIS SCRIPT WILL AND WILL NOT DECIDE
 =========================================
 🔴 **It does not adjudicate art.** Every visual check ends in `NEEDS EYES` plus
@@ -319,6 +322,9 @@ def i_pilot_console(s, cfg):
                                         rows[0].get("x"), rows[0].get("z")))
     r = s.call("jawa/order_pawn", pawnId="colonists", targetId=cid,
                waitTicks=0, unpause=False)
+    if not ok(r):       # a call that did not answer is no reading of reach
+        return record("A2", "NoPathToPilotConsole", ERROR,
+                      "order_pawn did not answer: %s" % str((r or {}).get("message"))[:120])
     rows = (r or {}).get("pawns") or []
     reach = [p for p in rows if p.get("canReach")]
     record("A2", "NoPathToPilotConsole", PASS if reach else FAIL,
@@ -380,8 +386,8 @@ def i_world_stats(s, cfg):
     """
     r = s.call("jawa/world_stats", minBodySize=8, limit=25)
     if not ok(r):
-        return record("A7", "world_stats", FAIL,
-                      str((r or {}).get("message"))[:120])
+        return record("A7", "world_stats", ERROR,
+                      "world_stats did not answer: %s" % str((r or {}).get("message"))[:120])
     wp = r.get("waterPct")
     big = r.get("bodiesOverMinSize")
     near = (wp is not None and 20 <= wp <= 30)
@@ -411,6 +417,10 @@ def i_dune_seas(s, cfg):
     want = {"Desert": 0.55, "ExtremeDesert": 0.50}
     for biome, target in sorted(want.items()):
         r = s.call("jawa/get_def", defName=biome, defType="BiomeDef")
+        if not ok(r):
+            record("A5-%s" % biome, "dune seas %s" % biome, ERROR,
+                   "get_def did not answer: %s" % str((r or {}).get("message"))[:120])
+            continue
         extra = (r or {}).get("extra") or {}
         pms = extra.get("terrainPatchMakers")
         if pms is None:
@@ -502,6 +512,9 @@ def i_order_pawn_walk(s, cfg):
     consults reachability, so arrival is the only evidence that counts.
     """
     lp = s.call("jawa/list_pawns", faction="player")
+    if not ok(lp):
+        return record("A4", "order_pawn moves a pawn", ERROR,
+                      "list_pawns did not answer: %s" % str((lp or {}).get("message"))[:120])
     cands = [p for p in ((lp or {}).get("pawns") or [])
              if not p.get("dead") and not p.get("downed") and p.get("id")]
     if not cands:
@@ -993,6 +1006,39 @@ def _item_selftests():
         print("  SELFTEST BUG: a failed faction census was scored as evidence")
         bad += 1
 
+    # A call that did not answer is ERROR (could not look), never a FAIL, a SKIP or a score of zero
+    # (bridge code review 2026-12-13, exit-one-load-session-failed-call-scored).
+    timed_out = {"success": False, "message": "main-thread timeout"}
+    no_answer = [
+        ("order_pawn did not answer -> A2 ERROR", i_pilot_console,
+         {"jawa/list_things": console, "jawa/order_pawn": timed_out}, "A2"),
+        ("world_stats did not answer -> A7 ERROR", i_world_stats, {"jawa/world_stats": timed_out}, "A7"),
+        ("get_def did not answer -> A5 ERROR", i_dune_seas, {"jawa/get_def": timed_out}, "A5-Desert"),
+        ("list_pawns did not answer -> A4 ERROR", i_order_pawn_walk, {"jawa/list_pawns": timed_out}, "A4"),
+    ]
+    for title, item, scripted, want_id in no_answer:
+        del RESULTS[:]
+        try:
+            item(FakeSession(scripted), cfg)
+        except Exception as e:  # noqa: BLE001
+            print("  SELFTEST BUG: %s raised %s: %s" % (title, type(e).__name__, e))
+            bad += 1
+            continue
+        got = [r["verdict"] for r in RESULTS if r["id"] == want_id]
+        if got != [ERROR]:
+            print("  SELFTEST BUG: %s -> %s" % (title, [(r["id"], r["verdict"]) for r in RESULTS]))
+            bad += 1
+    del RESULTS[:]
+    record("A1", "x", ERROR, "could not be read")
+    if exit_code() != 2:
+        print("  SELFTEST BUG: a run whose only bad rows are ERROR exits %r, not 2 (UNMEASURED)" % exit_code())
+        bad += 1
+    record("A2", "y", FAIL, "measured")
+    if exit_code() != 1:
+        print("  SELFTEST BUG: a run with a FAIL row exits %r, not 1" % exit_code())
+        bad += 1
+    del RESULTS[:]
+
     # The A6 tri-state, the other half of the same bug: a call that did not run
     # must never be scored as a def that is absent.
     if absent({"success": False, "message": "No ThingDef named 'Foo'."}) is not True:
@@ -1072,16 +1118,23 @@ def main(argv=None):
     if not complete:
         return 2
     path = ledger(cfg)
-    fails = [r for r in RESULTS if r["verdict"] in (FAIL, ERROR)]
+    fails = [r for r in RESULTS if r["verdict"] == FAIL]
+    errors = [r for r in RESULTS if r["verdict"] == ERROR]
     eyes = [r for r in RESULTS if r["verdict"] == NEEDS_EYES]
-    print("\n%d item(s), %d failed, %d awaiting a look" %
-          (len(RESULTS), len(fails), len(eyes)))
+    print("\n%d item(s), %d failed, %d could not look (ERROR), %d awaiting a look" %
+          (len(RESULTS), len(fails), len(errors), len(eyes)))
     print("ledger: %s" % path)
     if LITTER:
         print("LEFT ON THE MAP (say this in the release message):")
         for x in LITTER:
             print("  - %s" % x)
-    return 1 if fails else 0
+    return exit_code()
+
+
+def exit_code():
+    """1 when a row FAILed, else 2 when a row could not look (ERROR: UNMEASURED, never a FAIL), else 0."""
+    verdicts = {r["verdict"] for r in RESULTS}
+    return 1 if FAIL in verdicts else 2 if ERROR in verdicts else 0
 
 
 if __name__ == "__main__":
