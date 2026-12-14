@@ -1439,23 +1439,25 @@ def _host_guard():
     return host_guard
 
 
-def game_a_lock_path(g="a"):
-    """-> Archmagi's lock of game g (default a, ArchBig; "b" is ArchSmall), or None: another game host (SteveDesktop's
-    own lock is its lane's, read there; = cli lock_reading), or no lock path here (a test ledger without
+def game_a_lock_path(g="a", machine=None):
+    """-> this machine's lock of game g (default a of Archmagi; pass machine=<host> for any local game host),
+    or None: a game of another machine (read there), or no lock path here (a test ledger without
     RIMFLOW_DRIVER_LOCK / RM_INSTANCES_ROOT, the Mac)."""
-    if _host_guard().local_machine() not in (None, DEFAULT_BRIDGE_HOST):
+    want = machine or DEFAULT_BRIDGE_HOST
+    local = _host_guard().local_machine()
+    if local != want and not (local is None and want == DEFAULT_BRIDGE_HOST):
         return None
     return _game_lock().lock_path(g)
 
 
-def game_a_lock_record(g="a"):
-    """-> game g's holder (default a) from its driver lock: {holder, since, touched, purpose, clone, identity,
-    role_unit, alive}, or None when nobody holds it, or when no lock is readable here (a test ledger without
-    RIMFLOW_DRIVER_LOCK, the Mac). holder is the seat of a live holder, or OWNER (his lock holds live or not;
-    game_lock.query). touched is now for a live holder, else its last heartbeat. Raises game_lock.Blind when the lock
-    could not be looked at: never free."""
+def game_a_lock_record(g="a", machine=None):
+    """-> game g's holder (default a of Archmagi; pass machine=<host> for any local game host) from its driver lock:
+    {holder, since, touched, purpose, clone, identity, role_unit, alive}, or None when nobody holds it, or when no lock
+    is readable here (a test ledger without RIMFLOW_DRIVER_LOCK, the Mac). holder is the seat of a live holder, or OWNER
+    (his lock holds live or not; game_lock.query). touched is now for a live holder, else its last heartbeat. Raises
+    game_lock.Blind when the lock could not be looked at: never free."""
     gl = _game_lock()
-    path = game_a_lock_path(g)
+    path = game_a_lock_path(g, machine=machine)
     if not path:
         return None
     r = gl.query(g, pipe=False, path=path)
@@ -3603,34 +3605,45 @@ def ambient_window_seat():
 
 
 def bridge_gate(seat, host=None):
-    """-> None if `seat` may touch the game (it holds that game's bridge), else the refusal text. seat None (the owner) always passes. `host` names which machine's game
-    (BRIDGE_LOCK_WIDEN_ONE_PER_HOST); another host's game is judged by that host's ledger entry alone - its own driver
-    lock is checked by host_guard there. Each game of Archmagi (ArchBig, ArchSmall) is judged by its own driver lock,
-    the one record (game_lock.py): RIMMANDRAKE_GATE_ARCHSMALL_TIER_SWAP_ON_DRIVER_LOCK_NOT_LEDGER, where a run inside
-    `game_lock.py run ArchSmall` was refused by the ledger's empty archmagi.b entry."""
+    """-> None if `seat` may touch the game (it holds that game's bridge), else the refusal text. seat None (the owner)
+    always passes. `host` names which machine's game (BRIDGE_LOCK_WIDEN_ONE_PER_HOST). Any game on the local machine
+    (ArchBig and ArchSmall on Archmagi; Steve1, Steve2 and Steve3 on SteveDesktop) is judged by its own driver lock,
+    the one record (game_lock.py), when readable here; another machine's game (or a host with no lock path, such as the
+    Mac or a test ledger) is judged by the ledger."""
     if not seat:
         return None
     hk = bridge_host_key(host)
     machine, _dot, inst = hk.partition(".")
     g = inst or "a"
-    if machine == DEFAULT_BRIDGE_HOST and g != "a":      # another game of Archmagi: its lock, when one is readable here
-        try:
-            lpath = game_a_lock_path(g)
-            rec = game_a_lock_record(g) if lpath else None
-        except Exception as e:  # noqa: BLE001  a lock that could not be looked at is never free
-            return None if os.environ.get("RIMFLOW_GATE_LENIENT") else \
-                "could not look at %s's lock to check the bridge: %s" % (hk, e)
-        if lpath:
-            holder = rec.get("holder") if rec else None
+    try:
+        lpath = game_a_lock_path(g, machine=machine)
+        rec = game_a_lock_record(g, machine=machine) if lpath else None
+    except Exception as e:  # noqa: BLE001  a lock that could not be looked at is never free
+        return None if os.environ.get("RIMFLOW_GATE_LENIENT") else \
+            "could not look at %s's lock to check the bridge: %s" % (
+                "ArchBig" if hk == DEFAULT_BRIDGE_HOST else hk, e)
+    if lpath:                                             # the lock is the one record (game_lock.py)
+        holder = rec.get("holder") if rec else None
+        if holder == "OWNER" and not rec.get("alive"):    # his dead lock that he deliberately released is his no longer
+            try:
+                hg = _host_guard()
+                if hg.owner_released({"seat": "OWNER", "acquired": rec.get("since"), "heartbeat": rec.get("touched"),
+                                      "identity": rec.get("identity") or {}}, read()):
+                    holder = None
+            except Exception:  # noqa: BLE001  unreadable: his hold stands
+                pass
+        if holder != seat:
+            if hk == DEFAULT_BRIDGE_HOST:
+                return "%s does not hold the bridge (holder: %s). Take it first: rimflow bridge take --for \"<what for>\"" % (
+                    seat, holder or "nobody")
             try:
                 from . import game_names
             except ImportError:
                 import game_names
-            if holder != seat:
-                return "%s does not hold the %s bridge (holder: %s). Take it first: python3 " \
-                    "src/RimMandrake/rimflow/game_lock.py claim %s --for \"<what for>\"" % (
-                        seat, hk, holder or "nobody", game_names.show_key(hk))
-            return None
+            return "%s does not hold the %s bridge (holder: %s). Take it first: python3 " \
+                "src/RimMandrake/rimflow/game_lock.py claim %s --for \"<what for>\"" % (
+                    seat, hk, holder or "nobody", game_names.show_key(hk))
+        return None
     if hk != DEFAULT_BRIDGE_HOST:
         try:
             ent = replay_clone().bridge_hosts.get(hk) or {}
@@ -3641,25 +3654,9 @@ def bridge_gate(seat, host=None):
                 seat, hk, ent.get("holder") or "nobody", hk)
         return None
     try:
-        path = game_a_lock_path()
-        rec = game_a_lock_record() if path else None
-    except Exception as e:  # noqa: BLE001  a lock that could not be looked at is never free
-        return None if os.environ.get("RIMFLOW_GATE_LENIENT") else "could not look at ArchBig's lock to check the bridge: %s" % e
-    if path:                                             # the lock is the one record (game_lock.py)
-        holder = rec.get("holder") if rec else None
-        if holder == "OWNER" and not rec.get("alive"):   # his dead lock that he deliberately released is his no longer
-            try:
-                hg = _host_guard()
-                if hg.owner_released({"seat": "OWNER", "acquired": rec.get("since"), "heartbeat": rec.get("touched"),
-                                      "identity": rec.get("identity") or {}}, read()):
-                    holder = None
-            except Exception:  # noqa: BLE001  unreadable: his hold stands
-                pass
-    else:                                                # no lock on this machine (the Mac): the ledger's replay
-        try:
-            holder = replay_clone().bridge_holder
-        except Exception as e:                           # an unreadable ledger must not wedge the owner's tools
-            return None if os.environ.get("RIMFLOW_GATE_LENIENT") else "could not read the ledger to check the bridge: %s" % e
+        holder = replay_clone().bridge_holder
+    except Exception as e:                                # an unreadable ledger must not wedge the owner's tools
+        return None if os.environ.get("RIMFLOW_GATE_LENIENT") else "could not read the ledger to check the bridge: %s" % e
     if holder != seat:
         return "%s does not hold the bridge (holder: %s). Take it first: rimflow bridge take --for \"<what for>\"" % (
             seat, holder or "nobody")

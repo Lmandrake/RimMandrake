@@ -1089,6 +1089,17 @@ def t_each_hold_leaves_a_history_line():
     kill(s)
 
 
+def t_bridge_gate_reads_each_local_games_lock():
+    """model.bridge_gate judges any game on the local machine (ArchBig/ArchSmall on Archmagi; Steve1/Steve2/Steve3 on
+    SteveDesktop) by its own driver lock when readable, while another machine's game stays judged by the ledger."""
+    p = subprocess.run([sys.executable, os.path.join(HERE, "selftest_bridge_gate.py")],
+                       capture_output=True, text=True, timeout=120)
+    check(p.returncode == 0 and "Steve2 local: lock holder passes" in p.stdout
+          and "Steve1 local: lock holder passes" in p.stdout,
+          "bridge_gate reads each local game's driver lock on Archmagi and SteveDesktop",
+          p.stdout[-900:] + p.stderr[-300:])
+
+
 def main():
     t_a_query_answers_under_100_ms()        # first: the cases below spawn and kill dozens of processes
     t_one_record_per_game()
@@ -1118,6 +1129,7 @@ def main():
     t_the_two_last_glance_file_readers_read_every_game_from_the_lock()
     t_the_handoff_and_flowworks_p_b1_read_the_lock_and_nothing_prints_a_glance_file()
     t_each_hold_leaves_a_history_line()
+    t_bridge_gate_reads_each_local_games_lock()
     for p in SLEEPERS:
         if p.poll() is None:
             p.kill()
