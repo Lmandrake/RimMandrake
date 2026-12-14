@@ -1,10 +1,94 @@
 """Offline staging checks; the mod's gameplay bars and checks are unchanged."""
 import unittest
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import stage_rotations as S
 
 
 class RotationPlan(unittest.TestCase):
+    def test_dump_tooling_tier_preserves_entire_small_list(self):
+        sys.path.insert(0, str(S.REPO / 'src/RimMandrake/Utils'))
+        import modset_builder as M
+        self.assertEqual(set(M.TIERS['wreckedmachines_art_review']['want']),
+                         set(M.TIERS['wreckedmachines_solo']['want']) | {'mandrake.rm.rimdefdump'})
+        self.assertTrue(M.TIERS['wreckedmachines_art_review']['dlc'])
+
+    def test_explicit_review_facing_is_built_and_read_back_even_for_static_base(self):
+        cell = {'def': 'StaticBase', 'grade': 'original', 'rotation': 'west', 'x': 20, 'z': 30}
+        class Fake:
+            def call(self, tool, **kw):
+                if tool == 'jawa/build_batch':
+                    self.ops = kw['ops']
+                    return {'success': True, 'placed': 1, 'survived': 1}
+                return {'things': [{'id': 'StaticBase1', 'def': 'StaticBase', 'x': 20, 'z': 30, 'rot': 3}]}
+        b = Fake()
+        S.place_grid(b, {'rect': [16, 26, 32, 32], 'cells': [cell]})
+        self.assertEqual(b.ops, 'StaticBase:20,30,west')
+        self.assertEqual(cell['thingId'], 'StaticBase1')
+
+    def test_dump_requires_published_full_capture_and_copies_actual_files(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src = root / 'capture'
+            (src / 'defs').mkdir(parents=True)
+            (src / 'manifest.json').write_text('{"mode":"all"}')
+            (src / 'defs/ThingDef.json').write_text('{"defs":[]}')
+            class Fake:
+                def call(self, tool, **kw):
+                    self.tool, self.kw = tool, kw
+                    return {'success': True, 'capture': 'fresh', 'capturePath': str(src), 'manifestPresent': True}
+            b = Fake()
+            out = root / 'out'
+            out.mkdir()
+            r = S.fresh_dump(b, out)
+            self.assertEqual((b.tool, b.kw), ('jawa/rimdefdump_run', {'mode': 'all'}))
+            self.assertEqual((out / r['relative'] / 'defs/ThingDef.json').read_bytes(),
+                             (src / 'defs/ThingDef.json').read_bytes())
+            (src / 'defs/ThingDef.json').unlink()
+            with self.assertRaisesRegex(RuntimeError, 'full capture'):
+                S.fresh_dump(b, out)
+
+    def test_runtime_graphic_refuses_bad_texture_or_incomplete_read(self):
+        row = {'id': 'M1', 'badTex': False, 'textureName': 'Machine_west', 'textureSize': {'w': 512, 'h': 512}}
+        self.assertEqual(S.resolved_graphics({'success': True, 'isCompleteList': True, 'things': [row]}, ['M1']), [row])
+        with self.assertRaisesRegex(RuntimeError, 'resolved graphic'):
+            S.resolved_graphics({'success': True, 'isCompleteList': True, 'things': [dict(row, badTex=True)]}, ['M1'])
+        with self.assertRaisesRegex(RuntimeError, 'resolved graphic'):
+            S.resolved_graphics({'success': True, 'isCompleteList': False, 'things': [row]}, ['M1'])
+
+    def test_return_bundle_retains_raw_full_frame_and_probe_files(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            full = root / 'full.png'
+            full.write_bytes(b'original raw bytes')
+            rows = S.copy_raw_images({'path': str(full), 'nested': [{'fullFrame': str(full)}]}, root / 'raw')
+            self.assertEqual(len(rows), 1)
+            self.assertEqual((root / 'raw' / rows[0]['file']).read_bytes(), full.read_bytes())
+
+    def test_review_mod_guard_rejects_missing_dlc_zoom_editor_or_dumper(self):
+        ids = ['ludeon.rimworld.' + d for d in ('royalty', 'ideology', 'biotech', 'anomaly', 'odyssey')]
+        ids += ['void.charactereditor', 'owlchemist.cherrypicker', 'mandrake.rm.wreckedmachines',
+                'mandrake.rm.rimdefdump', 'ray1203.simplecamerasetting']
+        self.assertEqual(S.require_review_mods({'packageIds': ids})['packageIds'], ids)
+        for pid in ids:
+            with self.assertRaisesRegex(RuntimeError, 'mandatory'):
+                S.require_review_mods({'packageIds': [p for p in ids if p != pid]})
+        self.assertEqual(S.portable_path(r'D:\RimTest\art.zip'), '/mnt/d/RimTest/art.zip')
+        self.assertEqual(S.portable_path(r'\\wsl.localhost\Ubuntu\home\art.zip'), '/home/art.zip')
+
+    def test_proof_route_is_a_parseable_dump_enabled_exact_tier(self):
+        sys.path.insert(0, str(S.REPO / 'src/RimMandrake/rimflow'))
+        import proof_lines as P
+        text = (S.REPO / 'infrastructure/state/live_proofs' /
+                'RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE.txt').read_text()
+        self.assertEqual(P.clause_tier(text, 'A1'), 'wreckedmachines_art_review')
+        self.assertIn('stage_rotations.py --capture-auto', P.proof_lines(text)['A1'])
+        self.assertEqual(P.live_deploy(text), ['WreckedMachines', 'FlowWorks', 'RimDefDump'])
+        self.assertIsNone(P.site_for(text, 'A1'))
+
     def test_every_facing_of_every_multifacing_machine(self):
         grids = S.plan(250, 250)
         self.assertEqual({g['line'] for g in grids}, {
@@ -69,6 +153,73 @@ class RotationPlan(unittest.TestCase):
     def test_map_that_cannot_fit_grids_is_refused(self):
         with self.assertRaises(ValueError):
             S.plan(100, 100)
+
+    def test_capture_plan_covers_original_walk_and_every_individual_machine(self):
+        originals = {'station%d' % i: [50, 90 + i, 12, 9] for i in range(8)}
+        shots = S.capture_plan(originals, S.plan(250, 250))
+        self.assertEqual(sum(s['kind'] == 'station' for s in shots), 8)
+        self.assertEqual(sum(s['kind'] == 'grid' for s in shots), 19)
+        close = [s for s in shots if s['kind'] == 'machine']
+        self.assertEqual(len(close), 19 * 16)
+        self.assertEqual(len({s['key'] for s in shots}), len(shots))
+        for s in close:
+            self.assertEqual(s['rect'], [s['cell']['x'] - 3, s['cell']['z'] - 3, 7, 7])
+            self.assertGreaterEqual(s['ppc'], 96)
+        self.assertEqual({(s['line'], s['grade'], s['rotation']) for s in close},
+                         {(g['line'], c['grade'], c['rotation']) for g in S.plan(250, 250) for c in g['cells']})
+
+    def test_single_facing_emanator_also_gets_four_close_grade_captures(self):
+        cells = [dict(line='emanator', grade=g, rotation='north', x=20 + i * 8, z=110)
+                 for i, g in enumerate(S.GRADES)]
+        shots = S.capture_plan({}, [], cells)
+        self.assertEqual({s['grade'] for s in shots}, set(S.GRADES))
+        self.assertTrue(all(s['kind'] == 'single_machine' and s['ppc'] >= 128 for s in shots))
+
+    def test_runtime_read_rejects_wrong_facing_or_missing_texture_binding(self):
+        cell = dict(defName='Machine', def_='Machine', rotation='east', x=10, z=20, thingId='Machine1')
+        cell['def'] = cell.pop('def_')
+        row = {'id': 'Machine1', 'def': 'Machine', 'x': 10, 'z': 20, 'rotation': 'East'}
+        self.assertEqual(S.match_cell(cell, [row])['id'], 'Machine1')
+        with self.assertRaisesRegex(RuntimeError, 'facing'):
+            S.match_cell(cell, [dict(row, rotation='North')])
+        with self.assertRaisesRegex(RuntimeError, 'did not stand'):
+            S.match_cell(cell, [])
+        self.assertEqual(S.texture_bindings({'defs': [{'defName': 'Machine', 'fields': {
+            'graphicData': {'texPath': 'New/Machine', 'graphicClass': 'Graphic_Multi'}}}]}, ['Machine'])['Machine']['texPath'],
+            'New/Machine')
+        with self.assertRaisesRegex(RuntimeError, 'binding'):
+            S.texture_bindings({'defs': [{'defName': 'Machine', 'fields': {}}]}, ['Machine'])
+
+    def test_capture_proves_pause_and_keeps_raw_camera_replies_and_image_bytes(self):
+        class Fake:
+            def __init__(self, drift=False):
+                self.drift, self.tick, self.calls = drift, 42, []
+            def call(self, tool, **kw):
+                self.calls.append((tool, kw))
+                if tool == 'rimworld/get_game_info':
+                    self.tick += int(self.drift)
+                    return {'ticksGame': self.tick}
+                if tool == 'rimworld/get_camera_state':
+                    return {'mapId': 1, 'rootSize': 6}
+                return {'success': True}
+        def shoot(b, cal, rect, padding, ppc, name, fail):
+            b.call('jawa/clear_ui')
+            b.call('rimworld/screenshot_cell_rect', x=rect[0], z=rect[1])
+            return str(source)
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp) / 'actual.png'
+            from PIL import Image
+            Image.new('RGB', (672, 672), 'tan').save(source)
+            shot = {'key': 'R1_south_original', 'kind': 'machine', 'rect': [1, 2, 7, 7], 'ppc': 96}
+            b = Fake()
+            got = S.capture(b, Path(tmp) / 'out', [shot], shoot=shoot, calibration=object(), sleep=lambda _: None)
+            self.assertEqual(Path(got[0]['file']).read_bytes(), source.read_bytes())
+            self.assertEqual(got[0]['tick_before'], got[0]['tick_after'])
+            self.assertEqual(got[0]['camera']['mapId'], 1)
+            self.assertTrue(any(r['tool'] == 'rimworld/screenshot_cell_rect' for r in got[0]['calls']))
+            self.assertFalse(any('focus' in tool or 'fullscreen' in tool for tool, _ in b.calls))
+            with self.assertRaisesRegex(RuntimeError, 'paused'):
+                S.capture(Fake(True), Path(tmp) / 'drift', [shot], shoot=shoot, calibration=object(), sleep=lambda _: None)
 
 
 if __name__ == '__main__':

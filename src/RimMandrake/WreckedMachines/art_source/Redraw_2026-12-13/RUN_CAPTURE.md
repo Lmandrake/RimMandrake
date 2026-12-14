@@ -1,0 +1,63 @@
+# WreckedMachines redraw capture
+
+Run this after all nineteen redraw sets and their installation patches have landed. The capture is an art review;
+the locked 0.1.0 gameplay checks and bars remain the gameplay evidence. ArchBig and ArchSmall are held, so use the
+Steve testlane. This preparation did not submit a job, restart a game or take either Archmagi bridge.
+
+The exact tooling tier is `wreckedmachines_art_review`: it derives every member of `wreckedmachines_solo` and adds
+only `mandrake.rm.rimdefdump`. All five DLCs, Character Editor, Cherry Picker and advanced zoom remain required.
+The proof deploys WreckedMachines, FlowWorks and RimDefDump before resolving/loading the tier; RimDefDump was absent
+from Steve's installed-mod scan during preparation. Its deployed tree supplies the missing tooling, without adding
+gameplay content. The worker also attests its deployed trees and companion against the job's published SHA.
+
+Before submitting, read the control hook. Substitute the published SHA containing **all** art and this capture route:
+
+```sh
+python3 src/RimMandrake/rimflow/control.py hook
+python3 src/RimMandrake/Utils/testq/testq.py submit RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE --for-item RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE --proofs A1 --profile tier:wreckedmachines_art_review --purpose fix --by BENCH --sha FINAL_PUBLISHED_SHA --lane stevedesktop --deploy WreckedMachines --deploy FlowWorks --deploy RimDefDump
+```
+
+The item's `infrastructure/state/live_proofs/…txt` contains the A1 command. The worker runs it with its game lock and
+instance-specific paths. It builds the eight original walk stations and nineteen labelled sixteen-machine grids on
+a fresh quicktest map. Each requested Thing.Rotation is built explicitly and read back, including static base defs;
+these are dev-scene review facings, and do not claim that the player can rotate a nonrotatable building. No image is
+rotated by this script. Original/static graphics retain their engine draw behavior, visible in the captures.
+
+The script pauses and reads a stable tick, removes hostile interference, requires clear daytime, dismisses load
+modals and clears the UI. It photographs all eight stations, their close detail tiles, all nineteen overview grids,
+and every one of the 304 grade/facing machines plus all four single-facing psychic emanator grades at a measured
+128 pixels per cell. `play_zoom.shoot` supplies its
+existing visibility/calibration checks and stitching. Every crop, full-frame/probe file, camera reply and paused
+tick read is retained. `rotation_walk.json` includes all eighty runtime ThingDef graphicData/size/rotatable bindings
+and actual `jawa/thing_graphic` material/texture reads, including the psychic emanator and static Original routes.
+Overrides of Print are reported by that API; the photographs show what finally rendered.
+
+The unique review keeper is verified by `reviewmap.save_keeper` and copied into `keepers/` with its sign sidecar.
+These are state comparisons, with no event aftermath, so no owner-facing START/AFTER twin is owed. The original
+walk builder's unique `_BASE` save is independently verified as a staging intermediate. It is not the review keeper.
+
+`jawa/rimdefdump_run(mode='all')` proves a newly published full capture. Its actual manifest and def files are copied
+under `DefDump/captures/<capture>/`. This is a verification capture of the named tooling tier, not a replacement for
+the frozen official design dump. No source-XML fallback is labelled a measured size.
+
+At completion, `proof_A1.log` prints `ARTIFACT_BUNDLE_WSL <absolute zip path>`. Testq's result JSON contains the
+remote proof-log artifact path. Read that log over `mandrake@stevedesktop-wsl`, then return the named ZIP with
+`rsync -av --protect-args` to the conductor job's `live/` folder on Archmagi. The ZIP contains actual PNGs, raw
+bridge replies, keeper/sidecar, the fresh DefDump and `artifact_manifest.json` hashes. Verify those hashes after
+unpacking. Read every station and facing before exposing the review to the owner; capture completion is no art verdict.
+
+For measured sheet sizes, use the existing importer on the returned `DefDump` root:
+
+```sh
+python3 src/RimMandrake/Utils/defdump_db_tick.py tick --root RETURNED_DEFDUMP_ROOT
+```
+
+`scale_panel.Resolver(db_path=Path(RETURNED_DEFDUMP_ROOT)/'defs.sqlite')` reads that normal imported database directly.
+The default resolver instead reads `game_paths.DUMP_ROOT/defs.sqlite`; the serving clone can import the returned
+capture there and run the same tick command. Preserve the capture's tier/fingerprint attribution and the frozen
+official capture. `scale_panel` uses this database directly, not `game_defs`' full-list index. Cross-check Original
+and Refurbished routes against `rotation_walk.json` before building the existing art sheet.
+
+When an Archmagi game is released, copy the review `.rws` into that game's `game_paths.SAVES` and its `.signs.txt`
+into `JawaBenchReviewSigns/<save>.txt`, then load it on the same tooling tier. Use the supported game/bridge lock
+workflow. Until then, returned screenshots, readbacks and the dump can be inspected offline without touching a held game.

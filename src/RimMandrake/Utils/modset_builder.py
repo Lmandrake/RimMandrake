@@ -1137,6 +1137,14 @@ TIERS["gimmesomeslack_flowworks"] = {
 }
 
 
+# Art review needs a current measured-size capture, without expanding the gameplay small list's content.
+TIERS["wreckedmachines_art_review"] = {
+    **TIERS["wreckedmachines_solo"],
+    "why": "WreckedMachines redraw review: the whole small list plus RimDefDump for fresh runtime sizes and bindings.",
+    "want": [*TIERS["wreckedmachines_solo"]["want"], "mandrake.rm.rimdefdump"],
+}
+
+
 # LIGHTSPEED_REWIRE_ROUND_AS_TESTQ_CLIENT: a tier named by its mods, so every live-proof line can go to SteveDesktop
 # through testq (a job's profile is tier:<name>, and the worker resolves the name here, at the job's source_sha).
 # `mods__<token>__<token>...`: each token a packageId lowercased with its dots as `_` (mandrake.rm.flowworks ->
