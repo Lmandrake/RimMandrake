@@ -66,6 +66,7 @@ class RepairGuards(unittest.TestCase):
                 ]
                 with patch.dict(sys.modules, modules), patch.object(sys, 'path', sys.path[:]), \
                         patch.object(Path, 'read_text', return_value=json.dumps(record)), \
+                        patch.object(Path, 'read_bytes', return_value=json.dumps(record).encode()), \
                         patch.object(Path, 'mkdir'), patch.object(repair_r9_scene, 'verify_resume'), \
                         patch.object(repair_r9_scene, 'AuditBridge', return_value=bridge):
                     with self.assertRaisesRegex(RuntimeError, 'old R9'):
