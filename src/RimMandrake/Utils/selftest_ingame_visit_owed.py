@@ -286,24 +286,26 @@ def t_visit_writer_wait_is_busy():
               % (life, row.get("waits_on"), expected, got))
 
 
-def t_slow_lock_query_is_measured():
-    """lock-query-outlasts-a-loaded-python-start: the Arch lock query is a python start (game_lock.py query all --json).
-    0.134 s at load 4 on SteveDesktop (2026-12-14), and past the old 0.25 s budget under run_selftests.py's six workers:
-    the first sample read UNMEASURED, and planned-stop-is-quiet read waiting/50 where 60 was owed. A query that takes
-    0.6 s still reads MEASURED."""
+def t_slow_lock_query_is_unmeasured():
+    """A hung lock query cannot consume the sense beat beyond its shared 250 ms query budget."""
     run = subprocess.run
-    rd = dispatch()
+    lock_timeouts = []
+    dispatch()
 
     def slow(cmd, **kw):
-        if "game_lock.py" in " ".join(str(c) for c in cmd) and kw.get("timeout") is not None and kw["timeout"] < 0.6:
-            raise subprocess.TimeoutExpired(cmd, kw["timeout"])   # the query would still be starting at its budget
+        if Path(cmd[1]).name == "game_lock.py":
+            timeout = kw.get("timeout")
+            lock_timeouts.append(timeout)
+            if timeout is not None and timeout < 0.6:
+                raise subprocess.TimeoutExpired(cmd, timeout)
         return run(cmd, **kw)
 
     with patch.object(subprocess, "run", side_effect=slow):
-        p = waited(rd, 60)
-    check(p.get("m") == "MEASURED" and state(p) == "waiting" and p.get("v") == 60,
-          "lock-query-outlasts-a-loaded-python-start: a 0.6 s lock query reads waiting at 60 min, got %s/%s/%s"
-          % (p.get("m"), state(p), p.get("v")))
+        p = point()
+    check(len(lock_timeouts) == 1 and lock_timeouts[0] is not None and 0 < lock_timeouts[0] <= 0.25
+          and p.get("m") == "UNMEASURED" and p.get("v") is None,
+          "could-not-look-is-unmeasured: a slow lock query uses at most 250 ms and yields no value (%s, %s/%s)"
+          % (lock_timeouts, p.get("m"), p.get("v")))
 
 
 def pause_state(scope="all"):
@@ -806,7 +808,7 @@ def main():
     t_zero_token_rerun_wait_is_busy()
     t_zero_token_deploy_wait_is_busy()
     t_visit_writer_wait_is_busy()
-    t_slow_lock_query_is_measured()
+    t_slow_lock_query_is_unmeasured()
     try:
         t_remote_driver_is_busy()
     except Exception as e:  # noqa: BLE001  red on the base code, not a crash of the rest
