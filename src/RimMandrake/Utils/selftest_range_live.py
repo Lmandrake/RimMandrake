@@ -54,6 +54,16 @@ class SceneGateTests(unittest.TestCase):
         self.assertEqual([b['name'] for c,bays in game.calls if c=='build' for b in bays],['quiet'])
         self.assertEqual(set(out['staged']),{'quiet'})
         self.assertEqual(out['state'],'PARTIAL')
+        multi=spec()
+        multi['maps']=[
+            dict(name='slot_quiet',size=[100,100],biome='RM_LeaningScrub',tile_env='LS_QUIET_TILE'),
+            dict(name='slot_burn',size=[100,100],biome='RM_LeaningScrub',tile_env='LS_BURN_TILE'),
+        ]
+        multi['scenes'][0]['map']='slot_quiet'
+        multi['scenes'][1]['map']='slot_burn'
+        narrowed=R.selected_spec(multi,'quiet')
+        self.assertEqual([m['name'] for m in narrowed['maps']],['slot_quiet'])
+        self.assertEqual([s['name'] for s in narrowed['scenes']],['quiet'])
 
     def test_scene_fingerprints_follow_imports(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -100,13 +110,38 @@ class SceneGateTests(unittest.TestCase):
     def test_cast_driver_heals_generation_and_preserves_staged_animals(self):
         from types import SimpleNamespace
         calls=[]
+        lock_error=[None]
         def call(tool,**args):
             calls.append((tool,args))
-            if tool=='jawa/spawn_pawn':return {'readBack':{'made':[{'id':'cast'}]}}
+            if tool=='jawa/spawn_pawn':
+                return {'readBack':{'made':[{'id':'cast_hare' if args.get('kindDef')=='Hare' else 'cast_colonist'}]}}
             if tool=='jawa/pawn_health':return {'success':True}
-            if tool=='jawa/list_pawns':return {'pawns':[{'id':'cast'},{'id':'wild'}]}
-            if tool=='jawa/destroy_bulk':return {'success':True,'dryRun':True,'matchedCount':2,'destroyed':[{'id':'cast'},{'id':'wild'}]}
-            if tool=='jawa/lock_apparel':return {'success':True,'items':[{'isLockedNow':True}]}
+            if tool=='jawa/list_pawns':
+                return {'pawns':[
+                    {'id':'cast_hare','intelligence':'Animal','isMechanoid':False},
+                    {'id':'cast_colonist','intelligence':'Humanlike','isMechanoid':False},
+                    {'id':'cast_naked','intelligence':'Humanlike','isMechanoid':False},
+                    {'id':'cast_mech','intelligence':'ToolUser','isMechanoid':True},
+                    {'id':'cast_unknown'},
+                    {'id':'wild','intelligence':'Animal','isMechanoid':False},
+                ]}
+            # Real jawa/destroy_bulk (JawaBenchDebugGems1.cs:323) keys each row by thingId, not id.
+            if tool=='jawa/destroy_bulk':
+                return {'success':True,'dryRun':True,'matchedCount':2,'destroyed':[
+                    {'thingId':'cast_hare','def':'Hare','label':'hare'},
+                    {'thingId':'wild','def':'Hare','label':'wild hare'},
+                ]}
+            # Real jawa/lock_apparel (JawaBenchPawnKitTools.cs:577,588) fails on no tracker or empty apparel.
+            if tool=='jawa/lock_apparel':
+                if lock_error[0] is not None:
+                    raise R.RangeFault('jawa/lock_apparel: ' + lock_error[0])
+                if args['pawn']=='cast_colonist':
+                    return {'success':True,'items':[{'isLockedNow':True}]}
+                if args['pawn']=='cast_naked':
+                    raise R.RangeFault("jawa/lock_apparel: {'success': False, 'message': 'Naked wears nothing to lock.'}")
+                if args['pawn']=='cast_unknown':
+                    raise R.RangeFault("jawa/lock_apparel: {'success': False, 'message': 'Unknown has no Pawn_ApparelTracker.'}")
+                raise AssertionError('unexpected lock_apparel on ' + args['pawn'])
             if tool=='jawa/pawn_force_incapacitate':return {'success':True}
             raise AssertionError(tool)
         session=SimpleNamespace(_call=call,_aliases={})
@@ -114,12 +149,18 @@ class SceneGateTests(unittest.TestCase):
         driver._capture_cast=True
         original=driver._renewing_call()
         session._call('jawa/spawn_pawn',kindDef='Hare')
+        session._call('jawa/spawn_pawn',kindDef='Colonist')
         session._call=original
-        result=driver.settle_cast({'quiet':{'aliases':{'original_animal':'cast'}}})
-        self.assertEqual([a['pawn'] for t,a in calls if t=='jawa/pawn_health'],['cast'])
-        self.assertEqual([a['pawn'] for t,a in calls if t=='jawa/lock_apparel'],['cast'])
+        staged={'quiet':{'aliases':{'original_animal':'cast_hare','naked':'cast_naked','mech':'cast_mech','unknown':'cast_unknown'}}}
+        result=driver.settle_cast(staged)
+        self.assertEqual([a['pawn'] for t,a in calls if t=='jawa/pawn_health'],['cast_hare','cast_colonist'])
+        self.assertEqual([a['pawn'] for t,a in calls if t=='jawa/lock_apparel'],['cast_colonist','cast_naked','cast_unknown'])
+        self.assertEqual(result['apparel_locked'],['cast_colonist'])
         self.assertEqual([a['pawn'] for t,a in calls if t=='jawa/pawn_force_incapacitate'],['wild'])
         self.assertEqual(result['wildlife_removed'],['wild'])
+        lock_error[0]="{'success': False, 'message': 'No game loaded.'}"
+        with self.assertRaisesRegex(R.RangeFault,'No game loaded'):
+            driver.settle_cast(staged)
 
     def test_check_gate_reads_every_deciding_scene(self):
         configuration=spec();record=R.rehearse(Game(),configuration,'same')

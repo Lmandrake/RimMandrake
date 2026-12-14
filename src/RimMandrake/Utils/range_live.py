@@ -927,14 +927,23 @@ class _SingleMapDriver:
                         or len(candidates) != wild.get('matchedCount')):
                     raise R.RangeFault('cast fixture wildlife census unread')
                 for pawn in candidates:
-                    identity = pawn['id']
+                    identity = pawn.get('thingId') if isinstance(pawn, dict) else None
+                    if not isinstance(identity, str) or not identity:
+                        raise R.RangeFault('cast fixture wildlife identity unread: ' + str(pawn))
                     if identity not in cast:
                         self.call('jawa/pawn_force_incapacitate', pawn=identity, action='vanish')
                         removed.append(identity)
                 for pawn in pawns:
                     if pawn['id'] not in cast:
                         continue
-                    result = self.call('jawa/lock_apparel', pawn=pawn['id'], all=True, locked=True)
+                    if pawn.get('isMechanoid') is True or pawn.get('intelligence') not in (None, 'Humanlike'):
+                        continue
+                    try:
+                        result = self.call('jawa/lock_apparel', pawn=pawn['id'], all=True, locked=True)
+                    except R.RangeFault as exc:
+                        if 'has no Pawn_ApparelTracker' in str(exc) or 'wears nothing to lock' in str(exc):
+                            continue
+                        raise
                     items = result.get('items')
                     if not isinstance(items, list) or any(item.get('isLockedNow') is not True for item in items):
                         raise R.RangeFault('cast fixture apparel lock unread: ' + pawn['id'])
