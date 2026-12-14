@@ -13670,3 +13670,11 @@ Outcome: CLEAN
 - what: Read all four boundary pages whole beside `left_open_continue.py`, `driver_lock.py`, `walk_stage.py`, and their selftests. Verified `boundary_check.py` (33/33, 27/27, 31/31, 8/8) and `style_door.py` (GREEN). Ran `selftest_carry_stopped_visit.py`, `selftest_driver_lock.py`, `selftest_left_open_continue.py`, `selftest_walk_stage.py`, and `selftest_game_lock.py` under both seats (all 10 runs passed). Confirmed `no_game`, `free_games`, `driver_lock.holds`, `replan`, and `{stamp}` substitution match their pages. Noted an unremoved `mkdtemp()` in `selftest_game_lock.py` on `2026-11-21-one-game-lock/polish.md`. Found no broken promise, test gap, wrong claim, or waste. Marked all four clean (`RESULT: 0 left of 2691 matched`).
 - landed: main (4 clean records, polish line, and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE ingame-visit-owed-carry-wait (1 file)   Sun Dec 13 23:10:50 PST 2026
+- files: design/specs/2026-11-24-ingame-visit-owed/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-24-ingame-visit-owed/boundary.md` whole beside `ops_watch.py` (`ingame_visit_owed`) and `selftest_ingame_visit_owed.py`. Verified `boundary_check.py` (14 of 14) and `style_door.py` (GREEN). Ran `selftest_ingame_visit_owed.py` under both seats (PASS in both). Confirmed `carry-wait-is-driven` matches `ops_watch.py` (`carry_waits` reads 0 `queued`; other visit and `visit_unfinished` still wait). Found no broken promise, test gap, wrong claim, or waste. Marked clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
