@@ -12,7 +12,8 @@ What it judges, for each mod of the tick (maturation_dispatch.py calls observe e
 first tick that sees its rows):
   a run    the checks that one in-game visit of the mod's current version ran (version/in_game/visit_N/rows.jsonl), or
            that one builder's or fixer's early live run ran (early_rows.jsonl, by item);
-  a brief  the checks that the Stage 6 brief of the mod's open visit lists (ingame_facts' to_run).
+  a brief  the checks that the Stage 6 brief of the mod's open visit lists, built at HEAD when it is judged (brief_now;
+           ingame_facts' to_run only says that the brief changed).
 A check is OWED (may run) when it has no row in any version of the mod (version/previous/<v>/in_game included), its
 last reading is not a clean PASS (a FAIL, a spoiled or unclassed run, no site check), rerun_relation.py reads it
 touched or with no readable relation since its last PASS, the mod list owes it a row (build_match.planned_list_owed),
@@ -883,6 +884,19 @@ def conductor_need(text, now, path=None):
 
 # ---- the tick ---------------------------------------------------------------------------------------------------------
 
+def brief_now(root, mod, n, tt, fx=None):
+    """-> the to_run of visit n's Stage 6 brief built now, at HEAD: the commit judge_brief's relation reads. fx["to_run"]
+    (root, mod, n, tt) stands in the builder (a selftest plants a brief). A builder that fails is Unmeasured."""
+    build = (fx or {}).get("to_run")
+    try:
+        if build:
+            return list(build(root, mod, n, tt))
+        import maturation as M
+        return list(M.ingame_to_run(root, mod, n, tt)[0])
+    except Exception as e:      # noqa: BLE001  a brief that cannot be built now is could-not-look, never "nothing over"
+        raise Unmeasured("the brief of visit %d could not be built at HEAD: %s: %s" % (n, type(e).__name__, e))
+
+
 def _sig(rows):
     return hashlib.sha256(json.dumps(rows, sort_keys=True, default=str).encode("utf-8")).hexdigest()[:16]
 
@@ -941,6 +955,10 @@ def observe(root, st, facts, now, rd, fx=None):
                 if kind == "run":
                     res, where = judge_run(root, mod, runs, key, tt, tests), run_where(key)
                 else:
+                    # the tick gathered `what` before it landed commits (maturation_dispatch._tick): judged against the
+                    # relation of now, a check that a landing since left untouched read OVER though the brief was right
+                    # when built. The brief is judged as it stands at the commit the judgment reads.
+                    what = brief_now(root, mod, key, tt, fx)
                     res, where = judge_brief(root, mod, runs, version, key, what, tt, tests), "the brief of visit %d" % key
             except Unmeasured as e:
                 out["unmeasured"].append("%s %s: UNMEASURED, %s" % (mod, k, e))
@@ -997,9 +1015,8 @@ def main(argv=None):
         version, runs = all_runs(root, a.mod)
         tt, tests = table(root, a.mod)
         if a.cmd == "brief":
-            import maturation as M
             n = a.visit or max([k[2] for k, _ in runs if k[0] == version and k[1] == "visit"] + [0]) + 1
-            to_run, _ = M.ingame_to_run(root, a.mod, n, tt)
+            to_run = brief_now(root, a.mod, n, tt)
             res = judge_brief(root, a.mod, runs, version, n, to_run, tt, tests)
             print(line("brief", a.mod, version, "the brief of visit %d" % n, res))
             return 1 if res["over"] else 0

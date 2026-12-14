@@ -83,10 +83,14 @@ def visit(root, n, rs):
     rows(root, "design/concepts/%s/version/in_game/visit_%d/rows.jsonl" % (MOD, n), rs)
 
 
-def tick(root, st, facts=None, raise_=None):
+def tick(root, st, facts=None, raise_=None, real_brief=False):
+    """real_brief False: the brief builder is stood in by the facts' planted to_run (a builder that lists what the test
+    plants); True: observe builds the brief itself (maturation.ingame_to_run) at the commit it judges on."""
     got, needs = [], []
     fx = {"raise": raise_ or (lambda kind, text: (got.append((kind, text)) or (True, "filed (fake)"))),
           "need": lambda text, now: needs.append(text)}
+    if not real_brief:
+        fx["to_run"] = lambda root_, mod, n, tt: list(((facts or {}).get(mod) or {}).get("to_run") or [])
     rd = OM.observe(root, st, facts if facts is not None else {MOD: {"stage": "offline_build"}}, 1000.0, {}, fx)
     return rd, got, needs
 
@@ -173,6 +177,29 @@ def t_brief_over_raises():
         ok1 = len(got) == 1 and got[0][0] == "brief" and "the brief of visit 3" in got[0][1] and ": B;" in got[0][1]
         rd, got, _ = tick(r.root, st, {MOD: {"stage": "in_game", "visit": 4, "to_run": ["A"], "live_units": []}})
         check("brief-over-raises", ok1 and not got, got)
+
+
+def t_brief_judged_at_its_own_commit():
+    """The tick gathers a brief's to_run, then lands commits, then judges (maturation_dispatch._tick). A brief gathered
+    while B was touched, judged after a landing that leaves B untouched since its last PASS, is no over-measure: observe
+    judges the brief as it stands at the commit its judgment reads. Real maturation.ingame_to_run. The case: Pyrelands,
+    gathered at b32e303add, judged at 0297a83444 after d55d28785b untouched P_mapgen_log
+    (RIMMANDRAKE_FIX_STAGE_SIX_BRIEF_LISTING_UNTOUCHED_CHECKS)."""
+    import maturation as M
+    with Repo() as r:
+        st = _baselined(r)
+        write(r.root, "src/RimMandrake/TMod/Defs/b.xml", "<b>2</b>\n")
+        git(r.root, "commit", "-q", "-am", "B's def changes: the brief gathered now lists B")
+        with open(os.path.join(r.root, "design/concepts/%s/version/test_table.json" % MOD), encoding="utf-8") as f:
+            tt = {"tests": json.load(f)["tests"]}
+        gathered = M.ingame_to_run(r.root, MOD, 2, tt)[0]
+        write(r.root, "src/RimMandrake/TMod/Defs/b.xml", "<b>1</b>\n")
+        git(r.root, "commit", "-q", "-am", "B's change is undone before the judgment: B is untouched again")
+        rd, got, _ = tick(r.root, st, {MOD: {"stage": "in_game", "visit": 2, "to_run": gathered, "live_units": []}},
+                          real_brief=True)
+        om = rd["overmeasure"]
+        check("brief-judged-at-its-own-commit",
+              "B" in gathered and not got and om["judged"] == 1 and not om["unmeasured"], (gathered, got, om))
 
 
 def t_unlanded_raise_retries():
@@ -540,7 +567,8 @@ def main():
     for t in (t_never_run_and_failed_are_owed, t_unreadable_owed_is_not_over, t_unmeasured_raises_nothing,
               t_no_site_check_is_owed, t_fixed_id_per_cause, t_repeat_reopens, t_retired_item_not_refiled,
               t_baseline_files_nothing, t_planted_untouched_raises, t_one_key_raises_once,
-              t_touched_only_raises_nothing, t_live_run_waits, t_brief_over_raises, t_unlanded_raise_retries,
+              t_touched_only_raises_nothing, t_live_run_waits, t_brief_over_raises, t_brief_judged_at_its_own_commit,
+              t_unlanded_raise_retries,
               t_earlier_versions_are_prior, t_planted_rows_ignored_in_prior,
               t_disk_sealed_looks_judged_on_tick, t_reloaded_segment_raises, t_ledger_refused_pass_is_owed):
         t()

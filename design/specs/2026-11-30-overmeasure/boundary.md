@@ -13,8 +13,10 @@ automatic." The rule it enforces: root `CLAUDE.md` §After a change, only the ch
 - **A run**: the in-game checks that one visit of a mod's current version ran (`version/in_game/visit_N/rows.jsonl`), or
   that one builder's or fixer's early live run ran (`version/in_game/early_rows.jsonl`, grouped by item). A row on a
   planted fault is not a measurement of the mod and is left out.
-- **A brief**: the checks that the Stage 6 brief of the mod's open visit lists (`ingame_facts`' `to_run`, which the tick
-  already reads).
+- **A brief**: the checks that the Stage 6 brief of the mod's open visit lists. The tick's `ingame_facts`' `to_run`
+  says when the brief changed; the brief judged is the one `maturation.ingame_to_run` builds at HEAD when the judgment
+  runs (`brief_now`), because the tick lands commits between its gather and its judgment, and a brief judged against a
+  later commit than it was built on reads a check OVER that a landing since left untouched.
 - **A look** (`judge_look`, `observe_looks_and_reloads`, `RIMMANDRAKE_EXTEND_OVERMEASURE_TO_LOOKS_RELOADS_WALK_PASS`):
   a look whose scope holds a line item passed by an earlier look or by his walk of the last version, with no touching
   change since, files the fixed over-measure ticket (`FIXED["look"]`).
@@ -60,6 +62,9 @@ real git, relation and rows. No copy of the logic.
   that runs an untouched check again raises.
 - **brief-over-raises.** A Stage 6 brief that lists an untouched clean PASS raises an item of the brief cause; a brief
   of owed checks only raises nothing.
+- **brief-judged-at-its-own-commit.** A brief gathered while a check was touched, and judged after a landing that leaves
+  the check untouched since its last PASS, raises nothing: the brief is built and judged at the same commit. A brief
+  that cannot be built at HEAD is UNMEASURED.
 - **one-key-raises-once.** A run or brief is judged again only when its rows or its list change, and a check is raised
   once per run or brief.
 - **live-run-waits.** While a mod has a live unit, its new runs are not judged; the first tick after the unit ends
