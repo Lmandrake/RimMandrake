@@ -596,6 +596,8 @@ class Lane:
                       "cmd": '"C:\\Users\\M\\.dotnet\\dotnet.exe" %s --only DeckEnds,RailingLayer,TankGauge' % DLL},
                      {"pid": 9999, "name": "dotnet.exe", "created": child_at - 3600, "cpu_s": 0.0, "ws": 3 << 20,
                       "cmd": '"C:\\Users\\M\\.dotnet\\dotnet.exe" %s --only DeckEnds,RailingLayer,TankGauge' % DLL}]
+        self.wins.append(dict(self.wins[0], pid=8067, created=child_at + 0.1, cpu_s=0.0, ws=3 << 20,
+                              cmd=self.wins[0]["cmd"].replace(DLL, "Other.SelfTest.dll")))
         self.killed = []
 
     def fx(self, log):

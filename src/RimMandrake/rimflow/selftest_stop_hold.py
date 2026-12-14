@@ -557,7 +557,16 @@ def t_augur_tap_still_writes_session_record_with_hold_installed():
         (agy_ws / ".agents" / "hooks.json").write_text(json.dumps({
             "existing_group": {"PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "true"}]}]}
         }, indent=2), encoding="utf-8")
-        SH.install_hooks(agy_ws, "agy", script=HERE / "stop_hold.py")
+        agy_home = base / "agy_home"
+        agy_home.mkdir()
+        settings = agy_home / "settings.json"
+        status_line = {"type": "command", "command": str(AGY_TAP), "stack_with_default": True}
+        settings.write_text(json.dumps({"statusLine": status_line}), encoding="utf-8")
+        with patch.dict(os.environ, {"AGY_HOME": str(agy_home)}):
+            SH.install_hooks(agy_ws, "agy", script=HERE / "stop_hold.py")
+        installed_status_line = json.loads(settings.read_text(encoding="utf-8")).get("statusLine")
+        check("agy: install_hooks preserves the statusLine setting", installed_status_line == status_line,
+              installed_status_line)
         agy_cfg = json.loads((agy_ws / ".agents" / "hooks.json").read_text(encoding="utf-8"))
         check("agy: install_hooks preserves existing groups and adds stop_hold",
               "existing_group" in agy_cfg and "stop_hold" in agy_cfg
@@ -580,15 +589,15 @@ def t_augur_tap_still_writes_session_record_with_hold_installed():
             "AUGUR_AGY_STATUS_DIR": str(augur_agy_dir),
             "AUGUR_AGY_STATUS_SILENT": "1",
         })
-        if AGY_TAP.is_file():
-            p = subprocess.run([str(AGY_TAP)], input=agy_status_payload, cwd=agy_ws, env=env_a,
-                               capture_output=True, text=True, timeout=time_budget.CALL_S)
+        if AGY_TAP.is_file() and installed_status_line == status_line:
+            p = subprocess.run([installed_status_line["command"]], input=agy_status_payload, cwd=agy_ws,
+                               env=env_a, capture_output=True, text=True, timeout=time_budget.CALL_S)
             check("agy: Augur status tap exits 0", p.returncode == 0, (p.returncode, p.stderr))
             agy_sess = augur_agy_dir / "sessions" / f"{cid}.json"
             check("agy: Augur tap wrote session record and latest.json with Stop hold installed",
                   agy_sess.is_file() and (augur_agy_dir / "latest.json").is_file(),
                   (agy_sess.is_file(), (augur_agy_dir / "latest.json").is_file()))
-        else:
+        elif not AGY_TAP.is_file():
             check("agy: Augur tap script present on host", False, str(AGY_TAP))
 
         # Stop hold in .agents/hooks.json still holds open refusal for agy
