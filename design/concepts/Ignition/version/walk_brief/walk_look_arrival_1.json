@@ -1,0 +1,14 @@
+{
+ "mod": "Ignition",
+ "arrival": 1,
+ "state": "COULD NOT LOOK",
+ "lines": [],
+ "why": "walk_stage.py exit 2: NOT READY Ignition on ArchBig: probe: no python.exe on PATH: the bridge is reachable only from Windows Python",
+ "build": "a01bd3e8e3ca530ab5176b82760233f46cc2fa1b",
+ "sha": "267063746ec1a0e71ec1d6defe2accc7e31749ed",
+ "game": "ArchBig",
+ "captures": "/mnt/d/ClaudeWork/rimmandrake/showings/walk_look_Ignition_20261213_205120_rm_walk_look_ignition_1797223873",
+ "model": null,
+ "unit": "rm-walk-look-ignition-1797223873",
+ "at": "2026-12-13T20:54:25-08:00"
+}
