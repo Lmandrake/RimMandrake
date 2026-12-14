@@ -767,6 +767,9 @@ addEventListener('DOMContentLoaded', () => {
        stamping below once ran regardless, writing decidedAt and a slot pick the template never accepted. */
     if (!it_ || (typeof frozen !== 'undefined' && frozen)) return orig(id, key, opts);
     if (window.artNoSelect(it_).has(key)) { if (typeof showErr === 'function') showErr('Set ' + key + ' is placeholder art — it cannot be picked.'); return; }
+    // The first click confirms a suggestion; only a choice of his may be toggled back off.
+    if (opts && opts.toggle && DEC[id] && DEC[id].decision === key && window.SLX && !window.SLX.decisionIsHis(DEC[id]))
+      opts = Object.assign({}, opts, {toggle: false});
     const g = window.SLX && it_ && (it_.graphics || []).find(x => x.primary && x.lane === 'slot');
     /* a letter reaches here from the right-hand buttons (only this row's letters) AND from the template's number hotkeys
        and shift-number group bulk, which send ANY letter of the sheet. A letter that is not a usable set of the primary

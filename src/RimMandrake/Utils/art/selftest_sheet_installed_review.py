@@ -23,11 +23,15 @@ shown=ITEMS.slice();const o={};o.seededDecided=isDecided('RM_Pod');
 __capture.fstate.value='__undecided';o.undecidedPass=passes(ITEMS[0]);__capture.fstate.value='__decided';o.decidedPass=passes(ITEMS[0]);__capture.fstate.value='';
 paintCounts();o.initialCounts=__capture.progress.innerHTML;o.initialPosture=__capture.posturePanel.innerHTML;
 const frames=[];window.artRepaint=id=>frames.push(JSON.parse(JSON.stringify((DEC[id].slots||{})['R/Grown']||{})));
-window.setDecision('RM_Pod','A');o.confirmedDecided=isDecided('RM_Pod');
+window.setDecision('RM_Pod','A',{toggle:true});o.confirmedDecided=isDecided('RM_Pod');
 __capture.fstate.value='__decided';o.confirmedDecidedPass=passes(ITEMS[0]);
 __capture.fstate.value='__undecided';o.confirmedUndecidedPass=passes(ITEMS[0]);__capture.fstate.value='';
+window.setDecision('RM_Pod','A',{toggle:true});o.secondClickCleared=!DEC.RM_Pod.decision&&!isDecided('RM_Pod');
+window.setDecision('RM_Pod','A',{toggle:true});
 window.setDecision('RM_Pod','redo');o.redoFrame=frames.at(-1);o.redoCounts=__capture.progress.innerHTML;
 window.setDecision('RM_Pod','A');window.setDecision('RM_Pod','hold');o.holdFrame=frames.at(-1);o.holdCounts=__capture.progress.innerHTML;o.hisDecided=isDecided('RM_Pod');
+DEC.RM_Pod={decision:'A',prefill:'A',carriedRuledAt:'T'};window.setDecision('RM_Pod','A',{toggle:true});o.carriedCleared=!DEC.RM_Pod.decision;
+DEC.RM_Pod={decision:'A',at:'T'};window.setDecision('RM_Pod','A',{toggle:true});o.historicalCleared=!DEC.RM_Pod.decision;
 console.log(JSON.stringify(o));
 '''
     r=subprocess.run([H.node(),'-e',pre+scripts+'\n'+drive],capture_output=True,text=True,timeout=60)
@@ -37,6 +41,8 @@ console.log(JSON.stringify(o));
     assert o['confirmedDecided'] and o['confirmedDecidedPass'] and not o['confirmedUndecidedPass'], (
         'explicitly confirming the prefilled A must move the row to decided navigation and filters'
     )
+    assert o['carriedCleared'] and o['historicalCleared'],'carried and historical human choices retain toggle-to-clear behavior'
+    assert o['secondClickCleared'],'a second click must still clear the already confirmed choice'
     assert 'stripped' not in o['initialCounts']+o['initialPosture']+o['redoCounts']+o['holdCounts'],'installed redraw/hold cannot be described as stripping a stage'
     assert o['redoFrame'].get('state')=='redraw','final repaint must observe the new redo slot state'
     assert o['holdFrame'].get('state')!='pick' and o['hisDecided'],'hold clears stale slot pick and remains a human decision'

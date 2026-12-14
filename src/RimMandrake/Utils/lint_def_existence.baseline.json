@@ -27,6 +27,7 @@
   "src/RimMandrake/Utils/art/scale_panel.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
   "src/RimMandrake/Utils/art/selftest_facing_scale_lint.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
   "src/RimMandrake/Utils/art/selftest_scale_style_defs.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
+  "src/RimMandrake/Utils/art/selftest_sheet_runtime_bindings.py": "Constructs temporary synthetic SQLite capture/config fixtures to test post-patch graphic fields and snapshot identity/freshness; asks no live-game Def existence question.",
   "src/RimMandrake/Utils/art/selftest_textures_manifest.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
   "src/RimMandrake/Utils/art/species_size.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
   "src/RimMandrake/Utils/art/subject.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
@@ -117,6 +118,8 @@
   "src/RimMandrake/Utils/worldmap_review.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
   "src/RimMandrake/Utils/xenotype_size_audit.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
   "src/RimMandrake/WeatherSuite/validation.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
+  "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/stage_rotations.py": "added 2026-12-14: it copies a fresh bridge def-dump capture (jawa/rimdefdump_run) into the review record as evidence and reads no def from it; it asks which defs exist only of the live game through jawa/get_defs, after Cherry Picker has cut",
+  "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/test_stage_rotations.py": "Uses temporary synthetic manifests, ThingDef JSON files and fake bridge responses to test capture publication/copy/resume fields; asks no live-game Def existence question.",
   "src/RimMandrake/bridgetools/build.py": "builds, finds or checks the dump itself",
   "src/RimMandrake/bridgetools/check_map_biomes_live.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
   "src/RimMandrake/rimflow/artifact.py": "builds, finds or checks the dump itself",
@@ -136,7 +139,6 @@
   "src/RimUtinni/ResearchRetag/validation.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
   "src/RimUtinni/UtinniPatches/selftest_xenotype_cut_nonsw.py": "checks the xenotype cut against the dump: it asks what Cherry Picker cuts",
   "src/RimUtinni/UtinniPatches/selftest_xenotype_cut_spawnsets.py": "checks the xenotype cut against the dump: it asks what Cherry Picker cuts",
-  "src/RimUtinni/UtinniPatches/validation.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes",
-  "src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/stage_rotations.py": "added 2026-12-14: it copies a fresh bridge def-dump capture (jawa/rimdefdump_run) into the review record as evidence and reads no def from it; it asks which defs exist only of the live game through jawa/get_defs, after Cherry Picker has cut"
+  "src/RimUtinni/UtinniPatches/validation.py": "read the dump on 2026-12-03, not audited one by one: it reads def fields; route an existence question through game_defs when the file next changes"
  }
 }
