@@ -65,6 +65,10 @@ switch (args[0])
         for (int j = 0; j < 2; j++)
             if (!tarLayer.HasPaintedSheet("RM_IgnitionSmokeFlow" + j))
                 throw new Exception("Dense tar smoke is missing textured flow sheet " + j + " with visible alpha.");
+        if (tarLayer.SubMeshes.Count < 3
+            || tarLayer.SubMeshes[1].mat.name != "RM_IgnitionSmokeFlow1"
+            || tarLayer.SubMeshes[2].mat.name != "RM_IgnitionSmokeFlow0")
+            throw new Exception("Flow sheet 1 (dark crevice) must draw before flow sheet 0 (billow crest) so grey crests sit on top.");
         // Shut room isolation (walk_look_arrival_1, Station 2 Plumes t67): an outdoor weather bank passing over a closed
         // room's roof (smokeOverhead > 0) and hitting its closed door (BlocksAir = true) must paint zero haze inside the
         // clean shut room and zero smoke on the closed door cell.

@@ -186,10 +186,10 @@ def blast_cases():
     want = {n: ("Wait", (o[0] + c[0], o[1] + c[1] - 1)) for n, c in cells.items()}
     case("wk_blast leaves each pawn waiting and facing south before the save", jobs == want, (jobs, want))
     floor = fs.specs.get("wk_blast_floor")
-    case("wk_blast stages a 4x4 PavedTile floor patch covering SRC.FLOOR through clean concrete",
+    case("wk_blast stages a 4x4 PavedTile floor patch running charred -> smudged -> clean concrete (z 16..19)",
          floor is not None and floor[0] == "terrain"
          and floor[1].get("terrain") == "PavedTile"
-         and floor[1].get("rect") == (10, 15, 4, 4),
+         and floor[1].get("rect") == (10, 16, 4, 4),
          floor)
 
 
@@ -219,6 +219,12 @@ def whole_fire_and_red_sun_cases():
              and brk[1].get("terrain") == "TileGranite"
              and brk[1].get("rect") == (19, 4, 2, 20),
              brk)
+        grass_spec = fs.specs.get("wk_whole_fire_grass")
+        grass_cells = set(grass_spec[1].get("at") or ()) if grass_spec else set()
+        want_far = {(x, z) for z in range(4, 24) for x in range(21, 24)}
+        case("wk_whole_fire stages control far grass strip over the full bank length (z 4..23)",
+             want_far <= grass_cells,
+             "missing=%s" % sorted(want_far - grass_cells)[:8])
     if "wk_red_sun" in W.MEMBERS:
         import wk_red_sun as WR
         import sc_red_sun as SR

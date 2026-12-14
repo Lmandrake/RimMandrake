@@ -148,7 +148,9 @@ namespace RimMandrake.Ignition
             long blobTicks = watch.ElapsedTicks;
             int flowVerts = 0;
             if (any)
-                for (int j = 0; j < 2; j++)
+                // Draw sheet 1 (darker crevice underside) before sheet 0 (lifted grey billow crests) so billow crests
+                // sit visibly on top of thick tar and fire plumes instead of being darkened over by the crevice pass.
+                for (int j = 1; j >= 0; j--)
                 {
                     LayerSubMesh fm = GetSubMesh(SheetMat(j));
                     AddSheet(fm, comp, own, w, altitude, j);

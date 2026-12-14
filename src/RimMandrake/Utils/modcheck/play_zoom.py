@@ -98,11 +98,19 @@ def _call(session, rect, root, fname):
     return session.call("rimworld/screenshot_cell_rect", **kw) or {}
 
 
+def _is_transient_timeout(r):
+    text = (str((r or {}).get("message") or "") + " " + str((r or {}).get("error") or "")).lower()
+    return "timed out" in text
+
+
 def _one(session, cal, rect, ppc, fname, fail):
     r = _call(session, rect, cal.k / ppc, fname)
     for attempt in (0, 1):
         got = measured_ppc(r)
         if not (r.get("success") and r.get("path")):
+            if attempt == 0 and _is_transient_timeout(r):
+                r = _call(session, rect, cal.k / ppc, fname)
+                continue
             raise fail(("UNMEASURED: play-zoom shot %s returned no image: %r" % (fname, dict(r)))[:300])
         if r.get("fullyVisible") is False:
             raise fail("UNMEASURED: play-zoom shot %s: rect %s not fully visible at rootSize %s"

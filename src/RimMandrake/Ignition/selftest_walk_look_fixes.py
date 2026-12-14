@@ -176,6 +176,10 @@ def check_walk_stage_prose():
     check("station2_plumes_names_lit_grass_fire_start_mark",
           "fire-start mark" in s2,
           s2)
+    check("station1_and_2_describe_ground_scorch_mark_and_unseen_tar_emitter",
+          ("scorch" in s1_low or "coal" in s1_low) and ("scorch" in s2 or "coal" in s2)
+          and ("unseen" in s2 or "invisible" in s2),
+          (s1_low, s2))
 
     s3 = by_name["Ash"]["look"].lower()
     check("station3_ash_names_bush_and_no_marked_stacks",
@@ -220,11 +224,19 @@ def check_tar_billow_contrast():
     crest = float(m_shift.group(1)) if m_shift else 0.0
     crevice = float(m_shift.group(2)) if m_shift else 0.0
     check("tar_flow_sheet_color_lifts_grey_billow_crests",
-          crest >= 0.14 and crevice >= 0.05,
-          "tar FlowSheetColor crest=+%.3f crevice=-%.3f, expected crest>=0.14 crevice>=0.05" % (crest, crevice))
+          crest >= 0.30 and crevice >= 0.08,
+          "tar FlowSheetColor crest=+%.3f crevice=-%.3f, expected crest>=0.30 crevice>=0.08" % (crest, crevice))
     check("smoke_paint_game_uses_flow_sheet_color",
           "RM_SmokePaint.FlowSheetColor(" in gtxt,
           "SmokePaint.cs AddSheet does not call RM_SmokePaint.FlowSheetColor")
+    mnb = re.search(r"NightBrightness\s*=\s*([0-9.]+)", ktxt)
+    nb = float(mnb.group(1)) if mnb else 0.0
+    check("smoke_paint_night_brightness_keeps_dawn_plumes_visible",
+          nb >= 0.55,
+          "RM_SmokePaint.NightBrightness=%.3f, expected >= 0.55 so dawn/night campfire & tar smoke stay readable" % nb)
+    check("smoke_paint_draws_crevice_sheet_before_crest_sheet",
+          re.search(r"for\s*\(\s*int\s+j\s*=\s*1\s*;\s*j\s*>=\s*0\s*;\s*j--\s*\)", gtxt) is not None,
+          "SmokePaint.cs Regenerate must draw sheet 1 (crevice) before sheet 0 (billow crest) so crests sit on top")
 
 
 def check_pawn_soot_head_and_animal():
@@ -283,14 +295,17 @@ def check_soot_wall_paint_colors():
     check("blast_skips_ash_filth_on_sooted_built_floors",
           "FloorTakesSoot" in btxt,
           "Blast.cs still spawns Filth_Ash blotches over built concrete floors that already take floor soot")
+    check("blast_skips_ash_filth_adjacent_to_sooted_built_floors",
+          "NearSootedFloor(" in btxt,
+          "Blast.cs must skip drawSize=3 Filth_Ash on cells adjacent to sooted built floors so clumps never bleed onto charred tiles")
 
 
 def check_campfire_and_ash_cover():
     atxt = open(AIR_GAME_CS, encoding="utf-8").read()
     mc = re.search(r"CampfireSmokePerStep\s*=\s*([0-9.]+)", atxt)
     check("campfire_smoke_per_step_paints_continuous_near_plume",
-          mc is not None and float(mc.group(1)) >= 0.55,
-          "CampfireSmokePerStep=%s, expected >= 0.55 so (6,6)/(7,6) exceed WispAlpha" % (mc and mc.group(1)))
+          mc is not None and float(mc.group(1)) >= 0.90,
+          "CampfireSmokePerStep=%s, expected >= 0.90 so the dawn campfire plume shows clearly over firelit soil" % (mc and mc.group(1)))
     ctxt = open(ASH_COVER_LOOK_CS, encoding="utf-8").read()
     check("ash_cover_texture_has_visible_granular_contrast",
           "void SubQuadUV(" in ctxt and "cinder" in ctxt and "fleck" in ctxt,
@@ -323,8 +338,8 @@ def check_ember_textures_no_border_wrap():
         mean_rb = sum((p[0] - p[2]) for p in sm_px) / float(max(1, len(sm_px)))
         max_sm_a = max((p[3] for p in sm_px), default=0)
         check("ember_smoke_streamer_is_warm_grey_brown_not_cold_blue_streak",
-              0.42 <= mean_lum <= 0.68 and mean_rb >= 18.0 and 110 <= max_sm_a <= 175,
-              "RM_EmberSmoke mean_lum=%.3f mean(R-B)=%.1f max_alpha=%d (want warm smoky grey-brown, R-B>=18, soft alpha 110..175)"
+              0.56 <= mean_lum <= 0.68 and mean_rb >= 18.0 and 110 <= max_sm_a <= 175,
+              "RM_EmberSmoke mean_lum=%.3f mean(R-B)=%.1f max_alpha=%d (want readable warm smoky grey-brown lum 0.56..0.68, R-B>=18, soft alpha 110..175)"
               % (mean_lum, mean_rb, max_sm_a))
         st_im = Image.open(os.path.join(td, "RM_EmberStreak.png")).convert("RGBA")
         max_st_a = max((p[3] for p in getattr(st_im, "get_flattened_data", st_im.getdata)()), default=0)
@@ -350,6 +365,20 @@ def check_ember_textures_no_border_wrap():
           msm is not None and float(msm.group(1)) <= 0.25 and "flown" in ctxt,
           "SmokeMinLength=%s has_flown_clamp=%s (want <=0.25f and flight-distance clamp so sparks never poke upwind past flames)"
           % (msm and msm.group(1), "flown" in ctxt))
+    mbl = re.search(r"BaseLift\s*=\s*([0-9.]+)f", ctxt)
+    mnb_e = re.search(r"EmberSmokeNightBrightness\s*=\s*([0-9.]+)f", ctxt)
+    msmax = re.search(r"maxSmoke\s*=\s*Mathf\.Clamp\([^,]+,\s*([0-9.]+)f,\s*([0-9.]+)f\)", ctxt)
+    check("ember_draw_lifts_above_flames_and_clears_active_fires",
+          mbl is not None and float(mbl.group(1)) >= 0.30
+          and mht is not None and float(mht.group(1)) >= 0.45
+          and "ClearActiveFlames(" in ctxt,
+          "BaseLift=%s HeightToScreen=%s has_ClearActiveFlames=%s"
+          % (mbl and mbl.group(1), mht and mht.group(1), "ClearActiveFlames(" in ctxt))
+    check("ember_smoke_keeps_firelit_night_brightness_and_visible_trail",
+          mnb_e is not None and float(mnb_e.group(1)) >= 0.65
+          and msmax is not None and float(msmax.group(1)) >= 0.38 and float(msmax.group(2)) >= 0.55,
+          "EmberSmokeNightBrightness=%s maxSmoke_bounds=%s"
+          % (mnb_e and mnb_e.group(1), msmax and (msmax.group(1), msmax.group(2))))
 
 
 def check_fire_start_mark_organic():
@@ -397,6 +426,17 @@ def check_fire_start_mark_organic():
                   border_a == 0 and 0.155 <= share <= 0.24 and core_share <= 0.12,
                   "border_alpha=%d ember_share=%.3f core_ember_share=%.3f (want organic coal bed 0.155..0.24, hollow core <=0.12)"
                   % (border_a, share, core_share))
+            ember_rgb = [(px[x, y][0], px[x, y][1], px[x, y][2])
+                         for y in range(h) for x in range(w)
+                         if px[x, y][3] / 255.0 >= 0.5
+                         and colorsys.rgb_to_hsv(px[x, y][0] / 255.0, px[x, y][1] / 255.0, px[x, y][2] / 255.0)[1] >= 0.5
+                         and colorsys.rgb_to_hsv(px[x, y][0] / 255.0, px[x, y][1] / 255.0, px[x, y][2] / 255.0)[2] >= 0.6]
+            max_r = max((p[0] for p in ember_rgb), default=255)
+            mean_g = sum(p[1] for p in ember_rgb) / float(max(1, len(ember_rgb)))
+            check("fire_start_mark_uses_muted_deep_red_coals_not_bright_orange_starburst",
+                  bool(ember_rgb) and max_r <= 185 and mean_g <= 78.0,
+                  "ember max_r=%d mean_g=%.1f (want muted deep-red coals max_r<=185, mean_g<=78 so it never merges with bright flames)"
+                  % (max_r, mean_g))
     mark_root = ET.parse(MARK_XML).getroot()
     ds = (mark_root.findtext("ThingDef/graphicData/drawSize") or "").strip().strip("()")
     dims = [float(p.strip()) for p in ds.split(",")[:2]] if ds else [1.0, 1.0]

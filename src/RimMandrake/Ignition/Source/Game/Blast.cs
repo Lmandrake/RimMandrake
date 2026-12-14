@@ -46,6 +46,20 @@ namespace RimMandrake.Ignition
             return floor != null && RM_SootKernel.FloorTakesSoot(floor.IsFloor, floor.IsRoad, floor.IsWater);
         }
 
+        /// <summary>Vanilla Filth_Ash has drawSize 3 (Graphic_Cluster spreads ~1 cell onto neighbours). Skip spawning
+        /// Filth_Ash on or adjacent to built floors that already wear floor soot paint so light-grey ash blotches never
+        /// bleed across the edges of charred concrete tiles (walk_look_arrival_1, Station 6 Blast).</summary>
+        private bool NearSootedFloor(IntVec3 c)
+        {
+            for (int dz = -1; dz <= 1; dz++)
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    var n = new IntVec3(c.x + dx, 0, c.z + dz);
+                    if (n.InBounds(map) && FloorTakesSootAt(n)) return true;
+                }
+            return false;
+        }
+
         /// <summary>The public AirWave entry: a blast at `center` of `radius`, hot or harmless, with its event identity.
         /// Returns true when it left an aftermath (hot, on, and not seen before).</summary>
         public bool SubmitBlast(BlastNotice n)
@@ -65,7 +79,7 @@ namespace RimMandrake.Ignition
                 var c = new IntVec3(bc.X, 0, bc.Y);
                 int i = Idx(c);
                 sootDepth[i] += (float)RM_BlastAftermathKernel.Soot(bc.Strength);
-                if (sootDepth[i] >= SootVisibleDepth && !FloorTakesSootAt(c) && c.GetFirstThing(map, ThingDefOf.Filth_Ash) == null)
+                if (sootDepth[i] >= SootVisibleDepth && !NearSootedFloor(c) && c.GetFirstThing(map, ThingDefOf.Filth_Ash) == null)
                     FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_Ash);
                 List<Thing> things = c.GetThingList(map);
                 for (int k = 0; k < things.Count; k++)
@@ -118,7 +132,7 @@ namespace RimMandrake.Ignition
             {
                 int i = Idx(c);
                 sootDepth[i] += (float)RM_BlastAftermathKernel.Soot(RM_BlastAftermathKernel.FlashStrength * 0.5);
-                if (sootDepth[i] >= SootVisibleDepth && !FloorTakesSootAt(c) && c.GetFirstThing(map, ThingDefOf.Filth_Ash) == null)
+                if (sootDepth[i] >= SootVisibleDepth && !NearSootedFloor(c) && c.GetFirstThing(map, ThingDefOf.Filth_Ash) == null)
                     FilthMaker.TryMakeFilth(c, map, ThingDefOf.Filth_Ash);
                 bool fuel = CanIgnite(c) || ThingFuelCanLight(c);
                 if (RM_BlastAftermathKernel.Ignites(RM_BlastAftermathKernel.FlashStrength, fuel) && TryIgnite(c, cause ?? "flash"))

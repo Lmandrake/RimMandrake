@@ -217,13 +217,14 @@ namespace RimMandrake.Ignition
                 Vector3 launchAt = DrawPoint(embers.TrailPosition(fl, t, Math.Max(0, t - fl.LaunchedTick), over));
                 float flown = Vector3.Distance(headAt, launchAt);
                 float maxTail = Mathf.Clamp(flown * 0.50f, TailMinLength, 0.34f);
-                float maxSmoke = Mathf.Clamp(flown * 0.65f, SmokeMinLength, 0.44f);
-                // Separate co-launched embers gently within a cell and nudge slightly downwind/upward so sparks emerge
-                // clear of the flame instead of projecting upwind behind it.
+                float maxSmoke = Mathf.Clamp(0.42f + flown * 0.65f, 0.42f, 0.66f);
+                // Separate co-launched embers gently within a cell and lift slightly upward/downwind so sparks rise
+                // cleanly above active flames rather than sitting over or under a flame body.
                 uint h = unchecked((uint)fl.Serial * 2654435761u);
                 float jx = (((h & 0xFFu) / 255f) - 0.5f) * 0.22f;
-                float jz = ((((h >> 8) & 0xFFu) / 255f) - 0.5f) * 0.18f;
+                float jz = 0.04f + ((((h >> 8) & 0xFFu) / 255f) * 0.14f);
                 var sep = new Vector3(jx, 0f, jz);
+                Vector3 fallbackDir = new Vector3(0f, 0f, 1f);
                 if (over.Strength > 0.05)
                 {
                     Vector3 flow = new Vector3((float)(over.Vx / over.Strength), 0f, (float)(over.Vy / over.Strength) + 0.55f);
@@ -231,12 +232,13 @@ namespace RimMandrake.Ignition
                     if (flowMag > 0.001f)
                     {
                         Vector3 flowDir = flow / flowMag;
+                        fallbackDir = flowDir;
                         sep += flowDir * 0.08f;
                         headAt += sep;
                         tailAt += sep;
                         smokeAt += sep;
                         tailAt = Vector3.Lerp(tailAt, headAt - flowDir * maxTail, 0.70f);
-                        smokeAt = Vector3.Lerp(smokeAt, headAt - flowDir * maxSmoke, 0.70f);
+                        smokeAt = Vector3.Lerp(smokeAt, headAt - flowDir * maxSmoke, 0.80f);
                     }
                     else
                     {
@@ -251,11 +253,23 @@ namespace RimMandrake.Ignition
                     tailAt += sep;
                     smokeAt += sep;
                 }
-                // Strictly bound both trailing endpoints to maxTail / maxSmoke so no streak ever overruns its flame.
+                // Keep every rising ember clear of its source flame and any adjacent active flame sprite so ember dots
+                // rise above flames instead of pasting over or sitting under a flame (walk_look_arrival_1, St 1 & 2).
+                Vector3 cleared = ClearActiveFlames(map, headAt, fl.Source);
+                float liftDelta = cleared.z - headAt.z;
+                if (liftDelta > 0f)
+                {
+                    headAt.z += liftDelta;
+                    tailAt.z += liftDelta;
+                    smokeAt.z += liftDelta;
+                }
+                // Bound trailing endpoints and guarantee a readable short wispy smoke trail behind every rising spark.
                 Vector3 tailVec = headAt - tailAt;
                 if (tailVec.magnitude > maxTail) tailAt = headAt - tailVec.normalized * maxTail;
                 Vector3 smokeVec = headAt - smokeAt;
-                if (smokeVec.magnitude > maxSmoke) smokeAt = headAt - smokeVec.normalized * maxSmoke;
+                float smokeLen = smokeVec.magnitude;
+                if (smokeLen < 0.42f) smokeAt = headAt - (smokeLen > 0.001f ? smokeVec / smokeLen : fallbackDir) * 0.42f;
+                else if (smokeLen > maxSmoke) smokeAt = headAt - (smokeVec / smokeLen) * maxSmoke;
                 AddStreak(glowMatrices[SmokePicture], smokeAt, headAt, SmokeWidth, SmokeMinLength, SmokeAlt);
                 AddStreak(glowMatrices[TailPicture], tailAt, headAt, TailWidth, TailMinLength, TailAlt);
                 glowMatrices[HeadPicture].Add(Matrix4x4.TRS(new Vector3(headAt.x, HeadAlt, headAt.z), Quaternion.identity,
@@ -270,9 +284,30 @@ namespace RimMandrake.Ignition
             }
         }
 
-        /// <summary>Where a flight point draws: its cell centre, lifted up the screen by its height.</summary>
+        /// <summary>Where a flight point draws: its cell centre, lifted above the flame tip by BaseLift plus its height.</summary>
         private static Vector3 DrawPoint(EmberPosition p) =>
-            new Vector3((float)p.X + 0.5f, 0f, (float)p.Y + 0.5f + (float)p.Height * HeightToScreen);
+            new Vector3((float)p.X + 0.5f, 0f, (float)p.Y + 0.5f + BaseLift + (float)p.Height * HeightToScreen);
+
+        /// <summary>Nudge a rising ember head clear of its source flame and any adjacent burning cell's flame body so no
+        /// glowing ember dot looks pasted over or stuck underneath an active teardrop flame.</summary>
+        private static Vector3 ClearActiveFlames(Map map, Vector3 head, Cell2 source)
+        {
+            if (Mathf.Abs(head.x - (source.X + 0.5f)) < 0.45f && head.z < source.Y + 0.88f)
+                head.z = source.Y + 0.88f;
+            RM_IgnitionMapComponent comp = RM_IgnitionMapComponent.Of(map);
+            bool[] active = comp?.fireNow;
+            if (active == null) return head;
+            int gx = Mathf.FloorToInt(head.x), gz = Mathf.FloorToInt(head.z);
+            for (int dz = -1; dz <= 1; dz++)
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    int cx = gx + dx, cz = gz + dz;
+                    if (!comp.InBounds(cx, cz) || !active[comp.Idx(cx, cz)]) continue;
+                    if (Mathf.Abs(head.x - (cx + 0.5f)) < 0.36f && head.z > cz + 0.10f && head.z < cz + 0.88f)
+                        head.z = cz + 0.90f;
+                }
+            return head;
+        }
 
         /// <summary>A streak picture from <paramref name="tail"/> to <paramref name="head"/>: the picture's bright right end
         /// sits at the head, its length is the distance flown (never under <paramref name="minLength"/>; a flight that has
@@ -289,10 +324,12 @@ namespace RimMandrake.Ignition
             into.Add(Matrix4x4.TRS(centre, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(length, 1f, width)));
         }
 
-        /// <summary>How far up the screen one unit of flight height draws (the flight rises toward the top of the view).</summary>
-        private const float HeightToScreen = 0.32f;
+        /// <summary>How far up the screen an ember starts above its flame tip and rises per unit of flight height.</summary>
+        private const float BaseLift = 0.34f;
+        private const float HeightToScreen = 0.50f;
+        private const float EmberSmokeNightBrightness = 0.72f;
         private const int TailTicks = 10, SmokeTicks = 36;
-        private const float HeadSize = 0.24f, TailWidth = 0.14f, SmokeWidth = 0.34f, TailMinLength = 0.14f, SmokeMinLength = 0.18f;
+        private const float HeadSize = 0.24f, TailWidth = 0.14f, SmokeWidth = 0.36f, TailMinLength = 0.14f, SmokeMinLength = 0.24f;
         private const int SmokePicture = 0, TailPicture = 1, HeadPicture = 2, Pictures = 3;
         private static readonly float SmokeAlt = AltitudeLayer.MoteOverhead.AltitudeFor();
         private static readonly float TailAlt = AltitudeLayer.MoteOverhead.AltitudeFor() + 0.01f;
@@ -309,10 +346,11 @@ namespace RimMandrake.Ignition
             MaterialPool.MatFrom("Things/Mote/RM_EmberHead", ShaderDatabase.MoteGlow, Color.white),
         };
 
-        /// <summary>Dim the ember smoke streamers to the sky's glow, matching SectionLayer_RMSmoke.SetBrightness.</summary>
+        /// <summary>Dim the ember smoke streamers gently at night while keeping a fire-lit brightness floor
+        /// (EmberSmokeNightBrightness) so wispy smoke trails behind glowing sparks stay readable over dawn firelight.</summary>
         public static void SetEmberSmokeBrightness(float skyGlow)
         {
-            float b = (float)RM_SmokePaint.Brightness(skyGlow);
+            float b = Mathf.Lerp(EmberSmokeNightBrightness, 1f, Mathf.Clamp01(skyGlow));
             if (Mathf.Abs(b - emberSmokeBrightness) < 0.01f) return;
             emberSmokeBrightness = b;
             if (EmberMat[SmokePicture] != null) EmberMat[SmokePicture].color = new Color(b, b, b, 1f);

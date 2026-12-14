@@ -19,9 +19,11 @@ BAR, SCENE, FEATURE = "blast_show_soot_on_things", "wk_blast", None
 STATION = SRC.STATION
 BLAST_AT = 570
 # 4 x 4 PavedTile (concrete tiles, renderPrecedence 230 with crisp tile seams) north-east of the shed's NE corner:
-# extends north past the blast soot edge so the south rows are charred dark, the middle row is smudged lighter, and
-# the far north row stays clean unpainted concrete grey (walk_look_arrival_1.json, 2026-12-14).
-FLOOR_RECT = (10, 15, 4, 4)
+# z 16..19 (world z 73..76) puts row 1 (z 16) in charred reach (d 3.0..3.6), rows 2-3 (z 17..18) in smudged reach
+# (d 4.0..5.4), and row 4 (z 19, d >= 6.0) outside the radius-6 blast as clean unpainted concrete grey
+# (walk_look_arrival_1.json, Run 5).
+FLOOR_RECT = (10, 16, 4, 4)
+FLOOR_CELL = (11, 16)
 
 
 def contract():
@@ -49,7 +51,7 @@ def collect(s, rd):
     c.to(BLAST_AT)
     s.act.place("RM_IgnitionFixture_HotBlastRadiusSix", rd.at(SRC.B))
     c.to(BLAST_AT + 30)
-    for name, cell in (("wall_facing", SRC.WALL_FACING), ("wall_far", SRC.WALL_FAR), ("floor", SRC.FLOOR)):
+    for name, cell in (("wall_facing", SRC.WALL_FACING), ("wall_far", SRC.WALL_FAR), ("floor", FLOOR_CELL)):
         rd.map_field("diag.sootlevel." + name, "sootLevel", cell)
     for name in ("sooted", "far", "animal"):
         SRC.pawn_soot(rd, "diag.pawnsoot." + name, name)

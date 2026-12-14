@@ -20,6 +20,7 @@ import walk_v020 as V  # noqa: E402
 BAR, SCENE, FEATURE = "whole_fire", "wk_whole_fire", None
 STATION = SRC.STATION
 BREAK_RECT = (19, 4, 2, 20)   # x 19..20, z 4..23: covers the full north-south extent of BANK
+FAR_FULL = [(x, z) for z in range(4, 24) for x in range(21, 24)]   # x 21..23, z 4..23: full-length control strip matching BANK and BREAK_RECT
 
 
 def contract():
@@ -29,7 +30,7 @@ def contract():
 
 def collect(s, rd):
     things = {
-        "grass": dict(thing="Plant_Grass", at=SRC.BANK + SRC.FAR),
+        "grass": dict(thing="Plant_Grass", at=SRC.BANK + FAR_FULL),
         "home_clear": dict(thing="RM_IgnitionFixture_OutsideHome", at=SRC.HOME_CLEAR),
         "walls_a": dict(thing="Wall", at=SRC.WALLS_A, stuff="BlocksGranite"),
         "walls_b": dict(thing="Wall", at=SRC.WALLS_B, stuff="BlocksGranite"),

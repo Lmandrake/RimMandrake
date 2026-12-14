@@ -30,8 +30,9 @@ namespace RimMandrake.Ignition
         /// <summary>The render queue of the painted smoke: after the lighting overlay (3100) and the red-sun tint
         /// (RM_SkyKernel.GroundTintQueue), under the fog of war (3175).</summary>
         public const int RenderQueue = 3150;
-        /// <summary>The faintest the smoke gets in the dark (the darkness of a night with no light).</summary>
-        public const double NightBrightness = 0.22;
+        /// <summary>The faintest the smoke gets in the dark (keeps dawn/dusk campfire, grass and tar plumes readable
+        /// against firelit and unlit soil instead of collapsing to dirt luminance).</summary>
+        public const double NightBrightness = 0.62;
         /// <summary>How far one cloud quad reaches past its own cell, at most (grow + offset): under one cell.</summary>
         public const double MaxReach = 0.8;
 
@@ -144,7 +145,7 @@ namespace RimMandrake.Ignition
             ColorOf(material, out r, out g, out b);
             bool tar = material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Tar);
             bool weather = material == RM_SmokeMaterialSurface.Ordinal(SmokeMaterialKind.Weather);
-            double shift = layer <= 0 ? (tar ? 0.18 : weather ? 0.05 : 0.09) : -(tar ? 0.08 : weather ? 0.05 : 0.08);
+            double shift = layer <= 0 ? (tar ? 0.34 : weather ? 0.06 : 0.16) : -(tar ? 0.10 : weather ? 0.05 : 0.06);
             r = Math.Max(0.0, Math.Min(1.0, r + shift));
             g = Math.Max(0.0, Math.Min(1.0, g + shift));
             b = Math.Max(0.0, Math.Min(1.0, b + shift));

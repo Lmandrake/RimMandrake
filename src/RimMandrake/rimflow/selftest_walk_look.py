@@ -762,6 +762,45 @@ def t_a_tile_is_one_shot():
               fit == (11, 5) and path.endswith("close_tile.png") and abs(asked3[-1][5] - WL.CAPTURE_PPC) < 1,
               "fit=%s result=%s asked=%s" % (fit, path, asked3))
 
+        # Transient 5000ms RimBridge main-thread timeout on 1 of 665 tiles (Ignition walk look arrival 1, Ash storm
+        # t27_x25_z116) must retry once rather than dropping the tile as absent; non-timeout errors still fail at once.
+        timeout_calls = []
+        base_to = _screen_call([], shots, wide=1280 / 96, current_root=12)
+
+        def timeout_once(tool, **kw):
+            if tool == "rimworld/screenshot_cell_rect":
+                timeout_calls.append(kw.get("fileName"))
+                if len(timeout_calls) == 1:
+                    return {"success": False, "message": "Timed out waiting for main-thread work after 5000ms."}
+            return base_to(tool, **kw)
+
+        try:
+            retry_path = PZ.shoot(WS._Session(timeout_once), cal, (16, 30, 8, 3), 1, WL.CAPTURE_PPC,
+                                  "retry_tile", Fail, one_shot=True)
+            retry_err = None
+        except Fail as e:
+            retry_path, retry_err = None, str(e)
+        check("a_transient_timeout_on_one_tile_is_retried_once",
+              retry_err is None and retry_path and retry_path.endswith("retry_tile.png") and len(timeout_calls) == 2,
+              "path=%r err=%r calls=%s" % (retry_path, retry_err, timeout_calls))
+
+        non_timeout_calls = []
+
+        def hard_fail(tool, **kw):
+            if tool == "rimworld/screenshot_cell_rect":
+                non_timeout_calls.append(kw.get("fileName"))
+                return {"success": False, "message": "bridge disconnected"}
+            return base_to(tool, **kw)
+
+        try:
+            PZ.shoot(WS._Session(hard_fail), cal, (16, 30, 8, 3), 1, WL.CAPTURE_PPC, "hard_tile", Fail, one_shot=True)
+            hard_err = None
+        except Fail as e:
+            hard_err = str(e)
+        check("a_non_timeout_tile_failure_stops_without_retrying",
+              hard_err is not None and "bridge disconnected" in hard_err and len(non_timeout_calls) == 1,
+              "err=%r calls=%s" % (hard_err, non_timeout_calls))
+
         clipped = {"fullyVisible": False, "appliedRootSize": 12,
                    "clipRect": {"width": 1280, "height": 720}, "paddedRect": {"width": 14, "height": 11}}
         cal = PZ.Calibration()

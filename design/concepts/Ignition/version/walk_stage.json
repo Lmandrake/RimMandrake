@@ -34,7 +34,7 @@
       "bars": [
         "whole_fire"
       ],
-      "look": "A young green grass bank (x 117..131) lit at (121, 12) burns east toward a full-length granite tile firebreak (x 132..133), with a control far grass strip beyond the break (x 134..136) that stays unlit to prove the break holds; the origin cell carries a fire-start mark ('Lit by order (...)'), a few glowing embers with short wispy smoke trails rise from the active flames, and the wind turns north about 900 ticks after this save. Watch the front turn, pull the crew waiting at (123, 26) and (125, 26) into a refuge (A: near granite door on its west wall; B: solid west wall, door on its far east wall), and watch the point ash fall emitted at (148, 15) drift east with the wind (depositing grey ash across (149, 15) eastward) then turn north to bury the loose steel stack at (148, 18) for you to sweep after the fall ends.",
+      "look": "A young green grass bank (x 117..131) lit at (121, 12) burns east toward a full-length granite tile firebreak (x 132..133), with a control far grass strip beyond the break (x 134..136) that stays unlit to prove the break holds; the origin cell carries a fire-start mark (a dark scorched ember-coal ring on the ground with its 'Lit by order (...)' caption), a few glowing embers with short wispy smoke trails rise from the active flames, and the wind turns north about 900 ticks after this save. Watch the front turn, pull the crew waiting at (123, 26) and (125, 26) into a refuge (A: near granite door on its west wall; B: solid west wall, door on its far east wall), and watch the point ash fall emitted at (148, 15) drift east with the wind (depositing grey ash across (149, 15) eastward) then turn north to bury the loose steel stack at (148, 18) for you to sweep after the fall ends.",
       "holds": [
         "Door"
       ],
@@ -52,7 +52,7 @@
         "plumes",
         "shelter"
       ],
-      "look": "A campfire plume at (6, 6); tar smoke at (21, 6) and a lit grass patch at (21, 13) (carrying its fire-start mark 'Lit by order (...)' once it spreads) at matched distance; weather banks at (21, 28) and (21, 20) in front of an open and a shut room. Tell thin grass smoke from the dense tar bank and follow the smoke as the wind turns.",
+      "look": "A campfire plume at (6, 6); tar smoke emitted from an unseen test emitter at (21, 6) and a lit grass patch at (21, 13) (carrying its fire-start mark: a dark scorched ember-coal ring on the ground with its 'Lit by order (...)' caption once it spreads) at matched distance; weather banks at (21, 28) and (21, 20) in front of an open and a shut room. Tell thin grass smoke from the dense tar bank and follow the smoke as the wind turns.",
       "holds": [
         "RM_IgnitionFixture_TarSmoke"
       ],

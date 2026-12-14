@@ -120,12 +120,13 @@ def smoke(w=256, h=64, seed=11):
                     puff = max(puff, (1.0 - dd * dd) ** 1.5 * (0.40 + 0.60 * t))
             a = min(1.0, (body * 0.58 + puff * 0.78) * env_x * y_bell)
             if a > 0.0:
-                # Warm smoky grey-brown (R ~ 138..168, G ~ 116..142, B ~ 94..116): R - B >= 42 eliminates cold blue cast
+                # Bright warm smoky grey-brown (R ~ 166..196, G ~ 144..172, B ~ 118..144): R - B >= 46 keeps warm soot
+                # hue (no cold blue cast) while reading clearly over dawn soil and orange firelight.
                 mix = 0.35 * (1.0 - t) + 0.65 * puff
-                r = int(lerp(138, 168, mix))
-                g = int(lerp(116, 142, mix))
-                b = int(lerp(94, 116, mix))
-                px[x, y] = (r, g, b, int(a * 160))
+                r = int(lerp(166, 196, mix))
+                g = int(lerp(144, 172, mix))
+                b = int(lerp(118, 144, mix))
+                px[x, y] = (r, g, b, int(a * 172))
     return _clear_border(img.filter(ImageFilter.GaussianBlur(1.8)), 2)
 
 

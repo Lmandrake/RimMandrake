@@ -71,27 +71,27 @@ def build():
             if scorch <= 0.01:
                 continue
 
-            # Organic dark charred ground bed with fractured smoldering coal fissures (r ~ 0.36..0.64):
-            # broken into irregular ember patches by FBM cracks so it reads as charred earth and glowing coals
-            # rather than a continuous stuck-on orange-red target ring around live flames (walk_look_arrival_1, St 2).
-            ring_dist = abs(rr - 0.55)
-            ring_band = _smooth(1.0 - ring_dist / 0.27)
-            # Strong angular/organic charcoal breaks so the scorch has dark soot gaps between glowing coal cracks
-            cracks = 0.44 + 0.56 * _smooth((n_coal - 0.18) / 0.34)
-            inner_fade = _smooth((rr - 0.26) / 0.14)
-            flecks = _smooth((0.84 - rr) / 0.18) * inner_fade * _smooth((n_fine - 0.54) / 0.22) * 0.90
+            # Organic dark charred ground bed with fractured smoldering deep-red coal fissures (r ~ 0.36..0.66):
+            # deep rust-red coals on charred charcoal soot read unmistakably as a ground scorch mark beneath live
+            # flames rather than merging into a bright orange starburst flame (walk_look_arrival_1, St 1 & 2).
+            ring_dist = abs(rr - 0.56)
+            ring_band = _smooth(1.0 - ring_dist / 0.30)
+            cracks = 0.60 + 0.40 * _smooth((n_coal - 0.14) / 0.26)
+            inner_fade = _smooth((rr - 0.24) / 0.12)
+            flecks = _smooth((0.86 - rr) / 0.18) * inner_fade * _smooth((n_fine - 0.48) / 0.20) * 0.96
 
             ember = _clamp(max(ring_band * cracks * inner_fade, flecks))
             # Dark charred soot ground beneath the coals, fading smoothly into soil at outer edge and center
-            center_soot = _smooth((0.86 - rr) / 0.26) * (0.34 + 0.22 * n_coal)
-            alpha = _clamp(max(center_soot * scorch, ember * 0.86))
+            center_soot = _smooth((0.86 - rr) / 0.26) * (0.44 + 0.22 * n_coal)
+            alpha = _clamp(max(center_soot * scorch, ember * 0.90))
             if alpha <= 0.01:
                 continue
 
-            # Deep charred charcoal soot (28, 22, 19) warming into smoldering ember-coal (214, 94, 22)
-            cr = 28 + (214 - 28) * ember
-            cg = 22 + (94 - 22) * ember
-            cb = 19 + (22 - 19) * ember
+            # Deep charred charcoal soot (22, 18, 16) warming into muted deep-red smoldering coals (182, 56, 24)
+            # (HSV v ~ 0.71 >= 0.60, s ~ 0.87 >= 0.50, hue ~ 12 deg; never bright flame-orange).
+            cr = 22 + (182 - 22) * ember
+            cg = 18 + (56 - 18) * ember
+            cb = 16 + (24 - 16) * ember
             px[x, y] = (int(_clamp(cr, 0, 255)), int(_clamp(cg, 0, 255)), int(_clamp(cb, 0, 255)),
                         int(_clamp(alpha * 255, 0, 255)))
 
