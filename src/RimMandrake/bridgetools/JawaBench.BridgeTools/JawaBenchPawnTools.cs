@@ -631,43 +631,50 @@ namespace JawaBench.BridgeTools
                     return null;
                 };
 
+                HeadTypeDef newHead = null;
                 if (!string.IsNullOrEmpty(headType))
                 {
-                    var hd = DefDatabase<HeadTypeDef>.GetNamedSilentFail(headType.Trim());
-                    if (hd == null) return Fail("No HeadTypeDef '" + headType + "'.", DefSuggestions<HeadTypeDef>(headType));
-                    p.story.headType = hd; changed.Add("headType");
+                    newHead = DefDatabase<HeadTypeDef>.GetNamedSilentFail(headType.Trim());
+                    if (newHead == null) return Fail("No HeadTypeDef '" + headType + "'.", DefSuggestions<HeadTypeDef>(headType));
                 }
+                BodyTypeDef newBody = null;
                 if (!string.IsNullOrEmpty(bodyType))
                 {
-                    var bd = DefDatabase<BodyTypeDef>.GetNamedSilentFail(bodyType.Trim());
-                    if (bd == null) return Fail("No BodyTypeDef '" + bodyType + "'.", DefSuggestions<BodyTypeDef>(bodyType));
-                    p.story.bodyType = bd; changed.Add("bodyType");
+                    newBody = DefDatabase<BodyTypeDef>.GetNamedSilentFail(bodyType.Trim());
+                    if (newBody == null) return Fail("No BodyTypeDef '" + bodyType + "'.", DefSuggestions<BodyTypeDef>(bodyType));
                 }
+                HairDef newHair = null;
                 if (!string.IsNullOrEmpty(hair))
                 {
-                    var hd = DefDatabase<HairDef>.GetNamedSilentFail(hair.Trim());
-                    if (hd == null) return Fail("No HairDef '" + hair + "'.", DefSuggestions<HairDef>(hair));
-                    p.story.hairDef = hd; changed.Add("hair");
+                    newHair = DefDatabase<HairDef>.GetNamedSilentFail(hair.Trim());
+                    if (newHair == null) return Fail("No HairDef '" + hair + "'.", DefSuggestions<HairDef>(hair));
                 }
+                BeardDef newBeard = null;
                 if (!string.IsNullOrEmpty(beard))
                 {
                     if (p.style == null) return Fail("Pawn has no style tracker.");
-                    var bd = DefDatabase<BeardDef>.GetNamedSilentFail(beard.Trim());
-                    if (bd == null) return Fail("No BeardDef '" + beard + "'.", DefSuggestions<BeardDef>(beard));
-                    p.style.beardDef = bd; changed.Add("beard");
+                    newBeard = DefDatabase<BeardDef>.GetNamedSilentFail(beard.Trim());
+                    if (newBeard == null) return Fail("No BeardDef '" + beard + "'.", DefSuggestions<BeardDef>(beard));
                 }
+                Color? hairColorValue = null;
                 if (!string.IsNullOrEmpty(hairColor))
                 {
-                    var c = parseCol(hairColor);
-                    if (c == null) return Fail("hairColor must be 'r,g,b' with 0-1 floats.");
-                    p.story.HairColor = c.Value; changed.Add("hairColor");
+                    hairColorValue = parseCol(hairColor);
+                    if (hairColorValue == null) return Fail("hairColor must be 'r,g,b' with 0-1 floats.");
                 }
+                Color? skinColorValue = null;
                 if (!string.IsNullOrEmpty(skinColor))
                 {
-                    var c = parseCol(skinColor);
-                    if (c == null) return Fail("skinColor must be 'r,g,b' with 0-1 floats.");
-                    p.story.skinColorOverride = c.Value; changed.Add("skinColorOverride");
+                    skinColorValue = parseCol(skinColor);
+                    if (skinColorValue == null) return Fail("skinColor must be 'r,g,b' with 0-1 floats.");
                 }
+
+                if (newHead != null) { p.story.headType = newHead; changed.Add("headType"); }
+                if (newBody != null) { p.story.bodyType = newBody; changed.Add("bodyType"); }
+                if (newHair != null) { p.story.hairDef = newHair; changed.Add("hair"); }
+                if (newBeard != null) { p.style.beardDef = newBeard; changed.Add("beard"); }
+                if (hairColorValue.HasValue) { p.story.HairColor = hairColorValue.Value; changed.Add("hairColor"); }
+                if (skinColorValue.HasValue) { p.story.skinColorOverride = skinColorValue.Value; changed.Add("skinColorOverride"); }
 
                 if (changed.Count == 0) return Fail("Nothing to change.");
 

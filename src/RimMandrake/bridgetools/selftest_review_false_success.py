@@ -146,7 +146,7 @@ class EngineRefusalIsNotSuccess(unittest.TestCase):
         self.assertIn('success = resurrected && !target.Dead,', tool('jawa/pawn_resurrect', 'NeedsTools'))
 
     def test_force_incapacitate_success_is_the_wanted_state(self):
-        self.assertIn('success = A == "downed" ? (p.Downed || p.Dead) : p.Dead,', tool('jawa/pawn_force_incapacitate', 'NeedsTools'))
+        self.assertIn('success = A == "downed" ? (p.Downed && !p.Dead) : p.Dead,', tool('jawa/pawn_force_incapacitate', 'NeedsTools'))
 
     def test_force_mental_break(self):
         self.assertIn('success = started,', tool('jawa/pawn_force_mental_break', 'NeedsTools'))
@@ -292,8 +292,91 @@ class ProcessorDryRun(unittest.TestCase):
         self.assertIn('wouldAdd', body)
 
 
+class FreshReadRegressions(unittest.TestCase):
+    def test_campaign_audit_refusals_reach_report_and_headline(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        import sys
+        import tempfile
+        from unittest.mock import MagicMock, patch
+
+        utils = Path(__file__).resolve().parents[1] / 'Utils'
+        with patch.object(sys, 'path', [str(utils), *sys.path]):
+            import first_light
+
+        audits = {
+            'jawa/pawnkind_audit': 'Pawn kind audit refused',
+            'jawa/texture_audit': 'Texture audit refused',
+            'jawa/world_lint': 'World lint refused',
+        }
+
+        def reply(name, args):
+            if name in audits:
+                return {'success': False, 'message': audits[name]}
+            if name == 'rimworld/get_game_info':
+                return {'status': 'game_loaded'}
+            return {}
+
+        bridge = MagicMock()
+        bridge.__enter__.return_value = bridge
+        bridge.call.side_effect = reply
+        bridge._request.return_value = {
+            'tools': [{'name': f'jawa/tool_{i}'} for i in range(first_light.EXPECT_JAWA_AT_LEAST)]
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / 'report.md'
+            player_log = Path(directory) / 'Player.log'
+            player_log.touch()
+            stdout = StringIO()
+            with patch.multiple(first_light, PLAYER_LOG=player_log, TILES_CSV=report,
+                                RimBridge=MagicMock(return_value=bridge),
+                                resolve_endpoint=lambda: ('localhost', 1, 'token')), \
+                    patch.object(sys, 'argv', ['first_light', '--report', str(report)]), redirect_stdout(stdout):
+                self.assertEqual(first_light.main(), 0)
+            for message in audits.values():
+                self.assertIn(message, report.read_text(encoding='utf-8'))
+                self.assertIn(message, stdout.getvalue())
+            self.assertNotIn('nothing flagged', stdout.getvalue())
+
+    def test_existing_deepfire_designation_is_reported(self):
+        body = tool('deepfire/designate', 'DeepfireTools')
+        self.assertRegex(body, r'alreadyDesignated = true, designated = true')
+
+    def test_queued_bill_cannot_succeed_with_previous_bill_running(self):
+        body = source('JobTools').split('Task<object> DoBillNow(', 1)[1].split('[Tool(', 1)[0]
+        self.assertIn('issuedJobId = job.loadID;', body)
+        self.assertIn('currentJob?.loadID == issuedJobId', body)
+        self.assertIn('success = accepted && nowRunningRequested && billOnJob != null && afterJobBillRecipe == billOnJob,', body)
+
+    def test_appearance_validates_skin_before_hair_write(self):
+        body = tool('jawa/set_pawn_appearance', 'PawnTools')
+        self.assertLess(body.index('return Fail("skinColor must'), body.index('p.story.hairDef ='))
+
+    def test_thing_props_validates_style_before_hp_write(self):
+        body = tool('jawa/set_thing_props', 'StorytellerTools2')
+        self.assertLess(body.index('return Fail("No ThingStyleDef'), body.index('t.HitPoints ='))
+
+    def test_tap_entry_points_read_ticks_safely_at_menu(self):
+        for name in ('jawa/scene_gate', 'jawa/tap_fixture'):
+            with self.subTest(tool=name):
+                self.assertIn('long t = TicksGameSafe();', tool(name, 'TapFixtureTools'))
+
+    def test_order_pawn_checks_speed_writes(self):
+        body = tool('jawa/order_pawn', 'TerrainTools')
+        self.assertRegex(body, r'tm\.CurTimeSpeed = TimeSpeed\.Normal;\s*speedChanged = tm\.CurTimeSpeed == TimeSpeed\.Normal;')
+        self.assertRegex(body, r'tm\.CurTimeSpeed = speedBefore;\s*speedRestored = tm\.CurTimeSpeed == speedBefore;')
+
+
 class TapFixtureOwners(unittest.TestCase):
     """tap-fixture-refuses-most-of-our-owners: every Harmony owner of the companion is ours; no other owner is."""
+
+    def test_unpatch_refuses_foreign_owner_before_mutating(self):
+        body = tool('jawa/tap_fixture', 'TapFixtureTools').split('if (a == "unpatch")', 1)[1]
+        guard = re.search(
+            r'if \(string\.IsNullOrEmpty\(owner\) \|\| !OurOwnerPrefixes\.Any\(pre => '
+            r'owner\.StartsWith\(pre, StringComparison\.Ordinal\)\)\)\s*return Fail\(', body)
+        self.assertIsNotNone(guard)
+        self.assertLess(guard.end(), body.index('h.Unpatch('))
 
     def test_every_companion_owner_prefix_is_accepted(self):
         text = source('TapFixtureTools')

@@ -441,6 +441,7 @@ namespace JawaBench.BridgeTools
                 var changed = new List<string>();
                 var skipped = new List<string>();
 
+                QualityCategory? requestedQuality = null;
                 if (!string.IsNullOrWhiteSpace(quality))
                 {
                     // Enum.TryParse also accepts the raw NUMBER ("99" parses as
@@ -450,9 +451,31 @@ namespace JawaBench.BridgeTools
                     QualityCategory q;
                     if (!Enum.TryParse(quality.Trim(), true, out q) || !Enum.IsDefined(typeof(QualityCategory), q))
                         return Fail("'" + quality + "' is not a QualityCategory. Accepted: " + string.Join(", ", Enum.GetNames(typeof(QualityCategory))));
+                    requestedQuality = q;
+                }
+
+                Faction requestedFaction = null;
+                if (faction != null && !string.Equals(faction.Trim(), "null", StringComparison.OrdinalIgnoreCase)
+                    && !string.Equals(faction.Trim(), "none", StringComparison.OrdinalIgnoreCase))
+                {
+                    var fd = DefDatabase<FactionDef>.GetNamedSilentFail(faction.Trim());
+                    if (fd == null) return Fail("No FactionDef '" + faction + "'.", DefSuggestions<FactionDef>(faction));
+                    requestedFaction = Find.FactionManager.FirstFactionOfDef(fd);
+                    if (requestedFaction == null) return Fail("FactionDef '" + faction + "' exists but no such faction is in this world.");
+                }
+
+                ThingStyleDef requestedStyle = null;
+                if (!string.IsNullOrWhiteSpace(style))
+                {
+                    requestedStyle = DefDatabase<ThingStyleDef>.GetNamedSilentFail(style.Trim());
+                    if (requestedStyle == null) return Fail("No ThingStyleDef '" + style + "'.", DefSuggestions<ThingStyleDef>(style));
+                }
+
+                if (requestedQuality.HasValue)
+                {
                     var cq = t.TryGetComp<CompQuality>();
                     if (cq == null) skipped.Add("quality (no CompQuality)");
-                    else { cq.SetQuality(q, ArtGenerationContext.Colony); changed.Add("quality"); }
+                    else { cq.SetQuality(requestedQuality.Value, ArtGenerationContext.Colony); changed.Add("quality"); }
                 }
 
                 if (hitPoints > 0)
@@ -463,27 +486,12 @@ namespace JawaBench.BridgeTools
 
                 if (faction != null)
                 {
-                    if (string.Equals(faction.Trim(), "null", StringComparison.OrdinalIgnoreCase) ||
-                        string.Equals(faction.Trim(), "none", StringComparison.OrdinalIgnoreCase))
-                    {
-                        try { t.SetFaction(null); changed.Add("faction"); }
-                        catch (Exception e) { return Fail("SetFaction(null) threw " + e.GetType().Name + ": " + e.Message); }
-                    }
-                    else
-                    {
-                        var fd = DefDatabase<FactionDef>.GetNamedSilentFail(faction.Trim());
-                        if (fd == null) return Fail("No FactionDef '" + faction + "'.", DefSuggestions<FactionDef>(faction));
-                        var fac = Find.FactionManager.FirstFactionOfDef(fd);
-                        if (fac == null) return Fail("FactionDef '" + faction + "' exists but no such faction is in this world.");
-                        try { t.SetFaction(fac); changed.Add("faction"); }
-                        catch (Exception e) { return Fail("SetFaction threw " + e.GetType().Name + ": " + e.Message); }
-                    }
+                    try { t.SetFaction(requestedFaction); changed.Add("faction"); }
+                    catch (Exception e) { return Fail("SetFaction threw " + e.GetType().Name + ": " + e.Message); }
                 }
 
-                if (!string.IsNullOrWhiteSpace(style))
+                if (requestedStyle != null)
                 {
-                    var sdef = DefDatabase<ThingStyleDef>.GetNamedSilentFail(style.Trim());
-                    if (sdef == null) return Fail("No ThingStyleDef '" + style + "'.", DefSuggestions<ThingStyleDef>(style));
                     var cs = t.TryGetComp<CompStyleable>();
                     if (cs == null) skipped.Add("style (no CompStyleable)");
                     else
@@ -494,7 +502,7 @@ namespace JawaBench.BridgeTools
                         // until a save/reload. Thing's own StyleDef setter nulls styleGraphicInt
                         // and SetStyleDef nulls cachedStyleCategoryDef; Notify_ColorChanged then
                         // dirties the map mesh so a map-mesh-drawn thing actually repaints.
-                        t.StyleDef = sdef;
+                        t.StyleDef = requestedStyle;
                         t.Notify_ColorChanged();
                         changed.Add("style");
                     }

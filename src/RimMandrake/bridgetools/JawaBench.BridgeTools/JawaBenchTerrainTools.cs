@@ -3305,7 +3305,7 @@ namespace JawaBench.BridgeTools
                     if (unpause && tm.CurTimeSpeed == TimeSpeed.Paused)
                     {
                         tm.CurTimeSpeed = TimeSpeed.Normal;
-                        speedChanged = true;
+                        speedChanged = tm.CurTimeSpeed == TimeSpeed.Normal;
                     }
                 }
 
@@ -3388,7 +3388,7 @@ namespace JawaBench.BridgeTools
                     if (speedChanged && tm != null)
                     {
                         tm.CurTimeSpeed = speedBefore;
-                        speedRestored = true;
+                        speedRestored = tm.CurTimeSpeed == speedBefore;
                     }
 
                     var rows = new List<object>();

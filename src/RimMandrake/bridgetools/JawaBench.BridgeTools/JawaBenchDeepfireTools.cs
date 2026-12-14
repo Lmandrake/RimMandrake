@@ -200,7 +200,7 @@ namespace JawaBench.BridgeTools
 
                 if (map.designationManager.DesignationOn(t, def) != null)
                 {
-                    return (object)new { success = true, alreadyDesignated = true };
+                    return (object)new { success = true, alreadyDesignated = true, designated = true };
                 }
                 map.designationManager.AddDesignation(new Designation(t, def));
                 bool designated = map.designationManager.DesignationOn(t, def) != null;

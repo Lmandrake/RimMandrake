@@ -207,7 +207,7 @@ namespace JawaBench.BridgeTools
                 {
                     // the wanted state holds after the call (a repeat call on a pawn already in it stays a success);
                     // a pawn the engine would not down or kill is success:false (pawn-force-incapacitate-success-ignores-changed)
-                    success = A == "downed" ? (p.Downed || p.Dead) : p.Dead,
+                    success = A == "downed" ? (p.Downed && !p.Dead) : p.Dead,
                     action = A,
                     allowBleedingWoundsHonoured = A == "downed" ? (bool?)allowBleedingWounds : null,
                     downedBefore, deadBefore,

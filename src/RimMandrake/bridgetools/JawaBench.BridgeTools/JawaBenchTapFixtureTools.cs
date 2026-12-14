@@ -55,7 +55,7 @@ namespace JawaBench.BridgeTools
             return await ctx.MainThread.InvokeAsync<object>(() =>
             {
                 string a = (action ?? "").Trim().ToLowerInvariant();
-                long t = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+                long t = TicksGameSafe();
                 if (a == "arm")
                 {
                     if (string.IsNullOrEmpty(kind)) return Fail("arm needs kind (incident, quest, mental)");
@@ -102,7 +102,7 @@ namespace JawaBench.BridgeTools
             return await ctx.MainThread.InvokeAsync<object>(() =>
             {
                 string a = (action ?? "").Trim().ToLowerInvariant();
-                long t = Find.TickManager != null ? Find.TickManager.TicksGame : -1;
+                long t = TicksGameSafe();
                 Thing instigator = null;
                 if (!string.IsNullOrEmpty(instigatorId))
                 {

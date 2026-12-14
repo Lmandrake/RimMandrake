@@ -1171,8 +1171,7 @@ namespace JawaBench.BridgeTools
                 "interruptibleBefore, beforeJobDef/afterJobDef, nowRunningRequested, " +
                 "afterJobBillRecipe (Job.bill.recipe read back off curJob after the wait), " +
                 "pausedDuringWait and waitEnded ('ticks', 'timeout' or 'paused'). " +
-                "success requires accepted, nowRunningRequested AND " +
-                "afterJobBillRecipe non-null.")]
+                "success requires acceptance, the issued job running, and its bill recipe reading back as issued.")]
         public static async Task<object> DoBillNow(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
@@ -1207,6 +1206,7 @@ namespace JawaBench.BridgeTools
             string beforeJobDef = null;
             string jdefName = null;
             string billOnJob = null;
+            int issuedJobId = -1;
             string jobDefFromJobOnThing = null;
 
             var setup = await ctx.MainThread.InvokeAsync<object>(() =>
@@ -1313,6 +1313,7 @@ namespace JawaBench.BridgeTools
                 var tm = Find.TickManager;
                 startTicks = tm?.TicksGame ?? -1;
 
+                issuedJobId = job.loadID;
                 accepted = pawn.jobs.TryTakeOrderedJob(job, tag, queue);
                 return null;
             }, cancellationToken).ConfigureAwait(false);
@@ -1329,9 +1330,10 @@ namespace JawaBench.BridgeTools
                 if (pawn == null)
                     return new { success = false, accepted, message = "Pawn no longer resolvable after the wait.", pausedDuringWait, waitEnded };
 
-                var afterJobDef = pawn.jobs?.curJob?.def?.defName;
-                var afterJobBillRecipe = pawn.jobs?.curJob?.bill?.recipe?.defName;
-                var nowRunningRequested = string.Equals(afterJobDef, jdefName, StringComparison.OrdinalIgnoreCase);
+                var currentJob = pawn.jobs?.curJob;
+                var afterJobDef = currentJob?.def?.defName;
+                var afterJobBillRecipe = currentJob?.bill?.recipe?.defName;
+                var nowRunningRequested = currentJob?.loadID == issuedJobId;
 
                 string note = null;
                 if (!accepted)
@@ -1339,7 +1341,7 @@ namespace JawaBench.BridgeTools
                            "pawn could not reserve the bill giver or its interaction cell.";
                 else if (!nowRunningRequested)
                     note = $"Job was accepted (enqueued) but curJob after {ticksElapsed} tick(s) is " +
-                           $"'{afterJobDef ?? "(none)"}', not '{jdefName}' - it may have finished, failed " +
+                           $"'{afterJobDef ?? "(none)"}', while the issued '{jdefName}' job may have finished, failed " +
                            "immediately, or be queued rather than current." +
                            (!interruptibleBefore
                                ? " 🔑 THE PAWN WAS NOT PLAYER-INTERRUPTIBLE when the order was issued " +
@@ -1353,14 +1355,13 @@ namespace JawaBench.BridgeTools
                                ? " ⚠️ THE GAME PAUSED before the wait reached its requested ticks."
                                : "");
                 else if (afterJobBillRecipe == null)
-                    note = "curJob is the requested JobDef but curJob.bill.recipe read back null - this IS " +
-                           "the exact silent-Wait bug BRIDGE_DOBILL_FORCE_TOOL_1 exists to prevent, showing " +
-                           "up even through the real WorkGiver_DoBill.JobOnThing path. Something downstream " +
-                           "cleared the bill after TryTakeOrderedJob accepted it.";
+                    note = "The running job has no bill recipe. The work giver may have issued a non-bill job.";
+                else if (afterJobBillRecipe != billOnJob)
+                    note = $"The running job carries recipe '{afterJobBillRecipe}', expected '{billOnJob}'.";
 
                 return new
                 {
-                    success = accepted && nowRunningRequested && afterJobBillRecipe != null,
+                    success = accepted && nowRunningRequested && billOnJob != null && afterJobBillRecipe == billOnJob,
                     jobDefFromJobOnThing,
                     billOnJob,
                     accepted,

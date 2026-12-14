@@ -44,6 +44,13 @@ def section(out, title):
     out.append("## " + title)
 
 
+def audit_reply(rb, tool, args):
+    reply = rb.call(tool, args)
+    if reply.get("success") is False:
+        raise RuntimeError(reply.get("message") or reply.get("error") or "Bridge refused the check.")
+    return reply
+
+
 # PAWNKIND_AUDIT_TAGLESS_BLIND_1. `jawa/pawnkind_audit` (the companion tool)
 # already splits tagless kinds into a deliberate-civilian bucket and a
 # `taglessButLooksLikeAFighter` bucket -- a combat role (isFighter or
@@ -167,18 +174,19 @@ def main():
         # ---- 2. can every pawn kind arm itself ------------------------------
         section(out, "Pawn kinds that cannot arm themselves")
         try:
-            pk = rb.call("jawa/pawnkind_audit", {"limit": 200})
+            pk = audit_reply(rb, "jawa/pawnkind_audit", {"limit": 200})
             lines, headline_bits = format_pawnkind_section(pk)
             out.extend(lines)
             headline.extend(headline_bits)
         except Exception as e:
             out.append("- audit failed: %s" % e)
+            headline.append("pawn kind audit unavailable (%s)" % e)
 
         # ---- 3. dead texture paths ------------------------------------------
         if not a.skip_texture:
             section(out, "Dead texture paths")
             try:
-                tx = rb.call("jawa/texture_audit", {"limit": 200})
+                tx = audit_reply(rb, "jawa/texture_audit", {"limit": 200})
                 out.append("- %s (%s ms)" % (tx.get("message"), tx.get("elapsedMs")))
                 if tx.get("missingCount"):
                     headline.append("%d dead texPaths" % tx.get("missingCount"))
@@ -187,6 +195,7 @@ def main():
                                (row.get("def"), row.get("mod"), row.get("graphic"), row.get("texPath")))
             except Exception as e:
                 out.append("- sweep failed: %s" % e)
+                headline.append("texture audit unavailable (%s)" % e)
 
         # ---- 4. the world ----------------------------------------------------
         if gi.get("status") == "game_loaded":
@@ -222,7 +231,7 @@ def main():
 
             section(out, "World lint")
             try:
-                li = rb.call("jawa/world_lint", {"limit": 6})
+                li = audit_reply(rb, "jawa/world_lint", {"limit": 6})
                 out.append("- %s" % li.get("verdict"))
                 for name, chk in (li.get("checks") or {}).items():
                     n = chk.get("count") if isinstance(chk, dict) else None
@@ -232,6 +241,7 @@ def main():
                     headline.append("lint %s" % li.get("totalFindings"))
             except Exception as e:
                 out.append("- lint failed: %s" % e)
+                headline.append("world lint unavailable (%s)" % e)
 
     out.append("")
     out.append("---")
