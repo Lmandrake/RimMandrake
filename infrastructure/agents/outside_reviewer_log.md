@@ -13373,3 +13373,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `2e379520b -> ec8060cef`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 16 left of 2684 matched`: 2 `.py`, 13 `.md`, 1 `.json`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 git-tracked mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline scan.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE clone-pack-and-one-live-run (4 files)   Sun Dec 13 18:00:23 PST 2026
+- files: src/RimMandrake/Utils/selftest_clone_pack.py, design/specs/2026-11-27-timer-clone-packing/boundary.md, src/RimMandrake/rimflow/selftest_one_live_run_per_mod.py, design/specs/2026-11-23-one-live-run-per-mod/boundary.md
+- result: CLEAN
+- what: Read all four files whole beside `clone_pack.py` and `maturation_dispatch.py`. Verified `boundary_check.py` covers 7 of 7 promises on both pages. Ran `selftest_clone_pack.py` (`OK: 0 failed`) and `selftest_one_live_run_per_mod.py` (`ALL PASS`, under `OUTSIDE_REVIEWER` and `FOREIGN_SEAT`). Noted one leaked temp dir in `design/specs/2026-11-23-one-live-run-per-mod/polish.md`. Found no broken promise, test gap, wrong page claim, or waste. Marked all four files clean.
+- landed: main (4 clean records, polish line, and this log entry)
+- machine: nothing
