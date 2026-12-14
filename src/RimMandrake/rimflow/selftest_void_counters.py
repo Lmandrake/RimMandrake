@@ -543,6 +543,15 @@ def t_a_concept_waiting_on_a_calibrated_coverage_brief_starts_no_unit(tmp):
         ok(not asks and not launches and len(waits) == 1 and "rm-coverage-judge-7" in waits[0]["why"],
            "the real coverage plan holds the sweep on an unchanged advisory verdict (%d asks, %d waits, %d launches)"
            % (len(asks), len(waits), len(launches)))
+        key = "%s %s" % (RL.day_of(now), d)
+        rs = {"chain_day": {key: 1}, "chain_stages_day": {key: ["4"]}}
+        role = SD.operations(chain_stages=True, runs_local=[], economy_pass_local=None)
+        route = RL.void_route("Operations", rs, role, {"concept": d, "unit": "void-on-advisory"},
+                              NO_CLAUDE, now, lambda **k: None, {})
+        ok(route == "not_chained" and not rs.get("run_now") and not rs.get("run_now_queue")
+           and rs["chain_day"] == {key: 1} and rs["chain_stages_day"] == {key: ["4"]},
+           "a void below the limit during a calibration wait queues no retry and spends no chain (%s, %r, %r)"
+           % (route, rs["chain_day"], rs["chain_stages_day"]))
         registry(dict(row, status="CALIBRATED"))
         what, why = CJ.plan(d)
         ok(what == "judge" and RL.judge_wait(d) is None,
