@@ -220,6 +220,24 @@ class FixedCast(unittest.TestCase):
         with self.assertRaisesRegex(scene_cast.CastFault, 'refused'):
             scene_cast.fix(lambda tool, **a: dict(success=False, message='no story tracker'), 'Muffalo1')
 
+        # A trait that keeps coming back must not leave staging stuck.
+        removals = []
+
+        def recurring(tool, **a):
+            if tool == 'jawa/set_pawn_backstory':
+                return dict(success=True, disabledWorkTypes=['Hauling'])
+            if tool == 'jawa/pawn_traits':
+                if a['action'] == 'list':
+                    return dict(success=True, traits=[{'def': 'Pyromaniac'}])
+                if a['action'] == 'remove':
+                    removals.append(a['trait'])
+                    self.assertLessEqual(len(removals), 8, 'attempted a ninth trait removal')
+            return dict(success=True)
+
+        with self.assertRaisesRegex(scene_cast.CastFault, 'Hauling'):
+            scene_cast.fix(recurring, 'Human9')
+        self.assertEqual(removals, ['Pyromaniac'] * 8)
+
     def test_fix_refuses_unread_disabled_work_types(self):
         for reply in (dict(success=True),
                       dict(success=True, disabledWorkTypes='Hauling'),
