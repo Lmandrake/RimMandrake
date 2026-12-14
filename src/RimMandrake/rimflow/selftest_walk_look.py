@@ -120,7 +120,7 @@ def _clean(doc):
                           "faults": []} for s in doc["stations"]]}
 
 
-def _judge(d, judge, **kw):
+def _judge(d, judge, *, route=_route, **kw):
     """One look on folder d. The tests of one pass's mechanics pin passes=1; the tests of the passes give their own."""
     kw.setdefault("passes", 1)
     kw.setdefault("last", None)
@@ -129,7 +129,7 @@ def _judge(d, judge, **kw):
     try:
         with contextlib.redirect_stdout(out), patch.object(WL, "_rooms", return_value=rooms), \
                 patch.object(WL, "SHOW_PPC", SHOW):
-            rec = WL.judge(d, mod="M", launch=judge, route=_route, workers=1, **kw)
+            rec = WL.judge(d, mod="M", launch=judge, route=route, workers=1, **kw)
     finally:
         shutil.rmtree(rooms, ignore_errors=True)
     return rec, out.getvalue()
@@ -316,7 +316,7 @@ def t_a_route_withheld_for_room_is_asked_again():
         return {"limit_s": limit, "step_s": 60, "sleep": sleep, "clock": lambda: now[0]}, slept
 
     with tempfile.TemporaryDirectory() as d:
-        _folder(d)
+        doc = _folder(d)
         asked = []
 
         def opens_third(*_a, **_kw):
@@ -325,10 +325,12 @@ def t_a_route_withheld_for_room_is_asked_again():
                 raise JB.RouteWait("Archmagi: 1.26 per CPU is at or over the machine's line")
             return _route()
         w, slept = fake_wait()
-        rec = WL.judge(d, mod="M", launch=judge, route=opens_third, workers=1, passes=1, last=None, route_wait=w)
+        fj = FakeJudge(lambda n: _clean(doc))
+        rec, _ = _judge(d, fj, route=opens_third, route_wait=w)
         check("a route withheld for room is asked again, and the look goes on to judge",
               len(asked) == 3 and slept == [60, 60] and rec.get("route_waited_s") == 120
-              and "no judge route" not in str(rec.get("why")), str((len(asked), slept, rec.get("why"))))
+              and rec["state"] == WL.READY and len(fj.calls) == len(doc["stations"]),
+              str((len(asked), slept, rec["state"], len(fj.calls), rec.get("why"))))
     with tempfile.TemporaryDirectory() as d:
         _folder(d)
         asked = []
