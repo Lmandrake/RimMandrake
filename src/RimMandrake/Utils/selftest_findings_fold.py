@@ -622,5 +622,37 @@ except FF.Unmeasured as e:
     check(False, "U3 no_outcome keys the shared name the fold's way (UNMEASURED: %s)" % e)
 finally:
     shutil.rmtree(_d)
+# V1 a transient ENOMEM/EAGAIN reading a done record (seen 3x in 24 h on /mnt/d under memory pressure, each failing the
+# testq-tick unit) is retried and read; a persistent fault still fails CLOSED as UNMEASURED.
+import builtins as _bi
+import errno as _errno
+_qd = tempfile.mkdtemp()
+try:
+    os.makedirs(os.path.join(_qd, "done"))
+    _r = rec("J_V1", "FlowWorks", ts(28, 1), [])
+    with open(os.path.join(_qd, "done", "J_V1.json"), "w", encoding="utf-8") as _o:
+        json.dump(_r, _o)
+    _real_open, _fails = _bi.open, [2]
+    def _flaky(path, *a, **k):
+        if str(path).endswith("J_V1.json") and _fails[0] > 0:
+            _fails[0] -= 1
+            raise OSError(_errno.ENOMEM, "Cannot allocate memory")
+        return _real_open(path, *a, **k)
+    _bi.open = _flaky
+    try:
+        _got = FF.read_done(_qd)
+        check(len(_got) == 1 and _fails[0] == 0, "V1 two transient ENOMEM reads of a done record are retried and read")
+    except FF.Unmeasured as e:
+        check(False, "V1 two transient ENOMEM reads of a done record are retried and read (UNMEASURED: %s)" % e)
+    _fails[0] = 10 ** 6
+    try:
+        FF.read_done(_qd)
+        check(False, "V2 a persistent read fault stays UNMEASURED")
+    except FF.Unmeasured:
+        check(True, "V2 a persistent read fault stays UNMEASURED")
+    finally:
+        _bi.open = _real_open
+finally:
+    shutil.rmtree(_qd)
 print("\n%d failure(s)" % len(FAILS))
 sys.exit(1 if FAILS else 0)

@@ -39,6 +39,7 @@ writes nothing, one whose markdown was edited is re-rendered.
 """
 import argparse
 import contextlib
+import errno
 import fcntl
 import hashlib
 import json
@@ -170,6 +171,19 @@ def queue_dir():
     return os.environ.get("TESTQ_QUEUE") or T.QHOME
 
 
+def _load_json_retry(path, tries=4, wait_s=0.5):
+    """Read JSON at PATH, retrying a transient ENOMEM/EAGAIN (the drive mount under memory pressure; 3 tick failures in
+    24 h, 2026-12-14). Any other fault, or a persistent one, raises as before: the fold still fails closed."""
+    for i in range(tries):
+        try:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        except OSError as e:
+            if e.errno not in (errno.ENOMEM, errno.EAGAIN) or i == tries - 1:
+                raise
+            time.sleep(wait_s)
+
+
 def read_done(qdir):
     d = os.path.join(qdir, "done")
     try:
@@ -179,8 +193,7 @@ def read_done(qdir):
     recs, ids = [], set()
     for n in names:
         try:
-            with open(os.path.join(d, n), encoding="utf-8") as f:
-                r = json.load(f)
+            r = _load_json_retry(os.path.join(d, n))
         except (OSError, ValueError) as e:
             raise Unmeasured("done record %s unreadable: %s" % (n, e))
         why = record_fault(r) or ("job %s is in two done files" % r["job"]["id"] if r["job"]["id"] in ids else None)
