@@ -122,7 +122,21 @@ namespace RimMandrake.Ignition.SelfTest
                     $"the powder stays grey with a slight warm tint (maximum channel difference {largestChannelDifference}, want <= {warmDifference})");
                 double mean = sum / (n * n);
                 TestRunner.AssertTrue(Math.Abs(mean - RM_AshCoverLook.Grey) < 0.05, $"the cover texture's mean grey {mean:F2} is the ash grey {RM_AshCoverLook.Grey:F2}");
+                double sq = 0;
+                for (int i = 0; i < px.Length; i += 4)
+                {
+                    double d = px[i + 1] / 255.0 - mean;
+                    sq += d * d;
+                }
+                double std = Math.Sqrt(sq / (n * n));
+                TestRunner.AssertTrue(std >= 0.04, $"the cover texture carries visible powdery relief (std {std:F3}, want >= 0.04)");
                 TestRunner.AssertTrue(minA >= 0.75, $"the cover texture is cover everywhere (least alpha {minA:F2})");
+                RM_AshCoverLook.SubQuadUV(116.0, 116.5, out double u0, out double u1);
+                TestRunner.AssertTrue(u0 >= 0.0 && u0 < u1 && u1 <= 1.0,
+                    $"SubQuadUV stays inside [0, 1] at far world coords (1.7 Map/Transparent clamps UVs past 1): [{u0:F4}, {u1:F4}]");
+                RM_AshCoverLook.SubQuadUV(119.5, 120.0, out double uEnd0, out double uEnd1);
+                TestRunner.AssertTrue(uEnd0 >= 0.0 && uEnd0 < uEnd1 && uEnd1 <= 1.0,
+                    $"SubQuadUV at tile wrap edge stays inside [0, 1]: [{uEnd0:F4}, {uEnd1:F4}]");
                 foreach (int stride in new[] { 1, n })
                 {
                     int across = stride == 1 ? n : 1;

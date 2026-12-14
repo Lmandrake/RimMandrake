@@ -120,6 +120,12 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
 - **a-rebuild-step-names-its-save-with-the-rebuilds-stamp.** `{stamp}` in a run step's args or a `{load}` name is the
   rebuild's stamp (the suffix of its save_as), so a step's own save never meets the save of an earlier rebuild, which the
   keeper refuses (Pyrelands `--rebuild`, ArchBig, 2026-12-13 22:42 PST: "PYRELANDS_WALK_REBUILT_STAGED.rws already exists").
+- **a-save-built-before-a-rebuild-script-edit-is-rebuilt.** When `walk_stage.json` has a `rebuild` block, `walk_stage.py`
+  hashes the `rebuild` config and every script file its `run` steps invoke (`rebuild_digest`) and writes a
+  `<save>.walk_rebuild.sha256` sidecar beside each rebuilt save (copied alongside `.rws` by `bring_save`). A save whose
+  sidecar is missing or differs from the current digest is rebuilt instead of loaded. Why: Pyrelands arrival 3
+  (2026-12-14) edited `walk_build.py` in `abb151c2f7`, then `walk_stage.py` copied and loaded the older
+  `PYRELANDS_0.3.0_WALK.rws` from another game because its mod list still matched, silently dropping every staging fix.
 - **a-not-ready-line-stays-one-line.** When a staging stop or game-name error carries a multi-line reason (such as a
   RimWorld `SaveableFromNode` stack trace from `jawa/first_exception`), `walk_stage.py` collapses whitespace in its
   printed `NOT READY` verdict so the final stdout line still starts with `NOT READY <Mod> on <game>: <step>:` and names

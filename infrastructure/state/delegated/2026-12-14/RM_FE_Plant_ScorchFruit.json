@@ -1,41 +1,41 @@
 {
-  "judge_model": "subagent:9c1a8b81-9653-4a3f-a799-19c130052404 + subagent:f84b5636-d3b6-465e-8643-19b80bb77e87",
-  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e",
+  "judge_model": "subagent:046d459d-5ee8-4826-a737-2087f4530eb3",
+  "brief": "design/RimMandrake/art_judge_brief.md@36224e3ea7",
   "subject": "RM_FE_Plant_ScorchFruit",
   "verdicts": [
     {
-      "picture": "d1b83f09558b",
+      "picture": "c6bf4d49522a",
       "target": "RM_FE_ScorchFruitPodA.png",
       "facing": "single",
       "verdict": "KEEP",
-      "notes": "B1/B1a/B2/B3/D2/D3/D4/E4 pass: painterly cracked woody seed-pod with glossy segmented fiery-orange pulp and woody basal roots, no drawn black outline, halo-free alpha on dark ash, matches siblings C and D in style/palette/scale, removes pale ash-mound mismatch."
+      "notes": "B1/B1a/B2/B3/D2/D3/D4/E4 pass: painterly charred woody seed-pod matching anchor sibling B in bark texture, glow colour, silhouette scale (208x224), and short splayed woody root foot, with distinct vertical left-offset glowing seeded fissure and halo-free alpha on dark ash."
     },
     {
       "picture": "605dd3fdb04d",
       "target": "RM_FE_ScorchFruitPodB.png",
       "facing": "single",
       "verdict": "KEEP",
-      "notes": "B1/B1a/B2/B3/D2/D3/D4/E4 pass: painterly ovoid woody seed-pod with glowing orange-red seeded cleft and woody root base, no drawn black outline, halo-free alpha on dark ash, matches siblings C and D in style/palette/scale, removes pale ash-mound mismatch."
+      "notes": "B1/B1a/B2/B3/D2/D3/D4/E4 pass: kept anchor sibling (diagonal glowing seeded cleft, splayed woody root foot)."
     },
     {
-      "picture": "09c25b21279d",
+      "picture": "70806ca037f0",
       "target": "RM_FE_ScorchFruitPodC.png",
       "facing": "single",
       "verdict": "KEEP",
-      "notes": "B1/B1a/B2/B3/D2/D3/D4/E4 pass: artstore candidate arteval_RM_FE_Plant_ScorchFruit__RM_FE_ScorchFruitPodC_r1_f, painterly charred cracked woody seed-pod with glowing orange segments, halo-free alpha on dark ash, no baked pale ash mound."
+      "notes": "B1/B1a/B2/B3/D2/D3/D4/E4 pass: painterly charred woody seed-pod matching anchor sibling B in style, palette, silhouette scale (208x224), and short splayed woody root foot, with opposing diagonal fiery cleft plus secondary right-flank ember slit and halo-free alpha on dark ash."
     },
     {
-      "picture": "7104207f9ede",
+      "picture": "100fb8f0fefc",
       "target": "RM_FE_ScorchFruitPodD.png",
       "facing": "single",
       "verdict": "KEEP",
-      "notes": "B1/B1a/B2/B3/D2/D3/D4/E4 pass: artstore candidate arteval_RM_FE_Plant_ScorchFruit__RM_FE_ScorchFruitPodD_r1_f, painterly charred woody seed-pod with seeded orange-red cavity and woody root base, halo-free alpha on dark ash, no baked pale ash mound."
+      "notes": "B1/B1a/B2/B3/D2/D3/D4/E4 pass: painterly charred woody seed-pod matching anchor sibling B in style, palette, silhouette scale (208x224), and short splayed woody root foot, with distinct Y-forked glowing seeded fissure and halo-free alpha on dark ash."
     }
   ],
   "contract": {
-    "item": "RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_RUN_TWO",
+    "item": "RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_RUN_THREE",
     "family": "art_judge_brief",
-    "sha": "d1b83f09558b,605dd3fdb04d,09c25b21279d,7104207f9ede",
+    "sha": "c6bf4d49522a,605dd3fdb04d,70806ca037f0,100fb8f0fefc",
     "passed": [
       {"clause": "B1", "evidence": ["RM_FE_ScorchFruitPodA.png", "RM_FE_ScorchFruitPodB.png", "RM_FE_ScorchFruitPodC.png", "RM_FE_ScorchFruitPodD.png"]},
       {"clause": "B1a", "evidence": ["RM_FE_ScorchFruitPodA.png", "RM_FE_ScorchFruitPodB.png", "RM_FE_ScorchFruitPodC.png", "RM_FE_ScorchFruitPodD.png"]},
@@ -48,5 +48,7 @@
     ],
     "refusals": []
   },
-  "proposals": []
+  "proposals": [
+    "Consider adding a Graphic_Random variant-diversity guideline on outer silhouette variation vs interior crack variation."
+  ]
 }

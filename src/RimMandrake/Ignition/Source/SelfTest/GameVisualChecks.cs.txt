@@ -249,6 +249,20 @@ namespace RimMandrake.Ignition
             double streakMid = SampleMeshAlpha(cover.Mesh, 4.5f, 9.5f);
             if (streakGrid > 1.0 || streakMid > 1.0)
                 throw new Exception($"Ash spilled past patch edge in vertical streaks at z=9.5: grid alpha {streakGrid:F1}, mid alpha {streakMid:F1}, expected 0.");
+            // 3. RimWorld 1.7's Map/Transparent shader clamps UVs to [0, 1] even with wrapMode=Repeat. Every sub-quad UV
+            //    must stay inside [0, 1] so ash patches far from the origin still sample the powdery texture instead of a
+            //    single clamped corner pixel (Pyrelands walk_look arrival 3, stations 5 and 8).
+            for (int u = 0; u < cover.Mesh.uvs.Count; u++)
+            {
+                Vector3 uv = cover.Mesh.uvs[u];
+                if (uv.x < -1e-5f || uv.x > 1.00001f || uv.y < -1e-5f || uv.y > 1.00001f)
+                    throw new Exception($"Ash cover UV ({uv.x:F3}, {uv.y:F3}) exceeds [0, 1] and will clamp to a flat colour in 1.7.");
+            }
+            // 4. A quarter-cell inside a 1-cell bare gap between two deep-ash patches must stay mostly bare (< 30/255 alpha)
+            //    so the gap reads as open ground rather than a dark vertical stripe between two bright ramps.
+            double gapQuarter = SampleMeshAlpha(cover.Mesh, 6.25f, 7.0f);
+            if (gapQuarter > 30.0)
+                throw new Exception($"Ash spills too heavily into a 1-cell bare gap at (6.25, 7.0): alpha {gapQuarter:F1}, want <= 30.");
         }
 
         private static double SampleMeshAlpha(LayerSubMesh mesh, float px, float pz)

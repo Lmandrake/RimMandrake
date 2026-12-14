@@ -142,6 +142,10 @@ and the READY decision with a fake judge process and real small capture pictures
   caption on one fire, each in 3 of 3 passes. A mod-specific art exception goes on its station's LOOK line, never in
   this brief: the same re-judge, with Pyrelands station 2's LOOK line naming the user's ullai-only outline pick of
   2026-11-23, named "no outline, unlike the ullai" in 0 of 3 passes, against 2 of 3 before.
+- **the-brief-names-base-game-wall-sun-shadows.** The judge's brief names base-game walls' angled, hard-edged
+  translucent sun shadows (with stepped corners where walls meet or break) as ordinary RimWorld rendering, never a
+  fault. Evidence: Pyrelands look arrival 3 (2026-12-14, station 5, tile `t05_x24_z61.png`) flagged unmodified vanilla
+  granite Wall sun shadows as "hard-edged grey boxes on the ash" (`RIMMANDRAKE_FIX_PYRELANDS_WALK_LOOK_FAULTS_BEFORE_RUN_THREE`).
 
 ### One look is three judging passes, read as one list of defects
 

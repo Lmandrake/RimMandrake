@@ -53,7 +53,8 @@
       <shaderType>CutoutPlant</shaderType>
       <texPath>Things/Plant/RM_FE_ScorchFruitPod</texPath>
       <shadowData>
-        <volume>(0.1, 0.2, 0.1)</volume>
+        <volume>(0.38, 0.28, 0.38)</volume>
+        <offset>(0, 0, -0.12)</offset>
       </shadowData>
     </graphicData>
     <ingestible></ingestible>

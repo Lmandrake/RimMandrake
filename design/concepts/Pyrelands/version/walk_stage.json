@@ -42,7 +42,7 @@
     "Fire"
    ],
    "look": "A line of fire burning along the west edge of a 20x16 field of fresh ember grass on deep ash.",
-   "test_now": "Unpause and watch for a day at speed 3: in 0.3.0 Ignition drives the fire and wind; confirm the front spreads naturally across the ember grass, turns with the wind, and leaves scorch-fruit standing after it passes."
+   "test_now": "Unpause and watch for a day at speed 3: in 0.3.0 Ignition drives the fire and wind; confirm the front spreads naturally across the ember grass, turns with the wind, and spawns scorch-fruit pods in the newly burned ground after the fire passes (pods do not exist in unburned grass)."
   },
   {
    "number": 2,
@@ -63,7 +63,7 @@
     "RM_FurnaceBeast",
     "RM_Ashwallow"
    ],
-   "look": "Six wild ullai, one furnace-beast, and two ashwallows standing on open deep ash. By the owner's pick of 2026-11-23, only the ullai carry a medium black outline; the furnace-beast and the ashwallows have no outline (the house style).",
+   "look": "Six wild ullai (pale cream bodies with contrasting black lower legs), one furnace-beast, and two ashwallows standing on open deep ash. By the owner's pick of 2026-11-23, only the ullai carry a medium black outline; the furnace-beast and the ashwallows have no outline (the house style).",
    "test_now": "Look while paused (once unpaused they wander): confirm all three Pyrelands creature kinds read cleanly on deep ash."
   },
   {
@@ -182,7 +182,7 @@
    "holds": [
     "RM_FE_Plant_EmberGrass"
    ],
-   "look": "Four 4x6 patches left to right on deep ash: ember grass with no ash, grass under light ash (0.05), grass under deep ash (0.75), and bare ground under deep ash (0.75).",
+   "look": "Four 4x6 patches left to right on Pyrelands dark ash terrain (no fallen Ignition ash outside the patches): ember grass with no fallen ash, grass under light fallen ash (0.05), grass under deep fallen ash (0.75), and bare ground under deep fallen ash (0.75).",
    "test_now": "In 0.3.0 ash lives in Ignition's single ash layer via PyrelandsIgnitionBridge.LayAsh: confirm the ember grass stays visible under deep ash and reads clearly distinct from the bare patch on the right."
   }
  ]

@@ -57,6 +57,7 @@ class FakeBridge:
         self.plant_clears = []
         self.ethereal_destroys = []
         self.pawns_spawned_at = []
+        self.pawn_rotations = []
         self.saved = []
 
     def call(self, tool, **kw):
@@ -95,6 +96,9 @@ class FakeBridge:
             self.pawns_spawned_at.append(idx)
             self.spawned_pawns.append(dict(kw))
             return {"success": True, "pawns": [{"id": "Pawn_%d" % idx}]}
+        if tool == "jawa/set_pawn_rotation":
+            self.pawn_rotations.append(dict(kw))
+            return {"success": True, "applied": 1}
         if tool == "jawa/paint_building":
             cells = [c for c in str(kw.get("cells") or "").split(";") if c]
             if not self.paint_ok:
@@ -259,6 +263,34 @@ def t_walk_build_stages_all_stations_untuned_on_fake_bridge():
               "0.05" in st7_cfg["look"] and "0.05" in st7_wb["look"]
               and "0.25" not in st7_cfg["look"] and "0.25" not in st7_wb["look"],
               "cfg=%r wb=%r" % (st7_cfg["look"], st7_wb["look"]))
+
+        # Walk-look arrival 3 run 3 fixes:
+        # 7. Station 2 creatures are rotated out of default North (rear-view) into readable east/south/west facings
+        #    with lockRotation=False so Ashwallows show head/face/legs and Ullai/FurnaceBeast show side/front profiles.
+        rot_dirs = [r.get("dir") for r in fb.pawn_rotations]
+        check("station2_creatures_rotated_to_readable_facings_unlocked",
+              len(fb.pawn_rotations) == 9
+              and all(r.get("lockRotation") is False for r in fb.pawn_rotations)
+              and all(d in ("east", "south", "west") for d in rot_dirs)
+              and "east" in rot_dirs and "south" in rot_dirs,
+              "rotations=%s" % fb.pawn_rotations)
+
+        # 8. Station 5 charred ruin ash uses multi-tier feathered drifts rather than one flat stamped rectangle.
+        ruin_ash_calls = [a for _, a in fb.laid_ash if a.startswith(("20,", "21,", "22,", "23,", "24,", "25,", "26,"))]
+        ruin_depths = {round(float(a.split("|")[1]), 2) for a in ruin_ash_calls}
+        check("station5_ruin_ash_is_feathered_not_single_box",
+              len(ruin_ash_calls) >= 3 and len(ruin_depths) >= 2 and "22,59,12,10|0.45" not in ruin_ash_calls,
+              "ruin_ash=%s" % ruin_ash_calls)
+
+        # 9. Station 1 test_now clarifies scorch-fruit spawns after fire passes; Station 7 look distinguishes
+        #    Pyrelands dark ash terrain from Ignition's fallen ash layer.
+        st1_cfg = next(s for s in cfg["stations"] if s["name"] == "01_burn_front")
+        check("station1_test_now_notes_pods_spawn_after_burn",
+              "unburned" in st1_cfg["test_now"].lower() and "spawns scorch-fruit" in st1_cfg["test_now"].lower(),
+              "test_now=%r" % st1_cfg["test_now"])
+        check("station7_look_distinguishes_terrain_from_fallen_ash",
+              "no fallen" in st7_cfg["look"].lower() and "dark ash terrain" in st7_cfg["look"].lower(),
+              "look=%r" % st7_cfg["look"])
     finally:
         shutil.rmtree(d)
 

@@ -93,6 +93,8 @@ def t_ember_grass_cohesion_and_wither():
 
 def t_scorch_fruit_clean_pods_no_mound():
     folder = os.path.join(TEX, "Things", "Plant", "RM_FE_ScorchFruitPod")
+    aspects = []
+    foot_ratios = []
     for suffix in ("A", "B", "C", "D"):
         path = os.path.join(folder, f"RM_FE_ScorchFruitPod{suffix}.png")
         check(f"scorch_fruit_{suffix}_exists", os.path.isfile(path), path)
@@ -119,8 +121,13 @@ def t_scorch_fruit_clean_pods_no_mound():
 
         # No wide pale whitish-pink ash mound baked under the pod.
         ys = np.where((a > 40).any(axis=1))[0]
+        xs = np.where((a > 40).any(axis=0))[0]
         y0, y1 = int(ys[0]), int(ys[-1])
         h = y1 - y0 + 1
+        w = int(xs[-1] - xs[0] + 1)
+        aspects.append(w / max(1.0, float(h)))
+        foot_rows = range(y1 - max(1, int(h * 0.06)), y1 + 1)
+        foot_ratios.append(float(np.mean([(a[y] > 40).sum() for y in foot_rows])) / max(1, w))
         bot_slice = slice(y1 - int(h * 0.22), y1 + 1)
         bot_fg = a[bot_slice] > 128
         bot_rgb = rgb[bot_slice]
@@ -134,6 +141,25 @@ def t_scorch_fruit_clean_pods_no_mound():
             pale_bot_pct < 2.0 and bot12_w_ratio < 0.42,
             f"pale_bot_pct={pale_bot_pct:.1f}% bot12_w_ratio={bot12_w_ratio:.3f}",
         )
+
+    # All four variants belong to one cohesive plant species: consistent aspect ratio and grounded root foot width
+    # (Pyrelands walk_look arrival 3, station 3: mismatched teardrop/round/pumpkin designs and stalks vs rosettes).
+    if len(aspects) == 4:
+        aspect_spread = max(aspects) - min(aspects)
+        foot_spread = max(foot_ratios) - min(foot_ratios)
+        check(
+            "scorch_fruit_variants_share_one_silhouette_and_foot",
+            aspect_spread <= 0.08 and foot_spread <= 0.08,
+            f"aspect_spread={aspect_spread:.3f} (want <=0.08), foot_spread={foot_spread:.3f} (want <=0.08)",
+        )
+
+    # ScorchFruit.xml carries a real grounded shadow volume (not the near-invisible 0.1 cube).
+    xml_text = open(os.path.join(HERE, "Defs", "ThingDefs_ScorchFruit", "ScorchFruit.xml"), encoding="utf-8").read()
+    check(
+        "scorch_fruit_def_has_visible_shadow_volume",
+        "(0.1, 0.2, 0.1)" not in xml_text and "<shadowData>" in xml_text and "<offset>" in xml_text,
+        "ScorchFruit.xml still has tiny (0.1, 0.2, 0.1) shadowData",
+    )
 
 
 def main():

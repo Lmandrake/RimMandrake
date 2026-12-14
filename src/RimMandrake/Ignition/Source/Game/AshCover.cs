@@ -97,8 +97,10 @@ namespace RimMandrake.Ignition
             sm.verts.Add(new Vector3(x0, altitude, z1));
             sm.verts.Add(new Vector3(x1, altitude, z1));
             sm.verts.Add(new Vector3(x1, altitude, z0));
-            float u0 = (float)RM_AshCoverLook.UV(x0), u1 = (float)RM_AshCoverLook.UV(x1);
-            float w0 = (float)RM_AshCoverLook.UV(z0), w1 = (float)RM_AshCoverLook.UV(z1);
+            RM_AshCoverLook.SubQuadUV(x0, x1, out double du0, out double du1);
+            RM_AshCoverLook.SubQuadUV(z0, z1, out double dw0, out double dw1);
+            float u0 = (float)du0, u1 = (float)du1;
+            float w0 = (float)dw0, w1 = (float)dw1;
             sm.uvs.Add(new Vector3(u0, w0, 0f));
             sm.uvs.Add(new Vector3(u0, w1, 0f));
             sm.uvs.Add(new Vector3(u1, w1, 0f));

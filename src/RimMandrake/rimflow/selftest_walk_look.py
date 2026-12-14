@@ -1225,6 +1225,16 @@ def t_the_brief_names_the_base_games_fire():
           "brief lost the rule that a mod's mark on a fire is judged")
 
 
+def t_the_brief_names_base_game_wall_sun_shadows():
+    """The judge's brief names base-game wall sun shadows (angled, hard-edged translucent shadows with stepped corners
+    where walls meet or break) as ordinary RimWorld rendering (Pyrelands walk look arrival 3, station 5 t05_x24_z61.png:
+    vanilla Granite Wall sun shadows were flagged as 'hard-edged grey boxes on the ash')."""
+    brief = " ".join(WL.BRIEF.lower().split())
+    check("the_brief_names_base_game_wall_sun_shadows",
+          "sun shadows" in brief and "stepped corners" in brief and "base-game walls" in brief,
+          "brief missing the base-game wall sun shadow line")
+
+
 def main():
     cases = (t_a_station_is_cut_into_close_tiles, t_a_capture_is_cut_into_crops_shown_close,
              t_a_cut_that_runs_out_of_memory_is_cut_again, t_the_count_is_the_count_of_files, t_the_bridge_phase_takes_the_close_tiles,
@@ -1237,7 +1247,8 @@ def main():
              t_no_reader_reads_progress_from_two_counts, t_a_pass_that_could_not_look_is_never_clean,
              t_a_crop_the_judge_skipped_is_asked_for_again, t_a_tile_is_one_shot,
              t_the_brief_names_base_game_walls_shadows_and_the_whole_pictures_scale,
-             t_the_brief_names_the_base_games_no_power_bolt, t_the_brief_names_the_base_games_fire)
+             t_the_brief_names_the_base_games_no_power_bolt, t_the_brief_names_the_base_games_fire,
+             t_the_brief_names_base_game_wall_sun_shadows)
     for name in sorted(set(sys.argv[1:]) - {t.__name__ for t in cases}):  # a named case that does not exist ran nothing: red
         check(name, False, "no such case in selftest_walk_look")
     for t in cases:

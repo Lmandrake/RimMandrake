@@ -1344,6 +1344,52 @@ def t_a_rebuild_child_shares_the_bridge_lineage():
         shutil.rmtree(d)
 
 
+def t_a_save_built_before_a_rebuild_script_edit_is_rebuilt():
+    """Pyrelands walk_look arrival 3 (2026-12-14): walk_build.py was fixed (abb151c2f7), then walk_stage.py copied
+    and loaded the older PYRELANDS_0.3.0_WALK.rws from another game because its mod list still matched. A save whose
+    rebuild stamp is missing or differs from the current rebuild config and run scripts must trigger a rebuild."""
+    d = tempfile.mkdtemp()
+    try:
+        repo = os.path.join(d, "repo")
+        os.makedirs(os.path.join(repo, "scripts"))
+        script = os.path.join(repo, "scripts", "build.py")
+        with open(script, "w", encoding="utf-8") as f:
+            f.write("print('v1')\n")
+        cfg = {"save": "WALK", "stations": [], "rebuild": {"save_as": "WALK_REBUILT",
+               "steps": [{"run": "scripts/build.py", "args": ["{out}"], "loads": []}]}}
+        h1 = W.rebuild_digest(cfg, root=repo)
+        check("rebuild_digest_is_nonempty_for_rebuild_cfg", isinstance(h1, str) and len(h1) >= 16, str(h1))
+        check("rebuild_digest_is_none_without_rebuild", W.rebuild_digest({"save": "WALK", "stations": []}, root=repo) is None)
+
+        here, other = os.path.join(d, "b"), os.path.join(d, "a")
+        S = os.path.join(here, "Saves")
+        save(here, "WALK", LIST)
+        a, n, why = W.save_decision(LIST, S, "WALK", rebuild_hash=h1)
+        check("unstamped_save_rebuilds_when_rebuild_hash_given", a == "rebuild" and "stamp" in why, "%s %s %s" % (a, n, why))
+
+        W.write_rebuild_stamp(S, "WALK", h1)
+        a, n, why = W.save_decision(LIST, S, "WALK", rebuild_hash=h1)
+        check("stamped_save_with_matching_hash_loads", (a, n) == ("load", "WALK"), "%s %s %s" % (a, n, why))
+
+        with open(script, "w", encoding="utf-8") as f:
+            f.write("print('v2')\n")
+        h2 = W.rebuild_digest(cfg, root=repo)
+        check("editing_rebuild_script_changes_digest", h2 != h1, "h1=%s h2=%s" % (h1, h2))
+        a, n, why = W.save_decision(LIST, S, "WALK", rebuild_hash=h2)
+        check("stale_stamped_save_rebuilds_after_script_edit", a == "rebuild" and "stamp" in why, "%s %s %s" % (a, n, why))
+
+        # bring_save copies the rebuild stamp sidecar alongside the .rws so a fresh save from another game stays fresh.
+        save(other, "FRESH", LIST)
+        W.write_rebuild_stamp(os.path.join(other, "Saves"), "FRESH", h2)
+        got = W.bring_save(["FRESH"], here, [other])
+        check("bring_save_copies_rebuild_stamp_sidecar",
+              os.path.exists(W.rebuild_stamp_path(S, "FRESH"))
+              and W.save_decision(LIST, S, "FRESH", rebuild_hash=h2)[:2] == ("load", "FRESH"),
+              "got=%s" % (got,))
+    finally:
+        shutil.rmtree(d)
+
+
 def main():
     for t in (t_a_missing_mod_is_named, t_the_save_is_loaded_only_on_the_list, t_a_game_on_the_list_is_reused,
               t_a_bad_config_is_refused_by_name, t_an_explicit_station_number_stays_in_the_grid_key,
@@ -1365,7 +1411,8 @@ def main():
               t_despite_hold_stages_under_a_pipe_hold, t_a_rebuild_child_gets_the_hold_reason,
               t_a_rebuild_arms_the_exception_tap_at_its_load, t_no_save_that_names_a_removed_class_is_loaded,
               t_captures_hide_labels_and_restore_them, t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp,
-              t_a_rebuild_child_shares_the_bridge_lineage):
+              t_a_rebuild_child_shares_the_bridge_lineage,
+              t_a_save_built_before_a_rebuild_script_edit_is_rebuilt):
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a case that raises is a red case, and the others still run

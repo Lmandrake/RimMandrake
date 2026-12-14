@@ -158,7 +158,7 @@ STATIONS = [
         "title": "grass under ash",
         "rect": [100, 59, 21, 9],
         "sign_at": [110, 69],
-        "look": "four patches, left to right: grass with no ash, grass under light ash (0.05), grass under deep ash (0.75), bare ground under deep ash (0.75)",
+        "look": "four patches on Pyrelands dark ash terrain (no fallen ash outside), left to right: grass with no fallen ash, grass under light fallen ash (0.05), grass under deep fallen ash (0.75), bare ground under deep fallen ash (0.75)",
         "do": "",
         "decide": "can you see the grass under the deep ash, and tell it from the bare patch?",
         "inputs": [PY + "Source/PyrelandsIgnitionBridge.cs", IG + "Source/Game/HeatAshSky.cs",
@@ -350,7 +350,7 @@ def build(session, out, *, save=SAVE, record_as=None, prepare_map=None, record_l
     plants("RM_FE_Plant_EmberGrass:133,25,5,5;RM_FE_Plant_EmberGrass:140,25,5,5;RM_FE_DeadGrass:147,25,5,5")
     _call(session, "jawa/set_roof_batch", ops="RoofConstructed:133,25,5,5;RoofConstructed:147,25,5,5")
 
-    # Station 5: charred ruin (20, 58, 16, 12) -> broken granite ruin walls painted RM_FE_Charred + Ignition ash
+    # Station 5: charred ruin (20, 58, 16, 12) -> broken granite ruin walls painted RM_FE_Charred + feathered Ignition ash drifts
     ruin_cells = _ruin_wall_cells([20, 58, 16, 12])
     _call(session, "jawa/spawn_batch", ops=";".join("Wall:%d,%d" % c for c in ruin_cells), stuff="BlocksGranite")
     painted = _call(session, "jawa/paint_building",
@@ -358,7 +358,17 @@ def build(session, out, *, save=SAVE, record_as=None, prepare_map=None, record_l
     rec["ruin_paint"] = {k: painted.get(k) for k in ("success", "painted", "verified", "alreadyThatColor")}
     if painted.get("success") is False or int(painted.get("verified") or 0) < len(ruin_cells):
         raise Refused("station 05_charred_ruin paint %s failed: %s" % (CHARRED_COLOR, painted))
-    rec["ruin_ash"] = _lay_ash(session, "22,59,12,10", 0.45)
+    # Feathered multi-tier ash drift hugging the ruin walls (avoids a sharp rectangular stamped pad).
+    rec["ruin_ash"] = [
+        _lay_ash(session, "21,60,13,8", 0.06),
+        _lay_ash(session, "23,59,10,10", 0.06),
+        _lay_ash(session, "22,60,11,8", 0.18),
+        _lay_ash(session, "23,59,9,9", 0.18),
+        _lay_ash(session, "24,61,8,6", 0.45),
+        _lay_ash(session, "27,60,4,2", 0.45),
+        _lay_ash(session, "31,62,2,3", 0.45),
+        _lay_ash(session, "23,63,2,3", 0.45),
+    ]
 
     # Station 6: standing grass field (60, 56, 20, 16); the single spark is lit AFTER Station 1's warm-up below.
     plants("RM_FE_Plant_EmberGrass:60,56,20,16")
@@ -392,12 +402,20 @@ def build(session, out, *, save=SAVE, record_as=None, prepare_map=None, record_l
         if int(got.get("countMatched") or 0) <= 0:
             raise Refused("station %s holds no Fire after %d-tick warm-up: %s" % (st_name, ADVANCE_TICKS, got))
 
-    # Station 2: creatures spawned AFTER the advance while paused so they stay inside [60, 20, 20, 16].
-    for i in range(6):
-        _call(session, "jawa/spawn_pawn", kindDef="RM_Ullai", x=62 + i * 2, z=24, faction="none", count=1)
-    _call(session, "jawa/spawn_pawn", kindDef="RM_FurnaceBeast", x=68, z=30, faction="none", count=1)
-    for i in range(2):
-        _call(session, "jawa/spawn_pawn", kindDef="RM_Ashwallow", x=75 + i * 2, z=30, faction="none", count=1)
+    # Station 2: creatures spawned AFTER the advance while paused so they stay inside [60, 20, 20, 16], turned to
+    # readable side/front profiles (unlocked so they wander freely once unpaused; default North showed only rear views).
+    def spawn_faced(kind_def, px, pz, facing):
+        sp = _call(session, "jawa/spawn_pawn", kindDef=kind_def, x=px, z=pz, faction="none", count=1)
+        pid = ((sp.get("pawns") or [{}])[0] or {}).get("id")
+        if pid:
+            _call(session, "jawa/set_pawn_rotation", pawnId=pid, dir=facing, lockRotation=False)
+
+    ullai_facings = ("east", "south", "east", "west", "south", "west")
+    for i, facing in enumerate(ullai_facings):
+        spawn_faced("RM_Ullai", 62 + i * 2, 24, facing)
+    spawn_faced("RM_FurnaceBeast", 68, 30, "east")
+    for i, facing in enumerate(("east", "south")):
+        spawn_faced("RM_Ashwallow", 75 + i * 2, 30, facing)
 
     # Sign books (vanilla Books in the save for plain loads; walk_stage.py adds its walk_station overlay labels on load).
     cells = [{"key": s["key"], "name": s["title"], "inputs": list(s["inputs"]) + [PY + "walk_build.py"],

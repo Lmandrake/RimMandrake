@@ -58,6 +58,7 @@ Selftest: selftest_walk_stage.py.
 import argparse
 import datetime
 import glob
+import hashlib
 import json
 import os
 import re
@@ -313,10 +314,55 @@ def _gone(path):
     return save_classes.absent(path)[1]
 
 
-def save_decision(want, saves_dir, save, rebuild=False, gone=_gone):
+def rebuild_stamp_path(saves_dir, save_name):
+    """Sidecar storing the rebuild_digest that produced `<save_name>.rws`."""
+    return os.path.join(saves_dir, "%s.walk_rebuild.sha256" % save_name)
+
+
+def read_rebuild_stamp(saves_dir, save_name):
+    try:
+        with open(rebuild_stamp_path(saves_dir, save_name), encoding="utf-8") as f:
+            return f.read().strip() or None
+    except OSError:
+        return None
+
+
+def write_rebuild_stamp(saves_dir, save_name, digest):
+    if not digest:
+        return
+    os.makedirs(saves_dir, exist_ok=True)
+    with open(rebuild_stamp_path(saves_dir, save_name), "w", encoding="utf-8") as f:
+        f.write(digest + "\n")
+
+
+def rebuild_digest(cfg, root=REPO):
+    """-> sha256 hex digest of cfg['rebuild'] and the bytes of every step['run'] script it invokes, or None when cfg
+    has no rebuild block. Danger it guards: walk_stage.py reused an older keeper .rws whose mod list still matched after
+    a builder edited walk_build.py (Pyrelands arrival 3, 2026-12-14), silently dropping every staging fix."""
+    rb = (cfg or {}).get("rebuild") if isinstance(cfg, dict) else None
+    if not isinstance(rb, dict) or not rb.get("steps"):
+        return None
+    h = hashlib.sha256()
+    h.update(json.dumps(rb, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+    for st in rb.get("steps") or []:
+        run = st.get("run") if isinstance(st, dict) else None
+        if not run:
+            continue
+        h.update(b"\0" + str(run).encode("utf-8") + b"\0")
+        p = os.path.join(root, run)
+        try:
+            with open(p, "rb") as f:
+                h.update(f.read())
+        except OSError:
+            h.update(b"<MISSING>")
+    return h.hexdigest()
+
+
+def save_decision(want, saves_dir, save, rebuild=False, gone=_gone, rebuild_hash=None):
     """-> (action, name, why). action: load (the save is on the list), load_resave (it lacks only harness mods: load
     it, save it once as <save>_SMALL), or rebuild. A <save>_SMALL already on the list is loaded first. A save that names a
-    class the source no longer holds is never loaded: its load logs an exception, which is NOT READY (rebuild)."""
+    class the source no longer holds is never loaded: its load logs an exception, which is NOT READY (rebuild). When
+    `rebuild_hash` is given, a save whose `.walk_rebuild.sha256` sidecar is missing or differs is rebuilt."""
     w = set(want)
     if rebuild:
         return "rebuild", None, "asked (--rebuild)"
@@ -333,6 +379,12 @@ def save_decision(want, saves_dir, save, rebuild=False, gone=_gone):
                 why = "%s.rws names %d class(es) the source no longer holds (%s): its load would log an exception" % (
                     name, len(stale), ", ".join(stale))
                 continue
+            if rebuild_hash:
+                got_stamp = read_rebuild_stamp(saves_dir, name)
+                if got_stamp != rebuild_hash:
+                    why = "%s.rws predates the current rebuild inputs (stamp %s != %s)" % (
+                        name, (got_stamp or "none")[:12], rebuild_hash[:12])
+                    continue
         if s == w:
             return "load", name, "its header holds the list (%d mods)" % len(w)
         if not more and lack and all(m in HARNESS for m in lack):
@@ -456,6 +508,11 @@ def bring_save(names, here, others, copy=shutil.copy2):
                 os.makedirs(os.path.join(here, "Saves"), exist_ok=True)
                 copy(src, os.path.join(here, "Saves", name + ".rws"))
                 done.append(src)
+                stamp_src = rebuild_stamp_path(os.path.join(o, "Saves"), name)
+                stamp_dst = rebuild_stamp_path(os.path.join(here, "Saves"), name)
+                if os.path.exists(stamp_src) and not os.path.exists(stamp_dst):
+                    copy(stamp_src, stamp_dst)
+                    done.append(stamp_src)
                 side = os.path.join(o, "JawaBenchReviewSigns", name + ".txt")
                 if os.path.exists(side) and not os.path.exists(os.path.join(here, "JawaBenchReviewSigns", name + ".txt")):
                     os.makedirs(os.path.join(here, "JawaBenchReviewSigns"), exist_ok=True)
@@ -982,7 +1039,8 @@ class Run:
         got = bring_save([cfg["save"] + "_SMALL", cfg["save"]], here, others)
         if got:
             self.row("bring", "copied from the other game: %s" % ", ".join(_win(x) for x in got))
-        action, name, why = save_decision(self.want, saves, cfg["save"], self.rebuild)
+        rb_hash = rebuild_digest(cfg, REPO)
+        action, name, why = save_decision(self.want, saves, cfg["save"], self.rebuild, rebuild_hash=rb_hash)
         if action == "rebuild" and not cfg.get("rebuild"):
             raise Stop("save", "%s cannot be loaded (%s) and walk_stage.json has no rebuild steps" % (cfg["save"], why))
         self.row("decide", "%s %s: %s" % (action, name or "", why))
@@ -1017,6 +1075,11 @@ class Run:
                 time.sleep(1)
             else:
                 raise Stop("save", "save_game answered, but %s is not on disk" % f)
+            if rb_hash:
+                write_rebuild_stamp(saves, r.get("save"), rb_hash)
+                cfg_save_path = os.path.join(saves, "%s.rws" % cfg["save"])
+                if action == "rebuild" and os.path.exists(cfg_save_path) and os.path.getmtime(cfg_save_path) >= t0 - 2:
+                    write_rebuild_stamp(saves, cfg["save"], rb_hash)
         if getattr(self, "launched", False):
             text = ""
             try:

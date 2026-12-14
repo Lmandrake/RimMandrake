@@ -240,7 +240,9 @@ walk's in-save signs) are the walk's own signs and are never a fault. The base g
 the soft dark shadow under a standing pawn, a pawn's name label under its feet, the labels of pawns that share a cell
 or stand side by side touching or running together, and no name label on a pawn in the air (the base game draws none
 while a pawn flies). A base-game wall is a plain bevelled block in the colour of its material (dark grey for steel)
-with a black outline: that is ordinary RimWorld art. The base game draws a pulsing yellow lightning bolt over a
+with a black outline: that is ordinary RimWorld art. Base-game walls and buildings cast angled, hard-edged translucent
+sun shadows onto the ground beside and below them (with stepped corners where walls meet or break): those are ordinary
+RimWorld sun shadows, never a fault. The base game draws a pulsing yellow lightning bolt over a
 building that has no power (a lamp, a heater, any powered device): it is often faint or half seen, as a pale yellow
 streak or column over the building, and it is never a fault; a building that should have power is judged by the
 LOOK line, not by the bolt. The base game draws a burning cell's fire as a small animated flame, a yellow teardrop in
