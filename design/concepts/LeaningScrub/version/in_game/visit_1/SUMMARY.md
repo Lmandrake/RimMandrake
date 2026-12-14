@@ -124,3 +124,7 @@ Rehearsal 49 faults, batch fixes so far (local, uncommitted): hoard save of save
 ## Progress 20:04
 
 All six rehearsal-49 fault classes fixed locally, each test first: wildlife cleared from generated auxiliary maps after their census (venom downed native Ribbonwhips); the LeaningScrub reload and the vine restart mark the quiet range down (pins read as expired after long loads); the bridge bind uses a per-frame id index (the vine bind ran past 60 s). Companion compiles. Next: one publish, deploy (game-repair), rehearsal 50.
+
+## Progress 20:24
+
+Batch e951752d0c deployed to Steve1 (gen 3549). A fresh build_state read found that the hoard fix reset save-compressible clocks at every save; fixed in 583bdde630 (clocks saved by def and cell, restored at the first sweep after a load; red-then-green kernel test). Fresh reads of 2e379520bf (done), e951752d0c and 583bdde630 running; build_state re-read running. Then redeploy and rehearsal 50.
