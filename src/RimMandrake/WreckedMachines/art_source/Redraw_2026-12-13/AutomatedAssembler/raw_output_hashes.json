@@ -1,0 +1,97 @@
+{
+  "tool": "image_gen.imagegen",
+  "outputs": {
+    "Pristine_south": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-22cdec43-2c92-4c66-a7c7-a660e9589b30.png",
+      "sha256": "58d9d23cec0e002b64ec0c9efa38c394b00f13e1af22517199484912307cb380"
+    },
+    "Pristine_east": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-d350551c-08d9-489b-8c39-105edb1bd44d.png",
+      "sha256": "74728d4de8294f60986cd9e38073d86bca59ef26dfaaa1bdc3909cb4e68b81a6"
+    },
+    "Pristine_north": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-5444cf14-72a9-4b65-9735-2f2f6e8c0ec7.png",
+      "sha256": "855b70f3e5aabe1921b579264b906a824c65cddb4adc318a404258daac2d360a"
+    },
+    "Pristine_west": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-e20c8c8c-0e83-4bc2-8b35-f70755470c78.png",
+      "sha256": "7407249493c60caacc733f04306ea18ce56950c81e155359111d2c38603370a8"
+    },
+    "Wrecked_south": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-c15e44fc-6b1a-4694-9139-b3914fda220c.png",
+      "sha256": "16f3dbaba2fa9910f7d7ef714665982ea8f9edd2d9ca0ab585453f9dd3e47a2d"
+    },
+    "Kludged_south": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-9e74ea4a-16cd-4a81-9d5d-15cc02ba888a.png",
+      "sha256": "723c9c8b4f5a6c585da637637caca5a8c374931b1eca5ddeb5e64463ebcce780"
+    },
+    "Wrecked_east": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-cb3aa9ae-92b0-42a8-99bb-47ad0aca2bd5.png",
+      "sha256": "a05ce3b6127ba59c0f91172d794e49d5d6de61a3f8f1c885b7f50da0b2c570fa"
+    },
+    "Wrecked_north": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-099d3cb2-ad98-4490-9848-2e22d5be3a7a.png",
+      "sha256": "bb8fc94878f950ca9ddc83a628092b4cfed918ee1ce6808e42865dc0f31ad8da"
+    },
+    "Wrecked_west": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-717dcf52-afcc-46dd-8300-39456f9f3432.png",
+      "sha256": "6dff64464a43f78e54f7ee545533d46ee14cc96d24a7fd596d3c1914e170be5f"
+    },
+    "Refurbished_south": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-f3d2f859-c4d5-4a5f-bc00-ddb710ea1fa4.png",
+      "sha256": "ec89f7492ad0685b584fc06de868f25a95ce19c952feae746b343414b2b7a685"
+    },
+    "Kludged_east_initial": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-a14fa712-275b-4927-b7aa-1afbf0842c16.png",
+      "sha256": "f01a8d791c32c80f44ee4696ee380f769a2b356b4e6972217262ae7af99b1e60"
+    },
+    "Kludged_north": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-b0bbde46-4063-45dc-850f-50c8dafa85f0.png",
+      "sha256": "21165ca9e85d5b9f6bb6227309b3a0e577be8b4bb2d5d6e7fe897edadc3b55fe"
+    },
+    "Kludged_west_initial": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-7ac0e64d-9ad2-4562-a822-8adcfff476ce.png",
+      "sha256": "1b4820cc7ec8b70fa4932afd68d37d3a81fd799dcd518a88314a1b53bef5323b"
+    },
+    "Refurbished_east_initial": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-90a5a026-ca57-4ead-92e7-b3e200c99de4.png",
+      "sha256": "b2471816fec9b1506e8c80a0784dc8f62936b8644a463a8e84490660afdc73a5"
+    },
+    "Refurbished_north": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-bf308191-3772-4ac9-a54a-9238915d503b.png",
+      "sha256": "4b23c8aa661a37745d9ac44e9d9c88436e4773e4c92fe763e607bca3ba080fff"
+    },
+    "Refurbished_west_initial": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-ecca7b0e-cee9-4268-85b0-5aeec3acff91.png",
+      "sha256": "0388b4bb71bf785875c8866dddfec2ead712091b53fb36c71f448da55193a3f9"
+    },
+    "Kludged_east": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-9f8cf54a-0e4a-499e-82c3-257b9f7d17ee.png",
+      "sha256": "5f28e9f3d0a1ef65ed0af6f563cf6e0b04550852d78574cd273607acca4803da"
+    },
+    "Kludged_west": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-bef87d5b-5a05-43ac-9d32-c0762b4c27a3.png",
+      "sha256": "6e67d94dd07b82d479ea9859892632cdc81de991f7acb75059863591b0385eb0"
+    },
+    "Refurbished_east_fix1": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-aff6f22d-0d6e-4847-a126-50cca76b7024.png",
+      "sha256": "422be787755c0126106c9bcaa9c2f2d2587a8992bc499069852671a4562b83ff"
+    },
+    "Refurbished_west": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-2800145a-3546-45a0-b89b-02f4b2814822.png",
+      "sha256": "918aaa963c5b4e5b2f8ba50b33f72a6b6e1d1cceeaeb0860e0bc7da3c3ae4ed0"
+    },
+    "Refurbished_east": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-4b4ff61b-d39d-4520-aab5-284f23a0161e.png",
+      "sha256": "02d6193496385343f897dbb78d95a4bb0c28d4a13e311bb22cc0e9b3d60a178d"
+    },
+    "Kludged_south_initial": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-581dc7be-bf94-49f8-803b-6e2f957339e1.png",
+      "sha256": "84fe75cd17eab917ae5556e62a601e016e8202e24c4ddd603a17ef9e927b3bd1"
+    },
+    "Kludged_north_initial": {
+      "path": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-ee9d3f96-91bf-4dac-bc73-ba15812a0131.png",
+      "sha256": "4db73095bded2679c5619c20bff3315cfd52e3175e60f091db341a7b836a0ded"
+    }
+  }
+}

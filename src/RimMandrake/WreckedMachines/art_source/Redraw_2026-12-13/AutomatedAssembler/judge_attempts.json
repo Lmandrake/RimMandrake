@@ -1,0 +1,22 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "report_written": false,
+      "transport_error": "error: interrupted",
+      "transcript": "judge_attempt1.transcript.txt"
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "report_written": true,
+      "transport": "direct agy under PTY, continuously polled",
+      "transcript": "judge.transcript.txt",
+      "report": "judge.json"
+    }
+  ],
+  "fault_retakes_store_value": 1,
+  "action": "One permitted interrupted-read retake using the same immutable blind packet.",
+  "status": "single permitted transport-fault retake completed"
+}

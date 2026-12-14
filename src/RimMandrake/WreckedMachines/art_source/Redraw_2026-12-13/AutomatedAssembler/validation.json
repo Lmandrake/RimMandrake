@@ -1,0 +1,102 @@
+[
+  {
+    "grade": "Wrecked",
+    "facing": "south",
+    "source": "Wrecked_south.png",
+    "exit_code": 0
+  },
+  {
+    "grade": "Wrecked",
+    "facing": "east",
+    "source": "Wrecked_east.png",
+    "exit_code": 0
+  },
+  {
+    "grade": "Wrecked",
+    "facing": "north",
+    "source": "Wrecked_north.png",
+    "exit_code": 0
+  },
+  {
+    "grade": "Wrecked",
+    "facing": "west",
+    "source": "Wrecked_west.png",
+    "exit_code": 0
+  },
+  {
+    "grade": "Kludged",
+    "facing": "south",
+    "source": "Kludged_south.png",
+    "exit_code": 0,
+    "sha256": "c79dd171f84ee90207b84f31e423473b5611bbb1e0461724e3af1ccd2e1576f5",
+    "stage": "focused repair"
+  },
+  {
+    "grade": "Kludged",
+    "facing": "east",
+    "source": "Kludged_east.png",
+    "exit_code": 0
+  },
+  {
+    "grade": "Kludged",
+    "facing": "north",
+    "source": "Kludged_north.png",
+    "exit_code": 0,
+    "sha256": "512815f5aae9d514141520531a9db7bc3d1227e329883ca67f65ebf75d5d2088",
+    "stage": "focused repair"
+  },
+  {
+    "grade": "Kludged",
+    "facing": "west",
+    "source": "Kludged_west.png",
+    "exit_code": 0
+  },
+  {
+    "grade": "Refurbished",
+    "facing": "south",
+    "source": "Refurbished_south.png",
+    "exit_code": 0
+  },
+  {
+    "grade": "Refurbished",
+    "facing": "east",
+    "source": "Refurbished_east.png",
+    "exit_code": 0
+  },
+  {
+    "grade": "Refurbished",
+    "facing": "north",
+    "source": "Refurbished_north.png",
+    "exit_code": 0
+  },
+  {
+    "grade": "Refurbished",
+    "facing": "west",
+    "source": "Refurbished_west.png",
+    "exit_code": 0
+  },
+  {
+    "grade": "Pristine",
+    "facing": "south",
+    "source": "Pristine_south.png",
+    "exit_code": 0
+  },
+  {
+    "grade": "Pristine",
+    "facing": "east",
+    "source": "Pristine_east.png",
+    "exit_code": 0
+  },
+  {
+    "grade": "Pristine",
+    "facing": "north",
+    "source": "Pristine_north.png",
+    "exit_code": 0
+  },
+  {
+    "grade": "Pristine",
+    "facing": "west",
+    "source": "Pristine_west.png",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,11 @@
+{
+ "advisory": false,
+ "alarms": [],
+ "cached": [],
+ "calibration": "CALIBRATED",
+ "counted": true,
+ "errors": [],
+ "may_judge": true,
+ "ok": true,
+ "repair_due": []
+}

@@ -1,0 +1,46 @@
+{
+  "subject": "VFEFactory_AutomatedAssembler",
+  "sources": 16,
+  "final_canvas": [
+    768,
+    768
+  ],
+  "drawSize": [
+    6,
+    6
+  ],
+  "pixels_per_cell": 128,
+  "sprite_validator_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "judge_counts": {
+    "KEEP": 16,
+    "REDO": 0,
+    "UNSURE": 0
+  },
+  "all_groups_one_machine_and_turning_coherent": true,
+  "every_current_source_byte_matches_reviewed_packet": true,
+  "source_set_sha256": "a50d4b267a4d4cae5de48d795304e1b652cc3c4aa8d140d9ff18e4a5ff644ef8",
+  "blocking_defects": [],
+  "remaining_work_owned_by_parent": [
+    "art install",
+    "Def/patch wiring",
+    "publish",
+    "live rotation grid evidence"
+  ]
+}

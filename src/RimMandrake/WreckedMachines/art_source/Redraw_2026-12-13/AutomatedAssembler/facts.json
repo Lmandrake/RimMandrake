@@ -1,0 +1,97 @@
+{
+  "subject": "VFEFactory_AutomatedAssembler",
+  "line": "assembler",
+  "drawSize": [
+    6,
+    6
+  ],
+  "footprint": [
+    5,
+    5
+  ],
+  "source_canvas": [
+    768,
+    768
+  ],
+  "donor_package": "VanillaExpanded.VFEFactory",
+  "donor_manifest": "/home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/MANIFEST.json",
+  "canon": "No Star Wars canon entry applies to this factory machine.",
+  "owner_instruction": "Redraw all grades after the Smelter prototype: Refurbished is a competent beautiful repair in the wrong technology and never reused Original art; Kludged is visibly wrong and barely working; Original is improved freshly drawn art. The owner dropped exact wound correspondence.",
+  "donor_difference": "The donor west art puts its single tool on the upper bank, as east does, although its output port and all other components turn correctly. The new west drawing places the tool on the lower bank so it is the same rigid machine as south/right, east/top, north/left. This is an intentional correction to the donor drawing, with no gameplay or Def change.",
+  "permanent_sprite": "All fixtures, controls and gauges are cold and unlit; no baked active light, flame, smoke or steam.",
+  "intended_facing_layout": {
+    "south": {
+      "banks": "left/right",
+      "channel": "vertical",
+      "single_tool": "right middle bank, points left",
+      "repaired_pneumatic_pair": "left middle bank, rods point right within bank",
+      "output": "top centre, green rails and green up arrow, dark rollers",
+      "inputs": [
+        "left centre",
+        "right centre",
+        "bottom left",
+        "bottom right"
+      ],
+      "controls": [
+        "top left",
+        "top right",
+        "bottom centre"
+      ]
+    },
+    "east": {
+      "banks": "top/bottom",
+      "channel": "horizontal",
+      "single_tool": "top middle bank, points down",
+      "repaired_pneumatic_pair": "bottom middle bank, rods point up within bank",
+      "output": "left centre, green rails and green left arrow, dark rollers",
+      "inputs": [
+        "top centre",
+        "bottom centre",
+        "right upper",
+        "right lower"
+      ],
+      "controls": [
+        "left upper",
+        "left lower",
+        "right centre"
+      ]
+    },
+    "north": {
+      "banks": "left/right",
+      "channel": "vertical",
+      "single_tool": "left middle bank, points right",
+      "repaired_pneumatic_pair": "right middle bank, rods point left within bank",
+      "output": "bottom centre, green rails and green down arrow, dark rollers",
+      "inputs": [
+        "left centre",
+        "right centre",
+        "top left",
+        "top right"
+      ],
+      "controls": [
+        "bottom left",
+        "bottom right",
+        "top centre"
+      ]
+    },
+    "west": {
+      "banks": "top/bottom",
+      "channel": "horizontal",
+      "single_tool": "bottom middle bank, points up",
+      "repaired_pneumatic_pair": "top middle bank, rods point down within bank",
+      "output": "right centre, green rails and green right arrow, dark rollers",
+      "inputs": [
+        "top centre",
+        "bottom centre",
+        "left upper",
+        "left lower"
+      ],
+      "controls": [
+        "right upper",
+        "right lower",
+        "left centre"
+      ]
+    }
+  },
+  "intended_repair_connections": "Tool spindle/motor is mounted to its real middle carriage. Tool drive hose/pipe runs to a real actuator fitting on the same bank. Pneumatic cylinders and their rods attach to actual distinct frame/yoke members. Central work channel and conveyor apertures remain readable. All four input belts may be canvas in repaired grades, while output keeps metal rollers."
+}

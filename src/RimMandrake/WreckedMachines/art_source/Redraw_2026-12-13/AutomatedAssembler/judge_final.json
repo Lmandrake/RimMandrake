@@ -1,0 +1,369 @@
+{
+  "subject": "VFEFactory_AutomatedAssembler",
+  "judge_model": "Gemini 4 Neon (High)",
+  "verdict": "KEEP",
+  "composition": "Mechanical join of fourteen immutable initial KEEPs and two focused-repair KEEPs. Every current source PNG byte-matches its reviewed packet image. No maker taste verdict was supplied.",
+  "source_set_sha256": "a50d4b267a4d4cae5de48d795304e1b652cc3c4aa8d140d9ff18e4a5ff644ef8",
+  "initial_review": "judge.json",
+  "repair_review": "judge_repair.json",
+  "verdicts": [
+    {
+      "id": "P01",
+      "picture": "judge_packet/full/P01.png",
+      "facing": "north",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Riveted olive-drab cast iron, machined brass fittings, mesh-guarded brass gears, copper drive pipe, steel-and-brass twin pneumatic cylinders, unlit analog pressure gauges, stitched tan canvas input belts, dark steel output rollers.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent, handsome wrong-technology permanent repair distinct from Pristine and not reused donor art. North layout matches facts.json: left middle bank carries the tool motor pointing right into the open vertical channel; its copper drive pipe runs cleanly from the motor rear brass union past the left-centre conveyor flange (clearing the canvas belt) into the top-left bank actuator union on the same bank. Right middle bank carries the matched pneumatic pair with rods pointing left into pinned clevis brackets and right ends bolted to frame brackets. Bottom-centre output keeps dark rollers with green rails/arrow; all 4 inputs have continuous stitched canvas belts; all 3 analog gauges are cold and unlit. Newly drawn top-down lighting, clean alpha, exact footprint fit. Non-blocking polish note: tool tip is a conical spindle rather than the fluted drill bit seen on P11/P15/P16.",
+      "source": "Refurbished_north.png",
+      "source_sha256": "44b718d4ce385dbf7c5be8c55c533dd7696d276622f597dc1791932227840f46",
+      "grade": "Refurbished",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P02",
+      "picture": "judge_packet/full/P02.png",
+      "facing": "east",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Heavily corroded rusted iron frame, shattered dark control screens, torn/broken gear housings with rusted internal gears, smashed broken roller conveyors, sheared broken machining tool stub.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead at 32px/cell and 128px/cell, matching Smelter Wrecked craft and palette. East layout matches facts.json: horizontal channel, top middle bank has sheared tool stub pointing down, 6 broken gear housings, 3 shattered dark glass control boxes (left upper, left lower, right centre), left-centre output with weathered green rails and green left arrow, 4 smashed inputs (top centre, bottom centre, right upper, right lower). Newly drawn with consistent top-down lighting, clean alpha, cold and unlit. Non-blocking cosmetic polish note: the top-centre input port carries weathered greenish paint/patina on its inner rails and downward-pointing arrow (residual bleed from south's top-centre output), though the arrow still points inward and at 32px/cell it blends into rusted wreckage.",
+      "source": "Wrecked_east.png",
+      "source_sha256": "f78ff319aff879675332f9d7b011fcdaacf31243d60c8056bc4f1c4c0a57de3c",
+      "grade": "Wrecked",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P03",
+      "picture": "judge_packet/full/P03.png",
+      "facing": "north",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Heavily corroded rusted iron frame, shattered dark control screens, broken gear housings with rusted gears, smashed roller conveyors, sheared tool stub.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead at both 32px/cell and full resolution, matching Smelter Wrecked craft. North layout matches facts.json: vertical channel, left middle bank carries the broken tool stub pointing right, bottom-centre output keeps weathered green rails and down arrow, all 4 inputs (top left, top right, left centre, right centre) have rusted orange inward arrows and smashed rollers, all 3 controls have cracked dark screens. Newly drawn with consistent top-down lighting, genuine alpha, cold and unlit.",
+      "source": "Wrecked_north.png",
+      "source_sha256": "819d3c1fd7330760dac39e7da1a6905614dc277c4656292ded6168a043c02ed3",
+      "grade": "Wrecked",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P04",
+      "picture": "judge_packet/full/P04.png",
+      "facing": "east",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "material_technology": "Rusted damaged iron chassis with makeshift salvage repairs: mottled olive mesh-and-scrap-strap bank patches tied with twine, strapped salvaged blue/rusty tool motor with cloth-and-rope-bound rubber hose, mismatched yellow and steel pneumatic cylinders, frayed patched canvas input belts over rollers, loosely wired salvaged analog gauges/meters, intact dark metal output rollers.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Visibly wrong, barely working temporary salvage repair that reads clearly apart from Wrecked and Refurbished at 32px/cell. East layout and physical connection topology are sound: salvaged motor is strapped to the top middle carriage pointing down into the open horizontal channel; the black drive hose attaches via a real metallic coupling to the rear center of the motor, arcs cleanly clear of the conveyors, and terminates in a threaded hex fitting seated directly into the top-right bank housing on the same bank. Opposite bottom middle bank mounts the mismatched pneumatic pair with rods pointing up into pinned clevis eyes and bottom ends bolted to mounting straps. All 4 ragged patched canvas input belts form visible makeshift material paths; left-centre output keeps green rails/arrow and metal rollers; all 3 salvaged control boxes are cold and unlit.",
+      "source": "Kludged_east.png",
+      "source_sha256": "cb65b92ac293a5fe5dc9494a57a8efcc4c4a482d2a9999c1b3fdb7b50d95ec2c",
+      "grade": "Kludged",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P05",
+      "picture": "judge_packet/full/P05.png",
+      "facing": "west",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "material_technology": "Rusted damaged iron chassis with makeshift salvage repairs: mottled olive mesh/strap patches tied with twine, strapped salvaged blue/rusty motor with rag-and-rope-wrapped hose, mismatched yellow and steel pneumatic cylinders, torn patched canvas input belts over rollers, loosely wired salvaged gauges/meters, intact dark metal output rollers.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Reads immediately as Kludged at 32px/cell and correctly applies the intentional west donor fix: single strapped tool motor mounts on the bottom middle carriage pointing up into the horizontal channel, while the mismatched pneumatic pair mounts on the top middle bank with rods pointing down into pinned clevis eyes and plumbed top ends. Drive hose attaches to the rear center hex fitting of the motor, clears the bottom-centre canvas belt opening along the upper conveyor header, and terminates in a hex union entering the bottom-left bank corner inlet beside the actuator (same bank; symmetric with the top-left bank conduit union). Right-centre output keeps green rails/arrow and metal rollers; all 4 ragged patched canvas belts form visible paths; all 3 controls are cold and unlit. Non-blocking polish note: the bottom-left hose union sits somewhat cramped beside the untouched downward actuator cylinder rather than connecting directly into the cylinder end as Refurbished P16 does.",
+      "source": "Kludged_west.png",
+      "source_sha256": "d1e853e6cf83c62269c3799c1c359a1f6170f2e727e992acb74249996a258bbc",
+      "grade": "Kludged",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P06",
+      "picture": "repair_packet/full/P06.png",
+      "facing": "north",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "conditions_checked": [
+        {
+          "condition": "Retain left-middle motor-rear hose connection",
+          "status": "pass",
+          "observed": "The rough black drive hose remains seated directly into the metallic coupling at the rear (left) center of the left-middle salvaged blue/rusty tool motor, lashed with twine right behind the collar."
+        },
+        {
+          "condition": "Shorten upper reach and seat coupling directly on outward/left end of top-left bank actuator below conveyor",
+          "status": "pass",
+          "observed": "The shortened twine-wrapped black hose arcs upward from the motor rear and bends right into a chunky silver/steel threaded metallic coupling seated directly onto the outward/left end of the real top-left bank actuator block below the top-left input conveyor (same left bank, matching Refurbished P01's actuator union location and mirroring the top-right bank actuator)."
+        },
+        {
+          "condition": "Restore unpiped top-left input conveyor side wall",
+          "status": "pass",
+          "observed": "The old extraneous silver hex fitting and upper hose arch into the left vertical side wall of the top-left input conveyor housing are completely removed, leaving clean rusted iron plate."
+        },
+        {
+          "condition": "No conveyor belt obstruction",
+          "status": "pass",
+          "observed": "All four ragged patched canvas input belts (left centre, right centre, top left, top right) and the bottom-centre green-rail metal-roller output remain completely unobstructed with clear material paths."
+        }
+      ],
+      "regressions_from_repair": [],
+      "notes": "Initial E4 repair conditions are completely satisfied with no edit regressions. Left-middle strapped motor, right-middle mismatched yellow/steel pneumatic pair (both ends supported), mottled-olive mesh-and-strap bank patches, ragged patched canvas input belts, bottom-centre dark-roller output, and all three cold unlit analog gauge boxes remain intact. Perspective plane of the hose is accurate (no false open bore), top-down lighting is consistent, real alpha is clean with zero white halo and sub-pixel silhouette alignment (bbox x=[52,716], y=[59,708]), and both 128 px/cell and 32 px/cell scale reads match Kludged siblings P04/P05 and the Smelter Kludged grade language.",
+      "source": "Kludged_north.png",
+      "source_sha256": "512815f5aae9d514141520531a9db7bc3d1227e329883ca67f65ebf75d5d2088",
+      "grade": "Kludged",
+      "review_record": "judge_repair.json"
+    },
+    {
+      "id": "P07",
+      "picture": "judge_packet/full/P07.png",
+      "facing": "south",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Freshly rendered brushed stainless/machined steel bank housings, dark gunmetal structural frame, muted reddish-brown deck plate, copper/brass actuator collars and input rail trim, dark unlit matte glass control screens, clean dark metal rollers.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "High-craft fresh redraw of the original machine following Pristine Smelter material language, lighting, and perspective. South layout matches facts.json and donor: vertical channel, single conical machined spindle on right middle bank pointing left, 6 clean chamfered bank housings, top-centre output with green rails/up arrow and dark rollers, 4 amber-rail dark-roller inputs (left centre, right centre, bottom left, bottom right), 3 cold unlit dark screens (top left, top right, bottom centre). Crisp silhouette at 32px/cell, no black outline, clean alpha, exact footprint fit.",
+      "source": "Pristine_south.png",
+      "source_sha256": "90850358187c1423e7bf2420f076d3354c69df3a96e32aff160b0349c96b3483",
+      "grade": "Pristine",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P08",
+      "picture": "judge_packet/full/P08.png",
+      "facing": "north",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Brushed machined steel bank housings, dark gunmetal frame, muted reddish-brown deck plate, copper/brass collars and input rails, unlit dark glass control screens, dark metal rollers.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Freshly drawn north facing (confirmed not a 180-degree rotation of P07: top bevels and hoods remain top-lit with cast shadows below). Matches facts.json: vertical channel, left middle bank carries the single conical spindle pointing right, bottom-centre output has green rails/down arrow and dark rollers, 4 amber-rail inputs (top left, top right, left centre, right centre), 3 unlit dark screens (top centre, bottom left, bottom right). Strong 32px/cell legibility, cold and unlit, matches Pristine Smelter craft.",
+      "source": "Pristine_north.png",
+      "source_sha256": "264e3c66417831b55c2a1743c019da82a85ffac9c27c764b5013e5025ee69351",
+      "grade": "Pristine",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P09",
+      "picture": "repair_packet/full/P09.png",
+      "facing": "south",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "conditions_checked": [
+        {
+          "condition": "Remove extraneous upper-right bank start fitting",
+          "status": "pass",
+          "observed": "The old extraneous hex fitting protruding from the hinge between the upper-right and middle-right banks is completely removed; the two original small dark conduit pipes beneath the upper-right bank now curve cleanly into the bank housing, mirroring the upper-left bank and matching Refurbished P11."
+        },
+        {
+          "condition": "Threaded hose connection directly on right-middle motor's rear/right cap",
+          "status": "pass",
+          "observed": "A solid metallic hex/threaded hose coupling is seated directly on the rear (right) vented end-cap of the right-middle salvaged blue/rusty tool motor."
+        },
+        {
+          "condition": "Rough black hose down inner conveyor flange completely clear of canvas mouth",
+          "status": "pass",
+          "observed": "Exiting the motor rear coupling, the rough black hose (bound with twine and a reddish rag wrap) runs smoothly downward along the inner metal bevel/flange of the right-centre input conveyor housing, staying completely clear of the torn patched canvas belt mouth and rollers (paralleling Refurbished P11's pipe routing)."
+        },
+        {
+          "condition": "Threaded coupling directly on real bottom-right bank actuator (same right bank)",
+          "status": "pass",
+          "observed": "At the bottom of its downward curve, the twine-bound black hose bends left and terminates in a solid metallic hex union seated directly on the outward/right end of the real bottom-right bank actuator block on the same right bank (mirroring the bottom-left actuator and matching Refurbished P11)."
+        }
+      ],
+      "regressions_from_repair": [],
+      "notes": "Initial E4 repair conditions are completely satisfied with no blocking edit regressions. South component layout, right-middle strapped motor, left-middle mismatched yellow/steel pneumatic pair (both ends supported), top-centre green-rail metal-roller output, four unobstructed frayed canvas input belts, and all three cold unlit analog gauge boxes remain intact. Perspective plane of the hose is accurate (no false open bore), top-down lighting is consistent, real alpha is clean with essentially zero edge halo and sub-pixel silhouette alignment (bbox x=[52,716], y=[53,713]), and both 128 px/cell and 32 px/cell scale reads clearly establish Kludged apart from Wrecked and Refurbished. Non-blocking cosmetic note: routing the hose down the narrow inner metal flange of the right-centre input conveyor covers/omits the small embossed orange inward triangle previously on that flange (analogous to sealed KEEP P05's bottom-centre conveyor flange), leaving the conveyor mouth and canvas belt fully readable.",
+      "source": "Kludged_south.png",
+      "source_sha256": "c79dd171f84ee90207b84f31e423473b5611bbb1e0461724e3af1ccd2e1576f5",
+      "grade": "Kludged",
+      "review_record": "judge_repair.json"
+    },
+    {
+      "id": "P10",
+      "picture": "judge_packet/full/P10.png",
+      "facing": "east",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Brushed machined steel bank housings, dark gunmetal frame, muted reddish-brown deck plate, copper/brass collars and input rails, unlit dark glass control screens, dark metal rollers.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Freshly drawn east facing (not rotated) with consistent top-down lighting and ~35-degree perspective. Matches facts.json: horizontal channel, top middle bank carries the single conical spindle pointing down, left-centre output has green rails/left arrow and dark rollers, 4 amber-rail inputs (top centre, bottom centre, right upper, right lower), 3 unlit dark screens (left upper, left lower, right centre). Clean alpha, cold and unlit, matches Pristine Smelter craft.",
+      "source": "Pristine_east.png",
+      "source_sha256": "06eb0269fbe6d32c6ebc46cbd4f856f6e83fdeab25503fa7bec88f141a5eda51",
+      "grade": "Pristine",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P11",
+      "picture": "judge_packet/full/P11.png",
+      "facing": "south",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Riveted olive-drab cast iron, machined brass fittings, mesh-guarded brass gears, copper drive pipe, steel-and-brass twin pneumatic cylinders, unlit analog pressure gauges, stitched tan canvas input belts, dark steel output rollers.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent, beautiful permanent wrong-technology repair matching Smelter Repaired craft and completely distinct from Pristine/donor. South layout and topology are clean: right middle carriage mounts the steel/brass motor with fluted drill bit pointing left into the open vertical channel; copper drive pipe exits the motor rear brass union, runs clamped cleanly down the bevel flange of the right-centre conveyor housing (completely clearing the canvas belt), and enters the brass union on the bottom-right bank actuator (same bank). Left middle bank mounts the matched pneumatic pair with rods pointing right into pinned clevis eyes and plumbed outer ends. Top-centre output keeps green rails/up arrow and metal rollers; all 4 inputs have continuous stitched canvas belts; all 3 analog gauges are cold and unlit.",
+      "source": "Refurbished_south.png",
+      "source_sha256": "06d900e5a7af0ec0e45da2a1eae1718376c434e5c2b6665156fc5ad5cff17b04",
+      "grade": "Refurbished",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P12",
+      "picture": "judge_packet/full/P12.png",
+      "facing": "west",
+      "assigned_grade": "Pristine",
+      "verdict": "KEEP",
+      "material_technology": "Brushed machined steel bank housings, dark gunmetal frame, muted reddish-brown deck plate, copper/brass collars and input rails, unlit dark glass control screens, dark metal rollers.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Freshly drawn west facing (not rotated) that cleanly implements the intentional donor west correction: single conical machined spindle mounts on the bottom middle bank pointing up into the open horizontal channel, turning as the exact same rigid machine as P07/P10/P08. Right-centre output keeps green rails/right arrow and dark rollers; 4 amber-rail inputs (top centre, bottom centre, left upper, left lower); 3 unlit dark screens (right upper, right lower, left centre). Cold and unlit, crisp at 32px/cell. Minor non-blocking polish note: omits the two small decorative bottom-deck louvered vents present on P07/P08/P10.",
+      "source": "Pristine_west.png",
+      "source_sha256": "ae168ba0205c317153dfd9e342192e7115391fc7052b2aaafa95b184ff538042",
+      "grade": "Pristine",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P13",
+      "picture": "judge_packet/full/P13.png",
+      "facing": "south",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Heavily corroded rusted iron frame, shattered dark control screens, torn/broken gear housings with rusted internal gears, smashed roller conveyors, sheared tool stub.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead at 32px/cell and full resolution, closely matching Smelter Wrecked craft. South layout matches facts.json: vertical channel, right middle bank has broken tool stub pointing left, top-centre output keeps weathered green rails/up arrow and smashed rollers, all 4 inputs (left centre, right centre, bottom left, bottom right) have rusted orange inward arrows and broken rollers, all 3 controls have shattered dark glass. Clean alpha, cold and unlit.",
+      "source": "Wrecked_south.png",
+      "source_sha256": "7f9e48aa42468e52e15938b063b7df7a79f06861fd1a31fad10906ae53d8a82c",
+      "grade": "Wrecked",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P14",
+      "picture": "judge_packet/full/P14.png",
+      "facing": "west",
+      "assigned_grade": "Wrecked",
+      "verdict": "KEEP",
+      "material_technology": "Heavily corroded rusted iron frame, shattered dark control screens, broken gear housings with rusted internal gears, smashed roller conveyors, sheared tool stub.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Unmistakably broken and dead at 32px/cell and full resolution, newly drawn and implementing the intentional donor west correction: broken tool stub sits on the bottom middle bank pointing up into the horizontal channel. Right-centre output keeps weathered green rails/right arrow; 4 smashed inputs (top centre, bottom centre, left upper, left lower); 3 shattered dark screens (right upper, right lower, left centre). Clean alpha, cold and unlit. Non-blocking cosmetic polish note: the top-centre input port carries weathered greenish paint/patina on its downward-pointing arrow and left rail (residual bleed from south's top-centre output), though the arrow still points inward and blends into rusted wreckage at 32px/cell.",
+      "source": "Wrecked_west.png",
+      "source_sha256": "7d3989dfe4ccf1813150b5eee7206554e61c841b0a0d07b51f820322aa02b1d2",
+      "grade": "Wrecked",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P15",
+      "picture": "judge_packet/full/P15.png",
+      "facing": "east",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Riveted olive-drab cast iron, machined brass fittings, mesh-guarded brass gears, copper drive pipe, steel-and-brass twin pneumatic cylinders, unlit analog pressure gauges, stitched tan canvas input belts, dark steel output rollers.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent, beautiful permanent wrong-technology repair matching P01/P11/P16 and Smelter Repaired craft. East layout and physical topology are sound: top middle carriage mounts the cylindrical drive housing with fluted drill chuck pointing down into the horizontal channel; copper drive pipe runs from the top brass union cleanly right into the brass union seated atop the top-right bank housing (same bank, clearing all conveyors). Bottom middle bank mounts the matched pneumatic pair with rods pointing up into pinned clevis eyes and plumbed bottom ends. Left-centre output keeps green rails/left arrow and metal rollers; 4 stitched canvas inputs form continuous paths; all 3 analog gauges are cold and unlit. Minor non-blocking polish note: the motor barrel is oriented transversely (T-head) here whereas P01/P11/P16 orient it axially, though it remains physically coherent and clearly reads as the same machine.",
+      "source": "Refurbished_east.png",
+      "source_sha256": "c6e9b415a0b4061fe245c23aca03a9f8b8440421b436ecbae76e299374c0d7e3",
+      "grade": "Refurbished",
+      "review_record": "judge.json"
+    },
+    {
+      "id": "P16",
+      "picture": "judge_packet/full/P16.png",
+      "facing": "west",
+      "assigned_grade": "Refurbished",
+      "verdict": "KEEP",
+      "material_technology": "Riveted olive-drab cast iron, machined brass fittings, mesh-guarded brass gears, copper drive pipe, steel-and-brass twin pneumatic cylinders, unlit analog pressure gauges, stitched tan canvas input belts, dark steel output rollers.",
+      "reads_at_32": true,
+      "cold": true,
+      "notes": "Competent, beautiful permanent wrong-technology repair implementing the intentional donor west correction cleanly. Bottom middle carriage mounts the steel/brass motor with fluted drill bit pointing up into the open horizontal channel; copper drive pipe runs cleanly from the motor rear brass union left into the brass union on the bottom-left bank actuator block (same bank, completely clear of conveyors). Top middle bank mounts the matched pneumatic pair with rods pointing down into pinned clevis eyes and plumbed top ends. Right-centre output keeps green rails/right arrow and metal rollers; 4 continuous stitched canvas input belts; all 3 analog gauges are cold and unlit. Newly drawn top-down lighting, clean alpha, crisp at 32px/cell. Minor non-blocking polish note: omits the two small decorative bottom-deck louvers seen on P01/P11/P15.",
+      "source": "Refurbished_west.png",
+      "source_sha256": "94c442d08f3cbf7a9802441f3a8eafbaffe276715ddbee4e57eb80f01df5e317",
+      "grade": "Refurbished",
+      "review_record": "judge.json"
+    }
+  ],
+  "grade_groups": {
+    "Wrecked": {
+      "facings": {
+        "south": "P13",
+        "east": "P02",
+        "north": "P03",
+        "west": "P14"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "sealed_from_initial_judge": true,
+      "faults": [],
+      "polish_notes": [
+        "P02 (east) and P14 (west) show weathered greenish paint bleed on the top-centre inward-pointing input arrow and inner rail(s), residual from south's top-centre output; subtle and blends into rusted patina at 32px/cell, non-blocking."
+      ]
+    },
+    "Kludged": {
+      "facings": {
+        "south": "P09",
+        "east": "P04",
+        "north": "P06",
+        "west": "P05"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "sealed_siblings": [
+        "P04",
+        "P05"
+      ],
+      "repaired_targets": [
+        "P06",
+        "P09"
+      ],
+      "faults": [],
+      "polish_notes": [
+        "P05 (west, sealed KEEP): bottom-left hose union enters the bank corner inlet slightly cramped beside the untouched downward actuator stub; preserved from initial inspection without reopening.",
+        "P09 (south, repaired): routing the drive hose down the inner metal flange of the right-centre input conveyor covers/omits the small embossed orange inward triangle on that flange while keeping the canvas belt mouth fully clear; minor cosmetic note, non-blocking."
+      ]
+    },
+    "Refurbished": {
+      "facings": {
+        "south": "P11",
+        "east": "P15",
+        "north": "P01",
+        "west": "P16"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "sealed_from_initial_judge": true,
+      "faults": [],
+      "polish_notes": [
+        "P01 (north) draws a conical spindle tip while P11/P15/P16 draw a fluted drill bit.",
+        "P15 (east) mounts its motor barrel transversely (T-head) rather than axially like P01/P11/P16.",
+        "P16 (west) omits the two small decorative bottom-deck louvers seen on P01/P11/P15."
+      ]
+    },
+    "Pristine": {
+      "facings": {
+        "south": "P07",
+        "east": "P10",
+        "north": "P08",
+        "west": "P12"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "sealed_from_initial_judge": true,
+      "faults": [],
+      "polish_notes": [
+        "P12 (west) omits the two small decorative bottom-deck louvers seen on P07/P08/P10 (donor has no louvers)."
+      ]
+    }
+  },
+  "counts": {
+    "KEEP": 16,
+    "REDO": 0,
+    "UNSURE": 0
+  },
+  "final_overview": "repair_packet/overview32.png"
+}

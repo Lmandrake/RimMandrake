@@ -1,0 +1,14 @@
+{
+  "P06": {
+    "grade": "Kludged",
+    "facing": "north",
+    "source": "Kludged_north.png",
+    "sha256": "512815f5aae9d514141520531a9db7bc3d1227e329883ca67f65ebf75d5d2088"
+  },
+  "P09": {
+    "grade": "Kludged",
+    "facing": "south",
+    "source": "Kludged_south.png",
+    "sha256": "c79dd171f84ee90207b84f31e423473b5611bbb1e0461724e3af1ccd2e1576f5"
+  }
+}

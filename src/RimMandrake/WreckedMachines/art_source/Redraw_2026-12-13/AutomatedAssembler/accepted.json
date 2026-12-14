@@ -1,0 +1,133 @@
+{
+  "slots": [
+    {
+      "file": "Wrecked_south.png",
+      "sha256": "7f9e48aa42468e52e15938b063b7df7a79f06861fd1a31fad10906ae53d8a82c",
+      "grade": "Wrecked",
+      "facing": "south",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Wrecked_east.png",
+      "sha256": "f78ff319aff879675332f9d7b011fcdaacf31243d60c8056bc4f1c4c0a57de3c",
+      "grade": "Wrecked",
+      "facing": "east",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Wrecked_north.png",
+      "sha256": "819d3c1fd7330760dac39e7da1a6905614dc277c4656292ded6168a043c02ed3",
+      "grade": "Wrecked",
+      "facing": "north",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Wrecked_west.png",
+      "sha256": "7d3989dfe4ccf1813150b5eee7206554e61c841b0a0d07b51f820322aa02b1d2",
+      "grade": "Wrecked",
+      "facing": "west",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Kludged_south.png",
+      "sha256": "c79dd171f84ee90207b84f31e423473b5611bbb1e0461724e3af1ccd2e1576f5",
+      "grade": "Kludged",
+      "facing": "south",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Kludged_east.png",
+      "sha256": "cb65b92ac293a5fe5dc9494a57a8efcc4c4a482d2a9999c1b3fdb7b50d95ec2c",
+      "grade": "Kludged",
+      "facing": "east",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Kludged_north.png",
+      "sha256": "512815f5aae9d514141520531a9db7bc3d1227e329883ca67f65ebf75d5d2088",
+      "grade": "Kludged",
+      "facing": "north",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Kludged_west.png",
+      "sha256": "d1e853e6cf83c62269c3799c1c359a1f6170f2e727e992acb74249996a258bbc",
+      "grade": "Kludged",
+      "facing": "west",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Refurbished_south.png",
+      "sha256": "06d900e5a7af0ec0e45da2a1eae1718376c434e5c2b6665156fc5ad5cff17b04",
+      "grade": "Refurbished",
+      "facing": "south",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Refurbished_east.png",
+      "sha256": "c6e9b415a0b4061fe245c23aca03a9f8b8440421b436ecbae76e299374c0d7e3",
+      "grade": "Refurbished",
+      "facing": "east",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Refurbished_north.png",
+      "sha256": "44b718d4ce385dbf7c5be8c55c533dd7696d276622f597dc1791932227840f46",
+      "grade": "Refurbished",
+      "facing": "north",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Refurbished_west.png",
+      "sha256": "94c442d08f3cbf7a9802441f3a8eafbaffe276715ddbee4e57eb80f01df5e317",
+      "grade": "Refurbished",
+      "facing": "west",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Pristine_south.png",
+      "sha256": "90850358187c1423e7bf2420f076d3354c69df3a96e32aff160b0349c96b3483",
+      "grade": "Pristine",
+      "facing": "south",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Pristine_east.png",
+      "sha256": "06eb0269fbe6d32c6ebc46cbd4f856f6e83fdeab25503fa7bec88f141a5eda51",
+      "grade": "Pristine",
+      "facing": "east",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Pristine_north.png",
+      "sha256": "264e3c66417831b55c2a1743c019da82a85ffac9c27c764b5013e5025ee69351",
+      "grade": "Pristine",
+      "facing": "north",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    },
+    {
+      "file": "Pristine_west.png",
+      "sha256": "ae168ba0205c317153dfd9e342192e7115391fc7052b2aaafa95b184ff538042",
+      "grade": "Pristine",
+      "facing": "west",
+      "verdict": "KEEP",
+      "independent_read": "judge_final.json"
+    }
+  ],
+  "source": "assets.json; judge_final.json"
+}

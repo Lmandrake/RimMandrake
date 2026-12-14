@@ -1,0 +1,17 @@
+{
+  "subject": "VFEFactory_AutomatedAssembler",
+  "pictures": [
+    {
+      "id": "P06",
+      "facing": "north",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/repair_packet/full/P06.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/repair_packet/scale/P06.png"
+    },
+    {
+      "id": "P09",
+      "facing": "south",
+      "full": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/repair_packet/full/P09.png",
+      "scale": "/home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/repair_packet/scale/P09.png"
+    }
+  ]
+}

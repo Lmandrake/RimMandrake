@@ -1,0 +1,374 @@
+{
+  "subject": "VFEFactory_AutomatedAssembler",
+  "line": "assembler",
+  "footprint": [
+    5,
+    5
+  ],
+  "assets": [
+    {
+      "grade": "Wrecked",
+      "facing": "south",
+      "source": "Wrecked_south.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "7f9e48aa42468e52e15938b063b7df7a79f06861fd1a31fad10906ae53d8a82c",
+      "pixel_sha256": "b7bc94c096240b9884db7a503439257ed296478948993f264155a74026749ffa",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-c15e44fc-6b1a-4694-9139-b3914fda220c.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Wrecked_south.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "east",
+      "source": "Wrecked_east.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "f78ff319aff879675332f9d7b011fcdaacf31243d60c8056bc4f1c4c0a57de3c",
+      "pixel_sha256": "897d81860748d0f4a0a42e58e1552325e9ba2da067deb338b5e1849dc45b5025",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-cb3aa9ae-92b0-42a8-99bb-47ad0aca2bd5.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Wrecked_east.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "north",
+      "source": "Wrecked_north.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "819d3c1fd7330760dac39e7da1a6905614dc277c4656292ded6168a043c02ed3",
+      "pixel_sha256": "01f87ab0a1aa095680834c2854b6b540ddcb659c9ad6c8352fc88b09e1483d99",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-099d3cb2-ad98-4490-9848-2e22d5be3a7a.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Wrecked_north.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Wrecked",
+      "facing": "west",
+      "source": "Wrecked_west.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "7d3989dfe4ccf1813150b5eee7206554e61c841b0a0d07b51f820322aa02b1d2",
+      "pixel_sha256": "0f4b26021a15d54d634bc2322d6dffa0323a56af32ea88cdee0b70ec1968538d",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-717dcf52-afcc-46dd-8300-39456f9f3432.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Wrecked_west.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Kludged",
+      "facing": "south",
+      "source": "Kludged_south.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "c79dd171f84ee90207b84f31e423473b5611bbb1e0461724e3af1ccd2e1576f5",
+      "pixel_sha256": "2e15c070cf3b7d78500585eb3020732fbf48c873e89aa2fd4af4e9ed33fdd30a",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-9e74ea4a-16cd-4a81-9d5d-15cc02ba888a.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Kludged_south.prompt.txt",
+        "Kludged_south.fix.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Kludged",
+      "facing": "east",
+      "source": "Kludged_east.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "cb65b92ac293a5fe5dc9494a57a8efcc4c4a482d2a9999c1b3fdb7b50d95ec2c",
+      "pixel_sha256": "ffd517d32878ab3e640d6e8c6ad0d30a075d9c7d33dfb62cfe8c8293f02d1d20",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-9f8cf54a-0e4a-499e-82c3-257b9f7d17ee.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Kludged_east.prompt.txt",
+        "Kludged_east.fix.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Kludged",
+      "facing": "north",
+      "source": "Kludged_north.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "512815f5aae9d514141520531a9db7bc3d1227e329883ca67f65ebf75d5d2088",
+      "pixel_sha256": "980afd36ffbffd476dbc27b534765a69f75621ded030b25d9e1956e890c1de5f",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-b0bbde46-4063-45dc-850f-50c8dafa85f0.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Kludged_north.prompt.txt",
+        "Kludged_north.fix.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Kludged",
+      "facing": "west",
+      "source": "Kludged_west.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "d1e853e6cf83c62269c3799c1c359a1f6170f2e727e992acb74249996a258bbc",
+      "pixel_sha256": "df2ff6986ccc4fba84c7a32913ba9ce6455872ace5bbc915722f30812b2b6e95",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-bef87d5b-5a05-43ac-9d32-c0762b4c27a3.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Kludged_west.prompt.txt",
+        "Kludged_west.fix.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "south",
+      "source": "Refurbished_south.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "06d900e5a7af0ec0e45da2a1eae1718376c434e5c2b6665156fc5ad5cff17b04",
+      "pixel_sha256": "fb4ff7254edac8f8bcfd20057953d96b6be9942095eff18527307c8a6f070034",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-f3d2f859-c4d5-4a5f-bc00-ddb710ea1fa4.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Refurbished_south.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "east",
+      "source": "Refurbished_east.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "c6e9b415a0b4061fe245c23aca03a9f8b8440421b436ecbae76e299374c0d7e3",
+      "pixel_sha256": "fbc717f83446903a8d11da17e0c43b3dc37bdf314bf55596cba452970db5d2e5",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-4b4ff61b-d39d-4520-aab5-284f23a0161e.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Refurbished_east.prompt.txt",
+        "Refurbished_east.fix.prompt.txt",
+        "Refurbished_east.fix2.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "north",
+      "source": "Refurbished_north.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "44b718d4ce385dbf7c5be8c55c533dd7696d276622f597dc1791932227840f46",
+      "pixel_sha256": "51a07340eeedad8d143ea30b3fd06fe70771d89a22d84414518131d3c7253843",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-bf308191-3772-4ac9-a54a-9238915d503b.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Refurbished_north.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Refurbished",
+      "facing": "west",
+      "source": "Refurbished_west.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "94c442d08f3cbf7a9802441f3a8eafbaffe276715ddbee4e57eb80f01df5e317",
+      "pixel_sha256": "3ba9095a99993c976f0830cc07c9c29a3884575e22d6ba56c65ed812e1912617",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-2800145a-3546-45a0-b89b-02f4b2814822.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Refurbished_west.prompt.txt",
+        "Refurbished_west.fix.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Pristine",
+      "facing": "south",
+      "source": "Pristine_south.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "90850358187c1423e7bf2420f076d3354c69df3a96e32aff160b0349c96b3483",
+      "pixel_sha256": "0a91465d34d20d1cb038dba224288044a6cf18331a3c01072c52f26ec3ced644",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-22cdec43-2c92-4c66-a7c7-a660e9589b30.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Pristine_south.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Pristine",
+      "facing": "east",
+      "source": "Pristine_east.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "06eb0269fbe6d32c6ebc46cbd4f856f6e83fdeab25503fa7bec88f141a5eda51",
+      "pixel_sha256": "98e6109332aed61d8614f405ea8de747d61d0a70c4eedc36f916035b14709978",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-d350551c-08d9-489b-8c39-105edb1bd44d.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Pristine_east.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Pristine",
+      "facing": "north",
+      "source": "Pristine_north.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "264e3c66417831b55c2a1743c019da82a85ffac9c27c764b5013e5025ee69351",
+      "pixel_sha256": "d718b26255a5dd74e9c6e7785beeb85f23f6133448330f324143d0b19a35eac7",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-5444cf14-72a9-4b65-9735-2f2f6e8c0ec7.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Pristine_north.prompt.txt"
+      ]
+    },
+    {
+      "grade": "Pristine",
+      "facing": "west",
+      "source": "Pristine_west.png",
+      "canvas": [
+        768,
+        768
+      ],
+      "drawSize": [
+        6,
+        6
+      ],
+      "pixels_per_cell": 128,
+      "sha256": "ae168ba0205c317153dfd9e342192e7115391fc7052b2aaafa95b184ff538042",
+      "pixel_sha256": "8be87b22657bad006740c9b92c68a187870e017c6726c40dab77b71061bbab91",
+      "raw": "/home/mandrake/.codex/generated_images/01a27187-a911-7a73-b7ea-6ae9126b5864/exec-e20c8c8c-0e83-4bc2-8b35-f70755470c78.png",
+      "tool": "image_gen.imagegen",
+      "facing_from_image_rotation": false,
+      "prompt_chain": [
+        "Pristine_west.prompt.txt"
+      ]
+    }
+  ],
+  "review_status": "complete: sixteen independent KEEPs",
+  "initial_judge": "judge.json",
+  "judge": "judge_final.json",
+  "repair_judge": "judge_repair.json",
+  "source_set_sha256": "a50d4b267a4d4cae5de48d795304e1b652cc3c4aa8d140d9ff18e4a5ff644ef8"
+}

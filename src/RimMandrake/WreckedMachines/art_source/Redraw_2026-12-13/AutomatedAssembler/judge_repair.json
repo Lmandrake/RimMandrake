@@ -1,0 +1,282 @@
+{
+  "judge_model": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e45e5acda52a2fe49bf7fc960157277",
+  "subject": "VFEFactory_AutomatedAssembler",
+  "images_actually_read": [
+    "repair_packet/full/P06.png",
+    "repair_packet/full/P09.png",
+    "repair_packet/scale/P06.png",
+    "repair_packet/scale/P09.png",
+    "repair_packet/overview32.png",
+    "judge_packet/full/P06.png",
+    "judge_packet/full/P09.png",
+    "judge_packet/full/P04.png",
+    "judge_packet/full/P05.png",
+    "judge_packet/full/P01.png",
+    "judge_packet/full/P11.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Wrecked/AutomatedSmelter_south.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Kludged/AutomatedSmelter_south.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Repaired/AutomatedSmelter_south.png",
+    "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Factories/AutomatedSmelter/Pristine/AutomatedSmelter_south.png"
+  ],
+  "verdicts": [
+    {
+      "id": "P06",
+      "picture": "repair_packet/full/P06.png",
+      "facing": "north",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "conditions_checked": [
+        {
+          "condition": "Retain left-middle motor-rear hose connection",
+          "status": "pass",
+          "observed": "The rough black drive hose remains seated directly into the metallic coupling at the rear (left) center of the left-middle salvaged blue/rusty tool motor, lashed with twine right behind the collar."
+        },
+        {
+          "condition": "Shorten upper reach and seat coupling directly on outward/left end of top-left bank actuator below conveyor",
+          "status": "pass",
+          "observed": "The shortened twine-wrapped black hose arcs upward from the motor rear and bends right into a chunky silver/steel threaded metallic coupling seated directly onto the outward/left end of the real top-left bank actuator block below the top-left input conveyor (same left bank, matching Refurbished P01's actuator union location and mirroring the top-right bank actuator)."
+        },
+        {
+          "condition": "Restore unpiped top-left input conveyor side wall",
+          "status": "pass",
+          "observed": "The old extraneous silver hex fitting and upper hose arch into the left vertical side wall of the top-left input conveyor housing are completely removed, leaving clean rusted iron plate."
+        },
+        {
+          "condition": "No conveyor belt obstruction",
+          "status": "pass",
+          "observed": "All four ragged patched canvas input belts (left centre, right centre, top left, top right) and the bottom-centre green-rail metal-roller output remain completely unobstructed with clear material paths."
+        }
+      ],
+      "regressions_from_repair": [],
+      "notes": "Initial E4 repair conditions are completely satisfied with no edit regressions. Left-middle strapped motor, right-middle mismatched yellow/steel pneumatic pair (both ends supported), mottled-olive mesh-and-strap bank patches, ragged patched canvas input belts, bottom-centre dark-roller output, and all three cold unlit analog gauge boxes remain intact. Perspective plane of the hose is accurate (no false open bore), top-down lighting is consistent, real alpha is clean with zero white halo and sub-pixel silhouette alignment (bbox x=[52,716], y=[59,708]), and both 128 px/cell and 32 px/cell scale reads match Kludged siblings P04/P05 and the Smelter Kludged grade language."
+    },
+    {
+      "id": "P09",
+      "picture": "repair_packet/full/P09.png",
+      "facing": "south",
+      "assigned_grade": "Kludged",
+      "verdict": "KEEP",
+      "conditions_checked": [
+        {
+          "condition": "Remove extraneous upper-right bank start fitting",
+          "status": "pass",
+          "observed": "The old extraneous hex fitting protruding from the hinge between the upper-right and middle-right banks is completely removed; the two original small dark conduit pipes beneath the upper-right bank now curve cleanly into the bank housing, mirroring the upper-left bank and matching Refurbished P11."
+        },
+        {
+          "condition": "Threaded hose connection directly on right-middle motor's rear/right cap",
+          "status": "pass",
+          "observed": "A solid metallic hex/threaded hose coupling is seated directly on the rear (right) vented end-cap of the right-middle salvaged blue/rusty tool motor."
+        },
+        {
+          "condition": "Rough black hose down inner conveyor flange completely clear of canvas mouth",
+          "status": "pass",
+          "observed": "Exiting the motor rear coupling, the rough black hose (bound with twine and a reddish rag wrap) runs smoothly downward along the inner metal bevel/flange of the right-centre input conveyor housing, staying completely clear of the torn patched canvas belt mouth and rollers (paralleling Refurbished P11's pipe routing)."
+        },
+        {
+          "condition": "Threaded coupling directly on real bottom-right bank actuator (same right bank)",
+          "status": "pass",
+          "observed": "At the bottom of its downward curve, the twine-bound black hose bends left and terminates in a solid metallic hex union seated directly on the outward/right end of the real bottom-right bank actuator block on the same right bank (mirroring the bottom-left actuator and matching Refurbished P11)."
+        }
+      ],
+      "regressions_from_repair": [],
+      "notes": "Initial E4 repair conditions are completely satisfied with no blocking edit regressions. South component layout, right-middle strapped motor, left-middle mismatched yellow/steel pneumatic pair (both ends supported), top-centre green-rail metal-roller output, four unobstructed frayed canvas input belts, and all three cold unlit analog gauge boxes remain intact. Perspective plane of the hose is accurate (no false open bore), top-down lighting is consistent, real alpha is clean with essentially zero edge halo and sub-pixel silhouette alignment (bbox x=[52,716], y=[53,713]), and both 128 px/cell and 32 px/cell scale reads clearly establish Kludged apart from Wrecked and Refurbished. Non-blocking cosmetic note: routing the hose down the narrow inner metal flange of the right-centre input conveyor covers/omits the small embossed orange inward triangle previously on that flange (analogous to sealed KEEP P05's bottom-centre conveyor flange), leaving the conveyor mouth and canvas belt fully readable."
+    }
+  ],
+  "grade_groups": {
+    "Wrecked": {
+      "facings": {
+        "south": "P13",
+        "east": "P02",
+        "north": "P03",
+        "west": "P14"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "sealed_from_initial_judge": true,
+      "faults": [],
+      "polish_notes": [
+        "P02 (east) and P14 (west) show weathered greenish paint bleed on the top-centre inward-pointing input arrow and inner rail(s), residual from south's top-centre output; subtle and blends into rusted patina at 32px/cell, non-blocking."
+      ]
+    },
+    "Kludged": {
+      "facings": {
+        "south": "P09",
+        "east": "P04",
+        "north": "P06",
+        "west": "P05"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "sealed_siblings": [
+        "P04",
+        "P05"
+      ],
+      "repaired_targets": [
+        "P06",
+        "P09"
+      ],
+      "faults": [],
+      "polish_notes": [
+        "P05 (west, sealed KEEP): bottom-left hose union enters the bank corner inlet slightly cramped beside the untouched downward actuator stub; preserved from initial inspection without reopening.",
+        "P09 (south, repaired): routing the drive hose down the inner metal flange of the right-centre input conveyor covers/omits the small embossed orange inward triangle on that flange while keeping the canvas belt mouth fully clear; minor cosmetic note, non-blocking."
+      ]
+    },
+    "Refurbished": {
+      "facings": {
+        "south": "P11",
+        "east": "P15",
+        "north": "P01",
+        "west": "P16"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "sealed_from_initial_judge": true,
+      "faults": [],
+      "polish_notes": [
+        "P01 (north) draws a conical spindle tip while P11/P15/P16 draw a fluted drill bit.",
+        "P15 (east) mounts its motor barrel transversely (T-head) rather than axially like P01/P11/P16.",
+        "P16 (west) omits the two small decorative bottom-deck louvers seen on P01/P11/P15."
+      ]
+    },
+    "Pristine": {
+      "facings": {
+        "south": "P07",
+        "east": "P10",
+        "north": "P08",
+        "west": "P12"
+      },
+      "one_machine": true,
+      "turning_coherent": true,
+      "sealed_from_initial_judge": true,
+      "faults": [],
+      "polish_notes": [
+        "P12 (west) omits the two small decorative bottom-deck louvers seen on P07/P08/P10 (donor has no louvers)."
+      ]
+    }
+  },
+  "proposals": [
+    "No new blocking constraint needed; P09's covered inner-flange orange triangle (matching sealed KEEP P05's bottom-centre conveyor flange) is a minor cosmetic observation and non-blocking."
+  ],
+  "contract": {
+    "item": "RIMMANDRAKE_REDRAW_WRECKEDMACHINES_LEVELS_SMELTER_IS_PROTOTYPE",
+    "family": "art_judge_brief",
+    "sha": "86ba950e10e23045a10be293f9ec56e83ad04aee1b661b3853ea5789efcedaaf",
+    "passed": [
+      {
+        "clause": "B1",
+        "evidence": [
+          "repair_packet/full/P06.png",
+          "repair_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "B1a",
+        "evidence": [
+          "repair_packet/full/P06.png",
+          "repair_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "B2",
+        "evidence": [
+          "repair_packet/overview32.png",
+          "repair_packet/scale/P06.png",
+          "repair_packet/scale/P09.png"
+        ]
+      },
+      {
+        "clause": "B3",
+        "evidence": [
+          "repair_packet/full/P06.png",
+          "repair_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "B4",
+        "evidence": [
+          "repair_packet/full/P06.png",
+          "repair_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "C2",
+        "evidence": [
+          "repair_packet/overview32.png",
+          "repair_packet/full/P06.png",
+          "repair_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "C3",
+        "evidence": [
+          "repair_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "C3a",
+        "evidence": [
+          "repair_packet/full/P06.png",
+          "repair_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "C6",
+        "evidence": [
+          "repair_packet/full/P06.png",
+          "repair_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "D1",
+        "evidence": [
+          "repair_packet/scale/P06.png",
+          "repair_packet/scale/P09.png"
+        ]
+      },
+      {
+        "clause": "D2",
+        "evidence": [
+          "repair_packet/full/P06.png",
+          "repair_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "D3",
+        "evidence": [
+          "repair_packet/full/P06.png",
+          "repair_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "D4",
+        "evidence": [
+          "repair_packet/full/P06.png",
+          "repair_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "E1",
+        "evidence": [
+          "repair_packet/full/P06.png",
+          "repair_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "E2",
+        "evidence": [
+          "repair_packet/full/P06.png",
+          "repair_packet/full/P09.png"
+        ]
+      },
+      {
+        "clause": "E4",
+        "evidence": [
+          "repair_packet/full/P06.png",
+          "repair_packet/full/P09.png"
+        ]
+      }
+    ],
+    "refusals": []
+  }
+}

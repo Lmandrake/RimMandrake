@@ -1,0 +1,2 @@
+Before generation: python3 src/RimMandrake/Utils/artpipe/artpipe_state.py find AutomatedAssembler --names-only
+searched 35349 entries; AutomatedAssembler resolves with 0 bound, 0 name-matched, canon none; 0 raw name hits.

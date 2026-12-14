@@ -1,0 +1,9 @@
+Independent blind art inspection for `VFEFactory_AutomatedAssembler` is complete and written to [judge.json](file:///home/mandrake/rm/scratch/BENCH/cx-rimmandrake-redraw-wreckedmach-1e24ab08-1797200797/src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/judge.json).
+
+Summary of verdicts (all 16 full sprites, all 16 scale panels, `overview32.png`, donor references, and Smelter prototypes inspected directly):
+- **Pristine** (`P07` south, `P10` east, `P08` north, `P12` west): 4 **KEEP** (`one_machine: true`, `turning_coherent: true`).
+- **Refurbished** (`P11` south, `P15` east, `P01` north, `P16` west): 4 **KEEP** (`one_machine: true`, `turning_coherent: true`).
+- **Wrecked** (`P13` south, `P02` east, `P03` north, `P14` west): 4 **KEEP** (`one_machine: true`, `turning_coherent: true`; non-blocking cosmetic note on subtle weathered green bleed on the top-centre inward-pointing input arrow/rail of `P02` and `P14`).
+- **Kludged** (`P09` south, `P04` east, `P06` north, `P05` west): 2 **KEEP** (`P04`, `P05`), 2 **REDO** (`P06`, `P09`, clause `E4`) for blocking drive-hose physical connection topology faults:
+  - **P09 (south)**: right-middle tool motor has a bare vented rear cap with no hose connected; the black drive hose instead bridges from an upper-right bank fitting directly across the right-centre input conveyor mouth/canvas belt to the bottom-right actuator.
+  - **P06 (north)**: drive hose exits the left-middle motor rear properly, but bypasses the real top-left bank actuator cylinder untouched and terminates with a hex fitting screwed into the vertical side wall of the top-left input conveyor housing.

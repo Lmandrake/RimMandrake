@@ -1,0 +1,122 @@
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/restored/AutomatedAssembler_south.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/Pristine_south.png
+AutomatedAssembler_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.9%   solid px 412,435
+  subject   665x664 at (52,52)  aspect 1.002
+  centroid  (384,385)
+  alpha mix clear 30.07% | fringe 0.00% | mid 0.38% | solid 69.54%
+  corners   [0, 0, 0, 0]
+  sha256    3680ec61b10c8904
+
+Pristine_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  68.7%   solid px 404,976
+  subject   665x663 at (52,52)  aspect 1.003
+  centroid  (384,385)
+  alpha mix clear 30.31% | fringe 1.03% | mid 0.46% | solid 0.03%
+  corners   [0, 0, 0, 0]
+  sha256    0a91465d34d20d1c
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   1.03% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   the antialiased rim is 34/255 more R than the body - residual key spill. Re-cut with despill, or --edge-contract.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/restored/AutomatedAssembler_east.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/Pristine_east.png
+AutomatedAssembler_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.7%   solid px 411,139
+  subject   664x665 at (53,51)  aspect 0.998
+  centroid  (385,383)
+  alpha mix clear 30.29% | fringe 0.00% | mid 0.40% | solid 69.31%
+  corners   [0, 0, 0, 0]
+  sha256    1175bc25616eb30e
+
+Pristine_east.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  68.4%   solid px 403,176
+  subject   659x665 at (55,51)  aspect 0.991
+  centroid  (385,382)
+  alpha mix clear 30.34% | fringe 1.30% | mid 0.54% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    98e6109332aed61d
+
+PASS  shippable against this reference (2 warning(s) - look at it)
+WARN   1.30% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+WARN   the antialiased rim is 24/255 more R than the body - residual key spill. Re-cut with despill, or --edge-contract.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/restored/AutomatedAssembler_north.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/Pristine_north.png
+AutomatedAssembler_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.9%   solid px 412,561
+  subject   665x666 at (52,51)  aspect 0.998
+  centroid  (384,382)
+  alpha mix clear 30.05% | fringe 0.00% | mid 0.38% | solid 69.56%
+  corners   [0, 0, 0, 0]
+  sha256    0b7c8155050f1ac8
+
+Pristine_north.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  65.5%   solid px 386,483
+  subject   665x648 at (52,60)  aspect 1.026
+  centroid  (384,382)
+  alpha mix clear 33.63% | fringe 0.84% | mid 0.48% | solid 0.01%
+  corners   [0, 0, 0, 0]
+  sha256    d718b26255a5dd74
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   0.84% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/restored/AutomatedAssembler_west.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/Pristine_west.png
+AutomatedAssembler_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.7%   solid px 411,169
+  subject   665x665 at (52,51)  aspect 1.000
+  centroid  (382,383)
+  alpha mix clear 30.29% | fringe 0.00% | mid 0.38% | solid 69.33%
+  corners   [0, 0, 0, 0]
+  sha256    11fa5418976cde4e
+
+Pristine_west.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  66.7%   solid px 393,227
+  subject   665x650 at (52,58)  aspect 1.023
+  centroid  (383,383)
+  alpha mix clear 31.95% | fringe 1.38% | mid 0.54% | solid 0.05%
+  corners   [0, 0, 0, 0]
+  sha256    8be87b22657bad00
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.38% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
+$ python3 skills/generating-rimworld-sprites/scripts/validate_sprite.py --reference /home/mandrake/rm/runs/conductor_jobs/05cc117a8c824be591046a134002e6f7/art_inputs/AutomatedAssembler/restored/AutomatedAssembler_south.png --candidate src/RimMandrake/WreckedMachines/art_source/Redraw_2026-12-13/AutomatedAssembler/Wrecked_south.png
+AutomatedAssembler_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  69.9%   solid px 412,435
+  subject   665x664 at (52,52)  aspect 1.002
+  centroid  (384,385)
+  alpha mix clear 30.07% | fringe 0.00% | mid 0.38% | solid 69.54%
+  corners   [0, 0, 0, 0]
+  sha256    3680ec61b10c8904
+
+Wrecked_south.png
+  canvas    768x768   aspect 1.000
+  alpha     yes
+  coverage  67.6%   solid px 398,729
+  subject   665x662 at (52,53)  aspect 1.005
+  centroid  (384,386)
+  alpha mix clear 30.97% | fringe 1.43% | mid 0.51% | solid 0.03%
+  corners   [0, 0, 0, 0]
+  sha256    b7bc94c096240b98
+
+PASS  shippable against this reference (1 warning(s) - look at it)
+WARN   1.43% of pixels are faint (alpha 1-31) but stay within the silhouette - consistent with soft art such as smoke or glow. Confirm it is intentional.
+
