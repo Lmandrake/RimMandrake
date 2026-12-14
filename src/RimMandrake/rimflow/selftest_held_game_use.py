@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from unittest.mock import patch
 
 TMP = tempfile.mkdtemp(prefix="st_held_game_use_")
 atexit.register(shutil.rmtree, TMP, True)
@@ -155,6 +156,22 @@ def t_give_back_releases_and_keeps_the_game_for_its_mod():
     check(q.returncode == 0 and "FREE" in q.stdout and "kept for ModA" in q.stdout, "query reads FREE, kept for ModA",
           q.stdout)
     check("take-back" in r.stdout, "the give-back line names the take-back command", r.stdout)
+
+    import game_lock as G
+    bx = Box()
+    claim = bx.gl("claim", "b", "--for", "ModA visit 1", pid=s.pid, mod="ModA")
+    if check(claim.returncode == 0, "the release probe starts with a ModA hold", claim.stdout + claim.stderr):
+        release = G.release
+        reservations = []
+
+        def observe_release(*args, **kwargs):
+            reservations.append(bx.kept())
+            return release(*args, **kwargs)
+
+        with bx.inside(), patch.dict(os.environ, RM_DRIVER_PID=str(s.pid)), patch.object(G, "release", observe_release):
+            result = G.give_back("b", mod="ModA", why="repair", path=bx.b)
+        check(result["ok"] and len(reservations) == 1 and (reservations[0] or {}).get("mod") == "ModA",
+              "ModA's reservation exists when release begins", reservations)
     kill(s)
 
 
