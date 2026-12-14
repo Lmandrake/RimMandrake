@@ -13837,3 +13837,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-13-walk-brief-card-needs-the-look/boundary.md` whole beside `maturation.py`, `maturation_autonomy.py`, `maturation_dispatch.py`, `walk_stage.py`, and `selftest_walk_look_gate.py`. Verified `boundary_check.py` (20 of 20 promises covered), `style_door.py` (GREEN), and `boundary_pages.d`/`pipeline_tests.d` registration. Ran `selftest_walk_look_gate.py` under both `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (`PASS (0 fail)`). Verified every promise and ACCEPTS/DOES NOT SURVIVE claim against the code, including `walk-look-clone-cleans-its-side-effects` (`walk_look_side_effect`, `stranded_walk_look_dirty`, `clean_walk_look_side_effects`, `walk_look_worker`). Found no false claim, broken promise, test gap, form fault, or waste. Marked clean (`RESULT: 0 left of 2691 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE lane-job-follows-companion-boundary (1 file)   Mon Dec 14 01:48:37 PST 2026
+- files: design/specs/2026-11-24-lane-job-follows-companion/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-24-lane-job-follows-companion/boundary.md` whole beside `companion_stage.py`, `testq.py` (`follow_main`, `admit`, `fill_plan`), and `selftest_companion_stage.py`. Verified `boundary_check.py` (8 of 8 promises covered), `style_door.py` (GREEN), and `code_review_status.py check companion_stage.py` (CLEAN). Ran `selftest_companion_stage.py` under both `OUTSIDE_REVIEWER` and `FOREIGN_SEAT` (`RESULT: PASS (0 failed)`). Confirmed every promise matches the code, including `keep_failed_log` copying failed/unfinished build output to `companion_stage.failed.log` so later successful builds do not overwrite it. Found no false claim, broken promise, test gap, form fault, or waste. Marked clean (`RESULT: 0 left of 2691 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
