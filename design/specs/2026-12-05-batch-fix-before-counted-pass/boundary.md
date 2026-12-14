@@ -52,6 +52,10 @@ Each promise has a test of its name in `src/RimMandrake/rimflow/selftest_batch_f
   run early for a later visit are read in the order they were recorded (`at`), for the visit's exit and for the latest
   visit's reading alike: an early row made before the driver's newer row never outranks it. A row with no readable
   `at` leaves the old order.
+- **a-closed-visits-newer-row-keeps-outranking-an-older-early-row.** After that visit closes (Stage 7) or the next visit
+  opens, its own newer rows keep outranking an older early row stamped `before_visit` for a later visit (while a
+  genuinely newer early row still wins), and a pre-visit early row alone never opens the next visit's `builder_rows`
+  exit or hides the earlier visit's newer PASS in `read_ingame_exit`. A row with no readable `at` leaves the old order.
 - **a-met-exit-waits-on-the-open-set.** A met exit with an open set owes "fix", not the next stage.
 - **dispatch-batch-fix-launches-no-visit.** Owed "fix": Dispatch puts `batch_fix` and launches no live visit.
 - **a-look-fault-beside-a-live-driver-starts-the-fix.** While the visit's in-game driver is live and the open set

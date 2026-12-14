@@ -17,7 +17,7 @@ import maturation_autonomy as MA  # noqa: E402
 import maturation_dispatch as MD  # noqa: E402
 
 M, MOD, row, put, lines = S.M, S.MOD, S.row, S.put, S.lines
-M.BM.RR.relate = lambda root, mod, tests, last, **k: {"rows": {t: {"state": "untouched"} for t in tests}}
+M.BM.RR.relate = lambda root, mod, tests, last, **k: {"rows": {t: {"state": "untouched"} for t in tests}, "new": S.SHA}
 M.BM.source_sha = lambda root, mod: None
 C = "design/concepts/%s/" % MOD
 DRIVE1 = "RIMMANDRAKE_DRIVE_WMOD_IN_GAME_ACCEPTANCE_VISIT_ONE"
@@ -201,6 +201,51 @@ def t_an_open_visits_newer_row_outranks_an_older_early_row():
     fallback = {n: M.BM.carried_rows(root, MOD, n)["c1"]["verdict"] for n in (2, None)}
     return (all(g["c1"] == "PASS" and g["c2"] == "FAIL" for g in got.values())
             and all(v == "FAIL" for v in fallback.values()), (got, fallback))
+
+
+def t_a_closed_visits_newer_row_keeps_outranking_an_older_early_row():
+    """Closing a visit (moving to pre_human) or opening the next visit never flips recorded time order: an early row
+    stamped before_visit=3 while visit 2 was open stays older than visit 2's later PASS after visit 2 closes and after
+    visit 3 opens, while a genuinely newer early row still wins. Also, a pre-visit-2 early row alone never opens visit
+    3's builder_rows exit, and beside a real newer early row it never hides visit 2's newer PASS in read_ingame_exit.
+    Pyrelands, 2026-12-13: closing visit 2 to pre_human (f87f3d93d5) turned visit_open(2) False, flipping sc_burn_line_walks
+    back to the 12-12 22:10 early row and triggering a false autovisit rollback to Stage 6 (ed360d75c2)."""
+    root = tree(visits=2, rows1=[row("c1"), row("c2"), row("c3")])
+    put(root, C + "version/in_game/visit_2/rows.jsonl", lines([
+        row("c1", at="2026-12-13T17:02:06-08:00", outcome="SUCCESS"),
+        row("c2", at="2026-12-13T17:03:00-08:00", outcome="SUCCESS"),
+        row("c3", at="2026-12-13T17:04:00-08:00", outcome="SUCCESS")]))
+    older_c1 = row("c1", "FAIL", before_visit=3, at="2026-12-13T18:02:06Z")        # 10:02 PST (older than visit 2)
+    newer_c2 = row("c2", "FAIL", before_visit=3, at="2026-12-13T18:00:00-08:00")    # 18:00 PST (newer than visit 2)
+    put(root, C + "version/in_game/early_rows.jsonl", lines([older_c1, newer_c2]))
+    # 1. Close visit 2 -> pre_human (visit_open(2) is now False).
+    rec_path = os.path.join(root, C + "version/stage_record.json")
+    rec = json.load(open(rec_path, encoding="utf-8"))
+    rec["stage"] = "pre_human"
+    rec["moves"].append({"from": "in_game", "to": "pre_human", "at": "2026-12-13T19:21:18-08:00"})
+    put(root, C + "version/stage_record.json", rec)
+    at_pre = {t: r["verdict"] for t, r in M.BM.carried_rows(root, MOD, None).items() if t}
+    # 2. Open visit 3 (visit_3/ absent).
+    rec["stage"] = "in_game"
+    rec["moves"].append({"from": "pre_human", "to": "in_game", "at": "2026-12-13T19:32:43-08:00"})
+    put(root, C + "version/stage_record.json", rec)
+    at_v3 = {n: {t: r["verdict"] for t, r in M.BM.carried_rows(root, MOD, n).items() if t} for n in (3, None)}
+    rb_v3 = {t: r["verdict"] for t, r in M.BM.rows_before(root, MOD, 3)[0].items() if t}
+    ex_v3_both = M.read_ingame_exit(root, MOD, 3)
+    # 3. With ONLY the older pre-visit-2 early row, visit 3 has no new builder row -> exit state absent.
+    put(root, C + "version/in_game/early_rows.jsonl", lines([older_c1]))
+    ex_v3_old_only = M.read_ingame_exit(root, MOD, 3)
+    # 4. Unreadable timestamp keeps the old order.
+    put(root, C + "version/in_game/early_rows.jsonl", lines([row("c1", "FAIL", before_visit=3, at="unreadable")]))
+    fb = M.BM.carried_rows(root, MOD, None)["c1"]["verdict"]
+    ok = (at_pre["c1"] == "PASS" and at_pre["c2"] == "FAIL"
+          and all(g["c1"] == "PASS" and g["c2"] == "FAIL" for g in at_v3.values())
+          and rb_v3["c1"] == "PASS" and rb_v3["c2"] == "FAIL"
+          and ex_v3_both.get("rows", {}).get("c1") == "PASS"
+          and ex_v3_both.get("rows", {}).get("c2") == "FAIL"
+          and ex_v3_old_only.get("state") == "absent"
+          and fb == "FAIL")
+    return ok, (at_pre, at_v3, rb_v3, ex_v3_both.get("rows"), ex_v3_old_only.get("state"), fb)
 
 
 def t_a_met_exit_waits_on_the_open_set():
@@ -395,6 +440,7 @@ def main():
         t_an_unreadable_source_holds,
         t_a_later_early_row_counts_for_the_newest_visit,
         t_an_open_visits_newer_row_outranks_an_older_early_row,
+        t_a_closed_visits_newer_row_keeps_outranking_an_older_early_row,
         t_a_met_exit_waits_on_the_open_set,
         t_dispatch_batch_fix_launches_no_visit,
         t_dispatch_exit_not_met_names_the_open_set,

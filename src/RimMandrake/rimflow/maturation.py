@@ -6681,6 +6681,23 @@ def _ledger_relation(root, mod, specs):
     return rel
 
 
+def _early_after_prev_visit(root, mod, n, early):
+    """-> the rows of `early` (before_visit == n) not superseded in time by visit n-1's own rows.jsonl. An early row
+    stamped before_visit == n while visit n-1 was still open has `at` earlier than visit n-1's rows and is already part
+    of visit n-1's record, not a new builder run opening visit n. When visit n-1 has no readable timed rows, or a row
+    has no readable `at`, the row stays (could not look: never drop)."""
+    if n <= 1 or not early:
+        return list(early or [])
+    prev_rows = _jsonl(os.path.join(mod_dir(root, mod), INGAME_DIR, "visit_%d" % (n - 1), "rows.jsonl"))
+    if not prev_rows:
+        return list(early)
+    prev_ts = [t for t in (BM._at(r) for r in prev_rows) if t is not None]
+    if not prev_ts:
+        return list(early)
+    prev_max = max(prev_ts)
+    return [r for r in early if CA.is_asserted(r) or BM._at(r) is None or BM._at(r) >= prev_max]
+
+
 def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     """-> {visit, state, why[], claimed, rows}: the program's reading of visit n's exit. state: absent (no visit_n folder,
     or one that holds only the test lane's rows, lane_rows_only: its driver is still owed) | no_exit_block (no Exit block with the four keys: a visit in progress, or one that ended without writing it) | met |
@@ -6707,7 +6724,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     visit_exists = os.path.isdir(d)
     lane_only = visit_exists and lane_rows_only(d)
     no_driver = not visit_exists or lane_only or not os.listdir(d)
-    builder_rows = no_driver and not summary and bool(early or early_problem)
+    builder_rows = no_driver and not summary and bool(_early_after_prev_visit(root, mod, n, early) or early_problem)
     if (not visit_exists or lane_only) and not builder_rows:
         out["state"] = "absent"
         return out
@@ -6740,16 +6757,28 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
         why.append("rows.jsonl is missing or unreadable")
     if early_problem:
         why.append("%s: no run's outcome is known to be clear" % early_problem)
-    rows = early + list(rows or []) + early_after
+    own = BM._time_order_rows(list(rows or []) + early_after) if early_after else list(rows or [])
+    rows = early + own
     # a check this visit did not run keeps the last row of the latest earlier visit that ran it (owner, 2026-11-21:
     # only the checks a change touches run again); the build match below decides whether that row still counts
     # (a spoiled run speaks for nobody: a check with only spoiled runs here keeps its earlier row too, live_kinds.py)
     ran_here = {r.get("test") or r.get("id") for r in rows or [] if not LK.spoiled(r)}
     here = {r.get("test") or r.get("id") for r in rows or []}
     # visit 1 of a new Design Version carries the rows of the earlier versions the same way (visit 0, _version)
-    carried = {t: r for t, r in BM.carried_rows(root, mod, n - 1).items() if t and t not in ran_here
-               and not (t in here and LK.spoiled(r))}
-    rows = [carried[t] for t in sorted(carried)] + list(rows or [])
+    prev = BM.carried_rows(root, mod, n - 1)
+    carried, carried_newer = {}, []
+    for t, r in prev.items():
+        if not t:
+            continue
+        if t not in ran_here and not (t in here and LK.spoiled(r)):
+            carried[t] = r
+        elif not LK.spoiled(r):
+            tc = BM._at(r)
+            here_t = [x for x in rows if (x.get("test") or x.get("id")) == t and not LK.spoiled(x)]
+            if tc is not None and here_t and all(x.get("_early") and BM._at(x) is not None and BM._at(x) < tc
+                                                 for x in here_t):
+                carried_newer.append(r)
+    rows = [carried[t] for t in sorted(carried)] + list(rows or []) + carried_newer
     # an earlier row counts against its check only as a real FAIL: an UNMEASURED row (a run the 540 s command bound
     # split) or a FAIL the driver classed HARNESS or SITE (the check or the scene was wrong) spends nothing (standing_
     # rulings, No trial is spent by a system failure, and §Touching code has a cost); the last row decides (line_class)

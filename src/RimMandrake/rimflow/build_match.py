@@ -1549,11 +1549,7 @@ def _visit_rows(root, mod, n, *, strict, have=None):
         if rows is None and strict:
             raise ValueError("visit_%d/rows.jsonl is there and cannot be read" % k)
         out += [(k, r) for r in rows or []]
-    on_disk = max(have + [0])
-    open_n = n if newest else (on_disk if n is None and on_disk else None)
-    if open_n and M.visit_open(root, mod, open_n):
-        out = _open_visit_in_time_order(out, open_n)
-    return out
+    return _early_in_time_order(out)
 
 
 def _at(r):
@@ -1565,16 +1561,44 @@ def _at(r):
     return t if t.tzinfo else None
 
 
-def _open_visit_in_time_order(out, n):
-    """The open visit n's own rows and the early rows stamped for a later visit, in the order they were recorded. A later
-    stamp says a row was made after visit n's driver wrote, but a driver that writes on after it makes the stamp's order
-    wrong (Pyrelands visit 2, 2026-12-13: a sitting's UNMEASURED of 12-12 22:10, stamped visit 3, outranked the driver's
-    PASS of 12-13 17:02). A row with no readable `at` leaves the old order (could not look: no reordering)."""
-    i = next((j for j, (k, r) in enumerate(out) if k > n or (k == n and not r.get("_early"))), len(out))
-    tail = out[i:]
-    if not tail or any(_at(r) is None for _k, r in tail):
-        return out
-    return out[:i] + sorted(tail, key=lambda kr: _at(kr[1]))
+def _time_order_rows(rows):
+    """-> rows in recorded `at` order when every row has a readable aware `at`, else rows unchanged (could not look:
+    no reordering)."""
+    if len(rows) < 2 or any(_at(r) is None for r in rows):
+        return rows
+    return sorted(rows, key=_at)
+
+
+def _early_in_time_order(out):
+    """Order each visit's own rows and any immediately following early rows stamped for a later visit by recorded `at`.
+    A later stamp says an early row was made after visit k's driver wrote, but a driver that writes on after it makes
+    the stamp's order wrong — whether visit k is still open, closed at Stage 7, or followed by visit k+1 (Pyrelands,
+    2026-12-13: closing visit 2 to pre_human turned visit_open False, letting a 12-12 22:10 UNMEASURED early row
+    outrank visit 2's 12-13 17:02 PASS and triggering a false autovisit rollback to Stage 6). Earlier-version rows
+    (k == 0) stay untouched, and any span holding an unreadable `at` keeps its original order."""
+    res, i, m = [], 0, len(out)
+    while i < m:
+        k, r = out[i]
+        if k == 0 or r.get("_early"):
+            res.append(out[i])
+            i += 1
+            continue
+        j, has_later_early = i + 1, False
+        while j < m:
+            kj, rj = out[j]
+            if kj == k and not rj.get("_early"):
+                j += 1
+            elif kj > k and rj.get("_early"):
+                has_later_early = True
+                j += 1
+            else:
+                break
+        span = out[i:j]
+        if has_later_early and all(_at(x[1]) is not None for x in span):
+            span = sorted(span, key=lambda kr: _at(kr[1]))
+        res.extend(span)
+        i = j
+    return res
 
 
 def carried_rows(root, mod, n=None):
