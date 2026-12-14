@@ -41,6 +41,7 @@ def check(ok: bool, what: str) -> None:
 MARK_PROBE = r"""
 using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using RimMandrake.Ignition;
 using IntVec3 = RimMandrake.Ignition.Cell2;
 
@@ -63,6 +64,16 @@ Expect(1, map.listerThings.Marks.Count, "repeat fire leaves one mark");
 
 map = new Map();
 component = new Component(map);
+const string fixtureId = "RM_IgnitionFixture_DeclaredIgniter98261";
+map.listerThings.AllThings.Add(new Thing { ThingID = fixtureId, LabelShortCap = "Declared igniter" });
+Burn(component, 1000, "device", 6, fixtureId);
+component.Tick(1100);
+GenMapUI.Label = null;
+component.MapComponentOnGUI();
+Expect("Lit by device: Declared igniter", GenMapUI.Label, "device mark draws the resolved actor name");
+
+map = new Map();
+component = new Component(map);
 Burn(component, 1000, "lightning", 5);
 var edge = new Cell2(9, 5);
 component.fireEdge.Fires.Add(edge, true);
@@ -78,9 +89,9 @@ if (map.listerThings.Marks.Count == 1)
 }
 return fails == 0 ? 0 : 1;
 
-void Burn(Component c, int tick, string cause, int cells)
+void Burn(Component c, int tick, string cause, int cells, string actor = "Ada")
 {
-    c.burnRecord.NoteOrigin(origin, tick, cause, "Ada");
+    c.burnRecord.NoteOrigin(origin, tick, cause, actor);
     for (int x = 1; x < cells; x++)
         c.burnRecord.NoteSpread(new Cell2(4 + x, 5), new Cell2(5 + x, 5), tick);
 }
@@ -125,7 +136,7 @@ class Component : ComponentBase
     public Component(Map map) { this.map = map; Find.CurrentMap = map; }
     public void Tick(int tick) => TickFireStartMarks(tick);
     private static Cell2 IV(Cell2 cell) => cell;
-    private static string ActorLabel(string actor) => actor;
+    ACTOR_LABEL
     DRAW_LABELS
     PLACE_MARKS
 }
@@ -143,7 +154,9 @@ class Thing
 {
     public bool Spawned;
     public Cell2 Position;
+    public string ThingID, LabelShortCap;
 }
+class Pawn : Thing { public string LabelShort => LabelShortCap; }
 class FireEdge { public readonly Dictionary<Cell2, bool> Fires = new(); }
 class Settings { public bool FireStartMarkEnabled = true; }
 class ThingDef { }
@@ -151,6 +164,7 @@ class Map { public readonly Lister listerThings = new(); }
 class Lister
 {
     public readonly List<Thing_RM_FireStartMark> Marks = new();
+    public readonly List<Thing> AllThings = new();
     public List<Thing> ThingsOfDef(ThingDef def) => new List<Thing>(Marks);
 }
 static class ThingMaker
@@ -195,12 +209,13 @@ static class GenMapUI
 
 def check_mark_behavior(mod, source):
     probe = MARK_PROBE.replace("DRAW_LABELS", method(source, "public override void MapComponentOnGUI()"))
+    probe = probe.replace("ACTOR_LABEL", method(source, "internal string ActorLabel("))
     probe = probe.replace("PLACE_MARKS", method(source, "private void TickFireStartMarks("))
     probe = probe.replace("INITIALIZE_MARK", method(source, "public void Initialize("))
     probe = probe.replace("LABEL_TEXT", next(line for line in source.splitlines() if "public string LabelText =>" in line))
     probe = probe.replace("DRAW_CAUSE", method(source, "public void DrawCauseLabel()"))
     check(run(probe, os.path.join(mod, "Source", "Kernel", "RM_BurnRecordKernel.cs")),
-          "visible mark renders its cause, survives slow spread, and refreshes after a repeat fire")
+          "visible mark renders its cause and resolved actor, survives slow spread, and refreshes after a repeat fire")
 
 
 def main() -> int:
@@ -210,7 +225,6 @@ def main() -> int:
     mod = os.path.join(root, "src", "RimMandrake", "Ignition")
     src = open(os.path.join(mod, "Source", "Game", "FireStartMark.cs"), encoding="utf-8").read()
     check_mark_behavior(mod, src)
-    check("ActorLabel(inc.Actor)" in src, "actor: the mark is initialised with the resolved name of its actor, not the raw id")
     stage = json.load(open(os.path.join(root, "design", "concepts", "Ignition", "version", "walk_stage.json"), encoding="utf-8"))
     rows = [s for s in stage.get("stations", stage) if isinstance(s, dict) and s.get("name") == "Fire-start marks"]
     check(len(rows) == 1, "text: walk_stage.json has the Fire-start marks station")
