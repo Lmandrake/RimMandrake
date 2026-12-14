@@ -110,7 +110,7 @@ and the READY decision with a fake judge process and real small capture pictures
   (2026-12-13) faulted all three on stations 5, 6 and 7, where a freshly spawned colonist with no mod activity cast
   the same shadow (`RIMMANDRAKE_RECORD_KNOCKBACK_WALK_LOOK_JUDGE_ERRORS_ARRIVAL_TWO`).
 
-#- **the-brief-names-base-game-walls-shadows-and-the-whole-pictures-scale.** The judge's brief names a base-game wall (a
+- **the-brief-names-base-game-walls-shadows-and-the-whole-pictures-scale.** The judge's brief names a base-game wall (a
   plain bevelled block in its material's colour, with a black outline) as ordinary RimWorld art; a soft darker band
   under an overhead wire, span or roof, that the ground shows through, as a shadow, while a line with a hard edge or a
   colour of its own stays a thing; and whole.png as too small to count, size or judge small parts by, so a fault names
@@ -122,7 +122,7 @@ and the READY decision with a fake judge process and real small capture pictures
   floor feed, a battery cord with no plug, dead tips with no spark) are faults by this brief: each says how the mod's
   own draw looks or joins, and the owner decides intent, not the judge.
 
-## One look is three judging passes, read as one list of defects
+### One look is three judging passes, read as one list of defects
 
 Why (the Conductor's decision of 2026-12-14, from the measurement of 2026-12-13,
 `design/RimMandrake/walk_look_judge_repeat_2026-12-13.md`): three passes on the same pictures of FlowWorks named 142
