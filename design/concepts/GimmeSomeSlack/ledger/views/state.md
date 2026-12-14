@@ -1,13 +1,13 @@
-<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":50920,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":4819,"HOLDER.run-1797227486":1055,"HOLDER.run-1797231845":2013,"HOLDER.run-1797239269":1678,"HOLDER.run-1797268262":1075,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=2306e6fb44766bd2debd6ba43454313a2a1c5406fcf8d9916db5ced9d78c0d39 -->
+<!-- modledger view, generated: never edit (python3 src/RimMandrake/rimflow/modledger.py views --mod GimmeSomeSlack) reducer=1 shards={"BACKFILL":454521,"DISPATCH":50920,"HOLDER.run-1794828190":994,"HOLDER.run-1796106785":5457,"HOLDER.run-1796126506":1164,"HOLDER.run-1796128315":3454,"HOLDER.run-1796569030":830,"HOLDER.run-1796605750":849,"HOLDER.run-1796893471":14365,"HOLDER.run-1797020031":1164,"HOLDER.run-1797131452":893,"HOLDER.run-1797148120":4819,"HOLDER.run-1797227486":1055,"HOLDER.run-1797231845":2013,"HOLDER.run-1797239269":1678,"HOLDER.run-1797268262":1075,"HOLDER.run-1797271627":1506,"JUDGE.judge-1794822790":13753,"JUDGE.judge-1794822890":2037,"JUDGE.judge-1796606538":18071} body_sha256=ae9e9f71782d5f2f44a4c97d84cb9998b4ddd2da2cf0f961f4b1564150b24008 -->
 # GimmeSomeSlack — mod ledger packet
-version 0.4.0 · stage his_walk · 884 events in 19 shards · reducer 1
-holder lease run-1797271627, token 28, last active 2026-12-14T18:08:25Z
+version 0.4.0 · stage his_walk · 887 events in 20 shards · reducer 1
+holder lease run-1797271627, token 28, last active 2026-12-14T19:00:09Z
 holder session 7ac8241d-55db-4f5b-b9cb-59036bd74d4d, context 172232 of ceiling 400000
 
-## Last checkpoint (HOLDER.run-1797268262, 2026-12-14T17:44:03Z)
-- done: Fixed walk_save.py 60s destroy_batch timeout (unroof first + ten 250x25 strips) and maturation.py walk_look_build rebuild-script hashing (06c65e624f5a; fresh read sealed 4bf8044945a1; new build 3b577e6cb834).
-- next: Dispatch tick runs a fresh walk-look on GimmeSomeSlack at build 3b577e6cb834 before offering his walk.
-- ruled out: GimmeSomeSlack C# defect: Steve3 stalled 149.9s (137 GCs, timed out at 60004ms) on tick 1 inside walk_save.py map clear before any GSS pieces existed.
+## Last checkpoint (HOLDER.run-1797271627, 2026-12-14T19:00:09Z)
+- done: Fixed 21 of 22 walk_look_arrival_2 run-5 faults (C# geometry/layering/probe, Scrapper mast art, walk_save.py, walk_stage.json, DLL) at fce519803a4e (fresh read 6dfde675dad7, repair 99ddcba89304, build b6a59cf1abbb); filed misread #16 as RIMMANDRAKE_RECORD_GSS_WALK_LOOK_RUN_FIVE_TAPER_MISREAD.
+- next: Dispatch tick runs walk-look run 6 on GimmeSomeSlack at build b6a59cf1abbb before offering his walk.
+- ruled out: Station 9 pass-2 taper defect (#16): core wire widths on t04_x223_z39.png and t03_x211_z39.png are 5.4-6.8 px hanging vs 4.9-6.7 px loose end (constant w=0.14 cells); dark crossarm behind wire caused the misread.
 
 ## Open findings (86)
 (claimed fixes, awaiting a judge, on one line each with the oldest 42 open findings, named without their 'finding:': `modledger.py show --mod GimmeSomeSlack finding:<NAME>`)
@@ -322,6 +322,6 @@ spend recorded: USD 147.58, 73397505 tokens
 - open findings in brief: the oldest 42 on one line, their fix and accept by `modledger.py show --mod GimmeSomeSlack <subject>`
 - his answers and the bars' texts in brief (cut at 100 and 60 chars)
 - traps and refuted causes in brief (texts cut at 60 and 80 chars); traps on closed findings counted, not listed
-- the full history: 884 events (views/history.md; never read whole)
+- the full history: 887 events (views/history.md; never read whole)
 
-cursor: t=2026-12-14T18:08:38Z.1797271718189947092 (modledger.py since --mod GimmeSomeSlack t=2026-12-14T18:08:38Z.1797271718189947092 prints what changed after this packet)
+cursor: t=2026-12-14T19:00:09Z.1797274809246302888 (modledger.py since --mod GimmeSomeSlack t=2026-12-14T19:00:09Z.1797274809246302888 prints what changed after this packet)

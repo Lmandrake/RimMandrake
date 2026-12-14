@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "2b5ccce3d30be1fc8d5dd1ac97d285807ee9fd5e357844aa0fda59e7d681ddeb",
+  "body_sha256": "7dbe6c22549b168b563352b23b8ef1beaa1a1127e66333bb6aa3cfc04fc89026",
   "reducer": 1,
   "shards": {
    "BACKFILL": 454521,
@@ -19,6 +19,7 @@
    "HOLDER.run-1797231845": 2013,
    "HOLDER.run-1797239269": 1678,
    "HOLDER.run-1797268262": 1075,
+   "HOLDER.run-1797271627": 1506,
    "JUDGE.judge-1794822790": 13753,
    "JUDGE.judge-1794822890": 2037,
    "JUDGE.judge-1796606538": 18071
@@ -1013,11 +1014,11 @@
    }
   },
   "checkpoint": {
-   "by": "HOLDER.run-1797268262",
-   "done": "Fixed walk_save.py 60s destroy_batch timeout (unroof first + ten 250x25 strips) and maturation.py walk_look_build rebuild-script hashing (06c65e624f5a; fresh read sealed 4bf8044945a1; new build 3b577e6cb834).",
-   "next": "Dispatch tick runs a fresh walk-look on GimmeSomeSlack at build 3b577e6cb834 before offering his walk.",
-   "ruled_out": "GimmeSomeSlack C# defect: Steve3 stalled 149.9s (137 GCs, timed out at 60004ms) on tick 1 inside walk_save.py map clear before any GSS pieces existed.",
-   "ts": "2026-12-14T17:44:03Z"
+   "by": "HOLDER.run-1797271627",
+   "done": "Fixed 21 of 22 walk_look_arrival_2 run-5 faults (C# geometry/layering/probe, Scrapper mast art, walk_save.py, walk_stage.json, DLL) at fce519803a4e (fresh read 6dfde675dad7, repair 99ddcba89304, build b6a59cf1abbb); filed misread #16 as RIMMANDRAKE_RECORD_GSS_WALK_LOOK_RUN_FIVE_TAPER_MISREAD.",
+   "next": "Dispatch tick runs walk-look run 6 on GimmeSomeSlack at build b6a59cf1abbb before offering his walk.",
+   "ruled_out": "Station 9 pass-2 taper defect (#16): core wire widths on t04_x223_z39.png and t03_x211_z39.png are 5.4-6.8 px hanging vs 4.9-6.7 px loose end (constant w=0.14 cells); dark crossarm behind wire caused the misread.",
+   "ts": "2026-12-14T19:00:09Z"
   },
   "decisions": {
    "finding:GIMMESOMESLACK_NORTHSTAR_VALIDATE_1": {
@@ -1221,7 +1222,7 @@
     "ts": "2026-11-19T23:47:37Z"
    }
   },
-  "events": 884,
+  "events": 887,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -3729,7 +3730,7 @@
    }
   },
   "lease": {
-   "last": "2026-12-14T18:08:25Z",
+   "last": "2026-12-14T19:00:09Z",
    "lease": "run-1797271627",
    "released": false,
    "token": 28
@@ -3761,6 +3762,7 @@
    "HOLDER.run-1797231845",
    "HOLDER.run-1797239269",
    "HOLDER.run-1797268262",
+   "HOLDER.run-1797271627",
    "JUDGE.judge-1794822790",
    "JUDGE.judge-1794822890",
    "JUDGE.judge-1796606538"
