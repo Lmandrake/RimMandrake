@@ -57,6 +57,9 @@ def world(wet_read=good_wet, dry_read=good_dry, gate_read=gate_half, extra=None)
 
 v = world()
 check("clean: every rule PASS", all(s == "PASS" for s, _ in v.values()))
+terrain_only = census(draw("SectionLayer_Terrain", 2392, shader="Custom/Terrain"))
+v = world(extra=lambda r, w: r.__setitem__(W.WET[0], terrain_only))
+check("can-fail: one wet floor square drawing only terrain -> ONE_SHEET FAIL", v["ONE_SHEET_PER_WET_SQUARE"][0] == "FAIL")
 v = world(wet_read=census(draw(W.WALLS, 2449, [((24, 52, 96, 136), 0.5), ((24, 52, 96, 100), 0.25)])))
 check("can-fail: two sheet alphas on a wet square -> ONE_SHEET FAIL", v["ONE_SHEET_PER_WET_SQUARE"][0] == "FAIL")
 
