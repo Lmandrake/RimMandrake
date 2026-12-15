@@ -42,13 +42,14 @@ LOG_HEAD = "TEMPORARY STOP AGED OUT"
 PACIFIC = "America/Los_Angeles"
 # The writers of a switch row that classify it (control._switch through temporary_stop.repair; control.stop's `book`;
 # the restore of an undo and of a settings import, which put back a row with its own extra; the import of his
-# owner-layer holds, standing by their layer). Any other site that writes
+# owner-layer holds, standing by their layer; design allowances on those holds; migration and act replay). Any other site that writes
 # a switch row is refused by `publish_scan` (promise an-unclassed-switch-off-is-refused-at-publish).
 UNCLASSED_WRITERS_ALLOWED = {
-    "src/RimMandrake/rimflow/control.py": ("_switch", "book", "_undo"),
-    "src/RimMandrake/rimflow/control_settings.py": ("_put_switch", "_import_owner_in_txn"),   # the second: his holds
+    "src/RimMandrake/rimflow/control.py": ("_switch", "book", "_undo", "allow_design_owner"),
+    "src/RimMandrake/rimflow/control_settings.py": ("_put_switch", "_import_owner_in_txn", "_replay_switch"),
+    "src/RimMandrake/rimflow/temporary_stop.py": ("migrate",),
 }
-_WRITE_RX = re.compile(r"\b(INSERT|REPLACE)\s+(OR\s+\w+\s+)?INTO\s+switches\b", re.I)
+_WRITE_RX = re.compile(r"\b(?:(?:INSERT|REPLACE)\s+(?:OR\s+\w+\s+)?INTO|UPDATE(?:\s+OR\s+\w+)?)\s+switches\b", re.I)
 _PARTS_RX = re.compile(r"(WHAT|WHY|EXPECTED END|AGES OUT):\s*")
 
 
@@ -392,13 +393,17 @@ def migrate(apply=False, now=None, p=None, table=None):
         x = _extra(r)
         if spec.get("standing"):
             x["standing"] = {"rule": spec["standing"], "migrated_at": now}
-            until, rec, missing = r["until"], None, []
+            until, rec, missing = None, None, []
         else:
             text = parts_of_text(r["why"] or "")
+            # His stops get a full day from migration. A stale date in prose cannot lift a live switch.
+            deadline = parse_when(spec.get("ages_out") or text.get("ages_out") or r["until"], now)
+            if r["said"] or (deadline is not None and deadline <= now):
+                deadline = None
             rec, missing = record([r["scope"]], what=spec.get("what") or text.get("what"),
                                   why=spec.get("why") or text.get("why") or r["why"],
                                   expected_end=spec.get("expected_end") or text.get("expected_end"),
-                                  ages_out=spec.get("ages_out") or text.get("ages_out") or r["until"],
+                                  ages_out=deadline,
                                   stated_by="user" if r["said"] else "conductor", owner_words=r["said"], now=now)
             rec["migrated"] = True
             if spec.get("expected_end") == NOT_STATED and "expected_end" not in missing:
@@ -453,7 +458,7 @@ def publish_scan(paths=None):
         except (OSError, UnicodeDecodeError) as e:
             hits.append("%s: NOT READ (%s)" % (f, e))
             continue
-        if "switches" not in src or not _WRITE_RX.search(src):
+        if "switches" not in src.lower() or not _WRITE_RX.search(src):
             continue
         try:
             tree = ast.parse(src)

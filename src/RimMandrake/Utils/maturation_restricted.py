@@ -182,11 +182,7 @@ def _scope_row(scope, items):
     return STAGE, None, "Scope %s is switched off" % scope, pipe % scope
 
 
-def _end_text(row):
-    import pipe_off_end as POE
-    end = POE._end_of(row)      # an end condition first: a Temporary Stop's until is only its age-out
-    if not isinstance(end, dict):
-        return float(row["until"]) if row["until"] is not None else UNTIL_LIFT
+def _condition_text(end):
     k = end.get("kind")
     if k == "closed":
         return "until ticket %s closes" % end.get("item")
@@ -195,6 +191,23 @@ def _end_text(row):
     if k == "cmd":
         return "until `%s` exits 0" % _one(end.get("cmd"), 80)
     return "until: its end condition cannot be read (%s)" % _one(end.get("cause"), 80)
+
+
+def _end_text(row, now):
+    import pipe_off_end as POE
+    import temporary_stop as TS
+    end = POE._end_of(row)
+    condition = _condition_text(end) if isinstance(end, dict) else None
+    if TS.kind(row) != "temporary":
+        return condition or until_text(row["until"], now)
+    rec = TS._extra(row)["temporary_stop"]
+    expiry = "ages out " + clock(rec["ages_out_at"], now)
+    if condition:
+        return "%s (or earlier if the stop %s)" % (condition, expiry)
+    expected = rec.get("expected_end")
+    if expected and expected != TS.NOT_STATED:
+        return "until lifted or the stop %s (expected end: %s)" % (expiry, expected)
+    return "until lifted or the stop %s" % expiry
 
 
 def read_control(ctx):
@@ -231,7 +244,9 @@ def read_control(ctx):
             a = C._q("SELECT ts FROM acts WHERE id=?", (s["act"],), p=p, one=True) if s["act"] else None
             if a is not None and a["ts"] is not None:
                 ts.append(float(a["ts"]))
-        until = _end_text(ctl[0]) if ctl else UNTIL_LIFT
+        until = _end_text(ctl[0], ctx["now"]) if ctl else UNTIL_LIFT
+        if owner and ctl:
+            until = "%s (owner hold), control switch off %s" % (UNTIL_LIFT, until)
         out.append({"reach": reach, "kind": kind, "what": what, "since": min(ts) if ts else None, "until": until,
                     "said": said, "why": why, "lift": " and ".join(lifts)})
     return out

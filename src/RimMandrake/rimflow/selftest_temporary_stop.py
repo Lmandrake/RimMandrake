@@ -127,6 +127,10 @@ def t_an_unclassed_switch_off_is_refused_at_publish():
                 "('mod:X', 'control', 'x'))\n")
     hits = ts.publish_scan([bad])
     assert hits and "new_writer.py" in hits[0], hits
+    with open(bad, "w") as f:
+        f.write('def clear(c):\n    c.execute("UPDATE switches SET extra = NULL")\n')
+    hits = ts.publish_scan([bad])
+    assert hits and "new_writer.py" in hits[0], hits
     good = os.path.join(TMP, "reader.py")
     with open(good, "w") as f:
         f.write("def r(c):\n    return c.execute(\"SELECT * FROM switches\").fetchall()\n")
@@ -168,8 +172,23 @@ def t_the_migration_changes_no_on_or_off_state():
     assert ts.migrate(True, now=NOW + 5, p=p) == []          # a second run finds nothing left to class
 
 
-def t_pipe_show_prints_two_lists():
+def t_migration_preserves_live_holds_and_stop_deadlines():
     C, p = fresh()
+    with C.txn(p) as c:
+        c.executemany("INSERT INTO switches (scope, layer, why, said, date, until, act) "
+                      "VALUES (?, 'control', ?, ?, '2026-12-14', ?, ?)", [
+            ("mod:Cauldron", "biome", None, NOW + 60, "ct_biome"),
+            ("family:look_cal", "WHAT: looks WHY: pacing AGES OUT: 2026-12-14", None, None, "ct_old"),
+            ("mod:Graffiti", "pacing", "please stop", NOW + 60, "ct_user")])
+    TS().migrate(True, now=NOW, p=p)
+    deadlines = {s: row(C, p, s)["until"] for s in ("mod:Cauldron", "family:look_cal", "mod:Graffiti")}
+    assert deadlines == {"mod:Cauldron": None, "family:look_cal": NOW + DAY, "mod:Graffiti": NOW + DAY}, deadlines
+
+
+def t_pipe_show_prints_two_lists():
+    from unittest.mock import patch
+    C, p = fresh()
+    import control_settings as settings
     ts = TS()
     C.switch("mod:Graffiti", True, "account pacing", p=p, now=NOW)
     C.switch("mod:Cauldron", True, "biome", p=p, now=NOW, extra={"standing": {"rule": "biome mods on hold"}})
@@ -179,7 +198,13 @@ def t_pipe_show_prints_two_lists():
         c.commit()
     finally:
         c.close()
-    lines = ts.lists(C.switches(p, NOW), NOW)
+    settings.migrate("mods-at-once", p=p)
+    settings.set_values({ts.COUNT_SETTING: 1}, "one at a time", p=p)
+    with patch.dict(os.environ, RM_CONTROL_MODS="Graffiti,Cauldron,Alpha,Beta"), \
+            patch.object(C, "game_lines", return_value=[]), patch("mod_next.tick_reading", return_value=(None, None, "offline")):
+        lines = C.show(p=p, now=NOW)
+    waiting = next(line for line in lines if line.startswith("Beta "))
+    assert "WAITING (place 1 " in waiting and "OFF" not in waiting, waiting
     text = "\n".join(lines)
     i_t, i_s, i_u = text.index("TEMPORARY STOPS (1)"), text.index("STANDING HOLDS (1)"), text.index("UNCLASSED (1)")
     assert i_t < i_s < i_u, text
@@ -264,6 +289,7 @@ def main():
     tests = [t_a_stop_with_no_age_out_gets_one_day, t_a_missing_part_is_filled_and_marked,
              t_a_stop_past_its_age_out_lifts_and_logs, t_a_standing_hold_never_ages_out,
              t_an_unclassed_switch_off_is_refused_at_publish, t_the_migration_changes_no_on_or_off_state,
+             t_migration_preserves_live_holds_and_stop_deadlines,
              t_pipe_show_prints_two_lists, t_a_stop_whose_expected_end_has_passed_reads_due,
              t_a_waiting_mod_reads_waiting_never_off, t_the_count_admits_the_first_mods_in_order,
              t_the_copy_carries_the_class, t_each_limit_names_its_danger]

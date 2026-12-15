@@ -224,6 +224,12 @@ def t_each_line_holds_five_parts_in_order():
         chk(lambda: "Mod Alpha is held by the owner and switched off" in txt and txt.count("Mod Alpha") == 1,
             "his hold and a pipe off on one mod are one line")
         chk(lambda: "mod_owner_hold.py lift Alpha" in txt and './pipe on mod:Alpha' in txt, "that line names both lifts")
+        alpha = next(x for x in sec["lines"] if x.startswith("Mod Alpha "))
+        chk(lambda: "until someone lifts it" in alpha and "ages out " + R.clock(NOW + 4 * H, NOW) in alpha,
+            "the owner hold outlasts the temporary switch: " + alpha)
+        ticket = next(x for x in sec["lines"] if "Build the thing" in x)
+        chk(lambda: "ages out " + R.clock(NOW + 21 * H, NOW) in ticket,
+            "the ticket condition also shows the unconditional age-out: " + ticket)
         chk(lambda: 'Ticket “Build the thing” (RIMMANDRAKE_BUILD_THE_THING_NOW) is switched off' in txt
             and "until ticket RIMMANDRAKE_OTHER_ONE_NOW closes" in txt, "a ticket line names its title and its end condition")
         chk(lambda: "Game ArchSmall is switched off" in txt and "./pipe on game:ArchSmall" in txt, "a game switch names the game")
@@ -245,6 +251,19 @@ def t_each_line_holds_five_parts_in_order():
         _, sec = build(w)
         chk(lambda: not any("Mod Alpha is switched on but" in x for x in sec["lines"]),
             "a mod whose version passed (it rests) gets no readiness line")
+    finally:
+        w.close()
+
+
+def t_expected_event_and_age_out():
+    import temporary_stop as TS
+    w = World()
+    try:
+        rec, _ = TS.record(["mod:Alpha"], why="repair", expected_end="after the sitting", now=NOW - H)
+        w.switch("mod:Alpha", "repair", extra={"temporary_stop": rec})
+        text = R.line(R.read_control(w.ctx())[0], NOW)
+        chk(lambda: "after the sitting" in text and "ages out " + R.clock(NOW + 23 * H, NOW) in text,
+            "the expected event and unconditional age-out both show: " + text)
     finally:
         w.close()
 
@@ -483,7 +502,8 @@ def t_every_readiness_list_form_is_read():
 
 def main():
     tests = [t_a_planted_restriction_of_each_source_is_one_line, t_each_line_holds_five_parts_in_order,
-             t_his_words_are_quoted, t_an_unreadable_source_reads_could_not_look, t_a_failed_reader_reads_failed,
+             t_expected_event_and_age_out, t_his_words_are_quoted, t_an_unreadable_source_reads_could_not_look,
+             t_a_failed_reader_reads_failed,
              t_nothing_restricted_says_so, t_more_than_five_items_of_one_kind_are_one_count_line, t_ordered_by_reach,
              t_first_section_on_both_pages, t_token_blind, t_reads_only, t_a_pause_switched_on_stamps_since,
              t_every_readiness_list_form_is_read]
