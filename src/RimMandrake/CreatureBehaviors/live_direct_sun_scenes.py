@@ -560,15 +560,20 @@ CALM_MINUTES = 240      # the bridge's longest lease; danger: a calm that outliv
 
 def hold_calm(s, action="calm", clear=False):
     """jawa/quiet_site calm (or reassert after a load) with the scenes' own weather and conditions excepted; the reply's
-    storyteller and incident gate must read CALM, else UNMEASURED (the run would not be quiet)."""
+    storyteller and incident gate must read HELD or CALM, else UNMEASURED (the run would not be quiet). The other controls
+    are printed, not required: a hostile already on the map reads NOT_CALM here, and make_quiet's census decides a save."""
     kw = dict(action=action, clear=clear)
     if action == "calm":
         kw.update(weather="Clear", minutes=CALM_MINUTES, **{"except": CALM_EXCEPT})
     r = call(s, "jawa/quiet_site", **kw)
     ctl = {c.get("name"): c.get("status") for c in r.get("controls") or []}
-    need(r.get("success") is not False and ctl.get("storyteller") == "CALM" and ctl.get("incident_gate") == "CALM",
+    held = ("HELD", "CALM")
+    need(ctl.get("storyteller") in held and ctl.get("incident_gate") in held,
          "the game could not be held calm (%s): storyteller %s, incident gate %s: %s" % (
              action, ctl.get("storyteller"), ctl.get("incident_gate"), json.dumps(r)[:200]))
+    loud = sorted(n for n, v in ctl.items() if v not in held + ("EXCEPTED",))
+    if loud:
+        print("NOTE calm %s: %s" % (action, ", ".join("%s %s" % (n, ctl[n]) for n in loud)), flush=True)
     return r
 
 

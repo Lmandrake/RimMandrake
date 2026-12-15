@@ -1414,7 +1414,7 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
                 s.walls.clear(); s.roof.clear(); return {'success': True}
             if tool == 'jawa/quiet_site':
                 s.calm = s.calm + [(kw.get('action'), kw.get('clear'), kw.get('except'))]
-                return {'success': True, 'controls': [{'name': 'storyteller', 'status': 'CALM'},
+                return {'success': True, 'controls': [{'name': 'storyteller', 'status': 'HELD'},
                                                       {'name': 'incident_gate', 'status': 'CALM'}]}
             if tool == 'jawa/site_census':
                 return {'success': True, 'maps': [{'id': 7, 'hostiles': list(getattr(s, 'hostiles', []))}]}
