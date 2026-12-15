@@ -20,7 +20,7 @@ namespace RimMandrake.Ignition
         private static readonly string[] Enclosed =
         {
             "stove", "fireplace", "hearth", "oven", "furnace", "forge", "smithy", "kiln", "smelter", "crematorium",
-            "lamp", "lantern", "candle", "oil", "chemfuel", "gas",
+            "lantern", "candle", "oil", "chemfuel", "gas",
         };
 
         /// <summary>The flame overlay comps of vanilla and its expansions (CompFireOverlay: campfire, torch, brazier;
@@ -34,10 +34,10 @@ namespace RimMandrake.Ignition
         {
             if (string.IsNullOrEmpty(flameComp) || Array.IndexOf(FlameComps, flameComp) < 0) return false;
             string text = ((defName ?? "") + " " + (label ?? "")).ToLowerInvariant();
-            if (text.Contains("torch")) return true;
             foreach (string w in Enclosed)
                 if (text.Contains(w)) return false;
-            return true;
+            // A wood torch may be named a lamp. It still has to pass the fuel and enclosure checks.
+            return !text.Contains("lamp") || text.Contains("torch");
         }
     }
 }

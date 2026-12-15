@@ -387,7 +387,7 @@ namespace RimMandrake.Ignition.SelfTest
         /// step with the local wind and the column loft; Game/FireWeather.cs every 60 ticks: the columns' loft per cell and
         /// their inflow as local wind sources; Game/Wind.cs: the weather plus the local sources at each cell). Each patch
         /// (x0, z0, w, h) is dry fuel on bare ground, every cell lit on `litTick` as a placed fire is adopted (start size
-        /// 0.1). Returns every touch-down.</summary>
+        /// 0.1). Returns the touch-downs on dry fuel across a one-cell break.</summary>
         internal static List<LaneLanding> ComposedHeatLane(ulong seed, double windStrength, int[][] patches, int litTick,
             int endTick)
         {
@@ -401,6 +401,9 @@ namespace RimMandrake.Ignition.SelfTest
             }
             var edge = new RM_FireEdgeKernel();
             var emb = new RM_EmberKernel(seed, 1.0);
+            // Leave one bare column beyond the downwind edge. Keep the receiver available for every roll.
+            int receiverX = patches.Max(r => r[0] + r[2]) + 1;
+            map.Fill(receiverX, 0, 64, 64, FuelKind.Dry);
             var wk = new RM_WindKernel();
             var weather = new WindSample(windStrength, 0.0);
             var loftAt = new Dictionary<Cell2, double>();
@@ -414,13 +417,15 @@ namespace RimMandrake.Ignition.SelfTest
                 edge.Step(map, now, weather, null, (cell, burn) => emb.RegisterFireSource(now, cell, burn));
                 emb.Step(map, edge, now, weather, weather, null, onLanding: l =>
                 {
-                    double dx = l.Target.X - l.Flight.Source.X, dz = l.Target.Y - l.Flight.Source.Y;
+                    if (!l.TouchedDown || l.Target.X < receiverX) return;
+                    double dx = l.X - l.Flight.Source.X, dz = l.Y - l.Flight.Source.Y;
                     landings.Add(new LaneLanding
                     {
                         Patch = patchOf.TryGetValue(l.Flight.Source, out int pi) ? pi : -1, Source = l.Flight.Source, Tick = now,
                         Reach = Math.Sqrt(dx * dx + dz * dz), Dx = dx,
                     });
-                }, localWind: (lx, lz) => wk.SampleAt(new Cell2((int)Math.Round(lx), (int)Math.Round(lz)), windStrength, 0.0,
+                }, ignitionChanceOverride: (_, __) => 0.0,
+                localWind: (lx, lz) => wk.SampleAt(new Cell2((int)Math.Round(lx), (int)Math.Round(lz)), windStrength, 0.0,
                     default(PrevailingWindSpec), null, true),
                 loftAt: c => loftAt.TryGetValue(c, out double v) ? v : 0.0);
                 if (now % 60 != 0) continue;
@@ -447,7 +452,8 @@ namespace RimMandrake.Ignition.SelfTest
             int n = 0;
             foreach (LaneLanding l in landings)
                 if (l.Patch >= 0) { sum += l.Reach; n++; }
-            return n > 0 ? sum / n : 0.0;
+            TestRunner.AssertTrue(n > 0, "the source patch must touch down across the bare break");
+            return sum / n;
         }
 
         // =====================================================================
@@ -674,8 +680,8 @@ namespace RimMandrake.Ignition.SelfTest
             // plan.md fire weather: a broad hot front feeds a lofting column that draws surface air in; embers: heat drives the
             // time aloft. In the game's composition (ComposedHeatLane) a broad patch's embers land farther from their sources
             // than a small patch's at the same per-cell heat, in the gale and the storm (sc_embers heat_changes_reach). Each
-            // patch burns alone, on the same seeds (paired), so no other column's inflow bends its flights. Below a wind of
-            // about 12 the touch-downs are the scatter alone (measured at 6: mean reach 0.75 both, max 1.41): no arc to lengthen.
+            // patch burns alone on paired seeds. Suppress catches to keep secondary fires out of the lane. At wind 12
+            // both sizes often reach the first receiving column, so compare exact touchdown points within the cells.
             t.RunCase("embers/broad_fire_throws_farther_in_held_gale", () =>
             {
                 int[] small = { 4, 32, 2, 2 }, big = { 4, 36, 6, 6 };   // sc_embers SMALL and BIG

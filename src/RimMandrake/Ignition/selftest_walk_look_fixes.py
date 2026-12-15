@@ -334,9 +334,14 @@ def check_ember_look_compact():
           "FlameTop=%s HeightToScreen=%s (want a fresh ember leaving the flame top, >= 0.25 cells above its centre)"
           % (top and top.group(1), hts and hts.group(1)))
     ctxt = open(COMPS_GAME_CS, encoding="utf-8").read()
-    check("ember_draw_sets_texture_wrap_clamp",
-          "TextureWrapMode.Clamp" in ctxt,
-          "Comps.cs RM_IgnitionDraw does not clamp ember texture wrapMode")
+    for factory in ("MakeDot", "MakeStreak"):
+        method = re.search(r"static\s+Texture2D\s+" + factory + r"\([^)]*\)\s*\{(.*?)\n        \}", ctxt, re.S)
+        body_text = method.group(1) if method else ""
+        clamped = re.search(r"var\s+tex\s*=\s*new\s+Texture2D\([^;]*\)\s*\{"
+                            r"[^}]*\bwrapMode\s*=\s*TextureWrapMode\.Clamp\b", body_text)
+        check("ember_draw_sets_texture_wrap_clamp_" + factory,
+              clamped is not None and "return tex;" in body_text,
+              "Comps.cs " + factory + " must clamp its returned ember texture")
 
 
 def check_fire_start_mark_organic():

@@ -27,6 +27,7 @@ namespace RimMandrake.Ignition.SelfTest
                 {
                     ("Campfire", "campfire", "CompFireOverlay", true),
                     ("TorchLamp", "torch lamp", "CompFireOverlay", true),
+                    ("OilTorchLamp", "oil torch lamp", "CompFireOverlay", false),
                     ("TorchWallLamp", "wall torch", "CompFireOverlay", true),
                     ("Brazier", "brazier", "CompFireOverlay", true),
                     ("DarklightBrazier", "darklight brazier", "CompDarklightOverlay", true),
@@ -112,6 +113,28 @@ namespace RimMandrake.Ignition.SelfTest
                 }
                 TestRunner.AssertTrue(inMax < 1.6, "indoor embers stay over the fire, drift " + inMax.ToString("0.00"));
                 TestRunner.AssertTrue(outMax > 4.0, "outdoor embers ride the gale, drift " + outMax.ToString("0.00"));
+            });
+
+            t.RunCase("ember_look/touchdown_draws_glow_and_catch_flare", () =>
+            {
+                foreach (bool lit in new[] { true, false })
+                {
+                    var show = new RM_EmberShow();
+                    var landing = new EmberLanding
+                    {
+                        Flight = new EmberFlight { Serial = 1, Kind = EmberFlightKind.Lands },
+                        Target = new Cell2(12, 19), X = 12.25, Y = 18.75, TouchedDown = true, Lit = lit,
+                    };
+                    show.Landed(landing, 60);
+                    var pieces = new List<EmberPiece>();
+                    show.Frame(null, 60, pieces);
+                    bool AtLanding(EmberPiece p) => p.X == landing.X + 0.5 && p.Z == landing.Y + 0.5 && p.Alpha > 0;
+                    TestRunner.AssertTrue(pieces.Any(p => p.Kind == EmberPieceKind.GroundHalo && AtLanding(p)),
+                        "each touchdown glows at its exact ground point");
+                    var flares = pieces.Where(p => p.Kind == EmberPieceKind.Flare).ToList();
+                    TestRunner.AssertEqual(lit ? 1 : 0, flares.Count, "only a catch flares");
+                    if (lit) TestRunner.AssertTrue(AtLanding(flares[0]), "the catch flares at the touchdown");
+                }
             });
 
             t.RunCase("ember_look/landings_are_truthful", () =>
