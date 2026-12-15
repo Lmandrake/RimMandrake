@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2152-037e4075",
+ "record_path": "conversations/2026-11-15-2152-037e4075.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:31:05-0800",
+   "seconds": 48.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8740cef87e0d5482109318f8ec19c1dcdb66df23d3d2f2fb32b5dabaae3622bf",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Two helpers running (offline selftests, wall/art scenes); the allocator caps me at 3 slots, so the social and raid scene groups wait for a free slot. Writing the first ledger note meanwhile.\", \"line\": 170},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Graffiti Stage 3 offline build\",\n  \"Missing Graffiti validation scenes and selftests\",\n  \"Subagent dispatch under allocator slot cap\",\n  \"Detached helper ledger note publishing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief Graffiti` at 2026-11-15 1:52 PM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Claimed the item; now reading the Graffiti scene specs and validation.py so I can write the 21 missing in-game scene entries and the 2 offline selftests.\",\n   \"line\": 148\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Two helpers running (offline selftests, wall/art scenes); the allocator caps me at 3 slots, so the social and raid scene groups wait for a free slot. Writing the first ledger note meanwhile.\",\n   \"line\": 170\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Note published (`7a9dae7e92`). Waiting for the helpers to report.\",\n   \"line\": 177\n  }\n ],\n \"project_state\": \"The Graffiti 0.1.0 mod was in Stage 3 offline build with 33 of 47 test bars lacking runnable checks, and a detached helper had just dispatched subagents (throttled to two active helpers by a 3-slot allocator cap) to write the 21 missing in-game validation scenes and 2 offline selftests.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b6ce9ec5954e446af68d2bf7366cd5b9c1d1a75f5bb65048c6242c64d7e0da79",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two helpers running (offline selftests, wall/art scenes); the allocator caps me at 3 slots, so the social and raid scene groups wait for a free slot. Writing the first ledger note meanwhile.",
+    "line": 170
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti Stage 3 offline build",
+   "Missing Graffiti validation scenes and selftests",
+   "Subagent dispatch under allocator slot cap",
+   "Detached helper ledger note publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief Graffiti` at 2026-11-15 1:52 PM PST: the mechanical half (plan design/plans/2026-11-14-maturation-pipeline-build.md, slice 4; spec §4 Stage 3).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Claimed the item; now reading the Graffiti scene specs and validation.py so I can write the 21 missing in-game scene entries and the 2 offline selftests.",
+    "line": 148
+   },
+   {
+    "who": "agent",
+    "text": "Two helpers running (offline selftests, wall/art scenes); the allocator caps me at 3 slots, so the social and raid scene groups wait for a free slot. Writing the first ledger note meanwhile.",
+    "line": 170
+   },
+   {
+    "who": "agent",
+    "text": "Note published (`7a9dae7e92`). Waiting for the helpers to report.",
+    "line": 177
+   }
+  ],
+  "project_state": "The Graffiti 0.1.0 mod was in Stage 3 offline build with 33 of 47 test bars lacking runnable checks, and a detached helper had just dispatched subagents (throttled to two active helpers by a 3-slot allocator cap) to write the 21 missing in-game validation scenes and 2 offline selftests."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:31:05-0800",
+ "seconds": 48.7,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0055-2020153c",
+ "record_path": "conversations/2026-11-16-0055-2020153c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:54:02-0800",
+   "seconds": 67.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b110dcbe680219086bf32bbfc672ce919e037e0cba2a5334b3bc97625112a06a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Every place we can put a deterministic check to ensure a work item is properly formed and has the right number and format of inputs, checks, etc. we should have one. Then a light LLM should scan for the required inputs before any expensive context is loaded, ok?\",\n      \"line\": 119\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Four builders are now running on your #1 priority: three on the guard and preflight tickets, one on the owed list. The sleeper scan is still running.\",\n      \"line\": 313\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Let's eliminate this \\\"oops... I spent a $1M tokens on a poorly formulated request because the human answered a question card.\\\" Seriously... this needs to be gone.\",\n      \"line\": 119\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The first guard is live: a Designer stage run can no longer end without a result file the stage machine accepts. The item is closed (`ab5b92472b`); the build took about ten minutes and $2.28 at list price.\",\n      \"line\": 417\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Cheap pipeline guards against wasted tokens\",\n    \"Pre-judgement test certificate design\",\n    \"Scanning for unclaimed pipeline sleeper tickets\",\n    \"Preventing Conductor restarts from losing work\",\n    \"Pyrelands offline validation test gaps\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"What's wrong with Pyrelands offline?\",\n    \"line\": 60\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Let's eliminate this \\\"oops... I spent a $1M tokens on a poorly formulated request because the human answered a question card.\\\" Seriously... this needs to be gone.\",\n      \"line\": 119\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Once you have the built design, building this is your #1 priority, ok? Even more important than getting game work done. No more sleeper tickets. I also want you to scan for other sleeper tickets for the Pipeline like this too. SCAN THEM ALL, anywhere they might be hiding.\",\n      \"line\": 152\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The pattern is the same everywhere: we start a model, and the first thing it does is run a program that says \\\"this cannot work\\\".\",\n      \"line\": 237\n    }\n  ],\n  \"project_state\": \"Multiple RimWorld mods are moving through automated validation and maturation stages while the project makes hardening its own agent pipeline its top priority—auditing wasted token runs and dropped restarts, landing the first preflight spine and Designer exit guard, and queuing further guard and owed-list builds.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6a0976ece7b686cb8f54979300d45feb69e48e0621c12ba5e2271a45f131252a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Every place we can put a deterministic check to ensure a work item is properly formed and has the right number and format of inputs, checks, etc. we should have one. Then a light LLM should scan for the required inputs before any expensive context is loaded, ok?",
+    "line": 119
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Four builders are now running on your #1 priority: three on the guard and preflight tickets, one on the owed list. The sleeper scan is still running.",
+    "line": 313
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Let's eliminate this \"oops... I spent a $1M tokens on a poorly formulated request because the human answered a question card.\" Seriously... this needs to be gone.",
+    "line": 119
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The first guard is live: a Designer stage run can no longer end without a result file the stage machine accepts. The item is closed (`ab5b92472b`); the build took about ten minutes and $2.28 at list price.",
+    "line": 417
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Cheap pipeline guards against wasted tokens",
+   "Pre-judgement test certificate design",
+   "Scanning for unclaimed pipeline sleeper tickets",
+   "Preventing Conductor restarts from losing work",
+   "Pyrelands offline validation test gaps"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "What's wrong with Pyrelands offline?",
+   "line": 60
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Let's eliminate this \"oops... I spent a $1M tokens on a poorly formulated request because the human answered a question card.\" Seriously... this needs to be gone.",
+    "line": 119
+   },
+   {
+    "who": "user",
+    "text": "Once you have the built design, building this is your #1 priority, ok? Even more important than getting game work done. No more sleeper tickets. I also want you to scan for other sleeper tickets for the Pipeline like this too. SCAN THEM ALL, anywhere they might be hiding.",
+    "line": 152
+   },
+   {
+    "who": "agent",
+    "text": "The pattern is the same everywhere: we start a model, and the first thing it does is run a program that says \"this cannot work\".",
+    "line": 237
+   }
+  ],
+  "project_state": "Multiple RimWorld mods are moving through automated validation and maturation stages while the project makes hardening its own agent pipeline its top priority—auditing wasted token runs and dropped restarts, landing the first preflight spine and Designer exit guard, and queuing further guard and owed-list builds."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:54:02-0800",
+ "seconds": 67.6,
+ "state": "good"
+}

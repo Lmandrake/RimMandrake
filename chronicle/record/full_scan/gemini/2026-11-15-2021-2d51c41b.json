@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2021-2d51c41b",
+ "record_path": "conversations/2026-11-15-2021-2d51c41b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:23:11-0800",
+   "seconds": 98.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4fd46b34fa894baa80e32ce4fac0cf56bbc31cc13823b7a3162e29338b18a2f7",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"I fixed it with a test written first, published it as `c056d08d18` and redeployed the companion; that check now passes. I also fixed harness bugs in the scene, owner-review, pit-look and canal-fire scripts and added `geyser_tub_live.py`; those landed in `76c78e5e97` and `99ff70d91a`.\", \"line\": 981},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Worse: the zoom call left the camera zoomed *out*. Testing the skill's documented route on one station (`frame_cell_rect`, then `take_screenshot`) before re-shooting all 63.\", \"line\": 762},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"`sc_one_network` PASS 2/2 after the bridge fix [measured]. Next: pit access (`live_session.py`), hung bridge, river.\", \"line\": 480}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks in-game acceptance visit\",\n  \"Bridge settings write bug fix\",\n  \"Stage 3 scene harness fixes\",\n  \"Owner review save screenshot inspection\",\n  \"Visual bugs and filed items\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief FlowWorks` at 2026-11-15 12:21 PM PST: the mechanical half, from the mod's own files\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"63 stations [measured]. Capturing each zoomed (paused, UI cleared), then tiling them into labelled contact sheets so I can actually look at all of them.\",\n   \"line\": 744\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"`sc_walk` reads PASS, but I don't trust it yet: it compares `stock` and `cells` from the engine state, and the reply I can see shows neither key. Checking for a vacuous `None == None`.\",\n   \"line\": 941\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, FlowWorks visit 1 is finished, and the exit is **not met**. It's published as `99ff70d91a` and I released the bridge at 14:34.\",\n   \"line\": 977\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 finished its first Stage 6 in-game acceptance visit without meeting exit—16 of 31 checks passed, 3 failed on unbuilt toss-flame and coating features, and 12 remained unmeasured due to unready test scenes and readers—leaving a 63-station review savegame, bridge and harness fixes, and filed follow-up items for the visual and scene issues.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "06a680be1effc4b87777e5ba19e74ca90b1bf226e2c1519a9980df64f386c09c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I fixed it with a test written first, published it as `c056d08d18` and redeployed the companion; that check now passes. I also fixed harness bugs in the scene, owner-review, pit-look and canal-fire scripts and added `geyser_tub_live.py`; those landed in `76c78e5e97` and `99ff70d91a`.",
+    "line": 981
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Worse: the zoom call left the camera zoomed *out*. Testing the skill's documented route on one station (`frame_cell_rect`, then `take_screenshot`) before re-shooting all 63.",
+    "line": 762
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "`sc_one_network` PASS 2/2 after the bridge fix [measured]. Next: pit access (`live_session.py`), hung bridge, river.",
+    "line": 480
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 70,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks in-game acceptance visit",
+   "Bridge settings write bug fix",
+   "Stage 3 scene harness fixes",
+   "Owner review save screenshot inspection",
+   "Visual bugs and filed items"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief FlowWorks` at 2026-11-15 12:21 PM PST: the mechanical half, from the mod's own files",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "63 stations [measured]. Capturing each zoomed (paused, UI cleared), then tiling them into labelled contact sheets so I can actually look at all of them.",
+    "line": 744
+   },
+   {
+    "who": "agent",
+    "text": "`sc_walk` reads PASS, but I don't trust it yet: it compares `stock` and `cells` from the engine state, and the reply I can see shows neither key. Checking for a vacuous `None == None`.",
+    "line": 941
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, FlowWorks visit 1 is finished, and the exit is **not met**. It's published as `99ff70d91a` and I released the bridge at 14:34.",
+    "line": 977
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 finished its first Stage 6 in-game acceptance visit without meeting exit—16 of 31 checks passed, 3 failed on unbuilt toss-flame and coating features, and 12 remained unmeasured due to unready test scenes and readers—leaving a 63-station review savegame, bridge and harness fixes, and filed follow-up items for the visual and scene issues."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:23:11-0800",
+ "seconds": 98.7,
+ "state": "good"
+}

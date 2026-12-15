@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2319-6fe580dc",
+ "record_path": "conversations/2026-11-15-2319-6fe580dc.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:40:27-0800",
+   "seconds": 60.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bc51ef71242e9c2da5ff3e24b9ee177da2938d2d74ae8472591c8d74d96a03c8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Selftest green with all 9 mutants biting. Building the DLL and fixing the live scene's lit-read in parallel.\", \"line\": 96},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"I can't end the turn here (a detached run dies with it), so I'm blocking on the SelfTest in the foreground instead.\", \"line\": 138},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The toss-a-flame order now exists in FlowWorks, and `RIMMANDRAKE_BUILD_FLOWWORKS_TOSS_FLAME_JOBDEF_STILL_UNKNOWN` is closed at `30cc533cf3cf`. The live in-game scene for it has not been run.\", \"line\": 159}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 55,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks toss-a-flame order implementation\",\n  \"Mod settings toggle and JobDef\",\n  \"Offline selftests and mutation checks\",\n  \"In-game toss scene check fix\",\n  \"Detached ledger ticket completion\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 20\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Selftest green with all 9 mutants biting. Building the DLL and fixing the live scene's lit-read in parallel.\",\n   \"line\": 96\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I can't end the turn here (a detached run dies with it), so I'm blocking on the SelfTest in the foreground instead.\",\n   \"line\": 138\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The toss-a-flame order now exists in FlowWorks, and `RIMMANDRAKE_BUILD_FLOWWORKS_TOSS_FLAME_JOBDEF_STILL_UNKNOWN` is closed at `30cc533cf3cf`. The live in-game scene for it has not been run.\",\n   \"line\": 159\n  }\n ],\n \"project_state\": \"FlowWorks now has its toss-a-flame order, settings toggle, offline mutation tests, and fixed live-scene check built and published via an autonomous detached run, though the live in-game toss scene still awaits verification and six stage-3 checks for unbuilt wetting and fallen-comrade features remain red.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "702f82ec3d1f47c19cd50acde8fd2206df81d1d63288fea90d469be7e01e0c11",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Selftest green with all 9 mutants biting. Building the DLL and fixing the live scene's lit-read in parallel.",
+    "line": 96
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I can't end the turn here (a detached run dies with it), so I'm blocking on the SelfTest in the foreground instead.",
+    "line": 138
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The toss-a-flame order now exists in FlowWorks, and `RIMMANDRAKE_BUILD_FLOWWORKS_TOSS_FLAME_JOBDEF_STILL_UNKNOWN` is closed at `30cc533cf3cf`. The live in-game scene for it has not been run.",
+    "line": 159
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 55,
+   "testing_and_debugging": 45,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks toss-a-flame order implementation",
+   "Mod settings toggle and JobDef",
+   "Offline selftests and mutation checks",
+   "In-game toss scene check fix",
+   "Detached ledger ticket completion"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 20
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Selftest green with all 9 mutants biting. Building the DLL and fixing the live scene's lit-read in parallel.",
+    "line": 96
+   },
+   {
+    "who": "agent",
+    "text": "I can't end the turn here (a detached run dies with it), so I'm blocking on the SelfTest in the foreground instead.",
+    "line": 138
+   },
+   {
+    "who": "agent",
+    "text": "The toss-a-flame order now exists in FlowWorks, and `RIMMANDRAKE_BUILD_FLOWWORKS_TOSS_FLAME_JOBDEF_STILL_UNKNOWN` is closed at `30cc533cf3cf`. The live in-game scene for it has not been run.",
+    "line": 159
+   }
+  ],
+  "project_state": "FlowWorks now has its toss-a-flame order, settings toggle, offline mutation tests, and fixed live-scene check built and published via an autonomous detached run, though the live in-game toss scene still awaits verification and six stage-3 checks for unbuilt wetting and fallen-comrade features remain red."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:40:27-0800",
+ "seconds": 60.5,
+ "state": "good"
+}

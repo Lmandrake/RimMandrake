@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2240-424031ca",
+ "record_path": "conversations/2026-11-15-2240-424031ca.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:35:49-0800",
+   "seconds": 62.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5e9acf0204c341611895b82e3f065cd122832c84fbac6565483592954faf0d9b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"The help says it, but nothing tells you at the moment of writing. That is how I tripped despite having read it. Adding a printed line when a provenance flag moves a note to OWNER.\",\n   \"line\": 417\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"I wrote `src/RimMandrake/Utils/tunable_sweep.py`, which changes every number in a config in a scratch copy and narrows each new red down to the number that caused it. I fixed 13 selftests over 5 batches (a1b237418a, afba73e908, 3dea2f0b99, 8f72d61e49, b65469a9df).\",\n   \"line\": 477\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"maturation_dispatch deep: clean apart from the deliberate CYCLE_LIMIT bound. ops_watch_rules hit my 40-minute cap mid-bisect with its output buffered. Making the log flush, then re-running it.\",\n   \"line\": 323\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"I closed the item at `8e9699e2d1`. Every commit is published and in the live tick's clone (`/home/mandrake/rm/dispatch`).\",\n   \"line\": 474\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"sparse clone pre-push checks\",\n  \"unpinning owner-tunable selftest configs\",\n  \"tunable sweep tool\",\n  \"rimflow per-ruling OWNER routing warning\",\n  \"detached helper hardening run\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FINISH_SPARSE_PUBLISH_AND_PINNED_TESTS_TURN_LIMIT.det (your cwd).\",\n  \"line\": 20\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Defect 1 measured fixed: sparse clone publishes green with no override and refuses a planted `_rmscratch` path. Now defect 2.\",\n   \"line\": 64\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The help says it, but nothing tells you at the moment of writing. That is how I tripped despite having read it. Adding a printed line when a provenance flag moves a note to OWNER.\",\n   \"line\": 417\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I closed the item at `8e9699e2d1`. Every commit is published and in the live tick's clone (`/home/mandrake/rm/dispatch`).\",\n   \"line\": 474\n  }\n ],\n \"project_state\": \"The project is in a pipeline-hardening phase run by autonomous detached helpers under a Conductor and rimflow ledger, with sparse-clone publishing verified, most owner-tunable config selftests unpinned (part of ops_watch_rules still open), rimflow note warning on OWNER.jsonl routing, and two unrelated selftests (selftest_running_now.py and selftest_relentless.py) red on HEAD.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2726dd221d5742979a32fd6dd2a9f17f0c9297a6cc36e02ad343ae8c62dd44bf",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "The help says it, but nothing tells you at the moment of writing. That is how I tripped despite having read it. Adding a printed line when a provenance flag moves a note to OWNER.",
+    "line": 417
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "I wrote `src/RimMandrake/Utils/tunable_sweep.py`, which changes every number in a config in a scratch copy and narrows each new red down to the number that caused it. I fixed 13 selftests over 5 batches (a1b237418a, afba73e908, 3dea2f0b99, 8f72d61e49, b65469a9df).",
+    "line": 477
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "maturation_dispatch deep: clean apart from the deliberate CYCLE_LIMIT bound. ops_watch_rules hit my 40-minute cap mid-bisect with its output buffered. Making the log flush, then re-running it.",
+    "line": 323
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I closed the item at `8e9699e2d1`. Every commit is published and in the live tick's clone (`/home/mandrake/rm/dispatch`).",
+    "line": 474
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "sparse clone pre-push checks",
+   "unpinning owner-tunable selftest configs",
+   "tunable sweep tool",
+   "rimflow per-ruling OWNER routing warning",
+   "detached helper hardening run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FINISH_SPARSE_PUBLISH_AND_PINNED_TESTS_TURN_LIMIT.det (your cwd).",
+   "line": 20
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Defect 1 measured fixed: sparse clone publishes green with no override and refuses a planted `_rmscratch` path. Now defect 2.",
+    "line": 64
+   },
+   {
+    "who": "agent",
+    "text": "The help says it, but nothing tells you at the moment of writing. That is how I tripped despite having read it. Adding a printed line when a provenance flag moves a note to OWNER.",
+    "line": 417
+   },
+   {
+    "who": "agent",
+    "text": "I closed the item at `8e9699e2d1`. Every commit is published and in the live tick's clone (`/home/mandrake/rm/dispatch`).",
+    "line": 474
+   }
+  ],
+  "project_state": "The project is in a pipeline-hardening phase run by autonomous detached helpers under a Conductor and rimflow ledger, with sparse-clone publishing verified, most owner-tunable config selftests unpinned (part of ops_watch_rules still open), rimflow note warning on OWNER.jsonl routing, and two unrelated selftests (selftest_running_now.py and selftest_relentless.py) red on HEAD."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:35:49-0800",
+ "seconds": 62.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0054-ec02fc77",
+ "record_path": "conversations/2026-11-16-0054-ec02fc77.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:53:12-0800",
+   "seconds": 58.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dcb14d1bf69fdb131faab35a052046fc6b8a98073ab3b5c03ae0606d98a0e0f2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Result accepted. Next I commit the item, ledger shard and result, then publish.\", \"line\": 378},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Budget:** the concept's spend (16.3M) is already about four times its 4M cap. The launcher let this run go ahead with a warning only.\", \"line\": 394},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The Pyrelands design is now locked (Stage 5 done), and the work is published as `728dbf3e07`.\", \"line\": 385}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 30,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands design Stage 5 lock\",\n  \"Coverage judge approval and tree signing\",\n  \"Mod item filing and handoff\",\n  \"Scene entry points and build items\",\n  \"RimFlow Designer headless pipeline run\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1794790336]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Pyrelands lock is going well: the coverage judge signed it and the gate passes. Next I commit the signature, file the mod item, and write result.json.\",\n   \"line\": 349\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Coverage judge:** its final look (`rm-coverage-judge-1794790345`) came back \\\"covered\\\" with no gaps. The last gap closed when the furnace-beast's body was raised to 9, per your card. The program signed tree `2c1e467c`, and I committed the signature as `4a44d06017`.\",\n   \"line\": 387\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Budget:** the concept's spend (16.3M) is already about four times its 4M cap. The launcher let this run go ahead with a warning only.\",\n   \"line\": 394\n  }\n ],\n \"project_state\": \"The Pyrelands mod design passed its final coverage judge review and gate checks to become locked and published with a filed mod handoff item, while five unbuilt scene entry points, an unrun live furnace-beast size check, four undocumented older scene items, and a fourfold token budget overrun remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "16b08cfb7ce8b7524ca5e628759da07d3a0cbfbd9be60ef820bbe51e36522d92",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Result accepted. Next I commit the item, ledger shard and result, then publish.",
+    "line": 378
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Budget:** the concept's spend (16.3M) is already about four times its 4M cap. The launcher let this run go ahead with a warning only.",
+    "line": 394
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The Pyrelands design is now locked (Stage 5 done), and the work is published as `728dbf3e07`.",
+    "line": 385
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands design Stage 5 lock",
+   "Coverage judge approval and tree signing",
+   "Mod item filing and handoff",
+   "Scene entry points and build items",
+   "RimFlow Designer headless pipeline run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1794790336]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Pyrelands lock is going well: the coverage judge signed it and the gate passes. Next I commit the signature, file the mod item, and write result.json.",
+    "line": 349
+   },
+   {
+    "who": "agent",
+    "text": "- **Coverage judge:** its final look (`rm-coverage-judge-1794790345`) came back \"covered\" with no gaps. The last gap closed when the furnace-beast's body was raised to 9, per your card. The program signed tree `2c1e467c`, and I committed the signature as `4a44d06017`.",
+    "line": 387
+   },
+   {
+    "who": "agent",
+    "text": "- **Budget:** the concept's spend (16.3M) is already about four times its 4M cap. The launcher let this run go ahead with a warning only.",
+    "line": 394
+   }
+  ],
+  "project_state": "The Pyrelands mod design passed its final coverage judge review and gate checks to become locked and published with a filed mod handoff item, while five unbuilt scene entry points, an unrun live furnace-beast size check, four undocumented older scene items, and a fourfold token budget overrun remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:53:12-0800",
+ "seconds": 58.0,
+ "state": "good"
+}

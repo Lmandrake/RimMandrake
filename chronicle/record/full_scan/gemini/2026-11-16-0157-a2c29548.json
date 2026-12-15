@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0157-a2c29548",
+ "record_path": "conversations/2026-11-16-0157-a2c29548.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:03:53-0800",
+   "seconds": 40.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4b2c103b6a086a505fe2d49e0ef70ac8fdd5110cc7b500d081515600790dc23d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Red on the base (24-log range), green with the fix. Building the DLL and running the neighbouring selftests.\", \"line\": 67},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I fixed the bug offline and closed the item at `ff8b4a952e`. The live acceptance test has not been run, so it's still unproven in the game.\", \"line\": 84}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback storeroom bomb pit bugfix\",\n  \"Throw math mass and range simulation\",\n  \"Offline selftest replacement for K5\",\n  \"Detached helper offline bug resolution\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_STOREROOM_COVER_STACK_PLAN_FOUR_RUNS_INVALID.det (your cwd).\",\n  \"line\": 20\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Now the selftest: replace K5's free cell count (which is why it passed offline while live failed) with the kernel's own throw length over the scene's search range.\",\n   \"line\": 61\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Red on the base (24-log range), green with the fix. Building the DLL and running the neighbouring selftests.\",\n   \"line\": 67\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I fixed the bug offline and closed the item at `ff8b4a952e`. The live acceptance test has not been run, so it's still unproven in the game.\",\n   \"line\": 84\n  }\n ],\n \"project_state\": \"The ExplosiveKnockback mod is in in-game visit testing under an automated detached-helper pipeline, with an offline fix and updated selftest landed for the storeroom bomb pit cover-stack scene while live in-game verification remains unrun.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "931e6eeb49794aa26417c7cd3f3f3c72cada5c268ddfa87dfe903273132cc0e5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red on the base (24-log range), green with the fix. Building the DLL and running the neighbouring selftests.",
+    "line": 67
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed the bug offline and closed the item at `ff8b4a952e`. The live acceptance test has not been run, so it's still unproven in the game.",
+    "line": 84
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 60,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback storeroom bomb pit bugfix",
+   "Throw math mass and range simulation",
+   "Offline selftest replacement for K5",
+   "Detached helper offline bug resolution"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_STOREROOM_COVER_STACK_PLAN_FOUR_RUNS_INVALID.det (your cwd).",
+   "line": 20
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Now the selftest: replace K5's free cell count (which is why it passed offline while live failed) with the kernel's own throw length over the scene's search range.",
+    "line": 61
+   },
+   {
+    "who": "agent",
+    "text": "Red on the base (24-log range), green with the fix. Building the DLL and running the neighbouring selftests.",
+    "line": 67
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the bug offline and closed the item at `ff8b4a952e`. The live acceptance test has not been run, so it's still unproven in the game.",
+    "line": 84
+   }
+  ],
+  "project_state": "The ExplosiveKnockback mod is in in-game visit testing under an automated detached-helper pipeline, with an offline fix and updated selftest landed for the storeroom bomb pit cover-stack scene while live in-game verification remains unrun."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:03:53-0800",
+ "seconds": 40.6,
+ "state": "good"
+}

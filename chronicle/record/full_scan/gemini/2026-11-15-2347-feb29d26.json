@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2347-feb29d26",
+ "record_path": "conversations/2026-11-15-2347-feb29d26.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:42:24-0800",
+   "seconds": 48.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fdb58350d8b4aca6be6321e69db77fd8e574f45b1b275f80ced99c38e0ec1683",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"1. **Change:** `reading()` in `src/RimMandrake/rimflow/maturation_dispatch.py` leaves out rows with `klass` of `paused` or `owner`. A row with no `klass` still counts.\", \"line\": 69},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"the maturation.idle_owed_max_min alarm counted Pyrelands (klass=owner, an OWNER wait) as idle, raising incident maturation-20261115141356 for nothing.\", \"line\": 15},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, `idle_owed` now skips owner-wait and paused mods, so Pyrelands no longer counts as idle. The item is closed at `07e5b5145584832d05e2408048672735f36fa7fb`; the ledger close and prose move landed as `4add23b9e28f`.\", \"line\": 67}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"idle_owed alarm false positive fix\",\n  \"skipping owner-wait and paused mods\",\n  \"maturation dispatch acceptance and selftests\",\n  \"detached pipeline fixer ledger close\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SKIP_PAUSED_MODS_IN_IDLE_OWED_PYRELANDS_WAITS.det (your cwd).\",\n  \"line\": 18\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Fails on base (5 FAIL). Fix:\", \"line\": 42},\n  {\"who\": \"agent\", \"text\": \"Checking which class the planted idle mod gets in the existing selftest (it now reads 0).\", \"line\": 53},\n  {\"who\": \"agent\", \"text\": \"Mandrake, `idle_owed` now skips owner-wait and paused mods, so Pyrelands no longer counts as idle. The item is closed at `07e5b5145584832d05e2408048672735f36fa7fb`; the ledger close and prose move landed as `4add23b9e28f`.\", \"line\": 67}\n ],\n \"project_state\": \"The project's automated RimMandrake agent pipeline is running detached self-fixing jobs through a ledger and selftest suite, and has just landed a fix for a false-alarm idle-owed alert while live timer confirmation remains untested.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "635525386146db6cb3277f6b96b3e13b1226580f143f7fb4506628a0490764be",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "1. **Change:** `reading()` in `src/RimMandrake/rimflow/maturation_dispatch.py` leaves out rows with `klass` of `paused` or `owner`. A row with no `klass` still counts.",
+    "line": 69
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the maturation.idle_owed_max_min alarm counted Pyrelands (klass=owner, an OWNER wait) as idle, raising incident maturation-20261115141356 for nothing.",
+    "line": 15
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, `idle_owed` now skips owner-wait and paused mods, so Pyrelands no longer counts as idle. The item is closed at `07e5b5145584832d05e2408048672735f36fa7fb`; the ledger close and prose move landed as `4add23b9e28f`.",
+    "line": 67
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "idle_owed alarm false positive fix",
+   "skipping owner-wait and paused mods",
+   "maturation dispatch acceptance and selftests",
+   "detached pipeline fixer ledger close"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SKIP_PAUSED_MODS_IN_IDLE_OWED_PYRELANDS_WAITS.det (your cwd).",
+   "line": 18
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fails on base (5 FAIL). Fix:",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "Checking which class the planted idle mod gets in the existing selftest (it now reads 0).",
+    "line": 53
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, `idle_owed` now skips owner-wait and paused mods, so Pyrelands no longer counts as idle. The item is closed at `07e5b5145584832d05e2408048672735f36fa7fb`; the ledger close and prose move landed as `4add23b9e28f`.",
+    "line": 67
+   }
+  ],
+  "project_state": "The project's automated RimMandrake agent pipeline is running detached self-fixing jobs through a ledger and selftest suite, and has just landed a fix for a false-alarm idle-owed alert while live timer confirmation remains untested."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:42:24-0800",
+ "seconds": 48.6,
+ "state": "good"
+}

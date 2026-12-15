@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2319-5790ff24",
+ "record_path": "conversations/2026-11-15-2319-5790ff24.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:39:26-0800",
+   "seconds": 51.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b78389790fe87432f96d402c8f64c22bd357cad48504a3317328c1a812e19acc",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"five proof-harness and site faults, each with an offline guard watched red then green (`4a73149539`, `366bed691c`, `2d0685e9e6`, `250539584b`, `61567a7b75`). These turned `sc_pit_fall`, `sc_pit_enemy`, `sc_pawn_arc`, `sc_gas_shove_into_pit` and `sc_goods_obstacles` to PASS.\", \"line\": 918},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Visit 2 is recorded, but the exit is **not met**: 52 of 56 checks PASS, 3 FAIL, 1 UNMEASURED [measured].\", \"line\": 910},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The gas chain passed 17 of 17 runs, against 12 of 17 in visit 1 [measured]. The Cauldron fix holds live. Saving progress, then rebuilding for the pit_fetch and storeroom fixes.\", \"line\": 722}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback in-game acceptance testing\",\n  \"Proof harness and site fixes\",\n  \"Live RimWorld test scene debugging\",\n  \"Gas chain and pit descent checks\",\n  \"Full modlist walk save creation\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief ExplosiveKnockback` at 2026-11-15 3:19 PM PST: the mechanical half, from the mod's own files\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The game shows \\\"Not Responding\\\" with 7:17 of CPU time. It hung during `destroy_bulk` on the regenerated map. Checking whether it is still working or truly stuck.\",\n   \"line\": 616\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The gas chain passed 17 of 17 runs, against 12 of 17 in visit 1 [measured]. The Cauldron fix holds live. Saving progress, then rebuilding for the pit_fetch and storeroom fixes.\",\n   \"line\": 722\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Visit 2 is recorded, but the exit is **not met**: 52 of 56 checks PASS, 3 FAIL, 1 UNMEASURED [measured].\",\n   \"line\": 910\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.1.0 completed its second Stage 6 in-game acceptance visit with 52 of 56 checks passing, five proof-harness faults fixed, and a labelled full-modlist walk save created, but its exit remains unmet due to three failures and one unmeasured check filed as follow-up items.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a4ef5a9a2e1ba16c3741846ffbb834be50fdc2d31171a3b5aaf5551e72fee2f7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "five proof-harness and site faults, each with an offline guard watched red then green (`4a73149539`, `366bed691c`, `2d0685e9e6`, `250539584b`, `61567a7b75`). These turned `sc_pit_fall`, `sc_pit_enemy`, `sc_pawn_arc`, `sc_gas_shove_into_pit` and `sc_goods_obstacles` to PASS.",
+    "line": 918
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Visit 2 is recorded, but the exit is **not met**: 52 of 56 checks PASS, 3 FAIL, 1 UNMEASURED [measured].",
+    "line": 910
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The gas chain passed 17 of 17 runs, against 12 of 17 in visit 1 [measured]. The Cauldron fix holds live. Saving progress, then rebuilding for the pit_fetch and storeroom fixes.",
+    "line": 722
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 75,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback in-game acceptance testing",
+   "Proof harness and site fixes",
+   "Live RimWorld test scene debugging",
+   "Gas chain and pit descent checks",
+   "Full modlist walk save creation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief ExplosiveKnockback` at 2026-11-15 3:19 PM PST: the mechanical half, from the mod's own files",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The game shows \"Not Responding\" with 7:17 of CPU time. It hung during `destroy_bulk` on the regenerated map. Checking whether it is still working or truly stuck.",
+    "line": 616
+   },
+   {
+    "who": "agent",
+    "text": "The gas chain passed 17 of 17 runs, against 12 of 17 in visit 1 [measured]. The Cauldron fix holds live. Saving progress, then rebuilding for the pit_fetch and storeroom fixes.",
+    "line": 722
+   },
+   {
+    "who": "agent",
+    "text": "Visit 2 is recorded, but the exit is **not met**: 52 of 56 checks PASS, 3 FAIL, 1 UNMEASURED [measured].",
+    "line": 910
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.1.0 completed its second Stage 6 in-game acceptance visit with 52 of 56 checks passing, five proof-harness faults fixed, and a labelled full-modlist walk save created, but its exit remains unmet due to three failures and one unmeasured check filed as follow-up items."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:39:26-0800",
+ "seconds": 51.9,
+ "state": "good"
+}

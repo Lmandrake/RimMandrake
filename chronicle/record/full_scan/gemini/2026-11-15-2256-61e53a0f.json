@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2256-61e53a0f",
+ "record_path": "conversations/2026-11-15-2256-61e53a0f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:38:31-0800",
+   "seconds": 51.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "12eca91b1ccdef0711cfecb6535cac6c79021d55dd26bdfae64763bff3c93269",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Building the coating condition for FlowWorks's `inv_liquid_coating` bar, and fixing the scene that passed with no coat on the pawn. I'm reading the bar text now.\",\n      \"line\": 46\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"First batch landed; the hediff def didn't, because a stray stdin read hung the command. Adding it now, then running the test.\",\n      \"line\": 79\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, I built the oil/tar/blood coating for FlowWorks's `inv_liquid_coating` bar and closed the item at `ade1f4d429`. It passes offline; the in-game half has not been run.\",\n      \"line\": 175\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 45,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks liquid coating hediff implementation\",\n    \"Coating wash scene test fix\",\n    \"Offline acceptance test mutant hardening\",\n    \"Test harness missing settings toggles\",\n    \"Autonomous detached road-back defect fix\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUILD_FLOWWORKS_COATING_WASH_PASSED_ON_NOTHING.det (your cwd).\",\n    \"line\": 20\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Building the coating condition for FlowWorks's `inv_liquid_coating` bar, and fixing the scene that passed with no coat on the pawn. I'm reading the bar text now.\",\n      \"line\": 46\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The remaining red is 17 geyser and pit switches missing from the harness lists. That gap was already on main and no ticket covers it. Checking whether it's cheap to fix honestly here.\",\n      \"line\": 144\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I built the oil/tar/blood coating for FlowWorks's `inv_liquid_coating` bar and closed the item at `ade1f4d429`. It passes offline; the in-game half has not been run.\",\n      \"line\": 175\n    }\n  ],\n  \"project_state\": \"The RimMandrake FlowWorks mod is in an active automated road-back fixing phase after an in-game visit, with detached agents building missing bar features, hardening offline selftests, and patching pre-existing test-harness gaps while queuing compiled DLL changes for the next live in-game visit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "890dabb839162c1423b6f174e3ed5000fc9db6d230399189d3c0bbbbd10374b0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Building the coating condition for FlowWorks's `inv_liquid_coating` bar, and fixing the scene that passed with no coat on the pawn. I'm reading the bar text now.",
+    "line": 46
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "First batch landed; the hediff def didn't, because a stray stdin read hung the command. Adding it now, then running the test.",
+    "line": 79
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, I built the oil/tar/blood coating for FlowWorks's `inv_liquid_coating` bar and closed the item at `ade1f4d429`. It passes offline; the in-game half has not been run.",
+    "line": 175
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 30,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks liquid coating hediff implementation",
+   "Coating wash scene test fix",
+   "Offline acceptance test mutant hardening",
+   "Test harness missing settings toggles",
+   "Autonomous detached road-back defect fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUILD_FLOWWORKS_COATING_WASH_PASSED_ON_NOTHING.det (your cwd).",
+   "line": 20
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Building the coating condition for FlowWorks's `inv_liquid_coating` bar, and fixing the scene that passed with no coat on the pawn. I'm reading the bar text now.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "The remaining red is 17 geyser and pit switches missing from the harness lists. That gap was already on main and no ticket covers it. Checking whether it's cheap to fix honestly here.",
+    "line": 144
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I built the oil/tar/blood coating for FlowWorks's `inv_liquid_coating` bar and closed the item at `ade1f4d429`. It passes offline; the in-game half has not been run.",
+    "line": 175
+   }
+  ],
+  "project_state": "The RimMandrake FlowWorks mod is in an active automated road-back fixing phase after an in-game visit, with detached agents building missing bar features, hardening offline selftests, and patching pre-existing test-harness gaps while queuing compiled DLL changes for the next live in-game visit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:38:31-0800",
+ "seconds": 51.0,
+ "state": "good"
+}

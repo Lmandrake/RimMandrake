@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2240-95bbbf66",
+ "record_path": "conversations/2026-11-15-2240-95bbbf66.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:36:44-0800",
+   "seconds": 55.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d3c99224625b509c0e29c5e2e8ab0ed351ed8d63d042c9db4050495f997fcfd1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Found a pipeline defect (detached units get no Windows PATH, so `python.exe` is missing); fixing it test-first before filing the visit's items.\",\n      \"line\": 120\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Reading FlowWorks visit 1: 3 FAIL, 12 UNMEASURED, plus two earlier FAIL rows the tick flagged. Next I'll check what's already filed, then file the items and send the mod back.\",\n      \"line\": 94\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Fix works for real: `python.exe` runs on the unit PATH. Filing its ticket and publishing.\",\n      \"line\": 141\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks visit 1 failure triage\",\n    \"Maturation pipeline steward run\",\n    \"Detached unit Windows PATH fix\",\n    \"Filing road-back ledger items\",\n    \"Auditing driver test edits\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_ONE_FAILURES_BACK.det (your cwd).\",\n    \"line\": 68\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found a pipeline defect (detached units get no Windows PATH, so `python.exe` is missing); fixing it test-first before filing the visit's items.\",\n      \"line\": 120\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Fix works for real: `python.exe` runs on the unit PATH. Filing its ticket and publishing.\",\n      \"line\": 141\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"FlowWorks failed visit 1, so I've sent it back to the offline build stage and filed one item per failed line. The steward item is closed at `fd45a8b6d805`, and the close is on origin/main (`cdeaab8b012d`).\",\n      \"line\": 195\n    }\n  ],\n  \"project_state\": \"The RimMandrake maturation pipeline is running automated detached steward sessions for the FlowWorks mod, which just failed its first in-game acceptance visit (16 pass, 3 fail, 12 unmeasured of 31 checks) and was routed back to offline build with 16 fixer items queued alongside a newly landed Windows-PATH pipeline fix.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "770e9396c4292c73696f35e0c3cf3718fadbd213503df4cad03ee875bad01aba",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Found a pipeline defect (detached units get no Windows PATH, so `python.exe` is missing); fixing it test-first before filing the visit's items.",
+    "line": 120
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Reading FlowWorks visit 1: 3 FAIL, 12 UNMEASURED, plus two earlier FAIL rows the tick flagged. Next I'll check what's already filed, then file the items and send the mod back.",
+    "line": 94
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Fix works for real: `python.exe` runs on the unit PATH. Filing its ticket and publishing.",
+    "line": 141
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks visit 1 failure triage",
+   "Maturation pipeline steward run",
+   "Detached unit Windows PATH fix",
+   "Filing road-back ledger items",
+   "Auditing driver test edits"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ROUTE_FLOWWORKS_VISIT_ONE_FAILURES_BACK.det (your cwd).",
+   "line": 68
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found a pipeline defect (detached units get no Windows PATH, so `python.exe` is missing); fixing it test-first before filing the visit's items.",
+    "line": 120
+   },
+   {
+    "who": "agent",
+    "text": "Fix works for real: `python.exe` runs on the unit PATH. Filing its ticket and publishing.",
+    "line": 141
+   },
+   {
+    "who": "agent",
+    "text": "FlowWorks failed visit 1, so I've sent it back to the offline build stage and filed one item per failed line. The steward item is closed at `fd45a8b6d805`, and the close is on origin/main (`cdeaab8b012d`).",
+    "line": 195
+   }
+  ],
+  "project_state": "The RimMandrake maturation pipeline is running automated detached steward sessions for the FlowWorks mod, which just failed its first in-game acceptance visit (16 pass, 3 fail, 12 unmeasured of 31 checks) and was routed back to offline build with 16 fixer items queued alongside a newly landed Windows-PATH pipeline fix."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:36:44-0800",
+ "seconds": 55.0,
+ "state": "good"
+}

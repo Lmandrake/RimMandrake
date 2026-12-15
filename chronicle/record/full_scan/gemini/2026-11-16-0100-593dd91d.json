@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0100-593dd91d",
+ "record_path": "conversations/2026-11-16-0100-593dd91d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:54:39-0800",
+   "seconds": 36.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0d9445bf7d05ff5b7ebc82dcae68384eb76db48a511954b1b8f4b13ebd471293",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Cause:** I couldn't find which seat or job is burning it. The roles and tokentalk series carry no per-seat spend, so I'm not guessing.\",\n      \"line\": 45\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Operations runway alarm check\",\n    \"lukas account weekly quota burn\",\n    \"missing per-seat spend attribution\",\n    \"RED throttle band status\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794790843]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The lukas runway alarm reads 0.38. It's real burn, and I took no action. [measured]\",\n      \"line\": 42\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Cause:** I couldn't find which seat or job is burning it. The roles and tokentalk series carry no per-seat spend, so I'm not guessing.\",\n      \"line\": 45\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"NEXT: Operations, at the 19:30 check, re-reads `accounts.lukas.runway`. If it is still below 1 and falling, it attributes the burn per seat or session and tightens slots inside the slot rules.\",\n      \"line\": 50\n    }\n  ],\n  \"project_state\": \"The project is running an automated multi-seat agent pipeline (RimFlow) whose `lukas` account has triggered a RED runway alarm from sustained quota burn (0.38 runway, projected to exhaust in about 27 hours with 70.3 hours left to reset), while RED throttling remains neutralised by a prior owner ruling and per-seat spend attribution is missing from the telemetry.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6a83f3d32a3f34cea3f8a96042a841036478f234c95ba9fb2541011a613a6e55",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Cause:** I couldn't find which seat or job is burning it. The roles and tokentalk series carry no per-seat spend, so I'm not guessing.",
+    "line": 45
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations runway alarm check",
+   "lukas account weekly quota burn",
+   "missing per-seat spend attribution",
+   "RED throttle band status"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794790843]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The lukas runway alarm reads 0.38. It's real burn, and I took no action. [measured]",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "- **Cause:** I couldn't find which seat or job is burning it. The roles and tokentalk series carry no per-seat spend, so I'm not guessing.",
+    "line": 45
+   },
+   {
+    "who": "agent",
+    "text": "NEXT: Operations, at the 19:30 check, re-reads `accounts.lukas.runway`. If it is still below 1 and falling, it attributes the burn per seat or session and tightens slots inside the slot rules.",
+    "line": 50
+   }
+  ],
+  "project_state": "The project is running an automated multi-seat agent pipeline (RimFlow) whose `lukas` account has triggered a RED runway alarm from sustained quota burn (0.38 runway, projected to exhaust in about 27 hours with 70.3 hours left to reset), while RED throttling remains neutralised by a prior owner ruling and per-seat spend attribution is missing from the telemetry."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:54:39-0800",
+ "seconds": 36.9,
+ "state": "good"
+}

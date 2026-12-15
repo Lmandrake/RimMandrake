@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0027-b3194d8b",
+ "record_path": "conversations/2026-11-16-0027-b3194d8b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:49:14-0800",
+   "seconds": 81.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3fb552bbb0f6d70cfdd5f7c10413b64c949c7be894790454e29c6ee3b29c855c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Red on base (7 bars, owed not named), green with the fix. Tightening the \\\"closes\\\" assertion, then running the related selftests.\",\n      \"line\": 152\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, I did **not** advance Pyrelands. It stays at Offline build (Stage 3). The \\\"every exit test passes\\\" reading the dispatch acted on was wrong, and I fixed the check that produced it.\",\n      \"line\": 184\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The new test case failed before the fix and passes after it. The four maturation selftests all pass.\",\n      \"line\": 187\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands Stage 3 steward audit\",\n    \"false-green exit check bug\",\n    \"maturation pipeline fix and selftests\",\n    \"unbuilt owed scene script parts\",\n    \"holding Pyrelands at offline build\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ADVANCE_PYRELANDS_PAST_OFFLINE_BUILD.det (your cwd).\",\n    \"line\": 68\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Checking whether scenes still owing unbuilt script parts are deciders in the test table (would make the \\\"runnable\\\" exit test a false green).\",\n      \"line\": 117\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Confirmed [measured]: `foreign_arrivals` and `fire_sense` chains do not exist in `validation.py`, so the owed parts are a real Stage 3 miss. Publishing the fix, then a journal line and ledger note.\",\n      \"line\": 169\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I did **not** advance Pyrelands. It stays at Offline build (Stage 3). The \\\"every exit test passes\\\" reading the dispatch acted on was wrong, and I fixed the check that produced it.\",\n      \"line\": 184\n    }\n  ],\n  \"project_state\": \"The Pyrelands mod (version 0.1.0) remains at Stage 3 (Offline build) after a detached steward run caught and fixed a false-green maturation exit check, leaving two open build tickets for unbuilt scene script parts and a pending coverage judge look before it can advance to blind challenge.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d55e885a047421e34e9ffa1f34262e052add09d4f277c3963e0f2c5c33b3c0e5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red on base (7 bars, owed not named), green with the fix. Tightening the \"closes\" assertion, then running the related selftests.",
+    "line": 152
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, I did **not** advance Pyrelands. It stays at Offline build (Stage 3). The \"every exit test passes\" reading the dispatch acted on was wrong, and I fixed the check that produced it.",
+    "line": 184
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The new test case failed before the fix and passes after it. The four maturation selftests all pass.",
+    "line": 187
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Stage 3 steward audit",
+   "false-green exit check bug",
+   "maturation pipeline fix and selftests",
+   "unbuilt owed scene script parts",
+   "holding Pyrelands at offline build"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ADVANCE_PYRELANDS_PAST_OFFLINE_BUILD.det (your cwd).",
+   "line": 68
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking whether scenes still owing unbuilt script parts are deciders in the test table (would make the \"runnable\" exit test a false green).",
+    "line": 117
+   },
+   {
+    "who": "agent",
+    "text": "Confirmed [measured]: `foreign_arrivals` and `fire_sense` chains do not exist in `validation.py`, so the owed parts are a real Stage 3 miss. Publishing the fix, then a journal line and ledger note.",
+    "line": 169
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I did **not** advance Pyrelands. It stays at Offline build (Stage 3). The \"every exit test passes\" reading the dispatch acted on was wrong, and I fixed the check that produced it.",
+    "line": 184
+   }
+  ],
+  "project_state": "The Pyrelands mod (version 0.1.0) remains at Stage 3 (Offline build) after a detached steward run caught and fixed a false-green maturation exit check, leaving two open build tickets for unbuilt scene script parts and a pending coverage judge look before it can advance to blind challenge."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:49:14-0800",
+ "seconds": 81.9,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0119-e6313878",
+ "record_path": "conversations/2026-11-16-0119-e6313878.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:55:54-0800",
+   "seconds": 59.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b0ca8d1b9c059ea1ecd5728c4e48b055e991db83aefe590a9594b3c6a6f77ad4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the C# drill probe now (set a map's subsurface yield, read reserve/pending/outlet), then the scene and its offline fake.\", \"line\": 106},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The fake caught a real scene bug: the drill had already poured once before the baseline read. Fixing the row to compare deltas from the baseline.\", \"line\": 142},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"All four green. Publishing the scene, its selftest, the C# probe and the rebuilt DLL.\", \"line\": 155}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 5,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks garden scene rebuild\",\n  \"C# drill proof probe\",\n  \"offline fake-map selftest harness\",\n  \"planted fault detection verification\",\n  \"detached agent ledger workflow\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REBUILD_FLOWWORKS_GARDEN_SCENE_MACHINES_NEVER_PIPED.det (your cwd).\",\n  \"line\": 20\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Writing the rebuilt `_garden` scene now: five fed-colony nets on one 60,000-tick clock, every row refusing a vacuous read.\",\n   \"line\": 125\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The fake caught a real scene bug: the drill had already poured once before the baseline read. Fixing the row to compare deltas from the baseline.\",\n   \"line\": 142\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Published `c6da40ed34`. The live acceptance half needs the bridge, which I may not take, so I'm leaving the item open with a note rather than closing on an unrun test.\",\n   \"line\": 161\n  }\n ],\n \"project_state\": \"FlowWorks is undergoing automated in-game and offline acceptance testing via a detached agent ledger pipeline, with the rebuilt garden test scene, C# drill probe, and offline selftests passing and published (`c6da40ed34`), awaiting live in-game verification on the bridge.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "91e66bb683b9a395b36bd07c15acf1981c3cdc4d100c56202b6cacab16dc768a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the C# drill probe now (set a map's subsurface yield, read reserve/pending/outlet), then the scene and its offline fake.",
+    "line": 106
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The fake caught a real scene bug: the drill had already poured once before the baseline read. Fixing the row to compare deltas from the baseline.",
+    "line": 142
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "All four green. Publishing the scene, its selftest, the C# probe and the rebuilt DLL.",
+    "line": 155
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 80,
+   "pipeline": 5,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks garden scene rebuild",
+   "C# drill proof probe",
+   "offline fake-map selftest harness",
+   "planted fault detection verification",
+   "detached agent ledger workflow"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REBUILD_FLOWWORKS_GARDEN_SCENE_MACHINES_NEVER_PIPED.det (your cwd).",
+   "line": 20
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the rebuilt `_garden` scene now: five fed-colony nets on one 60,000-tick clock, every row refusing a vacuous read.",
+    "line": 125
+   },
+   {
+    "who": "agent",
+    "text": "The fake caught a real scene bug: the drill had already poured once before the baseline read. Fixing the row to compare deltas from the baseline.",
+    "line": 142
+   },
+   {
+    "who": "agent",
+    "text": "Published `c6da40ed34`. The live acceptance half needs the bridge, which I may not take, so I'm leaving the item open with a note rather than closing on an unrun test.",
+    "line": 161
+   }
+  ],
+  "project_state": "FlowWorks is undergoing automated in-game and offline acceptance testing via a detached agent ledger pipeline, with the rebuilt garden test scene, C# drill probe, and offline selftests passing and published (`c6da40ed34`), awaiting live in-game verification on the bridge."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:55:54-0800",
+ "seconds": 59.7,
+ "state": "good"
+}

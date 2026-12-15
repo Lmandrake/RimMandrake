@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-21-1328-99d7e936",
+ "record_path": "conversations/2026-11-21-1328-99d7e936.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:34:55-0800",
+   "seconds": 900.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "3126520569eacaec29c15840a4337998e21a1ada3820d0223d540c6eb6f11528",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"cut the end lines for the refused count and the stale-session count, and keep the size and root-disk lines\",\n      \"line\": 328\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"All three are re-acked with a current plan and a trigger line a program can check, and each owner line is rewritten.\",\n      \"line\": 316\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"My Friday forecast that the count would age down missed: it went from 68 to 78, because new mentions keep coming.\",\n      \"line\": 327\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Three acks, three owner lines and the ledger block are done.\",\n      \"line\": 307\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 85,\n    \"hardware\": 15,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Incident ownership and triggers\",\n    \"SteveDesktop driver fault\",\n    \"Scratch cleanup alarm thresholds\",\n    \"Account runway and switching\",\n    \"Graded operational forecasts\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795267673]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"None of the three incidents is fixed.\",\n      \"line\": 316\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"My Friday forecast that the count would age down missed: it went from 68 to 78, because new mentions keep coming.\",\n      \"line\": 327\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The fleet would then be dry about 74 h until the Wednesday reset.\",\n      \"line\": 333\n    }\n  ],\n  \"project_state\": \"Three operational incidents remain unresolved, with the SteveDesktop test lane stopped, cleanup alarms awaiting a policy decision, and account capacity approaching exhaustion; each incident now has a renewed plan and checkable trigger.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1ddb37ca5f8411cbdfb66ca6920e4c42cbeddf6af585771707e0500f8de1cf4d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "cut the end lines for the refused count and the stale-session count, and keep the size and root-disk lines",
+    "line": 328
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All three are re-acked with a current plan and a trigger line a program can check, and each owner line is rewritten.",
+    "line": 316
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My Friday forecast that the count would age down missed: it went from 68 to 78, because new mentions keep coming.",
+    "line": 327
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Three acks, three owner lines and the ledger block are done.",
+    "line": 307
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Incident ownership and triggers",
+   "SteveDesktop driver fault",
+   "Scratch cleanup alarm thresholds",
+   "Account runway and switching",
+   "Graded operational forecasts"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1795267673]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "None of the three incidents is fixed.",
+    "line": 316
+   },
+   {
+    "who": "agent",
+    "text": "My Friday forecast that the count would age down missed: it went from 68 to 78, because new mentions keep coming.",
+    "line": 327
+   },
+   {
+    "who": "agent",
+    "text": "The fleet would then be dry about 74 h until the Wednesday reset.",
+    "line": 333
+   }
+  ],
+  "project_state": "Three operational incidents remain unresolved, with the SteveDesktop test lane stopped, cleanup alarms awaiting a policy decision, and account capacity approaching exhaustion; each incident now has a renewed plan and checkable trigger."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:34:55-0800",
+ "seconds": 900.8,
+ "state": "good"
+}

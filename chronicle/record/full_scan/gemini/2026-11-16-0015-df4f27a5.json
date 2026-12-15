@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0015-df4f27a5",
+ "record_path": "conversations/2026-11-16-0015-df4f27a5.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:47:24-0800",
+   "seconds": 40.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9d469a3a339b84c0a202583e74fb33d88a91d66d5c940916171f2869bc6f7ed3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Quotes and ranges are corrected and pass a local check. Submitting the 25 corrected records now.\", \"line\": 268},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"These refusal records in your verdict still break the refusal contract; every other row and gap stands as you wrote it. For each, the checker's exact complaint and the text your evidence actually cites:\", \"line\": 52},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Quotes and ranges are corrected and pass a local check. Submitting the 25 corrected records now.\", \"line\": 268}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 25,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Contagion concept coverage audit\",\n  \"Proof-scene contract verification\",\n  \"Untested mechanics and roster gaps\",\n  \"Refusal record citation repair\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Contagion. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"This one pass must list EVERY gap: each round of gaps costs a full rewrite, exam and judge, so a gap held back for later is the failure this checklist exists to stop.\",\n   \"line\": 14\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"These refusal records in your verdict still break the refusal contract; every other row and gap stands as you wrote it. For each, the checker's exact complaint and the text your evidence actually cites:\",\n   \"line\": 52\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Quotes and ranges are corrected and pass a local check. Submitting the 25 corrected records now.\",\n   \"line\": 268\n  }\n ],\n \"project_state\": \"The Contagion concept for RimMandrake was in round 1 of automated coverage judging on main, where an initial audit found numerous untested mechanics, fauna, flora, and contract defects across its proof scenes and had to correct 25 malformed refusal citations to pass the checker.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "306e4f1c2148fced07e63dedb82f7e418f6cd3fb17f6f79bac7fb777173a422e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Quotes and ranges are corrected and pass a local check. Submitting the 25 corrected records now.",
+    "line": 268
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "These refusal records in your verdict still break the refusal contract; every other row and gap stands as you wrote it. For each, the checker's exact complaint and the text your evidence actually cites:",
+    "line": 52
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Quotes and ranges are corrected and pass a local check. Submitting the 25 corrected records now.",
+    "line": 268
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Contagion concept coverage audit",
+   "Proof-scene contract verification",
+   "Untested mechanics and roster gaps",
+   "Refusal record citation repair"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/Contagion. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "This one pass must list EVERY gap: each round of gaps costs a full rewrite, exam and judge, so a gap held back for later is the failure this checklist exists to stop.",
+    "line": 14
+   },
+   {
+    "who": "user",
+    "text": "These refusal records in your verdict still break the refusal contract; every other row and gap stands as you wrote it. For each, the checker's exact complaint and the text your evidence actually cites:",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "Quotes and ranges are corrected and pass a local check. Submitting the 25 corrected records now.",
+    "line": 268
+   }
+  ],
+  "project_state": "The Contagion concept for RimMandrake was in round 1 of automated coverage judging on main, where an initial audit found numerous untested mechanics, fauna, flora, and contract defects across its proof scenes and had to correct 25 malformed refusal citations to pass the checker."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:47:24-0800",
+ "seconds": 40.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0157-0a70d609",
+ "record_path": "conversations/2026-11-16-0157-0a70d609.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:03:44-0800",
+   "seconds": 55.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "706c142fa982a6dfa980deae56b874afd2c3d4a185c3db78cbbbba76c434285d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Progress: the parse and checks pass 34/37; now building the sweep and CLI wiring.\",\n      \"line\": 55\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Close needs a recorded verify pass first.\",\n      \"line\": 75\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **Acceptance test:** it printed `PASS 1/37` before I changed anything and `PASS 37/37` after, and ticket 1's test still passes. I added planted bad and good cases to `selftest_ticket_preflight.py`, which is green.\",\n      \"line\": 85\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ticket preflight guard implementation\",\n    \"rimflow CLI preflight and sweep\",\n    \"preflight acceptance tests and selftests\",\n    \"sweeping open ledger tickets\",\n    \"detached builder ledger item closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_EXTEND_PREFLIGHT_CORE_KINDS_IDS_SHAS_FULL_REASON.det (your cwd).\",\n    \"line\": 18\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Progress: the parse and checks pass 34/37; now building the sweep and CLI wiring.\",\n      \"line\": 55\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Live:** `rimflow preflight <ID>` and `rimflow preflight --sweep [--json]` both ran for real. The sweep covered all 2118 open tickets in 1.5 s with one timing line each, against the 30 s hard stop. The code is `ticket_preflight.py` plus the CLI flag.\",\n      \"line\": 84\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Acceptance test:** it printed `PASS 1/37` before I changed anything and `PASS 37/37` after, and ticket 1's test still passes. I added planted bad and good cases to `selftest_ticket_preflight.py`, which is green.\",\n      \"line\": 85\n    }\n  ],\n  \"project_state\": \"The project is actively hardening its RimMandrake agent pipeline with cheap preflight guards across 2,118 open ledger tickets, having just landed and closed the report-only core preflight checks to unblock the real-ticket backtest before wiring them into launch doors.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c4efb2a2aa73bc254a57dbef8f088d3bacafd1150f016f4c16922e757bcc7ef7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Progress: the parse and checks pass 34/37; now building the sweep and CLI wiring.",
+    "line": 55
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Close needs a recorded verify pass first.",
+    "line": 75
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Acceptance test:** it printed `PASS 1/37` before I changed anything and `PASS 37/37` after, and ticket 1's test still passes. I added planted bad and good cases to `selftest_ticket_preflight.py`, which is green.",
+    "line": 85
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ticket preflight guard implementation",
+   "rimflow CLI preflight and sweep",
+   "preflight acceptance tests and selftests",
+   "sweeping open ledger tickets",
+   "detached builder ledger item closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_EXTEND_PREFLIGHT_CORE_KINDS_IDS_SHAS_FULL_REASON.det (your cwd).",
+   "line": 18
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Progress: the parse and checks pass 34/37; now building the sweep and CLI wiring.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "- **Live:** `rimflow preflight <ID>` and `rimflow preflight --sweep [--json]` both ran for real. The sweep covered all 2118 open tickets in 1.5 s with one timing line each, against the 30 s hard stop. The code is `ticket_preflight.py` plus the CLI flag.",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "- **Acceptance test:** it printed `PASS 1/37` before I changed anything and `PASS 37/37` after, and ticket 1's test still passes. I added planted bad and good cases to `selftest_ticket_preflight.py`, which is green.",
+    "line": 85
+   }
+  ],
+  "project_state": "The project is actively hardening its RimMandrake agent pipeline with cheap preflight guards across 2,118 open ledger tickets, having just landed and closed the report-only core preflight checks to unblock the real-ticket backtest before wiring them into launch doors."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:03:44-0800",
+ "seconds": 55.7,
+ "state": "good"
+}

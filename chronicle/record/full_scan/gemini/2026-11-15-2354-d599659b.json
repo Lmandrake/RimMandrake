@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2354-d599659b",
+ "record_path": "conversations/2026-11-15-2354-d599659b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:43:50-0800",
+   "seconds": 60.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "01119dcfd415ecfda27e843b75c74e695e73d3b2030884d93eb4b838dbc1dc03",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Vanilla hunger does not scale with body size (`Need_Food.cs:218` [measured]), so I'm raising the furnace-beast's hunger in proportion and having the classic restore put it back.\", \"line\": 101},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Done. The furnace-beast is now body size 9, and Pyrelands is back in judging.\", \"line\": 188}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 50,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Furnace-beast body size increase\",\n  \"Pyrelands fauna stat scaling\",\n  \"Offline definition selftest and mutants\",\n  \"Propagating superseded design ruling\",\n  \"Releasing Pyrelands coverage judge\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ENLARGE_FURNACE_BEAST_TWICE_THE_ZEER_MEANS_NINE.det (your cwd).\",\n  \"line\": 27\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Selftest green, 16/16 mutants red. Now regenerating the fauna-norm patches for body 9.\", \"line\": 89},\n  {\"who\": \"agent\", \"text\": \"Vanilla hunger does not scale with body size (`Need_Food.cs:218` [measured]), so I'm raising the furnace-beast's hunger in proportion and having the classic restore put it back.\", \"line\": 101},\n  {\"who\": \"agent\", \"text\": \"Done. The furnace-beast is now body size 9, and Pyrelands is back in judging.\", \"line\": 188}\n ],\n \"project_state\": \"Pyrelands is in late-stage maturation and coverage judging, with a detached agent autonomously implementing the owner's question-card decision to enlarge the furnace-beast to body size 9, passing offline selftests, and releasing the biome for another automated judge pass while live deployment and in-game verification remain pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0a4a7f569446dc6e222ceaa373d3ce698531fa36033f4a8f94d565d356d80ed9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Vanilla hunger does not scale with body size (`Need_Food.cs:218` [measured]), so I'm raising the furnace-beast's hunger in proportion and having the classic restore put it back.",
+    "line": 101
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Done. The furnace-beast is now body size 9, and Pyrelands is back in judging.",
+    "line": 188
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 50,
+   "testing_and_debugging": 30,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Furnace-beast body size increase",
+   "Pyrelands fauna stat scaling",
+   "Offline definition selftest and mutants",
+   "Propagating superseded design ruling",
+   "Releasing Pyrelands coverage judge"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ENLARGE_FURNACE_BEAST_TWICE_THE_ZEER_MEANS_NINE.det (your cwd).",
+   "line": 27
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Selftest green, 16/16 mutants red. Now regenerating the fauna-norm patches for body 9.",
+    "line": 89
+   },
+   {
+    "who": "agent",
+    "text": "Vanilla hunger does not scale with body size (`Need_Food.cs:218` [measured]), so I'm raising the furnace-beast's hunger in proportion and having the classic restore put it back.",
+    "line": 101
+   },
+   {
+    "who": "agent",
+    "text": "Done. The furnace-beast is now body size 9, and Pyrelands is back in judging.",
+    "line": 188
+   }
+  ],
+  "project_state": "Pyrelands is in late-stage maturation and coverage judging, with a detached agent autonomously implementing the owner's question-card decision to enlarge the furnace-beast to body size 9, passing offline selftests, and releasing the biome for another automated judge pass while live deployment and in-game verification remain pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:43:50-0800",
+ "seconds": 60.4,
+ "state": "good"
+}

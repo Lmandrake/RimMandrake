@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0011-1101da51",
+ "record_path": "conversations/2026-11-16-0011-1101da51.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:46:41-0800",
+   "seconds": 49.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "36e56aac8cbe98ca5b774db7cd32b6ecae34b168a213fe75c54eb81cea697489",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Hold + deadman excuse in and existing tests green. Now gating ops_watch's build cop, red reruns, red_dispatch and the catch-up while no mod has finished.\",\n      \"line\": 110\n    },\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the nightly sweep is paused and checks only finished mods from now on. The item is closed at `a3aad8a4aa`, with code in `277260bc81` and `55fdc9d72f` and the ledger landing in `e080b9226c`.\",\n      \"line\": 258\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"pausing nightly test sweep\",\n    \"finished-mod nightly test scoping\",\n    \"publish door check for pipeline\",\n    \"planned timer holds and deadman\",\n    \"dropping nightly build-cop items\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PAUSE_NIGHTLY_SWEEP_WRONG_PHASE_UNTIL_MOD_FINISHED.det (your cwd).\",\n    \"line\": 28\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Gates now follow the recorded hold; all 9 affected selftests green. Building the publish door check for pipeline files (2b).\",\n      \"line\": 122\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Test caught a real bug (a dirty clone blocked `checkout -B`); fixed with `checkout -f`. Publishing.\",\n      \"line\": 242\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the nightly sweep is paused and checks only finished mods from now on. The item is closed at `a3aad8a4aa`, with code in `277260bc81` and `55fdc9d72f` and the ledger landing in `e080b9226c`.\",\n      \"line\": 258\n    }\n  ],\n  \"project_state\": \"No mod has reached a finished Design Version yet, and the project is actively refining its autonomous testing and ops pipeline by pausing nightly sweeps until the first mod passes while gating pipeline changes at publish time.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "30fc6c4d4731472507a06be1fe5df9a001e40b32acd0975158cafbcc5471bec0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Hold + deadman excuse in and existing tests green. Now gating ops_watch's build cop, red reruns, red_dispatch and the catch-up while no mod has finished.",
+    "line": 110
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the nightly sweep is paused and checks only finished mods from now on. The item is closed at `a3aad8a4aa`, with code in `277260bc81` and `55fdc9d72f` and the ledger landing in `e080b9226c`.",
+    "line": 258
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "pausing nightly test sweep",
+   "finished-mod nightly test scoping",
+   "publish door check for pipeline",
+   "planned timer holds and deadman",
+   "dropping nightly build-cop items"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PAUSE_NIGHTLY_SWEEP_WRONG_PHASE_UNTIL_MOD_FINISHED.det (your cwd).",
+   "line": 28
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Gates now follow the recorded hold; all 9 affected selftests green. Building the publish door check for pipeline files (2b).",
+    "line": 122
+   },
+   {
+    "who": "agent",
+    "text": "Test caught a real bug (a dirty clone blocked `checkout -B`); fixed with `checkout -f`. Publishing.",
+    "line": 242
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the nightly sweep is paused and checks only finished mods from now on. The item is closed at `a3aad8a4aa`, with code in `277260bc81` and `55fdc9d72f` and the ledger landing in `e080b9226c`.",
+    "line": 258
+   }
+  ],
+  "project_state": "No mod has reached a finished Design Version yet, and the project is actively refining its autonomous testing and ops pipeline by pausing nightly sweeps until the first mod passes while gating pipeline changes at publish time."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:46:41-0800",
+ "seconds": 49.4,
+ "state": "good"
+}

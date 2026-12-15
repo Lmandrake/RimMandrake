@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2037-acea0d75",
+ "record_path": "conversations/2026-11-15-2037-acea0d75.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:24:55-0800",
+   "seconds": 57.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4f9eb8a0d138eca677c3243b08279a107b8f8a07096dbaa99e0d3dd124c6edfd",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Briefing an Opus builder to write Graffiti's test table and Stage 2 preflight (modelled on Pyrelands and GimmeSomeSlack); I'll review and land.\",\n      \"line\": 83\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Closing the item: rimflow wants a recorded pass on the sha first, so I'm adding one.\",\n      \"line\": 116\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Graffiti 0.1.0 has passed Stage 2 (Preflight) and is now at Stage 3 (Offline build). I've closed the item and published it.\",\n      \"line\": 124\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Graffiti Stage 2 preflight\",\n    \"maturation pipeline steward run\",\n    \"test table and preflight checks\",\n    \"ship_check refusals and item filing\",\n    \"advancing Graffiti to offline build\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_GRAFFITI_PREFLIGHT_STAGE.det (your cwd).\",\n    \"line\": 53\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Briefing an Opus builder to write Graffiti's test table and Stage 2 preflight (modelled on Pyrelands and GimmeSomeSlack); I'll review and land.\",\n      \"line\": 83\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Preflight now refuses only on ship_check, which is build and test-fix work, not a spec fault. Filing the items next, then advancing.\",\n      \"line\": 94\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Graffiti 0.1.0 has passed Stage 2 (Preflight) and is now at Stage 3 (Offline build). I've closed the item and published it.\",\n      \"line\": 124\n    }\n  ],\n  \"project_state\": \"The automated maturation pipeline is operating autonomously across mods (after Pyrelands and GimmeSomeSlack), and Graffiti 0.1.0 has just cleared Stage 2 (Preflight) to enter Stage 3 (Offline build) with six follow-up items filed for ship_check fixes, code review of 37 files, missing tests, and one owner defect question.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "60ced0a0e3f7c7bf77903ab5bb4e4e7094b988ffa8b9aac4f244cd1c5ced0dd1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Briefing an Opus builder to write Graffiti's test table and Stage 2 preflight (modelled on Pyrelands and GimmeSomeSlack); I'll review and land.",
+    "line": 83
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Closing the item: rimflow wants a recorded pass on the sha first, so I'm adding one.",
+    "line": 116
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Graffiti 0.1.0 has passed Stage 2 (Preflight) and is now at Stage 3 (Offline build). I've closed the item and published it.",
+    "line": 124
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti Stage 2 preflight",
+   "maturation pipeline steward run",
+   "test table and preflight checks",
+   "ship_check refusals and item filing",
+   "advancing Graffiti to offline build"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_STEWARD_GRAFFITI_PREFLIGHT_STAGE.det (your cwd).",
+   "line": 53
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Briefing an Opus builder to write Graffiti's test table and Stage 2 preflight (modelled on Pyrelands and GimmeSomeSlack); I'll review and land.",
+    "line": 83
+   },
+   {
+    "who": "agent",
+    "text": "Preflight now refuses only on ship_check, which is build and test-fix work, not a spec fault. Filing the items next, then advancing.",
+    "line": 94
+   },
+   {
+    "who": "agent",
+    "text": "Graffiti 0.1.0 has passed Stage 2 (Preflight) and is now at Stage 3 (Offline build). I've closed the item and published it.",
+    "line": 124
+   }
+  ],
+  "project_state": "The automated maturation pipeline is operating autonomously across mods (after Pyrelands and GimmeSomeSlack), and Graffiti 0.1.0 has just cleared Stage 2 (Preflight) to enter Stage 3 (Offline build) with six follow-up items filed for ship_check fixes, code review of 37 files, missing tests, and one owner defect question."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:24:55-0800",
+ "seconds": 57.3,
+ "state": "good"
+}

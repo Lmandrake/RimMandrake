@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0045-d47d655a",
+ "record_path": "conversations/2026-11-16-0045-d47d655a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:51:15-0800",
+   "seconds": 78.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6531ffa63b5151f577c750dc50aa18326ce3309eec99e95582620e0170db4399",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The art test is green on the installed art (7 facts, 6 mutants red) and red on the base (`judged`). Checking whether `run_selftests` picks it up by name.\", \"line\": 317},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The derived south and north fill the canvas to the edges, much bigger than the east (a facing size jump), and the east still has five legs. Running the pipeline's judge on it now.\", \"line\": 122},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the furnace-beast has new art, committed and pushed in `99507bc992` but not deployed. It passed the art-eval judges and then beat your kept art head-to-head, 8 to 7 (\\\"a believable, slow, banded mineral animal built for grazing\\\").\", \"line\": 382}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Furnace-beast giant sprite regeneration\",\n  \"Art evaluation and sprite comparison\",\n  \"True-scale sprite review panels\",\n  \"Offline art self-test validation\",\n  \"Art pipeline prompt bug fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REDRAW_FURNACE_BEAST_BIGGER_ART_CARD_PROMISED_IT.det (your cwd).\",\n  \"line\": 20\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The derived south and north fill the canvas to the edges, much bigger than the east (a facing size jump), and the east still has five legs. Running the pipeline's judge on it now.\",\n   \"line\": 122\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Calm grazing face, banded stone, stronger seam glow, heavy pillar legs. This one reads like a giant. Rescale, judge, head-to-head.\",\n   \"line\": 303\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the furnace-beast has new art, committed and pushed in `99507bc992` but not deployed. It passed the art-eval judges and then beat your kept art head-to-head, 8 to 7 (\\\"a believable, slow, banded mineral animal built for grazing\\\").\",\n   \"line\": 382\n  }\n ],\n \"project_state\": \"The RimMandrake Pyrelands mod has newly regenerated, offline-tested furnace-beast sprites committed and pushed—alongside a landed art-pipeline prompt-loss fix and a follow-up rescale ticket—awaiting owner review of the true-scale panels and deployment for an in-game check.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c86f7e8851ff54c440c31bc9b569ef49589343b86e0d3130866f99798367c120",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The art test is green on the installed art (7 facts, 6 mutants red) and red on the base (`judged`). Checking whether `run_selftests` picks it up by name.",
+    "line": 317
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The derived south and north fill the canvas to the edges, much bigger than the east (a facing size jump), and the east still has five legs. Running the pipeline's judge on it now.",
+    "line": 122
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the furnace-beast has new art, committed and pushed in `99507bc992` but not deployed. It passed the art-eval judges and then beat your kept art head-to-head, 8 to 7 (\"a believable, slow, banded mineral animal built for grazing\").",
+    "line": 382
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 30,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Furnace-beast giant sprite regeneration",
+   "Art evaluation and sprite comparison",
+   "True-scale sprite review panels",
+   "Offline art self-test validation",
+   "Art pipeline prompt bug fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REDRAW_FURNACE_BEAST_BIGGER_ART_CARD_PROMISED_IT.det (your cwd).",
+   "line": 20
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The derived south and north fill the canvas to the edges, much bigger than the east (a facing size jump), and the east still has five legs. Running the pipeline's judge on it now.",
+    "line": 122
+   },
+   {
+    "who": "agent",
+    "text": "Calm grazing face, banded stone, stronger seam glow, heavy pillar legs. This one reads like a giant. Rescale, judge, head-to-head.",
+    "line": 303
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the furnace-beast has new art, committed and pushed in `99507bc992` but not deployed. It passed the art-eval judges and then beat your kept art head-to-head, 8 to 7 (\"a believable, slow, banded mineral animal built for grazing\").",
+    "line": 382
+   }
+  ],
+  "project_state": "The RimMandrake Pyrelands mod has newly regenerated, offline-tested furnace-beast sprites committed and pushed—alongside a landed art-pipeline prompt-loss fix and a follow-up rescale ticket—awaiting owner review of the true-scale panels and deployment for an in-game check."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:51:15-0800",
+ "seconds": 78.8,
+ "state": "good"
+}

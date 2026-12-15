@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0010-60ad4153",
+ "record_path": "conversations/2026-11-16-0010-60ad4153.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:46:43-0800",
+   "seconds": 64.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "76f82d11b23fb57000528a203a4bcbbc9968065827edf2f62db5b05fb3894170",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Red as expected (15 cases fail on the old type set). Now the fix in the core, and wire it into the tool.\", \"line\": 63},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Green, 28/28. Now building the companion and checking the tool-metadata selftests (the description changed).\", \"line\": 69}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"JawaBench static_call int64 argument fix\",\n    \"Bridge tool argument parsing selftests\",\n    \"Deferred companion deploy while game runs\",\n    \"Detached pipeline ledger workflow\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PASS_BRIDGE_STATIC_CALL_INT64_POUR_LABELS_UNASKED.det (your cwd).\",\n    \"line\": 20\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Red as expected (15 cases fail on the old type set). Now the fix in the core, and wire it into the tool.\", \"line\": 63},\n    {\"who\": \"agent\", \"text\": \"Green, 28/28. Now building the companion and checking the tool-metadata selftests (the description changed).\", \"line\": 69},\n    {\"who\": \"agent\", \"text\": \"I fixed the bridge's `jawa/static_call` and published it as `71eac62f2ff5`, but the item stays open: the new companion isn't deployed and the live test hasn't run.\", \"line\": 98}\n  ],\n  \"project_state\": \"An automated detached-agent pipeline is actively maintaining RimMandrake's bridge tooling and running FlowWorks in-game verification cycles, with the game currently live so the published jawa/static_call int64 fix awaits a game-down window for companion deployment and live retesting.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4611c226e5f95eb622bc6ff10e8060f9bef570e97ed1087dbd6050dffc9c445d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red as expected (15 cases fail on the old type set). Now the fix in the core, and wire it into the tool.",
+    "line": 63
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Green, 28/28. Now building the companion and checking the tool-metadata selftests (the description changed).",
+    "line": 69
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "JawaBench static_call int64 argument fix",
+   "Bridge tool argument parsing selftests",
+   "Deferred companion deploy while game runs",
+   "Detached pipeline ledger workflow"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PASS_BRIDGE_STATIC_CALL_INT64_POUR_LABELS_UNASKED.det (your cwd).",
+   "line": 20
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red as expected (15 cases fail on the old type set). Now the fix in the core, and wire it into the tool.",
+    "line": 63
+   },
+   {
+    "who": "agent",
+    "text": "Green, 28/28. Now building the companion and checking the tool-metadata selftests (the description changed).",
+    "line": 69
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the bridge's `jawa/static_call` and published it as `71eac62f2ff5`, but the item stays open: the new companion isn't deployed and the live test hasn't run.",
+    "line": 98
+   }
+  ],
+  "project_state": "An automated detached-agent pipeline is actively maintaining RimMandrake's bridge tooling and running FlowWorks in-game verification cycles, with the game currently live so the published jawa/static_call int64 fix awaits a game-down window for companion deployment and live retesting."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:46:43-0800",
+ "seconds": 64.1,
+ "state": "good"
+}

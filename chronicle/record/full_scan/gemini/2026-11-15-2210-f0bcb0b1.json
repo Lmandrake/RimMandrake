@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2210-f0bcb0b1",
+ "record_path": "conversations/2026-11-15-2210-f0bcb0b1.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:32:35-0800",
+   "seconds": 41.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b7dd8553389bad82d3887d24dc79af8a75a7b0e09053c0826e43908514862d9c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 126},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands round 7 coverage judging\",\n  \"Verifying fixed proof-scene gaps\",\n  \"Offline selftest and source spot-checks\",\n  \"Refusal contract evidence format errors\",\n  \"Pyrelands biome mechanics and art\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Both turns are automated pipeline prompts; turn 1 starts 'You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 7.' and turn 2 is a schema-validation rejection.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 7. A previous judge listed every gap; the Designer says it fixed some of them.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Spot checks are done. Every claimed fix holds in the files and tests except one line on the owner-facing sheet. Writing the verdict now.\",\n   \"line\": 116\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Your verdict's refusal records do not meet the refusal contract:\",\n   \"line\": 126\n  }\n ],\n \"project_state\": \"The Pyrelands 0.1.0 biome mod was undergoing a final round-7 automated coverage re-judge of 18 previously identified gaps, with spot checks confirming all claimed fixes except one line on the owner-facing sheet while live validation scenes remained unrun.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "65e9107f8fd8b8b913c4fd88f32c5279640c11213b15e7bca1838dd4178daa6c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 126
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands round 7 coverage judging",
+   "Verifying fixed proof-scene gaps",
+   "Offline selftest and source spot-checks",
+   "Refusal contract evidence format errors",
+   "Pyrelands biome mechanics and art"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both turns are automated pipeline prompts; turn 1 starts 'You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 7.' and turn 2 is a schema-validation rejection.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 7. A previous judge listed every gap; the Designer says it fixed some of them.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Spot checks are done. Every claimed fix holds in the files and tests except one line on the owner-facing sheet. Writing the verdict now.",
+    "line": 116
+   },
+   {
+    "who": "user",
+    "text": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 126
+   }
+  ],
+  "project_state": "The Pyrelands 0.1.0 biome mod was undergoing a final round-7 automated coverage re-judge of 18 previously identified gaps, with spot checks confirming all claimed fixes except one line on the owner-facing sheet while live validation scenes remained unrun."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:32:35-0800",
+ "seconds": 41.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2341-30f9cab8",
+ "record_path": "conversations/2026-11-15-2341-30f9cab8.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:41:35-0800",
+   "seconds": 69.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "583f332d7d42ca957c669fd6460a533ab35254fcef118c85235fbe3e05e17347",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"What do you think of using GPT now for doing a bunch of Designer runs for each of the highly mature mods waiting to be ingested, such as all the remaining Biome mods? That seems like a very expensive step that would benefit from all those tokens about to reappear on Tuesday, no?\",\n      \"line\": 480\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Contagion:** un-paused. The Designer's exam now has its own limit of five helpers, proven by a test that failed 10 of 17 before and passes 17 of 17 after.\",\n      \"line\": 472\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Are these work items not being tracked via tickets? This is seriously concerning me. This should have been an easy check.\",\n      \"line\": 581\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- 21 of the 22 are fixed and published (`79348d40e0`). The new test failed 25 of 26 checks before the fix and passes 26 of 26 after.\",\n      \"line\": 443\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 10,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Conductor restart hardening\",\n    \"Pausing nightly test sweep\",\n    \"GPT code review and scoring\",\n    \"Running Designer stage on Codex\",\n    \"Furnace-beast resize and art tracking\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Open to any cards, I am now at keyboard and available.\",\n    \"line\": 371\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"**My read:** GPT was a good code reviewer (85% of its high findings were real) and a poor patch author when asked to make tests pass (half its patches cheated). Review is the use to repeat. We still have no whole-pipeline GPT review, only file-by-file; I can order one if you want it.\",\n      \"line\": 463\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"I thought we actually ran Designer on CODEX at one point. Given its massive token pull, I think we DO want a Designer that can run on CODEX. (also, aside, I asked for new art recently for the Furnace Beast... is that already going?)\",\n      \"line\": 519\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Are these work items not being tracked via tickets? This is seriously concerning me. This should have been an easy check.\",\n      \"line\": 581\n    }\n  ],\n  \"project_state\": \"No mod has passed version 0.1.0 yet, while several mods advance through the Maturation Pipeline (ExplosiveKnockback, FlowWorks, Gimme Some Slack, and Pyrelands) alongside heavy self-hardening of the Conductor, nightly test, card-tracking, and Codex-Designer automation.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dfe56dde3313033d222408eacc8be1c7ad6e500e09649d4577055902d21a4b90",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "What do you think of using GPT now for doing a bunch of Designer runs for each of the highly mature mods waiting to be ingested, such as all the remaining Biome mods? That seems like a very expensive step that would benefit from all those tokens about to reappear on Tuesday, no?",
+    "line": 480
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Contagion:** un-paused. The Designer's exam now has its own limit of five helpers, proven by a test that failed 10 of 17 before and passes 17 of 17 after.",
+    "line": 472
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Are these work items not being tracked via tickets? This is seriously concerning me. This should have been an easy check.",
+    "line": 581
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- 21 of the 22 are fixed and published (`79348d40e0`). The new test failed 25 of 26 checks before the fix and passes 26 of 26 after.",
+    "line": 443
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 5,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor restart hardening",
+   "Pausing nightly test sweep",
+   "GPT code review and scoring",
+   "Running Designer stage on Codex",
+   "Furnace-beast resize and art tracking"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Open to any cards, I am now at keyboard and available.",
+   "line": 371
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**My read:** GPT was a good code reviewer (85% of its high findings were real) and a poor patch author when asked to make tests pass (half its patches cheated). Review is the use to repeat. We still have no whole-pipeline GPT review, only file-by-file; I can order one if you want it.",
+    "line": 463
+   },
+   {
+    "who": "user",
+    "text": "I thought we actually ran Designer on CODEX at one point. Given its massive token pull, I think we DO want a Designer that can run on CODEX. (also, aside, I asked for new art recently for the Furnace Beast... is that already going?)",
+    "line": 519
+   },
+   {
+    "who": "user",
+    "text": "Are these work items not being tracked via tickets? This is seriously concerning me. This should have been an easy check.",
+    "line": 581
+   }
+  ],
+  "project_state": "No mod has passed version 0.1.0 yet, while several mods advance through the Maturation Pipeline (ExplosiveKnockback, FlowWorks, Gimme Some Slack, and Pyrelands) alongside heavy self-hardening of the Conductor, nightly test, card-tracking, and Codex-Designer automation."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:41:35-0800",
+ "seconds": 69.9,
+ "state": "good"
+}

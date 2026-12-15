@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2012-04f2b9d5",
+ "record_path": "conversations/2026-11-15-2012-04f2b9d5.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:20:32-0800",
+   "seconds": 50.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "760e5dfe824e0bd9ce3db14dc9808b6004fff6526d0a56a70c43f5b8b0b95e43",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Fix is green and the mutant goes red in both selftests; running the item's acceptance line and neighbouring tests, then landing.\",\n      \"line\": 52\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"4. **Dispatch clone, `/home/mandrake/rm/dispatch` (outside my brief).** Its publishes had failed since 11:41 AM, so the timer would have run the old code and been refused again. Two causes:\",\n      \"line\": 151\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Fixed and closed, but the first real automatic in-game launch is UNRUN: the tick timer is paused until about 1:09 PM PST.\",\n      \"line\": 146\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RUNNER game-up spawn rule fix\",\n    \"maturation_dispatch clear command bugfix\",\n    \"FlowWorks paused state recovery\",\n    \"Unjamming stalled dispatch git clone\",\n    \"Detached helper pipeline selftests\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ADMIT_INGAME_SPAWN_RUNNER_REFUSES_GAME_UP.det (your cwd).\",\n    \"line\": 22\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Fix is green and the mutant goes red in both selftests; running the item's acceptance line and neighbouring tests, then landing.\",\n      \"line\": 52\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Cleared: one never-started in-game launch released, and a dry tick now reads FlowWorks `would_launch`. Checking the dispatch clone has the fix, then the note and close.\",\n      \"line\": 106\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Fixed and closed, but the first real automatic in-game launch is UNRUN: the tick timer is paused until about 1:09 PM PST.\",\n      \"line\": 146\n    }\n  ],\n  \"project_state\": \"The project's automated maturation pipeline was running detached helpers under a Conductor and ledger system, with FlowWorks paused by a refused in-game spawn rule and a stalled dispatch clone that this helper repaired so the next scheduled timer tick could attempt the first automatic in-game launch.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f2ce9d8ab6f91f995de804da4fb472f7e90d7a452393615064575e20445ec159",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Fix is green and the mutant goes red in both selftests; running the item's acceptance line and neighbouring tests, then landing.",
+    "line": 52
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "4. **Dispatch clone, `/home/mandrake/rm/dispatch` (outside my brief).** Its publishes had failed since 11:41 AM, so the timer would have run the old code and been refused again. Two causes:",
+    "line": 151
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Fixed and closed, but the first real automatic in-game launch is UNRUN: the tick timer is paused until about 1:09 PM PST.",
+    "line": 146
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RUNNER game-up spawn rule fix",
+   "maturation_dispatch clear command bugfix",
+   "FlowWorks paused state recovery",
+   "Unjamming stalled dispatch git clone",
+   "Detached helper pipeline selftests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ADMIT_INGAME_SPAWN_RUNNER_REFUSES_GAME_UP.det (your cwd).",
+   "line": 22
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fix is green and the mutant goes red in both selftests; running the item's acceptance line and neighbouring tests, then landing.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "Cleared: one never-started in-game launch released, and a dry tick now reads FlowWorks `would_launch`. Checking the dispatch clone has the fix, then the note and close.",
+    "line": 106
+   },
+   {
+    "who": "agent",
+    "text": "Fixed and closed, but the first real automatic in-game launch is UNRUN: the tick timer is paused until about 1:09 PM PST.",
+    "line": 146
+   }
+  ],
+  "project_state": "The project's automated maturation pipeline was running detached helpers under a Conductor and ledger system, with FlowWorks paused by a refused in-game spawn rule and a stalled dispatch clone that this helper repaired so the next scheduled timer tick could attempt the first automatic in-game launch."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:20:32-0800",
+ "seconds": 50.2,
+ "state": "good"
+}

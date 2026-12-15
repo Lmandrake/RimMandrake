@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0125-8c9082e7",
+ "record_path": "conversations/2026-11-16-0125-8c9082e7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:57:28-0800",
+   "seconds": 66.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "74c1546cfc5767b656a5189029a33238efa0658141614b0152188e3973e5e45a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Ended 102 items so far. Publishing the ledger shard, moved prose and the new items before writing the census.\", \"line\": 291},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Mis-step: my diagnostic call dropped RA_S17 with a placeholder reason \\\"x\\\". Correcting it with a note carrying the real proof.\", \"line\": 256},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I scanned all eight places. The census is published at `D:\\\\Luke\\\\dev\\\\RimMandrake\\\\design\\\\RimMandrake\\\\pipeline_sleepers_census_2026-11-15.md` (`53701a1403`), with every remaining open pipeline item in the `.tsv` beside it. The item stays open with a LEFT OPEN note.\", \"line\": 357}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pipeline sleeper ticket census\",\n  \"Ledger cleanup of retired machinery\",\n  \"Handoffs, incidents, and orphan bundles\",\n  \"Retired judge blocked items\",\n  \"Detached helper pipeline audit\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Sole ## Lukas turn is a Conductor launch brief: \\\"You are a detached helper for the RimMandrake Conductor on item RIMMANDRAKE_SCAN_PIPELINE_SLEEPER_TICKETS_ANYWHERE_THEY_HIDE.\\\"\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"THE OWNER (2026-11-15 ~5:30 PM PST, verbatim): \\\"No more sleeper tickets. I also want you to scan for other sleeper tickets for the Pipeline like this too. SCAN THEM ALL, anywhere they might be hiding.\\\"\",\n   \"line\": 14\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mis-step: my diagnostic call dropped RA_S17 with a placeholder reason \\\"x\\\". Correcting it with a note carrying the real proof.\",\n   \"line\": 256\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Ledger:** 2,195 open items, about 650 about the pipeline; 560 are still open. 46 were blocked waiting on a judge that only ran inside the retired Relentless loop, so nothing will ever unblock them.\",\n   \"line\": 360\n  }\n ],\n \"project_state\": \"The project's agent pipeline is in heavy transition after retiring older loops like Relentless, leaving over 2,100 open ledger items—including hundreds of pipeline tickets, dozens permanently blocked on a retired judge, and unlaunched fixes—that are now being audited, pruned, and ranked alongside newly landed guard and restart-loss designs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cc07583e143659cdf893f4470a404462f53e1de0bf7688ebabd86a8e5444a4b2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Ended 102 items so far. Publishing the ledger shard, moved prose and the new items before writing the census.",
+    "line": 291
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mis-step: my diagnostic call dropped RA_S17 with a placeholder reason \"x\". Correcting it with a note carrying the real proof.",
+    "line": 256
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I scanned all eight places. The census is published at `D:\\Luke\\dev\\RimMandrake\\design\\RimMandrake\\pipeline_sleepers_census_2026-11-15.md` (`53701a1403`), with every remaining open pipeline item in the `.tsv` beside it. The item stays open with a LEFT OPEN note.",
+    "line": 357
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline sleeper ticket census",
+   "Ledger cleanup of retired machinery",
+   "Handoffs, incidents, and orphan bundles",
+   "Retired judge blocked items",
+   "Detached helper pipeline audit"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Sole ## Lukas turn is a Conductor launch brief: \"You are a detached helper for the RimMandrake Conductor on item RIMMANDRAKE_SCAN_PIPELINE_SLEEPER_TICKETS_ANYWHERE_THEY_HIDE.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "THE OWNER (2026-11-15 ~5:30 PM PST, verbatim): \"No more sleeper tickets. I also want you to scan for other sleeper tickets for the Pipeline like this too. SCAN THEM ALL, anywhere they might be hiding.\"",
+    "line": 14
+   },
+   {
+    "who": "agent",
+    "text": "Mis-step: my diagnostic call dropped RA_S17 with a placeholder reason \"x\". Correcting it with a note carrying the real proof.",
+    "line": 256
+   },
+   {
+    "who": "agent",
+    "text": "- **Ledger:** 2,195 open items, about 650 about the pipeline; 560 are still open. 46 were blocked waiting on a judge that only ran inside the retired Relentless loop, so nothing will ever unblock them.",
+    "line": 360
+   }
+  ],
+  "project_state": "The project's agent pipeline is in heavy transition after retiring older loops like Relentless, leaving over 2,100 open ledger items—including hundreds of pipeline tickets, dozens permanently blocked on a retired judge, and unlaunched fixes—that are now being audited, pruned, and ranked alongside newly landed guard and restart-loss designs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:57:28-0800",
+ "seconds": 66.3,
+ "state": "good"
+}

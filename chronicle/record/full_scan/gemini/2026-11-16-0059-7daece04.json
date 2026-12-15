@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0059-7daece04",
+ "record_path": "conversations/2026-11-16-0059-7daece04.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:54:54-0800",
+   "seconds": 60.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9e17cde070ad4269394cfec2b4149ff42c1deaada04c888c58f5bcd3a22623d9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"I wrote the three missing Graffiti scenes and published them with the remade test table as `79fb2ac47c`. The item is closed at that sha. The scenes have not been run in the game yet.\", \"line\": 198},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The close wants a recorded offline pass on the sha first. Recording it (L0, the acceptance test, evidence = the committed table), then closing.\", \"line\": 174},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Acceptance test: `refused 0`, `PASS` (it was `refused 4` on the base). Publishing the scenes and the table together.\", \"line\": 162}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 85,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Graffiti mod validation scenes\",\n  \"Wall-loss, soak, and walk tests\",\n  \"Stub-bridge dry-walk testing\",\n  \"Test table and acceptance pass\",\n  \"Ledger closure and shard publishing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SCRIPT_GRAFFITI_WALL_LOSS_SOAK_AND_WALK_SCENES.det (your cwd).\",\n  \"line\": 20\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Wall-loss design is settled (designate+ordered Deconstruct, `jawa/damage` Bomb, tick-paired reads). Now gathering the soak/walk thresholds and the lived-in save name from the design.\",\n   \"line\": 76\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Acceptance test: `refused 0`, `PASS` (it was `refused 4` on the base). Publishing the scenes and the table together.\",\n   \"line\": 162\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Soak risk:** over three in-game weeks, a raid or a death will probably stop the test clock [guess ~70%]. Only Graffiti's own spree and cleaning breaks are declared as expected, so the soak may need a calmer colony before it can finish.\",\n   \"line\": 205\n  }\n ],\n \"project_state\": \"The Graffiti mod uses a ledger-driven detached-agent pipeline whose three missing wall-loss, soak, and lived-in walk validation scenes have now been written and pass offline acceptance checks, while live in-game runs and the raider-pressure feature remain pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ef482da46d9540aba9241a029bfbb17504b44bb2c2f500af8b393bde49fec287",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "I wrote the three missing Graffiti scenes and published them with the remade test table as `79fb2ac47c`. The item is closed at that sha. The scenes have not been run in the game yet.",
+    "line": 198
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The close wants a recorded offline pass on the sha first. Recording it (L0, the acceptance test, evidence = the committed table), then closing.",
+    "line": 174
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Acceptance test: `refused 0`, `PASS` (it was `refused 4` on the base). Publishing the scenes and the table together.",
+    "line": 162
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti mod validation scenes",
+   "Wall-loss, soak, and walk tests",
+   "Stub-bridge dry-walk testing",
+   "Test table and acceptance pass",
+   "Ledger closure and shard publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SCRIPT_GRAFFITI_WALL_LOSS_SOAK_AND_WALK_SCENES.det (your cwd).",
+   "line": 20
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Wall-loss design is settled (designate+ordered Deconstruct, `jawa/damage` Bomb, tick-paired reads). Now gathering the soak/walk thresholds and the lived-in save name from the design.",
+    "line": 76
+   },
+   {
+    "who": "agent",
+    "text": "Acceptance test: `refused 0`, `PASS` (it was `refused 4` on the base). Publishing the scenes and the table together.",
+    "line": 162
+   },
+   {
+    "who": "agent",
+    "text": "- **Soak risk:** over three in-game weeks, a raid or a death will probably stop the test clock [guess ~70%]. Only Graffiti's own spree and cleaning breaks are declared as expected, so the soak may need a calmer colony before it can finish.",
+    "line": 205
+   }
+  ],
+  "project_state": "The Graffiti mod uses a ledger-driven detached-agent pipeline whose three missing wall-loss, soak, and lived-in walk validation scenes have now been written and pass offline acceptance checks, while live in-game runs and the raider-pressure feature remain pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:54:54-0800",
+ "seconds": 60.1,
+ "state": "good"
+}

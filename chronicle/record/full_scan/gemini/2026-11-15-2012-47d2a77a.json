@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-2012-47d2a77a",
+ "record_path": "conversations/2026-11-15-2012-47d2a77a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:21:32-0800",
+   "seconds": 61.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9c68fb333e18f784cd861e69b4f83afeaf5298d8947b541e416c49000babe08b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Publishing the corrected note: my first one had landed in the owner's ledger shard by mistake, so I reverted it before it went anywhere.\", \"line\": 77},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"3. **Blocker one, measured:** Intel's servers refuse scripted downloads of XTU, with 403 errors to winget and to direct fetches from both Archmagi and Steve. XTU is not installed. I left only an empty folder, `C:\\\\SteveDesktop\\\\diag\\\\xtu`, on Steve.\", \"line\": 91},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 20,\n  \"hardware\": 80,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop crash mitigation\",\n  \"Intel XTU unattended install blockers\",\n  \"WSL2 hypervisor voltage offset conflict\",\n  \"Hardware fault baseline recording\",\n  \"Ledger shard misattribution fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/STEVE_LANE_UNSTICK_BRAKED_UNOWNED_EB2A.det (your cwd).\",\n  \"line\": 23\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Writing the before-state file now (fault count, last fault, BIOS, microcode), then I'll try XTU for real: forum reports say a running hypervisor blocks it, and Steve needs one for its WSL2 seats.\",\n   \"line\": 45\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I made no voltage change on SteveDesktop, so there is nothing to undo. I stopped where the brief said to, because I found no unattended, reversible way to change the voltage there.\",\n   \"line\": 84\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"NEXT: decide between turning the hypervisor off with a browser-downloaded XTU (Steve's WSL2 seats are down while it is off) or the BIOS voltage visit.\",\n   \"line\": 100\n  }\n ],\n \"project_state\": \"SteveDesktop is still experiencing recurring hardware fault windows with its test lane paused, and because Intel blocks scripted XTU downloads and WSL2 requires a hypervisor that likely blocks voltage offsets, no unattended mitigation was applied and a decision is needed between disabling the hypervisor or making a BIOS visit.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "780efd730636693403851cd04252af2ac0444c4e7e4f3b04dffd040ee2404cb2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Publishing the corrected note: my first one had landed in the owner's ledger shard by mistake, so I reverted it before it went anywhere.",
+    "line": 77
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "3. **Blocker one, measured:** Intel's servers refuse scripted downloads of XTU, with 403 errors to winget and to direct fetches from both Archmagi and Steve. XTU is not installed. I left only an empty folder, `C:\\SteveDesktop\\diag\\xtu`, on Steve.",
+    "line": 91
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 20,
+   "hardware": 80,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop crash mitigation",
+   "Intel XTU unattended install blockers",
+   "WSL2 hypervisor voltage offset conflict",
+   "Hardware fault baseline recording",
+   "Ledger shard misattribution fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/STEVE_LANE_UNSTICK_BRAKED_UNOWNED_EB2A.det (your cwd).",
+   "line": 23
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the before-state file now (fault count, last fault, BIOS, microcode), then I'll try XTU for real: forum reports say a running hypervisor blocks it, and Steve needs one for its WSL2 seats.",
+    "line": 45
+   },
+   {
+    "who": "agent",
+    "text": "I made no voltage change on SteveDesktop, so there is nothing to undo. I stopped where the brief said to, because I found no unattended, reversible way to change the voltage there.",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "NEXT: decide between turning the hypervisor off with a browser-downloaded XTU (Steve's WSL2 seats are down while it is off) or the BIOS voltage visit.",
+    "line": 100
+   }
+  ],
+  "project_state": "SteveDesktop is still experiencing recurring hardware fault windows with its test lane paused, and because Intel blocks scripted XTU downloads and WSL2 requires a hypervisor that likely blocks voltage offsets, no unattended mitigation was applied and a decision is needed between disabling the hypervisor or making a BIOS visit."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:21:32-0800",
+ "seconds": 61.2,
+ "state": "good"
+}
