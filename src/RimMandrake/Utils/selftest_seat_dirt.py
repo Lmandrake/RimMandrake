@@ -134,7 +134,8 @@ def northstar_records():
         git(c, "add", "-A")
         git(c, "commit", "-q", "-m", "base")
         git(c, "push", "-q", "origin", "main")
-        write(c, rec, "{}\n", old)
+        record = '{"run": "aerial_x"}\n'
+        write(c, rec, record, old)
         write(c, other, "{}\n", old)
         write(c, "src/RimMandrake/GimmeSomeSlack/northstar/validation_old.json", '{"edited": 1}\n', old)
         cl = seat_dirt.classify(c)
@@ -146,6 +147,11 @@ def northstar_records():
         cl = seat_dirt.classify(c)
         check("src/RimMandrake/GimmeSomeSlack/northstar/validation_new_fresh.json" in cl["fresh"],
               "a record written a minute ago is held by its run: %s" % cl)
+
+        result = seat_dirt.tidy(c)
+        published = subprocess.run(["git", "-C", o, "show", "main:" + rec], capture_output=True)
+        check(published.returncode == 0 and published.stdout == record.encode(),
+              "tidy publishes the settled validation record byte for byte on origin/main (%s)" % result)
 
 
 def main():
