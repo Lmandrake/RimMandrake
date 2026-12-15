@@ -96,12 +96,30 @@ def _git(*a):
 
 
 def _code_sha():
+    """-> a code commit of HEAD's history. Not origin/main's: the ./publish door's trees point origin/main at a candidate
+    that is dropped after the landing (rm-treecheck-kept-1, 2026-12-15: `fatal: bad object origin/main`), so a sha read
+    from it was red or green by the tree that ran the test, not by the code."""
     import live_line
-    for sha in _git("log", "origin/main", "--format=%H", "-n", "300", "--", "src/RimMandrake/Utils/").split():
+    for sha in _git("log", "HEAD", "--format=%H", "-n", "300", "--", "src/RimMandrake/Utils/").split():
         paths = _git("diff-tree", "--no-commit-id", "--name-only", "-r", "--root", sha).split()
         if paths and not live_line.needs_line(paths):
             return sha
     return None
+
+
+def _pinned_git(tmp, sha):
+    """-> a git repository of its own whose origin/main is `sha`, reading the objects of REPO (alternates): the close's
+    published-commit check reads a ref that no landing, door or inherited environment moves."""
+    from pathlib import Path
+    objects = Path(_git("rev-parse", "--git-path", "objects"))
+    if not objects.is_absolute():
+        objects = Path(REPO) / objects
+    root = os.path.join(tmp, "git")
+    subprocess.run(["git", "init", "-q", root], check=True, timeout=60)
+    with open(os.path.join(root, ".git", "objects", "info", "alternates"), "w", encoding="utf-8") as f:
+        f.write(str(objects.resolve()) + "\n")
+    subprocess.run(["git", "update-ref", "refs/remotes/origin/main", sha], cwd=root, check=True, timeout=60)
+    return root
 
 
 def t_close_conductor_act():
@@ -119,7 +137,7 @@ def t_close_conductor_act():
         env = {k: v for k, v in os.environ.items() if k not in ("RIMFLOW_SEAT", "AGENT_SEAT", "CLAUDE_SESSION_ID",
                                                                  "RIMFLOW_GITINDEX", "RM_ROLE_UNIT")}
         env.update(RIMFLOW_LEDGER=ledger, RIMFLOW_ITEMS=items, RIMFLOW_SEAT=seat, AGENT_SEAT=seat,
-                   RIMFLOW_GIT_CWD=REPO, CLAUDE_PROJECT_DIR=REPO, RM_CARDS_STORE=card_store,
+                   RIMFLOW_GIT_CWD=git_cwd, CLAUDE_PROJECT_DIR=REPO, RM_CARDS_STORE=card_store,
                    RM_CARDS_NOW=str(card_capture._epoch(CARD["answered"])))
         env.pop("RM_CARDS_TRANSCRIPTS", None)
         if unit:
@@ -136,6 +154,7 @@ def t_close_conductor_act():
     if not sha:
         check("close-conductor-act: a code commit to close against", False, "UNMEASURED: none in the last 300")
         return
+    git_cwd = _pinned_git(tmp, sha)
     cli("file", RULING, "--for", "BENCH", "--title", "the ruling, fixture")
     names = {}
     for k in ("CONDUCTOR", "OWNERSAID", "BYCARD", "HELPER", "OTHER", "PLAIN"):
