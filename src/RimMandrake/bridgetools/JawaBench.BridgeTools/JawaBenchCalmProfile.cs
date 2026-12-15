@@ -255,8 +255,9 @@ namespace JawaBench.BridgeTools
             r.Add(P.Weather, P.PutBack, "no forced weather of ours", () =>
                   {
                       WeatherLocks.Remove(cond);
-                      WeatherLockIds.Remove(cond.uniqueID);
-                      if (Live()) { cond.suppressEndMessage = true; cond.End(); }
+                      // the re-arm after a load puts back the old game's object first: its id stays, so the re-arm
+                      // adopts the saved condition; only a put-back that ends a live condition forgets its id
+                      if (Live()) { WeatherLockIds.Remove(cond.uniqueID); cond.suppressEndMessage = true; cond.End(); }
                       return null;
                   },
                   () => Live() ? "forced to " + want.defName + " by ours" : "no forced weather of ours");
