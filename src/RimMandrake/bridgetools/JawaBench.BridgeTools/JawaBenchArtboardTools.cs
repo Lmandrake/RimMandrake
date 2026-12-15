@@ -510,7 +510,8 @@ namespace JawaBench.BridgeTools
                 "to compare, use target 'frame', which reads the game's own render of one frame with the camera on the rect.",
             ResultDescription =
                 "success, path, ppc, rect{x,z,w,h}, frame[W,H], origin_px[u0,v0], mapping{ax,bx,az,bz}, frameArmed, " +
-                "frameRendered, ticksGame, skyGlow, foggedCells, roofedCells, cameraRestored, fileSizeBytes; target " +
+                "frameRendered, ticksGame, skyGlow, foggedCells, roofedCells, cameraRestored, fileSizeBytes, draws, instancedDraws, " +
+                "instancedRoute ('installed', or 'not installed: why': then instanced draws such as smoke render as flat blocks); target " +
                 "'frame': success, path, target, frameRendered, screen[w,h].")]
         public static async Task<object> ArtboardCapture(
             IRimBridgeContext ctx,
@@ -798,6 +799,8 @@ namespace JawaBench.BridgeTools
                 mapping = new { ax, bx, az, bz },
                 method = "offscreen: WaterDepth subcamera, then the main camera's queued draws in the game frame's order, rendered to a RenderTexture after Update",
                 draws,
+                instancedDraws = JawaFrameOrderRender.LastInstanced,
+                instancedRoute = JawaInstancedRoute.State,
                 waterSubcamera = water != null,
                 frameArmed = armedFrame,
                 frameRendered = Time.frameCount,

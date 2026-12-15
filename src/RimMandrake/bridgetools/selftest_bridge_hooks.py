@@ -30,7 +30,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 SRC = os.path.join(HERE, "JawaBench.BridgeTools")
 TABLE = os.path.join(HERE, "HOOKS.md")
 HOOK_NAME = re.compile(r'(?:nameof\(|GetMethod\(")([A-Z][A-Za-z0-9]*(?:Pre|Post|Fin|Prefix|Postfix|Finalizer))\b')
-ROW = re.compile(r"^\|\s*`(JawaBench[A-Za-z0-9]*\.cs)`\s*\|\s*(\d+)\s*\|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)\|\s*$")
+ROW = re.compile(r"^\|\s*`(Jawa[A-Za-z0-9]*\.cs)`\s*\|\s*(\d+)\s*\|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)\|\s*$")
 HOOK_TOK = re.compile(r"([A-Za-z0-9]+)\[([a-z,]+)\]")
 THREAD = re.compile(r"OnMain\(|MainThreadId|Admit\(|TryEnter\(|IsInMainThread")
 ORPHAN = re.compile(r"\.Valid\b|Commit\(|\.Exit\(|==\s*0\)\s*(?:\{[^}]*\}|return)|<=\s*0\)\s*return|==\s*int\.MinValue|if\s*\(\s*__state\s*\)|"

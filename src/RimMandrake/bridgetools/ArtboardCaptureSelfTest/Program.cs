@@ -381,6 +381,7 @@ namespace JawaBench.BridgeTools
         public static UnityEngine.RenderTexture TargetAtRender;
         public static float SizeAtRender;
         public static bool DepthRankAtRender;
+        internal static int LastInstanced;
         internal static int QueueOf(in Waylith.Rendering.MeshDrawCommand command) => 0;
         public static void Reset() { Calls = 0; Throw = false; LastCamera = null; TargetAtRender = null; SizeAtRender = 0f; DepthRankAtRender = false; }
         internal static int Render(UnityEngine.Camera c, bool depthRank = true)
@@ -393,6 +394,11 @@ namespace JawaBench.BridgeTools
             if (Throw) throw new InvalidOperationException("simulated frame-order render failure");
             return 7;
         }
+    }
+
+    internal static class JawaInstancedRoute
+    {
+        internal static string State => "installed";
     }
 }
 
