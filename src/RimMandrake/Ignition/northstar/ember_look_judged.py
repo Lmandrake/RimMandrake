@@ -10,11 +10,16 @@ and a load of that save listed them again; the judge's room then read COULD NOT 
 Phases (EMBER_PHASE, passed to python.exe through WSLENV), each run on the game the last one left, each followed by
 `judge_beside.py capture Ignition --sha <commit> --scene ember_look --state <phase>` (the look's earlier states), the last by
 the look itself:
-  catch       load the save (night, gale, the catch field burning), play until a fresh catch, pause
+  catch       load the save (night, gale, the catch field burning), set the AFTER muffalo alight, play until a fresh
+              catch, pause
   day_calm    set 11:00, the calm wind script, play 600 ticks, pause
   day_gale    the gale wind script, play 600 ticks, pause
   night_calm  set 22:00, the calm wind script, play 600 ticks, pause
-  night_gale  the gale wind script, play 600 ticks, pause: the look (no EMBER_PHASE is this phase)
+  night_gale  the gale wind script, play 450 ticks, set the AFTER muffalo alight, play 150 ticks, pause: the look (no
+              EMBER_PHASE is this phase)
+The muffalo burns only for a while (the save's fire was out by the look of 2026-12-15, LOOK-Ignition-live_game-1-f0bf32),
+so each phase whose captures read burning_muffalo lights it again; ATTACHED prints the attached fires' launches before and
+after, the reading that the burning pawn throws embers.
 
     EMBER_PHASE=<phase> WSLENV=$WSLENV:EMBER_PHASE python.exe src/RimMandrake/Utils/scene.py accept \
         src/RimMandrake/Ignition/northstar/ember_look_judged.py --game <game>
@@ -54,6 +59,18 @@ def wait_for_catch(s, rd):
 PHASES = {"day_calm": (11.0, "Calm"), "day_gale": (None, "Gale"), "night_calm": (22.0, "Calm"),
           "night_gale": (None, "Gale")}
 PHASE_TICKS = 600
+LIT_BEFORE_SHOT = 150                 # ticks a lit muffalo burns before its capture (ember_look.py's night_pawn)
+
+
+def light_muffalo(s, rd):
+    """Set the AFTER muffalo alight (RM_IgnitionFixture_AttachFire two cells north of it, as ember_look.py does)."""
+    s.act.place("RM_IgnitionFixture_AttachFire", rd.at((E.BEAST_AFTER[0], E.BEAST_AFTER[1] + 2)))
+
+
+def attached(rd, tag):
+    got = rd.map_field("attached." + tag, "emberLaunchedAttached")
+    print("ATTACHED %s %s" % (tag, json.dumps(got)), flush=True)
+    return got
 
 
 def main():
@@ -78,13 +95,23 @@ def main():
         rd = K.Reader(s)
         rd.origin = (1, 1)          # the station corner of the save (ember_look.py's ORIGIN on Steve1 and Steve3)
         if phase == "catch":
+            attached(rd, "before")
+            light_muffalo(s, rd)
             wait_for_catch(s, rd)
+            attached(rd, "after")
         else:
             hour, wind = PHASES[phase]
             if hour is not None:
                 print("HOUR %s" % E._set_hour(s, hour), flush=True)
             E._wind(s, rd, "RM_IgnitionFixture_WindScript_" + wind)
-            K.play(s, PHASE_TICKS)
+            if phase == "night_gale":
+                K.play(s, PHASE_TICKS - LIT_BEFORE_SHOT)
+                attached(rd, "before")
+                light_muffalo(s, rd)
+                K.play(s, LIT_BEFORE_SHOT)
+                attached(rd, "after")
+            else:
+                K.play(s, PHASE_TICKS)
             E._counts(s, rd, phase)
         s.raw("rimworld/pause_game", pause=True)
         print("PAUSED %s for the judge" % phase, flush=True)
