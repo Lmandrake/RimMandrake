@@ -3079,6 +3079,8 @@ def furnace_room(t):
             series.append([tv(t.bridge_call("jawa/cell_temperature", cell="%d,%d" % c))
                            for c in (ca, cb)])
         after = [t.bridge_call("jawa/room_get", x=c[0], z=c[1]) for c in (ca, cb)]
+        # the capture before the verdict: an UNDECIDED reading raises and names the look (selftest_pyrelands_undecided_sees)
+        t.screenshot(rect=(a[0], a[1], 18, 7))
         if _live(t):
             _note(t, "rooms after the series (A, B)", [dict((k, v) for k, v in (r or {}).items()
                                                             if k not in ("operation", "state")) for r in after])
@@ -3103,7 +3105,6 @@ def furnace_room(t):
                 _unmeasured(t, "%s: %r" % (why, series))
             if ok is not True:
                 _fail("%s: %r" % (why, series))
-        t.screenshot(rect=(a[0], a[1], 18, 7))
         if cold:
             _set(t, {"furnaceThermalEnabled": True})
 
@@ -3496,6 +3497,9 @@ def embergrass_regrow(t):
         for days in REGROW_SAMPLE_DAYS:
             _wait(t, int(days * 60000) - (fracs[-1][0] * 60000 if fracs else 0))
             fracs.append((days, (float(new_count()) / len(pre_ids)) if pre_ids else None))
+            # the look an UNDECIDED day-3 share names: the patch at each sample day, taken before the verdict raises
+            # (Steve1 2026-12-14/15: UNDECIDED twice, no capture either time; selftest_pyrelands_undecided_sees)
+            t.screenshot(name="embergrass_regrow_day%d" % days, rect=regrow)
         temp = t.bridge_call("jawa/cell_temperature", cell="%d,%d" % t.anchor)
         _note(t, "regrow on the real clock", {"pre": len(pre_ids), "afterBurn": d0, "fractions": fracs, "temp": temp})
         if _live(t):
@@ -3511,7 +3515,6 @@ def embergrass_regrow(t):
                 _unmeasured(t, why)
             if ok is False:
                 _fail("%s: %r" % (why, fracs))
-        t.screenshot(rect=regrow)
     _ten_embergrass_regrow(t)
     _r6_embergrass_regrow(t)
 
