@@ -22,6 +22,7 @@ exit 0 PASS, 1 FAIL. --root reads another tree (the parent's files exported ther
 import os
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -111,9 +112,16 @@ def main(argv):
         if '<Compile Include="%s" />' % f not in proj:
             fails.append("the mod's project does not compile " + f)
     st = read(os.path.join(gss, "SelfTest", "RimMandrakeGimmeSomeSlack.SelfTest.csproj"))
-    for f in ("..\\Core\\UvRun.cs", "UvRunChecks.cs", "..\\Core\\FaceAltitude.cs", "FaceAltitudeChecks.cs", "..\\WallFaceLift.cs",
-              "WallFaceLiftChecks.cs", "SouthDrawsFrontKernel.cs"):
-        if f not in st:
+    try:
+        compiled = {item.get("Include", "").replace("\\", "/")
+                    for item in ET.fromstring(st).findall("ItemGroup/Compile")}
+    except ET.ParseError as error:
+        fails.append("cannot parse the SelfTest project: %s" % error)
+        compiled = set()
+    for f in ("../Core/UvRun.cs", "UvRunChecks.cs", "../Core/FaceAltitude.cs", "FaceAltitudeChecks.cs",
+              "../WallFaceLift.cs", "WallFaceLiftChecks.cs",
+              "../../../MandrakePatches/Source/SouthDrawsFront/SouthDrawsFrontKernel.cs"):
+        if f not in compiled:
             fails.append("the SelfTest project does not compile " + f)
     for f in fails:
         print("FAIL " + f)
