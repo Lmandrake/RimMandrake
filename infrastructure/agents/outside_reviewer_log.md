@@ -14757,3 +14757,12 @@ Outcome: CLEAN
 - what: Read all five unread files whole beside `winbuild.py::_copy_back`, `selftest_winbuild_stamp_line_endings.py`, `selftest_said.py`, `.claude/settings.json`, `selftest_site_watch.py`, `selftest_fresh_judge_beside_game.py`, and `selftest_positive_steps_one_source.py`. Verified every promise count and test run: router-binds 16/16 (13/13 covered), wrong-check 25/25 plus all mutants caught (19/19 covered), build-stamp 6/6 (1/1 covered), said 23/23 (19/19 covered, `--hold` on in `.claude/settings.json`), and `builder.md` CLEAN across 5 pages plus `selftest_site_watch.py` PASS. No broken promise, test gap, or false page claim found. Marked all five files clean (`RESULT: 0 left of 2734 matched`).
 - landed: main (5 clean records and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Mon Dec 14 19:13:07 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 4d9cdcfcf -> 2573a3701`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2650 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2734 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Re-checking `origin/main` after landing PREFLIGHT.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
