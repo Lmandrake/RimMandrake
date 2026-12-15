@@ -254,6 +254,18 @@ namespace RimMandrake.GimmeSomeSlack
             AddRuinHookups(map, world, fog);
             AddTapNodes(map, world);
             AddParentHookups(map, world, transmitterMachines);
+            // his walk of 2026-12-15: a wall-mounted device fed by a conduit of its own net inside its own wall draws no cord (Core/WallFeed.cs)
+            Dictionary<string, CompPower> byIdComp = null;
+            WallFeed.Apply(world, m =>
+            {
+                if (byIdComp == null)
+                {
+                    byIdComp = new Dictionary<string, CompPower>(StringComparer.Ordinal);
+                    foreach (CompPower pc in MachinePowerComps(map)) byIdComp["c" + pc.parent.thingIDNumber] = pc;
+                }
+                return byIdComp.TryGetValue(m.Id, out CompPower cp) && cp.PowerNet != null
+                    && map.powerNetGrid.TransmittedPowerNetAt(new IntVec3(m.HomeX, 0, m.HomeZ)) == cp.PowerNet;
+            });
             // round 2: machines in id order, not power-net list order, so a net rebuilt in another order (a hypothesis for the
             // live far-dig re-reduce) leaves CordBuilder's graph inputs, and so the graph, unchanged. OrderBy is stable.
             List<MachineInfo> byId = world.Machines.OrderBy(m => m.Id, StringComparer.Ordinal).ToList();

@@ -14,17 +14,20 @@
   "gap": 24
  },
  "rebuild": {
-  "save_as": "GSS_040_GROUPED_WALK",
+  "why": "his walk of 2026-12-15 7:26 AM (wall lamps fed inside their wall draw no cord): the station is changed in the save he walked, not on a fresh map. The load step loads GSS_040_GROUPED_WALK_20261215_072004; wall_feed_station.py adds the no-conduit wall bay to station wall_lamps_four_looks and reads it. A fresh map is still review/walk_save.py --fresh-map, which stages the same bay.",
   "steps": [
    {
-    "run": "src/RimMandrake/GimmeSomeSlack/review/walk_save.py",
+    "load": "GSS_040_GROUPED_WALK_20261215_072004"
+   },
+   {
+    "run": "src/RimMandrake/GimmeSomeSlack/review/wall_feed_station.py",
     "args": [
-     "{out}",
-     "--fresh-map"
+     "{out}"
     ],
     "loads": []
    }
-  ]
+  ],
+  "save_as": "GSS_040_GROUPED_WALK"
  },
  "stations": [
   {
@@ -98,8 +101,8 @@
     "The current visit wall-lamp look is UNMEASURED after a SITE fault."
    ],
    "question": "Does each wall lamp face away from its wall in every look?",
-   "look": "Four looks on a powered wall and a matrix of all four looks at all four facings. The Modern wall lamp is a downward-shining sconce seen from the south: facing north it shows only its plain grey housing above the wall, and facing east or west its lit diffuser is on its south edge. Both the north wall's and east wall's lamps take power from cords that enter the steel walls at small wall-entry plates and run hidden inside the walls; by the owner's 2026-10-23 ruling, a floor cord slides under a vanilla battery's base with no protruding plug.",
-   "test_now": "Inspect each facing in the matrix. Restyle the powered cord with All connected: only the lamps that follow the line change."
+   "look": "Two walls of wall lamps. The long north wall and the short east wall hold a power conduit inside them: their wall lamps (one of each of the four looks, and more) draw NO cord and NO plate, because each lamp takes its power from the conduit in the wall cell it hangs on. The floor cord in front of the north wall feeds that wall's conduit through one wall-entry plate at its east end and goes to no lamp. Below them, a separate steel wall with NO conduit inside holds one wall lamp of each look (Scrapper, Industrial, Modern, Futuristic); a floor cord from its own battery runs in front of it and each of those four lamps has its own cord from that floor cord into the lamp, ending under its wall. No wall plate is drawn on any lamp's spot. To the east, the matrix shows each look at all four facings on walls that hold conduit, with no cords. Each wall lamp faces away from its wall.",
+   "test_now": "Turn on the power overlay: the north and east walls show the conduit inside them and the lower wall shows none. Confirm no lamp on a conduit wall has a cord or a plate, and each lamp on the lower wall has one cord that goes into it. Restyle the lower floor cord with All connected: only the lamps that follow the line change."
   },
   {
    "name": "cord_enters_pump_at_corner",

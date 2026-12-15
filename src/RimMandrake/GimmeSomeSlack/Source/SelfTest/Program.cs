@@ -104,6 +104,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 return fails == 0 ? 0 : 1;
             }
             if (args.Contains("--artfoot-only")) { ArtFootChecks.Run(); BatteryGaugeChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (art foot only)"); return fails == 0 ? 0 : 1; }
+            if (args.Contains("--wallfeed-only")) { WallFeedChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (wall feed only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--walkfaults-only")) { WalkFaultChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (walk faults only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--kinks-only")) { KinkChecks.Run(6); KinkChecks.Plant(); Console.WriteLine($"{checks - fails}/{checks} checks passed (no kink only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--slack-ties-only")) { SlackTieChecks.Plant(); SlackTieChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (slack ties only)"); return fails == 0 ? 0 : 1; }
@@ -209,6 +210,7 @@ TexPathChecks.Run();           // RIMMANDRAKE_TRACE_GSS_ILLEGAL_PATH_ONLY_ON_FIR
             SwitchFlipChecks.Run();        // GSS_SWITCHES_PROVE_TWENTY_UNFLIPPED aerial half: SwitchFlipChecks.cs
             ShockRuleChecks.Run();         // T_SHOCK_RULE_OFFLINE, floor-end shock + the three-value setting: ShockRuleChecks.cs + ../Aerial/ShockRule.cs
             WalkFaultChecks.Run();         // RIMMANDRAKE_FIX_GIMMESOMESLACK_WALK_FAULTS_HE_SAW_AT_FIRST_GLANCE
+            WallFeedChecks.Run();          // RIMMANDRAKE_GIMME_SOME_SLACK_WALK_FAULT_HE_SAW_7_25
             ArtFootChecks.Run();           // RIMMANDRAKE_GIMME_SOME_SLACK_WALK_FAULTS_OF_2026_12_14: a cord ends under a standing base
             BatteryGaugeChecks.Run();      // the same sitting: a battery look draws its charge bar in its gauge window
             ShockSwitchChecks.Run();       // T_SHOCK_SWITCH_OFFLINE (0.3.0), the plain "Live wires can shock" switch: ShockSwitchChecks.cs + ../Aerial/ShockRule.cs

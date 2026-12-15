@@ -132,6 +132,11 @@ def build(bridge, cfg, *, fresh=True):
         faction="player", wipeExisting=False)
     bridge.call("jawa/map_commit")
     T.charge(bridge, L.SITE)
+    # his walk of 2026-12-15 7:26 AM: below the north wall, a steel wall with NO conduit inside, one wall lamp of each look on it,
+    # each corded from a floor cord on its own battery (the walls above hold conduit, and their lamps draw no cord: Core/WallFeed.cs)
+    import wall_feed_station as WF
+    if not WF.stage_bay(bridge, WF.Plan(next(tuple(s["rect"]) for s in cfg["stations"] if s["source_number"] == 33))):
+        raise RuntimeError("walk staging: the no-conduit wall lamp bay did not stage: %s" % WF.rows[-1:])
     bridge.ticks(200)
     bridge.ap("defaults")
     bridge.ap("set:wireWorkIsJob=false")

@@ -334,9 +334,12 @@ namespace RimMandrake.GimmeSomeSlack.Core
         {
             BlockKind kh = World.BuriedKind(h);
             if (kh != BlockKind.Wall && kh != BlockKind.Rock) return null;
-            V2 c = CordBuilder.ArtTarget(m);
+            // a wall-mounted device is measured from where it stands, not from its wall cell's centre (equally near both faces), so the
+            // cord leaves the wall on the device's side
+            V2 c = m.HasHome ? new V2(m.X0 + m.W / 2.0, m.Z0 + m.H / 2.0) : CordBuilder.ArtTarget(m);
             VId? best = null;
             double bd = double.MaxValue;
+            bool taken = false;
             foreach (Cell hid in new[] { h }.Concat(BuriedCells.Where(b => b != h && V2.Dist(b.Centre, h.Centre) < 3).OrderBy(b => b)))
             {
                 BlockKind k = World.BuriedKind(hid);
@@ -346,10 +349,12 @@ namespace RimMandrake.GimmeSomeSlack.Core
                     Cell w = hid + dd;
                     if (m.Contains(w)) return null;
                     if (!World.InBounds(w) || World.IsBuried(w)) continue;
+                    // never at another wall device's spot: the plate would lie on it (his walk of 2026-12-15, WallFeed)
+                    if (WallFeed.FaceTaken(World.Machines, m, w, hid)) { taken = true; continue; }
                     double d = V2.Dist(w.Centre, c);
                     if (d < bd) { bd = d; best = VId.S(w, hid); }
                 }
-                if (best != null) break;      // h's own face is the one vanilla's wire went to
+                if (best != null && !taken) break;      // h's own face is the one vanilla's wire went to, unless a device hangs there
             }
             return best;
         }

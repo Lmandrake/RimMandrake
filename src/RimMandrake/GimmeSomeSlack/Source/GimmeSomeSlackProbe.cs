@@ -147,7 +147,8 @@ namespace RimMandrake.GimmeSomeSlack
             if (cmd.StartsWith("ends:")) return EndsNear(comp, cmd.Substring(5));
             if (cmd.StartsWith("endkind:")) return EndKind(comp, cmd.Substring(8));   // RIMMANDRAKE_FIX_SLACK_CORD_ENDS_OWNER_CAUGHT_TWO
             if (cmd.StartsWith("joins:")) return Joins(comp, cmd.Substring(6));       // RIMMANDRAKE_BIND_SLACK_STUB_ANGLE_RULE_FOURTH_ASK
-            if (cmd == "holes" || cmd.StartsWith("holes:")) return Holes(comp, cmd.Length > 6 ? cmd.Substring(6) : "");   // owner's walk of 2026-11-24: a cord is drawn into its hole
+            if (cmd == "holes" || cmd.StartsWith("holes:")) return Holes(comp, cmd.Length > 6 ? cmd.Substring(6) : "");
+            if (cmd == "wallfeed" || cmd.StartsWith("wallfeed:")) return WallFeedRead(map, comp, cmd.Length > 9 ? cmd.Substring(9) : "");   // his walk of 2026-12-15 7:26 AM (Core/WallFeed.cs)   // owner's walk of 2026-11-24: a cord is drawn into its hole
             if (cmd.StartsWith("under:")) return UnderAt(map, comp, cmd.Substring(6));   // sc_cords_under_items (bar cords_draw_under_things)
             if (cmd == "motion") return Motion(map, comp);
             if (cmd == "motionreset")
@@ -889,6 +890,35 @@ namespace RimMandrake.GimmeSomeSlack
                    ",\"leadsPrinted\":" + SectionLayer_RM_MessyCords.LeadsPrinted +
                    ",\"by\":{" + string.Join(",", r.By.Select(kv => J.S(kv.Key) + ":{\"cords\":" + kv.Value.Count + ",\"drawnTo\":[" + J.D(kv.Value.Min(x => x.End)) + "," + J.D(kv.Value.Max(x => x.End)) +
                    "],\"black\":[" + J.D(kv.Value.Min(x => x.Near)) + "," + J.D(kv.Value.Max(x => x.Far)) + "]}")) + "},\"bad\":" + J.Arr(r.Bad.Take(12).Select(J.S)) + "}";
+        }
+
+        /// <summary>"wallfeed" or "wallfeed:x,z,w,h": every wall-mounted powered device (MachineInfo.HasHome) of the last graph in the rect: its
+        /// wall cell, whether that cell holds a conduit (WallFeed.HomeHoldsConduit), vanilla's connectParent cell, the cords drawn to it,
+        /// the strand points over its cell or its wall cell, and the census of plates on a wall device's spot (WallFeed.PlatesOnDevices).</summary>
+        private static string WallFeedRead(Map map, RM_MapComponent_CordGraph comp, string args)
+        {
+            CordGraph g = comp.Graph;
+            if (g == null) return "{\"success\":false,\"error\":\"no graph\"}";
+            int[] a = args.Length == 0 ? null : args.Split(',').Select(t => int.Parse(t, CultureInfo.InvariantCulture)).ToArray();
+            bool In(int x, int z) => a == null || x >= a[0] && x < a[0] + a[2] && z >= a[1] && z < a[1] + a[3];
+            var pieces = comp.Pieces.ToList();
+            var rows = new List<string>();
+            foreach (MachineInfo m in g.World.Machines)
+            {
+                if (!m.HasHome || !In(m.X0, m.Z0)) continue;
+                Thing th = null;
+                if (m.Id != null && m.Id.Length > 1 && int.TryParse(m.Id.Substring(1), out int tid))
+                    th = map.listerThings.AllThings.FirstOrDefault(t => t.thingIDNumber == tid);
+                Thing p = th?.TryGetComp<CompPower>()?.connectParent?.parent;
+                int cords = g.CordEdges().Count(e => e.A.Equals(VId.Mach(m.Id)) || e.B.Equals(VId.Mach(m.Id)));
+                int pts = pieces.Sum(pc => pc.Strands.Sum(st => st.Pts.Count(q => q.X > m.X0 + 0.05 && q.X < m.X0 + m.W - 0.05
+                    && q.Z > Math.Min(m.Z0, m.HomeZ) + 0.05 && q.Z < Math.Max(m.Z0 + m.H, m.HomeZ + 1) - 0.05)));
+                rows.Add("{\"id\":" + J.S(m.Id) + ",\"def\":" + J.S(m.DefName) + ",\"x\":" + m.X0 + ",\"z\":" + m.Z0 + ",\"home\":[" + m.HomeX + "," + m.HomeZ + "]"
+                    + ",\"homeConduit\":" + J.B(WallFeed.HomeHoldsConduit(g.World, m)) + ",\"connectParent\":" + (p == null ? "null" : "[" + p.Position.x + "," + p.Position.z + "]")
+                    + ",\"hookups\":[" + string.Join(",", m.Hookups.Select(c => "[" + c.X + "," + c.Z + "]")) + "],\"cords\":" + cords + ",\"pointsAt\":" + pts + "}");
+            }
+            List<string> plates = WallFeed.PlatesOnDevices(g.World.Machines.Where(m => In(m.X0, m.Z0)), pieces);
+            return "{\"success\":true,\"cmd\":\"wallfeed\",\"devices\":[" + string.Join(",", rows) + "],\"platesOnDevices\":" + J.Arr(plates.Select(J.S)) + "}";
         }
 
         private static string ArtFit(Map map, RM_MapComponent_CordGraph comp)

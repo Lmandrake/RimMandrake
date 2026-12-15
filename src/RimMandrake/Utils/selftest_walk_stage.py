@@ -355,6 +355,51 @@ def t_a_station_past_the_map_edge_is_clamped():
     check("rect_off_the_map_is_none", clamp and clamp((260, 10, 5, 5), 250, 250) is None)
 
 
+def t_a_station_wider_than_the_view_is_shot_zoomed_out():
+    shoot = getattr(W, "shoot_rect", None)
+    refused = {"success": False, "message": "Requested cell rectangle does not fit in the viewport at the selected camera root size."}
+
+    def bridge(fits_at):
+        calls = []
+
+        def call(tool, **kw):
+            calls.append((tool, kw))
+            if tool == "rimworld/get_camera_state":
+                return {"rootSize": 20, "sizeRange": {"min": 11, "max": 60}}
+            if tool == "rimworld/screenshot_cell_rect":
+                root = kw.get("rootSize", 20)
+                return {"success": True, "path": "shot_%s.png" % root} if fits_at is not None and root >= fits_at else refused
+            return {"success": True}
+        return calls, call
+
+    calls, call = bridge(0)
+    got = shoot(call, 16, 124, 66, 14, "s") if shoot else None
+    check("fitting_rect_shot_once", shoot and got.get("path") == "shot_20.png" and len(calls) == 1, str(calls))
+    calls, call = bridge(30)
+    got = shoot(call, 16, 124, 66, 14, "s") if shoot else None
+    shots = [kw.get("rootSize") for t, kw in calls if t == "rimworld/screenshot_cell_rect"]
+    check("wide_rect_shot_zoomed_out", shoot and got.get("path") and shots[0] is None and shots[-1] >= 30
+          and all(a < b for a, b in zip(shots[1:], shots[2:])), str(shots))
+    check("zoom_put_back_after", shoot and calls[-1] == ("rimworld/set_camera_zoom", {"rootSize": 20.0}), str(calls[-1:]))
+    named = dict(refused, requiredRootSize=37.5)
+
+    def told(tool, **kw):
+        calls.append((tool, kw))
+        if tool == "rimworld/get_camera_state":
+            return {"rootSize": 20, "sizeRange": {"min": 0.5, "max": 100}}
+        if tool == "rimworld/screenshot_cell_rect":
+            return {"success": True, "path": "x.png"} if kw.get("rootSize", 20) >= 37.5 else named
+        return {"success": True}
+    calls = []
+    got = shoot(told, 16, 124, 66, 14, "s") if shoot else None
+    shots = [kw.get("rootSize") for t, kw in calls if t == "rimworld/screenshot_cell_rect"]
+    check("named_root_size_taken_in_one_step", shoot and got.get("path") == "x.png" and len(shots) == 2 and 37.5 <= shots[1] < 39, str(shots))
+    calls, call = bridge(None)
+    got = shoot(call, 16, 124, 600, 14, "s") if shoot else None
+    shots = [kw.get("rootSize") for t, kw in calls if t == "rimworld/screenshot_cell_rect"]
+    check("never_fits_ends_at_camera_max_with_refusal", shoot and got == refused and shots[-1] == 60 and len(shots) < 12, str(shots))
+
+
 def t_a_composed_mod_deploys_through_its_compose():
     folded = {"Pyrelands": ("RimMandrake.Biomes", "Pyrelands"), "MovingDunes": ("RimMandrake.Biomes", "MovingDunes")}
     da = getattr(W, "deploy_args", None)
@@ -1447,7 +1492,7 @@ def main():
               t_no_step_names_a_model_door, t_the_acceptance_verdict_needs_every_row,
               t_an_unknown_game_is_refused_by_name, t_a_bare_wsl_path_still_finds_windows_python,
               t_a_not_ready_line_stays_one_line,
-              t_a_station_past_the_map_edge_is_clamped,
+              t_a_station_past_the_map_edge_is_clamped, t_a_station_wider_than_the_view_is_shot_zoomed_out,
               t_a_composed_mod_deploys_through_its_compose, t_a_rebuild_runs_on_the_named_game,
               t_an_empty_stage_is_not_ready, t_a_station_holds_what_its_scene_staged,
               t_a_rebuild_keeps_the_save_its_scene_wrote,

@@ -65,6 +65,7 @@
     <Compile Include="KinkChecks.cs" />
     <Compile Include="SwitchExitChecks.cs" />
     <Compile Include="WalkFaultChecks.cs" />
+    <Compile Include="WallFeedChecks.cs" />
     <Compile Include="UnbendTieChecks.cs" />
     <Compile Include="SlackTieChecks.cs" />
     <Compile Include="CordShapeChecks.cs" />
@@ -82,6 +83,7 @@
     <Compile Include="..\Core\CordMotion.cs" />
     <Compile Include="..\Core\ConduitTargets.cs" />
     <Compile Include="..\Core\HookupPick.cs" />
+    <Compile Include="..\Core\WallFeed.cs" />
     <Compile Include="..\Core\SwitchNode.cs" />
     <Compile Include="..\Core\SwitchLight.cs" />
     <Compile Include="..\Core\SwitchLampArt.cs" />

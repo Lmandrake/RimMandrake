@@ -535,6 +535,41 @@ def restart_why(want, running, deployed_changed):
     return None
 
 
+FIT_REFUSED = "does not fit in the viewport"
+
+
+def shoot_rect(call, x, z, w, h, name):
+    """-> the bridge's reply for one station picture. rimworld/screenshot_cell_rect shoots at the camera's zoom and refuses
+    a rect wider or taller than that view ("Requested cell rectangle does not fit in the viewport at the selected camera
+    root size": GSS wall_lamps_four_looks, 66 cells wide, gave no picture on Steve1 in visit 3 and on ArchBig at 7:21 AM
+    2026-12-15). A refused rect is shot again zoomed out: at the root size the refusal names (requiredRootSize), else a
+    quarter larger each time, up to the camera's largest (its sizeRange max, a bound of the game); then the camera's zoom
+    is put back, so the later stations are shot as close as before. A rect that fits is shot once, unchanged."""
+    args = dict(x=x, z=z, width=w, height=h, paddingCells=1, fileName=name, suppressMessage=True)
+    r = call("rimworld/screenshot_cell_rect", **args) or {}
+    if FIT_REFUSED not in str(r.get("message") or r.get("error") or ""):
+        return r
+    cam = call("rimworld/get_camera_state") or {}
+    rng = cam.get("sizeRange") or {}
+    try:
+        was = float(cam.get("rootSize") or 0)
+        root, top = was or 11.0, float(rng.get("max") or 60)
+    except (TypeError, ValueError):
+        return r
+    try:
+        while root < top:
+            need = r.get("requiredRootSize")    # the refusal names the zoom the rect needs (bridge reply, Steve1 2026-12-15)
+            nxt = need * 1.02 if isinstance(need, (int, float)) and need > root else max(root + 1, root * 1.25)
+            root = min(top, nxt)
+            r = call("rimworld/screenshot_cell_rect", rootSize=root, **args) or {}
+            if FIT_REFUSED not in str(r.get("message") or r.get("error") or ""):
+                break
+    finally:
+        if was:
+            call("rimworld/set_camera_zoom", rootSize=was)
+    return r
+
+
 def clamp_rect(rect, sx, sz):
     """-> rect (x, z, w, h) cut to the map's cells [0, sx) x [0, sz), or None when no cell of it is on the map. A
     station drawn to the map's edge (GSS station 18, MAP EDGE, ends at cell 250 of a 250 map) is refused whole by
@@ -1421,9 +1456,7 @@ def _stage(job, call, res, step):
                     missing.append("%s (its rect %s is off the %dx%d map)" % (s["name"], s["rect"], sx, sz))
                     continue
                 x, z, w, h = rc
-                r = call("rimworld/screenshot_cell_rect", x=x, z=z, width=w, height=h, paddingCells=1,
-                         fileName="walkstage_%s_%d" % (re.sub(r"\W+", "_", s["name"]), time.time_ns() // 1000000),
-                         suppressMessage=True)
+                r = shoot_rect(call, x, z, w, h, "walkstage_%s_%d" % (re.sub(r"\W+", "_", s["name"]), time.time_ns() // 1000000))
                 src = r.get("path") or r.get("filePath")
                 folder = os.path.join(job["out"], s["mod"]) if s.get("mod") else job["out"]     # a joint walk: per mod
                 os.makedirs(folder, exist_ok=True)

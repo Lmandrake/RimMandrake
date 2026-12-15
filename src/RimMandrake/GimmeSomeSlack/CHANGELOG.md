@@ -4,6 +4,7 @@ Version here must match `<modVersion>` in `About/About.xml`. Never deployed (`.m
 
 ## Unreleased
 
+- A wall lamp (or any wall-mounted powered device) hung on a wall that holds a power conduit of its net in the wall cell behind it draws no cord and no wall plate: it takes its power from the conduit inside its wall. A wall device on a wall with no conduit in its cell keeps its cord, into the device. A cord brought out of a wall is never brought out at another wall device's spot, so no wall plate is drawn under a lamp (his walk of 2026-12-15).
 - A cord or a pole's drop wire into a standing lamp (of any look) ends under the middle of the lamp's base, not on its stem. Where a one-cell building's base stands is read from the picture it draws (its look and facing, its draw size and offset), so a lamp of another mod with a tall stem on a plate is treated the same (his sitting of 2026-12-14).
 - A battery in one of the four looks draws its charge bar in the small gauge window of its art, in every facing, filling along the window (vanilla's large bar covered most of the pack). A battery drawn with any other art keeps vanilla's bar (his sitting of 2026-12-14).
 - A fallen overhead wire drops from its insulator in one round curve onto the ground, with no V where it touches down: the touchdown may move on along the wire, and the drop may lean toward it or swing to one side, until the turn is round; a coil lies clear of the foot of the drop. A wire broken under 3 cells from its mast may still curl at its foot when it falls up the screen (KNOWN_LIMITS.md).

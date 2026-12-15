@@ -1,7 +1,7 @@
 {
   "mod": "GimmeSomeSlack",
   "version": "0.4.0",
-  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json). Each scene is staged by its own command on the gimmesomeslack small list and judged where it stands, with no reload. sc_wall_lamp_looks: northstar/scene_rows.py wall_lamp_looks stages its plot at SC0 = (14, 165) in two phases (validation.py --scene scene_wall_lamp_looks --phase stage, then --phase finish). Stage: a floor cord laid Industrial along a steel wall at z = 172, four wall lamps on it, one per look from the build menu, a fifth built Industrial, a sixth built Industrial and given Scrapper by its Restyle button (33, 172), a standing lamp, wall lamps facing south (20, 174), east (39, 169) and west (41, 169), and a matrix of every look at every facing (facing_matrix: one wall cell per look at x = 49, 54, 59, 64, z = 169, a lamp on each side), 10 cells from the cord so it hooks to no run. The earlier state line_industrial is sealed then (judge_beside.py capture --state line_industrial): the line (line_looks, PowerConduit StyleDef) and the lamps before the line's restyle. Finish: the cord restyled Modern from All connected; the lamps that wore the line's look follow it, the lamps given their own look keep it. Its earlier state master_off (live_probes/master_switch_live.py off, capture --state master_off, then on) shows every wall lamp of the three captures with the master switch off. A judge refused the 2026-12-10 contract, which showed no Industrial lamp, not every facing per look and no read of the line's look (LOOK-GimmeSomeSlack-live_game-1-35e1af). sc_fallen_wire_curve_look: validation_aerial.py --fallen-curve stages three masts 12 cells apart at z = 185 (AX0, AZ0 = 90, 180) on a soil site (88, 170, 46, 32), a steel wall at x = 96; the masts' wires fall, one on open ground and one beside the wall. Its reads shock_cells (RM_MapComponent_Aerial.shockCells: each cell a live fallen wire shocks, as cell index => cell; liveTips; anchorLive: mast thingIDNumber => live) and fallen_lays (its lays: each fallen cord => its lays, each lay's Pts the points the wire is drawn through, GroundFrom the index of its first point on the ground, TipNow the writhing end) give the judge the last clause of fallen_wire_curves_onto_ground, which a picture cannot show: the shocked cells are the cells under the drawn wire. A judge could not look without them (LOOK-GimmeSomeSlack-live_game-1-57d6d5, 2026-12-12). sc_look_menu_icons has no contract here: its bar is about the build and Restyle menus, which a capture of map cells does not show. sc_fallen_wire_curve_look's animated_reads names fallen_lays' TipNow and OutNow (the live end's writhe), which move in real time on the paused map. No program reads it since 2026-12-15: the recheck between scope and judge that stopped its look as 'changed after scope' (GSS visit 3, Steve1, 2026-12-13) is gone, and a look's identity holds no readings (look_input_identity.py).",
+  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json). Each scene is staged by its own command on the gimmesomeslack small list and judged where it stands, with no reload. sc_wall_lamp_looks: northstar/scene_rows.py wall_lamp_looks stages its plot at SC0 = (14, 165) in two phases (validation.py --scene scene_wall_lamp_looks --phase stage, then --phase finish). Stage: a floor cord laid Industrial along a steel wall at z = 172, four wall lamps on it, one per look from the build menu, a fifth built Industrial, a sixth built Industrial and given Scrapper by its Restyle button (33, 172), a standing lamp, wall lamps facing south (20, 174), east (39, 169) and west (41, 169), and a matrix of every look at every facing (facing_matrix: one wall cell per look at x = 49, 54, 59, 64, z = 169, a lamp on each side), 10 cells from the cord so it hooks to no run. The earlier state line_industrial is sealed then (judge_beside.py capture --state line_industrial): the line (line_looks, PowerConduit StyleDef) and the lamps before the line's restyle. Finish: the cord restyled Modern from All connected; the lamps that wore the line's look follow it, the lamps given their own look keep it. Its earlier state master_off (live_probes/master_switch_live.py off, capture --state master_off, then on) shows every wall lamp of the three captures with the master switch off. A judge refused the 2026-12-10 contract, which showed no Industrial lamp, not every facing per look and no read of the line's look (LOOK-GimmeSomeSlack-live_game-1-35e1af). sc_fallen_wire_curve_look: validation_aerial.py --fallen-curve stages three masts 12 cells apart at z = 185 (AX0, AZ0 = 90, 180) on a soil site (88, 170, 46, 32), a steel wall at x = 96; the masts' wires fall, one on open ground and one beside the wall. Its reads shock_cells (RM_MapComponent_Aerial.shockCells: each cell a live fallen wire shocks, as cell index => cell; liveTips; anchorLive: mast thingIDNumber => live) and fallen_lays (its lays: each fallen cord => its lays, each lay's Pts the points the wire is drawn through, GroundFrom the index of its first point on the ground, TipNow the writhing end) give the judge the last clause of fallen_wire_curves_onto_ground, which a picture cannot show: the shocked cells are the cells under the drawn wire. A judge could not look without them (LOOK-GimmeSomeSlack-live_game-1-57d6d5, 2026-12-12). sc_look_menu_icons has no contract here: its bar is about the build and Restyle menus, which a capture of map cells does not show. sc_fallen_wire_curve_look's animated_reads names fallen_lays' TipNow and OutNow (the live end's writhe), which move in real time on the paused map. No program reads it since 2026-12-15: the recheck between scope and judge that stopped its look as 'changed after scope' (GSS visit 3, Steve1, 2026-12-13) is gone, and a look's identity holds no readings (look_input_identity.py). sc_wall_lamp_wall_feed (his walk of 2026-12-15 7:26 AM, line RIMMANDRAKE_GIMME_SOME_SLACK_WALK_FAULT_HE_SAW_7_25): the walk station wall_lamps_four_looks on the walk save, staged by walk_stage.py (its rebuild loads GSS_040_GROUPED_WALK_20261215_072004 and runs review/wall_feed_station.py). conduit_wall_lamps: the north wall at z = 134, a conduit inside it, its wall lamps at z = 133 drawing no cord; east_wall_lamps: the east wall at x = 44, hidden conduit inside; no_conduit_wall_lamps: a steel wall at z = 128 with no conduit, one wall lamp of each look at z = 127, each corded from the floor cord at z = 125.",
   "scenes": {
     "sc_wall_lamp_looks": {
       "bars": [
@@ -154,6 +154,66 @@
           "OutNow"
         ]
       }
+    },
+    "sc_wall_lamp_wall_feed": {
+      "bars": [
+        "connectivity_truth",
+        "wall_lamp_takes_looks"
+      ],
+      "capture_with": "screen",
+      "ppc": 96,
+      "captures": {
+        "conduit_wall_lamps": [
+          19,
+          131,
+          26,
+          5
+        ],
+        "no_conduit_wall_lamps": [
+          18,
+          124,
+          20,
+          5
+        ],
+        "east_wall_lamps": [
+          42,
+          128,
+          5,
+          6
+        ]
+      },
+      "thing_reads": {
+        "conduit_wall_looks": {
+          "rect": "conduit_wall_lamps",
+          "members": [
+            "StyleDef",
+            "Rotation",
+            "Graphic"
+          ],
+          "defName": [
+            "WallLamp"
+          ]
+        },
+        "no_conduit_wall_looks": {
+          "rect": "no_conduit_wall_lamps",
+          "members": [
+            "StyleDef",
+            "Rotation",
+            "Graphic"
+          ],
+          "defName": [
+            "WallLamp"
+          ]
+        }
+      },
+      "state_reads": [
+        "map",
+        "conduit_wall_lamps",
+        "no_conduit_wall_lamps",
+        "east_wall_lamps",
+        "conduit_wall_looks",
+        "no_conduit_wall_looks"
+      ]
     }
   }
 }

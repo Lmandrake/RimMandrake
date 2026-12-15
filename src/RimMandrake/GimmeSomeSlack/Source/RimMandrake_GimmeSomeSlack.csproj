@@ -75,6 +75,7 @@
     <Compile Include="Core\CordMotion.cs" />
     <Compile Include="Core\ConduitTargets.cs" />
     <Compile Include="Core\HookupPick.cs" />
+    <Compile Include="Core\WallFeed.cs" />
     <Compile Include="Core\SwitchNode.cs" />
     <Compile Include="Core\WallMount.cs" />
     <Compile Include="Core\SettingsPrint.cs" />
