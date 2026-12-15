@@ -2554,7 +2554,6 @@ def EL1_live_wire_in_water_and_sea(B, rows):
     lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
     base = max([e.get("Sequence") or 0 for e in lg0] or [0])
     B.ap("defaults")
-    _park_colonists(B)
     B.ap("set:autoLink=false")
     B.ap("set:shockOn=true")
     B.ap("set:electrifiedLiquidEnabled=true")
@@ -2562,6 +2561,7 @@ def EL1_live_wire_in_water_and_sea(B, rows):
     fresh_z, sea_z, fuel_z = AZ0 + 2, AZ0 + 10, AZ0 + 16
 
     def stage():
+        _park_colonists(B)   # in stage: a standing map is saved with its colonists parked, so a load walks nobody
         B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
         B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
         B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
@@ -2704,8 +2704,15 @@ def _park_colonists(B, park=(AX0 + 60, AZ0 + 40)):
     cols = [p["id"] for p in B.call("jawa/pawn_census").get("pawns") or [] if p.get("isColonist") and not p.get("downed")]
     if not cols:
         return None
-    return B.call("jawa/order_pawn", pawnId=",".join(cols), x=park[0], z=park[1], draft=True, waitTicks=1500,
-                  timeoutSeconds=120, unpause=True, stopOnArrival=True).get("waitEnded")
+    # a standing map is saved with its colonists parked, so its later loads walk nobody (0.4 s against 25 s a scene,
+    # measured 2026-12-15 ArchBig: from the calm site's start the walk needs two 1500-tick orders)
+    tries = 4 if _standing().mode() == "make" else 1
+    for _ in range(tries):
+        ended = B.call("jawa/order_pawn", pawnId=",".join(cols), x=park[0], z=park[1], draft=True, waitTicks=1500,
+                       timeoutSeconds=120, unpause=True, stopOnArrival=True).get("waitEnded")
+        if ended == "arrived":
+            break
+    return ended
 
 
 def _floor_zaps(B):
@@ -2739,7 +2746,6 @@ def SF1_shock_floor_live_and_dead(B, rows):
     lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
     base = max([e.get("Sequence") or 0 for e in lg0] or [0])
     B.ap("defaults")
-    _park_colonists(B)
     B.ap("set:shockOn=true")
     B.ap("set:shockFloorsEnabled=true")
     site = (AX0 - 2, AZ0 - 8, 30, 20)
@@ -2748,6 +2754,7 @@ def SF1_shock_floor_live_and_dead(B, rows):
     sf_cells = [(AX0 + 5 + i, AZ0 + 4) for i in range(4)]
 
     def stage():
+        _park_colonists(B)   # in stage: a standing map is saved with its colonists parked, so a load walks nobody
         B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
         B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
         B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
@@ -2846,7 +2853,6 @@ def ZB1_zap_bodies_and_messages(B, rows):
     lg0 = B.call("rimbridge/list_logs", limit=1, minimumLevel="warning").get("logs") or []
     base = max([e.get("Sequence") or 0 for e in lg0] or [0])
     B.ap("defaults")
-    _park_colonists(B)
     # the known-bad state for the scene's own red reading: GSS_PLANT_ZAP=shockoff stages the same wire with the shock
     # switch off, so no body is zapped and every crossing row must read FAIL
     plant = os.environ.get("GSS_PLANT_ZAP", "")
@@ -2855,6 +2861,7 @@ def ZB1_zap_bodies_and_messages(B, rows):
     m1, m2 = (AX0 + 2, AZ0 + 5), (AX0 + 14, AZ0 + 5)
 
     def stage():
+        _park_colonists(B)   # in stage: a standing map is saved with its colonists parked, so a load walks nobody
         B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
         B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
         B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)

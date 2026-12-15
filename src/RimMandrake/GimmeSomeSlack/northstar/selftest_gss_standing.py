@@ -65,6 +65,7 @@ def main():
     built = []
     B, rows = FakeB(full("switch_light")), []
     got = standing.begin(B, FakeV(), rows, "switch_light", lambda: built.append(1), m=standing.USE)
+    check("use_settles_one_aerial_sweep_after_the_load", ("ticks", standing.SETTLE_TICKS) in B.calls and standing.SETTLE_TICKS > 250, B.calls)
     check("use_loads_and_skips_the_build", got == "loaded" and not built and "rimworld/load_game_ready" in tools(B) and not rows,
           (got, built, rows))
 

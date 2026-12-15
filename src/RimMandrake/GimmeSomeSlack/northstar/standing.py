@@ -28,6 +28,9 @@ class NotStanding(Exception):
     """The standing save is missing or does not hold its stage: the scene reads UNMEASURED/SITE and stops."""
 
 
+SETTLE_TICKS = 251
+
+
 def mode():
     m = (os.environ.get("GSS_STANDING") or "").strip().lower()
     return m if m in (USE, MAKE) else ""
@@ -70,7 +73,10 @@ def begin(B, V, rows, scene, stage, m=None):
         if lack:
             V.row(rows, "STANDING_" + scene, "UNMEASURED", "SITE", {"save": name, "missing": lack})
             raise NotStanding(name)
-        B.ticks(2)       # as after a build: nets and cords form on the first ticks (the stage functions end on B.ticks too)
+        # one aerial sweep: RM_MapComponent_Aerial rebuilds its shock-floor, fallen-wire and liquid caches from the loaded
+        # things only on its 250-tick sweep or a grid change, so a read before it sees an empty cache (SF1_live_floor_sparks
+        # read liveCells 0 of 4 twice at 2 ticks, 2026-12-15 ArchBig); a built scene gets the same from contactsDirty
+        B.ticks(SETTLE_TICKS)
         return "loaded"
     stage()
     if m == MAKE:
