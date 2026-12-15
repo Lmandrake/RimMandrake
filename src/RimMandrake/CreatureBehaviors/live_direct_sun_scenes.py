@@ -550,7 +550,7 @@ def saves_named(s, stem):
 # state, so a storyteller Infestation under the staged massif's thick roof came again on every load and its insects
 # destroyed the panels of scene_panels_in_shade (Steve2 2026-12-15: three ChunkSlagSteel where the panels stood,
 # Megaspider and Spelopede under LordJob_DefendAndExpandHive on the scene's map and on the quicktest home map).
-STANDING_QUIET = 1
+STANDING_QUIET = 2
 # The calm of a run by the entry point: storyteller, random mental states and diseases and every incident off, wild
 # arrivals stopped (jawa/quiet_site action=calm). The scenes set their own weather (Overcast, Clear) and conditions
 # (the Cold Snap), so those two controls are the scenes' own.
@@ -558,11 +558,20 @@ CALM_EXCEPT = "weather,game_conditions"
 CALM_MINUTES = 240      # the bridge's longest lease; danger: a calm that outlives its run is released by main's end
 
 
-def hold_calm(s, action="calm", clear=False):
+def map_ids(s):
+    """-> [(tile, uniqueID)] of every map of the game, in index order."""
+    tiles = map_tiles(s)
+    r = call(s, "jawa/read_paths", reads=json.dumps([{"of": "game", "path": "maps[%d].uniqueID" % i} for i, _ in tiles]))
+    vs = r.get("values") or []
+    need(len(vs) == len(tiles) and all(x.get("state") == "ok" for x in vs), "cannot read the maps' ids: %s" % json.dumps(r)[:200])
+    return [(t, int(num(x.get("v")))) for (_, t), x in zip(tiles, vs)]
+
+
+def hold_calm(s, action="calm", clear=False, map_id=-1):
     """jawa/quiet_site calm (or reassert after a load) with the scenes' own weather and conditions excepted; the reply's
     storyteller and incident gate must read HELD or CALM, else UNMEASURED (the run would not be quiet). The other controls
     are printed, not required: a hostile already on the map reads NOT_CALM here, and make_quiet's census decides a save."""
-    kw = dict(action=action, clear=clear)
+    kw = dict(action=action, clear=clear, mapId=map_id)
     if action == "calm":
         kw.update(weather="Clear", minutes=CALM_MINUTES, **{"except": CALM_EXCEPT})
     r = call(s, "jawa/quiet_site", **kw)
@@ -578,14 +587,15 @@ def hold_calm(s, action="calm", clear=False):
 
 
 def make_quiet(s, tile):
-    """Before a standing map is saved: every other map dropped (the quicktest home held hostile insects), the scene's
-    map cleared of hostiles, predators, arrivals and threat structures (quiet_site calm clear), and a census of every
-    map that reads no hostile (jawa/site_census walks each lord's pawns too)."""
-    for i, t in reversed(map_tiles(s)):
+    """Before a standing map is saved: every map cleared of hostiles, predators, arrivals and threat structures in place
+    (quiet_site calm clear on each map, the scene's map last, so the calm stands on it), and a census of every map that
+    reads no hostile (jawa/site_census walks each lord's pawns too). No map is dropped: the quicktest home holds the
+    colony's colonists, and a save with no colonist left ends its game about 400 ticks after the load (vanilla GameEnder;
+    'Game Over' stopped scene_creature_lee_moves on Steve2 2026-12-15 when the home map had been dropped)."""
+    ids = map_ids(s)
+    for t, uid in ids:
         if t != tile:
-            r = call(s, "jawa/map_drop", mapIndex=i, notifyPlayer=False)
-            need(r.get("success"), "map %d (tile %s) could not be dropped before the standing save: %s" % (
-                i, t, json.dumps(r)[:200]))
+            hold_calm(s, "calm", clear=True, map_id=uid)
     hold_calm(s, "calm", clear=True)
     c = call(s, "jawa/site_census")
     hostile = [h.get("id") for m in c.get("maps") or [] for h in m.get("hostiles") or []]

@@ -1436,6 +1436,8 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
         name = list(f.saves)[0]
         assert name.startswith('DS_MAP_toy_1_') and name.endswith('_t%s' % mi.get('tile')), name
         assert ('calm', True, M.CALM_EXCEPT) in f.calm, "the standing map was saved without its quiet: %s" % f.calm
+        assert not getattr(f, 'home_dropped', False), \
+            "the home map was dropped before the standing save: no colonist is left and the loaded game ends (Game Over)"
         M.STANDING.update(scene=None, n=0)
         with SE._VirtualClock():
             mi2 = scene_toy()
