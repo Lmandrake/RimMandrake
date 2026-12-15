@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""scene_sitting_run.py: run a manifest of live scenes one after another under scene_sitting.py (the hold point, a keeper
+save, one capture, the time split), from WSL, against the game named by the environment (`game_instance.py env <Game>`).
+
+    python3 src/RimMandrake/Utils/scene_sitting_run.py <Mod> [--only id,id] [--shots DIR]
+
+Danger it guards: a person asks "show me what the test sees"; the scene scripts differ in shape (the FlowWorks concept
+scenes, modcheck chains, one-off proofs), so each scene's own command is written down here once, as the test table names it.
+A scene whose hold point is never reached gets ONE second try, then is recorded not staged with its error and the run goes on.
+The manifest rows are (scenario, scene id, script, args); `{out}` in an arg is the scene's result file in --shots.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+
+CS = 'src/RimMandrake/FlowWorks/northstar/concept_scenes.py'
+EP = 'src/RimMandrake/FlowWorks/northstar/extension_proof.py'
+NS = 'src/RimMandrake/FlowWorks/northstar/'
+
+
+def cs(name):
+    return (CS, ['--scene', 'scene_' + name[3:], '--out', '{out}'])
+
+
+def ep(chain):
+    return (EP, ['--live', '--chains', chain, '--out', '{out}'])
+
+
+MANIFEST = {
+    'FlowWorks': [
+        ('pits_and_digs', 'sc_dig_and_read', *ep('plot_H_depth_ladder')),
+        ('pits_and_digs', 'sc_dig_finds', *ep('dig_finds')),
+        ('pits_and_digs', 'sc_dig_controls', *cs('sc_dig_controls')),
+        ('pits_and_digs', 'sc_pit_reads', *ep('plot_G_pit')),
+        ('pits_and_digs', 'sc_covered_pit', *ep('pit_cover_fall')),
+        ('pits_and_digs', 'sc_ways_out', NS + 'live_session.py', ['--only', 'access', '--out-dir', '{outdir}']),
+        ('pits_and_digs', 'sc_pit_crowd', NS + 'pit_crowd_live.py', ['--out', '{out}']),
+        ('pits_and_digs', 'sc_pawn_height', *cs('sc_pawn_height')),
+        ('pits_and_digs', 'sc_pit_depth_look', *cs('sc_pit_depth_look')),
+        ('pits_and_digs', 'sc_ladder_weight', 'src/RimMandrake/Utils/scene.py', ['accept', NS + 'scene_ladder_weight.py']),
+        ('pits_and_digs', 'sc_hidden_body_sign', *cs('sc_hidden_body_sign')),
+        ('pits_and_digs', 'sc_trench_cover_pawns', *cs('sc_trench_cover_pawns')),
+        ('pits_and_digs', 'PIT_LOOK_1114_LIVE', NS + 'pit_look_1114_live.py', []),
+        ('pits_and_digs', 'OL_OWNER_LOOK_READS', NS + 'owner_look_regressions.py', ['{outdir}']),
+        ('one_water_surface', 'sc_fill_front', *cs('sc_fill_front')),
+        ('one_water_surface', 'sc_fill_tiers', *ep('plot_B_fill_tiers')),
+        ('one_water_surface', 'sc_one_surface', *cs('sc_one_surface')),
+        ('one_water_surface', 'sc_sluice', *ep('flow_doors')),
+        ('one_water_surface', 'LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE', NS + 'live_sluice_panel_seal.py', ['{out}']),
+        ('one_water_surface', 'sc_wet_sluice_face', *cs('sc_wet_sluice_face')),
+        ('one_water_surface', 'WATER_ONE_SURFACE_LIVE', NS + 'water_one_surface_live.py', ['{out}', '--drain']),
+        ('one_water_surface', 'sc_pour_spreads', *cs('sc_pour_spreads')),
+        ('one_water_surface', 'sc_canal_film_crops', *cs('sc_canal_film_crops')),
+        ('one_water_surface', 'sc_swale_soaks', *cs('sc_swale_soaks')),
+        ('one_water_surface', 'sc_rain_fills_moat', *cs('sc_rain_fills_moat')),
+        ('one_water_surface', 'sc_ice', *cs('sc_ice')),
+        ('one_water_surface', 'sc_slime', *ep('slime_slip')),
+        ('one_water_surface', 'sc_water_based_damp', 'src/RimMandrake/Utils/scene.py', ['accept', NS + 'scene_water_based_damp.py']),
+        ('sources_and_rivers', 'sc_source_draws', *cs('sc_source_draws')),
+        ('sources_and_rivers', 'sc_source_refills', *cs('sc_source_refills')),
+        ('sources_and_rivers', 'sc_lake_endless', *cs('sc_lake_endless')),
+        ('sources_and_rivers', 'sc_river', NS + 'river_scenes_walk.py', ['go', 'R1']),
+        ('liquid_network', 'sc_one_network', *cs('sc_one_network')),
+        ('liquid_network', 'sc_two_liquids_one_network', *cs('sc_two_liquids_one_network')),
+        ('liquid_network', 'sc_network_panel', *cs('sc_network_panel')),
+        ('liquid_network', 'sc_tank_gauges', *cs('sc_tank_gauges')),
+        ('liquid_network', 'sc_pump_station_gain', *cs('sc_pump_station_gain')),
+        ('liquid_network', 'sc_pool_intake_lift', *cs('sc_pool_intake_lift')),
+        ('liquid_network', 'sc_pipe_down_pit_wall', *cs('sc_pipe_down_pit_wall')),
+        ('liquid_network', 'sc_hose_look', *cs('sc_hose_look')),
+        ('liquid_network', 'sc_tank_port_first_hose', 'src/RimMandrake/Utils/scene.py', ['accept', NS + 'scene_tank_port_first_hose.py']),
+        ('liquid_network', 'sc_reel_deployed', *cs('sc_reel_deployed')),
+        ('liquid_network', 'sc_sprinkler_pump', *cs('sc_sprinkler_pump')),
+        ('liquid_network', 'sc_faucet_drink', *cs('sc_faucet_drink')),
+        ('liquid_network', 'sc_geyser_tub', *cs('sc_geyser_tub')),
+        ('liquid_network', 'sc_coating_wash', *cs('sc_coating_wash')),
+        ('liquid_network', 'sc_works_rebuild_turn', *cs('sc_works_rebuild_turn')),
+        ('liquid_network', 'sc_fountain_loop', *cs('sc_fountain_loop')),
+        ('liquid_network', 'sc_fountain_liquids', *cs('sc_fountain_liquids')),
+        ('moat_defence', 'sc_moat_walkers', *cs('sc_moat_walkers')),
+        ('moat_defence', 'sc_hole_prison', CS, ['--scene', 'scene_hole_prison', '--out', '{out}']),
+        ('moat_defence', 'sc_toss_flame', *cs('sc_toss_flame')),
+        ('moat_defence', 'sc_canal_fire', NS + 'validation_v2.py', ['--live', '--out', '{out}']),
+        ('moat_defence', 'sc_tar_sheet_fire', NS + 'tar_sheet_fire_live.py', ['--out', '{out}']),
+        ('moat_defence', 'LCB_LIT_CHEMFUEL_BLAST_THROWS', NS + 'live_chemfuel_blast.py', ['--out-dir', '{outdir}']),
+        ('moat_defence', 'sc_islands_walker', *cs('sc_islands_walker')),
+        ('moat_defence', 'sc_hung_bridge', NS + 'suspension_bridge_proof.py', ['{out}', '--only', 'posts,under']),
+        ('moat_defence', 'sc_steel_span_pawn', *cs('sc_steel_span_pawn')),
+        ('moat_defence', 'sc_drawbridge_shores', *cs('sc_drawbridge_shores')),
+        ('walk_and_switches', 'sc_walk_reload', *cs('sc_walk_reload')),
+        ('walk_and_switches', 'sc_walk_switch', *cs('sc_walk_switch')),
+        ('walk_and_switches', 'sc_walk_second_order', *cs('sc_walk_second_order')),
+        ('walk_and_switches', 'sc_every_switch_off', *cs('sc_every_switch_off')),
+        ('storyteller_raid', 'sc_raid_finds_its_way', *cs('sc_raid_finds_its_way')),
+    ],
+}
+
+CLI = 'src/RimMandrake/Utils/northstar_driver/cli.py'
+
+
+def py(chains):
+    return (CLI, ['run', '--mod', 'Pyrelands', '--plan', 'src/RimMandrake/Pyrelands/northstar_plan.py', '--no-record', '--chains', chains, '--out', '{out}'])
+
+
+MANIFEST['Pyrelands'] = [
+    ('upwind_burn_and_front', 'sc_burn_comes_from_upwind', *py('burn_comes_from_upwind')),
+    ('upwind_burn_and_front', 'sc_burn_line_walks', *py('burn_line,burn_rain_ends')),
+    ('upwind_burn_and_front', 'sc_fire_catches_and_runs', *py('fire_catches_and_runs')),
+    ('upwind_burn_and_front', 'sc_scorchfruit', *py('plant_census,scorchfruit_fire_born')),
+    ('upwind_burn_and_front', 'sc_grass_regreens', *py('grass_cover,embergrass_regrow')),
+    ('upwind_burn_and_front', 'sc_roofed_grass_declines', *py('roofed_grass_declines')),
+    ('upwind_burn_and_front', 'sc_rite_hook_alone', *py('rite_hook_alone')),
+    ('ash_skies_and_smoke', 'sc_one_ash_one_smoke_harm', *py('one_ash_one_smoke_harm')),
+    ('ash_skies_and_smoke', 'sc_fire_dusts_ash', *py('fire_tick_effects')),
+    ('ash_skies_and_smoke', 'sc_ash_watered', *py('ash_fertility_watered')),
+    ('ash_skies_and_smoke', 'sc_burn_compounds', *py('fresh_burn_bonus')),
+    ('ash_skies_and_smoke', 'sc_grass_seen_under_ash', *py('grass_seen_under_ash')),
+    ('ash_skies_and_smoke', 'sc_three_skies', *py('cinderfall')),
+    ('ash_skies_and_smoke', 'sc_no_rain', *py('no_ordinary_rain')),
+    ('ash_skies_and_smoke', 'sc_smoke_weather_chokes', *py('smoke_weather_chokes')),
+    ('fauna_and_fire_cast', 'sc_firehawk', *py('firehawk')),
+    ('fauna_and_fire_cast', 'firehawk_first_sighting_letter', *py('firehawk_first_sighting_letter')),
+    ('fauna_and_fire_cast', 'firehawk_crestfeather_yield', *py('firehawk_crestfeather_yield')),
+    ('fauna_and_fire_cast', 'sc_furnace', *py('furnace_warmth')),
+    ('fauna_and_fire_cast', 'sc_ashwallow', *py('burrowers')),
+    ('fauna_and_fire_cast', 'sc_heat_dome', *py('heat_dome')),
+    ('fauna_and_fire_cast', 'sc_ullai', *py('ullai_and_giant')),
+    ('fauna_and_fire_cast', 'sc_flamefang_venom', *py('flamefang_venom')),
+    ('site_roster_ruins_and_sand', 'sc_populations', *py('plant_census')),
+    ('site_roster_ruins_and_sand', 'sc_foreign_arrivals', *py('foreign_arrivals')),
+    ('site_roster_ruins_and_sand', 'sc_ruins', *py('ruins')),
+    ('site_roster_ruins_and_sand', 'sc_sand_shovel', *py('sand_shovel')),
+    ('reload_and_fire_sense', 'sc_reload_keeps_the_burn', *py('reload_keeps_the_burn')),
+    ('reload_and_fire_sense', 'sc_fire_sense', *py('fire_sense')),
+]
+
+
+PRE = {'Pyrelands': ['python.exe', 'src/RimMandrake/Pyrelands/northstar_site.py', '--site', '1', '--fingerprint', '417df172fdb5e402', '--tag', 'v030',
+                     '--reload-only', '--tile', '4326', '--map-id', '1', '--out', 'Transient/pv1_030_site_reload.json']}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('mod')
+    ap.add_argument('--only', default='')
+    ap.add_argument('--shots', default=None)
+    ap.add_argument('--tries', type=int, default=2)
+    ap.add_argument('--hold-on', default='')
+    ap.add_argument('--hold-at-end', action='store_true', help='for a chain that never advances the clock: hold when its script ends')
+    a = ap.parse_args()
+    rows = MANIFEST[a.mod]
+    shots = a.shots or 'D:\\ClaudeWork\\rimmandrake\\showings\\scene_sitting_%s_20261214' % a.mod
+    shots_wsl = subprocess.run(['wslpath', '-u', shots], capture_output=True, text=True).stdout.strip()
+    os.makedirs(shots_wsl + '/logs', exist_ok=True)
+    only = [x for x in a.only.split(',') if x]
+    order = []
+    for r in rows:
+        if r[0] not in order:
+            order.append(r[0])
+    for sc, sid, script, args in rows:
+        if only and sid not in only:
+            continue
+        n = order.index(sc) + 1
+        name = 'SITTING_%s_%d_%s_%s' % (a.mod, n, sc, sid)
+        out = shots + '\\' + sid + '.json'
+        args2 = [x.replace('{out}', out).replace('{outdir}', shots + '\\' + sid + '_out') for x in args]
+        hold_on = a.hold_on
+        for t in range(1, a.tries + 1):
+            if a.mod in PRE:                          # the pipeline's own route: reload the registered site fixture before each chain
+                t1 = time.time()
+                q = subprocess.run(PRE[a.mod], capture_output=True, text=True, encoding='utf-8', errors='replace')
+                open('%s/logs/%s_reload_try%d.log' % (shots_wsl, sid, t), 'w', encoding='utf-8').write(q.stdout + '\n--- stderr\n' + q.stderr)
+                open(shots_wsl + '/reloads.jsonl', 'a').write(json.dumps({'scene': sid, 'try': t, 'rc': q.returncode, 'wall_s': round(time.time() - t1, 1), 'at': time.strftime('%H:%M:%S')}) + '\n')
+                print('  reload of the site fixture for %s: rc %s %.0fs' % (sid, q.returncode, time.time() - t1), flush=True)
+            cmd = ['python.exe', 'src/RimMandrake/Utils/scene_sitting.py', '--name', name if t == 1 else name + '_try%d' % t, '--shots', shots,
+                   '--report', shots + '\\sitting.jsonl', '--label', '%s try %d' % (sid, t)]
+            if hold_on:
+                cmd += ['--hold-on', hold_on]
+            if a.hold_at_end:
+                cmd += ['--hold-at-end']
+            cmd += ['--', script] + args2
+            t0 = time.time()
+            p = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace')
+            log = '%s/logs/%s_try%d.log' % (shots_wsl, sid, t)
+            open(log, 'w', encoding='utf-8').write('CMD: %s\n--- rc %s, %.1fs\n%s\n--- stderr\n%s' % (' '.join(cmd), p.returncode, time.time() - t0, p.stdout, p.stderr))
+            last = [l for l in p.stdout.splitlines() if l.startswith('{"name"')]
+            if not last:
+                alive = subprocess.run(['python.exe', 'src/RimMandrake/Utils/rimbridge_client.py', '--call', 'rimbridge/get_bridge_status', '--yes-i-know-this-is-live'],
+                                       capture_output=True, text=True).returncode == 0
+                if not alive:                      # a dead game is not the scene's fault: start it again (same list), the try is not spent
+                    print('  game not answering after %s: relaunching' % sid, flush=True)
+                    subprocess.run(['python3', 'src/RimMandrake/Utils/game_instance.py', 'launch', '--wait', os.environ.get('RM_SITTING_GAME', 'Steve2')])
+            row = json.loads(last[-1]) if last else {}
+            print('%-45s try %d rc %s triggered %s wall %s err %s' % (sid, t, p.returncode, row.get('triggered'), row.get('wall_s'), (row.get('error') or '')[:100]), flush=True)
+            if row.get('triggered'):
+                break
+
+
+if __name__ == '__main__':
+    main()
