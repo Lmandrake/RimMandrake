@@ -77,6 +77,15 @@ def keep(B, tag, name, rect):
             return False
     try:
         B.call("rimworld/set_time_speed", speed=0)
+        # the save keeps the camera of the moment it is written, so the scene's rect (--rect, else its keeper contract's)
+        # is framed first: a frame after the save left the saved camera where the driver had it, and the contract's rect
+        # read the keeper EMPTY (Steve1, 2026-12-15). One second lets a frame pass, in which CameraDriver.Update writes
+        # the current map's rememberedCameraPos.
+        frame = rect or (KC.contract_for(name, ROOT)[1] or {}).get("rect")
+        if isinstance(frame, list) and len(frame) == 4:
+            B.call("rimworld/frame_cell_rect", x=frame[0], z=frame[1], width=frame[2], height=frame[3], paddingCells=1)
+            time.sleep(1.0)
+            rec["framed"] = frame
         # no forced weather in the bytes (keeper_check.save_keeper); the drivers arm no calm profile, so one that
         # another tool armed stays armed
         k = KC.save_keeper(lambda tool, **kw: B.call(tool, **kw), name, os.path.join(VC.SAVES, name + ".rws"),

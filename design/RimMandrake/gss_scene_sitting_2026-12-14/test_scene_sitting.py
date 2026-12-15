@@ -94,6 +94,29 @@ class SceneSittingTests(unittest.TestCase):
         self.assertRegex(traces[0], r"^TRACE 1 .*link:1,2")
         self.assertRegex(traces[1], r"^TRACE 2 .*cut:1,2")
 
+    def test_the_camera_is_framed_on_the_scene_rect_before_the_keeper_is_saved(self):
+        """The save keeps the camera of the moment it is written; a frame after the save leaves the saved camera where the
+        driver left it, so a contract's rect read it EMPTY (Steve1, 2026-12-15: camera (121, 115), rect [12, 163, 66, 40])."""
+        with tempfile.TemporaryDirectory() as d:
+            sk = self._keeper_module(d)
+            for rect, contract, want in (([1, 2, 3, 4], None, {"x": 1, "z": 2, "width": 3, "height": 4}),
+                                         (None, {"rect": [12, 163, 66, 40]}, {"x": 12, "z": 163, "width": 66, "height": 40})):
+                B, calls = self._keeper_bridge(d, [{"def": "Human", "isPlayer": True}], "")
+                framed = []
+                orig = B.call
+
+                def call(tool, _o=orig, **kw):
+                    if tool == "rimworld/frame_cell_rect":
+                        framed.append({k: kw[k] for k in ("x", "z", "width", "height")})
+                    return _o(tool, **kw)
+                B.call = call
+                with patch.object(sk.KC, "contract_for", return_value=("lamp", contract)), \
+                        patch.object(sk, "time", SimpleNamespace(time=__import__("time").time, sleep=lambda s: None)):
+                    sk.keep(B, "START", "GSS_SITTING_9_yard_lamp", rect)
+                self.assertIn("rimworld/frame_cell_rect", calls)
+                self.assertLess(calls.index("rimworld/frame_cell_rect"), calls.index("rimworld/save_game"), calls)
+                self.assertEqual(framed[0], want)
+
     def _keeper_bridge(self, saves_dir, pawns, save_text):
         calls = []
 
