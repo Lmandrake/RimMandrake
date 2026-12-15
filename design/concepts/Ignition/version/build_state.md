@@ -82,6 +82,9 @@ WindAt): rows bar_continuous_embers and ember_look updated; ember_model, ember_i
 unchanged (the flight, its landing, its saved fields and the pooled DrawMesh draw are untouched; only where the tail and
 streamer end is drawn changed); no setting changed.
 Read again 2026-12-15 (a run that did not write the code) against 949e60f0b6..8817ed2b23 (19 commits from e2070c0d21 to 8817ed2b23: the walk-look fixes, the sealed-helmet eye rule 751f6e2753 and the cause-word contract 9fe5b1797b): rows plume_paint, room_ports, eyes_sight, c_breathingharm, bar_blast_show_soot_on_things, bar_blast_show_soot_on_pawns, bar_fire_start_mark, ash_height and ember_look updated; bar_clean_shelter, bar_breathing_eyes, save_fields and settings_off read, unchanged (no saved field or setting changed; the fixture spots draw again through MapMeshAndRealTime and Game/Fixtures.cs:DespawnUndestroyablesForStage is a stage-build helper, no effect of the plan). One change moves a live reading: the campfire's smoke per air step rose from 0.30 to 0.95, which the shelter scene's staged contrast (a tar room smokier than a campfire room) reads.
+Read again 2026-12-15 (the night order's test pilot) against 5a28e88a87..8a1cfe3d96: the one change under Ignition's Source,
+Defs or Patches is the dev-only fixture RM_IgnitionFixture_VanillaBomb's damage, 12 to 6 (Defs/Fixtures, placed only by
+sc_each_effect_once, so its colonist lives to be read); a fixture ships no player behaviour, so no row changed.
 - `UNREAD` rows are looks and live readings; the live plan (`live_plan.md`) and the early-look save decide them.
 - `partial` rows that remain name art (its own class of work, `CLAUDE.md` §Art), a cost that the live pass measures first,
   or tenant-mod handoffs owed in those mods' next versions.
