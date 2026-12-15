@@ -113,10 +113,11 @@ def t_daylight_ends_between_10_and_14():
     check(not bad, "%s: every start hour ends in the window %r" % (name, bad[:3]))
     check(not back, "%s: the clock goes forward, under a day %r" % (name, back[:3]))
     check(not moved, "%s: an hour already in the window is left alone %r" % (name, moved[:3]))
-    rb = FakeRB(hour=18)
-    rc = run_main(rb, "--weather", "Fog", "--settle", "4000", "--daylight", "--frame", "1,1,9,9", "--shot", "s")
-    check(rc == 0 and len(rb.shots) == 1 and 10 <= rb.shots[0][1] <= 14,
-          "%s: --daylight --weather --settle 4000 still shoots in the window %r" % (name, rb.shots))
+    for h0 in (13.5, 18):
+        rb = FakeRB(hour=h0)
+        rc = run_main(rb, "--weather", "Fog", "--settle", "4000", "--daylight", "--frame", "1,1,9,9", "--shot", "s")
+        check(rc == 0 and len(rb.shots) == 1 and 10 <= rb.shots[0][1] <= 14,
+              "%s: --daylight --weather --settle 4000 from %s h still shoots in the window %r" % (name, h0, rb.shots))
 
 
 def t_unread_hour_is_not_midday():
@@ -156,7 +157,8 @@ def t_two_pass_shoots_clear_first():
         rb = FakeRB(hour=h, weather="RainyThunderstorm")
         run_main(rb, "--frame", "1,1,9,9", "--shot", "s", "--two-pass", "RM_FE_Weather_AshFall")
         ok = [s[0] for s in rb.shots] == ["s_clear", "s_ashfall"] and rb.shots[0][2] == "Clear" and rb.shots[0][3] >= 4000
-        check(ok and rb.shots[1][2] == "RM_FE_Weather_AshFall", "%s: from %s h in rain %r" % (name, h, rb.shots))
+        check(ok and rb.shots[1][2] == "RM_FE_Weather_AshFall" and rb.shots[1][3] >= 4000,
+              "%s: from %s h in rain %r" % (name, h, rb.shots))
         check(ok and all(10 <= s[1] <= 14 for s in rb.shots), "%s: both shots fall in 10-14 h from %s h" % (name, h))
     rb = FakeRB(weather_stuck=True)
     check(refuses(run_main, rb, "--shot", "s", "--two-pass", "Fog") and not rb.shots, name + ": a weather that does not take stops the run with no shot")
@@ -190,9 +192,13 @@ def t_prep_worker_stages_the_fixed_cast():
     rb = CastRB(disabled=("Hauling", "PlantCutting"))
     pid = quiet(S.prep_worker, rb, 5, 5)
     tools = [c[0] for c in rb.calls]
-    check(pid == "Human1" and "jawa/set_pawn_backstory" in tools and "jawa/set_pawn_age" in tools,
-          "%s: the spawned colonist gets the fixed backstory and age %r" % (name, tools))
-    check("jawa/set_pawn_backstory" in tools and tools.index("jawa/set_pawn_backstory") < tools.index("jawa/pawn_health"),
+    age_calls = [c[1] for c in rb.calls if c[0] == "jawa/set_pawn_age"]
+    check(pid == "Human1" and "jawa/set_pawn_backstory" in tools
+          and any(p.get("biologicalYears") == 30.0 for p in age_calls),
+          "%s: the spawned colonist gets the fixed backstory and age 30 %r" % (name, tools))
+    check("jawa/set_pawn_backstory" in tools and "jawa/set_pawn_age" in tools
+          and max(tools.index("jawa/set_pawn_backstory"), tools.index("jawa/set_pawn_age"))
+          < min(tools.index("jawa/pawn_health"), tools.index("jawa/pawn_refresh_needs"), tools.index("jawa/pawn_need")),
           name + ": the cast is fixed before the heal and the needs")
     rb = CastRB(stuck=("Hauling",))
     check(refuses(S.prep_worker, rb, 5, 5), name + ": a work type that stays disabled stops the staging")
