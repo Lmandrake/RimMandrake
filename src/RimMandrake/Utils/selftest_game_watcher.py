@@ -443,16 +443,32 @@ def t_each_admission_checks_the_process_list(d):
 def t_warm_process_list(d):
     """A scene process on WSL (scene_world.RealWorld) lists the game processes through one warm PowerShell, and a warm
     shell that fails never decides the list (boundary.md warm-process-list; selftest_game_instance_warm_list.py)."""
+    import shutil
     import selftest_game_instance_warm_list as WL
     GI.warm_list(False)
     if os.name != "nt":
-        scenes.scene_world.RealWorld()
-        assert GI._WARM["on"] is True, "RealWorld on WSL did not turn the warm list on"
-        GI.warm_list(False)
-    f, rows, _ = WL.run("ok", 3)
-    assert f.started() == 1 and f.cold == 0 and all(r and r[0]["pid"] == 4242 for r in rows), (f.started(), f.cold, rows)
-    f, rows, _ = WL.run("nolistok", 1)
-    assert f.cold == 1 and [row["pid"] for row in rows[0]] == [5151], (f.cold, rows)
+        try:
+            scenes.scene_world.RealWorld()
+            assert GI._WARM["on"] is True, "RealWorld on WSL did not turn the warm list on"
+        finally:
+            GI.warm_list(False)
+    dirs = []
+    try:
+        f, rows, _ = WL.run("ok", 3)
+        dirs.append(f.dir)
+        assert f.started() == 1 and f.cold == 0 and all(r and r[0]["pid"] == 4242 for r in rows), (f.started(), f.cold, rows)
+        f, rows, shell = WL.run("nolistok", 1)
+        dirs.append(f.dir)
+        assert f.cold == 1 and shell is None and [row["pid"] for row in rows[0]] == [5151], (f.cold, shell, rows)
+        f, rows, _ = WL.run("die", 3)
+        dirs.append(f.dir)
+        assert f.cold == 1 and f.started() == 2 and all(r and r[0]["pid"] == 4242 for r in rows), (f.started(), f.cold, rows)
+        f, rows, shell = WL.run("silent", 1, warm_s=0.5)
+        dirs.append(f.dir)
+        assert f.cold == 1 and shell is None and rows[0] and rows[0][0]["pid"] == 4242, (f.cold, shell, rows)
+    finally:
+        for tmp in dirs:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 def main():
