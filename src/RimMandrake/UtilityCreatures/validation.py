@@ -1162,7 +1162,7 @@ def _stage_left_to_nature(S, bay=None):
 
     # The wild-ground pen (fenced soil with pines): a penned feller and a penned digger.
     wild = (cx + 9, cz - 13, cx + 13, cz - 9)
-    _trees(b, [("Plant_TreeCypress", x, cz - 11) for x in range(cx + 10, cx + 13)])
+    _trees(b, [("Plant_TreeTeak", x, cz - 11) for x in range(cx + 10, cx + 13)])
     fence = ["Fence:%d,%d" % (x, z) for x in range(cx + 8, cx + 15) for z in (cz - 14, cz - 8)]
     fence += ["Fence:%d,%d" % (x, z) for x in (cx + 8, cx + 14) for z in range(cz - 13, cz - 8)]
     _call(b, "jawa/build_batch", ops=";".join(fence), stuff="WoodLog", faction="player")
@@ -1297,7 +1297,7 @@ def _read_left_to_nature(S, staged, mark):
             "felled kinds %s; saplings %s; wrong %s" % (sorted(felled), sap, wrong))
     wf_sap = [(x, z, plants_at(x, z)) for x, z, t in by("wild_feller") if t.startswith("Sapling planted")]
     S.claim("inv_feller_replants.wild_pen_third_kind_only",
-            all(p and set(p) <= {"Plant_TreeCypress"} for _x, _z, p in wf_sap),
+            all(p and set(p) <= {"Plant_TreeTeak"} for _x, _z, p in wf_sap),
             "wild-pen feller's saplings: %s" % wf_sap)
 
     # pen_holds: tiled/treeless pens change nothing; wild-ground pens change only inside their fence.

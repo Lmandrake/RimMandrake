@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T01:48:16Z",
+ "at": "2026-12-15T02:52:13Z",
  "command": "python3 src/RimMandrake/Utils/stage_check.py run UtilityCreatures --write",
  "facts": {
   "builder": "src/RimMandrake/Utils/stage_check.py facts",
@@ -8,11 +8,11 @@
   "dump": "defs.sqlite"
  },
  "faults": [],
- "fingerprint": "b2d3eedf0a54c4a5033542db487d5fd139ca4d9253af4c2639da1e03e66e899a",
+ "fingerprint": "cf925d7dfa0c2ce2ca3d17e49c7dbf01b0c4496191a683d03fd33859eab596dd",
  "mod": "UtilityCreatures",
  "notes": [],
  "schema": 1,
- "seconds": 4.16,
+ "seconds": 3.47,
  "sources": [
   "src/RimMandrake/UtilityCreatures/range_scenes.py",
   "src/RimMandrake/UtilityCreatures/validation.py"
