@@ -564,25 +564,28 @@ def t_the_camera_goes_to_the_staged_site():
 def t_a_fake_world_never_reads_a_real_games_journal():
     """A fake world reads no quiet-reading journal of a real game. The journal of a game's port lies on the shared disk
     (rmpaths scratch/site_watch); on 2026-12-15 a live run on ArchBig journalled readings that the companion refused
-    (RUN_ACTIVE), and this test read them for its fake ArchBig and went COULD NOT LOOK on the tip check. Here a "live"
-    journal holds such a refused reading; a lamp run on a fake world must still judge SUCCESS."""
+    (RUN_ACTIVE), and this test read them for its fake ArchBig and went COULD NOT LOOK on the tip check. Each game's
+    "live" journal holds such a refusal. The fake ArchBig moat and ArchSmall lamp runs must both judge SUCCESS."""
     import rmpaths
     import site_watch
     live = tempfile.mkdtemp(prefix="live_", dir=TMP)
     saved_env, saved_rm = os.environ.pop("RM_SITE_WATCH_DIR", None), rmpaths.rm_str
     rmpaths.rm_str = lambda name, *parts: os.path.join(live, name, *parts)
     try:
-        W = lamp_world()
         refused = {"at": 4102444800.0, "trigger": "jawa/run_until", "source": "fallback", "maps": [],
                    "unread": ["the fallback census: ValueError: REFUSED: RUN_ACTIVE. Run S78_r30 is live"]}
-        path = os.path.join(live, "scratch", "site_watch", "port_%d.jsonl" % site_watch.port_of("ArchBig"))
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(json.dumps(refused) + "\n")
-        must(not site_watch.journal_dir().startswith(live), "a fake world reads the real journal at %s" % site_watch.journal_dir())
-        folder, _text = play(SCENES["wall_lamps"], W)
-        got = judged(folder).outcome
-        must(got == "SUCCESS", "a live game's refused reading reached the fake run: %s" % got)
+        for game, name, make_world in (("ArchBig", "moat", lambda: moat_world(ON)),
+                                       ("ArchSmall", "wall_lamps", lamp_world)):
+            os.environ.pop("RM_SITE_WATCH_DIR", None)
+            path = os.path.join(live, "scratch", "site_watch", "port_%d.jsonl" % site_watch.port_of(game))
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(json.dumps(refused) + "\n")
+            W = make_world()
+            must(not site_watch.journal_dir().startswith(live), "a fake world reads the real journal at %s" % site_watch.journal_dir())
+            folder, _text = play(SCENES[name], W)
+            got = judged(folder).outcome
+            must(got == "SUCCESS", "a live %s refused reading reached the fake run: %s" % (game, got))
     finally:
         rmpaths.rm_str = saved_rm
         if saved_env is None:
