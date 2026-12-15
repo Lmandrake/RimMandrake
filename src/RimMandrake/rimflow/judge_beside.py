@@ -1026,12 +1026,34 @@ def _local_machine():
     return WR.STEVE if "steve" in host else WR.ARCH
 
 
+def look_order(mod, env=None):
+    """-> the ordered fix of the run this look runs in when that order covers `mod` (control.gate_order: the run's own
+    admitted spec), else None. A control store that cannot be read gives None: the router's own hold and stop reads then
+    decide, and refuse on an unreadable store."""
+    import control as C
+    try:
+        c = C.read()
+    except Exception:  # noqa: BLE001 - an unreadable store gives no order; the router refuses on its own read
+        return None
+    try:
+        return C.gate_order(c, [mod], env=env)
+    except Exception:  # noqa: BLE001 - as above
+        return None
+    finally:
+        c.close()
+
+
 def route_judge_look(mod, kind, *, model=None, provider=None, effort=None, game=None, machine=None, maker_session=None,
-                     work=None, binds=None, snapshot=None, holds=None, stops=None, game_lock=None, router_fn=None):
+                     work=None, binds=None, snapshot=None, holds=None, stops=None, game_lock=None, router_fn=None,
+                     ordered_fix=None):
     """Ask the work router for a blind judge route when `router.binds` is on (Step 3).
 
     With `router.binds` off, returns the unbound default (`model or 'opus'`) without calling the router.
     With `router.binds` on, enforces the blind boundary (never giving the maker's own session), pins, holds and stops.
+    The request carries `ordered_fix`, by default the run's own order that covers `mod` (look_order): the router passes
+    the mod's control off for it (work_router._passed_by_order). A look inside a run ordered for GimmeSomeSlack read "no
+    judge route: GimmeSomeSlack is held: OFF by pipe" while its order stood (2026-12-15,
+    RIMMANDRAKE_GIMME_SOME_SLACK_LIVE_CAPTURE_AND_FRESH_JUDGE_OF).
     """
     import work_router as WR
 
@@ -1083,6 +1105,9 @@ def route_judge_look(mod, kind, *, model=None, provider=None, effort=None, game=
         req["judge_prefer"] = gh or _local_machine()
     if work:
         req["work"] = work
+    order = ordered_fix if ordered_fix is not None else (None if is_pipeline else look_order(mod))
+    if order:
+        req["ordered_fix"] = order
     if provider:
         req["provider_order"] = [provider]
     if model:

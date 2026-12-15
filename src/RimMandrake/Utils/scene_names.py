@@ -1132,7 +1132,7 @@ def _read_whole(path, end):
         if time.time() >= end:
             raise Fault("SHOT_NOT_FRESH", detail="the screenshot %s did not read whole in %.0f s: %s" % (
                 path, SCREEN_WAIT, err or "its size kept changing"))
-        time.sleep(0.2)
+        time.sleep(0.2)  # wait-for: the screenshot file to stop growing so it reads whole (bounded by SCREEN_WAIT)
 
 
 def _screen_capture(s, rect, name, path, rec):
@@ -1155,7 +1155,7 @@ def _screen_capture(s, rect, name, path, rec):
         local_raw = game_paths.win_to_wsl(raw_path)
     end = time.time() + SCREEN_WAIT
     while time.time() < end and not os.path.isfile(local_raw):
-        time.sleep(0.2)
+        time.sleep(0.2)  # wait-for: the game's screenshot file to land on disk (bounded by SCREEN_WAIT)
     if not os.path.isfile(local_raw):
         raise Fault("SHOT_NOT_FRESH", detail="the screenshot %s did not land in %.0f s" % (raw_path, SCREEN_WAIT))
     import io

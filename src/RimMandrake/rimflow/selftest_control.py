@@ -3453,6 +3453,60 @@ def t_every_gate_reads_the_run_order_and_says_what_it_covers():
     check(got and "OFF" in got and "carries" not in got, "planted: a run with no order is refused as before", got)
 
 
+def t_a_look_gives_the_router_its_runs_order():
+    """Line RIMMANDRAKE_GIMME_SOME_SLACK_LIVE_CAPTURE_AND_FRESH_JUDGE_OF (2026-12-15): a run launched with an ordered fix
+    for GimmeSomeSlack (pipe off) ran walk_look.py judge, and the look read "COULD NOT LOOK ... no judge route:
+    GimmeSomeSlack is held: OFF by pipe". The work router passes a control off for a request that carries an ordered fix
+    (work_router._passed_by_order), but judge_beside.look_route never put the run's order on its request. A look inside
+    a run whose order covers the mod gives the router that order, and the walk look passes the off by one ordered_fix
+    act named for walk_look; a run with no order gives none and the walk look is refused before any route. Red on the
+    parent: the router's request carries no ordered_fix and the walk look records no act."""
+    fresh()
+    import control_settings as S
+    S.seed_fixture_store(DB, steps={"mod-pipeline-steering"})
+    C.switch("mod:GimmeSomeSlack", True, "pipe off GimmeSomeSlack")
+    unit = "rm-detached-bench-walk-look-order-1"
+    with _as(None):
+        a = C.admit(spec(unit, family="detached",
+                         ordered_fix={"why": "his order for thinner lines", "by": "conductor", "mods": ["GimmeSomeSlack"]}))
+    check(a["ok"], "control admits the ordered run", a)
+    import judge_beside as JB
+    import walk_look as WL
+    root = tempfile.mkdtemp(dir=TMP)        # no judge_route.json: the mod names no judge provider
+    seen = []
+
+    def router(req):
+        seen.append(req)
+        return {"provider": "Claude", "model": "opus"}
+    for u, want in ((unit, True), ("rm-detached-bench-no-order-2", False)):
+        seen.clear()
+        with patch.dict(os.environ, {"RM_DETACHED_UNIT": u, "RM_ROLE_UNIT": u}):
+            JB.look_route("GimmeSomeSlack", "walk_look", "opus", rfx={"root": root, "binds": True, "router_route": router})
+        got = (seen[0].get("ordered_fix") or {}) if seen else None
+        if want:
+            check(got and got.get("why") == "his order for thinner lines" and "GimmeSomeSlack" in (got.get("mods") or []),
+                  "a look inside an ordered run gives the router its order", seen)
+        else:
+            check(seen and not got, "planted: a look inside a run with no order gives the router none", seen)
+    routed = []
+    with patch.object(JB, "look_route", lambda mod, kind, model, **kw: routed.append(kw) or {"model": "opus"}):
+        before = len(C._q("SELECT * FROM acts WHERE kind='ordered_fix'"))
+        with patch.dict(os.environ, {"RM_DETACHED_UNIT": unit, "RM_ROLE_UNIT": unit}):
+            WL._route("GimmeSomeSlack")
+        acts = C._q("SELECT * FROM acts WHERE kind='ordered_fix'")
+        check(len(acts) == before + 1 and "walk_look" in json.dumps([dict(x) for x in acts[before:]]),
+              "the walk look passes the mod's off by one ordered_fix act named for walk_look", len(acts) - before)
+        refused = None
+        with patch.dict(os.environ, {"RM_DETACHED_UNIT": "rm-detached-bench-no-order-2",
+                                     "RM_ROLE_UNIT": "rm-detached-bench-no-order-2"}):
+            try:
+                WL._route("GimmeSomeSlack")
+            except Exception as e:      # noqa: BLE001 - the refusal's text is the reading
+                refused = str(e)
+        check(refused and "OFF" in refused and len(routed) == 1,
+              "planted: a walk look in a run with no order is refused before any route", (refused, len(routed)))
+
+
 def t_a_refusal_names_the_ordered_fix_path():
     """Item RIMMANDRAKE_REPLAY_THREE_WEEKS_OF_CRISES_AGAINST_CONDUCTOR_NOW_CODEX_SECOND: on 2026-12-05 the launcher
     refused a fix that the owner had ordered, twice (FlowWorks "OFF", the Oddu "NOT ADVANCING"), and each refusal named
@@ -3935,7 +3989,7 @@ def main():
               t_a_conductor_launch_passes_all_off_by_its_own_act,
               t_an_ordered_fix_passes_its_mod_off_by_its_own_act, t_an_order_covers_the_mods_its_brief_names,
               t_a_conductor_launch_is_its_own_order,
-              t_every_gate_reads_the_run_order_and_says_what_it_covers,
+              t_every_gate_reads_the_run_order_and_says_what_it_covers, t_a_look_gives_the_router_its_runs_order,
               t_a_refusal_names_the_ordered_fix_path, t_show_on_stevedesktop_reads_archmagis_copy,
               t_gates_on_stevedesktop_read_archmagis_copy, t_archmagis_game_hold_never_binds_on_stevedesktop,
               t_on_copy_host_and_import_probe):

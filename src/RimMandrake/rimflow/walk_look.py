@@ -439,7 +439,17 @@ def _malformed_limit():
 
 
 def _route(mod, model=None):
+    """The look's route. The run's own ordered fix passes the mod's control off by one ordered_fix act named for
+    walk_look (control.blocked_with_order), as judge_beside's card look does; the router then reads the same order
+    (judge_beside.look_order). Raises judge_beside.Refused when control refuses the look."""
+    import control as C
     import judge_beside as JB
+    try:
+        denied = C.blocked_with_order({"family": "card_look", "mod": mod}, "walk_look")
+    except C.Unreadable as e:
+        raise JB.Refused("the control store cannot be read: %s" % e) from e
+    if denied:
+        raise JB.Refused(denied)
     return JB.look_route(mod, KIND, model)
 
 
