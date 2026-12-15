@@ -75,8 +75,22 @@ def probe_read_wiring(probe_text=None, comp_text=None):
             comp_text = f.read()
     bad = []
     run = re.search(r"private static string Run\(Map map, RM_MapComponent_CordGraph comp, string cmd\)\s*\{(.*?)if \(cmd == \"census\"\)", probe_text, re.S)
-    if not run or not re.search(r"ProbeRead\.ReadsLaidSet\(cmd\)\s*&&\s*comp\.SettleForRead\(\)", run.group(1)):
+
+    def settle_statement(prefix):
+        # Skip literals as well as comments so quoted comment markers cannot hide live code.
+        ignored = r'''//[^\n]*|/\*.*?\*/|@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*[']'''
+        code = re.sub(ignored, " ", prefix, flags=re.S)
+        return re.search(r"\breadSettled\s*=\s*ProbeRead\.ReadsLaidSet\(cmd\)\s*&&\s*comp\.SettleForRead\(\)\s*;", code)
+
+    settle_call = run and settle_statement(run.group(1))
+    if not settle_call:
         bad.append("the probe's Run does not settle a laid-set read (ProbeRead.ReadsLaidSet + SettleForRead) before it dispatches")
+    else:
+        # A disabled settle leaves the census reading the previous pieces while a cut is pending.
+        statement = settle_call.group()
+        for commented in ("//" + statement.replace("\n", "\n//"), "/*" + statement + "*/"):
+            if settle_statement(commented):
+                bad.append("a commented-out SettleForRead passes the dispatcher check: " + commented[:2])
     census = re.search(r"private static string Census\(Map map, RM_MapComponent_CordGraph comp\)(.*?)\n        \}\n", probe_text, re.S)
     if not census or 'F("pending", comp.LastPending' not in census.group(1):
         bad.append("the census does not report pending (the triplet's read is then never taken)")
