@@ -1,8 +1,8 @@
 {
   "ticket": "RIMMANDRAKE_RENDER_CHRONICLE_PASS_ONE_REST_HE_LIKED_THE_EXAMPLE",
-  "measured_at": "2026-12-15T05:29:22.182346-08:00",
+  "measured_at": "2026-12-15T05:39:05.693349-08:00",
   "red_ref": "0f2399afcc43a30a9f08ea308c632685aece1b97",
-  "green_ref": "f9af36a0b637632f23ac5d6b95e5bc1950ffa072",
+  "green_ref": "3c905267317bcb385d37ec3c6eb041c6cf8f6666",
   "images": [
     {
       "span": "01",
@@ -96,29 +96,10 @@
   "pass2_absent": true,
   "span07": {
     "pool": 456,
-    "rated": 379,
-    "missing": 77,
+    "rated": 398,
+    "missing": 58,
     "missing_ids": [
-      "2026-11-06-1629-90761ea1",
-      "2026-11-06-1636-4584cc3a",
-      "2026-11-06-1636-81a7721c",
-      "2026-11-06-1700-0036ca7b",
-      "2026-11-06-1716-8e9dac12",
-      "2026-11-06-1801-fcca8fb4",
-      "2026-11-06-1859-5608e936",
-      "2026-11-06-1924-2c2dce4c",
-      "2026-11-06-1925-d2c23c56",
-      "2026-11-06-1926-dad9a43a",
-      "2026-11-06-1930-44683213",
-      "2026-11-06-1945-27448755",
-      "2026-11-06-2027-1f35a6cd",
-      "2026-11-06-2035-dbb1acfe",
-      "2026-11-06-2047-91811c98",
-      "2026-11-06-2218-6e327a96",
-      "2026-11-06-2230-85f1dcd0",
-      "2026-11-06-2320-2a4b372e",
       "2026-11-06-2338-19a6766d",
-      "2026-11-06-2353-4d745e0e",
       "2026-11-07-0015-0625fa1c",
       "2026-11-07-0020-cc5ebe58",
       "2026-11-07-0041-0bf6a37d",
@@ -180,10 +161,10 @@
     "local_matches_origin": true,
     "eligible": false,
     "rendered": false,
-    "scan_clone_rated": 397,
-    "scan_clone_missing": 59
+    "scan_clone_rated": 414,
+    "scan_clone_missing": 42
   },
   "historical_red": "PASS: all five required span folders absent",
-  "verified_by_job": "a5218d1e09eb46a2a39f973d94dff4c1",
+  "verified_by_job": "3560824712054f46a5708078bb84caf9",
   "scope": "Delivery, image integrity and separate-session provenance; artistic quality and owner approval are untested."
 }
