@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-17-0421-2b2a7f73",
+ "record_path": "conversations/2026-11-17-0421-2b2a7f73.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T00:49:57-0800",
+   "seconds": 902.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "be0921259c8d2952a750ca52918dfcb09a05bde0bbb76e3f216d1beb779a2045",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Writing the fix tests-first: `maturation.py next` will read the Dispatch tick's own decision for the mod and say PAUSED when the tick has paused it.\",\n      \"line\": 87\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The new selftest failed 9 of 12 checks before the fix and passes all 12 after; the other maturation selftests still pass.\",\n      \"line\": 180\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"`./publish` refused on `selftest_bar_rule_tuning_numbers.py` (coverage judge). Checking whether that failure exists without my change.\",\n      \"line\": 124\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Published `6f3ca6369f`. Now writing the Pyrelands hold line in its journal.\",\n      \"line\": 141\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Dispatch spending ceiling\",\n    \"Misleading pipeline status\",\n    \"Tests-first status fix\",\n    \"Pyrelands launch hold\",\n    \"Second game routing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole incoming turn is a program-generated detached-builder launch brief.\",\n    \"line\": 26\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"The owner wants to see whether ExplosiveKnockback \\\"can get there itself\\\": the PIPELINE must launch its blind cycle 5 and then in-game visit 4, not you.\",\n      \"line\": 19\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Cause found: ExplosiveKnockback is paused by the stage spend ceiling, not stalled by a bug.\",\n      \"line\": 63\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"That wrong word is why six hours went by.\",\n      \"line\": 180\n    }\n  ],\n  \"project_state\": \"The pipeline status fix and Pyrelands hold were published, but ExplosiveKnockback remained blocked by an intentional spending ceiling, and automatic second-game visits were unsupported.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f940a0b1bd7587ee5e767cf7883afd137302d71ef612df7391ffbde45df1e107",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Writing the fix tests-first: `maturation.py next` will read the Dispatch tick's own decision for the mod and say PAUSED when the tick has paused it.",
+    "line": 87
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The new selftest failed 9 of 12 checks before the fix and passes all 12 after; the other maturation selftests still pass.",
+    "line": 180
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "`./publish` refused on `selftest_bar_rule_tuning_numbers.py` (coverage judge). Checking whether that failure exists without my change.",
+    "line": 124
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Published `6f3ca6369f`. Now writing the Pyrelands hold line in its journal.",
+    "line": 141
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Dispatch spending ceiling",
+   "Misleading pipeline status",
+   "Tests-first status fix",
+   "Pyrelands launch hold",
+   "Second game routing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole incoming turn is a program-generated detached-builder launch brief.",
+   "line": 26
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "The owner wants to see whether ExplosiveKnockback \"can get there itself\": the PIPELINE must launch its blind cycle 5 and then in-game visit 4, not you.",
+    "line": 19
+   },
+   {
+    "who": "agent",
+    "text": "Cause found: ExplosiveKnockback is paused by the stage spend ceiling, not stalled by a bug.",
+    "line": 63
+   },
+   {
+    "who": "agent",
+    "text": "That wrong word is why six hours went by.",
+    "line": 180
+   }
+  ],
+  "project_state": "The pipeline status fix and Pyrelands hold were published, but ExplosiveKnockback remained blocked by an intentional spending ceiling, and automatic second-game visits were unsupported."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T00:49:57-0800",
+ "seconds": 902.3,
+ "state": "good"
+}

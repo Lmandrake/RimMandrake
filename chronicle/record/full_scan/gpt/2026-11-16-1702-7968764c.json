@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-16-1702-7968764c",
+ "record_path": "conversations/2026-11-16-1702-7968764c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T00:04:56-0800",
+   "seconds": 903.1,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "af89a8d2439a7eee17e5e40c954e67fed3c53077d059eb11ec5f383ce14c3888",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Pipeline fix green across all four maturation suites. Now pinning LeaningScrub's bars.md with the same function, then the preflight program.\",\n      \"line\": 148\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Preflight: 18 checks, 1 refusal (a built offline selftest red because a Pyrelands file it fingerprints changed since review: Stage 3 work). Planted-fault run: 18 of 18 refuse. Now filing items.\",\n      \"line\": 162\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"LeaningScrub 0.1.0 has passed Preflight (Stage 2) and moved to Offline build (Stage 3), landed as `c4fe2ae62a`. The steward item is closed and the ledger note is published (`4328d8ccb0`).\",\n      \"line\": 194\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"LeaningScrub preflight\",\n    \"Maturation stage advancement\",\n    \"Locked bar bookkeeping\",\n    \"Fault injection checks\",\n    \"Outstanding selftest failures\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is an automated maturation steward launch brief for a detached helper.\",\n    \"line\": 68\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Test red on the base as expected (1 failed, only the new check). Implementing the fix in `maturation.lock_bars`.\",\n      \"line\": 140\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"LeaningScrub 0.1.0 has passed Preflight (Stage 2) and moved to Offline build (Stage 3), landed as `c4fe2ae62a`. The steward item is closed and the ledger note is published (`4328d8ccb0`).\",\n      \"line\": 194\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"NEXT: the Dispatch tick launches Stage 3, where all 123 bars are not yet runnable because 81 of the 82 scene entry functions aren't written.\",\n      \"line\": 204\n    }\n  ],\n  \"project_state\": \"LeaningScrub advanced to offline build with preflight records published and a pipeline defect fixed, while selftest failures and 81 unwritten scene entry functions remained.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "328896dc139e0d8f4ed0453f336f98c0060fe40bb0a893cd507a1361a6aa2fb3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Pipeline fix green across all four maturation suites. Now pinning LeaningScrub's bars.md with the same function, then the preflight program.",
+    "line": 148
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Preflight: 18 checks, 1 refusal (a built offline selftest red because a Pyrelands file it fingerprints changed since review: Stage 3 work). Planted-fault run: 18 of 18 refuse. Now filing items.",
+    "line": 162
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "LeaningScrub 0.1.0 has passed Preflight (Stage 2) and moved to Offline build (Stage 3), landed as `c4fe2ae62a`. The steward item is closed and the ledger note is published (`4328d8ccb0`).",
+    "line": 194
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "LeaningScrub preflight",
+   "Maturation stage advancement",
+   "Locked bar bookkeeping",
+   "Fault injection checks",
+   "Outstanding selftest failures"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is an automated maturation steward launch brief for a detached helper.",
+   "line": 68
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Test red on the base as expected (1 failed, only the new check). Implementing the fix in `maturation.lock_bars`.",
+    "line": 140
+   },
+   {
+    "who": "agent",
+    "text": "LeaningScrub 0.1.0 has passed Preflight (Stage 2) and moved to Offline build (Stage 3), landed as `c4fe2ae62a`. The steward item is closed and the ledger note is published (`4328d8ccb0`).",
+    "line": 194
+   },
+   {
+    "who": "agent",
+    "text": "NEXT: the Dispatch tick launches Stage 3, where all 123 bars are not yet runnable because 81 of the 82 scene entry functions aren't written.",
+    "line": 204
+   }
+  ],
+  "project_state": "LeaningScrub advanced to offline build with preflight records published and a pipeline defect fixed, while selftest failures and 81 unwritten scene entry functions remained."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T00:04:56-0800",
+ "seconds": 903.1,
+ "state": "good"
+}
