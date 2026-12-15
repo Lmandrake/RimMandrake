@@ -164,3 +164,47 @@ and fresh reads) do change outcomes, but the judge loops lose about half their t
 ## 6. One error ends the trial
 
 ## 7. Everything else of this kind
+
+**Waits on a held game: the largest wall-time loss of live testing.** At least 39 run-hours in the week (272 calls
+in 89 runs, MEASURED lower bound from calls of 30 s or more that name a held game). The readers found: Ignition 445
+minutes over 6 runs (one run waited 225 minutes, saw nothing live and ended BLOCKED: "every free game was held by
+other runs"); ExplosiveKnockback 150 + 102 minutes, mostly for `sc_barrage_perf`, whose bar named Archmagi so a
+SteveDesktop reading was refused; Pyrelands 188 minutes (a game lost "by seconds") plus 36; FlowWorks 79;
+GimmeSomeSlack 58. Cause: `src/RimMandrake/rimflow/game_lock.py` has no wait or queue verb (its verbs are query,
+mine, give-back, take-back, keep, claim, release, run), so each run writes its own poll loop (`take_first_free.sh`,
+`wait_game.py`, `until` loops), and a game released for a moment goes to whichever poll wakes first. Smallest
+change: a `game_lock.py wait <run> --any` verb with a first-come queue, so a released game goes to the run that
+waited longest, and a run that holds no game ends its wait at a known time.
+
+**Two runs driving one visit.** Pyrelands: a duplicate driver ran 89 minutes and spent 993,000 tokens with no
+Pyrelands check, and a visit was opened by a 60-second race with no game loaded (43 minutes, 1.28 million tokens).
+ExplosiveKnockback: a duplicate visit run, closed 3 hours later because another run had done the visit. DirectSun:
+"A parallel steward run ended DirectSun visit 1 at 22:37 PST while I was driving it live" (about 53 minutes of live
+work and about 4.4 million tokens that counted for nothing, ESTIMATE). Five killed runs were killed by `pipe stop
+--kill` for a launch error or a duplicate launch by the Conductor (run records `ct_000055`, `ct_000061`, `ct_000062`,
+`ct_000954`, MEASURED). Cause: the visit's driver is decided in more than one place (the Maturation tick, the
+Conductor's launches and `left_open_continue.py`'s carry), and the lease is checked after the run starts.
+
+**Pipeline faults that start whole runs.** FlowWorks: four repair runs for pipeline faults (3.93 million tokens, 113
+minutes). ExplosiveKnockback: two form-refusal repair runs (1.36 million tokens, 50 minutes); one says "The real cost
+was a second Opus repair run (this one) for a fault already fixed". Ignition: four runs only refreshed
+`build_state.md` before a look (715,000 tokens, 19 minutes), and the gate names that repair itself ("the gate names
+its own repair (reread ... update build_state.md)"). A refresh that a gate can name is a script, not a run
+(`CLAUDE.md` §Wrap-up is a script, never a request).
+
+**Offline gates run while a held game sits idle.** GimmeSomeSlack: `proof_all` runs the offline C# gate first, 605,
+1,050, about 660, 940 and 582 seconds, with the game held and idle (about 64 minutes, MEASURED). A flag
+`--skip-offline` exists. The control rerun of UtilityCreatures (`design/RimMandrake/control_rerun_utilitycreatures_2026-12-14.md`)
+found that a new offline stage gate (`c7e479e279`, 2026-12-13) refused a mod that had passed, on its staging code.
+
+**Walk saves staged again and again.** FlowWorks: at least 17 stagings of 6 to 19 minutes each (MEASURED count);
+ExplosiveKnockback: at least 12 walk saves rebuilt (9 in one run, 96 minutes); GimmeSomeSlack 5; Ignition: about 25
+`walk_stage.py` calls, 12 NOT READY (98 minutes). Causes: a tuned or overlay setting taints the process and
+`walk_twins.py` refuses a tuned save; one failing walk member fails the whole rebuild.
+
+**The publish push lock.** Ignition: two publishes waited 69 and 76 minutes "queued behind about eight other
+publishers" (MEASURED in the transcripts).
+
+**Cleared in this section.** Making a run's clone: 2.3 hours in the week, median 23 s (MEASURED): small. Cache
+re-writes after a miss: section 2: small. A killed run's record keeps no session id, so its tokens cannot be read:
+14 killed runs, 38.6 wall-hours, tokens unknown (a gap in the record, `detached_helper.py`).
