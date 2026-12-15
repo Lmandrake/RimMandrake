@@ -5238,27 +5238,6 @@ def t_a_wait_returns_when_the_tick_waits_on_the_waiting_run():
 
 
 
-def t_a_game_wait_is_not_owed_for_its_own_live_row():
-    """`wait --for game` returned 'owed' (rc 5) at once, so it never waited: the Dispatch tick's row of the mod names the
-    waiting run as its live run (decision live, owed 'no exit block', waits_on that run) for the whole time a visit
-    driver waits for a game (2026-12-13, the Pyrelands visit 2 driver, every game held). What the tick waits on is the
-    run's game work, and that is what the run waits for a game to do. A look wait still returns owed on the same row
-    (the 2026-12-06 deadlock)."""
-    import mod_next as MN
-    me = "rm-detached-bench-x-2"
-    row = {"decision": "live", "owed": "no exit block", "waits_on": me,
-           "why": "%s is live on it (in-game visit 2); share: no game is free" % me}
-    reading = lambda: ({"at": time.time() + 600, "mods": {MOD: row}}, "reading.json", None)
-    db = os.path.join(tempfile.mkdtemp(dir=_TMP), "control.sqlite")
-    _CONTROL.init(db)
-    with patch.dict(os.environ, {"RM_CONTROL_DB": db, "RM_DETACHED_UNIT": me}), \
-            patch.object(MN, "tick_reading", reading), patch.object(RC, "free_game_for", lambda mod: None):
-        game_rc = RC.main(["wait", "--for", "game", "--mod", MOD, "--max-s", "0"])
-        look_rc = RC.main(["wait", "--for", "look", "--mod", MOD, "--max-s", "0"])
-    return ok(game_rc == 4 and look_rc == 5,
-              "a-game-wait-is-not-owed-for-its-own-live-row: game wait rc %s (want 4, still waiting), look wait rc %s "
-              "(want 5, owed)" % (game_rc, look_rc))
-
 # ---- Ticket 5: Spend on the card, slots & game release --------------------------------------------------------------
 def t_a_look_rides_on_its_runs_slot():
     load_cfg = {"machine_load_per_core": 1.0}
@@ -6054,36 +6033,26 @@ def t_a_bar_text_repair_record_refuses_a_changed_check_or_mod_file():
         bad, [src_why, chk_why, staged_why, no_old_why, choice_why, missing_why, ok_why]))
 
 
-def t_a_wait_for_a_game_reads_the_games():
-    """`wait --for game` returned only at its time limit: its ready test was `lambda: False` (2026-12-13, the Pyrelands
-    visit 2 driver slept 42 min and then again while ArchBig read FREE)."""
-    rows = lambda *st: (lambda: [dict(game=g, state=x, kept_for=k, pipe_hold=h) for g, x, k, h in st])
-    ok(RC.free_game_for("Pyrelands", rows(("a", "HELD", None, None), ("b", "HELD", None, None))) is None,
-       "wait for a game: every game held is not ready")
-    import game_names as GN     # b is ArchSmall on Archmagi and Steve2 on SteveDesktop: this machine's own name
-    ok(GN.show("b") in str(RC.free_game_for("Pyrelands", rows(("a", "HELD", None, None), ("b", "FREE", None, None)))),
-       "wait for a game: a free game is ready, and the line names it by the name a run takes it by (ArchSmall, not b)")
-    ok(RC.free_game_for("Pyrelands", rows(("a", "FREE", {"mod": "LeaningScrub", "until": 9e9}, None))) is None,
-       "wait for a game: a game kept for another mod's visit is not ready")
-    ok(RC.free_game_for("Pyrelands", rows(("a", "FREE", {"mod": "Pyrelands", "until": 9e9}, None))) is not None,
-       "wait for a game: a game kept for this mod is ready")
-    ok(RC.free_game_for("Pyrelands", rows(("a", "FREE", None, "his hold"))) is None,
-       "wait for a game: a game under a pipe hold is not ready")
-    ok(RC.free_game_for("Pyrelands", rows(("a", "UNKNOWN", None, None))) is None,
-       "wait for a game: a game that could not be read is not ready")
-
-    def broken():
-        raise RuntimeError("no lock path")
-    ok(RC.free_game_for("Pyrelands", broken) is None, "wait for a game: a query that raises is not ready, and does not end the wait")
-    out = RC.wait_for(lambda: RC.free_game_for("Pyrelands", rows(("a", "FREE", None, None))), what="game", max_s=3000,
-                      poll_s=60, clock=lambda: 0.0, sleeper=lambda s: None)
-    ok(out["status"] == "ready", "wait for a game: the wait returns ready at once beside a free game (%s)" % out["status"])
+def t_a_wait_for_a_game_is_the_games_own_queue():
+    """`wait --for game` read the games FREE and said "take it by name now": the run then raced every other poller for a
+    game that was free for a moment. A free game is claimed through `game_lock.py wait`, first come first served
+    (design/specs/2026-12-14-queued-game-wait/boundary.md); this command no longer offers it."""
+    import contextlib
+    import io
+    err = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(err):
+            RC.main(["wait", "--for", "game", "--max-s", "0"])
+        code = None
+    except SystemExit as e:
+        code = e.code
+    ok(code == 2, "a wait for a game by report_cards is refused: the one wait for a held game is game_lock.py wait (exit %s)" % code)
 
 
 def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()     # the cards' fixtures stand for a built mod; the mod-built cases: selftest_mod_built.py
-    tests = [t_a_wait_for_a_game_reads_the_games, t_completion_of_ignores_backward_moves, t_split_spend_by_cards_precomputes_intervals, t_read_states_caches_git_diff_per_commit, t_states_with_rereads_and_live_gate_avoid_redundant_reads,
+    tests = [t_a_wait_for_a_game_is_the_games_own_queue, t_completion_of_ignores_backward_moves, t_split_spend_by_cards_precomputes_intervals, t_read_states_caches_git_diff_per_commit, t_states_with_rereads_and_live_gate_avoid_redundant_reads,
              t_the_offline_stage_check_holds_the_offline_card_and_the_live_gate, t_run_acts_reads_non_holder_writer, t_ordinary_ticks_read_no_acts, t_later_card_segments_use_acts_with_empty_refusals, t_a_design_pass_never_hides_pipe_off, t_only_rejects_unknown_test_names,
              t_an_id_only_repair_does_not_hold_the_blind_look,
              t_bar_source_aliases_build_the_room, t_bar_source_labels_are_not_files,
@@ -6226,7 +6195,6 @@ def main(argv=None):
              t_a_full_context_is_not_a_stop,
              t_a_waiting_run_wakes_within_fifty_minutes,
              t_a_wait_returns_when_the_tick_waits_on_the_waiting_run,
-             t_a_game_wait_is_not_owed_for_its_own_live_row,
              t_a_look_rides_on_its_runs_slot,
              t_a_look_with_no_live_run_takes_the_mods_slot,
              t_a_card_mark_with_no_game_work_releases_the_game,

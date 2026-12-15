@@ -50,6 +50,7 @@ RESERVE_S = 1800  # budget: danger=a mod whose driver never starts keeps a game 
 # by whom and for what can be read afterwards (RIMMANDRAKE_ADD_STEVE3_AND_MEASURE_HELD_GAME_USE: the lock kept only its
 # current holder, and three days of holds could be rebuilt only as a lower bound). A heartbeat renewal writes nothing.
 HISTORY_SUFFIX = ".holds.jsonl"
+QUEUE_SUFFIX = ".queue"    # <lock>.queue/: the waiters for the game (game_wait.py); a directory that holds no ticket is removed
 # budget: danger=a history that grows with no bound fills the data root; ends no work: past it the file moves to .1 (one
 # old copy kept) and a new one starts. Evidence: a take and a release are ~400 bytes; 4 MB holds about 10,000 holds.
 HISTORY_MAX_BYTES = 4 * 1024 * 1024

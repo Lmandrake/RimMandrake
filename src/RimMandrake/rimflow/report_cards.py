@@ -1637,30 +1637,9 @@ def run_unit_segments(unit, clone, base_brief, run_session_fn, *, game_lock=None
     }
 
 
-def free_game_for(mod, query_all=None):
-    """-> a line naming the first game of this machine that a run of `mod` may take now, else None: the ready test of
-    `wait --for game`. A game is ready when its lock reads FREE, no pipe hold stands on it and no deploy kept it for
-    another mod's visit (game_lock.query). A game that could not be read, or a query that raises, is not ready and
-    never ends the wait. Before 2026-12-13 the ready test was `lambda: False`: the wait returned only at its time
-    limit, and a visit driver slept beside a free game."""
-    try:
-        if query_all is None:
-            import game_lock
-            query_all = game_lock.query_all
-        rows = query_all()
-    except Exception:       # noqa: BLE001  could not look: not ready, the wait goes on
-        return None
-    for r in rows or []:
-        kept = r.get("kept_for") or {}
-        if r.get("state") == "FREE" and not r.get("pipe_hold") and (not kept or kept.get("mod") == mod):
-            import game_names       # the name a run takes the game by (ArchBig), not the instance letter
-            return "game %s reads FREE for %s" % (game_names.show(r.get("game")), mod or "this run")
-    return None
-
-
 def wait_for(ready_fn, *, what="look", max_s=WAIT_WAKE_MAX_S, poll_s=5.0,
              clock=time.monotonic, sleeper=time.sleep, stop_check=None, owed_check=None):
-    """Foreground wait for a look or a free game. Always returns at latest WAIT_WAKE_MAX_S (50 min)
+    """Foreground wait for a look (a free game is `game_lock.py wait`, which queues and claims). Always returns at latest WAIT_WAKE_MAX_S (50 min)
     after start so the run's prompt cache stays warm, with 'still waiting' when not over. owed_check (tick_waits_on_check)
     returns a line when the Dispatch tick waits on the waiting run itself: the wait then returns 'owed' at once."""
     limit = min(float(max_s), float(WAIT_WAKE_MAX_S))
@@ -1905,8 +1884,8 @@ def main(argv=None):
                         "COULD NOT LOOK (2)")
     lg.add_argument("mod")
     lg.add_argument("--check", default=None, help="the check about to run: it must be in a scenario of the live plan")
-    wt = sub.add_parser("wait", help="wait up to 50 minutes for a look or a free game, keeping the cache warm")
-    wt.add_argument("--for", dest="what", choices=("look", "game"), default="look")
+    wt = sub.add_parser("wait", help="wait up to 50 minutes for a look, keeping the cache warm (a free game: game_lock.py wait)")
+    wt.add_argument("--for", dest="what", choices=("look",), default="look")
     wt.add_argument("--until-file", help="return ready once this path exists")
     wt.add_argument("--max-s", type=float, default=WAIT_WAKE_MAX_S)
     wt.add_argument("--poll-s", type=float, default=5.0)
@@ -1915,17 +1894,12 @@ def main(argv=None):
     if a.cmd == "wait":
         if a.until_file:
             ready = lambda: os.path.exists(a.until_file)
-        elif a.what == "game":
-            wmod = a.mod or os.environ.get("RM_CONTROL_MOD")
-            ready = lambda: free_game_for(wmod)
         else:
             ready = lambda: False
         unit = os.environ.get("RM_DETACHED_UNIT") or os.environ.get("RM_ROLE_UNIT")
-        # A game wait takes no owed check: while a driver waits for a game, the tick's row names it as the live run
-        # (its game work is owed), so the check returned 'owed' at once and the wait never waited (2026-12-13).
         out = wait_for(ready, what=a.what, max_s=a.max_s, poll_s=a.poll_s,
                        stop_check=unit_stop_check(unit) if unit else None,
-                       owed_check=tick_waits_on_check(unit, a.mod) if unit and a.what != "game" else None)
+                       owed_check=tick_waits_on_check(unit, a.mod) if unit else None)
         print(out["message"] + ((": %s; take it by name now" % out["result"])
                                 if out["status"] == "ready" and isinstance(out.get("result"), str) else ""))
         return {"ready": 0, "stop_ordered": 7, "owed": 5}.get(out["status"], 4)

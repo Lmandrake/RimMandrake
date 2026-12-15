@@ -288,7 +288,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 ### There are several live games; a busy game is not a reason to wait
 
-- Name ArchBig, ArchSmall, Steve1, Steve2, and Steve3 explicitly, send work to any free game, and never write "waiting for the live game". Full text: `design/RimMandrake/standing_rulings.md` §There are several live games; a busy game is not a reason to wait.
+- Name ArchBig, ArchSmall, Steve1, Steve2, and Steve3 explicitly, send work to any free game (`game_lock.py claim --any`), queue with `game_lock.py wait` when every game is held, and never write "waiting for the live game". Full text: `design/RimMandrake/standing_rulings.md` §There are several live games; a busy game is not a reason to wait.
 
 ### A saved test map stands until a reason changes it
 

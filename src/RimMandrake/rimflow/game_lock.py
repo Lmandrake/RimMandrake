@@ -15,6 +15,10 @@ an old-style release frees it.
     game_lock.py query   [ArchBig|ArchSmall|all] [--json]     who drives it, since when, for what; or FREE
     game_lock.py claim   ArchBig|ArchSmall --for "<what>" [--seat S] [--force WHY] [--flyer] [--despite-hold WHY]
                          [--with-owner "<his words>"]   (also on run: his sitting passes the pipe hold and a flight)
+    game_lock.py claim   --any [--list full|tier] [--machine archmagi|stevedesktop] --for "<what>"   the first free game
+                         of the five that can run the caller's list, on either machine; says which
+    game_lock.py wait    <Game>|--any --for "<what>" [--list ..] [--machine ..]   queue first come first served; returns
+                         once a game is free and claimed for the caller; no time limit (page 2026-12-14-queued-game-wait)
     game_lock.py release ArchBig|ArchSmall [--force WHY]      release what this process tree holds
     game_lock.py run     ArchBig|ArchSmall --for "<what>" [--seat S] [--despite-hold WHY] -- CMD [ARGS...]  hold for CMD's life
     game_lock.py mine    ArchBig|ArchSmall              0 this process drives it, 1 it does not, 2 could not look
@@ -56,6 +60,15 @@ try:
     from . import game_names
 except ImportError:
     import game_names  # noqa: E402
+
+
+def _wait():
+    """game_wait, imported when a game has a queue or a verb of it runs: a query of a game nobody waits for imports nothing."""
+    try:
+        from . import game_wait
+    except ImportError:
+        import game_wait
+    return game_wait
 
 
 def _host_guard():
@@ -326,6 +339,9 @@ def query(g, pipe=True, path=None):
             r.update(state="FREE", code=EX_FREE, note="its last holder (%s) is gone" % how)
     else:
         r.update(state="FREE", code=EX_FREE, generation=driver_lock._last_gen(path))
+    waiting = _wait().live_tickets(path) if os.path.isdir(path + driver_lock.QUEUE_SUFFIX) else []
+    if waiting:
+        r["waiting"] = [{"seat": t.get("seat"), "purpose": t.get("purpose"), "since": t.get("since")} for _i, t in waiting]
     kept = driver_lock.reservation(path)
     if kept and kept.get("attempt"):
         kept = driver_lock.run_keep(path, rec=kept)
@@ -392,6 +408,9 @@ def line(r):
     elif r.get("kept_for"):
         out += "; kept for %s's visit until %s (a deploy ended there)" % (
             r["kept_for"]["mod"], time.strftime("%H:%M %Z", time.localtime(r["kept_for"]["until"])))
+    if r.get("waiting"):
+        out += "; %d waiting, first come first served: %s" % (len(r["waiting"]), ", ".join(
+            "%s (%s)" % (w.get("seat"), w.get("purpose") or "?") for w in r["waiting"]))
     if r.get("cause") and st != "UNKNOWN":
         out += "; COULD NOT LOOK at his pipe hold: %s" % r["cause"]
     return out
@@ -454,7 +473,7 @@ def _admission(g, purpose, seat, flyer, despite, with_owner):
 
 
 def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=None, despite=None, with_owner=None,
-          for_mod=None):
+          for_mod=None, ticket=None):
     """Take game g for `identity` (default: this process tree's owner, the window or run; driver_lock.owner_pid).
     -> {ok, code, line, ...}. His rules are read, not re-invented: `pipe off game:<g>`, his OWNER hold (measured by
     host_guard's owner gate, owner_interaction), and a flyer's flight (never claimed but by him).
@@ -462,7 +481,9 @@ def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=No
     guards his look, and a flyer's flight, which is his act with him present; the words go on the lock's purpose. His
     OWNER lock, another live driver and an unreadable store still refuse.
     for_mod: the mod this take is for (else the run's RM_CONTROL_MOD): a game that a deploy kept for another mod's visit
-    is refused (driver_lock.reserve), as a held one is."""
+    is refused (driver_lock.reserve), as a held one is.
+    ticket: the id of this caller's own place in the game's wait queue (game_wait); a fresh take is refused while a live
+    ticket stands before it, or before a caller with none. `force` and a take-back (for_mod) pass the queue."""
     seat = (seat or default_seat()).upper()
     with_owner = with_owner.strip() if isinstance(with_owner, str) and with_owner.strip() else None
     if with_owner:
@@ -492,6 +513,13 @@ def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=No
     closed = machine_closed_text()   # a NEW take only: a run that already holds the game is not touched
     if closed:
         return _res(False, EX_HIS, g, "HIS HOLD: " + closed)
+    if not force and not for_mod:
+        first = _wait().ahead(path, ticket) if os.path.isdir(path + driver_lock.QUEUE_SUFFIX) else None
+        if first:
+            return _res(False, EX_HELD, g, "QUEUED: %s has waited for it since %s (%s); the queue is first come first "
+                        "served (`game_lock.py wait %s --for \"...\"` takes a place)" % (
+                            first.get("seat"), _local(first.get("since"))[0], first.get("purpose") or "?",
+                            game_names.show(g)))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     r = _host_guard().acquire(seat, purpose, force=force, identity=identity or driver_lock.my_identity(), path=path,
                               for_mod=for_mod)
@@ -930,12 +958,23 @@ def main(argv=None):
     kp.add_argument("--mod", default=None)
     kp.add_argument("--unkeep", action="store_true", help="drop that attempt's keep (its launch failed)")
     kp.add_argument("--json", action="store_true")
-    for name in ("claim", "release", "run"):
+    for name in ("claim", "release", "run", "wait"):
         s = sub.add_parser(name)
-        s.add_argument("game")
+        s.add_argument("game", nargs="?" if name in ("claim", "wait") else None)
         s.add_argument("--json", action="store_true")
         s.add_argument("--seat", default=None, help="the seat shown on the lock (default: RIMFLOW_SEAT, else BENCH)")
         s.add_argument("--force", default=None, help="break a live or unreadable lock; the reason is recorded")
+        if name in ("claim", "wait"):
+            s.add_argument("--any", action="store_true", help="the first free game of the five that can run the list")
+            s.add_argument("--list", dest="list_kind", choices=("full", "tier"), default="tier",
+                           help="the caller's mod list: full is ArchBig only; tier (default) any game, ArchBig last")
+            s.add_argument("--machine", choices=game_names.MACHINES, default=None, help="only this machine's games")
+        if name == "claim":
+            s.add_argument("--identity-json", dest="identity_json", default=None, help=argparse.SUPPRESS)
+        if name == "wait":
+            s.add_argument("--poll", type=float, default=_wait().POLL_S, help="seconds between looks at this machine's games")
+            s.add_argument("--far-poll", dest="far_poll", type=float, default=_wait().FAR_POLL_S,
+                           help="seconds between looks at the other machine's games (one ssh)")
         if name != "release":
             s.add_argument("--for", dest="purpose", required=True)
             s.add_argument("--flyer", action="store_true", help="the work flies a flyer: his act only")
@@ -950,6 +989,19 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd == "query":
         return _query_main([a.game] + (["--json"] if a.json else []))
+    if a.cmd in ("claim", "wait"):
+        if bool(a.any) == bool(a.game):
+            ap.error("%s takes one game or --any" % a.cmd)
+        if a.any or a.cmd == "wait":
+            if a.cmd == "claim":
+                r = _wait().claim_any(a.purpose, seat=a.seat, list_kind=a.list_kind, machine=a.machine,
+                                        flyer=a.flyer, despite=a.despite, with_owner=a.with_owner)
+            else:
+                r = _wait().wait(a.purpose, seat=a.seat, only=a.game, list_kind=a.list_kind, machine=a.machine,
+                                   flyer=a.flyer, despite=a.despite, with_owner=a.with_owner, poll_s=a.poll,
+                                   far_poll_s=a.far_poll)
+            _emit(r, a.json)
+            return r["code"]
     try:
         check_game(a.game)
     except ValueError as e:     # an unknown name is refused by name, never read as a default game
@@ -960,7 +1012,8 @@ def main(argv=None):
         print(text)
         return code
     if a.cmd == "claim":
-        r = claim(a.game, a.purpose, seat=a.seat, force=a.force, flyer=a.flyer, despite=a.despite, with_owner=a.with_owner)
+        r = claim(a.game, a.purpose, seat=a.seat, force=a.force, flyer=a.flyer, despite=a.despite, with_owner=a.with_owner,
+                  identity=json.loads(a.identity_json) if a.identity_json else None)
         _emit(r, a.json)
         return r["code"]
     if a.cmd == "release":

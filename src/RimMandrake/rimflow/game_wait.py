@@ -1,0 +1,376 @@
+#!/usr/bin/env python3
+"""game_wait.py - take any free game, or queue for one: `game_lock.py claim --any` and `game_lock.py wait`.
+
+    game_lock.py claim --any [--list full|tier] [--machine archmagi|stevedesktop] --for "<what>" [--seat S]
+    game_lock.py wait   <Game>|--any [same flags] [--poll S] [--far-poll S]
+
+`claim --any` takes the first free game of ArchBig, ArchSmall, Steve1, Steve2, Steve3 that can run the caller's mod
+list, on either machine, and says which. `wait` does the same but queues the caller when none is free, first come
+first served, and returns the moment a game is free and claimed for the caller. It has no time limit and the caller
+writes no loop. The queue is a directory of ticket files beside each game's lock (`<lock>.queue/`), one ticket per
+local game that the waiter wants, written by the wait process and live while that process lives; a waiter that dies is
+skipped. `game_lock.claim` refuses a fresh take of a game that a live ticket waits for (exit 75, "QUEUED"), unless the
+claim is the waiter's own, or `--force`, or a `take-back` of a given-back game.
+
+Order of choice for a small-list caller: this machine's games, then the other machine's, ArchBig last (the one game
+that holds the full list). `--list full` offers ArchBig only. A game of the other machine is reached over ssh through
+that machine's own `game_lock.py`, so its own queue and its own closure of the machine apply there.
+
+Exit codes are game_lock's: 0 claimed, 75 every wanted game held (claim --any only), 3 his hold, 2 could not look.
+Page: design/specs/2026-12-14-queued-game-wait/boundary.md. Tests: selftest_game_wait.py.
+"""
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UTILS = os.path.join(os.path.dirname(HERE), "Utils")
+for _p in (HERE, UTILS):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+try:
+    from . import driver_lock, game_names
+except ImportError:
+    import driver_lock  # noqa: E402
+    import game_names  # noqa: E402
+
+FULL_LIST_GAMES = ("ArchBig",)      # the game of the full mod list (game_names.GAMES); the others hold tier lists
+POLL_S = 2.0                        # this machine's locks are read in ~40 ms (boundary page); a freed game is taken in 2 s
+FAR_POLL_S = 20.0                   # one ssh reads and claims the other machine's games; measured 0.34 s per call
+# budget: danger=a hung ssh stalls the wait loop, so this machine's freed game would go untaken; measured 0.34 s per call;
+# ends no wait: a timed-out call reads COULD NOT LOOK for the far games and the loop goes on
+FAR_CALL_TIMEOUT_S = 60
+BEAT_S = 600.0                      # a line on stderr that the wait still goes on (a caller's output stays alive)
+FAR = {"archmagi": ("ARCHMAGI_WSL", "mandrake@archmagi-wsl", "~/rm/bench"),
+       "stevedesktop": ("STEVE_WSL", "mandrake@stevedesktop-wsl", "~/rm/runner")}
+FAR_ENV_FILE = "infrastructure/stevedesktop/testcentre_env.sh"
+
+
+def _gl():
+    try:
+        from . import game_lock
+    except ImportError:
+        import game_lock
+    return game_lock
+
+
+# --- the queue: ticket files beside a game's lock -----------------------------------------------------------------
+def queue_dir(lock_path):
+    return lock_path + driver_lock.QUEUE_SUFFIX
+
+
+def _alive(rec):
+    """A ticket is live while its wait process lives (same pid and start). A process that cannot be inspected is not
+    live: the cost of that mistake is one lost place in a line, never a held game."""
+    try:
+        return driver_lock.process_alive(rec.get("identity") or {}) is True
+    except Exception:       # noqa: BLE001
+        return False
+
+
+def _read_ticket(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            rec = json.load(f)
+        return rec if isinstance(rec, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def live_tickets(lock_path):
+    """-> [(ticket id, record)] of the live waiters for the game whose lock is `lock_path`, first come first. A ticket
+    whose process is gone is removed here. A game with no queue directory has none."""
+    if not lock_path:
+        return []
+    d = queue_dir(lock_path)
+    try:
+        names = sorted(n for n in os.listdir(d) if n.endswith(".json") and not n.startswith("."))
+    except OSError:
+        return []
+    out = []
+    for n in names:
+        p = os.path.join(d, n)
+        rec = _read_ticket(p)
+        if rec is not None and _alive(rec):
+            out.append((n[:-5], rec))
+        elif rec is not None:
+            try:
+                os.unlink(p)
+            except OSError:
+                pass
+    return out
+
+
+def ahead(lock_path, mine=None):
+    """-> the record of the first live ticket that stands before `mine` (every live ticket, when `mine` is None), or None."""
+    for tid, rec in live_tickets(lock_path):
+        if mine is not None and tid >= mine:
+            return None
+        if tid != mine:
+            return dict(rec, id=tid)
+    return None
+
+
+def _ticket_id():
+    return "%020d-%d" % (time.time_ns(), os.getpid())
+
+
+def enqueue(lock_path, tid, rec):
+    d = queue_dir(lock_path)
+    for _try in (1, 2):          # the last waiter to leave removes the empty directory: a ticket written then retries once
+        os.makedirs(d, exist_ok=True)
+        tmp = os.path.join(d, ".%s.tmp" % tid)
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(rec, f)
+            os.replace(tmp, os.path.join(d, tid + ".json"))
+            return
+        except FileNotFoundError:
+            if _try == 2:
+                raise
+
+
+def leave(lock_path, tid):
+    d = queue_dir(lock_path)
+    try:
+        os.unlink(os.path.join(d, tid + ".json"))
+    except OSError:
+        pass
+    try:
+        os.rmdir(d)              # only an empty directory goes: a query of a game nobody waits for then reads nothing
+    except OSError:
+        pass
+
+
+# --- which games a caller may take --------------------------------------------------------------------------------
+def resolve(text):
+    """A game as typed (any of the five names, a key, a letter of this machine) -> (name, machine, letter)."""
+    k = game_names.key(text) if not (len(str(text).strip()) == 1 and str(text).strip().isalpha()) else \
+        "%s.%s" % (game_names.machine(), str(text).strip().lower())
+    k = game_names._norm_key(k)
+    for n, kk, m, letter in game_names.GAMES:
+        if kk == k:
+            return n, m, letter
+    raise game_names.GameNameError("no game %r (games: %s)" % (text, game_names.known()))
+
+
+def wanted(list_kind="tier", machine=None, only=None):
+    """-> [(name, machine, letter)] a caller may take, in order of choice: this machine's tier games, the other
+    machine's, then the full-list game. `only` names one game (a `wait <Game>`)."""
+    if only:
+        return [resolve(only)]
+    here = game_names.machine()
+    rows = [(n, m, l) for n, _k, m, l in game_names.GAMES if not machine or m == machine]
+    if list_kind == "full":
+        return [r for r in rows if r[0] in FULL_LIST_GAMES]
+    rest = sorted((r for r in rows if r[0] not in FULL_LIST_GAMES), key=lambda r: r[1] != here)   # stable
+    return rest + [r for r in rows if r[0] in FULL_LIST_GAMES]
+
+
+# --- the other machine --------------------------------------------------------------------------------------------
+def _far_cmd(machine, tail):
+    import shlex
+    envvar, target, clone = FAR[machine]
+    clone = os.environ.get("RM_FAR_CLONE_%s" % machine.upper()) or clone
+    cd = ("~/" + shlex.quote(clone[2:])) if clone.startswith("~/") else shlex.quote(clone)
+    # the far clone's own environment file names its instances (SteveDesktop's), as host_guard.remote_argv does
+    cmd = "cd %s && if test -f %s; then unset RM_INSTANCES_ROOT; . %s; fi; %s" % (cd, FAR_ENV_FILE, FAR_ENV_FILE, tail)
+    prefix = os.environ.get("RM_FAR_SSH")
+    if prefix:                           # tests: a stub that runs the command in a far box instead of ssh
+        return shlex.split(prefix) + [machine, cmd]
+    return ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "LogLevel=ERROR",
+            os.environ.get(envvar) or target, cmd]
+
+
+def far_claims(machine, games, purpose, seat, ident, with_owner=None, despite=None):
+    """Claim, in order, the first free of `games` (names on `machine`) through that machine's own game_lock.py.
+    -> [{game, ok, code, line}] one per game tried; the last has ok True when one was taken. Games that could not be
+    looked at (ssh failed, no answer) carry code 2: never free."""
+    import shlex
+    flags = ""
+    if with_owner:
+        flags += " --with-owner %s" % shlex.quote(with_owner)
+    if despite:
+        flags += " --despite-hold %s" % shlex.quote(despite)
+    one = ("python3 src/RimMandrake/rimflow/game_lock.py claim %%s --for %s --seat %s --identity-json %s --json%s"
+           % (shlex.quote(purpose), shlex.quote(seat), shlex.quote(json.dumps(ident)), flags))
+    tail = "for g in %s; do " % " ".join(shlex.quote(g) for g in games) + (one % '"$g"') + \
+           "; if [ $? -eq 0 ]; then break; fi; done; true"
+    try:
+        p = subprocess.run(_far_cmd(machine, tail), capture_output=True, text=True, timeout=FAR_CALL_TIMEOUT_S)
+    except subprocess.TimeoutExpired:
+        cause = "ssh to %s gave no answer in %d s" % (machine, FAR_CALL_TIMEOUT_S)
+        return [dict(game=g, ok=False, code=2, line="%s: COULD NOT LOOK: %s" % (g, cause)) for g in games]
+    except OSError as e:
+        return [dict(game=g, ok=False, code=2, line="%s: COULD NOT LOOK: %s" % (g, e)) for g in games]
+    out = []
+    for ln in p.stdout.splitlines():
+        try:
+            d = json.loads(ln)
+        except ValueError:
+            continue
+        if isinstance(d, dict) and "ok" in d:
+            out.append(d)
+    if not out:
+        cause = (p.stderr or p.stdout or "no answer").strip().splitlines()[-1:] or ["no answer"]
+        return [dict(game=g, ok=False, code=2, line="%s: COULD NOT LOOK: %s (ssh exit %s)" % (g, cause[0][:200], p.returncode))
+                for g in games]
+    for g, d in zip(games, out):         # the far side answers by letter, in the order asked
+        d["game"] = g
+    return out
+
+
+# --- one pass over the wanted games -------------------------------------------------------------------------------
+def _local_attempt(gl, row, purpose, seat, flyer, despite, with_owner, tid):
+    name, _m, letter = row
+    r = gl.claim(letter, purpose, seat=seat, flyer=flyer, despite=despite, with_owner=with_owner, ticket=tid)
+    return dict(game=name, machine=game_names.machine(), ok=r["ok"], code=r["code"], line=r["line"],
+                generation=r.get("generation"), reentrant=r.get("reentrant"))
+
+
+def attempt(rows, purpose, seat, flyer=False, despite=None, with_owner=None, tid=None, far=True, ident=None):
+    """One pass: claim the first wanted game that is free. -> (taken or None, [every game's answer])."""
+    gl = _gl()
+    here = game_names.machine()
+    tried = []
+    far_rows = [r for r in rows if r[1] != here]
+    for row in rows:
+        if row[1] != here:
+            continue
+        a = _local_attempt(gl, row, purpose, seat, flyer, despite, with_owner, tid)
+        tried.append(a)
+        if a["ok"]:
+            return a, tried
+        # a local game that frees later is taken on a later pass; a far one is tried after every local game
+    if far and far_rows:
+        for machine in dict.fromkeys(r[1] for r in far_rows):
+            names = [r[0] for r in far_rows if r[1] == machine]
+            for a in far_claims(machine, names, purpose, seat, ident or driver_lock.my_identity(),
+                                with_owner=with_owner, despite=despite):
+                a = dict(a, machine=machine)
+                tried.append(a)
+                if a.get("ok"):
+                    a["line"] = ("%s (on %s): %s; the lock lives there on your identity and lives on its heartbeat (45 min): "
+                                 "`claim` it again to refresh, release it with `python3 src/RimMandrake/rimflow/cli.py "
+                                 "bridge release --host %s`" % (a["game"], machine, a.get("line", "CLAIMED"), a["game"]))
+                    return a, tried
+    return None, tried
+
+
+def refusal_code(tried):
+    """-> 75 when any wanted game is held, else 3 when his hold stops a game, else 2 (could not look, or none wanted)."""
+    codes = [a.get("code") for a in tried]
+    if 75 in codes:
+        return 75
+    if 3 in codes:
+        return 3
+    return 2
+
+
+def _summary(tried):
+    return "\n".join("  " + str(a.get("line")) for a in tried) if tried else "  no game matches the list and machine asked for"
+
+
+# --- the verbs ------------------------------------------------------------------------------------------------------
+def _flight_refusal(gl, purpose, seat, flyer, with_owner):
+    if (flyer or gl.flight_purpose(purpose)) and seat != "OWNER" and not with_owner:
+        return "HIS HOLD: a flyer's flight is his act, never claimed or waited for without him present"
+    return None
+
+
+def claim_any(purpose, seat=None, list_kind="tier", machine=None, flyer=False, despite=None, with_owner=None,
+              identity=None):
+    """`claim --any`. -> {ok, code, game, machine, line}."""
+    gl = _gl()
+    seat = (seat or gl.default_seat()).upper()
+    why = _flight_refusal(gl, purpose, seat, flyer, with_owner)
+    if why:
+        return dict(ok=False, code=gl.EX_HIS, game=None, machine=None, line=why)
+    rows = wanted(list_kind, machine)
+    got, tried = attempt(rows, purpose, seat, flyer, despite, with_owner, ident=identity)
+    if got:
+        return dict(got, tried=tried)
+    code = refusal_code(tried)
+    word = {75: "EVERY WANTED GAME IS HELD", 3: "HIS HOLD", 2: "COULD NOT LOOK"}[code]
+    return dict(ok=False, code=code, game=None, machine=None, tried=tried,
+                line="%s (list %s%s):\n%s" % (word, list_kind, ", " + machine if machine else "", _summary(tried)))
+
+
+def _identity_of_waiter():
+    import host_guard
+    return host_guard.self_identity()
+
+
+def wait(purpose, seat=None, only=None, list_kind="tier", machine=None, flyer=False, despite=None, with_owner=None,
+         poll_s=POLL_S, far_poll_s=FAR_POLL_S, say=None, identity=None):
+    """`wait`. Queues, then claims the first wanted game that is free for this caller, the moment one is. No time limit:
+    the wait ends with a claim, with his hold on a flight, with a first look at nothing, or with the process."""
+    gl = _gl()
+    say = say or (lambda s: (sys.stderr.write(s + "\n"), sys.stderr.flush()))
+    seat = (seat or gl.default_seat()).upper()
+    why = _flight_refusal(gl, purpose, seat, flyer, with_owner)
+    if why:
+        return dict(ok=False, code=gl.EX_HIS, game=None, machine=None, line=why)
+    try:
+        rows = wanted(list_kind, machine, only)
+    except (ValueError, game_names.GameNameError) as e:
+        return dict(ok=False, code=gl.EX_BLIND, game=None, machine=None, line="REFUSED: %s" % e)
+    if not rows:
+        return dict(ok=False, code=gl.EX_BLIND, game=None, machine=None,
+                    line="COULD NOT LOOK: no game matches the list and machine asked for")
+    here = game_names.machine()
+    tid = _ticket_id()
+    me = _identity_of_waiter()
+    rec = {"identity": me, "seat": seat, "purpose": purpose, "mod": os.environ.get("RM_CONTROL_MOD"),
+           "since": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "games": [r[0] for r in rows]}
+    paths = {}
+    for name, m, letter in rows:
+        if m == here:
+            try:
+                paths[name] = gl.lock_path(letter)
+            except Exception:       # noqa: BLE001  (a game with no lock path is read COULD NOT LOOK by the claim)
+                paths[name] = None
+    olds = {}
+
+    def stop(signum, _frame):
+        raise SystemExit(128 + signum)
+
+    for s in (signal.SIGTERM, signal.SIGINT, getattr(signal, "SIGHUP", signal.SIGTERM)):
+        olds[s] = signal.signal(s, stop)
+    started = time.time()
+    try:
+        for name, p in paths.items():
+            if p:
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                enqueue(p, tid, rec)
+        next_far, last_beat, last_ahead, first = 0.0, time.time(), None, True
+        while True:
+            do_far = time.time() >= next_far
+            got, tried = attempt(rows, purpose, seat, flyer, despite, with_owner, tid, far=do_far, ident=identity)
+            if do_far:
+                next_far = time.time() + far_poll_s
+            if got:
+                got["waited_s"] = round(time.time() - started)
+                got["tried"] = tried
+                return got
+            code = refusal_code(tried)
+            if first and tried and all(a.get("code") == gl.EX_BLIND for a in tried):
+                return dict(ok=False, code=gl.EX_BLIND, game=None, machine=None, tried=tried,
+                            line="COULD NOT LOOK (nothing to wait for):\n%s" % _summary(tried))
+            n_ahead = min([len(live_tickets(p)) - 1 for p in paths.values() if p] or [0])
+            if first or n_ahead != last_ahead or time.time() - last_beat >= BEAT_S:
+                say("QUEUED for %s; %d ahead of you; %d min so far. Each game now:\n%s" % (
+                    ", ".join(r[0] for r in rows), max(n_ahead, 0), (time.time() - started) // 60, _summary(tried)))
+                last_beat, last_ahead = time.time(), n_ahead
+            first = False
+            time.sleep(poll_s)
+    finally:
+        for p in paths.values():
+            if p:
+                leave(p, tid)
+        for s, h in olds.items():
+            signal.signal(s, h)

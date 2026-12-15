@@ -1,0 +1,111 @@
+# BOUNDARY: one queued wait for a held game, and a take of any free game, Design Version 0.1.0
+
+Line: `RIMMANDRAKE_ADD_ONE_QUEUED_WAIT_AND_A_TAKE_ANY_FREE`, written 2026-12-14, from finding 10 of
+`design/RimMandrake/waste_scan_2026-12-14.md` (waits for a held game: at least 272 calls in 89 runs, at least 39 hours
+of wall time in one week, MEASURED lower bound). `game_lock.py` had no wait or queue verb, so each run wrote its own poll
+loop (`take_first_free.sh`, `wait_game.py`, `until` loops) and a game freed for a moment went to whichever poll woke first.
+
+Code: `src/RimMandrake/rimflow/game_wait.py` (all of it), `src/RimMandrake/rimflow/game_lock.py` (`claim`'s `ticket` and its
+queue check, the verbs `claim --any` and `wait`, the waiters line of `query`), `src/RimMandrake/rimflow/driver_lock.py`
+(`QUEUE_SUFFIX`). Tests: `src/RimMandrake/rimflow/selftest_game_wait.py`, each `t_` function one promise by name. The rest
+of `game_lock.py` keeps `design/specs/2026-11-21-one-game-lock/boundary.md`.
+
+Offline simulation: yes. Each promise is a state of files (locks, ticket files) and of processes, so the tests run the real
+verbs on throwaway locks with real sleeping holders; the other machine is a second throwaway box behind a stub that
+replaces ssh (`RM_FAR_SSH`). Only the live reading below shows ssh and the real other machine.
+
+## The two commands
+
+    python3 src/RimMandrake/rimflow/game_lock.py claim --any [--list full|tier] [--machine archmagi|stevedesktop] --for "<what>"
+    python3 src/RimMandrake/rimflow/game_lock.py wait   <Game> | --any [same flags] --for "<what>" [--poll S] [--far-poll S]
+
+`claim --any` takes the first free game that can run the caller's list and says which (`ArchSmall: CLAIMED ...`, or
+`Steve1 (on stevedesktop): CLAIMED ...`). Order for a tier-list caller: this machine's games, the other machine's, ArchBig
+last, so the one game of the full list stays free for callers that need it. `--list full` offers ArchBig only;
+`--machine` keeps one machine's games (a bar that names a machine, as ExplosiveKnockback's `sc_barrage_perf` named
+Archmagi). Every game refused: exit 75 and one line per game.
+
+`wait` is `claim --any` or `claim <Game>` that queues. It returns exit 0 the moment a wanted game is free and claimed for
+the caller (the claim is the caller's, as `claim` makes it: the nearest `claude`/`codex` ancestor or `RM_DRIVER_PID`), and
+prints that line. It has no time limit and no flag for one. The caller writes no loop. Progress lines go to stderr
+(on start, when the number ahead changes, and every 10 min).
+
+## How the queue works
+
+Each local game's lock has a directory beside it, `<lock>.queue/`. `wait` writes one ticket file (`<ns clock>-<pid>.json`,
+holding its identity, seat, purpose and mod) into the directory of each local game it wants, and removes them when it ends
+by a claim, a signal or an error. A ticket is live while its wait process lives (`driver_lock.process_alive`); a dead
+waiter's ticket is skipped and its file removed by the next reader. A queue directory with no ticket is removed.
+
+`game_lock.claim` of a fresh take refuses with `QUEUED` (exit 75) while a live ticket stands before the caller's own, or
+when the caller has none. So a freed game goes to the longest waiter, never to a caller that polls at the right second.
+Not refused: a re-entrant claim, `--force`, and `take-back` (a `for_mod` claim: a given-back game's reservation is the
+caller's own). `query` names the waiters of a held game.
+
+A game of the other machine is reached through that machine's own `game_lock.py` over ssh (one call reads and claims all of
+its wanted games, every `--far-poll` seconds, 20 s default; measured 0.34 s per call), so its own queue, its closure of
+the machine and its own locks decide there. A far claim holds the lock on the caller's identity, which the far machine
+cannot inspect: it lives on its heartbeat (45 min, as `rimflow bridge take --host` does); release it with
+`rimflow bridge release --host <Game>`. The far clone is `~/rm/runner` on SteveDesktop and `~/rm/bench` on Archmagi
+(`RM_FAR_CLONE_<MACHINE>` overrides; `STEVE_WSL` / `ARCHMAGI_WSL` the ssh target).
+
+## ACCEPTS (the only inputs this is built for)
+
+- **a-game-name-of-the-five.** `ArchBig`, `ArchSmall`, `Steve1`, `Steve2`, `Steve3` in any letter case, or an old key.
+- **a-lock-per-local-game.** This machine's games, each with a driver lock (`game_lock.lock_path`).
+- **an-ssh-door-to-the-other-machine.** `ssh mandrake@<machine>-wsl` with a clone that has this `game_lock.py` (the
+  `--identity-json` flag of `claim`).
+
+## DOES NOT SURVIVE (not promised)
+
+- **a-queue-across-machines.** The queue is per machine. A waiter on SteveDesktop who takes an Archmagi game goes through
+  Archmagi's queue as a plain claimer, so it stands behind Archmagi's own waiters; two machines' waiters for one game are not
+  ordered by who came first. (A shared queue needs a home both machines write; not built.)
+- **a-door-that-does-not-ask-the-queue.** `rimflow bridge take`, `host_guard.py take` and `driver_lock.acquire` do not read
+  the queue; `game_lock.claim` does, and so do `run`, `claim --any` and `wait`, which call it.
+- **a-waiter-that-cannot-be-inspected.** A waiter run by Windows `python.exe` reads as not live, so its ticket is skipped.
+- **a-live-waiter-that-wants-a-game-for-ever.** A live `wait <Game>` for a game that is held for days keeps its ticket, and a
+  plain claim of that game is refused `QUEUED` the whole time it stands free for a moment; that waiter takes it within one poll.
+- **a-far-game-seen-through-a-dead-ssh.** It reads COULD NOT LOOK, never free; the wait goes on with the local games.
+
+## PROMISES (each one is owed a test of the same name)
+
+- **claim-any-takes-the-first-free-game-and-says-which.** (`t_claim_any_takes_the_first_free_game_and_says_which`)
+- **a-full-list-caller-is-offered-only-the-full-list-game.**
+- **claim-any-reaches-a-game-of-the-other-machine.**
+- **a-far-machine-that-cannot-be-reached-is-could-not-look-never-free.**
+- **wait-returns-the-moment-a-game-is-free.** It claims for the caller, leaves no ticket, has no time limit.
+- **the-queue-is-first-come-first-served.** A plain claim in the gap is refused `QUEUED`; the first waiter gets the game.
+- **a-dead-waiter-is-skipped.** Its ticket never blocks a claim and is swept.
+- **a-waiter-that-is-stopped-leaves-no-ticket.**
+- **wait-takes-a-game-of-the-other-machine-when-this-machines-are-held.**
+- **wait-ends-at-once-when-it-can-look-at-nothing.** Exit 2 by name on the first look; nothing to wait for.
+- **wait-refuses-a-flyers-flight-at-once.** Exit 3: a flight purpose is never claimed, so it is never waited for.
+- **take-back-passes-the-queue.**
+- **the-ticket-names-who-waits.** The ticket holds purpose, seat and the wait process's identity; `query` shows it.
+- A query of a game nobody waits for imports and reads nothing more than before (`selftest_game_lock.py`, the query-work case).
+
+## What the other machine's free game would have saved
+
+Question: of the 39 hours that runs spent waiting for a held game in the week 2026-12-07 to 2026-12-14, how many would a free
+game on the other machine have ended? Answer: **about 30%, about 12 of the 39 hours (ESTIMATE, from 21 hours of hold history).**
+
+Method (`scripts/other_machine_share.py` over the five games' `DRIVER_LOCK.json.holds.jsonl`, which exist only since
+2026-12-13 5:44 PM; the common window is 2026-12-13 7:43 PM to 2026-12-14 4:53 PM, 21.2 h, MEASURED):
+- A run waits exactly while every game of its own machine is held. Those hours: SteveDesktop's three games 10.8 h of the
+  window, Archmagi's two 13.4 h.
+- Within them, the share of time that at least one game of the other machine was free: **21%** for a waiter on SteveDesktop
+  (2.3 h of 10.8; 2.0 h when only tier-list games count), **36%** for one on Archmagi (4.8 h of 13.4).
+- The scan's waits by machine (calls of 30 s or more that name a held game, `long_S.json` 17.5 h on SteveDesktop, `long_A.json`
+  26.9 h on Archmagi) weight the two: (17.5 x 21% + 26.9 x 36%) / 44.4 = 30%. Applied to the scan's 39 hours that is about 12 h.
+
+What this leaves out: the hold history is a lower bound and covers a day, not the week; a run that needs a named game (a bar
+that names Archmagi, a full-list check) cannot use the other machine's free game, so 30% is an upper bound for those runs;
+the scan's own count of 39 h is a lower bound. The other 70% (about 27 h) is the cost of every game being held: the queue
+does not shorten it, but it ends the runs that lost a freed game to a faster poller and the run-by-run hand-written loops.
+The live reading `game_lock.py query all` on 2026-12-14 at about 4:50 PM showed Steve1, Steve2 and Steve3 held by the user's sitting
+staging, so the Archmagi games were the only other choice then.
+
+## Live reading
+
+`claim --any` and `wait` were run against the real games on 2026-12-14; the result is on the line's close.
