@@ -46,6 +46,16 @@ PROVIDER_MOVE = re.compile(
     r"sent|send|sending|handed|routed|switched)\b[^.;\n]{0,40}?\b(?:to|on|onto)\s+(gemini|codex)\b",
     re.I,
 )
+# An off whose words name a wait on HIM (an interactive design pass, his walk, his pick): no act of the Conductor clears
+# it, so it is listed under what only he can give, never an off_ready finding. Danger: at 9:27 AM PST 2026-12-15 the check
+# woke the Conductor to switch ColdStorage on while its off said "needs interactive design pass with user"
+# (RIMMANDRAKE_IDLE_ASSETS_CHECK_PY_FORM_ERROR_9_27_AM). Read only on an off that carries his words (`said`).
+HIS_WAIT = re.compile(
+    r"\binteractive\b[^.;\n]{0,40}?\b(?:pass|session|sitting|review|walk)\b"
+    r"|\b(?:his|the (?:user|owner)'s)\s+(?:walk|pick|look|sitting|answer|choice|design pass)\b"
+    r"|\bwait(?:s|ing)?\s+(?:on|for)\s+(?:him|the (?:user|owner))\b",
+    re.I,
+)
 CONV_LINE = re.compile(r"^([A-Za-z0-9_]+)\s+Stage\s+(3|4\+5|6)\s+\([^)]+\)\s+DIVERGING\b")
 
 
@@ -273,9 +283,11 @@ def _open_build_ticket_for_mod(mod, items):
 
 def findings(src, now):
     """-> {"findings": [finding], "blind": [(source, cause)], "quiet": why or None}. Pure over `src` (the readers'
-    answers; see read_sources). A finding: key, kind, subject, sources, idle, waits, act, line."""
+    answers; see read_sources). A finding: key, kind, subject, sources, idle, waits, act, line. "his": the offs that wait
+    on him (HIS_WAIT), each kind, subject, line: listed under what only he can give, never a finding, never posted."""
     S = _Src(src, now)
     out = []
+    his_waits = []
     account = S.get("account")
     if isinstance(account, (list, tuple)) and len(account) == 2 and not account[0]:
         return {"findings": [], "blind": S.blind, "quiet": "the account gate refuses, so no work could start "
@@ -379,6 +391,14 @@ def findings(src, now):
             if ok:
                 if _live_whole_job_for_mod(short, live_whole_jobs, world_items) is not None:
                     continue
+                wait = HIS_WAIT.search("%s %s" % (s.get("said") or "", s.get("why") or "")) if s.get("said") else None
+                if wait:
+                    his_waits.append({"kind": "waits_on_him", "subject": scope, "line": (
+                        "waits_on_him %s: only he can give %s; the off (act %s: %s) carries his words: “%s”. Its "
+                        "readiness list reads READY (%s); this is not an idle asset, and no act of the Conductor's "
+                        "clears it" % (scope, wait.group(0), s.get("act"), _one(s.get("why"), 200),
+                                       _one(s.get("said"), 300), reading))})
+                    continue
                 unm = (" Whole-job runs: UNMEASURED (%s)." % wj_unread) if wj_unread else ""
                 prov = _moved_provider(s)
                 if prov:
@@ -436,7 +456,7 @@ def findings(src, now):
                          "`rimflow show %s`, then do the act or name its new wait" % it.id)
             f["key"] = "owed_fired:%s:%s" % (it.id, wu)
             out.append(f)
-    return {"findings": out, "blind": S.blind, "quiet": None}
+    return {"findings": out, "blind": S.blind, "quiet": None, "his": his_waits}
 
 
 def verdict_lines(res):
@@ -444,6 +464,7 @@ def verdict_lines(res):
     if res.get("failed"):
         return ["FAILED: the check itself broke (%s)" % res["failed"]]
     lines = [f["line"] for f in res["findings"]]
+    lines += ["only he can give: " + h["line"] for h in res.get("his") or []]
     lines += ["could not look: %s (%s)" % b for b in res["blind"]]
     if res["findings"]:
         lines.append("FOUND %d%s" % (len(res["findings"]), " (and %d source(s) could not look)" % len(res["blind"])

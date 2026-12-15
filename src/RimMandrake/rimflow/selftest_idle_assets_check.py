@@ -542,6 +542,69 @@ def t_a_past_version_convergence_gives_no_finding():
         shutil.rmtree(root, ignore_errors=True)
 
 
+# The live rows of the control store, read 2026-12-15 about 9:40 AM PST (control.switches), verbatim.
+COLDSTORAGE_OFF = {"scope": "mod:ColdStorage", "layer": "control", "act": "ct_001118", "extra": None,
+                   "why": "needs interactive design pass with user; no end written",
+                   "said": "Cold storage: update to \"needs interactive design pass with user\" and leave no end "
+                           "written. Machine Looks: \"needs interactive design pass with user\" and no end."}
+PYRELANDS_OFF = {"scope": "mod:Pyrelands", "layer": "control", "act": "ct_001026", "extra": None,
+                 "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting "
+                        "finds why their live tests fail; on again by his word or the Conductor's after that sitting",
+                 "said": "please stop the mods that are currently just flailing. They need help and are just burning "
+                         "tokens for nothing."}
+KNOCKBACK_OFF = {"scope": "mod:ExplosiveKnockback", "layer": "control", "act": "ct_001032", "extra": None,
+                 "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod "
+                        "is off, so no run carries it on until it is switched on",
+                 "said": "please stop the mods that are currently just flailing. They need help and are just burning "
+                         "tokens for nothing."}
+
+
+def t_an_off_that_waits_on_him_is_not_off_ready():
+    """RIMMANDRAKE_IDLE_ASSETS_CHECK_PY_FORM_ERROR_9_27_AM: at 9:27 AM PST 2026-12-15 the check woke the Conductor to
+    switch ColdStorage on (off_ready), although the off carries his words of 8:43 AM that name a wait on him (an
+    interactive design pass with him). Such an off is listed under what only he can give, never as off_ready."""
+    IA = _ia()
+    mods = ("ColdStorage", "Pyrelands", "ExplosiveKnockback", "FlowWorks", "Walked", "Picked", "Conductors")
+    ready = lambda mod: (True, "true: readiness.md reads READY") if mod in mods else (False, "false")
+    walk = {"scope": "mod:Walked", "layer": "control", "act": "ct_9", "extra": None,
+            "why": "his word: it waits for his walk of the map", "said": "Hold it until I have walked it."}
+    pick = {"scope": "mod:Picked", "layer": "control", "act": "ct_10", "extra": None,
+            "why": "waits on his pick of the sprite", "said": "I will pick the sprite first."}
+    own = dict(COLDSTORAGE_OFF, scope="mod:Conductors", act="ct_11", said=None)   # the Conductor's words alone
+    quiet = dict(maturation={"at": NOW - 120, "needs_conductor": [], "idle_owed_mods": [], "mods": {}},
+                 pauses={"game": {"on": False}, "review": {"on": False}}, world=_world(), readiness=ready)
+    res = IA.findings(replay_445(switches=[COLDSTORAGE_OFF, PYRELANDS_OFF, KNOCKBACK_OFF, FLOWWORKS_OFF, walk, pick,
+                                           own], **quiet), NOW)
+    got = _kinds(res)
+    want = ["off_ready mod:Conductors", "off_ready mod:ExplosiveKnockback", "off_ready mod:FlowWorks",
+            "off_ready mod:Pyrelands"]
+    assert got == want, "findings %s, want %s (an off that waits on him is no off_ready; the others stay)" % (got, want)
+    his = res.get("his") or []
+    subj = sorted(h["subject"] for h in his)
+    assert subj == ["mod:ColdStorage", "mod:Picked", "mod:Walked"], "waits on him: %s" % subj
+    cs = [h for h in his if h["subject"] == "mod:ColdStorage"][0]
+    assert cs["kind"] == "waits_on_him" and "interactive design pass" in cs["line"] and "ct_001118" in cs["line"], cs
+    assert "./pipe on" not in cs["line"], "a wait on him must offer the Conductor no switch-on: %s" % cs["line"]
+    lines = IA.verdict_lines(res)
+    head = [ln for ln in lines if ln.startswith("only he can give:")]
+    assert len(head) == 3 and any("ColdStorage" in ln for ln in head), lines
+    assert lines[-1].startswith("FOUND 4"), lines
+    # alone, a wait on him is no finding: the verdict reads nothing found, and the tick posts nothing
+    solo = replay_445(switches=[COLDSTORAGE_OFF], **quiet)
+    res2 = IA.findings(solo, NOW)
+    assert not res2["findings"] and IA.verdict_lines(res2)[-1].startswith("NOTHING FOUND"), IA.verdict_lines(res2)
+    assert IA.answer_rc(res2) == 0, IA.answer_rc(res2)
+    root = tempfile.mkdtemp(prefix="ia_his_")
+    try:
+        posts = []
+        for k in range(3):
+            IA.tick(sources=solo, now=NOW + k * 1800, root=root, post=lambda *a, **kw: posts.append(a) or "posted")
+        assert not posts, "a wait on him was posted to the Conductor window: %s" % posts
+        assert any("only he can give:" in ln for ln in IA.load_state(root)["last"]["lines"]), IA.load_state(root)
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def main():
     failed = 0
     tests = [t_replay_of_four_forty_five_finds_all_three, t_idle_room_idle_owed_and_owed_fired_are_findings,
@@ -552,7 +615,7 @@ def main():
              t_stale_lane_does_not_supply_asset_counts, t_four_answers_stay_apart,
              t_nothing_found_prints_nothing_to_the_window, t_delivery_uses_the_run_end_wake,
              t_restart_wake_shows_the_findings, t_a_live_whole_job_silences_off_ready,
-             t_a_past_version_convergence_gives_no_finding]
+             t_a_past_version_convergence_gives_no_finding, t_an_off_that_waits_on_him_is_not_off_ready]
     for t in tests:
         try:
             t()

@@ -48,6 +48,12 @@ A finding is one line. It names the idle thing, the work that waits, and the sma
   mod. When no such run is live and the off was for a move to another provider (Gemini or Codex), the smallest act names
   sending the build to that provider (`work_router.py send ... --provider <provider>`), not `./pipe on`. When the
   whole-job runs cannot be read, the finding stays and says `UNMEASURED`.
+- `waits_on_him` (not a finding): an off that would be `off_ready`, but its words name a wait on him (`HIS_WAIT`: an
+  interactive design pass, his walk, his pick, his look, a wait on him), and the off carries his words (`said`). No act
+  of the Conductor clears it. The reading lists it under `only he can give:` above the verdict; it is never counted, never
+  posted to the window, and offers no `./pipe on` (RIMMANDRAKE_IDLE_ASSETS_CHECK_PY_FORM_ERROR_9_27_AM: at 9:27 AM PST
+  2026-12-15 the check woke the Conductor to switch ColdStorage on while its off read "needs interactive design pass
+  with user").
 - `needs_conductor`: a mod that the Maturation tick reads as brought to the Conductor (`needs_conductor`), for example a
   blind round that ended not met.
 - `pause_work_ended`: the game-work pause or the code review pause is on, and every ledger item that it waits on is
@@ -113,6 +119,12 @@ A finding is one line. It names the idle thing, the work that waits, and the sma
 - **a-past-version-convergence-gives-no-finding.** A convergence reading whose Stage 3 rounds are from a past version
   (before the current version opened in `version/stage_record.json`) gives no `needs_conductor` finding. A current-version
   diverging reading still produces a finding keyed to the mod name, and an owner hold on that mod silences it.
+
+- **an-off-that-waits-on-him-is-not-off-ready.** The ColdStorage off of 2026-12-15 (his words "needs interactive design
+  pass with user", readiness READY) gives no `off_ready` finding and one `only he can give:` line; offs whose words name
+  his walk or his pick do the same. The offs of 2026-12-14 ("please stop the mods that are currently just flailing"),
+  FlowWorks's wait on another mod, and an off with the same words but none of his stay `off_ready`. Alone, a wait on him
+  reads `NOTHING FOUND`, exits 0, and a tick posts nothing.
 
 ## LIMITS
 
