@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0949-47fa4706",
+ "record_path": "conversations/2026-11-15-0949-47fa4706.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T12:41:33-0800",
+   "seconds": 49.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dea715c8d7218350b5a889ae111fbe9c0647106785071cd1338681f7d3f195ce",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Code is in; writing the selftests (each check wrapped so it fails on its own on the base).\",\n      \"line\": 104\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Caught a selftest bug while watching it fail on the base: the dispatch suite printed 18 FAILs but exited 0, because its `chk` wrote to the other module's FAILS list. Fixing.\",\n      \"line\": 126\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Pyrelands now has a working Stage 6 launcher: `next` names the launch, `launch` refuses while the bridge is held, and Dispatch can start one live run per visit. Dispatch's live launches ship turned off. I took no bridge and started no live run.\",\n      \"line\": 174\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Stage 6 in-game acceptance launcher\",\n    \"Maturation dispatch safety gating\",\n    \"Selftest and mutant verification\",\n    \"Pyrelands visit-1 acceptance brief\",\n    \"Autonomous detached pipeline build\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"# Brief: brief, next, launch and dispatch for In-game acceptance (Stage 6) (night order, owner AFK; Conductor authority)\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Caught a selftest bug while watching it fail on the base: the dispatch suite printed 18 FAILs but exited 0, because its `chk` wrote to the other module's FAILS list. Fixing.\",\n      \"line\": 126\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Landed (`5f0a9dfca1`); the live dispatch timer already runs it and reads Pyrelands as \\\"in-game visit 1\\\". Now verify and close the item.\",\n      \"line\": 161\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Pyrelands now has a working Stage 6 launcher: `next` names the launch, `launch` refuses while the bridge is held, and Dispatch can start one live run per visit. Dispatch's live launches ship turned off. I took no bridge and started no live run.\",\n      \"line\": 174\n    }\n  ],\n  \"project_state\": \"Pyrelands 0.1.0 has reached Stage 6 (in-game acceptance) with a newly landed, selftest-verified launcher, a dispatch gate disabled by default, and a verified visit-1 brief ready for its first live run once the game bridge is free.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b57544379da5815dc356257fd289efe61dde052195bb58bc26a495a56ed7235f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Code is in; writing the selftests (each check wrapped so it fails on its own on the base).",
+    "line": 104
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Caught a selftest bug while watching it fail on the base: the dispatch suite printed 18 FAILs but exited 0, because its `chk` wrote to the other module's FAILS list. Fixing.",
+    "line": 126
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Pyrelands now has a working Stage 6 launcher: `next` names the launch, `launch` refuses while the bridge is held, and Dispatch can start one live run per visit. Dispatch's live launches ship turned off. I took no bridge and started no live run.",
+    "line": 174
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Stage 6 in-game acceptance launcher",
+   "Maturation dispatch safety gating",
+   "Selftest and mutant verification",
+   "Pyrelands visit-1 acceptance brief",
+   "Autonomous detached pipeline build"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "# Brief: brief, next, launch and dispatch for In-game acceptance (Stage 6) (night order, owner AFK; Conductor authority)",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Caught a selftest bug while watching it fail on the base: the dispatch suite printed 18 FAILs but exited 0, because its `chk` wrote to the other module's FAILS list. Fixing.",
+    "line": 126
+   },
+   {
+    "who": "agent",
+    "text": "Landed (`5f0a9dfca1`); the live dispatch timer already runs it and reads Pyrelands as \"in-game visit 1\". Now verify and close the item.",
+    "line": 161
+   },
+   {
+    "who": "agent",
+    "text": "Pyrelands now has a working Stage 6 launcher: `next` names the launch, `launch` refuses while the bridge is held, and Dispatch can start one live run per visit. Dispatch's live launches ship turned off. I took no bridge and started no live run.",
+    "line": 174
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 has reached Stage 6 (in-game acceptance) with a newly landed, selftest-verified launcher, a dispatch gate disabled by default, and a verified visit-1 brief ready for its first live run once the game bridge is free."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T12:41:33-0800",
+ "seconds": 49.4,
+ "state": "good"
+}

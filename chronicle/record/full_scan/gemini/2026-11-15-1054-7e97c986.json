@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1054-7e97c986",
+ "record_path": "conversations/2026-11-15-1054-7e97c986.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T12:46:42-0800",
+   "seconds": 97.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ce375a2c6cf98b733db16e3226b2cbb0b31cd4f8c5c0338061414df1f1046088",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Harness faults fixed during the sitting:** the flamefang venom test, the rite-hook test, and the walk's log check. All three were reading wrong or reading nothing; their checks now pass, and the log-check fix was proven with a deliberately planted error.\", \"line\": 719},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"My experiment colonist (bleeding from the earlier bite) went down mid-row and tripped the safety latch, so the rerun read RESTART. Clearing my test pawns and rerunning the venom chain alone.\", \"line\": 382},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Every one of the 39 checks has a row: 34 PASS, 1 FAIL, 4 UNMEASURED [measured from `rows.jsonl`]. Writing the SUMMARY.\", \"line\": 680}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 85,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands Stage 6 in-game acceptance\",\n  \"black rain fire-extinguishing defect\",\n  \"test harness diagnosis and fixes\",\n  \"full-list two-week walk and savegame\",\n  \"defect filing and visit record\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief Pyrelands` at 2026-11-15 2:54 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The colonist simply outruns it: `FleeAndCower` at the flamefang's own speed, all the way to the map edge. That's a harness fault: the victim needs to be held in place (drafted). Testing that live.\",\n   \"line\": 364\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both rite rows PASS. But a zero-line window is exactly what a blind instrument would report, so here's a canary: mark, log one line containing \\\"fire rite\\\", and read the window back.\",\n   \"line\": 542\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, visit 1 is finished and the exit is **not met**: 34 of 39 checks PASS, 1 FAILs, 4 are UNMEASURED [measured]. Everything is published (last commit `7244e80e`) and the bridge is released.\",\n   \"line\": 711\n  }\n ],\n \"project_state\": \"Pyrelands 0.1.0 completed its first Stage 6 in-game acceptance visit with 34 of 39 checks passing, a full 316-mod two-week walk save staged, and three test harnesses fixed, but the stage exit was not met due to one real defect (black rain failing to extinguish ember-grass fires), four flawed checks, and eight newly filed follow-up items.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "accfc37b14591c6d1024ad4a5f197ffda4bb9d5e5695e6b5cb4fe3a6f2096e42",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Harness faults fixed during the sitting:** the flamefang venom test, the rite-hook test, and the walk's log check. All three were reading wrong or reading nothing; their checks now pass, and the log-check fix was proven with a deliberately planted error.",
+    "line": 719
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My experiment colonist (bleeding from the earlier bite) went down mid-row and tripped the safety latch, so the rerun read RESTART. Clearing my test pawns and rerunning the venom chain alone.",
+    "line": 382
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Every one of the 39 checks has a row: 34 PASS, 1 FAIL, 4 UNMEASURED [measured from `rows.jsonl`]. Writing the SUMMARY.",
+    "line": 680
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands Stage 6 in-game acceptance",
+   "black rain fire-extinguishing defect",
+   "test harness diagnosis and fixes",
+   "full-list two-week walk and savegame",
+   "defect filing and visit record"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief Pyrelands` at 2026-11-15 2:54 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The colonist simply outruns it: `FleeAndCower` at the flamefang's own speed, all the way to the map edge. That's a harness fault: the victim needs to be held in place (drafted). Testing that live.",
+    "line": 364
+   },
+   {
+    "who": "agent",
+    "text": "Both rite rows PASS. But a zero-line window is exactly what a blind instrument would report, so here's a canary: mark, log one line containing \"fire rite\", and read the window back.",
+    "line": 542
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, visit 1 is finished and the exit is **not met**: 34 of 39 checks PASS, 1 FAILs, 4 are UNMEASURED [measured]. Everything is published (last commit `7244e80e`) and the bridge is released.",
+    "line": 711
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 completed its first Stage 6 in-game acceptance visit with 34 of 39 checks passing, a full 316-mod two-week walk save staged, and three test harnesses fixed, but the stage exit was not met due to one real defect (black rain failing to extinguish ember-grass fires), four flawed checks, and eight newly filed follow-up items."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T12:46:42-0800",
+ "seconds": 97.3,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1415-02c89cf9",
+ "record_path": "conversations/2026-11-15-1415-02c89cf9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T13:02:59-0800",
+   "seconds": 47.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "da5a79ccab60f7680c921f9aa8dacbcde60da21dbd7f7052e853910e5e2977c6",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Writing the acceptance test for the alarm-rule fix (growth must be measured within one game, not across save loads).\",\n      \"line\": 65\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Publish hit a conflict: someone else changed `game_health_debugged.json` on main. Checking what landed.\",\n      \"line\": 89\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake: the game is healthy right now. The ExplosiveKnockback visit is cold-loading on a 34-mod list, its driver (pid 3012661) is alive, and the log shows no exception storm, only 6 load-time Lightsaber def errors. All four incidents are acked.\",\n      \"line\": 179\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 85,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"TPS health breach incident triage\",\n    \"Reload ratchet alarm-rule acceptance test\",\n    \"Maturation stalled alarm investigation\",\n    \"Manual Graffiti Designer stage launch\",\n    \"Pipeline incident acknowledgements\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"# Brief: measure and ack two incidents (owner AFK)\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Growth steps with each of the 6 save loads and goes flat after the last one: that's the known reload ratchet. Checking the existing heap item now.\",\n      \"line\": 48\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Publish hit a conflict: someone else changed `game_health_debugged.json` on main. Checking what landed.\",\n      \"line\": 89\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake: the game is healthy right now. The ExplosiveKnockback visit is cold-loading on a 34-mod list, its driver (pid 3012661) is alive, and the log shows no exception storm, only 6 load-time Lightsaber def errors. All four incidents are acked.\",\n      \"line\": 179\n    }\n  ],\n  \"project_state\": \"While the owner is AFK, multiple RimWorld mods are progressing through an automated multi-agent pipeline with live in-game acceptance testing, where the running game is healthy and four operational pipeline incidents were triaged, mitigated, and acknowledged.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "226c5ce222b001d9e22a139f8125615b14ca5172bb459e8ef66db6f0eb350002",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Writing the acceptance test for the alarm-rule fix (growth must be measured within one game, not across save loads).",
+    "line": 65
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Publish hit a conflict: someone else changed `game_health_debugged.json` on main. Checking what landed.",
+    "line": 89
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake: the game is healthy right now. The ExplosiveKnockback visit is cold-loading on a 34-mod list, its driver (pid 3012661) is alive, and the log shows no exception storm, only 6 load-time Lightsaber def errors. All four incidents are acked.",
+    "line": 179
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "TPS health breach incident triage",
+   "Reload ratchet alarm-rule acceptance test",
+   "Maturation stalled alarm investigation",
+   "Manual Graffiti Designer stage launch",
+   "Pipeline incident acknowledgements"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "# Brief: measure and ack two incidents (owner AFK)",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Growth steps with each of the 6 save loads and goes flat after the last one: that's the known reload ratchet. Checking the existing heap item now.",
+    "line": 48
+   },
+   {
+    "who": "agent",
+    "text": "Publish hit a conflict: someone else changed `game_health_debugged.json` on main. Checking what landed.",
+    "line": 89
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake: the game is healthy right now. The ExplosiveKnockback visit is cold-loading on a 34-mod list, its driver (pid 3012661) is alive, and the log shows no exception storm, only 6 load-time Lightsaber def errors. All four incidents are acked.",
+    "line": 179
+   }
+  ],
+  "project_state": "While the owner is AFK, multiple RimWorld mods are progressing through an automated multi-agent pipeline with live in-game acceptance testing, where the running game is healthy and four operational pipeline incidents were triaged, mitigated, and acknowledged."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T13:02:59-0800",
+ "seconds": 47.7,
+ "state": "good"
+}

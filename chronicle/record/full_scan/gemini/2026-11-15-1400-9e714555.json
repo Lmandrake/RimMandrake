@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1400-9e714555",
+ "record_path": "conversations/2026-11-15-1400-9e714555.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T13:01:23-0800",
+   "seconds": 65.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a22f9b50ae0166e7257e7ba635d54df88cfbd696abb1e300dab7e216224269b2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Gate edits in. Now the strict-argument census: writing a scanner that compares every Python `jawa/` call's keys with the C# declared parameters (it doubles as a permanent selftest).\",\n   \"line\": 110\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Python half: 5/5 fail on base, 0 after. Landing it, then the C# destroy-ordering fixes.\",\n   \"line\": 267\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"No helper slots free (the allocator caps the Conductor at 3, all busy), so I do all five items myself, lead first. Writing a first state note.\",\n   \"line\": 76\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **Destroy-ordering (closed, `bd2815adcd`, `068177034f`, `e8dbd5efb3`):** all ten C# and Python claims fixed; the Python test fails 5/5 on the old code and passes 5/5 now.\",\n   \"line\": 472\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Companion DLL safety hardening\",\n  \"Campaign save protection gate\",\n  \"Bridge tool strict argument census\",\n  \"Validate before destroy ordering\",\n  \"Atomic deploy and main-thread bounds\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Detached helper of the RimMandrake Conductor (owner's authority; owner AFK).\",\n  \"line\": 13\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"No helper slots free (the allocator caps the Conductor at 3, all busy), so I do all five items myself, lead first. Writing a first state note.\",\n   \"line\": 76\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Census: 432 tools, 6,056 literal calls checked, 0 mismatches after the `set_fog` fix. Calibrating it against the base file and a planted typo:\",\n   \"line\": 133\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Three of the five items are closed and the other two are partly fixed and left open with notes. Nothing is deployed, because the game was running. Everything is offline-tested; the live checks have not been run.\",\n   \"line\": 466\n  }\n ],\n \"project_state\": \"With Lukas AFK and RimWorld running a live in-game visit, a detached agent hardened the RimBridge companion DLL and deploy pipeline offline—closing three of five GPT-review safety items, partly fixing two, and queueing a live deploy-and-verify item for the next game-down window.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "05c90f86c621ec8feb5b97e3b209c542d85737c8ee7f515a320ecaf59e8e1cf8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Gate edits in. Now the strict-argument census: writing a scanner that compares every Python `jawa/` call's keys with the C# declared parameters (it doubles as a permanent selftest).",
+    "line": 110
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Python half: 5/5 fail on base, 0 after. Landing it, then the C# destroy-ordering fixes.",
+    "line": 267
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "No helper slots free (the allocator caps the Conductor at 3, all busy), so I do all five items myself, lead first. Writing a first state note.",
+    "line": 76
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Destroy-ordering (closed, `bd2815adcd`, `068177034f`, `e8dbd5efb3`):** all ten C# and Python claims fixed; the Python test fails 5/5 on the old code and passes 5/5 now.",
+    "line": 472
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Companion DLL safety hardening",
+   "Campaign save protection gate",
+   "Bridge tool strict argument census",
+   "Validate before destroy ordering",
+   "Atomic deploy and main-thread bounds"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Detached helper of the RimMandrake Conductor (owner's authority; owner AFK).",
+   "line": 13
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "No helper slots free (the allocator caps the Conductor at 3, all busy), so I do all five items myself, lead first. Writing a first state note.",
+    "line": 76
+   },
+   {
+    "who": "agent",
+    "text": "Census: 432 tools, 6,056 literal calls checked, 0 mismatches after the `set_fog` fix. Calibrating it against the base file and a planted typo:",
+    "line": 133
+   },
+   {
+    "who": "agent",
+    "text": "Three of the five items are closed and the other two are partly fixed and left open with notes. Nothing is deployed, because the game was running. Everything is offline-tested; the live checks have not been run.",
+    "line": 466
+   }
+  ],
+  "project_state": "With Lukas AFK and RimWorld running a live in-game visit, a detached agent hardened the RimBridge companion DLL and deploy pipeline offline—closing three of five GPT-review safety items, partly fixing two, and queueing a live deploy-and-verify item for the next game-down window."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T13:01:23-0800",
+ "seconds": 65.6,
+ "state": "good"
+}

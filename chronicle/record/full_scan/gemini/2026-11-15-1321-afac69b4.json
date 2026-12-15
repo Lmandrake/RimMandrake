@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1321-afac69b4",
+ "record_path": "conversations/2026-11-15-1321-afac69b4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T12:55:03-0800",
+   "seconds": 71.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6ede280104da49a56b50cc2b9e412638d50c2ffd1874096551527d0dddeae0e2",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Fixed in the sitting:** a real mod defect. A colonist thrown in the middle of a haul did not go back to it: 1 run in 3 before the fix, every run after [measured] (`ef266bbdf9`). Ten faults in the test scenes' own staging are also fixed (`bdd1326769`, `a987289bca`, `ae82072164`)\",\n      \"line\": 791\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, visit 1 is done and the exit is **not met**. The block reads 47 pass, 4 fail, 5 unmeasured of the 56 checks [measured]; `maturation.py next` agrees.\",\n      \"line\": 789\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **sc_barrage_perf** PASS on your full 316-mod list: worst frame 46.8 ms against the 50 ms bar, one run, a thin margin [measured].\",\n      \"line\": 794\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 20,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback Stage 6 in-game acceptance\",\n    \"Mid-haul landing re-haul bug fix\",\n    \"Proof scene staging fault fixes\",\n    \"Vent-gas chain fire spread flake\",\n    \"Full-list performance and walk save\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief ExplosiveKnockback` at 2026-11-15 5:21 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Without the mod change the re-haul happens 1 of 3 times; with it, 3 of 3 [measured, small n]. So the defect is real and the change stays. Re-applying it.\",\n      \"line\": 548\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, visit 1 is done and the exit is **not met**. The block reads 47 pass, 4 fail, 5 unmeasured of the 56 checks [measured]; `maturation.py next` agrees.\",\n      \"line\": 789\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **State:** bridge released, game closed with the release DLL back, your full mod list left in place, everything published (last commit `ef8ff982a3`). Spend is about $19.4 of the $30 bound.\",\n      \"line\": 799\n    }\n  ],\n  \"project_state\": \"ExplosiveKnockback 0.1.0 completed its first autonomous Stage 6 in-game acceptance visit on Archmagi with 47 of 56 checks passing (including full 316-mod list performance), one mod defect and ten proof-scene staging faults fixed in-sitting, seven follow-up items filed, and a 15-scene labelled walk save built, leaving the stage exit unmet due to 4 failures and 5 unmeasured checks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "31a2d0a5fa09396efd5cb1ee4c9708069157d92386e69165d63a6875ed1ff741",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Fixed in the sitting:** a real mod defect. A colonist thrown in the middle of a haul did not go back to it: 1 run in 3 before the fix, every run after [measured] (`ef266bbdf9`). Ten faults in the test scenes' own staging are also fixed (`bdd1326769`, `a987289bca`, `ae82072164`)",
+    "line": 791
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, visit 1 is done and the exit is **not met**. The block reads 47 pass, 4 fail, 5 unmeasured of the 56 checks [measured]; `maturation.py next` agrees.",
+    "line": 789
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **sc_barrage_perf** PASS on your full 316-mod list: worst frame 46.8 ms against the 50 ms bar, one run, a thin margin [measured].",
+    "line": 794
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 65,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback Stage 6 in-game acceptance",
+   "Mid-haul landing re-haul bug fix",
+   "Proof scene staging fault fixes",
+   "Vent-gas chain fire spread flake",
+   "Full-list performance and walk save"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief ExplosiveKnockback` at 2026-11-15 5:21 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_IN_GAME_STAGE_LAUNCHER_PYRELANDS_ARRIVED_FIRST; spec §4 Stage 6).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Without the mod change the re-haul happens 1 of 3 times; with it, 3 of 3 [measured, small n]. So the defect is real and the change stays. Re-applying it.",
+    "line": 548
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, visit 1 is done and the exit is **not met**. The block reads 47 pass, 4 fail, 5 unmeasured of the 56 checks [measured]; `maturation.py next` agrees.",
+    "line": 789
+   },
+   {
+    "who": "agent",
+    "text": "- **State:** bridge released, game closed with the release DLL back, your full mod list left in place, everything published (last commit `ef8ff982a3`). Spend is about $19.4 of the $30 bound.",
+    "line": 799
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.1.0 completed its first autonomous Stage 6 in-game acceptance visit on Archmagi with 47 of 56 checks passing (including full 316-mod list performance), one mod defect and ten proof-scene staging faults fixed in-sitting, seven follow-up items filed, and a 15-scene labelled walk save built, leaving the stage exit unmet due to 4 failures and 5 unmeasured checks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T12:55:03-0800",
+ "seconds": 71.4,
+ "state": "good"
+}

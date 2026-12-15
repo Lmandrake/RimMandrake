@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0929-5eca086f",
+ "record_path": "conversations/2026-11-15-0929-5eca086f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T12:36:07-0800",
+   "seconds": 50.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "01d1333276ec31a8275e21febd190ed30f7e22ab8dc4f47f4899fef8a9985a13",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 126},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Graffiti mod coverage judging\",\n    \"Proof-scene gaps and controls\",\n    \"Wall far-side paint handling\",\n    \"Showcase player-orders coverage\",\n    \"Refusal contract evidence validation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Automated rimflow coverage-judge brief and programmatic refusal-contract validation feedback; no user typing.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti, on a re-judge: round 2. A previous judge listed every gap; the Designer says it fixed some of them.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Writing the verdict now. Two claimed fixes are still open: the flagship showcase also uses player orders, and the far side of a wall is never tested.\",\n      \"line\": 116\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Your verdict's refusal records do not meet the refusal contract:\",\n      \"line\": 126\n    }\n  ],\n  \"project_state\": \"The RimMandrake Graffiti mod had most of its core features built and 24 prior coverage gaps claimed fixed, undergoing round-2 automated proof-scene coverage judging where two gaps remained open (showcase player-orders attribution and untested wall far-side paint refusal) and the judge had to re-submit its verdict to satisfy the refusal contract.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3e385dcb8f55f443293c24a4980ad57a4be4ea3a668e9f43f0d95d1cf5314374",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 126
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti mod coverage judging",
+   "Proof-scene gaps and controls",
+   "Wall far-side paint handling",
+   "Showcase player-orders coverage",
+   "Refusal contract evidence validation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Automated rimflow coverage-judge brief and programmatic refusal-contract validation feedback; no user typing.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti, on a re-judge: round 2. A previous judge listed every gap; the Designer says it fixed some of them.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Writing the verdict now. Two claimed fixes are still open: the flagship showcase also uses player orders, and the far side of a wall is never tested.",
+    "line": 116
+   },
+   {
+    "who": "user",
+    "text": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 126
+   }
+  ],
+  "project_state": "The RimMandrake Graffiti mod had most of its core features built and 24 prior coverage gaps claimed fixed, undergoing round-2 automated proof-scene coverage judging where two gaps remained open (showcase player-orders attribution and untested wall far-side paint refusal) and the judge had to re-submit its verdict to satisfy the refusal contract."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T12:36:07-0800",
+ "seconds": 50.7,
+ "state": "good"
+}

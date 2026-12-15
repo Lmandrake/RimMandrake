@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0934-8034cc16",
+ "record_path": "conversations/2026-11-15-0934-8034cc16.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T12:37:22-0800",
+   "seconds": 72.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "071806317190540186cca82f0bd29b8805ffa9a266d4aca23e2be308012b04a8",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Now the reader fixes in `maturation.py`: fix rows given as a list of runs, a pre-fix lane-1 FAIL cleared by a post-fix lane-1 rerun, and an explicit message for a record decider with no command.\",\n      \"line\": 84\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Herd fix finding:** the fix stops the herd anchoring on fresh ash. But with no anchor, a herd off ash still walks to the nearest ash of any age within 25 cells. I filed `RIMMANDRAKE_PROVE_ANCHORLESS_HERD_AVOIDS_FRESH_ASH_SECOND_DOOR` for Stage 6.\",\n      \"line\": 151\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, `maturation.py next Pyrelands` now reads cycle 1 as **exit met**. The four not-met reasons were three reader flaws and one record gap, not a bad build. Reconcile ran 01:34 to about 01:50 PST; landed as `2f13be38482c`, ledger note `fdaa9842adc7`.\",\n      \"line\": 144\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 25,\n    \"pipeline\": 75,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands blind-challenge cycle 1 reconciliation\",\n    \"maturation.py reader and brief fixes\",\n    \"ledger record check rerun command\",\n    \"offline mod test verification\",\n    \"herd anchor fallback bug audit\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"# Brief: make Pyrelands's blind-challenge cycle 1 record machine-readable, honestly (night order, owner AFK; Conductor authority)\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Owner's order for tonight: \\\"If it's time to judge, let the judge run, then fix what the judge did wrong, fix the tests that were wrong, then finally actually judge the item itself.\\\"\",\n      \"line\": 16\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Now writing `record_check.py`, a real rerun command for a ledger-record decider: it finds the event by tsn, checks seat, id and his words, and pins the line's sha256.\",\n      \"line\": 73\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, `maturation.py next Pyrelands` now reads cycle 1 as **exit met**. The four not-met reasons were three reader flaws and one record gap, not a bad build. Reconcile ran 01:34 to about 01:50 PST; landed as `2f13be38482c`, ledger note `fdaa9842adc7`.\",\n      \"line\": 144\n    }\n  ],\n  \"project_state\": \"The Pyrelands mod has passed all 18 offline blind-challenge cycle 1 checks and its pipeline reader flaws have been fixed so cycle 1 now reads exit met, leaving live-game verification of the rain and herd-fallback fixes for Stage 6 and awaiting Conductor approval to advance.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "76c3c2bae0a94aca08910b9837d0da6827a978896dda5712bbf7dc529fe05a6a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Now the reader fixes in `maturation.py`: fix rows given as a list of runs, a pre-fix lane-1 FAIL cleared by a post-fix lane-1 rerun, and an explicit message for a record decider with no command.",
+    "line": 84
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Herd fix finding:** the fix stops the herd anchoring on fresh ash. But with no anchor, a herd off ash still walks to the nearest ash of any age within 25 cells. I filed `RIMMANDRAKE_PROVE_ANCHORLESS_HERD_AVOIDS_FRESH_ASH_SECOND_DOOR` for Stage 6.",
+    "line": 151
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, `maturation.py next Pyrelands` now reads cycle 1 as **exit met**. The four not-met reasons were three reader flaws and one record gap, not a bad build. Reconcile ran 01:34 to about 01:50 PST; landed as `2f13be38482c`, ledger note `fdaa9842adc7`.",
+    "line": 144
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 25,
+   "pipeline": 75,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands blind-challenge cycle 1 reconciliation",
+   "maturation.py reader and brief fixes",
+   "ledger record check rerun command",
+   "offline mod test verification",
+   "herd anchor fallback bug audit"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "# Brief: make Pyrelands's blind-challenge cycle 1 record machine-readable, honestly (night order, owner AFK; Conductor authority)",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Owner's order for tonight: \"If it's time to judge, let the judge run, then fix what the judge did wrong, fix the tests that were wrong, then finally actually judge the item itself.\"",
+    "line": 16
+   },
+   {
+    "who": "agent",
+    "text": "Now writing `record_check.py`, a real rerun command for a ledger-record decider: it finds the event by tsn, checks seat, id and his words, and pins the line's sha256.",
+    "line": 73
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, `maturation.py next Pyrelands` now reads cycle 1 as **exit met**. The four not-met reasons were three reader flaws and one record gap, not a bad build. Reconcile ran 01:34 to about 01:50 PST; landed as `2f13be38482c`, ledger note `fdaa9842adc7`.",
+    "line": 144
+   }
+  ],
+  "project_state": "The Pyrelands mod has passed all 18 offline blind-challenge cycle 1 checks and its pipeline reader flaws have been fixed so cycle 1 now reads exit met, leaving live-game verification of the rain and herd-fallback fixes for Stage 6 and awaiting Conductor approval to advance."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T12:37:22-0800",
+ "seconds": 72.2,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1433-2317b5b9",
+ "record_path": "conversations/2026-11-15-1433-2317b5b9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T13:05:01-0800",
+   "seconds": 87.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ef4524c0fa7e1af457a1963371f538af70d32750b0afad71aad0b8bf5ff91dae",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The harvest lands only its own state, so I land exam.json myself.\", \"line\": 449},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Both Readers are running. The helper cap is three and another helper is in the third slot, so the control Reader waits for a free slot.\", \"line\": 384},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Graffiti's Exam step passed against the reworked tree, and I landed the exam record (PUBLISHED `8f67410f4fe6`). The Lock step is next.\", \"line\": 457}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 40,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Graffiti mod Cold Reader exam\",\n  \"Refreezing Examiner and Challenger scenarios\",\n  \"Blind and control Reader scoring\",\n  \"Landing exam.json and result check\",\n  \"Helper slot cap and task budget\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1794753189]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Rerunning the Graffiti exam on the reworked tree: only two leaves changed, so I'm refreezing the scenarios and running fresh Readers.\",\n   \"line\": 305\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both Readers are running. The helper cap is three and another helper is in the third slot, so the control Reader waits for a free slot.\",\n   \"line\": 384\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Graffiti's Exam step passed against the reworked tree, and I landed the exam record (PUBLISHED `8f67410f4fe6`). The Lock step is next.\",\n   \"line\": 457\n  }\n ],\n \"project_state\": \"The Graffiti mod is mostly built and moving through the RimFlow Designer maturation pipeline; after reworking two coverage gaps, its design specification passed the Stage 4 Cold Reader Exam (82/82 scenarios plus control) and landed exam.json on main, leaving Stage 5 (Lock) next while the task sits over its token budget cap (7.98M of 4.0M).\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c9687c9e8669e868a59d685c26b98ec3ff334be81fdea7afe8d0569a3c5f8f4a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The harvest lands only its own state, so I land exam.json myself.",
+    "line": 449
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Both Readers are running. The helper cap is three and another helper is in the third slot, so the control Reader waits for a free slot.",
+    "line": 384
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Graffiti's Exam step passed against the reworked tree, and I landed the exam record (PUBLISHED `8f67410f4fe6`). The Lock step is next.",
+    "line": 457
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti mod Cold Reader exam",
+   "Refreezing Examiner and Challenger scenarios",
+   "Blind and control Reader scoring",
+   "Landing exam.json and result check",
+   "Helper slot cap and task budget"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1794753189]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Rerunning the Graffiti exam on the reworked tree: only two leaves changed, so I'm refreezing the scenarios and running fresh Readers.",
+    "line": 305
+   },
+   {
+    "who": "agent",
+    "text": "Both Readers are running. The helper cap is three and another helper is in the third slot, so the control Reader waits for a free slot.",
+    "line": 384
+   },
+   {
+    "who": "agent",
+    "text": "Graffiti's Exam step passed against the reworked tree, and I landed the exam record (PUBLISHED `8f67410f4fe6`). The Lock step is next.",
+    "line": 457
+   }
+  ],
+  "project_state": "The Graffiti mod is mostly built and moving through the RimFlow Designer maturation pipeline; after reworking two coverage gaps, its design specification passed the Stage 4 Cold Reader Exam (82/82 scenarios plus control) and landed exam.json on main, leaving Stage 5 (Lock) next while the task sits over its token budget cap (7.98M of 4.0M)."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T13:05:01-0800",
+ "seconds": 87.6,
+ "state": "good"
+}

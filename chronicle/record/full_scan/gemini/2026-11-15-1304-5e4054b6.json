@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1304-5e4054b6",
+ "record_path": "conversations/2026-11-15-1304-5e4054b6.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T12:53:52-0800",
+   "seconds": 91.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7896842866366cbf4ce7eec836fd7e2e21b6f71811ed45a6f1bee1642f53c999",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Every pipeline state becomes one of four things: launch the next run, wait on a named run, paused with one alarm, or genuinely yours. It also adds a \\\"stalled for 10 minutes\\\" alarm and a per-mod moving / waiting / paused line on MATURATION_NOW.\",\n   \"line\": 377\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"- **What now works:** the test queue fills itself. 10 of FlowWorks' 32 in-game checks and 35 of Pyrelands' 39 are marked for SteveDesktop, and a nightly test fails if a mod reaches in-game testing without them. Published as `a3cc91d4bb`; the item is closed at `573d7286fd`.\",\n   \"line\": 670\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"But we're not going to just manually frog walk things along anymore. It's taking days because you let things sit. Get the automation going so things can keep moving even if that means we have to pause them to fix something.\",\n   \"line\": 343\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **Knockback certificate:** only my recording was in the wrong place. It is now certified with \\\"thrown a short way\\\", the checker passes, and the exam was refrozen (119 of 119 with two fresh readers).\",\n   \"line\": 373\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 3,\n  \"coding_and_implementation\": 7,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 65,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"Automating the mod maturation pipeline\",\n  \"GPT reviews of bridge and pipeline\",\n  \"SteveDesktop CPU hardware fault diagnosis\",\n  \"Mod judging, testing, and biome intake\",\n  \"Disk cleanup of saves and caches\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"Yes and I'm on my phone.\",\n  \"line\": 57\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"But we're not going to just manually frog walk things along anymore. It's taking days because you let things sit. Get the automation going so things can keep moving even if that means we have to pause them to fix something.\",\n   \"line\": 343\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Understood, Mandrake, and it's on the ledger in your words: the pipeline moves the mods, I watch it and fix it, and anything that can't move is paused with an alarm.\",\n   \"line\": 365\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**My read:** this judge is not converging. Three looks have produced 14, then 5, then 18 gaps, a different set each time. Its brief is still uncalibrated, so by your refusal rule its verdict is advisory and should not send work back. I'm not launching a fourth round.\",\n   \"line\": 770\n  }\n ],\n \"project_state\": \"The project has a large mod catalog with six active mods in a multi-stage maturation pipeline—which is being automated and hardened after deep GPT reviews exposed major gate and bridge flaws—while one of the two live test machines (SteveDesktop) is paused due to a confirmed CPU hardware fault.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b56d3209fe0db4edbaaaea153ac9dfcbc812a51422f9a438befa5deef86c0bb7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Every pipeline state becomes one of four things: launch the next run, wait on a named run, paused with one alarm, or genuinely yours. It also adds a \"stalled for 10 minutes\" alarm and a per-mod moving / waiting / paused line on MATURATION_NOW.",
+    "line": 377
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **What now works:** the test queue fills itself. 10 of FlowWorks' 32 in-game checks and 35 of Pyrelands' 39 are marked for SteveDesktop, and a nightly test fails if a mod reaches in-game testing without them. Published as `a3cc91d4bb`; the item is closed at `573d7286fd`.",
+    "line": 670
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "But we're not going to just manually frog walk things along anymore. It's taking days because you let things sit. Get the automation going so things can keep moving even if that means we have to pause them to fix something.",
+    "line": 343
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Knockback certificate:** only my recording was in the wrong place. It is now certified with \"thrown a short way\", the checker passes, and the exam was refrozen (119 of 119 with two fresh readers).",
+    "line": 373
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 3,
+   "coding_and_implementation": 7,
+   "testing_and_debugging": 15,
+   "pipeline": 65,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Automating the mod maturation pipeline",
+   "GPT reviews of bridge and pipeline",
+   "SteveDesktop CPU hardware fault diagnosis",
+   "Mod judging, testing, and biome intake",
+   "Disk cleanup of saves and caches"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Yes and I'm on my phone.",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "But we're not going to just manually frog walk things along anymore. It's taking days because you let things sit. Get the automation going so things can keep moving even if that means we have to pause them to fix something.",
+    "line": 343
+   },
+   {
+    "who": "agent",
+    "text": "Understood, Mandrake, and it's on the ledger in your words: the pipeline moves the mods, I watch it and fix it, and anything that can't move is paused with an alarm.",
+    "line": 365
+   },
+   {
+    "who": "agent",
+    "text": "**My read:** this judge is not converging. Three looks have produced 14, then 5, then 18 gaps, a different set each time. Its brief is still uncalibrated, so by your refusal rule its verdict is advisory and should not send work back. I'm not launching a fourth round.",
+    "line": 770
+   }
+  ],
+  "project_state": "The project has a large mod catalog with six active mods in a multi-stage maturation pipeline—which is being automated and hardened after deep GPT reviews exposed major gate and bridge flaws—while one of the two live test machines (SteveDesktop) is paused due to a confirmed CPU hardware fault."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T12:53:52-0800",
+ "seconds": 91.2,
+ "state": "good"
+}

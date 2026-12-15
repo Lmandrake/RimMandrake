@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1339-a0f4d162",
+ "record_path": "conversations/2026-11-15-1339-a0f4d162.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T12:57:49-0800",
+   "seconds": 44.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1d56edd91422f3ae2a2f423223fd7324feaf0ef5920bf3e50ff78993ca51e943",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 103},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands round 5 coverage judging\",\n    \"proof-scene gap verification\",\n    \"fire-ecology and weather test controls\",\n    \"firehawk rewards and ullai migration\",\n    \"refusal contract evidence format retry\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 5.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"user\", \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 5. A previous judge listed every gap; the Designer says it fixed some of them.\", \"line\": 12},\n    {\"who\": \"agent\", \"text\": \"No response requested.\", \"line\": 99},\n    {\"who\": \"user\", \"text\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 103}\n  ],\n  \"project_state\": \"Pyrelands 0.1.0 is locked with its mechanics implemented and its revised proof scenes still unrun (with owed scene-part scripts filed), undergoing a round-5 automated coverage re-judge of 14 Designer-claimed gap fixes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "784af45e4d6bb2f885e17d198886bfdea18851878e01fecaf8c4b84eb960ddf8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 103
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands round 5 coverage judging",
+   "proof-scene gap verification",
+   "fire-ecology and weather test controls",
+   "firehawk rewards and ullai migration",
+   "refusal contract evidence format retry"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 5.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands, on a re-judge: round 5. A previous judge listed every gap; the Designer says it fixed some of them.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "No response requested.",
+    "line": 99
+   },
+   {
+    "who": "user",
+    "text": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 103
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 is locked with its mechanics implemented and its revised proof scenes still unrun (with owed scene-part scripts filed), undergoing a round-5 automated coverage re-judge of 14 Designer-claimed gap fixes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T12:57:49-0800",
+ "seconds": 44.6,
+ "state": "good"
+}

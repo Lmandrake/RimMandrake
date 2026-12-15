@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-21-0905-ff2568cd",
+ "record_path": "conversations/2026-11-21-0905-ff2568cd.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T13:20:01-0800",
+   "seconds": 907.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "af62c2001d1e842ad757663e4e39f593c2d16b9da395e02d39b597b6393b32b1",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"He wants the opposite: find the few general faults behind the many repairs, and repair those in the machinery, so that the specific cases follow from the principle and their special code and rule text can be DELETED.\",\n      \"line\": 18\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Status: the guard found a real leak (a bridge-lock selftest appended to the checkout's real ledger); fixing that test, then comparing the other sweep failures against the base.\",\n      \"line\": 213\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"No more ceremony and over completeness!\",\n      \"line\": 16\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Status: principle 4 fix published (`fa04fa200c`, 108 door checks green); now writing the results into the review and publishing the named-target change and the rule-line deletions.\",\n      \"line\": 283\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Generalizing pipeline repairs\",\n    \"Reducing rule proliferation\",\n    \"Preventing selftest live effects\",\n    \"Explicit game targeting\",\n    \"Pipeline regression testing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a program-written detached-helper launch brief.\",\n    \"line\": 43\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"I don't want this pipeline turning into a complex expert system or tree of descriptions and specific rules. Fix the principles. Generalize.\",\n      \"line\": 14\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The test-process fix added more code than it removed (+92, −14 machinery lines), so by your measure it is weak.\",\n      \"line\": 331\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the review is published and two of the six principles this item owns are fixed.\",\n      \"line\": 313\n    }\n  ],\n  \"project_state\": \"The pipeline review and two fixes were published, but simplification remained incomplete and the item stayed open pending other live repair runs.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7fea060cf0cf0c3be871b06bf5d3629254caa58c1de82eb52a52fbf0dc9be0dc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "He wants the opposite: find the few general faults behind the many repairs, and repair those in the machinery, so that the specific cases follow from the principle and their special code and rule text can be DELETED.",
+    "line": 18
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Status: the guard found a real leak (a bridge-lock selftest appended to the checkout's real ledger); fixing that test, then comparing the other sweep failures against the base.",
+    "line": 213
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "No more ceremony and over completeness!",
+    "line": 16
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Status: principle 4 fix published (`fa04fa200c`, 108 door checks green); now writing the results into the review and publishing the named-target change and the rule-line deletions.",
+    "line": 283
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Generalizing pipeline repairs",
+   "Reducing rule proliferation",
+   "Preventing selftest live effects",
+   "Explicit game targeting",
+   "Pipeline regression testing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a program-written detached-helper launch brief.",
+   "line": 43
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I don't want this pipeline turning into a complex expert system or tree of descriptions and specific rules. Fix the principles. Generalize.",
+    "line": 14
+   },
+   {
+    "who": "agent",
+    "text": "The test-process fix added more code than it removed (+92, −14 machinery lines), so by your measure it is weak.",
+    "line": 331
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the review is published and two of the six principles this item owns are fixed.",
+    "line": 313
+   }
+  ],
+  "project_state": "The pipeline review and two fixes were published, but simplification remained incomplete and the item stayed open pending other live repair runs."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T13:20:01-0800",
+ "seconds": 907.8,
+ "state": "good"
+}

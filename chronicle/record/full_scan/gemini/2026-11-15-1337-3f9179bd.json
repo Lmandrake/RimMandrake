@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1337-3f9179bd",
+ "record_path": "conversations/2026-11-15-1337-3f9179bd.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T12:56:11-0800",
+   "seconds": 67.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "da3b485febcc70004899954b299c58fdb58d1cbecec348fe2bf0295dabfe5527",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"FlowWorks: 11 of its 32 stage-6 checks map onto real modcheck chains. Building a small deriver tool so other mods' blocks come from the same rule, not hand edits.\", \"line\": 64},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Automatic filling:** each tick, the filler now walks every mod past the blind challenge that has blocks, so nobody wires or submits by hand. A nightly selftest fails if a mod reaches Stage 6 without blocks. That selftest failed on base and passes now; 8 of 8 mutants are caught.\", \"line\": 327},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The probe came back **INVALID LOAD**: RimWorld crashed natively in mono 41 s into the load. Reading the crash evidence and the fault monitor before deciding to pause.\", \"line\": 281},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Selftests green (new 8/8 mutants caught; pipeline_admit 7/7). Running the maturation selftests too, since they read these tables, then publishing.\", \"line\": 149}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 80,\n  \"hardware\": 15,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop test queue automation\",\n  \"deriving mod testq blocks\",\n  \"pipeline filler and selftests\",\n  \"RimWorld load crash diagnosis\",\n  \"suspected SteveDesktop CPU fault\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window (the other four Lukas turns are <task-notification> messages).\",\n  \"line\": 17\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"FlowWorks: 11 of its 32 stage-6 checks map onto real modcheck chains. Building a small deriver tool so other mods' blocks come from the same rule, not hand edits.\", \"line\": 64},\n  {\"who\": \"agent\", \"text\": \"Selftests green (new 8/8 mutants caught; pipeline_admit 7/7). Running the maturation selftests too, since they read these tables, then publishing.\", \"line\": 149},\n  {\"who\": \"agent\", \"text\": \"SteveDesktop can now take pipeline tests, and the filler queues them on its own. But the first real job crashed RimWorld during load, in a way that looks like the old CPU fault, so I paused the lane and did not retry.\", \"line\": 323}\n ],\n \"project_state\": \"The automated pipeline now derives and queues SteveDesktop in-game tests for FlowWorks and Pyrelands with passing selftests, but SteveDesktop's test lane is paused awaiting a hardware decision after its first live RimWorld probe crashed during load with a suspected CPU fault.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a84e63d779318cc0cda1857eac8984d727a91e059a3a1f8545e1df2ba4d7db90",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "FlowWorks: 11 of its 32 stage-6 checks map onto real modcheck chains. Building a small deriver tool so other mods' blocks come from the same rule, not hand edits.",
+    "line": 64
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Automatic filling:** each tick, the filler now walks every mod past the blind challenge that has blocks, so nobody wires or submits by hand. A nightly selftest fails if a mod reaches Stage 6 without blocks. That selftest failed on base and passes now; 8 of 8 mutants are caught.",
+    "line": 327
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The probe came back **INVALID LOAD**: RimWorld crashed natively in mono 41 s into the load. Reading the crash evidence and the fault monitor before deciding to pause.",
+    "line": 281
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Selftests green (new 8/8 mutants caught; pipeline_admit 7/7). Running the maturation selftests too, since they read these tables, then publishing.",
+    "line": 149
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 80,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop test queue automation",
+   "deriving mod testq blocks",
+   "pipeline filler and selftests",
+   "RimWorld load crash diagnosis",
+   "suspected SteveDesktop CPU fault"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window (the other four Lukas turns are <task-notification> messages).",
+   "line": 17
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "FlowWorks: 11 of its 32 stage-6 checks map onto real modcheck chains. Building a small deriver tool so other mods' blocks come from the same rule, not hand edits.",
+    "line": 64
+   },
+   {
+    "who": "agent",
+    "text": "Selftests green (new 8/8 mutants caught; pipeline_admit 7/7). Running the maturation selftests too, since they read these tables, then publishing.",
+    "line": 149
+   },
+   {
+    "who": "agent",
+    "text": "SteveDesktop can now take pipeline tests, and the filler queues them on its own. But the first real job crashed RimWorld during load, in a way that looks like the old CPU fault, so I paused the lane and did not retry.",
+    "line": 323
+   }
+  ],
+  "project_state": "The automated pipeline now derives and queues SteveDesktop in-game tests for FlowWorks and Pyrelands with passing selftests, but SteveDesktop's test lane is paused awaiting a hardware decision after its first live RimWorld probe crashed during load with a suspected CPU fault."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T12:56:11-0800",
+ "seconds": 67.4,
+ "state": "good"
+}

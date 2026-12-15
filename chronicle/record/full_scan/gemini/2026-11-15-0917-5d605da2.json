@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0917-5d605da2",
+ "record_path": "conversations/2026-11-15-0917-5d605da2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T12:36:09-0800",
+   "seconds": 63.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "981550995111f5728f1d19552e03074e49042cb34e1072d83130deaec966e483",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Base fails, fix passes [measured]. Building Cauldron and running its selftests.\",\n      \"line\": 170\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Another agent baselined those two at 01:11 under an item it never filed. I'll fix them properly and drop the baseline lines.\",\n      \"line\": 247\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The base harness reproduces the exact live message (`0.17x, expected 1.00x`) on a reused pad; the fix is green [measured]. Landing.\",\n      \"line\": 201\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 15,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Nightly red findings triage\",\n    \"Webwork CanFireNow cache proof fix\",\n    \"Cauldron reused-map vent reset\",\n    \"proof_restore_check baseline cleanup\",\n    \"Offline test harnesses and ledger notes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Rules: night order, owner AFK, Conductor authority (act, do not ask).\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Root cause for Webwork likely found: vanilla `CanFireNow` caches its result per tick, so the proof's second call (on) in the same tick returns the first call's (off) `false`. Verifying the field.\",\n      \"line\": 64\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Another agent baselined those two at 01:11 under an item it never filed. I'll fix them properly and drop the baseline lines.\",\n      \"line\": 247\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, both built items were failing because of their test harness, not the mods. Both are fixed offline and nothing needed reopening. The live confirmation runs are UNRUN.\",\n      \"line\": 322\n    }\n  ],\n  \"project_state\": \"The project is running an autonomous overnight pipeline of detached agents draining recurring test failures across multiple RimWorld mods, where the two targeted built-item failures proved to be test-harness bugs now fixed offline and awaiting live verification on SteveDesktop.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3c81f0100749c1129a814c421265da99868c027c0b7730982ff08a97d52e5abf",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Base fails, fix passes [measured]. Building Cauldron and running its selftests.",
+    "line": 170
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Another agent baselined those two at 01:11 under an item it never filed. I'll fix them properly and drop the baseline lines.",
+    "line": 247
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The base harness reproduces the exact live message (`0.17x, expected 1.00x`) on a reused pad; the fix is green [measured]. Landing.",
+    "line": 201
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 65,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Nightly red findings triage",
+   "Webwork CanFireNow cache proof fix",
+   "Cauldron reused-map vent reset",
+   "proof_restore_check baseline cleanup",
+   "Offline test harnesses and ledger notes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Rules: night order, owner AFK, Conductor authority (act, do not ask).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Root cause for Webwork likely found: vanilla `CanFireNow` caches its result per tick, so the proof's second call (on) in the same tick returns the first call's (off) `false`. Verifying the field.",
+    "line": 64
+   },
+   {
+    "who": "agent",
+    "text": "Another agent baselined those two at 01:11 under an item it never filed. I'll fix them properly and drop the baseline lines.",
+    "line": 247
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, both built items were failing because of their test harness, not the mods. Both are fixed offline and nothing needed reopening. The live confirmation runs are UNRUN.",
+    "line": 322
+   }
+  ],
+  "project_state": "The project is running an autonomous overnight pipeline of detached agents draining recurring test failures across multiple RimWorld mods, where the two targeted built-item failures proved to be test-harness bugs now fixed offline and awaiting live verification on SteveDesktop."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T12:36:09-0800",
+ "seconds": 63.0,
+ "state": "good"
+}

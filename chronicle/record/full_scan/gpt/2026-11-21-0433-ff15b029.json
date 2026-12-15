@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-21-0433-ff15b029",
+ "record_path": "conversations/2026-11-21-0433-ff15b029.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T12:34:56-0800",
+   "seconds": 796.4,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "8d280b0ba8af951e555236a224226dcc32c3d86ab406396b55030329b7f7b7e8",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"The judge picked FIRM (today's blue and deep end, but any water hides at least 35%). Building to it now: model, C#, target file, selftests.\",\n      \"line\": 647\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Acceptance test is red on the base (5 fails, as intended). Now changing the model, C# law, settings and golden table.\",\n      \"line\": 669\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"this session's context was nearly full, and the helper-budget hook then refused the next sub-run.\",\n      \"line\": 2160\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The FlowWorks holder run on game a closed 4 of its 10 items.\",\n      \"line\": 2155\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 25,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Water opacity by depth\",\n    \"Offline regression tests\",\n    \"Live scene validation\",\n    \"Interrupted agent work recovery\",\n    \"Agent budgets and coordination\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"All Lukas turns are automated launch briefs, a cross-session agent message, or a task notification.\",\n    \"line\": 578\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"C# suite 1369/1369 green on the fix. Recording the red-seen runs for the two edited deciding tests.\",\n      \"line\": 757\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The first sub-run hit its turn limit after 70 minutes, partway through the ice item. Checking what it landed before resuming it.\",\n      \"line\": 1459\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The FlowWorks holder run on game a closed 4 of its 10 items. The other 6 have LEFT OPEN notes with their next experiment, so a fresh session relaunches them. Nothing is left uncommitted.\",\n      \"line\": 2155\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 gained a published water-opacity fix with passing offline tests, while live validation closed four items and left six open plus a required recorded fault test.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fe12656266b14d796422114948632463c42b075a6b66b174f7601e9cff752e5f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "The judge picked FIRM (today's blue and deep end, but any water hides at least 35%). Building to it now: model, C#, target file, selftests.",
+    "line": 647
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Acceptance test is red on the base (5 fails, as intended). Now changing the model, C# law, settings and golden table.",
+    "line": 669
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "this session's context was nearly full, and the helper-budget hook then refused the next sub-run.",
+    "line": 2160
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The FlowWorks holder run on game a closed 4 of its 10 items.",
+    "line": 2155
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 50,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Water opacity by depth",
+   "Offline regression tests",
+   "Live scene validation",
+   "Interrupted agent work recovery",
+   "Agent budgets and coordination"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All Lukas turns are automated launch briefs, a cross-session agent message, or a task notification.",
+   "line": 578
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "C# suite 1369/1369 green on the fix. Recording the red-seen runs for the two edited deciding tests.",
+    "line": 757
+   },
+   {
+    "who": "agent",
+    "text": "The first sub-run hit its turn limit after 70 minutes, partway through the ice item. Checking what it landed before resuming it.",
+    "line": 1459
+   },
+   {
+    "who": "agent",
+    "text": "The FlowWorks holder run on game a closed 4 of its 10 items. The other 6 have LEFT OPEN notes with their next experiment, so a fresh session relaunches them. Nothing is left uncommitted.",
+    "line": 2155
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 gained a published water-opacity fix with passing offline tests, while live validation closed four items and left six open plus a required recorded fault test."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T12:34:56-0800",
+ "seconds": 796.4,
+ "state": "good"
+}

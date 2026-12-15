@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-21-0540-b01588db",
+ "record_path": "conversations/2026-11-21-0540-b01588db.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T12:49:50-0800",
+   "seconds": 893.7,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "9fe526835ac425ad4c03621c14b34bdba97a41854e1fd3acc1554524a32493e7",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The diagnosis is on the item and the claim is released; landing the ledger entry now.\", \"line\": 45},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The SteveDesktop lane is still BRAKED: I could not restore it, because the brake is correct and its cause is still live.\", \"line\": 52},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 60,\n    \"hardware\": 40,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Blocked test lane\",\n    \"Recurring CPU faults\",\n    \"Automatic reboot limits\",\n    \"Brake release requirements\",\n    \"Incident diagnosis and handoff\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The SteveDesktop lane is still BRAKED: I could not restore it, because the brake is correct and its cause is still live.\",\n      \"line\": 52\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Fault got worse today:** since 12:05 PST every one of 13 boots faulted within 0.05–0.9 h of booting; one boot earlier in the day took about 4 h. `[measured]`\",\n      \"line\": 59\n    }\n  ],\n  \"project_state\": \"The SteveDesktop test lane remained braked by recurring CPU faults and an exhausted reboot allowance, with the diagnosis published and restoration awaiting hardware repair, a reboot-policy change, or rerouting work.\"\n}",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "60f8e68c4f381648c7cd6d1d727114cb375b44d5aa61c968cc78494cca473231",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The diagnosis is on the item and the claim is released; landing the ledger entry now.",
+    "line": 45
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The SteveDesktop lane is still BRAKED: I could not restore it, because the brake is correct and its cause is still live.",
+    "line": 52
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 60,
+   "hardware": 40,
+   "other": 0
+  },
+  "topics": [
+   "Blocked test lane",
+   "Recurring CPU faults",
+   "Automatic reboot limits",
+   "Brake release requirements",
+   "Incident diagnosis and handoff"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The SteveDesktop lane is still BRAKED: I could not restore it, because the brake is correct and its cause is still live.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "- **Fault got worse today:** since 12:05 PST every one of 13 boots faulted within 0.05–0.9 h of booting; one boot earlier in the day took about 4 h. `[measured]`",
+    "line": 59
+   }
+  ],
+  "project_state": "The SteveDesktop test lane remained braked by recurring CPU faults and an exhausted reboot allowance, with the diagnosis published and restoration awaiting hardware repair, a reboot-policy change, or rerouting work."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T12:49:50-0800",
+ "seconds": 893.7,
+ "state": "good"
+}

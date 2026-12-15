@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1450-3e80d3f1",
+ "record_path": "conversations/2026-11-15-1450-3e80d3f1.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T13:06:41-0800",
+   "seconds": 76.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "99e9cb09352e6ef8b0f54f70a8827c9a52b687425600a5c9ddeec79d021c449a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Pipeline:** the automation is live, fourteen hardening items are closed, and four separate \\\"mod sat for the wrong reason\\\" faults are fixed and closed, three of them seen working on the real tick.\",\n      \"line\": 682\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, Gimme Some Slack is now paused too: its blind cycle 2 never started, because the same git lock in the Dispatch clone killed the launch `[measured from the 10:25 AM PST reading]`.\",\n      \"line\": 631\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, ExplosiveKnockback is unstuck: at 8:30 AM PST the live tick launched its steward by itself, and the 8:33 AM reading shows it waiting on that run `[measured]`.\",\n      \"line\": 523\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 12,\n    \"pipeline\": 80,\n    \"hardware\": 3,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Autonomous Conductor pipeline operations\",\n    \"Maturation pipeline hardening runs\",\n    \"Fixing paused mods and git locks\",\n    \"Stage spend ceiling stops\",\n    \"ExplosiveKnockback visit and companion proof\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Line 12 is an automated \\\"[RimFlow seat restart]\\\" prompt (\\\"nobody typed this\\\"), and all 14 remaining Lukas turns are automated <task-notification> messages.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Every mod that can move without you is moving. I launched nothing further and am watching the log for escalations and new stops. The game is closed and the bridge is free; the only game work queued is FlowWorks' visit, blocked by its ceiling.\",\n      \"line\": 545\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- I tried raising it to $100 and reverted. It turned a pipeline selftest red (that test reads the shipped value), and raising a spend cap sits close to the line of what I should not raise on my own. Nothing changed; the selftest is green again.\",\n      \"line\": 597\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, this window is handing off: it has been over its 200k-token limit for about an hour, and the Dispatcher could not restart it because my own background log watch was holding it open. The handoff is written and published as `d20eb34ee3`, with four lessons filed.\",\n      \"line\": 674\n    }\n  ],\n  \"project_state\": \"The automated maturation pipeline is live and newly hardened across multiple mods—with companion safety fixes proven live and several stall bugs fixed—leaving FlowWorks and ExplosiveKnockback stopped on the $60 stage spend ceiling, Gimme Some Slack paused on a git-lock launch failure being fixed, and six owner decisions waiting as the Conductor hands off.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e9b00a75be8b4c92d43575a3a56477ad5003b0e75ef981b073f94797970e4de8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Pipeline:** the automation is live, fourteen hardening items are closed, and four separate \"mod sat for the wrong reason\" faults are fixed and closed, three of them seen working on the real tick.",
+    "line": 682
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, Gimme Some Slack is now paused too: its blind cycle 2 never started, because the same git lock in the Dispatch clone killed the launch `[measured from the 10:25 AM PST reading]`.",
+    "line": 631
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, ExplosiveKnockback is unstuck: at 8:30 AM PST the live tick launched its steward by itself, and the 8:33 AM reading shows it waiting on that run `[measured]`.",
+    "line": 523
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 12,
+   "pipeline": 80,
+   "hardware": 3,
+   "other": 0
+  },
+  "topics": [
+   "Autonomous Conductor pipeline operations",
+   "Maturation pipeline hardening runs",
+   "Fixing paused mods and git locks",
+   "Stage spend ceiling stops",
+   "ExplosiveKnockback visit and companion proof"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Line 12 is an automated \"[RimFlow seat restart]\" prompt (\"nobody typed this\"), and all 14 remaining Lukas turns are automated <task-notification> messages.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Every mod that can move without you is moving. I launched nothing further and am watching the log for escalations and new stops. The game is closed and the bridge is free; the only game work queued is FlowWorks' visit, blocked by its ceiling.",
+    "line": 545
+   },
+   {
+    "who": "agent",
+    "text": "- I tried raising it to $100 and reverted. It turned a pipeline selftest red (that test reads the shipped value), and raising a spend cap sits close to the line of what I should not raise on my own. Nothing changed; the selftest is green again.",
+    "line": 597
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, this window is handing off: it has been over its 200k-token limit for about an hour, and the Dispatcher could not restart it because my own background log watch was holding it open. The handoff is written and published as `d20eb34ee3`, with four lessons filed.",
+    "line": 674
+   }
+  ],
+  "project_state": "The automated maturation pipeline is live and newly hardened across multiple mods—with companion safety fixes proven live and several stall bugs fixed—leaving FlowWorks and ExplosiveKnockback stopped on the $60 stage spend ceiling, Gimme Some Slack paused on a git-lock launch failure being fixed, and six owner decisions waiting as the Conductor hands off."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T13:06:41-0800",
+ "seconds": 76.2,
+ "state": "good"
+}
