@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from pathlib import Path
 from unittest.mock import patch
 
@@ -104,6 +105,12 @@ def simulate(case, kind="live_game"):
         # The packet needs its own evidence. Any additional read can reject a moving scene.
         start = len(bridge_calls)
         evidence = gather(*args, **kwargs)
+        packet_calls = bridge_calls[start:]
+        # The fingerprint reads the map and station. The packet reads the station once more.
+        assert Counter(packet_calls) == Counter({
+            "rimworld/pause_game": 1, "rimworld/get_game_info": 1, "jawa/map_info": 1,
+            "jawa/list_things": 2, "jawa/site_census": 1, "jawa/artboard_capture": 1,
+        }), packet_calls
         del bridge_calls[start:]
         return evidence
 

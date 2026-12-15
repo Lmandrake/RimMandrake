@@ -293,9 +293,14 @@ def t_a_case_the_judge_could_not_run_leaves_it_untested():
           and any("DID NOT RUN" in line and "read outside room" in line for line in lines), (st, why, res, lines))
     answers = iter(("right", "malformed_pass", "dies"))
     st, why, res, fake, lines, code = run_family("blind_round", lambda _bad: next(answers))
+    looks = [call for call in fake.calls if call.get("role") == "look"]
+    check("blind_round: the retry resumes the malformed PASS session and names its unexpected refusals",
+          len(looks) == 3 and looks[2]["resume"] == looks[1]["sid"]
+          and "--fork-session" not in looks[2]["argv"] and looks[2]["input"].startswith(JB.REASK_PROMPT)
+          and "must not carry refusals" in looks[2]["input"][len(JB.REASK_PROMPT):])
     check("blind_round: a malformed PASS followed by a failed retry leaves the case unrun",
           st == "UNTESTED" and len(res["cases"]) == 1 and code == 0
-          and sum(call.get("role") == "look" for call in fake.calls) == 3
+          and len(looks) == 3
           and any("judge process exited 1" in line and "DID NOT RUN" in line for line in lines),
           (st, why, lines))
     pins = dict(LJ.PINS, **{"crop_pit3.png": "0" * 64})

@@ -145,12 +145,13 @@ def _open_snapshot(arch_open):
             "lanes": {}, "route_marks": [], "reservations": []}
 
 
-def _look(snap, local, kind="code_fix"):
+def _look(snap, local, kind="code_fix", *, seen=None):
     """One real JB.look() on a fixture repo with a fake runner: -> (verdict, argvs the runner saw)."""
     root, sha, tt = T._make_mod_repo()
     store = tempfile.mkdtemp(prefix="store_")
     projects = tempfile.mkdtemp(prefix="projects_")
-    seen = []
+    if seen is None:
+        seen = []
     answer = {"verdict": "PASS"}
 
     def runner(argv, **kw):
@@ -207,9 +208,11 @@ def t_every_machine_over_its_line_the_look_waits_with_the_load_reason():
     snap = _open_snapshot(arch_open=False)
     snap["machines"][STEVE]["load_open"] = False
     snap["machines"][STEVE]["load_why"] = "SteveDesktop: load average 20 on 18 cores is at or over the machine's line"
+    seen = []
     try:
-        _look(snap, ARCH)
+        _look(snap, ARCH, seen=seen)
     except JB.RouteWait as exc:
+        check(not seen, "no judge process starts while both machines are over their load lines")
         check("load" in str(exc) and "SteveDesktop" in str(exc), "green: both over their line -> RouteWait naming the load (%s)" % str(exc)[:90])
     else:
         check(False, "a look started with every machine over its line")

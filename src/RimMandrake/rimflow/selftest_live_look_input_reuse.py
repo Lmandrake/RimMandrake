@@ -78,13 +78,16 @@ class Cases(unittest.TestCase):
             self.row(root,b,'B-refuse','REFUSE')
             self.assertEqual(J._prior_look_passes(str(root),'InputFixture','live_game','0.1.0',scene_input=a)['bar']['look_id'],'A')
     def test_reuse_returns_the_original_seal_and_rejects_another_scene_or_bar(self):
-        native=self.context(captures=[{'name':'original','state':None,'pixels':{'size':[2,2],'rgba_sha256':'pix-a'}}]);contract={'bars':['bar'],'captures':{'original':[1,1,3,3]}}
+        original_states = {'before': {'stations': ['map']}}
+        native = self.context(states=original_states, captures=[
+            {'name': 'original', 'state': None, 'pixels': {'size': [2, 2], 'rgba_sha256': 'pix-a'}}])
+        contract={'bars':['bar'],'captures':{'original':[1,1,3,3]}}
         class Bridge:
             def look_input_context(self):return copy.deepcopy(native)
         with tempfile.TemporaryDirectory() as t:
             stamp=I.identity('scene-A',contract,native,criteria={'bar':'locked words'})
             original=self.row(Path(t),stamp,'original-A')
-            self.row(Path(t),self.stamp(actor='B'),'other-scene')
+            self.row(Path(t),self.stamp(actor='B', states=original_states),'other-scene')
             with patch.object(J,'_commit_json',return_value={'version':'0.1.0'}),patch.object(J,'_bar_words',return_value={'bar':'locked words'}):
                 kwargs=dict(scene='scene-A',bridge=Bridge(),scene_contract=contract,current_build='same-build',mod_list_hash='same-list')
                 before=J.read_sealed_verdicts(t,'InputFixture')
@@ -99,6 +102,13 @@ class Cases(unittest.TestCase):
                     self.assertIsNone(J.reusable_live_look(t,'InputFixture','a'*40,**kwargs))
                 native['captures'][0]['pixels']['rgba_sha256']='pix-b';native['native']['health']=0     # readings moved: the pass stands
                 self.assertEqual(J.reusable_live_look(t,'InputFixture','a'*40,**kwargs),original)
+                native['states'] = {'after': {'stations': ['map']}}
+                changed = I.identity('scene-A', contract, native, criteria={'bar': 'locked words'})
+                scope = J.compute_scope(['bar'], last_passes={'bar': original}, kind='live_game',
+                                        current_build='same-build', mod_list_hash='same-list', scene_input=changed)
+                self.assertEqual(scope['owed'], ['bar'])
+                self.assertIsNone(J.reusable_live_look(t, 'InputFixture', 'a'*40, **kwargs))
+                native['states'] = original_states
                 native['stations']['subjects']=['original-B']                                          # another subject staged
                 self.assertIsNone(J.reusable_live_look(t,'InputFixture','a'*40,**kwargs))
                 native['stations']['subjects']=['original-A']

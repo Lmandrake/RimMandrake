@@ -190,18 +190,20 @@ def t_sealed_grant_command():
     tt, rows = E.current(root, S.MOD)
     CASE.assertEqual(rows['c1']['granted_by'], 'judge-session')
 
-    updated = source()
-    updated['program_readings'][0]['evidence'] = 'evidence/facing-rerun.json'
     rows_path = Path(root) / 'design/concepts' / S.MOD / 'version/in_game/visit_1/rows.jsonl'
-    with rows_path.open('a') as f:
-        f.write(S.lines([updated]))
-    before = rows_path.read_bytes()
-    with patch('subprocess.run', return_value=SimpleNamespace(returncode=0, stdout='', stderr='')):
-        with contextlib.redirect_stdout(io.StringIO()) as out:
-            rc = E.main(args, root=root)
-    CASE.assertNotEqual(rc, 0, out.getvalue())
-    CASE.assertIn('judge seal does not match the current program_readings', out.getvalue())
-    CASE.assertEqual(rows_path.read_bytes(), before)
+    changed_build = dict(source(), mod_sha='b' * 40)
+    changed_readings = source()
+    changed_readings['program_readings'][0]['evidence'] = 'evidence/facing-rerun.json'
+    for field, updated in [('mod_sha', changed_build), ('program_readings', changed_readings)]:
+        with rows_path.open('a') as f:
+            f.write(S.lines([updated]))
+        before = rows_path.read_bytes()
+        with patch('subprocess.run', return_value=SimpleNamespace(returncode=0, stdout='', stderr='')):
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                rc = E.main(args, root=root)
+        CASE.assertNotEqual(rc, 0, out.getvalue())
+        CASE.assertIn('judge seal does not match the current ' + field, out.getvalue())
+        CASE.assertEqual(rows_path.read_bytes(), before)
 
 def t_wall_lamp_record_replay():
     import re
