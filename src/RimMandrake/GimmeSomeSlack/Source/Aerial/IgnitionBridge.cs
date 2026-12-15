@@ -37,6 +37,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     if (windVxField == null || windVyField == null || windIsCalmField == null)
                         windAtMethod = null;
                 }
+                // Ignition's wind scale (RM_WindLevels.VanillaFactor): a span reads Ignition's wind on vanilla's scale
+                Type levels = GenTypes.GetTypeInAnyAssembly("RimMandrake.Ignition.RM_WindLevels");
+                FieldInfo factor = levels?.GetField("VanillaFactor", BindingFlags.Public | BindingFlags.Static);
+                object fv = factor == null ? null : (factor.IsLiteral ? factor.GetRawConstantValue() : factor.GetValue(null));
+                if (fv != null && Convert.ToDouble(fv) > 0) windPerVanilla = Convert.ToDouble(fv);
 
                 submitFireAttemptMethod = ignitionCompType.GetMethod(
                     "SubmitFireAttempt",
@@ -53,6 +58,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 Log.Warning("[GimmeSomeSlack] Ignition soft-reflection lookup failed; falling back to native sway/ignition: " + e.Message);
             }
         }
+
+        private static double windPerVanilla = AerialMath.IgnitionWindPerVanilla;
+        /// <summary>Ignition's wind strength for vanilla wind 1 (its RM_WindLevels.VanillaFactor; AerialMath.IgnitionWindPerVanilla
+        /// when Ignition does not say).</summary>
+        public static double WindPerVanilla { get { Resolve(); return windPerVanilla; } }
 
         public static bool WindAvailable { get { Resolve(); return ignitionCompType != null && windAtMethod != null; } }
         public static bool IgnitionLawAvailable { get { Resolve(); return ignitionCompType != null && submitFireAttemptMethod != null; } }

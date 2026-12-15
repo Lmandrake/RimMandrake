@@ -108,6 +108,7 @@
     <Compile Include="..\Aerial\TapWindow.cs" />
     <Compile Include="..\Aerial\BracketGeometryTable.cs" />
     <Compile Include="AerialSelfTest.cs" />
+    <Compile Include="SpanSwayFrameChecks.cs" />
     <Compile Include="SwitchFlipChecks.cs" />
     <Compile Include="..\..\..\_Shared\SlackGeometry\DrawOrder.cs" Link="Shared\SlackGeometry\DrawOrder.cs" />
     <Compile Include="ReviewRound6Checks.cs" />

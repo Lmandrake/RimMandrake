@@ -92,6 +92,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public readonly Dictionary<IntVec3, (int verts, int fallen, int shadows)> groundPrinted = new Dictionary<IntVec3, (int, int, int)>();
         public int lastSwayDraws, lastSpanDraws, lastTopDraws, lastGlowDraws, lastDropDraws;
         public string lastSwayReason = "";
+        /// <summary>The sway clock of the last drawn frame (AerialMath.AdvanceSwayClock); NaN until the first frame.</summary>
+        public double swayClock = double.NaN;
         /// <summary>Review stations (RIMMANDRAKE_CLEAN_SLACK_SWAY_POLE_WIRES_ONLY_NOT_CONDUIT, the owner's sway matrix): a span whose
         /// midpoint cell is listed ("x,z,Look,wind") always sways in that look at that fixed wind, so one map can show every
         /// look x wind cell side by side. Saved with the map; empty on every ordinary map. Set by the probe's swaystation:.</summary>
@@ -789,7 +791,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 AerialMath.WireSwayPrefAllows((int)AerialSettings.sway, Prefs.PlantWindSway) && AerialSettings.swayStrength > 0.001f;
             lastIgnitionWindAvailable = IgnitionBridge.WindAvailable;
             lastSpanLean = 0;
-            float time = Find.TickManager.TicksGame / 60f;
+            // the sway clock (game seconds, a double: a float of TicksGame / 60 loses whole ticks on a long game)
+            double prevClock = swayClock;
+            swayClock = AerialMath.AdvanceSwayClock(swayClock, Time.deltaTime, Find.TickManager.TickRateMultiplier, Find.TickManager.TicksGame / 60.0);
+            double clockStep = double.IsNaN(prevClock) ? 0 : Math.Max(0, swayClock - prevClock);
+            float time = (float)swayClock;
             float spanY = SpanAltitude;
             foreach (CompAerialAnchor a in Anchors)
             {
@@ -828,11 +834,12 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                         lastIgnitionWindVx = iwx;
                         lastIgnitionWindVz = iwz;
                         lastIgnitionWindCalm = icalm;
+                        AerialMath.FollowIgnitionWind(ref m.ignitionWind, iwx, iwz, icalm, clockStep, IgnitionBridge.WindPerVanilla);
                         float amp = 0.12f * Mathf.Max(AerialSettings.swayStrength, 0.25f);
-                        if (icalm && !swung) { m.Rest(); }
+                        if (m.ignitionWind.Calm && !swung) { m.Rest(); }
                         else
                         {
-                            m.SwayWithWindVector(time, iwx, iwz, icalm, AerialSettings.swayStrength, swung ? age : -1, bs.kick, bs.side, amp);
+                            m.SwayWithWind(swayClock, AerialSettings.swayStrength, swung ? age : -1, bs.kick, bs.side, amp);
                             lastSwayDraws++;
                         }
                         lastSpanLean = m.LastLean;
@@ -1550,19 +1557,23 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             atRest = false;
         }
 
-        /// <summary>GSS 0.4.0 (bar wires_lean_with_ignition_wind): wind sway driven by Ignition's directional wind vector.</summary>
-        public void SwayWithWindVector(float time, double windVx, double windVz, bool isCalm, float strength, int blastAge, double kick, int side, float blastAmp, WireSwayLook? look = null)
+        /// <summary>GSS 0.4.0 (bar wires_lean_with_ignition_wind): wind sway driven by the span's own Ignition wind,
+        /// <see cref="ignitionWind"/> (AerialMath.FollowIgnitionWind).</summary>
+        public void SwayWithWind(double time, float strength, int blastAge, double kick, int side, float blastAmp, WireSwayLook? look = null)
         {
-            WriteVerts(time, 0f, strength, blastAge, kick, side, blastAmp, look ?? AerialSettings.swayLook,
-                useDirectionalWind: true, windVx: windVx, windVz: windVz, isCalm: isCalm);
+            WriteVerts((float)time, 0f, strength, blastAge, kick, side, blastAmp, look ?? AerialSettings.swayLook,
+                useDirectionalWind: true, timeD: time);
             mesh.vertices = verts;
-            atRest = isCalm && blastAge < 0;
+            atRest = ignitionWind.Calm && blastAge < 0;
         }
+
+        /// <summary>This span's Ignition wind as its sway reads it (AerialMath.FollowIgnitionWind, once per drawn frame).</summary>
+        public AerialMath.SpanWind ignitionWind;
 
         /// <summary>Ribbon vertices; each sample swung as a hanging wire (AerialMath.SwayPose: sideways along the span's ground
         /// normal, rising toward the chord as it swings out), the insulator samples (t 0 and 1) never moved.</summary>
         private void WriteVerts(float time, float wind, float strength, int blastAge = -1, double kick = 0, int side = 0, float blastAmp = 0f,
-                                WireSwayLook look = WireSwayLook.Rope, bool useDirectionalWind = false, double windVx = 0, double windVz = 0, bool isCalm = false)
+                                WireSwayLook look = WireSwayLook.Rope, bool useDirectionalWind = false, double timeD = double.NaN)
         {
             var n = new P2(-dir.Z, dir.X);
             int v = 0;
@@ -1572,7 +1583,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 List<P2> s = strands[si];
                 double sag = si < strandSag.Count ? strandSag[si] : 0;
                 AerialMath.SwayStrandFrame fr = useDirectionalWind
-                    ? AerialMath.SwayFrameWithWindVector(look, time, dir.X, dir.Z, windVx, windVz, isCalm, strength, sag, seed, si, midX, midZ)
+                    ? AerialMath.IgnitionSpanFrame(ignitionWind, look, double.IsNaN(timeD) ? time : timeD, dir.X, dir.Z, strength, sag, seed, si, midX, midZ)
                     : AerialMath.SwayFrame(look, time, strength > 0 ? wind : 0, strength, sag, seed, si, midX, midZ);
                 if (si == 0) LastLean = fr.Still ? 0 : fr.Lean;
                 var swungPts = new P2[s.Count];

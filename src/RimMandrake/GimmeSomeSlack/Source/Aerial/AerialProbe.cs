@@ -94,7 +94,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 bool avail = IgnitionBridge.TryGetWindAt(map, map.Center, out double wx, out double wz, out bool calm);
                 return Ok(cmd, "\"available\":" + B(avail) + ",\"ignitionLawAvailable\":" + B(IgnitionBridge.IgnitionLawAvailable) +
                                ",\"vx\":" + F((float)wx) + ",\"vz\":" + F((float)wz) + ",\"calm\":" + B(calm) +
-                               ",\"lastSpanLean\":" + F((float)comp.lastSpanLean));
+                               ",\"lastSpanLean\":" + F((float)comp.lastSpanLean) + ",\"swayClock\":" + F((float)comp.swayClock) +
+                               ",\"ticksGame\":" + Find.TickManager.TicksGame + ",\"windPerVanilla\":" + F((float)IgnitionBridge.WindPerVanilla) +
+                               ",\"vanillaWind\":" + F(map.windManager.WindSpeed));
             }
             if (cmd.StartsWith("drawlayer:") || cmd.StartsWith("roofgate:") || cmd.StartsWith("roofpaint:"))
             {

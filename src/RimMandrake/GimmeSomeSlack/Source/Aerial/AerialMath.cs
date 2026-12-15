@@ -333,8 +333,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         }
 
         /// <summary>GSS 0.4.0 (bar wires_lean_with_ignition_wind): sway frame driven by Ignition's directional wind
-        /// vector at the span. Wires lean in the cross-span component of Ignition's wind, reverse when bearing rotates
-        /// 180 degrees, and hang still in calm (isCalm or zero vector). Falls back to <see cref="SwayFrame"/> when
+        /// vector at the span (on vanilla's scale: AerialMath.FollowIgnitionWind). Wires swing as the native Gust at the
+        /// wind's speed, lean in the cross-span component of the wind, reverse their lean when the bearing rotates 180
+        /// degrees, and hang still in calm (isCalm or zero vector). Falls back to <see cref="SwayFrame"/> when
         /// Ignition is absent.</summary>
         public static SwayStrandFrame SwayFrameWithWindVector(
             WireSwayLook look, double timeSec,
@@ -344,15 +345,16 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             var f = new SwayStrandFrame { Look = look, Sag = sag, Directional = true };
             double speed = Math.Sqrt(windVx * windVx + windVz * windVz);
             if (isCalm || speed <= 1e-6 || strength <= 0 || sag <= 0) { f.Still = true; return f; }
+            // the swing is the native Gust's at this wind speed (the look he picked, 2026-11-23); the wind across the span
+            // sets the way and size of its lean, as the native Gust's lean on the same speed (regression of 2026-12-15:
+            // the 0.4.0 form swung on the cross-span part alone and capped the swing at under half the lean, so a span
+            // in Ignition's wind barely moved)
             double cross = CrossSpanWind(dirX, dirZ, windVx, windVz);
-            double crossAbs = Math.Abs(cross);
-            if (crossAbs <= 1e-6) { f.Still = true; return f; }
-            double a0 = SwayAngle(crossAbs, strength);
+            double a0 = SwayAngle(speed, strength);
             if (a0 <= 0) { f.Still = true; return f; }
             double a = a0 * Gust(timeSec, mx, mz), w = SwayOmega(sag), ph = 2 * Math.PI * U(seed, 3) + si * SwayStrandLag;
-            double leanMag = 1.1 * a0 * Math.Min(Math.Max(crossAbs, 0.4), 2.5) / 2.5;
-            f.Lean = Math.Sign(cross) * leanMag;
-            f.Amp = Math.Min(0.45 * leanMag, 0.7 * a);
+            f.Lean = Math.Sign(cross) * 1.1 * a0 * Math.Min(Math.Abs(cross), 2.5) / 2.5;
+            f.Amp = 0.7 * a;
             f.WaveArg = w * timeSec + ph;
             return f;
         }
@@ -400,6 +402,70 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             lat = d * f.SinTh; rise = d * (1 - f.CosTh);
             if (f.Look == WireSwayLook.Rope) lat += f.RopeAmp * Math.Sin(2 * Math.PI * t) * sp;
         }
+
+        // ------------------------------------------------------------------ the sway clock and a span's Ignition wind
+        // RIMMANDRAKE_GIMME_SOME_SLACK_REGRESSION_HE_SAW_2026_12_15 (his walk, 2026-12-15: "The beautiful power line swaying
+        // you used to have is stuttery too!"; the spans read thick and taut). Measured offline (SpanSwayFrameChecks): with
+        // Ignition loaded the span took Ignition's raw sample, which Ignition renews every 15 ticks on its own scale (4x
+        // vanilla's) through a gust and lull envelope of about 1 and 3 seconds, so the span jumped up to 0.66 cells between
+        // two frames, snapped to rest on each lull's calm sample, and leaned so far in each gust that the lean cancelled the
+        // sag (strands pulled straight and run together: taut and thick). The span now follows Ignition's wind on vanilla's
+        // scale through a low-pass of SwayWindFollowSec, and the sway clock moves every drawn frame.
+
+        /// <summary>Ignition's wind strength for vanilla wind 1 (Ignition's RM_WindLevels.VanillaFactor; IgnitionBridge
+        /// reads Ignition's own value and falls back to this one).</summary>
+        public const double IgnitionWindPerVanilla = 4.0;
+        /// <summary>The time (game seconds) a span takes to follow 63% of a change in Ignition's wind. Danger it guards: a
+        /// span that jumps when Ignition renews its sample (every 15 ticks, 0.25 s at speed 1). Evidence: at 1 s a step of
+        /// Ignition's wind moves the span at most a few hundredths of a cell per frame at 60 fps (SpanSwayFrameChecks), and a
+        /// forced calm still settles the span within its first second or two (bar wires_lean_with_ignition_wind reads it
+        /// 400 ticks into the calm).</summary>
+        public const double SwayWindFollowSec = 1.0;
+        /// <summary>Below this followed wind (vanilla scale) the span hangs still: Ignition's own CalmThreshold (0.08) on
+        /// vanilla's scale.</summary>
+        public const double SwayCalmWind = 0.08 / IgnitionWindPerVanilla;
+        /// <summary>The most the sway clock may stand from the game's tick clock before it is set to it (game seconds).
+        /// Danger it guards: a clock that drifts or never returns after a load, a time jump or a long pause.</summary>
+        public const double SwayClockMaxLagSec = 1.0;
+        /// <summary>The share of the gap to the tick clock the sway clock closes each frame (keeps it on game time).</summary>
+        public const double SwayClockPull = 0.05;
+
+        /// <summary>One span's wind as its sway reads it from Ignition (bar wires_lean_with_ignition_wind): Ignition's
+        /// wind on vanilla's scale, followed through <see cref="SwayWindFollowSec"/>.</summary>
+        public struct SpanWind { public double Vx, Vz; public bool Calm, Seeded; }
+
+        /// <summary>The sway clock (game seconds) for this drawn frame: it runs at the game's speed every frame
+        /// (<paramref name="frameSec"/> real seconds times <paramref name="tickRate"/>, 0 while paused, so a paused game
+        /// holds the pose), never backwards, and is pulled onto the tick clock (<paramref name="tickClockSec"/>, TicksGame /
+        /// 60) so it keeps game time; more than <see cref="SwayClockMaxLagSec"/> away, or unset (NaN), it is set to it.</summary>
+        public static double AdvanceSwayClock(double clock, double frameSec, double tickRate, double tickClockSec)
+        {
+            if (double.IsNaN(clock) || Math.Abs(clock - tickClockSec) > SwayClockMaxLagSec) return tickClockSec;
+            double run = clock + Math.Max(0, frameSec) * Math.Max(0, tickRate);
+            return Math.Max(clock, run + (tickClockSec - run) * SwayClockPull);
+        }
+
+        /// <summary>Follow Ignition's newest wind sample at the span: on vanilla's scale (divided by
+        /// <paramref name="perVanilla"/>), a calm sample as no wind, closing the gap by 1 - exp(-dt / SwayWindFollowSec)
+        /// over <paramref name="dtSec"/> game seconds (0 while paused). The first sample is taken whole. Calm when the
+        /// followed wind is below <see cref="SwayCalmWind"/>.</summary>
+        public static void FollowIgnitionWind(ref SpanWind w, double rawVx, double rawVz, bool rawCalm, double dtSec, double perVanilla = IgnitionWindPerVanilla)
+        {
+            double k = perVanilla > 0 ? perVanilla : IgnitionWindPerVanilla;
+            double tx = rawCalm ? 0 : rawVx / k, tz = rawCalm ? 0 : rawVz / k;
+            if (!w.Seeded) { w.Vx = tx; w.Vz = tz; w.Seeded = true; }
+            else if (dtSec > 0)
+            {
+                double a = 1 - Math.Exp(-dtSec / SwayWindFollowSec);
+                w.Vx += (tx - w.Vx) * a; w.Vz += (tz - w.Vz) * a;
+            }
+            w.Calm = Math.Sqrt(w.Vx * w.Vx + w.Vz * w.Vz) < SwayCalmWind;
+        }
+
+        /// <summary>One strand's sway frame from the span's Ignition wind.</summary>
+        public static SwayStrandFrame IgnitionSpanFrame(in SpanWind w, WireSwayLook look, double timeSec, double dirX, double dirZ,
+                                                        double strength, double sag, int seed, int si, double mx, double mz) =>
+            SwayFrameWithWindVector(look, timeSec, dirX, dirZ, w.Vx, w.Vz, w.Calm, strength, sag, seed, si, mx, mz);
 
         // ------------------------------------------------------------------ link rules (design 2.2.5, 2.4)
         public static bool InRange(int ax, int az, int bx, int bz, double range)

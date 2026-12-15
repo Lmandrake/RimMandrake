@@ -62,6 +62,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             ShockFloor();
             ZapRule();
             IgnitionWindSway();
+            SpanSwayFrameChecks.Run(C);
             IgnitionSparkRoute();
             Console.WriteLine($"aerial: {mine - mineFails}/{mine} checks passed");
         }
@@ -2018,6 +2019,18 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         /// <summary>T_IGNITION_WIND_SWAY_OFFLINE (bar wires_lean_with_ignition_wind): sweeps Ignition directional wind
         /// vectors over span orientations, 24 bearings, 180-degree reversals, calm (zero vector and isCalm flag),
         /// along-span wind, and native fallback when Ignition is absent.</summary>
+        private static double MeanLat(double dx, double dz, double vx, double vz)
+        {
+            double sum = 0, period = 2 * Math.PI / AerialMath.SwayOmega(0.6);
+            for (int k = 0; k < 64; k++)
+            {
+                var f = AerialMath.SwayFrameWithWindVector(WireSwayLook.Gust, 1.25 + period * k / 64, dx, dz, vx, vz, isCalm: false, strength: 1.0, sag: 0.6, seed: 42, si: 0, mx: 10, mz: 10);
+                AerialMath.SwayPose(f, 0.5, out double lat, out _);
+                sum += lat;
+            }
+            return sum / 64;
+        }
+
         private static void IgnitionWindSway()
         {
             var spanDirs = new[] { (1.0, 0.0), (0.0, 1.0), (0.70710678, 0.70710678), (0.70710678, -0.70710678) };
@@ -2040,8 +2053,9 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     if (revErr > worstRevErr) worstRevErr = revErr;
                     if (revErr > 1e-9) wrong++;
 
-                    AerialMath.SwayPose(f1, 0.5, out double lat1, out _);
-                    AerialMath.SwayPose(f2, 0.5, out double lat2, out _);
+                    // the lean: the span's mean side offset at mid-span over one swing (the swing itself may pass
+                    // straight down, as the native Gust he picked does)
+                    double lat1 = MeanLat(dx, dz, vx, vz), lat2 = MeanLat(dx, dz, -vx, -vz);
                     if (Math.Abs(cross) > 0.05)
                     {
                         if (Math.Sign(f1.Lean) != Math.Sign(cross)) wrong++;
@@ -2072,8 +2086,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             string bridge = File.ReadAllText(Path.Combine(dir, "IgnitionBridge.cs"));
             string comp = File.ReadAllText(Path.Combine(dir, "RM_MapComponent_Aerial.cs"));
             C(bridge.Contains("RM_IgnitionMapComponent") && bridge.Contains("\"WindAt\"") && bridge.Contains("\"IsCalm\"") &&
-              comp.Contains("IgnitionBridge.TryGetWindAt") && comp.Contains("SwayWithWindVector"),
-              "ignition wind binding: IgnitionBridge reflects RM_IgnitionMapComponent.WindAt and RM_MapComponent_Aerial drives SwayWithWindVector");
+              comp.Contains("IgnitionBridge.TryGetWindAt") && comp.Contains("AerialMath.FollowIgnitionWind") && comp.Contains("AerialMath.IgnitionSpanFrame"),
+              "ignition wind binding: IgnitionBridge reflects RM_IgnitionMapComponent.WindAt and RM_MapComponent_Aerial sways each span from its own followed Ignition wind (FollowIgnitionWind, IgnitionSpanFrame)");
         }
 
         // ------------------------------------------------------------------ 0.4.0: Ignition spark route (T_IGNITION_SPARK_ROUTE_OFFLINE)

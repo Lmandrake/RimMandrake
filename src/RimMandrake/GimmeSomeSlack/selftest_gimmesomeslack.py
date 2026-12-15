@@ -149,6 +149,10 @@ def main(argv):
             args += ["--live-census", winbuild.win(os.path.abspath(argv[i + 1]))] + [a for a in argv[i + 2:i + 4] if not a.startswith("--")] + (["--placed-only"] if "--placed-only" in argv else [])
         if "--fallen-dump" in argv:   # FallenDump.cs: --fallen-dump OUT.json, every fallen wire of a sweep (tools/fallen_hang_sweep.py)
             args += ["--fallen-dump", winbuild.win(os.path.abspath(argv[argv.index("--fallen-dump") + 1]))]
+        if "--span-sway-only" in argv:   # SpanSwayFrameChecks.cs: the span sway frame by frame; --span-sway-dump DIR writes its frames
+            args += ["--span-sway-only"]
+            if "--span-sway-dump" in argv:
+                args += ["--span-sway-dump", winbuild.win(os.path.abspath(argv[argv.index("--span-sway-dump") + 1]))]
         if "--scene-dump" in argv:   # SceneDump.cs: --scene-dump OUT.json fuzz:SEED[:STEP] | placed:N | family:N, a built scene for scene_picture.py
             i = argv.index("--scene-dump")
             args += ["--scene-dump", winbuild.win(os.path.abspath(argv[i + 1])), argv[i + 2]]
