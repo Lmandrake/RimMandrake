@@ -85,6 +85,9 @@ runs: `game_lock.far_verb` runs the verb in the far clone, naming the caller's i
   tickets older than its own. Measured 2026-12-14/15 on SteveDesktop: a waiter's tickets were gone within an hour, it
   went on printing "0 ahead of you", and two takes of a freed Steve1 passed it (07:38 and 08:12 PST). What removed the
   tickets is not known.
+- **wait-json-prints-one-answer-when-it-claims.** `wait --json` prints one JSON answer naming the claimed game, exit 0.
+  Measured 2026-12-15 09:11 PST on SteveDesktop: the answer's `tried` held the answer itself, `--json` raised
+  "Circular reference detected" after the claim, the caller never learned its game, and the claim's holder died with it.
 - **a-dead-waiter-is-skipped.** Its ticket never blocks a claim and is swept.
 - **a-waiter-that-is-stopped-leaves-no-ticket.**
 - **wait-takes-a-game-of-the-other-machine-when-this-machines-are-held.**

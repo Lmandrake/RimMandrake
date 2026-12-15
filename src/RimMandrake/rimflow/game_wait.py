@@ -359,7 +359,7 @@ def wait(purpose, seat=None, only=None, list_kind="tier", machine=None, flyer=Fa
                 next_far = time.time() + far_poll_s
             if got:
                 got["waited_s"] = round(time.time() - started)
-                got["tried"] = tried
+                got["tried"] = [dict(t) for t in tried if t is not got]   # never the answer itself (--json)
                 return got
             code = refusal_code(tried)
             if first and tried and all(a.get("code") == gl.EX_BLIND for a in tried):

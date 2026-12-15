@@ -290,6 +290,26 @@ def t_a_waiter_whose_ticket_is_removed_writes_it_again_in_its_place():
     p2.kill()
 
 
+def t_wait_json_prints_one_answer_when_it_claims():
+    """RIMMANDRAKE_RESTAGE_ROUND_2_OF_THE_EXPLOSIVEKNOCKBACK_SITTING (SteveDesktop 09:11 PST 2026-12-15): `wait --json`
+    claimed Steve1, then raised "Circular reference detected" (its answer's `tried` held the answer itself), so the
+    caller's script never read the game, ended, and the claim's holder was dead: the next run took the game."""
+    bx, _far = world()
+    holder = hold(bx, "b")
+    w = sleeper()
+    p = spawn(bx, w, "wait", "b", "--for", "json caller", "--poll", "1", "--json")
+    until(lambda: tickets(bx.b))
+    kill(holder)
+    rc, out, err = finish(p, 20)
+    try:
+        ans = json.loads(out)
+    except ValueError:
+        ans = None
+    check(rc == 0 and isinstance(ans, dict) and ans.get("game") == "ArchSmall" and ans.get("ok") is True,
+          "wait --json exits 0 with one JSON answer naming the claimed game", (rc, out[-300:], err[-600:]))
+    kill(w)
+
+
 def t_a_dead_waiter_is_skipped():
     bx, _far = world()
     holder = hold(bx, "b")
@@ -401,6 +421,7 @@ def main():
     t_wait_returns_the_moment_a_game_is_free()
     t_the_queue_is_first_come_first_served()
     t_a_waiter_whose_ticket_is_removed_writes_it_again_in_its_place()
+    t_wait_json_prints_one_answer_when_it_claims()
     t_a_dead_waiter_is_skipped()
     t_a_waiter_that_is_stopped_leaves_no_ticket()
     t_wait_takes_a_game_of_the_other_machine_when_this_machines_are_held()
