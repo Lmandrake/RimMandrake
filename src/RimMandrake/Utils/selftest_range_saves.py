@@ -427,10 +427,10 @@ SAVE = '''<?xml version="1.0" encoding="utf-8"?>
 <world><factionManager><allFactions>
 <li><def>Pirate</def><relations><li><other>Faction_1</other><kind>Hostile</kind></li></relations></li>
 <li><loadID>1</loadID><def>PlayerColony</def><relations><li><other>Faction_0</other><kind>Hostile</kind></li></relations></li>
-</allFactions></factionManager><gameConditionManager><conditions/></gameConditionManager></world>
+</allFactions></factionManager><gameConditionManager><activeConditions/></gameConditionManager></world>
 <maps><li><mapInfo><size>(100, 1, 100)</size><parent>WorldObject_1</parent></mapInfo>
 <weatherManager><curWeather>Rain</curWeather></weatherManager>
-<gameConditionManager><conditions><li Class="GameCondition_Flashstorm"><def>Flashstorm</def></li></conditions></gameConditionManager>
+<gameConditionManager><activeConditions><li Class="GameCondition_Flashstorm"><def>Flashstorm</def></li></activeConditions></gameConditionManager>
 <lordManager><lords><li><faction>Faction_0</faction><lordJob Class="LordJob_AssaultColony"/></li></lords></lordManager>
 <things>
 <thing Class="Pawn"><def>Human</def><id>Human1</id><pos>(10, 0, 10)</pos><faction>Faction_1</faction>

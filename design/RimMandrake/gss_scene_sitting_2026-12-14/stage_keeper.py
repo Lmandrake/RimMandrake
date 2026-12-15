@@ -15,6 +15,13 @@ What it adds around the driver (nothing else):
   --proof-blocks   proof_all.py only: no START (the driver stages ten sites in one run); instead one save and one
           screenshot after each block named in --block-rects ("core=x,z,w,h;aerial=x,z,w,h").
 Each keeper prints one line  KEEPER {json}  with its wall seconds, so the split of the sitting can be summed.
+
+The START keeper is the scene (keeper_check.py, page design/specs/2026-12-14-keeper-check/boundary.md):
+  * it is saved only when the scene has placed its cast on the current map (one jawa/list_pawns read: the declared
+    cast of the scene's keeper contract, or with none a player pawn). At a clock advance before that, nothing is saved
+    and the next advance asks again (KEEPER_WAIT); a --start-before/--start-when moment that is not placed saves nothing.
+  * the written save is checked (keeper_check.guard): EMPTY or DIRTY renames it REFUSED_<ANSWER>_<name>.rws, so no
+    tool loads it as the scene; EMPTY tries again at the next advance, DIRTY does not (waiting clears no interferer).
 """
 import argparse
 import importlib.util
@@ -30,6 +37,7 @@ UTILS = os.path.join(ROOT, "src", "RimMandrake", "Utils")
 SHOTS = r"D:\ClaudeWork\rimmandrake\showings\gss_scene_sitting_20261214"
 sys.path.insert(0, UTILS)
 import validation_core as VC  # noqa: E402
+import keeper_check as KC  # noqa: E402
 
 STATE = {"bridge": None, "started": False, "name": None, "rect": None, "done": []}
 
@@ -58,20 +66,33 @@ def _shot(B, name, rect):
 
 
 def keep(B, tag, name, rect):
-    """pause, save `name`, one capture. Prints one KEEPER line."""
+    """pause, save `name`, one capture. Prints one KEEPER line. -> False when a START keeper is not (yet) the scene:
+    not placed, or the written save read EMPTY (the caller asks again at the next advance)."""
     t0 = time.time()
     rec = {"tag": tag, "name": name, "rect": rect}
+    if tag == "START":
+        missing = KC.not_placed(lambda tool, **kw: B.call(tool, **kw), KC.contract_for(name, ROOT)[1])
+        if missing:
+            print("KEEPER_WAIT " + json.dumps({"name": name, "not_placed": missing}), flush=True)
+            return False
     try:
         B.call("rimworld/set_time_speed", speed=0)
         sv = B.call("rimworld/save_game", saveName=name) or {}
         rec["save_call"] = bool(sv.get("success"))
-        rec["save_written"] = bool(VC._wait_saved(name))
-        rec["shot"] = _shot(B, name, rect)
+        if tag == "START":
+            v = KC.guard(os.path.join(VC.SAVES, name + ".rws"), name, since=t0, root=ROOT)
+            rec.update(check=v["answer"], check_line=v["line"], save_path=v["path"])
+            rec["save_written"] = v["answer"] != KC.COULD_NOT_LOOK
+        else:
+            rec["save_written"] = bool(VC._wait_saved(name))
+        if rec.get("check") not in (KC.EMPTY, KC.DIRTY):
+            rec["shot"] = _shot(B, name, rect)
     except Exception as ex:  # noqa: BLE001
         rec["error"] = repr(ex)
     rec["keeper_wall_s"] = round(time.time() - t0, 1)
     STATE["done"].append(rec)
     print("KEEPER " + json.dumps(rec, default=str), flush=True)
+    return False if rec.get("check") == KC.EMPTY else None
 
 
 def _hook_ticks(*, start_on_tick):
@@ -80,8 +101,7 @@ def _hook_ticks(*, start_on_tick):
     def ticks(self, n):
         STATE["bridge"] = self
         if start_on_tick and not STATE["started"]:
-            STATE["started"] = True
-            keep(self, "START", STATE["name"], STATE["rect"])
+            STATE["started"] = keep(self, "START", STATE["name"], STATE["rect"]) is not False
         return orig(self, n)
     VC._BridgeBase.ticks = ticks
     if "ticks" in VC.SuiteBridge.__dict__:

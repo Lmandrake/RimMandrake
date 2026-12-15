@@ -981,7 +981,7 @@ def seed_site_saves(name=None, source=None, registry=SITE_REGISTRY):
     return done
 
 
-USERS_ROOT = "/mnt/c/Users"     # a test's own
+USERS_ROOT = r"C:\Users" if os.name == "nt" else "/mnt/c/Users"     # a test's own; Windows Python reads C:\ itself
 
 
 def a_config_dir():

@@ -3,7 +3,11 @@ and watches it. It changes no mod, scene, test or pipeline file; it wraps two ca
 
   scene_modcheck.read_chain      -> per run: wall time, bridge-split delta, components
   scene_modcheck.RangeBridge     -> at the first clock advance after the run has placed things (build, roof, plants,
-                                    pawns): pause, camera, capture, keeper save, then the advance goes on.
+                                    pawns) AND its cast stands on the current map (keeper_check.not_placed: the scene's
+                                    keeper contract, or a player pawn): pause, camera, capture, keeper save, then the
+                                    advance goes on. Not yet placed: nothing is saved, and the next placing call arms the
+                                    next advance again. The written keeper is checked (keeper_check.guard): EMPTY or
+                                    DIRTY renames it REFUSED_<ANSWER>_<name>; EMPTY arms the next placement again.
 
 Usage (under Windows python from the clone root):
   python.exe Transient/ds_observer.py <scenario> <index> <outdir> [--game Steve3] [--no-keep]
@@ -21,6 +25,7 @@ for p in (ROOT / "src/RimMandrake/Utils", ROOT / "src/RimMandrake/rimflow", ROOT
     sys.path.insert(0, str(p))
 import scene_modcheck as M          # noqa: E402
 import rimbridge_client as RC       # noqa: E402
+import keeper_check as KC           # noqa: E402
 
 BUILD_TOOLS = ("jawa/build_batch", "jawa/set_roof_batch", "jawa/set_plants", "jawa/spawn_pawn", "jawa/spawn_batch",
                "jawa/set_terrain_batch")
@@ -133,10 +138,20 @@ def snapshot(bridge, ticks_next, label=""):
         except Exception as e:  # noqa: BLE001
             rec["capture_fault"] = "%s: %s" % (type(e).__name__, str(e)[:300])
         if keep:
-            name = "SITTING_DirectSun_%s_%s_%s%s" % (index, scenario, run[len("scene_"):], label)
+            name = keeper_name(run, label)
             rec["save_name"] = name
+            t_save = time.time()
             r = look("rimworld/save_game", saveName=name)
             rec["save_reply"] = str(r)[:300]
+            if isinstance(r, dict) and r.get("success") is True:
+                import range_saves
+                v = KC.guard(os.path.join(str(range_saves.game_saves_dir(game)), name + ".rws"), name, since=t_save,
+                             root=ROOT)
+                rec.update(check=v["answer"], check_line=v["line"], save_path=v["path"])
+                if v["answer"] == KC.EMPTY and not label:
+                    H.keeper = H.placed = False      # not the scene yet: the next placement arms the next advance
+            else:
+                rec["check"] = "UNREAD: the save call did not answer success"
             c2 = (look("jawa/time_clock") or {}).get("ticksGame")
             rec["ticks_after_save"] = c2
     except Exception as e:  # noqa: BLE001
@@ -174,11 +189,21 @@ def route_inner(self, tool, args_):
     return orig_route(self, tool, args_)
 
 
+def keeper_name(run, label=""):
+    return "SITTING_DirectSun_%s_%s_%s%s" % (index, scenario, run[len("scene_"):], label)
+
+
 def advance(self, ticks):
     if H.run and (H.placed or H.run in any_adv) and not H.keeper:
-        H.keeper = True
         tk = time.time()
-        snapshot(self, ticks)
+        missing = [] if H.run in any_adv else KC.not_placed(lambda tool, **kw: self.s._look(tool, **kw),
+                                                            KC.contract_for(keeper_name(H.run), ROOT)[1])
+        if missing:
+            H.placed = False                    # ask again after the next placing call, never at every advance
+            note({"ev": "keeper_wait", "run": H.run, "not_placed": missing})
+        else:
+            H.keeper = True
+            snapshot(self, ticks)
         ACC["keeper_pause"] = ACC.get("keeper_pause", 0.0) + time.time() - tk
     t0 = time.time()
     out = orig_advance(self, ticks)

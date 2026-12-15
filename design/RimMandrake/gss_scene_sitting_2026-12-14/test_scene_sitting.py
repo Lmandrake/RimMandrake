@@ -94,6 +94,61 @@ class SceneSittingTests(unittest.TestCase):
         self.assertRegex(traces[0], r"^TRACE 1 .*link:1,2")
         self.assertRegex(traces[1], r"^TRACE 2 .*cut:1,2")
 
+    def _keeper_bridge(self, saves_dir, pawns, save_text):
+        calls = []
+
+        class B:
+            def call(self, tool, **kw):
+                calls.append(tool)
+                if tool == "jawa/list_pawns":
+                    return {"pawns": pawns}
+                if tool == "rimworld/save_game":
+                    Path(saves_dir, kw["saveName"] + ".rws").write_text(save_text, encoding="utf-8")
+                    return {"success": True}
+                return {"success": True}
+        return B(), calls
+
+    def _keeper_module(self, saves_dir):
+        sys.path.insert(0, str(HERE.parents[2] / "src" / "RimMandrake" / "Utils"))
+        import keeper_check
+        core = SimpleNamespace(_BridgeBase=object, SuiteBridge=object, Bridge=object, SAVES=saves_dir,
+                               _wait_saved=lambda name: True)
+        with patch.dict(sys.modules, validation_core=core):
+            sys.modules.pop("stage_keeper", None)
+            import stage_keeper
+        stage_keeper.VC = core
+        self.enterContext(patch.object(stage_keeper, "_shot", return_value="shot"))
+        self.enterContext(patch.object(keeper_check, "wait_written", return_value=True))
+        return stage_keeper
+
+    def test_start_keeper_waits_until_the_scene_has_placed_its_cast(self):
+        with tempfile.TemporaryDirectory() as d:
+            sk = self._keeper_module(d)
+            B, calls = self._keeper_bridge(d, [], "")
+            self.assertIs(sk.keep(B, "START", "GSS_SITTING_9_yard_lamp", None), False)
+            self.assertNotIn("rimworld/save_game", calls)
+            self.assertIn("KEEPER_WAIT", self.output.getvalue())
+
+    def test_a_dirty_start_keeper_is_renamed_aside_and_not_retried(self):
+        insect = ('<thing Class="Pawn"><def>Megaspider</def><id>S1</id><pos>(5, 0, 5)</pos><faction>Faction_2</faction>'
+                  '<healthTracker><healthState>Mobile</healthState></healthTracker></thing>')
+        colonist = ('<thing Class="Pawn"><def>Human</def><id>H1</id><pos>(50, 0, 50)</pos><faction>Faction_1</faction>'
+                    '<healthTracker><healthState>Mobile</healthState></healthTracker></thing>')
+        text = ('<savegame><game><currentMapIndex>0</currentMapIndex><world><factionManager><allFactions>'
+                '<li><def>PlayerColony</def><loadID>1</loadID></li><li><def>Insect</def><loadID>2</loadID><relations>'
+                '<li><other>Faction_1</other><kind>Hostile</kind></li></relations></li></allFactions></factionManager>'
+                '</world><maps><li><uniqueID>0</uniqueID><mapInfo><size>(120, 1, 120)</size></mapInfo>'
+                '<rememberedCameraPos><rootPos>(50.5, 26, 50.5)</rootPos><rootSize>18</rootSize></rememberedCameraPos>'
+                '<things>%s</things></li></maps></game></savegame>' % (colonist + insect))
+        with tempfile.TemporaryDirectory() as d:
+            sk = self._keeper_module(d)
+            B, calls = self._keeper_bridge(d, [{"def": "Human", "isPlayer": True}], text)
+            self.assertIsNone(sk.keep(B, "START", "GSS_SITTING_9_yard_lamp", None))
+            self.assertFalse(Path(d, "GSS_SITTING_9_yard_lamp.rws").exists())
+            self.assertTrue(Path(d, "REFUSED_DIRTY_GSS_SITTING_9_yard_lamp.rws").exists())
+            self.assertEqual(sk.STATE["done"][-1]["check"], "DIRTY")
+            self.assertNotIn("shot", sk.STATE["done"][-1])
+
     def test_timeout_records_the_verb_and_continues_with_next_save(self):
         import sweep_saves as sweep
         loaded = (0, "SECONDS: load 1 total 1 s", 1)

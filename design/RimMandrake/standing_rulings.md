@@ -363,6 +363,14 @@
   NONE. Scan a save before a round with `range_saves.py scan <Mod> --record`; a mitigation it names is applied to a save
   only with a change record.
 - Scope: every live scene of a mod under development, the quiet range, and every keeper save a sitting makes.
+- A keeper save is named for its scene only when it can be the scene: a sitting tool saves it after the scene's cast
+  stands on the current map, and renames it `REFUSED_<ANSWER>_<name>` when `keeper_check.py` reads it EMPTY or DIRTY.
+  `python3 src/RimMandrake/Utils/keeper_check.py check <Mod> [--remote|--live --game <Game>]` prints one line a save:
+  HOLDS, EMPTY, DIRTY, UNDECLARED (the scene declares no keeper contract) or COULD NOT LOOK. A scene's keeper contract
+  (cast, staged things, rect, declared interferers) is `design/concepts/<Mod>/version/keeper_contracts.json`.
+  Enforced by: `src/RimMandrake/Utils/selftest_keeper_check.py`,
+  `design/RimMandrake/gss_scene_sitting_2026-12-14/test_scene_sitting.py`,
+  `design/RimMandrake/scene_sitting_tools/selftest_ds_observer.py`. Page: `design/specs/2026-12-14-keeper-check/boundary.md`.
 - Checked by: `src/RimMandrake/Utils/selftest_range_saves.py`. Page: `design/specs/2026-12-10-quiet-range/boundary.md`
   §Standing saves.
 - Root line: `CLAUDE.md` §A saved test map stands until a reason changes it.

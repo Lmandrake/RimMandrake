@@ -1,0 +1,328 @@
+#!/usr/bin/env python3
+"""keeper_check: does a keeper or standing save hold its scene? Offline, against planted save files and a fake game.
+Page: design/specs/2026-12-14-keeper-check/boundary.md."""
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / 'rimflow'))
+import keeper_check as K           # noqa: E402
+
+PLAYER, INSECT, TRIBE = 'Faction_1', 'Faction_2', 'Faction_3'
+
+
+def pawn(d, fac, x, z, ident, downed=False, mental=None):
+    return ('<thing Class="Pawn"><def>%s</def><id>%s</id><pos>(%d, 0, %d)</pos><faction>%s</faction>'
+            '<healthTracker><healthState>%s</healthState></healthTracker>%s</thing>'
+            % (d, ident, x, z, fac or 'null', 'Down' if downed else 'Mobile',
+               '<mindState><mentalStateHandler><curState Class="%s"/></mentalStateHandler></mindState>' % mental
+               if mental else ''))
+
+
+def thing(d, x, z, fac=None, ident='t'):
+    return '<thing Class="Building"><def>%s</def><id>%s</id><pos>(%d, 0, %d)</pos>%s</thing>' % (
+        d, ident, x, z, '<faction>%s</faction>' % fac if fac else '')
+
+
+def a_map(uid, size, cam, things='', lords='', conditions=''):
+    return ('<li><uniqueID>%d</uniqueID><mapInfo><size>(%d, 1, %d)</size><parent>WorldObject_%d</parent></mapInfo>'
+            '<lordManager><lords>%s</lords></lordManager><gameConditionManager><activeConditions>%s</activeConditions>'
+            '</gameConditionManager><rememberedCameraPos><rootPos>(%s, 26.8, %s)</rootPos><rootSize>18</rootSize>'
+            '</rememberedCameraPos><things>%s</things></li>' % (uid, size, size, uid, lords, conditions, cam[0], cam[1],
+                                                                things))
+
+
+def save(maps, current=1, queued=0):
+    facs = ''.join('<li><def>%s</def><loadID>%s</loadID><relations>%s</relations></li>' % (
+        d, fid.split('_')[1], rel) for d, fid, rel in (
+        ('PlayerColony', PLAYER, ''),
+        ('Insect', INSECT, '<li><other>%s</other><kind>Hostile</kind></li>' % PLAYER),
+        ('TribeRough', TRIBE, '<li><other>%s</other><kind>Hostile</kind></li>' % PLAYER)))
+    inc = ''.join('<li><firingInc><def>RaidEnemy</def></firingInc><fireTick>9</fireTick></li>' for _ in range(queued))
+    return ('<?xml version="1.0"?><savegame><meta><modIds><li>ludeon.rimworld</li></modIds></meta><game>'
+            '<currentMapIndex>%d</currentMapIndex><storyteller><def>Cassandra</def><incidentQueue><queuedIncidents>%s'
+            '</queuedIncidents></incidentQueue></storyteller><world><factionManager><allFactions>%s</allFactions>'
+            '</factionManager></world><maps>%s</maps></game></savegame>' % (current, inc, facs, ''.join(maps)))
+
+
+GREEN_ROOM = a_map(0, 250, (120.5, 139.5), pawn('Human', PLAYER, 125, 125, 'Human1'))
+CONTRACT = {'cast': [{'def': 'Human', 'faction': 'player', 'count': 2}],
+            'stages': [{'def': 'SolarGenerator', 'count': 1}], 'rect': [40, 40, 20, 20]}
+SCENE_MAP = pawn('Human', PLAYER, 45, 45, 'Human2') + pawn('Human', PLAYER, 50, 50, 'Human3') + thing(
+    'SolarGenerator', 55, 55, PLAYER, 'Sol1')
+
+
+class KeeperCheck(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+
+    def put(self, name, text):
+        p = os.path.join(self.dir, name + '.rws')
+        with open(p, 'w', encoding='utf-8') as f:
+            f.write(text)
+        return p
+
+    def check(self, text, contract=CONTRACT, name='SITTING_Fake_1_yard_lamp'):
+        return K.decide(K.read_save(self.put(name, text)), contract, 'lamp')
+
+    # ------------------------------------------------------------------------------------- the four answers
+    def test_holds_when_cast_things_camera_and_quiet_all_read(self):
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)]))
+        self.assertEqual(v['answer'], K.HOLDS, v)
+        self.assertFalse(v['missing'])
+
+    def test_empty_names_each_missing_cast_thing_and_the_camera_off_the_map(self):
+        # the DirectSun case of 2026-12-14: the cast stood on the green room, the camera of the green room was off the
+        # 120-cell scene map, and the scene map held only the generated map's own life
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (130.5, 139.5), pawn('Dromedary', None, 10, 10, 'D1'))]))
+        self.assertEqual(v['answer'], K.EMPTY, v)
+        text = ' '.join(v['missing'])
+        self.assertIn('Human', text)
+        self.assertIn('SolarGenerator', text)
+        self.assertIn('off the 120x120 map', text)
+
+    def test_camera_on_the_map_but_outside_the_rect_is_missing(self):
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (100.5, 100.5), SCENE_MAP)]))
+        self.assertEqual(v['answer'], K.EMPTY, v)
+        self.assertIn('outside the scene rect', ' '.join(v['missing']))
+
+    def test_the_camera_is_read_from_the_current_map_never_the_first(self):
+        # the green room's camera (120, 139) is on map 0; the current map's own camera decides
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)]))
+        self.assertEqual(v['camera'][:2], [50, 50])
+
+    def test_dirty_names_an_undeclared_hostile_with_its_place(self):
+        bugs = pawn('Megascarab', INSECT, 90, 90, 'Megascarab7')
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP + bugs)]))
+        self.assertEqual(v['answer'], K.DIRTY, v)
+        self.assertIn('Megascarab', ' '.join(v['interferers']))
+
+    def test_a_hostile_on_any_map_and_a_hostile_lord_are_dirty(self):
+        lord = '<li><faction>%s</faction><lordJob Class="LordJob_SleepThenAssaultColony"/></li>' % INSECT
+        v = self.check(save([a_map(0, 250, (1, 1), pawn('Mech_Lancer', INSECT, 3, 3, 'L1'), lords=lord),
+                             a_map(1, 120, (50.5, 50.5), SCENE_MAP)]))
+        self.assertEqual(v['answer'], K.DIRTY, v)
+        self.assertEqual(sorted({r['kind'] for r in v['quiet']['breaches']}), ['hostile', 'lord'])
+
+    def test_a_hostile_building_is_a_threat_only_when_it_can_act(self):
+        # the live census's rule (JawaBenchVitals.IsThreatStructure): a turret, a pawn spawner, a dormancy comp, a
+        # condition causer, or any building of a non-humanlike faction; a hostile tribe's battery cannot act
+        inert = thing('Battery', 60, 60, TRIBE, 'Bat1') + thing('PowerConduit', 61, 60, TRIBE, 'Con1')
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP + inert)]))
+        self.assertEqual(v['answer'], K.HOLDS, v)
+        turret = '<thing Class="Building_TurretGun"><def>Turret_MiniTurret</def><id>T1</id><pos>(9, 0, 9)</pos>' \
+                 '<faction>%s</faction></thing>' % TRIBE
+        hive = thing('Hive', 8, 8, INSECT, 'Hive1')
+        for extra in (turret, hive):
+            v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP + extra)]))
+            self.assertEqual(v['answer'], K.DIRTY, (extra, v))
+
+    def test_a_declared_hostile_is_no_interferer(self):
+        c = dict(CONTRACT, declared=[{'kind': 'hostile', 'def': 'Megascarab', 'why': 'the scene shoves it with a blast'}])
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP + pawn('Megascarab', INSECT, 51, 51,
+                                                                                        'M1'))]), contract=c)
+        self.assertEqual(v['answer'], K.HOLDS, v)
+
+    def test_a_fire_a_downed_colonist_and_a_queued_incident_are_dirty(self):
+        for extra, queued, kind in (('<thing Class="Fire"><def>Fire</def><pos>(44, 0, 44)</pos></thing>', 0, 'fire'),
+                                    (pawn('Human', PLAYER, 46, 46, 'H9', downed=True), 0, 'downed'),
+                                    ('', 2, 'incident')):
+            v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP + extra)], queued=queued))
+            self.assertEqual(v['answer'], K.DIRTY, (kind, v))
+            self.assertIn(kind, {r['kind'] for r in v['quiet']['breaches']})
+
+    def test_a_saved_game_condition_is_dirty(self):
+        # RimWorld 1.7 writes gameConditionManager/activeConditions (a keeper of 2026-12-14 kept a permanent
+        # WeatherController forced Clear that no load owns)
+        cond = '<li Class="GameCondition_ForceWeather"><def>WeatherController</def><permanent>True</permanent></li>'
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP, conditions=cond)]))
+        self.assertEqual(v['answer'], K.DIRTY, v)
+        self.assertIn('WeatherController', ' '.join(v['interferers']))
+
+    def test_the_storyteller_switch_is_the_sessions_not_the_saves(self):
+        reading = K.read_save(self.put('S', save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)])))
+        reading['quiet']['storyteller'] = True        # a plain load runs the storyteller; no save can hold it off
+        v = K.decide(reading, CONTRACT, 'lamp')
+        self.assertEqual(v['answer'], K.HOLDS, v)
+        self.assertIn('storyteller', ' '.join(v['notes']))
+
+    def test_empty_and_dirty_together_answer_empty_and_name_both(self):
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), pawn('Megaspider', INSECT, 9, 9, 'S1'))]))
+        self.assertEqual(v['answer'], K.EMPTY)
+        self.assertTrue(v['interferers'])
+
+    def test_a_file_that_cannot_be_read_could_not_look_never_empty(self):
+        for text in ('<savegame><game>', '<savegame/>'):
+            v = self.check(text)
+            self.assertEqual(v['answer'], K.COULD_NOT_LOOK, v)
+        v = K.decide(K.read_save(os.path.join(self.dir, 'absent.rws')), CONTRACT, 'lamp')
+        self.assertEqual(v['answer'], K.COULD_NOT_LOOK)
+
+    def test_a_current_map_index_off_the_map_list_could_not_look(self):
+        v = self.check(save([GREEN_ROOM], current=3))
+        self.assertEqual(v['answer'], K.COULD_NOT_LOOK, v)
+
+    # ------------------------------------------------------------------------------------- the contract
+    def test_no_contract_is_a_finding_against_the_scene_and_never_holds(self):
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)]), contract=None)
+        self.assertEqual(v['answer'], K.UNDECLARED, v)
+        self.assertIn('declares no', ' '.join(v['contract']))
+
+    def test_a_contract_without_rect_or_cast_is_a_finding(self):
+        for c in ({'cast': CONTRACT['cast']}, {'rect': [40, 40, 20, 20]}):
+            v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)]), contract=c)
+            self.assertEqual(v['answer'], K.UNDECLARED, (c, v))
+
+    def test_with_no_contract_nothing_of_the_players_on_the_current_map_is_empty(self):
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), pawn('Dromedary', None, 10, 10, 'D1'))]),
+                       contract=None)
+        self.assertEqual(v['answer'], K.EMPTY, v)
+        self.assertIn('nothing of the player', ' '.join(v['missing']))
+
+    def test_with_no_contract_a_hostile_is_still_dirty(self):
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP + pawn('Megascarab', INSECT, 9, 9, 'M'))]),
+                       contract=None)
+        self.assertEqual(v['answer'], K.DIRTY, v)
+
+    def test_rect_around_cast_puts_the_camera_inside_the_cast_box(self):
+        c = dict(CONTRACT, rect='around_cast')
+        self.assertEqual(self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)]), contract=c)['answer'],
+                         K.HOLDS)
+        self.assertEqual(self.check(save([GREEN_ROOM, a_map(1, 120, (100.5, 10.5), SCENE_MAP)]), contract=c)['answer'],
+                         K.EMPTY)
+
+    def test_a_malformed_contract_refuses(self):
+        for bad in ({'cast': [{'faction': 'player'}], 'rect': [1, 1, 2, 2]}, {'cast': [], 'rect': [1, 2]},
+                    {'cast': [{'def': 'Human', 'faction': 'enemy'}], 'rect': [1, 1, 2, 2]}):
+            with self.assertRaises(K.ContractFault):
+                K.check_contract(bad)
+
+    def test_contract_of_a_save_takes_the_longest_scene_key_it_ends_with(self):
+        doc = {'schema': 1, 'scenes': {'lamp': {'rect': [1, 1, 1, 1]}, 'yard_lamp': {'rect': [2, 2, 2, 2]}}}
+        self.assertEqual(K.contract_of(doc, 'SITTING_Fake_1_yard_lamp')[0], 'yard_lamp')
+        self.assertEqual(K.contract_of(doc, 'SITTING_Fake_1_shed'), (None, None))
+
+    # ------------------------------------------------------------------------------------- the staging guard
+    def test_name_or_refuse_keeps_a_save_that_holds_and_renames_empty_or_dirty_aside(self):
+        good = self.put('SITTING_Fake_1_yard_lamp', save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)]))
+        v = K.name_or_refuse(good, CONTRACT, 'lamp')
+        self.assertEqual((v['answer'], v['path']), (K.HOLDS, good))
+        self.assertTrue(os.path.exists(good))
+        bad = self.put('SITTING_Fake_2_yard_lamp', save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), '')]))
+        v = K.name_or_refuse(bad, CONTRACT, 'lamp')
+        self.assertEqual(v['answer'], K.EMPTY)
+        self.assertFalse(os.path.exists(bad))
+        self.assertTrue(os.path.basename(v['path']).startswith('REFUSED_EMPTY_SITTING_Fake_2'), v['path'])
+        self.assertTrue(os.path.exists(v['path']))
+
+    def test_name_or_refuse_names_an_undeclared_scene_and_says_so(self):
+        p = self.put('SITTING_Fake_3_yard_lamp', save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)]))
+        v = K.name_or_refuse(p, None, 'lamp')
+        self.assertEqual((v['answer'], v['path']), (K.UNDECLARED, p))
+
+    def test_a_refused_name_is_no_keeper_of_any_mod(self):
+        import sitting_step
+        for mod in ('Fake', 'GimmeSomeSlack'):
+            self.assertFalse(any(('REFUSED_EMPTY_SITTING_%s_1_x' % mod).startswith(p)
+                                 for p in sitting_step.save_prefixes(mod)))
+
+    def test_precheck_says_when_the_cast_is_on_the_current_map(self):
+        pawns = [{'def': 'Human', 'faction': 'PlayerColony', 'isPlayer': True, 'x': 45, 'z': 45},
+                 {'def': 'Human', 'faction': 'PlayerColony', 'isPlayer': True, 'x': 46, 'z': 45}]
+        self.assertEqual(K.cast_missing_live(pawns, CONTRACT), [])
+        self.assertTrue(K.cast_missing_live(pawns[:1], CONTRACT))
+        self.assertTrue(K.cast_missing_live([], None))           # no contract: no player pawn is not yet placed
+        self.assertEqual(K.cast_missing_live(pawns[:1], None), [])
+
+    def test_mod_of_and_contract_for_read_the_mods_contract_file(self):
+        self.assertEqual(K.mod_of('GSS_SITTING_3_shock_yard_zap'), 'GimmeSomeSlack')
+        self.assertEqual(K.mod_of('SITTING_DirectSun_2_ds_x_sun_by_height'), 'DirectSun')
+        self.assertIsNone(K.mod_of('RM_Range_DirectSun'))
+        root = Path(self.dir)
+        p = K.contracts_path(root, 'Fake')
+        p.parent.mkdir(parents=True)
+        p.write_text(json.dumps({'schema': 1, 'mod': 'Fake', 'scenes': {'lamp': CONTRACT}}))
+        self.assertEqual(K.contract_for('SITTING_Fake_1_yard_lamp', root), ('lamp', CONTRACT))
+        self.assertEqual(K.contract_for('SITTING_Fake_1_yard_shed', root), ('SITTING_Fake_1_yard_shed', None))
+
+    def test_not_placed_reads_the_pawns_once_and_an_unread_list_is_not_placed(self):
+        calls = []
+
+        def call(tool, **kw):
+            calls.append(tool)
+            return {'pawns': [{'def': 'Human', 'isPlayer': True}]}
+        self.assertEqual(K.not_placed(call, None), [])
+        self.assertEqual(calls, ['jawa/list_pawns'])
+        self.assertTrue(K.not_placed(call, CONTRACT))
+        self.assertTrue(K.not_placed(lambda tool, **kw: {}, None))
+
+        def broken(tool, **kw):
+            raise RuntimeError('bridge down')
+        self.assertIn('could not be read', K.not_placed(broken, None)[0])
+
+    def test_guard_waits_for_the_file_then_refuses_an_empty_keeper(self):
+        import time
+        p = self.put('SITTING_Fake_4_yard_lamp', save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), '')]))
+        v = K.guard(p, 'SITTING_Fake_4_yard_lamp', since=time.time(), root=Path(self.dir), sleep=lambda s: None)
+        self.assertEqual(v['answer'], K.EMPTY)
+        self.assertIn('REFUSED_EMPTY_', v['path'])
+        v = K.guard(os.path.join(self.dir, 'never.rws'), 'SITTING_Fake_5_x', since=time.time(), root=Path(self.dir),
+                    sleep=lambda s: None, budget_s=0.05)
+        self.assertEqual(v['answer'], K.COULD_NOT_LOOK)
+
+    # ------------------------------------------------------------------------------------- the live reading
+    def test_live_reading_is_judged_by_the_same_decider(self):
+        class Drv(object):
+            def __init__(self):
+                self.calls = []
+
+            def call(self, tool, **kw):
+                self.calls.append(tool)
+                return {
+                    'rimworld/load_game_ready': {'success': True},
+                    'jawa/map_info': {'mapId': 1, 'sizeX': 120, 'sizeZ': 120},
+                    'rimworld/get_camera_state': {'mapId': 1, 'rootPos': {'x': 50.5, 'y': 26.8, 'z': 50.5}, 'rootSize': 18},
+                    'jawa/list_pawns': {'pawns': [
+                        {'def': 'Human', 'faction': 'PlayerColony', 'isPlayer': True, 'x': 45, 'z': 45},
+                        {'def': 'Human', 'faction': 'PlayerColony', 'isPlayer': True, 'x': 50, 'z': 50}]},
+                    'jawa/list_things': {'things': [{'def': 'SolarGenerator', 'faction': 'PlayerColony',
+                                                     'x': 55, 'z': 55}], 'isCompleteList': True},
+                    'jawa/site_census': {'success': True, 'ticksGame': 5, 'storyteller': False, 'queued': 0,
+                                         'maps': [{'id': 1, 'hostiles': []}]},
+                }.get(tool, {'success': True})
+        drv = Drv()
+        v = K.decide(K.read_live(drv, 'SITTING_Fake_1_yard_lamp', CONTRACT), CONTRACT, 'lamp')
+        self.assertEqual(v['answer'], K.HOLDS, v)
+        self.assertNotIn('rimworld/step_game_ticks', drv.calls)        # a check never runs the clock
+        self.assertNotIn('jawa/safe_advance', drv.calls)
+
+    def test_live_reading_with_an_unread_census_could_not_look(self):
+        class Drv(object):
+            def call(self, tool, **kw):
+                if tool in ('jawa/site_census', 'jawa/quiet_site'):
+                    raise K.CallError('no such tool')
+                return {'rimworld/load_game_ready': {'success': True},
+                        'jawa/map_info': {'mapId': 1, 'sizeX': 120, 'sizeZ': 120}}.get(tool, {})
+        v = K.decide(K.read_live(Drv(), 'S', CONTRACT), CONTRACT, 'lamp')
+        self.assertEqual(v['answer'], K.COULD_NOT_LOOK, v)
+
+    def test_line_has_one_line_per_save(self):
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)]))
+        self.assertNotIn('\n', K.line('SITTING_Fake_1_yard_lamp', v))
+
+    def test_committed_contracts_are_well_formed(self):
+        root = HERE.parents[2]
+        for p in sorted(root.glob('design/concepts/*/version/keeper_contracts.json')):
+            doc = json.loads(p.read_text(encoding='utf-8'))
+            self.assertEqual(doc.get('schema'), K.SCHEMA, p)
+            for key, c in doc['scenes'].items():
+                K.check_contract(c)
+
+
+if __name__ == '__main__':
+    unittest.main()

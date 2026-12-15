@@ -4,12 +4,15 @@ watches it. It changes no mod, scene, test or pipeline file; it wraps three call
   stage(scene, bay)  -> wall time of each scene's staging
   save(name)         -> wall time of the range save
   read(scene, staged)-> BEFORE the read: pause, camera on the scene's bay, capture, keeper save; then the read goes on;
-                        per scene: wall time and split (load / clock / reads / other / outside)
+                        per scene: wall time and split (load / clock / reads / other / outside). The written keeper is
+                        checked (keeper_check.guard): EMPTY or DIRTY renames it REFUSED_<ANSWER>_<name>, so no tool loads
+                        it as the scene.
 
 Usage (WSL python3 from the clone root):
   python3 Transient/ls_observer.py <outdir> [--game Steve3] [--speed Superfast] [--no-keep] [--scene <scene>] [--read-only <scene>] [--rebuild <reason> --evidence <text>]
 """
 import json
+import os
 import shutil
 import sys
 import time
@@ -19,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[3]
 for p in (ROOT / "src/RimMandrake/Utils", ROOT / "src/RimMandrake/rimflow", ROOT / "src/RimMandrake/LeaningScrub"):
     sys.path.insert(0, str(p))
 import rimbridge_client as RC       # noqa: E402
+import keeper_check as KC           # noqa: E402
 
 outdir = Path(sys.argv[1])
 args = sys.argv[2:]
@@ -134,8 +138,17 @@ def snapshot(driver, scene, index):
         if keep:
             save = "SITTING_LeaningScrub_%d_%s" % (index, name)
             rec["save_name"] = save
-            rec["save_reply"] = str(look("rimworld/save_game", saveName=save))[:300]
+            t_save = time.time()
+            r = look("rimworld/save_game", saveName=save)
+            rec["save_reply"] = str(r)[:300]
             rec["ticks_after_save"] = (look("jawa/time_clock") or {}).get("ticksGame")
+            if isinstance(r, dict) and r.get("success") is True:
+                import range_saves
+                v = KC.guard(os.path.join(str(range_saves.game_saves_dir(game)), save + ".rws"), save, since=t_save,
+                             root=ROOT)
+                rec.update(check=v["answer"], check_line=v["line"], save_path=v["path"])
+            else:
+                rec["check"] = "UNREAD: the save call did not answer success"
     except Exception as e:  # noqa: BLE001
         rec["fault"] = "%s: %s" % (type(e).__name__, str(e)[:300])
     rec["took_s"] = round(time.time() - t, 1)

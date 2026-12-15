@@ -207,7 +207,7 @@ def scan(path, bays=None, horizon=HORIZON, races=None):
         for inc in st.findall('incidentQueue/queuedIncidents/li'):
             add('incident_pending', 'queued incident %s at tick %s' % (inc.findtext('firingInc/def') or inc.findtext('def'),
                                                                        inc.findtext('fireTick')), 'the whole game')
-    for cond in game.findall('world/gameConditionManager/conditions/li'):
+    for cond in game.findall('world/gameConditionManager/activeConditions/li'):     # RimWorld 1.7's element
         add('condition', 'world condition %s' % (cond.findtext('def') or cond.get('Class')), 'every map')
     for i, m in enumerate(maps):
         # Slot IDs survive map removal and reordering. An unslotted range saves with its map current.
@@ -225,7 +225,7 @@ def scan(path, bays=None, horizon=HORIZON, races=None):
         weather = m.findtext('weatherManager/curWeather')
         if weather and weather != 'Clear':
             add('weather', 'weather %s' % weather, 'map %d (%s)' % (i, name))
-        for cond in m.findall('gameConditionManager/conditions/li'):
+        for cond in m.findall('gameConditionManager/activeConditions/li'):
             add('condition', 'map condition %s' % (cond.findtext('def') or cond.get('Class')), 'map %d (%s)' % (i, name))
         for lord in m.findall('lordManager/lords/li'):
             if lord.findtext('faction') in hostile:

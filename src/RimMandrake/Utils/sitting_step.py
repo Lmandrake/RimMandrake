@@ -327,21 +327,10 @@ def remote_listing(run=subprocess.run):
     return out, None
 
 
-CAM_RE = re.compile(r"<rememberedCameraPos>\s*<rootPos>\(\s*([-\d.]+)\s*,\s*[-\d.]+\s*,\s*([-\d.]+)\s*\)</rootPos>\s*"
-                    r"<rootSize>\s*([\d.]+)\s*</rootSize>")
-
-
 def save_camera(path):
-    """-> (x, z, rootSize) of the camera the save remembers (its first map), or None when the file has none."""
-    try:
-        with open(path, "rb") as f:
-            text = f.read().decode("utf-8", "replace")
-    except OSError:
-        return None
-    m = CAM_RE.search(text)
-    if not m:
-        return None
-    return int(float(m.group(1))), int(float(m.group(2))), float(m.group(3))
+    """-> (x, z, rootSize) of the camera the save keeps for its CURRENT map, or None (keeper_check, the one reader)."""
+    import keeper_check
+    return keeper_check.save_camera(path)
 
 
 def save_mods(path):

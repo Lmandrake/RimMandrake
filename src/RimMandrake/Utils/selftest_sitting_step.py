@@ -324,6 +324,19 @@ def t_load_reports_camera_failure(w):
     check(S.CANNOT in result and "jump failed" in result, "record the camera failure: %s" % result)
 
 
+def t_test_the_camera_is_the_current_maps_never_the_first_maps(w):
+    """A keeper with the green room first and the scene's map current: the camera goes to the current map's cell (the
+    DirectSun keepers of 2026-12-14 sent it to the green room's (120, 139), off the 120-cell scene map)."""
+    path = os.path.join(w.mine, "two_maps.rws")
+    with open(path, "w") as f:
+        f.write("<savegame><game><currentMapIndex>1</currentMapIndex><maps>"
+                "<li><mapInfo><size>(250, 1, 250)</size></mapInfo><rememberedCameraPos><rootPos>(120.5, 26.8, 139.5)"
+                "</rootPos><rootSize>24</rootSize></rememberedCameraPos></li>"
+                "<li><mapInfo><size>(120, 1, 120)</size></mapInfo><rememberedCameraPos><rootPos>(30.5, 26.8, 40.5)"
+                "</rootPos><rootSize>18</rootSize></rememberedCameraPos></li></maps></game></savegame>")
+    check(S.save_camera(path) == (30, 40, 18.0), "the current map's camera: %s" % (S.save_camera(path),))
+
+
 def t_test_every_end_is_paused_with_no_reload(w):
     f = Fake(w.mine, loaded=SAVE, cmd=lambda argv: (1, "scene_lamp_glow: FAIL"))
     rc = w.main("run", MOD, SAVE, "--game", "ArchSmall", driver=f)
@@ -508,7 +521,7 @@ def main():
              t_test_every_time_act_is_named_with_tick_and_clock, t_test_run_prints_each_step_before_and_after,
              t_test_step_mode_stops_after_each_step_and_next_goes_on, t_test_every_end_is_paused_with_no_reload,
              t_next_refuses_a_new_owner_before_touching_the_game, t_run_stops_when_the_command_pause_does_not_hold,
-             t_load_reports_camera_failure,
+             t_load_reports_camera_failure, t_test_the_camera_is_the_current_maps_never_the_first_maps,
              t_test_scene_not_loaded_cannot_look, t_test_command_verdict_reads_rows_then_exit_code,
              t_test_step_log_has_one_line_per_step,
              t_test_block_keeper_save_runs_the_commands_of_its_part_file,
