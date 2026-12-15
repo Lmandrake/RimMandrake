@@ -48,10 +48,14 @@ MITIGATION = {
     'condition': 'end the condition before the save (a standing lightning storm drops the tile: stage_map)',
     'incident_pending': 'the quiet profile holds the incident queue aside (jawa/calm_profile)',
     'storyteller': 'the quiet profile\'s storyteller switch (jawa/calm_profile)',
+    'pinned_cast': 'none: the range\'s pen pin (jawa/pen_pin) holds the staged pawn in a long Wait',
 }
-HELD = {'needs', 'mood', 'weather', 'incident_pending', 'storyteller'}
+HELD = {'needs', 'mood', 'weather', 'incident_pending', 'storyteller', 'pinned_cast'}
 CLASSES = ['hostile', 'raid', 'manhunter', 'predator', 'wild_animal', 'fire', 'downed', 'needs', 'mood', 'weather',
-           'condition', 'incident_pending', 'storyteller']
+           'condition', 'incident_pending', 'storyteller', 'pinned_cast']
+# A staged pawn the range pins waits under a Wait job of 600000 ticks (jawa/pen_pin; RM_Range_LeaningScrub, 2026-12-14);
+# a Wait of at least a game day is a pin, never a pawn of the map's own life.
+PIN_TICKS = 60000
 
 
 def _def_roots():
@@ -77,9 +81,20 @@ def race_index(roots=None):
     """-> {defName: {'predator': bool, 'intelligence': str, 'flesh': str}} for every ThingDef with a race, inheritance
     resolved. Cached under the agent storage root, keyed by the files' names, sizes and times."""
     roots = roots or _def_roots()
-    files = sorted(p for r in roots for p in glob.glob(os.path.join(r, '**', '*.xml'), recursive=True)
-                   if os.sep + 'Defs' + os.sep in p or '/Defs/' in p)
-    key = hashlib.sha256(json.dumps([(f, os.path.getsize(f), int(os.path.getmtime(f))) for f in files]).encode()).hexdigest()
+    # The key reads no def file: each mod folder's name and time under the game's roots (a deploy or a new mod moves it)
+    # and git's blob ids of our own XML (an edit moves it). A full walk of the D: mount took 5 minutes (2026-12-14).
+    stamp = []
+    for r in roots:
+        if Path(r) == ROOT / 'src':
+            import subprocess
+            stamp.append(subprocess.run(['git', '-C', str(ROOT), 'ls-files', '-s', '--', 'src/*.xml'], capture_output=True,
+                                        text=True, timeout=600).stdout)
+            stamp.append(subprocess.run(['git', '-C', str(ROOT), 'diff', '--stat', '--', 'src/*.xml'], capture_output=True,
+                                        text=True, timeout=600).stdout)
+        else:
+            stamp += sorted((e.name, int(e.stat().st_mtime)) for e in os.scandir(r) if e.is_dir()) if os.path.isdir(r) else []
+    key = hashlib.sha256(json.dumps([roots, stamp]).encode()).hexdigest()
+    cache = None
     try:
         import rmpaths
         cache = Path(rmpaths.rm_str('scratch', 'save_scan', 'race_index.json'))
@@ -87,7 +102,9 @@ def race_index(roots=None):
         if doc.get('key') == key:
             return doc['races']
     except (OSError, ValueError, ImportError):
-        cache = None
+        pass        # no cache yet, or none can be read: the index is built below
+    files = sorted(p for r in roots for p in glob.glob(os.path.join(r, '**', '*.xml'), recursive=True)
+                   if os.sep + 'Defs' + os.sep in p or '/Defs/' in p)
     nodes, named = [], {}
     for f in files:
         try:
@@ -219,10 +236,17 @@ def scan(path, bays=None, horizon=HORIZON, races=None):
             prisoner = th.findtext('guest/guestStatus') == 'Prisoner'
             state = th.find('mindState/mentalStateHandler/curState')
             mental = state.get('Class') if state is not None else None
+            try:
+                pinned = (th.findtext('jobs/curJob/def') == 'Wait'
+                          and int(th.findtext('jobs/curJob/expiryInterval') or 0) >= PIN_TICKS)
+            except ValueError:
+                pinned = False
             if th.findtext('healthTracker/healthState') == 'Down':
                 add('downed', '%s is downed' % ident, where())
             if mental and 'Manhunter' in mental:
                 add('manhunter', '%s is manhunter' % ident, where())
+            elif pinned and fac != player:
+                add('pinned_cast', '%s waits under a pin%s' % (ident, ' (hostile)' if fac in hostile else ''), where())
             elif fac in hostile and not prisoner:
                 add('hostile', '%s of hostile %s' % (ident, factions[fac]['def_']), where())
             elif fac is None and race.get('intelligence', 'Animal') == 'Animal' and race.get('flesh') != 'Mechanoid':

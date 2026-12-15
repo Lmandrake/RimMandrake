@@ -312,6 +312,8 @@ SAVE = '''<?xml version="1.0" encoding="utf-8"?>
 <mindState><mentalStateHandler><curState Class="MentalState_Manhunter"/></mentalStateHandler></mindState></thing>
 <thing Class="Pawn"><def>Cougar</def><id>Cougar4</id><pos>(70, 0, 70)</pos><faction>null</faction></thing>
 <thing Class="Pawn"><def>Hare</def><id>Hare5</id><pos>(12, 0, 12)</pos></thing>
+<thing Class="Pawn"><def>Cougar</def><id>Cougar9</id><pos>(14, 0, 14)</pos><faction>null</faction>
+<jobs><curJob><def>Wait</def><expiryInterval>600000</expiryInterval></curJob></jobs></thing>
 <thing Class="Fire"><def>Fire</def><id>Fire6</id><pos>(11, 0, 11)</pos></thing>
 <thing Class="Plant"><def>Plant_Grass</def><id>Plant7</id><pos>(1, 0, 1)</pos></thing>
 </things></li></maps></game></savegame>'''
@@ -330,10 +332,10 @@ class ScanTests(unittest.TestCase):
             rep = save_scan.scan(f, bays=bay, races=RACES)
             self.assertEqual(rep['state'], 'READ')
             want = dict(hostile=1, raid=1, manhunter=1, predator=1, wild_animal=1, fire=1, downed=1, needs=2, mood=1,
-                        weather=1, condition=1, incident_pending=1, storyteller=1)
+                        weather=1, condition=1, incident_pending=1, storyteller=1, pinned_cast=1)
             self.assertEqual(rep['counts'], want)
-            self.assertEqual(rep['total'], 14)   # rest at 0.99 crosses the tired line in 44,842 ticks, inside one day
-            self.assertEqual(rep['interferers'], 8)   # needs, mood, weather, the queue and the storyteller are held
+            self.assertEqual(rep['total'], 15)   # rest at 0.99 crosses the tired line in 44,842 ticks, inside one day
+            self.assertEqual(rep['interferers'], 8)   # needs, mood, weather, the queue, the storyteller and a pinned cast are held
             places = {x['klass']: x['place'] for x in rep['findings']}
             self.assertTrue(places['fire'].startswith('in bay quiet'))
             self.assertIn('cells from bay quiet', places['predator'])

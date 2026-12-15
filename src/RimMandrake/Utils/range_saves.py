@@ -404,10 +404,11 @@ def remote_copy(src, game):
     if not path.startswith('/'):
         raise SaveFault('ArchBig\'s saves folder could not be read on Archmagi: %s' % (folder.stderr or folder.stdout)[-300:])  # cut-ok: error text
     dst = path.rstrip('/') + '/' + src.name
-    cp = subprocess.run(['scp', '-q', str(src), 'mandrake@archmagi-wsl:%s.part' % dst.replace(' ', '\\ ')],
-                        capture_output=True, text=True, timeout=3600)
+    with open(src, 'rb') as f:      # the bytes go through ssh's stdin: no path is parsed twice (scp's sftp mode is literal)
+        cp = subprocess.run(['ssh', 'mandrake@archmagi-wsl', 'cat > "%s.part"' % dst], stdin=f, capture_output=True,
+                            timeout=3600)
     if cp.returncode != 0:
-        raise SaveFault('scp to Archmagi failed: %s' % cp.stderr[-300:])  # cut-ok: error text
+        raise SaveFault('the copy to Archmagi failed: %s' % cp.stderr[-300:].decode('utf-8', 'replace'))  # cut-ok: error text
     mv = subprocess.run(['ssh', 'mandrake@archmagi-wsl', 'mv "%s.part" "%s" && sha256sum "%s"' % (dst, dst, dst)],
                         capture_output=True, text=True, timeout=600)
     if mv.returncode != 0 or file_sha(src) not in mv.stdout:

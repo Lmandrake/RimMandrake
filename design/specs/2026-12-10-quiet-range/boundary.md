@@ -547,9 +547,10 @@ save: not a fingerprint, a def census, the plan, a scene's code, the shared harn
 - **test_quiet_scan_counts_each_class_with_a_place** and **test_a_save_that_cannot_be_read_could_not_look**: the scan
   counts hostile, raid (a hostile lord), manhunter, predator, wild animal, fire, downed, needs (food under the hungry
   line, rest under the tired line or recreation at zero within the horizon, one game day by default), mood (under the
-  minor break line), weather, game condition, pending incident and storyteller, each finding with its place (the bay, or
-  the map cell and the nearest bay) and the mitigation our skills name. Needs, mood, weather, the incident queue and the
-  storyteller are counted as held: the quiet profile the range arms on every load holds them, so they are no
+  minor break line), weather, game condition, pending incident, storyteller and pinned cast (a pawn under a Wait of at
+  least a game day: the range's pen pin holds a staged pawn so, and it is no wild animal or hostile of the map), each finding with its place (the bay, or
+  the map cell and the nearest bay) and the mitigation our skills name. Needs, mood, weather, the incident queue, the
+  storyteller and the pinned cast are counted as held: the quiet profile the range arms on every load holds them, so they are no
   interferer for a range; a sitting that runs the clock with no quiet profile meets them. An unreadable file is COULD
   NOT LOOK, never zero. The rates are RimWorld 1.7's (`Need_Food.BaseFoodFallPerTick`, `Need_Rest.BaseRestFallPerTick`,
   `JoyTunings.BaseFallPerInterval`); predators come from the def XML of the game and its mods, inheritance resolved.
