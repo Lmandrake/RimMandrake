@@ -16941,3 +16941,4 @@
 {"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_08CAECB6","text":"ops_watch: cleared at 2026-12-15T17:52:57+00:00: src/RimMandrake/Utils/selftest_walk_order.py read green on the tip check at origin/main 28b5df5e0782","ts":"2026-12-15T17:53:00Z","tsn":1797357180474768797}
 {"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"broken","detail":"Ops alarm MATURATION_HAND_ACT: maturation.hand_acts_overdue = 1 acts (MEASURED), line > 0","ts":"2026-12-15T18:45:34Z","tsn":1797360334584312590}
 {"seat":"RUNNER","event":"raise","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","reason":"alarm: first in the BENCH queue (build-cop reds: red_dispatch.py launches the fixer)","ts":"2026-12-15T18:45:44Z","tsn":1797360344476235186}
+{"seat":"RUNNER","event":"live","id":"OPS_MATURATION_HAND_ACT_UNFOLDED_ZLWA","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-15T18:48:31Z","tsn":1797360511185177981}
