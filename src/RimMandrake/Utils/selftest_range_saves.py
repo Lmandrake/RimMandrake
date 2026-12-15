@@ -5,6 +5,7 @@ import copy
 import gzip
 import hashlib
 import json
+import os
 import sys
 import subprocess
 import tempfile
@@ -188,7 +189,11 @@ class StandingTests(unittest.TestCase):
                 self.assertEqual((dst_dir / f.name).read_bytes(), b'ArchBig own save of that name')
                 standing = dst_dir / (f.stem + '_STANDING.rws')
                 self.assertEqual(standing.read_bytes(), f.read_bytes())
-                again = S.copy_to(root, 'Example', 'BENCH')   # a copy already there with the save's hash is kept
+                # A rewrite with identical bytes would pass both the hash and manifest checks.
+                os.utime(standing, (1000000000, 1000000000))
+                saved_mtime = standing.stat().st_mtime_ns
+                S.copy_to(root, 'Example', 'BENCH')
+                self.assertEqual(standing.stat().st_mtime_ns, saved_mtime)
                 self.assertEqual(len(S.read(root, 'Example')['saves'][0]['copies']), 1)
                 f.write_bytes(b'changed after adoption')        # a file that no longer matches its hash is not copied
                 self.assertIn('SKIPPED', S.copy_to(root, 'Example', 'BENCH')[0])
