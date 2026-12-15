@@ -14,7 +14,7 @@
     "FAIL": 8,
     "UNMEASURED": 6
    },
-   "attributed_tokens": 2613908
+   "attributed_tokens": 2613908.662857143
   },
   "sc_battery_takes_looks": {
    "run_groups": 2,
@@ -22,7 +22,7 @@
    "verdicts": {
     "PASS": 2
    },
-   "attributed_tokens": 247296
+   "attributed_tokens": 247296.26
   },
   "sc_conduit_invisible": {
    "run_groups": 3,
@@ -30,7 +30,7 @@
    "verdicts": {
     "PASS": 4
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_cord_entry_pump": {
    "run_groups": 2,
@@ -38,7 +38,7 @@
    "verdicts": {
     "PASS": 2
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_cords_slack": {
    "run_groups": 3,
@@ -46,7 +46,7 @@
    "verdicts": {
     "PASS": 4
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_cords_under_items": {
    "run_groups": 5,
@@ -54,7 +54,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 720471
+   "attributed_tokens": 720471.64
   },
   "sc_cut_ends": {
    "run_groups": 6,
@@ -63,7 +63,7 @@
     "COULD NOT LOOK": 1,
     "PASS": 6
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_dense_tangle": {
    "run_groups": 5,
@@ -71,7 +71,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_electrified_liquid_live": {
    "run_groups": 6,
@@ -80,7 +80,7 @@
     "PASS": 8,
     "UNMEASURED": 1
    },
-   "attributed_tokens": 1209498
+   "attributed_tokens": 1209498.2828571429
   },
   "sc_every_switch_off": {
    "run_groups": 3,
@@ -88,7 +88,7 @@
    "verdicts": {
     "PASS": 4
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_fallen_span": {
    "run_groups": 5,
@@ -96,7 +96,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_fallen_wire_curve_look": {
    "run_groups": 18,
@@ -107,7 +107,7 @@
     "PASS": 3,
     "UNMEASURED": 4
    },
-   "attributed_tokens": 5160669
+   "attributed_tokens": 5160669.362857143
   },
   "sc_floor_end_shock": {
    "run_groups": 6,
@@ -116,7 +116,7 @@
     "PASS": 5,
     "COULD NOT LOOK": 1
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_four_looks": {
    "run_groups": 3,
@@ -125,7 +125,7 @@
     "FAIL": 1,
     "PASS": 4
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_fuel_ignition": {
    "run_groups": 5,
@@ -133,7 +133,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_gravship": {
    "run_groups": 3,
@@ -141,7 +141,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_ignition_wind_sway_live": {
    "run_groups": 2,
@@ -149,7 +149,7 @@
    "verdicts": {
     "PASS": 2
    },
-   "attributed_tokens": 1072427
+   "attributed_tokens": 1072427.102857143
   },
   "sc_junction_strips": {
    "run_groups": 5,
@@ -157,7 +157,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_launch_warns_snapping_wires": {
    "run_groups": 3,
@@ -165,7 +165,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_lone_pole_broken_wires": {
    "run_groups": 3,
@@ -174,7 +174,7 @@
     "FAIL": 1,
     "PASS": 3
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_look_menu_icons": {
    "run_groups": 21,
@@ -184,7 +184,7 @@
     "PASS": 3,
     "UNMEASURED": 2
    },
-   "attributed_tokens": 2153209
+   "attributed_tokens": 2153209.162857143
   },
   "sc_no_repeat": {
    "run_groups": 5,
@@ -192,7 +192,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_no_roof_over_pole": {
    "run_groups": 5,
@@ -201,7 +201,7 @@
     "PASS": 4,
     "COULD NOT LOOK": 1
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_no_sharp_turn": {
    "run_groups": 5,
@@ -209,7 +209,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_owner_change": {
    "run_groups": 5,
@@ -217,7 +217,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_pole_icons_loaded": {
    "run_groups": 5,
@@ -226,7 +226,7 @@
     "PASS": 4,
     "COULD NOT LOOK": 1
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_pole_south_of_tree": {
    "run_groups": 19,
@@ -235,7 +235,7 @@
     "COULD NOT LOOK": 16,
     "PASS": 3
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_rejoin_clears_cut_wire": {
    "run_groups": 3,
@@ -243,7 +243,7 @@
    "verdicts": {
     "PASS": 4
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_removal_consequence": {
    "run_groups": 2,
@@ -251,7 +251,7 @@
    "verdicts": {
     "PASS": 3
    },
-   "attributed_tokens": 1072427
+   "attributed_tokens": 1072427.102857143
   },
   "sc_restring": {
    "run_groups": 5,
@@ -259,7 +259,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_restyle_whole_line": {
    "run_groups": 5,
@@ -268,7 +268,7 @@
     "PASS": 4,
     "COULD NOT LOOK": 1
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_rewire_cost": {
    "run_groups": 16,
@@ -278,7 +278,7 @@
     "UNMEASURED": 1,
     "PASS": 5
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_save_reload_wire_down": {
    "run_groups": 4,
@@ -286,7 +286,7 @@
    "verdicts": {
     "PASS": 6
    },
-   "attributed_tokens": 830696
+   "attributed_tokens": 830696.72
   },
   "sc_settings": {
    "run_groups": 3,
@@ -295,7 +295,7 @@
     "FAIL": 1,
     "PASS": 3
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_severed_pole_clicks": {
    "run_groups": 3,
@@ -304,7 +304,7 @@
     "FAIL": 1,
     "PASS": 3
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_ship_ground_wire_snaps": {
    "run_groups": 3,
@@ -312,7 +312,7 @@
    "verdicts": {
     "PASS": 4
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_shock": {
    "run_groups": 6,
@@ -321,7 +321,7 @@
     "COULD NOT LOOK": 1,
     "PASS": 5
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_shock_floor_live": {
    "run_groups": 8,
@@ -330,7 +330,7 @@
     "FAIL": 1,
     "PASS": 9
    },
-   "attributed_tokens": 1664182
+   "attributed_tokens": 1664182.52
   },
   "sc_shock_reach": {
    "run_groups": 6,
@@ -339,7 +339,7 @@
     "PASS": 5,
     "COULD NOT LOOK": 1
    },
-   "attributed_tokens": 720471
+   "attributed_tokens": 720471.64
   },
   "sc_shock_restring": {
    "run_groups": 5,
@@ -347,7 +347,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_spans": {
    "run_groups": 3,
@@ -356,7 +356,7 @@
     "FAIL": 1,
     "PASS": 4
    },
-   "attributed_tokens": 369997
+   "attributed_tokens": 369997.22000000003
   },
   "sc_statics_new_game": {
    "run_groups": 3,
@@ -364,7 +364,7 @@
    "verdicts": {
     "PASS": 3
    },
-   "attributed_tokens": 247296
+   "attributed_tokens": 247296.26
   },
   "sc_stub_joins": {
    "run_groups": 2,
@@ -372,7 +372,7 @@
    "verdicts": {
     "PASS": 3
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_switch_light": {
    "run_groups": 4,
@@ -380,7 +380,7 @@
    "verdicts": {
     "PASS": 4
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_switch_off_ends": {
    "run_groups": 4,
@@ -388,7 +388,7 @@
    "verdicts": {
     "PASS": 4
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_tap_theft": {
    "run_groups": 5,
@@ -396,7 +396,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_true_to_grid": {
    "run_groups": 4,
@@ -405,7 +405,7 @@
     "FAIL": 1,
     "PASS": 4
    },
-   "attributed_tokens": 1664182
+   "attributed_tokens": 1664182.52
   },
   "sc_wall_lamp_looks": {
    "run_groups": 26,
@@ -415,7 +415,7 @@
     "PASS": 4,
     "UNMEASURED": 5
    },
-   "attributed_tokens": 4085064
+   "attributed_tokens": 4085064.662857143
   },
   "sc_walls": {
    "run_groups": 5,
@@ -423,7 +423,7 @@
    "verdicts": {
     "PASS": 5
    },
-   "attributed_tokens": 259772
+   "attributed_tokens": 259772.14
   },
   "sc_wire_jobs_live": {
    "run_groups": 6,
@@ -431,7 +431,7 @@
    "verdicts": {
     "PASS": 8
    },
-   "attributed_tokens": 720471
+   "attributed_tokens": 720471.64
   },
   "sc_zap_bodies_live": {
    "run_groups": 7,
@@ -441,7 +441,7 @@
     "UNMEASURED": 3,
     "PASS": 8
    },
-   "attributed_tokens": 830696
+   "attributed_tokens": 830696.72
   },
   "sc_zero_four_switches_live": {
    "run_groups": 4,
@@ -450,7 +450,7 @@
     "PASS": 4,
     "UNMEASURED": 2
    },
-   "attributed_tokens": 830696
+   "attributed_tokens": 830696.72
   }
  }
 }
