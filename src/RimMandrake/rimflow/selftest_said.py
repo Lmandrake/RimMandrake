@@ -315,6 +315,13 @@ def t_a_queued_message_is_captured_at_the_reply_end():
                  "origin": {"kind": "human"}, "message": {"role": "user", "content": "Keep the Pyrelands ash dry."}}]
         p = _transcript(box, recs)
         payload = json.dumps({"session_id": "sess-1", "transcript_path": p, "stop_hook_active": False})
+        before = S._read(box.spool)
+        other_seat = dict(box.env, AGENT_SEAT="STEVE", RM_SAID_NO_LAND="1")
+        detached = box.window(RM_ROLE_UNIT="rm-detached-x", RM_SAID_NO_LAND="1")
+        for window, env in (("other seat", other_seat), ("detached run", detached)):
+            stop = run([sys.executable, STOP], env, payload)
+            if stop.returncode or stop.stdout or stop.stderr or S._read(box.spool) != before:
+                return False, (window, stop.returncode, stop.stdout, stop.stderr, box.spool_events())
         r = run([sys.executable, STOP], box.window(RM_SAID_NO_LAND="1"), payload)
         r2 = run([sys.executable, STOP], box.window(RM_SAID_NO_LAND="1"), payload)
         words = [e["words"] for e in box.spool_events() if e["ev"] == "said"]
