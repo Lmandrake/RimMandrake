@@ -2612,6 +2612,9 @@ if Suite is not None:
                 w = call(s, "jawa/pawn_gear", **{"pawn": p_gog, "action": "wear", "def": "RM_SunGogglesGlass"})
                 need(w.get("success"), "%s: goggles could not be worn: %s" % (tag, w.get("message")))
                 hold(s, p_sand, p_pave, p_gog)
+                # advance-for: the controls' resolution: sand reads 0.100 here (Steve2 2026-12-15) against the paving's
+                # and goggles' line of 0.001, so a leak of 1 % of the sand's glare reads; a stop at the sand's own 0.01
+                # would let a 6 % leak pass
                 looked(A.advance, s, 3000)
                 g_s, g_p, g_g = (hediff_sev(s, p, "RM_GlareBlind") for p in (p_sand, p_pave, p_gog))
                 _, rows = sun(s, [lee_sand, lee_pave])

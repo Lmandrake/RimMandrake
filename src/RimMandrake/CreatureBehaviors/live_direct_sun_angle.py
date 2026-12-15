@@ -587,18 +587,34 @@ def air_heat_row(s, open_c):
             pass
 
 
-def still_sun_row(s):
-    es, ts = [], []
+QUARTER_DAY = 20000     # the four reads stand a third of a game day (60,000 ticks) apart: dawn, noon, dusk, night
+
+
+def still_sun_row(s, jump=True):
+    """E read at four points across one game day. jump: the clock is moved a third of a day less one grid rebuild in a
+    declared jump (jawa/time_set_ticks, nothing simulated) and one rebuild (RECOMPUTE) is played, so the grid's E is the
+    one it built at the new hour; the old form played all 60,000 ticks (122 to 128 s of a 131 s scene, Steve2
+    2026-12-15) for the same four reads. jump False plays them (the comparison)."""
+    es, ts, hours = [], [], []
     for i in range(4):
         if i:
-            advance(s, 20000)
+            if jump:
+                t0 = tick(s)
+                r = call(s, "jawa/time_set_ticks", ticks=int(t0) + QUARTER_DAY - RECOMPUTE, timeException=True,
+                         why="DirectSun still sun: the next third of the day, then one shade grid rebuild")
+                if not r.get("success"):
+                    return {"verdict": "UNMEASURED", "why": "the clock could not be moved: %s" % json.dumps(r)[:200]}
+                advance(s, RECOMPUTE)
+            else:
+                advance(s, QUARTER_DAY)  # advance-for: the comparison form, every tick of the day played
         g, _ = shade(s, [])
         es.append((g.get("shadeGrid") or {}).get("sunElevationDegrees"))
         ts.append(tick(s))
+        hours.append(call(s, "jawa/glow_at", cells="0,0").get("hour"))
     if any(e is None for e in es) or any(t is None for t in ts) or ts[-1] - ts[0] < 60000:
         return {"verdict": "UNMEASURED", "why": "an elevation or tick read came back empty, or less than a day ran: %s %s" % (es, ts)}
     spread = max(es) - min(es)
-    return {"verdict": "PASS" if spread <= TOL else "FAIL", "elevations": es, "ticks": ts,
+    return {"verdict": "PASS" if spread <= TOL else "FAIL", "elevations": es, "ticks": ts, "hours": hours,
             "fails": [] if spread <= TOL else ["E moved %.3f degrees across a day: %s" % (spread, es)]}
 
 
