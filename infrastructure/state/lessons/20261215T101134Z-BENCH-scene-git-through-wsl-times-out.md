@@ -1,0 +1,3 @@
+scene.py accept under python.exe runs git through wsl.exe with every input path on the command line; on ArchBig 2026-12-15 the WSL service answered 'A connection attempt failed ... Wsl/Service/0x8007274c' to sc_tank_port_first_hose's git status/diff 4 runs in 4 (and once to sc_ladder_weight and sc_water_based_damp), while a bare wsl.exe -e true answered in 0.1 s. The run reads COULD NOT LOOK and spends nothing; retrying minutes later failed the same way for the scene with the long pathspec. Cost: sc_tank_port_first_hose has no verdict on Archmagi until the git read leaves wsl.exe.
+item: RIMMANDRAKE_REPAIR_SHORTEN_AND_CHECK_EVERY_LIVE_TEST_OF
+home: infrastructure/state/facts/tool_traps.md
