@@ -1,0 +1,1 @@
+Vanilla reconnects a wall lamp whose parent is lost to any conduit cell within 6 cells, so lamps on one conduit wall are often parented to a wall cell up to 6 cells west; GSS drew such a lamp's cord out at the far cell's face, on another lamp's spot. WallFeed.cs now draws no cord for a wall device whose own wall cell holds conduit.
