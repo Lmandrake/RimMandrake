@@ -76,7 +76,10 @@ def _walk_to(s, rd, key, destination):
         K.play(s, ARRIVAL_POLL)
         position = rd.pos(key, "carrier")
         if position["state"] == K.OK and tuple(position["v"]) == destination:
-            break
+            return
+    # Short of the destination after LEG_LIMIT (rehearse of 2026-12-15: S2 read (6,8), not START): what the carrier was
+    # doing instead, a diagnostic beside the row, never a row.
+    rd.read(key + "_job", "carrier", "jobs.curJob.def.defName")
 
 
 def collect(s, rd):
