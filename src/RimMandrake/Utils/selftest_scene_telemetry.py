@@ -205,6 +205,29 @@ def t_the_mod_list_is_read_once_per_run():
     assert rec["mods"]["state"] == "READ" and rec["mods"]["session_hash"] == "h1", rec["mods"]
 
 
+def t_the_player_log_is_searched_once_per_process():
+    # selftest_range_maps.py ran 118 scene runs; a candidate search each (43 ms) cost it 5 s of its 10 s base.
+    import rimbridge_client as RC
+    searched = []
+    old_find, old_log, old_found = RC._player_log_candidates, ST.PLAYER_LOG, list(ST._LOG_FOUND)
+
+    def candidates():
+        searched.append(1)
+        return [LOG]
+    RC._player_log_candidates, ST.PLAYER_LOG = candidates, None
+    del ST._LOG_FOUND[:]
+    try:
+        with contextlib.redirect_stderr(io.StringIO()):
+            for _ in range(5):
+                ST.begin("sc_logonce", port=PORT)
+                assert ST.current().log == LOG, ST.current().log
+                ST.end()
+    finally:
+        RC._player_log_candidates, ST.PLAYER_LOG = old_find, old_log
+        ST._LOG_FOUND[:] = old_found
+    assert len(searched) == 1, "the candidates were searched %d times in 5 runs" % len(searched)
+
+
 def t_the_store_is_bounded():
     old = ST.KEEP_RECORDS
     ST.KEEP_RECORDS = 3
@@ -302,6 +325,7 @@ def main(argv=None):
              t_the_record_is_written_by_the_program_once_per_run,
              t_the_hook_never_raises,
              t_the_mod_list_is_read_once_per_run,
+             t_the_player_log_is_searched_once_per_process,
              t_the_store_is_bounded,
              t_a_selftest_writes_no_record_to_the_default_store,
              t_the_look_finds_the_scene_record,

@@ -93,6 +93,8 @@ Telemetry (`selftest_scene_telemetry.py`):
 - **the-mod-list-is-read-once-per-run.** One `rimworld/get_mod_configuration_status` read per run, never right after a
   load (a call during a load can wait the whole call limit), and none when the run already read it.
 - **the-record-is-written-by-the-program-once-per-run.** `end()` writes one file; a process with no call writes none.
+- **the-player-log-is-searched-once-per-process.** The Player.log candidates are searched until one is found, then
+  that path serves every later run of the process.
 - **the-hook-never-raises.** A telemetry fault never breaks a bridge call.
 - **the-store-is-bounded.** A port folder keeps its newest 400 records. Danger: a record per scene run with no bound
   fills the data disk (about 4 KB a record; 10 runs a minute in a dense proof).
@@ -128,7 +130,10 @@ Judge (`selftest_judge_fault_source.py`):
 
 Measured 2026-12-15 on Archmagi: `note` costs 1.0 to 2.5 microseconds a call (WSL python, 100 and 2,332 calls) and
 `end` about 0.02 s against the real 20 MB site journal of port 5174; the one mod-list read is a live call of median
-16 ms (p90 30 ms, 65 calls in `bridge_calls.jsonl`). About 0.04 s a scene run: 0.6% of a 6 s GimmeSomeSlack scene.
+16 ms (p90 30 ms, 65 calls in `bridge_calls.jsonl`); `begin` reads the Player.log size, 7 ms on `/mnt/c` (the
+candidate search, 43 ms, runs once a process). About 0.05 s a scene run: under 1% of a 6 s GimmeSomeSlack scene.
+`selftest_range_maps.py` (118 scene runs, fake game): 13.7 s against 11.0 to 16.1 s before this page; the telemetry
+share is 0.9 s of it (cProfile). Before the search ran once, it was 5.5 s of it.
 The same under Windows python on a live game was not measured (every game was held).
 
 ## DOES NOT SURVIVE (not promised)

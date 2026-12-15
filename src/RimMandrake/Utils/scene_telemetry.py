@@ -101,13 +101,19 @@ def _commit():
     return None
 
 
+_LOG_FOUND = []   # the Player.log path, once found: a search costs about 43 ms, once per scene run
+
+
 def _log_path():
     if PLAYER_LOG is not None:
         return PLAYER_LOG
+    if _LOG_FOUND:
+        return _LOG_FOUND[0]
     try:
         import rimbridge_client as RC
         for p in RC._player_log_candidates():
             if p and os.path.isfile(p):
+                _LOG_FOUND.append(p)
                 return p
     except Exception:  # noqa: BLE001 - a log that cannot be found is UNREAD in the record
         return None
