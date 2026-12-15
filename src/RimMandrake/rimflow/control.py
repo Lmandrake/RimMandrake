@@ -905,13 +905,13 @@ def gate_order(c, mods, hand=None, env=None):
             raise Refused("an ordered fix is the Conductor window's or the owner's: %s gives none here; the order "
                           "travels with the launch: %s" % (own_unit(env) or "this seat", HAND_ORDER))
         return {"why": str(hand).strip(), "by": by, "mods": mods, "unit": None}
-    unit, order, covered = _own_order(c, env)
+    unit, order, covered = _own_order(c, env, mods)
     if not valid_order(order) or not mods or any(m not in covered for m in mods):
         return None
     return dict(order, mods=covered, unit=unit)
 
 
-def _own_order(c, env):
+def _own_order(c, env, mods=()):
     """-> (unit, the order of this run's admitted spec or None, the mods it covers). A spec that cannot be read
     raises Unreadable: the gate stops and says so, never "no order"."""
     unit = own_unit(env)
@@ -935,8 +935,26 @@ def _own_order(c, env):
     # fresh read was refused (rm-detached-bench-rimmandrake-repair-shorten-and-check-eve-1797319071, 2026-12-14)
     covered = spec_mods(spec)
     if valid_order(order):
-        covered += [k for k in (key(m) for m in order.get("mods") or [] if m) if k and k not in covered]
+        named = order.get("mods")
+        if named is None and env.get("RM_BRIEF"):
+            named = _brief_order_mods(env["RM_BRIEF"], mods)
+        covered += [k for k in (key(m) for m in named or [] if m) if k and k not in covered]
     return unit, (order if valid_order(order) else None), covered
+
+
+def _brief_order_mods(brief_path, mods):
+    """-> the mods the launcher's brief names, read as brief_off_note reads them at launch (its paths, and each of
+    `mods` named in prose), for an order launched with no `mods`: a launch before the brief was read for its mods'
+    names (RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE, 11:45 PST 2026-12-15) left an order that covers
+    nothing, as the LeaningScrub run launched at 11:35 PST found (RIMMANDRAKE_CENSUS_LEANINGSCRUB_WALK_FIXES_THEN_RERUN_TWO).
+    An unreadable brief names none."""
+    import detached_helper as DH
+    try:
+        with open(brief_path, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return []
+    return DH.brief_mods(text) + [key(m) for m in mods or () if m and DH._names_mod(text, key(m))]
 
 
 def order_gap(c, mods, env=None):
@@ -945,7 +963,7 @@ def order_gap(c, mods, env=None):
     reported they had been launched with none, while their order stood on their spec covering no mod
     (RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE)."""
     env = os.environ if env is None else env
-    unit, order, covered = _own_order(c, env)
+    unit, order, covered = _own_order(c, env, mods)
     missing = [m for m in (key(x) for x in mods or [] if x) if m not in covered]
     if not order or not missing:
         return ""

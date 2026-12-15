@@ -5225,7 +5225,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.bank. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "50ae440e9c486fa4203f0003885b5e3d8873d74fee545e1e9273b3f67185a10b",
+              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
               "target": "_bank"
             },
             "regime_sources": [
@@ -5269,7 +5269,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.comfort. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "50ae440e9c486fa4203f0003885b5e3d8873d74fee545e1e9273b3f67185a10b",
+              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
               "target": "_comfort"
             },
             "regime_sources": [
@@ -5316,7 +5316,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.healing. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "50ae440e9c486fa4203f0003885b5e3d8873d74fee545e1e9273b3f67185a10b",
+              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
               "target": "_healing"
             },
             "regime_sources": [
@@ -5370,7 +5370,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.landmark. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "50ae440e9c486fa4203f0003885b5e3d8873d74fee545e1e9273b3f67185a10b",
+              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
               "target": "_landmark"
             },
             "regime_sources": [
@@ -5421,7 +5421,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.scratch. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "50ae440e9c486fa4203f0003885b5e3d8873d74fee545e1e9273b3f67185a10b",
+              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
               "target": "_scratch"
             },
             "regime_sources": [
@@ -5466,7 +5466,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.shed. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "50ae440e9c486fa4203f0003885b5e3d8873d74fee545e1e9273b3f67185a10b",
+              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
               "target": "_shed"
             },
             "regime_sources": [
@@ -5512,7 +5512,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of sweetline.traces. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/sweetline_range.py",
-              "sha256": "50ae440e9c486fa4203f0003885b5e3d8873d74fee545e1e9273b3f67185a10b",
+              "sha256": "872845975060dcaebf0bd8d5810f87adabcc6d2e19bf96c591eb2b71fc9f5f0b",
               "target": "_traces"
             },
             "regime_sources": [
@@ -7578,7 +7578,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.audio. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
+              "sha256": "ddd1b9331311f5cea726d926ef8be2815508b79a901978748590c6853c71288c",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7631,7 +7631,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.calendar. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
+              "sha256": "ddd1b9331311f5cea726d926ef8be2815508b79a901978748590c6853c71288c",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7672,7 +7672,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.exposure. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
+              "sha256": "ddd1b9331311f5cea726d926ef8be2815508b79a901978748590c6853c71288c",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7720,7 +7720,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.gale. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
+              "sha256": "ddd1b9331311f5cea726d926ef8be2815508b79a901978748590c6853c71288c",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7776,7 +7776,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.geometry. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
+              "sha256": "ddd1b9331311f5cea726d926ef8be2815508b79a901978748590c6853c71288c",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7824,7 +7824,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.raid. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
+              "sha256": "ddd1b9331311f5cea726d926ef8be2815508b79a901978748590c6853c71288c",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7872,7 +7872,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.scent. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
+              "sha256": "ddd1b9331311f5cea726d926ef8be2815508b79a901978748590c6853c71288c",
               "target": "read.collect"
             },
             "regime_sources": [

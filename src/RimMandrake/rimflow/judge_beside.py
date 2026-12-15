@@ -5004,7 +5004,10 @@ def card_launch_runner(mod, kind, model, cap, runner, *, game=None):
     initial = left
 
     def bounded(argv, **kwargs):
-        why = check_order() or C.blocked({"family": "card_look", "mod": mod, "stage": stage, "game": game})
+        # the run's own ordered fix passes its mod's control off here too: the saved-family look of an ordered run
+        # (LeaningScrub, 2026-12-15) starts its judge through this runner, not through `look`'s CLI admission
+        why = check_order() or C.blocked_with_order({"family": "card_look", "mod": mod, "stage": stage, "game": game},
+                                                    "card_look")
         if why:
             raise LoopStop("real_stop", why.cause if _is_blind(why) else str(why))
         account_ok, reason = MD.account_gate()
