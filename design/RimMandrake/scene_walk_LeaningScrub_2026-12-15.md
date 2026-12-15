@@ -113,10 +113,23 @@ reasoning. Their words are in `D:\ClaudeWork\rimmandrake\testpilot_LEANINGSCRUB_
 and `VERDICT2.md` (sweetline_economy).
 
 - The HUD was copied into every tile and hid subject pawns in home_routes (fixed since, by the screenshot-mode capture of 7307017514).
-- fire_accountability's and sweetline_economy's phases advanced **0 ticks** before their "after" frames, and
-  home_routes's only 96: no picture can show a fire, a stamping giant, a scratching animal, a route carrying work or vine
-  spread, and the reads agree that nothing happened. Whether an unheld look runs these phases is filed:
-  `RIMMANDRAKE_FIND_LEANINGSCRUB_LOOK_PHASES_THAT_RUN_ZERO_TICKS`.
+- The one captured phase of fire_accountability and of sweetline_economy advanced **0 ticks** before its "after" frame,
+  and home_routes's only 96, so these pictures show no fire, stamping giant, scratching animal, route carrying work or
+  vine spread. The 0 ticks are not the look's phases failing to run
+  (`RIMMANDRAKE_FIND_LEANINGSCRUB_LOOK_PHASES_THAT_RUN_ZERO_TICKS`):
+  - Each of the two captures is the scene's first epoch, an instant act that closes at its own tick. fire's first epoch
+    (group `fire.property`) is the first positive property `Take`, and `fire_family_range.PropertyPort` saves and reloads
+    the game at that tick, which is a phase boundary. sweetline's first epoch (group `sweetline.landmark`) is a gizmo
+    read of a named tree, and `sweetline_range._landmark` saves and reloads at that tick.
+  - The judge start of that first seal was refused by the holds, so the hook latched `HookBlocked` and the read ended.
+    The epochs that play the clock (walks, expiry, ignition, maker, bias and stamping; shed, scratch, bank, traces and
+    comfort) never ran.
+  - An unheld look runs them. A replay of Take, reload, a 60-tick walk and a second Take through the shipped
+    `SavedFamilyHooks` sealed three epochs of 0, 60 and 0 ticks. The same replay with the judge refused stopped
+    after the first seal with the clock unmoved (`scene_walk_LeaningScrub_2026-12-15/epoch_replay.py`, run from the
+    repo root).
+  - An unheld look still shows a judge some 0-tick epochs, one for each instant act. Such an act's claim is in the
+    epoch's events channel, not in the frames.
 - weather_plain's claim is a hediff (`RM_GaleDeafened`): it is not in the reads and cannot be in a map frame.
 - The three wild giants in fire_accountability are drawn stacked as one.
 - In vine_rooms, the vine forms cannot be told apart at the capture's scale (about 6 px per cell in the 1400 px copy
@@ -159,8 +172,9 @@ blood stains appear, which the picture and the reads agree on, but the forms can
 ### fire_accountability
 
 The scene stages grass patches, a campfire and three marked wild giants, and asks that fire spreads downwind and the
-giants converge and stamp it. The run reached the held look after nine harness faults, but its phase advanced 0 ticks,
-so neither the picture nor the reads hold a fire.
+giants converge and stamp it. The run reached the held look after nine harness faults. Its one captured phase is the
+instant first property `Take` (0 ticks), and the hold ended the read before the epochs that light and stamp a fire, so
+neither the picture nor the reads hold a fire.
 
 - Faults: HARNESS (play zoom, the unpriced judge, the dead driver's calm, origin/main).
 - Captures: `D:\ClaudeWork\rimmandrake\testpilot_LEANINGSCRUB_WALK\cap\fire_accountability\phase_1\`. Judge: DOES
@@ -170,7 +184,8 @@ so neither the picture nor the reads hold a fire.
 
 The scene stages two named sweetline trees, two huts and a wreck ruin on an expedition map, and asks that a tree is a
 named landmark, sheds felt, is scratched by animals and banks felt. Run 3 reached the held look with a clean capture,
-but its phase ran 0 ticks, so the picture shows only the two trees, and nothing for shed, scratch, bank, traces or comfort.
+but its one captured phase is the instant landmark read (0 ticks), and the hold ended the read before the shed, scratch,
+bank, traces and comfort families, so the picture shows only the two trees.
 
 - Faults: HARNESS (the calm's weather, this run's own unpublished commit, the live gate).
 - Captures: `D:\ClaudeWork\rimmandrake\testpilot_LEANINGSCRUB_WALK\cap\sweetline_economy3\phase_1\`. Judge
@@ -208,6 +223,7 @@ biome cast hold on a lived-in map. Run 2 read for 33 minutes and then met WrongB
 
 - Lift `card_look` and the LeaningScrub OFF when he wants the looks to run (`./pipe on ...`); every scene now reaches
   the look.
-- fire_accountability and sweetline_economy run 0 ticks in their look phase, and home_routes 96: if an unheld look does
-  the same, every judge of those scenes sees nothing happen.
+- The 0-tick captures of fire_accountability and sweetline_economy come from the hold, not the look: the hold ended each
+  read after its instant first epoch, and an unheld look goes on to the epochs that play the clock (above, "What the
+  picture showed"). home_routes's 96-tick phase is not examined here.
 - weather_plain's bar is a hediff a still cannot show: its look needs the health tab or the inspect text.
