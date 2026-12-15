@@ -97,7 +97,7 @@ def t_a_true_end_lifts_the_off():
     out = E().sweep(apply=True, now=NOW, root=root, items=items(A_ITEM="done"))
     lifted = sorted(r["scope"] for r in out if r.get("lifted"))
     assert lifted == ["item:B_ITEM", "mod:GSS"], out
-    assert sorted(s["scope"] for s in C.switches()) == ["stage:6"], [dict(s) for s in C.switches()]
+    assert sorted(s["scope"] for s in C.switches(now=NOW)) == ["stage:6"], [dict(s) for s in C.switches(now=NOW)]
     r = [x for x in out if x["scope"] == "mod:GSS"][0]
     assert "undo: pipe off" in r["undo"] and "--end" in r["undo"], r
     acts = [a for a in C._q("SELECT * FROM acts WHERE kind='on'")]
@@ -114,7 +114,7 @@ def t_an_unread_end_lifts_nothing():
     C.switch("item:D", True, "x", extra={"end": {"kind": "closed", "item": "A"}}, now=NOW - 60)
     out = E().sweep(apply=True, now=NOW, root=tempfile.mkdtemp(dir=TMP), items=items(A="doing"))
     by = {r["scope"]: r for r in out}
-    assert len(C.switches()) == 4, "an unread condition lifted an off"
+    assert len(C.switches(now=NOW)) == 4, "an unread condition lifted an off"
     for s in ("mod:GSS", "item:B", "item:C"):
         assert by[s]["reading"].startswith("could not look"), by[s]
     assert by["item:D"]["reading"].startswith("false"), by["item:D"]
@@ -124,7 +124,7 @@ def t_an_unread_end_lifts_nothing():
     assert bad[0] is None and bad[1].startswith("could not look"), bad
     out = E().sweep(apply=True, now=NOW, root=tempfile.mkdtemp(dir=TMP), items=None)
     by2 = {r["scope"]: r for r in out}
-    assert by2["item:F"]["end"] is None and not by2["item:F"].get("lifted") and len(C.switches()) == 5, by2["item:F"]
+    assert by2["item:F"]["end"] is None and not by2["item:F"].get("lifted") and len(C.switches(now=NOW)) == 5, by2["item:F"]
     assert all(r["reading"].startswith("could not look") for r in out if r["end"] and r["end"]["kind"] == "closed")
 
 
@@ -178,10 +178,13 @@ def t_undo_preserves_literal_shell_arguments():
 
 def t_his_holds_are_never_touched():
     C, _ = fresh()
-    C.switch("mod:GSS", True, "his hold: x", layer="owner", said="hold it", extra={"end": {"kind": "cmd", "cmd": "true"}})
-    C.switch("mod:FW", True, "he ordered it", owner_said="switch FlowWorks off", extra={"end": {"kind": "cmd", "cmd": "true"}})
+    C.switch("mod:GSS", True, "his hold: x", layer="owner", said="hold it", extra={"end": {"kind": "cmd", "cmd": "true"}},
+             now=NOW - 60)
+    C.switch("mod:FW", True, "he ordered it", owner_said="switch FlowWorks off",
+             extra={"end": {"kind": "cmd", "cmd": "true"}}, now=NOW - 60)
     out = E().sweep(apply=True, now=NOW, root=tempfile.mkdtemp(dir=TMP), items={})
-    assert len(C.switches()) == 2 and not any(r.get("lifted") for r in out), out
+    assert sorted(r["scope"] for r in out) == ["mod:FW", "mod:GSS"], out
+    assert len(C.switches(now=NOW)) == 2 and not any(r.get("lifted") for r in out), out
     assert all("his" in r["reading"] for r in out), out
 
     C, _ = fresh()

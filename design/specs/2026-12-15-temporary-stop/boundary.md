@@ -27,8 +27,9 @@ order, the count and the set of stopped mods; nothing on the page needs a game o
   every target. `pipe on <target> --why "..."` ends it.
 - **a-standing-hold.** `pipe off <target> --why "..." --standing "<the rule it stands on>"`: a hold under a long-standing
   rule. His own hold (`mod_owner_hold.py hold`, the owner layer) is a standing hold by its layer.
-- **a-program-off.** Any other writer of a control switch (`pipe stop` on a scope, `pipeline_control.py pause`,
-  `control.import_live`): it goes through `control._switch` or `control.stop`, where the same repair applies.
+- **a-program-off.** Any other writer of a control switch (`pipe stop` on a scope, `pipeline_control.py off`,
+  `pipeline_pause.py pause`, `control.import_live`): it goes through `control._switch` or `control.stop`, where the
+  same repair applies.
 - **the-count.** `./pipe set mod_pipeline.mods_at_once <N> --why "<evidence>"`: an integer from 1 to 50. The order is
   the advancing order of `pipe queue`.
 - **the-live-rows.** The switch rows of the control store; a row's `extra` JSON holds `temporary_stop` or `standing`.
@@ -39,7 +40,7 @@ order, the count and the set of stopped mods; nothing on the page needs a game o
   shown, never read by a program; only a date or a `--end` condition of `pipe_off_end.py` can read DUE or lift.
 - **a-tick-that-does-not-run.** The age-out binds at admission by itself (the row's `until`); the record of the lift
   and its log line wait for the next Maturation tick. A stopped tick timer is `rm-deadman`'s alarm, not this page's.
-- **a-row-written-by-raw-sql-at-runtime.** A switch row written outside the four writers named in
+- **a-row-written-by-raw-sql-at-runtime.** A switch row written outside the five writers named in
   `UNCLASSED_WRITERS_ALLOWED` is not repaired at runtime; the publish scan refuses such a site in code.
 
 ## PROMISES
@@ -64,8 +65,9 @@ order, the count and the set of stopped mods; nothing on the page needs a game o
   STANDING HOLDS (each with its rule); a row that is neither prints under UNCLASSED.
 - **a-stop-whose-expected-end-has-passed-reads-due.** A Temporary Stop whose expected end is a date in the past reads
   `DUE` in `lists` and in the mod line of `pipe show` (and so in `./now`).
-- **a-waiting-mod-reads-waiting-never-off.** A mod outside the count reads `WAITING (place k of the order, count N)` in
-  `pipe show` and in the tick's row; no such line holds the words OFF, stopped, paused or switched off.
+- **a-waiting-mod-reads-waiting-never-off.** A mod outside the count reads
+  `WAITING (place k in line; the count of mods at once is N)` (where `k` is its place in the waiting line) in
+  `pipe show` and in the tick's row. No such line holds the words OFF, stopped, paused or switched off.
 - **the-count-admits-the-first-mods-in-order.** `count_order` admits the first N mods of the advancing order that are
   neither stopped nor held, and `count_gate` removes every launch of a waiting mod from the tick.
 - **the-copy-carries-the-class.** The SteveDesktop copy (`control_snapshot.build`, `control._switches_of_copy`) carries
@@ -81,4 +83,4 @@ order, the count and the set of stopped mods; nothing on the page needs a game o
 - **the count:** read by every tick; a mod's place changes when a stop or hold on a mod before it is written or lifted.
   A mod that moves from worked to WAITING keeps its live run; only new launches wait.
 
-Later lists beside this page: `polish.md` (none yet).
+Later lists beside this page: `polish.md`.
