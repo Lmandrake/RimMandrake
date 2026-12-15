@@ -13,13 +13,14 @@ No route took a quiet reading after a clock advance or before a verdict. scene.p
 
 ## What is half-done, and where it stops
 
-- `RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED` — code and test fixes are uncommitted in the clone; all touched selftests are green. NEXT: write `src/RimMandrake/Utils/selftest_site_watch.py` (planted faults), the judge_beside/walk_look packet and refusal, role lines, page §2-§5, then `./publish`, `fresh_reader.py read --fix`, `cli.py direct close`, `Transient/RESULT.md`.
-- `jawa/site_census` (new companion tool, `src/RimMandrake/bridgetools/JawaBench.BridgeTools/JawaBenchSiteCensusTools.cs`) builds but is deployed to no game; until it is, multi-map readings fall back to the current map and read UNREAD. NEXT: `python3 src/RimMandrake/bridgetools/build.py --gm --apply --instance <Game>` on a stopped game.
+- `RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED` — closed at a4bbbcf9d2 (live proof on Steve1, fresh read sealed with its repair 3547c17d08). Result: `Transient/RESULT.md` in the line's clone.
+- The companion with `jawa/site_census` runs on Steve1 only; NEXT: deploy it to ArchBig, ArchSmall, Steve2 and Steve3 when each is next stopped: `python3 src/RimMandrake/bridgetools/build.py --gm --apply --instance <Game>`.
 
 ## Traps learned
 
-- The census reads only the current map. (filed: lessons 20261215T022027Z-BENCH-census-reads-current-map-only)
+- The old census read only the current map. (filed: lessons 20261215T022027Z-BENCH-census-reads-current-map-only)
 - A fresh quicktest map holds sleeping mechs. (filed: lessons 20261215T022031Z-BENCH-quicktest-map-holds-sleeping-mechs)
+- quiet_site read and list_pawns missed a lord's sleeping mechs. (filed: lessons 20261215T030624Z-BENCH-pawn-list-misses-lord-held-sleepers)
 
 ## Running detached runs
 
