@@ -67,6 +67,16 @@ Owner, by card 2026-11-19: a rare failure that breaks a promise is listed below 
   live or cleared attempts: `maturation_hands.lane_units`) is recorded by `collect` as no hand run, and
   `_fold_tick_own` folds, once, an open `hand_run` act for such a unit, naming the lane. A run that no lane attempt and
   no tick book holds stays an open hand act; a lane state that cannot be read (`None`) folds nothing.
+- **lane-whole-job-of-a-direct-line-is-no-hand-run.** A Gemini or Codex whole job that the Workshop lane sent for a direct line
+  (`list_dispatch` `state.json`, `codex_lane.items.<ID>` with `direct` true: `maturation_hands.lane_units` reads its `unit`) is
+  no hand run. A whole job with no `direct`, and a send with no unit yet, are not read as the lane's. Instance, 2026-12-13:
+  ExplosiveKnockback's and Pyrelands visit 2's lane Gemini jobs were two open hand acts that rang an alarm 24 h later.
+- **resumed-run-is-no-hand-run.** A run whose record holds `resumed_from` (`stop_resume.py` starts it after an account switch
+  or a fleet stop killed its predecessor) is a program's launch: `maturation_hands.continued_from` returns it like a
+  continuation, and `collect` records no hand run for it. Instance, 2026-12-13: DirectSun's resumed show run.
+- **rm-attempt-marker-is-no-run.** The `rm-attempt-<id>` record of a remote launch is a receipt marker, not a run:
+  `collect` records no hand run for it; the real unit beside it is judged on its own. Instance, 2026-12-13: LeaningScrub's
+  one launch counted as two open acts.
 - **stage-move-time-reads-its-offset.** `maturation_hands.ts` reads a time's offset: a stage move's `at` of
   `2026-11-26T09:35:38-08:00` (local time, as `maturation.py` writes it) is `2026-11-26T17:35:38Z`; Z or no offset is
   UTC, a fraction is kept, a tail that is neither is None (no time, never a guess at UTC). A move's act carries that
