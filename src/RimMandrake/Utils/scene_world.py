@@ -444,7 +444,9 @@ class RealWorld(object):
 
     def __init__(self):
         self._trace_readers = {}
-        self._known_procs = {}      # game_watcher.read_known: each game's process, listed once while it reads healthy
+        self._known_procs = {}      # game_watcher.read_known: the heartbeat file of each game's known process
+        if os.name != "nt":         # the health read before each s.run lists the game processes: one warm shell answers
+            _import("game_instance", HERE).warm_list(True)
 
     # ---- the driver lock
     def lock_take(self, letter, purpose, with_owner=None, despite=None):

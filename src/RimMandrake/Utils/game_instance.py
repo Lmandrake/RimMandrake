@@ -67,6 +67,7 @@ Selftest: selftest_game_instance.py (two fake games, real processes, no Windows)
 selftest_second_game_mutants.py.
 """
 import argparse
+import atexit
 import contextlib
 import json
 import os
@@ -74,8 +75,10 @@ import re
 import shlex
 import shutil
 import socket
+import select
 import subprocess
 import sys
+import threading
 import time
 import uuid
 
@@ -463,6 +466,81 @@ def _ps(script, timeout=60):
     return _run([_exe("powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", script], timeout)
 
 
+# The game process list in a process that lists often: scene.py lists before each s.run (game_watcher, about 690 runs in
+# one DirectSun herd rehearse). A new powershell.exe took 0.60 to 0.84 s a list; one warm powershell.exe answers the
+# same query in 0.11 s (SteveDesktop, 2026-12-14). A process turns it on with warm_list() (scene_world.RealWorld on WSL;
+# select() reads the pipe, so not on Windows). The warm shell never decides a list when it fails: an answer without
+# LIST_OK, an ended shell or one silent for WARM_LIST_S ends it, and a new powershell.exe reads that list, as before.
+# Selftest: selftest_game_instance_warm_list.py.
+# budget: danger=a warm shell that never answers holds the scene before each run; longest=0.12s (a warm list, SteveDesktop
+# budget: 2026-12-14); 10 s is over 10x, and the cold list after it keeps its own 60 s
+WARM_LIST_S = 10.0
+_WARM = {"on": False, "proc": None, "n": 0}
+_WARM_LOCK = threading.Lock()
+
+
+def _warm_argv():
+    return [_exe("powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", "-"]
+
+
+def _warm_end():
+    p, _WARM["proc"] = _WARM.get("proc"), None
+    if p is not None:
+        try:
+            p.kill()
+            p.wait(5)
+        except (OSError, subprocess.SubprocessError):
+            pass
+
+
+def warm_list(on=True):
+    """Answer this process's game process lists from one warm PowerShell (on), or from a new one each time (off, the
+    default). Off ends the warm shell."""
+    with _WARM_LOCK:
+        _WARM["on"] = bool(on) and os.name != "nt"
+        if not _WARM["on"]:
+            _warm_end()
+
+
+atexit.register(warm_list, False)
+
+
+def _warm_ps(script):
+    """-> the warm shell's answer to `script` (returncode, stdout, stderr), or None when it is not to be trusted (the
+    caller then reads the list with a new powershell.exe)."""
+    with _WARM_LOCK:
+        if not _WARM["on"]:
+            return None
+        try:
+            p = _WARM.get("proc")
+            if p is None or p.poll() is not None:
+                p = _WARM["proc"] = subprocess.Popen(_warm_argv(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                                     stderr=subprocess.DEVNULL, bufsize=0)
+            _WARM["n"] += 1
+            mark = "RMWARM_END_%d_%d" % (os.getpid(), _WARM["n"])
+            # one line: -Command - runs each line it reads; a failure inside prints an error row, then the mark
+            p.stdin.write(("try { %s } catch { 'RMWARM_ERROR ' + $_ }; '%s'\n" % (script, mark)).encode("utf-8"))
+            p.stdin.flush()
+            buf, end = b"", time.monotonic() + WARM_LIST_S
+            while mark.encode() not in buf:
+                left = end - time.monotonic()
+                if left <= 0 or not select.select([p.stdout], [], [], left)[0]:
+                    raise OSError("the warm shell said nothing for %.0f s" % WARM_LIST_S)
+                chunk = os.read(p.stdout.fileno(), 65536)
+                if not chunk:
+                    raise OSError("the warm shell ended")
+                buf += chunk
+        except (OSError, ValueError, subprocess.SubprocessError):
+            _warm_end()
+            return None
+    text = buf.decode("utf-8", errors="replace").split(mark)[0]
+    if LIST_OK not in text.replace("\r", "").splitlines():
+        with _WARM_LOCK:
+            _warm_end()
+        return None
+    return subprocess.CompletedProcess(_warm_argv(), 0, text, "")
+
+
 def exe_in(gdir):
     """The game exe that the install folder gdir holds: RimWorldWin64.exe (1.6), else RimWorld.exe (1.7); GAME_EXE when
     it holds neither, so the start fails by that name."""
@@ -539,7 +617,8 @@ def games(exe=GAME_EXES):
     not be read and this process never read it while the game ran (_SEEN). Raises Blind when the list did not answer: an
     empty list here is a measured "no game"."""
     try:
-        r = _ps(_list_script(exe))
+        script = _list_script(exe)
+        r = _warm_ps(script) or _ps(script)
     except (OSError, subprocess.SubprocessError) as e:
         raise Blind("the process list did not answer: %s: %s" % (type(e).__name__, e))
     lines = (r.stdout or "").replace("\r", "").splitlines()

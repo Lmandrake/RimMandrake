@@ -54,6 +54,10 @@ reading it continues with the scene's normal checks and adds one watcher line to
 - **could-not-look.** A missing, unreadable, stale, unowned or incomplete heartbeat stays distinct from ticking or paused.
   The deployed heartbeat shape, a missing heartbeat and unreadable bytes each leave `scene.open` and `s.run` unchanged
   apart from one watcher line in the returned and saved receipt (`t_blind_admission_records_once`).
+- **warm-process-list.** In a scene process on WSL (`scene_world.RealWorld`), one warm PowerShell answers each process
+  list (`game_instance.warm_list`): 0.13 s a health read against 0.77 s with a new `powershell.exe`, measured on
+  SteveDesktop 2026-12-14. A warm answer without `GAME-LIST-OK`, an ended shell or one silent for `WARM_LIST_S` is never
+  trusted: a new `powershell.exe` reads that list (`selftest_game_instance_warm_list.py`).
 
 ## DOES NOT SURVIVE
 
