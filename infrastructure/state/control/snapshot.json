@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797302982.8076332,
+ "last_act_at": 1797303689.538051,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -146,10 +146,10 @@
    "store": true
   }
  },
- "rev": 1059,
+ "rev": 1060,
  "schema": 1,
- "sent_at": 1797303355.9333081,
- "sent_at_utc": "2026-12-15T02:55:55Z",
+ "sent_at": 1797304256.3741367,
+ "sent_at_utc": "2026-12-15T03:10:56Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -939,16 +939,6 @@
    "layer": "control",
    "said": "We need to bring the Claude spend down now, ok? I need to debug with you tonight. We're only going to let existing running fixes run for the pipeline. No more mod development until we sort this out.",
    "scope": "family:left_open_continue",
-   "until": null,
-   "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
-  },
-  {
-   "act": "ct_001043",
-   "at_pacific": "2026-12-14 11:51:08 AM PST",
-   "date": "2026-12-14",
-   "layer": "control",
-   "said": "We need to bring the Claude spend down now, ok? I need to debug with you tonight. We're only going to let existing running fixes run for the pipeline. No more mod development until we sort this out.",
-   "scope": "family:list_dispatch",
    "until": null,
    "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
   },
