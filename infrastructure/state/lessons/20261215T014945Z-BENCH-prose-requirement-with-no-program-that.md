@@ -1,0 +1,1 @@
+A prose requirement with no program that goes red when it is broken is an unenforced fault (owner 2026-12-14). Four losses of 2026-12-14 had this shape: saved maps rebuilt each change, quiet-map tools that a script may skip, a judge refusing for a colour no bar states, Conductor promises in direct lines no program lists. Name the checker when you write the rule.
