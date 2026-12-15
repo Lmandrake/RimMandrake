@@ -449,18 +449,22 @@ class RunGame(FakeGame):
         if tool == "jawa/run_until" and p.get("action") == "start":
             self.sent.append(tool)
             self.live = {"run": "r%d" % len(self.sent), "from": self.tick, "to": self.tick + p["ticks_"], "polls": 0}
-            return {"success": True, "run": self.live["run"], "stage": "running", "tick": self.tick, "tickFrom": self.tick}
+            # the companion writes a run's ticks as doubles (JawaBenchHandsCore.cs: (double)run.EndTick)
+            return {"success": True, "run": self.live["run"], "stage": "running", "tick": float(self.tick),
+                    "tickFrom": float(self.tick)}
         if tool == "jawa/run_until":
             self.sent.append(tool)
             if self.live is None:
-                return {"success": True, "run": self.last_run, "stage": "closed", "tick": self.tick, "tickFrom": self.tick}
+                return {"success": True, "run": self.last_run, "stage": "closed", "tick": float(self.tick),
+                        "tickFrom": float(self.tick)}
             self.live["polls"] += 1
             if self.live["polls"] == 1:     # the first poll finds the run live, half way
-                return {"success": True, "run": self.live["run"], "stage": "running", "tick": self.tick + 15,
-                        "tickFrom": self.tick}
+                return {"success": True, "run": self.live["run"], "stage": "running", "tick": float(self.tick + 15),
+                        "tickFrom": float(self.tick)}
             self.tick = self.live["to"]
             self.last_run, self.live = self.live["run"], None
-            return {"success": True, "run": self.last_run, "stage": "closed", "tick": self.tick, "tickFrom": self.tick - 30}
+            return {"success": True, "run": self.last_run, "stage": "closed", "tick": float(self.tick),
+                    "tickFrom": float(self.tick - 30)}
         return FakeGame._call_one(self, tool, params, check)
 
 

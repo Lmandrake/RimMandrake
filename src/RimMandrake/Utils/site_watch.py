@@ -409,6 +409,17 @@ def quiet_fixture(tick=1, at=None):
 
 
 # ------------------------------------------------------------------------------------------------ the client's hook
+def _tick(v):
+    """-> the game tick as an int, or None. The companion writes a run's ticks as doubles (JawaBenchHandsCore.cs:
+    (double)run.EndTick) and the census writes ints: a check for int alone read every run reply as tickless, so each one
+    took a reading (Steve1, 2026-12-14: 2,405 readings in 478 s)."""
+    if type(v) is int:
+        return v
+    if type(v) is float and v.is_integer():
+        return int(v)
+    return None
+
+
 class Watch(object):
     """Per client: when the last reading was taken, and how many ticks have run since."""
 
@@ -431,8 +442,8 @@ class Watch(object):
             return False
         if tool in RUN_TOOLS:
             d = _d(reply) if reply is not None else {}
-            stage, tick = d.get("stage"), d.get("tick")
-            if stage is not None and type(tick) is int:
+            stage, tick = d.get("stage"), _tick(d.get("tick"))
+            if stage is not None and tick is not None:
                 if stage != "closed" and self.no_census:
                     return False            # the fallback's jawa/quiet_site read is refused while a run is live
                 if stage == "closed":
@@ -461,11 +472,10 @@ def after_call(client, tool, params, reply):
         w.ticks_since = 0
         reading = take(client, trigger=tool)
         w.last = reading
-        tick = reading.get("tick")
-        if type(tick) is not int:
-            d = _d(reply)
-            tick = d.get("tick") if tool in RUN_TOOLS else None
-        w.last_tick = tick if type(tick) is int else None
+        tick = _tick(reading.get("tick"))
+        if tick is None and tool in RUN_TOOLS:
+            tick = _tick(_d(reply).get("tick"))
+        w.last_tick = tick
         return reading
     except Exception:  # noqa: BLE001  (the watch must never break a call that worked)
         return None
