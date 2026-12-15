@@ -3,7 +3,7 @@
 
   1. the pure parts of grass_under_ash_live.py: the window scan stays off the map edge, G and B are disjoint with B's
      cleared border off G, the firebreak ring holds both; grown_cells reads "Mature." only; the regimes' bands; the
-     opportunity holds on a valid pair and each of its nine checks goes NOT on its own planted break; error_lines.
+     opportunity holds on a valid pair and each of its ten checks goes NOT on its own planted break; error_lines.
   2. grass_under_ash_judge.py: verdict PASS on the right reading and FAIL on each forbidden effect (wrong pick, grass
      hidden in G, grass drawn in B), unusable on a bad answer; prepare puts only A.png and B.png in the blind folder, the
      key outside it, and G lands on both letters over seeds.
@@ -80,6 +80,11 @@ good = (frame(g, 0.15, set(W.cells_of(g)), plants=96), frame(b, 0.15))
 ok, why, rows = W.opportunity("light", good[0], good[1], "Clear", 4000)
 check("a valid light pair holds every opportunity check", ok is True and all(r["ok"] for r in rows), why)
 check("each opportunity line prints worst, limit and cases", all(set(r) >= {"worst", "limit", "cases"} for r in rows))
+# Separate majorities can leave just two grass cells under ash in the blind picture.
+cells = W.cells_of(g)
+sparse = W.frame_read(g, {c: 0.15 if c in cells[-49:] else 0.0 for c in cells}, set(cells[:49]), 49, [])
+ok, why, _ = W.opportunity("light", sparse, good[1], "Clear", 4000)
+check("two overlapping cells out of 96 cannot show a carpet under ash", sparse["grownUnderAsh"] == 2 and not ok, why)
 half = set(W.cells_of(g)[:48])
 breaks = {
     "G grown ember grass share": dict(g=frame(g, 0.15, half, plants=48)),

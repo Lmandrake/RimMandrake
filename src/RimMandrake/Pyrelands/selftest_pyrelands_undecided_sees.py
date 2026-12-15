@@ -26,6 +26,26 @@ def _name(call):
     return f.id if isinstance(f, ast.Name) else (f.attr if isinstance(f, ast.Attribute) else "")
 
 
+def on_verdict_path(fn, shot, stop):
+    """A capture confined to another branch cannot supply the undecided reading."""
+    for node in ast.walk(fn):
+        if isinstance(node, ast.If):
+            for arm in (node.body, node.orelse):
+                if not arm or not arm[0].lineno <= shot.lineno <= arm[-1].end_lineno:
+                    continue
+                if arm[0].lineno <= stop.lineno <= arm[-1].end_lineno:
+                    continue
+                # The hourly Burn needs a successful save before the verdict. The same
+                # nonempty front that enables that save also takes the hourly capture.
+                if fn.name == "_r6_burn_line" and isinstance(node.test, ast.Name) and node.test.id == "cells":
+                    continue
+                return False
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)) and node is not fn:
+            if node.lineno <= shot.lineno <= node.end_lineno:
+                return False
+    return True
+
+
 def late_looks(path):
     """-> [(function, first UNDECIDED line, first _unmeasured line after it, first screenshot line or None)] that fail."""
     src = open(path, encoding="utf-8").read()
@@ -42,10 +62,14 @@ def late_looks(path):
         if not und:
             continue
         calls = [n for n in ast.walk(fn) if isinstance(n, ast.Call)]
-        unm = sorted(c.lineno for c in calls if _name(c) == "_unmeasured" and c.lineno >= und[0])
-        shots = sorted(c.lineno for c in calls if _name(c).endswith("shot") or _name(c) == "shoot")
-        if unm and not (shots and shots[0] < unm[0]):
-            out.append((fn.name, und[0], unm[0], shots[0] if shots else None))
+        stop = min((c for c in calls if _name(c) == "_unmeasured" and c.lineno >= und[0]),
+                   key=lambda c: c.lineno, default=None)
+        if stop is None:
+            continue
+        shots = sorted(c.lineno for c in calls if (_name(c).endswith("shot") or _name(c) == "shoot")
+                       and on_verdict_path(fn, c, stop))
+        if not shots or shots[0] >= stop.lineno:
+            out.append((fn.name, und[0], stop.lineno, shots[0] if shots else None))
     return out
 
 
@@ -56,8 +80,14 @@ def main():
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "planted.py")
         open(p, "w", encoding="utf-8").write(planted)
+        branch = planted.replace("    if ok == UNDECIDED:", "    if ok is True:\n        t.screenshot(rect=r)\n    if ok == UNDECIDED:")
         if not late_looks(p):
             print("FAIL the planted late capture was not caught: the checker is blind")
+            ok = False
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(branch)
+        if not late_looks(p):
+            print("FAIL a PASS-only capture hid the missing UNDECIDED look")
             ok = False
     paths = [os.path.join(HERE, "validation.py")] + sorted(glob.glob(os.path.join(HERE, "*_live.py")))
     n = 0

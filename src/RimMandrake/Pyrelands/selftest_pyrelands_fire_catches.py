@@ -704,6 +704,12 @@ check("planted a refused capture at hour 2: the burn reads on to its end and the
       y["verdicts"].get("fire_catches_burn") == "PASS" and y["verdicts"].get("fire_catches_verdict") == "PASS"
       and len(_fs) == 1 and _fs[0].get("path") is None and "does not fit" in (_fs[0].get("error") or "")
       and (y["manifest"] or {}).get("hours", 0) > 2, (y["verdicts"], y["why"], _fs))
+later_hour = next(hour for hour in W.CAPTURE_HOURS if hour > gm.shot_fail_at)
+later_name = "fcr_h%02d" % later_hour
+check("the next scheduled capture after the refusal reaches the manifest",
+      any(name == later_name for name, _, _ in gm.shots)
+      and any(s.get("hour") == later_hour and s.get("path") == "D:\\fake\\%s.png" % later_name
+              for s in (y["manifest"] or {}).get("shots", [])), gm.shots)
 gm = Game(cover=0.40)
 y = run(gm)
 check("thin grass on every row: the stage grows the corridor and the opportunity is valid", y["manifest"] and

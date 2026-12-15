@@ -24,6 +24,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "Utils"))
 import scene_sitting_run as R  # noqa: E402
+import northstar_site as site  # noqa: E402
+
+
+def reload_name(cmd):
+    # The tag alone can match while a stale fingerprint selects a different map.
+    temp = float(cmd[cmd.index("--temp") + 1]) if "--temp" in cmd else site.TARGET_TEMP
+    return site.fixture_name(int(cmd[cmd.index("--site") + 1]), cmd[cmd.index("--fingerprint") + 1],
+                             temp, cmd[cmd.index("--tag") + 1])
 
 FAILS = []
 
@@ -54,11 +62,11 @@ def main():
           all(r["save"].startswith(prefix) for r in doc["saves"]), [r["save"] for r in doc["saves"]])
     for sid in scenes:
         cmd = R.pre_for("Pyrelands", sid, ROOT)
-        tag = cmd[cmd.index("--tag") + 1]
-        want = owner.get(sid, [prefix + "?"])[0][len(prefix):]
-        check("the route reloads %s's own save (%s)" % (sid, want), tag == want, tag)
+        want = owner.get(sid, ["?"])[0]
+        actual = reload_name(cmd)
+        check("the route reloads %s's own save (%s)" % (sid, want), actual == want, actual)
     cmd = R.pre_for("Pyrelands", "sc_no_such_scene", ROOT)
-    check("a scene with no bay keeps the registered site (v030)", cmd[cmd.index("--tag") + 1] == "v030", cmd)
+    check("a scene with no bay keeps the registered site (v030)", reload_name(cmd) == prefix + "v030", cmd)
     check("a quiet scene and a census scene get different saves (the reader is not blind to the bay)",
           R.pre_for("Pyrelands", "sc_three_skies", ROOT) != R.pre_for("Pyrelands", "sc_populations", ROOT))
     # a chain that loads a fresh map itself (its contract inside a many-chain run) loads its scene's standing save

@@ -365,6 +365,9 @@ def judge_crumble(first_seen, reads, last_death, numbers, fire):
     per = {}
     for i in gone:
         per[gone[i]] = per.get(gone[i], 0) + 1
+    # A single disappearance interval for the entire patch hides a shared crumble clock even at legal ages.
+    if len(ids) > 1 and len(gone) == len(ids):
+        _row(ver, "distinct intervals in which dead grass crumbled", len(per) > 1, len(per), "> 1", len(ids))
     noted = {"crumbleReadShareMax": round(max(per.values()) / float(len(ids)), 3) if per and ids else None,
              "gone": len(gone), "of": len(ids), "readEvery": CRUMBLE_READ}
     return opp, ver, noted
@@ -746,7 +749,7 @@ def register(suite, V):
             if V._live(t):
                 opp, ver, noted = judge_crumble(first_seen, creads, last_death, state["numbers"], fire)
                 state["crumble"]["noted"] = noted
-                print("[rgd-check] crumble noted (not judged): %r" % noted, flush=True)
+                print("[rgd-check] crumble summary: %r" % noted, flush=True)
                 judged(t, "crumble", opp, ver)
         V._independent(t)
         with V._comp(t, "roofed_grass_captures_lit"):

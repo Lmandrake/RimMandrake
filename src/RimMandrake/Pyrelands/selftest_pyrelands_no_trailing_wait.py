@@ -2,8 +2,8 @@
 """No Pyrelands live check pays a clock wait that no read uses (his order of 2026-12-14 11:14 PM: remove every
 redundant or wasteful pause and delay from every test).
 
-Static, offline. Reads validation.py and every *_live.py beside it. A `for` or `while` loop whose last statement is a
-clock wait (`_wait`, `_wait_raw`, `t.wait_ticks`) pays that wait once more after its last pass; that last wait feeds
+Static, offline. Reads validation.py and every *_live.py beside it. A `for` or `while` loop ending in a clock wait apart from local bookkeeping
+(`_wait`, `_wait_raw`, `t.wait_ticks`) pays that wait once more after its last pass; that last wait feeds
 a read only when the code after the loop reads what the time made. Each such loop is either listed in KEEP with the
 read that needs its last wait, or it is a FAIL: the last pass's wait is waste.
 
@@ -66,7 +66,7 @@ def _name(call):
 
 
 def trailing_waits(path):
-    """-> [(function, loop line, wait line)] for loops whose last statement is a clock wait."""
+    """-> [(function, loop line, wait line)] for loops ending in a clock wait apart from local bookkeeping."""
     tree = ast.parse(open(path, encoding="utf-8").read())
     out = []
     for fn in ast.walk(tree):
@@ -74,7 +74,14 @@ def trailing_waits(path):
             continue
         for node in ast.walk(fn):
             if isinstance(node, (ast.For, ast.While)) and node.body:
-                last = node.body[-1]
+                # A local counter or saved sample after the wait consumes no game time or game state.
+                last = None
+                for statement in reversed(node.body):
+                    if isinstance(statement, (ast.Assign, ast.AnnAssign, ast.AugAssign)) and not any(
+                            isinstance(child, (ast.Call, ast.Attribute, ast.Await)) for child in ast.walk(statement)):
+                        continue
+                    last = statement
+                    break
                 if isinstance(last, ast.Expr) and isinstance(last.value, ast.Call) and _name(last.value) in WAITS:
                     out.append((fn.name, node.lineno, last.lineno))
     return out
@@ -100,6 +107,11 @@ def main():
         with open(tmp, "w", encoding="utf-8") as fh:
             fh.write(planted)
         caught = trailing_waits(tmp)
+        with open(tmp, "w", encoding="utf-8") as fh:
+            fh.write(planted + "        last_sample = _\n")
+        if not trailing_waits(tmp):
+            print("FAIL bookkeeping hid the planted trailing wait")
+            return 1
     ok = True
     if not caught:
         print("FAIL the planted trailing wait was not caught: the checker is blind")

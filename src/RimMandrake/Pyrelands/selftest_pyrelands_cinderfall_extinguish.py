@@ -240,6 +240,9 @@ def test_sky_windows_allows_truncated_sample_and_keeps_strict_default():
         return {"success": True}
 
     t = _FakeRunner(handle)
+    # The decorated chain ends the storm through the session even when component calls are latched.
+    t.session = t
+    t.call = t.bridge_call
     extinguished_windows = []
 
     def fake_wait(runner, ticks, fast=None):
@@ -262,6 +265,12 @@ def test_sky_windows_allows_truncated_sample_and_keeps_strict_default():
 
     patched = {
         "_live": lambda r: True,
+        "_pad": lambda r, pad: None,
+        "_ten_cinderfall": lambda r: None,
+        "_weather_pair": lambda *args: None,
+        "_on_site": lambda r: None,
+        "_vitals": lambda r: None,
+        "_heat_guarded": lambda r: False,
         "_sky_def_leg": lambda r, c: None,
         "_isolate": lambda r: None,
         "_wait": fake_wait,
@@ -272,7 +281,12 @@ def test_sky_windows_allows_truncated_sample_and_keeps_strict_default():
     try:
         for k, fn in patched.items():
             setattr(v, k, fn)
-        v._sky_lightning(t)
+        v.cinderfall(t)
+        # Unlock alone leaves the storm current. One Clear transition still leaves it as lastWeather.
+        weather_calls = [kw for tool, kw in t.calls if tool == "jawa/weather_set"]
+        check("cinderfall ends the lightning lock and clears both weather slots",
+              weather_calls[-3:] == [{"unlock": True}, {"weather": "Clear"}, {"weather": "Clear"}]
+              and t.weather == "Clear", weather_calls)
     finally:
         for k, fn in saved.items():
             setattr(v, k, fn)

@@ -127,6 +127,15 @@ check("plan: the crumble reads reach past the crumble deadline from the latest p
       pl["cutEnd"] + pl["crumbleReads"] * R.CRUMBLE_READ >= pl["deathDeadline"] + R.HOUR + pl["crumbleSpan"], pl)
 check("planted: a crumbleTicks too short for the cut is refused", not R.plan(60000, 20000)["cutBeforeCrumble"])
 check("percentile nearest-rank", R.percentile([1, 2, 3, 4, 5], 0.5) == 3 and R.percentile([], 0.5) is None)
+# Both ages are legal at tick 162500. Only a shared disappearance should fail.
+first_seen = {"early": 35000, "late": 85000}
+for together in (True, False):
+    samples = [{"tick": tick, "dead": {i: 10 for i in first_seen
+                                      if tick < 162500 or (not together and i == "late" and tick < 172500)}}
+               for tick in range(92500, 262501, R.CRUMBLE_READ)]
+    opp, verdict, _ = R.judge_crumble(first_seen, samples, 85000, nums, 0)
+    check("crumble rejects only synchronized loss (together=%s)" % together,
+          all(row["ok"] for row in opp) and all(row["ok"] for row in verdict) == (not together), verdict)
 # the drawn look against the stage line (judge_looks): withered must draw _Withered; the wilting line allows a roofed fresh
 # plant; no line must draw fresh; dead grass must draw the dead folder; a stage that moved between the reads is not judged
 _gr = [{"id": "a", "defName": R.GRASS, "resolvedPath": "Things/Plant/RM_FE_EmberGrass_Withered/x"},

@@ -28,6 +28,19 @@ def check(name, cond, detail=""):
         FAILS.append(name)
 
 
+class HeldSession:
+    def call(self, tool, **kwargs):
+        raise rb.DriverHeldError("refusing %s: driver lock held" % tool)
+
+
+ctx = S.TestContext(HeldSession())
+with ctx.component("driver_held"):
+    ctx.bridge_call("jawa/mod_settings_field", action="get", field="fireClockEnabled")
+row = ctx.components[-1]
+check("a refused bridge call records an UNMEASURED harness row",
+      row.verdict == S.UNMEASURED and row.suspected_cause == "HARNESS" and "DriverHeldError" in row.detail,
+      "%s %s" % (row.verdict, row.detail))
+
 for cls in (rb.DriverHeldError, rb.DeadlineError, rb.UnknownParameterError, rb.RetiredToolError,
             rb.IndeterminateError):
     check("%s is a harness error (UNMEASURED, never FAIL)" % cls.__name__, S._is_harness_error(cls))

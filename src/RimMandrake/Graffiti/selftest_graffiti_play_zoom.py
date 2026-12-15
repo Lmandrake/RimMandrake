@@ -135,8 +135,7 @@ def s2_s3_s4_s5():
         check("S3 the gallery page is shot in >= 2 bands, each fully inside one screen (%d bands)" % len(band_calls),
               len(band_calls) >= 2 and all(c["height"] * 64 <= Camera.SCREEN[1] for c in band_calls), band_calls)
         check("S3 bands tile the padded rect exactly (z 89..114, no gap, no overlap)",
-              sorted((c["z"], c["height"]) for c in band_calls)[0][0] == 89
-              and sum(c["height"] for c in band_calls) == 26
+              sorted(z for c in band_calls for z in range(c["z"], c["z"] + c["height"])) == list(range(89, 115))
               and all(c["width"] == 24 for c in band_calls), band_calls)
         check("S3 ONE stitched image of 24x26 cells at 64 px (%dx%d)" % im.size,
               p.endswith("_stitched__cell_rect.png") and abs(im.size[0] - 24 * 64) <= 24 and abs(im.size[1] - 26 * 64) <= 26,

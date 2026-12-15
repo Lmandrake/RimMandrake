@@ -143,6 +143,9 @@ def opportunity(regime, g, b, weather, clear_age):
     row("G grown ember grass share", g["grownShare"] > MOST, round(g["grownShare"], 3), "> %.2f" % MOST, g["cells"])
     row("G cells with ash", g["ashedShare"] > MOST, round(g["ashedShare"], 3), "> %.2f at >= %.2f" % (MOST, VISIBLE),
         g["depthRead"])
+    # Separate majorities can overlap on only two of 96 cells, leaving the judge mostly bare ground or dry grass.
+    row("G grown ember grass under ash", g["grownUnderAsh"] > MOST * g["cells"], g["grownUnderAsh"],
+        "> %d cells" % (MOST * g["cells"]), g["cells"])
     row("G median depth in the %s regime" % regime, regime_ok(regime, g["median"]), g["median"],
         "[%.2f, %.2f)" % (LIGHT_LO, LIGHT_HI) if regime == "light" else ">= %.2f" % SOLID, g["depthRead"])
     row("B plants", b["plants"] == 0, b["plants"], "== 0", b["cells"])
