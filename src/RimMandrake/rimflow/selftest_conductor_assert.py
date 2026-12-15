@@ -479,6 +479,26 @@ def t_a_run_s_own_row_after_an_assertion_is_not_called_lapsed():
     return ok, (names, said, line)
 
 
+def t_a_later_driver_failure_overrides_an_asserted_pass():
+    tr = Tree(stage="in_game", moves=(IN, OUT, BACK))
+    rc, said = tr.assert_(checks=list(CHECKS))
+    if rc or M.read_ingame_exit(tr.root, MOD, 2, tr.tt())["state"] != "met":
+        return False, said
+    failure = good_row("sc_a", tr.c1, verdict="FAIL", outcome="MOD FAILURE",
+                       at=M.iso(M.now_ts() + 1), **{"class": "MOD"})
+    tr.visit_rows(2, {"sc_a": failure})
+    tr.put(tr.c("version/in_game/visit_2/SUMMARY.md"),
+           "## Exit\n\ningame_rows: {sc_a: mod, sc_b: pass, sc_c: pass}\n"
+           "strange_open: 0\nsavegame: ArchSmall\nexit_met: false\n")
+    tr.commit("visit 2's driver found a mod failure after the assertion")
+    ex = M.read_ingame_exit(tr.root, MOD, 2, tr.tt())
+    shown = []
+    CA.show(tr.root, MOD, out=shown.append)
+    ok = ex["lines"]["sc_a"]["count"] == "mod" and any(
+        line.strip().startswith("RUN DECIDES in_game sc_a:") and "FAIL" in line for line in shown)
+    return ok, (ex["lines"]["sc_a"], shown)
+
+
 def main(argv=None):
     tests = (t_an_asserted_row_names_its_evidence, t_a_check_with_no_pass_is_refused_its_neighbours_asserted,
              t_a_newer_fail_is_asserted_and_shown, t_a_dry_run_writes_nothing, t_only_the_conductor_or_its_order_asserts,
@@ -486,7 +506,8 @@ def main(argv=None):
              t_an_asserted_ingame_check_is_not_owed_before_the_walk, t_an_asserted_ingame_check_meets_the_visit,
              t_a_later_change_reowes_an_asserted_ingame_check, t_an_asserted_offline_check_certifies,
              t_the_certificate_rerun_leaves_an_asserted_check_alone, t_an_asserted_card_meets_its_exit,
-             t_the_walk_brief_names_each_asserted_check, t_a_run_s_own_row_after_an_assertion_is_not_called_lapsed)
+             t_the_walk_brief_names_each_asserted_check, t_a_run_s_own_row_after_an_assertion_is_not_called_lapsed,
+             t_a_later_driver_failure_overrides_an_asserted_pass)
     only = set((argv if argv is not None else sys.argv[1:]))
     bad = 0
     for f in tests:

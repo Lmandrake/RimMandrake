@@ -405,6 +405,9 @@ def t_host_end_wakes_the_conductor_here_once():
     ends = [{"unit": "rm-a", "item": "IT_A", "seat": "BENCH", "status": "finished", "at": now - 900, "ended": now - 60,
              "result": "success (exited 0)", "out": "/h/rm-a.out.json", "conductor_text": "rm-a on IT_A (BENCH seat): ok",
              "wake_step": "wake none: no live Conductor window (the log line stands)", "owed_close": "close IT_A"},
+            {"unit": "rm-woken", "item": "IT_W", "seat": "BENCH", "status": "finished", "at": now - 900, "ended": now - 60,
+             "result": "success (exited 0)", "conductor_text": "rm-woken on IT_W (BENCH seat): ok",
+             "wake_step": "wake /h/run_end_wake/pending/rm-woken.json"},
             {"unit": "rm-scan", "item": "IT_S", "seat": "BENCH", "status": "finished", "at": now - 900, "ended": now - 60,
              "result": "success (exited 0)", "conductor_text": "rm-scan on IT_S (BENCH seat): ok",
              "wake_step": "wake: none for a scan run (the log line stands)"},
@@ -415,7 +418,7 @@ def t_host_end_wakes_the_conductor_here_once():
              "ended": now - R.WAKE_WINDOW_S - 60, "result": "success (exited 0)", "conductor_text": "rm-stale: ok",
              "wake_step": "wake none: no live Conductor window (the log line stands)"}]
     reports = {"rm-a": {"status": "value", "text": whole, "why": ""}}
-    with tempfile.TemporaryDirectory() as d:
+    with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {"RM_HANDOFF_JOURNAL": os.path.join(d, "journal.jsonl")}):
         log, state = os.path.join(d, "log.md"), os.path.join(d, "state")
         host = Fake([(r"report_of", json.dumps(reports)), (r"all_records", json.dumps(ends))])
 
@@ -428,7 +431,9 @@ def t_host_end_wakes_the_conductor_here_once():
         pend = os.path.join(RW.wake_dir(state), "pending")
         got = sorted(os.listdir(pend)) if os.path.isdir(pend) else []
         assert rc == 0 and got == ["rm-a.json"], (rc, text, got)
-        assert "rm-stale" in open(log).read(), "an end too old to wake still gets its log line"
+        logged = open(log).read()
+        assert "DETACHED RUN ENDED: rm-woken on IT_W" in logged, logged
+        assert "rm-stale" in logged, "an end too old to wake still gets its log line"
         rec = json.load(open(os.path.join(pend, "rm-a.json")))
         shown = RW.render([rec], state_block="")
         assert whole in shown and "SteveDesktop" in shown and "close IT_A" in shown, shown[:600]
