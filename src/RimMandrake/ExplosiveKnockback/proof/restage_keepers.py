@@ -200,7 +200,11 @@ class Game(object):
 
 
 def saves_dir():
+    """The Saves folder of the game this process names: game a (Steve1, ArchBig) has no instance folder, its saves lie in
+    LocalLow (game_instance.a_saves_dir); a named game keeps them in its own data folder."""
     import game_instance as GI
+    if GI.current() == GI.DEFAULT:
+        return GI.a_saves_dir()
     return os.path.join(GI.data_dir(), "Saves")
 
 
