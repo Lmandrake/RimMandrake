@@ -77,6 +77,11 @@ cannot inspect: it lives on its heartbeat (45 min, as `rimflow bridge take --hos
 - **a-far-machine-that-cannot-be-reached-is-could-not-look-never-free.**
 - **wait-returns-the-moment-a-game-is-free.** It claims for the caller, leaves no ticket, has no time limit.
 - **the-queue-is-first-come-first-served.** A plain claim in the gap is refused `QUEUED`; the first waiter gets the game.
+- **a-waiter-whose-ticket-is-removed-writes-it-again-in-its-place.** A ticket removed from outside (a swept queue folder)
+  is written again under the same id on the next poll, so the waiter keeps its place, and "ahead of you" counts the live
+  tickets older than its own. Measured 2026-12-14/15 on SteveDesktop: a waiter's tickets were gone within an hour, it
+  went on printing "0 ahead of you", and two takes of a freed Steve1 passed it (07:38 and 08:12 PST). What removed the
+  tickets is not known.
 - **a-dead-waiter-is-skipped.** Its ticket never blocks a claim and is swept.
 - **a-waiter-that-is-stopped-leaves-no-ticket.**
 - **wait-takes-a-game-of-the-other-machine-when-this-machines-are-held.**

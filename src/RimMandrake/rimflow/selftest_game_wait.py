@@ -216,6 +216,34 @@ def t_the_queue_is_first_come_first_served():
     p2.kill()
 
 
+def t_a_waiter_whose_ticket_is_removed_writes_it_again_in_its_place():
+    """RIMMANDRAKE_RESTAGE_ROUND_2_OF_THE_EXPLOSIVEKNOCKBACK_SITTING (SteveDesktop, 2026-12-14/15): a waiter's ticket
+    vanished from every queue within an hour, the wait went on printing "0 ahead of you", and two later takes of a freed
+    Steve1 passed it. The waiter writes its own ticket again, under its own id, on the poll after it is gone."""
+    bx, _far = world()
+    holder = hold(bx, "b")
+    w1, w2, sniper = sleeper(), sleeper(), sleeper()
+    p1 = spawn(bx, w1, "wait", "b", "--for", "first in line", "--poll", "1")
+    until(lambda: tickets(bx.b))
+    first = tickets(bx.b)
+    p2 = spawn(bx, w2, "wait", "b", "--for", "second in line", "--poll", "1")
+    until(lambda: len(tickets(bx.b)) == 2)
+    shutil.rmtree(bx.b + ".queue")       # an outside removal of the whole queue, both tickets
+    back = until(lambda: len(tickets(bx.b)) == 2, 10)
+    check(back and tickets(bx.b)[0] == first[0], "both waiters write their tickets again, the first under its own id",
+          (first, tickets(bx.b)))
+    kill(holder)
+    r = bx.gl("claim", "b", "--for", "sniper", pid=sniper.pid)
+    check(r.returncode == 75 and "QUEUED" in r.stdout, "a plain claim is refused by the rewritten queue",
+          (r.returncode, r.stdout, r.stderr))
+    rc1, out1, err1 = finish(p1, 20)
+    check(rc1 == 0 and bx.lock(bx.b)["identity"]["pid"] == w1.pid, "the first waiter still gets the freed game",
+          (rc1, out1, err1, bx.lock(bx.b)))
+    for x in (w1, w2, sniper):
+        kill(x)
+    p2.kill()
+
+
 def t_a_dead_waiter_is_skipped():
     bx, _far = world()
     holder = hold(bx, "b")
@@ -325,6 +353,7 @@ def main():
     t_a_far_machine_that_cannot_be_reached_is_could_not_look_never_free()
     t_wait_returns_the_moment_a_game_is_free()
     t_the_queue_is_first_come_first_served()
+    t_a_waiter_whose_ticket_is_removed_writes_it_again_in_its_place()
     t_a_dead_waiter_is_skipped()
     t_a_waiter_that_is_stopped_leaves_no_ticket()
     t_wait_takes_a_game_of_the_other_machine_when_this_machines_are_held()

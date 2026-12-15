@@ -348,6 +348,10 @@ def wait(purpose, seat=None, only=None, list_kind="tier", machine=None, flyer=Fa
                 enqueue(p, tid, rec)
         next_far, last_beat, last_ahead, first = 0.0, time.time(), None, True
         while True:
+            for name, p in paths.items():   # a ticket removed from outside is written again under its own id: its place
+                if p and not os.path.isfile(os.path.join(queue_dir(p), tid + ".json")):   # in line stays its own
+                    enqueue(p, tid, rec)
+                    say("TICKET WRITTEN AGAIN for %s: it was removed while this wait went on" % name)
             do_far = time.time() >= next_far
             got, tried = attempt(rows, purpose, seat, flyer, despite, with_owner, tid, far=do_far, ident=identity)
             if do_far:
@@ -360,7 +364,7 @@ def wait(purpose, seat=None, only=None, list_kind="tier", machine=None, flyer=Fa
             if first and tried and all(a.get("code") == gl.EX_BLIND for a in tried):
                 return dict(ok=False, code=gl.EX_BLIND, game=None, machine=None, tried=tried,
                             line="COULD NOT LOOK (nothing to wait for):\n%s" % _summary(tried))
-            n_ahead = min([len(live_tickets(p)) - 1 for p in paths.values() if p] or [0])
+            n_ahead = min([sum(1 for t, _r in live_tickets(p) if t < tid) for p in paths.values() if p] or [0])
             if first or n_ahead != last_ahead or time.time() - last_beat >= BEAT_S:
                 say("QUEUED for %s; %d ahead of you; %d min so far. Each game now:\n%s" % (
                     ", ".join(r[0] for r in rows), max(n_ahead, 0), (time.time() - started) // 60, _summary(tried)))
