@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-15-2316-4110d135",
+ "record_path": "conversations/2026-11-15-2316-4110d135.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T19:04:54-0800",
+   "seconds": 898.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "2dc1a42a999858cf21c953e110e2d08bd7b6cba49bc1f7a45556bf05c36d7877",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"All 28 rows execute without a Python error; every failure carries a measured message. Filing the three missing-tool items with acceptance tests.\", \"line\": 114},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The close needs a recorded verify pass first. Re-running the acceptance test into an evidence file.\", \"line\": 155},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Acceptance test passes (`refused 0`, `PASS`). Checking table diff and the Graffiti selftests that load validation.py.\", \"line\": 127}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Graffiti validation scenes\",\n    \"Settings switch coverage\",\n    \"Ideoligion save and reload\",\n    \"Missing live probes\",\n    \"Acceptance tests and ledger closure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a program-written detached-helper launch brief.\",\n    \"line\": 20\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"All 28 rows execute without a Python error; every failure carries a measured message. Filing the three missing-tool items with acceptance tests.\", \"line\": 114},\n    {\"who\": \"agent\", \"text\": \"All three fail on the base as they should. Filing them on the ledger.\", \"line\": 120},\n    {\"who\": \"agent\", \"text\": \"5. **NEXT:** build the three probes, then run the three scenes live. The ledger close is published as `d43e8da1ef4b`; I never took the bridge or a game, and about $3.70 of the $10 was spent.\", \"line\": 180}\n  ],\n  \"project_state\": \"Three Graffiti validation scenes were published and their scripting item closed after offline checks passed, but live validation remained unrun and several checks awaited missing probes.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bd3cbb81ca17be503f53708ca6b32703a6ea153bb204921058e147718aba16e2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All 28 rows execute without a Python error; every failure carries a measured message. Filing the three missing-tool items with acceptance tests.",
+    "line": 114
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The close needs a recorded verify pass first. Re-running the acceptance test into an evidence file.",
+    "line": 155
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Acceptance test passes (`refused 0`, `PASS`). Checking table diff and the Graffiti selftests that load validation.py.",
+    "line": 127
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti validation scenes",
+   "Settings switch coverage",
+   "Ideoligion save and reload",
+   "Missing live probes",
+   "Acceptance tests and ledger closure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a program-written detached-helper launch brief.",
+   "line": 20
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All 28 rows execute without a Python error; every failure carries a measured message. Filing the three missing-tool items with acceptance tests.",
+    "line": 114
+   },
+   {
+    "who": "agent",
+    "text": "All three fail on the base as they should. Filing them on the ledger.",
+    "line": 120
+   },
+   {
+    "who": "agent",
+    "text": "5. **NEXT:** build the three probes, then run the three scenes live. The ledger close is published as `d43e8da1ef4b`; I never took the bridge or a game, and about $3.70 of the $10 was spent.",
+    "line": 180
+   }
+  ],
+  "project_state": "Three Graffiti validation scenes were published and their scripting item closed after offline checks passed, but live validation remained unrun and several checks awaited missing probes."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T19:04:54-0800",
+ "seconds": 898.8,
+ "state": "good"
+}

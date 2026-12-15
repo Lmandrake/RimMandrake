@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-16-0044-12048beb",
+ "record_path": "conversations/2026-11-16-0044-12048beb.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T19:34:54-0800",
+   "seconds": 898.4,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "7128001bd6321644305da831e53e5fb04f39e57cd524f975848cfd016ad2782f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Control copy is ready and matches last round's stripping. Waiting on the Examiner and Challenger.\", \"line\": 370},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The concept's token budget is far over its cap: about 16.2M spent against 4M.\", \"line\": 506},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, Pyrelands passed the stage 4 Cold Reader exam (the test of whether fresh readers interpret the design the way it intends), and the result is published as `5589eac047`.\", \"line\": 498}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Cold Reader design exam\",\n    \"Furnace-beast size requirement\",\n    \"Independent readers and control\",\n    \"Scenario coverage\",\n    \"Token budget overrun\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The launch explicitly identifies the Dispatcher as a program; every subsequent Lukas turn is a task notification.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Both Readers match every one of the 23 expectations. Only the control Reader is still running.\", \"line\": 469},\n    {\"who\": \"agent\", \"text\": \"The concept's token budget is far over its cap: about 16.2M spent against 4M.\", \"line\": 506},\n    {\"who\": \"agent\", \"text\": \"The furnace-beast's live in-game size check is still not run.\", \"line\": 508}\n  ],\n  \"project_state\": \"Pyrelands passed and published its renewed design interpretation exam, awaiting stage advancement toward Lock, while its budget was far over cap and the furnace-beast's live size remained untested.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3503bb7bdcec652233d7c74d038b1710e4eed97c32b72ff84be2066725d8516e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Control copy is ready and matches last round's stripping. Waiting on the Examiner and Challenger.",
+    "line": 370
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The concept's token budget is far over its cap: about 16.2M spent against 4M.",
+    "line": 506
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, Pyrelands passed the stage 4 Cold Reader exam (the test of whether fresh readers interpret the design the way it intends), and the result is published as `5589eac047`.",
+    "line": 498
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Cold Reader design exam",
+   "Furnace-beast size requirement",
+   "Independent readers and control",
+   "Scenario coverage",
+   "Token budget overrun"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The launch explicitly identifies the Dispatcher as a program; every subsequent Lukas turn is a task notification.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both Readers match every one of the 23 expectations. Only the control Reader is still running.",
+    "line": 469
+   },
+   {
+    "who": "agent",
+    "text": "The concept's token budget is far over its cap: about 16.2M spent against 4M.",
+    "line": 506
+   },
+   {
+    "who": "agent",
+    "text": "The furnace-beast's live in-game size check is still not run.",
+    "line": 508
+   }
+  ],
+  "project_state": "Pyrelands passed and published its renewed design interpretation exam, awaiting stage advancement toward Lock, while its budget was far over cap and the furnace-beast's live size remained untested."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T19:34:54-0800",
+ "seconds": 898.4,
+ "state": "good"
+}

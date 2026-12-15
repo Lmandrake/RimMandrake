@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-16-0103-71a343ce",
+ "record_path": "conversations/2026-11-16-0103-71a343ce.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T19:49:54-0800",
+   "seconds": 900.7,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "0ba682f204bab1e0001c35f3d6c3a3c96f3cce23fbabd8fb58c37828cacb65ff",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Every row now reads UNMEASURED if the raid never reaches the trench or nobody falls, instead of passing on an empty map.\",\n      \"line\": 108\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Root cause is clear and the fix is harness-only. Writing the rebuilt scene now.\",\n      \"line\": 60\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Found the cause: the governor stops the tick advance after 60 ticks because the scene's own raid is an undeclared \\\"hostile arrival\\\". Reading the harness now.\",\n      \"line\": 46\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I fixed the harness behind `sc_fetch_fallen` and closed the item at `1cb69f96f6`.\",\n      \"line\": 105\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 95,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Scene harness repair\",\n    \"Raid governor handling\",\n    \"Empty-map false passes\",\n    \"Offline regression and mutation tests\",\n    \"Missing raider rescue job\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Both Lukas turns are program-generated: a detached-helper launch brief and a background-task completion notification.\",\n    \"line\": 20\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Red at base reproduces the live visit-1 reading exactly (FAIL, FAIL, vacuous PASS). Checking the governor guard bites with a mutant, then the existing scene selftests.\",\n      \"line\": 77\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I fixed the harness behind `sc_fetch_fallen` and closed the item at `1cb69f96f6`.\",\n      \"line\": 105\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"That leaves one thing open: the live run of `scene_fetch_fallen`, which this run isn't allowed to do.\",\n      \"line\": 137\n    }\n  ],\n  \"project_state\": \"The scene harness fix was published and passed offline regression and mutation checks, while live validation remained pending and the mod's raider rescue job was still unimplemented.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "231b46c0cc3ee409936562a3108a69119d49f553c1e37384e107b685a43d45ec",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Every row now reads UNMEASURED if the raid never reaches the trench or nobody falls, instead of passing on an empty map.",
+    "line": 108
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Root cause is clear and the fix is harness-only. Writing the rebuilt scene now.",
+    "line": 60
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Found the cause: the governor stops the tick advance after 60 ticks because the scene's own raid is an undeclared \"hostile arrival\". Reading the harness now.",
+    "line": 46
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I fixed the harness behind `sc_fetch_fallen` and closed the item at `1cb69f96f6`.",
+    "line": 105
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 95,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Scene harness repair",
+   "Raid governor handling",
+   "Empty-map false passes",
+   "Offline regression and mutation tests",
+   "Missing raider rescue job"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are program-generated: a detached-helper launch brief and a background-task completion notification.",
+   "line": 20
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red at base reproduces the live visit-1 reading exactly (FAIL, FAIL, vacuous PASS). Checking the governor guard bites with a mutant, then the existing scene selftests.",
+    "line": 77
+   },
+   {
+    "who": "agent",
+    "text": "I fixed the harness behind `sc_fetch_fallen` and closed the item at `1cb69f96f6`.",
+    "line": 105
+   },
+   {
+    "who": "agent",
+    "text": "That leaves one thing open: the live run of `scene_fetch_fallen`, which this run isn't allowed to do.",
+    "line": 137
+   }
+  ],
+  "project_state": "The scene harness fix was published and passed offline regression and mutation checks, while live validation remained pending and the mod's raider rescue job was still unimplemented."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T19:49:54-0800",
+ "seconds": 900.7,
+ "state": "good"
+}
