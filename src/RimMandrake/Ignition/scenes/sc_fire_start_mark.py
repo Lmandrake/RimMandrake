@@ -105,11 +105,8 @@ def _cell_things(s, rd, key, cell):
 
 
 def stage_trial(s, rd):
-    grass = []
-    for cx, cz in PATCHES.values():
-        for x in range(cx, cx + 6):
-            for z in range(cz - 1, cz + 3):
-                grass.append((x, z))
+    # one expression, not an appended list: the offline stage check reads a name bound once to [] as that empty list
+    grass = [(x, z) for cx, cz in PATCHES.values() for x in range(cx, cx + 6) for z in range(cz - 1, cz + 3)]
     things = {
         "wind": dict(thing="RM_IgnitionFixture_WindScript_Steady", at=(1, 1)),
         "home_clear": dict(thing="RM_IgnitionFixture_OutsideHome", at=(17, 8)),
