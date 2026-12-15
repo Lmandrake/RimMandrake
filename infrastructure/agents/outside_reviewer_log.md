@@ -14622,3 +14622,39 @@ Outcome: CLEAN
 - what: Read both unread files whole beside `maturation.py`, `conductor_assert.py`, `report_cards.py`, `overmeasure.py`, and `selftest_owner_row.py`. `boundary_check.py` covers 9 of 9 promises and `style_door.py` reads GREEN. Found two Reason 2 test gaps in `selftest_owner_row.py`. `t_a_live_row_of_a_run_that_happened_is_not_refused_for_the_standing_save` mocked `report_cards.live_gate` and never called the real `live_gate(..., records_run=True)` against a standing-save refusal. `t_a_change_the_check_reads_owes_it_again` never exercised `overmeasure.readers` skipping `_ledger_veto` for an OWNER row. Added both checks, saw both planted faults fail, and saw 9 of 9 pass on real code. Published the test-gap fix as `b646dc0ff9ab` and marked all three files clean.
 - landed: main b646dc0ff9ab (test-gap fix); main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-phase-observation-isolated (1 file)   Mon Dec 14 17:32:54 PST 2026
+- files: src/RimMandrake/rimflow/selftest_phase_observation.py
+- result: CLEAN
+- what: Read `selftest_phase_observation.py` whole at its updated bytes beside `phase_observation.py` and `design/specs/2026-12-12-phase-observation-look/boundary.md`. Each contract fault now recomputes `matrix_sha256` from the mutated matrix so every fault isolates its own check. `selftest_phase_observation.py` passes (0 protocol faults across 4 cases) and `style_door.py` reads GREEN. Marked clean.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftest-rerun-relation (1 file)   Mon Dec 14 17:32:54 PST 2026
+- files: src/RimMandrake/rimflow/selftest_rerun_relation.py
+- result: CLEAN
+- what: Read `selftest_rerun_relation.py` at its updated bytes beside `design/specs/2026-11-21-rerun-only-related/boundary.md`. `boundary_check.py` covers 61 of 61 promises, `style_door.py` reads GREEN, and all 266 checks pass with 0 failures. The new ancestry test verifies recomputation on a same-tree diverged branch and leaves `infrastructure/state/ledger/events/` unchanged. Marked clean.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE quiet-range-adopt-sitting (1 file)   Mon Dec 14 17:32:54 PST 2026
+- files: design/specs/2026-12-10-quiet-range/boundary.md
+- result: CLEAN
+- what: Read `boundary.md` whole at its updated bytes beside `range_saves.py` and `selftest_range_saves.py`. The new `adopt-sitting` section matches `range_saves.adopt_sitting` and `test_adopt_sitting_takes_each_start_save_with_its_scene_and_records_its_scan` (17 of 17 tests pass). `code_review_status.py check` reads CLEAN (21 of 21 promises) and `style_door.py` reads GREEN. Marked clean.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE bridge-split-record (3 files)   Mon Dec 14 17:32:54 PST 2026
+- files: design/specs/2026-12-14-bridge-split-record/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-14-bridge-split-record.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/Utils.selftest_bridge_split_record.py.json, src/RimMandrake/Utils/selftest_bridge_split_record.py
+- result: TEST GAP
+- what: Read all three unread files whole beside `rimbridge_client.py` and `selftest_bridge_split_record.py`. `boundary_check.py` covers 6 of 6 promises and `style_door.py` reads GREEN. Found one Reason 2 test gap in `selftest_bridge_split_record.py`. `t_each_process_that_called_writes_one_row_of_its_split` called `write_split_row()` directly and never exercised `_split_at_exit()` under `RM_BRIDGE_SPLIT=0`. Updated the test to call `_split_at_exit()` while confirming empty stderr, saw the planted fault fail, and saw PASS on real code. Published the fix as `6f37c7f47ff3` and marked all four files clean.
+- landed: main 6f37c7f47ff3 (test-gap fix); main (4 clean records and this log entry)
+- machine: nothing
