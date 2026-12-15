@@ -16,6 +16,9 @@ the planted arm, which must read what the judges saw):
  2. crossing: a wire drawn over another insulator than the two it ties to ("a flat bar laid along the crossarm over the other
     insulators"). Read on the art, not on the layout's own rule: a wire sample whose ribbon covers an opaque pixel of the mast PNG
     within 0.12 cell of another insulator's tip column, from 0.30 under its tip to its tip. Works 0; fails 1.
+ 2b. clearance: a wire that passes above another insulator than its own two stands clear of that insulator's art top by a
+    visible gap, in pixels at play zoom (live look of the fix, Steve3 2026-12-15: the Futuristic upper wire left the tall centre
+    insulator level and lay on the side insulator's cap, 0.5 px above it). Works 1.5 px (MinStrandGap); fails 0.5 px.
  3. fused: the longest stretch (cells along the span) where two wires' centres are closer than one wire width ("a span thickens
     into a black bar for about a cell before the mast"). Works 0; fails 0.5.
  4. fallen over the mast: a fallen wire's points drawn overhead (before FallenHangSplit) under the crossarm and over the mast's body
@@ -57,7 +60,8 @@ STY = os.path.join(TEX, "Aerial", "Styles")
 LOOK = "the live captures of the eight span and fallen stations (gss_span_width_capture.py) and a fresh judge (walk_look.py judge)"
 ZOOMS = {"close": 34.2, "play": 920 / 48.0}
 LINES = {"dashes": (0, 6), "blink": (0, 6), "crossing": (0, 1), "fused": (0.0, 0.5), "fallen_over_mast": (0, 3),
-         "fray_band": (1.0, 1.8), "steel_sat": (0.06, 0.19), "steel_val": (0.72, 0.46)}
+         "fray_band": (1.0, 1.8), "steel_sat": (0.06, 0.19), "steel_val": (0.72, 0.46),
+         "clearance": (1.5, 0.5)}
 # The readings the judges of 2026-12-15 named for each look (named by 2 or 3 of 3 passes, walk_look.md): the planted arm must FAIL these.
 JUDGED = {"Scrapper": {"dashes", "crossing", "fallen_over_mast", "fray_band"},
           "Industrial": {"dashes", "crossing", "fallen_over_mast", "fray_band"},
@@ -248,6 +252,21 @@ def crossings(span, arm, look, tips, alpha_size):
     return n
 
 
+def clearance(span, arm, tips):
+    """The least gap (px at play zoom) between a wire's lower edge and the art top of another insulator it passes above, within
+    that insulator's column (0.09 cell either side); 99 when no wire passes above another."""
+    best = 99.0
+    for s in span["arms"][arm]["rest"]:
+        pts = densify(s["pts"], 0.01)
+        for end, own in ((span["a"], s["insA"]), (span["b"], s["insB"])):
+            for (x, z, hw) in pts:
+                dx, dz = x - end[0], z - end[1]
+                for j, (tx, tz) in enumerate(tips):
+                    if j != own and abs(dx - tx) < 0.09 and dz - hw > tz - 0.12:
+                        best = min(best, (dz - hw - tz) * ZOOMS["play"])
+    return best
+
+
 def densify(pts, step):
     """The strand's points with more between them, no two further apart than step (cells)."""
     out = [pts[0]]
@@ -362,6 +381,7 @@ def main(argv):
             pc, cc = crossings(span, "planted", look, tips[look], art), crossings(span, "production", look, tips[look], art)
             lab = "%s %s" % (look, span["name"])
             note(lab, "crossing", cc, pc, ew and "crossing" in J)
+            note(lab, "clearance", clearance(span, "production", tips[look]), clearance(span, "planted", tips[look]))
             note(lab, "fused", fused(span, "production", v["width"]), fused(span, "planted", v["width"]), ew and "fused" in J)
         over = fallen_readings(look, v)
         note(look + " fallen", "fallen_over_mast", over["production"], over["planted"], "fallen_over_mast" in J)

@@ -1105,9 +1105,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public const double MinStrandGap = 1.5 / PlayZoomPxPerCell;
 
         /// <summary>An insulator's body as the strand layout avoids it, about its seated tie point (cells): half its width,
-        /// how far its body runs under the seat and how far its cap stands over it (the seat is 0.12 under the measured tip;
-        /// 0.02 over the tip is kept clear).</summary>
-        public const double InsulatorHalfWidth = 0.09, InsulatorBodyBelow = 0.18, InsulatorCapAbove = 0.14;
+        /// how far its body runs under the seat and how far its cap stands over it: the seat is 0.12 under the measured tip,
+        /// and a wire passing above keeps <see cref="MinStrandGap"/> clear of the tip. With 0.02 clear, the Futuristic wire from
+        /// the tall centre insulator lay 0.3 px over the side insulator's cap at play zoom and read as drawn on it (live look of
+        /// the fix, Steve3 2026-12-15; selftest_gss_span_raster.py clearance).</summary>
+        public const double InsulatorHalfWidth = 0.09, InsulatorBodyBelow = 0.18, InsulatorCapAbove = 0.12 + MinStrandGap;
 
         /// <summary>Does a wire of <paramref name="width"/> leaving seated insulator <paramref name="i"/> along the unit
         /// screen direction (<paramref name="dx"/>, <paramref name="dz"/>) pass over another insulator of the same crossarm?
