@@ -4,6 +4,7 @@
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
+import json
 import runpy
 import subprocess
 from tempfile import TemporaryDirectory
@@ -122,6 +123,8 @@ class SceneIdentity(unittest.TestCase):
             receipts[0]["game"]["session"] = session.id
             keep(folder, (plan, rows, receipts))
             (folder / "run.json").write_text(metadata)
+            import site_watch      # the close's quiet reading of a quiet site (scene.Session._site_reading)
+            (folder / "site.json").write_text(json.dumps(site_watch.judge([site_watch.quiet_fixture()])))
             if change_before_judge:
                 self.change(changed_path, commit=True)
             verdict = scene.judge(folder, checks=[{"id": "V", "verdict": "PASS", "text": "read"}])

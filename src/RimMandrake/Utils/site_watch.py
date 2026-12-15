@@ -121,7 +121,7 @@ def _d(reply):
             return json.loads(reply["content"][0]["text"])
         except (ValueError, KeyError, IndexError, TypeError):
             return reply
-    return reply if isinstance(reply, dict) else {"success": False, "message": str(reply)[:300]}
+    return reply if isinstance(reply, dict) else {"success": False, "message": str(reply)[:300]}  # cut-ok: a failed reply's opening names its cause; each journal reading stays one short line
 
 
 _PAWN_TEXT = re.compile(r"^(?P<id>\S+) (?P<kind>\S+) \((?P<faction>[^)]*)\) at (?P<x>-?\d+),(?P<z>-?\d+)")
@@ -140,7 +140,7 @@ def census(call, trigger="", tick_hint=None):
                        queued=r.get("queued"), calm=r.get("calm"), maps=r["maps"])
         reading["unread"] += ["census row: %s" % e for e in r.get("readErrors") or []]
         return reading
-    reading["census_refused"] = str(r.get("message") or r.get("error") or r)[:300]
+    reading["census_refused"] = str(r.get("message") or r.get("error") or r)[:300]  # cut-ok: a failed reply's opening names its cause; each journal reading stays one short line
     return _fallback(call, reading)
 
 
@@ -150,13 +150,13 @@ def _fallback(call, reading):
     try:
         q = _d(call("jawa/quiet_site", {"action": "read"}))
         if not isinstance(q.get("controls"), list):
-            raise ValueError(str(q.get("message") or q)[:300])
+            raise ValueError(str(q.get("message") or q)[:300])  # cut-ok: a failed reply's opening names its cause; each journal reading stays one short line
         ctl = {c.get("name"): c for c in q["controls"] if isinstance(c, dict)}
         m = {"id": q.get("mapId"), "current": True, "hostiles": [], "lords": [], "colonists": [], "conditions": []}
         for t in (ctl.get("hostiles") or {}).get("things") or []:
             g = _PAWN_TEXT.match(str(t))
             if not g:
-                reading["unread"].append("hostile row not parsed: %s" % str(t)[:120])
+                reading["unread"].append("hostile row not parsed: %s" % str(t)[:120])  # cut-ok: a failed reply's opening names its cause; each journal reading stays one short line
                 continue
             fac = g.group("faction")
             m["hostiles"].append({"id": g.group("id"), "def": g.group("kind"), "kind": g.group("kind"),
@@ -179,7 +179,7 @@ def _fallback(call, reading):
         reading["calm"] = q.get("calm")
         p = _d(call("jawa/list_pawns", {"faction": "player"}))
         if not isinstance(p.get("pawns"), list):
-            reading["unread"].append("colonists: %s" % str(p.get("message") or p)[:200])
+            reading["unread"].append("colonists: %s" % str(p.get("message") or p)[:200])  # cut-ok: a failed reply's opening names its cause; each journal reading stays one short line
         else:
             m["colonists"] = [{"id": x.get("id"), "x": x.get("x"), "z": x.get("z"), "downed": bool(x.get("downed")),
                                "mental": x.get("mentalState")} for x in p["pawns"]
@@ -189,12 +189,12 @@ def _fallback(call, reading):
         info = _d(call("rimworld/get_game_info", {}))
         n = info.get("mapCount")
         if not isinstance(n, int):
-            reading["unread"].append("the map count: %s" % str(info)[:160])
+            reading["unread"].append("the map count: %s" % str(info)[:160])  # cut-ok: a failed reply's opening names its cause; each journal reading stays one short line
         elif n > 1:
             reading["unread"].append("%d other map(s): the companion has no %s, and the fallback reads the current map "
                                      "only (deploy the companion: bridgetools/build.py --apply)" % (n - 1, CENSUS_TOOL))
     except Exception as e:  # noqa: BLE001
-        reading["unread"].append("the fallback census: %s: %s" % (type(e).__name__, str(e)[:300]))
+        reading["unread"].append("the fallback census: %s: %s" % (type(e).__name__, str(e)[:300]))  # cut-ok: a failed reply's opening names its cause; each journal reading stays one short line
     return reading
 
 

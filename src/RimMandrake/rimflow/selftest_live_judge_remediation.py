@@ -115,6 +115,10 @@ def simulate(case, kind="live_game"):
                 return {"fileSizeBytes": len(image_bytes(game_commit)), "cameraRestored": True}
             if tool == "rimworld/get_game_info":
                 return {"ticksGame": 42}
+            if tool == "jawa/site_census":       # a quiet site: one map, nothing on it (judge_beside.site_reading)
+                import site_watch as SW
+                return {"success": True, "ticksGame": 42, "storyteller": False, "queued": 0,
+                        "maps": SW.quiet_fixture()["maps"]}
             return {"success": True, "isCompleteList": True}
 
         def close(self):
