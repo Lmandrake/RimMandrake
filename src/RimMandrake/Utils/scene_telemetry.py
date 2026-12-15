@@ -11,6 +11,7 @@ A run is the window between `begin(scene)` and `end()`; a process that calls the
     ST.begin("sc_shock_floor_live", mod="GimmeSomeSlack")
     ... the scene's bridge calls ...
     ST.check_staged(call, [{"name": "floor", "def": "RM_ShockFloor", "cell": [120, 88]}])   # one read; a miss is a STAGING fault
+    ST.check_needs(call, ["Thing_Human123"])     # food and mood of the staged pawns; starving or breaking is SITE
     ST.fault("the floor read dead 2 ticks after the load", "MOD", reading={"live": 0, "total": 4})
     path = ST.end()
 
@@ -50,6 +51,13 @@ LOG_READ_MAX = 4 * 1024 * 1024
 ERROR_LINE = re.compile(r"Exception\b|^Error\b|Error in |Config error in |Could not (?:find|resolve|load|execute)")
 SKIP_LINE = re.compile(r"^\s+at |^\(Filename:|^UnityEngine\.|^Verse\.Log:")
 FAIL_WORDS = ("timeout", "timed out", "deadline")
+# hunger: the two reads of a pawn's needs. A pawn_need reply (any action) holds every need after the call; a
+# pawn_break_thresholds reply holds the mood and the pawn's own minor break line (traits move it pawn to pawn).
+NEED_TOOL, BREAK_TOOL = "jawa/pawn_need", "jawa/pawn_break_thresholds"
+NO_BREAK_LINE = ("no mental breaker", "no mood need")     # an animal or a mech: no break line, so nothing is unread
+# budget: danger=a run that reads the needs of every colonist on a big map puts hundreds of rows in each record; ends no
+# work: past it the record keeps the count, and every starving or breaking pawn is kept as a fact
+HUNGER_ROWS = 50
 
 PLAYER_LOG = None            # a test puts a path here; else rimbridge_client's candidates, best first
 _RUN = None                  # the open run
@@ -187,6 +195,7 @@ class Run(object):
         self.faults, self.staged, self.speeds = [], [], []
         self.mods = None
         self.mods_asked = False
+        self.needs = {}          # pawn id -> the newest reading of its food and mood
         try:
             self.stored = bool(_out_dir())
         except Exception:  # noqa: BLE001
@@ -214,8 +223,75 @@ class Run(object):
             self.speeds.append([round(t0 - self.started, 3), speed])
         if tool == "rimworld/get_mod_configuration_status" and isinstance(d, dict) and d.get("activeMods"):
             self.mods = _mods(d)
+        if tool in (NEED_TOOL, BREAK_TOOL) and exc is None and isinstance(d, dict) and (params or {}).get("pawn"):
+            self.take_needs(tool, params["pawn"], d, t0)
         if outcome != "ok":
             self._print("CALL %s %s at +%.1fs: %s" % (outcome.upper(), tool, t0 - self.started, why))
+
+    def take_needs(self, tool, pawn, d, t, why=None):
+        """Keep the newest food and mood reading of one pawn from a pawn_need or pawn_break_thresholds reply (why: the
+        read failed). A pawn that turns starving or breaking prints one line at once; the reading decides at the end from
+        the newest reading, so a pawn the harness fed before the test acted reads fed."""
+        row = self.needs.setdefault(str(pawn), {"pawn": str(pawn)})
+        was = (row.get("starving"), row.get("breaking"))
+        at = round(t - self.started, 3) if isinstance(t, (int, float)) else None
+        tick = d.get("ticksGame") if type(d.get("ticksGame")) is int else None
+        if why is not None:
+            if "food_pct" not in row and "food" not in row and tool == NEED_TOOL:
+                row["unread"] = why
+            elif tool == BREAK_TOOL and "break_minor" not in row:
+                row["break"] = "UNREAD: " + why
+            return row
+        if tool == NEED_TOOL and isinstance(d.get("needs"), list):
+            levels = {n.get("need"): n for n in d["needs"] if isinstance(n, dict)}
+            food = levels.get("Food")
+            if food is None:
+                row.update(food="none", starving=False)      # the pawn has no Food need: it cannot starve
+            else:
+                pct, level = food.get("pct"), food.get("level")
+                num = [v for v in (pct, level) if isinstance(v, (int, float)) and not isinstance(v, bool)]
+                if num:
+                    row.update(food_pct=pct, food_level=level, starving=min(num) <= 0)   # Need_Food: Starving at CurLevel 0
+                    row.pop("food", None)
+            mood = levels.get("Mood")
+            if mood is not None and isinstance(mood.get("level"), (int, float)):
+                row["mood"] = mood["level"]
+                if isinstance(row.get("break_minor"), (int, float)):
+                    row["breaking"] = mood["level"] < row["break_minor"]
+            if "food_pct" in row or row.get("food") == "none":
+                row.pop("unread", None)
+            row.update(needs_at_s=at, needs_tick=tick)
+        elif tool == BREAK_TOOL:
+            if d.get("success") is True and isinstance(d.get("thresholdMinor"), (int, float)):
+                mood = d.get("curMood") if isinstance(d.get("curMood"), (int, float)) else row.get("mood")
+                row.update(mood=mood, break_minor=d["thresholdMinor"], break_at_s=at)
+                row["breaking"] = bool(d.get("minorIsImminent") or d.get("majorIsImminent") or d.get("extremeIsImminent")
+                                       or (isinstance(mood, (int, float)) and mood < d["thresholdMinor"]))
+                row.pop("break", None)
+            else:
+                said = str(d.get("message") or d.get("error") or "")
+                if any(w in said for w in NO_BREAK_LINE):
+                    row.update({"break": "n/a", "breaking": False})
+                elif "break_minor" not in row:
+                    row["break"] = "UNREAD: " + (said or "no thresholds in the reply")
+        if row.get("starving") and not was[0]:
+            self._print("HUNGER pawn %s starving (Food %s) at +%.1fs" % (pawn, row.get("food_pct"), at or 0))
+        if row.get("breaking") and not was[1]:
+            self._print("HUNGER pawn %s breaking (mood %s under its minor break line %s) at +%.1fs"
+                        % (pawn, row.get("mood"), row.get("break_minor"), at or 0))
+        return row
+
+    def _hunger(self):
+        if not self.needs:
+            return {"state": "UNREAD", "why": "no pawn's needs were read in this run (check_needs, or a jawa/pawn_need "
+                                              "reply through the bridge client)"}
+        rows = [self.needs[k] for k in sorted(self.needs)]
+        read = [r for r in rows if "unread" not in r]
+        return {"state": "READ" if read else "UNREAD", "why": None if read else "every needs read failed",
+                "pawns": rows[:HUNGER_ROWS], "pawns_total": len(rows),  # cut-ok: the first rows and the count; the lists below keep every starving and breaking pawn
+                "starving": [r["pawn"] for r in rows if r.get("starving")],
+                "breaking": [r["pawn"] for r in rows if r.get("breaking")],
+                "unread": ["%s: %s" % (r["pawn"], r["unread"]) for r in rows if "unread" in r]}
 
     def _print(self, line):
         self.printed += 1
@@ -299,7 +375,7 @@ class Run(object):
             "calls": len(self.calls), "calls_failed": failed[:100], "calls_failed_total": len(failed),  # cut-ok: the first 100 rows and the count; bridge_calls.jsonl keeps every call
             "staged": self.staged,
             "site": site if site is not None else {"state": "UNREAD", "why": "no port"},
-            "hunger": {"state": "UNREAD", "why": "the site census holds no needs"},
+            "hunger": self._hunger(),
             "log_errors": log if log is not None else {"state": "UNREAD", "why": "no Player.log found"},
             "faults": self.faults, "first_fault": self.faults[0] if self.faults else None,
             "outcome": outcome,
@@ -336,6 +412,13 @@ def reading(rec):
             facts.append({"key": "call_%s:%s" % (c["outcome"], c.get("tool")),
                           "kind": "timing" if c["outcome"] == "timeout" else "harness",
                           "what": "%s %s: %s" % (c.get("tool"), c["outcome"], c.get("why"))})
+    hunger = rec.get("hunger") or {}
+    for p in hunger.get("starving") or []:
+        facts.append({"key": "hunger:starving:%s" % p, "kind": "site",
+                      "what": "pawn %s is starving (Food at 0): hunger, not the mod, can move what it does" % p})
+    for p in hunger.get("breaking") or []:
+        facts.append({"key": "hunger:breaking:%s" % p, "kind": "site",
+                      "what": "pawn %s has its mood under its minor mental break line: a break can take it off the test" % p})
     site = rec.get("site") or {}
     for b in site.get("breaches") or []:
         facts.append({"key": "site:%s" % (b.split(" ", 1)[0] if isinstance(b, str) else "breach"), "kind": "site",
@@ -346,6 +429,8 @@ def reading(rec):
     logs = rec.get("log_errors") or {}
     if logs.get("state") == "UNREAD":
         unread.append("log: " + str(logs.get("why")))
+    for u in hunger.get("unread") or []:
+        unread.append("hunger: " + str(u))
     if (rec.get("mods") or {}).get("state") == "UNREAD":
         unread.append("mods: " + str((rec.get("mods") or {}).get("why")))
     if facts:
@@ -545,6 +630,29 @@ def check_staged(call, rows):
                 _RUN.fault("staged %s (%s) is not at %s; the cell holds %s" % (r.get("name"), r.get("def"), r["cell"],
                                                                                 r.get("there") or "nothing"), "STAGING")
     return rows
+
+
+def check_needs(call, pawns):
+    """Read the food and mood of each staged pawn: one jawa/pawn_need list and one jawa/pawn_break_thresholds read per
+    pawn. A starving pawn, or a pawn whose mood is under its own minor break line, reads TEST FAULT (site) at the end and
+    prints one line at once; a needs read that fails leaves the pawn UNREAD and the reading CANNOT TELL.
+    call(tool, **params) -> reply. pawns: ids (or rows with "id"/"pawn"). -> [the pawns' rows]."""
+    out = []
+    for p in pawns or []:
+        pid = str(p.get("id") or p.get("pawn")) if isinstance(p, dict) else str(p)
+        for tool, params in ((NEED_TOOL, {"pawn": pid, "action": "list"}), (BREAK_TOOL, {"pawn": pid})):
+            t = _now()
+            try:
+                d, why = _reply(call(tool, **params)), None
+                if tool == NEED_TOOL and not isinstance((d or {}).get("needs"), list):
+                    why = "no needs list in the reply: %s" % str(d.get("message") or d)[:200]  # cut-ok: an error line; the call is in bridge_calls.jsonl
+            except Exception as exc:  # noqa: BLE001 - a read that fails is UNREAD, never a crash and never fed
+                d, why = {}, "%s: %s" % (type(exc).__name__, exc)
+            if _RUN is not None:
+                _RUN.take_needs(tool, pid, d or {}, t, why=why)
+        if _RUN is not None:
+            out.append(dict(_RUN.needs.get(pid) or {"pawn": pid}))
+    return out
 
 
 def _prune(folder, keep=None):

@@ -136,6 +136,8 @@ def t_a_pawn_need_list_is_a_read():
           and not b.looks_read_only("jawa/pawn_need", {"pawn": "p", "action": "need", "need": "Food", "level": 1})
           and not b.looks_read_only("jawa/pawn_need", {"pawn": "p", "action": "thought", "thought": "AteFine"}),
           "jawa/pawn_need list (and its default action) reads; need and thought still mutate")
+    # scene_telemetry.check_needs reads each staged pawn's break line after the scene's calls (JawaBenchNeedsTools: READ ONLY)
+    check(b.looks_read_only("jawa/pawn_break_thresholds", {"pawn": "p"}), "jawa/pawn_break_thresholds reads")
 
 
 def main():

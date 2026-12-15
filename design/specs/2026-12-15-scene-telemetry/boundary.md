@@ -1,6 +1,7 @@
 # BOUNDARY: scene telemetry and the three fast-diagnosis rules, Design Version 0.1.0
 
-Line `RIMMANDRAKE_BUILD_THE_THREE_FAST_DIAGNOSIS_RULES_INTO_THE`.
+Line `RIMMANDRAKE_BUILD_THE_THREE_FAST_DIAGNOSIS_RULES_INTO_THE`; the hunger reading: line
+`RIMMANDRAKE_SCENE_TELEMETRY_READS_NO_HUNGER_NEED_LEVELS_OF`.
 
 Code: the files of this list
 - `src/RimMandrake/Utils/scene_telemetry.py` (the record, the printed fault lines, the program's fault reading);
@@ -67,11 +68,16 @@ named by `RM_SCENE_TELEMETRY_SCENE` or by its script and arguments. Fields:
   flight); `running_s`; `unknown_pause_s`; `reads_by_pause`: reads while paused, running, unknown;
 - `calls_failed`: each call that failed, timed out, was lost or answered `success: false`, with its reason;
 - `staged`: each staged thing that a `check_staged` read looked for, found or missing at its cell;
-- `site`: the `site_watch` journal of the run's window, judged (breaches with their tick and cell), and `hunger`:
-  UNREAD (the census holds no needs);
+- `site`: the `site_watch` journal of the run's window, judged (breaches with their tick and cell);
+- `hunger`: the newest food and mood reading of each pawn whose needs the run read: `check_needs(call, pawns)` reads
+  each staged pawn with `jawa/pawn_need action=list` and `jawa/pawn_break_thresholds`, and every `jawa/pawn_need` or
+  `jawa/pawn_break_thresholds` reply through the client's funnel is read too. Each pawn: Food (`starving` at level 0,
+  Need_Food's Starving), mood and its own minor break line (`breaking` under it); `starving[]`, `breaking[]`, `unread[]`.
+  UNREAD when no pawn's needs were read;
 - `log_errors`: the new error lines of Player.log in the window (count and the first ten);
 - `faults`: each fault printed during the run, in order, with class and reason; `first_fault`;
-- `reading`: the program's fault reading: `TEST FAULT` (with its kind: staging, instrument, harness, timing, site),
+- `reading`: the program's fault reading: `TEST FAULT` (with its kind: staging, instrument, harness, timing, site; a
+  starving or breaking pawn is site),
   `NO TEST FAULT SEEN`, or `CANNOT TELL` with the facts that could not be read; and the facts it stands on.
 
 ## PROMISES (each one is owed a check of the same name)
@@ -90,6 +96,12 @@ Telemetry (`selftest_scene_telemetry.py`):
 - **the-reading-tells-staging-from-mod.** A run with a staged thing missing reads TEST FAULT; the same run with every
   staged thing found and a failed claim reads NO TEST FAULT SEEN; a run whose site journal or log could not be read
   reads CANNOT TELL with the missing fact named.
+- **a-starving-or-breaking-pawn-is-a-site-fault.** A pawn whose newest reading has Food at 0, or mood under its own
+  minor break line, reads TEST FAULT (site) with the fact `hunger:starving:<pawn>` or `hunger:breaking:<pawn>`, and
+  prints one HUNGER line when it turns so. A fed pawn above its line reads NO TEST FAULT SEEN; an animal with no break
+  line is no unread fact. A `check_needs` read that fails reads CANNOT TELL with `hunger: <pawn>` named. The newest
+  reading decides, so a colonist the calm fed (`site_calm`: a list, then a set) reads fed. A run that read no pawn's
+  needs keeps `hunger` UNREAD and that alone never makes CANNOT TELL: a scene with no staged pawn needs no hunger fact.
 - **the-mod-list-is-read-once-per-run.** One `rimworld/get_mod_configuration_status` read per run, never right after a
   load (a call during a load can wait the whole call limit), and none when the run already read it.
 - **the-record-is-written-by-the-program-once-per-run.** `end()` writes one file; a process with no call writes none.

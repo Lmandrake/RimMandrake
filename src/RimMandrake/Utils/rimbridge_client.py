@@ -992,7 +992,8 @@ READ_ONLY_TOOLS = ("jawa/companion_handshake", "jawa/site_census", "jawa/section
                    "jawa/startup_types", "jawa/storyteller_comps", "jawa/texture_export", "jawa/time_clock",
                    "jawa/time_date_at", "jawa/time_perf", "jawa/type_probe",
                    "jawa/pawn_stats", "jawa/thing_stats", "jawa/room_get", "jawa/projectile_damage",
-                   "jawa/manhunter_preview", "jawa/glow_at", "jawa/thing_ambient_temp", "deepfire/glow_at",
+                   "jawa/manhunter_preview", "jawa/glow_at", "jawa/thing_ambient_temp", "jawa/pawn_break_thresholds",
+                   "deepfire/glow_at",
                    "deepfire/comp_coats")
 # jawa/static_call runs ANY static method, so it is mutating by default. These (type, method) pairs are reviewed getters:
 # a caller that declares its call read-only (CLI --read-only-static, live_def_check._bridge(read_only_static=True)) passes
@@ -1030,6 +1031,7 @@ SERVER_WAITS = {
     "jawa/do_bill_now": ("timeoutSeconds", 15, 1.0, 300),
     "jawa/artboard_capture": ("timeoutMs", 15000, 0.001, 120000),   # clamped 1000..120000 server-side
     "jawa/artboard_variants": ("timeoutMs", 30000, 0.001, 120000),  # clamped 1000..120000 server-side
+    "jawa/frame_burst": ("timeoutMs", 30000, 0.001, 120000),        # clamped 1000..120000 server-side
     "jawa/run_scenes": ("timeoutMs", 600000, 0.001, None),
 }
 

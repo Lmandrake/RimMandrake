@@ -54,9 +54,10 @@ def mods_reply():
         {"packageId": "Ludeon.RimWorld", "activeLoadOrder": 0}, {"packageId": "RM.GimmeSomeSlack", "activeLoadOrder": 1}]}
 
 
-def a_run(staged_found=True, mod_fail=False, quiet=True):
+def a_run(staged_found=True, mod_fail=False, quiet=True, pawns=None):
     """One scene: a load, a mod-list read, a stage, a clock advance, two reads (one paused, one after unpausing), a
-    capture. -> the record."""
+    capture. pawns: {pawn id: (pawn_need reply or exception, pawn_break_thresholds reply or exception)}, read with
+    check_needs before the end. -> the record."""
     CLOCK[0] = 1000.0
     journal([dict(QUIET, at=1001.0, tick=100)] if quiet else [])
     ST.begin("sc_test", mod="GimmeSomeSlack", port=PORT)
@@ -84,6 +85,13 @@ def a_run(staged_found=True, mod_fail=False, quiet=True):
     ST.check_staged(list_things, [{"name": "floor", "def": "RM_ShockFloor", "cell": [5, 6]},
                                   {"name": "other", "def": "RM_ShockFloor", "cell": [7, 9]}])
     assert queries == [("jawa/list_things", "5,6,3,4")], queries
+    if pawns is not None:
+        def needs_call(tool, **params):
+            got = pawns[params["pawn"]][0 if tool == ST.NEED_TOOL else 1]
+            if isinstance(got, Exception):
+                raise got
+            return got
+        ST.check_needs(needs_call, sorted(pawns))
     if mod_fail:
         ST.fault("SF1_live_floor_sparks: live 0 of 4", "MOD", reading={"live": 0, "total": 4})
     CLOCK[0] = 1012.0
@@ -204,6 +212,63 @@ def t_the_reading_tells_staging_from_mod():
     assert reading["state"] == ST.CANNOT_TELL, reading
     assert any(u.startswith("log:") and "Player.log" in u for u in reading["unread"]), reading
     assert mod["first_fault"]["class"] == "MOD"
+
+
+def need_reply(food_pct, mood=0.6):
+    rows = [{"need": "Food", "level": food_pct * 1.2, "pct": food_pct}, {"need": "Rest", "level": 0.9, "pct": 0.9}]
+    if mood is not None:
+        rows.append({"need": "Mood", "level": mood, "pct": mood})
+    return {"success": True, "action": "list", "needs": rows, "ticksGame": 500}
+
+
+def break_reply(mood, minor=0.35):
+    return {"success": True, "curMood": mood, "thresholdMinor": minor, "thresholdMajor": minor - 0.15,
+            "thresholdExtreme": minor - 0.3, "marginToMinor": mood - minor, "minorIsImminent": mood < minor,
+            "majorIsImminent": False, "extremeIsImminent": False, "ticksGame": 500}
+
+
+def t_a_starving_or_breaking_pawn_is_a_site_fault():
+    fed = {"P1": (need_reply(0.8), break_reply(0.6)),
+           "Boomalope7": (need_reply(0.5, mood=None), {"success": False, "message": "Pawn has no mental breaker (animals and mechs may not)."})}
+    starving = dict(fed, P1=(need_reply(0.0), break_reply(0.6)))
+    breaking = dict(fed, P1=(need_reply(0.8), break_reply(0.2)))
+    blind = dict(fed, P1=(TimeoutError("timed out after 60 s"), TimeoutError("timed out after 60 s")))
+    with contextlib.redirect_stderr(io.StringIO()):
+        quiet = a_run(mod_fail=True, pawns=fed)
+        cannot = a_run(mod_fail=True, pawns=blind)
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        hungry = a_run(mod_fail=True, pawns=starving)
+        broken = a_run(mod_fail=True, pawns=breaking)
+    assert quiet["hunger"]["state"] == "READ" and quiet["reading"]["state"] == ST.NO_TEST_FAULT, (quiet["hunger"], quiet["reading"])
+    rows = {r["pawn"]: r for r in quiet["hunger"]["pawns"]}
+    assert rows["P1"]["food_pct"] == 0.8 and rows["P1"]["break_minor"] == 0.35 and rows["P1"]["breaking"] is False, rows
+    assert rows["Boomalope7"]["break"] == "n/a" and "unread" not in rows["Boomalope7"], rows   # an animal has no break line
+    for rec, key in ((hungry, "hunger:starving:P1"), (broken, "hunger:breaking:P1")):
+        r = rec["reading"]
+        assert r["state"] == ST.TEST_FAULT and r["kind"] == "site", r
+        assert [f["key"] for f in r["facts"]] == [key], r["facts"]
+    assert "HUNGER" in err.getvalue() and "P1 starving" in err.getvalue() and "P1 breaking" in err.getvalue(), err.getvalue()
+    r = cannot["reading"]
+    assert r["state"] == ST.CANNOT_TELL and any(u.startswith("hunger: P1") for u in r["unread"]), r
+    # the funnel's own need replies are read too, and the newest reading of a pawn decides: a starving colonist that the
+    # calm fed (site_calm -> bland_world.feed_colonists: a list, then a set whose reply holds the needs after) reads fed
+    CLOCK[0] = 5500.0   # before t_the_store_is_bounded's starts (6000+), after t_the_look_finds_the_scene_record's cut (5000)
+    with contextlib.redirect_stderr(io.StringIO()):
+        ST.begin("sc_fed_by_calm", port=PORT)
+        feed([("jawa/pawn_need", {"pawn": "C1", "action": "list"}, True, 5500.0, 5500.1, need_reply(0.0), None),
+              ("jawa/pawn_need", {"pawn": "C1", "action": "need", "need": "Food", "level": 1.0}, False, 5500.1, 5500.2,
+               need_reply(1.0), None)])
+        CLOCK[0] = 5501.0
+        with open(ST.end()) as f:
+            fed_by_calm = json.load(f)
+    assert [r["pawn"] for r in fed_by_calm["hunger"]["pawns"]] == ["C1"], fed_by_calm["hunger"]
+    assert fed_by_calm["hunger"]["pawns"][0]["starving"] is False, fed_by_calm["hunger"]
+    assert not any(f["key"].startswith("hunger:") for f in fed_by_calm["reading"]["facts"]), fed_by_calm["reading"]
+    # a run that names no pawn has no hunger fact to need: UNREAD in the record, not a reason for CANNOT TELL
+    with contextlib.redirect_stderr(io.StringIO()):
+        plain = a_run(mod_fail=True)
+    assert plain["hunger"]["state"] == "UNREAD" and plain["reading"]["state"] == ST.NO_TEST_FAULT, plain["reading"]
 
 
 def t_the_record_is_written_by_the_program_once_per_run():
@@ -378,6 +443,7 @@ def main(argv=None):
              t_a_fault_is_printed_at_once_with_its_reason,
              t_a_missing_staged_thing_is_a_staging_fault,
              t_the_reading_tells_staging_from_mod,
+             t_a_starving_or_breaking_pawn_is_a_site_fault,
              t_the_record_is_written_by_the_program_once_per_run,
              t_the_hook_never_raises,
              t_the_mod_list_is_read_once_per_run,
