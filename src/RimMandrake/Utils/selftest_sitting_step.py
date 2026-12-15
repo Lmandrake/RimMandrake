@@ -67,6 +67,7 @@ class Fake(object):
         self.tick, self.paused, self.save, self.epoch = 1000, False, loaded, 1
         self.running, self.cmd, self.reload_in_cmd = list(running), cmd or (lambda argv: (0, "%s: PASS" % argv[-1])), reload_in_cmd
         self.calls, self.commands, self.t = [], [], 0.0
+        self.answered_windows, self.sleeps = 0, []
 
     def call(self, tool, **kw):
         self.calls.append((tool, kw))
@@ -101,6 +102,7 @@ class Fake(object):
         shutil.copy2(src, dst)
 
     def answer_windows(self):
+        self.answered_windows += 1
         return [], []
 
     def command(self, argv, purpose, with_owner=None, say=print):
@@ -116,6 +118,7 @@ class Fake(object):
         return self.t
 
     def sleep(self, s):
+        self.sleeps.append(s)
         if not self.paused:
             self.tick += 120
 
@@ -166,7 +169,9 @@ def t_test_list_names_save_place_bars_and_last_result(w):
     check("last result: no result recorded" in t, "an unrun save says no result recorded")
     check("scenario yard_two: no keeper save found" in t, "a scenario with no save says so")
     check("place:" in t, "each row names its place")
-    check("SITTING_FakeMod_1_yard_one_AFTER" not in [l.strip("- ").split()[0] for l in w.out if l.startswith("- ")],
+    check("scenario yard_one;" in t and "checks: sc_lamp_glow" in t and S.GRAIN_UNREAD in t,
+          "each row names its scenario, checks and grain: %s" % t)
+    check(SAVE + "_AFTER" not in [l.strip("- ").split()[0] for l in w.out if l.startswith("- ")],
           "an AFTER twin is never a row of its own")
     # an unreadable machine is named with its cause, never read as "no save"
     out = []
@@ -211,6 +216,23 @@ def t_test_load_ends_paused_on_the_place_and_prints_the_claims(w):
     check("what the player should see: the lamp glows green when powered" in t, "each check says what to see")
     check("SECONDS:" in t and "load " in t and "total" in t, "the seconds of each part and the total are printed")
     check("HOSTILES on the map: 1" in t, "the hostiles on the map are counted")
+    check(f.answered_windows == 1, "load answers the known load windows")
+    check(S.PAUSE_GAP_S in f.sleeps, "load verifies the pause across the 2 s tick gap: %s" % f.sleeps)
+    # load refuses a held game before loading
+    f_held = Fake(w.mine)
+    f_held.claim = lambda purpose, with_owner=None: (False, "held by another owner")
+    rc = w.main("load", MOD, "lamp_glow", "--game", "ArchSmall", driver=f_held)
+    check(rc == S.EXIT["REFUSED"] and not f_held.calls, "load refuses a held game before touching it: %s" % w.text())
+    # load returns CANNOT LOOK and pauses if the bridge does not read that save in Playing
+    class WrongAfterLoad(Fake):
+        def call(self, tool, **kw):
+            if tool == "jawa/companion_handshake":
+                return {"game": {"save": "OtherSave", "epoch": self.epoch, "programState": "Playing"}}
+            return super().call(tool, **kw)
+    f_wrong = WrongAfterLoad(w.mine)
+    rc = w.main("load", MOD, "lamp_glow", "--game", "ArchSmall", driver=f_wrong)
+    check(rc == S.EXIT[S.CANNOT] and f_wrong.paused and "OtherSave" in w.text(),
+          "load reads CANNOT LOOK and pauses when the bridge reads another save: %s" % w.text())
 
 
 def t_test_load_refuses_a_missing_mod_before_any_load(w):
@@ -369,7 +391,7 @@ def t_test_block_keeper_save_runs_the_commands_of_its_part_file(w):
     command listed there, never the table's (a block keeper of a dense proof has no command of its own in the table)."""
     save = "SITTING_FakeMod_1_yard_one_proof_all_core"
     open(os.path.join(w.other, save + ".rws"), "w").write(rws())
-    cmd = "python.exe -u src/FakeMod/proof.py --live --only core --rows-of sc_wire_sag"
+    cmd = "python.exe -u src/FakeMod/proof_all.py --live --only core --rows-of sc_wire_sag"
     vdir = os.path.join(w.root, "design", "concepts", MOD, "version")
     # no file: the old behaviour, every check of the scenario, named so
     w.main("list", MOD)
@@ -383,6 +405,7 @@ def t_test_block_keeper_save_runs_the_commands_of_its_part_file(w):
     check("checks: sc_wire_sag (the checks whose rows block core makes" in block,
           "only the check of the part that the scenario runs is picked (sc_far is of the other scenario): %s" % block)
     check("step `%s` for sc_wire_sag" % cmd in block, "the part's command replaces the table's: %s" % block)
+    check("loads the clean saved site itself" in block, "list names the block command's grain: %s" % block)
     check("sc_lamp_glow" not in block, "a check the part does not list is not run: %s" % block)
     f = Fake(w.mine, loaded=save, cmd=lambda argv: (0, "sc_wire_sag PASS over block core"))
     rc = w.main("run", MOD, save, "--game", "ArchSmall", driver=f)
