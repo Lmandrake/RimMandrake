@@ -71,12 +71,16 @@ def t_a_process_with_no_call_writes_no_row():
 
 
 def t_each_process_that_called_writes_one_row_of_its_split():
+    import io
+    from contextlib import redirect_stderr
     with Env() as e:
         calls()
-        RB.write_split_row()
+        err = io.StringIO()
+        with redirect_stderr(err):
+            RB._split_at_exit()
         rows = e.rows()
         r = rows[0] if rows else {}
-        ok = (len(rows) == 1 and r.get("load") == 2.0 and r.get("ticks") == 4.0 and r.get("reads") == 0.5
+        ok = (len(rows) == 1 and err.getvalue() == "" and r.get("load") == 2.0 and r.get("ticks") == 4.0 and r.get("reads") == 0.5
               and r.get("other") == 1.5 and r.get("calls") == 4
               and abs(r.get("outside", -1) - max(0.0, r.get("wall", 0) - 8.0)) < 0.01
               and r.get("script") and "argv" in r and "t" in r and r.get("top", [[None]])[0][0] == "jawa/safe_advance")
