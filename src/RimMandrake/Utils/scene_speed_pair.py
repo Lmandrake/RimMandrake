@@ -205,8 +205,8 @@ def _visit(mod, game, scene, speed, out_dir, tag, rands=None):
     except ValueError:
         out = None
     with open(os.path.join(out_dir, "%s_%s_%s.out" % (scene, tag, speed)), "w", encoding="utf-8") as f:
-        f.write(p.stdout + "\n--- stderr ---\n" + p.stderr[-4000:])
-    return out, wall, (p.stderr or "")[-400:]
+        f.write(p.stdout + "\n--- stderr ---\n" + p.stderr)
+    return out, wall, (p.stderr or "")[-400:]  # cut-ok: the tail of stderr shown beside a visit that gave no reading; the whole text is in the saved .out file
 
 
 def run_pair(mod, game, scene, fast, out_dir, extra=0, visit=_visit):
