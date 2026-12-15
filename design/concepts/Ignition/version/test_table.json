@@ -1367,6 +1367,86 @@
     "why": "UNRUN: the scene module is built and its decision is proven offline by src/RimMandrake/Ignition/selftest_ignition_scenes.py; no game has run it yet"
    },
    "scenario": "dn_fire_rules"
+  },
+  "T_EMBER_LOOK_OFFLINE": {
+   "id": "T_EMBER_LOOK_OFFLINE",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Ignition/Source/SelfTest/EmberLookTests.cs",
+   "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only ember_look",
+   "reads": [
+    "src/RimMandrake/Ignition/Source/Kernel/RM_EmberShow.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_EmberSources.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs",
+    "src/RimMandrake/Ignition/Source/SelfTest/EmberLookTests.cs"
+   ],
+   "observes": "The ember look's kernel and show: sources by his rulings (stove and lamps throw none), indoors ignores map wind, a touchdown draws a ground glow and a catch a flare, every ember-lit cell had a touchdown first, and the drawn motion has no jump. Red first on the build before the port.",
+   "new": true,
+   "built_in_stage": "3",
+   "for_bar": "ember_look",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 6,
+    "last": "PASS [csharp_kernels:ember_look]: IGNITION_KERNELS (ember_look): PASS (6/6 passed, 0 failed)",
+    "at": "2026-12-15T23:06:12Z",
+    "result": "PASS",
+    "build": "c2111d1e1862f29d6da3",
+    "command": "python3 src/RimMandrake/Ignition/selftest_ignition.py --only ember_look",
+    "margins": []
+   }
+  },
+  "T_EMBER_MOVES_SMOOTHLY": {
+   "id": "T_EMBER_MOVES_SMOOTHLY",
+   "kind": "offline",
+   "stage": "4-5",
+   "file": "src/RimMandrake/Ignition/selftest_ember_moves_smoothly.py",
+   "command": "python3 src/RimMandrake/Ignition/selftest_ember_moves_smoothly.py",
+   "reads": [
+    "src/RimMandrake/Ignition/selftest_ember_moves_smoothly.py",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_EmberShow.cs",
+    "src/RimMandrake/Ignition/Source/Kernel/RM_EmberKernel.cs"
+   ],
+   "observes": "A drawn ember is orange with a hot core and moves every frame with no lurch (the planted white body and whole-tick draw read RED).",
+   "new": true,
+   "built_in_stage": "3",
+   "for_bar": "ember_look",
+   "runs_today": {
+    "ran": true,
+    "rc": 0,
+    "seconds": 19,
+    "last": "GREEN: 0 of 5 reading(s) not PASS",
+    "at": "2026-12-15T23:06:12Z",
+    "result": "PASS",
+    "build": "c2111d1e1862f29d6da3",
+    "command": "python3 src/RimMandrake/Ignition/selftest_ember_moves_smoothly.py",
+    "margins": []
+   }
+  },
+  "sc_ember_look": {
+   "id": "sc_ember_look",
+   "kind": "look",
+   "test_kind": "A",
+   "stage": "6",
+   "file": "src/RimMandrake/Ignition/northstar/ember_look.py",
+   "entry": null,
+   "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/northstar/ember_look.py --game <free game>",
+   "reads": [
+    "src/RimMandrake/Ignition/northstar/ember_look.py",
+    "src/RimMandrake/Ignition/scenes/common.py",
+    "design/concepts/Ignition/version/live_plan.md",
+    "design/concepts/Ignition/eye_reference_pairs.jsonl"
+   ],
+   "observes": "The look save: a campfire with dry grass tufts downwind at day and night, in calm and held gale; a campfire in a closed roofed room; a torch lamp, a brazier and a fueled stove; a burning muffalo; a grass fire whose ember crosses a bare break and lights a tuft. Rows (live_plan.md, Ember look): calm_none_land, wind_some_land, landing_truthful, indoors_no_wind, sources_by_his_rulings, judge_reads_the_look (a fresh judge beside the game, given the captures, his words and his reference picture).",
+   "cheaper_why": "The drawn look (glow, light ring, smoke, night readability) exists only in the running game's frame.",
+   "new": true,
+   "built_in_stage": "3",
+   "for_bar": "ember_look",
+   "runs_today": {
+    "command": "python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/northstar/ember_look.py --game <free game>",
+    "ran": false,
+    "why": "a look: judge_beside.py look Ignition live_game --scene ember_look decides judge_reads_the_look"
+   }
   }
  },
  "bars": [
@@ -1955,6 +2035,32 @@
    "any_test_runnable_today": true,
    "any_decider_runnable_today": true,
    "new_in": "0.2.0"
+  },
+  {
+   "id": "ember_look",
+   "name": "Ember look",
+   "source": "record.json",
+   "kind": "inventory",
+   "proves_at": "6",
+   "decides": [
+    "T_EMBER_LOOK_OFFLINE",
+    "T_EMBER_MOVES_SMOOTHLY",
+    "sc_ember_look"
+   ],
+   "supports": [
+    "T_SCENE_DECISIONS"
+   ],
+   "held": [],
+   "offline_decides": [
+    "T_EMBER_LOOK_OFFLINE",
+    "T_EMBER_MOVES_SMOOTHLY"
+   ],
+   "offline_green_today": true,
+   "every_decider_runnable_today": false,
+   "any_test_runnable_today": true,
+   "any_decider_runnable_today": true,
+   "new_in": "0.2.0",
+   "added_by": "OWNER:1797374280916451891"
   }
  ],
  "made_by": "src/RimMandrake/Ignition/make_test_table.py (no model); the tests and bars come from the design lock"

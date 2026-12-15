@@ -9,7 +9,8 @@ One station of 64 x 40 cells on the game's stage map, soil, clear sky held; the 
   3        (x 38..50, z 18)      a torch lamp, a brazier (both throw embers) and a fueled stove (throws none)
   4 START  (x 53..57, z 3..7)    a penned muffalo, not burning
   4 AFTER  (x 53..57, z 17..21)  a penned muffalo set alight (RM_IgnitionFixture_AttachFire)
-  5        (x 2..20, z 30..35)   the catch: a 6 x 6 grass field lit along its west column in the night gale, a bare break of
+  5        (x 2..20, z 30..35)   the catch: a 6 x 6 grass field lit at one cell of its west edge in the night gale (one
+                                 start, so one fire-start mark: six lit cells drew six stacked marks), a bare break of
                                  3 cells (x 8..10), then three 2 x 3 dry grass tufts downwind. A campfire's ember lands too
                                  cool to light grass in all but rare landings (its catch chance 1 - exp(-0.95 heat^4 fl) is
                                  about 0.002 at hearth heat 0.2; the Steve1 run of 2026-12-15 saw 8 landings, none lit), so a
@@ -46,10 +47,11 @@ BEAST_AFTER, BEAST_START = (55, 19), (55, 5)
 WIND_AT = (62, 38)
 A_RECT, ROOM_RECT, ROW_RECT = (0, 12, 28, 16), (24, 10, 16, 16), (34, 10, 20, 16)
 BEAST_RECT = (48, 12, 16, 14)
-FIELD = [(x, z) for x in range(2, 8) for z in range(30, 36)]        # the catch field; lit along x 2
+FIELD = [(x, z) for x in range(2, 8) for z in range(30, 36)]        # the catch field
+FIELD_START = (2, 32)                                               # its one lit cell
 TUFTS_CATCH = [(x, 31) for x in (11, 15, 19)]                       # beyond the bare break x 8..10
 CATCH_RECT = (0, 27, 28, 12)
-CATCH_STEP, CATCH_MAX = 4, 2400      # ticks between looks for a catch (a flare fades in about 0.3 s), and the last look
+CATCH_STEP, CATCH_MAX = 4, 3600      # ticks between looks for a catch (a flare fades in about 0.3 s), and the last look
 SHOW = "comp<RM_IgnitionMapComponent>.emberShow."
 NEEDS_MODS = []
 
@@ -148,11 +150,9 @@ def _sign(rd, cell, key, name, look, decide):
 
 
 def _catch(s, rd):
-    """Light the catch field's west column in the held gale; play CATCH_STEP ticks at a time until an ember lights a tuft
+    """Light one cell of the catch field in the held gale; play CATCH_STEP ticks at a time until an ember lights a tuft
     (emberLitTick >= 0), then stop there, paused: the flare and the young flame are in the frame. -> the readings."""
-    with s.act.batch() as b:
-        for z in range(30, 36):
-            b.place("Fire", rd.at((2, z)))
+    s.act.place("Fire", rd.at(FIELD_START))
     cells = [c for t in TUFTS_CATCH for c in _tuft(t)]
     played, lit = 0, []
     while played < CATCH_MAX:

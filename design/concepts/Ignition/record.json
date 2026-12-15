@@ -342,6 +342,23 @@
       "proof": "missing",
       "note": "0.2.0 MINOR part two (card OWNER:1796542554096423798). Mark fades with the scar and names lightning, blast, order, named creature/device, or unknown.",
       "proof_note": "Offline: T_FIRE_START_MARK_OFFLINE (mark placement and cause from burn record through spread, reload and extinction, red today). Live: sc_fire_start_mark with three causes, capture of mark and read of its text."
+    },
+    {
+      "id": "ember_look",
+      "name": "Ember look",
+      "what": "A player sees glowing orange embers rise from fires and move smoothly as in the mock-ups he approved at 11:00 AM PST 2026-12-15 (src/RimMandrake/Ignition/ember_mockup.py): a hot core and soft glow, a short streak, pale smoke on most, readable at day and at night against lit and unlit ground. They come from the sources of his rulings (a campfire, a torch lamp, a brazier, a burning pawn), never from a fueled stove; indoors they rise and ignore the wind outside; in calm none lands; in wind some arc downwind and glow where they touch down, and one that lights grass flares and starts a young flame; the campfire's ring of light and its smoke show around them.",
+      "source": [
+        "OWNER:1797374280916451891",
+        "design/concepts/Ignition/version/live_plan.md"
+      ],
+      "scope": "opened_by_owner",
+      "scope_source": "OWNER:1797374280916451891",
+      "part": "ember_look",
+      "impl": "present",
+      "search_scope": "src/RimMandrake/Ignition/Source/Kernel/RM_EmberShow.cs, RM_EmberSources.cs, RM_EmberKernel.cs; Source/Game/Fire.cs, Comps.cs (the port 343984495194)",
+      "proof": "offline green; live judged beside the game",
+      "note": "Locked on his event OWNER:1797374280916451891 after his look of 11:00 AM PST 2026-12-15 approved the ember mock-ups.",
+      "proof_note": "Offline: T_EMBER_LOOK_OFFLINE (EmberLookTests.cs: sources, indoors, glow and catch flare, truthful landings, no jump) and T_EMBER_MOVES_SMOOTHLY. Live: sc_ember_look, the look save staged by northstar/ember_look.py and judged beside the game (judge_beside.py, scene ember_look)."
     }
   ],
   "asks": [
