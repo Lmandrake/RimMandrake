@@ -548,6 +548,30 @@ class ScanTests(unittest.TestCase):
             self.assertIn('cells from bay burn', camp)
             self.assertNotIn('bay', other)
 
+    def test_permanent_condition_of_a_map_with_no_bay_is_no_interferer(self):
+        """RM_Range_Ignition (ArchSmall, 2026-12-15): TheRot's biome re-applies RM_SheenExposureLock (permanent) on the
+        home map that stage_map keeps for the colonists; the bays stand on the stage map. 'End the condition before the
+        save' cannot hold (ended, saved, scanned: it was back), and a map condition acts only on its own map; the null
+        run ticks every map. The same condition on a bay's map, or a scan with no bays known, stays an interferer."""
+        cond = ('<gameConditionManager><activeConditions><li Class="X"><def>RM_SheenExposureLock</def><duration>-1</duration>'
+                '<permanent>%s</permanent></li></activeConditions></gameConditionManager>')
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / 'range.rws'
+
+            def scan(home_permanent, bays):
+                maps = ('<li><uniqueID>0</uniqueID>%s</li><li><uniqueID>1</uniqueID>%s</li>'
+                        % (cond % home_permanent, cond % 'True'))
+                f.write_text('<savegame><game><currentMapIndex>1</currentMapIndex><maps>' + maps
+                             + '</maps></game></savegame>')
+                return save_scan.scan(f, bays=bays, races=RACES)
+
+            bay = [dict(name='stage', map_id=1, rect=[5, 5, 20, 20])]
+            rep = scan('True', bay)
+            self.assertEqual(rep['interferers'], 1)       # the bay's own map still counts
+            self.assertEqual(sum(1 for x in rep['findings'] if x['held']), 1)
+            self.assertEqual(scan('False', bay)['interferers'], 2)   # an ending condition can be ended before the save
+            self.assertEqual(scan('True', None)['interferers'], 2)  # no bays known: nothing is off-stage
+
     def test_unslotted_bay_belongs_to_saved_current_map(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / 'range.rws'
@@ -577,7 +601,7 @@ class ScanTests(unittest.TestCase):
             rep = save_scan.scan(f, bays=bay, races=RACES)
             self.assertEqual(rep['state'], 'READ')
             want = dict(hostile=1, raid=1, manhunter=1, predator=1, wild_animal=1, fire=1, downed=1, needs=2, mood=1,
-                        weather=1, condition=1, incident_pending=1, storyteller=1, pinned_cast=1)
+                        weather=1, condition=1, offstage_condition=0, incident_pending=1, storyteller=1, pinned_cast=1)
             self.assertEqual(rep['counts'], want)
             self.assertEqual(rep['total'], 15)   # rest at 0.99 crosses the tired line in 44,842 ticks, inside one day
             self.assertEqual(rep['interferers'], 8)   # needs, mood, weather, the queue, the storyteller and a pinned cast are held

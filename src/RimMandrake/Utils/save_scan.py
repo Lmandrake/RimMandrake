@@ -10,7 +10,8 @@ storyteller). Each finding names its place and the mitigation our skills name; n
 
 A class marked `held` is one that the quiet profile the range arms on every load holds off (jawa/calm_profile: the
 storyteller switch, the incident queue held aside, a forced Clear weather, the needs hold): it is counted, and it is no
-interferer. Every other finding is an interferer (range_saves reason `interferer`).
+interferer. A permanent map condition of a map that holds no bay (class `offstage_condition`) is counted the same way: a
+map condition acts only on its own map. Every other finding is an interferer (range_saves reason `interferer`).
 """
 import argparse
 import glob
@@ -49,10 +50,15 @@ MITIGATION = {
     'incident_pending': 'the quiet profile holds the incident queue aside (jawa/calm_profile)',
     'storyteller': 'the quiet profile\'s storyteller switch (jawa/calm_profile)',
     'pinned_cast': 'none: the range\'s pen pin (jawa/pen_pin) holds the staged pawn in a long Wait',
+    'offstage_condition': 'none: a permanent condition (its biome re-applies it on load) of a map that holds no bay; a map '
+                          'condition acts on its own map only, and the null run ticks every map',
 }
 HELD = {'needs', 'mood', 'weather', 'incident_pending', 'storyteller', 'pinned_cast'}
+# Counted, and no interferer, though no quiet profile holds it: it cannot reach a bay (RM_Range_Ignition, 2026-12-15: TheRot's
+# RM_SheenExposureLock on the home map stage_map keeps for the colonists; ended, saved and scanned, it was back).
+OFFSTAGE = {'offstage_condition'}
 CLASSES = ['hostile', 'raid', 'manhunter', 'predator', 'wild_animal', 'fire', 'downed', 'needs', 'mood', 'weather',
-           'condition', 'incident_pending', 'storyteller', 'pinned_cast']
+           'condition', 'offstage_condition', 'incident_pending', 'storyteller', 'pinned_cast']
 # A staged pawn the range pins waits under a Wait job of 600000 ticks (jawa/pen_pin; RM_Range_LeaningScrub, 2026-12-14);
 # a Wait of at least a game day is a pin, never a pawn of the map's own life.
 PIN_TICKS = 60000
@@ -189,7 +195,8 @@ def scan(path, bays=None, horizon=HORIZON, races=None):
 
     def add(klass, what, where):
         out['counts'][klass] += 1
-        out['findings'].append(dict(klass=klass, what=what, place=where, held=klass in HELD, mitigation=MITIGATION[klass]))
+        out['findings'].append(dict(klass=klass, what=what, place=where, held=klass in HELD or klass in OFFSTAGE,
+                                    mitigation=MITIGATION[klass]))
 
     factions = {}
     for fac in game.findall('world/factionManager/allFactions/li'):
@@ -226,7 +233,11 @@ def scan(path, bays=None, horizon=HORIZON, races=None):
         if weather and weather != 'Clear':
             add('weather', 'weather %s' % weather, 'map %d (%s)' % (i, name))
         for cond in m.findall('gameConditionManager/activeConditions/li'):
-            add('condition', 'map condition %s' % (cond.findtext('def') or cond.get('Class')), 'map %d (%s)' % (i, name))
+            what = 'map condition %s' % (cond.findtext('def') or cond.get('Class'))
+            if bays and not map_bays and (cond.findtext('permanent') or '').strip() == 'True':
+                add('offstage_condition', what + ' (permanent; this map holds no bay)', 'map %d (%s)' % (i, name))
+            else:
+                add('condition', what, 'map %d (%s)' % (i, name))
         for lord in m.findall('lordManager/lords/li'):
             if lord.findtext('faction') in hostile:
                 add('raid', 'a lord of hostile %s (%s)' % (factions[lord.findtext('faction')]['def_'],
