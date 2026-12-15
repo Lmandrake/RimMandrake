@@ -14995,3 +14995,11 @@ Outcome: CLEAN
 - what: Read all three files whole beside `scene_fake.py`, `rule_enforcement.py`, `selftest_control.py`, and `selftest_detached_helper.py`. `selftest_scene_conversion.py` passed 22 of 22 checks and caught 4 of 4 planted mutants; `TMP` and `RM_SITE_WATCH_DIR` stay isolated. `2026-11-18-pipeline-control-surface/boundary.md` covers 48 of 48 promises, all 10 cited paths exist, and both new brief-off checks pass. `rule_enforcement.py check` and `selftest_rule_enforcement.py` passed with 0 new faults and 0 baseline growth across 262 entries. `style_door.py` reads GREEN. No broken promise, test gap, or wrong line found. Marked all three files clean at `08c17558d8` (`RESULT: 0 left of 2742 matched`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Mon Dec 14 23:58:12 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 6a645e516 -> e80649893`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2650 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2742 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Re-checking `origin/main` after landing PREFLIGHT.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
