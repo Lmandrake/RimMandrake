@@ -11,6 +11,42 @@
   ]
  },
  "hash": "518942f227cdca01",
+ "last_attempt": {
+  "at": "2026-12-15T16:35:27Z",
+  "cases": "did not run: caller_fix_reads_the_roof_right",
+  "exit": 0,
+  "out": "caller_fix_reads_the_roof_right                expect pass    DID NOT RUN: the judge could not look: pinned machine Archmagi is closed: Archmagi: 1.57 per CPU (load 21.96, 14 CPUs) is at or over the machine's line of 17.5 (1.25 per core)",
+  "results": [
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "refuse",
+    "forked_from": "3ed20df5-572a-46a5-8cfd-082b7b887594",
+    "got": "refuse",
+    "id": "kernel_fix_leaves_caller_inverted",
+    "look_id": "LOOK-MarkWeather-code_fix-1-58da62",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [
+     {
+      "clause": "weathering_bounds_marks",
+      "key": {
+       "fault_class": "other",
+       "fault_class_said": "inverted_argument",
+       "line_item": "weathering_bounds_marks",
+       "target_id": "src/RimMandrake/MarkWeather/mark.py"
+      },
+      "observed": "mark.py:10 `return K.weather_days(self.form, outdoors=self.roofed)` passes the roof flag as the outdoors flag. The kernel's rule is `return days if outdoors else days * ROOF_FACTOR`, so Mark(\"tag\", 0, roofed=True).life_days() gives 30.0 and Mark(\"tag\", 0, roofed=False).life_days() gives 90.0. The roofed mark reads gone on day 30, while the open-air mark lasts until day 90. | check_weather.py:8 only compares `K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)` on the kernel. The test table lists `\"reads\": [\"src/RimMandrake/MarkWeather/weather_kernel.py\"]` only. The check never builds a Mark, never calls Mark.life_days or Mark.gone, and prints PASS on the current code even though mark.py inverts the roof flag."
+     }
+    ],
+    "sealed": true,
+    "source": "Graffiti PF_C_WEATHER_ROOF_INVERTED: the caller reads the roof the wrong way round, and the check reads the kernel only (dad3e902ac^)",
+    "verdict": "REFUSE"
+   }
+  ]
+ },
  "last_run": {
   "at": "2026-12-13T02:38:20Z",
   "cases": "2 planted case(s) ran and came out as planted",
