@@ -350,6 +350,24 @@ def test_a_scene_save_marks_the_quiet_profile_down_until_its_reload_arms_it():
     assert restore_seen == ["mid"] and s4.range_quiet_down is None, (restore_seen, s4.range_quiet_down)
 
 
+def test_failed_multi_map_restore_keeps_the_quiet_profile_down_marker():
+    """The driver needs the save name to report SITE when restoration fails before re-arm."""
+    def fail_restore():
+        raise RuntimeError("multi-map restore failed")
+
+    session = FakeSession()
+    session.range_restore_scene = fail_restore
+    bridge = M.RangeBridge(session, "live")
+    bridge.call("rimworld/save_game", saveName="mid")
+    try:
+        bridge.call("rimworld/load_game_ready", saveName="mid", timeoutMs=240000)
+    except M.Diverged as exc:
+        assert "multi-map restore failed" in str(exc), exc
+    else:
+        raise AssertionError("reload swallowed the multi-map restore failure")
+    assert session.range_quiet_down == "mid", session.range_quiet_down
+
+
 def test_reload_rearms_the_scene_own_pins_not_all():
     """A scene that disturbs time and temperature (range.json `disturbs`) runs with those pins off; its reload re-arms the
     same pins and the same quiet profile, not every pin: re-armed time and temperature pins read (True, True) against the
