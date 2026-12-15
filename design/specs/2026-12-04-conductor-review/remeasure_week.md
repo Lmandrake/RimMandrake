@@ -119,7 +119,7 @@ Step 4 of `summary_and_plan.md` moves machine events out of the window, one clas
 
 | class | state on 2026-12-12 | reading | next |
 |---|---|---|---|
-| the class of each ended run, silent beside the delivery | built 2026-12-05 (`run_end_class.py`); the silent week is complete | `run_end_class.py report` over window C: 712 ends; 164 quiet and not delivered; 64 quiet and delivered; 74 read and not delivered; 410 read and delivered | the Conductor decides which ends leave the window: a part routed to the Conductor on this item (see below) |
+| the class of each ended run, silent beside the delivery | built 2026-12-05 (`run_end_class.py`); the silent week is complete | `run_end_class.py report` over window C: 712 ends; 164 quiet and not delivered; 64 quiet and delivered; 74 read and not delivered; 410 read and delivered | answered: the Conductor keeps both rules (2026-12-12); nothing more is owed (see below) |
 | the Conductor log watcher | moved 2026-12-06 (`33e9fe142d`): a standing watcher in the `run_end_wake.py` Stop hook, not a background command of the window | 177 deliveries in window C, 349k characters | none |
 | the clean-up acts after a Codex or Gemini job | moved, but for direct tickets: a job that ends `done` on an open ticket with no `build_mod` is classed `read` ("still the Conductor's"), and its hand-off record goes to nobody (`handoff_routes.json` row `done-open-ticket`), so the ticket lane and its holds carry the ticket on | 36 such ends on 23 tickets in window C, none delivered; on 2026-12-12, 19 tickets done, 2 blocked by a hold, 1 never started (the Conductor read it), 1 direct ticket open two days after its fix landed (`RIMMANDRAKE_FIX_DIRECTSUN_BAR_SOURCE_NAMES_NO_FILE`) | fixed in this run: a direct ticket's job end writes its line (`whole_jobs.ticket_kind`, promise `a_direct_ticket_job_end_reaches_the_conductor`); the stale reason of the class goes with the first class's decision |
 
@@ -129,7 +129,7 @@ Step 4 of `summary_and_plan.md` moves machine events out of the window, one clas
   is done and the closer could not be read", 1 each of: an item closed by `rm-list-effect.service`, an item dropped
   whose closer could not be read, a `void` end, an OWED end.
 
-## The first class: the decision routed to the Conductor
+## The first class: the decision of the Conductor
 
 The silent week shows the class and the delivery disagree on 138 of 712 ends, and the larger cells follow standing
 rules, not faults:
@@ -142,4 +142,13 @@ rules, not faults:
   ledger note of the clone return, which no reader shows the Conductor. Whether they hold lost work is not read here.
 
 Which of these leave the window is a choice between two goals: a lighter window (step 4) and a Conductor that sees
-the end of every run it launched or left open. That choice is the Conductor's; the part is routed to it on this item.
+the end of every run it launched or left open. That choice was the Conductor's.
+
+The Conductor's answer (2026-12-12 1:20 AM PST): keep both rules unchanged. The end of a run that the Conductor
+launched directly always reaches the window, and a run that ends with work left reaches it under its standing promise.
+A lighter window is not worth an unread end, and nothing more is owed on step 4. So the 64 quiet-but-delivered ends
+are delivered by rule, not by fault, and `run_end_class.py` and `detached_helper.finish` stay as they are.
+
+The leftover bundles keep the reader that they have: the clone return writes a note on the item that names the bundle
+and the restore command (`run_store.Effects.restore_bundle`), and the next run on that item reads the note in its item
+packet. For example, the take run of 2026-12-15 on this item read its own bundle note in its packet.
