@@ -241,10 +241,13 @@ def t_a_starving_or_breaking_pawn_is_a_site_fault():
         quiet = a_run(mod_fail=True, pawns=fed)
         cannot = a_run(mod_fail=True, pawns=blind)
         cannot_break = a_run(mod_fail=True, pawns=break_blind)
-    err = io.StringIO()
-    with contextlib.redirect_stderr(err):
+    with contextlib.redirect_stderr(io.StringIO()) as hungry_err:
         hungry = a_run(mod_fail=True, pawns=starving)
+    with contextlib.redirect_stderr(io.StringIO()) as broken_err:
         broken = a_run(mod_fail=True, pawns=breaking)
+    for err, condition in ((hungry_err, "starving"), (broken_err, "breaking")):
+        lines = [line for line in err.getvalue().splitlines() if "HUNGER" in line]
+        assert len(lines) == 1 and "P1 " + condition in lines[0], lines
     assert quiet["hunger"]["state"] == "READ" and quiet["reading"]["state"] == ST.NO_TEST_FAULT, (quiet["hunger"], quiet["reading"])
     rows = {r["pawn"]: r for r in quiet["hunger"]["pawns"]}
     assert rows["P1"]["food_pct"] == 0.8 and rows["P1"]["break_minor"] == 0.35 and rows["P1"]["breaking"] is False, rows
@@ -253,7 +256,6 @@ def t_a_starving_or_breaking_pawn_is_a_site_fault():
         r = rec["reading"]
         assert r["state"] == ST.TEST_FAULT and r["kind"] == "site", r
         assert [f["key"] for f in r["facts"]] == [key], r["facts"]
-    assert "HUNGER" in err.getvalue() and "P1 starving" in err.getvalue() and "P1 breaking" in err.getvalue(), err.getvalue()
     r = cannot["reading"]
     assert r["state"] == ST.CANNOT_TELL and any(u.startswith("hunger: P1") for u in r["unread"]), r
     rb = cannot_break["reading"]
