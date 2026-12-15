@@ -29,7 +29,12 @@ WALLED_FIRE = (14, 12)
 HUNGRY = (8, 4)
 MEAL = (9, 4)
 HOME_FIRE = (10, 4)
-DUTY_POLL, DUTY_WINDOW = 15, 600
+# The control rows (stepper, walled) read at S1_AT. The hungry watch runs on to DUTY_WINDOW: a meal's nutrition lands only
+# when its 500 ticks of eating end (vanilla IngestibleProperties.baseIngestTicks), and at +600 the colonist was still on
+# Ingest beside the burning home fire (food 0.080 -> 0.076, ArchSmall 2026-12-15). The watch ends at the meal's end, so a
+# passing run plays no tick past the later of the meal and S1_AT; DUTY_WINDOW is three meals: only a colonist that never
+# eats waits it out.
+DUTY_POLL, S1_AT, DUTY_WINDOW = 15, 600, 1500
 FOOD = "needs.food.CurLevelPercentage"
 JOB = "CurJobDef"  # A pawn with no current job returns a measured null.
 
@@ -92,8 +97,8 @@ def _watch_fire_duty(s, rd, initial_food):
             else:
                 order = fire
         if order is not None:
-            if elapsed < DUTY_WINDOW:
-                K.play(s, DUTY_WINDOW - elapsed)
+            if elapsed < S1_AT:
+                K.play(s, S1_AT - elapsed)
                 rd.read("S1.food", "hungry", FOOD)
             break
     rd.put("hungry.ate_before_duty", order if order is not None else K.ok(False))

@@ -489,6 +489,51 @@ class ReadingRegressions(unittest.TestCase):
                              "blind_on_open.t1.outkind.BlindSmoke": 0.0})
         self.assertEqual(verdict(dead), "FAIL")
 
+    def test_fire_sense_a_meal_still_being_eaten_is_not_read_as_no_meal(self):
+        """Ignition range, ArchSmall 2026-12-15 (rehearse4): the hungry colonist was on Ingest with the home fire burning
+        when the 600-tick watch closed, food 0.080 -> 0.076; nutrition lands only when the 500-tick meal ends (vanilla
+        IngestibleProperties.baseIngestTicks). The watch waits for the meal to end; the control rows still read at +600,
+        and no tick is played past the later of the meal and +600. Fire duty first still reads no meal first."""
+        import sc_fire_sense as fs
+        from unittest import mock
+
+        def run(first_job_at, eat_from, eat_done):
+            clock = {"t": 0}
+            got = {}
+
+            def play(_s, n):
+                clock["t"] += n
+
+            class Rd(object):
+                def read(self, key, who, path):
+                    t = clock["t"]
+                    if path == fs.FOOD:
+                        v = 0.95 if t >= eat_done else 0.08 - t / 150000.0
+                    else:
+                        v = first_job_at[1] if first_job_at[0] <= t < eat_from else ("Ingest" if t >= eat_from else "Wait")
+                    got[key] = {"state": K.OK, "v": v}
+                    return got[key]
+
+                def map_field(self, key, field, at=None):
+                    got[key] = {"state": K.OK, "v": True}
+                    return got[key]
+
+                def put(self, key, reading):
+                    got[key] = reading
+
+            rd = Rd()
+            with mock.patch.object(fs.K, "play", play):
+                fs._watch_fire_duty(None, rd, rd.read("t0.food", "hungry", fs.FOOD))
+            return got, clock["t"]
+
+        got, played = run((10 ** 9, "Wait"), 150, 700)
+        self.assertIs(got["hungry.ate_before_duty"]["v"], True)
+        self.assertGreater(got["S1.food"]["v"], 0.5)
+        self.assertLessEqual(played, 700 + fs.DUTY_POLL)
+        got, played = run((100, "BeatFire"), 400, 900)
+        self.assertIs(got["hungry.ate_before_duty"]["v"], False)
+        self.assertGreaterEqual(played, 600)
+
     def test_fire_edge_ember_does_not_excuse_spread_across_the_bare_break(self):
         import sc_fire_edge as fe
 
