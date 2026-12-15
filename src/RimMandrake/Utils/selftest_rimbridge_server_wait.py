@@ -91,7 +91,7 @@ def t_the_call_covers_the_servers_own_wait():
     t, _, _ = probe("jawa/pawn_flight", {"pawnId": "a"})
     check(t is not None and t >= 60 + 30, "pawn_flight's default 60 s wait is covered (%s)" % t)
     t, _, _ = probe("jawa/artboard_capture", {"timeoutMs": 500000})
-    check(t is not None and 120 + 30 <= t < 200, "artboard_capture: the server's 120000 ms clamp bounds the stretch (%s)" % t)
+    check(t == 120 + 30, "artboard_capture: the server's 120000 ms clamp bounds the stretch (%s)" % t)
     t, _, after = probe("jawa/run_scenes", {"timeoutMs": 500000})
     check(t is not None and t >= 500 + 30 and after == 30.0,
           "run_scenes: a 500 s wait gets another 30 s for the call (%s), 30 s after (%s)" % (t, after))

@@ -265,6 +265,15 @@ def t_a_starving_or_breaking_pawn_is_a_site_fault():
     assert [r["pawn"] for r in fed_by_calm["hunger"]["pawns"]] == ["C1"], fed_by_calm["hunger"]
     assert fed_by_calm["hunger"]["pawns"][0]["starving"] is False, fed_by_calm["hunger"]
     assert not any(f["key"].startswith("hunger:") for f in fed_by_calm["reading"]["facts"]), fed_by_calm["reading"]
+    # A break-line reply through the bridge hook alone must also reach the site reading.
+    CLOCK[0] = 5502.0
+    with contextlib.redirect_stderr(io.StringIO()):
+        ST.begin("sc_break_from_hook", port=PORT)
+        feed([("jawa/pawn_break_thresholds", {"pawn": "P1"}, True, 5502.0, 5502.1, break_reply(0.2), None)])
+        CLOCK[0] = 5503.0
+        with open(ST.end()) as f:
+            reading = json.load(f)["reading"]
+    assert "hunger:breaking:P1" in [fact["key"] for fact in reading["facts"]], reading
     # a run that names no pawn has no hunger fact to need: UNREAD in the record, not a reason for CANNOT TELL
     with contextlib.redirect_stderr(io.StringIO()):
         plain = a_run(mod_fail=True)
