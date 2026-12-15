@@ -7,6 +7,8 @@ proof_all.py runs this as the "scenes" block. One site, west of everything else,
 """
 import time
 
+import standing
+
 SC0 = (14, 165)                    # its own plot: the matrix REGION ends at z=112, style at x=98, aerial starts at x=88
 SITE = (SC0[0] - 2, SC0[1] - 2, 66, 40)
 SC_ALIKE_MIN_CELLS = 3             # SC_no_two_cords_alike judges length classes of 3 cells and up (owner, by card 2026-11-13)
@@ -851,15 +853,19 @@ def switch_off_ends(B, V, rows):
     flicked off, no strand end within 1.5 cells of the switch (GSS probe ends:), and endkind: over the site finds no cut end there; the strands
     at the switch are the same pieces on and off. Rows: SWITCH_OFF_ROWS."""
     x, z = SC0
-    _site(B, V)
     sw = (x + 10, z + 5)
-    B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (x + 2, z + 4), faction="player", wipeExisting=False)
-    B.call("jawa/build_batch", ops="PowerSwitch:%d,%d,0" % sw, faction="player", wipeExisting=False)
-    B.call("jawa/build_batch", ops="StandingLamp:%d,%d" % (x + 18, z + 6), faction="player", wipeExisting=False)
-    run = _line(x + 3, z + 5, x + 9, z + 5) + _line(x + 11, z + 5, x + 18, z + 5)
-    B.call("jawa/build_batch", ops=V.ops("PowerConduit", run), faction="player", wipeExisting=False)
-    B.ticks(3)
-    _fill(B, (x, z, 20, 10))
+
+    def stage():
+        _site(B, V)
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (x + 2, z + 4), faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops="PowerSwitch:%d,%d,0" % sw, faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops="StandingLamp:%d,%d" % (x + 18, z + 6), faction="player", wipeExisting=False)
+        run = _line(x + 3, z + 5, x + 9, z + 5) + _line(x + 11, z + 5, x + 18, z + 5)
+        B.call("jawa/build_batch", ops=V.ops("PowerConduit", run), faction="player", wipeExisting=False)
+        B.ticks(3)
+        _fill(B, (x, z, 20, 10))
+    if not standing.stand(B, V, rows, "switch_off_ends", stage):
+        return
     near = "%d.5,%d.5,1.5" % sw
 
     def read():
@@ -900,15 +906,19 @@ def switch_light(B, V, rows):
     green; flick open -> red (power on the W side); W empty while open -> dark; E full, W empty, open -> red (the far side); setting
     switchLight off -> dark, then restored. Rows: SWITCH_LIGHT_ROWS."""
     x, z = SC0
-    _site(B, V)
     sw = (x + 10, z + 5)
     bw, be = (x + 2, z + 4), (x + 19, z + 4)
-    B.call("jawa/build_batch", ops="Battery:%d,%d,0" % bw, faction="player", wipeExisting=False)
-    B.call("jawa/build_batch", ops="Battery:%d,%d,0" % be, faction="player", wipeExisting=False)
-    B.call("jawa/build_batch", ops="PowerSwitch:%d,%d,0" % sw, faction="player", wipeExisting=False)
-    run = _line(x + 3, z + 5, x + 9, z + 5) + _line(x + 11, z + 5, x + 18, z + 5)
-    B.call("jawa/build_batch", ops=V.ops("PowerConduit", run), faction="player", wipeExisting=False)
-    B.ticks(3)
+
+    def stage():
+        _site(B, V)
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0" % bw, faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0" % be, faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops="PowerSwitch:%d,%d,0" % sw, faction="player", wipeExisting=False)
+        run = _line(x + 3, z + 5, x + 9, z + 5) + _line(x + 11, z + 5, x + 18, z + 5)
+        B.call("jawa/build_batch", ops=V.ops("PowerConduit", run), faction="player", wipeExisting=False)
+        B.ticks(3)
+    if not standing.stand(B, V, rows, "switch_light", stage):
+        return
 
     def bat(at, how):
         return B.probe("battery:%d,%d=%s" % (at[0], at[1], how))
@@ -959,9 +969,13 @@ def pole_icons_loaded(B, V, rows, player_log):
         V.row(rows, "SC_pole_icons_main_thread_log", "UNMEASURED" if not loaded else ("PASS" if not bad else "FAIL"),
               "HARNESS" if not loaded else "MOD", {"log": player_log, "lines": bad[:4], "modInLog": loaded})
     x, z = SC0
-    _site(B, V)
-    B.call("jawa/build_batch", ops="RM_AerialMast:%d,%d" % (x + 4, z + 4), faction="player", wipeExisting=False)
-    B.ticks(2)
+
+    def stage():
+        _site(B, V)
+        B.call("jawa/build_batch", ops="RM_AerialMast:%d,%d" % (x + 4, z + 4), faction="player", wipeExisting=False)
+        B.ticks(2)
+    if not standing.stand(B, V, rows, "pole_icons", stage):
+        return
     r = B.ap("icons")
     ok = bool(r.get("success")) and r.get("link") is True and r.get("unlink") is True
     V.row(rows, "SC_pole_icons_loaded", "PASS" if ok else "FAIL", "MOD", r)
@@ -972,11 +986,15 @@ def pole_south_of_tree(B, V, rows, log):
     a cell south. The mast prints on the common layer (AerialProbe drawlayer: BuildingOnTop), and a capture at play zoom is kept for the judge:
     the first mast drawn over the northern tree's trunk, the second behind the southern tree's canopy. Rows: POLE_SOUTH_ROWS."""
     x, z = SC0
-    _site(B, V)
     m1, m2 = (x + 6, z + 4), (x + 14, z + 6)
-    B.call("jawa/build_batch", ops="RM_AerialMast:%d,%d;RM_AerialMast:%d,%d" % (m1 + m2), faction="player", wipeExisting=False)
-    B.call("jawa/set_plants", ops="Plant_TreeOak:%d,%d,1,1;Plant_TreeOak:%d,%d,1,1" % (m1[0], m1[1] + 1, m2[0], m2[1] - 1), growth=1.0, density=1.0)
-    B.ticks(2)
+
+    def stage():
+        _site(B, V)
+        B.call("jawa/build_batch", ops="RM_AerialMast:%d,%d;RM_AerialMast:%d,%d" % (m1 + m2), faction="player", wipeExisting=False)
+        B.call("jawa/set_plants", ops="Plant_TreeOak:%d,%d,1,1;Plant_TreeOak:%d,%d,1,1" % (m1[0], m1[1] + 1, m2[0], m2[1] - 1), growth=1.0, density=1.0)
+        B.ticks(2)
+    if not standing.stand(B, V, rows, "pole_south_of_tree", stage):
+        return
     lay = [B.ap("drawlayer:%d,%d" % m) for m in (m1, m2)]
     ok = all(r.get("success") and r.get("layer") == "BuildingOnTop" for r in lay)
     V.row(rows, "SC_pole_prints_on_common_layer", "PASS" if ok else "FAIL", "MOD", {"reads": lay})
@@ -992,12 +1010,16 @@ def no_roof_over_pole(B, V, rows):
     room cell takes the area, and a roof forced over the cell (jawa/set_roof_batch, as a debug action) still cuts the mast's span (Roofed).
     Rows: NO_ROOF_ROWS."""
     x, z = SC0
-    _site(B, V)
     room = (x + 4, z + 2, x + 12, z + 9)
     mast, out = (x + 8, z + 5), (x + 20, z + 5)
-    B.call("jawa/build_batch", ops=V.ops("Wall", V.perimeter(*room)), stuff="Steel", faction="player", wipeExisting=False)
-    B.call("jawa/build_batch", ops="RM_AerialMast:%d,%d;RM_AerialMast:%d,%d" % (mast + out), faction="player", wipeExisting=False)
-    B.ticks(3)
+
+    def stage():
+        _site(B, V)
+        B.call("jawa/build_batch", ops=V.ops("Wall", V.perimeter(*room)), stuff="Steel", faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops="RM_AerialMast:%d,%d;RM_AerialMast:%d,%d" % (mast + out), faction="player", wipeExisting=False)
+        B.ticks(3)
+    if not standing.stand(B, V, rows, "no_roof_over_pole", stage):
+        return
     g = B.ap("roofgate:%d,%d" % mast)
     named = bool(g.get("mast")) and g.get("mast", "").lower() in (g.get("reason") or "").lower()
     V.row(rows, "SC_roof_designator_refuses_pole_cell", "PASS" if g.get("success") and g.get("accepted") is False and named else "FAIL", "MOD", g)
@@ -1057,18 +1079,22 @@ def restyle_whole_line(B, V, rows):
     bracket and a cord must each repaint every piece and the lamp; the span cut, All connected on leg B leaves leg A as it was.
     The FlowWorks half ("a FlowWorks item keeps its own look") is decided offline (T_LINE_RESTYLE_OFFLINE). Rows: RESTYLE_LINE_ROWS."""
     x, z = SC0
-    _site(B, V)
     leg_a = _line(x + 2, z + 4, x + 8, z + 4) + _line(x + 10, z + 4, x + 12, z + 4)
     sw, ma, mb, br = (x + 9, z + 4), (x + 13, z + 4), (x + 22, z + 4), (x + 27, z + 4)
     leg_b = _line(x + 23, z + 4, x + 26, z + 4)
     lamp = (x + 5, z + 5)
-    B.call("jawa/build_batch", ops=V.ops("Wall", [(br[0], br[1] + 1)]), stuff="Steel", faction="player", wipeExisting=False)
-    B.call("jawa/build_batch", ops=V.ops("PowerConduit", leg_a + leg_b), faction="player", wipeExisting=False)
-    B.call("jawa/build_batch", ops="PowerSwitch:%d,%d,0;RM_AerialMast:%d,%d;RM_AerialMast:%d,%d;RM_AerialWallBracket:%d,%d,0" % (sw + ma + mb + br),
-           faction="player", wipeExisting=False)
-    B.call("jawa/map_commit")
-    B.ap("cplace:StandingLamp:Industrial:%d,%d:god" % lamp)
-    B.ticks(3)
+
+    def stage():
+        _site(B, V)
+        B.call("jawa/build_batch", ops=V.ops("Wall", [(br[0], br[1] + 1)]), stuff="Steel", faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops=V.ops("PowerConduit", leg_a + leg_b), faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops="PowerSwitch:%d,%d,0;RM_AerialMast:%d,%d;RM_AerialMast:%d,%d;RM_AerialWallBracket:%d,%d,0" % (sw + ma + mb + br),
+               faction="player", wipeExisting=False)
+        B.call("jawa/map_commit")
+        B.ap("cplace:StandingLamp:Industrial:%d,%d:god" % lamp)
+        B.ticks(3)
+    if not standing.stand(B, V, rows, "restyle_whole_line", stage):
+        return
     rect = (x, z, 32, 10)
     r0, mem, _ = _styles(B, rect)
     ids = {c: m.get("id") for c, m in mem.items()}
@@ -1137,16 +1163,20 @@ def look_menu_icons(B, V, rows, log):
     is the look icon (UI/Looks/<Look>) of the look its label names. The All connected menu is opened on screen and captured for the judge.
     Rows: LOOK_ICON_ROWS."""
     x, z = SC0
-    _site(B, V)
     cord = _line(x + 2, z + 4, x + 6, z + 4) + _line(x + 8, z + 4, x + 12, z + 4)
     sw, mast, lamp, wl = (x + 7, z + 4), (x + 13, z + 4), (x + 4, z + 5), (x + 10, z + 5)
-    B.call("jawa/build_batch", ops=V.ops("Wall", [(wl[0], wl[1] + 1)]), stuff="Steel", faction="player", wipeExisting=False)
-    B.call("jawa/build_batch", ops=V.ops("PowerConduit", cord) + ";PowerSwitch:%d,%d,0;RM_AerialMast:%d,%d" % (sw + mast),
-           faction="player", wipeExisting=False)
-    B.call("jawa/map_commit")
-    B.ap("cplace:StandingLamp:Modern:%d,%d:god" % lamp)
-    B.ap("cplace:WallLamp:Industrial:%d,%d:god" % wl)
-    B.ticks(3)
+
+    def stage():
+        _site(B, V)
+        B.call("jawa/build_batch", ops=V.ops("Wall", [(wl[0], wl[1] + 1)]), stuff="Steel", faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops=V.ops("PowerConduit", cord) + ";PowerSwitch:%d,%d,0;RM_AerialMast:%d,%d" % (sw + mast),
+               faction="player", wipeExisting=False)
+        B.call("jawa/map_commit")
+        B.ap("cplace:StandingLamp:Modern:%d,%d:god" % lamp)
+        B.ap("cplace:WallLamp:Industrial:%d,%d:god" % wl)
+        B.ticks(3)
+    if not standing.stand(B, V, rows, "look_menu_icons", stage):
+        return
     menus = {name: B.ap("clookicons:%d,%d" % at) for name, at in (("cord", cord[0]), ("switch", sw), ("pole", mast),
                                                                     ("standing lamp", lamp), ("wall lamp", wl))}
     blind = [k for k, r in menus.items() if not r.get("success")]

@@ -1,0 +1,488 @@
+{
+ "schema": 1,
+ "mod": "GimmeSomeSlack",
+ "doc": "What each Gimme Some Slack scene's standing save GSS_STAND_<scene> holds (keeper_check.py; northstar/standing.py reads the same rows before it skips a build). Cast: the calm site's colonists (these scenes have no pawn of their own until they act).",
+ "scenes": {
+  "switch_off_ends": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "Battery",
+     "count": 1
+    },
+    {
+     "def": "PowerSwitch",
+     "count": 1
+    },
+    {
+     "def": "StandingLamp",
+     "count": 1
+    },
+    {
+     "def": "PowerConduit",
+     "count": 15
+    }
+   ],
+   "rect": [
+    12,
+    163,
+    66,
+    40
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "scene_rows.switch_off_ends stage"
+  },
+  "switch_light": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "Battery",
+     "count": 2
+    },
+    {
+     "def": "PowerSwitch",
+     "count": 1
+    },
+    {
+     "def": "PowerConduit",
+     "count": 15
+    }
+   ],
+   "rect": [
+    12,
+    163,
+    66,
+    40
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "scene_rows.switch_light stage"
+  },
+  "pole_icons": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "RM_AerialMast",
+     "count": 1
+    }
+   ],
+   "rect": [
+    12,
+    163,
+    66,
+    40
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "scene_rows.pole_icons_loaded stage"
+  },
+  "pole_south_of_tree": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "RM_AerialMast",
+     "count": 2
+    },
+    {
+     "def": "Plant_TreeOak",
+     "count": 2
+    }
+   ],
+   "rect": [
+    12,
+    163,
+    66,
+    40
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "scene_rows.pole_south_of_tree stage"
+  },
+  "no_roof_over_pole": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "Wall",
+     "count": 30
+    },
+    {
+     "def": "RM_AerialMast",
+     "count": 2
+    }
+   ],
+   "rect": [
+    12,
+    163,
+    66,
+    40
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "scene_rows.no_roof_over_pole stage"
+  },
+  "restyle_whole_line": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "Wall",
+     "count": 1
+    },
+    {
+     "def": "PowerConduit",
+     "count": 14
+    },
+    {
+     "def": "PowerSwitch",
+     "count": 1
+    },
+    {
+     "def": "RM_AerialMast",
+     "count": 2
+    },
+    {
+     "def": "RM_AerialWallBracket",
+     "count": 1
+    },
+    {
+     "def": "StandingLamp",
+     "count": 1
+    }
+   ],
+   "rect": [
+    12,
+    163,
+    66,
+    40
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "scene_rows.restyle_whole_line stage"
+  },
+  "look_menu_icons": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "Wall",
+     "count": 1
+    },
+    {
+     "def": "PowerConduit",
+     "count": 10
+    },
+    {
+     "def": "PowerSwitch",
+     "count": 1
+    },
+    {
+     "def": "RM_AerialMast",
+     "count": 1
+    },
+    {
+     "def": "StandingLamp",
+     "count": 1
+    },
+    {
+     "def": "WallLamp",
+     "count": 1
+    }
+   ],
+   "rect": [
+    12,
+    163,
+    66,
+    40
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "scene_rows.look_menu_icons stage"
+  },
+  "fallen_wire_curve": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "Wall",
+     "count": 7
+    },
+    {
+     "def": "Battery",
+     "count": 1
+    },
+    {
+     "def": "RM_AerialMast",
+     "count": 3
+    }
+   ],
+   "rect": [
+    88,
+    170,
+    46,
+    32
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "validation_aerial.FW_fallen_wire_curves_on_open_ground stage"
+  },
+  "wire_jobs": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "Battery",
+     "count": 1
+    },
+    {
+     "def": "RM_AerialMast",
+     "count": 3
+    }
+   ],
+   "rect": [
+    88,
+    172,
+    36,
+    24
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "validation_aerial.WJ1_link_unlink_retract_jobs stage"
+  },
+  "zap_bodies": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "Battery",
+     "count": 1
+    },
+    {
+     "def": "RM_AerialMast",
+     "count": 2
+    }
+   ],
+   "rect": [
+    88,
+    170,
+    46,
+    32
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "validation_aerial.ZB1_zap_bodies_and_messages stage"
+  },
+  "ignition_wind": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "RM_AerialMast",
+     "count": 2
+    }
+   ],
+   "rect": [
+    88,
+    172,
+    28,
+    24
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "validation_aerial.IW1_wires_lean_with_ignition_wind stage (joint list with Ignition)"
+  },
+  "electrified_liquid": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "Battery",
+     "count": 3
+    },
+    {
+     "def": "PowerSwitch",
+     "count": 1
+    },
+    {
+     "def": "RM_AerialMast",
+     "count": 6
+    }
+   ],
+   "rect": [
+    88,
+    170,
+    44,
+    30
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "validation_aerial.EL1_live_wire_in_water_and_sea stage"
+  },
+  "shock_floor": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "Battery",
+     "count": 1
+    },
+    {
+     "def": "PowerConduit",
+     "count": 1
+    },
+    {
+     "def": "PowerSwitch",
+     "count": 1
+    },
+    {
+     "def": "RM_ShockFloor",
+     "count": 4
+    }
+   ],
+   "rect": [
+    88,
+    172,
+    30,
+    20
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "validation_aerial.SF1_shock_floor_live_and_dead stage"
+  }
+ }
+}

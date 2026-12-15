@@ -2689,7 +2689,13 @@ def main(argv=None):
     ap.add_argument("--scene", default=None, metavar="ENTRY", help="run one self-built 0.1.1 scene live (%s)" % ", ".join(ONE_SCENES))
     ap.add_argument("--phase", default=None, choices=("stage", "finish"),
                     help="with --scene %s: stage = up to the line's restyle (seal line_industrial then), finish = the rest" % ", ".join(PHASED_SCENES))
+    ap.add_argument("--standing", action="store_true",
+                    help="with --scene: load the scene's standing save GSS_STAND_<scene> instead of building its site (northstar/standing.py)")
+    ap.add_argument("--make-standing", action="store_true",
+                    help="with --scene: build the site on the map in hand (load the calm site first) and save it as GSS_STAND_<scene>")
     a = ap.parse_args(argv)
+    if a.standing or a.make_standing:
+        os.environ["GSS_STANDING"] = "use" if a.standing else "make"
     if a.scene:
         return run_one_scene(a.scene, a.out, a.phase)
     if a.scenes_from:

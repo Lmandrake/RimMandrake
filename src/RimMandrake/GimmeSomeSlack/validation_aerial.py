@@ -687,19 +687,23 @@ def FW_fallen_wire_curves_on_open_ground(B, rows, shots=True):
     base = max([e.get("Sequence") or 0 for e in lg0] or [0])
     B.ap("defaults")
     site = (AX0 - 2, AZ0 - 10, 46, 32)
-    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
-    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
-    B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
-    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
     m1, m2, m3 = (AX0 + 2, AZ0 + 5), (AX0 + 14, AZ0 + 5), (AX0 + 26, AZ0 + 5)
     wall = [(AX0 + 6, z) for z in range(AZ0 + 2, AZ0 + 9)]
-    B.call("jawa/build_batch", ops=V.ops("Wall", wall), stuff="Steel", faction="player")
-    B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (AX0 + 1, AZ0 + 5), faction="player")
-    B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [m1, m2, m3]), faction="player", wipeExisting=False)
-    B.call("jawa/map_commit")
-    for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,1,2" % (AX0 + 1, AZ0 + 5), limit=3).get("things") or []:
-        B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
-    B.ticks(4)
+
+    def stage():
+        B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+        B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
+        B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
+        B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
+        B.call("jawa/build_batch", ops=V.ops("Wall", wall), stuff="Steel", faction="player")
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (AX0 + 1, AZ0 + 5), faction="player")
+        B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [m1, m2, m3]), faction="player", wipeExisting=False)
+        B.call("jawa/map_commit")
+        for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,1,2" % (AX0 + 1, AZ0 + 5), limit=3).get("things") or []:
+            B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
+        B.ticks(4)
+    if not _standing().stand(B, V, rows, "fallen_wire_curve", stage):
+        return
     c0 = B.ap("census")
     ab = anchors_by_pos(c0)
     if not all(m in ab for m in (m1, m2, m3)):
@@ -2363,17 +2367,21 @@ def WJ1_link_unlink_retract_jobs(B, rows):
     B.ap("set:autoLink=false")
     B.ap("set:wireWorkIsJob=true")
     site = (AX0 - 2, AZ0 - 8, 36, 24)
-    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
-    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
-    B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
-    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
     p1, p2, p3 = (AX0 + 2, AZ0 + 4), (AX0 + 12, AZ0 + 4), (AX0 + 22, AZ0 + 4)
-    B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (AX0 + 1, AZ0 + 4), faction="player")
-    B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [p1, p2, p3]), faction="player", wipeExisting=False)
-    B.call("jawa/map_commit")
-    for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,1,2" % (AX0 + 1, AZ0 + 4), limit=3).get("things") or []:
-        B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
-    B.ticks(4)
+
+    def stage():
+        B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+        B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
+        B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
+        B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (AX0 + 1, AZ0 + 4), faction="player")
+        B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [p1, p2, p3]), faction="player", wipeExisting=False)
+        B.call("jawa/map_commit")
+        for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,1,2" % (AX0 + 1, AZ0 + 4), limit=3).get("things") or []:
+            B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
+        B.ticks(4)
+    if not _standing().stand(B, V, rows, "wire_jobs", stage):
+        return
     ab = anchors_by_pos(B.ap("census"))
     if not all(m in ab for m in (p1, p2, p3)):
         V.row(rows, "WJ1_staged", "UNMEASURED", "SITE", {"anchors": sorted(ab), "want": [p1, p2, p3]})
@@ -2551,27 +2559,31 @@ def EL1_live_wire_in_water_and_sea(B, rows):
     B.ap("set:shockOn=true")
     B.ap("set:electrifiedLiquidEnabled=true")
     site = (AX0 - 2, AZ0 - 10, 44, 30)
-    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
-    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
-    B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
-    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
-    # Strip 1: fresh water (WaterShallow), Strip 2: salt water (WaterOceanShallow), Strip 3: soil + Filth_Fuel control
     fresh_z, sea_z, fuel_z = AZ0 + 2, AZ0 + 10, AZ0 + 16
-    # each strip three rows deep (z - 1 .. z + 1): a cut wire's seeded wander lays its live tips a row off the mast's line,
-    # and a one-row strip left every live tip on dry ground in 2 of 8 runs (ArchSmall, visit 1 of 0.4.0, 2026-12-10:
-    # tips on rows 181 and 183 beside water on row 182; the mod then rightly electrified nothing)
-    B.call("jawa/set_terrain_batch", ops="WaterShallow:%d,%d,14,3;WaterOceanShallow:%d,%d,16,3" % (AX0 + 4, fresh_z - 1, AX0 + 4, sea_z - 1))
-    B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerSwitch:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
-        AX0 + 1, fresh_z, AX0 + 2, fresh_z, AX0 + 3, fresh_z, AX0 + 9, fresh_z), faction="player")
-    B.call("jawa/build_batch", ops="Battery:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
-        AX0 + 2, sea_z, AX0 + 3, sea_z, AX0 + 9, sea_z), faction="player", wipeExisting=False)
-    B.call("jawa/build_batch", ops="Battery:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
-        AX0 + 2, fuel_z, AX0 + 3, fuel_z, AX0 + 9, fuel_z), faction="player", wipeExisting=False)
-    B.call("jawa/map_commit")
-    for bz in (fresh_z, sea_z, fuel_z):
-        for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % (AX0 + 1, bz), limit=3).get("things") or []:
-            B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
-    B.ticks(4)
+
+    def stage():
+        B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+        B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
+        B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
+        B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
+        # Strip 1: fresh water (WaterShallow), Strip 2: salt water (WaterOceanShallow), Strip 3: soil + Filth_Fuel control
+        # each strip three rows deep (z - 1 .. z + 1): a cut wire's seeded wander lays its live tips a row off the mast's line,
+        # and a one-row strip left every live tip on dry ground in 2 of 8 runs (ArchSmall, visit 1 of 0.4.0, 2026-12-10:
+        # tips on rows 181 and 183 beside water on row 182; the mod then rightly electrified nothing)
+        B.call("jawa/set_terrain_batch", ops="WaterShallow:%d,%d,14,3;WaterOceanShallow:%d,%d,16,3" % (AX0 + 4, fresh_z - 1, AX0 + 4, sea_z - 1))
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerSwitch:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
+            AX0 + 1, fresh_z, AX0 + 2, fresh_z, AX0 + 3, fresh_z, AX0 + 9, fresh_z), faction="player")
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
+            AX0 + 2, sea_z, AX0 + 3, sea_z, AX0 + 9, sea_z), faction="player", wipeExisting=False)
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0;RM_AerialMast:%d,%d,0;RM_AerialMast:%d,%d,0" % (
+            AX0 + 2, fuel_z, AX0 + 3, fuel_z, AX0 + 9, fuel_z), faction="player", wipeExisting=False)
+        B.call("jawa/map_commit")
+        for bz in (fresh_z, sea_z, fuel_z):
+            for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % (AX0 + 1, bz), limit=3).get("things") or []:
+                B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
+        B.ticks(4)
+    if not _standing().stand(B, V, rows, "electrified_liquid", stage):
+        return
     ab = anchors_by_pos(B.ap("census"))
     pairs = [((AX0 + 3, fresh_z), (AX0 + 9, fresh_z)), ((AX0 + 3, sea_z), (AX0 + 9, sea_z)), ((AX0 + 3, fuel_z), (AX0 + 9, fuel_z))]
     if not all(p in ab for pair in pairs for p in pair):
@@ -2676,6 +2688,15 @@ def _spawned_or(sp, verdict):
     return verdict, "MOD"
 
 
+def _standing():
+    """northstar/standing.py (the standing saved map of a scene), imported from the mod's northstar folder."""
+    nd = os.path.join(HERE, "northstar")
+    if nd not in sys.path:
+        sys.path.insert(0, nd)
+    import standing
+    return standing
+
+
 def _park_colonists(B, park=(AX0 + 60, AZ0 + 40)):
     """Every standing colonist walks drafted to PARK and stays: a quicktest colonist (or WJ1's undrafted worker) that wanders
     onto a scene's live wire is downed and stops the clock governor (EL1, visit 1 ArchSmall 2026-12-10: Purchy). -> the
@@ -2722,21 +2743,25 @@ def SF1_shock_floor_live_and_dead(B, rows):
     B.ap("set:shockOn=true")
     B.ap("set:shockFloorsEnabled=true")
     site = (AX0 - 2, AZ0 - 8, 30, 20)
-    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
-    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
-    B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
-    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
     bat_pos = (AX0 + 2, AZ0 + 4)
     sw_pos = (AX0 + 4, AZ0 + 4)
     sf_cells = [(AX0 + 5 + i, AZ0 + 4) for i in range(4)]
-    B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerConduit:%d,%d,0;PowerSwitch:%d,%d,0" % (
-        bat_pos[0], bat_pos[1], AX0 + 3, AZ0 + 4, sw_pos[0], sw_pos[1]), faction="player")
-    B.call("jawa/build_batch", ops=V.ops("RM_ShockFloor", sf_cells), faction="player", wipeExisting=False)
-    B.call("jawa/map_commit")
-    bats = B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % bat_pos, limit=3).get("things") or []
-    bat_id = (bats[0].get("id") or bats[0].get("thingId")) if bats else None
-    if bat_id:
-        B.call("jawa/battery_set", thing=bat_id, mode="setPct", value=1.0)
+
+    def stage():
+        B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+        B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
+        B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
+        B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0;PowerConduit:%d,%d,0;PowerSwitch:%d,%d,0" % (
+            bat_pos[0], bat_pos[1], AX0 + 3, AZ0 + 4, sw_pos[0], sw_pos[1]), faction="player")
+        B.call("jawa/build_batch", ops=V.ops("RM_ShockFloor", sf_cells), faction="player", wipeExisting=False)
+        B.call("jawa/map_commit")
+        bats = B.call("jawa/list_things", defName="Battery", rect="%d,%d,2,2" % bat_pos, limit=3).get("things") or []
+        bat_id = (bats[0].get("id") or bats[0].get("thingId")) if bats else None
+        if bat_id:
+            B.call("jawa/battery_set", thing=bat_id, mode="setPct", value=1.0)
+    if not _standing().stand(B, V, rows, "shock_floor", stage):
+        return
     B.ticks(20)
     sf_live = B.ap("shockfloor")
     V.row(rows, "SF1_live_floor_sparks", "PASS" if (sf_live.get("defExists") and sf_live.get("liveCells", 0) >= 4) else "FAIL", "MOD",
@@ -2827,17 +2852,21 @@ def ZB1_zap_bodies_and_messages(B, rows):
     plant = os.environ.get("GSS_PLANT_ZAP", "")
     B.ap("set:shockOn=%s" % ("false" if plant == "shockoff" else "true"))
     site = (AX0 - 2, AZ0 - 10, 46, 32)
-    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
-    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
-    B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
-    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
     m1, m2 = (AX0 + 2, AZ0 + 5), (AX0 + 14, AZ0 + 5)
-    B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (AX0 + 1, AZ0 + 5), faction="player")
-    B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [m1, m2]), faction="player", wipeExisting=False)
-    B.call("jawa/map_commit")
-    for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,1,2" % (AX0 + 1, AZ0 + 5), limit=3).get("things") or []:
-        B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
-    B.ticks(4)
+
+    def stage():
+        B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+        B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
+        B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
+        B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
+        B.call("jawa/build_batch", ops="Battery:%d,%d,0" % (AX0 + 1, AZ0 + 5), faction="player")
+        B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [m1, m2]), faction="player", wipeExisting=False)
+        B.call("jawa/map_commit")
+        for t in B.call("jawa/list_things", defName="Battery", rect="%d,%d,1,2" % (AX0 + 1, AZ0 + 5), limit=3).get("things") or []:
+            B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
+        B.ticks(4)
+    if not _standing().stand(B, V, rows, "zap_bodies", stage):
+        return
     ab = anchors_by_pos(B.ap("census"))
     if m1 in ab and m2 in ab and not any(l.get("other") == ab[m2]["id"] and l.get("state") == "Up" for l in ab[m1].get("links") or []):
         B.ap("link:%d,%d" % (ab[m1]["id"], ab[m2]["id"]))
@@ -2931,14 +2960,18 @@ def IW1_wires_lean_with_ignition_wind(B, rows):
     B.ap("set:wireWorkIsJob=false")
     B.ap("set:sway=Off" if os.environ.get("GSS_PLANT_IW") == "swayoff" else "set:sway=CPU")   # CPU: always sway (WireSwayMode)
     site = (AX0 - 2, AZ0 - 8, 28, 24)
-    B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
-    B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
-    B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
-    B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
     p1, p2 = (AX0 + 2, AZ0), (AX0 + 4, AZ0 + 11)               # bearing atan2(11, 2) = 79.7 deg
-    B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [p1, p2]), faction="player")
-    B.call("jawa/map_commit")
-    B.ticks(4)
+
+    def stage():
+        B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+        B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
+        B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
+        B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
+        B.call("jawa/build_batch", ops=V.ops("RM_AerialMast", [p1, p2]), faction="player")
+        B.call("jawa/map_commit")
+        B.ticks(4)
+    if not _standing().stand(B, V, rows, "ignition_wind", stage):
+        return
     ab = anchors_by_pos(B.ap("census"))
     if p1 not in ab or p2 not in ab:
         V.row(rows, "IW1_staged", "UNMEASURED", "SITE", {"anchors": sorted(ab), "want": [p1, p2]})
@@ -3007,7 +3040,13 @@ def main(argv=None):
                     help="POWER_THEFT A2/A3 in phases sharing one --out (day/stop resume until done)")
     ap.add_argument("--origin", default=None, metavar="X,Z", help="--theft catch: scene origin (default 20,20)")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--standing", action="store_true",
+                    help="load the scene's standing save GSS_STAND_<scene> instead of building its site (northstar/standing.py)")
+    ap.add_argument("--make-standing", action="store_true",
+                    help="build the site on the map in hand (load the calm site first) and save it as GSS_STAND_<scene>")
     a = ap.parse_args(argv)
+    if a.standing or a.make_standing:
+        os.environ["GSS_STANDING"] = "use" if a.standing else "make"
     if a.wire_clicks:
         try:
             origin_x, origin_z = (int(v) for v in (a.origin or "150,150").split(","))
