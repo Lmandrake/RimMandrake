@@ -460,6 +460,19 @@
 - Checked by: `src/RimMandrake/rimflow/bar_rule.py`, `src/RimMandrake/rimflow/coverage_judge.py`, `src/RimMandrake/rimflow/judge_beside.py`, and `src/RimMandrake/rimflow/refusal_contract.py`.
 - Root line: `CLAUDE.md` §The judge refuses flaws, not polish.
 
+## A judge says NO only for the bar's words or a fault a player minds
+
+- **The rule:** a judge says NO (a refusal, a FAIL, a fault) only when (a) the bar's own stated experience is not there, or (b) the evidence shows a fault a player would notice and mind in play. Each NO names which ground it stands on: for (a) it quotes the bar's words that are not met (`bar_quote`), for (b) it says what the player sees (`player_sees`).
+- **A NO on neither ground is a NOTE:** a NO for a thing that no bar states and that no player would mind is recorded as a note and decides nothing. The bar it named passes unless another grounded NO holds it.
+- **Read the bar as a player reads it:** a word of colour or look in a bar names the experience ("green again" means the grass is back). A tint, dusting, shade, style or degree that the bar does not state is not a NO.
+- **A judge's question asks for the experience:** whoever writes a judge's question asks what the bar states ("has grass grown back over most of the patch?"), never a colour, shade or style that the bar does not state, and adds `refusal_grounds.TEXT_FORM` to a free-text question.
+- **The user's close-zoom walk-look standard stands:** a walk-look fault (what the owner would see is wrong at a glance) stands on ground (b) as written (`walk_look.py`).
+- **Programs, not requests:** `src/RimMandrake/rimflow/refusal_grounds.py` reads the grounds. `judge_beside.py` moves a groundless refusal into `notes` (a refusal with no clause or no observation stays a fault of form and is asked again). A free-text picture judge's answer is read by `refusal_grounds.read_text`: a NO without a GROUNDS line reads NOTE, and an answer with no reply line reads UNMEASURED, never FAIL. The program checks the form (a quote that stands in the bar, a player sentence); whether a player would mind is the judge's judgement.
+- **Measured:** the judge verdicts of the seven mods in the Maturation Pipeline over 2026-12-07 to 2026-12-14: `design/RimMandrake/judge_pedantry_scan_2026-12-14.md`. Recorded verdicts are not changed by this rule; the Conductor and the user decide those.
+- Scope: every judge that refuses a mod's bar or check: live judges, blind-round judges, walk-look judges, art judges and free-text picture judges of an in-game visit.
+- Checked by: `src/RimMandrake/rimflow/selftest_refusal_grounds.py`.
+- Root line: `CLAUDE.md` §The judge refuses flaws, not polish.
+
 ## The pipeline proposes a Fable Rescue; it never launches one
 
 - Full text: `src/RimMandrake/rimflow/maturation_rescue.py` §The rule.

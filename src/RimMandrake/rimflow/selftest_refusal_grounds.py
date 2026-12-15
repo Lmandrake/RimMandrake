@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""selftest_refusal_grounds.py - a judge's NO stands only on the bar's words or a fault a player would mind.
+
+Rule: design/RimMandrake/standing_rulings.md §A judge says NO only for the bar's words or a fault a player minds.
+Code: refusal_grounds.py (the reader), judge_beside.normalize_and_classify_verdict (JSON judges), walk_look.read_answer
+(the close-zoom walk look), a visit's rows.py through refusal_grounds.read_text (free-text picture judges).
+Planted cases, no model and no game:
+  - a NO that cites nothing of the bar reads NOTE and decides nothing (the Pyrelands regrow NO of 2026-12-14 verbatim)
+  - a NO that quotes the bar stays NO; a NO whose "quote" is not in the bar reads NOTE
+  - a NO naming what a player sees stays NO
+  - the close-zoom walk-look standard (a real visual fault a player sees) stays a FAULT
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UTILS = os.path.join(os.path.dirname(HERE), "Utils")
+for _p in (HERE, UTILS):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+import refusal_grounds as RG  # noqa: E402
+import judge_beside as JB  # noqa: E402
+import walk_look as WL  # noqa: E402
+
+FAILS = []
+
+
+def check(name, ok, detail=""):
+    print("%s %s%s" % ("ok  " if ok else "FAIL", name, (": " + detail) if detail and not ok else ""))
+    if not ok:
+        FAILS.append(name)
+
+
+# The bar of the Pyrelands regrow check (tree.json grass_carpets_and_regreens, "experience"), cut to its regrow part.
+BAR = ("a burned patch of it visibly re-greens within a few days and is largely green again within about a week at "
+       "the biome's own heat. It must not read as a scar that stays black for a season.")
+# The judge's answer of 2026-12-14 (visit_6/evidence/judges/regrow_v6.txt), word for word.
+REGROW_NO = ("VERDICT: NO / CONFIDENCE: high\nWHY: Most of the patch remains grey and bare, especially across the "
+             "broad center. Green vegetation is concentrated around the edges, with only scattered patches inside.")
+WANT = r"VERDICT:\s*YES"
+
+
+def _ref(clause="grass_carpets_and_regreens", **kw):
+    r = {"clause": clause, "criterion_hash": "h", "evidence": ["evidence/day7.png"],
+         "observed": "the regrown grass is drawn ash-grey", "would_pass": "grass drawn green over the patch",
+         "criterion_verdict": "sound", "criterion_why": "x",
+         "smallest_fix": {"what": "draw it green", "attainable": "yes", "cost": "edit"},
+         "key": {"line_item": clause, "target_id": "t", "fault_class": "wrong value"}}
+    r.update(kw)
+    return r
+
+
+def t_free_text_no_citing_nothing_reads_note():
+    got = RG.read_text(REGROW_NO, WANT, BAR)
+    check("the regrow NO of 2026-12-14 (no grounds) reads NOTE", got["verdict"] == "NOTE", repr(got))
+
+
+def t_free_text_no_quoting_the_bar_stays_no():
+    got = RG.read_text(REGROW_NO + '\nGROUNDS: BAR "largely green again within about a week"', WANT, BAR)
+    check("a NO quoting the bar's words stays FAIL", got["verdict"] == "FAIL" and got["grounds"] == "bar", repr(got))
+    got = RG.read_text(REGROW_NO + '\nGROUNDS: BAR "drawn bright green, never ash-dusted"', WANT, BAR)
+    check("a NO whose quote is not in the bar reads NOTE", got["verdict"] == "NOTE", repr(got))
+    got = RG.read_text(REGROW_NO + '\nGROUNDS: BAR "green"', WANT, BAR)
+    check("a one-word quote reads NOTE", got["verdict"] == "NOTE", repr(got))
+
+
+def t_free_text_player_ground_stays_no():
+    got = RG.read_text("VERDICT: NO\nGROUNDS: PLAYER the grass sprites are missing textures, pink squares over the "
+                       "whole patch", WANT, BAR)
+    check("a NO naming what a player sees stays FAIL", got["verdict"] == "FAIL" and got["grounds"] == "player", repr(got))
+    got = RG.read_text("VERDICT: NO\nGROUNDS: PLAYER grey", WANT, BAR)
+    check("a one-word player ground reads NOTE", got["verdict"] == "NOTE", repr(got))
+
+
+def t_free_text_other_answers():
+    check("a YES reads PASS", RG.read_text("VERDICT: YES / CONFIDENCE: high", WANT, BAR)["verdict"] == "PASS")
+    check("no answer reads UNMEASURED, never FAIL",
+          RG.read_text("(no answer) Traceback: rc 1", WANT, BAR)["verdict"] == "UNMEASURED")
+    check("a choice answer that misses the key stays FAIL",
+          RG.read_text("GRASS: A / CONFIDENCE: high\nWHY: x", r"GRASS:\s*B", BAR)["verdict"] == "FAIL")
+
+
+def t_json_refusal_citing_nothing_reads_note_and_passes():
+    v = {"verdict": "REFUSE", "refusals": [_ref()], "passed": []}
+    out, moved = JB.normalize_and_classify_verdict(v, scope=["grass_carpets_and_regreens"],
+                                                  bars={"grass_carpets_and_regreens": BAR}, kind="live_game")
+    check("a JSON refusal with no grounds leaves refusals", out.get("refusals") == [], repr(out.get("refusals")))
+    check("... and is kept as a note", len(out.get("notes") or []) == 1 and out["notes"][0]["what"], repr(out.get("notes")))
+    check("... and decides nothing: verdict PASS, the bar in passed",
+          out["verdict"] == "PASS" and any(p.get("clause") == "grass_carpets_and_regreens" for p in out["passed"]),
+          repr(out))
+    check("... and the move is listed", any(m.get("to") == "note" for m in moved), repr(moved))
+
+
+def t_json_malformed_refusal_is_left_for_the_re_ask():
+    v = {"verdict": "PASS", "refusals": [{}], "passed": []}
+    out, _ = JB.normalize_and_classify_verdict(v, scope=["grass_carpets_and_regreens"],
+                                              bars={"grass_carpets_and_regreens": BAR}, kind="live_game")
+    check("an empty refusal record stays for validate_verdict (a form fault, never a note)",
+          out.get("refusals") == [{}] and not out.get("notes") and JB.validate_verdict(out, {"criteria": {}}),
+          repr(out))
+
+
+def t_json_refusal_quoting_the_bar_stays_refuse():
+    v = {"verdict": "REFUSE", "refusals": [_ref(grounds="bar", bar_quote="largely green again within about a week")]}
+    out, _ = JB.normalize_and_classify_verdict(v, scope=["grass_carpets_and_regreens"],
+                                              bars={"grass_carpets_and_regreens": BAR}, kind="live_game")
+    check("a JSON refusal quoting the bar stays REFUSE", out["verdict"] == "REFUSE" and len(out["refusals"]) == 1, repr(out))
+    v = {"verdict": "REFUSE", "refusals": [_ref(grounds="bar", bar_quote="drawn green with no ash")]}
+    out, _ = JB.normalize_and_classify_verdict(v, scope=["grass_carpets_and_regreens"],
+                                              bars={"grass_carpets_and_regreens": BAR}, kind="live_game")
+    check("a JSON refusal whose quote is not in the bar is a note", out["verdict"] == "PASS" and not out["refusals"],
+          repr(out))
+
+
+def t_json_player_refusal_stays_and_mixed_keeps_the_real_one():
+    real = _ref(clause="b2", grounds="player", player_sees="the pump draws as a magenta missing-texture square")
+    v = {"verdict": "REFUSE", "refusals": [_ref(), real]}
+    out, _ = JB.normalize_and_classify_verdict(v, scope=["grass_carpets_and_regreens", "b2"],
+                                              bars={"grass_carpets_and_regreens": BAR, "b2": "the pump works"},
+                                              kind="live_game")
+    check("a player-grounded refusal stays REFUSE beside a note", out["verdict"] == "REFUSE"
+          and [r["clause"] for r in out["refusals"]] == ["b2"], repr(out))
+    check("... the note's clause passes", any(p.get("clause") == "grass_carpets_and_regreens" for p in out["passed"]))
+
+
+def t_walk_look_fault_stays_fault():
+    part = {"key": "s1", "crops": [{"room": "c1.png", "name": "c1", "rect": [0, 0, 4, 3]}], "files": {"c1.png": "/x/c1.png"}}
+    ans = {"stations": [{"station": "s1", "verdict": "FAULT", "seen": "a lamp and its cord",
+                         "checked": ["cord end: thicker than the cord -> wrong"],
+                         "faults": [{"tile": "c1.png", "what": "the cord end is twice the cord's width and pasted on"}]}]}
+    v, bad = WL.read_answer(ans, part)
+    check("a close-zoom walk-look fault stays FAULT on the player ground",
+          not bad and v["verdict"] == "FAULT" and v["faults"][0]["grounds"] == "player", repr((v, bad)))
+
+
+def t_the_rule_is_in_the_judges_prompt():
+    check("judge_beside's instructions carry the rule", RG.RULE_TEXT in JB.JUDGE_INSTRUCTIONS)
+    check("the instructions ask for grounds on each refusal", "bar_quote" in JB.JUDGE_INSTRUCTIONS
+          and "player_sees" in JB.JUDGE_INSTRUCTIONS)
+
+
+def main():
+    for name, fn in sorted(globals().items()):
+        if name.startswith("t_") and callable(fn):
+            fn()
+    print("selftest_refusal_grounds: %s" % ("FAIL %d: %s" % (len(FAILS), ", ".join(FAILS)) if FAILS else "PASS"))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

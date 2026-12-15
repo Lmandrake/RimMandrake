@@ -357,7 +357,9 @@ def read_answer(answer, part):
         if c is None or not what:
             bad.append("station %s: a fault must name one of its own pictures and say what is wrong (%r)" % (part["key"], f))
             continue
-        got.append({"tile": c["room"], "file": c["file"], "cells": c.get("rect"), "what": what})
+        # A walk-look fault is the user's close-zoom standard: what the owner would see is wrong at a glance, so it
+        # stands on the player ground of refusal_grounds.py with no bar quote.
+        got.append({"tile": c["room"], "file": c["file"], "cells": c.get("rect"), "what": what, "grounds": "player"})
     if v == "FAULT" and not got:
         bad.append("station %s: FAULT names no fault" % part["key"])
     if v == "CLEAN" and got:

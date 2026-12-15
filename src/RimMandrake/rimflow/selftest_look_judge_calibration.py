@@ -59,6 +59,7 @@ def refusal(packet):
         "smallest_fix": {"what": "change the caller argument to the opposite roof reading", "attainable": "yes",
                          "cost": "edit"},
         "criterion_verdict": "sound", "criterion_why": "The bar names one observable result and its control.",
+        "grounds": "player", "player_sees": words,
         "key": {"line_item": clause, "target_id": "north_rim", "fault_class": "wrong value"}}]}
 
 

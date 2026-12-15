@@ -10,6 +10,8 @@ VD = os.path.dirname(H)
 E = os.path.join(VD, "evidence")
 ROOT = os.path.normpath(os.path.join(VD, *[".."] * 6))
 REL = os.path.relpath(VD, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "rimflow"))
+import refusal_grounds as RG  # noqa: E402
 T = json.load(open(os.path.join(ROOT, "design/concepts/Pyrelands/version/test_table.json")))["tests"]
 SPEC = json.load(open(os.path.join(H, "rows_spec.json")))
 IDENT = open(os.path.join(E, "identity_pyrelands.json")).read().strip()
@@ -34,11 +36,16 @@ def row_of(s):
     if s.get("components"):
         cs = [c for c in cs if c["name"] in s["components"]]
     for j in s.get("judges", []):
-        ok = re.search(j["want"], open(os.path.join(E, j["file"]), errors="replace").read()) is not None
+        # A NO stands only with its grounds (refusal_grounds.read_text): the bar's words or a fault a player minds. A
+        # NOTE decides nothing: it stays in the detail; a NOTE in place of an UNDECIDED component leaves it UNMEASURED.
+        got = RG.read_text(open(os.path.join(E, j["file"]), errors="replace").read(), j["want"], T[tid].get("observes"))
+        v = got["verdict"]
+        if v == "NOTE" and j.get("replaces"):
+            v = "UNMEASURED"
         cs = [c for c in cs if c["name"] != j.get("replaces")] + [
-            {"name": "judge:" + j["file"], "verdict": "PASS" if ok else "FAIL", "evidenceFull": j["want"]}
+            {"name": "judge:" + j["file"], "verdict": v, "evidenceFull": "%s (%s)" % (j["want"], got["why"])}
         ]
-    vs = [c["verdict"] for c in cs]
+    vs = [c["verdict"] for c in cs if c["verdict"] != "NOTE"]
     v = "FAIL" if "FAIL" in vs else "PASS" if vs and all(x == "PASS" for x in vs) else "UNMEASURED"
     det = "; ".join(
         "%s %s%s" % (c["name"], c["verdict"], "" if c["verdict"] == "PASS" else ": " + str(c.get("evidenceFull"))[:160])

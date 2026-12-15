@@ -63,6 +63,7 @@ import probe_result as PR     # noqa: E402
 import role_launch as RL      # noqa: E402
 import time_budget            # noqa: E402
 import control_settings as CS  # noqa: E402
+import refusal_grounds as RG  # noqa: E402  a NO stands on the bar's words or a player's harm
 
 LOOK_KINDS = ("blind_round", "code_fix", "live_game", "repaired_check", "art", "walk_brief")
 PICTURE_KINDS = ("live_game", "art")
@@ -1562,6 +1563,34 @@ def normalize_and_classify_verdict(verdict_obj, *, scope=None, bars=None, kind=N
                 if not any((p.get("clause") if isinstance(p, dict) else str(p)) == clause for p in passed_list):
                     passed_list.append({"clause": clause, "evidence": list(ref.get("evidence") or ())})
             reclassified.append({"clause": clause, "to": bucket, "why": entry.get("why") or entry.get("what")})
+        # A NO stands only on the bar's own words or a fault a player would mind (refusal_grounds.py); any other
+        # refusal is a note: kept in the record, deciding nothing. A record with no clause or no observation is a
+        # fault of form, left for validate_verdict to re-ask, never a note.
+        grounded = []
+        for ref in kept_refs:
+            if not (isinstance(ref, dict) and str(ref.get("clause") or "").strip()
+                    and str(ref.get("observed") or "").strip()):
+                grounded.append(ref)
+                continue
+            g, why = RG.ground(ref, (bars or {}).get(str(ref.get("clause") or "")))
+            if g in RG.GROUNDS:
+                grounded.append(ref)
+                continue
+            note = RG.note_of(ref, why)
+            out.setdefault("notes", []).append(note)
+            reclassified.append({"clause": note["clause"], "to": "note", "why": why})
+        if len(grounded) != len(kept_refs):
+            kept_refs = grounded
+            refused = {str(r.get("clause") or "") for r in kept_refs if isinstance(r, dict)}
+            placed = set(refused)
+            for b in NON_REFUSAL_BUCKETS:
+                placed |= {str(e.get("clause") or "") for e in out.get(b) or () if isinstance(e, dict)}
+            passed_list = out.setdefault("passed", [])
+            placed |= {(p.get("clause") if isinstance(p, dict) else str(p)) for p in passed_list}
+            for note in out.get("notes") or ():
+                if note["clause"] and note["clause"] not in placed:
+                    passed_list.append({"clause": note["clause"], "evidence": list(note["evidence"])})
+                    placed.add(note["clause"])
         if reclassified:
             out["refusals"] = kept_refs
             if word == "REFUSE" and not kept_refs:
@@ -2413,6 +2442,7 @@ def run_look(
                 "later_stage": verdict_obj.get("later_stage") or [],
                 "bar_flawed": verdict_obj.get("bar_flawed") or [],
                 "polish": polish_items,
+                "notes": verdict_obj.get("notes") or [],
                 "polish_lines_written": polish_lines_written,
                 "repaired_room_files": repaired_room_files,
                 "reclassified_refusals": reclassified,
@@ -3352,6 +3382,9 @@ Every bar of the scope is in exactly one of passed, refusals, could_not_look, la
   (what, attainable (yes or no), cost), and key (line_item (the clause again), target_id, fault_class).
   criterion_verdict judges the bar, not the work: sound (the bar is right and the work misses it), flawed or
   unattainable. cost is one of edit, rerun, new instrument or owner.
+  Each refusal also gives grounds ("bar" or "player"), and with bar the bar_quote (the bar's words that are not met,
+  quoted exactly from the packet's bar), with player the player_sees (one sentence: what a player would notice and
+  mind in play). The program records a refusal with neither as a note that decides nothing.
 - could_not_look (COULD NOT LOOK): the room lacks a check's input or the check cannot build or run here (an apparatus
   fault, never a mod fault). Give clause (bar id), missing (list of missing repo-relative paths, if known), why (one
   sentence quoting the error) and optional evidence. The program repairs the room and asks again; never put this in refusals.
@@ -3371,6 +3404,7 @@ Every bar of the scope is in exactly one of passed, refusals, could_not_look, la
   The program checks the recorded readings and refuses a grant by a maker of the check or scene. Use the
   TO HIS EYE verdict with the other decided bars in passed. His walk still decides the bar and version.
 Give no verdict when the evidence cannot be read.
+""" + RG.RULE_TEXT + """
 A blind_round look comes before the live pass. It judges the checks of each bar, not the finished game. The packet's
 round_checks names, for each bar, the checks judged in this look (they run offline) and the checks of a later card
 (the live scenes). Judge whether the checks of this look would go red on code that breaks the part of the bar that

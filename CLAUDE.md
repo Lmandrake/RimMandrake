@@ -320,6 +320,7 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 ### The judge refuses flaws, not polish
 
 - Judge against flaws rather than polish, closing the named hole without changing a mod just to hit a test number. Full text: `design/RimMandrake/standing_rulings.md` §The judge refuses flaws, not polish.
+- A judge says NO only when the bar's own words are not met (it quotes them) or a player would notice and mind the fault; any other NO is a note that decides nothing (`refusal_grounds.py`). Full text: `design/RimMandrake/standing_rulings.md` §A judge says NO only for the bar's words or a fault a player minds.
 
 ### Each mod has its own Design Version
 

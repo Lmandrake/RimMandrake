@@ -1785,6 +1785,7 @@ def _valid_refusal(sha, clause="B1", crit_text="B1: works cleanly", ev_ref="src/
                          "attainable": "yes", "cost": "edit"},
         "criterion_verdict": crit_verdict,
         "criterion_why": "The bar states a clear observable behaviour.",
+        "grounds": "player", "player_sees": "Kernel class ok method returns wrong number when called",
         "key": key_override if key_override is not None else {
             "line_item": clause, "target_id": "zero_input", "fault_class": "wrong value"},
     }

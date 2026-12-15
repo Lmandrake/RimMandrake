@@ -10,7 +10,10 @@ VD = os.path.dirname(H)
 J = os.path.join(VD, "evidence", "judges")
 ROOT = os.path.normpath(os.path.join(VD, *[".."] * 6))
 TMP = os.path.join(ROOT, "Transient", "pyre_v6", "judge_imgs")
-FORM = " Judge only what you see. Reply exactly in the form asked, then WHY: one or two sentences."
+sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "rimflow"))
+import refusal_grounds as RG  # noqa: E402  a NO stands on the bar's words or a fault a player minds
+
+FORM = " Judge only what you see. Reply exactly in the form asked, then WHY: one or two sentences." + RG.TEXT_FORM
 
 QUESTIONS = {
     "dome": (
@@ -21,7 +24,7 @@ QUESTIONS = {
         },
     ),
     "regrow": (
-        "One capture of a patch of a RimWorld map some days after a grass fire burned it. Does the patch show green or living grass standing again over most of it, rather than grey ash over bare ground? Reply: VERDICT: YES or NO / CONFIDENCE: high|medium|low.",
+        "One capture of a patch of a RimWorld map some days after a grass fire burned it. Has grass grown back over most of the patch, rather than the ground staying bare and burned? Grass counts whatever its tint: green, pale or dusted with ash. Reply: VERDICT: YES or NO / CONFIDENCE: high|medium|low.",
         lambda shots: {"only": _find(shots, "embergrass_regrows_")},
     ),
     "cinder": (

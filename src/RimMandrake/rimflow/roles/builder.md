@@ -165,6 +165,12 @@ Most project skills are not registered, so none loads by itself. For other kinds
 - The judge decides PASS or REFUSED for each thing, and quotes the bar for each refusal. A judge refuses flaws, not
   polish: polish is one line in its record and blocks nothing (`standing_rulings.md` §The judge refuses flaws, not
   polish).
+- A refusal stands only when the bar's own stated experience is not there (the refusal quotes the bar's words) or when
+  the evidence shows a fault a player would notice and mind in play. Any other NO is recorded as a note and decides
+  nothing (`standing_rulings.md` §A judge says NO only for the bar's words or a fault a player minds;
+  `refusal_grounds.py`). When you write a judge's question yourself, ask for the bar's experience ("has grass grown
+  back over most of the patch?"), never for a colour, shade or style that the bar does not state, and add
+  `refusal_grounds.TEXT_FORM` to it.
 - After its decision, a judge that refused may ask you questions, find the fix and make it in the same game, test
   first. Or you make the fix that it names, test first.
 - A new fresh judge checks each repair, on the same condition: it gets the new captures, the state reads and the bar,
