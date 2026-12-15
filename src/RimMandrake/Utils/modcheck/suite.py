@@ -86,8 +86,16 @@ class ExpectationFailed(Exception):
 HARNESS_ERRORS = (ConnectionError, TimeoutError, OSError, KeyError, IndexError, TypeError, AttributeError, NameError)
 
 
+# rimbridge_client's refusals before a call is sent (the same five scene_world.py counts as refused-before-sent): no
+# answer came from the mod. Matched by name, as SessionError is. Steve1 2026-12-15: a game lock that passed to another
+# run mid-chain read FAIL "DriverHeldError: refusing jawa/mod_settings_field" (selftest_suite_driver_held_unmeasured).
+REFUSED_BEFORE_SENT = ("DriverHeldError", "DeadlineError", "UnknownParameterError", "RetiredToolError",
+                       "IndeterminateError")
+
+
 def _is_harness_error(exc_type):
-    return issubclass(exc_type, HARNESS_ERRORS) or exc_type.__name__ == "SessionError"
+    return (issubclass(exc_type, HARNESS_ERRORS) or exc_type.__name__ == "SessionError"
+            or exc_type.__name__ in REFUSED_BEFORE_SENT)
 
 
 class Precondition(Exception):
