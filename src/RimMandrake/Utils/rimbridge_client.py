@@ -241,15 +241,66 @@ def _note_call(tool, params, ms, read_only):
             _LONG_STEPS.append(n)
 
 
-def split_report():
-    """-> the lines the exit report prints ([] when no call was made)."""
-    if not _TOOL_STATS:
-        return []
+def _split_cats():
+    """-> ({load, ticks, reads, other: ms}, wall seconds of this process so far)."""
     cat = {"load": 0, "ticks": 0, "reads": 0, "other": 0}
     for tool, (n, ms, kind) in _TOOL_STATS.items():
         k = "load" if tool in _LOAD_TOOLS else "ticks" if tool in _TICK_TOOLS else "reads" if kind == "read" else "other"
         cat[k] += ms
-    wall = time.time() - _T_START
+    return cat, time.time() - _T_START
+
+
+# The split record (design/specs/2026-12-14-bridge-split-record/boundary.md): the exit report above went to stderr only, so
+# a week's live wall could not be split (live_test_time_2026-12-14.md: 25% of 328 run-hours read "live, no split printed").
+# One row per process that called the bridge. RIMBRIDGE_SPLIT_LOG overrides the path; "" turns the record off.
+# budget: danger=a log that grows without end fills the data disk; ends no work: past it the file moves to .1 (one rotation)
+SPLIT_MAX_BYTES = 20 * 1024 * 1024
+
+
+def _split_log():
+    if "RIMBRIDGE_SPLIT_LOG" in os.environ:
+        return os.environ["RIMBRIDGE_SPLIT_LOG"]
+    return rm_win("scratch", "bridge_split.jsonl") if os.name == "nt" else rm_str("scratch", "bridge_split.jsonl")
+
+
+def write_split_row():
+    """Append this process's split as one JSON row. Best effort: never raises, and writes nothing for a process with no call."""
+    try:
+        if not _TOOL_STATS:
+            return
+        script = os.path.basename(sys.argv[0]) if sys.argv else ""
+        if "RIMBRIDGE_SPLIT_LOG" not in os.environ and script.startswith("selftest"):
+            return                      # a selftest's calls are played by a fake: they would read as a live process
+        path = _split_log()
+        if not path:
+            return
+        cat, wall = _split_cats()
+        inside = sum(cat.values()) / 1000.0
+        top = sorted(_TOOL_STATS.items(), key=lambda kv: -kv[1][1])[:8]
+        row = {"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "started": time.strftime(
+                   "%Y-%m-%dT%H:%M:%SZ", time.gmtime(_T_START)),
+               "script": os.path.basename(sys.argv[0]) if sys.argv else "", "argv": [a[:80] for a in sys.argv[1:7]],
+               "game": os.environ.get("RM_GAME_INSTANCE"), "unit": os.environ.get("RM_DETACHED_UNIT"),
+               "wall": round(wall, 3), "load": round(cat["load"] / 1000.0, 3), "ticks": round(cat["ticks"] / 1000.0, 3),
+               "reads": round(cat["reads"] / 1000.0, 3), "other": round(cat["other"] / 1000.0, 3),
+               "outside": round(max(0.0, wall - inside), 3), "calls": sum(v[0] for v in _TOOL_STATS.values()),
+               "top": [[tool, n, round(ms / 1000.0, 3)] for tool, (n, ms, _k) in top]}
+        try:
+            if os.path.getsize(path) > SPLIT_MAX_BYTES:
+                os.replace(path, path + ".1")
+        except OSError:
+            pass
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row) + "\n")
+    except Exception:  # noqa: BLE001 - a record is never a crash at exit
+        pass
+
+
+def split_report():
+    """-> the lines the exit report prints ([] when no call was made)."""
+    if not _TOOL_STATS:
+        return []
+    cat, wall = _split_cats()
     inside = sum(cat.values()) / 1000.0
     out = ["[bridge split] %.1f s wall: load %.1f / ticks %.1f / reads %.1f / other %.1f / outside calls %.1f s"
            % (wall, cat["load"] / 1000.0, cat["ticks"] / 1000.0, cat["reads"] / 1000.0, cat["other"] / 1000.0,
@@ -264,6 +315,7 @@ def split_report():
 
 
 def _split_at_exit():
+    write_split_row()
     if os.environ.get("RM_BRIDGE_SPLIT", "").strip() == "0":
         return
     try:

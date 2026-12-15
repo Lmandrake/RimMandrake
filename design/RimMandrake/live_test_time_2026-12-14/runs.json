@@ -1,0 +1,902 @@
+{
+"Graffiti": [
+{
+"unit": "rm-detached-bench-rimmandrake-trace-graffiti-crimson-smear-1797043216",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-TRACE-GRAFFITI-CRIMSON-SMEAR-UNDER-PAINTED-MARKS-det/f41de248-6764-4365-a387-9cb5f3200361.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-bring-him-graffiti-s-next-ve-1797275848",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-BRING-HIM-GRAFFITI-S-NEXT-VERSION-SCOPE-PROPOSAL-det/239a3d20-4f8d-4dc8-ad51-b1dc46de9522.jsonl"
+}
+],
+"UtilityCreatures": [
+{
+"unit": "rm-detached-bench-rimmandrake-show-utilitycreatures-scene-1796739885",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-SHOW-UTILITYCREATURES-SCENE-REPAIRS-BOTH-WAYS-LIVE-det/0cc38986-a3ab-4f74-9070-e838b034f1c5.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-utilitycreatures-in-ga-1796891664",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-UTILITYCREATURES-IN-GAME-ACCEPTANCE-VISIT-ONE-det/4b405bfb-0fb9-4033-899b-8d397f3d15b0.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-read-utilitycreatures-build-1796932473",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-READ-UTILITYCREATURES-BUILD-STATE-THEN-JUDGE-WALK-LOOK-det/63870d13-4323-42da-bb84-849460e8c728.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-utilitycreatures-form-1796946546",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-UTILITYCREATURES-FORM-REFUSAL-AT-THE-RUN-FOUR-det/ab2b2e64-7e0e-4469-9cfa-823bad1c72b7.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-utilitycreatures-in-ga-1796960840",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-UTILITYCREATURES-IN-GAME-ACCEPTANCE-VISIT-TWO-det/dd27217d-e647-407b-8dcf-4482a9153f8e.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-catch-utilitycreatures-comma-1796967149",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-CATCH-UTILITYCREATURES-COMMAND-DROP-BY-JOB-LOG-det/3a2d5f6d-777f-4238-8c60-cdfaf5d1eeb7.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-route-utilitycreatures-visit-1797001156",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-ROUTE-UTILITYCREATURES-VISIT-TWO-FAILURES-BACK-det/403d1f59-2b2c-4dc0-a674-b0d8e2c89bc5.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-utilitycreatures-in-ga-1797002542",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-UTILITYCREATURES-IN-GAME-VISIT-THREE-det/66337921-e222-48de-8fb4-1db0b41cd6db.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-launch-the-utilitycreatures-1797013689",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-LAUNCH-THE-UTILITYCREATURES-WALK-STAGE-JSON-det/9be70309-9cf3-438b-a0ac-38b81d8471be.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-judge-utilitycreatures-walk-1797016789",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-JUDGE-UTILITYCREATURES-WALK-STATIONS-BEFORE-THE-OFFER-det/b3d74b11-8a8a-4259-a487-2545957bf259.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-change-utilitycreatures-dig-1797026230",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-CHANGE-UTILITYCREATURES-DIG-ORDER-FLATTEN-OR-LOWER-ONE-det/e464a99e-0631-4cf6-a4f4-5db4d82c213b.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-run-utilitycreatures-dig-rul-1797028425",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-RUN-UTILITYCREATURES-DIG-RULE-AND-TRAIN-ORDER-LIVE-AFTER-PASS-det/801e7a77-3055-489a-9150-6b2b9815b9e8.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-bring-him-utilitycreatures-s-1797276002",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-BRING-HIM-UTILITYCREATURES-S-NEXT-VERSION-SCOPE-det/038fdf00-1b56-4ce0-86c1-7bae623cd74a.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-run-utilitycreatures-s-passe-1797277973",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-RUN-UTILITYCREATURES-S-PASSED-LIVE-TESTS-AGAIN-det/db23dc40-1fcf-454c-8f9c-9f4fa48492c4.jsonl"
+}
+],
+"WreckedMachines": [
+{
+"unit": "rm-detached-bench-rimmandrake-repair-wreckedmachines-form-1796876867",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-WRECKEDMACHINES-FORM-REFUSAL-AT-THE-GATE-det/244108ef-fb0c-4797-aa79-76da1a10fb39.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-wreckedmachines-bars-1796925661",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-WRECKEDMACHINES-BARS-THAT-CONTRADICT-OTHERS-det/ad4575e9-37dc-43cd-823e-f243db2779f6.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-wreckedmachines-form-1796930077",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-WRECKEDMACHINES-FORM-REFUSAL-AT-THE-RUN-TWO-det/3a425f1a-51af-4d3f-a1d3-a320c470a088.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-wreckedmachines-form-1796931905",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-WRECKEDMACHINES-FORM-REFUSAL-AT-THE-RUN-THREE-det/8ae6df62-21ec-4a6f-b308-1b249fa8aa78.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-fix-wreckedmachines-table-re-1796947223",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-FIX-WRECKEDMACHINES-TABLE-READS-A-MISSING-FOLDER-det/640798f3-9511-4b78-bfaa-458b036648db.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-wreckedmachines-form-1796976262",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-WRECKEDMACHINES-FORM-REFUSAL-AT-THE-RUN-FIVE-det/637748fd-7870-4fbd-b018-89d5700bd03f.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-wreckedmachines-form-1796985276",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-WRECKEDMACHINES-FORM-REFUSAL-AT-THE-RUN-SIX-det/53d03bd3-eacb-43fa-b4c0-6c2f7c9eaafe.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-wreckedmachines-0-1-0-repair-1797035027",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-WRECKEDMACHINES-0-1-0-REPAIR-THE-TEXT-OF-INV-det/04893f08-34f7-4a2e-b54a-566b19beb92b.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-restate-wreckedmachines-flaw-1797046571",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-RESTATE-WRECKEDMACHINES-FLAWED-BAR-TEXT-det/6755f001-bb31-4660-8943-e31dceb0ffd3.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-port-wreckedmachines-scenes-1797051416",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-PORT-WRECKEDMACHINES-SCENES-ONTO-QUIET-RANGE-det/353ec9df-474f-47a4-9f2d-1ea15e96b0c5.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-wreckedmachines-form-1797051613",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-WRECKEDMACHINES-FORM-REFUSAL-AT-THE-RUN-SEVEN-det/1fee7c24-99c0-4e3e-90c4-274071a710c0.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-fix-wreckedmachines-open-bef-1797056190",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-FIX-WRECKEDMACHINES-OPEN-BEFORE-VISIT-ONE-RUN-TWO-det/ae907d6c-d80e-492c-9706-acd4cfa44244.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-port-wreckedmachines-scenes-1797057894",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-PORT-WRECKEDMACHINES-SCENES-ONTO-QUIET-RANGE-det/a8bf48c7-fcdd-4397-8a58-ed7463cfe85b.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-port-wreckedmachines-scenes-1797074147",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-PORT-WRECKEDMACHINES-SCENES-ONTO-QUIET-RANGE-det/fca4d7f5-ca01-4e3f-aaf1-3fc225f3bfaf.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-wreckedmachines-form-1797080343",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-REPAIR-WRECKEDMACHINES-FORM-REFUSAL-AT-THE-RUN-EIGHT-det/3c70be0e-33b9-4304-b533-453ea80cecde.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-port-wreckedmachines-scenes-1797091879",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-PORT-WRECKEDMACHINES-SCENES-ONTO-QUIET-RANGE-det/76dfa388-12ad-4f0e-b64d-88bda2f15d62.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-wreckedmachines-form-1797095621",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-REPAIR-WRECKEDMACHINES-FORM-REFUSAL-AT-THE-RUN-NINE-det/96b56293-95fe-4b69-80b3-f93536a4e7cd.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-port-wreckedmachines-scenes-1797117711",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-PORT-WRECKEDMACHINES-SCENES-ONTO-QUIET-RANGE-det/ddd9e47d-c08d-4d4f-bd46-04f04b330e79.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-port-wreckedmachines-scenes-1797120043",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-PORT-WRECKEDMACHINES-SCENES-ONTO-QUIET-RANGE-det/ddd9e47d-c08d-4d4f-bd46-04f04b330e79.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-wreckedmachines-in-gam-1797122339",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-WRECKEDMACHINES-IN-GAME-ACCEPTANCE-VISIT-ONE-det/c2b26656-dc35-4b92-a375-57d956fb4b52.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-wreckedmachines-in-gam-1797147450",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-WRECKEDMACHINES-IN-GAME-VISIT-ONE-RUN-TWO-det/c853c4f5-2afb-4003-90d7-5253e705d0b0.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-wreckedmachines-in-gam-1797156541",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-WRECKEDMACHINES-IN-GAME-VISIT-ONE-RUN-TWO-det/9254bb4a-b95e-4c34-a3fd-b3050dc43553.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-wreckedmachines-in-gam-1797183080",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-WRECKEDMACHINES-IN-GAME-VISIT-ONE-RUN-TWO-det/fbaf5311-c130-4ee1-b60e-ae0cdf1c6929.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-wreckedmachines-in-gam-1797185062",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-WRECKEDMACHINES-IN-GAME-VISIT-ONE-RUN-TWO-det/fbaf5311-c130-4ee1-b60e-ae0cdf1c6929.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-port-wreckedmachines-scenes-1797188418",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-PORT-WRECKEDMACHINES-SCENES-ONTO-QUIET-RANGE-det/bfa4060b-f0c0-4404-8ae7-f0b0a9040cee.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-bring-him-wreckedmachines-s-1797275702",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-BRING-HIM-WRECKEDMACHINES-S-NEXT-VERSION-SCOPE-det/47cff67d-ea0c-4003-8e5d-7831aca2244f.jsonl"
+}
+],
+"DirectSun": [
+{
+"unit": "rm-detached-bench-rimmandrake-confirm-directsun-offline-bu-1796904242",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-CONFIRM-DIRECTSUN-OFFLINE-BUILD-HAND-STEPS-det/56232322-f8e3-45bc-b71e-e22744b80d6e.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-two-directsun-bars-th-1797021767",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-TWO-DIRECTSUN-BARS-THE-JUDGE-CLASSED-FLAWED-det/85724c08-5258-48a2-bc1c-8e8a528b5f48.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-directsun-in-game-acce-1797037217",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-DIRECTSUN-IN-GAME-ACCEPTANCE-VISIT-ONE-det/4d5c6de4-1439-405e-bd2d-1f7aad46521a.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-directsun-in-game-acce-1797052573",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-DIRECTSUN-IN-GAME-ACCEPTANCE-VISIT-ONE-det/4d5c6de4-1439-405e-bd2d-1f7aad46521a.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-route-directsun-visit-one-fa-1797053158",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-ROUTE-DIRECTSUN-VISIT-ONE-FAILURES-BACK-det/4760ace2-0c67-4439-9b16-ed06d07ab927.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-fix-directsun-open-set-befor-1797062293",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-FIX-DIRECTSUN-OPEN-SET-BEFORE-VISIT-TWO-det/6f3cec3b-75e4-4588-bc2b-bf90bbc14f77.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-directsun-form-refusa-1797075633",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-REPAIR-DIRECTSUN-FORM-REFUSAL-AT-THE-GATE-det/2dd4a0df-b549-4dad-9d8c-0020b2deb2d0.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-show-directsun-repaired-scen-1797078934",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-SHOW-DIRECTSUN-REPAIRED-SCENES-BOTH-WAYS-LIVE-det/8d110370-139f-4b8b-8ac8-6d1ea2e82f02.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-directsun-in-game-visi-1797085740",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-DIRECTSUN-IN-GAME-VISIT-TWO-RUN-TWO-det/a5cddf5a-cb48-441b-8302-46ba6b13ecef.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-directsun-in-game-visi-1797117574",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-DIRECTSUN-IN-GAME-VISIT-TWO-RUN-TWO-det/a5cddf5a-cb48-441b-8302-46ba6b13ecef.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-directsun-in-game-visi-1797120349",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-DIRECTSUN-IN-GAME-VISIT-TWO-RUN-TWO-det/ea2c15c5-9d2a-4c3a-86a0-4caa3a4b3b88.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-show-directsun-repaired-scen-1797123551",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-SHOW-DIRECTSUN-REPAIRED-SCENES-BOTH-WAYS-LIVE-det/7507d12e-17bc-4427-8cf4-2c304f3b3dc6.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-show-directsun-repaired-scen-1797149275",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-SHOW-DIRECTSUN-REPAIRED-SCENES-BOTH-WAYS-LIVE-det/cb08974f-7274-4c99-81c5-472a46150f2f.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-show-directsun-repaired-scen-1797185153",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-SHOW-DIRECTSUN-REPAIRED-SCENES-BOTH-WAYS-LIVE-det/f2a24aa6-0a0b-4c16-90aa-aa6963f76b9c.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-show-directsun-repaired-scen-1797216832",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-SHOW-DIRECTSUN-REPAIRED-SCENES-BOTH-WAYS-LIVE-det/208cca41-d39a-4919-afa3-9a6b1931228c.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-directsun-in-game-visi-1797217044",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-DIRECTSUN-IN-GAME-VISIT-TWO-RUN-TWO-det/ea2c15c5-9d2a-4c3a-86a0-4caa3a4b3b88.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-directsun-in-game-visi-1797232618",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-DIRECTSUN-IN-GAME-VISIT-TWO-RUN-TWO-det/ea2c15c5-9d2a-4c3a-86a0-4caa3a4b3b88.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-directsun-in-game-visi-1797273331",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-DIRECTSUN-IN-GAME-VISIT-TWO-RUN-TWO-det/ea2c15c5-9d2a-4c3a-86a0-4caa3a4b3b88.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-stage-every-live-scene-of-di-1797290332",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-STAGE-EVERY-LIVE-SCENE-OF-DIRECTSUN-AND-det/058e7109-64b7-4047-b473-21794968eb98.jsonl"
+}
+],
+"LeaningScrub": [
+{
+"unit": "rm-detached-bench-rimmandrake-repair-leaningscrub-form-ref-1797034788",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-REPAIR-LEANINGSCRUB-FORM-REFUSAL-AT-THE-GATE-det/cb962054-1484-4081-9a17-12fcda877bf9.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-judge-leaningscrub-blind-cyc-1797143865",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-JUDGE-LEANINGSCRUB-BLIND-CYCLE-ONE-TESTS-FIRST-det/d71942a3-0c93-477a-89be-29065979148d.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-judge-leaningscrub-blind-cyc-1797148518",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-JUDGE-LEANINGSCRUB-BLIND-CYCLE-ONE-TESTS-FIRST-det/f0c519da-eb32-44b4-9396-47d78dd323d8.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-read-the-reader-s-fix-d4e4e6-1797151508",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-READ-THE-READER-S-FIX-D4E4E6C80D-OF-LEANINGSCRUB-det/7e0b129c-dd88-49ac-9d66-352944172e3d.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-leaningscrub-in-game-a-1797158619",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-LEANINGSCRUB-IN-GAME-ACCEPTANCE-VISIT-ONE-det/6d43dd5a-8651-4fff-ae34-e72245aa56df.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-plant-leaningscrub-game-side-1797188472",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-PLANT-LEANINGSCRUB-GAME-SIDE-FAULTS-AT-STAGE-SIX-det/45dda603-e80e-47d5-864a-48924df595d4.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-leaningscrub-in-game-v-1797223596",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-LEANINGSCRUB-IN-GAME-VISIT-ONE-SHARE-FIVE-det/3b048f2d-3c6a-47a3-baf8-17db5b5bb33e.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-study-why-leaningscrub-has-n-1797254144",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-STUDY-WHY-LEANINGSCRUB-HAS-NO-IN-GAME-ROW-AFTER-det/ad93828d-46fe-49c0-b28b-3d97c7a19858.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-distill-mod-testing-lessons-1797262796",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DISTILL-MOD-TESTING-LESSONS-FROM-LEANINGSCRUB-VISIT-det/0d5169d9-9e9a-4ad6-9460-76010378f840.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-leaningscrub-in-game-a-1797273583",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-LEANINGSCRUB-IN-GAME-ACCEPTANCE-VISIT-ONE-det/79a2853b-1db7-496a-8791-523131b16102.jsonl"
+}
+],
+"ExplosiveKnockback": [
+{
+"unit": "rm-detached-bench-rimmandrake-repair-two-explosiveknockbac-1797032264",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-REPAIR-TWO-EXPLOSIVEKNOCKBACK-BARS-THE-JUDGE-CLASSED-FLAWED-det/c62e406e-6184-4e01-8cad-86bef8ce490f.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-explosiveknockback-fo-1797046878",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-REPAIR-EXPLOSIVEKNOCKBACK-FORM-REFUSAL-AT-RUN-TWO-det/73af592e-8dc1-460c-b2b6-c676a3a995a1.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797059057",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-EXPLOSIVEKNOCKBACK-IN-GAME-VISIT-ONE-RUN-THREE-det/dfe734a4-34d8-4f77-af7c-443cd082054d.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-route-explosiveknockback-vis-1797074762",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-ROUTE-EXPLOSIVEKNOCKBACK-VISIT-ONE-FAILURES-BACK-det/bc9bb94e-4c69-41cd-b03e-7e07ddac9c62.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-explosiveknockback-fo-1797077655",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-REPAIR-EXPLOSIVEKNOCKBACK-FORM-REFUSAL-AT-RUN-THREE-det/14dda286-5b4a-4b73-ab6c-9d5e3fef214a.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797123014",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-EXPLOSIVEKNOCKBACK-IN-GAME-VISIT-TWO-RUN-FOUR-det/bbd75604-83a2-4499-9fe9-18fb38cb9992.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797148719",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-EXPLOSIVEKNOCKBACK-IN-GAME-VISIT-TWO-RUN-FIVE-det/bac0a2c3-78d4-4fa4-a7c0-fadcbac0560d.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797156805",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-EXPLOSIVEKNOCKBACK-IN-GAME-VISIT-TWO-RUN-FIVE-det/ea1e8499-e161-4caa-818e-de438b8b468b.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797169684",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-EXPLOSIVEKNOCKBACK-IN-GAME-VISIT-THREE-RUN-TWO-det/1a5b24a6-f9d4-4abc-ba0e-123e6d76e397.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797169833",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-EXPLOSIVEKNOCKBACK-IN-GAME-VISIT-TWO-RUN-FIVE-det/ea1e8499-e161-4caa-818e-de438b8b468b.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-let-explosiveknockback-s-25-1797177557",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-LET-EXPLOSIVEKNOCKBACK-S-25-SECOND-FRAME-CHECK-SC-det/b8302026-5743-4f13-a7a2-922afb636e84.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797178328",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-EXPLOSIVEKNOCKBACK-IN-GAME-VISIT-THREE-RUN-TWO-det/1a5b24a6-f9d4-4abc-ba0e-123e6d76e397.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797187586",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-EXPLOSIVEKNOCKBACK-IN-GAME-VISIT-FOUR-RUN-TWO-det/0538046b-d5ed-4e18-84ff-a8fdaeafe1e6.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-build-explosiveknockback-wal-1797204563",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-BUILD-EXPLOSIVEKNOCKBACK-WALK-AND-LOOK-BEFORE-HIM-det/de00b6b0-0f0f-452d-bb9e-cc8fad23ac8a.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797221945",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-EXPLOSIVEKNOCKBACK-IN-GAME-VISIT-FIVE-RUN-TWO-det/74b805ff-96d4-44da-8490-34a380299723.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797242606",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-EXPLOSIVEKNOCKBACK-IN-GAME-VISIT-SIX-RUN-TWO-det/7c2ef42c-2c02-4ca3-9d1c-bdde571d7ab4.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797245713",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-EXPLOSIVEKNOCKBACK-IN-GAME-VISIT-SIX-RUN-THREE-det/25884f24-b356-4b6e-8e46-b04350e6fa36.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797254711",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-EXPLOSIVEKNOCKBACK-IN-GAME-VISIT-SIX-RUN-TWO-det/7c2ef42c-2c02-4ca3-9d1c-bdde571d7ab4.jsonl"
+},
+{
+"unit": "rm-detached-bench-selftest-fix-explosiveknockback-nine-cou-1797259659",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-SELFTEST-FIX-EXPLOSIVEKNOCKBACK-NINE-COUNTING-SCENES-EJVN-det/494e8b44-30bc-4397-891c-f67b027df1bb.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-port-explosiveknockback-scen-1797272332",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-PORT-EXPLOSIVEKNOCKBACK-SCENES-ONTO-QUIET-RANGE-det/5e6f0e25-ea7f-4c00-a267-8102acdcd807.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-stage-every-live-scene-of-ex-1797290169",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-STAGE-EVERY-LIVE-SCENE-OF-EXPLOSIVEKNOCKBACK-AND-det/706173b2-49e4-403a-b618-d3ac0becfe1f.jsonl"
+}
+],
+"FlowWorks": [
+{
+"unit": "rm-detached-bench-rimmandrake-repair-flowworks-form-refusa-1796860683",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-FLOWWORKS-FORM-REFUSAL-AT-THE-RUN-NINE-det/1a004e70-7a1b-4db3-99ad-2061de0a684c.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-autobuild-flowworks-one-bars-1796871949",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-AUTOBUILD-FLOWWORKS-ONE-BARS-LEFT-RUN-TWO-det/396978db-c1b4-4818-8e0c-0d3ac8e6fe9c.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-run-flowworks-mutation-censu-1796897740",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-RUN-FLOWWORKS-MUTATION-CENSUS-ON-A-LONG-UNIT-det/20446d8c-4b6f-4037-aad1-ea3f8d80793d.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-settle-overmeasure-against-b-1796898625",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-SETTLE-OVERMEASURE-AGAINST-BUILD-MATCH-FLOWWORKS-VISIT-TWO-det/b20f418f-3a2c-4684-85f8-6a9eb57d305a.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-flowworks-in-game-visi-1796932451",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-FLOWWORKS-IN-GAME-VISIT-TWO-RUN-TWO-det/5db78db7-e48a-4549-881c-77ef9a0a2958.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-fix-flowworks-three-problems-1796947076",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-FIX-FLOWWORKS-THREE-PROBLEMS-BLIND-CYCLE-TWO-LEFT-det/2183993c-07de-4800-a801-b255d9cc1dd6.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-flowworks-in-game-visi-1796960248",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-FLOWWORKS-IN-GAME-VISIT-THREE-RUN-THREE-det/88aba04c-312f-4bce-a47d-c563c19fe27b.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-route-flowworks-visit-three-1796968277",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-ROUTE-FLOWWORKS-VISIT-THREE-FAILURES-BACK-RUN-TWO-det/36bc22cb-ad7a-4d3c-aef0-8e13af968f40.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-flowworks-in-game-visi-1796977880",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-FLOWWORKS-IN-GAME-VISIT-FOUR-RUN-TWO-det/dabde6bc-1e45-4477-b8ad-5160b45790a0.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-write-and-stage-flowworks-wa-1796984626",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-WRITE-AND-STAGE-FLOWWORKS-WALK-STAGE-JSON-THE-det/9b68b619-587d-41e2-a52b-168a1c0939f1.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-flowworks-form-refusa-1797009830",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-FLOWWORKS-FORM-REFUSAL-AT-THE-RUN-TEN-det/29a72fbb-166b-492b-b98b-c3e8fb47cdc4.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-flowworks-in-game-visi-1797015862",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-FLOWWORKS-IN-GAME-VISIT-FIVE-RUN-THREE-det/c9ff6b7c-41d8-43c3-b279-7c712d8d5712.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-complete-flowworks-open-card-1797031233",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-COMPLETE-FLOWWORKS-OPEN-CARDS-BEFORE-ITS-WALK-BRIEF-det/ffa5ac5d-14e0-42a0-b1d1-c2ec10cc9f78.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-flowworks-site-readba-1797047059",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-FLOWWORKS-SITE-READBACK-BRIDGE-TERRAIN-ABORTS-RUN-det/4321e563-337c-4d66-a5d2-b906e850ef51.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-flowworks-walk-fault-the-who-1797064335",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-FLOWWORKS-WALK-FAULT-THE-WHOLE-UI-DISAPPEARS-det/b6cdbd6d-c76a-4de7-9d67-251450fccc68.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-flowworks-walk-station-1-sol-1797064626",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-FLOWWORKS-WALK-STATION-1-SOLVE-EVERY-PIT-EDGE-det/86bf9e67-5990-451b-af3a-2872db363c11.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-flowworks-walk-fault-every-p-1797064864",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-FLOWWORKS-WALK-FAULT-EVERY-PIT-OF-THE-WALK-MAP-det/0a74be94-ab63-446b-9ffe-6f71a01a3325.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-tell-liquid-in-each-flowwork-1797070704",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-TELL-LIQUID-IN-EACH-FLOWWORKS-PIPE-AND-FOUNTAIN-det/dca34a3c-ad42-406c-8ff9-da0dcddd2a42.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-show-flowworks-walk-look-fau-1797076034",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-SHOW-FLOWWORKS-WALK-LOOK-FAULTS-AS-ONE-PICK-SHEET-det/f1fdd56c-e7b3-4f5c-abf8-6adc1ca0893c.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-ready-the-flowworks-0-2-0-re-1797076786",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-READY-THE-FLOWWORKS-0-2-0-REWALK-FOR-HIM-det/fc3453a5-d3b9-4700-9dd4-35c127ff0415.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-fresh-judge-reads-the-flowwo-1797077454",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-FRESH-JUDGE-READS-THE-FLOWWORKS-WALK-LOOKS-PICK-det/d52bea71-e8f9-4de1-be39-a5c94941eb0e.jsonl"
+},
+{
+"unit": "rm-detached-bench-selftest-fix-flowworks-stock-elfq-jhjj-1797078692",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-SELFTEST-FIX-FLOWWORKS-STOCK-ELFQ-JHJJ-det/a420e70d-8b7d-4c19-b734-80e44dfc397a.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-give-flowworks-one-live-look-1797116493",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-GIVE-FLOWWORKS-ONE-LIVE-LOOK-WITH-A-FRESH-JUDGE-det/9371a4c5-a5a4-4afa-9905-4d9b4de92959.jsonl"
+},
+{
+"unit": "rm-detached-bench-selftest-fix-flowworks-pit-draw-census-k-1797166008",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-SELFTEST-FIX-FLOWWORKS-PIT-DRAW-CENSUS-KFMH-det/fe1d4baf-9eae-47b7-9097-e8fc0771a92b.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-mark-flowworks-material-clas-1797188522",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-MARK-FLOWWORKS-MATERIAL-CLASSES-STATIC-LOADED-det/445b4051-86bb-425e-9f99-15179b794345.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-record-flowworks-walk-look-j-1797250650",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-RECORD-FLOWWORKS-WALK-LOOK-JUDGE-ERRORS-RUN-TWO-det/3d003a75-f620-499c-ad5f-7542206030c1.jsonl"
+},
+{
+"unit": "rm-detached-bench-selftest-fix-flowworks-drawbridge-frame-1797258453",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-SELFTEST-FIX-FLOWWORKS-DRAWBRIDGE-FRAME-ARUL-det/2d750b05-b898-4361-9d45-db93ada28626.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-record-flowworks-walk-look-j-1797277055",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-RECORD-FLOWWORKS-WALK-LOOK-JUDGE-ERRORS-RUN-FIVE-det/fea344ac-bd87-44b6-aabd-b98a57865df9.jsonl"
+}
+],
+"GimmeSomeSlack": [
+{
+"unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796893647",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-GIMMESOMESLACK-IN-GAME-VISIT-ONE-RUN-FOUR-det/8ed49e13-c381-4e21-a6b8-98ba8010cd3b.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796897629",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-GIMMESOMESLACK-IN-GAME-VISIT-ONE-RUN-FOUR-det/dca3a14d-c830-4d2c-9c53-3f8a621344cf.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796906900",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-GIMMESOMESLACK-IN-GAME-VISIT-ONE-RUN-FOUR-det/2062603c-c600-48d3-a5e0-11c46ffdf04e.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796916067",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-GIMMESOMESLACK-IN-GAME-VISIT-ONE-RUN-FOUR-det/7f5924a1-a944-4a1f-9ddf-5567790ec327.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796923109",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-GIMMESOMESLACK-IN-GAME-VISIT-ONE-RUN-FOUR-det/71291add-7227-427e-ad42-2ef712ac4ff8.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1796929549",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-GIMMESOMESLACK-IN-GAME-VISIT-ONE-RUN-FOUR-det/c569a1bc-a121-434f-b46b-792f668b8bb2.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-route-gimmesomeslack-visit-o-1797020372",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-ROUTE-GIMMESOMESLACK-VISIT-ONE-FAILURES-RUN-FOUR-det/7ac8241d-55db-4f5b-b9cb-59036bd74d4d.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-gimmesomeslack-form-r-1797053026",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-REPAIR-GIMMESOMESLACK-FORM-REFUSAL-AT-THE-RUN-SIX-det/e52f1b64-b6ee-437d-9438-3bb8d49be159.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1797082582",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-GIMMESOMESLACK-IN-GAME-VISIT-TWO-RUN-SIX-det/0d7295fe-85c6-4a6e-be0e-dd90f279505e.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1797148329",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-GIMMESOMESLACK-IN-GAME-VISIT-THREE-RUN-FOUR-det/0e7905ce-74e5-4e33-a564-b2bc678493e5.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-stage-every-gimme-some-slack-1797288842",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-STAGE-EVERY-GIMME-SOME-SLACK-LIVE-SCENE-AS-KEEPER-det/0155e714-58e3-4045-accc-dafcdcc7076d.jsonl"
+}
+],
+"Pyrelands": [
+{
+"unit": "rm-detached-bench-selftest-fix-pyrelands-round6-gaps-ylcl-1796739684",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-SELFTEST-FIX-PYRELANDS-ROUND6-GAPS-YLCL-det/2610620d-55ab-42fb-8279-aa0af378a11c.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-when-pyrelands-is-on-again-i-1796887545",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-WHEN-PYRELANDS-IS-ON-AGAIN-IT-IS-OFF-BY-det/92f6902f-70cc-4644-a7a7-24563ade1246.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796905958",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-ONE-RUN-TWO-det/28817fa5-551e-4a68-96cc-3958025b9e72.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796925080",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-ONE-RUN-TWO-det/2cb2fdc3-7f5a-4945-aaed-6ac0b83ce349.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796937741",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-ONE-RUN-TWO-det/7a22a1f2-4c62-441a-a20e-43a0216cafc1.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796958337",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-ONE-RUN-TWO-det/d25d3b33-2959-495f-ac9d-f2fce7972c8c.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-fix-pyrelands-regreen-furnac-1796963123",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-FIX-PYRELANDS-REGREEN-FURNACE-CHECKS-TWO-READINGS-det/fc35abcf-aa14-4fdc-877f-91c2ae1dae57.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796976024",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-ONE-RUN-TWO-det/4e0d3a26-70d2-4f01-a9f0-8bdd1f879ad5.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-route-pyrelands-visit-one-fa-1797022036",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-ROUTE-PYRELANDS-VISIT-ONE-FAILURES-BACK-RUN-THREE-det/f9fc925d-0e6c-40ce-ae95-c292a9ebd6ff.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-pyrelands-form-refusa-1797075055",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-REPAIR-PYRELANDS-FORM-REFUSAL-AT-THE-RUN-ELEVEN-det/89fa5e76-23a1-401c-8719-d720a2277b89.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-pyrelands-form-refusa-1797079720",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-REPAIR-PYRELANDS-FORM-REFUSAL-AT-THE-RUN-TWELVE-det/b118157f-bf12-48c6-81a4-96f0373f57b9.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797134987",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-ONE-RUN-TWO-det/4756694c-b61b-4e3e-bf6d-031439962e12.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797181473",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-ONE-RUN-TWO-det/8dda8407-a240-4c45-8dd3-2279e15cca30.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797190723",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-TWO-LIVE-PASS-det/fb4a937a-f469-4e6d-8183-9b22ac7b9f09.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797221419",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-THREE-RUN-TWO-det/00156fc1-f8e2-469b-acce-e0e301f19c90.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797232571",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-FOUR-RUN-TWO-det/3d7e8ec9-bfea-454d-8891-039e7a1ab70c.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-record-pyrelands-walk-look-j-1797247130",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-RECORD-PYRELANDS-WALK-LOOK-JUDGE-MISREADS-det/c6146cf9-77a0-40c5-a134-0c9bd3a61bf1.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797254281",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-FIVE-RUN-THREE-det/0b8a11c7-546d-4dc9-baf9-6036b88df226.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797266424",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-SIX-RUN-THREE-det/033c4f07-d103-4a88-a0b2-07c2ce7e7786.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797270628",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-SIX-RUN-THREE-det/033c4f07-d103-4a88-a0b2-07c2ce7e7786.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1797273656",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-DRIVE-PYRELANDS-IN-GAME-VISIT-SIX-RUN-FOUR-det/ccc79b64-ea86-496f-9fc1-8162fb5d5c48.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-stage-every-live-scene-of-fl-1797290252",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-STAGE-EVERY-LIVE-SCENE-OF-FLOWWORKS-AND-PYRELANDS-det/738f5adf-6619-4cd8-ba03-f669ff9d68eb.jsonl"
+}
+],
+"Ignition": [
+{
+"unit": "rm-detached-bench-rimmandrake-restart-ignition-and-knockba-1796878818",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-RESTART-IGNITION-AND-KNOCKBACK-LOOKS-STOPPED-AT-FIRST-CYCLE-det/a60fdff6-40fc-44a2-b026-4bcbb7328f29.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-ignition-form-refusal-1796905118",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-IGNITION-FORM-REFUSAL-AT-THE-RUN-SEVEN-det/12db99e9-dfd7-4782-a9d9-23f087231699.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-ignition-form-refusal-1796930362",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-IGNITION-FORM-REFUSAL-AT-THE-RUN-EIGHT-det/c33f0c0c-1acd-4864-a321-72d4ea1ea58f.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-fix-certificate-rerun-loops-1796963560",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-FIX-CERTIFICATE-RERUN-LOOPS-ON-OWN-COMMIT-IGNITION-det/8c2a1685-c4b7-434c-8f8f-571c1b8a6ab3.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-repair-ignition-form-refusal-1796966372",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REPAIR-IGNITION-FORM-REFUSAL-AT-THE-RUN-NINE-det/e1558379-b298-40db-b176-d8d16cd1bfee.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-drive-ignition-in-game-visit-1797002261",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-IGNITION-IN-GAME-VISIT-ONE-RUN-TWO-det/5b5c6db0-a4ea-4907-bc12-258cbf973759.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-fix-ignition-open-set-before-1797016196",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-FIX-IGNITION-OPEN-SET-BEFORE-VISIT-ONE-det/0f082826-b454-4e98-85f2-9b737c7f9984.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-find-why-ignition-repaired-c-1797016682",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-FIND-WHY-IGNITION-REPAIRED-CHECK-LOOKS-READ-OVER-MEASURE-det/5131b17c-fc92-46d6-bdf1-85dc985208ea.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-update-ignition-build-page-a-1797019077",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-UPDATE-IGNITION-BUILD-PAGE-AFTER-VISIT-ONE-FIXES-det/96493b72-9af8-4516-b69d-b971a06759b9.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-remove-ignition-retired-clas-1797020092",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-REMOVE-IGNITION-RETIRED-CLASS-SAVE-MAPPING-REBUILD-SAVES-det/f128b057-13f6-42ec-8cea-7991b6049071.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-build-ignition-walk-stations-1797028049",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-BUILD-IGNITION-WALK-STATIONS-FOR-ITS-NINE-NEW-BARS-det/c1999bae-86ee-4f1e-be78-ed9df1d330f7.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-judge-ignition-tar-smoke-blo-1797039986",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-JUDGE-IGNITION-TAR-SMOKE-BLOBS-AND-STRAIGHT-TONE-BANDS-det/8f7c8703-4c59-443a-9782-d567f28d8000.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-ignition-0-2-0-walk-make-the-1797046565",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-IGNITION-0-2-0-WALK-MAKE-THE-FIRE-SENSE-7-det/4c18fdd1-4153-453c-a1cc-0027075f9ea1.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-ignition-0-2-0-walk-faults-t-1797076012",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-IGNITION-0-2-0-WALK-FAULTS-TAR-SMOKE-FLAT-det/a3e37262-cb64-4e6a-96aa-fa03a39893b7.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-ready-the-ignition-0-2-0-wal-1797087106",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-READY-THE-IGNITION-0-2-0-WALK-ON-ARCHBIG-det/8f402568-735a-48a8-bfb9-645ec9b81cb2.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-ignition-ash-vanishes-live-f-1797094022",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-IGNITION-ASH-VANISHES-LIVE-FIX-det/50741fa1-ad7e-4e8b-b0f9-263dfcd23441.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-ignition-embers-and-start-ma-1797094898",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-IGNITION-EMBERS-AND-START-MARKS-LIVE-FIX-det/1c4117de-fbcd-48f8-8869-983cb43a899c.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-ignition-ash-vanishes-live-f-1797111386",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-IGNITION-ASH-VANISHES-LIVE-FIX-det/b4a723a0-49b2-4d80-8d1e-4e31a5fd0256.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-ignition-ash-vanishes-live-f-1797117818",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-IGNITION-ASH-VANISHES-LIVE-FIX-det/3e630b06-5e10-4215-8518-6ee1e6fa71c4.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-port-ignition-scenes-onto-qu-1797143692",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-PORT-IGNITION-SCENES-ONTO-QUIET-RANGE-det/a9a62815-5abd-4a3d-92c5-e540d4634219.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-rebuild-ignition-s-stage-map-1797232422",
+"host": "SteveDesktop",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rmbig-runs-clones-RIMMANDRAKE-REBUILD-IGNITION-S-STAGE-MAP-AND-WALK-SAVE-ON-det/15d079d9-8819-44c2-9ead-995afe7e3216.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-trace-ignition-smoke-stoppin-1797254235",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-TRACE-IGNITION-SMOKE-STOPPING-AT-SECTION-EDGES-det/498a6904-80f9-4f4d-9541-fa3739b8d21c.jsonl"
+},
+{
+"unit": "rm-detached-bench-rimmandrake-shield-ignition-eyes-under-s-1797256678",
+"host": "Archmagi",
+"path": "/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-SHIELD-IGNITION-EYES-UNDER-SEALED-HELMET-det/40fdfdb5-cdf8-4c79-bb5e-afd1ccb777b6.jsonl"
+}
+]
+}
