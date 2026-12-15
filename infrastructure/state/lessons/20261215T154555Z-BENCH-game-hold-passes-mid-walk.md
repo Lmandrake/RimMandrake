@@ -1,0 +1,3 @@
+A long live walk can lose its game in the middle of a chain: Steve1, claimed by one BENCH line at 23:21, passed to another BENCH run at 07:38 while sc_grass_regrows ran. The chain's last bridge calls were refused (DriverHeldError), its settings restore too, so the mod's switches stayed wrong in the running game's memory. Before trusting a verdict at the end of a long walk, read game_lock.py query <Game>; a row whose detail is DriverHeldError is the lock, not the mod (modcheck now reads it UNMEASURED); re-set the mod's settings after you get the game back.
+item: RIMMANDRAKE_REPAIR_SHORTEN_AND_CHECK_EVERY_LIVE_TEST_OF_2
+home: skills/live-debugging-proof-harness
