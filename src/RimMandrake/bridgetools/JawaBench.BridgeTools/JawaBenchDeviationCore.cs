@@ -144,6 +144,7 @@ namespace JawaBench.BridgeTools
                             WriteChecked(entry, entry.After);
                         }
                     }
+                    if (holder == null) SettleRestored();   // a session's overlay is paid by its Revert, and lists its entries until then
                     Holder = _live.Count == 0 ? null : holder;
                     return null;
                 }
@@ -231,6 +232,38 @@ namespace JawaBench.BridgeTools
                 if (errors.Count == 0) return null;
                 Spoiled = true;
                 return "SPOILED: " + string.Join(", ", errors);
+            }
+
+            // RIMMANDRAKE_SETTLE_RESTORED_DEVIATION_JOURNAL_ROWS_LEFT_ON_DISK: a legacy caller restores a setting by a second set,
+            // never by Revert. ArchBig's journal held 1067 such rows on 2026-12-15, every target back at its first before, and
+            // each later process read OVERLAY_NOT_CLEAN. When every journaled target reads back the before of its first live
+            // entry, the settings debt is paid: those entries leave the record and the journal returns to its length before
+            // this process wrote (an earlier process's debt stays). The taint stays: the process ran with the deviation.
+            // Standalone sets only (no session holder): ApplySettings passes a holder only while a scene session is open.
+            private void SettleRestored()
+            {
+                if (!_journalStart.HasValue) return;
+                var settings = _live.Where(e => e.Settings != null).ToList();
+                if (settings.Count == 0) return;
+                foreach (var first in settings.GroupBy(e => e.Target).Select(g => g.First()))
+                {
+                    if (first.Read == null || !first.Attempted) return;
+                    try { if (!Equals(first.Read(), first.Before)) return; }
+                    catch (Exception) { return; }
+                }
+                try
+                {
+                    if (_journalStart.GetValueOrDefault() == 0) File.Delete(_path());
+                    else using (var stream = new FileStream(_path(), FileMode.Open, FileAccess.Write, FileShare.Read))
+                    {
+                        stream.SetLength(_journalStart.Value);
+                        stream.Flush(true);
+                    }
+                    _journalStart = null;
+                }
+                catch (Exception) { return; }
+                _live.RemoveAll(e => e.Settings != null);
+                _stampDirty = true;
             }
 
             private static void WriteChecked(Entry entry, object value)

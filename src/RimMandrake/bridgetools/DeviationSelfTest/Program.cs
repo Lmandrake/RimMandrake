@@ -241,6 +241,52 @@ internal static class Program
             Need(second == null, "second standalone caller refused: " + second);
             Need(Equals(values["x"], 8) && Equals(values["y"], "set"), "standalone callers did not retain both writes");
         });
+        // RIMMANDRAKE_SETTLE_RESTORED_DEVIATION_JOURNAL_ROWS_LEFT_ON_DISK (scene walk 2026-12-15): a legacy caller restores a setting
+        // by a second set, never by Revert; ArchBig's journal held 1067 such rows, every target back at its first before, and
+        // each later process read OVERLAY_NOT_CLEAN. A set and its restore leave no debt on disk; a set alone still does.
+        Check("restore_settles_journal", () =>
+        {
+            values["x"] = 0; values["y"] = "";
+            var r = Fresh();
+            Need(r.Apply(null, null, new[] { Setting("x", 5) }) == null, "set refused");
+            Need(File.Exists(path), "the set left no journal");
+            Need(r.Apply(null, null, new[] { Setting("x", 0) }) == null, "restore refused");
+            Need(!File.Exists(path) || File.ReadAllText(path).Length == 0, "a restored setting left its rows on disk");
+            Need(Equals(new D.Record(() => path).Receipt()["clean"], true), "the next process read a restored set as debt");
+            Need(r.Tainted, "settling dropped the taint of this process");
+            Need(!r.BlocksSettings("Mod"), "a settled entry still blocks settings");
+        });
+        Check("partial_restore_keeps_debt", () =>
+        {
+            values["x"] = 0; values["y"] = "";
+            var r = Fresh();
+            r.Apply(null, null, new[] { Setting("x", 5), Setting("y", "on") });
+            r.Apply(null, null, new[] { Setting("x", 0) });
+            Need(File.Exists(path) && File.ReadAllText(path).Contains("\"y\""), "a setting still changed lost its debt");
+            Need(Equals(new D.Record(() => path).Receipt()["clean"], false), "a half-restored journal read clean");
+            r.Apply(null, null, new[] { Setting("y", "") });
+            Need(!File.Exists(path) || File.ReadAllText(path).Length == 0, "the last restore did not settle the journal");
+        });
+        Check("session_overlay_not_settled", () =>
+        {
+            values["x"] = 0;
+            var r = Fresh();
+            r.Apply("a", "test", new[] { Setting("x", 0) });
+            Need(r.BlocksSettings("Mod") && File.Exists(path), "a session's overlay was settled before its Revert");
+            r.Revert("a");
+        });
+        Check("settle_keeps_predecessor", () =>
+        {
+            values["x"] = 0;
+            Fresh();
+            const string predecessor = "{\"target\":\"older setting\"}\n";
+            File.WriteAllText(path, predecessor);
+            var r = new D.Record(() => path);
+            r.Apply(null, null, new[] { Setting("x", 4) });
+            r.Apply(null, null, new[] { Setting("x", 0) });
+            Need(File.ReadAllText(path) == predecessor, "settling this process's rows touched an earlier process's debt");
+            File.Delete(path);
+        });
         Check("instance-readonly", () => Need(D.FieldRefusal(typeof(InstanceSettings).GetField("Readonly")) == null,
             "an instance readonly field acquired a refusal"));
     }

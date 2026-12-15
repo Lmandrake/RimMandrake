@@ -122,6 +122,16 @@ def t_prior_debt_survives_revert(units):
     return units.get("prior_debt_survives_revert")
 
 
+def t_a_restore_settles_the_journal(units):
+    # RIMMANDRAKE_SETTLE_RESTORED_DEVIATION_JOURNAL_ROWS_LEFT_ON_DISK: a set and its restore by a second set leave no debt on
+    # disk (ArchBig 2026-12-15: 1067 such rows made every later process OVERLAY_NOT_CLEAN); a half restore keeps it; an
+    # earlier process's debt is never cut.
+    for name in ("restore_settles_journal", "partial_restore_keeps_debt", "settle_keeps_predecessor", "session_overlay_not_settled"):
+        if units.get(name) != "ok":
+            return "%s: %s" % (name, units.get(name))
+    return "ok"
+
+
 def t_receipt_lists_four_kinds_and_their_classes(units):
     return (wired(HANDS, 'd["deviation"] = JawaBenchDeviations.Record.Receipt()')
             or wired(LIVE, 'Widgets.Label(', '"OVERLAY "') or units.get("receipt"))
@@ -234,6 +244,7 @@ def main():
         t_none_with_taint_is_not_clean,
         t_a_prior_journal_is_not_clean,
         t_prior_debt_survives_revert,
+        t_a_restore_settles_the_journal,
         t_receipt_lists_four_kinds_and_their_classes,
         t_save_dirt_clears_on_fixture_load,
         t_process_dirt_survives_fixture_load,
