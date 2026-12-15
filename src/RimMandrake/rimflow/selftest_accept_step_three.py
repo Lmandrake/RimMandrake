@@ -182,12 +182,17 @@ def one_version_one_route():
     st["mods"]["Pyrelands"].setdefault("launches", []).append(
         {"unit": "rm-pyrelands-card1", "stage": "offline_build", "cards": True, "version": "0.1.0"}
     )
-    r_card2 = MD.version_route_for(
-        st["mods"]["Pyrelands"], "Pyrelands", "0.1.0",
-        {"item": "RIMMANDRAKE_PYRELANDS_CARD2", "mod": "Pyrelands", "stage": "blind_challenge"},
-        now=NOW + 600, fx=fx,
-    )
-    assert r_card2["reused"] is True and len(router_calls) == 1
+    facts2 = {
+        "Pyrelands": {
+            "mod": "Pyrelands", "version": "0.1.0", "stage": "blind_challenge", "owed": "cycle",
+            "cycle": 1, "visit_first": 1, "exit": {"state": "open"}, "certificate": {"ok": True},
+            "live_units": ["rm-pyrelands-card1"], "stage_tokens": 0,
+        }
+    }
+    rows2, launches2 = MD.decide(cfg, st, facts2, NOW + 600, account=(True, "ok"), fx=fx)
+    assert launches2 == ["Pyrelands"] and rows2[0].get("beside") == ["rm-pyrelands-card1"], rows2
+    assert len(router_calls) == 1, f"blind challenge asked the router again: {router_calls}"
+    assert st["mods"]["Pyrelands"]["version_route"] == first_route, rows2
 
     # Report card 3: in_game acceptance of the same version 0.1.0 -> reuses the same route (router still called once).
     facts3 = {

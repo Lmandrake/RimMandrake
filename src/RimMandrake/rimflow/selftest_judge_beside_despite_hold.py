@@ -4,7 +4,7 @@
 The Ignition 0.2.0 walk (2026-12-11): the walk card holds the game with `pipe off game:ArchBig` and stages the walk with
 `walk_stage.py --despite-hold WHY`, then orders a fresh judge beside the staged game (`judge_beside.py look <Mod>
 live_game`). The look was refused "Look could not finish: OFF (game:ArchBig ...)" with no way past, so no judge could read
-the walk the card itself staged. `judge_beside.py look|prepare|capture --despite-hold WHY` passes that hold:
+the walk the card itself staged. `judge_beside.py look|capture --despite-hold WHY` passes that hold:
   CONTROL  control.blocked passes a control-layer `game:<g>` switch for a spec that names the game and carries
            despite_hold; never a hold of his (owner layer), never a mod, stage or `all` off, never another game's hold.
   CLI      the look's --despite-hold reaches the control read as the spec's despite_hold.
@@ -87,6 +87,40 @@ def t_cli():
     with patch.object(C, "blocked", blocked):
         JB.main(["look", "Ignition", "live_game", "--sha", "0" * 40, "--game", "ArchBig", "--scene", "walk"])
     case("a look with no flag carries no reason", seen and not seen[0].get("despite_hold"), seen)
+
+
+def t_prepare_and_capture_under_game_hold():
+    import scene_world
+
+    # prepare reads only the judge's reading list. It has no game argument, so the
+    # game switches set by t_control must leave it free to prepare a session.
+    sha = "0" * 40
+    with (
+        patch.object(JB, "refuse_if_malformed_stopped"),
+        patch.object(JB, "published_commit", return_value=sha),
+        patch.object(JB, "prepare") as prepare,
+    ):
+        rc = JB.main(["prepare", "Pyrelands", "live_game", "--sha", sha, "--model", "opus"])
+    case("prepare needs no game under a game hold", rc == 0 and prepare.call_count == 1, rc)
+
+    # capture checks the driver's lock through LiveEvidence.holder.
+    reasons = []
+
+    def stop_at_lock(live, game):
+        reasons.append((game, live.despite))
+        raise JB.Refused("STOP HERE")
+
+    with (
+        tempfile.TemporaryDirectory() as store,
+        patch.object(JB, "published_commit", return_value=sha),
+        patch.object(JB, "scene_contract_at", return_value={"states": {"before": {}}}),
+        patch.object(JB, "look_store", return_value=store),
+        patch.object(scene_world, "bridge"),
+        patch.object(JB.LiveEvidence, "holder", stop_at_lock),
+    ):
+        rc = JB.main(["capture", "Ignition", "--sha", sha, "--game", "ArchBig", "--scene", "walk",
+                      "--state", "before", "--despite-hold", WHY])
+    case("capture --despite-hold reaches the driver lock", rc == 2 and reasons == [("a", WHY)], reasons)
 
 
 def t_cli_live_evidence():
@@ -197,7 +231,7 @@ def main():
     try:
         C.init(db)
         CS.seed_fixture_store(db, steps=("mod-pipeline-steering", "role-models"))
-        for t in (lambda: t_control(db), t_cli, t_cli_live_evidence, t_holder, lambda: t_ordered(db)):
+        for t in (lambda: t_control(db), t_cli, t_prepare_and_capture_under_game_hold, t_cli_live_evidence, t_holder, lambda: t_ordered(db)):
             try:
                 t()
             except Exception as e:  # noqa: BLE001 - a case that raises is a red case

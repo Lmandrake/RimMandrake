@@ -109,8 +109,18 @@ def t_the_lane_offers_the_reader_ticket():
     # a window has no unit: `file` then names the maker "a window" (its default), and the brief still names the files
     wt = {"title": FR().title(SHA, [PATH, "src/b.py"], "a window")}
     assert FR().parse_title(wt["title"]) == ([PATH, "src/b.py"], SHA, "a window"), FR().parse_title(wt["title"])
-    wb = FR().brief_block(wt, runner=fake)
-    assert PATH in wb and "src/b.py" in wb and "You are not a window" in wb, wb
+    references = {
+        PATH: ("design/specs/2026-11-22-list-outcome-checks/boundary.md", "src/RimMandrake/rimflow/selftest_list_effect.py"),
+        "src/b.py": ("design/specs/second/boundary.md", "src/selftest_b.py"),
+    }
+
+    def two_pages(paths):
+        return [("CLEAN", path, "%s: %s passes" % references[path]) for path in paths]
+
+    wb = FR().brief_block(wt, runner=two_pages)
+    assert "You are not a window" in wb, wb
+    for path, (page, tests) in references.items():
+        assert any(path in line and page in line and tests in line for line in wb.splitlines()), (path, wb)
 
 
 def t_the_check_holds_on_a_review_record():

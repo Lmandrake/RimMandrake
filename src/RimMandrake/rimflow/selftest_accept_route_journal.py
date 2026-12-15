@@ -202,6 +202,7 @@ def three_providers_three_lines():
         check("still failed" in (c.get("cause") or ""), f"three_providers: codex cause missing: {c}")
         check(cl["provider"] == "claude" and cl["model"] == "opus" and cl["outcome"] == RJ.OUTCOME_LANDED_CLIMB,
               f"three_providers: bad claude row: {cl}")
+        check(cl.get("cause") == "closed (done)", f"three_providers: wrong Claude landing cause: {cl}")
         check(cl.get("landed_sha") == "cafe9876543", f"three_providers: claude landed_sha missing: {cl}")
 
 

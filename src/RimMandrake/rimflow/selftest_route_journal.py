@@ -145,6 +145,7 @@ def t_every_end_completes_its_line():
         check(row["outcome"] == RJ.OUTCOME_LANDED_FIRST, f"expected landed at first start, got {row.get('outcome')!r}")
         check(row["landed_sha"] == "deadbeef1234", f"landed_sha mismatch: {row}")
         check(row["cause"] == "closed by run", f"cause mismatch: {row}")
+        check(row.get("usage") == {"tokens": 18500, "unit": "weighted_v2"}, f"persisted usage mismatch: {row}")
         check(row["model"] == "sonnet" and row["why_chosen"] == "ticket lane", f"start fields lost: {row}")
         check(row["ended_at"] is not None, f"ended_at missing: {row}")
         check(row["missing_start"] is False, f"missing_start should stay False: {row}")
