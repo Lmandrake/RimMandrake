@@ -634,12 +634,13 @@ class Forge:
     """A Forge whose air heat follows its setting only at the sync tick (RM_MapComponent_AirHeat: TicksGame % 2500 ==
     41) and whose outdoor air follows 120 ticks later, on a clock that stops `over` ticks past each advance's aim (the
     quiet range's scene.py run stops on "tick >= start + n")."""
-    def __init__(self, over, shade_cools_air=False):
+    def __init__(self, over, shade_cools_air=False, room_lag=0):
         self.over, self.t, self.on, self.cond, self.since = over, 2500 * 40 + 7, True, True, -10 ** 6
+        self.room_lag = room_lag    # a tent that makes a room: the cell's own temperature follows the outdoor air this late
         self.shade_cools_air = shade_cools_air      # the planted fault: shade takes the air's heat too
 
-    def heat(self):
-        return self.cond if self.t - self.since >= 120 else (not self.cond)
+    def heat(self, lag=0):
+        return self.cond if self.t - self.since >= 120 + lag else (not self.cond)
 
     def call(self, tool, **kw):
         if tool == "jawa/mod_settings_fields":
@@ -649,7 +650,7 @@ class Forge:
         if tool == "jawa/read_paths":
             if "ambientTemp" in kw.get("reads", ""):    # the colonist under the tent: air only, no sun; undrafted, it
                 sun = 0.0 if getattr(self, "drafted", False) or self.on else 27.0   # walks out before the second read
-                return {"values": [{"state": "ok", "v": 30.0 + sun + (15.0 if self.heat() and not self.shade_cools_air else 0.0)}]}
+                return {"values": [{"state": "ok", "v": 30.0 + sun + (15.0 if self.heat(self.room_lag) and not self.shade_cools_air else 0.0)}]}
             return {"values": [{"state": "ok", "v": self.t}]}
         if tool in ("jawa/build_batch", "jawa/pawn_gear"): return {"success": True}
         if tool == "jawa/set_draft": self.drafted = kw.get("drafted"); return {"success": True}
@@ -661,7 +662,8 @@ class Forge:
                 if self.t % 2500 == 41 and self.cond != self.on: self.cond, self.since = self.on, self.t
             return {"success": True, "executed": n, "state": "done"}
         if tool == "jawa/cell_temperature":
-            return {"outdoorTemp": 30.0 + (15.0 if self.heat() else 0.0)}
+            room = 30.0 + (15.0 if self.heat(self.room_lag) else 0.0)
+            return {"outdoorTemp": 30.0 + (15.0 if self.heat() else 0.0), "temperature": room if kw.get("cell") == "10,10" else 30.0 + (15.0 if self.heat() else 0.0)}
         if tool == "jawa/shadegrid_read":
             return {"cells": [{"x": 5, "z": 5, "exposure": 1.0}, {"x": 10, "z": 10, "exposure": 0.2, "cause": "tent"}]}
         raise AssertionError(tool)
@@ -1705,6 +1707,12 @@ def air_heat_waits_from_the_tick_it_reads():
         for over in (0, 5):
             row = A.air_heat_row(Forge(over), (5, 5))
             assert row["verdict"] == "PASS", "a clock that stops %d tick(s) late: %s" % (over, row)
+        # a shade tent makes a room: its cell's temperature follows the outdoor air hundreds of ticks late, and the
+        # colonist under it felt the air fall -0.04 C 122 ticks after the air heat went off (DirectSun visit 2 and
+        # rehearsal 15, ArchSmall 2026-12-15: cell temperature 36.2 C beside an outdoor 21.2 C); the row waits for the
+        # cell to follow the air before it reads the colonist
+        row = A.air_heat_row(Forge(0, room_lag=700), (5, 5))
+        assert row["verdict"] == "PASS", "a tent room that follows the air 700 ticks late: %s" % row
         # the claim's other half: shade takes the sun's part only, so the colonist in shade still feels the hot air
         row = A.air_heat_row(Forge(0, shade_cools_air=True), (5, 5))
         assert row["verdict"] == "FAIL" and "colonist in shade" in " ".join(row.get("fails") or []), \

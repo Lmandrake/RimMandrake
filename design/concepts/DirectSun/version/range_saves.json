@@ -5,11 +5,11 @@
     {
       "save": "RM_Range_DirectSun",
       "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_DirectSun.rws",
-      "sha256": "4c640a337b4d13190cfe244d8d06ae68b26a88081558611ced567ec7c2cd96fa",
+      "sha256": "b052650d0ee181598014b79427414108ed4caa78ee7f976ac19ff3f09b316cd9",
       "game": "ArchSmall",
       "machine": "archmagi",
-      "build": "30ea0914a448",
-      "revision": 2,
+      "build": "d02adfaa33fe",
+      "revision": 3,
       "bays": [
         {
           "name": "ds_mountain_camp_and_light",
@@ -23,7 +23,7 @@
           ],
           "map": null,
           "map_id": null,
-          "revision": 2
+          "revision": 3
         },
         {
           "name": "ds_sun_cover_and_casters",
@@ -37,7 +37,7 @@
           ],
           "map": null,
           "map_id": null,
-          "revision": 2
+          "revision": 3
         },
         {
           "name": "ds_forest_crowns_and_herds",
@@ -51,7 +51,7 @@
           ],
           "map": null,
           "map_id": null,
-          "revision": 2
+          "revision": 3
         },
         {
           "name": "ds_fixed_sun_and_biomes",
@@ -65,7 +65,7 @@
           ],
           "map": null,
           "map_id": null,
-          "revision": 2
+          "revision": 3
         },
         {
           "name": "ds_settings_switches",
@@ -79,7 +79,7 @@
           ],
           "map": null,
           "map_id": null,
-          "revision": 2
+          "revision": 3
         },
         {
           "name": "ds_drawn_shade",
@@ -93,15 +93,15 @@
           ],
           "map": null,
           "map_id": null,
-          "revision": 2
+          "revision": 3
         }
       ],
       "made": "2026-12-14T16:09:38-08:00",
-      "updated": "2026-12-15T10:46:02-08:00",
+      "updated": "2026-12-15T12:20:04-08:00",
       "last_null": {
         "state": "PASS",
         "interferers": [],
-        "at": "2026-12-15T10:46:02-08:00"
+        "at": "2026-12-15T12:20:04-08:00"
       },
       "kind": "range",
       "changes": [
@@ -120,6 +120,14 @@
           "what": "ds_mountain_camp_and_light, ds_sun_cover_and_casters, ds_forest_crowns_and_herds, ds_fixed_sun_and_biomes, ds_settings_switches, ds_drawn_shade staged into the loaded save",
           "who": "BENCH",
           "at": "2026-12-15T10:06:34-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "bay_restaged",
+          "evidence": "the bay fingerprint of ds_mountain_camp_and_light, ds_sun_cover_and_casters, ds_forest_crowns_and_herds, ds_fixed_sun_and_biomes, ds_settings_switches, ds_drawn_shade changed or the save lacked it",
+          "what": "ds_mountain_camp_and_light, ds_sun_cover_and_casters, ds_forest_crowns_and_herds, ds_fixed_sun_and_biomes, ds_settings_switches, ds_drawn_shade staged into the loaded save",
+          "who": "BENCH",
+          "at": "2026-12-15T12:20:04-08:00"
         }
       ],
       "copies": [

@@ -714,7 +714,7 @@ def keep_held(s, pid, cell):
     2026-12-12). Undrafting and drafting restarts that wait."""
     for drafted in (False, True):
         r = call(s, "jawa/set_draft", pawnId=pid, drafted=drafted)
-        need(r.get("success") is not False, "%s could not be %s: %s" % (pid, "drafted" if drafted else "undrafted", json.dumps(r)[:160]))
+        need(r.get("success") is not False, "%s could not be %s: %s" % (pid, "drafted" if drafted else "undrafted", json.dumps(r)[:600]))
     at = where(s, pid)
     need(at is not None, "the held colonist %s is not on the map" % pid)
     if at != tuple(cell):
@@ -2260,7 +2260,10 @@ if Suite is not None:
                          % (tag, cast, off, grid_dir, rep.get("realShade"), rep.get("pinsShadow")))
                 if bad or lit_drawn or parasols <= 0 or not lee["wall"] and tag == "low":
                     fail("%s: drawn shade disagrees with the grid: unmatched (cell, grid, drawn) %s; lit cells drawn %s; "
-                         "parasols drawn %d; wall lee %d cells" % (tag, bad[:8], lit_drawn[:8], parasols, len(lee["wall"])))
+                         "parasols drawn %d; wall lee %d cells; casters %s, tent %s, parasol cell %s, up-sun cells %s, "
+                         "clock stub cells %s, sun direction %s, drawn at the cells up-sun and at the stubs %s" % (
+                             tag, bad[:8], lit_drawn[:8], parasols, len(lee["wall"]), pos, tent, pc, up_cells, stub_cells,
+                             sdir, {c: round(dc.get(c, 0.0), 2) for c in up_cells + stub_cells}))
         with t.component("foil_drawn_shade_off"):
             need("low" in st, "low-sun fixture missing")
             set_rows(t, drawnShadeEnabled=False)

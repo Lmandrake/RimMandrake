@@ -559,6 +559,26 @@ def _shaded_pawn_state(s, pid, tent):
     return "; ".join(out)
 
 
+ROOM_STEP = 120         # ticks between two reads of a tent cell's temperature while it follows the outdoor air
+ROOM_STEPS = 40         # at most 4800 ticks: the scene's tick cap (30000) holds the sync wait, both settles and the reads
+
+
+def _settle_room(s, cell):
+    """A shade tent makes a room: the cell's own temperature (cell_temperature `temperature`) follows the outdoor air
+    (`outdoorTemp`) hundreds of ticks late, and a colonist under the tent feels the room. Plays on until the cell is
+    within 0.5 C of the air; -> None when it is, else the last gap (the room never followed within ROOM_STEPS steps)."""
+    gap = None
+    for _ in range(ROOM_STEPS + 1):
+        ct = call(s, "jawa/cell_temperature", cell="%d,%d" % cell)
+        if ct.get("outdoorTemp") is None or ct.get("temperature") is None:
+            return None     # no room temperature to wait on: the cell reads as the air
+        gap = abs(float(ct["temperature"]) - float(ct["outdoorTemp"]))
+        if gap <= 0.5:
+            return None
+        advance(s, ROOM_STEP)
+    return gap
+
+
 def air_heat_row(s, open_c):
     """The Forge's air heat on, then off: the open air falls by its offset and the open cell's exposure does not move
     with it; and the half of the claim that a fresh judge found unread (Steve2 2026-12-15, the claim's own words "the
@@ -595,6 +615,10 @@ def air_heat_row(s, open_c):
         if t is None:
             return {"verdict": "UNMEASURED", "why": "cannot read the tick"}
         advance(s, (40 - t % SYNC) % SYNC or SYNC)
+        gap = _settle_room(s, tent)
+        if gap is not None:
+            return {"verdict": "UNMEASURED", "why": "the tent's room stood %.1f C from the air, not following it, with the air "
+                    "heat on" % gap}
         on = call(s, "jawa/cell_temperature", cell="%d,%d" % open_c)
         g_on, c_on = shade(s, [open_c, tent])
         felt_on = felt(s, pid)
@@ -614,6 +638,11 @@ def air_heat_row(s, open_c):
         t_read = tick(s)
         off = call(s, "jawa/cell_temperature", cell="%d,%d" % open_c)
         g_off, c_off = shade(s, [open_c])
+        # the colonist under the tent feels the tent's room, which follows the air later than the open cell does
+        gap = _settle_room(s, tent)
+        if gap is not None:
+            return {"verdict": "UNMEASURED", "why": "the tent's room stood %.1f C from the air, not following it, after the "
+                    "air heat went off" % gap}
         felt_off = felt(s, pid)
         # outdoorTemp, not temperature: the cell's 'temperature' is its room's value, which lags the outdoor one
         ton, toff = on.get("outdoorTemp"), off.get("outdoorTemp")
