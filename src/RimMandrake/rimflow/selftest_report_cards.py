@@ -1790,6 +1790,10 @@ def _valid_refusal(sha, clause="B1", crit_text="B1: works cleanly", ev_ref="src/
         "grounds": "player", "player_sees": "Kernel class ok method returns wrong number when called",
         "key": key_override if key_override is not None else {
             "line_item": clause, "target_id": "zero_input", "fault_class": "wrong value"},
+        # a live look's refusal names its fault source (judge_beside.check_fault_source);
+        # other looks ignore the two fields
+        "fault_source": "MOD FAULT",
+        "fault_source_why": "the scene staged its parts and the mod's own value is wrong",
     }
     return {"verdict": "REFUSE", "item": "ITEM_1", "family": "judge_beside_test", "sha": sha,
             "passed": [], "refusals": [rec]}

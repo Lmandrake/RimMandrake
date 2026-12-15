@@ -1,6 +1,8 @@
 # BOUNDARY: scene telemetry and the three fast-diagnosis rules, Design Version 0.1.0
 
-Line `RIMMANDRAKE_BUILD_THE_THREE_FAST_DIAGNOSIS_RULES_INTO_THE`. Code:
+Line `RIMMANDRAKE_BUILD_THE_THREE_FAST_DIAGNOSIS_RULES_INTO_THE`.
+
+Code: the files of this list
 - `src/RimMandrake/Utils/scene_telemetry.py` (the record, the printed fault lines, the program's fault reading);
 - the one hook in `src/RimMandrake/Utils/rimbridge_client.py` (`RimBridge.call`);
 - `src/RimMandrake/Utils/scene_range.py` and `src/RimMandrake/Utils/range_live.py` (rules 1 to 3 in the range rehearsal);
