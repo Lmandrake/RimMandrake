@@ -263,8 +263,7 @@ class Record(unittest.TestCase):
             os.makedirs(os.path.join(d, "design", "concepts", "M", "version"))
             with open(scene_speed.path(d, "M"), "w") as f:
                 json.dump(out, f)
-            self.assertEqual(scene_speed.declared_speeds(d, "M", {"a": "ka", "b": "kb"}), {"a": "Ultrafast", "b": "Ultrafast"})
-            self.assertEqual(scene_speed.declared_speeds(d, "M", {"a": "ka", "b": "changed"}), {"a": "Ultrafast"})
+            self.assertEqual(scene_speed.declared_speeds(d, "M"), {"a": "Ultrafast", "b": "Ultrafast"})
         self.assertEqual(out["scenes"]["a"]["seconds"]["saved_per_visit"], 70.0)
 
     def test_one_scene_that_does_not_agree_or_is_missing_writes_nothing(self):

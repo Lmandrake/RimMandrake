@@ -136,14 +136,15 @@ def classify(readings, runs):
 
 def speeds_record(mod, recs, keys, fast, now=time.time):
     """-> the scene_speeds.json record for `mod` from the pair records of ALL its scenes, or None when any scene is missing or does not
-    AGREE (the library then plays every scene at speed 1, as before). `keys`: {scene: fingerprint now}. Pure."""
+    AGREE (the library then plays every scene at speed 1, as before). `keys`: {scene: fingerprint now}, kept as provenance only (a record's key decides
+    nothing: scene_speed.declared_speeds). Pure."""
     if not recs or set(recs) != set(keys) or any(r.get("verdict") != AGREES for r in recs.values()):
         return None
     scenes = {}
     for name, r in sorted(recs.items()):
         slow_s, fast_s = (r.get("slow_visit") or {}).get("scene_wall_s"), (r.get("fast_visit") or {}).get("scene_wall_s")
         saved = round(slow_s - fast_s, 1) if slow_s is not None and fast_s is not None else None
-        scenes[name] = dict(verdict=scene_speed.AGREE, speed=fast, key=keys[name], why=r["why"], method="pair", claims={},
+        scenes[name] = dict(verdict=scene_speed.AGREE, speed=fast, key=keys[name], at=now(), game=r.get("game"), why=r["why"], method="pair", claims={},
                             seconds={"slow": slow_s, "fast": fast_s, "saved_per_visit": saved}, runs=[])
     return dict(schema=1, mod=mod, at=now(), fast=fast, method="pair", scenes=scenes)
 
@@ -427,8 +428,7 @@ def main(argv=None):
         if rec is None:
             print("NOT WRITTEN: every scene of the range must have a pair record that AGREES; have %s" % {k: v.get("verdict") for k, v in recs.items()})
             return 1
-        scene_speed.ROOT = ROOT
-        scene_speed._write(a.a, rec)
+        scene_speed._write_at(scene_speed.path(ROOT, a.a), rec)
         print("WRITTEN %s: %s" % (scene_speed.path(ROOT, a.a), ", ".join(sorted(rec["scenes"]))))
         return 0
     if not a.game:

@@ -104,7 +104,7 @@ wait for a game and the first rehearsal on a game with no standing save cost 5 h
 ## What to do with it
 
 - **Declare** `settings_page`, `command_yard` and `whole_season` at Ultrafast: the saving is about **1,340 s a visit** (MEASURED medians: 802 + 916 + 8.8 against 249 + 132 + 1.4 seconds of scene time), the library already reads the declaration
-  (`scene_speed.declared_speeds`, `scene_speeds.json` per scene, its key the scene's fingerprint). Not done here: the brief makes the change only when every scene AGREES. The command is
+  (`scene_speed.declared_speeds` over `scene_speeds.json`: a scene's row with verdict AGREE and no `set_aside` plays at its speed; the row's key is provenance only). Not done here: the brief makes the change only when every scene AGREES. The command is
   `python3 src/RimMandrake/Utils/scene_speed_pair.py record UtilityCreatures` (written, tested offline: it refuses unless every scene of the range has an AGREES record) and would need a subset option for three of four scenes.
 - Keep `left_to_nature` at speed 1 until a look at its nature behaviour's trigger, or nine visits a side, says what the speed does to a loose feller's `fells_in_and_out_of_home`.
 - `left_to_nature` is also flaky at speed 1 (`fells_in_and_out_of_home` 1 of 3, `bare_never_raised` 1 of 3): a defect of the scene, for the owner of UtilityCreatures' bars.
