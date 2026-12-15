@@ -1112,6 +1112,29 @@ def focus(s, where):
     return s._finish(rec, did=[note])
 
 
+def _read_whole(path, end):
+    """-> the bytes of a screenshot the game may still be writing on its own thread: read until two reads agree in size and
+    the picture loads, or refuse at `end` (read from WSL mid-write, the raw file raised OSError [Errno 61] No data available,
+    ArchBig 2026-12-15)."""
+    import io
+    from PIL import Image
+    last, err = None, None
+    while True:
+        try:
+            with open(path, "rb") as f:
+                data = f.read()
+            if data and last is not None and len(data) == len(last):
+                Image.open(io.BytesIO(data)).load()
+                return data
+            last, err = data, None
+        except OSError as e:
+            err = e
+        if time.time() >= end:
+            raise Fault("SHOT_NOT_FRESH", detail="the screenshot %s did not read whole in %.0f s: %s" % (
+                path, SCREEN_WAIT, err or "its size kept changing"))
+        time.sleep(0.2)
+
+
 def _screen_capture(s, rect, name, path, rec):
     """Capture `rect` from the game's on-screen render (for effects like distortion ripples that off-screen capture skews)."""
     from PIL import Image
@@ -1135,9 +1158,8 @@ def _screen_capture(s, rect, name, path, rec):
         time.sleep(0.2)
     if not os.path.isfile(local_raw):
         raise Fault("SHOT_NOT_FRESH", detail="the screenshot %s did not land in %.0f s" % (raw_path, SCREEN_WAIT))
-    if time.time() + 0.05 < end and os.path.getsize(local_raw) == 0:
-        time.sleep(0.5)
-    im = Image.open(local_raw)
+    import io
+    im = Image.open(io.BytesIO(_read_whole(local_raw, end)))
     try:
         W, H = im.size
         ppc = H / (2.0 * float(root))

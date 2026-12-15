@@ -1784,6 +1784,33 @@ def t_screen_shot_saves_its_crop_from_wsl():
         must(sh.fresh and os.path.isfile(local(sh.path)) and sh.path.startswith("Z:\\"), "screen shot from WSL: %r" % (sh,))
 
 
+def t_screen_shot_reads_a_raw_file_still_being_written():
+    """The game writes its screenshot on its own thread; read from WSL mid-write, the raw file raised OSError [Errno 61]
+    No data available, and Ignition's play-zoom hearth pictures read unread although the full picture landed a moment
+    later (ArchBig 2026-12-15 11:48). The raw file is read again until it reads whole, inside SCREEN_WAIT."""
+    from PIL import Image
+    import builtins
+    W, s = opened()
+    with tempfile.TemporaryDirectory() as d:
+        raw_path = os.path.join(d, "raw_screen.png")
+        W.game.screen_path = raw_path
+        W.game.make_screen = lambda path=raw_path: Image.new("RGB", (640, 480), (12, 34, 56)).save(path)
+        W.picture_path = lambda run_dir, name, d=d: os.path.join(d, name + ".png")
+        W.file_stamp = lambda p: (os.path.getsize(p), os.path.getmtime(p)) if os.path.isfile(p) else None
+        real_open, failed = builtins.open, []
+
+        def flaky_open(path, *a, **k):
+            mode = a[0] if a else k.get("mode", "r")
+            if str(path) == raw_path and "r" in mode and len(failed) < 2:
+                failed.append(path)
+                raise OSError(61, "No data available")
+            return real_open(path, *a, **k)
+
+        with patch.object(builtins, "open", flaky_open):
+            sh = s.shot((26, 22, 9, 9), "pad_screen_mid_write", screen=True)
+        must(len(failed) == 2 and sh.fresh and os.path.isfile(sh.path), "screen shot read mid-write: %r failed=%d" % (sh, len(failed)))
+
+
 def t_a_short_run_is_read_soon():
     """A run of 30 ticks closes in about 50 ms at Superfast. The first status read of a run waited POLL_S (0.3 s), so the
     game stood paused 0.3 s for each of DirectSun's 690 herd-watch runs (208 s of 856 s, ArchBig 2026-12-14). The wait
@@ -1855,7 +1882,7 @@ def main():
             t_act_explode_sends_explosion_at, t_act_tune_writes_settings_and_extensions,
             t_act_draft_fire_excavate_vent_gas_and_counts, t_act_damage_allows_explicit_player_target,
             t_a_humanlike_cast_is_the_fixed_cast,
-            t_focus_and_screen_shot_capture_without_explored, t_screen_shot_saves_its_crop_from_wsl, t_a_short_run_is_read_soon, t_a_run_reads_the_paused_game_once_before_it_starts]
+            t_focus_and_screen_shot_capture_without_explored, t_screen_shot_saves_its_crop_from_wsl, t_screen_shot_reads_a_raw_file_still_being_written, t_a_short_run_is_read_soon, t_a_run_reads_the_paused_game_once_before_it_starts]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)
