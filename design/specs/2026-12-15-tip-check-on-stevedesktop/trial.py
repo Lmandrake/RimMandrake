@@ -107,6 +107,7 @@ def main():
             r["at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             with open(a.out, "a") as f:
                 f.write(json.dumps(r, sort_keys=True) + "\n")
+            done.add((s, item["tip"]))
             reds = sorted(t for t, v in (r.get("tests") or {}).items() if v.get("confirmed_red"))
             print("%s %s: %d checks, %d red %s, wall %.0f s" % (s, item["tip"][:12], len(r.get("tests") or {}),
                                                                len(reds), reds, r.get("wall_s") or -1), flush=True)

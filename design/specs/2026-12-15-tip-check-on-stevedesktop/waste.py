@@ -12,6 +12,7 @@ The selection reads the config and the read records of TOP now, not of T: an app
 """
 import collections
 import contextlib
+from datetime import datetime, timezone
 import io
 import json
 import os
@@ -53,12 +54,19 @@ def selected(t0, t):
     return _sel[t0, t]
 
 
+def instant(value):
+    """Treat ISO dates and times without an offset as UTC, like the tip records."""
+    stamp = datetime.fromisoformat(value)
+    return stamp if stamp.tzinfo is not None else stamp.replace(tzinfo=timezone.utc)
+
+
+start, end = instant(FROM), instant(TO)
 runs = waste_runs = 0
 n_checks = n_waste = n_same_tip = n_no_prior = 0
 s_checks = s_waste = 0.0
 by_test = collections.Counter()
 for i, r in enumerate(rows):
-    if not (FROM <= r["at"] < TO):
+    if not (start <= instant(r["at"]) < end):
         continue
     runs += 1
     seen, wasted_here = set(), 0
