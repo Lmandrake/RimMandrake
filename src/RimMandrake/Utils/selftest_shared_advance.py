@@ -74,7 +74,9 @@ def long_step_goes_fast():
           and starts[0].get("stopOn") == "cancel", "long_step_sent_through_safe_advance_no_latch", str(tools(rec)))
     check(r.get("success") is True and r.get("completedTicks") == 2500 and r.get("path") == "jawa/safe_advance",
           "long_step_reply_shaped_like_step_game_ticks", str(r))
-    b.call("rimworld/step_game_ticks", {"ticks": 5000}, check=False)
+    r = b.call("rimworld/step_game_ticks", {"ticks": 5000}, check=False)
+    check(r.get("success") is True and r.get("completedTicks") == 5000,
+          "5000_ticks_reply_counts_both_chunks", str(r))
     st = [t for t, p in rec.sent if t == "jawa/safe_advance" and p.get("action") == "status"]
     big = [p.get("ticks") for t, p in rec.sent if t == "jawa/safe_advance" and p.get("action") != "status"][1:]
     check(big == [2500, 2500] and len(st) == 1, "5000_ticks_two_chunks_one_status_per_bridge", "%s status=%d" % (big, len(st)))
