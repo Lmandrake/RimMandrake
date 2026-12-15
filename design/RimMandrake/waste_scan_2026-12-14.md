@@ -122,6 +122,37 @@ So the main causes are stop orders, a full context, both games held and duplicat
 
 ## 3. Tickets filed for a fix the filer could do
 
+**Counts (MEASURED, ledger `file` events of the week).** 641 tickets filed: 304 `direct` lines (known work, the
+designed path), 97 with the user's words, 39 by the OWNER seat, and 213 non-direct tickets filed by a worker run or a
+program (89 by the outside-review lander `rm-outside-review-land.service`, 66 by detached runs, 17 by the BENCH seat,
+16 by Codex jobs, the rest by role runs and services).
+
+**Sample of 46 of the 213 (two readers, every row in `D:\ClaudeWork\scratch\waste_scan\tickets_A.md` and
+`tickets_B.md`).**
+- The filer knew the fix (the ticket names the file and the change): 17. Partly: 9. Did not: 20.
+- The filer knew the fix and could have made it in its own run: 3. One of the 3 was fixed in the filing run
+  (no hand-off). The 2 real hand-offs were small: 8 lines landed 0.6 hours later by a Codex job, and 20 lines landed
+  0.41 hours later by a run that spent 307,704 tokens.
+- The other 14 known fixes were handed on because a rule barred the filer:
+  - the filer may not read its own work: a fresh read ("the reader is never that run"), or `build_state.md` written
+    by the run that wrote the code: 2, plus 12 program filings of independent reads;
+  - the filer's brief forbids code, a game or the bridge ("ordered to change no mod file and no pipeline code";
+    "Never take the bridge, start or stop a game"): 4;
+  - the Conductor writes no code (`infrastructure/agents/CONDUCTOR.md`: "you write no code"): 4 tickets, about 2,485
+    changed lines and 611,862 fixing tokens, of which 541,006 were spent before the first edit;
+  - the Designer makes no code (`src/RimMandrake/rimflow/roles/designer.md`: "You make no code and no art"): 2;
+  - the user's hold on the mod: 2; a unit that runs for days outside the run: 1.
+
+So a worker that files a ticket for a fix it could make itself is rare: 2 of 46 (4%) in the sample, about 9 a week
+over the 213 (ESTIMATE). The rule "Touching code has a cost; if you see it, do it" is followed. The cost sits in the
+rules that bar the filer: each hand-off starts a run that spends a median of about 170,000 tokens before its first
+edit (section 2). For the about 79 known fixes a week handed on by rule (17 of 46 over 213, ESTIMATE), that is about
+13 million weighted tokens a week of context built again (ESTIMATE).
+
+**A ticket fixed twice.** `RIMMANDRAKE_FIX_TIP_CHECK_DRAINS_DEADLINE_CUT_ONE_PER_RUN` was fixed by a Gemini worker
+(`43ce98a164`, 3.2 hours after filing); a Claude helper sent afterwards changed no code and spent 146,547 tokens, 106,442
+of them before its first edit.
+
 ## 4. Validating and re-reading when the act is known
 
 Per kind: how many ran in the week, what they cost, and how often one changed an outcome (MEASURED unless marked).
