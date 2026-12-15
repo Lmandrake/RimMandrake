@@ -99,22 +99,25 @@ def t_the_work_after_a_tools_own_wait_gets_a_call_limit():
 
 
 def t_a_slow_answer_is_not_cut():
-    # the answer comes after 4 slices of silence (the game's liveness unknown): the call waits and gets it
+    for alive in (None, True):
+        check_slow_answer(alive)
+
+
+def check_slow_answer(alive):
     old = C.LIVENESS_SLICE_S
     C.LIVENESS_SLICE_S = 0.2
     try:
         probes = []
-        c, srv = pair(60.0, alive=lambda: probes.append(1) or None)
+        c, srv = pair(60.0, alive=lambda: probes.append(1) or alive)
 
         def serve():
             req = read_request(srv)
             time.sleep(1.0)
             srv.sendall(frame({"id": req["id"], "type": "response", "result": {"ok": 1}}))
         threading.Thread(target=serve, daemon=True).start()
-        t0 = time.time()
         out = c._request("tools/call", {"name": "x"})
-        check(out == {"ok": 1} and len(probes) >= 3, "a 1 s silent wait is read in slices (%d liveness readings) and answered: %s"
-              % (len(probes), out))
+        check(out == {"ok": 1} and len(probes) >= 3, "a 1 s silent wait is answered with liveness %s (%d readings): %s"
+              % (alive, len(probes), out))
     finally:
         C.LIVENESS_SLICE_S = old
 

@@ -85,12 +85,15 @@ def defect1():
 def defect2():
     import io
     import contextlib
+    from unittest.mock import patch
     err = io.StringIO()
-    with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+    with patch.object(C.RimBridge, "connect", side_effect=ConnectionRefusedError()) as connect, \
+            contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
         rc = C._main(["--host", "127.0.0.1", "--port", "1", "--token", "t", "--list-tools",
                       "--call", "rimworld/load_game", "--json", '{"fileName":"x"}'])
     return [case("2: --list-tools --call <mutation> without the acknowledgment refuses (exit 3, no connect)",
-                 rc == 3 and "REFUSING" in err.getvalue(), (rc, err.getvalue()[-300:]))]
+                 rc == 3 and "REFUSING" in err.getvalue() and not connect.called,
+                 (rc, err.getvalue()[-300:], connect.call_count))]
 
 
 def frame(obj):
