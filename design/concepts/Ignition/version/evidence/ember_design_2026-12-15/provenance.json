@@ -1,0 +1,423 @@
+{
+ "tool": "src/RimMandrake/Ignition/ember_mockup.py",
+ "background": "(see background_source)",
+ "background_sha256": "5386f12a92b00019d6e219f2a3a799ef624ec255b20d634a01d592993f0e8534",
+ "seed": 20261215,
+ "fps": 30,
+ "air_cells_per_s_per_strength": 0.38,
+ "night_tint": [
+  0.36,
+  0.4,
+  0.5
+ ],
+ "scenes": {
+  "light_wind_day": {
+   "wind": 3.0,
+   "bearing": 0.0,
+   "ppc": 56,
+   "night": false,
+   "fire": [
+    4.0,
+    3.5
+   ],
+   "cells": [
+    14,
+    9
+   ],
+   "secs": 4.0,
+   "risk": [
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "arcs_per_s": 0.5,
+   "duds_per_arc": 2.0,
+   "grass": [
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     6,
+     5
+    ]
+   ],
+   "embers": 95,
+   "rise": 89,
+   "landing_arcs": 2,
+   "dud_arcs": 4,
+   "wind_cells_per_s": 1.14,
+   "catch": null,
+   "frames": 120
+  },
+  "strong_wind_day": {
+   "wind": 14.0,
+   "bearing": 8.0,
+   "ppc": 56,
+   "night": false,
+   "fire": [
+    2.5,
+    3.5
+   ],
+   "cells": [
+    14,
+    9
+   ],
+   "secs": 4.0,
+   "risk": [
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     4
+    ]
+   ],
+   "arcs_per_s": 1.5,
+   "duds_per_arc": 3.0,
+   "grass": [
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "embers": 123,
+   "rise": 99,
+   "landing_arcs": 6,
+   "dud_arcs": 18,
+   "wind_cells_per_s": 5.32,
+   "catch": null,
+   "frames": 120
+  },
+  "strong_wind_play_zoom": {
+   "wind": 14.0,
+   "bearing": 8.0,
+   "ppc": 28,
+   "night": false,
+   "fire": [
+    5.0,
+    9.0
+   ],
+   "cells": [
+    32,
+    20
+   ],
+   "secs": 4.0,
+   "risk": [
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     11,
+     10
+    ]
+   ],
+   "arcs_per_s": 1.0,
+   "duds_per_arc": 3.0,
+   "grass": [
+    [
+     8,
+     9
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     11,
+     10
+    ],
+    [
+     9,
+     8
+    ],
+    [
+     12,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     13,
+     10
+    ]
+   ],
+   "embers": 115,
+   "rise": 99,
+   "landing_arcs": 4,
+   "dud_arcs": 12,
+   "wind_cells_per_s": 5.32,
+   "catch": null,
+   "frames": 120
+  },
+  "calm_day": {
+   "wind": 0.0,
+   "bearing": 0.0,
+   "ppc": 56,
+   "night": false,
+   "fire": [
+    7.0,
+    3.2
+   ],
+   "cells": [
+    14,
+    9
+   ],
+   "secs": 4.0,
+   "embers": 64,
+   "rise": 64,
+   "landing_arcs": 0,
+   "dud_arcs": 0,
+   "wind_cells_per_s": 0.0,
+   "catch": null,
+   "frames": 120
+  },
+  "calm_night": {
+   "wind": 0.0,
+   "bearing": 0.0,
+   "ppc": 56,
+   "night": true,
+   "fire": [
+    7.0,
+    3.2
+   ],
+   "cells": [
+    14,
+    9
+   ],
+   "secs": 4.0,
+   "embers": 64,
+   "rise": 64,
+   "landing_arcs": 0,
+   "dud_arcs": 0,
+   "wind_cells_per_s": 0.0,
+   "catch": null,
+   "frames": 120
+  },
+  "at_risk_day": {
+   "wind": 9.0,
+   "bearing": 20.0,
+   "ppc": 56,
+   "night": false,
+   "fire": [
+    2.5,
+    2.5
+   ],
+   "cells": [
+    14,
+    9
+   ],
+   "secs": 6.0,
+   "risk": [
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     6
+    ]
+   ],
+   "arcs_per_s": 0.8,
+   "duds_per_arc": 3.0,
+   "catch": 3.255344256356726,
+   "grass": [
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "embers": 145,
+   "rise": 125,
+   "landing_arcs": 5,
+   "dud_arcs": 15,
+   "wind_cells_per_s": 3.42,
+   "frames": 180
+  },
+  "at_risk_night": {
+   "wind": 9.0,
+   "bearing": 20.0,
+   "ppc": 56,
+   "night": true,
+   "fire": [
+    2.5,
+    2.5
+   ],
+   "cells": [
+    14,
+    9
+   ],
+   "secs": 6.0,
+   "risk": [
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     6
+    ]
+   ],
+   "arcs_per_s": 0.8,
+   "duds_per_arc": 3.0,
+   "catch": 3.255344256356726,
+   "grass": [
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "embers": 145,
+   "rise": 125,
+   "landing_arcs": 5,
+   "dud_arcs": 15,
+   "wind_cells_per_s": 3.42,
+   "frames": 180
+  }
+ },
+ "background_source": "Archmagi D:\\ClaudeWork\\rimmandrake\\instances\\b\\Screenshots\\walkstage_A4_campfire_in_a_closed_room_smoke_as_the_mod_ships_it_1796494287517.png (copied byte for byte; sha256 above)",
+ "renders": "Archmagi D:\\ClaudeWork\\rimmandrake\\ember_design_2026-12-15\\ (index.html; embers_<scene>.gif, .png (APNG), _stills.png)",
+ "reference": "Archmagi D:\\ClaudeWork\\rimmandrake\\conductor\\briefs\\ember_reference_20261215.png",
+ "judge": "fresh Opus judge (rm-judge), 2026-12-15: PASS on all seven scenes; five polish notes"
+}
