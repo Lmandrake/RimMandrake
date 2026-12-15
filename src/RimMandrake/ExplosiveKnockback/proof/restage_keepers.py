@@ -45,7 +45,10 @@ PLAY_ZOOM = 18
 # that never settles. Same limit as range_live.ENTER_WAIT_S (a wait of about five minutes was seen, never longer).
 SETTLE_WAIT_S = 600.0
 LOAD_TIMEOUT_MS = 240000
-CALM_SPEC = {"profile": "standard", "version": 1, "clear": False, "weather": "Clear"}
+# The calm's weather control adds a permanent WeatherController (GameCondition_ForceWeather) to the map, and a save keeps
+# it: the offline scan read it as an interferer in all 22 keepers of the live run of 2026-12-15. The census cannot see it
+# (the armed calm owns it), so the weather control is taken off; the storyteller hold is all the staging needs.
+CALM_SPEC = {"profile": "standard", "version": 1, "clear": False, "except": "weather"}
 DRIVER = "ek_restage_keepers"
 
 # keeper suffix -> (runner scene, ticks before the verdict); the pairs and ticks are the sitting page's Table B

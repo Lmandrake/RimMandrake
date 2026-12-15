@@ -15,6 +15,8 @@ Promises (RIMMANDRAKE_RESTAGE_ROUND_2_OF_THE_EXPLOSIVEKNOCKBACK_SITTING):
      staged on the stage save's 100x100 current map and 190 of the rect's 342 cells were off-map)
   R10 the frame scenes run unpaused for real seconds before their verdict (the self-check read "paused: 13 of 13 rows"
      at 0 s and the two barrage scenes were refused for it); every other scene runs 0 real seconds
+  R11 the calm the runner arms takes its weather control off: a saved WeatherController read as an interferer in all 22
+     keepers of 2026-12-15, and the armed calm hides it from the census
 Offline: fake census readings in site_watch's own shape; no game.
 """
 import os
@@ -113,6 +115,9 @@ def main():
     check("R10", frame["frame_probe_selfcheck"] > 0 and frame["barrage_perf_off"] > 0 and frame["barrage_perf"] > 0
           and all(v == 0 for k, v in frame.items() if k not in RK.REAL_SECONDS) and set(RK.REAL_SECONDS) <= set(frame),
           "real seconds %s" % {k: v for k, v in frame.items() if v})
+    # R11
+    exc = {w.strip() for w in str(RK.CALM_SPEC.get("except", "")).split(",")}
+    check("R11", "weather" in exc and "weather" not in RK.CALM_SPEC, "calm spec %s" % RK.CALM_SPEC)
     print("%s: %d failed" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
 
