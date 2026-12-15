@@ -15354,3 +15354,12 @@ Outcome: CLEAN
 - what: Read `infrastructure/state/judge_calibration/coverage_judge.json` whole beside its calibration boundary pages. Verified valid JSON, narrowed prompt roots in `brief`, 12 planted cases, and `FAILED` status at current hash `02ab8b82af629bbc`. The `last_run` (`2026-12-15T16:43:59Z`) properly marked `FAILED` because `good_one_kind_enough` returned refuse instead of pass. Ran `refusal_contract.py calibrate --no-run`, `selftest_coverage_calibration.py`, `selftest_judge_calibration.py`, and `selftest_judge_authority.py`. All three selftests passed. Marked clean at `864d7ab788` (`RESULT: 0 left of 2744 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE judge_calibration rm_judge_stop.json (1 file)   Tue Dec 15 08:56:02 PST 2026
+- files: infrastructure/state/judge_calibration/rm_judge_stop.json
+- result: CLEAN
+- what: Read `infrastructure/state/judge_calibration/rm_judge_stop.json` whole beside its calibration boundary pages. Verified valid JSON, prompt brief `.claude/agents/rm-judge.md`, 5 planted cases, and fresh `CALIBRATED` status at `9f8d275a40732674`. Ran `refusal_contract.py calibrate --no-run`, `selftest_stop_rule_calibration.py`, and `selftest_judge_calibration.py`. Both selftests passed. Marked clean at `ad09f94dfc` (`RESULT: 0 left of 2744 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
