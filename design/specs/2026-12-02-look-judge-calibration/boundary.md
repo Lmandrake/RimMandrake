@@ -104,6 +104,12 @@ program runs both readings on the fixture, so they are true.
   again. The paid repaired_check run of 2026-12-02 got `fault key must name its clause`. The paid live_game runs of 2026-12-02 got
   `criterion_verdict: fail` twice, then a passed entry per file (`'about_metadata' is not in the criterion set`), and
   the contract refused each as malformed.
+- **the-judge-brief-says-a-program-checks-its-form-and-a-second-malformed-answer-stops-it.** `JUDGE_INSTRUCTIONS`
+  says that a program checks the form of the answer, that a malformed answer is asked once more with its faults, that
+  a second malformed answer stops every look of that judge kind on those checks until the Conductor lifts the stop
+  (`judge_malformed_stop.py`), and that a PASS or POLISH names every bar of the scope it passes in `passed`, each with
+  its evidence paths. `validate_verdict` refuses a bare PASS and a passed entry with no evidence path. Census of
+  2026-12-15 (`design/RimMandrake/pipeline_joint_checks_census_2026-12-15.md`, gap 5): the brief named neither.
 - **a-brief-edit-resets-the-row.** An edit of the judge's instructions, of a prompt string or of code that `prepare` or
   `look` reaches in `judge_beside.py`, or of a case in the program, makes a CALIBRATED row read UNTESTED. An edit of a
   comment or a docstring does not (`brief_text.py`), and neither does an edit of code that the look never runs, such as

@@ -86,6 +86,25 @@ def _frb(answer):
     return FRB.normalize_verdict(["a.py"], "s1", answer)
 
 
+def _card(verdict):
+    """-> the bars a sealed look of `verdict` leaves missing on the blind card (an empty list reads green)."""
+    sha = "a" * 40
+    rec = dict(verdict, sealed=True, void=False, kind="blind_round", commit=sha, scope=["B1", "B2"])
+    return _jb().card_looks_complete(["B1", "B2"], [rec], sha, kind="blind_round")[1]
+
+
+def _refuse_b2():
+    """A well-formed REFUSE of B2 that passes B1 with its evidence (refusal_contract.check plus the fault key)."""
+    import refusal_contract as RC
+    rec = {"clause": "B2", "criterion_hash": RC.criterion_hash(GIVEN["criteria"]["B2"]), "evidence": ["a.txt"],
+           "observed": "the cable ends read frayed at the north pole", "would_pass": "both cable ends read clean in the capture",
+           "criterion_verdict": "sound", "criterion_why": "the bar is right and the work misses it",
+           "smallest_fix": {"what": "trim the frayed cable end texture", "attainable": "yes", "cost": "edit"},
+           "key": {"line_item": "B2", "target_id": "cable_end", "fault_class": "missing"}}
+    return {"verdict": "REFUSE", "item": "I", "family": "blind_round", "sha": "s" * 7, "refusals": [rec],
+            "passed": [{"clause": "B1", "evidence": ["a.txt"]}]}
+
+
 def _live_gate(plan):
     import report_cards as RC
     done = {c: (RC.COMPLETE, "fixture") for c in RC.CARDS}
@@ -151,17 +170,32 @@ CHECKS = [
      "a live plan that refuses",
      lambda: _live_gate({"state": "REFUSED", "why": ["no scenario for B2"], "path": "write it"}),
      lambda: _live_gate({"state": "OK", "runs": {"c1": 1}})),
+    ("blind and live judge looks", "after", "judge_beside.validate_verdict",
+     "a bare PASS with no passed entries (census gap 1)",
+     lambda: _jb().validate_verdict({"verdict": "PASS", "passed": []}, GIVEN),
+     lambda: _jb().validate_verdict(GOOD_VERDICT, GIVEN)),
+    ("blind and live judge looks", "after", "judge_beside.validate_verdict",
+     "a POLISH that passes one bar of two (census gap 1)",
+     lambda: _jb().validate_verdict({"verdict": "POLISH", "passed": [{"clause": "B1", "evidence": ["a.txt"]}],
+                                     "polish": [{"clause": "B1", "what": "rename the wire label"}]}, GIVEN),
+     lambda: _jb().validate_verdict(dict(GOOD_VERDICT, verdict="POLISH",
+                                         polish=[{"clause": "B1", "what": "rename the wire label"}]), GIVEN)),
+    ("blind and live judge looks", "after", "judge_beside.card_looks_complete",
+     "a sealed bare PASS settles every bar of the scope (census gap 1)",
+     lambda: _card({"verdict": "PASS", "passed": []}),
+     lambda: _card(GOOD_VERDICT)),
+    ("blind and live judge looks", "after", "judge_beside.validate_verdict",
+     "a passed entry with no evidence path (census gap 2)",
+     lambda: _jb().validate_verdict({"verdict": "PASS", "passed": [{"clause": "B1"}, {"clause": "B2"}]}, GIVEN),
+     lambda: _jb().validate_verdict(GOOD_VERDICT, GIVEN)),
+    ("blind and live judge looks", "after", "judge_beside.validate_verdict",
+     "a REFUSE whose passed entry names no evidence path (census gap 2)",
+     lambda: _jb().validate_verdict(dict(_refuse_b2(), passed=["B1"]), GIVEN),
+     lambda: _jb().validate_verdict(_refuse_b2(), GIVEN)),
 ]
 
 # Holes the census found: the planted fault stays green today. Each row names its owner file and its repair.
-GAPS = [
-    ("blind and live judge looks", "after", "judge_beside.validate_verdict + card_looks_complete",
-     "a bare PASS with no passed entries settles every bar of the scope",
-     lambda: _jb().validate_verdict({"verdict": "PASS", "passed": []}, GIVEN)),
-    ("blind and live judge looks", "after", "judge_beside.validate_verdict",
-     "a passed entry with no evidence path",
-     lambda: _jb().validate_verdict({"verdict": "PASS", "passed": [{"clause": "B1"}, {"clause": "B2"}]}, GIVEN)),
-]
+GAPS = []
 
 
 def main():

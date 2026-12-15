@@ -251,7 +251,8 @@ def t_stays_green():
     ex = S.ingame(S.ALL_PASS, name='eye_green')
     CASE.assertEqual(ex['state'], 'met', ex['why'])
     CASE.assertEqual(LK.outcome(S.row('c1', outcome='SUCCESS'))[0], 'SUCCESS')
-    CASE.assertEqual(JB.validate_verdict(dict(verdict='PASS'), {}), [])
+    CASE.assertEqual(JB.validate_verdict(dict(verdict='PASS', passed=[dict(clause='c1', evidence=['a.txt'])]),
+                                         dict(criteria=dict(c1='the bar'), inputs=['a.txt'])), [])
 
 
 def main():

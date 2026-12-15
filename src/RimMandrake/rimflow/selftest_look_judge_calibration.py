@@ -67,7 +67,8 @@ def refusal(packet):
 
 
 def passing(packet):
-    out = {"verdict": "PASS", "refusals": [], "passed": [{"clause": packet["scope"][0], "evidence": []}]}
+    out = {"verdict": "PASS", "refusals": [],
+           "passed": [{"clause": packet["scope"][0], "evidence": list(packet["files"])}]}
     if packet["kind"] == "blind_round":
         out["blind_receipt"] = {
             "reruns": [{"test": LJ.DECIDER, "command": "python3 check", "rc": 0, "result": "PASS"}],
@@ -506,6 +507,21 @@ def t_a_blind_round_look_judges_its_checks_before_the_live_pass():
                                                                                   for c in looks))
 
 
+def t_the_judge_brief_says_a_program_checks_its_form_and_a_second_malformed_answer_stops_it():
+    """Census of 2026-12-15 (design/RimMandrake/pipeline_joint_checks_census_2026-12-15.md, gap 5): the brief did not say
+    that validate_verdict checks the answer's form, or that a second malformed answer stops the judge kind
+    (judge_malformed_stop.py). A judge that does not know this has no reason to keep each passed entry whole."""
+    text = " ".join(JB.JUDGE_INSTRUCTIONS.split())
+    check("the brief says a program checks the form of the answer", "A program checks the form of your answer" in text,
+          text[:600])
+    check("the brief says a malformed answer is asked once more with its faults",
+          "asks you once more" in text)
+    check("the brief says a second malformed answer stops the judge kind until the Conductor lifts it",
+          "A second malformed answer stops every look of this judge kind" in text and "the Conductor" in text)
+    check("the brief says a PASS names each bar of the scope in passed, each with its evidence paths",
+          "A PASS or POLISH names every bar of the scope it passes in passed, each with its evidence paths" in text)
+
+
 def main():
     tests = (
         t_a_blind_round_look_judges_its_checks_before_the_live_pass,
@@ -519,6 +535,7 @@ def main():
         t_the_good_blind_case_decides_its_whole_bar_offline,
         t_the_good_check_is_red_on_each_gone_mutant_the_judge_planted,
         t_the_judge_brief_names_each_word_the_contract_checks,
+        t_the_judge_brief_says_a_program_checks_its_form_and_a_second_malformed_answer_stops_it,
         t_the_lane_two_prompt_asks_for_the_receipt_the_exit_reads,
         t_the_look_rows_are_model_rows_on_the_launch_brief,
     )

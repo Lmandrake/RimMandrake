@@ -673,13 +673,11 @@ def card_looks_complete(owed_items, sealed_verdicts, commit, touched=None, curre
         settled = set()
         if vword in ("PASS", "POLISH"):
             passed_rows = v.get("passed") or ()
-            if passed_rows:
-                for p in passed_rows:
-                    cid = p.get("clause") if isinstance(p, dict) else str(p)
-                    if cid:
-                        settled.add(cid)
-            elif vword == "PASS":
-                settled.update(v.get("scope") or ())
+            # A look settles only the bars it names in passed: a bare PASS settles none (census gap 1).
+            for p in passed_rows:
+                cid = p.get("clause") if isinstance(p, dict) else str(p)
+                if cid:
+                    settled.add(cid)
         if kind not in PICTURE_KINDS:
             later_rows = v.get("later_stage") or ()
             if later_rows:
@@ -1654,9 +1652,32 @@ def _validate_non_refusal_verdict(verdict, given, decision):
             return ["%s verdict must not carry could_not_look or bar_flawed entries" % decision]
         if decision == "POLISH" and not normalize_polish_items(verdict.get("polish") or []):
             return ["POLISH verdict must carry at least one polish entry"]
+        passed = verdict.get("passed", [])
+        if not isinstance(passed, list) or any(not isinstance(row, (str, dict)) for row in passed):
+            return ["passed must be a list of clause names or objects with clause and evidence"]
         RC_MOD._check_polish(verdict, errs)
+        # A PASS or POLISH names each bar it passes (census gap 1, design/RimMandrake/pipeline_joint_checks_census_2026-12-15.md):
+        # a bare PASS would settle every bar of the scope with no evidence named.
+        crit = {str(k): v for k, v in (given or {}).get("criteria", {}).items()}
+        inputs = RC_MOD._inputs(given) if isinstance(given, dict) else {}
+        seen_ev, settled = set(), set()
+        for p in RC_MOD._passed(verdict):
+            if crit and p["clause"] not in crit:
+                errs.append("passed: %r is not in the criterion set" % p["clause"])
+            settled.add(p["clause"])
+            if p["evidence"] and inputs:
+                RC_MOD._ev_texts("passed %s" % p["clause"], p["evidence"], inputs, given, errs, seen_ev)
         if verdict.get("later_stage") is not None:
-            RC_MOD._bucket_entries(verdict, "later_stage", errs)
+            for entry in RC_MOD._bucket_entries(verdict, "later_stage", errs):
+                if entry["clause"] in settled:
+                    errs.append("clause %r appears in both passed and later_stage" % entry["clause"])
+                settled.add(entry["clause"])
+        if not settled:
+            errs.append("%s verdict names no bar: put each bar it passes in passed, with its evidence paths" % decision)
+        if crit:
+            unjudged = sorted(set(crit) - settled)
+            if unjudged:
+                errs.append("coverage: clauses neither passed nor classed: %s" % ", ".join(unjudged))
         return errs
 
     # COULD NOT LOOK, LATER STAGE, BAR FLAWED:
@@ -1798,11 +1819,12 @@ def validate_verdict(verdict, given):
     if decision not in VERDICT_CLASSES:
         return ["verdict must be one of %s, got %r" % (", ".join(VERDICT_CLASSES), verdict.get("verdict"))]
     if decision == "TO HIS EYE":
-        return validate_eye_verdict(verdict, given)
+        return validate_eye_verdict(verdict, given) + passed_evidence_errors(verdict, given)
     if verdict.get("to_his_eye"):
         return ["to_his_eye entries require verdict TO HIS EYE"]
     if decision != "REFUSE":
-        return _validate_non_refusal_verdict(verdict, given, decision)
+        errs = _validate_non_refusal_verdict(verdict, given, decision)
+        return errs + [e for e in passed_evidence_errors(verdict, given) if e not in errs]
     passed = verdict.get("passed", [])
     if not isinstance(passed, list) or any(not isinstance(row, (str, dict)) for row in passed):
         return ["passed must be a list of clause names or objects with clause and evidence"]
@@ -1821,6 +1843,30 @@ def validate_verdict(verdict, given):
             if isinstance(rec, dict) and isinstance(rec.get("key"), dict):
                 if rec["key"].get("line_item") != rec.get("clause"):
                     errs.append("refusal %d: fault key must name its clause" % i)
+    return errs + passed_evidence_errors(verdict, given)
+
+
+def passed_evidence_errors(verdict, given):
+    """-> one form error per passed entry that names no evidence path, when the judge was given inputs to cite (census gap
+    2, design/RimMandrake/pipeline_joint_checks_census_2026-12-15.md). JUDGE_INSTRUCTIONS asks for clause and evidence
+    paths; a pass sealed on no named evidence is the danger. With no inputs given there is nothing to cite."""
+    if not (isinstance(given, dict) and given.get("inputs")):
+        return []
+    rows = verdict.get("passed") if isinstance(verdict, dict) else None
+    if not isinstance(rows, list):
+        return []
+    errs = []
+    for row in rows:
+        if isinstance(row, str):
+            clause, ev = row, None
+        elif isinstance(row, dict):
+            clause, ev = row.get("clause"), row.get("evidence")
+        else:
+            continue
+        if isinstance(ev, str):
+            ev = [ev]
+        if not (isinstance(ev, list) and any(str(e or "").strip() for e in ev)):
+            errs.append("passed %s: names no evidence path (give the input paths that show the bar passes)" % clause)
     return errs
 
 
@@ -3540,7 +3586,8 @@ Judge the work against the bar and its evidence. A Problem requires a concrete i
 Return only a JSON object with verdict PASS, REFUSE, COULD NOT LOOK, LATER STAGE, BAR FLAWED, POLISH or TO HIS EYE, and the arrays
 refusals, passed, could_not_look, later_stage, bar_flawed, polish and to_his_eye (omit or leave empty any unused array).
 Every bar of the scope is in exactly one of passed, refusals, could_not_look, later_stage, bar_flawed or to_his_eye:
-- passed: a bar that passes. A passed entry has clause (a bar id) and evidence paths.
+- passed: a bar that passes. A passed entry has clause (a bar id) and evidence paths. A PASS or POLISH names every bar
+  of the scope it passes in passed, each with its evidence paths.
 - refusals: ONLY a real fault of the mod or its check. Use verdict REFUSE only when refusals is non-empty. Each listed
   file is an evidence path of a refusal or a passed entry; a file is never a clause. For each refusal give clause (the
   bar id from the packet, exactly), criterion_hash (from the packet), evidence paths, observed (quote the words of that
@@ -3570,6 +3617,9 @@ Every bar of the scope is in exactly one of passed, refusals, could_not_look, la
   The program checks the recorded readings and refuses a grant by a maker of the check or scene. Use the
   TO HIS EYE verdict with the other decided bars in passed. His walk still decides the bar and version.
 Give no verdict when the evidence cannot be read.
+A program checks the form of your answer against these rules (judge_beside.validate_verdict). When the form is wrong,
+the program asks you once more and names each fault. A second malformed answer stops every look of this judge kind on
+these checks until the Conductor lifts the stop, and the look decides nothing.
 The quiet reading of the game's site is the packet's evidence.site (state, breaches, excused, unread): the program
 refuses a look whose site was not quiet before you are started, so an interferer you see that it does not list is a
 finding of the reading; name it in could_not_look.

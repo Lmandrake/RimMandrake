@@ -155,6 +155,11 @@ def _look(snap, local, kind="code_fix"):
 
     def runner(argv, **kw):
         seen.append(list(argv))
+        prompt = kw.get("input") or ""
+        prompt = prompt.decode("utf-8") if isinstance(prompt, bytes) else str(prompt)
+        if "Judge packet\n" in prompt:     # a PASS names each bar of the packet with its evidence
+            packet = json.JSONDecoder().raw_decode(prompt.split("Judge packet\n", 1)[1])[0]
+            answer["passed"] = [{"clause": c, "evidence": list(packet["files"])} for c in packet["scope"]]
         out = json.dumps({"result": json.dumps(answer), "session_id": SID, "usage": {"input_tokens": 10, "output_tokens": 5}})
         os.makedirs(os.path.join(projects, "p"), exist_ok=True)
         with open(os.path.join(projects, "p", SID + ".jsonl"), "w") as fh:

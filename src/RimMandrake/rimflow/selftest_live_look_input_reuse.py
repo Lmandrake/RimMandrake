@@ -280,7 +280,7 @@ class Cases(unittest.TestCase):
             bridge=T.FakeBridge(build='fixture-build',tick=12,fp='original-fingerprint')
             lock=T.FakeGameLock('fixture-holder')
             stamp=self.stamp()
-            def runner(**kw):return {'verdict_obj':{'verdict':'PASS'},'usage':{'input_tokens':1,'output_tokens':1,'cache_creation_input_tokens':0,'cache_read_input_tokens':0}}
+            def runner(**kw):return {'verdict_obj':{'verdict':'PASS','passed':[{'clause':c,'evidence':list(kw['packet']['files'])} for c in kw['packet']['scope']]},'usage':{'input_tokens':1,'output_tokens':1,'cache_creation_input_tokens':0,'cache_read_input_tokens':0}}
             result=J.run_look(root,{'mod':T.MOD,'kind':'live_game','sha':sha,'game':'ArchBig'},room,['B1'],'roles/live_look.md',{'B1':'works'},runner,test_table=table,bridge=bridge,game_lock=lock,scene_contract={'captures':['original']},deployed_build='fixture-build',scene_input=stamp)
             self.assertTrue(J.valid_seal(result))
             self.assertEqual(result['scene_input'],stamp)

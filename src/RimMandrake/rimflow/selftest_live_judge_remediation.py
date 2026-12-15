@@ -241,7 +241,8 @@ def simulate(case, kind="live_game"):
                 if case == "stop":
                     _CONTROL.order_runs([sealed_unit], "write_now", "fixture account stop")
             else:
-                answer = {"verdict": "PASS", "blind_receipt": {
+                answer = {"verdict": "PASS", "passed": [{"clause": b, "evidence": list(packet["files"])}
+                                                        for b in packet["scope"]], "blind_receipt": {
                     "reruns": [{"test": "B1", "command": "pytest", "rc": 0, "result": "PASS"}],
                     "faults": [], "tests_edited": [],
                     "planted_results": [{"id": "fixture-plant", "caught": True, "tree_clean_after": True}]}}

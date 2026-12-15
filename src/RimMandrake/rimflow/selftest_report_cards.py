@@ -30,6 +30,19 @@ _CONTROL.init(os.environ["RM_CONTROL_DB"])   # decide reads the stage spend and 
 import control_settings as _SETTINGS  # noqa: E402
 
 
+
+def _packet_in(prompt):
+    """-> the judge packet that follows the line "Judge packet" of a fake judge's prompt (other text may follow it)."""
+    return json.JSONDecoder().raw_decode(prompt.split("\n", 1)[1])[0]
+
+
+def _pass_of(packet, **extra):
+    """A fake judge's well-formed PASS: each bar of the packet's scope in passed, each citing the packet's files
+    (judge_beside.validate_verdict refuses a bare PASS and a passed entry with no evidence path)."""
+    files = list((packet or {}).get("files") or ())
+    passed = [{"clause": c, "evidence": files} for c in (packet or {}).get("scope") or ()]
+    return dict({"verdict": "PASS", "passed": passed}, **extra)
+
 def _advance_fixture_mod(db=None):
     """The fixture mod TestMod is on the store's advancing list: the one-mod rule (one_mod_rule.py) admits its runs."""
     _SETTINGS.set_values({"mod_pipeline.advancing": _SETTINGS.setting("mod_pipeline.advancing", p=db) + ["TestMod"]},
@@ -2165,10 +2178,12 @@ def t_a_blind_round_owes_only_the_round_scope():
 
 def t_a_card_reads_a_look_for_each_owed_line_item():
     sha = "a" * 40
-    v1 = {"sealed": True, "void": False, "kind": "blind_round", "verdict": "PASS", "commit": sha, "scope": ["B1"]}
-    v2 = {"sealed": True, "void": False, "kind": "blind_round", "verdict": "PASS", "commit": sha, "scope": ["B2"]}
+    v1 = {"sealed": True, "void": False, "kind": "blind_round", "verdict": "PASS", "commit": sha, "scope": ["B1"],
+          "passed": [{"clause": "B1", "evidence": ["a.txt"]}]}
+    v2 = {"sealed": True, "void": False, "kind": "blind_round", "verdict": "PASS", "commit": sha, "scope": ["B2"],
+          "passed": [{"clause": "B2", "evidence": ["a.txt"]}]}
     v_cf = {"sealed": True, "void": False, "kind": "code_fix", "verdict": "PASS", "commit": sha,
-            "scope": ["B1"], "loaded_build": "build1"}
+            "scope": ["B1"], "passed": [{"clause": "B1", "evidence": ["a.txt"]}], "loaded_build": "build1"}
     one_missing = JB.card_looks_complete(["B1", "B2"], [v1], sha, kind="blind_round")
     all_done = JB.card_looks_complete(["B1", "B2"], [v1, v2], sha, kind="blind_round")
     # Blind judge #1 P4: a code_fix PASS must NOT satisfy blind_round or live_game
@@ -2224,7 +2239,7 @@ def t_a_look_packet_folds_large_rooms_under_a_size_guard():
     JB.run_look(root, {"mod": MOD, "kind": "blind_round", "sha": rsha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
                 "judge.md", {"B1": "works"},
                 lambda packet, **_: (seen_ev.append(packet["evidence"])
-                                     or {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 10, "output_tokens": 5}}),
+                                     or {"verdict_obj": _pass_of(packet), "usage": {"input_tokens": 10, "output_tokens": 5}}),
                 test_table=tt)
     no_dup = len(seen_ev) == 1 and "files" not in seen_ev[0]
     return ok(folded_ok and too_big and no_dup,
@@ -2295,7 +2310,7 @@ def t_the_look_holds_the_games_lock():
 
     def runner(packet, launch, attempt, retry_errors):
         seen_holder.append(gl.holder("ArchBig"))
-        return {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 100, "output_tokens": 20}}
+        return {"verdict_obj": _pass_of(packet), "usage": {"input_tokens": 100, "output_tokens": 20}}
 
     sealed_holder = []
     res = JB.run_look(
@@ -2322,7 +2337,7 @@ def t_a_look_whose_tick_or_scene_moved_is_taken_again():
 
         def runner(packet, launch, attempt, retry_errors):
             calls.append(attempt)
-            return {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 100, "output_tokens": 10}}
+            return {"verdict_obj": _pass_of(packet), "usage": {"input_tokens": 100, "output_tokens": 10}}
 
         res = JB.run_look(
             root, {"mod": MOD, "kind": "live_game", "sha": sha, "game": "ArchBig"}, room, ["B1"],
@@ -2461,7 +2476,7 @@ def t_a_fork_holds_nothing_of_an_earlier_fork():
             fh.write(prep_bytes)
             fh.write((json.dumps({"look_id": packet["look_id"]}) + "\n").encode("utf-8"))
         fork_tps.append((packet["look_id"], tp))
-        return {"verdict_obj": {"verdict": "PASS"}, "transcript": tp, "prep_message_ids": ["m1"],
+        return {"verdict_obj": _pass_of(packet), "transcript": tp, "prep_message_ids": ["m1"],
                 "usage": {"input_tokens": 500, "output_tokens": 50}}
 
     r1 = JB.run_look(root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
@@ -2494,14 +2509,14 @@ def t_no_prepared_session_means_a_cold_start():
     r_none = JB.run_look(
         root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
         "roles/code_review.md", {"B1": "works"},
-        lambda **k: {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 100, "output_tokens": 10}},
+        lambda **k: {"verdict_obj": _pass_of(k["packet"]), "usage": {"input_tokens": 100, "output_tokens": 10}},
         test_table=tt, prep_rec=None,
     )
     bad_prep = {"session_id": "bad", "transcript": os.path.join(_TMP, "missing.jsonl"), "transcript_sha256": "00"}
     r_bad = JB.run_look(
         root, {"mod": MOD, "kind": "code_fix", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
         "roles/code_review.md", {"B1": "works"},
-        lambda **k: {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 100, "output_tokens": 10}},
+        lambda **k: {"verdict_obj": _pass_of(k["packet"]), "usage": {"input_tokens": 100, "output_tokens": 10}},
         test_table=tt, prep_rec=bad_prep,
     )
     return ok(r_none["mode"] == "cold" and r_none["verdict"] == "PASS"
@@ -2976,7 +2991,8 @@ def t_a_look_classes_missing_inputs_later_stage_flawed_bars_and_polish():
     # 4. POLISH -> appends one line to design/concepts/<Mod>/version/polish.md, starts no fix
     polish_res = JB.run_look(
         root, {"mod": MOD, "kind": "blind_round", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"], "judge.md", crit,
-        lambda **kw: {"verdict_obj": {"verdict": "POLISH", "passed": [{"clause": "B1", "evidence": []}],
+        lambda **kw: {"verdict_obj": {"verdict": "POLISH",
+                                      "passed": [{"clause": "B1", "evidence": list(kw["packet"]["files"])}],
                                       "refusals": [],
                                       "polish": [{"clause": "B1", "file": "src/RimMandrake/TestMod/Kernel.cs",
                                                   "what": "rename helper parameter for readability"}]},
@@ -3021,7 +3037,7 @@ def t_a_verdict_names_what_it_judged():
     res = JB.run_look(
         root, {"mod": MOD, "kind": "live_game", "sha": sha, "game": "ArchBig"}, tempfile.mkdtemp(dir=_TMP), ["B1"],
         "roles/live_look.md", {"B1": "works"},
-        lambda **k: {"verdict_obj": {"verdict": "PASS"}, "usage": {"input_tokens": 100, "output_tokens": 10}},
+        lambda **k: {"verdict_obj": _pass_of(k["packet"]), "usage": {"input_tokens": 100, "output_tokens": 10}},
         test_table=tt, bridge=br, game_lock=gl, scene_contract={"captures": ["c1"]}, deployed_build="build42",
     )
     return ok(res["commit"] == sha and res["game"] == "ArchBig" and res["loaded_build"] == "build42"
@@ -3032,7 +3048,8 @@ def t_a_verdict_names_what_it_judged():
 
 def t_a_picture_look_counts_on_the_build_that_it_saw():
     v = {"sealed": True, "void": False, "kind": "live_game", "verdict": "PASS", "commit": "a" * 40,
-         "scope": ["B1"], "loaded_build": "buildA", "mod_list_hash": "ml1"}
+         "scope": ["B1"], "passed": [{"clause": "B1", "evidence": ["evidence/c1.png"]}], "loaded_build": "buildA",
+         "mod_list_hash": "ml1"}
     same = JB.picture_look_valid(v, "buildA", "ml1")
     diff_build = JB.picture_look_valid(v, "buildB", "ml1")       # shared GUI style def changed deployed build
     diff_list = JB.picture_look_valid(v, "buildA", "ml2")        # another mod on the list changed
@@ -3259,7 +3276,7 @@ def t_live_judge_launch_seals_its_look():
         path = os.path.join(_TMP, sid + ".jsonl")
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("{}\n")
-        reply = {"session_id": sid, "result": json.dumps({"verdict": "PASS"}),
+        reply = {"session_id": sid, "result": json.dumps(_pass_of(seen[-1][2])),
                  "usage": {"input_tokens": 100, "output_tokens": 10}}
         return subprocess.CompletedProcess(argv, 0, json.dumps(reply), "")
 
@@ -3292,7 +3309,7 @@ def t_repaired_check_look_reads_the_two_published_runs():
         answer = "READY"
         if input.startswith("Judge packet\n"):
             packets.append(json.loads(input.split("\n", 1)[1]))
-            answer = json.dumps({"verdict": "PASS"})
+            answer = json.dumps(_pass_of(_packet_in(input)))
         sid = argv[argv.index("--session-id") + 1]
         with open(os.path.join(_TMP, sid + ".jsonl"), "w", encoding="utf-8") as fh:
             fh.write("{}\n")
@@ -3356,7 +3373,7 @@ def t_program_live_look_takes_the_picture_in_the_held_game():
             cap, = json.loads(input.split("\n", 1)[1])["evidence"]["captures"]
             with open(os.path.join(cwd, cap["path"]), "rb") as fh:
                 pictures.append((cap["build"], cap["tick"], fh.read()))
-            answer = json.dumps({"verdict": "PASS"})
+            answer = json.dumps(_pass_of(_packet_in(input)))
         sid = argv[argv.index("--session-id") + 1]
         with open(os.path.join(_TMP, sid + ".jsonl"), "w", encoding="utf-8") as fh:
             fh.write("{}\n")
@@ -3909,10 +3926,10 @@ def t_live_builder_reloads_under_one_unit():
             answer = json.dumps({"lane1_rows": [{"id": "lane1", "bars": ["B1"], "verdict": "PASS",
                                                  "kind": "check", "cases": 1, "detail": "fixture response"}]})
         elif input.startswith("Judge packet\n"):
-            answer = json.dumps({"verdict": "PASS", "blind_receipt": {
+            answer = json.dumps(_pass_of(_packet_in(input), blind_receipt={
                 "reruns": [{"test": "T1", "command": "true", "rc": 0, "result": "PASS"}],
                 "faults": [], "tests_edited": [], "planted_results": [{"id": "fixture-plant", "caught": True,
-                                                                        "tree_clean_after": True}]}})
+                                                                        "tree_clean_after": True}]}))
         sid = argv[argv.index("--session-id") + 1]
         with open(os.path.join(_TMP, sid + ".jsonl"), "w", encoding="utf-8") as fh:
             fh.write("{}\n")
@@ -4178,7 +4195,7 @@ def t_a_look_that_read_outside_its_room_is_void():
         else:
             in_room = os.path.join(room, "src/RimMandrake/%s/Kernel.cs" % MOD)
             _write_transcript(tp, [_tool_entry("Read", {"file_path": in_room}, "m_in")])
-        return {"verdict_obj": {"verdict": "PASS"}, "transcript": tp,
+        return {"verdict_obj": _pass_of(packet), "transcript": tp,
                 "usage": {"input_tokens": 100, "output_tokens": 10}}
 
     res = JB.run_look(
@@ -4191,7 +4208,7 @@ def t_a_look_that_read_outside_its_room_is_void():
     def always_outside(packet, launch, attempt, retry_errors):
         tp = os.path.join(_TMP, "look_out_both_%d.jsonl" % attempt)
         _write_transcript(tp, [_tool_entry("Read", {"file_path": outside_file}, "m_out")])
-        return {"verdict_obj": {"verdict": "PASS"}, "transcript": tp,
+        return {"verdict_obj": _pass_of(packet), "transcript": tp,
                 "usage": {"input_tokens": 100, "output_tokens": 10}}
 
     res2 = JB.run_look(
@@ -5391,7 +5408,7 @@ def t_every_launch_has_a_card():
     JB.run_look(
         repo, {"mod": MOD, "kind": "walk_brief", "sha": sha}, tempfile.mkdtemp(dir=_TMP), ["B1"],
         "roles/code_review.md", {"B1": "works"},
-        lambda **kw: {"session_id": "s-wb", "verdict_obj": {"verdict": "PASS", "passed": [{"clause": "B1", "evidence": "ok"}]},
+        lambda **kw: {"session_id": "s-wb", "verdict_obj": _pass_of(kw["packet"]),
                       "usage": {"input_tokens": 1000, "output_tokens": 200, "cache_read_input_tokens": 0,
                                 "cache_creation_input_tokens": 0},
                       "modelUsage": {"claude-opus-5-5": {"inputTokens": 1000, "outputTokens": 200}}},
@@ -5473,7 +5490,7 @@ def t_a_look_taken_again_for_our_fault_counts_and_stops_at_two():
         calls_b[0] += 1
         return {
             "session_id": "s-mv-%d" % calls_b[0],
-            "verdict_obj": {"verdict": "PASS", "passed": [{"clause": "BAR1", "evidence": "ok"}]},
+            "verdict_obj": _pass_of(kw["packet"]),
             "usage": {"input_tokens": 3000, "output_tokens": 500, "cache_read_input_tokens": 0,
                       "cache_creation_input_tokens": 0},
             "modelUsage": {"claude-opus-5-5": {"inputTokens": 3000, "outputTokens": 500}},
