@@ -153,6 +153,13 @@ def _spawn(bridge, kind, x, z, faction="player"):
     if not pawns or not pawns[0].get("ok") or not pawns[0].get("spawned"):
         raise CouldNotAsk("spawn of %s at %d,%d failed: %s" % (kind, x, z, json.dumps(res)[:300]))
     sid = pawns[0]["id"]
+    sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+    import scene_cast   # the fixed cast: no random backstory, trait or age disables the work the scene orders
+    if scene_cast.humanlike(kind):
+        try:
+            scene_cast.fix(lambda tool, **a: _call(bridge, tool, **a), sid)
+        except scene_cast.CastFault as e:
+            raise CouldNotAsk("fixed cast of %s refused: %s" % (sid, e))
     m = re.search(r"(\d+)$", sid)
     if not m:
         raise CouldNotAsk("spawned pawn id %r carries no thingIDNumber" % sid)
@@ -485,7 +492,7 @@ class Scene:
             _call(self.bridge, "jawa/clear_ui", devWindows=True, clearSelection=True)
             res = _call(self.bridge, "rimworld/screenshot_cell_rect", x=min(x0, x1), z=min(z0, z1),
                         width=abs(x1 - x0) + 1, height=abs(z1 - z0) + 1, paddingCells=2,
-                        fileName="%s_%s" % (self.name, label), suppressMessage=True, outputDirectory=self.shots)
+                        fileName="%s_%s" % (self.name, label), suppressMessage=True)
             self.shot_paths.append(res.get("path") or res.get("filePath") or res.get("screenshotPath")
                                    or json.dumps(res)[:200])
         except CouldNotAsk as e:
@@ -1144,9 +1151,9 @@ def _stage_left_to_nature(S, bay=None):
 
     # Trees of two kinds near the loose feller, sand beside them, a fourth kind it cannot reach (walled in).
     _trees(b, [("Plant_TreeOak", x, cz + 6) for x in range(cx - 12, cx - 8)]
-           + [("Plant_TreeBirch", x, cz + 8) for x in range(cx - 12, cx - 8)]
+           + [("Plant_TreeMaple", x, cz + 8) for x in range(cx - 12, cx - 8)]
            + [("Plant_TreeOak", x, cz + 3) for x in range(cx - 8, cx - 5)]
-           + [("Plant_TreePoplar", cx - 16, cz + 16)])
+           + [("Plant_TreeWillow", cx - 16, cz + 16)])
     sand = (cx - 12, cz + 10, cx - 9, cz + 10)
     _call(b, "jawa/set_terrain_batch", ops="Sand:%s" % _rect(*sand))
     box = ["Wall:%d,%d" % (x, z) for x in range(cx - 17, cx - 14) for z in range(cz + 15, cz + 18)
@@ -1155,7 +1162,7 @@ def _stage_left_to_nature(S, bay=None):
 
     # The wild-ground pen (fenced soil with pines): a penned feller and a penned digger.
     wild = (cx + 9, cz - 13, cx + 13, cz - 9)
-    _trees(b, [("Plant_TreePine", x, cz - 11) for x in range(cx + 10, cx + 13)])
+    _trees(b, [("Plant_TreeCypress", x, cz - 11) for x in range(cx + 10, cx + 13)])
     fence = ["Fence:%d,%d" % (x, z) for x in range(cx + 8, cx + 15) for z in (cz - 14, cz - 8)]
     fence += ["Fence:%d,%d" % (x, z) for x in (cx + 8, cx + 14) for z in range(cz - 13, cz - 8)]
     _call(b, "jawa/build_batch", ops=";".join(fence), stuff="WoodLog", faction="player")
@@ -1285,12 +1292,12 @@ def _read_left_to_nature(S, staged, mark):
             here = plants_at(x, z)
             sap.append({"cell": [x, z], "plants": here, "on_sand": _in(x, z, sand)})
     wrong = [s for s in sap if s["on_sand"] or not s["plants"] or not all(p in felled for p in s["plants"])
-             or "Plant_TreePoplar" in s["plants"]]
-    S.claim("inv_feller_replants.kinds_and_soil", bool(sap) and not wrong and "Plant_TreePoplar" not in felled,
+             or "Plant_TreeWillow" in s["plants"]]
+    S.claim("inv_feller_replants.kinds_and_soil", bool(sap) and not wrong and "Plant_TreeWillow" not in felled,
             "felled kinds %s; saplings %s; wrong %s" % (sorted(felled), sap, wrong))
     wf_sap = [(x, z, plants_at(x, z)) for x, z, t in by("wild_feller") if t.startswith("Sapling planted")]
     S.claim("inv_feller_replants.wild_pen_third_kind_only",
-            all(p and set(p) <= {"Plant_TreePine"} for _x, _z, p in wf_sap),
+            all(p and set(p) <= {"Plant_TreeCypress"} for _x, _z, p in wf_sap),
             "wild-pen feller's saplings: %s" % wf_sap)
 
     # pen_holds: tiled/treeless pens change nothing; wild-ground pens change only inside their fence.
@@ -1351,7 +1358,7 @@ def _stage_whole_season(S, bay=None):
         S.notes["site"] = _clear_site(b, cx - 18, cz - 18, cx + 18, cz + 18)
     _call(b, "jawa/set_terrain_batch", ops="Soil:%s" % _rect(cx - 16, cz - 16, cx + 16, cz + 16))
     _trees(b, [("Plant_TreeOak", x, z) for x in range(cx - 8, cx - 5) for z in (cz + 7, cz + 10)]
-           + [("Plant_TreeBirch", x, cz - 12) for x in range(cx - 14, cx - 10)])
+           + [("Plant_TreeMaple", x, cz - 12) for x in range(cx - 14, cx - 10)])
     _call(b, "jawa/spawn_batch", ops="Granite:%d,%d;Granite:%d,%d" % (cx + 12, cz - 12, cx + 12, cz - 11))
     # The pen holds open soil enough for both natures: after its commands the digger is roped into this pen too, and
     # a small pen the feller had filled with saplings left it no ground to dig (visit 1: 0 digger acts in 240,000 ticks).

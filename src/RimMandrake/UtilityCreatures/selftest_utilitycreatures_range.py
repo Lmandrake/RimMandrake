@@ -72,6 +72,8 @@ class StageSession:
                     "intelligence": "Humanlike" if args["kindDef"] == "Colonist" else "Animal"}
             self.pawns.append(pawn)
             out["pawns"] = [pawn]
+        elif tool == "jawa/set_pawn_backstory":      # the fixed cast (scene_cast.fix): a known-good story, no disabled work
+            out["disabledWorkTypes"] = []
         elif tool == "jawa/list_pawns":
             assert "rect" in args, "A bay cannot configure another bay's colonists"
             out["pawns"] = self.pawns
@@ -84,7 +86,7 @@ class StageSession:
         elif tool not in {"jawa/map_info", "jawa/set_terrain_batch", "jawa/paint_area", "jawa/set_plants",
                           "jawa/build_batch", "jawa/spawn_batch", "jawa/set_pawn_skill", "jawa/set_work_priority",
                           "jawa/inventory_transfer", "jawa/animal_train", "jawa/flowworks_excavation_drive",
-                          "jawa/pawn_need", "jawa/map_commit"}:
+                          "jawa/pawn_need", "jawa/map_commit", "jawa/set_pawn_age"}:
             raise AssertionError(f"Unexpected staging tool {tool}")
         return out
 
