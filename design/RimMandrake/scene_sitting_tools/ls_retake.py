@@ -16,6 +16,9 @@ focus_override = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else 
 t = time.time()
 r = call('rimworld/load_game_ready', saveName=save)
 print('load', round(time.time() - t, 1), str(r)[:300])
+if r.get('success') is not True:
+    reason = r.get('message') or r.get('error') or r.get('_err') or r
+    sys.exit(f"Could not load keeper {save}: {reason}")
 closed = []
 for _ in range(80):
     lay = call('rimworld/get_ui_layout')
