@@ -72,6 +72,10 @@ def t_paused(d):
     hb = dict(HB, paused=True, ticksGame=0, lastTickMono=None)
     write(d, hb)
     read(d, "paused", "a healthy pause at tick zero")
+    write(d, dict(hb, frames=0))
+    read(d, "could_not_look", "a paused heartbeat with zero completed frames has no live frames")
+    write(d, dict(hb, mainBeatMono=3570, silentS=30))
+    read(d, "could_not_look", "a paused heartbeat silent past freshness has no live frames")
     write(d, hb, age=90)
     read(d, "could_not_look", "a stale paused heartbeat must never be paused")
 
@@ -150,11 +154,17 @@ def t_frames_stopped(d):
     second = read(d, "frames_stopped", "the same main-thread stall still holds")
     write(d, dict(hb, watchdogMono=3610, silentS=110))
     same_sequence = read(d, "frames_stopped", "a newer watchdog timestamp with the same heartbeat sequence")
+    write(d, dict(hb, hbSeq=43, watchdogMono=3601, silentS=101))
+    warmup_pair = read(d, "frames_stopped", "an advancing sequence within the 5 s cadence window")
+    write(d, dict(hb, hbSeq=43, watchdogMono=3610, mainBeatMono=3510, silentS=100))
+    other_stall = read(d, "frames_stopped", "a later stall after a main-thread beat")
     too_early = 1
     recovered = SimpleNamespace(state="paused", detail="frames recovered")
     for name, latest, elapsed, proc, code in (
         ("ArchBig", first, 10, PROC, 3),
         ("ArchBig", same_sequence, 10, PROC, 3),
+        ("ArchBig", warmup_pair, 10, PROC, 3),
+        ("ArchBig", other_stall, 10, PROC, 3),
         ("ArchBig", second, too_early, PROC, 3),
         ("ArchBig", recovered, 10, PROC, 3),
         ("ArchBig", second, 10, dict(PROC, start=START + 60), 3),
@@ -193,6 +203,8 @@ def t_frames_stopped(d):
 def t_frame_exceptions(d):
     write(d, dict(HB, frames=2100, frameFaultStreak=1, frameFaultSinceMono=3599))
     read(d, "ticking", "an isolated throwing frame is not an exception on every frame")
+    write(d, dict(HB, frames=2100, frameFaultStreak=5, frameFaultSinceMono=3598))
+    read(d, "ticking", "consecutive throws spanning under 5 s are not a sustained exception streak")
     write(d, dict(HB, watchdogMono=3600.0, frames=2100, frameFaultStreak=1, frameFaultSinceMono=3600.004))
     read(d, "ticking", "a throwing frame recorded just after watchdogMono was sampled is not missing timing")
     write(d, dict(HB, watchdogMono=3600.0, frames=2100, frameFaultStreak=1, frameFaultSinceMono=3660.0))
@@ -231,6 +243,11 @@ def t_stuck_load(d):
     with patch.object(W, "read", side_effect=[first, second]), patch.object(W.time, "sleep"), \
          patch.object(W.time, "monotonic", side_effect=[0, 10]):
         assert W.confirm("a")[1], "the same stuck load must confirm"
+    write(d, dict(HB, scene="loading", sceneSinceMono=2960, hbSeq=44, watchdogMono=3610, mainBeatMono=3609))
+    other_load = read(d, "stuck_load", "a later load with a different start time")
+    with patch.object(W, "read", side_effect=[first, other_load]), patch.object(W.time, "sleep"), \
+         patch.object(W.time, "monotonic", side_effect=[0, 10]):
+        assert not W.confirm("a")[1], "a different load start time must not confirm as the same stuck load"
     write(d, dict(HB, phase="load", mainBeatMono=2950, silentS=650))
     read(d, "stuck_load", "the main thread is stuck within the load")
 
@@ -259,9 +276,14 @@ def t_process_gone(d):
 def t_never_start_on_a_broken_game(d):
     f = scenes.world()
     health = SimpleNamespace(state="frames_stopped", detail="main thread stopped")
+    gone = SimpleNamespace(state="process_gone", detail="no process in the measured list")
     with patch.object(f, "game_health", return_value=health, create=True), \
          patch.object(f, "connect", side_effect=AssertionError("scene.open connected to a broken game")):
         scenes.refused("GAME_BROKEN", scenes.scene.open, "ArchSmall")
+    assert f.lock is None
+    with patch.object(f, "game_health", return_value=gone, create=True), \
+         patch.object(f, "connect", side_effect=AssertionError("scene.open connected to a gone game")):
+        scenes.refused("NO_GAME", scenes.scene.open, "ArchSmall")
     assert f.lock is None
     f.game.fail["tools/list"] = "fake tool list failure"
     with patch.object(f, "game_health", return_value=W.Reading("could_not_look", "no heartbeat")):
@@ -272,6 +294,10 @@ def t_never_start_on_a_broken_game(d):
         before = list(f.game.log)
         scenes.refused("GAME_BROKEN", s.run, until=scenes.c.ticks(1), limit=1)
         assert f.game.log == before, "s.run contacted the broken game"
+    with patch.object(f, "game_health", return_value=gone, create=True):
+        before = list(f.game.log)
+        scenes.refused("NO_GAME", s.run, until=scenes.c.ticks(1), limit=1)
+        assert f.game.log == before, "s.run contacted the gone game"
     s.close()
 
 
@@ -343,6 +369,21 @@ def t_could_not_look(d):
          contextlib.redirect_stdout(out):
         assert W.main(["ArchBig"]) == 0
     assert json.loads(out.getvalue())["state"] == "ticking", out.getvalue()
+    for cli_state, cli_rc in (("frames_stopped", 1), ("process_gone", 1), ("could_not_look", 2)):
+        out = io.StringIO()
+        with patch.object(W, "read", return_value=W.Reading(cli_state, "cli check")), contextlib.redirect_stdout(out):
+            assert W.main(["ArchBig"]) == cli_rc, (cli_state, out.getvalue())
+        assert json.loads(out.getvalue())["state"] == cli_state, out.getvalue()
+    for bad_game in ("Steve1", "NotAGame"):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            try:
+                W.main([bad_game])
+            except SystemExit as e:
+                assert e.code == 3, (bad_game, e.code, err.getvalue())
+            else:
+                raise AssertionError("unknown or nonlocal game %r did not exit 3" % bad_game)
+        assert "REFUSED:" in err.getvalue(), (bad_game, err.getvalue())
     blind = W.Reading("could_not_look", "no heartbeat")
     out = io.StringIO()
     with patch.object(W, "read", return_value=blind) as sample, \
