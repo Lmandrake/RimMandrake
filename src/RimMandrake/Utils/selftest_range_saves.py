@@ -261,6 +261,35 @@ class StandingTests(unittest.TestCase):
             self.assertEqual(scanned['last_scan']['counts']['fire'], 1)
             self.assertEqual(scanned['pending']['reason'], 'interferer')
 
+    def test_adopt_sitting_takes_each_start_save_with_its_scene_and_records_its_scan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            saves = root / 'saves'
+            saves.mkdir()
+            for name in ('SITTING_Example_1_yard__door_water', 'SITTING_Example_1_yard__door_water_AFTER',
+                         'SITTING_Example_2_pits_sc_covered_pit', 'SITTING_Other_1_yard__x'):
+                (saves / (name + '.rws')).write_bytes(name.encode() * 20)
+
+            def fake_scan(path, bays=None):
+                dirty = 'covered_pit' in str(path)
+                return dict(state='READ', sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(), total=1,
+                            interferers=int(dirty), counts={},
+                            findings=[dict(klass='hostile', what='a raider', place='cell 1,1', held=False)] if dirty else [])
+            with patch.object(S, 'game_saves_dir', return_value=saves):
+                lines = S.adopt_sitting(root, 'Example', 'Steve1', 'the staging run', 'BENCH', scan=fake_scan)
+            self.assertEqual(len(lines), 2)
+            rows = {r['save']: r for r in S.read(root, 'Example')['saves']}
+            self.assertEqual(sorted(rows), ['SITTING_Example_1_yard__door_water', 'SITTING_Example_2_pits_sc_covered_pit'])
+            self.assertEqual(rows['SITTING_Example_1_yard__door_water']['bays'][0]['name'], 'door_water')
+            self.assertEqual(rows['SITTING_Example_2_pits_sc_covered_pit']['bays'][0]['name'], 'sc_covered_pit')
+            self.assertEqual(rows['SITTING_Example_1_yard__door_water']['last_scan']['interferers'], 0)
+            self.assertNotIn('pending', rows['SITTING_Example_1_yard__door_water'])
+            self.assertEqual(rows['SITTING_Example_2_pits_sc_covered_pit']['pending']['reason'], 'interferer')
+            self.assertIn('a raider at cell 1,1', rows['SITTING_Example_2_pits_sc_covered_pit']['pending']['evidence'])
+            with patch.object(S, 'game_saves_dir', return_value=None):
+                with self.assertRaises(S.SaveFault):
+                    S.adopt_sitting(root, 'Example', 'ArchBig', 'x', 'BENCH', scan=fake_scan)
+
     def test_saves_lists_every_mod_under_development(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

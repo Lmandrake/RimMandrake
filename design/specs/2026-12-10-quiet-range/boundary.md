@@ -539,6 +539,10 @@ save: not a fingerprint, a def census, the plan, a scene's code, the shared harn
   A save marked pending is not copied: it waits for its rebuild. `adopt --native <path>` records the save's path on
   its own game's machine when `--file` is a local copy, and `scan <Mod> --save <S> --file <copy> --record` scans that
   copy and records against the manifest row (the hash must match).
+- `adopt-sitting <Mod> --game <Game> --why "<the staging run>"` adopts every START save that a sitting staged for the
+  mod in that game's saves folder (`SITTING_<Mod>_*.rws`, not `_AFTER`), with its scene (the name after `__`, or
+  from `_sc_`) as its bay, and records a quiet scan of each; a save with an interferer is marked pending at once.
+  Test: `selftest_range_saves.py::test_adopt_sitting_takes_each_start_save_with_its_scene_and_records_its_scan`.
 - **test_saves_lists_every_mod_under_development**: `python3 src/RimMandrake/Utils/range_saves.py saves` prints each mod
   under development (a live plan and a stage record that does not read passed) with its saves, or NONE and the REPAIR
   that makes one.

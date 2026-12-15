@@ -1,0 +1,2946 @@
+{
+  "schema": 1,
+  "mod": "ExplosiveKnockback",
+  "saves": [
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__door_water",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__door_water.rws",
+      "sha256": "a628d161445f9391f0cc6088257bbff64cb98ae1304ed62ce9e3806f1517d7c5",
+      "bytes": 8603574,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:36-08:00",
+      "updated": "2026-12-14T17:11:36-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__door_water --record"
+      },
+      "bays": [
+        {
+          "name": "door_water",
+          "place": "the scene door_water, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__door_water (8603574 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:36-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 30,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 14,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:37-08:00",
+        "sha256": "a628d161445f9391f0cc6088257bbff64cb98ae1304ed62ce9e3806f1517d7c5"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:37-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mass_and_power",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mass_and_power.rws",
+      "sha256": "c65ecb2b94b5b931b37bacfda28581d2ad32645e9b84d456e13923cc94a731ce",
+      "bytes": 8233602,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:37-08:00",
+      "updated": "2026-12-14T17:11:37-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mass_and_power --record"
+      },
+      "bays": [
+        {
+          "name": "mass_and_power",
+          "place": "the scene mass_and_power, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mass_and_power (8233602 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:37-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 33,
+        "interferers": 18,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 6,
+          "wild_animal": 8,
+          "fire": 0,
+          "downed": 0,
+          "needs": 14,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:38-08:00",
+        "sha256": "c65ecb2b94b5b931b37bacfda28581d2ad32645e9b84d456e13923cc94a731ce"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:38-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw.rws",
+      "sha256": "e9962e62bbe1d09387e55f10841e28d41dc7b51c617056e2fab7ce2f008a25e7",
+      "bytes": 7949629,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:38-08:00",
+      "updated": "2026-12-14T17:11:38-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw --record"
+      },
+      "bays": [
+        {
+          "name": "mortar_throw",
+          "place": "the scene mortar_throw, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw (7949629 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:38-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 30,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 14,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:38-08:00",
+        "sha256": "e9962e62bbe1d09387e55f10841e28d41dc7b51c617056e2fab7ce2f008a25e7"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:38-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__over_sandbags",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__over_sandbags.rws",
+      "sha256": "008d2f360b300722261ffcca049397bd280e888de33746d3195e8bf5036cb510",
+      "bytes": 7977429,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:38-08:00",
+      "updated": "2026-12-14T17:11:38-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__over_sandbags --record"
+      },
+      "bays": [
+        {
+          "name": "over_sandbags",
+          "place": "the scene over_sandbags, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__over_sandbags (7977429 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:38-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 30,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 14,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:39-08:00",
+        "sha256": "008d2f360b300722261ffcca049397bd280e888de33746d3195e8bf5036cb510"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:39-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc.rws",
+      "sha256": "34a0f5c14b6b4022682944f41d97edfc89e5ddbe8bd864c2317cfa316d31567b",
+      "bytes": 8137073,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:39-08:00",
+      "updated": "2026-12-14T17:11:39-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc --record"
+      },
+      "bays": [
+        {
+          "name": "pawn_arc",
+          "place": "the scene pawn_arc, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc (8137073 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:39-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 36,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 20,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:39-08:00",
+        "sha256": "34a0f5c14b6b4022682944f41d97edfc89e5ddbe8bd864c2317cfa316d31567b"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:39-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_bruise_sizes",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_bruise_sizes.rws",
+      "sha256": "0c4d8418665b75ebcf8e83ba26bbdbb584bec11d70a19534f0f3b0de618cc34e",
+      "bytes": 4207212,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:39-08:00",
+      "updated": "2026-12-14T17:11:39-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_bruise_sizes --record"
+      },
+      "bays": [
+        {
+          "name": "pawn_arc_bruise_sizes",
+          "place": "the scene pawn_arc_bruise_sizes, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_bruise_sizes (4207212 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:39-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 28,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 27,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:40-08:00",
+        "sha256": "0c4d8418665b75ebcf8e83ba26bbdbb584bec11d70a19534f0f3b0de618cc34e"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_bruise_sizes.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_bruise_sizes.rws",
+          "sha256": "0c4d8418665b75ebcf8e83ba26bbdbb584bec11d70a19534f0f3b0de618cc34e",
+          "at": "2026-12-14T17:12:12-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_carried_thing",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_carried_thing.rws",
+      "sha256": "93486dc0519d387ad87e7c05531ee3aa1365552206ddf5b3941f5523b8179b42",
+      "bytes": 4168885,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:40-08:00",
+      "updated": "2026-12-14T17:11:40-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_carried_thing --record"
+      },
+      "bays": [
+        {
+          "name": "pawn_arc_carried_thing",
+          "place": "the scene pawn_arc_carried_thing, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_carried_thing (4168885 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:40-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 19,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 18,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:40-08:00",
+        "sha256": "93486dc0519d387ad87e7c05531ee3aa1365552206ddf5b3941f5523b8179b42"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_carried_thing.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_carried_thing.rws",
+          "sha256": "93486dc0519d387ad87e7c05531ee3aa1365552206ddf5b3941f5523b8179b42",
+          "at": "2026-12-14T17:12:15-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_sandbag_no_contact",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_sandbag_no_contact.rws",
+      "sha256": "4e00a1e6c46a7b2ce4108aa7984e5160f158d6680c822a75784b239070b101b3",
+      "bytes": 4207997,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:40-08:00",
+      "updated": "2026-12-14T17:11:40-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_sandbag_no_contact --record"
+      },
+      "bays": [
+        {
+          "name": "pawn_arc_sandbag_no_contact",
+          "place": "the scene pawn_arc_sandbag_no_contact, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_sandbag_no_contact (4207997 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:40-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 28,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 27,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:40-08:00",
+        "sha256": "4e00a1e6c46a7b2ce4108aa7984e5160f158d6680c822a75784b239070b101b3"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_sandbag_no_contact.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc_sandbag_no_contact.rws",
+          "sha256": "4e00a1e6c46a7b2ce4108aa7984e5160f158d6680c822a75784b239070b101b3",
+          "at": "2026-12-14T17:12:18-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_hits_pawn",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_hits_pawn.rws",
+      "sha256": "7b0a169fb9830e50d0fad5f496055f7aad0e670f635f013cbb0079674a1f151b",
+      "bytes": 8577007,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:40-08:00",
+      "updated": "2026-12-14T17:11:40-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_hits_pawn --record"
+      },
+      "bays": [
+        {
+          "name": "pawn_hits_pawn",
+          "place": "the scene pawn_hits_pawn, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_hits_pawn (8577007 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:40-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 42,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 26,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:41-08:00",
+        "sha256": "7b0a169fb9830e50d0fad5f496055f7aad0e670f635f013cbb0079674a1f151b"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:41-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_land_on_pawn_sizes",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_land_on_pawn_sizes.rws",
+      "sha256": "bc6d147e04737cade8c911f2bb4ad046e52f5679d6e57acc48f6a8d284438576",
+      "bytes": 4212566,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:41-08:00",
+      "updated": "2026-12-14T17:11:41-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_land_on_pawn_sizes --record"
+      },
+      "bays": [
+        {
+          "name": "pawn_land_on_pawn_sizes",
+          "place": "the scene pawn_land_on_pawn_sizes, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_land_on_pawn_sizes (4212566 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:41-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 29,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 28,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:41-08:00",
+        "sha256": "bc6d147e04737cade8c911f2bb4ad046e52f5679d6e57acc48f6a8d284438576"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_land_on_pawn_sizes.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_land_on_pawn_sizes.rws",
+          "sha256": "bc6d147e04737cade8c911f2bb4ad046e52f5679d6e57acc48f6a8d284438576",
+          "at": "2026-12-14T17:12:22-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__recovery",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__recovery.rws",
+      "sha256": "26f7080528e147ea6a31079925be1da2a4b20036f8369e952e28eccaca830d57",
+      "bytes": 8416285,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:41-08:00",
+      "updated": "2026-12-14T17:11:41-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__recovery --record"
+      },
+      "bays": [
+        {
+          "name": "recovery",
+          "place": "the scene recovery, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__recovery (8416285 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:41-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 30,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 14,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:42-08:00",
+        "sha256": "26f7080528e147ea6a31079925be1da2a4b20036f8369e952e28eccaca830d57"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:42-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__shield",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__shield.rws",
+      "sha256": "ed44e510785f2e9c1eaf03457c57e211fa28fe52ab17ce47c9b221bc40a7d837",
+      "bytes": 8630922,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:42-08:00",
+      "updated": "2026-12-14T17:11:42-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__shield --record"
+      },
+      "bays": [
+        {
+          "name": "shield",
+          "place": "the scene shield, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__shield (8630922 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:42-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 30,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 14,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:43-08:00",
+        "sha256": "ed44e510785f2e9c1eaf03457c57e211fa28fe52ab17ce47c9b221bc40a7d837"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:43-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__spared",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__spared.rws",
+      "sha256": "1cf54e9949882eb34e38bd6e3c63adfbf8c404af91b933b15068e1b771b51dc8",
+      "bytes": 8153545,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:43-08:00",
+      "updated": "2026-12-14T17:11:43-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__spared --record"
+      },
+      "bays": [
+        {
+          "name": "spared",
+          "place": "the scene spared, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__spared (8153545 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:43-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 37,
+        "interferers": 16,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 7,
+          "fire": 0,
+          "downed": 0,
+          "needs": 20,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:43-08:00",
+        "sha256": "1cf54e9949882eb34e38bd6e3c63adfbf8c404af91b933b15068e1b771b51dc8"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:43-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__wall_stop",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__wall_stop.rws",
+      "sha256": "b17e00a2a15a5d851934a705b1d3178d93a5a64edad71509ee050d8e06e393cb",
+      "bytes": 8446583,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:43-08:00",
+      "updated": "2026-12-14T17:11:43-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__wall_stop --record"
+      },
+      "bays": [
+        {
+          "name": "wall_stop",
+          "place": "the scene wall_stop, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__wall_stop (8446583 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:43-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 30,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 14,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:44-08:00",
+        "sha256": "b17e00a2a15a5d851934a705b1d3178d93a5a64edad71509ee050d8e06e393cb"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:44-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__all_fly_no_cap",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__all_fly_no_cap.rws",
+      "sha256": "542107e8bac50094fbca6b5ba4307662873060e993ee2614047ea8e4a11b4d5c",
+      "bytes": 8980243,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:44-08:00",
+      "updated": "2026-12-14T17:11:44-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__all_fly_no_cap --record"
+      },
+      "bays": [
+        {
+          "name": "all_fly_no_cap",
+          "place": "the scene all_fly_no_cap, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__all_fly_no_cap (8980243 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:44-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 51,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 35,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:44-08:00",
+        "sha256": "542107e8bac50094fbca6b5ba4307662873060e993ee2614047ea8e4a11b4d5c"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:44-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__blast_kinds",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__blast_kinds.rws",
+      "sha256": "c447197861314a3af6fa23f7a5df451191df0f25716b36263569b80aca1fc5bb",
+      "bytes": 9341344,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:44-08:00",
+      "updated": "2026-12-14T17:11:44-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__blast_kinds --record"
+      },
+      "bays": [
+        {
+          "name": "blast_kinds",
+          "place": "the scene blast_kinds, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__blast_kinds (9341344 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:44-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 48,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 32,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:45-08:00",
+        "sha256": "c447197861314a3af6fa23f7a5df451191df0f25716b36263569b80aca1fc5bb"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:45-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__closed_containers",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__closed_containers.rws",
+      "sha256": "9499972395585b197fed9bcb392432e2ec52ffb22d3cc4c35e77fca4f345edf7",
+      "bytes": 9054253,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:45-08:00",
+      "updated": "2026-12-14T17:11:45-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__closed_containers --record"
+      },
+      "bays": [
+        {
+          "name": "closed_containers",
+          "place": "the scene closed_containers, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__closed_containers (9054253 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:45-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 29,
+        "interferers": 20,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 5,
+          "downed": 0,
+          "needs": 8,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:46-08:00",
+        "sha256": "9499972395585b197fed9bcb392432e2ec52ffb22d3cc4c35e77fca4f345edf7"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:46-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__goods_obstacles",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__goods_obstacles.rws",
+      "sha256": "400e36ce09b904cc254c7db10ecb2f2dbc64b9b56f829b175afada2dd5b23e5d",
+      "bytes": 8659533,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:46-08:00",
+      "updated": "2026-12-14T17:11:46-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__goods_obstacles --record"
+      },
+      "bays": [
+        {
+          "name": "goods_obstacles",
+          "place": "the scene goods_obstacles, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__goods_obstacles (8659533 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:46-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 30,
+        "interferers": 18,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 3,
+          "downed": 0,
+          "needs": 11,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:46-08:00",
+        "sha256": "400e36ce09b904cc254c7db10ecb2f2dbc64b9b56f829b175afada2dd5b23e5d"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:46-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__heavy_knock",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__heavy_knock.rws",
+      "sha256": "86f040165ffb9aa9a0459dcf4e2144d4e546f17ab0bc8714a115a8cdbcb06ddc",
+      "bytes": 9105186,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:46-08:00",
+      "updated": "2026-12-14T17:11:46-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__heavy_knock --record"
+      },
+      "bays": [
+        {
+          "name": "heavy_knock",
+          "place": "the scene heavy_knock, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__heavy_knock (9105186 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:46-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 28,
+        "interferers": 16,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 1,
+          "downed": 0,
+          "needs": 11,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:47-08:00",
+        "sha256": "86f040165ffb9aa9a0459dcf4e2144d4e546f17ab0bc8714a115a8cdbcb06ddc"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:47-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__killed_thrown",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__killed_thrown.rws",
+      "sha256": "7c19a87c89898370bea420a1635530f5bbca5c666ea90687c50b50fbef389a3b",
+      "bytes": 8702538,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:47-08:00",
+      "updated": "2026-12-14T17:11:47-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__killed_thrown --record"
+      },
+      "bays": [
+        {
+          "name": "killed_thrown",
+          "place": "the scene killed_thrown, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__killed_thrown (8702538 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:47-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 33,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 17,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:47-08:00",
+        "sha256": "7c19a87c89898370bea420a1635530f5bbca5c666ea90687c50b50fbef389a3b"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:47-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup.rws",
+      "sha256": "7209b5a0c640a8d90a6874d4205d112484b605c6fb4cebd8d66e3516ec437f96",
+      "bytes": 9419557,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:48-08:00",
+      "updated": "2026-12-14T17:11:48-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup --record"
+      },
+      "bays": [
+        {
+          "name": "lookup",
+          "place": "the scene lookup, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup (9419557 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:48-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 21,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 5,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:48-08:00",
+        "sha256": "7209b5a0c640a8d90a6874d4205d112484b605c6fb4cebd8d66e3516ec437f96"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:48-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup_sources",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup_sources.rws",
+      "sha256": "e39b01da8018d7e32e07c29560e284f5b12f7f627427240871372ad25b9dec14",
+      "bytes": 4166712,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:48-08:00",
+      "updated": "2026-12-14T17:11:48-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup_sources --record"
+      },
+      "bays": [
+        {
+          "name": "lookup_sources",
+          "place": "the scene lookup_sources, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup_sources (4166712 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:48-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 22,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 21,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:48-08:00",
+        "sha256": "e39b01da8018d7e32e07c29560e284f5b12f7f627427240871372ad25b9dec14"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup_sources.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup_sources.rws",
+          "sha256": "e39b01da8018d7e32e07c29560e284f5b12f7f627427240871372ad25b9dec14",
+          "at": "2026-12-14T17:12:25-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__only_explosions",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__only_explosions.rws",
+      "sha256": "ada4d2eff7c170b20663aa67faf29089bde7ae84b619948c3611baafbcfe259d",
+      "bytes": 9396401,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:49-08:00",
+      "updated": "2026-12-14T17:11:49-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__only_explosions --record"
+      },
+      "bays": [
+        {
+          "name": "only_explosions",
+          "place": "the scene only_explosions, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__only_explosions (9396401 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:49-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 27,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 11,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:49-08:00",
+        "sha256": "ada4d2eff7c170b20663aa67faf29089bde7ae84b619948c3611baafbcfe259d"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:49-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__open_storage",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__open_storage.rws",
+      "sha256": "2a88bab25c6a448dfdff027a5bb5c28a61ca56d9d33a454dfd9ca04881001c0a",
+      "bytes": 9244413,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:49-08:00",
+      "updated": "2026-12-14T17:11:49-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__open_storage --record"
+      },
+      "bays": [
+        {
+          "name": "open_storage",
+          "place": "the scene open_storage, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__open_storage (9244413 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:49-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 29,
+        "interferers": 23,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 8,
+          "downed": 0,
+          "needs": 5,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:50-08:00",
+        "sha256": "2a88bab25c6a448dfdff027a5bb5c28a61ca56d9d33a454dfd9ca04881001c0a"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:50-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar.rws",
+      "sha256": "7c1b57c1062a93223ef3f9e6cec1092452999279cf9f31bdc6ad9685e3a6433d",
+      "bytes": 8635951,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:50-08:00",
+      "updated": "2026-12-14T17:11:50-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar --record"
+      },
+      "bays": [
+        {
+          "name": "storeroom_mortar",
+          "place": "the scene storeroom_mortar, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar (8635951 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:50-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 28,
+        "interferers": 16,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 1,
+          "downed": 0,
+          "needs": 11,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:50-08:00",
+        "sha256": "7c1b57c1062a93223ef3f9e6cec1092452999279cf9f31bdc6ad9685e3a6433d"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:50-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar_rebound_legs",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar_rebound_legs.rws",
+      "sha256": "7a557c028ad4680547460fb9578e5deeafddaa530f727605538b73821a0ab3d2",
+      "bytes": 4131237,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:50-08:00",
+      "updated": "2026-12-14T17:11:50-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar_rebound_legs --record"
+      },
+      "bays": [
+        {
+          "name": "storeroom_mortar_rebound_legs",
+          "place": "the scene storeroom_mortar_rebound_legs, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar_rebound_legs (4131237 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:50-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:51-08:00",
+        "sha256": "7a557c028ad4680547460fb9578e5deeafddaa530f727605538b73821a0ab3d2"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar_rebound_legs.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar_rebound_legs.rws",
+          "sha256": "7a557c028ad4680547460fb9578e5deeafddaa530f727605538b73821a0ab3d2",
+          "at": "2026-12-14T17:12:28-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cauldron_gas",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cauldron_gas.rws",
+      "sha256": "4c3f385caf4eb34b0368730e2b0f7e7307f2bfe9d4f00dc10a1cd7d9b512230a",
+      "bytes": 9480084,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:51-08:00",
+      "updated": "2026-12-14T17:11:51-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cauldron_gas --record"
+      },
+      "bays": [
+        {
+          "name": "cauldron_gas",
+          "place": "the scene cauldron_gas, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cauldron_gas (9480084 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:51-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 25,
+        "interferers": 16,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 1,
+          "downed": 0,
+          "needs": 8,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:51-08:00",
+        "sha256": "4c3f385caf4eb34b0368730e2b0f7e7307f2bfe9d4f00dc10a1cd7d9b512230a"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:51-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cover_breaks",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cover_breaks.rws",
+      "sha256": "1e991da816238177ab617f519d379b8691a341a696233494c1f94eb6b58e39e9",
+      "bytes": 9514549,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:52-08:00",
+      "updated": "2026-12-14T17:11:52-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cover_breaks --record"
+      },
+      "bays": [
+        {
+          "name": "cover_breaks",
+          "place": "the scene cover_breaks, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cover_breaks (9514549 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:52-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 33,
+        "interferers": 24,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 9,
+          "downed": 0,
+          "needs": 8,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:52-08:00",
+        "sha256": "1e991da816238177ab617f519d379b8691a341a696233494c1f94eb6b58e39e9"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:52-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain.rws",
+      "sha256": "b30282db3767ef747b1a08a4b9f2b26153d235047bcc7bd871ccf32b1a8c522b",
+      "bytes": 9451136,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:52-08:00",
+      "updated": "2026-12-14T17:11:52-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain --record"
+      },
+      "bays": [
+        {
+          "name": "gas_chain",
+          "place": "the scene gas_chain, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain (9451136 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:52-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 25,
+        "interferers": 16,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 1,
+          "downed": 0,
+          "needs": 8,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:53-08:00",
+        "sha256": "b30282db3767ef747b1a08a4b9f2b26153d235047bcc7bd871ccf32b1a8c522b"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:53-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain_pawn_on_cover",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain_pawn_on_cover.rws",
+      "sha256": "4a11bc336a039761a0bc108c03a6b05ee7a06793882a6ac03bc0c93aa6a3366d",
+      "bytes": 4130633,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:53-08:00",
+      "updated": "2026-12-14T17:11:53-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain_pawn_on_cover --record"
+      },
+      "bays": [
+        {
+          "name": "gas_chain_pawn_on_cover",
+          "place": "the scene gas_chain_pawn_on_cover, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain_pawn_on_cover (4130633 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:53-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 16,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 15,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:53-08:00",
+        "sha256": "4a11bc336a039761a0bc108c03a6b05ee7a06793882a6ac03bc0c93aa6a3366d"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain_pawn_on_cover.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain_pawn_on_cover.rws",
+          "sha256": "4a11bc336a039761a0bc108c03a6b05ee7a06793882a6ac03bc0c93aa6a3366d",
+          "at": "2026-12-14T17:12:30-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__hose_drop",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__hose_drop.rws",
+      "sha256": "533053c923904c6882a9eba2f8010b795cad0037f14f7a033608c0be5cdda9e4",
+      "bytes": 9636783,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:53-08:00",
+      "updated": "2026-12-14T17:11:53-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__hose_drop --record"
+      },
+      "bays": [
+        {
+          "name": "hose_drop",
+          "place": "the scene hose_drop, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__hose_drop (9636783 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:53-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 26,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 10,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:54-08:00",
+        "sha256": "533053c923904c6882a9eba2f8010b795cad0037f14f7a033608c0be5cdda9e4"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:54-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__no_careless_fall",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__no_careless_fall.rws",
+      "sha256": "1375538ddb7e01eb3719f6102bf4bb46301fa820439b8d5564d3c5e5935f4d1a",
+      "bytes": 9617746,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:54-08:00",
+      "updated": "2026-12-14T17:11:54-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__no_careless_fall --record"
+      },
+      "bays": [
+        {
+          "name": "no_careless_fall",
+          "place": "the scene no_careless_fall, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__no_careless_fall (9617746 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:54-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 29,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 13,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:54-08:00",
+        "sha256": "1375538ddb7e01eb3719f6102bf4bb46301fa820439b8d5564d3c5e5935f4d1a"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:54-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_enemy",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_enemy.rws",
+      "sha256": "f0480d9e3e952d8ea1d204f3670ca4625a5f09dff795322d6b77c8b90beb6038",
+      "bytes": 9640059,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:55-08:00",
+      "updated": "2026-12-14T17:11:55-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_enemy --record"
+      },
+      "bays": [
+        {
+          "name": "pit_enemy",
+          "place": "the scene pit_enemy, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_enemy (9640059 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:55-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 22,
+        "interferers": 16,
+        "counts": {
+          "hostile": 4,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 5,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:55-08:00",
+        "sha256": "f0480d9e3e952d8ea1d204f3670ca4625a5f09dff795322d6b77c8b90beb6038"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:55-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fall",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fall.rws",
+      "sha256": "4ad4726b59324596454d40b1e5a2fdc8c7b04929f0edcea706a176420b8609c6",
+      "bytes": 9611558,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:55-08:00",
+      "updated": "2026-12-14T17:11:55-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fall --record"
+      },
+      "bays": [
+        {
+          "name": "pit_fall",
+          "place": "the scene pit_fall, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fall (9611558 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:55-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 30,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 14,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:56-08:00",
+        "sha256": "4ad4726b59324596454d40b1e5a2fdc8c7b04929f0edcea706a176420b8609c6"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:56-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fetch",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fetch.rws",
+      "sha256": "1abe28df9e1057a63b6e5d0fa1f5ccf63cadb73fb7edb82fee024edbf9b4d9ce",
+      "bytes": 9814156,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:56-08:00",
+      "updated": "2026-12-14T17:11:56-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fetch --record"
+      },
+      "bays": [
+        {
+          "name": "pit_fetch",
+          "place": "the scene pit_fetch, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fetch (9814156 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:56-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 24,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 8,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:56-08:00",
+        "sha256": "1abe28df9e1057a63b6e5d0fa1f5ccf63cadb73fb7edb82fee024edbf9b4d9ce"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:56-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_4_blast_show_and_handoff__blast_show",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_4_blast_show_and_handoff__blast_show.rws",
+      "sha256": "4289a055b4bf5111901b2a6bc845d2d2b67bf304f2fa4ddd80bf77f73887eac5",
+      "bytes": 4111663,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:56-08:00",
+      "updated": "2026-12-14T17:11:56-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_4_blast_show_and_handoff__blast_show --record"
+      },
+      "bays": [
+        {
+          "name": "blast_show",
+          "place": "the scene blast_show, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_4_blast_show_and_handoff__blast_show (4111663 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:56-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 12,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 11,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:57-08:00",
+        "sha256": "4289a055b4bf5111901b2a6bc845d2d2b67bf304f2fa4ddd80bf77f73887eac5"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_4_blast_show_and_handoff__blast_show.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_4_blast_show_and_handoff__blast_show.rws",
+          "sha256": "4289a055b4bf5111901b2a6bc845d2d2b67bf304f2fa4ddd80bf77f73887eac5",
+          "at": "2026-12-14T17:12:33-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_5_settings_and_switches__settings_off",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_5_settings_and_switches__settings_off.rws",
+      "sha256": "fe22f0d9d7e9837baa078df7615e6e22c3d8b82cf66c4427ac2111b082f55685",
+      "bytes": 9685188,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:57-08:00",
+      "updated": "2026-12-14T17:11:57-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_5_settings_and_switches__settings_off --record"
+      },
+      "bays": [
+        {
+          "name": "settings_off",
+          "place": "the scene settings_off, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_5_settings_and_switches__settings_off (9685188 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:57-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 26,
+        "interferers": 15,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 0,
+          "needs": 10,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:57-08:00",
+        "sha256": "fe22f0d9d7e9837baa078df7615e6e22c3d8b82cf66c4427ac2111b082f55685"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:57-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep.rws",
+      "sha256": "14aa322af0010e3befd57ae0194ac7da2926dec31c57a3685cfa05763126ba78",
+      "bytes": 9837632,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:57-08:00",
+      "updated": "2026-12-14T17:11:57-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep --record"
+      },
+      "bays": [
+        {
+          "name": "settings_sweep",
+          "place": "the scene settings_sweep, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep (9837632 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:57-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 40,
+        "interferers": 20,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 7,
+          "fire": 3,
+          "downed": 1,
+          "needs": 19,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:58-08:00",
+        "sha256": "14aa322af0010e3befd57ae0194ac7da2926dec31c57a3685cfa05763126ba78"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:58-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep_show_switches",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep_show_switches.rws",
+      "sha256": "9dfb620eea1c42f3c21ae6d71a3fe4fc7837ee8095c927458332866eaa0aa42a",
+      "bytes": 4123470,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:58-08:00",
+      "updated": "2026-12-14T17:11:58-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep_show_switches --record"
+      },
+      "bays": [
+        {
+          "name": "settings_sweep_show_switches",
+          "place": "the scene settings_sweep_show_switches, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep_show_switches (4123470 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:58-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 13,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 12,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:58-08:00",
+        "sha256": "9dfb620eea1c42f3c21ae6d71a3fe4fc7837ee8095c927458332866eaa0aa42a"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/ExplosiveKnockback/SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep_show_switches.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep_show_switches.rws",
+          "sha256": "9dfb620eea1c42f3c21ae6d71a3fe4fc7837ee8095c927458332866eaa0aa42a",
+          "at": "2026-12-14T17:12:36-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_6_save_reload_in_air__save_in_air_items_stage",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_6_save_reload_in_air__save_in_air_items_stage.rws",
+      "sha256": "339fe1cb047282776d5eeeb38599159ca72b2dc1658f5f81e2d54c720bd3e1a8",
+      "bytes": 12297757,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:59-08:00",
+      "updated": "2026-12-14T17:11:59-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_6_save_reload_in_air__save_in_air_items_stage --record"
+      },
+      "bays": [
+        {
+          "name": "save_in_air_items_stage",
+          "place": "the scene save_in_air_items_stage, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_6_save_reload_in_air__save_in_air_items_stage (12297757 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:59-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 24,
+        "interferers": 19,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 1,
+          "downed": 3,
+          "needs": 4,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:11:59-08:00",
+        "sha256": "339fe1cb047282776d5eeeb38599159ca72b2dc1658f5f81e2d54c720bd3e1a8"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:11:59-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf.rws",
+      "sha256": "e09578c3e7c296e5df78f37b690bf3f280f3ef91b0da6433350fd1c2f4209b0e",
+      "bytes": 12386215,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:11:59-08:00",
+      "updated": "2026-12-14T17:11:59-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf --record"
+      },
+      "bays": [
+        {
+          "name": "barrage_perf",
+          "place": "the scene barrage_perf, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf (12386215 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:11:59-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 21,
+        "interferers": 18,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 3,
+          "needs": 2,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:12:00-08:00",
+        "sha256": "e09578c3e7c296e5df78f37b690bf3f280f3ef91b0da6433350fd1c2f4209b0e"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:12:00-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf_off",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf_off.rws",
+      "sha256": "86311485f9e10469db58dcea5a75a8fd284dd3125e099ecc1356cdbea83c4204",
+      "bytes": 12394259,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:12:01-08:00",
+      "updated": "2026-12-14T17:12:01-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf_off --record"
+      },
+      "bays": [
+        {
+          "name": "barrage_perf_off",
+          "place": "the scene barrage_perf_off, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf_off (12394259 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:12:01-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 21,
+        "interferers": 18,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 3,
+          "needs": 2,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:12:02-08:00",
+        "sha256": "86311485f9e10469db58dcea5a75a8fd284dd3125e099ecc1356cdbea83c4204"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:12:02-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_7_frame_budget_and_probe__frame_probe_check",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_7_frame_budget_and_probe__frame_probe_check.rws",
+      "sha256": "edfb0c3b686403b980bc73d0acc3127e3e4b65d8a63367b29ca1b1ab450b8bdb",
+      "bytes": 12294535,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:12:02-08:00",
+      "updated": "2026-12-14T17:12:02-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__frame_probe_check --record"
+      },
+      "bays": [
+        {
+          "name": "frame_probe_check",
+          "place": "the scene frame_probe_check, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__frame_probe_check (12294535 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:12:02-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 23,
+        "interferers": 18,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 3,
+          "needs": 4,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:12:03-08:00",
+        "sha256": "edfb0c3b686403b980bc73d0acc3127e3e4b65d8a63367b29ca1b1ab450b8bdb"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:12:03-08:00"
+      }
+    },
+    {
+      "save": "SITTING_ExplosiveKnockback_7_frame_budget_and_probe__walk_frames_colony",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_7_frame_budget_and_probe__walk_frames_colony.rws",
+      "sha256": "3b62540c366875a3f1f041b8c6166ab27b66fb2853704294e2d508836ccfe58f",
+      "bytes": 12191179,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "5b682af8523d",
+      "revision": 1,
+      "made": "2026-12-14T17:12:03-08:00",
+      "updated": "2026-12-14T17:12:03-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan ExplosiveKnockback --save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__walk_frames_colony --record"
+      },
+      "bays": [
+        {
+          "name": "walk_frames_colony",
+          "place": "the scene walk_frames_colony, staged on this save's map",
+          "landmark": "the camera the sitting save keeps, framed on its scene",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "START saves staged on Steve1 by the detached run RIMMANDRAKE_STAGE_EVERY_LIVE_SCENE_OF_EXPLOSIVEKNOCKBACK_AND (rounds at 3:34-3:53 PM and 4:02-4:07 PM, 2026-12-14); its sitting page had not landed at adoption",
+          "what": "the save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__walk_frames_colony (12191179 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T17:12:03-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 36,
+        "interferers": 18,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 5,
+          "wild_animal": 6,
+          "fire": 0,
+          "downed": 3,
+          "needs": 17,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T17:12:04-08:00",
+        "sha256": "3b62540c366875a3f1f041b8c6166ab27b66fb2853704294e2d508836ccfe58f"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
+        "who": "save_scan",
+        "at": "2026-12-14T17:12:04-08:00"
+      }
+    }
+  ]
+}

@@ -5,6 +5,7 @@
   range_saves.py show <Mod>                     the manifest (design/concepts/<Mod>/version/range_saves.json)
   range_saves.py adopt <Mod> --file <rws> --game <Game> --why "<what made it>" [--bay NAME] [--who W] [--durable]
                      [--native <the path on the game's machine, when --file is a local copy>]
+  range_saves.py adopt-sitting <Mod> --game <Game> --why "<the staging run>"   adopt and scan every START sitting save
   range_saves.py copy <Mod>                     keep each standing save in its durable home and ArchBig's saves
   range_saves.py scan <Mod> [--save NAME] [--record] | scan --file <rws>   the quiet scan (save_scan.py)
   range_saves.py reason <Mod> --save NAME --reason <load_failed|interferer|placement|mod_list> --evidence "<seen>"
@@ -297,6 +298,55 @@ def adopt(root, mod, file, game, why, who, bays=(), durable=False, camera=None, 
     return row
 
 
+def record_scan(root, mod, save, rep):
+    """Write a scan into the save's manifest row (last_scan). A save whose bytes match the manifest and that holds an
+    interferer is marked pending with the reason interferer, unless a reason is already pending."""
+    doc = read(root, mod)
+    target = entry(doc, save)
+    target['last_scan'] = dict(state=rep['state'], total=rep.get('total'), interferers=rep.get('interferers'),
+                               counts=rep.get('counts'), at=now(), sha256=rep.get('sha256'))
+    if (rep['state'] == 'READ' and rep['sha256'] == target.get('sha256')
+            and rep['interferers'] and not target.get('pending')):
+        finding = next(f for f in rep['findings'] if not f['held'])
+        evidence = '%s at %s' % (finding['what'], finding['place'])
+        target['pending'] = dict(reason='interferer', evidence=evidence, who='save_scan', at=now())
+    write(root, mod, doc)
+    return target
+
+
+def sitting_scene(mod, save):
+    """-> the scene of a sitting save named SITTING_<Mod>_<n>_<scenario>__<scene> or ..._sc_<scene>; else the name
+    after SITTING_<Mod>_."""
+    rest = save[len('SITTING_%s_' % mod):]
+    if '__' in rest:
+        return rest.rsplit('__', 1)[1]
+    if '_sc_' in rest:
+        return 'sc_' + rest.split('_sc_', 1)[1]
+    return rest
+
+
+def adopt_sitting(root, mod, game, why, who, scan=None):
+    """Adopt every START save that a sitting staged for the mod in the game's saves folder (SITTING_<Mod>_*.rws, not
+    _AFTER), each with its scene as its bay, and record a quiet scan of each. -> one line per save."""
+    folder = game_saves_dir(game)
+    if folder is None:
+        raise SaveFault('%s is a game of the other machine: run adopt-sitting there' % game)
+    if scan is None:
+        import save_scan
+        scan = save_scan.scan
+    out = []
+    for f in sorted(Path(folder).glob('SITTING_%s_*.rws' % mod)):
+        if f.stem.endswith('_AFTER'):
+            continue
+        row = adopt(root, mod, f, game, why, who, bays=[sitting_scene(mod, f.stem)],
+                    camera='the camera the sitting save keeps, framed on its scene')
+        rep = scan(f, bays=row['bays'])
+        target = record_scan(root, mod, f.stem, rep)
+        out.append('%s: %s, %s interferer(s)%s' % (f.stem, rep['state'], rep.get('interferers'),
+                                                  '; PENDING ' + target['pending']['reason'] if target.get('pending') else ''))
+    return out
+
+
 def under_development(root):
     """-> the mods under development: a live plan, and a stage record whose stage is not passed (nightly_scope's reading
     of a passed version)."""
@@ -469,6 +519,11 @@ def main(argv=None):
     sc.add_argument('--file')
     sc.add_argument('--record', action='store_true')
     sc.add_argument('--json', action='store_true')
+    asit = sub.add_parser('adopt-sitting')
+    asit.add_argument('mod')
+    asit.add_argument('--game', required=True)
+    asit.add_argument('--why', required=True)
+    asit.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH')
     rs = sub.add_parser('reason')
     rs.add_argument('mod')
     rs.add_argument('--save', required=True)
@@ -494,6 +549,9 @@ def main(argv=None):
             note_reason(ROOT, a.mod, a.save, a.reason, a.evidence, a.who)
             print('PENDING %s on %s: the next rehearsal rebuilds it' % (a.reason, a.save))
             return 0
+        if a.cmd == 'adopt-sitting':
+            print('\n'.join(adopt_sitting(ROOT, a.mod, a.game, a.why, a.who)) or 'NONE: no SITTING_%s_ save in %s' % (a.mod, a.game))
+            return 0
         if a.cmd == 'scan':
             import save_scan
             if a.file:      # a file of its own, or (with <Mod> --save) a local copy of a standing save on the other machine
@@ -514,16 +572,7 @@ def main(argv=None):
                 if rep['state'] != 'READ':
                     code = 2
                 if a.record and row is not None:
-                    doc = read(ROOT, a.mod)
-                    target = entry(doc, row['save'])
-                    target['last_scan'] = dict(state=rep['state'], total=rep.get('total'), interferers=rep.get('interferers'),
-                                               counts=rep.get('counts'), at=now(), sha256=rep.get('sha256'))
-                    if (rep['state'] == 'READ' and rep['sha256'] == target.get('sha256')
-                            and rep['interferers'] and not target.get('pending')):
-                        finding = next(f for f in rep['findings'] if not f['held'])
-                        evidence = '%s at %s' % (finding['what'], finding['place'])
-                        target['pending'] = dict(reason='interferer', evidence=evidence, who='save_scan', at=now())
-                    write(ROOT, a.mod, doc)
+                    record_scan(ROOT, a.mod, row['save'], rep)
             return code
     except SaveFault as exc:
         print('REFUSED: %s' % exc)
