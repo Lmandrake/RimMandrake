@@ -1164,7 +1164,7 @@ class FakeBridge(object):
             self.knock = getattr(self, "knock", 0) + 1
             return "KNOCK trials=20 fell=%d railed=%s edge=True" % ((5, "False") if self.knock == 1 else (0, "True"))
         if m == "ProofSwing":
-            z = FakeBridge.ox + 12
+            z = FakeBridge.floor_z + 12
             return "SWING " + " ".join("%d,%d@%d" % (FakeBridge.ox + i, z, 100 + 20 * i) for i in range(1, 5))
         if m == "ProofVanillaBridge":
             return "VANILLA accepted=False reason=Use a suspension bridge over dug ground"

@@ -165,6 +165,10 @@ def main(argv=None):
         # (a) both sides 1.5 m, the gate square emptied (ProofFillRect writes a sealed square too)
         fill(south + north, FULL_M)
         fill([gate], 0)
+        staged = levels()
+        if not same(staged["south"] + staged["north"], FULL_M) or not same([staged["gate"]], 0):
+            row("SLUICE_site", "UNMEASURED", {"why": "initial fill did not stage", "levels": staged})
+            return 2
         call("rimworld/step_game_ticks", ticks=WAIT)
         lv = levels()
         joined = None

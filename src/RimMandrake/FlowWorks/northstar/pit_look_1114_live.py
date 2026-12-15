@@ -9,6 +9,7 @@ his walk (LOOK_STAGE8), not here (RIMMANDRAKE_JUDGE_FLOWWORKS_DROWNED_BODY_COVER
 held, after FlowWorks is deployed and the game restarted on the new DLL).
 """
 import os
+import re
 import sys
 
 # the Utils of THIS clone, never the read-only mirror on D: (a Windows python running the mirror's bridge client is
@@ -51,14 +52,18 @@ def pit_walk():
 
 def hot_tub():
     """His second 8: the geyser pit south of the B2 sign, filled with water: its vent and heated water say Hot tub. The
-    geyser cell is read from the map (first sunk SteamGeyser); its pool state from RM_GeyserPit's proof reader."""
+    G8 vent at 189,171 is the station south of B2 (geyser_pit_scene.PITS)."""
+    b2 = "189,171"
+    wet_b2 = False
     r = B.call("jawa/list_things", defName="SteamGeyser") or {}
     things = r.get("things") or []
     if not things:
         row("hot_tub_geyser_found", None, "no SteamGeyser listed: " + str(r)[:200])
         return
-    for t in things[:6]:
+    for index, t in enumerate(things):
         cell = "%s,%s" % (t.get("x"), t.get("z"))
+        if index >= 6 and cell != b2:  # Keep the original controls even if the B2 vent is listed later.
+            continue
         line = static("RimMandrake.FlowWorks.RM_Patch_MouseoverDepth", "ProofPitLabel", cell)
         if isinstance(line, str) and line.startswith("line=Pit"):
             # a DRY geyser pit is not a tub (TubReadoutAt: an open pool's heated cells only): it must NOT say Hot tub
@@ -66,7 +71,14 @@ def hot_tub():
             if "Water 0.00 m" in line:
                 row("hot_tub_dry_pit_not_a_tub_" + cell, "ot tub" not in line, line)
             else:
+                if cell == b2:
+                    depth = re.search(r"Water (\d+(?:\.\d+)?) m", line)
+                    if not depth or float(depth.group(1)) <= 0:
+                        continue
+                    wet_b2 = True
                 row("hot_tub_readout_" + cell, "Hot tub" in line or "hot tub" in line, line)
+    if not wet_b2:
+        row("hot_tub_wet_B2", None, f"no wet geyser pit read at {b2} south of B2")
 
 
 def pit_edge():

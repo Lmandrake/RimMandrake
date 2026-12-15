@@ -266,8 +266,14 @@ def table_problems(rows):
         argv, note = SS.normalize_command(cmd, 'ArchBig', entry=v.get('entry'), out_dir='D:/x/out', out_base='D:/x/o')
         if not argv:
             bad.append((k, 'no argv: %s' % note))
-        elif 'river_scenes_walk.py' in cmd and 'go' not in argv:
-            bad.append((k, 'river walk with no verb'))
+        elif 'river_scenes_walk.py' in cmd:
+            import river_scenes_walk as river
+            if 'go' not in argv:
+                bad.append((k, 'river walk with no verb'))
+            else:
+                scene = argv.index('go') + 1
+                if scene >= len(argv) or argv[scene].upper() not in river.RUN:
+                    bad.append((k, 'river walk with no valid scene after go'))
     return bad
 
 
@@ -277,7 +283,10 @@ def case_table_commands_run():
     planted = dict(rows)
     k = next(iter(planted))
     planted[k] = dict(planted[k], command='python.exe x.py --out D:/a/b_$(date +%Y%m%dT%H%M%S).json')
-    return not bad and table_problems(planted), '%d stage-6 commands, problems %s' % (len(rows), bad[:3])
+    missing = {'sc_river': dict(rows['sc_river'], command=rows['sc_river']['command'].replace('go R1', 'go'))}
+    caught = table_problems(missing)
+    ok = not bad and bool(table_problems(planted)) and caught == [('sc_river', 'river walk with no valid scene after go')]
+    return ok, f'{len(rows)} commands, problems {bad[:3]}, missing scene {caught}'
 
 
 def map_problems(rows):
@@ -306,10 +315,10 @@ def case_walk_save_closes_dialogs():
             if tool == 'rimworld/load_game_ready':
                 return {'success': load_ok and a.get('ignoreModCompatibility') is True}
             if left[0] is None:
-                return {'closedCount': 1}
+                return {'success': True, 'closedCount': 1}
             n = 1 if left[0] > 0 else 0
             left[0] -= n
-            return {'closedCount': n}
+            return {'success': True, 'closedCount': n}
         return call
     good = WS.load(game(True, 3), 'S')
     failed = WS.load(game(False, 0), 'S')
@@ -317,6 +326,60 @@ def case_walk_save_closes_dialogs():
     ok = (good['loaded'] and good['dialogsClosed'] == 3 and not good['problem'] and failed['problem']
           and not failed['loaded'] and stuck['problem'] and stuck['dialogsClosed'] == 5)
     return ok, 'good %s, failed %s, stuck %s' % (good['dialogsClosed'], failed['problem'], stuck['problem'])
+
+
+def case_close_reply():
+    import walk_save as WS
+    def problem(reply):
+        call = Mock(side_effect=[{'success': True}, reply])
+        return WS.load(call, 'S')['problem']
+
+    empty = {'success': False, 'message': f"No open window's type name contains '{WS.FACTION_DIALOG}'."}
+    errors = [problem(reply) for reply in (None, {'success': False, 'error': 'timed out'},
+                                          {'success': False, 'closedCount': 0}, {'success': True})]
+    return all(errors) and not problem(empty), f'close errors {errors}'
+
+
+def case_wet_geyser():
+    import validation_core as V
+    with patch.object(V, 'Bridge'):
+        import pit_look_1114_live as pit
+
+    def readings(target):
+        vents = [{'x': 21, 'z': 70}, {'x': 64, 'z': 98}, {'x': 189, 'z': 171}]
+        labels = ['line=Pit Water 0.00 m', 'line=Pit Water 1.00 m Hot tub', target]
+        with patch.object(pit, 'B') as bridge, patch.object(pit, 'ROWS', []), redirect_stdout(StringIO()):
+            bridge.call.side_effect = [{'things': vents}] + [{'result': line} for line in labels]
+            pit.hot_tub()
+            return [ok for _, ok, _ in pit.ROWS]
+
+    missing = [readings(line) for line in ('line=vanilla', None, 'line=Pit Water 0.00 m')]
+    wet = readings('line=Pit Water 1.00 m Hot tub')
+    broken = readings('line=Pit Water 1.00 m')
+    ok = all(None in result for result in missing) and wet == [True] * 3 and broken == [True, True, False]
+    return ok, f'missing {missing}, wet {wet}, missing label {broken}'
+
+
+def case_river_fast_lane():
+    import river_scenes_walk as river
+    env = dict(size=(50, 50), terr={(25, 25): 'WaterMovingShallow'})
+    results = []
+    for fast in (0, 1):
+        walk = Mock(rows=[])
+        walk.call.side_effect = [{'success': True, 'result': f'GRID current=12 fast={fast} edge=12'}, {}]
+        river.scene_R1(walk, env)
+        results.append(walk.rows[0]['status'])
+    return results == ['DIFFERS', 'MATCHES'], f'edge only, then fast lane {results}'
+
+
+def case_bridge_origin():
+    import suspension_bridge_proof as bridge
+    with TemporaryDirectory() as folder, redirect_stdout(StringIO()):
+        out = Path(folder) / 'posts.json'
+        rc = bridge.main([str(out), '--mock', '--only', 'posts', '--origin', '150,140'])
+        rows = json.loads(out.read_text())['rows']
+    swing = next(r for r in rows if r['id'] == 'SB_anchor_lost_swings_from_that_end')
+    return rc == 0 and swing['detail']['mock'] == 'PASS', f"exit {rc}, lane {swing['detail']['lane']}"
 
 
 def case_hung_bridge_b_drafted():
@@ -327,7 +390,8 @@ def case_hung_bridge_b_drafted():
     return 0 <= d < o, 'set_draft b at %d, order a at %d' % (d, o)
 
 
-CASES = [case_table_commands_run, case_checks_load_their_map, case_walk_save_closes_dialogs, case_hung_bridge_b_drafted,
+CASES = [case_close_reply, case_wet_geyser, case_river_fast_lane, case_bridge_origin,
+         case_table_commands_run, case_checks_load_their_map, case_walk_save_closes_dialogs, case_hung_bridge_b_drafted,
          case_works_approved_one_source, case_b4_access_alone, case_site_loaded_once, case_film_canal_inside_reach,
          case_raid_scene_stops_on_pause, case_v2_phases_alone]
 

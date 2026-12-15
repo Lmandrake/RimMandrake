@@ -204,7 +204,7 @@ def scene_R1(w, env):
     ok, g = proof(w, PROOF, "ProofGrid")
     k = kv(g)
     cur, fast, edge = int(k.get("current", 0) or 0), int(k.get("fast", 0) or 0), int(k.get("edge", 0) or 0)
-    rd.append(row(w, "R1", "R1.a", (cur > 0 and fast + edge > 0) if ok else None,
+    rd.append(row(w, "R1", "R1.a", (cur > 0 and fast > 0) if ok else None,
                   "mod grid: current=%d fast=%d edge=%d%s" % (cur, fast, edge, "" if ok else " (proof refused: %s)" % g[:100])))
     pid = stage_colonist(w, cell)
     if not pid:

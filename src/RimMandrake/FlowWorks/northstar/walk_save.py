@@ -29,9 +29,16 @@ def load(call, name, max_dialogs=MAX_DIALOGS):
     rec["loaded"] = True
     for _ in range(max_dialogs):
         c = call("jawa/window_list_close", {"action": "close", "typeName": FACTION_DIALOG}) or {}
-        if not c.get("closedCount"):
+        # WindowListClose returns a specific failure when no matching window remains.
+        if c.get("success") is False and c.get("message") == f"No open window's type name contains '{FACTION_DIALOG}'.":
             break
-        rec["dialogsClosed"] += 1
+        count = c.get("closedCount")
+        if c.get("success") is not True or type(count) is not int or count < 0:
+            rec["problem"] = "window_list_close: %s" % str(c)[:300]
+            break
+        if count == 0:
+            break
+        rec["dialogsClosed"] += count
     else:
         rec["problem"] = "%s still open after %d closes" % (FACTION_DIALOG, max_dialogs)
     return rec

@@ -75,6 +75,8 @@ class Bridge:
             m, a = kw['method'], kw.get('args', '')
             if m == 'ProofFillRect':
                 x, z, _w, _h, metres = a.split(',')
+                if self.plant == 'refused_fill' and (int(x), int(z)) == self.cells()[0]:
+                    return {'success': False}
                 self.w[(int(x), int(z))] = float(metres)
                 return {'success': True, 'result': 'FILLED'}
             if m == 'ProofSetGate':
@@ -107,7 +109,7 @@ def main():
                'SLUICE_lifted_levels_all_five')
     # each plant: the exit it must give and the row that must read FAIL (None: no row may PASS)
     for plant, want, red in (('healthy', 0, None), ('oldseal', 1, A), ('make', 1, A), ('leak', 1, A), ('liftleak', 1, C),
-                             ('nolift', 1, C), ('noread', 2, None)):
+                             ('nolift', 1, C), ('noread', 2, None), ('refused_fill', 2, None)):
         rc, rows = run(plant)
         n += 1
         statuses = {k: v['status'] for k, v in rows.items()}
@@ -118,8 +120,8 @@ def main():
             bad.append(plant + ' not every row PASS')
         if red and statuses.get(red) != 'FAIL':
             bad.append('%s: %s read %s' % (plant, red, statuses.get(red)))
-        if want == 2 and any(v == 'PASS' for v in statuses.values()):
-            bad.append(plant + ' PASS on a blind read')
+        if want == 2 and statuses != {'SLUICE_site': 'UNMEASURED'}:
+            bad.append(plant + ' missing UNMEASURED site row')
     print('selftest_live_sluice_panel_seal: %d plants read, %d wrong%s' % (n, len(bad), (': ' + ', '.join(bad)) if bad else ''))
     return 1 if bad else 0
 
