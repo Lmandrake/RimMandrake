@@ -315,13 +315,61 @@ def t_a_read_with_wait_never_retries_an_unstamped_repair():
         f.read_published, f.time.sleep = real
 
 
+def t_a_read_with_wait_never_retries_a_stopped_mod():
+    """The danger: a --wait read of a mod that his hold or a `pipe off` stops retries every WAIT_S until the stop is
+    lifted, which can be days; the wait is for a reader with no room, and no wait lifts a stop. On 2026-12-15 the read
+    of bf5460f8f6 (LeaningScrub OFF by pipe) looped 55 minutes and read nothing. check_stops refuses with Stopped, and
+    the refusal ends the read at once (exit 2) and names the stop."""
+    import contextlib
+    import io
+    from unittest.mock import patch
+
+    f = FR()
+    import control
+    import mod_owner_hold
+
+    class Conn:
+        def close(self):
+            pass
+
+    hold = {"control": True}
+    with patch.object(control, "read", lambda: Conn()), patch.object(control, "gate_order", lambda *a, **k: None), \
+            patch.object(mod_owner_hold, "held", lambda mod: hold), \
+            patch.object(mod_owner_hold, "status", lambda h: "LeaningScrub: OFF by pipe (act ct_001027)"):
+        try:
+            f.beside.check_stops(["src/RimMandrake/LeaningScrub/saved_family_look.py"])
+            raise AssertionError("a stopped mod was not refused")
+        except f.beside.CouldNotLook as error:
+            stop = error
+    assert isinstance(stop, f.beside.Stopped), "the stop refuses as Stopped, not a bare CouldNotLook: %r" % stop
+    calls, naps = [], []
+
+    def fake(root, sha, paths, hand=None):
+        calls.append(sha)
+        if len(calls) > 1:
+            raise AssertionError("retried a stopped mod")
+        raise stop
+
+    real = f.read_published, f.time.sleep
+    f.read_published, f.time.sleep = fake, naps.append
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stderr(buf):
+            rc = f.main(["read", "--fix", SHA, "--wait", PATH])
+        err = buf.getvalue()
+        assert rc == 2 and len(calls) == 1 and not naps, "a stopped mod is one try, exit 2: %s" % ((rc, calls, naps),)
+        assert "OFF by pipe" in err, "the refusal names the stop: %r" % err
+    finally:
+        f.read_published, f.time.sleep = real
+
+
 def main():
     failed = 0
     tests = [t_existing_reader_checks_still_work, t_the_lane_offers_the_reader_ticket,
              t_the_check_holds_on_a_review_record, t_the_rule_is_in_every_brief,
              t_a_read_with_wait_waits_for_a_reader_and_then_reads,
              t_a_read_with_wait_never_retries_a_packet_over_the_cap,
-             t_a_read_with_wait_never_retries_an_unstamped_repair]
+             t_a_read_with_wait_never_retries_an_unstamped_repair, t_a_read_with_wait_never_retries_a_stopped_mod]
     for t in tests:
         try:
             t()

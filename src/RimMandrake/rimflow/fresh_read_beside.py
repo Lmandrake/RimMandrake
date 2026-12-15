@@ -22,6 +22,12 @@ class PacketTooLarge(CouldNotLook):
     that retries a CouldNotLook does not retry this one; the read is split into smaller reads."""
 
 
+class Stopped(CouldNotLook):
+    """His owner hold or a stop (`pipe off`) holds a mod of the read: no wait lifts it, so a caller that retries a
+    CouldNotLook does not retry this one (the read of bf5460f8f6 looped 55 minutes on LeaningScrub OFF by pipe,
+    2026-12-15). An unreadable control store stays a plain CouldNotLook and is retried."""
+
+
 class UnstampedRepair(CouldNotLook):
     """The repair the reader named is published with no Made-in-session trailer at all: a commit made by hand before
     ./publish lands as it was, unstamped, so no try can prove it is the reader's. A caller that retries a CouldNotLook
@@ -520,21 +526,21 @@ def check_stops(paths, hand=None):
             try:
                 order = control.gate_order(conn, sorted(mods), hand=hand) if mods or hand else None
             except control.Refused as error:
-                raise CouldNotLook(str(error)) from error
+                raise Stopped(str(error)) from error
             spec = {"family": "role", "role": "fresh_reader", "mods": sorted(mods), "ordered_fix": order,
                     "item": os.environ.get("RM_CONTROL_ITEM"),
                     "unit": os.environ.get("RM_ROLE_UNIT") or os.environ.get("RM_DETACHED_UNIT")}
             for mod in sorted(mods):
                 hold = mod_owner_hold.held(mod)
                 if hold and not (order and hold.get("control")):    # a pipe off is passed below by the order
-                    raise CouldNotLook(mod_owner_hold.status(hold)
+                    raise Stopped(mod_owner_hold.status(hold)
                                        + (control.ORDER_PATH if hold.get("control") else ""))
             rows = control.blocking(conn, control.run_scopes(spec))
         finally:
             conn.close()
         blocked = [r for r in rows if not control.ordered_fix_passes(r, spec)]
         if blocked:
-            raise CouldNotLook(control.describe(blocked[0]) + control.order_path(blocked[0], spec))
+            raise Stopped(control.describe(blocked[0]) + control.order_path(blocked[0], spec))
         passed = [r["scope"] for r in rows]
         if passed:
             act = control.record_order_pass(order, "fresh_reader", passed, "mod:" + ",".join(sorted(mods)))

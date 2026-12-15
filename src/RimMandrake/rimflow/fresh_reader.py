@@ -567,7 +567,7 @@ def main(argv=None):
                         "(detached_helper.py launch --ordered-fix) and needs no flag")
     f.add_argument("--wait", action="store_true",
                    help="when no reader can look now (a machine over its load line, a reader with no room), wait and "
-                        "try again every %d s until one reads; without it one try, exit 2" % WAIT_S)
+                        "try again (never over his hold or a pipe off: no wait lifts those) every %d s until one reads; without it one try, exit 2" % WAIT_S)
     f.add_argument("paths", nargs="+")
     h = sub.add_parser("holds")
     h.add_argument("sha")
@@ -584,7 +584,7 @@ def main(argv=None):
             try:
                 return read_published(REPO, a.fix, a.paths, hand=a.ordered)
             except beside.CouldNotLook as e:
-                if not getattr(a, "wait", False) or isinstance(e, (beside.PacketTooLarge, beside.UnstampedRepair)):
+                if not getattr(a, "wait", False) or isinstance(e, (beside.PacketTooLarge, beside.UnstampedRepair, beside.Stopped)):
                     raise
                 print("WAITING %d s, then the read is tried again: COULD NOT LOOK: %s" % (WAIT_S, e), file=sys.stderr)
                 time.sleep(WAIT_S)
