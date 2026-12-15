@@ -224,6 +224,19 @@ def stevedesktop_by_its_lock(tmp, base):
     check(g == "PASS", "Steve1 unset instance: the list gate reads Steve1's lock, whose holder passes: " + g)
     g = list_gate(env_unset, "FOUNDRY")
     check(g == "REFUSE", "Steve1 unset instance: another seat's list write is refused: " + g)
+
+    # A take on ArchBig cannot authorize a Steve1 list write. Keep the later empty-ledger probe independent.
+    conflict = dict(env_unset, RIMFLOW_LEDGER=os.path.join(sroot, "conflict.jsonl"))
+    subprocess.run([sys.executable, "-c",
+                    "import sys; sys.path[:0] = %r; from rimflow import model as m; "
+                    "m.append({'event': 'bridge', 'state': 'taken', 'seat': 'FOUNDRY'}, %r)"
+                    % ([root, HERE], conflict["RIMFLOW_LEDGER"])],
+                   env=conflict, check=True, capture_output=True, text=True)
+    g = probe(conflict, "FOUNDRY", "'archmagi'")
+    check(g == "PASS", "FOUNDRY holds ArchBig in the conflicting ledger: " + g)
+    g = list_gate(conflict, "FOUNDRY")
+    check(g == "REFUSE", "Steve1 unset instance: ArchBig's ledger holder cannot write BENCH's list: " + g)
+
     def written_key(env):
         code = "import sys; sys.path[:0] = %r; from rimflow import model as m; print(repr(m.written_game_bridge_host()))" % ([root, HERE],)
         p = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True)
