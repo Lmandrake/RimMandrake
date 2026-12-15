@@ -135,3 +135,4 @@
 {"at": "2026-12-15T03:46:22Z", "by": "BENCH", "eid": "S20261215T034353Z-5519-b-176ea7", "ev": "bind", "key": "S20261215T034353Z-5519", "to": ["item:RIMMANDRAKE_DESIGN_TALK_WITH_HIM_ON_LIVE_TESTING_TIME_TO"]}
 {"at": "2026-12-15T03:46:25Z", "eid": "S20261215T034625Z-fd75", "ev": "said", "host": "Archmagi", "key": "S20261215T034625Z-fd75", "session": "dc28d54c-094f-4167-999a-c4e97278f166", "source": "typed", "words": "I see another game in the background with the Utility animal walking around... there's two live games?"}
 {"at": "2026-12-15T03:46:42Z", "by": "BENCH", "eid": "S20261215T034625Z-fd75-a", "ev": "answered", "key": "S20261215T034625Z-fd75", "why": ""}
+{"at": "2026-12-15T03:46:43Z", "by": "BENCH", "eid": "S20261215T034600Z-29a4-b-bf3cfa", "ev": "bind", "key": "S20261215T034600Z-29a4", "to": ["item:RIMMANDRAKE_DESIGN_TALK_WITH_HIM_ON_LIVE_TESTING_TIME_TO"]}
