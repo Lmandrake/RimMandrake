@@ -161,9 +161,13 @@ def t_a_free_text_no_needs_a_grounds_line():
 
 
 def main():
-    for name, fn in sorted(globals().items()):
-        if name.startswith("t_") and callable(fn):
-            fn()
+    t_a_groundless_no_is_a_note()
+    t_a_bar_no_quotes_the_bar()
+    t_a_player_no_says_what_the_player_sees()
+    t_a_form_fault_is_asked_again()
+    t_a_free_text_no_needs_a_grounds_line()
+    t_the_walk_look_standard_stands()
+    t_the_rule_is_in_the_judges_prompt()
     print("selftest_refusal_grounds: %s" % ("FAIL %d: %s" % (len(FAILS), ", ".join(FAILS)) if FAILS else "PASS"))
     return 1 if FAILS else 0
 
