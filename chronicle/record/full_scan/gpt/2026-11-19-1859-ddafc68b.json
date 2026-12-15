@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-19-1859-ddafc68b",
+ "record_path": "conversations/2026-11-19-1859-ddafc68b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T09:04:56-0800",
+   "seconds": 897.6,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "dd029ef67a944b2d9bd7eebb2d48c1bd9022a0e7fe560a83b404e1944461acad",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The new test failed 4 of 5 cases on the old code (watched), passes all 5 now, and caught all 3 deliberate breakages I tried.\",\n      \"line\": 360\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The extractor tokenizes a path or amount that wraps mid-line differently from the same text in the history file. Adding each of those spans as a standalone token:\",\n      \"line\": 251\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the handoffs lane of the Crystallize pass is done and pushed. The handoff folder went from 66 files to 28 [measured].\",\n      \"line\": 356\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Handoff retention and culling\",\n    \"Lesson harvesting\",\n    \"Citation preservation\",\n    \"Pipeline regression tests\",\n    \"Crystallize maintenance pass\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is a launch brief assigning a detached helper to its own systemd unit.\",\n    \"line\": 72\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"All 38 candidates now pass `compare` (exit 0). Before landing it, I'm reading the history file to make sure it isn't broken:\",\n      \"line\": 307\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the handoffs lane of the Crystallize pass is done and pushed. The handoff folder went from 66 files to 28 [measured].\",\n      \"line\": 356\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **One known limit, not fixed:** the tool counts a `(filed: X)` citation without checking that X exists. The `compare` check is what actually proves nothing was lost.\",\n      \"line\": 371\n    }\n  ],\n  \"project_state\": \"The agent maintenance pipeline completed a tested seven-day handoff retention change and reduced 66 handoffs to 28 while preserving their lessons and evidence, with a citation-validation limitation still acknowledged.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b7e43db7ee846a0c7fb25cede52a9ee5178f07f3a82d05461ba378949efe2a68",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The new test failed 4 of 5 cases on the old code (watched), passes all 5 now, and caught all 3 deliberate breakages I tried.",
+    "line": 360
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The extractor tokenizes a path or amount that wraps mid-line differently from the same text in the history file. Adding each of those spans as a standalone token:",
+    "line": 251
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the handoffs lane of the Crystallize pass is done and pushed. The handoff folder went from 66 files to 28 [measured].",
+    "line": 356
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Handoff retention and culling",
+   "Lesson harvesting",
+   "Citation preservation",
+   "Pipeline regression tests",
+   "Crystallize maintenance pass"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is a launch brief assigning a detached helper to its own systemd unit.",
+   "line": 72
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All 38 candidates now pass `compare` (exit 0). Before landing it, I'm reading the history file to make sure it isn't broken:",
+    "line": 307
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the handoffs lane of the Crystallize pass is done and pushed. The handoff folder went from 66 files to 28 [measured].",
+    "line": 356
+   },
+   {
+    "who": "agent",
+    "text": "- **One known limit, not fixed:** the tool counts a `(filed: X)` citation without checking that X exists. The `compare` check is what actually proves nothing was lost.",
+    "line": 371
+   }
+  ],
+  "project_state": "The agent maintenance pipeline completed a tested seven-day handoff retention change and reduced 66 handoffs to 28 while preserving their lessons and evidence, with a citation-validation limitation still acknowledged."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T09:04:56-0800",
+ "seconds": 897.6,
+ "state": "good"
+}

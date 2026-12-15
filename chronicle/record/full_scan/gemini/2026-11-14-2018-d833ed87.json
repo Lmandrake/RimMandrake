@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-2018-d833ed87",
+ "record_path": "conversations/2026-11-14-2018-d833ed87.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T09:29:57-0800",
+   "seconds": 96.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "36ae66669fc4ed8859cda82bdb9bc0eecc12b019edcc21e62187f0e91c884cc7",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"YES your new Maturation Now concept is way better. Put some yellow arrows where Conductor has intervened along the process so far. Make sure I can see what's operationally going on, and especially focus on any cycling or multiple restaging that's happened at each moment.\",\n   \"line\": 100\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **SteveDesktop:** running jobs again. A game that failed at startup had been kept alive and reused, so the next job failed the same way and tripped the brake. The worker now stops such a game. Why the startup failure happens at all is still open, with an item filed.\",\n   \"line\": 621\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Remember when talking with a human you never say things like \\\"this is different than your 11-13 ruling.\\\" Humans don't remember thi by s like that. This is already supposed to be in global Claude.md.\",\n   \"line\": 129\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **Pyrelands:** 0 refusals. The fire-hawk reach, ullai herds and paving sentence are all done.\",\n   \"line\": 618\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 30,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 50,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Maturation pipeline lock rule\",\n  \"Maturation Now dashboard upgrades\",\n  \"Owner decision card backlog\",\n  \"FlowWorks water engine selection\",\n  \"Stage 3 tests and art review\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"I'm moving to the phone now, so communicate with me in phone-friendly ways.\",\n  \"line\": 100\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You just clobbered what I was typing in at that moment. YES your new Maturation Now concept is way better. Put some yellow arrows where Conductor has intervened along the process so far.\",\n   \"line\": 100\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Agreed. A lock that pretends nothing will be discovered just gets broken quietly, which is worse than one that bends in the open.\",\n   \"line\": 181\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Yes. But please make choices particularly clear here. There are many variables to compare. I mostly want to know why experiences eachnpreserves or destroys with unphysifal behavior like endless ripples spelled out\",\n   \"line\": 682\n  }\n ],\n \"project_state\": \"Four mods are being walked manually through Stage 3 of a newly designed maturation pipeline (with Pyrelands reaching zero preflight refusals, the owner decision backlog nearly cleared from Lukas's phone, FlowWorks' capped shallow-water engine selected, and the stalled SteveDesktop worker recovered), while about 40 other mods wait to enter and nightly selftests and Claude account quota remain strained.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "120b6647b5d976cd4ce9105c8520250a9926d29c8e5e68d135d97f6b3ff7b698",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "YES your new Maturation Now concept is way better. Put some yellow arrows where Conductor has intervened along the process so far. Make sure I can see what's operationally going on, and especially focus on any cycling or multiple restaging that's happened at each moment.",
+    "line": 100
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **SteveDesktop:** running jobs again. A game that failed at startup had been kept alive and reused, so the next job failed the same way and tripped the brake. The worker now stops such a game. Why the startup failure happens at all is still open, with an item filed.",
+    "line": 621
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Remember when talking with a human you never say things like \"this is different than your 11-13 ruling.\" Humans don't remember thi by s like that. This is already supposed to be in global Claude.md.",
+    "line": 129
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Pyrelands:** 0 refusals. The fire-hawk reach, ullai herds and paving sentence are all done.",
+    "line": 618
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 10,
+   "pipeline": 50,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Maturation pipeline lock rule",
+   "Maturation Now dashboard upgrades",
+   "Owner decision card backlog",
+   "FlowWorks water engine selection",
+   "Stage 3 tests and art review"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I'm moving to the phone now, so communicate with me in phone-friendly ways.",
+   "line": 100
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You just clobbered what I was typing in at that moment. YES your new Maturation Now concept is way better. Put some yellow arrows where Conductor has intervened along the process so far.",
+    "line": 100
+   },
+   {
+    "who": "agent",
+    "text": "Agreed. A lock that pretends nothing will be discovered just gets broken quietly, which is worse than one that bends in the open.",
+    "line": 181
+   },
+   {
+    "who": "user",
+    "text": "Yes. But please make choices particularly clear here. There are many variables to compare. I mostly want to know why experiences eachnpreserves or destroys with unphysifal behavior like endless ripples spelled out",
+    "line": 682
+   }
+  ],
+  "project_state": "Four mods are being walked manually through Stage 3 of a newly designed maturation pipeline (with Pyrelands reaching zero preflight refusals, the owner decision backlog nearly cleared from Lukas's phone, FlowWorks' capped shallow-water engine selected, and the stalled SteveDesktop worker recovered), while about 40 other mods wait to enter and nightly selftests and Claude account quota remain strained."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T09:29:57-0800",
+ "seconds": 96.6,
+ "state": "good"
+}

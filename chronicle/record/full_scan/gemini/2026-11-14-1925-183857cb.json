@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-1925-183857cb",
+ "record_path": "conversations/2026-11-14-1925-183857cb.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:44:03-0800",
+   "seconds": 64.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "845328d65b51c9bdd7891dccd9870a095921f3deb20d7153090386908186b242",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Writing the table builder now (hand mapping of 41 bars → tests, runs offline tests, measures entry existence).\",\n      \"line\": 109\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"One trap turned up: the def list from 2026-11-12 still contains a loose-ash def that the code deleted on 2026-11-08, so the check passed it. I fixed the check and filed a lesson. The pilot's Explosive Knockback check has the same hole.\",\n      \"line\": 182\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I did the first three rows for Pyrelands, offline only, and stopped before Stage 3. All three are published (`d1a01b4b78`, `08d917c12a`, `644f9b2d11`), plus the ledger note (`c3e5384cd5`). The table uses the pilot's columns so the mods read alike.\",\n      \"line\": 168\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands maturation pipeline stages 1-2\",\n    \"Bar-to-test table and offline tests\",\n    \"Stage 2 checker fault injection\",\n    \"Judge test-text corrections\",\n    \"Stale def dump C9 bug\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ADVANCE_PYRELANDS_OFFLINE_BESIDE_THE_PILOT.det (your cwd).\",\n    \"line\": 25\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Every check went red on its own planted fault. One thing to look at: C9 didn't flag the deleted loose-ash def.\",\n      \"line\": 145\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I did the first three rows for Pyrelands, offline only, and stopped before Stage 3. All three are published (`d1a01b4b78`, `08d917c12a`, `644f9b2d11`), plus the ledger note (`c3e5384cd5`). The table uses the pilot's columns so the mods read alike.\",\n      \"line\": 168\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"One trap turned up: the def list from 2026-11-12 still contains a loose-ash def that the code deleted on 2026-11-08, so the check passed it. I fixed the check and filed a lesson. The pilot's Explosive Knockback check has the same hole.\",\n      \"line\": 182\n    }\n  ],\n  \"project_state\": \"Four mods are advancing offline through the locked-design Maturation Pipeline beside the Explosive Knockback pilot, with Pyrelands now through Stage 2 (journal, 41-bar test table, 11 passing offline tests, and 17 Stage 2 refusals documented) and ready for Stage 3 test-building.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8d9d7c346c11baa0c20ce56b43df3ec643c0b4a77135627e4aa86524339a4b98",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the table builder now (hand mapping of 41 bars → tests, runs offline tests, measures entry existence).",
+    "line": 109
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "One trap turned up: the def list from 2026-11-12 still contains a loose-ash def that the code deleted on 2026-11-08, so the check passed it. I fixed the check and filed a lesson. The pilot's Explosive Knockback check has the same hole.",
+    "line": 182
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I did the first three rows for Pyrelands, offline only, and stopped before Stage 3. All three are published (`d1a01b4b78`, `08d917c12a`, `644f9b2d11`), plus the ledger note (`c3e5384cd5`). The table uses the pilot's columns so the mods read alike.",
+    "line": 168
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands maturation pipeline stages 1-2",
+   "Bar-to-test table and offline tests",
+   "Stage 2 checker fault injection",
+   "Judge test-text corrections",
+   "Stale def dump C9 bug"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ADVANCE_PYRELANDS_OFFLINE_BESIDE_THE_PILOT.det (your cwd).",
+   "line": 25
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Every check went red on its own planted fault. One thing to look at: C9 didn't flag the deleted loose-ash def.",
+    "line": 145
+   },
+   {
+    "who": "agent",
+    "text": "I did the first three rows for Pyrelands, offline only, and stopped before Stage 3. All three are published (`d1a01b4b78`, `08d917c12a`, `644f9b2d11`), plus the ledger note (`c3e5384cd5`). The table uses the pilot's columns so the mods read alike.",
+    "line": 168
+   },
+   {
+    "who": "agent",
+    "text": "One trap turned up: the def list from 2026-11-12 still contains a loose-ash def that the code deleted on 2026-11-08, so the check passed it. I fixed the check and filed a lesson. The pilot's Explosive Knockback check has the same hole.",
+    "line": 182
+   }
+  ],
+  "project_state": "Four mods are advancing offline through the locked-design Maturation Pipeline beside the Explosive Knockback pilot, with Pyrelands now through Stage 2 (journal, 41-bar test table, 11 passing offline tests, and 17 Stage 2 refusals documented) and ready for Stage 3 test-building."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:44:03-0800",
+ "seconds": 64.0,
+ "state": "good"
+}

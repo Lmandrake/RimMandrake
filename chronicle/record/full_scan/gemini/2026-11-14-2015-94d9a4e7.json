@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-2015-94d9a4e7",
+ "record_path": "conversations/2026-11-14-2015-94d9a4e7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T09:28:21-0800",
+   "seconds": 72.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "746b57be482ba8ff0ff98ada11ad0139a95297111351448b6031178123713141",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"All five offline tests green. Building the mod DLL (kernel + flyer changed) and rerunning the existing EK tests before landing batch 1.\", \"line\": 130},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The restore-check red is the pre-existing known leak set (no baseline entry for Knockback; none of the flagged lines are mine). Updating the test table next.\", \"line\": 224},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Stage 3 is done as far as it can go offline. The preflight still refuses, but 6 refusals are left out of 26.\", \"line\": 298}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback Stage 3 offline build\",\n  \"Offline tests and fault checks\",\n  \"In-game proof scene compilation\",\n  \"Maturation pipeline preflight fixes\",\n  \"Mod kernel and landing fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DESIGN_MATURATION_PIPELINE_WHOLE_MOD_IS_THE_UNIT.det (your cwd).\",\n  \"line\": 21\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"All five offline tests green. Building the mod DLL (kernel + flyer changed) and rerunning the existing EK tests before landing batch 1.\",\n   \"line\": 130\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Stage 3 is done as far as it can go offline. The preflight still refuses, but 6 refusals are left out of 26.\",\n   \"line\": 298\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Spend:** about $9.7 of $15, 31 minutes, none of your time. Landed in six commits, last `d4edf618fe`; ledger notes and one lesson filed.\",\n   \"line\": 326\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.1.0 is progressing through an automated Maturation Pipeline pilot alongside concurrent FlowWorks helper work, having finished Stage 3 offline work with five passing offline tests, eleven compiled in-game proof scenes, and preflight refusals cut from 26 to 6 pending game-side or cross-mod builds.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d89da334b22b94c2695a8aa899e45c7cf52311ba8084895e5fc82f7a6f78cec1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All five offline tests green. Building the mod DLL (kernel + flyer changed) and rerunning the existing EK tests before landing batch 1.",
+    "line": 130
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The restore-check red is the pre-existing known leak set (no baseline entry for Knockback; none of the flagged lines are mine). Updating the test table next.",
+    "line": 224
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Stage 3 is done as far as it can go offline. The preflight still refuses, but 6 refusals are left out of 26.",
+    "line": 298
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 60,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback Stage 3 offline build",
+   "Offline tests and fault checks",
+   "In-game proof scene compilation",
+   "Maturation pipeline preflight fixes",
+   "Mod kernel and landing fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DESIGN_MATURATION_PIPELINE_WHOLE_MOD_IS_THE_UNIT.det (your cwd).",
+   "line": 21
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All five offline tests green. Building the mod DLL (kernel + flyer changed) and rerunning the existing EK tests before landing batch 1.",
+    "line": 130
+   },
+   {
+    "who": "agent",
+    "text": "Stage 3 is done as far as it can go offline. The preflight still refuses, but 6 refusals are left out of 26.",
+    "line": 298
+   },
+   {
+    "who": "agent",
+    "text": "**Spend:** about $9.7 of $15, 31 minutes, none of your time. Landed in six commits, last `d4edf618fe`; ledger notes and one lesson filed.",
+    "line": 326
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.1.0 is progressing through an automated Maturation Pipeline pilot alongside concurrent FlowWorks helper work, having finished Stage 3 offline work with five passing offline tests, eleven compiled in-game proof scenes, and preflight refusals cut from 26 to 6 pending game-side or cross-mod builds."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T09:28:21-0800",
+ "seconds": 72.4,
+ "state": "good"
+}

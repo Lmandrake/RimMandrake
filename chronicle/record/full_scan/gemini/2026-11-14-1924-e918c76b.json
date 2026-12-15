@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-1924-e918c76b",
+ "record_path": "conversations/2026-11-14-1924-e918c76b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:43:32-0800",
+   "seconds": 54.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e35bda8690edb12cc5aa57e585197be1d6094c069325034ed6ba4d3baa403b40",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Writing the throwaway table maker (bars → offline C# case groups, Python selftests, live scenes, looks; held rows placed by hand).\",\n      \"line\": 103\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The repo's path-seam guard refuses the hard-coded DefDump path in my preflight copy. Removing the literal.\",\n      \"line\": 240\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I did the first three rows for FlowWorks, offline only, and stopped before Stage 3. Journal (`7644107e01` table, `514ff43601` preflight) and table are on origin/main; FlowWorks' table uses the same columns as Explosive Knockback's.\",\n      \"line\": 255\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks maturation pipeline stages 1–2\",\n    \"Offline C# and Python selftest sweep\",\n    \"Bar-to-test table and held look rows\",\n    \"Stage 2 preflight and mutation checks\",\n    \"FlowWorks journal and Stage 3 scoping\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Detached helper launch brief in a systemd unit; the only other Lukas turns (lines 165 and 183) are automated task notifications.\",\n    \"line\": 25\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The offline settings census (validation_v2 O2) is red today (`digLabourMultiplier` default mismatch) — a real Stage 3 line. Adding the table's read view while the C# suite runs.\",\n      \"line\": 134\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Probing the two zero counts (C10, C11) before trusting them, and planting faults to watch the checks go red.\",\n      \"line\": 210\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I did the first three rows for FlowWorks, offline only, and stopped before Stage 3. Journal (`7644107e01` table, `514ff43601` preflight) and table are on origin/main; FlowWorks' table uses the same columns as Explosive Knockback's.\",\n      \"line\": 255\n    }\n  ],\n  \"project_state\": \"FlowWorks is locked at version 0.1.0 with its offline maturation journal, 59-bar test table, and mutation-checked Stage 2 preflight landed alongside the Explosive Knockback pilot, showing 51 of 59 bars with runnable tests (1,337/1,337 C# passing, 159/169 Python passing) and 37 preflight refusals queued for Stage 3.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "27ec1572bf4e81960673aeae180101b1e784ab1ef9fca8edcc43b7ec618fefdc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the throwaway table maker (bars → offline C# case groups, Python selftests, live scenes, looks; held rows placed by hand).",
+    "line": 103
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The repo's path-seam guard refuses the hard-coded DefDump path in my preflight copy. Removing the literal.",
+    "line": 240
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I did the first three rows for FlowWorks, offline only, and stopped before Stage 3. Journal (`7644107e01` table, `514ff43601` preflight) and table are on origin/main; FlowWorks' table uses the same columns as Explosive Knockback's.",
+    "line": 255
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks maturation pipeline stages 1–2",
+   "Offline C# and Python selftest sweep",
+   "Bar-to-test table and held look rows",
+   "Stage 2 preflight and mutation checks",
+   "FlowWorks journal and Stage 3 scoping"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Detached helper launch brief in a systemd unit; the only other Lukas turns (lines 165 and 183) are automated task notifications.",
+   "line": 25
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The offline settings census (validation_v2 O2) is red today (`digLabourMultiplier` default mismatch) — a real Stage 3 line. Adding the table's read view while the C# suite runs.",
+    "line": 134
+   },
+   {
+    "who": "agent",
+    "text": "Probing the two zero counts (C10, C11) before trusting them, and planting faults to watch the checks go red.",
+    "line": 210
+   },
+   {
+    "who": "agent",
+    "text": "I did the first three rows for FlowWorks, offline only, and stopped before Stage 3. Journal (`7644107e01` table, `514ff43601` preflight) and table are on origin/main; FlowWorks' table uses the same columns as Explosive Knockback's.",
+    "line": 255
+   }
+  ],
+  "project_state": "FlowWorks is locked at version 0.1.0 with its offline maturation journal, 59-bar test table, and mutation-checked Stage 2 preflight landed alongside the Explosive Knockback pilot, showing 51 of 59 bars with runnable tests (1,337/1,337 C# passing, 159/169 Python passing) and 37 preflight refusals queued for Stage 3."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:43:32-0800",
+ "seconds": 54.7,
+ "state": "good"
+}
