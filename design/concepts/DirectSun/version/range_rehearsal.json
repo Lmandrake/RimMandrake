@@ -1,25 +1,25 @@
 {
   "schema": 1,
   "mod": "DirectSun",
-  "fingerprint": "bad63ab155a01748b17861b1c575a409b282b3908590145780afbf19d11f2932",
+  "fingerprint": "b6b88b439bb9b64fdaf39b76ec2d5dfacd752a9712416a1887e2f4e6452c36c0",
   "state": "COMPLETE",
-  "at": 1797356013.0301082,
-  "written": 1797357994.9905908,
+  "at": 1797358377.791905,
+  "written": 1797360362.8761523,
   "game": "ArchSmall",
   "command": "python3 src/RimMandrake/Utils/range_live.py rehearse DirectSun --game ArchSmall --speed Superfast",
   "rehearsal_speed": "Superfast",
   "fault_list": [],
   "stopped": null,
   "scene_fingerprints": {
-    "ds_mountain_camp_and_light": "bad63ab155a01748b17861b1c575a409b282b3908590145780afbf19d11f2932",
-    "ds_sun_cover_and_casters": "bad63ab155a01748b17861b1c575a409b282b3908590145780afbf19d11f2932",
-    "ds_forest_crowns_and_herds": "bad63ab155a01748b17861b1c575a409b282b3908590145780afbf19d11f2932",
-    "ds_fixed_sun_and_biomes": "bad63ab155a01748b17861b1c575a409b282b3908590145780afbf19d11f2932",
-    "ds_settings_switches": "bad63ab155a01748b17861b1c575a409b282b3908590145780afbf19d11f2932",
-    "ds_drawn_shade": "bad63ab155a01748b17861b1c575a409b282b3908590145780afbf19d11f2932"
+    "ds_mountain_camp_and_light": "b6b88b439bb9b64fdaf39b76ec2d5dfacd752a9712416a1887e2f4e6452c36c0",
+    "ds_sun_cover_and_casters": "b6b88b439bb9b64fdaf39b76ec2d5dfacd752a9712416a1887e2f4e6452c36c0",
+    "ds_forest_crowns_and_herds": "b6b88b439bb9b64fdaf39b76ec2d5dfacd752a9712416a1887e2f4e6452c36c0",
+    "ds_fixed_sun_and_biomes": "b6b88b439bb9b64fdaf39b76ec2d5dfacd752a9712416a1887e2f4e6452c36c0",
+    "ds_settings_switches": "b6b88b439bb9b64fdaf39b76ec2d5dfacd752a9712416a1887e2f4e6452c36c0",
+    "ds_drawn_shade": "b6b88b439bb9b64fdaf39b76ec2d5dfacd752a9712416a1887e2f4e6452c36c0"
   },
   "cast_fixture": {
-    "generated": true,
+    "generated": false,
     "settled": {
       "healed": [],
       "apparel_locked": [],
@@ -32,7 +32,7 @@
   "saved": {
     "save": "RM_Range_DirectSun",
     "confirmed": true,
-    "sha256": "8e77f118733010dba1985178a193d6adbb2d62f38c7b30710a68ed9a7ddae3c2",
+    "sha256": "4c640a337b4d13190cfe244d8d06ae68b26a88081558611ced567ec7c2cd96fa",
     "defs": "fed934da2f8036dedcf800061b4f3025781d7ae22edbb56028dc4b60f9ea1be9",
     "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_DirectSun.rws"
   },
@@ -58,7 +58,7 @@
   },
   "scenes": {
     "ds_mountain_camp_and_light": {
-      "wall_seconds": 617.7341697299853,
+      "wall_seconds": 623.0800492649432,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -104,7 +104,7 @@
       }
     },
     "ds_sun_cover_and_casters": {
-      "wall_seconds": 480.4563956100028,
+      "wall_seconds": 506.182596472092,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -162,7 +162,7 @@
       }
     },
     "ds_forest_crowns_and_herds": {
-      "wall_seconds": 134.36358817503788,
+      "wall_seconds": 137.19166446803138,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -188,7 +188,7 @@
       }
     },
     "ds_fixed_sun_and_biomes": {
-      "wall_seconds": 60.380075564957224,
+      "wall_seconds": 65.85851732396986,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -218,7 +218,7 @@
       }
     },
     "ds_settings_switches": {
-      "wall_seconds": 546.9160906479228,
+      "wall_seconds": 511.60967726504896,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -248,7 +248,7 @@
       }
     },
     "ds_drawn_shade": {
-      "wall_seconds": 60.297996816108935,
+      "wall_seconds": 60.32121239893604,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],

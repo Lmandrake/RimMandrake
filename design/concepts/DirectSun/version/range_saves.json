@@ -5,10 +5,10 @@
     {
       "save": "RM_Range_DirectSun",
       "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_DirectSun.rws",
-      "sha256": "8e77f118733010dba1985178a193d6adbb2d62f38c7b30710a68ed9a7ddae3c2",
+      "sha256": "4c640a337b4d13190cfe244d8d06ae68b26a88081558611ced567ec7c2cd96fa",
       "game": "ArchSmall",
       "machine": "archmagi",
-      "build": "709f2f0dbe72",
+      "build": "30ea0914a448",
       "revision": 2,
       "bays": [
         {
@@ -97,11 +97,11 @@
         }
       ],
       "made": "2026-12-14T16:09:38-08:00",
-      "updated": "2026-12-15T10:06:34-08:00",
+      "updated": "2026-12-15T10:46:02-08:00",
       "last_null": {
         "state": "PASS",
         "interferers": [],
-        "at": "2026-12-15T10:06:34-08:00"
+        "at": "2026-12-15T10:46:02-08:00"
       },
       "kind": "range",
       "changes": [

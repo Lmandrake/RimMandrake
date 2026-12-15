@@ -537,6 +537,28 @@ def felt(s, pid):
     return fnum(v.get("v")) if v.get("state") == "ok" else None
 
 
+def _shaded_pawn_state(s, pid, tent):
+    """What the shaded colonist stood in when its felt temperature did not follow the air (a diagnostic only, never a
+    verdict): its cell, whether it still stands, the cell's own temperatures, the tent, and the felt reading again."""
+    out = []
+    try:
+        rd = call(s, "jawa/read_paths", reads=json.dumps([{"of": "thing:" + pid, "path": p} for p in (
+            "Position.x", "Position.z", "Spawned", "Dead", "Downed", "Drafted")]))
+        out.append("pawn " + ",".join("%s=%s" % (k, (v or {}).get("v")) for k, v in zip(
+            ("x", "z", "spawned", "dead", "downed", "drafted"), rd.get("values") or [])))
+        vals = rd.get("values") or []
+        if len(vals) >= 2 and (vals[0] or {}).get("state") == "ok" and (vals[1] or {}).get("state") == "ok":
+            ct = call(s, "jawa/cell_temperature", cell="%d,%d" % (int(float(vals[0]["v"])), int(float(vals[1]["v"]))))
+            out.append("its cell outdoorTemp=%s temperature=%s" % (ct.get("outdoorTemp"), ct.get("temperature")))
+        ct = call(s, "jawa/cell_temperature", cell="%d,%d" % tent)
+        out.append("tent cell outdoorTemp=%s temperature=%s" % (ct.get("outdoorTemp"), ct.get("temperature")))
+        advance(s, 300)
+        out.append("felt again 300 ticks on: %s" % felt(s, pid))
+    except Exception as e:  # noqa: BLE001  a diagnostic must never turn a FAIL into a crash
+        out.append("state unreadable: %s: %s" % (type(e).__name__, e))
+    return "; ".join(out)
+
+
 def air_heat_row(s, open_c):
     """The Forge's air heat on, then off: the open air falls by its offset and the open cell's exposure does not move
     with it; and the half of the claim that a fresh judge found unread (Steve2 2026-12-15, the claim's own words "the
@@ -612,7 +634,7 @@ def air_heat_row(s, open_c):
             return {"verdict": "UNMEASURED", "why": "the colonist in shade has no felt temperature: %s / %s" % (felt_on, felt_off)}
         if abs((felt_on - felt_off) - offset) > 0.5:
             fails.append("the colonist in shade (exposure %.2f) felt the air fall %.2f C when the air heat went off; its "
-                         "offset is %.2f C" % (e_tent, felt_on - felt_off, offset))
+                         "offset is %.2f C; %s" % (e_tent, felt_on - felt_off, offset, _shaded_pawn_state(s, pid, tent)))
         return {"verdict": "PASS" if not fails else "FAIL", "fails": fails, "on": ton, "off": toff, "offsetC": offset,
                 "exposureOn": e_on, "exposureOff": e_off, "tentExposure": e_tent, "shadeFeltOn": felt_on,
                 "shadeFeltOff": felt_off}

@@ -63,6 +63,9 @@ class Fake:
     def elev(s): return 90.0 - abs((s.tile if s.tile is not None else 45) - 90.0)
     def weather_factor(s): return 0.5 if s.weather == 'Overcast' else 1.0
     def open_hot(s, pid): return s.elev() > 10 and s.biome != 'IceSheet'   # RM_ShadeHop.OpenSunIsHot of a herd animal
+    def in_solid_lee(s, c):   # the cell lies down-sun of a wall or rock inside its lee (RM_SunHeatMath.CastInto)
+        x, z = c; wl = s.lee_len(1.0)
+        return s.on('directionalShadeEnabled') and any(z == b and 1 <= x - a <= wl for a, b in s.walls | s.rocks)
     def lee_len(s, h=1.0, at_least=0):
         # the real cast (RM_SunHeatMath.CastInto): the k-th cell down-sun is reached at t = k - 0.5 and is full shade
         # while t <= 0.75 x the shadow's length h x cot E, so a 1.0 wall at E 74.5 throws no lee (DirectSun visit 1:
@@ -157,8 +160,12 @@ class Fake:
                     x, z = (int(v) for v in pair.split(','))
                     a = 1.0 if (s.on('renderedCrownShadows') and s.on('shadeGridEnabled') and s.in_mountain_band((x, z))) else 0.0
                     if s.real_shade():   # RM_ShadeOverlayDrawers stamps the solids' lee and the gear at the grid's value
+                        # by the solids' own lee (grid.SolidLee), not by the cell's named cause: a rock's lee inside the
+                        # mountain's band reads 'mountain shade' but is stamped all the same (ArchSmall 2026-12-15: three
+                        # drawn cells with renderedCrownShadows off, the real shade's lee under the band's first cells)
                         c = s.cell((x, z))
-                        if c['cause'] in ('lee', 'shade tent') and (x, z) not in s.roof:
+                        lee = c['cause'] in ('lee', 'shade tent') or s.in_solid_lee((x, z))
+                        if lee and (x, z) not in s.roof:
                             a = max(a, c['shade'])
                     parts.append('%d,%d=%.3f' % (x, z, a))
                 return {'success': True, 'result': ';'.join(parts)}
@@ -560,7 +567,7 @@ MUT = {
  'felled_crown_stays': ("                    s.trees -= pts\n", "                    s.trees -= pts - s.big_trees\n"),
  # scene_drawn_shade (his card 2026-12-15): the game's shadows keep the clock; a lee or tent is not drawn; the row is inert
  'drawn_vector_by_clock': ("cast = (min(15.0, max(0.25, lph)), 0.0) if real else s.CLOCK", "cast = s.CLOCK"),
- 'drawn_lee_missing': ("if c['cause'] in ('lee', 'shade tent') and (x, z) not in s.roof:", "if c['cause'] == 'shade tent':"),
+ 'drawn_lee_missing': ("if lee and (x, z) not in s.roof:", "if c['cause'] == 'shade tent':"),
  'drawn_row_inert': ("return s.on('drawnShadeEnabled') and s.on('shadeGridEnabled') and s.on('directionalShadeEnabled')",
                      "return s.on('shadeGridEnabled') and s.on('directionalShadeEnabled')"),
 }
