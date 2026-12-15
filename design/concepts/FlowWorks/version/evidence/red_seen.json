@@ -169,7 +169,7 @@
   "test_blob": "d3a5355b7145585bde982a737479b04c09b5f67d"
  },
  "PY_VALIDATION_V2_OFFLINE": {
-  "at": "2026-12-14T19:59:27Z",
+  "at": "2026-12-15T17:47:03Z",
   "command": "python3 src/RimMandrake/FlowWorks/northstar/validation_v2.py --offline",
   "file": "src/RimMandrake/FlowWorks/northstar/validation_v2.py",
   "last": "O-LIVE-NEG PASS   clean mock run green (62 rows, 4830 ticks); all 62 faults turned their rows red",
@@ -179,7 +179,7 @@
   ],
   "patch_sha": "60e0945cd036c7ce",
   "rc": 1,
-  "test_blob": "842160665d0c3332f1700d9ee222aced85311d55"
+  "test_blob": "0e14d5036d8fc9c02aa536256c95ee08c1e18a82"
  },
  "T_BRIDGES": {
   "at": "2026-12-14T20:01:49Z",
