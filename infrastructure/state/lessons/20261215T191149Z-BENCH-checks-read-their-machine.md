@@ -1,0 +1,3 @@
+Two machines' verdicts on one commit differ when a check reads the machine it runs on: selftest_scene_conversion.py read the live ArchBig journal on the shared disk, selftest_game_deploy_unit.py read the machine's host_games, selftest_weekly_reds.py ran a unit that reads /home/mandrake/rm/nightly. Before you call a red a break or a green a pass on a second machine, look in the check's output for such a read; design/specs/2026-12-15-tip-check-on-stevedesktop/trial.md lists the ones of 2026-12-11 to 2026-12-15.
+item: RIMMANDRAKE_MOVE_THE_TIP_CHECK_TO_STEVEDESKTOP_AND_MAKE
+home: design/specs/2026-12-15-tip-check-on-stevedesktop/trial.md
