@@ -43,11 +43,8 @@ Record each act with its provenance (`CLAUDE.md`):
 - a worker you launch: `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` (card `brief.md`).
 
 ## His words
-A program captures each typed message of the user (`design/specs/2026-12-14-his-words-stay-open/boundary.md`). One switch
-decides whether the binding is on: `python3 src/RimMandrake/rimflow/cli.py said switch` prints it (ON or OFF, who, when,
-why); `said switch on|off --why "<reason>"` sets it for this machine's control store; `./pipe show` prints it while it is OFF.
-OFF: capture goes on silently, and no SAID line, reminder, hold or OPEN list shows. ON: the SAID line, the reminder, the
-hold of a reply that leaves a message unbound, and the OPEN list in the wake.
+A program records each typed message of the user and ties it to the work it started (`design/specs/2026-12-14-his-words-stay-open/boundary.md`). One switch turns that tying, with its reminders and its hold of replies, on or off: `python3 src/RimMandrake/rimflow/cli.py said switch` prints it (ON or OFF, who, when, why); `said switch on|off --why "<reason>"` sets it for this machine's control store; `./pipe show` prints it while it is OFF.
+OFF: recording goes on silently, and no SAID line, no reminder, no hold of a reply and no open-message list at the start of a restarted window shows. ON: the SAID line after his message, the reminder of an unbound message, the hold of a reply that leaves a message unbound (tied to no work), and the open-message list that a restarted window prints.
 
 ## Effort
 Each turn starts at medium effort; `effort-high` for a hard problem.
