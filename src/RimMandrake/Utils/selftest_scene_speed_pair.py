@@ -85,6 +85,16 @@ class Pair(unittest.TestCase):
         self.assertEqual(v, P.DIFFERS)
         self.assertIn("tick offset 4", why)
 
+    def test_only_the_second_run_diverges(self):
+        start = T.T0 + 100
+        slow = [run(0, self.trace("a1")), run(1, self.trace("a2", start=start))]
+        fast = [run(0, self.trace("b1")), run(1, self.trace("b2", start=start, hp=(100, 100, 100, 90, 70, 70)))]
+        readings = {"b": rd(s={"verdict": "PASS"})}
+        compared = P.compare_readings(row(readings, slow), row(readings, fast))
+        verdict, why = P.classify(compared, P.compare_runs(slow, fast))
+        self.assertEqual(verdict, P.DIFFERS, why)
+        self.assertIn("run 2, tick offset 4", why)
+
     def test_a_verdict_difference_differs_even_when_traces_agree(self):
         r = [run(0, self.trace("a"))]
         runs = P.compare_runs(r, [run(0, self.trace("b"))])
