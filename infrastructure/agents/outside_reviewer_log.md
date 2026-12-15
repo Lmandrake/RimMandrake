@@ -14703,3 +14703,12 @@ Outcome: CLEAN
 - what: Read `failure_counter_list.json` whole beside `failure_counter_lint.py`, `selftest_failure_counter_lint.py`, `design/specs/2026-11-23-one-failure-classifier/boundary.md`, and `said.py::land`. `failure_counter_lint.py` passes with 96 listed counters and 0 stale entries. `selftest_failure_counter_lint.py` reads OK and `style_door.py` reads GREEN. Both `said.py::land` entries retry push races without spending work trials. Marked clean.
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE judge-malformed-alert (4 files)   Mon Dec 14 18:13:07 PST 2026
+- files: design/specs/2026-12-14-judge-malformed-alert/boundary.md, src/RimMandrake/rimflow/roles/builder.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-14-judge-malformed-alert.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_judge_malformed_alert.py.json, src/RimMandrake/rimflow/selftest_judge_malformed_alert.py
+- result: TEST GAP
+- what: Read all four unread files whole beside `judge_malformed_stop.py`, `judge_beside.py`, `maturation_dispatch.py`, and `selftest_judge_malformed_alert.py`. `boundary_check.py` covers 8 of 8 promises, `code_review_status.py check` reads CLEAN on `builder.md` across 5 pages, and `style_door.py` reads GREEN. Found four Reason 2 test gaps in `selftest_judge_malformed_alert.py`. Log lift-command presence, scene separation, `maturation_dispatch.launch_card_look` refusal, and `--restage` reaching `reload_deployed_build` inside `_live_look` were untested. Added all four checks, cleaned `_ISOLATE` on exit, saw all four planted faults fail, and saw 0 failures on real code. Published the fix as `3e8fb3887f67` and marked all five read files clean.
+- landed: main 3e8fb3887f67 (test-gap fix); main (5 clean records and this log entry)
+- machine: nothing
