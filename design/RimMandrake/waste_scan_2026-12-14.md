@@ -21,40 +21,55 @@ million tokens (53%) and 339 run-hours. A live run spends about 1.4 million weig
 uses that rate to turn an hour of repeated live driving into tokens (ESTIMATE). An hour of pure waiting costs few
 tokens: the cost of a wait is wall time and a held game, not tokens.
 
+Words used on this page:
+- `weighted_v2`: the project's token unit, input and output tokens weighted by their price.
+- A visit: one in-game test pass of a mod version; its driver is the run that holds the game for it.
+- `LEFT OPEN`: a run's note that it ended with work left; `left_open_continue.py` then starts the next run.
+- SITE, HARNESS, MOD: the class of a non-pass. SITE is a fault of the staged map, HARNESS a fault of the test code,
+  MOD a fault of the mod.
+- `TUNED`, `EXPLORED`: stamps on a scene run that was changed by hand or run by `scene.py explore`; such a run counts
+  for no bar.
+- The test lane (testq): a program that runs owed scenes on a free game between agent runs.
+- A judge loop's end: `validated` (the look decided), `real_stop` (a stop that the loop cannot pass), `circle` (the
+  loop came back to a state it had seen and needs the Conductor), `wait` (no machine or slot was free).
+- REFUSE, BAR FLAWED, LATER STAGE, COULD NOT LOOK: a judge's verdicts. The bar fails; the bar itself is wrong; a later
+  stage decides it; the judge could not see enough to decide.
+
 ## Ranked findings
 
-Ranked by weighted tokens lost in the week. Some rows overlap (the DirectSun range reruns sit in rows 1 and 3 once
-only: row 3 leaves them out). An hour of repeated live driving is priced at 1.4 million tokens (ESTIMATE, section 0).
+Ranked by weighted tokens lost in the week. The rows do not overlap: the DirectSun range reruns sit in row 1 only.
+An hour of repeated live driving is priced at 1.4 million tokens (ESTIMATE, from the scale paragraph above). Code
+lines are cited at `03bf4b5de7`. The identical re-runs at the publish door (3,714 runs, 1.1 check-hours, no tokens)
+are not a finding: see the cleared kinds.
 
 | # | finding | count in the week | tokens lost (week) | wall time lost | cause | smallest change that ends it |
 |---|---|---|---|---|---|---|
-| 1 | The whole-range rehearsal is all or nothing: one fault anywhere ends the trial for every scene, and any edit makes the whole range stale | LeaningScrub 61 attempts; WreckedMachines about 27; DirectSun about 12 | about 75 million (ESTIMATE: WreckedMachines' port 31.4 million MEASURED; DirectSun about 18 hours and LeaningScrub about 15 hours of driving) | about 50 hours | `range_live.py:1152-1177` (`COMPLETE` needs every scene in one run); `scene_range.py:480-512` ("requires every original scenario attempt", one range fingerprint) | merge `rehearse --scene` readings per scene into the record and let them count for the gate; a failed null run (the idle quiet check of a map) blames the scene that owns the map |
-| 2 | Judge loops end on faults of the pipeline, not of the mod | 154 loops, 2 `validated`; about 20 ended on a pipeline fault | about 47 million (MEASURED `spend_tokens` of those loops; how much bought looks that stand is unknown) | 19 hours of caller wall for all judge calls | `judge_beside.py` `run_judge_loop` stops on a lost bridge reply, a loaded DLL that is not the committed build, a prompt over the size guard, a malformed verdict, a publish refused from the wrong clone | before a loop starts, check the loaded build and the packet size (both are known then); retry a lost bridge reply inside the loop |
-| 3 | Scene batches run again on unchanged inputs (outside the range gate) | Pyrelands 4 passes and 2 reruns; ExplosiveKnockback, FlowWorks, GimmeSomeSlack, WreckedMachines | about 20 million (ESTIMATE, about 14 hours) | about 14 hours | full passes after a DLL change whose relation to each check is not declared; files outside the mod's code (`walk_build.py`, selftests) counted as changed (ExplosiveKnockback); same hash run again (GimmeSomeSlack) | `build_match.py` lists only the checks whose declared reads the change touched before a pass starts, and a driver runs only those |
-| 4 | Context re-read by a run that continues another run's work | 62 continuation runs | 13.7 million (MEASURED) | 6 hours before first acts | runs end with work left on a stop order, a full context, both games held or a duplicate launch (section 2) | fewer ends (rows 6 and 7); `left_open_continue.py` already carries the notes |
-| 5 | Known fixes handed to a new run because a rule bars the filer | about 79 a week (17 of 46 sampled known; 2 of 46 could have been done by the filer) | about 13 million (ESTIMATE, at about 170,000 tokens per new run's first act) | unknown | the Conductor writes no code; Designer and measurement briefs forbid code; independence rules (fresh reads, `build_state.md`) | none for the independence rules (they guard a named harm); the Conductor rule is the user's design |
-| 6 | Runs started only to repair a pipeline fault or refresh a page | FlowWorks 4, WreckedMachines 8, ExplosiveKnockback 2, Ignition 4, UtilityCreatures 1 | 11.7 million (MEASURED) | about 6 hours | gates that name their own repair (Ignition: "the gate names its own repair (reread ... update build_state.md)") still start an agent run | a gate that can name its repair runs it as a program (`CLAUDE.md` §Wrap-up is a script) |
-| 7 | Two runs drive one visit, or a launch is killed as a duplicate | Pyrelands 2, DirectSun 1, ExplosiveKnockback 1, WreckedMachines 1; 5 runs killed for a Conductor launch error | at least 7 million (MEASURED parts; killed runs' tokens unknown) | at least 4 hours | the driver is decided in several places (the Maturation tick, the Conductor, `left_open_continue.py`), and the lease is checked after the run starts | one decider of a visit's driver, read before launch |
-| 8 | Walk saves staged again and again | FlowWorks at least 17, ExplosiveKnockback at least 12, Ignition 12 NOT READY, GimmeSomeSlack 5, UtilityCreatures 5 | about 10 million (ESTIMATE, about 7 hours) | about 7 hours | a tuned setting taints the process and `walk_twins.py` refuses a tuned save; one failing walk member fails the whole rebuild | `scene.py accept` restores the settings and clears the taint; a failed walk member fails its station only |
-| 9 | Game loads beyond the needed | about 120 loads against about 70 needed | about 5 million (ESTIMATE) | about 3 hours | restart gates (`WRONG_BUILD`, payload against HEAD, defs at start), other runs taking the game | the restart gates of row 2's pre-check; row 10 |
-| 10 | Waits for a held game | at least 272 waits in 89 runs | small in tokens (a wait costs few); unknown | **at least 39 hours**, the largest wall-time loss | `game_lock.py` has no wait or queue verb; each run polls its own way and a released game goes to whoever polls first | `game_lock.py wait --any` with a first-come queue |
-| 11 | The publish before a scene may run again | about 196 retries | small | about 6 hours | `scene.py accept` refuses an unpublished commit (`scene.py:1481`, `:1489`, `:1499`): a real danger | none needed; it is cheap |
-| 12 | The offline C# gate runs while a held game waits | GimmeSomeSlack 5 runs | small | about 64 minutes | `proof_all` runs the gate first | run the gate before taking the game |
-| 13 | Identical re-runs at the publish door | 3,714 | 0 (programs) | 1.1 check-hours | uncacheable reads and shadow mode | none needed |
+| 1 | The whole-range rehearsal ended at its first fault, and any edit made the whole range stale. **Mostly repaired during the week**: since `c7e479e279` (12-13 5:36 PM) a failing scene is recorded and the rehearsal goes on; since `153c50a515` (12-14 3:53 PM) the saved test maps stand | LeaningScrub 61 attempts; WreckedMachines at least 27 rehearsals; DirectSun about 12 | up to about 75 million (ESTIMATE: WreckedMachines' whole port item 31.4 million, which ended REFUSED; DirectSun about 18 hours and LeaningScrub about 15 hours of driving at 1.4 million an hour) | DirectSun about 18 h and LeaningScrub about 15 h of driving; WreckedMachines' port chain held 40 h of wall | before the repairs: `scene_range.py` `rehearse` stopped at the first fault, and one range fingerprint covered every scene. Still today: a range that is not quiet ends the rehearsal for every scene ("One interferer anywhere ... refuses the whole range, so all 80 checks wait", LeaningScrub study), and a lost game or map (`Poisoned`) ends it | let a map that is not quiet fail only the scenes staged on it (the LeaningScrub study's route c). The WreckedMachines reader's merge of `--scene` readings is its own inference, not tested |
+| 2 | Judge loops ended on faults of the pipeline, not of the mod | 154 loops, 2 ended `validated`; 18 ended on a pipeline fault | 45.1 million (MEASURED `spend_tokens` of those 18 loops); 14.4 million of it (3 loops that lost a bridge reply) is repaired by `c62f6d746a` (12-11 1:31 PM); **30.7 million still open**. How much of it bought looks that still stand is unknown | part of 19 h of caller wall for all judge calls | `judge_beside.py` `run_judge_loop` stops when the loaded DLL is not the committed build (7 loops, 12.3 million), on a malformed verdict (6.6 million), when a repair must publish from its assigned clone (4.7 million), when the look prompt is over the size guard (3.6 million), when a fixer's lease holds the builder's publish (3.5 million) | before a loop starts, check the loaded build against the commit and the packet against the size guard: both are known before the first look |
+| 3 | Context re-read by a run that continues another run's work | 62 continuation runs | 13.7 million (MEASURED) | 6 h before first acts | runs end with work left on a stop order, a full context, both games held or a duplicate launch (section 2) | fewer such ends (rows 7 and 10) |
+| 4 | Runs started only to repair a pipeline fault or refresh a page | FlowWorks 4, WreckedMachines 8, ExplosiveKnockback 2, Ignition 4, UtilityCreatures 1 | 11.7 million (MEASURED) | about 6 h | gates that name their own repair still start an agent run (Ignition: "the gate names its own repair (reread ... update build_state.md)") | a gate that can name its repair runs it as a program (`CLAUDE.md` §Wrap-up is a script) |
+| 5 | Known fixes handed to a new run because a rule bars the filer | about 65 a week (14 of 46 sampled) | about 11 million (ESTIMATE, at about 170,000 tokens per new run's first act) | unknown | the Conductor writes no code (4 of 14); briefs that forbid code, a game or the bridge (4); independence rules (2); the user's hold (2); the Designer makes no code (1); a unit outside the run (1) | none for the independence rules and the user's hold, which guard a named harm; the others are rules of the user's design |
+| 6 | Walk saves staged again and again | FlowWorks at least 17, ExplosiveKnockback at least 12, Ignition 12 NOT READY, GimmeSomeSlack 5, UtilityCreatures 5 | about 10 million (ESTIMATE, about 7 h) | about 7 h | a tuned setting taints the game process and `walk_twins.py` refuses a tuned save; one failing walk member fails the whole rebuild | `scene.py accept` restores the settings and clears the taint; a failed walk member fails its station only |
+| 7 | Scene batches run again on unchanged inputs (outside the range rehearsal) | Pyrelands, ExplosiveKnockback, FlowWorks, GimmeSomeSlack | about 9 million (ESTIMATE, about 6.5 h) | about 6.5 h | files outside the mod's code (`walk_build.py`, selftests) counted as changed (ExplosiveKnockback reader); a pass run again on the same build (Pyrelands, GimmeSomeSlack); a builder pass and a lane pass on one mod sha (FlowWorks, repaired by `3ba28684ea`) | `build_match.py` lists only the checks whose declared reads the change touched before a pass starts, and a driver runs only those |
+| 8 | Two runs drive one visit, or a launch is killed as a duplicate | Pyrelands 2, DirectSun 1, ExplosiveKnockback 1, WreckedMachines 1; 4 runs killed for a Conductor launch error | about 7 million (ESTIMATE; the killed runs' tokens are unknown) | at least 4 h | the visit's driver is decided in several places (the Maturation tick, the Conductor, `left_open_continue.py`), and the ledger lease on the visit is checked only after the run starts | one decider of a visit's driver, read before the launch |
+| 9 | Game loads beyond the needed | about 120 loads against about 70 needed | about 5 million (ESTIMATE) | about 3 h | restart gates (`WRONG_BUILD`, the deployed payload against HEAD, defs that load only at game start) and other runs taking the game | row 2's pre-check of the loaded build; row 10 |
+| 10 | Waits for a held game | at least 272 waits in 89 runs | small in tokens (a wait costs few); unknown | at least 39 h (MEASURED lower bound) | `game_lock.py` has no wait or queue verb; each run polls its own way and a released game goes to whoever polls first | `game_lock.py wait --any` with a first-come queue |
+| 11 | The publish before a scene may run again | about 196 retries | small | about 6 h | `scene.py accept` refuses an unpublished commit (`scene.py:1481`, `:1489`, `:1499` at `03bf4b5de7`): a real danger | none needed; the pause is cheap |
+| 12 | The offline C# gate runs while a held game waits | GimmeSomeSlack 5 runs | small | about 64 min | `proof_all` runs the gate first | run the gate before taking the game |
 
 ## Kinds of waste that the evidence cleared
 
-- **The publish door re-running untouched tests.** The median publish selects 0 tests; the door's own result cache
-  found 3,714 identical re-runs in the week, 1.1 check-hours (section 1). The 2026-12-02 waste is gone.
+- **The publish door re-running untouched tests (with a blind spot).** The median publish selects 0 tests; the door's own result cache
+  found 3,714 identical re-runs in the week, 1.1 check-hours (section 1). The 2026-12-02 waste is gone. The blind spot:
+  21,136 runs the cache could not judge.
 - **Prompt cache thrown away by long waits.** 18 cache re-writes after a miss in the week, 4.6 million tokens; the
   55-minute cap of `waitalive.py` works (section 2).
 - **Workers filing tickets for fixes they could do themselves.** 2 of 46 sampled tickets (section 3).
-- **Fix-and-retry in the same game and context never happens.** Fix-and-retry in the same game happens about 196 times in 254 (section 5); the
-  pause is one publish of about 2 minutes, which guards a real harm.
-- **One failing scene stops the rest of a plain batch.** A failing scene does not stop the rest; the loops go on (section 6). The range
-  rehearsal is the exception (row 1).
-- **Fresh reads that never change an outcome.** 97% of the 742 reads returned FIX or TEST GAP and most led to a repair
-  commit (section 4). Whether the TEST GAP repairs guard a real harm is not measured.
+- **The fear that a run never fixes a test and retries it in the same game and context: not so.** Fix-and-retry in
+  the same game happens about 196 times in 254 (section 5); the pause is one publish of about 2 minutes, which guards a
+  real harm.
+- **The fear that one failing scene stops the rest of a plain batch: not so.** The loops go on (section 6). The
+  range rehearsal was the exception until 2026-12-13 (finding 1).
 - **Making a clone for each run.** 2.3 hours in the week, median 23 s (section 7).
 
 ## Not measured
@@ -64,12 +79,15 @@ only: row 3 leaves them out). An hour of repeated live driving is priced at 1.4 
 - The cost of the nightly full set.
 - How many judge tokens bought looks that still stand; whether each judge REFUSE named a real flaw.
 - Records written that nobody reads: not scanned.
+- Whether fresh reads are worth their cost: 717 of 742 reads (97%) returned FIX or TEST GAP; on SteveDesktop 344 of
+  369 led to a repair commit, Archmagi's 373 were not checked, and whether the TEST GAP repairs guard a real harm is
+  not measured. UNDECIDED.
 - At Archmagi's publish door, how many test runs were selected only because the test lists a folder or the whole
   tree (measured on SteveDesktop only, section 1).
 
 ## 1. Passed checks run again untouched
 
-**At `./publish`: mostly cleared.**
+**At `./publish`: mostly cleared, with a blind spot.**
 - 8,941 publishes in the week (Archmagi 5,656, SteveDesktop 3,285), 220 publish-hours of wall time in all
   (median 44 s on Archmagi, 71 s on SteveDesktop). The publishes ran 55,913 pipeline-test runs and 28,907 tree-check runs,
   153 check-hours of processor time (MEASURED, `publish_door.jsonl`).
@@ -80,8 +98,8 @@ only: row 3 leaves them out). An hour of repeated live driving is priced at 1.4 
 - The door result cache in shadow mode (`src/RimMandrake/Utils/door_result_cache.py`, default
   `RM_DOOR_CACHE_MODE=shadow`) re-ran 3,714 checks whose complete inputs matched a stored green and got the same
   verdict, and 23 times it disagreed (13 changed probes or folders, 10 runs with no verdict). The 3,714 identical
-  re-runs cost about 1.1 check-hours in the week (MEASURED). These 3,714 runs are the exact measure of "a passed check run again
-  untouched", and at the door the measure is small.
+  re-runs cost about 1.1 check-hours in the week (MEASURED). These 3,714 runs are a lower bound of "a passed check run again
+  untouched": the cache cannot judge the runs in the next bullet.
 - What the cache cannot see: 21,136 check runs were uncacheable (a `git` child it cannot trace, or reads under
   `/mnt/c` and `/mnt/d`). For those, how many were untouched re-runs is unknown.
 - Small residue: on SteveDesktop, 1,373 test runs (about 5 hours) were selected only by a coarse relation: the test
@@ -99,16 +117,17 @@ whose change could not reach the scene (counts and minutes from each mod's `in_g
   Per-scene fingerprints exist in the code now (`a44ed666ff`), and the map rebuild on each fingerprint change is
   repaired by a separate run (`153c50a515`, 2026-12-14 3:53 PM).
 - Pyrelands: 27 checks run twice on build `03f6cb6577` with the same verdict (104 minutes); 27 checks run again
-  after an edit of shared setup code only (45 minutes); four full 42-check passes in three days after DLL changes
-  (about 370 minutes, ESTIMATE).
+  after an edit of shared setup code only (45 minutes). Full 42-check passes after DLL changes ran four times in
+  three days; how many of their checks the changes could reach is unknown, so they are not counted here.
 - ExplosiveKnockback: about 100 minutes of scene batches run again when only `walk_build.py` and a selftest had
   changed (ESTIMATE), and 37 scene runs that counted for nothing because they carried the `TUNED` or `EXPLORED`
   stamp (MEASURED).
 - FlowWorks: 35 checks run twice on mod sha `7769d1ff6e` (about 80 minutes); already repaired by `3ba28684ea`.
 - GimmeSomeSlack: `proof_all` run three times on one mod hash (61 minutes); 161 of 162 lane rows were already
   SUCCESS on that hash.
-- Total of these: about 31 hours of live driving in the week, about 44 million weighted tokens (ESTIMATE, 1.4
-  million per hour).
+- Total of these: about 24 hours of live driving in the week (DirectSun about 18, the others about 6.5), about 34
+  million weighted tokens (ESTIMATE, 1.4 million per hour). The DirectSun part is counted in finding 1, the rest in
+  finding 7.
 
 **The nightly** runs the full publish-door set on main and a sweep of finished mods by rule
 (`design/RimMandrake/standing_rulings.md` §After a change, only the checks that the change touches run again). Its
@@ -116,13 +135,14 @@ cost is not measured here.
 
 ## 2. Context thrown away
 
-**Where the wall time goes (MEASURED, 464 transcripts, 777 run-hours by first-to-last line).** The model works 17%
-of the wall time. Tool calls take the rest:
+**Where the wall time goes (MEASURED).** The run records give 646 run-hours of wall time and 108 hours of model time:
+the model works 17% of the wall time. The 464 transcripts, read from first line to last, give 777 run-hours (a
+continuation can resume after a gap); their tool calls split as below, as a share of the 777 hours:
 
 | tool time | hours | share of wall |
 |---|---|---|
 | game and bridge calls (scenes, `range_live.py`, `game_lock.py`, `judge_beside.py`, `walk_stage.py`) | 169 | 22% |
-| other long Bash, mostly `waitalive.py attach` waits on jobs already started (37 h) | 111 | 14% |
+| other long Bash, including 37 h of `waitalive.py attach` waits on jobs already started | 111 | 14% |
 | selftests and checks | 77 | 10% |
 | rimflow and ledger calls | 43 | 6% |
 | `./publish` | 36 | 5% |
@@ -133,7 +153,8 @@ Inside those hours, at least 39 hours (272 calls in 89 runs, MEASURED lower boun
 (`take_first_free.sh`, `HELD:`, `NO FREE`, `bridge take`).
 
 **Tokens before the first useful act.** A run spends a median of about 170,000 weighted tokens and 105 seconds
-before its first edit, game call, build or deploy; over the week that is 124 million tokens, 14.5% of all (MEASURED).
+before its first edit, game call, build or deploy; over the week that is 124 million tokens, 14.5% of the 851 million
+tokens in the transcripts (MEASURED).
 Much of it is the brief and the code a run must read once. The part that is thrown away is the re-read by a run that
 continues work another run held:
 - 62 continuation runs (a second or later run on the same item) spent 13.7 million tokens and 6 hours before their
@@ -160,10 +181,11 @@ So the main causes are stop orders, a full context, both games held and duplicat
 
 ## 3. Tickets filed for a fix the filer could do
 
-**Counts (MEASURED, ledger `file` events of the week).** 641 tickets filed: 304 `direct` lines (known work, the
-designed path), 97 with the user's words, 39 by the OWNER seat, and 213 non-direct tickets filed by a worker run or a
-program (89 by the outside-review lander `rm-outside-review-land.service`, 66 by detached runs, 17 by the BENCH seat,
-16 by Codex jobs, the rest by role runs and services).
+**Counts (MEASURED, ledger `file` events of the week).** 641 tickets filed: 97 carry the user's words, 230 name a
+worker run or a program as the filer, and 314 were filed by the Conductor seat with no run named. 304 of the 641 are
+`direct` lines (known work, the designed path). 213 of the 230 are not direct lines: 89 by the outside-review lander
+`rm-outside-review-land.service`, 66 by detached runs, 17 by the BENCH seat, 16 by Codex jobs, the rest by role runs
+and services.
 
 **Sample of 46 of the 213 (two readers, every row in `D:\ClaudeWork\scratch\waste_scan\tickets_A.md` and
 `tickets_B.md`).**
@@ -172,20 +194,22 @@ program (89 by the outside-review lander `rm-outside-review-land.service`, 66 by
   (no hand-off). The 2 real hand-offs were small: 8 lines landed 0.6 hours later by a Codex job, and 20 lines landed
   0.41 hours later by a run that spent 307,704 tokens.
 - The other 14 known fixes were handed on because a rule barred the filer:
-  - the filer may not read its own work: a fresh read ("the reader is never that run"), or `build_state.md` written
-    by the run that wrote the code: 2, plus 12 program filings of independent reads;
+  - an independence rule: the filer may not read or certify its own work ("this run wrote that code, so it may not
+    write the page"; a fresh reader "must not change it"): 2;
   - the filer's brief forbids code, a game or the bridge ("ordered to change no mod file and no pipeline code";
     "Never take the bridge, start or stop a game"): 4;
   - the Conductor writes no code (`infrastructure/agents/CONDUCTOR.md`: "you write no code"): 4 tickets, about 2,485
     changed lines and 611,862 fixing tokens, of which 541,006 were spent before the first edit;
-  - the Designer makes no code (`src/RimMandrake/rimflow/roles/designer.md`: "You make no code and no art"): 2;
+  - the Designer makes no code (`src/RimMandrake/rimflow/roles/designer.md`: "You make no code and no art"): 1;
   - the user's hold on the mod: 2; a unit that runs for days outside the run: 1.
+- The 12 program filings in the sample (independent reads filed by `rm-outside-review-land.service` and
+  `visit_fix_reads.py`) knew no fix: each asks a reader to look.
 
 So a worker that files a ticket for a fix it could make itself is rare: 2 of 46 (4%) in the sample, about 9 a week
 over the 213 (ESTIMATE). The rule "Touching code has a cost; if you see it, do it" is followed. The cost sits in the
 rules that bar the filer: each hand-off starts a run that spends a median of about 170,000 tokens before its first
-edit (section 2). For the about 79 known fixes a week handed on by rule (17 of 46 over 213, ESTIMATE), that is about
-13 million weighted tokens a week of context built again (ESTIMATE).
+edit (section 2). For the about 65 known fixes a week handed on by rule (14 of 46 over 213, ESTIMATE), that is about
+11 million weighted tokens a week of context built again (ESTIMATE).
 
 **A ticket fixed twice.** `RIMMANDRAKE_FIX_TIP_CHECK_DRAINS_DEADLINE_CUT_ONE_PER_RUN` was fixed by a Gemini worker
 (`43ce98a164`, 3.2 hours after filing); a Claude helper sent afterwards changed no code and spent 146,547 tokens, 106,442
@@ -198,7 +222,7 @@ Per kind: how many ran in the week, what they cost, and how often one changed an
 | kind | ran | cost | changed an outcome | verdict |
 |---|---|---|---|---|
 | judge loops (`judge_beside.py`, `run_judge_loop`) | 154 loops in 7 mods; 1,094 calls in 101 runs | 100 million weighted tokens (records' `spend_tokens`); 19 hours of caller wall | 2 loops ended `validated` (5.3 million); 46 ended `real_stop` (53.8 million), 4 `circle` (31.1 million), 88 `wait` for machine load or a free slot (6.9 million) | **the biggest single sink of this section**; see below |
-| fresh reads of a fix (`fresh_reader.py read`) | 742 sealed reads (Archmagi 373, SteveDesktop 369); readers are Codex (336 of 369 on SteveDesktop) and Gemini | 31 hours of caller wall; reader tokens are Codex or Gemini, not in `weighted_v2`: unknown | 717 of 742 (97%) returned FIX or TEST GAP. On SteveDesktop, 142 FIX repairs (median 66 lines) and 202 TEST GAP repairs (median 16 lines, 195 of them touch only tests); about 103 repairs changed non-test code | changes outcomes; not waste by this measure. A reader that finds something in 97% of reads is UNDECIDED: whether the TEST GAP repairs guard a real harm is not measured |
+| fresh reads of a fix (`fresh_reader.py read`) | 742 sealed reads (Archmagi 373, SteveDesktop 369); readers are Codex (336 of 369 on SteveDesktop) and Gemini | 31 hours of caller wall; reader tokens are Codex or Gemini, not in `weighted_v2`: unknown | 717 of 742 (97%) returned FIX or TEST GAP. On SteveDesktop only: 142 FIX repairs (median 66 lines) and 202 TEST GAP repairs (median 16 lines, 195 of them touch only tests); about 103 repairs changed non-test code | UNDECIDED: the reads change outcomes, but a reader that finds something in 97% of reads may find work that guards no harm; not measured |
 | publish door checks | 84,820 check runs at 8,941 publishes | 153 check-hours of processor | 78 publishes refused by a red content check; 3,714 identical re-runs agreed with a stored green (section 1) | worth it; the identical re-runs are cheap |
 | publish refusals for form (style door, form reds) | 160 refused publishes | one more publish (about 1 minute) and one agent turn each | repaired at once by the `REPAIR:` lines | small, by rule |
 | publish calls that could not land (`nothing to publish` 57, `a message is required` 15, `git add` pathspec 8) | 80 | about 1 minute each | none | agent misuse, small |
@@ -208,9 +232,10 @@ Per kind: how many ran in the week, what they cost, and how often one changed an
 | blind-round judge looks | 44 looks | 30.6 million weighted tokens | 33 REFUSE, 5 PASS, 3 BAR FLAWED, 1 COULD NOT LOOK, 1 LATER STAGE | changes outcomes; whether each REFUSE named a real flaw is not measured |
 | live-game judge looks | 58 looks | 13.1 million | 21 REFUSE, 10 PASS, 23 COULD NOT LOOK (40%), 4 LATER STAGE | **COULD NOT LOOK is 40%**: 3.6 million tokens bought no verdict |
 
-**The judge loops.** Of the 46 loops that ended `real_stop`, about 47 million tokens went to loops that ended on a
-fault of the pipeline or the harness, not of the mod (MEASURED from each record's `why`):
-- the bridge reply was lost (`jawa/running_mods: ReplyLost`): 3 loops, 14.4 million;
+**The judge loops.** Of the 46 loops that ended `real_stop`, 18 loops and 45.1 million tokens ended on a fault of the
+pipeline or the harness, not of the mod (MEASURED from each record's `why`):
+- the bridge reply was lost (`jawa/running_mods: ReplyLost`): 3 loops, 14.4 million, all on 2026-12-11 before the
+  retry of `c62f6d746a` landed at 1:31 PM;
 - the loaded DLL was not the committed build (`the loaded code (MVID ...) is not in the committed file`): 7 loops,
   about 12.3 million;
 - a malformed verdict after a re-ask: 1 loop, 6.6 million;
@@ -226,7 +251,8 @@ no free Claude slot; they cost little in tokens but each ended a look that the r
 
 **Kinds that almost never change an outcome:** identical re-runs at the publish door (99.4% agree), the filing
 preflight (91% pass), and the form checks of results and prose. All three are cheap. The expensive kinds (judge loops
-and fresh reads) do change outcomes, but the judge loops lose about half their tokens to faults of the pipeline.
+and fresh reads) do change outcomes, but 45.1 million of the judge loops' 100 million tokens went to loops that ended
+on a fault of the pipeline (14.4 million of that is repaired).
 
 ## 5. Fix the test and try again in the same game load and the same agent context
 
@@ -280,23 +306,26 @@ Ignition, Pyrelands (after visit 1), GimmeSomeSlack and UtilityCreatures: the dr
 visits read every claim they planned (ExplosiveKnockback visits 5 and 6, FlowWorks visits 2 to 4, Pyrelands visits 2,
 3 and 5, GimmeSomeSlack visit 3, UtilityCreatures visits 2 and 3).
 
-**In the whole-range rehearsal, yes: one fault ends the trial for every scene.** The whole-range rehearsal
-(`range_live.py rehearse`, the "quiet range") stages all of one mod's scenes on one saved set of maps and reads them in one run.
-- `range_live.py rehearse` writes one `range_rehearsal.json` that reads `COMPLETE` only when every scene reads in one
-  run (`src/RimMandrake/Utils/range_live.py:1152-1177`), and `scene_range.py` refuses a reading that lacks any scene
-  ("check proof requires every original scenario attempt", "fixture requires every original scenario attempt",
-  `src/RimMandrake/Utils/scene_range.py:480-512`).
+**In the whole-range rehearsal, yes for most of the week; partly repaired now.** The whole-range rehearsal
+(`range_live.py rehearse`, the "quiet range") stages all of one mod's scenes on one saved set of maps and reads them in
+one run.
+- Until `c7e479e279` (2026-12-13 5:36 PM) a rehearsal ended at its first fault. Since then a scene whose staging,
+  read or restore fails is recorded in `fault_list` and the rehearsal goes on to the next scene
+  (`src/RimMandrake/Utils/scene_range.py` `rehearse`, at `03bf4b5de7`). What still ends it for every scene: a lost game
+  or map (`Poisoned`) and a range that is not quiet. A reading must still hold an attempt of every scene ("check proof
+  requires every original scenario attempt").
+- Most of the counts below come from before that commit, so they show what the repair was worth, not what is left.
 - LeaningScrub: 61 attempts in one visit, each ended at its first fault, about 902 minutes (MEASURED by
   `design/RimMandrake/leaningscrub_rehearsal_study_2026-12-14.md`); 0 of 126 bar slots had a value in attempts 49 to
   52; "One interferer anywhere ... refuses the whole range, so all 80 checks wait".
-- WreckedMachines: about 27 whole-range rehearsals of about 150 minutes each over 40 hours, 31.4 million tokens (half
-  of the mod's week), and the gate still read REFUSED.
+- WreckedMachines: at least 27 named rehearsal jobs over a 40-hour port chain whose six runs spent 31.4 million
+  tokens (half of the mod's week), and the gate still read REFUSED (the reader read five of the six runs from their
+  narration only).
 - DirectSun: about 12 rehearsals redone for 1 to 3 scene faults each; a staging fault of the site (class SITE) at scene 1 after 904 s
   left 4 scenes unrun; a stale fingerprint after a publish voided about 5 hours.
-- Smallest change: let `range_live.py rehearse --scene` readings merge into the record per scene and count for the
-  gate, with a per-scene fingerprint (the per-scene fingerprint exists for visits since `a44ed666ff`), and let a
-  failed null run (the idle run that checks a map stays quiet with no scene acting) blame the scene that owns the map. The saved test maps now stand until a listed reason
-  (`153c50a515`, a separate run, today).
+- Smallest change for what is left: a map that is not quiet fails only the scenes staged on it (the LeaningScrub
+  study's route c), so one interferer no longer holds all 80 checks. The saved test maps now stand until a listed
+  reason (`153c50a515`, a separate run, today).
 
 **A shared staging fault spoils many scenes at once.** Pyrelands: a settle that left the fire clock on invalidated
 about 26 scenes (76 minutes). DirectSun visit 1: 8 shared harness faults spoiled 78 of 94 rows. WreckedMachines: one
@@ -312,7 +341,7 @@ the game.
 
 ## 7. Everything else of this kind
 
-**Waits on a held game: the largest wall-time loss of live testing.** At least 39 run-hours in the week (272 calls
+**Waits on a held game.** At least 39 run-hours in the week (272 calls
 in 89 runs, MEASURED lower bound from calls of 30 s or more that name a held game). The readers found: Ignition 445
 minutes over 6 runs (one run waited 225 minutes, saw nothing live and ended BLOCKED: "every free game was held by
 other runs"); ExplosiveKnockback 150 + 102 minutes, mostly for `sc_barrage_perf`, whose bar named Archmagi so a
@@ -326,10 +355,11 @@ waited longest, and a run that holds no game ends its wait at a known time.
 **Two runs driving one visit.** Pyrelands: a duplicate driver ran 89 minutes and spent 993,000 tokens with no
 Pyrelands check, and a visit was opened by a 60-second race with no game loaded (43 minutes, 1.28 million tokens).
 ExplosiveKnockback: a duplicate visit run, closed 3 hours later because another run had done the visit. DirectSun:
-"A parallel steward run ended DirectSun visit 1 at 22:37 PST while I was driving it live" (about 53 minutes of live
-work and about 4.4 million tokens that counted for nothing, ESTIMATE). Five killed runs were killed by `pipe stop
---kill` for a launch error or a duplicate launch by the Conductor (run records `ct_000055`, `ct_000061`, `ct_000062`,
-`ct_000954`, MEASURED). Cause: the visit's driver is decided in more than one place (the Maturation tick, the
+"A parallel steward run ended DirectSun visit 1 at 22:37 PST while I was driving it live" (a steward run is the run
+that closes a visit and reads its fixes; about 53 minutes of live work and about 4.4 million tokens counted for
+nothing, ESTIMATE). Four runs were killed by `pipe stop --kill` for a launch
+error or a duplicate launch by the Conductor (stop orders `ct_000055`, `ct_000061`, `ct_000062`, `ct_000954`,
+MEASURED). Cause: the visit's driver is decided in more than one place (the Maturation tick, the
 Conductor's launches and `left_open_continue.py`'s carry), and the ledger lease on the visit is checked only after the run starts.
 
 **Pipeline faults that start whole runs.** FlowWorks: four repair runs for pipeline faults (3.93 million tokens, 113
