@@ -14,7 +14,9 @@ compared for agreement.
     python3 src/RimMandrake/Utils/scene_speed_pair.py run <Mod> --game <Game> [--scene S ...] [--fast Ultrafast] [--out DIR] [--extra 2]
     python3 src/RimMandrake/Utils/scene_speed_pair.py compare <slow.json> <fast.json>      offline, two visit outputs
     python3 src/RimMandrake/Utils/scene_speed_pair.py analyze <Mod> --scene S [--scene S2 ...] [--out DIR]     read every saved visit of a scene and write S_final.json
-    python3 src/RimMandrake/Utils/scene_speed_pair.py record <Mod> --out DIR     only when every scene of the range AGREES: write scene_speeds.json
+    python3 src/RimMandrake/Utils/scene_speed_pair.py record <Mod> [--scene S ...] [--out DIR]     write scene_speeds.json: with no --scene,
+        only when every scene of the range AGREES; with --scene, only the named scenes, each of which must AGREE (the rows of other
+        scenes stand; a scene with no row plays at speed 1)
 
 `run` visits each scene by itself (`range_live.py visit --scene S --pair [--pair-rands F]`), a process of its own. When the pair
 differs, `--extra N` runs each speed N more times without pinned random states and says whether the difference is the speed or the
@@ -134,19 +136,66 @@ def classify(readings, runs):
     return AGREES, "%d readings equal in verdict and %d runs equal tick by tick%s" % (readings["n"], len(runs["pairs"]), extra)
 
 
-def speeds_record(mod, recs, keys, fast, now=time.time):
-    """-> the scene_speeds.json record for `mod` from the pair records of ALL its scenes, or None when any scene is missing or does not
-    AGREE (the library then plays every scene at speed 1, as before). `keys`: {scene: fingerprint now}, kept as provenance only (a record's key decides
-    nothing: scene_speed.declared_speeds). Pure."""
-    if not recs or set(recs) != set(keys) or any(r.get("verdict") != AGREES for r in recs.values()):
-        return None
-    scenes = {}
-    for name, r in sorted(recs.items()):
+def speeds_record(mod, recs, keys, fast, now=time.time, names=None, prior=None, claim_runs=None):
+    """-> the scene_speeds.json record for `mod`, or None when it may not be written (the library then plays those scenes at speed 1).
+    Whole mod (`names` None): every scene of `keys` must have a pair record that AGREES. Subset (`names`): each named scene must be in
+    `keys` and have a record that AGREES; only those rows are written, the rows of `prior` (the record on disk) for other scenes stand,
+    and a scene with no row plays at speed 1. `keys`: {scene: fingerprint now}, kept as provenance only (a record's key decides
+    nothing: scene_speed.declared_speeds). `claim_runs`: {scene: [{speed, claims: {scene.bar: reading}}]}, one per saved visit; each
+    row's `claims` (scene_speed.decide) keeps what speed 1 read, which after_visit holds a later fast visit to. Pure."""
+    if names is None:
+        if not recs or set(recs) != set(keys) or any(r.get("verdict") != AGREES for r in recs.values()):
+            return None
+        names, scenes = sorted(recs), {}
+    else:
+        names = sorted(set(names))
+        if not names or any(n not in keys or (recs.get(n) or {}).get("verdict") != AGREES for n in names):
+            return None
+        scenes = {k: v for k, v in ((prior or {}).get("scenes") or {}).items() if k not in names}
+    for name in names:
+        r = recs[name]
         slow_s, fast_s = (r.get("slow_visit") or {}).get("scene_wall_s"), (r.get("fast_visit") or {}).get("scene_wall_s")
         saved = round(slow_s - fast_s, 1) if slow_s is not None and fast_s is not None else None
-        scenes[name] = dict(verdict=scene_speed.AGREE, speed=fast, key=keys[name], at=now(), game=r.get("game"), why=r["why"], method="pair", claims={},
-                            seconds={"slow": slow_s, "fast": fast_s, "saved_per_visit": saved}, runs=[])
+        runs = (claim_runs or {}).get(name) or []
+        claims = scene_speed.decide(runs, SLOW, fast, min_runs=1)["claims"] if runs else {}
+        scenes[name] = dict(verdict=scene_speed.AGREE, speed=fast, key=keys[name], at=now(), game=r.get("game"), why=r["why"], method="pair",
+                            claims=claims, seconds={"slow": slow_s, "fast": fast_s, "saved_per_visit": saved}, runs=runs)
     return dict(schema=1, mod=mod, at=now(), fast=fast, method="pair", scenes=scenes)
+
+
+def visit_claims(out_dir, scene, fast=FAST):
+    """-> [{speed, claims: {scene.bar: reading}}], one per saved visit output of `scene` in out_dir (S_<tag>_<speed>.out). Reads files."""
+    runs = []
+    for tag in _tags(out_dir, scene):
+        for speed in (SLOW, fast):
+            row = _read_out(os.path.join(out_dir, "%s_%s_%s.out" % (scene, tag, speed)), scene)
+            if row:
+                runs.append(dict(speed=speed, claims=scene_speed.read_run({"scenes": {scene: row}}, speed, 0)["claims"]))
+    return runs
+
+
+def record(root, mod, keys, out_dir, fast=FAST, names=None, now=time.time):
+    """Write scene_speeds.json from the saved pair records (S_pair.json; `analyze`'s S_final.json stands over the raw pair) of the whole
+    range, or of the named scenes only. -> (record or None, the line to print)."""
+    recs = {}
+    for name in (names if names is not None else keys):
+        try:
+            with open(os.path.join(out_dir, "%s_pair.json" % name), encoding="utf-8") as f:
+                recs[name] = json.load(f)
+            with open(os.path.join(out_dir, "%s_final.json" % name), encoding="utf-8") as f:
+                recs[name]["verdict"], recs[name]["why"] = json.load(f)["final"]
+        except (OSError, ValueError, KeyError):
+            pass
+    prior = scene_speed._load(root, mod) if names is not None else None
+    rec = speeds_record(mod, recs, keys, fast, now, names=names, prior=prior,
+                        claim_runs={n: visit_claims(out_dir, n, fast) for n in recs})
+    if rec is None:
+        unknown = sorted(set(names or ()) - set(keys))
+        return None, "NOT WRITTEN: %s must have a pair record that AGREES%s; have %s" % (
+            "every named scene" if names is not None else "every scene of the range",
+            "; not scenes of the range: %s" % ", ".join(unknown) if unknown else "", {k: v.get("verdict") for k, v in recs.items()})
+    scene_speed._write_at(scene_speed.path(root, mod), rec)
+    return rec, "WRITTEN %s: %s at %s" % (scene_speed.path(root, mod), ", ".join(sorted(names if names is not None else rec["scenes"])), fast)
 
 
 def final_verdict(rec):
@@ -194,6 +243,22 @@ def final_verdict(rec):
 
 def _scene_row(out, name):
     return ((out or {}).get("scenes") or {}).get(name) or {}
+
+
+def _tags(out_dir, scene):
+    """-> the sorted tags (pair, ctl, extraN) of the saved visit outputs of `scene` in out_dir."""
+    return sorted(t for t in {n[len(scene) + 1:].rsplit("_", 1)[0] for n in os.listdir(out_dir)
+                              if n.startswith(scene + "_") and n.endswith(".out")} if t in ("pair", "ctl") or t.startswith("extra"))
+
+
+def _read_out(path, scene):
+    """-> the row of `scene` in one saved visit output (the visit's JSON between its load lines and its stderr), or None."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        return _scene_row(json.loads(text[text.find("{"):text.rfind("\n}") + 2]), scene) or None
+    except (OSError, ValueError):
+        return None
 
 
 def _visit(mod, game, scene, speed, out_dir, tag, rands=None):
@@ -338,18 +403,9 @@ def analyze(scene, out_dir, fast=FAST):
     """Read every saved visit of `scene` in out_dir (S_<tag>_<speed>.out, tag: pair, ctl, extraN) and decide. The matrix takes the visits that
     kept traces (--pair); the claims take every visit. -> the record: {visits, matrix, evidence, claims, final: [state, why]}."""
     items, claims_runs = [], []
-    for tag in sorted(t for t in {n[len(scene) + 1:].rsplit("_", 1)[0] for n in os.listdir(out_dir)
-                                  if n.startswith(scene + "_") and n.endswith(".out")} if t in ("pair", "ctl") or t.startswith("extra")):
+    for tag in _tags(out_dir, scene):
         for speed in (SLOW, fast):
-            path = os.path.join(out_dir, "%s_%s_%s.out" % (scene, tag, speed))
-            if not os.path.exists(path):
-                continue
-            with open(path, encoding="utf-8") as f:
-                text = f.read()
-            try:
-                row = _scene_row(json.loads(text[text.find("{"):text.rfind("\n}") + 2]), scene)
-            except ValueError:
-                row = None
+            row = _read_out(os.path.join(out_dir, "%s_%s_%s.out" % (scene, tag, speed)), scene)
             if not row:
                 continue
             claims_runs.append(dict(speed=speed, claims=_claims(row)))
@@ -414,23 +470,9 @@ def main(argv=None):
             print("%s %s: %s" % (name, rec["final"][0], rec["final"][1]))
         return 0
     if a.verb == "record":
-        keys = range_live.scene_fingerprints(ROOT, a.a, spec)
-        recs = {}
-        for name in keys:
-            try:
-                with open(os.path.join(out_dir, "%s_pair.json" % name), encoding="utf-8") as f:
-                    recs[name] = json.load(f)
-                with open(os.path.join(out_dir, "%s_final.json" % name), encoding="utf-8") as f:     # `analyze`'s reading of every visit stands over the raw pair
-                    recs[name]["verdict"], recs[name]["why"] = json.load(f)["final"]
-            except (OSError, ValueError, KeyError):
-                pass
-        rec = speeds_record(a.a, recs, keys, a.fast)
-        if rec is None:
-            print("NOT WRITTEN: every scene of the range must have a pair record that AGREES; have %s" % {k: v.get("verdict") for k, v in recs.items()})
-            return 1
-        scene_speed._write_at(scene_speed.path(ROOT, a.a), rec)
-        print("WRITTEN %s: %s" % (scene_speed.path(ROOT, a.a), ", ".join(sorted(rec["scenes"]))))
-        return 0
+        rec, line = record(ROOT, a.a, range_live.scene_fingerprints(ROOT, a.a, spec), out_dir, a.fast, names=a.scene)
+        print(line)
+        return 0 if rec is not None else 1
     if not a.game:
         ap.error("--game names the free game this run holds")
     names = a.scene or [row["name"] for row in spec["scenes"]]

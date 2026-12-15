@@ -1,11 +1,11 @@
 {
- "at": 1797309120.5403929,
+ "at": 1797378703.7635887,
  "fast": "Ultrafast",
- "game": "ArchSmall",
+ "method": "pair",
  "mod": "UtilityCreatures",
- "n": 5,
  "scenes": {
   "command_yard": {
+   "at": 1797378703.7635431,
    "claims": {
     "command_yard.clear_trees": {
      "fast": [
@@ -72,10 +72,11 @@
       "PASS"
      ],
      "slow": [
+      "FAIL",
       "PASS"
      ],
-     "verdict": "AGREE",
-     "why": "every run of both speeds read PASS"
+     "verdict": "UNDECIDED",
+     "why": "a speed read it both ways (speed 1: FAIL and PASS; fastest: PASS)"
     },
     "command_yard.inv_interrupted_dropped": {
      "fast": [
@@ -148,7 +149,9 @@
      "why": "every run of both speeds read PASS"
     }
    },
-   "key": "55177d350512cdc314f75c89d3ba66a472f85ed03d51b9a6b99886cc02dc02ed",
+   "game": "Steve2",
+   "key": "e6ededdbd843a0ac5a2f4161f5a65c62c1a67549e56a87d683c68ee44ae5e4a9",
+   "method": "pair",
    "runs": [
     {
      "claims": {
@@ -167,13 +170,7 @@
       "command_yard.trained_command": "PASS",
       "command_yard.two_beasts": "PASS"
      },
-     "rc": 0,
-     "run": 1,
-     "scene_wall_s": 1269.0,
-     "speed": "Normal",
-     "state": "COMPLETE",
-     "ticks": 36566,
-     "wall_s": 1296.8
+     "speed": "Normal"
     },
     {
      "claims": {
@@ -192,13 +189,7 @@
       "command_yard.trained_command": "PASS",
       "command_yard.two_beasts": "PASS"
      },
-     "rc": 0,
-     "run": 1,
-     "scene_wall_s": 987.2,
-     "speed": "Ultrafast",
-     "state": "COMPLETE",
-     "ticks": 36841,
-     "wall_s": 1017.1
+     "speed": "Normal"
     },
     {
      "claims": {
@@ -217,13 +208,26 @@
       "command_yard.trained_command": "PASS",
       "command_yard.two_beasts": "PASS"
      },
-     "rc": 0,
-     "run": 2,
-     "scene_wall_s": 1342.5,
-     "speed": "Normal",
-     "state": "COMPLETE",
-     "ticks": 36721,
-     "wall_s": 1371.3
+     "speed": "Ultrafast"
+    },
+    {
+     "claims": {
+      "command_yard.clear_trees": "PASS",
+      "command_yard.dig_pit": "PASS",
+      "command_yard.given_up": "PASS",
+      "command_yard.inv_cutter_ordered_cut": "PASS",
+      "command_yard.inv_digger_ordered_pit": "PASS",
+      "command_yard.inv_drag_command_one_area": "PASS",
+      "command_yard.inv_exceptional_at_task": "FAIL",
+      "command_yard.inv_interrupted_dropped": "PASS",
+      "command_yard.inv_refuse_at_click": "PASS",
+      "command_yard.inv_training_directs": "PASS",
+      "command_yard.inv_two_new_species": "PASS",
+      "command_yard.refused_at_drag": "PASS",
+      "command_yard.trained_command": "PASS",
+      "command_yard.two_beasts": "PASS"
+     },
+     "speed": "Normal"
     },
     {
      "claims": {
@@ -242,13 +246,7 @@
       "command_yard.trained_command": "PASS",
       "command_yard.two_beasts": "PASS"
      },
-     "rc": 0,
-     "run": 2,
-     "scene_wall_s": 815.5,
-     "speed": "Ultrafast",
-     "state": "COMPLETE",
-     "ticks": 36406,
-     "wall_s": 873.0
+     "speed": "Ultrafast"
     },
     {
      "claims": {
@@ -267,13 +265,7 @@
       "command_yard.trained_command": "PASS",
       "command_yard.two_beasts": "PASS"
      },
-     "rc": 0,
-     "run": 3,
-     "scene_wall_s": 1281.1,
-     "speed": "Normal",
-     "state": "COMPLETE",
-     "ticks": 36481,
-     "wall_s": 1310.6
+     "speed": "Normal"
     },
     {
      "claims": {
@@ -292,123 +284,133 @@
       "command_yard.trained_command": "PASS",
       "command_yard.two_beasts": "PASS"
      },
-     "rc": 0,
-     "run": 3,
-     "scene_wall_s": 775.6,
-     "speed": "Ultrafast",
-     "state": "COMPLETE",
-     "ticks": 36676,
-     "wall_s": 804.5
-    },
-    {
-     "claims": {
-      "command_yard.clear_trees": "PASS",
-      "command_yard.dig_pit": "PASS",
-      "command_yard.given_up": "PASS",
-      "command_yard.inv_cutter_ordered_cut": "PASS",
-      "command_yard.inv_digger_ordered_pit": "PASS",
-      "command_yard.inv_drag_command_one_area": "PASS",
-      "command_yard.inv_exceptional_at_task": "PASS",
-      "command_yard.inv_interrupted_dropped": "PASS",
-      "command_yard.inv_refuse_at_click": "PASS",
-      "command_yard.inv_training_directs": "PASS",
-      "command_yard.inv_two_new_species": "PASS",
-      "command_yard.refused_at_drag": "PASS",
-      "command_yard.trained_command": "PASS",
-      "command_yard.two_beasts": "PASS"
-     },
-     "rc": 0,
-     "run": 4,
-     "scene_wall_s": 1265.9,
-     "speed": "Normal",
-     "state": "COMPLETE",
-     "ticks": 36536,
-     "wall_s": 1297.5
-    },
-    {
-     "claims": {
-      "command_yard.clear_trees": "PASS",
-      "command_yard.dig_pit": "PASS",
-      "command_yard.given_up": "PASS",
-      "command_yard.inv_cutter_ordered_cut": "PASS",
-      "command_yard.inv_digger_ordered_pit": "PASS",
-      "command_yard.inv_drag_command_one_area": "PASS",
-      "command_yard.inv_exceptional_at_task": "PASS",
-      "command_yard.inv_interrupted_dropped": "PASS",
-      "command_yard.inv_refuse_at_click": "PASS",
-      "command_yard.inv_training_directs": "PASS",
-      "command_yard.inv_two_new_species": "PASS",
-      "command_yard.refused_at_drag": "PASS",
-      "command_yard.trained_command": "PASS",
-      "command_yard.two_beasts": "PASS"
-     },
-     "rc": 0,
-     "run": 4,
-     "scene_wall_s": 683.4,
-     "speed": "Ultrafast",
-     "state": "COMPLETE",
-     "ticks": 37761,
-     "wall_s": 714.2
-    },
-    {
-     "claims": {
-      "command_yard.clear_trees": "PASS",
-      "command_yard.dig_pit": "PASS",
-      "command_yard.given_up": "PASS",
-      "command_yard.inv_cutter_ordered_cut": "PASS",
-      "command_yard.inv_digger_ordered_pit": "PASS",
-      "command_yard.inv_drag_command_one_area": "PASS",
-      "command_yard.inv_exceptional_at_task": "PASS",
-      "command_yard.inv_interrupted_dropped": "PASS",
-      "command_yard.inv_refuse_at_click": "PASS",
-      "command_yard.inv_training_directs": "PASS",
-      "command_yard.inv_two_new_species": "PASS",
-      "command_yard.refused_at_drag": "PASS",
-      "command_yard.trained_command": "PASS",
-      "command_yard.two_beasts": "PASS"
-     },
-     "rc": 0,
-     "run": 5,
-     "scene_wall_s": 1707.6,
-     "speed": "Normal",
-     "state": "COMPLETE",
-     "ticks": 36596,
-     "wall_s": 1737.7
-    },
-    {
-     "claims": {
-      "command_yard.clear_trees": "PASS",
-      "command_yard.dig_pit": "PASS",
-      "command_yard.given_up": "PASS",
-      "command_yard.inv_cutter_ordered_cut": "PASS",
-      "command_yard.inv_digger_ordered_pit": "PASS",
-      "command_yard.inv_drag_command_one_area": "PASS",
-      "command_yard.inv_exceptional_at_task": "PASS",
-      "command_yard.inv_interrupted_dropped": "PASS",
-      "command_yard.inv_refuse_at_click": "PASS",
-      "command_yard.inv_training_directs": "PASS",
-      "command_yard.inv_two_new_species": "PASS",
-      "command_yard.refused_at_drag": "PASS",
-      "command_yard.trained_command": "PASS",
-      "command_yard.two_beasts": "PASS"
-     },
-     "rc": 0,
-     "run": 5,
-     "scene_wall_s": 1233.3,
-     "speed": "Ultrafast",
-     "state": "COMPLETE",
-     "ticks": 37081,
-     "wall_s": 1264.6
+     "speed": "Ultrafast"
     }
    ],
    "seconds": {
-    "fast": 873.0,
-    "saved_per_visit": 437.6,
-    "slow": 1310.6
+    "fast": 240.4,
+    "saved_per_visit": 571.6,
+    "slow": 812.0
    },
    "speed": "Ultrafast",
    "verdict": "AGREE",
-   "why": "all 14 claims read the same at both speeds in all 10 runs"
+   "why": "the difference is the scene's own spread: two visits of one speed diverge first at run 2, speed 1 against the fastest first at run 2; no claim differs by speed. First pair divergence: run 2, tick offset 238 (track RM_UtilityFeller21514/job): speed 1 ('ok', 'Wait_Wander'); fastest ('ok', 'Wait_MaintainPosture')"
+  },
+  "settings_page": {
+   "at": 1797378703.7635696,
+   "claims": {
+    "settings_page.inv_mod_settings": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "settings_page.settings": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    }
+   },
+   "game": "Steve2",
+   "key": "e6ededdbd843a0ac5a2f4161f5a65c62c1a67549e56a87d683c68ee44ae5e4a9",
+   "method": "pair",
+   "runs": [
+    {
+     "claims": {
+      "settings_page.inv_mod_settings": "PASS",
+      "settings_page.settings": "PASS"
+     },
+     "speed": "Normal"
+    },
+    {
+     "claims": {
+      "settings_page.inv_mod_settings": "PASS",
+      "settings_page.settings": "PASS"
+     },
+     "speed": "Ultrafast"
+    }
+   ],
+   "seconds": {
+    "fast": 1.4,
+    "saved_per_visit": 7.4,
+    "slow": 8.8
+   },
+   "speed": "Ultrafast",
+   "verdict": "AGREE",
+   "why": "5 readings equal in verdict and 1 runs equal tick by tick"
+  },
+  "whole_season": {
+   "at": 1797378703.763586,
+   "claims": {
+    "whole_season.whole_utility": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    }
+   },
+   "game": "Steve2",
+   "key": "e6ededdbd843a0ac5a2f4161f5a65c62c1a67549e56a87d683c68ee44ae5e4a9",
+   "method": "pair",
+   "runs": [
+    {
+     "claims": {
+      "whole_season.whole_utility": "PASS"
+     },
+     "speed": "Normal"
+    },
+    {
+     "claims": {
+      "whole_season.whole_utility": "PASS"
+     },
+     "speed": "Ultrafast"
+    },
+    {
+     "claims": {
+      "whole_season.whole_utility": "PASS"
+     },
+     "speed": "Normal"
+    },
+    {
+     "claims": {
+      "whole_season.whole_utility": "PASS"
+     },
+     "speed": "Ultrafast"
+    },
+    {
+     "claims": {
+      "whole_season.whole_utility": "PASS"
+     },
+     "speed": "Normal"
+    },
+    {
+     "claims": {
+      "whole_season.whole_utility": "PASS"
+     },
+     "speed": "Ultrafast"
+    }
+   ],
+   "seconds": {
+    "fast": 131.8,
+    "saved_per_visit": 784.5,
+    "slow": 916.3
+   },
+   "speed": "Ultrafast",
+   "verdict": "AGREE",
+   "why": "the difference is the scene's own spread: two visits of one speed diverge first at run 2, speed 1 against the fastest first at run 2; no claim differs by speed. First pair divergence: run 2, tick offset 435 (track Human21666/x): speed 1 ('ok', 70); fastest ('ok', 69)"
   }
  },
  "schema": 1

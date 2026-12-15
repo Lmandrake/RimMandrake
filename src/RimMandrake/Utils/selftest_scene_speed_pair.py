@@ -7,7 +7,8 @@ of evidence text alone (same verdicts, same traces) is named and does not decide
 is COULD NOT LOOK, never AGREES; (5) the fast visit is given the speed 1 visit's random states, in order, and the extra visits
 that tell the speed from the scene's own spread are given the same states, each pair of visits is compared, and two visits of one
 speed that diverge count as the scene's own spread; (6) range_live's `--pair` records the cast's cell and job and keeps
-each run's trace path and random state.
+each run's trace path and random state; (7) `record --scene` writes only the named scenes, each of which must AGREE, keeps the
+other rows, leaves a scene with no row at speed 1, and carries the speed-1 readings that after_visit holds a later fast visit to.
 Item RIMMANDRAKE_COMPARE_UTILITYCREATURES_LIVE_SCENES_AT_SPEED_1."""
 import json
 import os
@@ -281,6 +282,86 @@ class Record(unittest.TestCase):
         self.assertIsNone(P.speeds_record("M", {"a": self.rec(), "b": self.rec("DIFFERS")}, keys, "Ultrafast"))
         self.assertIsNone(P.speeds_record("M", {"a": self.rec()}, keys, "Ultrafast"))
         self.assertIsNone(P.speeds_record("M", {}, keys, "Ultrafast"))
+
+
+class RecordSubset(unittest.TestCase):
+    """`record --scene S ...`: only the named scenes are written, each must AGREE, a scene not named keeps speed 1, and the row
+    carries the speed-1 readings of every visit so that a later fast visit that reads otherwise sets it aside (after_visit)."""
+    def rec(self, verdict="AGREES"):
+        return dict(verdict=verdict, why="w", slow_visit=dict(scene_wall_s=100.0), fast_visit=dict(scene_wall_s=30.0))
+
+    def root(self, d, prior=None):
+        import scene_speed
+        os.makedirs(os.path.join(d, "design", "concepts", "M", "version"), exist_ok=True)
+        if prior is not None:
+            with open(scene_speed.path(d, "M"), "w") as f:
+                json.dump(prior, f)
+        return d
+
+    def test_a_subset_writes_only_the_named_scenes_and_a_scene_not_named_plays_at_speed_1(self):
+        import scene_speed
+        keys = {"a": "ka", "b": "kb", "c": "kc"}
+        out = P.speeds_record("M", {"a": self.rec(), "b": self.rec(), "c": self.rec("DIFFERS")}, keys, "Ultrafast", names=["a", "b"])
+        self.assertEqual(sorted(out["scenes"]), ["a", "b"])
+        with tempfile.TemporaryDirectory() as d:
+            self.root(d, out)
+            self.assertEqual(scene_speed.declared_speeds(d, "M"), {"a": "Ultrafast", "b": "Ultrafast"})
+
+    def test_a_subset_refuses_a_named_scene_that_does_not_agree_has_no_record_or_is_not_in_the_range(self):
+        keys = {"a": "ka", "b": "kb", "c": "kc"}
+        recs = {"a": self.rec(), "c": self.rec("DIFFERS")}
+        self.assertIsNone(P.speeds_record("M", recs, keys, "Ultrafast", names=["a", "c"]))
+        self.assertIsNone(P.speeds_record("M", recs, keys, "Ultrafast", names=["a", "b"]))
+        self.assertIsNone(P.speeds_record("M", recs, keys, "Ultrafast", names=["a", "zz"]))
+        self.assertIsNone(P.speeds_record("M", recs, keys, "Ultrafast", names=[]))
+
+    def test_the_rows_of_scenes_not_named_stand_and_a_named_row_is_replaced(self):
+        prior = dict(schema=1, mod="M", scenes={"d": dict(verdict="AGREE", speed="Ultrafast", why="old"),
+                                                 "a": dict(verdict="AGREE", speed="Superfast", why="old")})
+        out = P.speeds_record("M", {"a": self.rec()}, {"a": "ka", "d": "kd"}, "Ultrafast", names=["a"], prior=prior)
+        self.assertEqual(out["scenes"]["d"], prior["scenes"]["d"])
+        self.assertEqual((out["scenes"]["a"]["speed"], out["scenes"]["a"]["why"]), ("Ultrafast", "w"))
+
+    def write_out(self, d, scene, tag, speed, value):
+        out = {"state": "COMPLETE", "scenes": {scene: row({"bar1": {"value": value, "evidence": "x"}, "bar2": {"value": "PASS"}})}}
+        with open(os.path.join(d, "%s_%s_%s.out" % (scene, tag, speed)), "w") as f:
+            f.write("load lines\n" + json.dumps(out, indent=2) + "\n--- stderr ---\n")
+
+    def test_record_from_the_saved_visits_writes_the_named_rows_and_their_speed_1_readings_guard_a_later_fast_visit(self):
+        import scene_speed
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as out_dir:
+            self.root(root)
+            for scene, final in (("a", "AGREES"), ("c", "DIFFERS")):
+                with open(os.path.join(out_dir, "%s_pair.json" % scene), "w") as f:
+                    json.dump(dict(self.rec("DIFFERS"), game="G"), f)
+                with open(os.path.join(out_dir, "%s_final.json" % scene), "w") as f:
+                    json.dump(dict(final=[final, "read over every visit"]), f)
+                for tag in ("pair", "extra1"):
+                    self.write_out(out_dir, scene, tag, "Normal", "PASS")
+                    self.write_out(out_dir, scene, tag, "Ultrafast", "PASS")
+            keys = {"a": "ka", "c": "kc"}
+            rec, msg = P.record(root, "M", keys, out_dir, "Ultrafast", names=["c"])
+            self.assertIsNone(rec, msg)
+            self.assertFalse(os.path.exists(scene_speed.path(root, "M")))
+            rec, msg = P.record(root, "M", keys, out_dir, "Ultrafast", names=["a"])
+            self.assertIsNotNone(rec, msg)
+            self.assertEqual(scene_speed.declared_speeds(root, "M"), {"a": "Ultrafast"})
+            claims = rec["scenes"]["a"]["claims"]
+            self.assertEqual(claims["a.bar1"]["slow"], ["PASS"])
+            self.assertEqual(scene_speed.unmeasured(root, "M", {"scenes": [{"name": "a", "bars": ["bar1", "bar2"]}]}), {})
+            fast = {"state": "COMPLETE", "scenes": {"a": {"readings": {"bar1": {"value": "FAIL"}, "bar2": {"value": "PASS"}}}}}
+            notes = scene_speed.after_visit(root, "M", fast, {"a": "Ultrafast"})
+            self.assertTrue(any("SET ASIDE" in n for n in notes), notes)
+            self.assertEqual(scene_speed.declared_speeds(root, "M"), {})
+
+    def test_the_whole_mod_form_still_needs_every_scene(self):
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as out_dir:
+            self.root(root)
+            with open(os.path.join(out_dir, "a_pair.json"), "w") as f:
+                json.dump(self.rec(), f)
+            rec, msg = P.record(root, "M", {"a": "ka", "b": "kb"}, out_dir, "Ultrafast")
+            self.assertIsNone(rec)
+            self.assertIn("NOT WRITTEN", msg)
 
 
 class RangeLive(unittest.TestCase):
