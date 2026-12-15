@@ -471,7 +471,7 @@ def run(game, env=None):
         _teardown=lambda **k: (lambda fn: fn), _comp=lambda t, n, **k: Comp(n), _live=lambda t: True,
         _independent=lambda t: None, _unmeasured=stop("UNMEASURED"), _fail=stop("FAIL"), _isolate=lambda t: None,
         _wait=lambda t, n, fast=None: game.advance(n), _note=lambda t, k, v: game.notes.append((k, v)),
-        _load_registered_site=lambda t: (1, ""), _pad=pad, _rs=V._rs, _r6_ops_cells=V._r6_ops_cells,
+        _load_registered_site=lambda t, scene=None: (1, ""), _pad=pad, _rs=V._rs, _r6_ops_cells=V._r6_ops_cells,
         R6_PAD_WITHER=V.R6_PAD_WITHER, _ten_gate_on=lambda t: True, _extinguish=lambda t: None,
         _open_ground=lambda t, rect, margin=0, soil=None: None, _things=things,
         _count=lambda t, d, rect=None: game.call("jawa/list_things", defName=d, rect=rect)["countMatched"],

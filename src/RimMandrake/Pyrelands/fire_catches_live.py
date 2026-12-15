@@ -90,6 +90,8 @@ KERNEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Source", "Ker
 IGN_KERNEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Ignition", "Source", "Kernel", "RM_MovingFireKernel.cs")
 
 
+SCENE = "sc_fire_catches_and_runs"   # its bay in range_saves.json: the standing save its own fresh load reads
+
 def kernel_const(name, path=KERNEL):
     """An int constant of RM_BurnKernel.cs, read from the C# (never a copied number); None when the file or name is gone."""
     try:
@@ -449,7 +451,7 @@ def register(suite, V):
         """The pass's stage into p: a fresh load of the registered site, the spark row picked (row: forced to that row), the
         corridor grown if thin, Ignition at `pace` with moving fire `moving` (False only for the planted reading)."""
         if V._live(t):
-            mid, why = V._load_registered_site(t)   # the contract: a fresh map
+            mid, why = V._load_registered_site(t, SCENE)   # the contract: a fresh map
             if mid is None:
                 V._unmeasured(t, "SITE: %s" % why)
             V._on_site(t)

@@ -471,7 +471,7 @@ def run(game, env=None, judge=None):
         _teardown=lambda **k: (lambda fn: fn), _comp=lambda t, n, **k: Comp(n), _live=lambda t: True,
         _independent=lambda t: None, _unmeasured=stop("UNMEASURED"), _fail=stop("FAIL"),
         _wait=lambda t, n, fast=None: game.advance(n), _note=lambda t, k, v: game.notes.append((k, v)),
-        _load_registered_site=lambda t: (1, ""), _pad=pad, _rs=V._rs, _get_defs=get_defs, _map_size=lambda t: (250, 250),
+        _load_registered_site=lambda t, scene=None: (1, ""), _pad=pad, _rs=V._rs, _get_defs=get_defs, _map_size=lambda t: (250, 250),
         _ten_gate_on=lambda t: True, _set=lambda t, v: None, _extinguish=lambda t: None,
         _open_ground=open_ground, _spawn_colonist=spawn, RUIN_NOT_A_RUIN=V.RUIN_NOT_A_RUIN,
         _plants=lambda t, p, rect, growth=1.0: None, _fire=fire, _count=count, _log_mark=lambda t: 0,

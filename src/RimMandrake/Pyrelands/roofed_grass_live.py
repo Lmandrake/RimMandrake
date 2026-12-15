@@ -87,6 +87,8 @@ OUT_ENV = "RM_RGD_DIR"
 
 
 # ---- the shipped numbers, read from the defs (never assumed)
+SCENE = "sc_roofed_grass_declines"   # its bay in range_saves.json: the standing save its own fresh load reads
+
 def _class_default(field, src=COMP_CS):
     m = re.search(r"public\s+int\s+%s\s*=\s*(\d+)\s*;" % field, open(src, encoding="utf-8").read())
     return int(m.group(1)) if m else None
@@ -591,7 +593,7 @@ def register(suite, V):
         state.update(numbers=nums, plan=pl)
         with V._comp(t, "roofed_grass_stage"):
             if V._live(t):
-                mid, why = V._load_registered_site(t)   # the contract: a fresh map
+                mid, why = V._load_registered_site(t, SCENE)   # the contract: a fresh map
                 if mid is None:
                     V._unmeasured(t, "SITE: %s" % why)
             V._pad(t, V.R6_PAD_WITHER)

@@ -50,6 +50,8 @@ PLANT_ENV = "PYRE_PLANT_GSUA"  # planted scene faults for the selftest's live tw
 OUT_ENV = "RM_GSUA_DIR"
 
 
+SCENE = "sc_grass_seen_under_ash"   # its bay in range_saves.json: the standing save its own fresh load reads
+
 def scan_windows(size, step_x=SCAN_STEP_X, step_z=SCAN_STEP_Z, edge=EDGE, w=WINDOW_W, h=FRAME_H):
     """Pure. Map size (sx, sz) -> [(x, z)] corners of the pair's window, every window `edge` cells off the map edge."""
     sx, sz = size
@@ -298,7 +300,7 @@ def register(suite, V):
         state["dir"] = out_dir()
         with V._comp(t, "grass_under_ash_stage"):
             if V._live(t):
-                mid, why = V._load_registered_site(t)   # the contract: a fresh map
+                mid, why = V._load_registered_site(t, SCENE)   # the contract: a fresh map
                 if mid is None:
                     V._unmeasured(t, "SITE: %s" % why)
                 V._on_site(t)

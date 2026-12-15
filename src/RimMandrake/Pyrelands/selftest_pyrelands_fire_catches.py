@@ -580,7 +580,7 @@ def run(game, env=None):
     chains = {}
     ns = types.SimpleNamespace(
         _teardown=lambda **k: (lambda fn: fn), _comp=lambda t, n, **k: Comp(n), _live=lambda t: True,
-        _independent=lambda t: None, _load_registered_site=lambda t: (game.reload(), (1, None))[1], _on_site=lambda t: None,
+        _independent=lambda t: None, _load_registered_site=lambda t, scene=None: (game.reload(), (1, None))[1], _on_site=lambda t: None,
         _note=lambda t, n, v: out["notes"].append((n, v)), _wait=lambda t, n: game.advance(n),
         _extinguish=lambda t: [game.sim.burn.__setitem__((z, x), game.tick) for x, z in game.put_out], _ash=lambda t, r=None: {"weather": game.weather}, _map_size=lambda t: (250, 250),
         _plants=plants, _rs=V._rs, _log_mark=lambda t: "m", _log_since=log_since,

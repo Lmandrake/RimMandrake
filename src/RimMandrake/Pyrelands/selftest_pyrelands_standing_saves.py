@@ -61,6 +61,47 @@ def main():
     check("a scene with no bay keeps the registered site (v030)", cmd[cmd.index("--tag") + 1] == "v030", cmd)
     check("a quiet scene and a census scene get different saves (the reader is not blind to the bay)",
           R.pre_for("Pyrelands", "sc_three_skies", ROOT) != R.pre_for("Pyrelands", "sc_populations", ROOT))
+    # a chain that loads a fresh map itself (its contract inside a many-chain run) loads its scene's standing save
+    sys.path.insert(0, HERE)
+    import validation as V
+    seen = []
+
+    class Site(object):
+        @staticmethod
+        def reload_fixture(s, save, tile, map_id=None, ignore_mods=False):
+            seen.append(save)
+            return {"mapBiome": "RM_Pyrelands", "mapId": map_id}
+
+    class T(object):
+        session = object()
+
+        def _record(self, *a):
+            pass
+
+    keep = V._northstar_site
+    V._northstar_site = lambda: Site
+    try:
+        for sid in ("sc_smoke_weather_chokes", "sc_fire_catches_and_runs", "sc_grass_seen_under_ash",
+                    "sc_roofed_grass_declines"):
+            del seen[:]
+            V._load_registered_site(T(), sid)
+            want = owner.get(sid, ["?"])[0]
+            check("%s's own fresh load is its standing save %s" % (sid, want), seen == [want], seen)
+        del seen[:]
+        V._load_registered_site(T())
+        check("a load with no scene keeps the registered site", seen == [V._site_registry()["pyrelands"]["save"]], seen)
+    finally:
+        V._northstar_site = keep
+    for f in ("smoke_weather_live.py", "fire_catches_live.py", "grass_under_ash_live.py", "roofed_grass_live.py"):
+        src = open(os.path.join(HERE, f), encoding="utf-8").read()
+        check("%s passes its scene to its own fresh load" % f, "V._load_registered_site(t, SCENE)" in src)
+    # the route's reload and the check it starts are one driver: without one lineage the check's own fresh load, under
+    # 10 s after the route's reload, is refused as another bridge client (Steve1 2026-12-15, sc_smoke_weather_chokes
+    # UNMEASURED: 'another bridge client is active -- pid 43816 (northstar_site.py) ... 11s ago')
+    route = open(os.path.join(ROOT, "src", "RimMandrake", "Utils", "scene_sitting_run.py"), encoding="utf-8").read()
+    main_src = route[route.index("def main("):]
+    check("the route makes its reloads and its checks one driver lineage before the first reload",
+          "export_lineage(" in main_src and main_src.index("export_lineage(") < main_src.index("run_timed(pre_for("))
     print("PASS" if not FAILS else "FAIL: %d" % len(FAILS))
     return 0 if not FAILS else 1
 

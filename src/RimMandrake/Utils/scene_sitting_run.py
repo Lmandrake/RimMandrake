@@ -205,6 +205,11 @@ def main():
     ap.add_argument('--hold-on', default='')
     ap.add_argument('--hold-at-end', action='store_true', help='for a chain that never advances the clock: hold when its script ends')
     a = ap.parse_args()
+    # one driver: the reload before a scene and the scene's own chain (which may load a fresh map itself) share a
+    # lineage, so the bridge guard does not refuse the chain's load as another client's under 10 s after the reload
+    # (Steve1 2026-12-15, sc_smoke_weather_chokes UNMEASURED; selftest_pyrelands_standing_saves.py)
+    import bridge_concurrency_guard
+    bridge_concurrency_guard.export_lineage()
     rows = MANIFEST[a.mod]
     shots = a.shots or 'D:\\ClaudeWork\\rimmandrake\\showings\\scene_sitting_%s_20261214' % a.mod
     shots_wsl = subprocess.run(['wslpath', '-u', shots], capture_output=True, text=True, timeout=SHORT_LIMIT_S).stdout.strip()

@@ -630,16 +630,33 @@ def _northstar_site():
     return mod
 
 
-def _load_registered_site(t):
-    """Load the registered Pyrelands site save (test_site_saves.json `pyrelands`) through northstar_site.reload_fixture:
-    main menu, load_game, settle (name the colony, site current, queue cleared, 1500 ticks). -> (mapId, None) when a
-    RM_Pyrelands map is current after it, else (None, why)."""
+def _standing_save(scene):
+    """-> the standing save whose bay is `scene` (design/concepts/Pyrelands/version/range_saves.json), or None."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "design", "concepts", "Pyrelands",
+                        "version", "range_saves.json")
     try:
-        entry = (_site_registry() or {}).get("pyrelands") or {}
+        with open(path, encoding="utf-8") as f:
+            rows = json.load(f).get("saves") or []
+    except (OSError, ValueError):
+        return None
+    for row in rows:
+        if any(b.get("name") == scene for b in row.get("bays") or []):
+            return row.get("save")
+    return None
+
+
+def _load_registered_site(t, scene=None):
+    """Load the scene's standing save (range_saves.json, its bay), else the registered Pyrelands site save
+    (test_site_saves.json `pyrelands`), through northstar_site.reload_fixture: main menu, load_game, settle (name the
+    colony, site current, queue cleared, 1500 ticks). -> (mapId, None) when a RM_Pyrelands map is current after it, else
+    (None, why). The standing saves are the registered site's own (same tile and map), so the entry's tile serves both."""
+    try:
+        entry = dict((_site_registry() or {}).get("pyrelands") or {})
     except (OSError, ValueError) as ex:
         return None, "test_site_saves.json unreadable (%s: %s)" % (type(ex).__name__, ex)
     if not entry.get("save") or entry.get("tile") is None:
         return None, "no registered pyrelands site (save and tile) in test_site_saves.json"
+    entry["save"] = (_standing_save(scene) if scene else None) or entry["save"]
     try:
         # ignore_mods: a registered site is a fixture whose header is not the running list's (SteveDesktop has no
         # owlchemist.cherrypicker; test_site_saves.load_site loads its sites the same way); the RM_Pyrelands read-back

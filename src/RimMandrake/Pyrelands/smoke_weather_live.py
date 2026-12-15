@@ -121,6 +121,8 @@ JUDGE_ENV = "PYRE_SWC_JUDGE"   # a blind judge's verdict on the manifest's captu
 OUT_ENV = "RM_SWC_DIR"
 
 
+SCENE = "sc_smoke_weather_chokes"   # its bay in range_saves.json: the standing save its own fresh load reads
+
 def breathing_numbers(path=RULE_CS):
     """Pure. Ignition's breathing rule from RM_GameRulesKernel.cs -> {"inhale", "clear", "avoid", "cough", "choke",
     "collapse"} (None for one not found)."""
@@ -562,7 +564,7 @@ def register(suite, V):
             if spec is None:
                 V._fail("%s is not in %s: the smoke has no lung condition to show" % (INHALE, HEDIFF_XML))
             if V._live(t):
-                mid, why = V._load_registered_site(t)   # the contract: a fresh map
+                mid, why = V._load_registered_site(t, SCENE)   # the contract: a fresh map
                 if mid is None:
                     V._unmeasured(t, "SITE: %s" % why)
             # red-first (contract): a build without the smoke weather or without Ignition's lung condition is the FAIL

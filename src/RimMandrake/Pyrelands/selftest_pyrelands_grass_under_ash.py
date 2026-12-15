@@ -261,7 +261,7 @@ def run(game, env=None):
     chains = {}
     ns = types.SimpleNamespace(
         _teardown=lambda **k: (lambda fn: fn), _comp=lambda t, n, **k: Comp(n), _live=lambda t: True,
-        _independent=lambda t: None, _load_registered_site=lambda t: (1, None), _on_site=lambda t: None,
+        _independent=lambda t: None, _load_registered_site=lambda t, scene=None: (1, None), _on_site=lambda t: None,
         _note=lambda t, n, v: out["notes"].append((n, v)), _wait=lambda t, n: game.advance(n),
         _extinguish=lambda t: game.fires.clear(), _ash=lambda t, r=None: game.ash(r or "all"), _count=count,
         _map_size=lambda t: (250, 250), _firebreak=lambda t, r, width=4: None, _plants=plants, _things=things,
