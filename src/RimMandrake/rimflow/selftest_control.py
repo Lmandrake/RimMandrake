@@ -3354,6 +3354,37 @@ def t_an_ordered_fix_passes_its_mod_off_by_its_own_act():
           "a gate's pass is recorded as its own act, with who ordered it and why", acts[-1:])
 
 
+def t_an_order_covers_the_mods_its_brief_names():
+    """Item RIMMANDRAKE_MAKE_DETACHED_HELPER_PY_LAUNCH_FROM_THE_CONDUCTOR: a direct line names no mod in its spec, so
+    its --ordered-fix covered no mod and the run's fresh read of a switched-off mod was still refused
+    (rm-detached-bench-rimmandrake-repair-shorten-and-check-eve-1797319071, 2026-12-14). The order carries the mods its
+    brief names (ordered_fix.mods, written by detached_helper.brief_off_note), and a gate inside the run covers them
+    besides the spec's mods; a mod neither names stays uncovered, and `mods` on an order with no WHY covers nothing.
+    The launcher's half (the WARNING at launch) is t_a_brief_naming_an_off_mod_is_said_at_launch in
+    selftest_detached_helper.py. Red on the parent: gate_order returns None for the brief's mod."""
+    fresh()
+    import control_settings as S
+    S.seed_fixture_store(DB, steps={"mod-pipeline-steering"})
+    C.switch("mod:Pyrelands", True, "pipe off Pyrelands")
+    order = {"why": "Conductor: fix it now", "by": "conductor", "mods": ["Pyrelands"]}
+    with _as(None):
+        a = C.admit(spec("rm-detached-bench-brief-order-probe-1", family="detached", ordered_fix=order))
+        b = C.admit(spec("rm-detached-bench-brief-order-probe-2", family="detached",
+                         ordered_fix={"why": " ", "mods": ["Pyrelands"]}))
+    check(a["ok"] and b["ok"], "both launches name no mod and are admitted", (a, b))
+    c = C.read()
+    try:
+        g = C.gate_order(c, ["Pyrelands"], env={"RM_ROLE_UNIT": "rm-detached-bench-brief-order-probe-1"})
+        check(g and g["why"] == order["why"] and "Pyrelands" in g["mods"],
+              "a gate inside the run covers the mod its brief names", g)
+        check(C.gate_order(c, ["Graffiti"], env={"RM_ROLE_UNIT": "rm-detached-bench-brief-order-probe-1"}) is None,
+              "planted: a mod neither the spec nor the brief names stays uncovered")
+        check(C.gate_order(c, ["Pyrelands"], env={"RM_ROLE_UNIT": "rm-detached-bench-brief-order-probe-2"}) is None,
+              "planted: an order with no WHY covers nothing, whatever mods it lists")
+    finally:
+        c.close()
+
+
 def t_a_refusal_names_the_ordered_fix_path():
     """Item RIMMANDRAKE_REPLAY_THREE_WEEKS_OF_CRISES_AGAINST_CONDUCTOR_NOW_CODEX_SECOND: on 2026-12-05 the launcher
     refused a fix that the owner had ordered, twice (FlowWorks "OFF", the Oddu "NOT ADVANCING"), and each refusal named
@@ -3834,7 +3865,7 @@ def main():
               t_a_test_process_starts_no_real_unit, t_a_test_process_never_writes_the_real_ledger,
               t_a_write_now_order_says_write_then_end,
               t_a_conductor_launch_passes_all_off_by_its_own_act,
-              t_an_ordered_fix_passes_its_mod_off_by_its_own_act,
+              t_an_ordered_fix_passes_its_mod_off_by_its_own_act, t_an_order_covers_the_mods_its_brief_names,
               t_a_refusal_names_the_ordered_fix_path, t_show_on_stevedesktop_reads_archmagis_copy,
               t_gates_on_stevedesktop_read_archmagis_copy, t_archmagis_game_hold_never_binds_on_stevedesktop,
               t_on_copy_host_and_import_probe):
