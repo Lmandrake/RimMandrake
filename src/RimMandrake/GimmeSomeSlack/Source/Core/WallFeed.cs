@@ -6,6 +6,7 @@
 // A cord that leaves a wall never does so at another wall device's spot (CordGraph.FaceFor reads FaceTaken), so no plate lies under a lamp.
 // Checked by SelfTest/WallFeedChecks.cs (--wallfeed-only); RIMMANDRAKE_GIMME_SOME_SLACK_WALK_FAULT_HE_SAW_7_25.
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using RimMandrake.Shared.Slack;
 
@@ -56,6 +57,15 @@ namespace RimMandrake.GimmeSomeSlack.Core
             return false;
         }
 
+        /// <summary>Strand points over the device's own cell or the wall cell it hangs on (a drop into it, or a cord run to it).</summary>
+        internal static int PointsAt(IEnumerable<LaidPiece> pieces, MachineInfo m)
+        {
+            bool Inside(V2 q, int x, int z, int width, int height) =>
+                q.X > x + 0.05 && q.X < x + width - 0.05 && q.Z > z + 0.05 && q.Z < z + height - 0.05;
+            return pieces.Sum(p => p.Strands.Sum(s => s.Pts.Count(q =>
+                Inside(q, m.X0, m.Z0, m.W, m.H) || Inside(q, m.HomeX, m.HomeZ, 1, 1))));
+        }
+
         /// <summary>The census (his "a lamp never has a power plate drawn on its own spot"): every wall-entry decal (a wall plate, a rock
         /// hole, a wall outlet) drawn in the wall cell a wall-mounted machine hangs on, on that machine's face. Each line names the
         /// machine and the decal. Empty = none.</summary>
@@ -69,12 +79,12 @@ namespace RimMandrake.GimmeSomeSlack.Core
                 foreach (CordDecal d in p.Decals)
                 {
                     if (d.Kind != DecalKind.StubWall && d.Kind != DecalKind.StubRock && d.Kind != DecalKind.WallOutlet) continue;
+                    // WallMount points the decal's local +X into the wall. Step back to the open cell on that face.
+                    Cell wall = d.Pos.Floor;
+                    var open = new Cell(wall.X - (int)Math.Round(Math.Cos(d.Angle)), wall.Z - (int)Math.Round(Math.Sin(d.Angle)));
                     foreach (MachineInfo m in homes)
                     {
-                        if (d.Pos.X < m.HomeX || d.Pos.X > m.HomeX + 1 || d.Pos.Z < m.HomeZ || d.Pos.Z > m.HomeZ + 1) continue;
-                        // on the device's face: the decal's centre lies on the half of the wall cell toward the device
-                        double cx = m.X0 + m.W / 2.0, cz = m.Z0 + m.H / 2.0, hx = m.HomeX + 0.5, hz = m.HomeZ + 0.5;
-                        if ((d.Pos.X - hx) * (cx - hx) + (d.Pos.Z - hz) * (cz - hz) <= 0) continue;
+                        if (m.HomeX != wall.X || m.HomeZ != wall.Z || !m.Contains(open)) continue;
                         bad.Add($"{d.Kind} at ({d.Pos.X:0.00},{d.Pos.Z:0.00}) on the spot of {m.Id} ({m.DefName}) hung on ({m.HomeX},{m.HomeZ})");
                     }
                 }

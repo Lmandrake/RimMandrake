@@ -51,11 +51,6 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         private static int Cords(CordGraph g, MachineInfo m) =>
             g.CordEdges().Count(e => e.A.Equals(VId.Mach(m.Id)) || e.B.Equals(VId.Mach(m.Id)));
 
-        /// <summary>Strand points over the device's own cell or the wall cell it hangs on (a drop into it, or a cord run to it).</summary>
-        private static int PointsAt(List<LaidPiece> ps, MachineInfo m) =>
-            ps.Sum(p => p.Strands.Sum(s => s.Pts.Count(q =>
-                q.X > m.X0 + 0.05 && q.X < m.X0 + m.W - 0.05 && q.Z > Math.Min(m.Z0, m.HomeZ) + 0.05 && q.Z < Math.Max(m.Z0 + m.H, m.HomeZ + 1) - 0.05)));
-
         /// <summary>Does a strand END in the device: in its cell or in the wall cell it hangs on (the round-4 rule: a wall device's cord ends
         /// under its wall)?</summary>
         private static bool CordEnters(List<LaidPiece> ps, MachineInfo m)
@@ -89,7 +84,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     string tag = $"{look} seed {seed}";
                     foreach (MachineInfo m in lamps)
                     {
-                        int cords = Cords(g, m), pts = PointsAt(ps, m);
+                        int cords = Cords(g, m), pts = WallFeed.PointsAt(ps, m);
                         Check(cords == 0 && pts == 0, $"{tag}: {m.Id} ({m.DefName}) hangs on a wall holding a conduit and draws no cord (cords {cords}, strand points at it {pts})");
                     }
                     List<string> plates = WallFeed.PlatesOnDevices(w.Machines, ps);
@@ -159,8 +154,26 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Check(WallFeed.PlatesOnDevices(w.Machines, new[] { behind }).Count == 0, "census: a plate on the wall's far face behind the lamp reads green");
         }
 
+        private static void MountingFaces()
+        {
+            MachineInfo north = Lamp(10);
+            north.Z0 = 11;
+            north.HomeZ = 10;
+            var piece = new LaidPiece();
+            piece.Decals.Add(new CordDecal(DecalKind.StubWall, new V2(10.95, 10.70), Math.PI, WallMount.PlateAcross));
+            Check(WallFeed.PlatesOnDevices(new[] { north }, new[] { piece }).Count == 0, "offset east plate leaves north lamp clear");
+            piece.Decals.Add(WallMount.EntryDecal(DecalKind.StubWall, new V2(10.5, 11), new V2(0, -1)));
+            Check(WallFeed.PlatesOnDevices(new[] { north }, new[] { piece }).Count == 1, "only the north plate overlaps the north lamp");
+
+            MachineInfo east = Lamp(11);
+            east.Z0 = east.HomeX = east.HomeZ = 10;
+            piece.Strands.Add(new CordStrand { Pts = new List<V2> { new V2(10.75, 10.50), new V2(9.5, 10.5) } });
+            Check(WallFeed.PointsAt(new[] { piece }, east) == 1, "east lamp counts the point inside its mounting wall");
+        }
+
         internal static void Run()
         {
+            MountingFaces();
             CensusCatchesPlantedPlate();
             InWallFedDrawNoCord();
             NoConduitKeepsCord();

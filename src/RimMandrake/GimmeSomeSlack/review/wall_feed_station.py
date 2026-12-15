@@ -19,6 +19,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 GSS = os.path.dirname(HERE)
 sys.path[:0] = [GSS, os.path.join(GSS, "northstar"), os.path.join(os.path.dirname(GSS), "Utils"), HERE]
+import scene_rows  # noqa: E402
 import validation as V  # noqa: E402
 import validation_aerial as VA  # noqa: E402
 
@@ -51,6 +52,8 @@ class Plan:
         self.battery = (x + 1, z - 1)
         self.lamps = {(x + 4 + 4 * i, z + 1): look for i, look in enumerate(LOOKS)}
         self.north = (x + 1, z + 5, 26, 5)                  # the north wall in its wall run, its lamps, the floor cord in front
+        sx, sz = scene_rows.SC0
+        self.north_lamps = {(x + lx - sx, z + lz - sz) for lx, lz in scene_rows.wall_lamp_layout()["each"]}
         self.whole = rect
 
 
@@ -110,9 +113,10 @@ def read(B, P, out, tag):
         return None
     bay = {(d["x"], d["z"]): d for d in devs if (d["x"], d["z"]) in P.lamps}
     fed = [d for d in devs if d.get("homeConduit")]
+    missing = sorted(P.north_lamps - {(d["x"], d["z"]) for d in fed if d.get("def") == "WallLamp"})
     corded = [(d["id"], d["x"], d["z"], d["cords"], d["pointsAt"], d.get("connectParent")) for d in fed if d["cords"] or d["pointsAt"]]
-    row("in_wall_lamps_draw_no_cord_" + tag, "FAIL" if corded else ("PASS" if fed else "COULD NOT LOOK"),
-        {"onConduitWalls": len(fed), "withCord": corded[:12]})
+    row("in_wall_lamps_draw_no_cord_" + tag, "COULD NOT LOOK" if missing else ("FAIL" if corded else "PASS"),
+        {"missing": missing, "onConduitWalls": len(fed), "withCord": corded[:12]})
     if bay or tag != "before":
         miss = [c for c in P.lamps if c not in bay]
         lost = [(d["id"], d["x"], d["z"], d["cords"], d["pointsAt"]) for d in bay.values() if d.get("homeConduit") or d["cords"] < 1 or d["pointsAt"] < 1]

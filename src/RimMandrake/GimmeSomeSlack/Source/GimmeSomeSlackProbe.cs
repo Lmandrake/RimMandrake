@@ -911,8 +911,7 @@ namespace RimMandrake.GimmeSomeSlack
                     th = map.listerThings.AllThings.FirstOrDefault(t => t.thingIDNumber == tid);
                 Thing p = th?.TryGetComp<CompPower>()?.connectParent?.parent;
                 int cords = g.CordEdges().Count(e => e.A.Equals(VId.Mach(m.Id)) || e.B.Equals(VId.Mach(m.Id)));
-                int pts = pieces.Sum(pc => pc.Strands.Sum(st => st.Pts.Count(q => q.X > m.X0 + 0.05 && q.X < m.X0 + m.W - 0.05
-                    && q.Z > Math.Min(m.Z0, m.HomeZ) + 0.05 && q.Z < Math.Max(m.Z0 + m.H, m.HomeZ + 1) - 0.05)));
+                int pts = WallFeed.PointsAt(pieces, m);
                 rows.Add("{\"id\":" + J.S(m.Id) + ",\"def\":" + J.S(m.DefName) + ",\"x\":" + m.X0 + ",\"z\":" + m.Z0 + ",\"home\":[" + m.HomeX + "," + m.HomeZ + "]"
                     + ",\"homeConduit\":" + J.B(WallFeed.HomeHoldsConduit(g.World, m)) + ",\"connectParent\":" + (p == null ? "null" : "[" + p.Position.x + "," + p.Position.z + "]")
                     + ",\"hookups\":[" + string.Join(",", m.Hookups.Select(c => "[" + c.X + "," + c.Z + "]")) + "],\"cords\":" + cords + ",\"pointsAt\":" + pts + "}");
