@@ -94,16 +94,20 @@ def t_a_true_end_lifts_the_off():
     C.switch("item:B_ITEM", True, "until A closes", extra={"end": {"kind": "closed", "item": "A_ITEM"}}, now=NOW - 60)
     C.switch("stage:6", True, "no end given", now=NOW - 60)
     root = concepts("GSS", "READY. No BLOCKS ticket is open on this path.")
+    dry = E().sweep(apply=False, now=NOW, root=root, items=items(A_ITEM="done"))
+    assert not any(x.get("lifted") for x in dry) and len(C.switches(now=NOW)) == 3, dry
+    assert not C._q("SELECT * FROM acts WHERE kind='on'"), "apply=False wrote an on act"
     out = E().sweep(apply=True, now=NOW, root=root, items=items(A_ITEM="done"))
     lifted = sorted(r["scope"] for r in out if r.get("lifted"))
     assert lifted == ["item:B_ITEM", "mod:GSS"], out
     assert sorted(s["scope"] for s in C.switches(now=NOW)) == ["stage:6"], [dict(s) for s in C.switches(now=NOW)]
     r = [x for x in out if x["scope"] == "mod:GSS"][0]
     assert "undo: pipe off" in r["undo"] and "--end" in r["undo"], r
-    acts = [a for a in C._q("SELECT * FROM acts WHERE kind='on'")]
-    assert acts and all("program lift" in a["why"] for a in acts), [dict(a) for a in acts]
-    dry = E().sweep(apply=False, now=NOW, root=root, items=items(A_ITEM="done"))
-    assert not any(x.get("lifted") for x in dry)
+    acts = {a["scope"]: a for a in C._q("SELECT * FROM acts WHERE kind='on'")}
+    assert sorted(acts) == ["item:B_ITEM", "mod:GSS"], acts
+    assert all("program lift" in a["why"] and a["per_ruling"] == E().RULING for a in acts.values()), acts
+    assert "true: readiness_visit_12_20261124.md reads READY" in acts["mod:GSS"]["why"], acts["mod:GSS"]
+    assert "true: A_ITEM is done" in acts["item:B_ITEM"]["why"], acts["item:B_ITEM"]
 
 
 def t_an_unread_end_lifts_nothing():
