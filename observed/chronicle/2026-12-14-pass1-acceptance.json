@@ -1,8 +1,8 @@
 {
   "ticket": "RIMMANDRAKE_RENDER_CHRONICLE_PASS_ONE_REST_HE_LIKED_THE_EXAMPLE",
-  "measured_at": "2026-12-15T01:19:25.850526-08:00",
+  "measured_at": "2026-12-15T01:29:30.900181-08:00",
   "red_ref": "0f2399afcc43a30a9f08ea308c632685aece1b97",
-  "green_ref": "a09e94e04f06000e0bf419f4598902f0b76e57d8",
+  "green_ref": "c0120729600ccafbf7b4b2a1956700667402b2d5",
   "acceptance_command": "for n in 01 02 03 04 05; do git ls-tree -r --name-only origin/main chronicle/art/pass1/$n; done",
   "decode_method": "Read frame.png bytes using git show <green_ref>:<path>; Image.open(BytesIO(bytes)).verify(); reopen and .load(). No picture was displayed.",
   "images": [
@@ -208,5 +208,6 @@
     "Made-in-session: 01a2753c-dd9e-7962-b85b-fdf3573f4806"
   ],
   "span06_unchanged": true,
-  "historical_red": "PASS: all five required span folders absent"
+  "historical_red": "PASS: all five required span folders absent",
+  "verified_by_job": "45439a5430694fdc8a9c24ddd0b2dc21"
 }
