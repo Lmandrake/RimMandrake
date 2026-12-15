@@ -518,6 +518,27 @@ class ReadingRegressions(unittest.TestCase):
         gone["hearth.gale"] = {"state": "unread", "v": None, "detail": "alias hearth: no thing of that id (gone)"}
         self.assertEqual(verdict(gone), "UNMEASURED")
 
+    def test_fan_sealed_decay_is_read_from_the_peak_not_from_plus_60(self):
+        """Ignition range, ArchSmall 2026-12-15 (rehearse after the night fixes): the powered sealed BlindSmoke corridor
+        summed 1.333 at +60, 2.529 at +600 and 1.702 at +1800; rehearse5 and rehearse4 summed about 3.83 at +60 and 2.47
+        at +600. How much of the puff has reached the gas grid by +60 varies by run, so "less at +1800 than at +60" read a
+        race. Decay is read from the larger of the +60 and +600 sums; a gas that never decays still fails."""
+        import sc_fan as fan
+
+        def verdict(r):
+            return next(x["verdict"] for x in fan.decide(r) if x["id"] == "native_decay_blind")
+
+        def mass(total):
+            return [0.0] * 12 + [total / 4.0, total / 4.0, total / 4.0, total / 4.0]
+
+        live = dict(fan.GOOD)
+        live.update({"blind_on_sealed.t0.mass": mass(1.333), "blind_on_sealed.t1.mass": mass(2.529),
+                     "blind_on_sealed.t2.mass": mass(1.702), "blind_off_sealed.t0.mass": mass(1.333),
+                     "blind_off_sealed.t1.mass": mass(1.627), "blind_off_sealed.t2.mass": mass(0.514)})
+        self.assertEqual(verdict(live), "PASS")
+        kept = dict(live, **{"blind_on_sealed.t2.mass": mass(2.529)})
+        self.assertEqual(verdict(kept), "FAIL")
+
     def test_fire_sense_a_meal_still_being_eaten_is_not_read_as_no_meal(self):
         """Ignition range, ArchSmall 2026-12-15 (rehearse4): the hungry colonist was on Ingest with the home fire burning
         when the 600-tick watch closed, food 0.080 -> 0.076; nutrition lands only when the 500-tick meal ends (vanilla

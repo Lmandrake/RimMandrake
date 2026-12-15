@@ -22,7 +22,7 @@ carries its power, holds BlindSmoke and ToxGas off/open and off/sealed. Weather:
   sealed_no_sink_<k>   on/sealed keeps at least nine tenths of off/sealed's mass at +1800 (the tenth is this scene's
                        allowance for sampling a redistributing cloud; a fan cannot make mass vanish)
   sealed_redistributes_<k>  on/sealed: the kind reaches the far cell
-  native_decay_<k>     both sealed arms hold less at +1800 than at +60
+  native_decay_<k>     both sealed arms hold less at +1800 than at the larger of +60 and +600
   off_ambient_<k>      off/open: the kind still reaches the far cell (ambient movement)
   unpowered_no_push    no unpowered fan pushes
   forced_flow          the local vector's x mid-corridor is larger on/open than off/open
@@ -204,9 +204,13 @@ def decide(readings):
                 lambda a, b: _sum(a) >= 0.9 * _sum(b), ons + ".t2.mass", offs + ".t2.mass")
         R.check("sealed_redistributes_" + p, "the trapped %s still reaches the sealed corridor's far cell" % k,
                 lambda a: a > 0, ons + ".t1.far")
-        R.check("native_decay_" + p, "both sealed %s corridors hold less at +1800 than at +60 (native decay goes on)" % k,
-                lambda a2, a0, b2, b0: _sum(a2) < _sum(a0) and _sum(b2) < _sum(b0),
-                ons + ".t2.mass", ons + ".t0.mass", offs + ".t2.mass", offs + ".t0.mass")
+        # From the peak, never from +60 alone: how much of the puff has reached the gas grid by +60 varies by run (sums of
+        # 1.33 and 3.83 on ArchSmall, 2026-12-15), so "less than at +60" read a race (selftest: ..._from_the_peak_...).
+        R.check("native_decay_" + p, "both sealed %s corridors hold less at +1800 than at their larger of +60 and +600 "
+                "(native decay goes on)" % k,
+                lambda a2, a0, a1, b2, b0, b1: _sum(a2) < max(_sum(a0), _sum(a1)) and _sum(b2) < max(_sum(b0), _sum(b1)),
+                ons + ".t2.mass", ons + ".t0.mass", ons + ".t1.mass",
+                offs + ".t2.mass", offs + ".t0.mass", offs + ".t1.mass")
         R.check("off_ambient_" + p, "with the fan off, %s still reaches the far cell (ambient movement)" % k,
                 lambda a: a > 0, off + ".t2.far")
     R.check("unpowered_no_push", "no unpowered fan pushes", lambda *p: all(x is False for x in p),

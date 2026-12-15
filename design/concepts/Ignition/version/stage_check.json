@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T12:18:43Z",
+ "at": "2026-12-15T13:39:58Z",
  "command": "python3 src/RimMandrake/Utils/stage_check.py run Ignition --write",
  "facts": {
   "builder": "src/RimMandrake/Utils/stage_check.py facts",
@@ -8,11 +8,11 @@
   "dump": "defs.sqlite"
  },
  "faults": [],
- "fingerprint": "d501652e5759cfe10768b0d86b3863c16930b5176b99158aa74f1c14b64c2820",
+ "fingerprint": "9d0042d376fdb64b34dce68b896d8c6aa8b671b660dfec205a76d8ffc3fb877a",
  "mod": "Ignition",
  "notes": [],
  "schema": 1,
- "seconds": 5.32,
+ "seconds": 6.2,
  "sources": [
   "src/RimMandrake/Ignition/scenes/bay_dn_ash_storm.py",
   "src/RimMandrake/Ignition/scenes/bay_dn_calm_air.py",
