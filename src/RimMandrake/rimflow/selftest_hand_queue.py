@@ -14,6 +14,7 @@ import contextlib
 import io
 import os
 import shlex
+import subprocess
 import sys
 import tempfile
 
@@ -262,6 +263,42 @@ def t_one_entry_per_item():
           % (rc, len(HQ.entries())))
 
 
+def t_distinct_direct_launches_keep_both_briefs():
+    reset()
+    jobs = [("Build A", "first brief"), ("Build-A", "second brief")]
+    for direct, brief in jobs:
+        HQ.put(["launch", "--direct", direct, "--brief", brief], brief, None, direct, REAL_WAIT, now=1000)
+    kept = []
+    for entry in HQ.entries():
+        with open(entry["brief_file"], encoding="utf-8") as fh:
+            kept.append((entry["direct"], fh.read()))
+    check(sorted(kept) == sorted(jobs),
+          "distinct direct lines with the same slug and millisecond keep both briefs (%r)" % kept)
+
+
+def t_replay_timeout_keeps_the_queue_and_stops_the_drain():
+    reset()
+    W.route_why = REAL_WAIT
+    items = ["FIRST_ITEM_QUEUED", "SECOND_ITEM_QUEUED"]
+    for item in items:
+        cli(launch_argv(item))
+    tried = []
+
+    def timeout(argv, **kwargs):
+        tried.append(argv[argv.index("--item") + 1])
+        raise subprocess.TimeoutExpired(argv, kwargs["timeout"])
+
+    HQ.drain(runner=timeout)
+    kept = [entry["item"] for entry in HQ.entries()]
+    check(tried == items[:1] and kept == items,
+          "timeout stops at the oldest and keeps both launches (tried %r, kept %r)" % (tried, kept))
+    W.route_why = None
+    HQ.drain(runner=runner)
+    started = [a[1] for a, k in W.starts]
+    check(started == items and not HQ.entries(),
+          "the next drain retries the timed-out launch first (%r)" % started)
+
+
 def t_a_relaunch_from_the_queue_adds_no_entry():
     reset()
     W.route_why = REAL_WAIT
@@ -325,6 +362,8 @@ def main():
     _run(t_first_come_first_served)
     _run(t_a_refusal_of_another_kind_drops_the_entry_with_a_line)
     _run(t_one_entry_per_item)
+    _run(t_distinct_direct_launches_keep_both_briefs)
+    _run(t_replay_timeout_keeps_the_queue_and_stops_the_drain)
     _run(t_a_relaunch_from_the_queue_adds_no_entry)
     _run(t_capacity_reading)
     _run(t_the_list_tick_drains_first)

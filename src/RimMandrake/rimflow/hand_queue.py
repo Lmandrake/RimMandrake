@@ -186,7 +186,16 @@ def put(argv, brief, item, direct, why, now=None, environ=None):
     key = key_of(item, direct)
     with _Lock():
         old = next((e for e in entries() if e.get("key") == key), None)
-        eid = old["id"] if old else "hq-%d-%s" % (int(now * 1000), re.sub(r"[^A-Za-z0-9]+", "-", key)[:60].strip("-").lower())
+        if old:
+            eid = old["id"]
+        else:
+            slug = re.sub(r"[^A-Za-z0-9]+", "-", key)[:60].strip("-").lower()
+            base = "hq-%d-%s" % (int(now * 1000), slug)
+            eid = base
+            suffix = 2
+            while os.path.exists(_path(eid)):
+                eid = "%s-%d" % (base, suffix)
+                suffix += 1
         brief_file = os.path.join(qdir(), eid + ".brief.md")
         with open(brief_file, "w", encoding="utf-8") as fh:
             fh.write(brief or "")
