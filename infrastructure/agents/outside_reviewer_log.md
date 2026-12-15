@@ -14685,3 +14685,21 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 5b0fb14c5 -> bff5f08e5`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2650 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2711 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Re-checking `origin/main` after landing PREFLIGHT.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE his-words-stay-open (3 files)   Mon Dec 14 18:07:05 PST 2026
+- files: src/RimMandrake/rimflow/list_home.py, design/specs/2026-12-14-his-words-stay-open/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-14-his-words-stay-open.boundary.md.json, src/RimMandrake/rimflow/selftest_said.py
+- result: TEST GAP
+- what: Read all three unread files whole beside `said.py`, `said_capture.py`, `said_stop.py`, `selftest_said.py`, and `selftest_list_home.py`. `code_review_status.py check` reads CLEAN on `list_home.py` across 5 pages, `boundary_check.py` covers 19 of 19 promises, and `style_door.py` reads GREEN. Found five Reason 2 test gaps in `selftest_said.py`. Peer cross-session filtering, failed-hook typed-record sweep, sha-closed direct lines, `said answered`, and wake `OPEN`/`WAITING` oldest-first ordering were untested. Added all five checks, saw all six planted faults fail, and saw 19 of 19 pass on real code. Published the test-gap fix as `a900e8db54c3` and marked all four files clean.
+- landed: main a900e8db54c3 (test-gap fix); main (4 clean records and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE failure-counter-list (1 file)   Mon Dec 14 18:07:05 PST 2026
+- files: src/RimMandrake/Utils/failure_counter_list.json
+- result: CLEAN
+- what: Read `failure_counter_list.json` whole beside `failure_counter_lint.py`, `selftest_failure_counter_lint.py`, `design/specs/2026-11-23-one-failure-classifier/boundary.md`, and `said.py::land`. `failure_counter_lint.py` passes with 96 listed counters and 0 stale entries. `selftest_failure_counter_lint.py` reads OK and `style_door.py` reads GREEN. Both `said.py::land` entries retry push races without spending work trials. Marked clean.
+- landed: main (1 clean record and this log entry)
+- machine: nothing
