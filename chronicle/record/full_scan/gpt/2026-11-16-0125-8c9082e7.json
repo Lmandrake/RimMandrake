@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-16-0125-8c9082e7",
+ "record_path": "conversations/2026-11-16-0125-8c9082e7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T20:49:59-0800",
+   "seconds": 901.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "74c1546cfc5767b656a5189029a33238efa0658141614b0152188e3973e5e45a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Building a path-based classifier (pipeline code vs mod code cited in each item's prose) to narrow ~2190 open items to the pipeline ones.\",\n      \"line\": 74\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"73 Relentless-machinery items dropped and verified. Now the RimPulse, FOUNDRY and Artisan/Whittle groups.\",\n      \"line\": 285\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"No more sleeper tickets. I also want you to scan for other sleeper tickets for the Pipeline like this too. SCAN THEM ALL, anywhere they might be hiding.\",\n      \"line\": 14\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Ended 106 items, each with its proof:\",\n      \"line\": 379\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Dormant pipeline ticket census\",\n    \"Retired machinery backlog cleanup\",\n    \"Unlaunched incident follow-ups\",\n    \"Stranded work audit\",\n    \"Pipeline launch gaps\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only incoming turn is a program-written detached-helper launch brief containing a quoted owner instruction.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"No more sleeper tickets. I also want you to scan for other sleeper tickets for the Pipeline like this too. SCAN THEM ALL, anywhere they might be hiding.\",\n      \"line\": 14\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mis-step: my diagnostic call dropped RA_S17 with a placeholder reason \\\"x\\\". Correcting it with a note carrying the real proof.\",\n      \"line\": 256\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"261 open pipeline items with no activity for 7+ days were not checked one by one.\",\n      \"line\": 382\n    }\n  ],\n  \"project_state\": \"The pipeline census was published and 106 obsolete or duplicate items ended, but hundreds of pipeline items remained open, important work lacked launchers, and parts of the audit remained unfinished.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cc07583e143659cdf893f4470a404462f53e1de0bf7688ebabd86a8e5444a4b2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Building a path-based classifier (pipeline code vs mod code cited in each item's prose) to narrow ~2190 open items to the pipeline ones.",
+    "line": 74
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "73 Relentless-machinery items dropped and verified. Now the RimPulse, FOUNDRY and Artisan/Whittle groups.",
+    "line": 285
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "No more sleeper tickets. I also want you to scan for other sleeper tickets for the Pipeline like this too. SCAN THEM ALL, anywhere they might be hiding.",
+    "line": 14
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Ended 106 items, each with its proof:",
+    "line": 379
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Dormant pipeline ticket census",
+   "Retired machinery backlog cleanup",
+   "Unlaunched incident follow-ups",
+   "Stranded work audit",
+   "Pipeline launch gaps"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only incoming turn is a program-written detached-helper launch brief containing a quoted owner instruction.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "No more sleeper tickets. I also want you to scan for other sleeper tickets for the Pipeline like this too. SCAN THEM ALL, anywhere they might be hiding.",
+    "line": 14
+   },
+   {
+    "who": "agent",
+    "text": "Mis-step: my diagnostic call dropped RA_S17 with a placeholder reason \"x\". Correcting it with a note carrying the real proof.",
+    "line": 256
+   },
+   {
+    "who": "agent",
+    "text": "261 open pipeline items with no activity for 7+ days were not checked one by one.",
+    "line": 382
+   }
+  ],
+  "project_state": "The pipeline census was published and 106 obsolete or duplicate items ended, but hundreds of pipeline items remained open, important work lacked launchers, and parts of the audit remained unfinished."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T20:49:59-0800",
+ "seconds": 901.0,
+ "state": "good"
+}

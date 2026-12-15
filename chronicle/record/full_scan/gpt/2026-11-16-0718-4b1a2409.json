@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-16-0718-4b1a2409",
+ "record_path": "conversations/2026-11-16-0718-4b1a2409.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T21:04:54-0800",
+   "seconds": 895.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "3fa25cfcb50475db6c04d426fdaab6af42d8da3144cbae1ecb14ff72db3b82cb",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Gas model green, 7/7 planted faults caught (the new one shows the drift model re-bursts without the gate); proof DLL builds. Running the other ExplosiveKnockback selftests against the changes.\",\n      \"line\": 1239\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The modledger refused my checkpoint (\\\"lease never granted\\\"); checking whether the grant exists anywhere, since this blocks every holder run's checkpoint.\",\n      \"line\": 399\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I closed two of the three road-back items on their live tests; the walk raid stays open, blocked only by a row nothing can measure yet. The game is closed, the bridge released, and everything is published (last `d2282d823b`).\",\n      \"line\": 1516\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 20,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Dry-pit hauling failures\",\n    \"Walk raid acceptance tests\",\n    \"Barrage frame performance\",\n    \"Gas burst repeat prevention\",\n    \"Holder ledger and publishing repairs\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Every Lukas turn is an automated detached-helper launch brief or task notification.\",\n    \"line\": 351\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Red the same way as live (FAIL, FAIL). Now the fix in `validation.py`'s grenade read.\",\n      \"line\": 1176\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"One PASS and one FAIL on the corpse alone. Probing the corpse's fate to see why it is flaky.\",\n      \"line\": 1374\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Stable: 17 PASS again. Closing the game, putting the release DLL back in the Mods folder, publishing, and releasing the bridge.\",\n      \"line\": 1503\n    }\n  ],\n  \"project_state\": \"ExplosiveKnockback passed barrage performance and mostly passed repaired pit hauling, while walk raid acceptance remained blocked by missing frame measurement and the holder ledger lease had expired.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d279ed5060426f9b5b3aea1366409e7bb18a97f2a11424957256f7e22eabae28",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Gas model green, 7/7 planted faults caught (the new one shows the drift model re-bursts without the gate); proof DLL builds. Running the other ExplosiveKnockback selftests against the changes.",
+    "line": 1239
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The modledger refused my checkpoint (\"lease never granted\"); checking whether the grant exists anywhere, since this blocks every holder run's checkpoint.",
+    "line": 399
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I closed two of the three road-back items on their live tests; the walk raid stays open, blocked only by a row nothing can measure yet. The game is closed, the bridge released, and everything is published (last `d2282d823b`).",
+    "line": 1516
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 45,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Dry-pit hauling failures",
+   "Walk raid acceptance tests",
+   "Barrage frame performance",
+   "Gas burst repeat prevention",
+   "Holder ledger and publishing repairs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Every Lukas turn is an automated detached-helper launch brief or task notification.",
+   "line": 351
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red the same way as live (FAIL, FAIL). Now the fix in `validation.py`'s grenade read.",
+    "line": 1176
+   },
+   {
+    "who": "agent",
+    "text": "One PASS and one FAIL on the corpse alone. Probing the corpse's fate to see why it is flaky.",
+    "line": 1374
+   },
+   {
+    "who": "agent",
+    "text": "Stable: 17 PASS again. Closing the game, putting the release DLL back in the Mods folder, publishing, and releasing the bridge.",
+    "line": 1503
+   }
+  ],
+  "project_state": "ExplosiveKnockback passed barrage performance and mostly passed repaired pit hauling, while walk raid acceptance remained blocked by missing frame measurement and the holder ledger lease had expired."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T21:04:54-0800",
+ "seconds": 895.0,
+ "state": "good"
+}

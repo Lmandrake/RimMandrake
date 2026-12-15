@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-16-0751-4934e963",
+ "record_path": "conversations/2026-11-16-0751-4934e963.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T21:19:56-0800",
+   "seconds": 901.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "402a175fdc48348569b121dea99334100fcdd95ee2a84c9c3badcd8dad6c3e4f",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **What I did:** I marked that leftover as paid with `wrapup.py paid`, which needs no bridge or game, and nothing was sent to the live game. A re-count now finds 0 leftovers.\", \"line\": 65},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Re-reading incident unrouted-20261102214722: it was marked sane at 07:19Z, then relapsing at 07:43Z. I'm finding out which reading moved.\", \"line\": 29},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Incident unrouted-20261102214722 is fixed as of 23:52 PST, and you don't need to do anything.\", \"line\": 61}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Automated incident response\",\n    \"Stale wrap-up debt\",\n    \"Mod setting defaults\",\n    \"Incident ledger cleanup\",\n    \"Operational lessons\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794815494]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Standing rows now read 0. Acking both incidents that track this reading and filing the lesson.\",\n      \"line\": 52\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Why the recorded undo was wrong:** the shipped default is `enabled = true` (`src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs:58`). Running the undo (set it back to False) would have switched the feature off by mistake.\",\n      \"line\": 64\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"One thing to know: the debt file said \\\"was False\\\", so something had switched the feature off before that harness ran, and I did not trace what.\",\n      \"line\": 69\n    }\n  ],\n  \"project_state\": \"The automated operations agent cleared a stale test-harness cleanup debt and acknowledged two incidents without changing the live game, while the earlier disabling of the feature remained unexplained.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6e38995b8881400b353dcadbff1bbb45e87353de2a01bc5e06915154da6300b9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **What I did:** I marked that leftover as paid with `wrapup.py paid`, which needs no bridge or game, and nothing was sent to the live game. A re-count now finds 0 leftovers.",
+    "line": 65
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Re-reading incident unrouted-20261102214722: it was marked sane at 07:19Z, then relapsing at 07:43Z. I'm finding out which reading moved.",
+    "line": 29
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Incident unrouted-20261102214722 is fixed as of 23:52 PST, and you don't need to do anything.",
+    "line": 61
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Automated incident response",
+   "Stale wrap-up debt",
+   "Mod setting defaults",
+   "Incident ledger cleanup",
+   "Operational lessons"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794815494]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Standing rows now read 0. Acking both incidents that track this reading and filing the lesson.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "- **Why the recorded undo was wrong:** the shipped default is `enabled = true` (`src/RimMandrake/ExplosiveKnockback/Source/RM_KnockbackMod.cs:58`). Running the undo (set it back to False) would have switched the feature off by mistake.",
+    "line": 64
+   },
+   {
+    "who": "agent",
+    "text": "One thing to know: the debt file said \"was False\", so something had switched the feature off before that harness ran, and I did not trace what.",
+    "line": 69
+   }
+  ],
+  "project_state": "The automated operations agent cleared a stale test-harness cleanup debt and acknowledged two incidents without changing the live game, while the earlier disabling of the feature remained unexplained."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T21:19:56-0800",
+ "seconds": 901.8,
+ "state": "good"
+}

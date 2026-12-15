@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-16-0121-6e3d6138",
+ "record_path": "conversations/2026-11-16-0121-6e3d6138.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T20:34:58-0800",
+   "seconds": 804.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "c60ebf8a7a44b77f854d6d90379ccee66eecf0061d0a2305791bd2de79e5ab42",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"The light model scan** earns one door only: \\\"does this scene ask its bar's question\\\", Sonnet capped at 25 cents a scene.\",\n      \"line\": 85\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Design, nine tickets and their failing acceptance tests are published at `1dff1c4c035d`; nothing is built, and the item is left open with a `LEFT OPEN:` note for you to relay and launch from.\",\n      \"line\": 77\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"Let's eliminate this \\\"oops... I spent a $1M tokens on a poorly formulated request because the human answered a question card.\\\" Seriously... this needs to be gone.\",\n      \"line\": 15\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Design, nine tickets and their failing acceptance tests are published at `1dff1c4c035d`; nothing is built, and the item is left open with a `LEFT OPEN:` note for you to relay and launch from.\",\n      \"line\": 77\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Cheap pipeline guards\",\n    \"Agent spending audit\",\n    \"Preflight input validation\",\n    \"Pre-judgement test certificates\",\n    \"Guard tickets and acceptance tests\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a Conductor launch brief assigning a detached helper.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Each element must defend precisely what it's protecting against and have evidence that it actually happens... but when it has... protect cheaply!\",\n      \"line\": 15\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Total waste measured:** about USD 111 over two weeks, a floor.\",\n      \"line\": 79\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Design, nine tickets and their failing acceptance tests are published at `1dff1c4c035d`; nothing is built, and the item is left open with a `LEFT OPEN:` note for you to relay and launch from.\",\n      \"line\": 77\n    }\n  ],\n  \"project_state\": \"The agent pipeline had documented waste and unreliable checks; an audit, guard design, nine tickets and failing acceptance tests were published, with guard implementation still pending.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c75ee8b9133a23f890ad68e22da9f7d7673fa01c446381d7af0138c95557bd04",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "The light model scan** earns one door only: \"does this scene ask its bar's question\", Sonnet capped at 25 cents a scene.",
+    "line": 85
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Design, nine tickets and their failing acceptance tests are published at `1dff1c4c035d`; nothing is built, and the item is left open with a `LEFT OPEN:` note for you to relay and launch from.",
+    "line": 77
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Let's eliminate this \"oops... I spent a $1M tokens on a poorly formulated request because the human answered a question card.\" Seriously... this needs to be gone.",
+    "line": 15
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Design, nine tickets and their failing acceptance tests are published at `1dff1c4c035d`; nothing is built, and the item is left open with a `LEFT OPEN:` note for you to relay and launch from.",
+    "line": 77
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Cheap pipeline guards",
+   "Agent spending audit",
+   "Preflight input validation",
+   "Pre-judgement test certificates",
+   "Guard tickets and acceptance tests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a Conductor launch brief assigning a detached helper.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Each element must defend precisely what it's protecting against and have evidence that it actually happens... but when it has... protect cheaply!",
+    "line": 15
+   },
+   {
+    "who": "agent",
+    "text": "**Total waste measured:** about USD 111 over two weeks, a floor.",
+    "line": 79
+   },
+   {
+    "who": "agent",
+    "text": "Design, nine tickets and their failing acceptance tests are published at `1dff1c4c035d`; nothing is built, and the item is left open with a `LEFT OPEN:` note for you to relay and launch from.",
+    "line": 77
+   }
+  ],
+  "project_state": "The agent pipeline had documented waste and unreliable checks; an audit, guard design, nine tickets and failing acceptance tests were published, with guard implementation still pending."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T20:34:58-0800",
+ "seconds": 804.3,
+ "state": "good"
+}
