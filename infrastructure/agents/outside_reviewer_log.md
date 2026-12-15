@@ -14613,3 +14613,12 @@ Outcome: CLEAN
 - what: Read all four unread files whole beside `game_wait.py`, `game_lock.py`, `driver_lock.py`, `report_cards.py`, and their selftests. `boundary_check.py` covers 13 of 13 queued-wait promises and 152 of 152 report-cards promises. `selftest_game_wait.py`, `selftest_game_lock.py`, and `t_a_wait_for_a_game_is_the_games_own_queue` all pass, and `style_door.py` reads GREEN. No broken promise, test gap, or wrong page line found. Marked all four files clean.
 - landed: main (4 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE owner-row (2 files)   Mon Dec 14 17:28:28 PST 2026
+- files: design/specs/2026-12-14-owner-row/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-14-owner-row.boundary.md.json, src/RimMandrake/rimflow/selftest_owner_row.py
+- result: TEST GAP
+- what: Read both unread files whole beside `maturation.py`, `conductor_assert.py`, `report_cards.py`, `overmeasure.py`, and `selftest_owner_row.py`. `boundary_check.py` covers 9 of 9 promises and `style_door.py` reads GREEN. Found two Reason 2 test gaps in `selftest_owner_row.py`. `t_a_live_row_of_a_run_that_happened_is_not_refused_for_the_standing_save` mocked `report_cards.live_gate` and never called the real `live_gate(..., records_run=True)` against a standing-save refusal. `t_a_change_the_check_reads_owes_it_again` never exercised `overmeasure.readers` skipping `_ledger_veto` for an OWNER row. Added both checks, saw both planted faults fail, and saw 9 of 9 pass on real code. Published the test-gap fix as `b646dc0ff9ab` and marked all three files clean.
+- landed: main b646dc0ff9ab (test-gap fix); main (3 clean records and this log entry)
+- machine: nothing
