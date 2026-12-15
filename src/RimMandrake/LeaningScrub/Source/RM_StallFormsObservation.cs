@@ -65,7 +65,7 @@ namespace RimMandrake.LeaningScrub
   {
    string[] parts=(request??"").Split(';'),head=parts[0].Split(',');
    if(parts.Length!=2||head.Length!=3||!int.TryParse(head[1],out int events)||!int.TryParse(head[2],out int objects))return "FAIL capture,eventLimit,objectLimit;role=ThingID,...";
-   if(RM_StallFormsObservation.Active?.Core.Active==true)return "FAIL observation already active";
+   if(RM_StallFormsObservation.Live())return "FAIL observation already active";
    if(!Core.Begin(head[0],events,objects))return "FAIL invalid observation bounds";
    Roles.Clear();Reloads=0;HuntAttacks=0;HuntAttempts=0;HuntPasses=0;RipplePasses=0;
    foreach(string pair in parts[1].Split(','))
@@ -207,7 +207,11 @@ namespace RimMandrake.LeaningScrub
   [ThreadStatic] private static int huntDepth,sleeperDepth,pawnDepth,scratchDepth,smotherDepth;
   public static string Begin(string request)=>Find.CurrentMap==null?"FAIL no current map":Find.CurrentMap.GetComponent<RM_MapComponent_StallFormsObservation>().Begin(request);
   public static string Read()=>Find.CurrentMap==null?"FAIL no current map":Find.CurrentMap.GetComponent<RM_MapComponent_StallFormsObservation>().Read();
-  public static string Stop(){if(Find.CurrentMap==null)return "FAIL no current map";var c=Find.CurrentMap.GetComponent<RM_MapComponent_StallFormsObservation>();c.Core.Stop();if(Active==c)Active=null;return c.Read();}
+  // An observation of a map that is not in this game cannot be active. A load while a capture ran (a baseline
+  // restore, a stopped run) leaves the static on the discarded game's component, which no Stop of a current map
+  // reaches; without this every later Begin of the game process refused (Steve3 2026-12-15, runway after sweetline).
+  public static bool Live(){if(Active==null)return false;if(Find.Maps==null||!Find.Maps.Contains(Active.ObservedMap)){Active=null;return false;}return Active.Core.Active;}
+  public static string Stop(){if(Find.CurrentMap==null)return "FAIL no current map";var c=Find.CurrentMap.GetComponent<RM_MapComponent_StallFormsObservation>();c.Core.Stop();if(Active==c)Active=null;Live();return c.Read();}
   public static string Json(object value)
   {
    return RM_ObservationJsonKernel.Json(value);
