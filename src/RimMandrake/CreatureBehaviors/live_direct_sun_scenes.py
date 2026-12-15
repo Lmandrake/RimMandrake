@@ -546,17 +546,23 @@ def saves_named(s, stem):
         at = nxt
 
 
-def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_air=None, hottest=False):
+def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_air=None, hottest=False, prep=None):
     """The scene's test map of `biome` on a tile whose E lies in band (and whose yearly air temperature is at most
     max_air, when given), made current: its standing map when the scene runs by its own entry point (STANDING above),
-    else a fresh generated one. -> map_info."""
+    else a fresh generated one. prep(s): the map's own preparation (a condition and its lerp), run once on a fresh map
+    after its sky is held Clear; the standing map holds it done. -> map_info."""
     scene = _scene_of_stack() if STANDING["on"] and not KEEP_TILES else None
     if scene is None:
-        return fresh_map_at(s, band, biome, hilliness, avoid, max_air, min_air, hottest)
+        mi = fresh_map_at(s, band, biome, hilliness, avoid, max_air, min_air, hottest)
+        if prep is not None:
+            looked(A.hold_sky_clear, s, biome)
+            prep(s)
+        return mi
     if STANDING["scene"] != scene:
         STANDING.update(scene=scene, n=0)
     STANDING["n"] += 1
-    stem = standing_stem(scene, STANDING["n"], [band, biome, hilliness, sorted(avoid), max_air, min_air, hottest])
+    stem = standing_stem(scene, STANDING["n"], [band, biome, hilliness, sorted(avoid), max_air, min_air, hottest,
+                                                getattr(prep, "__name__", None)])
     have = sorted(saves_named(s, stem))
     if have:
         name = have[-1]
@@ -578,6 +584,8 @@ def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_air=Non
         return mi
     mi = fresh_map_at(s, band, biome, hilliness, avoid, max_air, min_air, hottest)
     looked(A.hold_sky_clear, s, scene)
+    if prep is not None:
+        prep(s)
     name = "%s%s" % (stem, mi.get("tile"))
     r = call(s, "rimworld/save_game", saveName=name)
     need(r.get("success"), "the standing map %s could not be saved: %s" % (name, json.dumps(r)[:200]))
@@ -1850,6 +1858,18 @@ if Suite is not None:
 
     # ---- scene_sun_by_height (sc_sun_by_height) ----
 
+    HEAT_STEP = 250     # vanilla HediffGiver_Heat adds at least 0.000375 a 60-tick interval: 0.01 within 1,600 ticks
+    HEAT_CAP = 3000     # danger: an open colonist the sun never strikes would hold the scene; twice that 1,600
+
+    def cold_snap_settled(s):
+        """A Cold Snap (vanilla, -20 C air, no sky change) and its 12,000-tick lerp: no tile under a high sun has a
+        yearly air under 10 C on this planet, and over the Heatstroke wait the day's swing took the 35 C roofed air past
+        the safe line (roofed Heatstroke 0.024, visit 1); the Cold Snap keeps the roofed control in safe air, the sun
+        untouched. On the standing map it is done once, at its making."""
+        c = call(s, "jawa/game_condition", action="start", condition="ColdSnap", durationTicks=30000)
+        need(c.get("success"), "the Cold Snap did not take: %s" % json.dumps(c)[:200])
+        looked(A.advance, s, 12500)   # advance-for: vanilla's Cold Snap lerps its -20 C in over 12000 ticks
+
     @suite.chain("scene_sun_by_height", tick_cap=80000)
     def scene_sun_by_height(t):
         s = bind(t)
@@ -1864,18 +1884,15 @@ if Suite is not None:
                 # strike: on a 29 C tile the roofed colonist felt 36.4 C of air and took Heatstroke itself (visit 1)
                 # the cold map is an IceSheet painted on a mid-sun tile; the tile keeps its own air (29.8 C, visit 1), so
                 # the coolest tiles are asked for and the Cold Snap below takes the air under 0 C
-                map_at(s, band, biome, max_air={"hot_high": 20.0, "cold": -10.0}.get(tag))
-                looked(A.hold_sky_clear, s, tag)
-                if tag in ("hot_high", "cold"):
-                    # no tile under a high sun has a yearly air under 10 C on this planet, and over the 6000-tick wait the
-                    # day's swing took the 35 C roofed air past the safe line (roofed Heatstroke 0.024, visit 1): a Cold
-                    # Snap (vanilla, -20 C air, no sky change) keeps the roofed control in safe air; the sun is untouched
-                    c = call(s, "jawa/game_condition", action="start", condition="ColdSnap", durationTicks=30000)
+                map_at(s, band, biome, max_air={"hot_high": 20.0, "cold": -10.0}.get(tag),
+                       prep=cold_snap_settled if tag in ("hot_high", "cold") else None)
+                if tag == "low":
+                    looked(A.hold_sky_clear, s, tag)
+                else:   # map_at held the sky before the Cold Snap; a second hold would end the snap (not permanent)
                     w = call(s, "jawa/weather_get")
-                    need(c.get("success") and "ColdSnap" in [x.get("def") for x in w.get("conditions") or []]
+                    need("ColdSnap" in [x.get("def") for x in w.get("conditions") or []]
                          and (w.get("weather") or {}).get("current") == "Clear",
-                         "%s: the Cold Snap did not take, or the sky left Clear: %s" % (tag, json.dumps(w)[:200]))
-                    looked(A.advance, s, 12500)   # vanilla's Cold Snap lerps its -20 C in over 12000 ticks
+                         "%s: the Cold Snap does not stand, or the sky left Clear: %s" % (tag, json.dumps(w)[:200]))
                 e, _ = assert_fixed_sun(s, band)
                 mi = call(s, "jawa/map_info")
                 cx, cz = site(s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
@@ -1905,8 +1922,15 @@ if Suite is not None:
                     fail("%s: felt temp diff %.2f C does not match offset %.2f C" % (tag, f_open - f_roof, o_open))
                 st[tag] = {"E": e, "open": o_open, "p_open": p_open, "p_roof": p_roof}
                 if tag == "hot_high":
-                    looked(A.advance, s, 6000)
-                    h_open, h_roof = hediff_sev(s, p_open, "Heatstroke"), hediff_sev(s, p_roof, "Heatstroke")
+                    # until the open colonist carries Heatstroke past the claim's line, in steps of 250 ticks, at most
+                    # HEAT_CAP: the old flat 6,000 ticks read open 0.188 (the line is 0.01, crossed in about 320 ticks;
+                    # Steve2 2026-12-14), and a long wait let the day's own heat reach the control (FAIL 1 in 9, ArchBig)
+                    h_open = h_roof = None
+                    for _ in range(HEAT_CAP // HEAT_STEP):
+                        looked(A.advance, s, HEAT_STEP)
+                        h_open, h_roof = hediff_sev(s, p_open, "Heatstroke"), hediff_sev(s, p_roof, "Heatstroke")
+                        if h_open is None or h_roof is None or h_open > 0.01:
+                            break
                     need(h_open is not None and h_roof is not None, "Heatstroke unreadable on hot map")
                     t._record("hot Heatstroke open %.3f roof %.3f" % (h_open, h_roof), [h_open, h_roof])
                     if not (h_open > 0.01 and h_roof <= 0.001):
