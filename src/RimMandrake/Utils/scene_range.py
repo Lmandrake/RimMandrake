@@ -340,7 +340,7 @@ def cause_reading(driver, exc=None):
     out = {}
     if exc is not None:
         frames = traceback.format_exception(type(exc), exc, exc.__traceback__, limit=-3)
-        out['failure_text'] = ''.join(frames)[-1500:]
+        out['failure_text'] = ''.join(frames)       # whole: the last three frames and the exception's own text
     seen = getattr(driver, 'log_seen', None)
     try:
         snap = driver.snapshot()

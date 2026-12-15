@@ -157,19 +157,26 @@ def t_a_probe_is_logged():
     assert rows == [{"scene": "burn", "at": 77.0, "state": "PARTIAL", "faults": [], "game": "ArchBig"}], rows
 
 
-def main():
-    names = sorted(n for n in globals() if n.startswith("t_"))
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    only = argv[argv.index("--only") + 1] if "--only" in argv else None    # one test, for the page's tests file
+    tests = (t_each_range_fault_prints_as_it_happens,
+             t_each_phase_prints_a_step_line,
+             t_a_refusal_carries_its_cause_reading,
+             t_a_read_fault_carries_its_cause_reading,
+             t_a_full_pass_after_faults_needs_a_probe,
+             t_a_probe_is_logged)
     bad = 0
-    for n in names:
+    for fn in tests:
+        if only and fn.__name__ != only:
+            continue
         try:
-            globals()[n]()
-            print("ok   " + n)
+            fn()
+            print("ok   " + fn.__name__)
         except Exception as exc:  # noqa: BLE001
             bad += 1
-            import traceback
-            print("FAIL %s: %s: %s" % (n, type(exc).__name__, exc))
-            traceback.print_exc(limit=3)
-    print("%d of %d failed" % (bad, len(names)) if bad else "all %d passed" % len(names))
+            print("FAIL %s: %s: %s" % (fn.__name__, type(exc).__name__, exc))
+    print("%d failed" % bad if bad else "all passed")
     return 1 if bad else 0
 
 

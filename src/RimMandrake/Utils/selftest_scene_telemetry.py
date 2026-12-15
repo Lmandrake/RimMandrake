@@ -236,17 +236,96 @@ def t_the_look_finds_the_scene_record():
     assert ST.for_look(4242, "sc_test", 5000.0)["match"] == "none"
 
 
-def main():
-    names = sorted(n for n in globals() if n.startswith("t_"))
+# ---- the page's other promises: each runs in its own test file, in its own process (each file sets its own stores)
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+# budget: danger=a sibling test that hangs holds the selftest run with no end; ends no work: each runs in about 1 s
+SIBLING_S = 600
+
+
+def _sibling(rel, name):
+    import subprocess
+    r = subprocess.run([sys.executable, os.path.join(REPO, rel), "--only", name], capture_output=True, text=True,
+                       timeout=SIBLING_S)
+    assert r.returncode == 0 and ("ok   " + name in r.stdout or "  ok" in r.stdout), (r.returncode, r.stdout[-1500:], r.stderr[-800:])  # cut-ok: a failing test's tail; run the file for the whole
+
+
+def t_each_range_fault_prints_as_it_happens():
+    _sibling("src/RimMandrake/Utils/selftest_range_fast_diagnosis.py", "t_each_range_fault_prints_as_it_happens")
+
+
+def t_each_phase_prints_a_step_line():
+    _sibling("src/RimMandrake/Utils/selftest_range_fast_diagnosis.py", "t_each_phase_prints_a_step_line")
+
+
+def t_a_refusal_carries_its_cause_reading():
+    _sibling("src/RimMandrake/Utils/selftest_range_fast_diagnosis.py", "t_a_refusal_carries_its_cause_reading")
+
+
+def t_a_full_pass_after_faults_needs_a_probe():
+    _sibling("src/RimMandrake/Utils/selftest_range_fast_diagnosis.py", "t_a_full_pass_after_faults_needs_a_probe")
+
+
+def t_an_independent_row_is_scored_after_a_failed_row():
+    _sibling("src/RimMandrake/Utils/modcheck/selftest_suite_independent_rows.py", "t_an_independent_row_is_scored_after_a_failed_row")
+
+
+def t_an_independent_row_stays_unmeasured_after_a_harness_fault():
+    _sibling("src/RimMandrake/Utils/modcheck/selftest_suite_independent_rows.py", "t_an_independent_row_stays_unmeasured_after_a_harness_fault")
+
+
+def t_the_live_packet_carries_the_telemetry_record():
+    _sibling("src/RimMandrake/rimflow/selftest_judge_fault_source.py", "t_the_live_packet_carries_the_telemetry_record")
+
+
+def t_a_live_refusal_names_its_fault_source():
+    _sibling("src/RimMandrake/rimflow/selftest_judge_fault_source.py", "t_a_live_refusal_names_its_fault_source")
+
+
+def t_a_mod_fault_against_a_test_fault_reading_names_the_fact():
+    _sibling("src/RimMandrake/rimflow/selftest_judge_fault_source.py", "t_a_mod_fault_against_a_test_fault_reading_names_the_fact")
+
+
+def t_a_test_fault_spends_no_trial():
+    _sibling("src/RimMandrake/rimflow/selftest_judge_fault_source.py", "t_a_test_fault_spends_no_trial")
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    only = argv[argv.index("--only") + 1] if "--only" in argv else None    # one test, for the page's tests file
+    tests = (t_each_call_lands_in_its_step,
+             t_paused_polling_time_is_measured,
+             t_reads_carry_their_pause_state,
+             t_a_failed_call_is_printed_at_once_and_recorded,
+             t_a_fault_is_printed_at_once_with_its_reason,
+             t_a_missing_staged_thing_is_a_staging_fault,
+             t_the_reading_tells_staging_from_mod,
+             t_the_record_is_written_by_the_program_once_per_run,
+             t_the_hook_never_raises,
+             t_the_mod_list_is_read_once_per_run,
+             t_the_store_is_bounded,
+             t_a_selftest_writes_no_record_to_the_default_store,
+             t_the_look_finds_the_scene_record,
+             t_each_range_fault_prints_as_it_happens,
+             t_each_phase_prints_a_step_line,
+             t_a_refusal_carries_its_cause_reading,
+             t_a_full_pass_after_faults_needs_a_probe,
+             t_an_independent_row_is_scored_after_a_failed_row,
+             t_an_independent_row_stays_unmeasured_after_a_harness_fault,
+             t_the_live_packet_carries_the_telemetry_record,
+             t_a_live_refusal_names_its_fault_source,
+             t_a_mod_fault_against_a_test_fault_reading_names_the_fact,
+             t_a_test_fault_spends_no_trial)
     bad = 0
-    for n in names:
+    for fn in tests:
+        if only and fn.__name__ != only:
+            continue
         try:
-            globals()[n]()
-            print("ok   " + n)
+            fn()
+            print("ok   " + fn.__name__)
         except Exception as exc:  # noqa: BLE001
             bad += 1
-            print("FAIL %s: %s: %s" % (n, type(exc).__name__, exc))
-    print("%d of %d failed" % (bad, len(names)) if bad else "all %d passed" % len(names))
+            print("FAIL %s: %s: %s" % (fn.__name__, type(exc).__name__, exc))
+    print("%d failed" % bad if bad else "all passed")
     return 1 if bad else 0
 
 

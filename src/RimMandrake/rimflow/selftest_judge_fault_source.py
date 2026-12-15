@@ -142,17 +142,24 @@ def t_a_test_fault_spends_no_trial():
     assert JB.fault_source_effect([refusal()], False) == {}
 
 
-def main():
-    names = sorted(n for n in globals() if n.startswith("t_"))
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    only = argv[argv.index("--only") + 1] if "--only" in argv else None    # one test, for the page's tests file
+    tests = (t_the_live_packet_carries_the_telemetry_record,
+             t_a_live_refusal_names_its_fault_source,
+             t_a_mod_fault_against_a_test_fault_reading_names_the_fact,
+             t_a_test_fault_spends_no_trial)
     bad = 0
-    for n in names:
+    for fn in tests:
+        if only and fn.__name__ != only:
+            continue
         try:
-            globals()[n]()
-            print("ok   " + n)
+            fn()
+            print("ok   " + fn.__name__)
         except Exception as exc:  # noqa: BLE001
             bad += 1
-            print("FAIL %s: %s: %s" % (n, type(exc).__name__, exc))
-    print("%d of %d failed" % (bad, len(names)) if bad else "all %d passed" % len(names))
+            print("FAIL %s: %s: %s" % (fn.__name__, type(exc).__name__, exc))
+    print("%d failed" % bad if bad else "all passed")
     return 1 if bad else 0
 
 

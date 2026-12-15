@@ -199,9 +199,10 @@ class Run(object):
         if exc is not None:
             text = "%s: %s" % (type(exc).__name__, exc)
             outcome = "timeout" if any(w in text.lower() for w in FAIL_WORDS) or "Timeout" in type(exc).__name__ else "error"
-            why = text[:300]
+            why = text
         elif isinstance(d, dict) and d.get("success") is False:
-            outcome, why = "refused", str(d.get("message") or d.get("error") or d.get("refused") or d.get("why") or d)[:300]
+            said = d.get("message") or d.get("error") or d.get("refused") or d.get("why")
+            outcome, why = "refused", str(said) if said else json.dumps(d, default=str)[:300]  # cut-ok: a reply with no reason field: its shape is the reading; bridge_calls.jsonl keeps the call
         tick, adv, paused, speed = _tick_pause(tool, params, d if isinstance(d, dict) else {})
         if outcome != "ok" and tool not in CLOCK_TOOLS:
             adv = None
@@ -223,14 +224,14 @@ class Run(object):
     def fault(self, reason, klass, reading=None, say=True):
         """say=False: the caller printed the fault line itself (scene_range._record_fault)."""
         klass = klass if klass in FAULT_CLASSES else "HARNESS"
-        row = {"at_s": round(_now() - self.started, 3), "class": klass, "why": str(reason)[:600]}
+        row = {"at_s": round(_now() - self.started, 3), "class": klass, "why": str(reason)}
         if reading is not None:
             row["reading"] = reading
         self.faults.append(row)
         # rule 1: the fault and its reason are printed when they happen, never only with the record at the end
         if say:
             _say("FAULT %s | %s at +%.1fs: %s%s" % (self.scene, klass, row["at_s"], row["why"],
-                                                     (" | reading: " + json.dumps(reading, default=str)[:400]) if reading is not None else ""))
+                                                     (" | reading: " + json.dumps(reading, default=str)[:400]) if reading is not None else ""))  # cut-ok: a printed line; the record keeps the reading whole
         return row
 
     # ---- the record
@@ -292,7 +293,7 @@ class Run(object):
             "speeds": self.speeds[:50],
             "paused_polling_s": round(paused_s, 3), "running_s": round(running_s, 3), "unknown_pause_s": round(unknown_s, 3),
             "reads_by_pause": reads,
-            "calls": len(self.calls), "calls_failed": failed[:100], "calls_failed_total": len(failed),
+            "calls": len(self.calls), "calls_failed": failed[:100], "calls_failed_total": len(failed),  # cut-ok: the first 100 rows and the count; bridge_calls.jsonl keeps every call
             "staged": self.staged,
             "site": site if site is not None else {"state": "UNREAD", "why": "no port"},
             "hunger": {"state": "UNREAD", "why": "the site census holds no needs"},
@@ -415,8 +416,8 @@ def _log_window(path, start):
             f.seek(max(start, size - LOG_READ_MAX))
             text = f.read().decode("utf-8", "replace")
         lines = [ln for ln in text.splitlines() if ERROR_LINE.search(ln) and not SKIP_LINE.search(ln)]
-        return {"state": "READ", "count": len(lines), "first": [ln[:300] for ln in lines[:10]], "bytes": size - start,
-                "cut": cut}
+        return {"state": "READ", "count": len(lines), "first": [ln[:300] for ln in lines[:10]], "bytes": size - start,  # cut-ok: a pointer view; the lines stand whole in Player.log at `path`
+                "cut": cut, "path": path, "from_byte": start}
     except OSError as exc:
         return {"state": "UNREAD", "why": "%s: %s" % (type(exc).__name__, exc)}
 
@@ -441,7 +442,7 @@ def _implicit_name():
     if named:
         return named
     script = os.path.basename(sys.argv[0]) if sys.argv else "process"
-    return " ".join([script] + [a for a in sys.argv[1:5]])[:160]
+    return " ".join([script] + [a for a in sys.argv[1:5]])[:160]  # cut-ok: a run's display name; the record keeps argv
 
 
 MODS_TOOL = "rimworld/get_mod_configuration_status"
@@ -461,7 +462,7 @@ def _read_mods(client):
     try:
         client.call(MODS_TOOL, {})
     except Exception as exc:  # noqa: BLE001 - an unread list is UNREAD in the record, never a crash
-        run.mods = {"state": "UNREAD", "why": "%s: %s" % (type(exc).__name__, str(exc)[:200])}
+        run.mods = {"state": "UNREAD", "why": "%s: %s" % (type(exc).__name__, exc)}
     finally:
         _IN_MODS_READ[0] = False
     if run.mods is None:
@@ -508,7 +509,7 @@ def check_staged(call, rows):
         out = _reply(call("jawa/list_things", rect=rect, limit=100000))
         things = out.get("things") if isinstance(out, dict) else None
         if not isinstance(things, list):
-            raise ValueError("no things list in the reply: %s" % str(out)[:200])
+            raise ValueError("no things list in the reply: %s" % str(out)[:200])  # cut-ok: an error line; the call is in bridge_calls.jsonl
     except Exception as exc:  # noqa: BLE001 - a census that cannot be read is no finding about the staging
         for r in rows:
             r.update(found=None, why="the cell census could not be read: %s: %s" % (type(exc).__name__, exc))

@@ -102,10 +102,18 @@ def t_the_declaration_probe_takes_the_flag():
     check("components_declared walks an independent row", len(s.components_declared()) == 2)
 
 
-def main():
-    for n in sorted(k for k in globals() if k.startswith("t_")):
-        print(n)
-        globals()[n]()
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    only = argv[argv.index("--only") + 1] if "--only" in argv else None    # one test, for the page's tests file
+    tests = (t_an_independent_row_is_scored_after_a_failed_row,
+             t_an_independent_row_stays_unmeasured_after_a_harness_fault,
+             t_without_the_flag_nothing_changes,
+             t_the_declaration_probe_takes_the_flag)
+    for fn in tests:
+        if only and fn.__name__ != only:
+            continue
+        print(fn.__name__)
+        fn()
     print("FAIL: %s" % FAILURES if FAILURES else "all passed")
     return 1 if FAILURES else 0
 

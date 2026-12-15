@@ -402,7 +402,7 @@ def unprobed(last, probes):
         newest = max(mine, key=lambda p: p['at'])
         if newest.get('state') != 'PARTIAL' or newest.get('faults'):
             out.append('%s: its newest probe still faults (%s): %s' % (scene, newest.get('state'),
-                                                                      '; '.join(newest.get('faults') or [])[:300]))
+                                                                      '; '.join(newest.get('faults') or [])[:300]))  # cut-ok: a refusal line read once; probes.jsonl keeps the faults whole
     return out
 
 
