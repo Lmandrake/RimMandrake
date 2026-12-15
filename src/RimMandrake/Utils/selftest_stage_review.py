@@ -125,6 +125,9 @@ def t_unread_hour_is_not_midday():
     check(refuses(S.daylight, FakeRB(hour_fault={"success": False, "message": "No current map."})), name + ": a failed read raises")
     check(refuses(S.daylight, FakeRB(hour_fault={"success": True, "ticksGame": 5})), name + ": a reply with no hour raises")
     check(refuses(S.daylight, FakeRB(hour=18, clock_stuck=True)), name + ": a jump that reports success and moves nothing raises")
+    rb = FakeRB(hour=12.45, clock_stuck=True)
+    stopped = refuses(run_main, rb, "--daylight", "--weather", "Fog", "--settle", "4000", "--shot", "s")
+    check(stopped and not rb.shots, "%s: a stuck clock just past the settle cutoff stops before capture %r" % (name, rb.shots))
 
 
 def t_clear_chunks_takes_chunks_only():

@@ -349,11 +349,13 @@ def daylight(rb, ticks_after=0):
                                         "why": "stage_review --daylight: %.1f h to %.1f h for a still shot" % (hour, target)})
     if not r.get("success"):
         raise RuntimeError("time_set_ticks refused the jump to %.1f h: %s" % (target, r.get("message")))
-    got, tick = local_hour(rb)
-    if not DAY_FROM <= got <= last + 0.1:
+    got, new_tick = local_hour(rb)
+    if new_tick <= tick:
+        raise RuntimeError("the clock did not advance after the jump: %d -> %d" % (tick, new_tick))
+    if not DAY_FROM <= got <= last:
         raise RuntimeError("the clock was jumped to %.1f h, but the map reads %.1f h" % (target, got))
     print("  daylight: %.1f h -> %.1f h (jumped %d ticks; time-dated filth and ash aged by that)" % (hour, got, jump))
-    return tick
+    return new_tick
 
 
 def settle_weather(rb, weather, ticks):
