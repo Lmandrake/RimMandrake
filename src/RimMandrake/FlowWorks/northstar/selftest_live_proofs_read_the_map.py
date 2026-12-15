@@ -20,6 +20,7 @@ import importlib.util
 import math
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -38,7 +39,41 @@ SHEET = 'RimMandrake.FlowWorks.Sheet.RM_SheetSettings'
 SWITCHES = {MACH: ['fountainEnabled', 'fountainMotionEnabled', 'tankGaugeEnabled'], SHEET: ['rainCollectionEnabled'],
             'RimMandrake.FlowWorks.Sprinklers.RM_SprinklerSettings': ['sprinklersEnabled', 'vfeSprinklerAdapterEnabled']}
 FREEZE = {'Water': 0.0, 'Chemfuel': -40.0, 'Slime': -5.0, 'Tar': -15.0}
-WORKS = {'RM_PumpingStation': (3, 3, False), 'RM_DetoxWorks': (3, 3, False), 'RM_DesalPlant': (4, 3, True), 'RM_TarRefinery': (2, 4, True)}
+WORK_BASES = ('RM_PumpingStation', 'RM_DetoxWorks', 'RM_DesalPlant', 'RM_TarRefinery')
+WORK_GRADES = ('Wrecked', 'Kludged', 'Repaired')
+
+
+def _load_work_def_sizes(folder=HERE.parent / 'Defs/Machinery'):
+    """{defName: (w, h)} for the four liquid works from Defs/Machinery/*.xml, inheriting <size> via Name/ParentName."""
+    by_name, defs = {}, []
+    for f in sorted(Path(folder).glob('*.xml')):
+        for el in ET.parse(f).getroot().iter('ThingDef'):
+            sz = el.findtext('size')
+            rec = {'parent': el.get('ParentName'), 'size': sz.strip() if sz else None, 'defName': el.findtext('defName')}
+            if el.get('Name'):
+                by_name[el.get('Name')] = rec
+            if rec['defName']:
+                defs.append(rec)
+    out = {}
+    for rec in defs:
+        r, visited = rec, set()
+        while r and not r['size']:
+            parent = r['parent']
+            if not parent or parent in visited:
+                r = None
+                break
+            visited.add(parent)
+            r = by_name.get(parent)
+        if r and r['size']:
+            nums = re.findall(r'\d+', r['size'])
+            if len(nums) >= 2:
+                out[rec['defName']] = (int(nums[0]), int(nums[1]))
+    missing = [f'{b}_{g}' for b in WORK_BASES for g in WORK_GRADES if f'{b}_{g}' not in out]
+    assert not missing, 'missing work ThingDef sizes under %s: %s' % (folder, missing)
+    return out
+
+
+WORK_DEF_SIZES = _load_work_def_sizes()
 
 
 def wall(drop):             # RM_PitLookMath.WallHeightForDrop / SideWidthForDrop / FloorShadeForDepth, copied
@@ -142,8 +177,9 @@ class World:
 
     # ---- the staged map
     def build(self, name, x, z, rot, wipe):
-        base = name.rsplit('_', 1)[0] if name.rsplit('_', 1)[-1] in ('Wrecked', 'Kludged', 'Repaired') else None
-        w, h, _rot = WORKS[base] if base in WORKS else (1, 1, False)
+        head, sep, tail = name.rpartition('_')
+        base = head if sep and tail in WORK_GRADES and head in WORK_BASES else None
+        w, h = WORK_DEF_SIZES[name] if base else (1, 1)
         if self.fault == 'WRONG_SIZE' and base == 'RM_TarRefinery':
             w, h = 3, 3
         if rot % 2:
