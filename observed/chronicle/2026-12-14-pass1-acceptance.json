@@ -1,8 +1,8 @@
 {
   "ticket": "RIMMANDRAKE_RENDER_CHRONICLE_PASS_ONE_REST_HE_LIKED_THE_EXAMPLE",
-  "measured_at": "2026-12-15T04:30:13.632689-08:00",
+  "measured_at": "2026-12-15T04:49:17.345051-08:00",
   "red_ref": "0f2399afcc43a30a9f08ea308c632685aece1b97",
-  "green_ref": "1982890dbe5b727b72fe84bb4e0380abcbb2b0a2",
+  "green_ref": "ea3e5598c1d5ad73ebad59a73a45754ec96c6880",
   "images": [
     {
       "span": "01",
@@ -184,6 +184,6 @@
     "scan_clone_missing": 59
   },
   "historical_red": "PASS: all five required span folders absent",
-  "verified_by_job": "2ac7069e6c814753924a5536e2786ae2",
+  "verified_by_job": "352573af6612427aa7e940f0caa5ce59",
   "scope": "Delivery, image integrity and separate-session provenance; artistic quality and owner approval are untested."
 }
