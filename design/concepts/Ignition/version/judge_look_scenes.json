@@ -912,13 +912,23 @@
       ],
       "declared": [
         {
-          "kind": "fogged",
-          "def": "Fingerspike",
-          "why": "two fleshbeasts held unspawned in the fog of the stage save near cell 28,125, far from the ember stations; jawa/list_pawns finds no pawn to remove, and a paused look cannot meet them"
+          "kind": "hostile",
+          "faction": "Entities",
+          "why": "a fleshbeast assault lord of the stage save with two Fingerspikes held unspawned in the fog near cell 28,125, far from the ember stations; jawa/list_pawns finds no pawn to remove, and a paused look cannot meet them"
         },
         {
           "kind": "fire",
           "why": "the scene stages burning on purpose: the campfires, torch lamp and brazier, the ember-lit grass and the muffalo set alight are what the judge reads"
+        },
+        {
+          "kind": "condition",
+          "def": "WeatherController",
+          "why": "the calm profile armed for the look holds each map's weather Clear, so no rain puts out the staged fires"
+        },
+        {
+          "kind": "threat",
+          "faction": "Insect",
+          "why": "the stage save's insect hive and egg sac stand on its settlement map (map 0, near cell 180,200), not on the station's map, so they cannot reach the ember stations; destroy_batch acts only on the current map"
         }
       ]
     }
