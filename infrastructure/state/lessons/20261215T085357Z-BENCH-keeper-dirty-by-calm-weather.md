@@ -1,0 +1,3 @@
+keeper_check reads a scene save made on the calm test site (test_site_saves calm, JawaBenchCalm) DIRTY by the site's own WeatherController Clear-weather condition, not by anything the scene did: 27 of 31 GSS sitting saves read DIRTY for it alone (2026-12-15). Declare it in the mod's keeper_contracts.json (kind condition, def WeatherController, with its why); a contract that leaves it out marks every calm-site save DIRTY and hides the saves that are truly dirty (mechs, fleshbeasts).
+item: RIMMANDRAKE_REPAIR_SHORTEN_AND_CHECK_EVERY_LIVE_TEST_OF_5
+home: design/specs/2026-12-14-keeper-check/boundary.md
