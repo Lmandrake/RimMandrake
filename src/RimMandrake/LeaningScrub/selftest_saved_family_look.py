@@ -134,6 +134,16 @@ class Family(unittest.TestCase):
             self.assertEqual(row['observations'],{'native':{'original_actual_count':2}})
             for cap in row['captures']:self.assertTrue(Path(cap['path']).is_file())
             self.assertNotIn('rimworld/load_game_ready',[t for t,a in h.native.calls])
+    def test_declared_breaches_reach_the_look_contract(self):
+        # judge_look_scenes.json declared the scene's own forced weather, and the quiet reading still refused it:
+        # bind_frame dropped `declared` (LeaningScrub walk, Steve3, 2026-12-15).
+        frame=copy.deepcopy(FRAME);frame['declared']=[dict(kind='condition',why='the scene forces its own weather')]
+        frame['declared'][0]['def']='WeatherController'
+        with harness(frame) as h:
+            guard=h.make()
+            self.assertEqual(guard.binding['contract'].get('declared'),frame['declared'])
+        bad=copy.deepcopy(FRAME);bad['declared']=[dict(kind='condition',why='x')]
+        with harness(bad) as h,self.assertRaises(Exception):h.make()
     def test_requires_sealed_original_before_handoff_and_records_refusal_honestly(self):
         with harness() as h:
             guard=h.make();guard.capture('before',{'native':{'source':'fixture'}});actions=[]
@@ -316,7 +326,7 @@ class Family(unittest.TestCase):
 
 def t_published_frame_scope():
     t=Family();t.test_requires_published_original_station_frame();t.test_actual_check_ids_and_retained_range_entry_are_required();t.test_closed_gate_refuses_before_any_native_or_judge();t.test_existing_composed_identity_or_scope_refusal_is_not_bypassed()
-    t.test_read_inside_the_rehearse_that_makes_the_standing_save_is_not_refused_for_its_absence()
+    t.test_read_inside_the_rehearse_that_makes_the_standing_save_is_not_refused_for_its_absence();t.test_declared_breaches_reach_the_look_contract()
 
 def t_original_native_epoch():
     t=Family();t.test_exact_native_maps_original_rects_and_subjects_captured_without_clock();t.test_no_reload_rearm_restart_or_changed_original_even_when_ticks_identical();t.test_truncated_swapped_moved_native_original_or_clock_never_supplies_capture();t.test_capture_cancel_restores_map_or_preserves_visible_restore_failure();t.test_complete_flag_without_native_pose_and_identity_fields_refuses()

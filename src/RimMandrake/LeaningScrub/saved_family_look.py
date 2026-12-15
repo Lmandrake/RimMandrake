@@ -101,6 +101,11 @@ def bind_frame(entry,staged):
     contract=dict(bars=list(entry['bars']),capture_with=entry.get('capture_with','screen'),captures={name:s['rect'] for name,s in stations.items()},state_reads=['map']+list(stations))
     if 'ppc' in entry:
         need(type(entry['ppc']) is int and entry['ppc']>0,'committed measured pixels/cell absent');contract['ppc']=entry['ppc']
+    if entry.get('declared'):
+        # what the scene itself puts on the site (its own forced weather): the quiet reading excuses only these
+        import site_watch as SW
+        faults=SW.check_declared(entry['declared']);need(not faults,'bad declared breach: '+'; '.join(faults))
+        contract['declared']=copy.deepcopy(entry['declared'])
     need(contract['capture_with']=='screen','saved-family capture uses actual native screen renderer')
     return dict(stations=stations,states=copy.deepcopy(states),contract=contract,settings_types=types,checks=checks,range_scene=scene)
 
