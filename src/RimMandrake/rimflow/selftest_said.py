@@ -149,7 +149,8 @@ def t_hook_text_and_restart_prompts_are_not_captured():
                    SR.FIRST_PROMPTS[0].replace("{seat}", "BENCH").replace("{why}", "quiet").replace("{gen}", "3"),
                    "wake. Fresh CONDUCTOR window from a fleet launch, boot or account switch: nobody typed this. Run "
                    "python3 src/RimMandrake/rimflow/seat_restart.py wake --seat CONDUCTOR once (an older text)",
-                   "Ring (%s): the pipe stopped" % SR.RING_MARK]
+                   "Ring (%s): the pipe stopped" % SR.RING_MARK,
+                   '<cross-session-message from-name="%s">poke</cross-session-message>' % SR.MACHINE_PEER]
         for m in machine:
             hook(box, m)
         hook(box, ORDER, env=box.window(RM_SAID_NO_LAND="1", RM_ROLE_UNIT="rm-detached-x"))   # a launched run
@@ -298,13 +299,16 @@ def t_a_queued_message_is_captured_at_the_reply_end():
                  "attachment": {"type": "queued_command", "commandMode": "prompt", "origin": {"kind": "human"},
                                 "prompt": "And file the ash colour question as a ticket."}},
                 {"type": "user", "uuid": "u3", "sessionId": "sess-1", "timestamp": S.iso(now + 6),
-                 "origin": {"kind": "task-notification"}, "message": {"role": "user", "content": "<task-notification>x"}}]
+                 "origin": {"kind": "task-notification"}, "message": {"role": "user", "content": "<task-notification>x"}},
+                {"type": "user", "uuid": "u4", "sessionId": "sess-1", "timestamp": S.iso(now + 8), "promptSource": "typed",
+                 "origin": {"kind": "human"}, "message": {"role": "user", "content": "Keep the Pyrelands ash dry."}}]
         p = _transcript(box, recs)
         payload = json.dumps({"session_id": "sess-1", "transcript_path": p, "stop_hook_active": False})
         r = run([sys.executable, STOP], box.window(RM_SAID_NO_LAND="1"), payload)
         r2 = run([sys.executable, STOP], box.window(RM_SAID_NO_LAND="1"), payload)
         words = [e["words"] for e in box.spool_events() if e["ev"] == "said"]
-        good = r.returncode == 0 and r2.returncode == 0 and words == [ORDER, "And file the ash colour question as a ticket."]
+        want = [ORDER, "And file the ash colour question as a ticket.", "Keep the Pyrelands ash dry."]
+        good = r.returncode == 0 and r2.returncode == 0 and words == want
         return good, (words, r.stderr, r2.stderr)
 
 
@@ -343,14 +347,24 @@ def t_an_entry_bound_to_a_run_clears_only_when_its_result_reads_done():
 def t_a_closed_direct_line_clears_its_entry_with_its_outcome():
     with Box() as box:
         box.led({"seat": "BENCH", "event": "file", "id": "RIMMANDRAKE_SHOW_HIM_THE_GRASS", "kind": "direct",
-                 "title": "show", "for": "BENCH", "mark": "mine"})
+                 "title": "show", "for": "BENCH", "mark": "mine"},
+                {"seat": "BENCH", "event": "file", "id": "RIMMANDRAKE_FIX_GRASS_CODE", "kind": "direct",
+                 "title": "fix", "for": "BENCH", "mark": "mine"})
         before = _rows(box, "item:RIMMANDRAKE_SHOW_HIM_THE_GRASS")
+        e2 = entry(box, "Land the grass fix too.")
+        S._append(box.spool, [{"ev": "bind", "eid": e2["key"] + "-b", "key": e2["key"], "at": S.iso(),
+                               "to": ["item:RIMMANDRAKE_FIX_GRASS_CODE"]}])
         box.led({"seat": "BENCH", "event": "close", "id": "RIMMANDRAKE_SHOW_HIM_THE_GRASS", "sha": "abc1234def",
-                 "noCode": "told him at 6:10 PM PST, the grass regrew on the walk map", "reason": "direct line"})
-        after = S.entry_rows(S.events(), ledger_of(box))[0]
-        shown = "\n".join(S.row_lines(after))
-        good = before["state"] == "OPEN" and after["state"] == "DONE" and "the grass regrew on the walk map" in shown
-        return good, (before["state"], shown)
+                 "noCode": "told him at 6:10 PM PST, the grass regrew on the walk map", "reason": "direct line"},
+                {"seat": "BENCH", "event": "close", "id": "RIMMANDRAKE_FIX_GRASS_CODE", "sha": "def567890abc1234",
+                 "uncheckedLifted": True, "reason": "direct line: landed fix"})
+        rows = {r["key"]: r for r in S.entry_rows(S.events(), ledger_of(box))}
+        after, after2 = rows[before["key"]], rows[e2["key"]]
+        shown, shown2 = "\n".join(S.row_lines(after)), "\n".join(S.row_lines(after2))
+        good = (before["state"] == "OPEN" and after["state"] == "DONE"
+                and "the grass regrew on the walk map" in shown
+                and after2["state"] == "DONE" and "def567890abc" in shown2)
+        return good, (before["state"], shown, shown2)
 
 
 def t_a_filed_ticket_never_clears_an_entry():
@@ -372,16 +386,20 @@ def t_a_filed_ticket_never_clears_an_entry():
 def t_only_answered_and_noted_release_by_hand():
     with Box() as box:
         a, b, c = entry(box, "Is the pipeline healthy?"), entry(box, "Nice work today."), entry(box)
+        d, e = entry(box, "What time is the next walk?"), entry(box, "Which game is free?")
         r1 = said_cli(box, "noted", a["key"][:-1], b["key"], "--why", "a question and a remark: no act",
+                      extra={"RM_SAID_NO_LAND": "1"})
+        r2 = said_cli(box, "answered", d["key"], e["key"], "--why", "told him walk time and free game",
                       extra={"RM_SAID_NO_LAND": "1"})
         r_no = said_cli(box, "noted", c["key"], extra={"RM_SAID_NO_LAND": "1"})
         r_clear = said_cli(box, "clear", c["key"], extra={"RM_SAID_NO_LAND": "1"})
         rel = said_cli(box, "list", "--released")
         opn = said_cli(box, "list")
-        good = (r1.returncode == 0 and r_no.returncode != 0 and r_clear.returncode != 0
+        good = (r1.returncode == 0 and r2.returncode == 0 and r_no.returncode != 0 and r_clear.returncode != 0
                 and a["key"] in rel.stdout and b["key"] in rel.stdout and "no act" in rel.stdout
-                and c["key"] in opn.stdout and a["key"] not in opn.stdout)
-        return good, (r1.stdout + r1.stderr, r_no.stderr, rel.stdout, opn.stdout)
+                and d["key"] in rel.stdout and e["key"] in rel.stdout and "walk time and free game" in rel.stdout
+                and c["key"] in opn.stdout and a["key"] not in opn.stdout and d["key"] not in opn.stdout)
+        return good, (r1.stdout + r1.stderr, r2.stdout + r2.stderr, r_no.stderr, rel.stdout, opn.stdout)
 
 
 def t_bind_with_no_target_opens_a_direct_line_marked_mine():
@@ -450,12 +468,36 @@ def t_the_reply_end_prints_an_unbound_entry_then_holds_it():
 def t_a_wake_prints_every_open_entry_of_any_window():
     import seat_restart as SR
     with Box() as box:
-        old = entry(box, "An order the old window never bound.", session="old-window")
-        done = entry(box, "A question answered.", session="old-window")
-        S._append(box.spool, [{"ev": "answered", "eid": done["key"] + "-a", "key": done["key"], "at": S.iso()}])
-        lines = "\n".join(SR._wake_said_lines())
-        good = old["key"] in lines and "never bound" in lines and done["key"] not in lines
-        return good, lines
+        box.led({"seat": "BENCH", "event": "file", "id": "RIMMANDRAKE_WAKE_OPEN_DIRECT", "kind": "direct",
+                 "title": "open direct", "for": "BENCH", "mark": "mine"},
+                {"seat": "BENCH", "event": "file", "id": "RIMMANDRAKE_WAKE_WAIT_TICKET", "kind": "bug",
+                 "title": "wait ticket", "for": "BENCH"},
+                {"seat": "BENCH", "event": "file", "id": "RIMMANDRAKE_WAKE_DONE_DIRECT", "kind": "direct",
+                 "title": "done direct", "for": "BENCH", "mark": "mine"},
+                {"seat": "BENCH", "event": "close", "id": "RIMMANDRAKE_WAKE_DONE_DIRECT", "sha": "abc1234def",
+                 "noCode": "finished", "reason": "done"})
+        wait = entry(box, "Third order waiting on a ticket.", session="other-window", at="2026-12-14T22:00:00Z")
+        old = entry(box, "First order the old window never bound.", session="old-window", at="2026-12-14T20:00:00Z")
+        opn = entry(box, "Second order bound to a live direct line.", session="old-window", at="2026-12-14T21:00:00Z")
+        fin = entry(box, "Closed order.", session="old-window", at="2026-12-14T19:00:00Z")
+        rel = entry(box, "A question answered.", session="old-window", at="2026-12-14T19:30:00Z")
+        S._append(box.spool, [
+            {"ev": "bind", "eid": opn["key"] + "-b", "key": opn["key"], "at": S.iso(), "to": ["item:RIMMANDRAKE_WAKE_OPEN_DIRECT"]},
+            {"ev": "bind", "eid": wait["key"] + "-b", "key": wait["key"], "at": S.iso(), "to": ["item:RIMMANDRAKE_WAKE_WAIT_TICKET"]},
+            {"ev": "bind", "eid": fin["key"] + "-b", "key": fin["key"], "at": S.iso(), "to": ["item:RIMMANDRAKE_WAKE_DONE_DIRECT"]},
+            {"ev": "answered", "eid": rel["key"] + "-a", "key": rel["key"], "at": S.iso()}])
+        keep = (LM.EVENTS, LM.ITEMS, LM.CLOSED)
+        try:
+            LM.EVENTS, LM.ITEMS, LM.CLOSED = (box.ledger, os.path.join(box.d, "ledger", "items"),
+                                              os.path.join(box.d, "ledger", "items", "closed"))
+            lines = "\n".join(SR._wake_said_lines())
+        finally:
+            LM.EVENTS, LM.ITEMS, LM.CLOSED = keep
+        pos = [lines.find(k) for k in (old["key"], opn["key"], wait["key"])]
+        good = (all(p >= 0 for p in pos) and pos[0] < pos[1] < pos[2]
+                and "RIMMANDRAKE_WAKE_OPEN_DIRECT" in lines and "RIMMANDRAKE_WAKE_WAIT_TICKET" in lines
+                and fin["key"] not in lines and rel["key"] not in lines)
+        return good, (pos, lines)
 
 
 def t_the_list_for_him_is_plain_words():
