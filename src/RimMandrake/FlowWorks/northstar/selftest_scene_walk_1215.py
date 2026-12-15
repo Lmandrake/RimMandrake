@@ -10,6 +10,13 @@ Cases:
   raid_scene_stops_on_pause  sc_raid_finds_its_way loads nothing while raid tests are paused: raid_paused_why gives the
                              pause's words for the raid scene, None for a scene with no raid and None when the pause is
                              lifted. Planted: a refusal that always answers None turns the case red.
+  film_canal_inside_reach    sc_canal_film_crops fills its 4-notch canal so that, after a day's draw (930 dL a square
+                             measured, 0.1 notch; taken as 0.2), the water still stands within one notch of the ground,
+                             the film's reach line (RM_FilmMath.MaxDryWallDl, read from the C# source). Red on the old
+                             fill of 1.5 m, which started exactly on the line.
+  b4_access_alone            live_session --b4 access runs only B4's access generator (sc_ways_out); no flag runs all seven
+                             with the dehydration ride; an unknown name refuses. Red on the live_session.py of before
+                             2026-12-15 (no b4_wanted).
   v2_phases_alone            validation_v2 --phases X runs the preflight, the site paint and phase X only (sc_canal_fire's
                              claim X10), in suite order; no flag runs every phase; an unknown phase refuses. Red on the
                              validation_v2.py of before 2026-12-15 (no phases_to_run).
@@ -93,7 +100,34 @@ def case_v2_phases_alone():
     return ok, 'X->%s, none->%d phases, unknown refused=%s' % (one, len(every), refused)
 
 
-CASES = [case_works_approved_one_source, case_raid_scene_stops_on_pause, case_v2_phases_alone]
+def film_fill_ok(fill_m, notches=4, draw_notches=0.2):
+    src = (HERE.parent / 'Source/RM_FilmMath.cs').read_text(encoding='utf-8')
+    rule = re.search(r'MaxDryWallDl\s*=\s*RM_Volume\.UnitsPerLevel', src)
+    if not rule:
+        raise AssertionError('MaxDryWallDl is no longer one notch: re-read RM_FilmMath.ReachFor')
+    below = notches - fill_m / 0.5 + draw_notches          # notches of dry wall at the day's end
+    return below <= 1.0 and fill_m <= notches * 0.5
+
+
+def case_film_canal_inside_reach():
+    ok = film_fill_ok(C.FILM_CANAL_FILL_M) and not film_fill_ok(1.5)
+    return ok, 'fill %.2f m: inside reach %s; old 1.5 m: %s' % (C.FILM_CANAL_FILL_M, film_fill_ok(C.FILM_CANAL_FILL_M),
+                                                                 film_fill_ok(1.5))
+
+
+def case_b4_access_alone():
+    import live_session as LS
+    one, every = LS.b4_wanted('access'), LS.b4_wanted('')
+    try:
+        LS.b4_wanted('acess')
+        refused = False
+    except SystemExit:
+        refused = True
+    ok = one == {'access'} and every is None and refused and {n for n, _ in LS.SHARED_GENS} >= {'access'}
+    return ok, 'access->%s, none->%s, unknown refused=%s' % (one, every, refused)
+
+
+CASES = [case_works_approved_one_source, case_b4_access_alone, case_film_canal_inside_reach, case_raid_scene_stops_on_pause, case_v2_phases_alone]
 
 
 def main():

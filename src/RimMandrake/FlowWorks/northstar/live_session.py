@@ -1493,12 +1493,29 @@ SHARED_GENS = (("covers", g_cover_tiers), ("access", g_pit_access), ("digdepth",
                ("grenade", g_grenade), ("raillip", g_rail_lip))
 
 
+def b4_wanted(arg):
+    """--b4 NAMES -> the set of B4 generators to run, or None for all of them. One live check that owns one generator
+    runs it alone: sc_ways_out is the 'access' generator, and until 2026-12-15 it rode the whole shared clock of seven
+    (dehydration's 40 x 500-tick ride, the grenade's paired trials), whose own rows changed verdict between two runs of
+    one build (the scene sitting of 2026-12-14) while the access rows passed both. An unknown name refuses."""
+    names = {x.strip() for x in str(arg or "").split(",") if x.strip()}
+    if not names:
+        return None
+    known = {n for n, _ in SHARED_GENS} | {"ride"}
+    bad = sorted(names - known)
+    if bad:
+        raise SystemExit("live_session: unknown --b4 generator(s) %s; known: %s" % (bad, ",".join(sorted(known))))
+    return names
+
+
 def b4_shared(s):
     for n in SHARED:
         clear_zone(s, n)
     s.ride_stop = False
-    gens = {n: f(s) for n, f in SHARED_GENS}
-    gens["ride"] = g_dehydration_ride(s)
+    want = b4_wanted(getattr(s.args, "b4", ""))
+    gens = {n: f(s) for n, f in SHARED_GENS if want is None or n in want}
+    if want is None or "ride" in want:
+        gens["ride"] = g_dehydration_ride(s)
     done = {}
     s.b4_rows = {}
     res, spent = run_shared_with_stop(s, gens, done)
@@ -2662,6 +2679,8 @@ def main(argv=None):
     ap.add_argument("--list", action="store_true", help="print the catalog as JSON and exit")
     ap.add_argument("--only", default="")
     ap.add_argument("--skip", default="")
+    ap.add_argument("--site", default="", help="load this saved test site first (test_site_saves.py: calm, river, ...)")
+    ap.add_argument("--b4", default="", help="B4 runs only these shared generators (comma list, e.g. access); default all")
     ap.add_argument("--frame-budget-ms", type=float, default=150.0,
                     help="safe_advance main-thread ms per frame (tool default 40; 0 = Walk.ticks / clockgate path)")
     ap.add_argument("--player-log", default="", help="this load's Player.log copy (thirst T1/T7)")
@@ -2735,6 +2754,20 @@ def main(argv=None):
     import fw_walk_common as FC
     walk_args = argparse.Namespace(mock=a.mock, no_shots=True, mock_fail=None)
     s.w = FC.make_walk(walk_args, os.path.join(out_dir, "walk"))
+    if a.site and not a.mock:
+        # a saved, quiet test site instead of whatever map is loaded (the scene walk of 2026-12-15: a fresh quicktest map
+        # holds sleeping mechanoids and gives a verdict partly of the map's luck)
+        md = os.path.join(REPO, "src", "RimMandrake", "Utils", "modcheck")
+        if md not in sys.path:
+            sys.path.insert(0, md)
+        import test_site_saves as TSS
+        site = TSS.load_site(s.w.call, a.site)
+        s.env["site"] = {k: site.get(k) for k in ("save", "verified", "problems", "load_s", "ready_s")}
+        s.say("- saved site %s: %s" % (a.site, s.env["site"]))
+        if not site.get("verified"):
+            s.row("B0_site_loaded", "-", "-", "UNMEASURED", "SITE", s.env["site"], "B0")
+            s.save()
+            return 2
     t_start = time.time()
     if a.state:
         return run_state_chunk(s, sel, stamp, t_start)

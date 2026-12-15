@@ -3262,6 +3262,7 @@ FILM_BASE_PULSE_TICKS = 250          # RM_SheetMath.CropDelayBasePulseTicks: the
 FILM_DROWN_BASE = 120                # cropDrownPulses at its 250-tick base: the Mod Settings slider floor, half a day
 FILM_FLOOD_DL = 2000                 # 10 cm per pen square: past SheetUpDl (3 cm) with a day of soil soak (2 cm), drying and drink
                                      # (0.5 cm each) spent, about twice over (our own margin); "shallow" against a 50 cm cap
+FILM_CANAL_FILL_M = 2.0              # the canal's water: its 4-notch (2 m) cut full to the ground (see the staging)
 FILM_X = 3                           # the read column: 3 squares in from the canal's west end, 4 clear of the pen wall
 
 
@@ -3318,7 +3319,12 @@ def _canal_film_crops_run(S, V):
     S.setting('sheetOverflowEnabled', False, SHEET_SET)     # shipped default: the film is not overflow and needs no overflow
     S.setting('cropsDrownEnabled', True, SHEET_SET)         # shipped default
     S.setting('cropDrownPulses', FILM_DROWN_BASE, SHEET_SET)
-    S.dig(canal + dry, 4); S.fill(canal, 1.5, WATER)
+    # Filled to the brim (FILM_CANAL_FILL_M): since 5cf5a121c5 (2026-12-12) a canal whose water stands more than one notch
+    # (0.5 m) below the ground wets nothing (RM_FilmMath.ReachFor). The scene filled 1.5 m of a 2 m cut, exactly one notch
+    # down, so the first pulse's draw put the water past the line, the film stopped and the banks were dry a day later
+    # (FILM rows 0 dL, cause None; the ledger's ground take 11,144 dL; ArchBig 2026-12-15). A day's draw is about 930 dL a
+    # square, a tenth of a notch: a full canal stays inside the reach, and over half full, all day.
+    S.dig(canal + dry, 4); S.fill(canal, FILM_CANAL_FILL_M, WATER)
     S.call('jawa/spawn_batch', ops=';'.join('Wall:%d,%d' % q for q in walls), stuff='BlocksGranite')
     S.call('jawa/set_plants', ops='Plant_Potato:%d,%d,12,%d;Plant_Potato:%d,%d,12,3' % (x0, z0 + 1, FILM_FIELD_ROWS, x0, z0 + 7),
            density=1.0, growth=0.1)

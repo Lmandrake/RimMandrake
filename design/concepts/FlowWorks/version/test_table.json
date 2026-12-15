@@ -3786,7 +3786,7 @@
     "src/RimMandrake/FlowWorks/northstar/live_session.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\live_session.py  (entry g_pit_access; bridge held, minimal list)",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\live_session.py --only B0,B4 --b4 access --site calm --no-owner-save --out-dir <out dir>  (entry g_pit_access; B4 runs only its access generator on the calm saved site: 46-65 s and 1,030 ticks against 77 s and 11,000 ticks for all seven, same five B4_access rows, ArchBig 2026-12-15; bridge held, minimal list)",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
