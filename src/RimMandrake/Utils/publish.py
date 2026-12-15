@@ -3636,7 +3636,8 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
         unmeasured.update(blind)
     for t, o in sorted(blind.items()):
         said = [ln.strip() for ln in o.splitlines() if "COULD NOT LOOK" in ln or "UNMEASURED" in ln][:2]
-        print("WARNING: %s %s could not look: UNMEASURED, not refused (%s)" % (what, t, "; ".join(said)[:300]))
+        shown = "; ".join(said)[:300]   # cut-ok: a one-line display of the check's own words, never stored
+        print("WARNING: %s %s could not look: UNMEASURED, not refused (%s)" % (what, t, shown))
     for c, _rc, o, _t in res:   # a shadow check is shown, never refused
         if c.get("shadow") and not nightly:
             print("shadow %s %s: %s" % (what, c["test"], (o.strip().splitlines() or ["(no output)"])[-1]))
