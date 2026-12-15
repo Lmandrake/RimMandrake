@@ -905,14 +905,23 @@ def gate_order(c, mods, hand=None, env=None):
             raise Refused("an ordered fix is the Conductor window's or the owner's: %s gives none here; the order "
                           "travels with the launch: %s" % (own_unit(env) or "this seat", HAND_ORDER))
         return {"why": str(hand).strip(), "by": by, "mods": mods, "unit": None}
+    unit, order, covered = _own_order(c, env)
+    if not valid_order(order) or not mods or any(m not in covered for m in mods):
+        return None
+    return dict(order, mods=covered, unit=unit)
+
+
+def _own_order(c, env):
+    """-> (unit, the order of this run's admitted spec or None, the mods it covers). A spec that cannot be read
+    raises Unreadable: the gate stops and says so, never "no order"."""
     unit = own_unit(env)
     if not unit:
-        return None
+        return None, None, []
     row = c.execute("SELECT spec FROM runs WHERE unit=? AND state IN (%s) ORDER BY admitted_at DESC LIMIT 1"
                     % ",".join("?" * len(LIVE_STATES)), (unit,) + tuple(LIVE_STATES)).fetchone()
     try:
         spec = json.loads(row["spec"]) if row else {}
-    except (TypeError, ValueError) as e:     # could not look: the gate stops and says so, never "no order"
+    except (TypeError, ValueError) as e:
         raise Unreadable("the admitted spec of run %s cannot be read (%s)" % (unit, e)) from e
     order = spec.get("ordered_fix")
     if not valid_order(order) and valid_order(spec.get("launch_order")):
@@ -927,9 +936,24 @@ def gate_order(c, mods, hand=None, env=None):
     covered = spec_mods(spec)
     if valid_order(order):
         covered += [k for k in (key(m) for m in order.get("mods") or [] if m) if k and k not in covered]
-    if not valid_order(order) or not mods or any(m not in covered for m in mods):
-        return None
-    return dict(order, mods=covered, unit=unit)
+    return unit, (order if valid_order(order) else None), covered
+
+
+def order_gap(c, mods, env=None):
+    """-> one line for a gate's refusal when this run carries an order that does not cover `mods`, else "". Three
+    ordered runs on 2026-12-15 read the gate's "an ordered fix passes this stop: launch with --ordered-fix" and
+    reported they had been launched with none, while their order stood on their spec covering no mod
+    (RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE)."""
+    env = os.environ if env is None else env
+    unit, order, covered = _own_order(c, env)
+    missing = [m for m in (key(x) for x in mods or [] if x) if m not in covered]
+    if not order or not missing:
+        return ""
+    return (" This run (%s) carries %s (%s: %s) that covers %s, not %s: the launch takes the order's mods from the "
+            "brief's paths and names. Path to pass: the Conductor window runs fresh_reader.py read --ordered \"<why>\" "
+            "(or ./tweak --ordered \"<why>\") for this fix." % (
+                unit, "a launch order" if order.get("auto") else "an ordered fix", order.get("by"), order.get("why"),
+                ", ".join(covered) if covered else "no mod", ", ".join(missing)))
 
 
 def _order_act(c, order, gate, passed, subject, now=None, **after):
@@ -1139,6 +1163,36 @@ def blocked(spec, p=None, now=None):
     finally:
         c.close()
     return (rows[0]["why"] if rows[0]["layer"] == "rule" else describe(rows[0])) if rows else None
+
+
+def blocked_with_order(spec, gate, p=None, env=None, now=None):
+    """blocked() for a gate inside a run (judge_beside.py's look): the run's own admitted order (gate_order over the
+    spec's mods) passes the control off of those mods, `all` and the one-mod rule, and the pass is one ordered_fix act
+    named for `gate`; a refusal names what the run's order covers when it does not cover the mods (order_gap). The
+    look of three ordered runs on 2026-12-15 was refused by the mod's off: its spec never carried the order
+    (RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE). -> why refused, or None. Raises Unreadable."""
+    mods = spec_mods(spec)
+    c = read(p)
+    try:
+        order = gate_order(c, mods, env=env) if mods else None
+        gap = "" if order or not mods else order_gap(c, mods, env=env)
+        if order:
+            import one_mod_rule
+            spec = dict(spec, ordered_fix=order)
+            passed = [r["scope"] for r in blocking(c, run_scopes(spec), now) if ordered_fix_passes(r, spec)]
+            rule = one_mod_rule.not_advancing(c, dict(spec, ordered_fix=None))
+            passed += [rule["why"]] if rule else []
+    except sqlite3.Error as e:
+        raise Unreadable(_err(e))
+    finally:
+        c.close()
+    why = blocked(spec, p=p, now=now)
+    if why:
+        return why + gap
+    if order and passed:
+        record_order_pass(order, gate, passed, "mod:" + ",".join(mods), p=p, now=now)
+        print("NOTE: ordered fix (%s: %s) passes %s" % (order["by"], order["why"], "; ".join(passed)), file=sys.stderr)
+    return None
 
 
 def mod_holds(p=None, now=None):

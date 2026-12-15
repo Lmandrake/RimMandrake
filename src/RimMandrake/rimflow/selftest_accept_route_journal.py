@@ -404,8 +404,8 @@ def list_dispatch_records_router_plan_reason():
                                   known={item}, clone=str(clone), skip_launch_checks="accept test",
                                   env=kw.get("env"), extra=kw.get("extra"), admit=None)), \
                  patch.object(DH, "launch_on_host",
-                              side_effect=lambda args, brief, env: orig_dh_host(
-                                  args, brief, env, runner=fake_ssh, reader=fake_host_facts)), \
+                              side_effect=lambda args, brief, env, **kw: orig_dh_host(
+                                  args, brief, env, runner=fake_ssh, reader=fake_host_facts, **kw)), \
                  patch.object(DH, "pool_root", return_value=str(root)), \
                  patch.object(DH, "state_dir", return_value=str(state)), \
                  patch.object(DH, "item_held", return_value=None), \

@@ -319,8 +319,8 @@ def hand_launch_keeps_its_model():
     launch_on_host = DH.launch_on_host
     with patch.dict(os.environ, {"RM_ROUTE_JOURNAL": jpath}), \
          patch.object(DH, "launch_on_host",
-                      side_effect=lambda args, brief, env: launch_on_host(
-                          args, brief, env, runner=fake_ssh, reader=read_host_facts)), \
+                      side_effect=lambda args, brief, env, **kw: launch_on_host(
+                          args, brief, env, runner=fake_ssh, reader=read_host_facts, **kw)), \
          patch.object(DH, "launch", side_effect=AssertionError("expected a SteveDesktop launch")), \
          patch.object(DH, "pool_root", return_value=_TMP), \
          patch.object(DH, "state_dir", return_value=_TMP), \
@@ -564,8 +564,8 @@ def remote_leg_carries_the_decision():
                  "holds": lambda _m: None, "stops": lambda _s: None, "on_stevedesktop": False}
     launch_on_host = DH.launch_on_host
     with patch.object(DH, "launch_on_host",
-                      side_effect=lambda args, brief, env: launch_on_host(
-                          args, brief, env, runner=fake_ssh, reader=read_host_facts)), \
+                      side_effect=lambda args, brief, env, **kw: launch_on_host(
+                          args, brief, env, runner=fake_ssh, reader=read_host_facts, **kw)), \
          patch.object(DH, "pool_root", return_value=_TMP), \
          patch.object(DH, "state_dir", return_value=_TMP), \
          patch.object(DH, "item_held", return_value=None), \

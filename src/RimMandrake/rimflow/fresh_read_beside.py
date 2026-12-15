@@ -535,14 +535,16 @@ def check_stops(paths, hand=None):
             for mod in sorted(mods):
                 hold = mod_owner_hold.held(mod)
                 if hold and not (order and hold.get("control")):    # a pipe off is passed below by the order
+                    gap = control.order_gap(conn, sorted(mods)) if hold.get("control") else ""
                     raise Stopped(mod_owner_hold.status(hold)
-                                       + (control.ORDER_PATH if hold.get("control") else ""))
+                                       + ((gap or control.ORDER_PATH) if hold.get("control") else ""))
             rows = control.blocking(conn, control.run_scopes(spec))
+            gap = "" if order else control.order_gap(conn, sorted(mods))
         finally:
             conn.close()
         blocked = [r for r in rows if not control.ordered_fix_passes(r, spec)]
         if blocked:
-            raise Stopped(control.describe(blocked[0]) + control.order_path(blocked[0], spec))
+            raise Stopped(control.describe(blocked[0]) + (gap or control.order_path(blocked[0], spec)))
         passed = [r["scope"] for r in rows]
         if passed:
             act = control.record_order_pass(order, "fresh_reader", passed, "mod:" + ",".join(sorted(mods)))

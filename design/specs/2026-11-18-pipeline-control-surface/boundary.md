@@ -185,6 +185,23 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   RIMMANDRAKE_A_WORKER_THE_CONDUCTOR_WINDOW_LAUNCHES_ON_A_PIPE. The launcher's half is
   `t_a_conductor_launch_carries_its_own_order_for_its_gates` in `src/RimMandrake/rimflow/selftest_detached_helper.py`.
   Tested by `t_a_conductor_launch_is_its_own_order`.
+- **every-gate-reads-the-run-order-and-says-what-it-covers.** A look of `judge_beside.py` inside a run whose order
+  (an ordered fix or a launch order) covers the look's mod passes that mod's control off by the order, and the pass is
+  one `ordered_fix` act (`blocked_with_order`, gate `judge_beside`). A gate (./tweak, the fresh reader, the look)
+  inside a run whose order does not cover the mod names what the order covers (`order_gap`), never the launch flag as
+  if the run carried no order; a run with no order is refused as before. The launcher's half: the brief's mods also
+  count a mod folder written with its trailing slash (`src/RimMandrake/Ignition/`) and a switched-off mod named in
+  prose by its name or its CamelCase words, any case (`Gimme Some Slack`; `ignitions` names no mod) (`brief_mods`,
+  `_names_mod`); a launch with `--ordered-fix` whose order covers no switched-off mod while some are off prints a
+  WARNING that names the offs; the record that this machine keeps of a run launched on another host carries the order
+  (`HOST_RECORD_PASSES`: `ordered_fix`, `despite_off`, `despite_park`)
+  (`t_an_ordered_fix_covers_the_mod_its_brief_names_and_rides_the_remote_record` in
+  `src/RimMandrake/rimflow/selftest_detached_helper.py`, and `t_ordered` in
+  `src/RimMandrake/rimflow/selftest_judge_beside_despite_hold.py`). Why: three ordered runs on SteveDesktop on
+  2026-12-15 (1797348177, 1797348499, 1797348384) had their fresh reads and looks refused by the mod's `pipe off`:
+  their orders covered no mod, the looks never read an order, the refusals told the workers they carried none, and
+  Archmagi's records held no trace of the flag. Item RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE.
+  Tested by `t_every_gate_reads_the_run_order_and_says_what_it_covers`.
 - **a-refusal-names-the-ordered-fix-path.** A refusal that an ordered fix would pass names that path. Admission adds
   `ORDER_PATH` (the launch flag `--ordered-fix "<why>"`, and the hand flags of ./tweak and the fresh reader) to the
   refusal of a run with no order, when the refusing row is a control off of `all`, of the run's family or of one of

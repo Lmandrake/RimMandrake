@@ -150,6 +150,45 @@ def t_holder():
         case("his OWNER hold still refuses a look with a reason", refused is not None, refused)
 
 
+def t_ordered(db):
+    """RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE: three ordered runs on 2026-12-15 had their own
+    judge_beside.py looks refused by the mod's pipe off: the look's control read never carried the run's order. Now a
+    look inside a run whose admitted order covers the mod passes the mod's control off, and the pass is one ordered_fix
+    act; an order that covers another mod passes nothing and the refusal says what it covers. Red on the parent: the
+    look is refused and control.blocked_with_order is missing."""
+    import contextlib
+    import io
+    C.switch("mod:GimmeSomeSlack", True, "pipe off GimmeSomeSlack", p=db)
+    saved = {k: os.environ.pop(k, None) for k in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT")}
+    try:
+        for unit, mods in (("rm-detached-bench-judge-order-probe-1", ["GimmeSomeSlack"]),
+                           ("rm-detached-bench-judge-order-probe-2", ["Ignition"])):
+            got = C.admit({"family": "detached", "unit": unit, "item": "SOME_ITEM_TO_FIX", "model": "opus",
+                           "ordered_fix": {"why": "his walk fault of 7:25", "by": "conductor", "mods": mods}}, p=db)
+            case("control admits the ordered run %s" % unit[-1], got["ok"], got)
+
+        def look(unit):
+            os.environ["RM_ROLE_UNIT"] = unit
+            err = io.StringIO()
+            with patch.object(JB, "refuse_if_malformed_stopped", side_effect=JB.Refused("PAST THE GATE")), \
+                    contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+                rc = JB.main(["look", "GimmeSomeSlack", "live_game", "--sha", "0" * 40, "--game", "ArchBig",
+                              "--scene", "walk", "--despite-hold", WHY])     # the walk's game hold
+            return rc, err.getvalue()
+        before = len(C._q("SELECT * FROM acts WHERE kind='ordered_fix'", p=db))
+        rc, err = look("rm-detached-bench-judge-order-probe-1")
+        case("an order that covers the mod passes its pipe off", "PAST THE GATE" in err, "rc=%s %s" % (rc, err))
+        acts = C._q("SELECT * FROM acts WHERE kind='ordered_fix'", p=db)
+        case("the pass is one ordered_fix act", len(acts) == before + 1, len(acts) - before)
+        rc, err = look("rm-detached-bench-judge-order-probe-2")
+        case("planted: an order of another mod passes nothing, and says what it covers",
+             "PAST THE GATE" not in err and "OFF" in err and "covers Ignition, not GimmeSomeSlack" in err, err)
+    finally:
+        os.environ.pop("RM_ROLE_UNIT", None)
+        os.environ.update({k: v for k, v in saved.items() if v is not None})
+        C.switch("mod:GimmeSomeSlack", False, "test: on", p=db)
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="st_judge_despite_")
     old = os.environ.get("RM_CONTROL_DB")
@@ -158,7 +197,7 @@ def main():
     try:
         C.init(db)
         CS.seed_fixture_store(db, steps=("mod-pipeline-steering", "role-models"))
-        for t in (lambda: t_control(db), t_cli, t_cli_live_evidence, t_holder):
+        for t in (lambda: t_control(db), t_cli, t_cli_live_evidence, t_holder, lambda: t_ordered(db)):
             try:
                 t()
             except Exception as e:  # noqa: BLE001 - a case that raises is a red case

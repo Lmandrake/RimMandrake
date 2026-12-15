@@ -620,7 +620,8 @@ def control_read(root, mod, stage, conn, art_only=False, hand=None, env=None, re
     passed = []
     for row in C.blocking(conn, ["all", "family:tweak", scope, f"stage:{stage}", "role:Tweak"]):
         if not C.ordered_fix_passes(row, spec):
-            raise Refused(C.describe(row) + ". Run the Tweak when that stop clears." + C.order_path(row, spec))
+            gap = "" if order else C.order_gap(conn, [mod], env=env)
+            raise Refused(C.describe(row) + ". Run the Tweak when that stop clears." + (gap or C.order_path(row, spec)))
         passed.append(row["scope"])
     if not art_only:
         listed = _advancing_in_conn(conn)

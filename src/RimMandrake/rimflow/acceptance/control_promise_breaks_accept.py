@@ -83,7 +83,7 @@ def brk(promise, what, *edits):
 
 
 brk("off-blocks-starts", "switch() off cancels no unstarted run and condition() re-checks no switch",
-    ("            cancelled = _cancel_in_scope(c, scope, why, now, keep=lambda sp: design_passes(row, sp))",
+    ("            cancelled = _cancel_in_scope(c, scope, why, now, keep=lambda sp: run_passes(row, sp))",
      "            cancelled = []"),
     ("                rows = blocking_run(c, spec, now)", "                rows = []"))
 brk("one-admission-point", "call_sites() marks every systemd-run site routed",
@@ -217,6 +217,10 @@ brk("a-conductor-launch-is-its-own-order", "gate_order() never reads a launch or
      '    if False and valid_order(spec.get("launch_order")):'))
 brk("a-conductor-launch-is-its-own-order", "an auto order passes an off with his words",
     ('    if order.get("auto") and _said(r):', '    if False and order.get("auto") and _said(r):'))
+brk("every-gate-reads-the-run-order-and-says-what-it-covers", "blocked_with_order() never carries the run's order",
+    ("        order = gate_order(c, mods, env=env) if mods else None", "        order = None"))
+brk("every-gate-reads-the-run-order-and-says-what-it-covers", "order_gap() never says what the order covers",
+    ("    if not order or not missing:\n        return \"\"", "    if True:\n        return \"\""))
 brk("gates-on-stevedesktop-read-archmagis-copy", "use_snapshot() is never true: SteveDesktop's gates read their own store",
     ("control_snapshot.py",
      '    if os.environ.get("RM_CONTROL_SNAPSHOT"):\n        return True\n    return is_stevedesktop() and not C.test_process()',

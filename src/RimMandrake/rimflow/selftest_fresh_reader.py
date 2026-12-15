@@ -334,6 +334,7 @@ def t_a_read_with_wait_never_retries_a_stopped_mod():
 
     hold = {"control": True}
     with patch.object(control, "read", lambda: Conn()), patch.object(control, "gate_order", lambda *a, **k: None), \
+            patch.object(control, "order_gap", lambda *a, **k: ""), \
             patch.object(mod_owner_hold, "held", lambda mod: hold), \
             patch.object(mod_owner_hold, "status", lambda h: "LeaningScrub: OFF by pipe (act ct_001027)"):
         try:

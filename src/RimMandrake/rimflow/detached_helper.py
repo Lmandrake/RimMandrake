@@ -4451,7 +4451,7 @@ def status(show_all=False, runner=subprocess.run):
     return "\n".join(lines) or "no detached runs" + ("" if show_all else " running (--all lists finished ones)")
 
 
-def launch_on_host(args, brief, env, runner=subprocess.run, reader=None, origin=None):
+def launch_on_host(args, brief, env, runner=subprocess.run, reader=None, origin=None, extra=None):
     """`launch --host H`: the host's own launcher runs it (run_host.py); this machine keeps a record naming host, unit
     and item. -> rc: 0 started, 2 refused (one is a live run on the item, here or on a host: ONE_RUN; or the item is not
     on origin/main), 5 could not look, else the host's rc. Held under the item's clone lock from the record read to this
@@ -4499,13 +4499,18 @@ def launch_on_host(args, brief, env, runner=subprocess.run, reader=None, origin=
             if unpublished:
                 print(unpublished)
                 return 2
-            return _launch_on_host(args, brief, env, runner, reader)
+            return _launch_on_host(args, brief, env, runner, reader, extra=extra)
     finally:
         if not os.path.isdir(dest):     # no clone of the item stands here: its lock file goes too
             drop_clone_lock(dest)
 
 
-def _launch_on_host(args, brief, env, runner, reader):
+# The hand passes a launch here carries onto this machine's record of a run on a host, as a run here carries them: the
+# Conductor reads the order here (Archmagi's record of three ordered runs on SteveDesktop held no trace of it, 2026-12-15)
+HOST_RECORD_PASSES = ("ordered_fix", "despite_off", "despite_park")
+
+
+def _launch_on_host(args, brief, env, runner, reader, extra=None):
     import tempfile
     import run_host
     from pathlib import Path
@@ -4575,6 +4580,7 @@ def _launch_on_host(args, brief, env, runner, reader):
                               next_act_owner=args.next_act_owner, env=env, account=account, attempt=attempt)
         if why_chosen:
             rec["why_chosen"] = why_chosen
+        rec.update({k: (extra or {})[k] for k in HOST_RECORD_PASSES if (extra or {}).get(k)})
         write_record(rec)
         jrec = dict(rec, effort=args.effort or effort_of(rec),
                     **({"by_program": args.by_program} if getattr(args, "by_program", None) else {}),
@@ -4758,7 +4764,9 @@ def launch_order(args, reader=None, env=None):
 
 # A repo path of a mod's files in a brief: src/<Tier>/<Mod>/... or design/concepts/<Mod>/..., bare or inside a clone's
 # absolute path (/home/mandrake/rm/bench/src/...). fresh_read_beside._mod_of_rel decides the mod, as the fresh reader does.
-BRIEF_PATH = re.compile(r"(?<![\w.-])(?:src|design/concepts)/[\w.-]+/[\w./-]*[\w-]")
+# A folder keeps its trailing slash: `src/RimMandrake/Ignition/` names Ignition, the bare `src/RimMandrake/Ignition` names
+# no mod (RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE).
+BRIEF_PATH = re.compile(r"(?<![\w.-])(?:src|design/concepts)/[\w.-]+/[\w./-]*[\w-]/?")
 
 
 def brief_mods(brief):
@@ -4786,19 +4794,29 @@ def brief_off_note(args, brief, env=None, holds=None):
     if getattr(args, "by_program", None) or principal.who(env=env, seat=getattr(args, "seat", None)) is None:
         return None, []
     mods = brief_mods(brief)
-    if not mods:
-        return None, mods
     import mod_owner_hold as MOH
     try:
         loaded = (holds or MOH.load)()
     except MOH.Unreadable as e:
+        if not mods:
+            return None, mods
         return ("NOTE: the brief names files of %s; whether a pipe off holds them could not be read (%s). If one does, "
                 "the run's ./tweak and fresh read will be refused without --ordered-fix \"<why>\"" % (
                     ", ".join(mods), e)), mods
+    # a switched-off mod the brief names in prose ("Gimme Some Slack walk fault") is one of its mods too: the order must cover
+    # it, or the run's gates refuse its fresh read (RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE)
+    mods = sorted(set(mods) | {str(h.get("mod") or k) for k, h in (loaded or {}).items()
+                               if h and h.get("control") and _names_mod(brief, h.get("mod") or k)})
     held = [(m, loaded.get(MOH.key(m))) for m in mods]
     offs = [(m, h) for m, h in held if h and h.get("control")]
     his = [(m, h) for m, h in held if h and not h.get("control")]
     lines = []
+    all_offs = sorted(str(h.get("mod") or k) for k, h in (loaded or {}).items() if h and h.get("control"))
+    if (getattr(args, "ordered_fix", None) or "").strip() and not offs and all_offs:
+        lines.append(
+            "WARNING: this order covers no switched-off mod: the brief names none of %s by its folder "
+            "(src/<Tier>/<Mod>/) or its name, so the run's ./tweak and fresh read of such a mod will be refused. Name "
+            "the mod in the brief and launch again" % ", ".join(all_offs))
     if offs and not (getattr(args, "ordered_fix", None) or "").strip():
         # the hand launch carries its own launch order (launch_order): the run's gates pass these offs by it
         lines.append(
@@ -4811,6 +4829,16 @@ def brief_off_note(args, brief, env=None, holds=None):
         lines.append("WARNING: the brief names files of %s: %s. No order passes his hold: the run cannot land or read "
                      "them" % (m, MOH.status(h)))
     return ("\n".join(lines) or None), mods
+
+
+def _names_mod(text, mod):
+    """-> True when `text` names `mod` (key form or CamelCase words, any case, any space, _ or - between the words) as
+    a whole word: GimmeSomeSlack is named by "Gimme Some Slack walk fault", Ignition not by "ignitions". Pure."""
+    words = re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+", str(mod or ""))
+    if not words:
+        return False
+    return re.search(r"(?<![A-Za-z0-9])%s(?![A-Za-z0-9])" % r"[\s_-]*".join(map(re.escape, words)), text or "",
+                     re.I) is not None
 
 
 PARK_READER = None      # a test's stand-in for start_check.read_items (-> the ledger's items, or raises)
@@ -5360,7 +5388,7 @@ def _main(argv=None):
             rc_o = open_now()
             if rc_o is not None:
                 return rc_o
-            rc_h = launch_on_host(args, brief, env)
+            rc_h = launch_on_host(args, brief, env, extra=park_extra)
             if rc_h == 0 and not args.by_program:
                 msg = forget_queued(args)
                 if msg:

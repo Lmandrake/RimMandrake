@@ -2846,6 +2846,98 @@ def types_ns(**kw):
     return types.SimpleNamespace(**kw)
 
 
+def t_an_ordered_fix_covers_the_mod_its_brief_names_and_rides_the_remote_record():
+    """RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE: three Conductor hand launches with --ordered-fix on
+    SteveDesktop (1797348177 Ignition cinders, 1797348499 wall lamps, 1797348384 span sway, 2026-12-15) had their
+    fresh_reader.py and judge_beside.py calls refused by the mod's pipe off. The host's record held the order, but its
+    `mods` was empty: one brief named its mod's folder as `src/RimMandrake/Ignition/` (the trailing slash fell off the
+    path, which then named no mod), two named the mod only in prose ("Gimme Some Slack"). The order covered no mod, the
+    gates read "no order", and Archmagi's record of the remote run held no trace of the flag. Now: a mod folder with a
+    trailing slash names its mod; a switched-off mod named in the brief's prose is covered; an order that still covers
+    no switched-off mod is said at launch; the local record of a remote run carries the order; a gate inside a run whose
+    order does not cover the mod says what the order covers, never "carries no order". Red on the parent: brief_mods
+    of the folder is [], the prose names nothing, the remote record has no ordered_fix, control.order_gap is missing."""
+    import argparse
+    import contextlib
+    import io
+    import subprocess
+    import types
+    import control as C
+    check(DH.brief_mods("Find the cinder code and art in `src/RimMandrake/Ignition/`.") == ["Ignition"],
+          "a mod folder with a trailing slash names its mod (%r)" % DH.brief_mods("`src/RimMandrake/Ignition/`"))
+    check(DH.brief_mods("read `src/RimMandrake/Utils/` and src/RimMandrake/rimflow/") == [],
+          "planted: a pipeline folder names no mod")
+    off = {"GimmeSomeSlack": {"mod": "GimmeSomeSlack", "control": True, "act": "ct_001031", "at_pacific": "now",
+                              "said": "off"},
+           "Ignition": {"mod": "Ignition", "control": True, "act": "ct_001030", "at_pacific": "now", "said": "off"}}
+    ordered = types.SimpleNamespace(seat="CONDUCTOR", by_program=None, ordered_fix="his walk fault of 7:25 AM PST")
+    note, mods = DH.brief_off_note(ordered, "Gimme Some Slack walk fault he saw on ArchBig: on ONE wall lamp only",
+                                   env={}, holds=lambda: off)
+    check(mods == ["GimmeSomeSlack"] and note is None, "a switched-off mod named in prose is covered (%r, %r)"
+          % (note, mods))
+    check(DH.brief_off_note(ordered, "the IGNITION cinders stutter", env={}, holds=lambda: off)[1] == ["Ignition"],
+          "the name is read whatever its case")
+    check(DH.brief_off_note(ordered, "Pyrelands heat and the ignitions", env={}, holds=lambda: off)[1] != ["Ignition"],
+          "planted: a longer word is not the mod's name")
+    note2, mods2 = DH.brief_off_note(ordered, "fix the span sway", env={}, holds=lambda: off)
+    check(mods2 == [] and note2 and "covers no" in note2 and "GimmeSomeSlack" in note2,
+          "an order that covers no switched-off mod is said at launch, with the offs (%r)" % note2)
+    plain = types.SimpleNamespace(seat="CONDUCTOR", by_program=None, ordered_fix=None)
+    check(DH.brief_off_note(plain, "fix the span sway", env={}, holds=lambda: off) == (None, []),
+          "planted: no order and no named mod says nothing")
+    # the local record of a remote launch carries the order
+    args = argparse.Namespace(host="SteveDesktop", item="RIMMANDRAKE_GIMME_SOME_SLACK_WALK_FAULT", model="opus",
+                              seat="CONDUCTOR", budget_usd=40, next_act_owner=None, effort="high",
+                              ordered_fix="his walk fault of 7:25 AM PST", why_chosen=None, direct=None)
+    order = {"why": "his walk fault of 7:25 AM PST", "by": "conductor", "mods": ["GimmeSomeSlack"]}
+    facts = {"reachable": True, "claude": "2", "account": "a", "picked_account": "a", "push": True, "launcher": True,
+             "clone": "~/rm/runs/clones/X.det", "free_gb": 9}
+    sent = []
+
+    def host(argv, **kw):
+        sent.append(argv[-1])
+        return subprocess.CompletedProcess(argv, 0, "DETACHED rm-detached-bench-gss-remote-probe-1\n", "")
+    state = tempfile.mkdtemp(prefix="ordered_remote_", dir=TMP)
+    with patch.dict(os.environ, {"RM_DISPATCHER_STATE": state}), \
+            patch.object(DH, "_journal_detached_start", lambda *a, **k: None):
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = DH._launch_on_host(args, "Gimme Some Slack walk fault", {"RM_ATTEMPT_ID": "ordprobe"}, host,
+                                    lambda *a: facts, extra={"ordered_fix": order})
+        rec = DH.read_record("rm-detached-bench-gss-remote-probe-1") or {}
+    check(rc == 0 and rec.get("ordered_fix") == order and any("--ordered-fix" in s for s in sent),
+          "the local record of a remote launch carries the order, and the host's launcher gets the flag (rc %r: %r)"
+          % (rc, rec.get("ordered_fix")))
+    # a gate inside a run whose order does not cover the mod says what the order covers
+    db = os.path.join(TMP, "order_gap_control.db")
+    env_before = dict(os.environ)
+    os.environ.update(RM_CONTROL_DB=db, RM_CONTROL_UNSEEDED="1", AGENT_SEAT="BENCH", RIMFLOW_SEAT="BENCH")
+    os.environ.pop("RM_ROLE_UNIT", None)
+    try:
+        C.init(db)
+        import control_settings as S
+        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
+        C.switch("mod:GimmeSomeSlack", True, "pipe off GimmeSomeSlack", p=db)
+        unit = "rm-detached-bench-order-gap-probe-1"
+        rec2 = {"env": {}, "ordered_fix": {"why": "his walk fault", "by": "conductor"}}
+        a = C.admit(DH.control_spec(rec2, unit, "SOME_ITEM_TO_FIX", "opus", "BENCH"), p=db)
+        check(a["ok"], "control admits the ordered run (%r)" % a)
+        c = C.read(db)
+        try:
+            run_env = {"RM_ROLE_UNIT": unit}
+            check(C.gate_order(c, ["GimmeSomeSlack"], env=run_env) is None, "an order of no mod does not pass the off")
+            gap = C.order_gap(c, ["GimmeSomeSlack"], env=run_env)
+            check("his walk fault" in gap and "GimmeSomeSlack" in gap and "covers no mod" in gap
+                  and "fresh_reader.py read --ordered" in gap,
+                  "the gate says the run's order and what it does not cover (%r)" % gap)
+            check(C.order_gap(c, ["GimmeSomeSlack"], env={"RM_ROLE_UNIT": "rm-detached-bench-no-such-1"}) == "",
+                  "planted: a run with no admitted order gets no such line")
+        finally:
+            c.close()
+    finally:
+        os.environ.clear()
+        os.environ.update(env_before)
+
+
 def t_a_return_unit_is_not_ended_by_the_clock_while_it_works():
     """2026-12-07: 3 of 1251 return units in the journal (2026-11-26, 12-03, 12-06) were ended by RuntimeMaxSec=3600 while they
     worked (51 min to 2 h 50 min of CPU); the longest uncut was 1174 s. The bound is DH.RETURN_MAX_S (10 times the 3,602 s
@@ -2886,6 +2978,10 @@ def main():
         t_a_conductor_launch_carries_its_own_order_for_its_gates()
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
         return 1 if FAILS else 0
+    if sys.argv[1:] == ["--ordered-remote-only"]:
+        t_an_ordered_fix_covers_the_mod_its_brief_names_and_rides_the_remote_record()
+        print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+        return 1 if FAILS else 0
     if sys.argv[1:] == ["--host-flags-only"]:
         t_remote_host_launch_refuses_local_only_or_invalid_flags()
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
@@ -2895,6 +2991,7 @@ def main():
     t_an_ordered_fix_launch_passes_its_mod_off()
     t_a_brief_naming_an_off_mod_is_said_at_launch()
     t_a_conductor_launch_carries_its_own_order_for_its_gates()
+    t_an_ordered_fix_covers_the_mod_its_brief_names_and_rides_the_remote_record()
     test_clone_shape()
     test_refuse()
     t_a_launch_on_a_missing_clone_takes_a_pool_clone_instead()

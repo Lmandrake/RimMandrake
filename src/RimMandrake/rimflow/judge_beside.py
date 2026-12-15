@@ -6351,9 +6351,10 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
         try:
             import control as C
             try:
-                denied = C.blocked({"family": "card_look", "mod": a.mod, "game": getattr(a, "game", None),
-                                    "stage": "blind_challenge" if a.kind == "blind_round" else None,
-                                    "despite_hold": getattr(a, "despite", None)})
+                # the run's own ordered fix passes its mod's control off (control.blocked_with_order)
+                denied = C.blocked_with_order({"family": "card_look", "mod": a.mod, "game": getattr(a, "game", None),
+                                               "stage": "blind_challenge" if a.kind == "blind_round" else None,
+                                               "despite_hold": getattr(a, "despite", None)}, "judge_beside")
             except C.Unreadable as exc:
                 raise CouldNotLook(str(exc)) from exc
             if denied:

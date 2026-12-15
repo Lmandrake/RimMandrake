@@ -3423,6 +3423,36 @@ def t_a_conductor_launch_is_its_own_order():
     check(C.ordered_fix_passes(his, dict(sp, ordered_fix=lo)), "an explicit order is unchanged")
 
 
+def t_every_gate_reads_the_run_order_and_says_what_it_covers():
+    """Item RIMMANDRAKE_A_HAND_LAUNCH_WITH_ORDERED_FIX_THAT_RUNS_REMOTE: three ordered runs on 2026-12-15 had their
+    judge_beside.py looks refused by the mod's pipe off (the look never read the run's order), and every gate's refusal
+    told them to launch with --ordered-fix, which they had. A look inside a run whose order covers the mod passes the
+    mod's control off by one ordered_fix act (blocked_with_order); a gate inside a run whose order covers another mod
+    names what that order covers (order_gap); a run with no order gets no such line. Red on the parent: neither
+    function exists."""
+    fresh()
+    import control_settings as S
+    S.seed_fixture_store(DB, steps={"mod-pipeline-steering"})
+    C.switch("mod:GimmeSomeSlack", True, "pipe off GimmeSomeSlack")
+    for unit, mods in (("rm-detached-bench-look-order-1", ["GimmeSomeSlack"]),
+                       ("rm-detached-bench-look-order-2", ["Ignition"])):
+        with _as(None):
+            a = C.admit(spec(unit, family="detached",
+                             ordered_fix={"why": "his walk fault of 7:25", "by": "conductor", "mods": mods}))
+        check(a["ok"], "control admits the ordered run %s" % unit, a)
+    look = {"family": "card_look", "mod": "GimmeSomeSlack", "game": None, "stage": None}
+    before = len(C._q("SELECT * FROM acts WHERE kind='ordered_fix'"))
+    got = C.blocked_with_order(look, "judge_beside", env={"RM_ROLE_UNIT": "rm-detached-bench-look-order-1"})
+    acts = C._q("SELECT * FROM acts WHERE kind='ordered_fix'")
+    check(got is None and len(acts) == before + 1, "a look inside a run whose order covers the mod passes its off by "
+          "one ordered_fix act", (got, len(acts) - before))
+    got = C.blocked_with_order(look, "judge_beside", env={"RM_ROLE_UNIT": "rm-detached-bench-look-order-2"})
+    check(got and "OFF" in got and "covers Ignition, not GimmeSomeSlack" in got and "--ordered-fix" not in got,
+          "planted: an order of another mod passes nothing, and the refusal says what it covers", got)
+    got = C.blocked_with_order(look, "judge_beside", env={"RM_ROLE_UNIT": "rm-detached-bench-no-order-1"})
+    check(got and "OFF" in got and "carries" not in got, "planted: a run with no order is refused as before", got)
+
+
 def t_a_refusal_names_the_ordered_fix_path():
     """Item RIMMANDRAKE_REPLAY_THREE_WEEKS_OF_CRISES_AGAINST_CONDUCTOR_NOW_CODEX_SECOND: on 2026-12-05 the launcher
     refused a fix that the owner had ordered, twice (FlowWorks "OFF", the Oddu "NOT ADVANCING"), and each refusal named
@@ -3905,6 +3935,7 @@ def main():
               t_a_conductor_launch_passes_all_off_by_its_own_act,
               t_an_ordered_fix_passes_its_mod_off_by_its_own_act, t_an_order_covers_the_mods_its_brief_names,
               t_a_conductor_launch_is_its_own_order,
+              t_every_gate_reads_the_run_order_and_says_what_it_covers,
               t_a_refusal_names_the_ordered_fix_path, t_show_on_stevedesktop_reads_archmagis_copy,
               t_gates_on_stevedesktop_read_archmagis_copy, t_archmagis_game_hold_never_binds_on_stevedesktop,
               t_on_copy_host_and_import_probe):
