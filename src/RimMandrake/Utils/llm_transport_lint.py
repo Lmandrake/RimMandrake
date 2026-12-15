@@ -29,22 +29,48 @@ KEYS = ("httpclient", "httpwebrequest", "unitywebrequest", "webclient", "system.
 
 
 def code_lines(text):
-    """-> [(line number, code text)] with // and /* */ comments removed (string contents are kept)."""
+    """-> [(line number, code text)] with // and /* */ comments removed (string and char literals are kept whole).
+
+    Each line is read left to right, so the first of `//`, `/*` or a quote decides what follows: a `/*` inside a line
+    comment or a string opens no block, and a `//` inside a string (a URL) starts no comment. A verbatim string
+    (@"...") ends at its first single quote; a string never runs past its line.
+    """
     out, block = [], False
     for n, line in enumerate(text.splitlines(), 1):
-        code = line
-        if block:
-            if "*/" not in code:
+        kept, i, end = [], 0, len(line)
+        while i < end:
+            if block:
+                j = line.find("*/", i)
+                if j < 0:
+                    break
+                block, i = False, j + 2
+                kept.append(" ")
                 continue
-            code, block = code.split("*/", 1)[1], False
-        while "/*" in code:
-            head, rest = code.split("/*", 1)
-            if "*/" in rest:
-                code = head + rest.split("*/", 1)[1]
+            c = line[i]
+            if c in "\"'":
+                verbatim = c == '"' and line[i - 1:i] == "@"
+                j = i + 1
+                while j < end:
+                    if verbatim and line[j] == '"':
+                        if line[j + 1:j + 2] != '"':
+                            break
+                        j += 2
+                    elif not verbatim and line[j] == "\\":
+                        j += 2
+                    elif line[j] == c and not verbatim:
+                        break
+                    else:
+                        j += 1
+                kept.append(line[i:j + 1])
+                i = j + 1
+            elif line.startswith("//", i):
+                break
+            elif line.startswith("/*", i):
+                block, i = True, i + 2
             else:
-                code, block = head, True
-        code = code.split("//", 1)[0] if not re.search(r"https?://", code) else re.sub(r"(?<!:)//.*$", "", code)
-        out.append((n, code))
+                kept.append(c)
+                i += 1
+        out.append((n, "".join(kept)))
     return out
 
 

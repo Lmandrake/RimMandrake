@@ -355,6 +355,19 @@ def t_an_unbalanced_quote_falls_back_to_the_plain_split():
     denied("echo it's; grep -c biome /x/save.rws")
 
 
+def t_a_reader_feeds_only_the_scanner_piped_from_it():
+    """`cat save.rws | grep` is one scan. `tail Player.log; grep TODO README.md` is two commands that share no data, and
+    refusing the second was an unearned refusal (the reader's artifact leaked across `;`, `&&`, `||`, `&` and a newline)."""
+    for sep in (";", "&&", "||", "&", "\n"):
+        allowed("tail -n 50 /x/Player.log %s grep TODO README.md" % sep)
+        allowed("head /x/save.rws %s wc -l notes.txt" % sep)
+    allowed("cat /x/save.rws > /tmp/o; grep -c x notes.txt")
+    denied("cat /x/save.rws | grep -c biome")
+    denied("cat /x/save.rws |& grep -c biome")
+    denied("tail /x/Player.log; cat /x/save.rws | grep -c biome")      # a later pipe still joins its own reader
+    denied("cat notes.txt; cat /x/save.rws | grep -c biome")
+
+
 def t_a_failing_skill_import_fails_open():
     """_imports_skill's fake raises, and run() asserts the hook still allowed it."""
     assert _imports_skill("grep -c Desert '/x/Saves/Ash.rws'")
@@ -385,6 +398,7 @@ def main():
         t_a_comment_ends_at_its_newline_and_runs_nothing,
         t_a_compound_command_is_caught_in_any_position,
         t_a_failing_skill_import_fails_open,
+        t_a_reader_feeds_only_the_scanner_piped_from_it,
         t_a_heredoc_body_cannot_swallow_what_follows_it,
         t_a_line_continuation_joins_one_command,
         t_a_non_bash_tool_is_ignored,

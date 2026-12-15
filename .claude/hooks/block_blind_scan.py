@@ -130,6 +130,10 @@ TAKES_ARG = {"-e", "--regexp", "--expression", "-f", "--file", "-m", "--max-coun
 PATTERN_FLAGS = {"-e", "--regexp", "--expression", "-f", "--file"}
 PATTERN_EQ_PREFIXES = ("--regexp=", "--expression=", "--file=")
 
+#: Placed in the command list wherever a command ends in anything but a pipe (`;`, `&&`, `||`, `&`, a newline): what one
+#: command read is not the input of the next. offence() clears its reader list there.
+BARRIER = "\x00"
+
 REDIR = re.compile(r"^(<<-?|<|>>|>|\d*>&?\d*)")
 
 HEREDOC = re.compile(r"""<<(-?)\s*(?:'([^']*)'|"([^"]*)"|\\?([^\s;&|<>()'"]+))""")
@@ -207,11 +211,17 @@ def _commands(cmd, start=0, closing=None):
         elif cmd.startswith((">&", "<&", "&>"), i):
             buf.append(cmd[i:i + 2])
             i += 2
-        elif cmd.startswith(("||", "&&", "|&"), i):
+        elif cmd.startswith("|&", i):             # a pipe: the next command reads this one's output
             flush()
+            i += 2
+        elif cmd.startswith(("||", "&&"), i):
+            flush()
+            out.append(BARRIER)
             i += 2
         elif c in "|;&\n":
             flush()
+            if c != "|":
+                out.append(BARRIER)
             i += 1
             while c == "\n" and heredocs and i < n:
                 end = cmd.find("\n", i)
@@ -223,6 +233,7 @@ def _commands(cmd, start=0, closing=None):
                 else:
                     body, _ = _commands(line)
                     out.extend(body)
+                    out.append(BARRIER)
         else:
             buf.append(c)
             i += 1
@@ -244,6 +255,8 @@ def segments(cmd):
     out = []
     for seg in parts:
         out.append(seg)
+        if seg == BARRIER:
+            continue
         try:
             tok = shlex.split(seg)
         except ValueError:
@@ -359,6 +372,8 @@ def names_scan_tool(cmd):
     command offence() would have refused.
     """
     for segment in segments(cmd):
+        if segment == BARRIER:
+            continue
         try:
             tok = shlex.split(segment)
         except ValueError:
@@ -375,6 +390,9 @@ def offence(cmd, cwd=None):
 
     reader_hits = []          # artifacts opened by cat/head/... earlier in a pipe
     for segment in segments(cmd):
+        if segment == BARRIER:
+            reader_hits = []      # `tail Player.log; grep x README.md`: two commands, no shared data
+            continue
         try:
             tok = shlex.split(segment)
         except ValueError:
