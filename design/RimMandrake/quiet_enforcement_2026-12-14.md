@@ -256,6 +256,10 @@ Script: `/mnt/d/RimTest/data/scratch/quiet_enf/live_proof.py`; output: `live_pro
   - The census missed pawns held in containers (the caskets' sleepers), so it now walks `mapPawns.AllPawns` with
     `held`, and it also counts pawns of a hostile faction or lord whose `HostileTo` is false.
 
+- **The landed companion (a4bbbcf9d2), fourth run, 7:09 PM:** the same two BREACH readings, and the calm's
+  `quiet_site read` now names all three EK mechs (`NOT_CALM, 3 found`). `jawa/list_pawns` is unchanged and still reads
+  0; nothing that decides reads it now. Steve1 was left stopped with this companion deployed. Output: `live_proof4.out`.
+
 ### 5.2 What is not proven
 
 - **The other games run the old companion.** Only Steve1 has `jawa/site_census`. Until a game has it, the client
@@ -264,5 +268,8 @@ Script: `/mnt/d/RimTest/data/scratch/quiet_enf/live_proof.py`; output: `live_pro
   `python3 src/RimMandrake/bridgetools/build.py --gm --apply --instance <Game>`.
 - **The EK save loaded with 8 of its 27 mods missing** (Steve1's list). Whether the save's own list puts the mechs in
   the map's pawn list is `unknown`; the census reads them through the lord either way.
+- **The fresh reader's repair (3547c17d08)** came after the fourth run and is not live-proven. It does three things:
+  a missing incident count reads UNREAD; only the calm's own forced weather is excused; and `kill_hostiles` uses the
+  census rule for hostility.
 - **No scene.py session, live row or judge look has run end to end on a real game with the census.** Those parts are
   proven offline only (§3.3).
