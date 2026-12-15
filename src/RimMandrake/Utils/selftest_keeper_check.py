@@ -324,5 +324,85 @@ class KeeperCheck(unittest.TestCase):
                 K.check_contract(c)
 
 
+# The page's promises (design/specs/2026-12-14-keeper-check/boundary.md, Promises), each the cases its line names.
+GROUPS = {
+    'holds': ('test_holds_when_cast_things_camera_and_quiet_all_read',
+              'test_empty_names_each_missing_cast_thing_and_the_camera_off_the_map',
+              'test_camera_on_the_map_but_outside_the_rect_is_missing',
+              'test_dirty_names_an_undeclared_hostile_with_its_place',
+              'test_a_file_that_cannot_be_read_could_not_look_never_empty',
+              'test_a_current_map_index_off_the_map_list_could_not_look'),
+    'contract': ('test_no_contract_is_a_finding_against_the_scene_and_never_holds',
+                 'test_a_contract_without_rect_or_cast_is_a_finding',
+                 'test_with_no_contract_nothing_of_the_players_on_the_current_map_is_empty',
+                 'test_with_no_contract_a_hostile_is_still_dirty'),
+    'camera': ('test_the_camera_is_read_from_the_current_map_never_the_first',
+               'test_rect_around_cast_puts_the_camera_inside_the_cast_box'),
+    'quiet': ('test_a_hostile_on_any_map_and_a_hostile_lord_are_dirty',
+              'test_a_hostile_building_is_a_threat_only_when_it_can_act',
+              'test_a_fire_a_downed_colonist_and_a_queued_incident_are_dirty', 'test_a_saved_game_condition_is_dirty',
+              'test_a_declared_hostile_is_no_interferer', 'test_the_storyteller_switch_is_the_sessions_not_the_saves',
+              'test_empty_and_dirty_together_answer_empty_and_name_both'),
+    'live': ('test_live_reading_is_judged_by_the_same_decider', 'test_live_reading_with_an_unread_census_could_not_look'),
+    'form': ('test_a_malformed_contract_refuses', 'test_committed_contracts_are_well_formed',
+             'test_contract_of_a_save_takes_the_longest_scene_key_it_ends_with', 'test_line_has_one_line_per_save'),
+}
+
+
+def _run(names):
+    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=0).run(
+        unittest.TestSuite(KeeperCheck(n) for n in names))
+    if not result.wasSuccessful():
+        raise AssertionError('%d failure(s), %d error(s)' % (len(result.failures), len(result.errors)))
+
+
+def t_test_holds_when_cast_things_camera_and_quiet_all_read():
+    _run(GROUPS['holds'])
+
+
+def t_test_no_contract_is_a_finding_against_the_scene_and_never_holds():
+    _run(GROUPS['contract'])
+
+
+def t_test_the_camera_is_read_from_the_current_map_never_the_first():
+    _run(GROUPS['camera'])
+
+
+def t_test_a_hostile_on_any_map_and_a_hostile_lord_are_dirty():
+    _run(GROUPS['quiet'])
+
+
+def t_test_live_reading_is_judged_by_the_same_decider():
+    _run(GROUPS['live'])
+
+
+def t_test_a_malformed_contract_refuses():
+    _run(GROUPS['form'])
+
+
+def t_every_other_case():
+    """The staging guard's cases and every case no promise line names."""
+    grouped = {n for names in GROUPS.values() for n in names}
+    _run([n for n in unittest.TestLoader().getTestCaseNames(KeeperCheck) if n not in grouped])
+
+
+def main():
+    tests = [t_test_holds_when_cast_things_camera_and_quiet_all_read,
+             t_test_no_contract_is_a_finding_against_the_scene_and_never_holds,
+             t_test_the_camera_is_read_from_the_current_map_never_the_first,
+             t_test_a_hostile_on_any_map_and_a_hostile_lord_are_dirty,
+             t_test_live_reading_is_judged_by_the_same_decider, t_test_a_malformed_contract_refuses, t_every_other_case]
+    bad = 0
+    for t in tests:
+        try:
+            t()
+            print('PASS %s' % t.__name__)
+        except AssertionError as e:
+            bad += 1
+            print('FAIL %s: %s' % (t.__name__, e))
+    print('%s: %d/%d' % ('GREEN' if not bad else 'RED', len(tests) - bad, len(tests)))
+    return 1 if bad else 0
+
+
 if __name__ == '__main__':
-    unittest.main()
+    sys.exit(main())
