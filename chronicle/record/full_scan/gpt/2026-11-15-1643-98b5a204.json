@@ -1,0 +1,96 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-15-1643-98b5a204",
+ "record_path": "conversations/2026-11-15-1643-98b5a204.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T18:04:57-0800",
+   "seconds": 902.7,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "93fc81a3569ad1df62eb28c2c0f71f4e7d331af4c2516aed535481f506ef5edf",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Confirmed `RM_Ladder` (fixed, not portable) exists. Checking its def, then rewriting the control to use it with `SetRaised(true)` and a staging check that the control really reads raised.\", \"line\": 48},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The control ladder stayed lowered and a colonist hauled its stack out the normal way.\", \"line\": 90},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"It failed before the fix and passes after, and the C# build is clean.\", \"line\": 92}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 45,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback test setup\",\n    \"Raised versus portable ladders\",\n    \"Offline regression testing\",\n    \"Ledger closure and publishing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole prompt is an automated detached-helper assignment: \\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\".\",\n    \"line\": 19\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Watched F2 fail. Now the C# fix.\", \"line\": 62},\n    {\"who\": \"agent\", \"text\": \"I found the cause offline and fixed it: the control pit was never closed, because its ladder was the portable kind, which can't be raised. The item is closed at `7c17ebc62201`. The in-game rerun hasn't happened yet.\", \"line\": 88}\n  ],\n  \"project_state\": \"The faulty ExplosiveKnockback control scenario was fixed and published with a passing offline regression check and clean C# build, while in-game validation remained pending.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "61e58818ecc54af81fc1ee9033c03e4bf992c10fbbe29897cbd47ff1fd24dea9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Confirmed `RM_Ladder` (fixed, not portable) exists. Checking its def, then rewriting the control to use it with `SetRaised(true)` and a staging check that the control really reads raised.",
+    "line": 48
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The control ladder stayed lowered and a colonist hauled its stack out the normal way.",
+    "line": 90
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "It failed before the fix and passes after, and the C# build is clean.",
+    "line": 92
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 45,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback test setup",
+   "Raised versus portable ladders",
+   "Offline regression testing",
+   "Ledger closure and publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole prompt is an automated detached-helper assignment: \"You are a DETACHED helper: you run in your own systemd unit, outside any window\".",
+   "line": 19
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Watched F2 fail. Now the C# fix.",
+    "line": 62
+   },
+   {
+    "who": "agent",
+    "text": "I found the cause offline and fixed it: the control pit was never closed, because its ladder was the portable kind, which can't be raised. The item is closed at `7c17ebc62201`. The in-game rerun hasn't happened yet.",
+    "line": 88
+   }
+  ],
+  "project_state": "The faulty ExplosiveKnockback control scenario was fixed and published with a passing offline regression check and clean C# build, while in-game validation remained pending."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T18:04:57-0800",
+ "seconds": 902.7,
+ "state": "good"
+}

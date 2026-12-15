@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-15-2256-61e53a0f",
+ "record_path": "conversations/2026-11-15-2256-61e53a0f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T18:49:55-0800",
+   "seconds": 901.6,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "12eca91b1ccdef0711cfecb6535cac6c79021d55dd26bdfae64763bff3c93269",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Acceptance test passes and all 8 mutants turn it red. Now fixing the scene so washing can't pass when there was never a coat.\", \"line\": 106},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"First batch landed; the hediff def didn't, because a stray stdin read hung the command. Adding it now, then running the test.\", \"line\": 79},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, I built the oil/tar/blood coating for FlowWorks's `inv_liquid_coating` bar and closed the item at `ade1f4d429`. It passes offline; the in-game half has not been run.\", \"line\": 175}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 55,\n    \"testing_and_debugging\": 25,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Liquid coating conditions\",\n    \"Washing scene false positives\",\n    \"Acceptance test strengthening\",\n    \"Settings harness registration\",\n    \"Offline validation and publishing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a program-written launch brief assigning a detached helper its ledger item and commands.\",\n    \"line\": 20\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Acceptance test passes and all 8 mutants turn it red. Now fixing the scene so washing can't pass when there was never a coat.\", \"line\": 106},\n    {\"who\": \"agent\", \"text\": \"Cheap and known. Each has an offline selftest and no toggle chain, the same pattern as the existing not-on-floor entries. I'll file it and fix it in this run.\", \"line\": 150},\n    {\"who\": \"agent\", \"text\": \"Published `ade1f4d429`. Closing both items, and recording the live scene as UNRUN.\", \"line\": 164}\n  ],\n  \"project_state\": \"FlowWorks's liquid coating and washing implementation and a settings harness repair were published and closed with passing offline checks, while in-game verification remained outstanding.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "890dabb839162c1423b6f174e3ed5000fc9db6d230399189d3c0bbbbd10374b0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Acceptance test passes and all 8 mutants turn it red. Now fixing the scene so washing can't pass when there was never a coat.",
+    "line": 106
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "First batch landed; the hediff def didn't, because a stray stdin read hung the command. Adding it now, then running the test.",
+    "line": 79
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, I built the oil/tar/blood coating for FlowWorks's `inv_liquid_coating` bar and closed the item at `ade1f4d429`. It passes offline; the in-game half has not been run.",
+    "line": 175
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 55,
+   "testing_and_debugging": 25,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Liquid coating conditions",
+   "Washing scene false positives",
+   "Acceptance test strengthening",
+   "Settings harness registration",
+   "Offline validation and publishing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a program-written launch brief assigning a detached helper its ledger item and commands.",
+   "line": 20
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Acceptance test passes and all 8 mutants turn it red. Now fixing the scene so washing can't pass when there was never a coat.",
+    "line": 106
+   },
+   {
+    "who": "agent",
+    "text": "Cheap and known. Each has an offline selftest and no toggle chain, the same pattern as the existing not-on-floor entries. I'll file it and fix it in this run.",
+    "line": 150
+   },
+   {
+    "who": "agent",
+    "text": "Published `ade1f4d429`. Closing both items, and recording the live scene as UNRUN.",
+    "line": 164
+   }
+  ],
+  "project_state": "FlowWorks's liquid coating and washing implementation and a settings harness repair were published and closed with passing offline checks, while in-game verification remained outstanding."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T18:49:55-0800",
+ "seconds": 901.6,
+ "state": "good"
+}

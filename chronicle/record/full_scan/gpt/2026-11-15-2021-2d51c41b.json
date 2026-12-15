@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-15-2021-2d51c41b",
+ "record_path": "conversations/2026-11-15-2021-2d51c41b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T18:19:57-0800",
+   "seconds": 898.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "4fd46b34fa894baa80e32ce4fac0cf56bbc31cc13823b7a3162e29338b18a2f7",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Writing a small row runner (exit code → verdict, mod list + build + sha captured per row), then the first live check.\",\n      \"line\": 300\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"I also fixed harness bugs in the scene, owner-review, pit-look and canal-fire scripts and added `geyser_tub_live.py`; those landed in `76c78e5e97` and `99ff70d91a`.\",\n      \"line\": 981\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Still 396 FAIL on the right mod set [measured], all \\\"ProofSubmerge refused\\\". Checking one raw `ProofSubmerge` reply before believing it.\",\n      \"line\": 853\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"`sc_one_network` PASS 2/2 after the bridge fix [measured]. Next: pit access (`live_session.py`), hung bridge, river.\",\n      \"line\": 480\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 3,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 20,\n    \"hardware\": 2,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks in-game acceptance\",\n    \"Broken test scenes\",\n    \"Bridge settings permissions\",\n    \"Visual inspection and review saves\",\n    \"Missing gameplay behaviours\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a launch brief explicitly written by maturation.py.\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"`sc_walk` reads PASS, but I don't trust it yet: it compares `stock` and `cells` from the engine state, and the reply I can see shows neither key. Checking for a vacuous `None == None`.\",\n      \"line\": 941\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Several drafts had passed with nothing on the map to test.\",\n      \"line\": 979\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, FlowWorks visit 1 is finished, and the exit is **not met**. It's published as `99ff70d91a` and I released the bridge at 14:34.\",\n      \"line\": 977\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 remained short of acceptance with 16 checks passing, 3 failing and 12 unmeasured; bridge and harness fixes were published, a reviewed save was prepared, and missing behaviours and unreliable tests remained.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "06a680be1effc4b87777e5ba19e74ca90b1bf226e2c1519a9980df64f386c09c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Writing a small row runner (exit code → verdict, mod list + build + sha captured per row), then the first live check.",
+    "line": 300
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "I also fixed harness bugs in the scene, owner-review, pit-look and canal-fire scripts and added `geyser_tub_live.py`; those landed in `76c78e5e97` and `99ff70d91a`.",
+    "line": 981
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Still 396 FAIL on the right mod set [measured], all \"ProofSubmerge refused\". Checking one raw `ProofSubmerge` reply before believing it.",
+    "line": 853
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "`sc_one_network` PASS 2/2 after the bridge fix [measured]. Next: pit access (`live_session.py`), hung bridge, river.",
+    "line": 480
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 3,
+   "testing_and_debugging": 75,
+   "pipeline": 20,
+   "hardware": 2,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks in-game acceptance",
+   "Broken test scenes",
+   "Bridge settings permissions",
+   "Visual inspection and review saves",
+   "Missing gameplay behaviours"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a launch brief explicitly written by maturation.py.",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "`sc_walk` reads PASS, but I don't trust it yet: it compares `stock` and `cells` from the engine state, and the reply I can see shows neither key. Checking for a vacuous `None == None`.",
+    "line": 941
+   },
+   {
+    "who": "agent",
+    "text": "Several drafts had passed with nothing on the map to test.",
+    "line": 979
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, FlowWorks visit 1 is finished, and the exit is **not met**. It's published as `99ff70d91a` and I released the bridge at 14:34.",
+    "line": 977
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 remained short of acceptance with 16 checks passing, 3 failing and 12 unmeasured; bridge and harness fixes were published, a reviewed save was prepared, and missing behaviours and unreliable tests remained."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T18:19:57-0800",
+ "seconds": 898.3,
+ "state": "good"
+}
