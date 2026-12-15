@@ -43,6 +43,7 @@ screenshots), FAMILY_CLEAN_SCREENSHOTS and FAMILY_CLEAN_RESULTS (pathsep lists),
 from __future__ import annotations
 
 import argparse
+import calendar
 import json
 import os
 import re
@@ -221,6 +222,38 @@ def repo_citations(names: list[str], errors: list[str]) -> dict[str, str]:
     return hits
 
 
+def failed_removals() -> dict[str, float]:
+    """path -> the time of its last FAILED act in acts.jsonl, for each D: unit whose last act failed. A removal that
+    fails part way leaves the unit with a new mtime that the removal itself made; a unit with nothing newer than that
+    act is past its age line again (measured 2026-11-25: 13 failed removals, and the next run read about 20 MB of their
+    leftovers YOUNG). A missing or unreadable acts file gives none: the unit then waits out its age line, as before."""
+    out: dict[str, float] = {}
+    try:
+        f = open(state_dir() / "acts.jsonl", encoding="utf-8", errors="replace")
+    except OSError:
+        return out
+    with f:
+        for line in f:
+            if '"FAILED"' not in line and '"REMOVED"' not in line:
+                continue
+            try:
+                a = json.loads(line)
+                at = calendar.timegm(time.strptime(a["at"], "%Y-%m-%dT%H:%M:%SZ"))
+            except (ValueError, KeyError, TypeError):
+                continue
+            if a.get("result") == "FAILED":
+                out[a.get("path", "")] = at
+            else:
+                out.pop(a.get("path", ""), None)
+    return out
+
+
+def left_by_failed_removal(row: dict, m: float, failed: dict[str, float]) -> bool:
+    """True when the unit's last removal failed and nothing in it is newer than that act (whole-second act time)."""
+    at = failed.get(row["path"])
+    return at is not None and m <= at + 1
+
+
 class Readers:
     """The readers every D: unit is checked against, read once per run (live process state is read again before a
     delete)."""
@@ -228,6 +261,7 @@ class Readers:
     def __init__(self, names: list[str]):
         self.errors: list[str] = []
         self.live_items = {p.stem for p in (ROOT / "infrastructure" / "state" / "items").glob("*.md")}
+        self.failed = failed_removals()
         self.cites = repo_citations(sorted({n for n in names if n}), self.errors)
         self.procs = live_processes()
         try:
@@ -448,8 +482,10 @@ def judge_unit(family: str, p: Path, rd: Readers, now: float) -> dict:
         return row
     checked.append("no process")
     if now - m < AGE_D * DAY:
-        row.update(verdict="YOUNG", reader=", ".join(checked), why="newest %.1f d < %.0f d" % (row["age_d"], AGE_D))
-        return row
+        if not left_by_failed_removal(row, m, rd.failed):
+            row.update(verdict="YOUNG", reader=", ".join(checked), why="newest %.1f d < %.0f d" % (row["age_d"], AGE_D))
+            return row
+        row["failed_at"] = rd.failed[row["path"]]
     gw = git_work(p)
     if gw:
         row.update(verdict="REFUSE", reader=gw, why="unlanded work: judge by hand")
@@ -463,7 +499,9 @@ def judge_unit(family: str, p: Path, rd: Readers, now: float) -> dict:
     if rd.errors:                                  # a blind reader is never "no reader"
         row.update(verdict="UNMEASURED", reader="could not look: " + rd.errors[0], why="would be removed")
         return row
-    row.update(verdict="REMOVE", reader=", ".join(checked), why="%.1f d old, no reader" % row["age_d"])
+    row.update(verdict="REMOVE", reader=", ".join(checked), why=(
+        "left by a failed removal at %s, nothing newer" % time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(
+            row["failed_at"])) if "failed_at" in row else "%.1f d old, no reader" % row["age_d"]))
     return row
 
 
@@ -769,7 +807,8 @@ def apply_rows(rows: list[dict], acts: Path) -> None:
                 continue
         else:
             m = newest_mtime(p)
-            fresh = m is None or now - m < AGE_D * DAY
+            fresh = m is None or (now - m < AGE_D * DAY and not left_by_failed_removal(
+                row, m, {row["path"]: row["failed_at"]} if "failed_at" in row else {}))
         held = process_in(p, procs)
         if fresh or held:
             row.update(verdict="KEEP", why="changed since the scan: %s" % (held or "touched"))

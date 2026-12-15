@@ -19,6 +19,8 @@
   check_reads_host_families        on a host whose family set is `screenshots`, check holds after one --apply run
   removal_retried_once_at_the_end  a removal that fails once (ENOMEM) is tried again after the other families; the run ends 0 and the folder is gone
   failure_twice_still_failed       a removal that fails both times reads FAILED and the run ends 2
+  failed_removal_retried_next_run  a D: unit left by a failed removal (acts.jsonl FAILED, nothing written in it since) is
+                                   REMOVE on the next run though the removal touched it; one written since is YOUNG
   citation_search_scales_to_names  60,000 screenshot names (twice the lane's count on 2026-12-15) are searched inside a
                                    120 s guard: a cited name is found, an uncited one is not, and no error is raised
 Items: RIMMANDRAKE_EXTEND_CLEANER_TO_FAMILIES_NO_CLEANER_COVERS_265_GB_ON_D,
@@ -308,6 +310,43 @@ def retry_cases() -> list[str]:
     return fails
 
 
+def leftover_cases() -> list[str]:
+    """A removal that failed part way leaves a folder whose mtime the removal itself made new: the next run must not
+    read that as YOUNG for 14 days (measured 2026-11-25: about 20 MB in four folders was read YOUNG so)."""
+    fails: list[str] = []
+    with tempfile.TemporaryDirectory(prefix="selftest_family_clean_left_") as td:
+        td = Path(td)
+        data, state = td / "data", td / "state"
+        env = {"FAMILY_CLEAN_REPOS": "", "FAMILY_CLEAN_DATA": str(data), "FAMILY_CLEAN_SAVES": str(td / "Saves"),
+               "FAMILY_CLEAN_CLAUDE": str(td / "projects"), "FAMILY_CLEAN_STATE": str(state),
+               "FAMILY_CLEAN_FAMILIES": "backups"}
+        (td / "Saves").mkdir()
+        state.mkdir()
+        left = put(data / "backups" / ("%s_left_part" % TAG) / "f.txt", 20).parent
+        since = put(data / "backups" / ("%s_left_since" % TAG) / "f.txt", 20).parent
+        fresh = put(data / "backups" / ("%s_fresh" % TAG) / "f.txt", 0.01).parent
+        failed_at = time.time() - 600
+        age(left, 600 / DAY + 0.001)                 # the partial removal touched the folder just before its act
+        put(since / "new.txt", 0.001)                # a file written after the failed removal
+        with open(state / "acts.jsonl", "w", encoding="utf-8") as f:
+            for u in (left, since):
+                f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(failed_at)),
+                                    "family": "backups", "path": str(u), "bytes": 1, "result": "FAILED",
+                                    "reader": "no live item", "why": "rm exit 1"}) + "\n")
+        rc, d, err = run(env, "--family", "backups")
+        if d is None:
+            return ["failed_removal_retried_next_run: dry run gave no JSON (rc %s): %s" % (rc, err)]
+        v = verdicts(d, "backups")
+        for p, w in ((left, "REMOVE"), (since, "YOUNG"), (fresh, "YOUNG")):
+            if v.get(str(p)) != w:
+                fails.append("failed_removal_retried_next_run: %s is %s, want %s" % (p.name, v.get(str(p)), w))
+        rc, d, err = run(env, "--apply", "--family", "backups")
+        if left.exists() or not since.exists() or not fresh.exists():
+            fails.append("failed_removal_retried_next_run: --apply left the leftover %s, kept since %s, kept fresh %s"
+                         % (left.exists(), since.exists(), fresh.exists()))
+    return fails
+
+
 def scale_cases() -> list[str]:
     """The citation search with twice as many names as SteveDesktop's Screenshots folders held on 2026-12-15 (29,213,
     and the lane adds thousands a day). A `git grep -F -w -f` with one pattern per name grows faster than the name
@@ -352,13 +391,14 @@ t_shots_old_uncited_removed = t_shots_result_named_kept = t_shots_young_kept = s
 t_removal_retried_once_at_the_end = t_failure_twice_still_failed = retry_cases
 t_shots_budget_newest_kept = t_shots_blind_results_unmeasured = t_check_reads_host_families = shots_cases
 t_citation_search_scales_to_names = scale_cases
+t_failed_removal_retried_next_run = leftover_cases
 
 
 def main() -> int:
-    fails = fixture_cases() + shots_cases() + retry_cases() + scale_cases()
+    fails = fixture_cases() + shots_cases() + retry_cases() + leftover_cases() + scale_cases()
     for f in fails:
         print("FAIL:", f)
-    print("selftest_family_clean: %s" % ("FAIL (%d)" % len(fails) if fails else "OK (19/19)"))
+    print("selftest_family_clean: %s" % ("FAIL (%d)" % len(fails) if fails else "OK (20/20)"))
     return 1 if fails else 0
 
 
