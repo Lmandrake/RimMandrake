@@ -1148,7 +1148,9 @@ class _SingleMapDriver:
 
 class LibraryDriver(MapSlotsMixin,_SingleMapDriver):
     """Keep the original one-map path; opt into explicit saved map slots."""
-    def build(self,bays):
+    def prepare_source(self):
+        """Run the plan's optional source preparation and keep its proof for the stages. A map build runs it first; a bay
+        staged in place in a standing save (clear_bay, add_bay) builds no map, so it runs it before the bay is staged."""
         prep=self.spec.get('preparation')
         if prep is not None:
             preparation_paths(ROOT,self.spec)
@@ -1160,7 +1162,18 @@ class LibraryDriver(MapSlotsMixin,_SingleMapDriver):
                 self.s.range_preparation=proof
             except Exception as exc:
                 raise R.RangeFault('source preparation failed before map build: '+type(exc).__name__+': '+str(exc)) from exc
+
+    def build(self,bays):
+        self.prepare_source()
         return super().build(bays)
+
+    def clear_bay(self,scene,bay):
+        self.prepare_source()
+        return super().clear_bay(scene,bay)
+
+    def add_bay(self,scene,bay):
+        self.prepare_source()
+        return super().add_bay(scene,bay)
 
 
 

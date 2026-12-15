@@ -77,10 +77,12 @@ class Preparation(unittest.TestCase):
         self.assertEqual(reused['scenes']['one']['readings']['bar']['evidence'],{'native':'original proof'})
         self.assertEqual(prior,before)
         missing_staged=copy.deepcopy(prior);missing_staged.pop('staged')
-        missing_driver,_=self.driver(prepare_fn=lambda *a:(_ for _ in ()).throw(AssertionError('prepare called on matching prior')))
+        # A record with no staged map is no standing save (scene_range.standing): the run stages the range afresh, with its preparation.
+        self.assertFalse(L.R.standing(missing_staged))
+        missing_driver,_=self.driver()
         with self.transport(missing_driver):
-            bad=L.R.rehearse(missing_driver,missing_driver.spec,'fp1',previous=missing_staged)
-        self.assertEqual(bad['state'],'INCOMPLETE');self.assertIn('missing preparation proof',bad['why'])
+            redone=L.R.rehearse(missing_driver,missing_driver.spec,'fp1',previous=missing_staged)
+        self.assertEqual(redone['state'],'COMPLETE');self.assertIn('prepare',self.calls);self.assertIn('build',self.calls)
 
     def test_visit_retains_original_proof_without_preparation_or_mutation(self):
         fresh_driver,_=self.driver()
@@ -103,10 +105,11 @@ class Preparation(unittest.TestCase):
             with self.assertRaisesRegex(L.R.RangeFault,'stale'):
                 L.R.visit(visit_driver,visit_driver.spec,'fp2',prior)
         stale_driver,_=self.driver(proof={'native':'fresh proof'})
-        with self.transport(stale_driver):
+        # A changed fingerprint never rebuilds the standing save: it is loaded and each bay is staged again in place, with a fresh preparation.
+        with self.transport(stale_driver),patch.object(L._SingleMapDriver,'clear_bay'):
             rebuilt=L.R.rehearse(stale_driver,stale_driver.spec,'fp2',previous=prior)
-        self.assertEqual(rebuilt['state'],'COMPLETE')
-        self.assertIn('prepare',self.calls);self.assertIn('build',self.calls)
+        self.assertEqual(rebuilt['state'],'COMPLETE',(rebuilt.get('why'),rebuilt.get('faults'),rebuilt.get('stopped')))
+        self.assertIn('prepare',self.calls);self.assertNotIn('build',self.calls);self.assertIn(('load',prior['save']),self.calls)
         self.assertEqual(rebuilt['staged']['one']['data']['proof'],{'native':'fresh proof'})
         self.assertEqual(rebuilt['scenes']['one']['readings']['bar']['evidence'],{'native':'fresh proof'})
 
