@@ -16,6 +16,8 @@ import sys
 import tempfile
 import time
 import traceback
+from contextlib import redirect_stdout
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -514,24 +516,27 @@ def t_the_list_for_him_is_plain_words():
 
 def t_launch_said_binds_the_run_and_carries_his_words():
     import detached_helper as DH
-    with Box() as box:
+    with Box() as box, patch.dict(os.environ, RM_SAID_NO_LAND="1"):
         e = entry(box)
-        block, keys = S.brief_block([e["key"][:14]])
-        line = S.bind_launch(keys, "DETACHED %s\n  item RIMMANDRAKE_MAKE_GRASS_REGROW, model opus" % UNIT,
-                             "RIMMANDRAKE_MAKE_GRASS_REGROW")
-        binds = [x for x in S.events() if x["ev"] == "bind"]
+        item = "RIMMANDRAKE_MAKE_GRASS_REGROW"
+        task = "Inspect the walk map."
+        argv = ["launch", "--seat", "BENCH", "--item", item, "--brief", task, "--budget-usd", "0", "--said"]
         buf = io.StringIO()
-        keep = sys.stdout
-        sys.stdout = buf
-        try:
-            rc = DH.main(["launch", "--seat", "BENCH", "--item", "RIMMANDRAKE_MAKE_GRASS_REGROW", "--brief", "b",
-                          "--budget-usd", "0", "--said", "S20990101T000000Z-ffff"])
-        finally:
-            sys.stdout = keep
-        good = (ORDER in block and e["key"] in block and keys == [e["key"]] and binds
-                and sorted(binds[0]["to"]) == sorted(["unit:" + UNIT, "item:RIMMANDRAKE_MAKE_GRASS_REGROW"])
-                and rc == 2 and "REFUSED" in buf.getvalue())
-        return good, (block, line, binds, rc, buf.getvalue())
+        with patch.object(DH, "launch", return_value=(0, "DETACHED " + UNIT)) as launch, \
+                patch.object(DH, "PARK_READER", lambda: {}), \
+                patch.object(DH, "HAND_ROUTER_FX", {"router_binds": False}), redirect_stdout(buf):
+            refused = DH.main(argv + ["S20990101T000000Z-ffff"])
+            launch.assert_not_called()
+            rc = DH.main(argv + [e["key"][:14]])
+            launch.assert_called_once()
+            _, launched_item, brief = launch.call_args.args[:3]
+        prefix, separator, _ = brief.partition(task)
+        binds = [x for x in S.events() if x["ev"] == "bind"]
+        good = (refused == 2 and "REFUSED" in buf.getvalue() and rc == 0 and launched_item == item
+                and separator and ORDER in prefix and e["key"] in prefix and S.pacific(e["at"]) in prefix
+                and len(binds) == 1 and binds[0]["key"] == e["key"]
+                and sorted(binds[0]["to"]) == sorted(["unit:" + UNIT, "item:" + item]))
+        return good, (brief, binds, rc, buf.getvalue())
 
 
 def t_a_split_card_records_each_answer_once():

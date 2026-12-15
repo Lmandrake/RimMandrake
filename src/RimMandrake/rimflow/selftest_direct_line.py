@@ -223,6 +223,16 @@ def toy_repo(td):
     return repo, shas
 
 
+def _mark(td, repo, iid, *words):
+    before, _ = world(td)
+    rc, out, err = cli(td, "direct", "mark", iid, *words, git_cwd=repo)
+    after, w = world(td)
+    notes = [e for e in after if e["event"] == "note" and e["id"] == iid and e not in before]
+    chk(lambda: len(notes) == 1 and notes[0]["text"].startswith("DIRECT LINE:"),
+        "direct mark %s appends exactly one DIRECT LINE: note (%r)" % (iid, notes))
+    return rc, w
+
+
 def t_the_cli_opens_and_closes_a_direct_line_in_one_line_each():
     with tempfile.TemporaryDirectory(prefix="direct_line_") as td:
         os.makedirs(os.path.join(td, "items"))
@@ -254,12 +264,10 @@ def t_the_cli_opens_and_closes_a_direct_line_in_one_line_each():
         chk(lambda: rc == 0 and op and w.items[op[0]].direct[2] == "open" and LS.filer_owns(w.items[op[0]]) is None,
             "direct open open: one word marks it open, and the lane may start it (rc %s; %s)" % (rc, (err or out)[-200:]))
         if op:
-            rc, out, err = cli(td, "direct", "mark", op[0], "mine", "I take it myself", git_cwd=repo)
-            evs, w = world(td)
+            rc, w = _mark(td, repo, op[0], "mine", "I take it myself")
             chk(lambda: rc == 0 and w.items[op[0]].direct[2] == "mine" and LS.filer_owns(w.items[op[0]]),
                 "direct mark ID mine: one command changes the mark (rc %s)" % rc)
-            rc, out, err = cli(td, "direct", "mark", op[0], "open", git_cwd=repo)
-            evs, w = world(td)
+            rc, w = _mark(td, repo, op[0], "open")
             chk(lambda: rc == 0 and w.items[op[0]].direct[2] == "open", "direct mark ID open: and back (rc %s)" % rc)
 
         rc, out, err = cli(td, "direct", "close", iid, "the plume drifts east in the screenshot at 14:02", git_cwd=repo)
@@ -320,8 +328,7 @@ def t_the_cli_opens_and_closes_a_direct_line_in_one_line_each():
                 "a commit changing only café.py owes a read of that exact path (rc %s; %s)" % (rc, err or out))
 
         plain = "RIMMANDRAKE_FIX_PLAIN_BUG_THE_LANE_OWNS"
-        rc, out, err = cli(td, "direct", "mark", plain, "I fix this in my window now", git_cwd=repo)
-        evs, w = world(td)
+        rc, w = _mark(td, repo, plain, "I fix this in my window now")
         chk(lambda: rc == 0 and w.items[plain].direct and w.items[plain].direct[2] == "mine",
             "direct mark: one note marks a filed bug, mine when no word is given (rc %s)" % rc)
         rc, out, err = cli(td, "direct", "release", plain, "handed back to the lane", git_cwd=repo)
