@@ -11,7 +11,11 @@ def tag(basis):
     for t in ("MEASURED", "COUNT", "GUESS"):
         if b.upper().startswith(t): return t
     return "unknown" if not b or b.lower().startswith(("unknown", "could not")) else cell(b, 12)
-out, tot = [], collections.Counter()
+out = [
+    "| mod | checks | (a) | (b) | (c) | (d) | destroys and rebuilds its site on a saved map that holds it |",
+    "|---|---|---|---|---|---|---|",
+]
+tot = collections.Counter()
 rows_by = {m: json.load(open(os.path.join(D, m + ".json"))) for m in MODS}
 for m in MODS:
     rows = rows_by[m]; c = collections.Counter(r["category"] for r in rows); tot.update(c)

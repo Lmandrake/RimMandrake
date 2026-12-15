@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 P=ZoneInfo("America/Los_Angeles")
 def ts(s): return dt.datetime.fromisoformat(s.replace("Z","+00:00"))
 for line in open(sys.argv[1]):
-    m,u,p=line.split(); pend={}; out=[]
+    m, u, p = line.rstrip().split(maxsplit=2); pend={}; out=[]
     for l in open(p,errors="replace"):
         try: d=json.loads(l)
         except: continue

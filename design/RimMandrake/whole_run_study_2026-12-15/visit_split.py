@@ -15,7 +15,8 @@ for path in sys.argv[1:]:
             calls[s.get("run")].append((t0, t0 + (d.get("ms") or 0) / 1000, s["tool"], s.get("script"), d.get("outcome")))
 for run, cs in calls.items():
     cs.sort()
-    wall = cs[-1][1] - cs[0][0]
+    end = max(call[1] for call in cs)
+    wall = end - cs[0][0]
     if wall < 60: continue
     tools = collections.Counter(); busy = 0
     for a, b, tool, *_ in cs: tools[tool] += b - a; busy += b - a
@@ -34,6 +35,6 @@ for run, cs in calls.items():
     for (a1, b1, *_), (a2, *_r) in zip(cs, cs[1:]):
         g = a2 - b1
         if g > 1 and not any(sa <= b1 and a2 <= sb for sa, sb in spans): gaps += g; ngaps += 1
-    print(f"{dt.datetime.fromtimestamp(cs[0][0], P):%H:%M:%S}-{dt.datetime.fromtimestamp(cs[-1][1], P):%H:%M:%S} {cs[0][3]} run={run} calls={len(cs)} wall={wall:.0f}s clock_spans={len(spans)} clock={clock:.0f}s bridge_busy={busy:.0f}s gaps>1s={ngaps} sum={gaps:.0f}s")
+    print(f"{dt.datetime.fromtimestamp(cs[0][0], P):%H:%M:%S}-{dt.datetime.fromtimestamp(end, P):%H:%M:%S} {cs[0][3]} run={run} calls={len(cs)} wall={wall:.0f}s clock_spans={len(spans)} clock={clock:.0f}s bridge_busy={busy:.0f}s gaps>1s={ngaps} sum={gaps:.0f}s")
     print("   spans:", " ".join(f"{b-a:.0f}" for a, b in spans if b - a > 5))
     print("   top tools:", ", ".join(f"{k} {v:.0f}s" for k, v in tools.most_common(8)))

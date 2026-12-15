@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """List a Claude Code transcript's tool calls: start (PST), duration s, tool, command head, gap before (thinking)."""
-import json, sys, datetime as dt
+import argparse, json, datetime as dt
 from zoneinfo import ZoneInfo
 PST = ZoneInfo("America/Los_Angeles")
 def ts(s): return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
-path = sys.argv[1]; minsec = float(sys.argv[2]) if len(sys.argv) > 2 else 0
+parser = argparse.ArgumentParser()
+parser.add_argument("path")
+parser.add_argument("minsec", type=float, nargs="?", default=0)
+parser.add_argument("--texts", action="store_true")
+args = parser.parse_intermixed_args()
 open_ = {}; rows = []; first = last = None; texts = []
-for line in open(path):
+for line in open(args.path):
     try: d = json.loads(line)
     except Exception: continue
     t = d.get("timestamp")
@@ -28,9 +32,9 @@ for line in open(path):
             texts.append((t, b["text"]))
 print(f"first {first.astimezone(PST)} last {last.astimezone(PST)} wall {(last-first).total_seconds():.0f}s calls {len(rows)} open {len(open_)}")
 for s, du, name, cmd, txt in rows:
-    if du >= minsec:
+    if du >= args.minsec:
         print(f"{s.astimezone(PST):%H:%M:%S} {du:8.1f} {name:6} {cmd.replace(chr(10),' ⏎ ')[:260]}")
 for k,(s,name,cmd) in open_.items():
     print(f"OPEN {s.astimezone(PST):%H:%M:%S} {name} {cmd[:260]}")
-if "--texts" in sys.argv:
+if args.texts:
     for t, x in texts: print(f"TXT {t.astimezone(PST):%H:%M:%S} {x[:400]!r}")

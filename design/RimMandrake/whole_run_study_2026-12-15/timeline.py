@@ -47,16 +47,17 @@ def main(path, unit):
     phases = []
     for t0, t1, k, cmd in calls:
         if phases and phases[-1]["k"] == k and t0 - phases[-1]["t1"] < 300:
-            p = phases[-1]; p["t1"] = max(p["t1"], t1); p["busy"] += t1 - t0; p["n"] += 1
+            p = phases[-1]; p["t1"] = max(p["t1"], t1); p["n"] += 1
         else:
-            phases.append(dict(k=k, t0=t0, t1=t1, busy=t1 - t0, n=1, cmd=cmd[:140].replace("\n", " ")))
+            phases.append(dict(k=k, t0=t0, t1=t1, n=1, cmd=cmd[:140].replace("\n", " ")))
     c, wall = T.analyze(path)
     six = {name: round(sum(c.get(b, 0) for b in bs)) for name, bs in SIX.items()}
     between = round(c.get(T.BETWEEN, 0))
     print(f"== {unit}  {dt.datetime.fromtimestamp(ev[0][0], P):%m-%d %H:%M} -> {dt.datetime.fromtimestamp(ev[-1][0], P):%m-%d %H:%M}  wall {wall:.0f}s  (resumed-later gaps {between}s not in the run)")
     for p in phases:
-        if p["busy"] >= 300:
-            print(f"   {dt.datetime.fromtimestamp(p['t0'], P):%m-%d %H:%M}  {p['busy']:7.0f}s in {p['n']:3d} calls  {p['k']:<38} {p['cmd'][:110]}")
+        phase_wall = p["t1"] - p["t0"]
+        if phase_wall >= 300:
+            print(f"   {dt.datetime.fromtimestamp(p['t0'], P):%m-%d %H:%M}  {phase_wall:7.0f}s in {p['n']:3d} calls  {p['k']:<38} {p['cmd'][:110]}")
     print("   SIX:", json.dumps(six))
     print(json.dumps({"unit": unit, "wall": wall, "between": between, "six": six, "buckets": {k: round(v) for k, v in c.items()}}))
 if __name__ == "__main__":

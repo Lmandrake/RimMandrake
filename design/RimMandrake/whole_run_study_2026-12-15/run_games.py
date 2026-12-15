@@ -1,6 +1,6 @@
 import json,sys,re,collections
 for line in open(sys.argv[1]):
-    m,u,p=line.split()
+    m, u, p = line.rstrip().split(maxsplit=2)
     c=collections.Counter()
     for l in open(p,errors="replace"):
         if '"tool_use"' in l:
