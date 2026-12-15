@@ -134,11 +134,12 @@ class Family(unittest.TestCase):
             self.assertEqual(actions,['loaded']);self.assertEqual(h.native.judges,1)
             with self.assertRaises(F.LookFault):guard.before_handoff('another restart')
     def test_no_reload_rearm_restart_or_changed_original_even_when_ticks_identical(self):
-        for fault in ('hand','process','lock','build','cell','settings','tick'):
+        for fault in ('hand','process','reused_pid','lock','build','cell','settings','tick'):
             with self.subTest(fault=fault),harness() as h:
                 guard=h.make();guard.capture('before',{'native':{}});guard.seal()
                 if fault=='hand':h.session.hand=object()
                 elif fault=='process':h.native.process['pid']+=1
+                elif fault=='reused_pid':h.native.process['start']='offline-fixture-restarted'
                 elif fault=='lock':h.native.lock='other owner'
                 elif fault=='build':h.native.build=('other-build','native-mod-list')
                 elif fault=='cell':h.native.rows[1][0]['x']+=1
