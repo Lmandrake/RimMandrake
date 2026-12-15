@@ -1699,6 +1699,15 @@ def end_session(game):
             if r.get("success") is not True:
                 raise Fault("CALM_NOT_RELEASED", detail=str(r.get("message") or r))
             did.append("calm released")
+        if "jawa/calm_profile" in s._tools:
+            # a range driver arms the calm profile under its own id (range_map_driver, scene_modcheck); a driver that died
+            # leaves it armed, and the profile refuses every later driver until its owner leaves it
+            prof = s._look("jawa/calm_profile", action="read")
+            if prof.get("armed") and prof.get("driver") == driver:
+                r = s._look("jawa/calm_profile", action="leave", driver=driver)
+                if r.get("success") is not True or r.get("armed"):
+                    raise Fault("CALM_NOT_RELEASED", detail=str(r.get("message") or r))
+                did.append("calm profile left")
         if rec is not None:
             d["session"] = None
             s._set_state(d)

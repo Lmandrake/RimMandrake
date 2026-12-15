@@ -147,6 +147,14 @@ class FakeGame(object):
                     "maps": copy.deepcopy(getattr(self, "site_maps", None) or [
                         {"id": 0, "index": 0, "current": True, "size": "250x250", "hostiles": [], "hostilesTotal": 0,
                          "lords": [], "threats": [], "colonists": [], "fires": 0, "fireCells": [], "conditions": []}])}
+        if tool == "jawa/calm_profile":
+            prof = getattr(self, "profile", None) or {"armed": False, "driver": None}
+            self.profile = prof
+            if a.get("action") == "leave":
+                if prof["armed"] and a.get("driver") != prof["driver"]:
+                    return {"success": False, "message": "REFUSED: the calm profile belongs to driver %r" % prof["driver"]}
+                prof["armed"] = False
+            return dict(prof, success=True)
         if tool == "jawa/quiet_site":
             if a["action"] in ("read", "status"):
                 return copy.deepcopy(self.calm)

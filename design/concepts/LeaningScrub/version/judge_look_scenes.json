@@ -7946,7 +7946,14 @@
         "numerical_only": false,
         "originals": "native census plus retained manifest paths",
         "schema": 1
-      }
+      },
+      "declared": [
+        {
+          "kind": "condition",
+          "def": "WeatherController",
+          "why": "the scene forces its own weather on its map through the vanilla weather controller condition, which is the thing it shows"
+        }
+      ]
     },
     "sc_shedding": {
       "bars": [

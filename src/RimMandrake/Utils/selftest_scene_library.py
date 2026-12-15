@@ -917,6 +917,28 @@ def test_end_session_ends_a_dead_driver_only():
     scene.open("ArchSmall").close()
 
 
+def test_end_session_leaves_the_dead_drivers_calm_profile():
+    # LeaningScrub walk, Steve3, 2026-12-15: a poisoned range run left jawa/calm_profile armed by its dead driver;
+    # end-session ended the session, and the next run read "REFUSED: the calm profile standard/1 belongs to driver
+    # 'scn_...'". Danger guarded: one crashed run refuses every run after it until someone finds the bridge call.
+    W = world()
+    W.game.tools.append({"name": "jawa/calm_profile", "description": "fake", "inputSchema": {"properties": {}}, "parameters": []})
+    s = scene.open("ArchSmall", needs={"map": "fresh:quicktest"})
+    W.game.profile = {"armed": True, "driver": s.id}
+    W.lock, W.dead = None, True
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        must(scene.main(["end-session", "ArchSmall"]) == 0, out.getvalue())
+    must(not W.game.profile["armed"] and "calm profile" in out.getvalue(), "the dead driver's calm profile stays armed: " + out.getvalue())
+    W.game.profile = {"armed": True, "driver": "scn_someone_else"}
+    W.dead = False
+    s2 = scene.open("ArchSmall", needs={"map": "fresh:quicktest"})
+    W.lock, W.dead = None, True
+    with contextlib.redirect_stdout(io.StringIO()):
+        must(scene.main(["end-session", "ArchSmall"]) == 0, "end-session refused")
+    must(W.game.profile["armed"] and W.game.profile["driver"] == "scn_someone_else", "another driver's calm profile was left")
+
+
 def dead_driver(**game):
     """A session whose driver died with its run live. -> (world, the dead session)."""
     W, s = opened(world(run_until=True), calm="standard")
@@ -1794,6 +1816,7 @@ def main():
             test_raw_call_without_a_mark_is_not_made,
             test_lock_that_could_not_be_read_is_a_fault, test_trace_that_is_not_whole, test_game_that_ran_on, test_close_puts_back_also_after_an_error,
             test_close_waits_for_the_session_writer, test_session_of_another_is_lost_not_used, test_end_session_ends_a_dead_driver_only,
+            test_end_session_leaves_the_dead_drivers_calm_profile,
             test_attach_refuses_no_session, test_attach_refuses_driver_alive, test_attach_refuses_owner_hold, test_attach_refuses_unknown_game,
             test_attach_pauses_a_running_game, test_attach_then_run_is_refused, test_abort_writes_closing_record,
             test_names_not_built_say_so, test_tools_and_raw_census, test_lock_child_env_names_no_dropped_variable,
