@@ -87,23 +87,55 @@ SCENES = [
     ("7_frame_budget_and_probe__barrage_perf", "barrage_perf", 0),
     ("7_frame_budget_and_probe__walk_frames_colony", None, 0),
 ]
+SCENE_HALF = 7                  # RM_KnockbackProof.Stage: Prepare(o, 7) and CellRect.CenteredOn(o, 7)
+COLONY_RECT = (92, 31, 18, 19)  # stage_walk_colony.RECT
+# Frame scenes run unpaused for real time before their verdict (knockback_runner --ticks 0 --real-seconds 8 / 25, the
+# sitting page's Table B); paused, the probe reads "paused: 13 of 13 rows" and the self-check fails, and both barrage
+# scenes refuse to stage without a self-check passed in the session.
+REAL_SECONDS = {"frame_probe_selfcheck": 8.0, "barrage_perf_off": 25.0, "barrage_perf": 25.0}
 COLONY_ARGS = ["--storeroom", "97,37,7,7", "--cover", "102,36", "--gas", "100,41"]   # validation.py's flags for the colony
 COLONY_PLACE = (100, 40)
 
 
-def scene_own(before, after, tick_before, tick_after, sample_ticks):
+def scene_rect(x, z, half=SCENE_HALF):
+    """-> (x0, z0, w, h): the rect RM_KnockbackProof.Stage prepares and builds in, CellRect.CenteredOn(origin, 7)."""
+    return (x - half, z - half, 2 * half + 1, 2 * half + 1)
+
+
+def _inside(cell, rect):
+    try:
+        cx, cz = (int(v) for v in str(cell).split(","))
+    except ValueError:
+        return False
+    return rect[0] <= cx < rect[0] + rect[2] and rect[1] <= cz < rect[1] + rect[3]
+
+
+def _own_fire(r, before_rows, rect):
+    """A fire row is the scene's own when its map read no fire before staging, every fire's cell was read, and each cell
+    lies in the scene's rect: the blast of a staged shell lights it; a fire anywhere else is foreign."""
+    if r["kind"] != "fire" or rect is None:
+        return False
+    if any(b["kind"] == "fire" and b.get("map") == r.get("map") for b in before_rows):
+        return False
+    cells = r.get("cells") or []
+    return bool(cells) and len(cells) == r.get("count") and all(_inside(c, rect) for c in cells)
+
+
+def scene_own(before, after, tick_before, tick_after, sample_ticks, rect=None):
     """-> (own, foreign): split the census-after findings. A finding is the scene's own only when it carries an id that no
     finding of the census-before carried and the clock moved less than sample_ticks between the two readings; a finding
     with no id (the storyteller, a queued incident, a condition, a hostile lord) or one that was already there is
-    foreign. A lord counts as the scene's own only beside an own hostile pawn of the same faction."""
+    foreign. A lord counts as the scene's own only beside an own hostile pawn of the same faction; a fire (it has no id)
+    only by _own_fire inside `rect`, the scene's site."""
     import site_watch as SW
-    seen = {r.get("id") for r in SW.findings(before) if r.get("id")}
+    before_rows = SW.findings(before)
+    seen = {r.get("id") for r in before_rows if r.get("id")}
     rows = SW.findings(after)
     moved = None if tick_before is None or tick_after is None else tick_after - tick_before
     paused = moved is not None and 0 <= moved < sample_ticks
     own, foreign = [], []
     for r in rows:
-        if paused and r.get("id") and r["id"] not in seen:
+        if paused and ((r.get("id") and r["id"] not in seen) or _own_fire(r, before_rows, rect)):
             own.append(r)
     own_factions = {r.get("faction") for r in own if r["kind"] in SW.HOSTILE_KINDS}
     for r in rows:
@@ -114,6 +146,18 @@ def scene_own(before, after, tick_before, tick_after, sample_ticks):
             continue
         foreign.append(r)
     return own, foreign
+
+
+def real_seconds(scene):
+    return REAL_SECONDS.get(scene, 0.0)
+
+
+def map_that_fits(maps, rect):
+    """-> the mapId of the first loaded map (rows of jawa/map_info: mapId, sizeX, sizeZ) that holds all of rect, or None."""
+    for m in maps:
+        if (m.get("sizeX") or 0) >= rect[0] + rect[2] and (m.get("sizeZ") or 0) >= rect[1] + rect[3]:
+            return m.get("mapId")
+    return None
 
 
 def declared_of(own):
@@ -182,6 +226,25 @@ class Game(object):
             pass
         self.call("jawa/calm_profile", action="arm", driver=DRIVER, spec=json.dumps(CALM_SPEC))
 
+    def fit_map(self, rect):
+        """Make current the first loaded map that holds rect (the stage save opens on its 100x100 map; the colony needs
+        x to 110) and read it back -> its mapId, or None when no loaded map holds it."""
+        info = self.call("jawa/map_info")
+        if map_that_fits([info], rect) is not None:
+            return info.get("mapId")
+        probe = self.b.call("jawa/set_current_map", {"mapId": -999999}, check=False) or {}
+        ids = [m.get("mapId") for m in (probe.get("loadedMaps") or (probe.get("details") or {}).get("loadedMaps") or [])]
+        rows = []
+        for mid in ids:
+            self.call("jawa/set_current_map", mapId=mid)
+            rows.append(self.call("jawa/map_info"))
+        pick = map_that_fits(rows, rect)
+        if pick is not None:
+            self.call("jawa/set_current_map", mapId=pick)
+            if self.call("jawa/map_info").get("mapId") != pick:
+                return None
+        return pick
+
     def camera(self, x, z):
         try:
             self.call("jawa/world_view", show=False)
@@ -235,6 +298,11 @@ def run_one(g, suffix, scene, ticks, verdict=True):
             g.call("rimworld/pause_game", pause=True)
             x, z = (int(v) for v in org.split(","))
         else:
+            picked = g.fit_map(COLONY_RECT)
+            rec["map"] = picked
+            if picked is None:
+                rec["staged"], rec["result"] = "no loaded map holds the colony rect %s" % (COLONY_RECT,), "NOT_STAGED"
+                return rec
             out = subprocess.run([sys.executable, os.path.join(HERE, "stage_walk_colony.py"), "--save", name],
                                  capture_output=True, text=True, timeout=1800)
             rec["staged"] = (out.stdout or "")[-600:] + (out.stderr or "")[-300:]
@@ -243,7 +311,8 @@ def run_one(g, suffix, scene, ticks, verdict=True):
                 return rec
             x, z = COLONY_PLACE
         after = g.census("restage: after staging %s" % name)
-        own, foreign = scene_own(before, after, before.get("tick"), after.get("tick"), SW.SAMPLE_TICKS)
+        own, foreign = scene_own(before, after, before.get("tick"), after.get("tick"), SW.SAMPLE_TICKS,
+                                 scene_rect(x, z) if scene else COLONY_RECT)
         rec["after"] = {"tick": after.get("tick"), "own": SW.lines(own), "foreign": SW.lines(foreign),
                         "unread": after.get("unread") or []}
         if after.get("unread"):
@@ -262,6 +331,10 @@ def run_one(g, suffix, scene, ticks, verdict=True):
         rec["result"] = keeper_verdict("QUIET", own, [], ok)
         if scene and verdict and ok:
             adv = KR.advance_scene(g.b, ticks) if ticks > 0 else None
+            if real_seconds(scene) > 0:                  # a frame scene measures the running game
+                g.call("rimworld/pause_game", pause=False)
+                time.sleep(real_seconds(scene))  # wait-for: the frame probe to record rows of the running game
+                g.call("rimworld/pause_game", pause=True)
             st, _, detail = KR.parse_verdict(g.proof("Verdict", scene))
             if adv is not None and not adv["reached"] and st != "ERROR":
                 st, detail = "INVALID", "advance short (%s of %s ticks)" % (adv["advanced"], ticks)

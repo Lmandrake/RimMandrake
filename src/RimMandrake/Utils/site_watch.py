@@ -264,6 +264,7 @@ def findings(reading):
             cells = m.get("fireCells") or []
             x, z = (int(v) for v in cells[0].split(",")) if cells else (None, None)
             rows.append({"kind": "fire", "id": None, "def": "Fire", "faction": None, "map": mid, "x": x, "z": z,
+                         "count": m["fires"], "cells": list(cells),
                          "what": "%d fire(s), first at %s" % (m["fires"], ", ".join(cells[:5]) or "unread cells")})
         for c in m.get("colonists") or []:
             kind = "downed" if c.get("downed") else "mental"
