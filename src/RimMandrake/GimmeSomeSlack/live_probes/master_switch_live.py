@@ -9,7 +9,7 @@ It stages the earlier state `master_off` of the live look sc_wall_lamp_looks (ve
     python.exe src/RimMandrake/GimmeSomeSlack/live_probes/master_switch_live.py off
     python3 src/RimMandrake/rimflow/judge_beside.py capture GimmeSomeSlack --sha <commit> --scene sc_wall_lamp_looks --state master_off
     python.exe src/RimMandrake/GimmeSomeSlack/live_probes/master_switch_live.py on
-    python3 src/RimMandrake/rimflow/judge_beside.py look GimmeSomeSlack live_game --sha <commit> --scene sc_wall_lamp_looks
+    python3 src/RimMandrake/rimflow/judge_beside.py look GimmeSomeSlack live_game --sha <commit> --scene sc_wall_lamp_looks --restage "<the command that staged this scene>"
 
 (game up on the gimmesomeslack tier, bridge held). Exit 0 when the probe answers success with the value asked for; 2 when
 it does not (the switch is then in an unknown state: read the printed answer).

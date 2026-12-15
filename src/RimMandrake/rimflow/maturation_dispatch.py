@@ -4149,6 +4149,12 @@ def launch_card_look(root, mod, model, cycle, cap, now, runner=None, *, maker_se
         JB.built_or_refuse(root, mod, sha)
     except (JB.Refused, JB.CouldNotLook) as exc:
         return 2, "The blind look of %s did not start: %s" % (mod, exc), None
+    try:    # a judge that answered malformed twice is not asked again until the Conductor lifts its stop (a wait: no try is spent)
+        JB.refuse_if_malformed_stopped(mod, "blind_round")
+    except JB.MalformedStop as exc:
+        return 2, str(exc), None
+    except JB.CouldNotLook as exc:
+        return 2, "The blind look of %s did not start: %s" % (mod, exc), None
     rfx = dict(router_fx or {})
     binds_on, _ = router_binds_on(rfx)
     if binds_on:

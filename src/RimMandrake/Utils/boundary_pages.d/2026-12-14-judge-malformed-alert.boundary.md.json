@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-14-judge-malformed-alert/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_judge_malformed_alert.py"
+}

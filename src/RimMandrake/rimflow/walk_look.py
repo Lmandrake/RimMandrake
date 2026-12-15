@@ -41,6 +41,7 @@ for _p in (HERE, UTILS):
         sys.path.insert(0, _p)
 
 KIND = "walk_look"
+GROUP_KIND = "walk_look_group"      # the reader that groups the passes' faults into defects: a judge of its own kind
 # The zoom the judge sees is what decides what it finds (the proof on the real tiles of 2026-12-13, boundary page): on the
 # Conductor's captures (96 px a cell, measured on ArchBig), a judge shown 7 x 5-cell crops at 96 or at 128 px a cell
 # named the cut cord end of station 1 and missed the lamp plug the user saw; shown 4 x 3-cell crops at 192 px a cell, it
@@ -458,7 +459,29 @@ def _tokens(result, model):
     return t if isinstance(t, int) else None
 
 
-def _judge_part(part, room, spec, launch, model, limit):
+def _stopped(kind, mod, checks):
+    """-> the refusal text of an open stop of this walk judge kind on these checks (judge_malformed_stop), or None. A stop file
+    that cannot be read is a stop: it is said in the text, never read as none."""
+    import judge_malformed_stop as JMS
+    import judge_beside as JB
+    try:
+        found = JMS.open_stops(mod or "walk", kind, checks=checks, store=JB.look_store())
+    except (OSError, ValueError) as exc:
+        return "the malformed-judge stop file cannot be read: %s" % exc
+    return JMS.refusal(found[0]) if found else None
+
+
+def _malformed_twice(kind, mod, checks, model, unread):
+    """The second malformed answer of one walk judge: the Conductor's NEEDS CONDUCTOR line and the stop (judge_malformed_stop).
+    A store or a log that cannot be written never ends the look: the stop's own record says so on stderr."""
+    import judge_malformed_stop as JMS
+    try:
+        JMS.record(kind, mod or "walk", checks, model, [t for t, _bad in unread], "; ".join(unread[-1][1][:4]))
+    except (OSError, ValueError) as exc:
+        print("walk_look: the malformed-judge stop for %s could not be written: %s" % (",".join(checks), exc), file=sys.stderr)
+
+
+def _judge_part(part, room, spec, launch, model, limit, mod=None):
     """One cold judge of one part of a station in its own room -> {verdict (or None), bad, session, tokens, asks, why,
     unopened}. An answer that cannot be read, or that comes before the judge opened every crop, is asked again in the
     same session (a provider with no resume gets the whole prompt again), up to `limit` more asks."""
@@ -468,6 +491,7 @@ def _judge_part(part, room, spec, launch, model, limit):
     can_resume = spec["argv"][:1] not in (["codex"], ["gemini"])
     paths = {c["room"]: os.path.realpath(os.path.join(room, c["room"])) for c in part["crops"]}
     opened, missed, good = set(), [], None
+    unread = []                             # the text of each answer that could not be read: the second one stops the judge
     while out["asks"] <= limit:
         out["asks"] += 1
         try:
@@ -490,6 +514,11 @@ def _judge_part(part, room, spec, launch, model, limit):
             opened |= _opened(tr, room) or set()
         out["verdict"], out["bad"] = read_answer(_json_answer(result), part)
         if out["bad"]:
+            unread.append((result.get("result") if isinstance(result.get("result"), str) else json.dumps(
+                _json_answer(result), default=str), out["bad"]))
+            if len(unread) == 2:            # the second malformed answer: told to the Conductor at once, never asked a third time
+                _malformed_twice(KIND, mod, [part["key"]], model, unread)
+                break
             text = ("Your answer could not be read: %s. Answer again with only the JSON object, this station once, each "
                     "fault naming one of its own pictures, and `checked` listing the parts you checked.\n"
                     % "; ".join(out["bad"][:6]))
@@ -510,6 +539,8 @@ def _judge_part(part, room, spec, launch, model, limit):
         (out["verdict"], missed), out["bad"] = good, []
     if out["bad"]:
         out["why"] = "the answer could not be read after %d ask(s): %s" % (out["asks"], "; ".join(out["bad"][:6]))
+        if len(unread) >= 2:
+            out["why"] += " (the Conductor is told; this judge is not asked again until the stop is lifted)"
         return out
     out["unopened"] = [(part["key"], "%s (%s)" % (c["name"], part["files"][c["room"]])) for c in missed]
     return out
@@ -855,14 +886,17 @@ def last_look(root, mod):
             "sha": rec.get("sha"), "entries": last_entries(rec)}
 
 
-def _reader(launch, model, effort, limit, rooms):
+def _reader(launch, model, effort, limit, rooms, mod=None):
     """-> reader(station, entries) for defects(): one cold process per station in an empty room, asked again up to
     `limit` times on an answer that read_groups refuses -> (groups or None, why, tokens)."""
     def read(st, entries):
+        stopped = _stopped(GROUP_KIND, mod, [st["key"]])
+        if stopped:
+            return None, "the reader is stopped: %s" % stopped, None
         room = tempfile.mkdtemp(prefix="walk_look_group_%s_" % _safe(st["key"]), dir=rooms)
         try:
             spec = launch_spec(room, model, effort=effort)
-            text, why, toks = group_prompt(st, entries), None, None
+            text, why, toks, unread = group_prompt(st, entries), None, None, []
             for _ in range(limit + 1):
                 result = launch(spec, text)
                 t = _tokens(result, model)
@@ -870,6 +904,11 @@ def _reader(launch, model, effort, limit, rooms):
                 groups, why = read_groups(_json_answer(result), entries)
                 if groups is not None:
                     return groups, None, toks
+                unread.append((result.get("result") if isinstance(result.get("result"), str) else json.dumps(
+                    _json_answer(result), default=str), [why]))
+                if len(unread) == 2:
+                    _malformed_twice(GROUP_KIND, mod, [st["key"]], model, unread)
+                    break
                 text = group_prompt(st, entries) + "\nAn earlier answer could not be read: %s. Answer again.\n" % why
             return None, "the reader's answer could not be read: %s" % why, toks
         finally:
@@ -939,6 +978,10 @@ def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None
         rec["why"] = "the number of passes cannot be read (walk_look.passes): %s" % e
         return _finish(folder, rec, doc)
     rec["passes"] = passes
+    stopped = _stopped(KIND, mod, [str(st.get("key")) for st in doc["stations"]])
+    if stopped:                 # a judge that answered malformed twice on a station of this walk: no spend until the Conductor lifts it
+        rec["why"] = stopped
+        return _finish(folder, rec, doc)
     have = present(folder, doc)
     rec["tiles"] = {k: have[k] for k in ("files", "planned")}
     if not have["files"]:
@@ -999,7 +1042,7 @@ def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None
         limit = _malformed_limit()
         width = max(1, workers or pool_workers(passes))
         with ThreadPoolExecutor(max_workers=width) as pool:
-            got = list(pool.map(lambda j: _judge_part(j[0], j[1], j[2], launch, rec["model"], limit), jobs))
+            got = list(pool.map(lambda j: _judge_part(j[0], j[1], j[2], launch, rec["model"], limit, mod), jobs))
         for k in range(1, passes + 1):
             mine = [(j, o) for j, o in zip(jobs, got) if j[0]["pass"] == k]
             v, unopened, could, asks, tokens, sessions = _station_verdicts(
@@ -1010,7 +1053,7 @@ def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None
             rec["pass_records"].append(_pass_record(k, doc, have["missing"], v, unopened, could, asks, tokens,
                                                     sessions))
         return _union(folder, rec, doc, have, passes, last, reader if reader is not None else _reader(
-            launch, rec["model"], routed.get("effort"), limit, rooms), width)
+            launch, rec["model"], routed.get("effort"), limit, rooms, mod), width)
     finally:
         for room in made:
             shutil.rmtree(room, ignore_errors=True)

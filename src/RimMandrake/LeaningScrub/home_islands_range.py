@@ -123,7 +123,7 @@ def read(session,staged):
         if layout(staged['first'])!=layout(staged['maps'][0]['frame']):bad.append('same-tile positive layout was not reproducible')
         evidence.update(worst=len(bad),limit=0,cases=sum(len(w['samples']) for r in evidence['maps'] for w in r['walks'].values()),faults=bad)
         value='FAIL' if bad else 'CAPTURED'
-        evidence['visual_command']='python3 src/RimMandrake/rimflow/judge_beside.py look LeaningScrub live_game --sha <published commit> --scene sc_island_land'
+        evidence['visual_command']='python3 src/RimMandrake/rimflow/judge_beside.py look LeaningScrub live_game --sha <published commit> --scene sc_island_land --restage "<the command that staged this scene>"'
     except (G.Unmeasured,FLIGHTS.Unmeasured,KeyError,ValueError) as exc:value='UNMEASURED';evidence.update(why=str(exc),worst=None,limit=0,cases=sum(ph['ticks'] for ph in p.phases))
     finally:p.call('jawa/set_current_map',mapId=staged['home'])
     print('home islands worst=%s; limit=0; cases=%s'%(evidence.get('worst'),evidence.get('cases')),flush=True)

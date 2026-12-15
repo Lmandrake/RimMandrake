@@ -6435,7 +6435,7 @@ R6_HEAD_ADVANCE_READINGS = (6.6, 0.0)
 # flood, read in the same run); FAILS: 0.5, most of the map.
 R6_FLOOD_SHARE = 0.5
 R6_WATCH_LOOK = ("the watch's hourly captures (burn_line_hour_00..02) and the state reads, shown to a fresh judge beside the "
-                 "game (judge_beside.py look Pyrelands live_game --scene burn_line_walks): is this grass fire moving across "
+                 "game (judge_beside.py look Pyrelands live_game --scene burn_line_walks --restage \"<the command that staged this scene>\"): is this grass fire moving across "
                  "the ash, a line and never a flood")
 R6_MODEL_SEEDS = 8               # MEASURED 2026-12-11 (pyre_burn_rain_sim run(3), Ignition wind 2/4/6, bearing 30): one wind's
                                  # hour-3 fire count ran 84 to 501 over seeds 0-3 (the synthetic maps differ), so one seed is
@@ -6452,7 +6452,7 @@ R6_RAIN_READ_TICKS = 250         # MapComponent_PyrelandsBurnRain.BeatTicks: aft
 # FAILS: R6_RAIN_END_CAP_HOURS, never out (the planted rain-off Burn, and the rain-off model, burn on at the cap).
 R6_BLACK_RAIN_LONGEST_TICKS = 6000
 R6_RAIN_LOOK = ("the rain-ends-a-Burn captures (burn_rain_lit, burn_rain_drawn, burn_rain_out) and the state reads, shown to "
-                "a fresh judge beside the game (judge_beside.py look Pyrelands live_game --scene burn_rain_ends): did the "
+                "a fresh judge beside the game (judge_beside.py look Pyrelands live_game --scene burn_rain_ends --restage \"<the command that staged this scene>\"): did the "
                 "Burn's black rain end the grass fire")
 R6_SHARE_PAD_RADIUS = 18         # the suite's own fire pads are left out, as _fresh_site leaves them (CountBurnedOutside)
 R6_ASH_EPS = 1e-3

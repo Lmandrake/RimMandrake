@@ -734,7 +734,7 @@ class Producer:
 def judge_commands(kind,sha=None,game=None):
     scene=CHECK.SCENES[kind];sha=sha or '<published-sha>';game=game or '<held-game>'
     return [f'python3 src/RimMandrake/rimflow/judge_beside.py capture LeaningScrub --sha {sha} --scene {scene} --state {state} --game {game}' for state in STATES]+[
-        f'python3 src/RimMandrake/rimflow/judge_beside.py look LeaningScrub live_game --sha {sha} --scene {scene} --game {game}']
+        f'python3 src/RimMandrake/rimflow/judge_beside.py look LeaningScrub live_game --sha {sha} --scene {scene} --game {game}'+' --restage "<the command that staged this scene>"']
 
 
 def write_record(directory,result):

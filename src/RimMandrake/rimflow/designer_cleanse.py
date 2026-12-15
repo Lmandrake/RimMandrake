@@ -1342,6 +1342,29 @@ def score_blind(sort, truth):
     return rows, refs
 
 
+REVIEWER_KIND = "cleanse_reviewer"      # the judge kind of judge_malformed_stop for the cleanse reviewer (its review record and its cold sort)
+
+
+def _told_malformed(fx, mod, rv_model, answers, why):
+    """The reviewer's answer was unreadable twice: the Conductor's NEEDS CONDUCTOR line and the stop that keeps the reviewer
+    from being asked again until the Conductor lifts it (judge_malformed_stop). A stop that cannot be written is logged."""
+    import judge_malformed_stop as JMS
+    try:
+        JMS.record(REVIEWER_KIND, mod, ["review"], rv_model, answers, why)
+    except (OSError, ValueError) as exc:
+        fx.log(mod, "the malformed-reviewer stop could not be written: %s" % exc)
+
+
+def _stopped_reviewer(mod):
+    """-> why the reviewer is not asked (an open stop of judge_malformed_stop, or a stop file that cannot be read), or None."""
+    import judge_malformed_stop as JMS
+    try:
+        found = JMS.open_stops(mod, REVIEWER_KIND)
+    except (OSError, ValueError) as exc:
+        return "the malformed-judge stop file cannot be read: %s" % exc
+    return JMS.refusal(found[0]) if found else None
+
+
 def _blind_sort(fx, mod, rv_runner, rv_model, items, base):
     """The cold sort, sealed before the reviewer may open the proposal: its own call in an empty temporary folder, no
     tool for Claude, a read-only sandbox for Codex, the prompt holding only the bars' words and shuffled pictures.
@@ -1350,7 +1373,7 @@ def _blind_sort(fx, mod, rv_runner, rv_model, items, base):
         return [], None
     cwd = tempfile.mkdtemp(prefix="cleanse-blind-")
     kw = {"model": rv_model, "tools": ""} if rv_runner == "claude" else {"sandbox": "read-only"}
-    prompt, res, sort = blind_prompt(items), None, None
+    prompt, res, sort, answers = blind_prompt(items), None, None, []
     try:
         for attempt in (1, 2):
             p = prompt if attempt == 1 else prompt + "\n\nYour last answer was not the one JSON object asked for. " \
@@ -1360,8 +1383,11 @@ def _blind_sort(fx, mod, rv_runner, rv_model, items, base):
             if isinstance(doc, dict) and isinstance(doc.get("blind_sort"), list):
                 sort = doc["blind_sort"]
                 break
+            answers.append(str(_agent_answer(res)))
     finally:
         shutil.rmtree(cwd, ignore_errors=True)
+    if sort is None:
+        _told_malformed(fx, mod, rv_model, answers, "the cold sort's answer was unreadable twice")
     return sort, _usage(res)
 
 
@@ -1369,6 +1395,12 @@ def _look(fx, mod, clone, rv_runner, rv_model, base, rng):
     """One look by the reviewer: the cold sort first, in its own sealed call, then the review of the proposal.
     -> the round's record."""
     out = os.path.join(clone, rel_out(mod))
+    stopped = _stopped_reviewer(mod)
+    if stopped:     # the reviewer answered malformed twice and the Conductor has not lifted the stop: no call is made
+        fx.log(mod, "the reviewer is stopped: " + stopped.splitlines()[0])
+        return {"runner": rv_runner, "model": rv_model, "refusals": [], "reviewer_refusals": 0, "stranger": [],
+                "missed_capability": None, "loop_or_three_way": None, "defects": [stopped.splitlines()[0]], "usage": None,
+                "blind_usage": None}
     bars = _dicts(_dict(_json_file(os.path.join(out, "bars.json"))).get("bars"))
     items, truth = blind(bars, rng)
     sort, blind_usage = _blind_sort(fx, mod, rv_runner, rv_model, items, base)
@@ -1380,7 +1412,7 @@ def _look(fx, mod, clone, rv_runner, rv_model, base, rng):
                 "blind_usage": blind_usage}
     prompt = review_prompt(clone, mod)
     kw = {"model": rv_model, "tools": "Read,Grep,Glob"} if rv_runner == "claude" else {"sandbox": "read-only"}
-    doc, bad, res = None, None, None
+    doc, bad, res, answers = None, None, None, []
     for attempt in (1, 2):      # a malformed review is asked once more, with what was wrong; nothing loops past that
         p = prompt if attempt == 1 else prompt + ("\n\nYour last answer could not be read as the record: %s. Answer "
                                                   "again with the one JSON object only.\n" % "; ".join(bad))
@@ -1389,7 +1421,9 @@ def _look(fx, mod, clone, rv_runner, rv_model, base, rng):
         bad = validate_review(doc)
         if not bad:
             break
+        answers.append(str(_agent_answer(res)))
     if bad:     # the reviewer's record is unreadable: no reading of the proposal, so no refusal of it
+        _told_malformed(fx, mod, rv_model, answers, "; ".join(bad[:4]))
         fx.log(mod, "the reviewer's record is still unreadable after one retry: %s" % "; ".join(bad))
         return {"runner": rv_runner, "model": rv_model, "refusals": [], "reviewer_refusals": 0, "stranger": [],
                 "missed_capability": None, "loop_or_three_way": None, "defects": bad, "usage": _usage(res),

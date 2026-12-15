@@ -186,9 +186,17 @@ Most project skills are not registered, so none loads by itself. For other kinds
   coverage judge. Read the version's round allowance with `./pipe settings mod_pipeline.blind_cycles_per_version`.
   A resume never crosses these boundaries.
 - How to start the judge without leaving the game:
-  - Run `python3 src/RimMandrake/rimflow/judge_beside.py look <Mod> live_game --sha <published commit> --scene <name>`
+  - Run `python3 src/RimMandrake/rimflow/judge_beside.py look <Mod> live_game --sha <published commit> --scene <name> --restage "<the command that staged the scene>"`
     in the foreground after staging. Use the name in `version/judge_look_scenes.json`. The program reads the game you
-    hold, takes the evidence, and returns the sealed verdict. Publish `version/judge_looks/verdicts.jsonl` with the
+    hold, takes the evidence, and returns the sealed verdict. Pass `--restage` with the exact command you ran to stage the
+    scene: when the game does not play the judged build, the program deploys the tree, reloads the game once, runs that
+    command to stage the scene again, and goes on. A call with no `--restage` prints a REPAIR line that names the flag;
+    add it and look again. A scene that lives in your own process, so that no command stages it again, takes
+    `--no-restage "<why>"` instead.
+  - A judge whose verdict is malformed twice is a major fault of the harness, never of the mod: the program writes one
+    NEEDS CONDUCTOR line to the Conductor log at once and refuses every further look of that judge kind on that check
+    with a REPAIR line that names the log line. Do not look again and do not work around it. Only the Conductor lifts the
+    stop (`judge_beside.py lift <id> --why "..."`). The refused look costs the mod no trial. Publish `version/judge_looks/verdicts.jsonl` with the
     row that cites it. A scene with no readable contract has no program verdict.
   - The tick starts the Stages 4 and 5 look when the offline certificate passes. Keep working on the other open
     cards. If nothing else is ready, use `report_cards.py wait --mod <Mod>` in the foreground. An exit of 7 means a stop

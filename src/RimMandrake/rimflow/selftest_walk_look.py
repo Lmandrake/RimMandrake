@@ -19,6 +19,10 @@ UTILS = os.path.join(os.path.dirname(HERE), "Utils")
 for _p in (HERE, UTILS):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+# a twice-malformed judge writes a stop to the look store and a line to the Conductor log: both go to temporary files here
+_ISOLATE = tempfile.mkdtemp(prefix="st_walk_look_store_")
+os.environ["RM_CARDS_LOOK_STORE"] = os.path.join(_ISOLATE, "looks")
+os.environ["RM_CONDUCTOR_LOG"] = os.path.join(_ISOLATE, "conductor_log.md")
 import walk_look as WL  # noqa: E402
 
 FAILS = []
@@ -126,8 +130,9 @@ def _judge(d, judge, *, route=_route, **kw):
     kw.setdefault("last", None)
     out = io.StringIO()
     rooms = tempfile.mkdtemp(prefix="st_walk_look_rooms_")
-    try:
+    try:       # a store of its own for each look: a stop that one test's planted malformed judge sets must not refuse the next
         with contextlib.redirect_stdout(out), patch.object(WL, "_rooms", return_value=rooms), \
+                patch.dict(os.environ, {"RM_CARDS_LOOK_STORE": tempfile.mkdtemp(prefix="looks_", dir=_ISOLATE)}), \
                 patch.object(WL, "SHOW_PPC", SHOW):
             rec = WL.judge(d, mod="M", launch=judge, route=route, workers=1, **kw)
     finally:
@@ -473,7 +478,7 @@ def t_ready_only_with_every_verdict_and_no_fault():
         fj = FakeJudge(wrong_tile)
         rec, _ = _judge(d, fj)
         check("a_fault_on_another_stations_tile_is_asked_again_then_could_not_look",
-              rec["state"] == WL.COULD_NOT_LOOK and len(fj.calls) == 1 + 1 + WL._malformed_limit()
+              rec["state"] == WL.COULD_NOT_LOOK and len(fj.calls) == 1 + 2        # the second malformed answer ends the asking (judge_malformed_stop)
               and "shock_floor" in rec["why"], "%s calls=%d" % (rec.get("why"), len(fj.calls)))
 
         fj = FakeJudge(lambda n: "not json" if n == 1 else _clean(doc))
@@ -492,7 +497,7 @@ def t_ready_only_with_every_verdict_and_no_fault():
             rec, _ = _judge(d, fj)
         check("a_fault_without_a_tile_is_retried_then_could_not_look",
               rec["state"] == WL.COULD_NOT_LOOK and "ground_cords_modern" in rec["why"]
-              and [c["resume"] for c in fj.calls] == [None, "sess-1", "sess-2", None],
+              and [c["resume"] for c in fj.calls] == [None, "sess-1", None],
               "%s resumes=%s" % (rec.get("why"), [c["resume"] for c in fj.calls]))
 
         def unchecked(n):
@@ -560,13 +565,13 @@ def t_ready_only_with_every_verdict_and_no_fault():
             check("a_clean_part_does_not_cover_an_unreadable_part_of_the_same_station",
                   rec["state"] == WL.COULD_NOT_LOOK
                   and "ground_cords_modern (part 2 of 2)" in (rec.get("why") or "")
-                  and [c["resume"] for c in fj.calls] == [None, None, "sess-2", "sess-3"],
+                  and [c["resume"] for c in fj.calls] == [None, None, "sess-2"],
                   "%s resumes=%s" % (rec.get("lines"), [c["resume"] for c in fj.calls]))
 
             other_part_crop = crop_names[-1]
 
             def fault_on_other_part(n):
-                if n > 3:
+                if n > 2:           # the second malformed answer of part 1 ends its asking; the next call is part 2's
                     return _clean(split_doc)
                 answer = one_fault(n)
                 answer["stations"][0]["faults"][0]["tile"] = other_part_crop
@@ -578,7 +583,7 @@ def t_ready_only_with_every_verdict_and_no_fault():
             check("a_fault_on_another_parts_crop_is_retried_then_could_not_look",
                   rec["state"] == WL.COULD_NOT_LOOK and not rec["faults"]
                   and "ground_cords_modern (part 1 of 2)" in rec["why"]
-                  and [c["resume"] for c in fj.calls] == [None, "sess-1", "sess-2", None],
+                  and [c["resume"] for c in fj.calls] == [None, "sess-1", None],
                   "%s resumes=%s" % (rec.get("why"), [c["resume"] for c in fj.calls]))
 
         fj = FakeJudge(lambda n: _clean(doc), read_all=False)

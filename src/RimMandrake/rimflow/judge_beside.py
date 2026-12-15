@@ -128,6 +128,11 @@ class RouteWait(Refused):
     hold, a ./pipe stop, a held game): the caller waits and owes no repair (WreckedMachines' blind look, 2026-12-09)."""
 
 
+class MalformedStop(RouteWait):
+    """A look refused because its judge answered malformed twice and the Conductor has not lifted the stop
+    (judge_malformed_stop.py). A wait: it spends no trial of the mod, and its text carries the one REPAIR line."""
+
+
 class WrongBuild(Refused):
     """The game does not play the build under judgement: its deployed files differ from the judged commit's, a file
     changed at or after the game start, or a DLL it loaded is not in the committed file. A deploy and one reload of the
@@ -959,6 +964,26 @@ def _judge_role_model():
     """-> the judge role's model, read from the control store now (role_models.py)."""
     import role_models as RM
     return RM.model("judge")
+
+
+def refuse_if_malformed_stopped(mod, kind, *, scene=None, checks=None):
+    """A look of a judge kind that the Conductor has not yet lifted a malformed-answer stop for is refused before it spends
+    anything: MalformedStop (a wait: no trial of the mod is spent) with the one REPAIR line (judge_malformed_stop.py)."""
+    import judge_malformed_stop as JMS
+    try:
+        found = JMS.open_stops(mod, kind, scene=scene, checks=checks, store=look_store())
+    except ValueError as exc:       # a store that cannot be read is never "no stop"
+        raise CouldNotLook("the malformed-judge stop file cannot be read: %s" % exc) from exc
+    if found:
+        raise MalformedStop(JMS.refusal(found[0]))
+
+
+def _answer_text(res):
+    """-> the text of a judge's answer as the judge gave it (the reply's text; else its parsed object, dumped)."""
+    text = res.get("result") if isinstance(res, dict) else None
+    if isinstance(text, str) and text.strip():
+        return text
+    return json.dumps((res or {}).get("verdict_obj"), default=str, sort_keys=True) if isinstance(res, dict) else str(res)
 
 
 def _role_effort(model):
@@ -2174,6 +2199,7 @@ def run_look(
     import report_cards as RC
     validate_request(req, computed_scope)
     mod, kind, commit = req["mod"], req["kind"], req["sha"]
+    refuse_if_malformed_stopped(mod, kind, scene=req.get("scene"), checks=computed_scope)    # before any spend
     kind_cards = {"code_fix": "offline_build", "repaired_check": "offline_build",
                   "blind_round": "blind_challenge", "live_game": "in_game", "art": "in_game",
                   "walk_brief": "pre_human"}
@@ -2223,6 +2249,23 @@ def run_look(
             "attempts": attempt, "spend_tokens": last_spend, "sealed": False,
             "needs_conductor": nc,
         }
+
+    def _harness_fault(what, errs, given_answers, last_res):
+        """A verdict still malformed after its one re-ask: one NEEDS CONDUCTOR line at once, the stop that refuses every
+        further look of this judge kind on these checks until the Conductor lifts it, then the HarnessFault (judge_malformed_stop)."""
+        import judge_malformed_stop as JMS
+        who = (last_res or {}).get("model") or launch_model or (prep_rec or {}).get("model")
+        if not who:
+            try:
+                who = _judge_role_model()
+            except Exception:  # noqa: BLE001 - the judge's model is a word of the alert; a store that cannot say it says "unknown"
+                who = "unknown"
+        try:
+            JMS.record(kind, mod, computed_scope, who, [_answer_text(r) for r in given_answers], "; ".join(errs[:4]),
+                       scene=req.get("scene"), store=look_store())
+        except (OSError, ValueError) as exc:    # the fault is still the loop's end; the stop that was not written is said
+            print("judge_beside: the malformed-judge stop could not be written: %s" % exc, file=sys.stderr)
+        raise HarnessFault("%s: %s" % (what, "; ".join(errs[:4])))
 
     while True:
         attempt += 1
@@ -2356,7 +2399,7 @@ def run_look(
                     verdict_obj, set_aside, errs = set_aside_malformed(verdict_obj, errs, given)
                 if errs:
                     _book(spend_tokens + total_reask_spend, look_id, True)
-                    raise HarnessFault("malformed judge verdict after re-ask: %s" % "; ".join(errs[:4]))
+                    _harness_fault("malformed judge verdict after re-ask", errs, [res, res2], res2)
                 res = res2
 
             # Check 4: on COULD NOT LOOK naming missing commit files, repair the room once and ask again (no fixer).
@@ -2393,7 +2436,7 @@ def run_look(
                     verdict_obj, set_aside, errs = set_aside_malformed(verdict_obj, errs, given)
                 if errs:
                     _book(spend_tokens + total_reask_spend, look_id, True)
-                    raise HarnessFault("malformed judge verdict after room repair: %s" % "; ".join(errs[:4]))
+                    _harness_fault("malformed judge verdict after room repair", errs, [res_rep], res_rep)
                 res = res_rep
             if retake_outer:
                 continue
@@ -5997,6 +6040,20 @@ def dry_room_or_refuse(root, mod, kind, commit):
                              "or remove it; commit and publish it, then start the look again" % (table, mod)))
 
 
+RESTAGE_REPAIR = ("REPAIR: a live look of a scene you staged takes `--restage \"<the command that staged this scene>\"`: when "
+                  "the game does not play the judged build, the look deploys the tree, reloads the game once and runs that "
+                  "command to stage the scene again, instead of ending as a wrong build. Add the flag and look again; a "
+                  "caller whose scene lives in its own process and cannot be staged again by a command says why with "
+                  "`--no-restage \"<why>\"`")
+
+
+def restage_repair(restage, no_restage):
+    """A live look given neither `--restage` nor `--no-restage` prints the one REPAIR line that names the flag (stderr) and
+    goes on: the look is not refused for it, because a build that is already the judged one needs no reload."""
+    if not (restage or no_restage):
+        print(RESTAGE_REPAIR, file=sys.stderr)
+
+
 def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -6020,6 +6077,10 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                       help="the command that stages this scene again (the builder's own). When the game does not play "
                            "the judged build, a live look deploys the tree, reloads the game ONCE, runs this command and "
                            "goes on; with no command it refuses as before")
+    subp.add_argument("--no-restage", dest="no_restage", metavar="WHY", default=None,
+                      help="this caller's scene lives in its own process and no command stages it again (said once, with "
+                           "the reason): a live look then prints no REPAIR line for the missing --restage and refuses a wrong "
+                           "build as before")
     subp.add_argument("--cycle", type=int, help=argparse.SUPPRESS)
     subp.add_argument("--cap-tokens", type=float, help=argparse.SUPPRESS)
     cp = sub.add_parser("capture", help="seal the program's evidence of an earlier state of a live scene (its contract's "
@@ -6031,7 +6092,20 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
     cp.add_argument("--game")
     cp.add_argument("--despite-hold", dest="despite", metavar="WHY", default=None,
                     help="act under the named game's pipe hold (pipe off game:<g>)")
+    lf = sub.add_parser("lift", help="the Conductor's act: lift the stop that a twice-malformed judge set "
+                                      "(judge_malformed_stop.py), so its judge kind may look again")
+    lf.add_argument("id")
+    lf.add_argument("--why", required=True, help="why the judge's form is right now")
     a = ap.parse_args(argv)
+    if a.cmd == "lift":
+        import judge_malformed_stop as JMS
+        try:
+            ev = JMS.lift(a.id, a.why, store=look_store())
+        except (ValueError, OSError) as exc:
+            print("Lift refused: %s" % exc, file=sys.stderr)
+            return 2
+        print("LIFTED %s: %s" % (ev["id"], ev["why"]))
+        return 0
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", a.mod):
         ap.error("expected a mod name")
     if a.cmd == "capture":
@@ -6056,6 +6130,9 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                 raise CouldNotLook(str(exc)) from exc
             if denied:
                 raise Refused(denied)
+            refuse_if_malformed_stopped(a.mod, a.kind, scene=getattr(a, "scene", None))     # before any routing or spend
+            if a.cmd == "look" and a.kind == "live_game":
+                restage_repair(a.restage, a.no_restage)
             if a.provider:
                 routed = look_route(a.mod, a.kind, a.model, provider=a.provider, game=getattr(a, "game", None))
                 a.model = routed["model"]

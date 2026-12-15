@@ -103,7 +103,7 @@ def main(argv=None):
    data=collect(session,seal);path=(Path(session.run_dir)/'crown_owner_native.json').resolve();path.write_text(json.dumps(data,sort_keys=True,indent=2,default=str)+'\n');print(str(path),flush=True)
    # The fresh reader sees committed contract + native scene/captures. The
    # builder's numerical reading never supplies that reader's verdict.
-   judged=subprocess.run([sys.executable,str(ROOT/'src/RimMandrake/rimflow/judge_beside.py'),'look','LeaningScrub','live_game','--sha',current,'--scene','sc_crown'],cwd=ROOT)
+   judged=subprocess.run([sys.executable,str(ROOT/'src/RimMandrake/rimflow/judge_beside.py'),'look','LeaningScrub','live_game','--sha',current,'--scene','sc_crown','--no-restage','the owner-attended Crown flight lives in this process: no command stages it again'],cwd=ROOT)
    return 1 if data['faults'] else judged.returncode
   finally:
    # Owner scene/judge finish before the original full flyer-free range is

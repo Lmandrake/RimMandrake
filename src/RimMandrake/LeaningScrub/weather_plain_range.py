@@ -291,7 +291,7 @@ def _geometry_read(p,staged,V):
             faces.append(dict(tile=actual['tile'],heading=V._geo_heading(actual['lat'],actual['lon'],*actual['substellar']),proof=proof))
             shots.append(p.shot((10,35,70,35),'lean_'+str(actual['map'])))
         bad=V._heading_offences(readings,tuple(readings[0]['substellar']))+V._facing_offences(faces)+off_faults
-        result=judge(bad,dict(headings=readings,faces=faces,captures=shots,visual_acceptance=False,visual_command='python3 src/RimMandrake/rimflow/judge_beside.py look LeaningScrub live_game --sha <published commit> --scene sc_wind_plain'),len(readings))
+        result=judge(bad,dict(headings=readings,faces=faces,captures=shots,visual_acceptance=False,visual_command='python3 src/RimMandrake/rimflow/judge_beside.py look LeaningScrub live_game --sha <published commit> --scene sc_wind_plain --restage "<the command that staged this scene>"'),len(readings))
         if not bad:result['value']='CAPTURED'
         return result
     finally:p.call('jawa/set_current_map',mapId=staged['map'])
@@ -355,7 +355,7 @@ def _gale(p,staged,V):
         shots.append(p.shot(rect,'gale_clear'))
     files=V._gale_files();art=on[-1].get('art')
     bad=V._gale_offences(on,off,clear,art,files,wind)
-    result=judge(bad,dict(on=on,off=off,clear=clear,art=art,files=sorted(files),wind=wind,captures=shots,visual_acceptance=False,visual_command='python3 src/RimMandrake/rimflow/judge_beside.py look LeaningScrub live_game --sha <published commit> --scene sc_gale_drawing'),len(on)+len(off)+2)
+    result=judge(bad,dict(on=on,off=off,clear=clear,art=art,files=sorted(files),wind=wind,captures=shots,visual_acceptance=False,visual_command='python3 src/RimMandrake/rimflow/judge_beside.py look LeaningScrub live_game --sha <published commit> --scene sc_gale_drawing --restage "<the command that staged this scene>"'),len(on)+len(off)+2)
     if not bad:result['value']='CAPTURED'
     return result
 
