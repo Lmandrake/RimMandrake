@@ -29,7 +29,8 @@ READINGS seen, ArchBig, RimWorld 1.7.5028, the 22-mod sitting list with mandrake
         4 decimals).
 
 The measure alone (python3, PIL):  python3 wall_face_over_wall_live.py --png1 <station 1 capture> --png3 <station 3 capture>
-Capture and measure (python.exe):  python.exe wall_face_over_wall_live.py --capture <Windows output folder> [--name <stem>] [--out <json>]
+Capture and measure (python.exe):  python.exe wall_face_over_wall_live.py --capture <Windows output folder> [--load] [--name <stem>] [--out <json>]
+                                  --load loads the walk save (WALK_SAVE) first: the check's standing map
 exit 0 SUCCESS, 1 FAIL, 2 UNRESOLVED, 3 COULD NOT LOOK.
 """
 import json
@@ -38,6 +39,8 @@ import sys
 from uuid import uuid4
 
 STATIONS = {1: (141, 41, 18, 9), 3: (189, 41, 18, 9)}
+# the standing map of this check: --load loads it first (without --load the check reads the map on screen)
+WALK_SAVE = "GSS_030_WALK_REBUILT_20261201_074844"
 WALLS = {1: 149, 3: 197}          # the wall column of each station (cells z 43..48); the cord enters at row 45
 PAD, ROOT = 1, 8.44
 BAND, REF = (45.3, 45.7), (47.3, 47.7)
@@ -108,6 +111,13 @@ def main(argv):
         host, port, token = resolve_endpoint()
         pngs = {}
         with RimBridge(host, port, token) as rb:
+            if "--load" in argv:
+                ld = rb.call("rimworld/load_game_ready", {"saveName": WALK_SAVE})
+                res["load"] = {"save": WALK_SAVE, "success": ld.get("success"), "message": str(ld.get("message"))[:200]}
+                if not ld.get("success"):
+                    res["verdict"] = "COULD NOT LOOK"
+                    print(json.dumps(res, default=str))
+                    return 3
             for st, (x, z, w, h) in STATIONS.items():
                 r = rb.call("rimworld/screenshot_cell_rect", {"x": x, "z": z, "width": w, "height": h, "paddingCells": PAD, "rootSize": ROOT,
                                                               "fileName": "%s_s%02d" % (name, st), "suppressMessage": True,

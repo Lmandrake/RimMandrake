@@ -33,7 +33,8 @@ READINGS seen, at the owner's zoom (rootSize 8.44, 80 px a cell):
         The 1.6 walk capture (23 px a cell): 0 band pixels: this measure is blind at that zoom, not a reading of 1.6.
 
 The measure alone (WSL python3, PIL):  python3 cord_texture_capture.py --png <capture.png>
-Capture and measure (python.exe):       python.exe cord_texture_capture.py --capture <Windows output folder> [--name <file stem>]
+Capture and measure (python.exe):       python.exe cord_texture_capture.py --capture <Windows output folder> [--load] [--name <file stem>]
+                                        --load loads the walk save (WALK_SAVE) first: the check's standing map
 exit 0 SUCCESS, 1 FAIL, 2 UNRESOLVED, 3 COULD NOT LOOK.
 """
 import json
@@ -118,13 +119,20 @@ def measure(png):
             "areas_with_bands": banded, "areas": per, "pass_at": PASS_AT, "flat_at_most": FLAT_AT_MOST, "verdict": verdict}
 
 
-def capture(outdir, name):
+WALK_SAVE = "GSS_030_WALK_REBUILT_20261201_074844"   # the standing map of this check: --load loads it first
+
+
+def capture(outdir, name, load=False):
     name = f"{name}_{uuid4().hex}"
     utils = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "Utils")
     sys.path.insert(0, utils)
     from rimbridge_client import RimBridge, resolve_endpoint
     host, port, token = resolve_endpoint()
     with RimBridge(host, port, token) as rb:
+        if load:
+            ld = rb.call("rimworld/load_game_ready", {"saveName": WALK_SAVE})
+            if not ld.get("success"):
+                return None, {"load": WALK_SAVE, "reply": ld}
         r = rb.call("rimworld/screenshot_cell_rect", {"x": STATION[0], "z": STATION[1], "width": STATION[2], "height": STATION[3],
                                                       "paddingCells": PAD, "rootSize": ROOT, "fileName": name, "suppressMessage": True,
                                                       "includeTargets": False, "outputDirectory": outdir})
@@ -137,7 +145,7 @@ def main(argv):
     elif "--capture" in argv:
         outdir = argv[argv.index("--capture") + 1]
         name = argv[argv.index("--name") + 1] if "--name" in argv else "gss_station1_cord_texture"
-        path, raw = capture(outdir, name)
+        path, raw = capture(outdir, name, load="--load" in argv)
         if not path:
             print(json.dumps({"verdict": "COULD NOT LOOK", "capture": raw}, default=str))
             return 3
