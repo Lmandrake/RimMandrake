@@ -288,8 +288,8 @@ NOT_STARTERS = {
     "rimflow/control_agent_drill.py": "a drill that a person runs (a throwaway probe unit)",
     "rimflow/control_kill_drill.py": "a drill that a person runs (a throwaway probe unit)",
     "rimflow/designer_cleanse.py": "a person's command (the fleet cleanse of the Designer), on no timer",
-    "rimflow/detached_helper.py::main": "the launch door at a person's command (a hand launch reads its own park and "
-                                        "load holds); a starter that runs it is read through PROGRAM_VERBS",
+    "rimflow/detached_helper.py::_main": "the launch door at a person's command (a hand launch reads its own park and "
+                                         "load holds); a starter that runs it is read through PROGRAM_VERBS",
     "rimflow/fast_add.py": "the Conductor's command (fast_add.py open)",
     "rimflow/preflight_backtest.py": "a backtest that plants a fake launch; it starts nothing",
     "rimflow/publish_watchdog.py::_kick_verifier": "it starts the tip verifier's door-reads refresh unit when the "

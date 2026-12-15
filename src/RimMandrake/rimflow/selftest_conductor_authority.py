@@ -92,6 +92,8 @@ EXEMPT = {
     "src/RimMandrake/rimflow/red_dispatch.py": "builder_start only excludes OWNER start events from a builder count; it grants nothing",
     "src/RimMandrake/rimflow/held_idle.py": "_kind only labels a game his (HIS) in a read-only report of held games; "
                                            "it refuses and grants nothing",
+    "src/RimMandrake/rimflow/detached_helper.py": "`launch --said KEY` is optional: it names an entry of his recorded words "
+                                                 "to put in the brief (said.py); its absence refuses nothing",
     "src/RimMandrake/Utils/art/facing_scale_lint.py": "--owner-said is optional; without it the install runs under a "
                                                       "script reason, nothing is refused",
     "src/RimMandrake/Utils/art/sheet_to_artifact.py": "the demand is about a question's wording, not an authority",
@@ -319,6 +321,8 @@ OWNER_ONLY = {
     "src/RimMandrake/rimflow/host_guard.py": "OWNER bridge hold 45-min rule (owner by card 2026-10-30)",
     "src/RimMandrake/rimflow/game_lock.py": "reads his OWNER bridge hold as exit 3 and leaves its 45-min rule to "
                                             "host_guard (owner by card 2026-10-30); the Conductor's cut is cli.py's",
+    "src/RimMandrake/rimflow/game_wait.py": "_flight_refusal: a flyer's live flight test is one of his six acts, run by "
+                                            "a human (delegation_policy.md §2.1); moved here from game_lock (3b16ee8ca5)",
     "src/RimMandrake/Utils/fake_two_games.py": "a test fixture that plants an OWNER lock, authorizes nothing",
     "src/RimMandrake/Utils/finish.py": "refuses OWNER as the seat that lands and closes: the command records an agent "
                                        "seat; it gates no act of his or of the Conductor, who has its own seat key",

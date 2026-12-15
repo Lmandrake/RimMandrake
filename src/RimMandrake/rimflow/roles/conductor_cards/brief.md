@@ -8,6 +8,8 @@ launch a worker for an act that costs less than its brief.
   --budget-usd <cap>`; no `--model` and no `--host` unless the work needs one (card `router.md`). It survives your restart; its end wakes this window. Start no in-window
   subagent, unless the user orders it in the sitting.
 - Tickets of one home, one mod or one file set go as one bundle (`pipeline.md`).
+- A worker for the user's typed words: add `--said <key>`. The brief then carries his words whole, and you copy none
+  by hand (`design/specs/2026-12-14-his-words-stay-open/boundary.md`).
 - Size the cap to the job; there is no default. A `--resume` without `--budget-usd` keeps the earlier cap. Never tell
   the worker its spend (`CLAUDE.md` §No launched agent is told its spend).
 - Each limit you set (a cap, `--max-s`, a count, a cut of text) names its danger and the evidence the danger happens,

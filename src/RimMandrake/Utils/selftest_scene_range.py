@@ -21,6 +21,7 @@ class Game:
     def __init__(self):
         self.calls = []
         self.state = census()
+        self.control_renewals = 0   # as range_live._SingleMapDriver: a rehearse or visit reports it (9da9d1dfa4)
     def build(self, bays): self.calls.append(('build', bays))
     def load(self, save): self.calls.append(('load', save))
     def quiet(self, scene=None): self.calls.append(('quiet', scene))

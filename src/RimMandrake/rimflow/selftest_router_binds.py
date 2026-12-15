@@ -510,9 +510,19 @@ def t_a_ticket_the_lane_holds_is_a_plan_wait_with_the_lanes_reason():
         items[iid] = it
         lane[iid] = _item(effect="path-has:design/x.md::y", **kw)
     rows, errors = _plan_of(items, takes={"RM_TAKEN"})
+    # an owed act is its filer's own (list_shape.filer_owns): the offer parks it before the plan (9a0e5032cc), so the
+    # plan has no row for it and the lane's reason is the same filer_owns text
+    import list_shape as LS
+    owns = {iid: LS.filer_owns(items[iid]) for iid in items if LS.filer_owns(items[iid])}
+    assert set(owns) == {"RM_OWED"}, owns
+    hold = {}
     for iid in items:
+        hold[iid] = LD.lane_hold(iid, items[iid], {"RM_TAKEN"})
+        if iid in owns:
+            assert iid not in rows and hold[iid] == owns[iid], (iid, rows.get(iid), hold[iid], errors)
+            continue
         row = rows[iid]
-        assert row["provider"] is None and row["why"] == LD.lane_hold(iid, items[iid], {"RM_TAKEN"}), (iid, row, errors)
+        assert row["provider"] is None and row["why"] == hold[iid], (iid, row, errors)
     t = _Tick(plan={"rows": list(rows.values())})
     fx = t.fx(lane)
     fx["gemini_desktop_takes"] = lambda: {"RM_TAKEN"}
@@ -520,7 +530,7 @@ def t_a_ticket_the_lane_holds_is_a_plan_wait_with_the_lanes_reason():
     rd = LD.tick(_cfg(), True, fx=fx, now=NOW)
     for iid in items:
         d, why = _decision(rd, iid)
-        assert rows[iid]["why"] in why, (iid, d, why, rows[iid]["why"])
+        assert hold[iid] in why, (iid, d, why, hold[iid])
     assert t.claude == [] and t.packets == [] and t.remote == [], (t.claude, t.packets, t.remote)
     # an unreadable Work Desktop take is no take, in the plan as in the lane
     rows_err, errs = _plan_of({"RM_TAKEN": items["RM_TAKEN"]}, takes=OSError("bad claims"))
