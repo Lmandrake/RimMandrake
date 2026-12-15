@@ -104,13 +104,19 @@ def live_split(seconds, text):
         room = seconds - used
         if room <= 0:
             break
-        f = min(1.0, room / wall) if wall > 0 else 0.0
+        # Printed categories round independently. Scale their shares to the time credited here.
+        credited = min(room, wall)
+        used += credited
+        total = load + ticks + reads + other + outside
+        if not total:
+            out["live, no split printed"] += credited
+            continue
+        f = credited / total
         out["game load inside a scene"] += load * f
         out["clock advance"] += ticks * f
         out["bridge reads"] += reads * f
         out["staging (bridge writes)"] += other * f
         out["calls outside the bridge"] += outside * f
-        used += wall * f
     if seconds - used > 0:
         out["live, no split printed"] += seconds - used
     return out

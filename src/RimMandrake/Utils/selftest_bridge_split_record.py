@@ -8,6 +8,7 @@ SELFTEST_BRIDGE_SPLIT_UTILS points the import at another Utils copy (the fail-be
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -71,20 +72,17 @@ def t_a_process_with_no_call_writes_no_row():
 
 
 def t_each_process_that_called_writes_one_row_of_its_split():
-    import io
-    from contextlib import redirect_stderr
     with Env() as e:
-        calls()
-        err = io.StringIO()
-        with redirect_stderr(err):
-            RB._split_at_exit()
+        # Exercise registration and the silenced exit handler through normal shutdown.
+        child = subprocess.run([sys.executable, "-c", "from selftest_bridge_split_record import calls; calls()"],
+                               cwd=HERE, check=True, stderr=subprocess.PIPE)
         rows = e.rows()
         r = rows[0] if rows else {}
-        ok = (len(rows) == 1 and err.getvalue() == "" and r.get("load") == 2.0 and r.get("ticks") == 4.0 and r.get("reads") == 0.5
+        ok = (len(rows) == 1 and not child.stderr and r.get("load") == 2.0 and r.get("ticks") == 4.0 and r.get("reads") == 0.5
               and r.get("other") == 1.5 and r.get("calls") == 4
               and abs(r.get("outside", -1) - max(0.0, r.get("wall", 0) - 8.0)) < 0.01
               and r.get("script") and "argv" in r and "t" in r and r.get("top", [[None]])[0][0] == "jawa/safe_advance")
-        check("each-process-that-called-writes-one-row-of-its-split", ok, str(rows)[:300])
+        check("each-process-that-called-writes-one-row-of-its-split", ok, str(child.stderr or rows)[:300])
 
 
 def t_the_log_is_bounded_by_one_rotation():

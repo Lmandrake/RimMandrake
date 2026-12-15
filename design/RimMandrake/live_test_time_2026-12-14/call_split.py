@@ -77,6 +77,9 @@ def main(argv):
     tot = collections.Counter()
     for c in by.values():
         tot.update(c)
+    if not tot["wall"]:
+        print("0 processes with positive wall time")
+        return
     if not hi:
         print("split record rows (each row is one process; no window), %d processes" % sum(c["n"] for c in by.values()))
     else:
