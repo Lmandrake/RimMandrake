@@ -5110,13 +5110,59 @@ def _every_switch_off(S):
 RAID_CLS = 'RimMandrake.FlowWorks.RM_RaiderTrench'
 
 
+RAID_STAGE_ONLY = [False]     # --stage-only: build and read the cast, then stop before any raid (raids may stay paused)
+RAID_TRENCH_DZ = -8           # the covered trench: a row of TR_LEN squares this far south of the moat, on the raiders' bank
+
+
+def _raid_stage(S):
+    """The cast sc_raid_finds_its_way's raiders meet, staged with no raid call (the set-down judge, 2026-12-15: "Staging the
+    moat, the pit with a fallen raider, the covered trench and the island with a winch needs no raid call"): the moat ring
+    round the plot, its drawbridge lowered with the winch on the island and the drain pit beside it (_moat_stage, raiders
+    False: no hostile walks); one hostile downed in the drain pit (no bleeding); a trench south of the moat under TRAP_COVER
+    lids. Each piece is read back into a RAID_STAGE_* row and the whole is captured. -> G."""
+    G = _moat_stage(S, raised=False, raiders=False)
+    fac = _isl_hostile_faction(S)
+    fallen_at = G['pit'][len(G['pit']) // 2]
+    fallen = S.pawn(MOAT_KIND, fallen_at, fac)
+    S.call('jawa/pawn_force_incapacitate', pawn=fallen, action='downed', allowBleedingWounds=False)
+    trench = _line(O[0], O[1] + RAID_TRENCH_DZ, TR_LEN)
+    S.dig(trench, TR_NOTCHES)
+    S.call('jawa/build_batch', ops=';'.join('%s:%d,%d' % ((TRAP_COVER,) + c) for c in trench), faction='player',
+           wipeExisting=False)
+    # the clock's default stop rule removes every hostile (site_recover): the fallen raider is waived like a fired raid's
+    prior, S.B.stop_on = S.B.stop_on, RAID_STOP_ON
+    try:
+        S.ticks(2)
+    finally:
+        S.B.stop_on = prior
+    leaf = _moat_leaf(S, G)
+    S.row('RAID_STAGE_island_winch', leaf.get('progress') == '0' and leaf.get('winch') == 'True',
+          {'leaf': leaf, 'winch': G['winch'], 'plot': [O[0] + MOAT_W, O[1] + MOAT_W, MOAT_PLOT]})
+    down = next((p for p in S.call('jawa/list_pawns', faction='hostile').get('pawns') or [] if p.get('id') == fallen), None)
+    S.row('RAID_STAGE_fallen_in_pit', bool(down) and down.get('downed') is True and (down.get('x'), down.get('z')) in set(G['pit']),
+          {'pawn': fallen, 'faction': fac, 'read': down, 'pit': [G['pit'][0], G['pit'][-1]]}, unmeasured=down is None)
+    lids = [S.sc(EXC, 'ProofCover', '%d,%d' % c) for c in trench]
+    S.row('RAID_STAGE_trench_covered', all('covered=True' in t for t in lids),
+          {'trench': [trench[0], trench[-1]], 'covered': sum('covered=True' in t for t in lids), 'of': len(trench), 'first': lids[:1]})
+    S.shot('raid_stage', (O[0] - 1, O[1] + RAID_TRENCH_DZ - 1), MOAT_N + 10, MOAT_N - RAID_TRENCH_DZ + 2)
+    return G
+
+
 def _raid_finds_its_way(S):
     """sc_raid_finds_its_way (FlowWorks 0.2.0 raiders_find_their_own_way, Kind B, budget 2400 ticks, x_of_y 2/3):
     traces storyteller raiders' own jobs against a moat, a pit with a fallen raider, a covered trench, and
-    an island with a drawbridge winch — zero scripted orders. Waits for raid_pause.py show to lift before live runs."""
+    an island with a drawbridge winch — zero scripted orders. Waits for raid_pause.py show to lift before live runs;
+    --stage-only stages and reads the cast (_raid_stage) and stops, so the cast is proven while raids stay paused."""
     import validation_core as V
+    _raid_stage(S)
+    if RAID_STAGE_ONLY[0]:
+        return
     tap = V.tap_start(S.B)
-    S.ticks(600)
+    prior, S.B.stop_on = S.B.stop_on, RAID_STOP_ON   # the storyteller's raiders and the fallen one are the scene's subject
+    try:
+        S.ticks(600)
+    finally:
+        S.B.stop_on = prior
     r = S.sc(RAID_CLS, 'ProofRaidChoices', 'probe')
     blind = not isinstance(r, str) or not r.startswith('RAIDCHOICES')
     raiders = None if blind else _num(r, 'raiders')
@@ -5947,6 +5993,8 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--absolute', action='store_true')
     ap.add_argument('--abort', action='store_true')
+    ap.add_argument('--stage-only', action='store_true', help='scene_raid_finds_its_way: stage and read its cast, no raid '
+                    '(runs while raid tests are paused)')
     ap.add_argument('--scene', default='scene_hole_prison', choices=['scene_hole_prison'] + sorted(STAGE3_SCENES))
     import scene_plants as SP
     ap.add_argument('--plant', action='append', default=[], choices=SP.KNOWN,
@@ -5960,7 +6008,8 @@ def main():
     res = {'script': __file__, 'started': time.time(), 'mode': 'live', 'calls': [], 'plants': sorted(SP.PLANTS)}
     name = ('WHITTLE_HolePrison_Begin_' if a.scene == 'scene_hole_prison' else 'FW_%s_Begin_' % a.scene) + time.strftime('%Y%m%dT%H%M%S')
     try:
-        why = raid_paused_why(a.scene)
+        RAID_STAGE_ONLY[0] = bool(getattr(a, 'stage_only', False))
+        why = None if RAID_STAGE_ONLY[0] else raid_paused_why(a.scene)
         if why:
             res['status'], res['rows'] = 'UNMEASURED', [{'id': rid, 'status': 'UNMEASURED', 'kind': 'HARNESS',
                                                          'detail': why} for rid in RAID_SCENES[a.scene]]
