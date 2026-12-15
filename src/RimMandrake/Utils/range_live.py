@@ -1018,6 +1018,24 @@ class _SingleMapDriver:
         locators = {id_: [row['def'], row['x'], row['z']] for id_, row in things.items() if row['def'] in compressible}
         return dict(data=data, aliases=aliases, rect=rect, compressed=locators)
 
+    def clear_hidden(self):
+        """Before the range is saved: on every map, the hostiles that map generation hid (in fog, dormant, or held in a
+        container such as an ancient cryptosleep casket) vanish (jawa/kill_hostiles hiddenOnly), and a census of every
+        map then reads none. A scene's own cast stands awake in its cleared bay, so it is never hidden. -> [ids removed]"""
+        def hidden(row):
+            return bool(row.get('fogged') or row.get('dormant') or row.get('held'))
+        removed = []
+        for row in self.call('jawa/site_census').get('maps') or []:
+            if any(hidden(h) for h in row.get('hostiles') or []):
+                out = self.call('jawa/kill_hostiles', mapId=row['id'], hiddenOnly=True)
+                removed += [p.get('id') for p in out.get('killedPawns') or []]
+        left = [h.get('id') for row in self.call('jawa/site_census').get('maps') or [] for h in row.get('hostiles') or []
+                if hidden(h)]
+        if left:
+            raise R.RangeFault('SITE: hidden hostiles stand after the clear, so the range would be saved with them: %s'
+                               % ', '.join(map(str, left[:8])))
+        return removed
+
     def settle_cast(self, staged):
         """Lock the staged apparel and clear uncast wildlife on every original range map.
 

@@ -186,6 +186,7 @@ class SlotSession:
         import datetime,json
         self.calls.append((tool,copy.deepcopy(args),self.current))
         if tool=='jawa/map_info':return copy.deepcopy(self.maps[self.current])
+        if tool=='jawa/site_census':return dict(success=True,maps=[dict(id=k,hostiles=[]) for k in self.maps])  # every map quiet: clear_hidden removes nothing
         if tool=='jawa/world_tile_map_generate':
             map_id=max(self.maps)+1
             self.maps[map_id]=dict(success=True,mapId=map_id,tile=args['tile'],sizeX=args['sizeX'],sizeZ=args['sizeZ'],mapBiome=args['biome'],tileValid=True)

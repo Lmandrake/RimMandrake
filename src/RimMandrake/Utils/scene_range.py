@@ -470,6 +470,10 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
             cast = (previous or {}).get('cast_fixture', {}).get('settled')
         record['cast_fixture'] = dict(generated=bool(restage), settled=cast)
         phase = 'save'
+        if hasattr(driver, 'clear_hidden'):
+            # What map generation sealed away on any map of the range (a casket's soldiers, a dormant lord) never stands
+            # in the save: the quiet reading refuses every read of a range that holds one (Steve3, 2026-12-15).
+            record['hidden_cleared'] = driver.clear_hidden()
         driver.quiet()
         prior = [row['id'] for row in record['fault_list']]
         record['null_before_save'] = null_run(driver, spec['null_ticks'])

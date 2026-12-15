@@ -28,7 +28,9 @@ namespace JawaBench.BridgeTools
                 "Kill every spawned pawn on a map that is hostile by pawn, faction or lord (manhunting " +
                 "animals count; colonists, tamed animals, prisoners and neutral visitors never do). Optional filters " +
                 "narrow it to a faction defName or a pawn kind/race defName. dryRun lists without killing. " +
-                "destroyCorpses removes the bodies too, so a review map is left clean.",
+                "destroyCorpses removes the bodies too, so a review map is left clean. hiddenOnly: only what map " +
+                "generation hides (a hostile pawn in fog, dormant, or held in a container on the map such as an " +
+                "ancient cryptosleep casket); each VANISHES with no death action and no corpse, its container stays.",
             ResultDescription = "success, mapId, killed (count), killedPawns[{id,kind,faction}], survivorsNonHostile " +
                 "(spawned pawns left, a control: it must not drop), dryRun.")]
         public static async Task<object> KillHostiles(
@@ -38,7 +40,10 @@ namespace JawaBench.BridgeTools
             [ToolParameter(Description = "Only pawns of this faction defName (e.g. Pirate). Empty: any hostile faction, and factionless manhunters.")] string factionDef = null,
             [ToolParameter(Description = "Only pawns whose kindDef or race defName equals this.")] string pawnDef = null,
             [ToolParameter(Description = "List what would be killed, kill nothing. Default false.")] bool dryRun = false,
-            [ToolParameter(Description = "Also destroy the corpses. Default true.")] bool destroyCorpses = true)
+            [ToolParameter(Description = "Also destroy the corpses. Default true.")] bool destroyCorpses = true,
+            [ToolParameter(Description = "Only hidden hostiles (fogged, dormant or held in a container), vanished; a range " +
+                "clears what map generation sealed away before its save (LeaningScrub, Steve3 2026-12-15: casket soldiers " +
+                "and fleshbeast lords on four generated maps refused every read). Default false.")] bool hiddenOnly = false)
         {
             return await ctx.OnMain<object>(() =>
             {
@@ -69,27 +74,50 @@ namespace JawaBench.BridgeTools
                     return hostiles;
                 }
 
+                // Hidden: what map generation sealed away. Held pawns (a casket's sleepers) are not spawned, so the
+                // spawned census never names them; they are read from AllPawns with a holder.
+                bool Hidden(Pawn p) => !p.Spawned || p.Position.Fogged(p.Map) ||
+                    (p.GetComp<CompCanBeDormant>() is CompCanBeDormant dormant && !dormant.Awake);
+                List<Pawn> HiddenHostiles(out int nonHostile)
+                {
+                    var found = SpawnedHostiles(out nonHostile).Where(Hidden).ToList();
+                    foreach (var p in map.mapPawns.AllPawns)
+                        if (p != null && !p.Dead && !p.Spawned && p.holdingOwner != null && p.Faction != player &&
+                            !p.IsPrisonerOfColony && (p.Faction?.HostileTo(player) == true || p.GetLord()?.faction?.HostileTo(player) == true))
+                            found.Add(p);
+                    return found;
+                }
+
                 var targets = new List<Pawn>();
-                var candidates = SpawnedHostiles(out int survivors);
+                int survivors;
+                var candidates = hiddenOnly ? HiddenHostiles(out survivors) : SpawnedHostiles(out survivors);
                 foreach (Pawn p in candidates)
                 {
                     if (!string.IsNullOrEmpty(factionDef) && (p.Faction == null || p.Faction.def.defName != factionDef)) continue;
                     if (!string.IsNullOrEmpty(pawnDef) && p.kindDef?.defName != pawnDef && p.def.defName != pawnDef) continue;
                     targets.Add(p);
                 }
-                var rows = targets.Select(p => new { id = p.ThingID, kind = p.kindDef?.defName, faction = p.Faction?.def.defName }).ToList();
+                var rows = targets.Select(p => new { id = p.ThingID, kind = p.kindDef?.defName, faction = p.Faction?.def.defName, held = !p.Spawned }).ToList();
                 int killed = 0;
                 if (!dryRun)
                 {
                     foreach (Pawn p in targets)
                     {
+                        if (hiddenOnly)
+                        {
+                            if (p.Destroyed) continue;
+                            if (!p.Spawned) p.holdingOwner?.Remove(p);
+                            p.Destroy(DestroyMode.Vanish);
+                            killed++;
+                            continue;
+                        }
                         if (p.Dead || !p.Spawned || p.Map != map) continue;
                         p.Kill(null);
                         killed++;
                         if (destroyCorpses && p.Corpse != null && !p.Corpse.Destroyed) p.Corpse.Destroy();
                     }
                 }
-                int hostilesLeft = dryRun ? candidates.Count : SpawnedHostiles(out survivors).Count;
+                int hostilesLeft = dryRun ? candidates.Count : (hiddenOnly ? HiddenHostiles(out survivors) : SpawnedHostiles(out survivors)).Count;
                 return new
                 {
                     success = true,

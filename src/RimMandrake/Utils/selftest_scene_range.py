@@ -224,6 +224,20 @@ class RangeTests(unittest.TestCase):
         self.assertNotEqual(reading['state'], 'PASS')
         self.assertNotEqual(R.null_reading({}, {})['state'], 'PASS')
 
+    def test_hidden_hostiles_are_cleared_before_the_range_save(self):
+        """Steve3, 2026-12-15 03:19: every read of LeaningScrub's first standing range was refused SITE: map generation
+        had sealed fleshbeast lords and casket soldiers on the green room and three auxiliary maps. A range clears them on
+        every map before its save, so the save holds none."""
+        class Clearing(Game):
+            def clear_hidden(self):
+                self.calls.append(('clear_hidden', None)); return ['Fingerspike2916']
+        game = Clearing()
+        out = R.rehearse(game, spec(), 'same')
+        names = [c[0] for c in game.calls]
+        self.assertIn('clear_hidden', names)
+        self.assertLess(names.index('clear_hidden'), names.index('save'))
+        self.assertEqual(out['hidden_cleared'], ['Fingerspike2916'])
+
     def test_null_keeps_its_verdict_not_whole_map_snapshots(self):
         """Steve3, 2026-12-15 01:09: a LeaningScrub rehearsal was killed by the memory limit (6.2 GB resident, 6964 s
         lost): each of its 11 nulls kept both whole snapshots (things, positions, churn ids of all 25 maps; 42 MB of
