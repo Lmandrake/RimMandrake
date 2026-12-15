@@ -75,6 +75,11 @@ def _free_text_player_ground_stays_no():
     check("a NO naming what a player sees stays FAIL", got["verdict"] == "FAIL" and got["grounds"] == "player", repr(got))
     got = RG.read_text("VERDICT: NO\nGROUNDS: PLAYER grey", WANT, BAR)
     check("a one-word player ground reads NOTE", got["verdict"] == "NOTE", repr(got))
+    got = RG.read_text("VERDICT: NO\nGROUNDS: PLAYER\nWHY: Most of the patch remains grey and bare, especially "
+                       "across the broad center.", WANT, BAR)
+    check("a bare GROUNDS: PLAYER line never takes the next line as its sentence", got["verdict"] == "NOTE", repr(got))
+    got = RG.read_text("VERDICT: NO\nGROUNDS: BAR\nlargely green again within about a week", WANT, BAR)
+    check("a bare GROUNDS: BAR line never takes the next line as its quote", got["verdict"] == "NOTE", repr(got))
 
 
 def _free_text_other_answers():

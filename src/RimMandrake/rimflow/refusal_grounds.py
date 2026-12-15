@@ -98,9 +98,9 @@ def note_of(rec, why):
 
 
 # ------------------------------------------------------------------ free-text picture judges
-_NO_LINE = re.compile(r"^\s*(?:VERDICT|DISTINCT)\s*:\s*NO\b", re.I | re.M)
+_NO_LINE = re.compile(r"^[ \t]*(?:VERDICT|DISTINCT)[ \t]*:[ \t]*NO\b", re.I | re.M)
 _REPLY_LINE = re.compile(r"^\s*[A-Z][A-Z ]{1,30}\s*:\s*\S", re.M)
-_GROUNDS = re.compile(r"^\s*GROUNDS\s*:\s*(BAR|PLAYER)\b\s*(.*)$", re.I | re.M)
+_GROUNDS = re.compile(r"^[ \t]*GROUNDS[ \t]*:[ \t]*(BAR|PLAYER)\b[ \t]*(.*)$", re.I | re.M)
 
 
 def read_text(text, want, bar_text=None):
