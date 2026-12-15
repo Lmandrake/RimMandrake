@@ -10,16 +10,18 @@ in this process: no clone, no unit, no model run, no systemd. The Conductor log 
 
     python3 src/RimMandrake/rimflow/selftest_hand_queue.py      exit 0: every check passes
 """
+import atexit
 import contextlib
 import io
 import os
-import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_hand_queue_")
+atexit.register(shutil.rmtree, TMP, True)
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
 os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
 os.environ["RM_HAND_QUEUE_DIR"] = os.path.join(TMP, "hand_queue")
@@ -177,7 +179,8 @@ def t_no_drainer_no_queue():
 def t_a_queued_launch_starts_when_the_load_drops():
     reset()
     W.route_why = REAL_WAIT
-    cli(launch_argv("SOME_ITEM_TO_BUILD", "build the thing", ["--model", "opus"]))
+    cli(launch_argv("SOME_ITEM_TO_BUILD", "build the thing", ["--model", "opus"]),
+        {"RIMFLOW_SEAT": "BENCH", "AGENT_SEAT": "BENCH", "RM_PICKED_ACCOUNT": "acct-a"})
     check(len(HQ.entries()) == 1, "drain: one launch queued (%d)" % len(HQ.entries()))
     out = HQ.drain(runner=runner)
     check(len(HQ.entries()) == 1 and not W.starts and "STARTED" not in log_text(),
@@ -189,14 +192,24 @@ def t_a_queued_launch_starts_when_the_load_drops():
     def seen(argv, env=None, **k):
         envs.append(dict(env or {}))
         return runner(argv, env=env, **k)
-    os.environ["RM_ROLE_UNIT"] = "rm-list-dispatch.service"     # the tick's own unit (its service file sets it)
+    tick_env = {"RM_ROLE_UNIT": "rm-list-dispatch.service", "RIMFLOW_SEAT": "RUNNER",
+                "AGENT_SEAT": "RUNNER", "RM_PICKED_ACCOUNT": "acct-b"}
+    saved_env = {k: os.environ.get(k) for k in tick_env}
+    os.environ.update(tick_env)     # the tick's own environment (its service file sets RM_ROLE_UNIT)
     try:
         out = HQ.drain(runner=seen)
     finally:
-        os.environ.pop("RM_ROLE_UNIT", None)
-    check(envs and "RM_ROLE_UNIT" not in envs[0] and envs[0].get(HQ.ENTRY_ENV),
-          "drain: the replay carries the launcher's principal, not the tick's unit (the Conductor's launch stays his) "
-          "(%r)" % ({k: v for k, v in (envs or [{}])[0].items() if k in HQ.REPLAY_KEYS + (HQ.ENTRY_ENV,)},))
+        for k, v in saved_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    got_env = envs[0] if envs else {}
+    check(envs and "RM_ROLE_UNIT" not in got_env and got_env.get(HQ.ENTRY_ENV)
+          and got_env.get("RIMFLOW_SEAT") == "BENCH" and got_env.get("AGENT_SEAT") == "BENCH"
+          and got_env.get("RM_PICKED_ACCOUNT") == "acct-a",
+          "drain: the replay carries the launcher's principal env, not the tick's unit (the Conductor's launch stays his) "
+          "(%r)" % ({k: v for k, v in got_env.items() if k in HQ.REPLAY_KEYS + (HQ.ENTRY_ENV,)},))
     log = log_text()
     check(len(W.starts) == 1 and not HQ.entries() and log.count("QUEUED LAUNCH STARTED") == 1
           and "SOME_ITEM_TO_BUILD" in log,
@@ -261,6 +274,20 @@ def t_one_entry_per_item():
     check(rc == 0 and not HQ.entries(),
           "one per item: a hand launch of the item that starts takes its entry out of the queue (rc %s, %d)"
           % (rc, len(HQ.entries())))
+    W.route_why = REAL_WAIT
+    cli(launch_argv("REMOTE_ITEM_TO_BUILD", "queued brief"))
+    check(len(HQ.entries()) == 1, "one per item: remote item queued before host start (%d)" % len(HQ.entries()))
+    W.route_why = None
+    remote_starts = []
+    saved_host = DH.launch_on_host
+    DH.launch_on_host = lambda a, b, e, *x, **k: remote_starts.append((a.host, a.item)) or 0
+    try:
+        rc, text = cli(launch_argv("REMOTE_ITEM_TO_BUILD", "by host", ["--host", "SteveDesktop"]))
+    finally:
+        DH.launch_on_host = saved_host
+    check(rc == 0 and remote_starts == [("SteveDesktop", "REMOTE_ITEM_TO_BUILD")] and not HQ.entries(),
+          "one per item: a hand launch of the item that starts on another host takes its entry out of the queue "
+          "(rc %s, starts %r, %d left)" % (rc, remote_starts, len(HQ.entries())))
 
 
 def t_distinct_direct_launches_keep_both_briefs():

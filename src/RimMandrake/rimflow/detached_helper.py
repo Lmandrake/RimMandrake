@@ -5235,7 +5235,12 @@ def _main(argv=None):
             rc_o = open_now()
             if rc_o is not None:
                 return rc_o
-            return launch_on_host(args, brief, env)
+            rc_h = launch_on_host(args, brief, env)
+            if rc_h == 0 and not args.by_program:
+                msg = forget_queued(args)
+                if msg:
+                    print(msg.lstrip("\n"))
+            return rc_h
         budget, carried = args.budget_usd, ""
         if budget is None and args.resume:
             budget, src = earlier_cap(args.resume)
