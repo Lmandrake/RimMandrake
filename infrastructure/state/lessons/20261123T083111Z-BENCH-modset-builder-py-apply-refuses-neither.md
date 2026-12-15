@@ -1,1 +1,3 @@
 modset_builder.py --apply refuses ('neither its tier list nor its before-copy') when a seat's ModsConfig.swap-active.json is stale (another run restored the owner's list since): the live list is then the owner's full list; back it up, move the stale record aside, and apply. Seen ArchBig 2026-11-23 (record from 2026-11-21).
+
+The same refusal hits --restore when modlist_swap.py --enable changed the live list after the tier swap (ArchBig 2026-12-15: tier plus ExplosiveKnockback). Restore by stopping the game, copying deployed/config/ModsConfig.before-tier-<tier>.xml over the live ModsConfig.xml (modset_builder.CONFIG), deleting the swap-active record, and relaunching; or undo the modlist_swap before --restore.
