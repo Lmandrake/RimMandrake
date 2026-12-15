@@ -25,8 +25,10 @@ def t_copy_text_metadata_canonically():
             record={'outputs':[]}
             with patch.object(W,'ROOT',str(repo)):W._copy_back(outputs,str(stage),record,original)
             assert target.read_bytes()==(current if unchanged else binary),'binary output or newer peer was changed'
-            expected=current_stamp if unchanged else stamp
-            assert Path(str(target)+'.srchash').read_bytes()==expected.replace(b'\r\n',b'\n'),'generated stamp format/value differs'
+            # A pair this build did not change keeps its bytes (its line endings too): rewriting it strands an idle
+            # clone with a stamp diff nobody lands (the pool alarm of 2026-12-15, two certificate-rerun clones).
+            expected=current_stamp if unchanged else stamp.replace(b'\r\n',b'\n')
+            assert Path(str(target)+'.srchash').read_bytes()==expected,'generated stamp format/value differs'
             assert len(record['outputs'])==2
             assert not list(target.parent.glob('*.winbuild-tmp.*')),'atomic temporary output leaked'
             cases+=1

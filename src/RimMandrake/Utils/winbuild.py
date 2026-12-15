@@ -422,13 +422,9 @@ def _copy_back(outs, stage, record, staged_in=None):
         rel = os.path.relpath(p, stage)
         dst = os.path.join(ROOT, rel)
         if unchanged(p):
-            # Preserve a peer's newer pair. Only canonicalize the current destination's generated text.
-            if p.endswith(".dll.srchash") and os.path.exists(dst):
-                with open(dst, "rb") as source:
-                    data = source.read()
-                canonical = data.replace(b"\r\n", b"\n")
-                if canonical != data:
-                    write_atomic(dst, canonical)
+            # Preserve the destination pair byte for byte (a peer's newer pair, or a committed CRLF stamp): a rewrite
+            # of a pair this build did not change leaves a diff no run lands and strands the clone (pool alarm
+            # 2026-12-15).
             record["outputs"].append(rel)
             continue
         with open(p, "rb") as source:
