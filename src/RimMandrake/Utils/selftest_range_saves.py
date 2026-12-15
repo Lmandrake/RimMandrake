@@ -197,6 +197,50 @@ class StandingTests(unittest.TestCase):
             self.assertEqual(row['copies'][0]['game'], 'ArchBig')
             self.assertEqual(row['copies'][0]['path'], 'archmagi:%s' % standing)
             self.assertEqual(row['copies'][0]['sha256'], hashlib.sha256(standing.read_bytes()).hexdigest())
+            # each copy is read back and its sha256 must equal the manifest's, or the copy raises
+            bad_home, bad_dst = root / 'bad_home', root / 'bad_dst'
+            bad_dst.mkdir()
+
+            def bad_sha_ssh(command, stdin=None, timeout=60):
+                out = local_ssh(command, stdin=stdin, timeout=timeout)
+                return ('0' * 64 + '  x\n') if command.startswith('mv ') else out
+
+            f_clean = root / 'CleanCopy.rws'
+            f_clean.write_bytes(b'<savegame><game><maps><li><things><thing><def>Fire</def>'
+                                b'<pos>(2, 0, 2)</pos></thing></things></li></maps></game></savegame>')
+            S.adopt(root, 'CopyCheck', f_clean, 'Steve2', 'clean copy test', 'BENCH')
+            with patch.object(S, 'machine_of_here', return_value='stevedesktop'), \
+                 patch.object(S, '_ssh', side_effect=bad_sha_ssh), \
+                 patch.object(S, 'archmagi_dirs', return_value=(str(bad_dst), str(bad_home))):
+                with self.assertRaises(S.SaveFault):
+                    S.copy_to(root, 'CopyCheck', 'BENCH')
+            # a save marked pending is not copied: it waits for its rebuild
+            S.note_reason(root, 'CopyCheck', 'CleanCopy', 'interferer', 'fire seen', 'BENCH')
+            pend_home, pend_dst = root / 'pend_home', root / 'pend_dst'
+            pend_dst.mkdir()
+            with patch.object(S, 'machine_of_here', return_value='stevedesktop'), \
+                 patch.object(S, '_ssh', side_effect=local_ssh), \
+                 patch.object(S, 'archmagi_dirs', return_value=(str(pend_dst), str(pend_home))):
+                self.assertEqual(S.copy_to(root, 'CopyCheck', 'BENCH'), [])
+                self.assertFalse((pend_home / f_clean.name).exists())
+                self.assertFalse((pend_dst / f_clean.name).exists())
+            # scan <Mod> --save <S> --file <copy> --record scans that copy and records against the manifest row
+            local_copy = root / 'local_copy_of_far.rws'
+            local_copy.write_bytes(f_clean.read_bytes())
+            S.adopt(root, 'RemoteScan', local_copy, 'ArchBig', 'local copy of ArchBig save', 'BENCH',
+                    native_path='C:\\Saves\\local_copy_of_far.rws')
+            wrong_copy = root / 'wrong_copy.rws'
+            wrong_copy.write_bytes(f_clean.read_bytes() + b' ')
+            with patch.object(S, 'ROOT', root), patch.object(save_scan, 'race_index', return_value=RACES), \
+                 redirect_stdout(StringIO()):
+                self.assertEqual(S.main(['scan', 'RemoteScan', '--save', local_copy.stem,
+                                         '--file', str(wrong_copy), '--record']), 0)
+                self.assertNotIn('pending', S.entry(S.read(root, 'RemoteScan'), local_copy.stem))
+                self.assertEqual(S.main(['scan', 'RemoteScan', '--save', local_copy.stem,
+                                         '--file', str(local_copy), '--record']), 0)
+            scanned = S.entry(S.read(root, 'RemoteScan'), local_copy.stem)
+            self.assertEqual(scanned['last_scan']['counts']['fire'], 1)
+            self.assertEqual(scanned['pending']['reason'], 'interferer')
 
     def test_saves_lists_every_mod_under_development(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -234,6 +278,19 @@ class StandingTests(unittest.TestCase):
             self.assertEqual(RC.live_gate('/nowhere', 'X', makes_save=True, **kw)['state'], RC.GATE_OPEN)
         with patch.object(S, 'gate', return_value=None):
             self.assertEqual(RC.live_gate('/nowhere', 'X', **kw)['state'], RC.GATE_OPEN)
+        # a mod whose every save has a pending reason is refused with the rehearse that rebuilds it
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            v = root / 'design/concepts/PendingMod/version'
+            v.mkdir(parents=True)
+            (v / 'stage_record.json').write_text(json.dumps(dict(stage='in_game')))
+            (v / 'live_plan.md').write_text('# plan')
+            out = dict(R.rehearse(Game(), spec(), 'x'), game='Steve1')
+            S.record_rehearsal(root, 'PendingMod', out, who='BENCH')
+            S.note_reason(root, 'PendingMod', out['save'], 'interferer', 'fire in bay quiet', 'BENCH')
+            why, fix = S.gate(root, 'PendingMod')
+            self.assertIn('interferer', why)
+            self.assertIn('range_live.py rehearse PendingMod', fix)
 
     def test_main_keeps_the_standing_save(self):
         import range_live
