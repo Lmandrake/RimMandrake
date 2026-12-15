@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "mod": "LeaningScrub",
+  "saves": [
+    {
+      "save": "RM_Range_LeaningScrub",
+      "path": "D:\\ClaudeWork\\rimmandrake\\instances\\c\\Saves/RM_Range_LeaningScrub.rws",
+      "sha256": "6d4c1cf8542077db0ef3bcaf2b3f024279af107553f2efcc05de906ca893090e",
+      "game": "Steve3",
+      "machine": "stevedesktop",
+      "build": "1d92efb4a6e8",
+      "revision": 1,
+      "bays": [
+        {
+          "name": "weather_plain",
+          "place": "bay weather_plain: weather_plain, cells x 10-169, z 10-189",
+          "landmark": "a granite-block wall ring 160x180 in the centre part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            10,
+            10,
+            160,
+            180
+          ],
+          "map": "weather_plain",
+          "map_id": 1,
+          "revision": 1
+        },
+        {
+          "name": "home_routes_expedition",
+          "place": "bay home_routes_expedition: home_routes_expedition, cells x 10-169, z 10-201",
+          "landmark": "a granite-block wall ring 160x192 in the centre part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            10,
+            10,
+            160,
+            192
+          ],
+          "map": "home_routes_expedition",
+          "map_id": 2,
+          "revision": 1
+        },
+        {
+          "name": "vine_rooms",
+          "place": "bay vine_rooms: vine_rooms, cells x 8-231, z 8-231",
+          "landmark": "a granite-block wall ring 224x224 in the centre part of the map, with a 8-cell bare-stone firebreak",
+          "rect": [
+            8,
+            8,
+            224,
+            224
+          ],
+          "map": "vine_rooms",
+          "map_id": 3,
+          "revision": 1
+        },
+        {
+          "name": "sweetline_economy",
+          "place": "bay sweetline_economy: sweetline_economy, cells x 10-233, z 10-233",
+          "landmark": "a granite-block wall ring 224x224 in the centre part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            10,
+            10,
+            224,
+            224
+          ],
+          "map": "sweetline_economy",
+          "map_id": 4,
+          "revision": 1
+        },
+        {
+          "name": "fire_accountability",
+          "place": "bay fire_accountability: fire_accountability, cells x 24-215, z 24-215",
+          "landmark": "a granite-block wall ring 192x192 in the centre part of the map, with a 8-cell bare-stone firebreak",
+          "rect": [
+            24,
+            24,
+            192,
+            192
+          ],
+          "map": "fire_accountability",
+          "map_id": 5,
+          "revision": 1
+        },
+        {
+          "name": "loaded_colony",
+          "place": "bay loaded_colony: loaded_colony, cells x 10-233, z 10-137",
+          "landmark": "a granite-block wall ring 224x128 in the south part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            10,
+            10,
+            224,
+            128
+          ],
+          "map": "loaded_colony",
+          "map_id": 6,
+          "revision": 1
+        },
+        {
+          "name": "runway_ecology",
+          "place": "bay runway_ecology: runway_ecology, cells x 10-233, z 10-233",
+          "landmark": "a granite-block wall ring 224x224 in the centre part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            10,
+            10,
+            224,
+            224
+          ],
+          "map": "runway_ecology",
+          "map_id": 7,
+          "revision": 1
+        }
+      ],
+      "made": "2026-12-15T01:03:07-08:00",
+      "updated": "2026-12-15T03:22:19-08:00",
+      "last_null": {
+        "state": "PASS",
+        "interferers": [],
+        "at": "2026-12-15T03:22:19-08:00"
+      },
+      "kind": "range",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "first_make",
+          "evidence": "no standing save of this mod",
+          "what": "the map was built and every bay staged",
+          "who": "BENCH",
+          "at": "2026-12-15T01:03:07-08:00"
+        }
+      ]
+    }
+  ]
+}
