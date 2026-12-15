@@ -1,8 +1,8 @@
 {
   "ticket": "RIMMANDRAKE_RENDER_CHRONICLE_PASS_ONE_REST_HE_LIKED_THE_EXAMPLE",
-  "measured_at": "2026-12-15T05:39:05.693349-08:00",
+  "measured_at": "2026-12-15T05:59:19.794987-08:00",
   "red_ref": "0f2399afcc43a30a9f08ea308c632685aece1b97",
-  "green_ref": "3c905267317bcb385d37ec3c6eb041c6cf8f6666",
+  "green_ref": "0161ed00241dec411388e649875a3f5ecbeae940",
   "images": [
     {
       "span": "01",
@@ -161,10 +161,10 @@
     "local_matches_origin": true,
     "eligible": false,
     "rendered": false,
-    "scan_clone_rated": 414,
-    "scan_clone_missing": 42
+    "scan_clone_rated": 429,
+    "scan_clone_missing": 27
   },
   "historical_red": "PASS: all five required span folders absent",
-  "verified_by_job": "3560824712054f46a5708078bb84caf9",
+  "verified_by_job": "801e87924ecb438fb776274551b6131d",
   "scope": "Delivery, image integrity and separate-session provenance; artistic quality and owner approval are untested."
 }

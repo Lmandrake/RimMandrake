@@ -14,7 +14,7 @@ Spans 01–05 are complete on origin/main. Each span has `reading.md`, `prompt.m
 
 The only remaining render is span 07. On 2026-12-15, the span 07 pool contains 456 records; 398 Gemini rating
 files exist and 58 are missing, both on origin/main and in the working clone. The separate scan clone has
-414 ratings and 42 missing files at this measurement. Recheck the rating files against
+429 ratings and 27 missing files at this measurement. Recheck the rating files against
 the pool before starting the span 07 run. Preserve the completed pictures and prompts. The span 07 run reads
 only span 07 material and the shared brief; it reads no other span's picture. Pass 2 remains outside this ticket.
 
