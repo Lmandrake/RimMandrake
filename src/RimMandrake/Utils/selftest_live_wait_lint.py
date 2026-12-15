@@ -92,12 +92,13 @@ def t_an_unmarked_fixed_wait_not_in_the_baseline_is_refused(repo):
 def t_an_unmarked_advance_over_the_line_not_in_the_baseline_is_refused(repo):
     repo.write(LIVE, STANDING + "LONG = 3000\ndef more(s, A):\n    looked(A.advance, s, LONG)\n"
                                 "    s.run(until=4000)\n    call(s, 'jawa/safe_advance', ticks=2 * LONG)\n"
-                                "def watch(s, ticks=5000):\n    pass\n    t.wait_ticks(9000)\n")
+                                "    call(s, 'jawa/order_pawn', waitTicks=5500)\n"
+                                "def watch(s, ticks=5000, *, extra_ticks=7000):\n    pass\n    t.wait_ticks(9000)\n")
     rc, out = repo.run("check")
-    for line, ticks in ((7, 3000), (8, 4000), (9, 6000), (10, 5000), (12, 9000)):
+    for line, ticks in ((7, 3000), (8, 4000), (9, 6000), (10, 5500), (11, 5000), (11, 7000), (13, 9000)):
         check("FAIL: UNMARKED ADVANCE %s:%d %d ticks" % (LIVE, line, ticks) in out,
               "an advance of %d ticks (line %d) over the line is refused" % (ticks, line), out)
-    check(rc == 1 and out.count("REPAIR:") == 5, "each refused advance carries a REPAIR line", (rc, out))
+    check(rc == 1 and out.count("REPAIR:") == 7, "each refused advance carries a REPAIR line", (rc, out))
 
 
 @with_repo()
@@ -114,15 +115,21 @@ def t_an_advance_at_or_under_the_line_needs_no_marker(repo):
 def t_a_marker_with_a_reason_clears_the_case(repo):
     repo.write(LIVE, STANDING + "def more(s):\n"
                                 "    s.W.sleep(2)  # wait-for: the screenshot file lands on disk\n"
+                                "    s.W.sleep(3)\n"
                                 "    # advance-for: the gale ramps in over its transition\n"
                                 "    s.advance(4100)\n"
                                 "    s.W.sleep(1)  # wait-for: frames\n"
-                                "    s.advance(5000)  # wait-for: the dash shows\n")
+                                "    s.W.sleep(1)  # wait-for:\n"
+                                "    s.advance(5000)  # wait-for: the dash shows\n"
+                                "    s.W.sleep(1)  # advance-for: the dash shows\n")
     rc, out = repo.run("check")
-    check("UNMARKED WAIT %s:6" % LIVE not in out and "UNMARKED ADVANCE %s:8" % LIVE not in out,
+    check("UNMARKED WAIT %s:6" % LIVE not in out and "UNMARKED ADVANCE %s:9" % LIVE not in out,
           "a marker with a reason on the line or the line above clears its case", out)
-    check("UNMARKED WAIT %s:9" % LIVE in out, "a one-word reason clears nothing", out)
-    check("UNMARKED ADVANCE %s:10" % LIVE in out, "a wait-for: marker does not clear an advance", out)
+    check("UNMARKED WAIT %s:7" % LIVE in out, "an inline marker on the previous statement does not clear the next line", out)
+    check("UNMARKED WAIT %s:10" % LIVE in out, "a one-word reason clears nothing", out)
+    check("UNMARKED WAIT %s:11" % LIVE in out, "an empty reason clears nothing", out)
+    check("UNMARKED ADVANCE %s:12" % LIVE in out, "a wait-for: marker does not clear an advance", out)
+    check("UNMARKED WAIT %s:13" % LIVE in out, "an advance-for: marker does not clear a wait", out)
     check(rc == 1, "the uncleared cases refuse", (rc, out))
 
 
@@ -143,11 +150,23 @@ def t_a_standing_case_is_counted_not_refused(repo):
 
 @with_repo()
 def t_the_baseline_may_not_gain(repo):
+    base_sha = git(repo.root, "rev-parse", "HEAD").stdout.strip()
     repo.write(LIVE, STANDING + "def more(s):\n    s.W.sleep(0.3)\n")
     rc, out = repo.run("baseline")
     assert rc == 0, out
     rc, out = repo.run("check")
     check(rc == 1 and "the baseline gained" in out, "a baseline entry the base did not hold is refused", (rc, out))
+    repo.write(LIVE, STANDING + "def dup(s):\n    time.sleep(3)\n")
+    rc, out = repo.run("baseline")
+    assert rc == 0, out
+    rc, out = repo.run("check", "--base", base_sha)
+    check(rc == 1 and "the baseline gained" in out, "a count gain on an existing baseline entry is refused", (rc, out))
+    repo.write(LIVE, "import time\ndef scene(s):\n    s.advance(6000)\n")
+    rc, out = repo.run("baseline")
+    assert rc == 0, out
+    rc, out = repo.run("check")
+    check(rc == 0 and "standing 1" in out and "baseline growth: none" in out,
+          "a shrinking baseline passes", (rc, out))
     os.remove(os.path.join(repo.root, BASELINE))
     rc, out = repo.run("check")
     check(rc == 3 and "COULD NOT LOOK" in out, "a missing baseline could not look, never zero standing cases", (rc, out))
@@ -165,16 +184,21 @@ def t_a_file_that_does_not_parse_could_not_look(repo):
     repo.write(LIVE, STANDING + "def broken(:\n")
     rc, out = repo.run("check")
     check(rc == 3 and "COULD NOT LOOK" in out and LIVE in out, "a live file that does not parse could not look", (rc, out))
+    repo.write(LIVE, STANDING)
+    repo.write(BASELINE, "{not json\n")
+    rc, out = repo.run("check")
+    check(rc == 3 and "COULD NOT LOOK" in out, "a malformed baseline could not look", (rc, out))
 
 
 @with_repo()
 def t_selftests_are_not_live_code(repo):
-    repo.write("src/RimMandrake/Fixture/selftest_live_scene.py", "import time\ntime.sleep(9)\n")
-    repo.write("src/RimMandrake/Fixture/test_live_x.py", "import time\ntime.sleep(9)\n")
+    repo.write("src/RimMandrake/Fixture/scenes/selftest_live_scene.py", "import time\ntime.sleep(9)\n")
+    repo.write("src/RimMandrake/Fixture/northstar/test_live_x.py", "import time\ntime.sleep(9)\n")
+    repo.write("src/RimMandrake/Fixture/selftest_x_live.py", "import time\ntime.sleep(9)\n")
     repo.write("src/RimMandrake/Fixture/offline_tool.py", "import time\ntime.sleep(9)\n")
     rc, out = repo.run("check")
-    check(rc == 0 and "selftest" not in out and "offline_tool" not in out,
-          "a selftest, a test_ file and a file outside the live globs are not read", (rc, out))
+    check(rc == 0 and "selftest" not in out and "test_live_x" not in out and "offline_tool" not in out,
+          "a selftest, a test_ file inside a live glob and a file outside the live globs are not read", (rc, out))
 
 
 @with_repo()

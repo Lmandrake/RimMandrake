@@ -15,7 +15,6 @@ gain one (read against `git merge-base HEAD origin/main`). RM_LIVE_WAIT_LINT_ROO
 """
 import argparse
 import ast
-import fnmatch
 import glob
 import hashlib
 import io
@@ -102,10 +101,6 @@ def live_paths(root):
             if os.path.isfile(p) and not is_selftest(rel):
                 out.add(rel)
     return sorted(out)
-
-
-def is_live(rel):
-    return not is_selftest(rel) and any(fnmatch.fnmatchcase(rel, g) for g in LIVE_GLOBS)
 
 
 def _name(fn):
@@ -224,14 +219,15 @@ def _advance_sites(node, consts):
 
 
 def _comments(text):
-    """-> {line: marker kind and its reason} of every `wait-for:` / `advance-for:` comment."""
+    """-> {line: [(marker kind, reason, standalone)]} of every `wait-for:` / `advance-for:` comment."""
     out = {}
     try:
         for tok in tokenize.generate_tokens(io.StringIO(text).readline):
             if tok.type == tokenize.COMMENT:
                 m = MARK_RX.match(tok.string)
                 if m:
-                    out.setdefault(tok.start[0], []).append((m.group(1), m.group(2).strip()))
+                    standalone = not tok.line[:tok.start[1]].strip()
+                    out.setdefault(tok.start[0], []).append((m.group(1), m.group(2).strip(), standalone))
     except (tokenize.TokenError, IndentationError, SyntaxError):
         pass
     return out
@@ -239,7 +235,9 @@ def _comments(text):
 
 def _marked(comments, kind, first, last):
     for ln in range(first - 1, last + 1):
-        for mk, why in comments.get(ln, ()):
+        for mk, why, standalone in comments.get(ln, ()):
+            if ln == first - 1 and not standalone:
+                continue
             if mk == MARK[kind] and len(WORD_RX.findall(why)) >= 2:
                 return True
     return False
