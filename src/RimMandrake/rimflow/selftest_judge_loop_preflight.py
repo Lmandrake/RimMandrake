@@ -239,14 +239,24 @@ def t_a_prompt_over_the_size_guard_is_cut_by_reference_and_the_judge_starts():
     whole = json.load(open(os.path.join(room, stub["by_reference"]), encoding="utf-8")) if stub.get("by_reference") else None
     claims_kept = (json.dumps(cut["bars"]), json.dumps(cut["scope"]), json.dumps(cut["criterion_hashes"]),
                    cut["commit"]) == kept
+    # tier order: evidence first (repair_readings and state_reads, largest first), then checks' context (eye_checks, round_checks)
+    room2 = tempfile.mkdtemp(prefix="jlp-room-")
+    tiered = _packet(state_chars=3000)
+    tiered["evidence"]["repair_readings"] = {"rows": "p" * 5000}
+    tiered["eye_checks"] = {"c1": "e" * 7000}
+    tiered["round_checks"] = {"c2": "d" * 4000}
+    cut_tiered = JB.bound_packet(tiered, max_chars=2500, mod=MOD, room=room2)
+    order = [m["field"] for m in (cut_tiered.get("cut_by_reference") or [])]
+    order_ok = (len(json.dumps(cut_tiered)) <= 2500
+                and order == ["evidence.repair_readings", "evidence.state_reads[1].things", "eye_checks", "round_checks"])
     return ok(red is not None and size <= CAP and len(moved) == 1 and moved[0]["field"].startswith("evidence.state_reads")
               and whole == {"rows": "r" * 3 * CAP} and claims_kept and CUT_NOTE_IN(cut)
               and json.dumps(caller_evidence["state_reads"][1]) == caller_rows
               and cut["evidence"]["state_reads"][0]["data"] == {"things": ["t"] * 40}
-              and cut["evidence"]["captures"] == big["evidence"]["captures"],
+              and cut["evidence"]["captures"] == big["evidence"]["captures"] and order_ok,
               "a-prompt-over-the-size-guard-is-cut-by-reference-and-the-judge-starts: refused with no room (%s); with a room "
-              "%d of %d characters, %d field moved whole to its file, bars and scope kept, the caller's evidence unchanged" % (
-                  red, size, CAP, len(moved)))
+              "%d of %d characters, %d field moved whole to its file, tier order %s (%s), bars and scope kept, the caller's "
+              "evidence unchanged" % (red, size, CAP, len(moved), order_ok, order))
 
 
 def CUT_NOTE_IN(packet):
@@ -284,15 +294,21 @@ def t_the_prompt_is_measured_with_its_instructions_before_a_judge_starts():
     packet2["files"] = ["f%d.txt" % i for i in range(200)]
     same = JB.fit_prompt(packet2, lambda: json.dumps(packet2), room, mod=MOD, cap=10 * CAP)
     unchanged = same == json.dumps(packet2) and "cut_by_reference" not in packet2 and len(packet2["files"]) == 200
+    packet3 = _packet(state_chars=2000)
+    packet3["files"] = ["src/RimMandrake/TestMod/f%04d.txt" % i for i in range(600)]
+    over_files = len(json.dumps(packet3)) > CAP
+    folded = JB.fit_prompt(packet3, lambda: json.dumps(packet3), room, mod=MOD, cap=CAP)
+    folded_first = (over_files and len(folded) <= CAP and len(packet3["files"]) < 600
+                    and "cut_by_reference" not in packet3)
     try:
         JB.fit_prompt(_packet(), lambda: "p" * (CAP + 1), room, mod=MOD, cap=CAP)
         last = None
     except JB.CouldNotLook as exc:
         last = exc
-    return ok(over and fits and unchanged and last is not None and "over the size guard" in str(last),
+    return ok(over and fits and unchanged and folded_first and last is not None and "over the size guard" in str(last),
               "the-prompt-is-measured-with-its-instructions-before-a-judge-starts: over %s, now %d of %d; a prompt under the "
-              "guard is untouched (%s); a prompt with nothing left to cut still refuses (%s)" % (over, len(prompt), CAP,
-                                                                                               unchanged, last))
+              "guard is untouched (%s); files folded before cut (%s); a prompt with nothing left to cut still refuses (%s)"
+              % (over, len(prompt), CAP, unchanged, folded_first, last))
 
 
 # ------------------------------------------------------------------------------------------------ the malformed verdict
