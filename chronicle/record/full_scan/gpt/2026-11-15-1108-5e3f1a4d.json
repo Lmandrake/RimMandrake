@@ -1,0 +1,101 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-15-1108-5e3f1a4d",
+ "record_path": "conversations/2026-11-15-1108-5e3f1a4d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T16:49:53-0800",
+   "seconds": 895.7,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "e914026d56e5674bdb910dc4f3f6f177d0f80fda291dd78dc256c4a94bcc5eeb",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"the ledger first refused the close because no passing run was on record and the commit I gave contains only ledger changes.\",\n      \"line\": 68\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The red is already gone: the test passes here and in tonight's nightly run. Closing the item now.\",\n      \"line\": 54\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Nightly selftest verification\",\n    \"Stale failure alarm\",\n    \"Ledger closure gates\",\n    \"Missing dotnet hypothesis\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole prompt is an automated dispatch describing a detached helper running in its own systemd unit.\",\n    \"line\": 35\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"This is the only automatic attempt: nothing retries it, the Conductor reads your note.\",\n      \"line\": 32\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, there was nothing to fix: the nightly red on `selftest_natives_drink_own_water.py` had already cleared, so I closed the item without changing any code.\",\n      \"line\": 64\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I didn't check the logs from those nights.\",\n      \"line\": 67\n    }\n  ],\n  \"project_state\": \"The targeted selftest was passing locally and in the latest nightly run, and the stale failure item was closed and published without code changes.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "210918702d9b717b0b8eacf3a43f88b474b96c76a87171f684951da41a70eab7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the ledger first refused the close because no passing run was on record and the commit I gave contains only ledger changes.",
+    "line": 68
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The red is already gone: the test passes here and in tonight's nightly run. Closing the item now.",
+    "line": 54
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Nightly selftest verification",
+   "Stale failure alarm",
+   "Ledger closure gates",
+   "Missing dotnet hypothesis"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole prompt is an automated dispatch describing a detached helper running in its own systemd unit.",
+   "line": 35
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "This is the only automatic attempt: nothing retries it, the Conductor reads your note.",
+    "line": 32
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, there was nothing to fix: the nightly red on `selftest_natives_drink_own_water.py` had already cleared, so I closed the item without changing any code.",
+    "line": 64
+   },
+   {
+    "who": "agent",
+    "text": "I didn't check the logs from those nights.",
+    "line": 67
+   }
+  ],
+  "project_state": "The targeted selftest was passing locally and in the latest nightly run, and the stale failure item was closed and published without code changes."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T16:49:53-0800",
+ "seconds": 895.7,
+ "state": "good"
+}

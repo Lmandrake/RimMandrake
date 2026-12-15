@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-15-1337-3f9179bd",
+ "record_path": "conversations/2026-11-15-1337-3f9179bd.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T17:05:00-0800",
+   "seconds": 906.1,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "da3b485febcc70004899954b299c58fdb58d1cbecec348fe2bf0295dabfe5527",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"FlowWorks: 11 of its 32 stage-6 checks map onto real modcheck chains. Building a small deriver tool so other mods' blocks come from the same rule, not hand edits.\",\n      \"line\": 64\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Selftests green (new 8/8 mutants caught; pipeline_admit 7/7). Running the maturation selftests too, since they read these tables, then publishing.\",\n      \"line\": 149\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The probe came back **INVALID LOAD**: RimWorld crashed natively in mono 41 s into the load. Reading the crash evidence and the fault monitor before deciding to pause.\",\n      \"line\": 281\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Selftests green (new 8/8 mutants caught; pipeline_admit 7/7). Running the maturation selftests too, since they read these tables, then publishing.\",\n      \"line\": 149\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 95,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pipeline test admission\",\n    \"Automatic test queue filling\",\n    \"Selftests and mutation checks\",\n    \"SteveDesktop load crashes\",\n    \"Paused testing lane\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The opening turn is a detached helper launch brief; all subsequent Lukas turns are automated task notifications.\",\n    \"line\": 17\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The fill check failure is my fixture's fault: \\\"Late\\\" inherits a stale derived block. Fixing the fixture.\",\n      \"line\": 123\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"SteveDesktop can now take pipeline tests, and the filler queues them on its own. But the first real job crashed RimWorld during load, in a way that looks like the old CPU fault, so I paused the lane and did not retry.\",\n      \"line\": 323\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Lane paused, not retried. Now finding a reading the tick refreshes every minute, for the close promise.\",\n      \"line\": 301\n    }\n  ],\n  \"project_state\": \"Pipeline admission and automatic filling were published for FlowWorks and Pyrelands with passing selftests, but SteveDesktop's first live probe crashed during loading, leaving its testing lane paused pending a hardware decision.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a84e63d779318cc0cda1857eac8984d727a91e059a3a1f8545e1df2ba4d7db90",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "FlowWorks: 11 of its 32 stage-6 checks map onto real modcheck chains. Building a small deriver tool so other mods' blocks come from the same rule, not hand edits.",
+    "line": 64
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Selftests green (new 8/8 mutants caught; pipeline_admit 7/7). Running the maturation selftests too, since they read these tables, then publishing.",
+    "line": 149
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The probe came back **INVALID LOAD**: RimWorld crashed natively in mono 41 s into the load. Reading the crash evidence and the fault monitor before deciding to pause.",
+    "line": 281
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Selftests green (new 8/8 mutants caught; pipeline_admit 7/7). Running the maturation selftests too, since they read these tables, then publishing.",
+    "line": 149
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Pipeline test admission",
+   "Automatic test queue filling",
+   "Selftests and mutation checks",
+   "SteveDesktop load crashes",
+   "Paused testing lane"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The opening turn is a detached helper launch brief; all subsequent Lukas turns are automated task notifications.",
+   "line": 17
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The fill check failure is my fixture's fault: \"Late\" inherits a stale derived block. Fixing the fixture.",
+    "line": 123
+   },
+   {
+    "who": "agent",
+    "text": "SteveDesktop can now take pipeline tests, and the filler queues them on its own. But the first real job crashed RimWorld during load, in a way that looks like the old CPU fault, so I paused the lane and did not retry.",
+    "line": 323
+   },
+   {
+    "who": "agent",
+    "text": "Lane paused, not retried. Now finding a reading the tick refreshes every minute, for the close promise.",
+    "line": 301
+   }
+  ],
+  "project_state": "Pipeline admission and automatic filling were published for FlowWorks and Pyrelands with passing selftests, but SteveDesktop's first live probe crashed during loading, leaving its testing lane paused pending a hardware decision."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T17:05:00-0800",
+ "seconds": 906.1,
+ "state": "good"
+}
