@@ -547,6 +547,11 @@ save: not a fingerprint, a def census, the plan, a scene's code, the shared harn
   mod in that game's saves folder (`SITTING_<Mod>_*.rws`, not `_AFTER`), with its scene (the name after `__`, or
   from `_sc_`) as its bay, and records a quiet scan of each; a save with an interferer is marked pending at once.
   Test: `selftest_range_saves.py::test_adopt_sitting_takes_each_start_save_with_its_scene_and_records_its_scan`.
+- `restage <Mod> --file <rws> --game <Game> --evidence "<how it was staged again>"` records a pending save staged again
+  under its own name: the pending reason of the closed list becomes the change (with its evidence and the new), the row
+  takes the new bytes and the next revision, the pending mark is lifted, and the new quiet scan alone decides whether it
+  stands (an interferer marks it pending again). It refuses a save with no pending reason, a missing file, and a file
+  with the bytes on record. Test: `selftest_range_saves.py::test_restage_rebuilds_a_pending_sitting_save_for_its_reason_and_scans_it_again`.
 - **test_saves_lists_every_mod_under_development**: `python3 src/RimMandrake/Utils/range_saves.py saves` prints each mod
   under development (a live plan and a stage record that does not read passed) with its saves, or NONE and the REPAIR
   that makes one.

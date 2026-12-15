@@ -6,6 +6,8 @@
   range_saves.py adopt <Mod> --file <rws> --game <Game> --why "<what made it>" [--bay NAME] [--who W] [--durable]
                      [--native <the path on the game's machine, when --file is a local copy>]
   range_saves.py adopt-sitting <Mod> --game <Game> --why "<the staging run>"   adopt and scan every START sitting save
+  range_saves.py restage <Mod> --file <rws> --game <Game> --evidence "<how it was staged again>" [--native <path>]
+                     a pending save staged again: its reason of the closed list is the change, the new scan decides
   range_saves.py copy <Mod>                     keep each standing save in its durable home and ArchBig's saves
   range_saves.py scan <Mod> [--save NAME] [--record] | scan --file <rws>   the quiet scan (save_scan.py)
   range_saves.py reason <Mod> --save NAME --reason <load_failed|interferer|placement|mod_list> --evidence "<seen>"
@@ -347,6 +349,38 @@ def adopt_sitting(root, mod, game, why, who, scan=None):
     return out
 
 
+def restage(root, mod, file, game, evidence, who, native_path=None, scan=None):
+    """A save pending for a reason of the closed list was staged again (the same name, new bytes): record the reason as
+    the change, take the new identity, lift the pending mark, and record a quiet scan of the new file; a dirty scan marks
+    it pending again. Refuses a save with no pending reason, a missing file, and a file with the bytes on record."""
+    native = Path(file)
+    if not native.is_file():
+        raise SaveFault('no save file at %s' % native)
+    doc = read(root, mod)
+    row = entry(doc, native.stem)
+    if row is None:
+        raise SaveFault('%s has no save %s in its manifest: adopt it first' % (mod, native.stem))
+    pending = row.get('pending') or {}
+    if pending.get('reason') not in REASONS:
+        raise SaveFault('%s has no reason of the closed list against it: a standing save is not staged again' % native.stem)
+    digest = file_sha(native)
+    if digest == row.get('sha256'):
+        raise SaveFault('%s holds the bytes on record (%s): nothing was staged again' % (native, digest[:12]))
+    import game_paths
+    rev = int(row.get('revision') or 0) + 1
+    row.update(path=native_path or game_paths.wsl_to_win(str(native)), sha256=digest, bytes=native.stat().st_size,
+               game=game, machine=machine_of(game), build=build_id(root), revision=rev, updated=now(),
+               bays=[dict(b, revision=rev) for b in row.get('bays') or []])
+    change(row, pending['reason'], '%s; then: %s' % (pending.get('evidence'), evidence),
+           'the save %s (%d bytes) was staged again' % (native.stem, row['bytes']), who, rev)
+    row.pop('pending', None)
+    write(root, mod, doc)
+    if scan is None:
+        import save_scan
+        scan = save_scan.scan
+    return record_scan(root, mod, native.stem, scan(native, bays=row['bays']))
+
+
 def under_development(root):
     """-> the mods under development: a live plan, and a stage record whose stage is not passed (nightly_scope's reading
     of a passed version)."""
@@ -524,6 +558,13 @@ def main(argv=None):
     asit.add_argument('--game', required=True)
     asit.add_argument('--why', required=True)
     asit.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH')
+    rst = sub.add_parser('restage')
+    rst.add_argument('mod')
+    rst.add_argument('--file', required=True)
+    rst.add_argument('--game', required=True)
+    rst.add_argument('--evidence', required=True)
+    rst.add_argument('--native', help="the save's path on its game's machine, when --file is a local copy of it")
+    rst.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH')
     rs = sub.add_parser('reason')
     rs.add_argument('mod')
     rs.add_argument('--save', required=True)
@@ -549,6 +590,13 @@ def main(argv=None):
             note_reason(ROOT, a.mod, a.save, a.reason, a.evidence, a.who)
             print('PENDING %s on %s: the next rehearsal rebuilds it' % (a.reason, a.save))
             return 0
+        if a.cmd == 'restage':
+            row = restage(ROOT, a.mod, a.file, a.game, a.evidence, a.who, a.native)
+            scan = row.get('last_scan') or {}
+            print('RESTAGED %s rev %s: scan %s, %s interferer(s)%s' % (
+                row['save'], row['revision'], scan.get('state'), scan.get('interferers'),
+                '; PENDING ' + row['pending']['reason'] if row.get('pending') else '; it stands'))
+            return 0 if not row.get('pending') else 1
         if a.cmd == 'adopt-sitting':
             print('\n'.join(adopt_sitting(ROOT, a.mod, a.game, a.why, a.who)) or 'NONE: no SITTING_%s_ save in %s' % (a.mod, a.game))
             return 0

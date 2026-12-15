@@ -295,6 +295,57 @@ class StandingTests(unittest.TestCase):
                 with self.assertRaises(S.SaveFault):
                     S.adopt_sitting(root, 'Example', 'ArchBig', 'x', 'BENCH', scan=fake_scan)
 
+    def test_restage_rebuilds_a_pending_sitting_save_for_its_reason_and_scans_it_again(self):
+        """RIMMANDRAKE_RESTAGE_ROUND_2_OF_THE_EXPLOSIVEKNOCKBACK_SITTING: a sitting save pending for a reason of the closed
+        list is staged again; restage records that reason as the change, lifts the pending mark, and the new scan alone
+        decides whether it stands. It refuses a save with no pending reason and a file with the same bytes."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            saves = root / 'saves'
+            saves.mkdir()
+            name = 'SITTING_Example_1_yard__door_water'
+            (saves / (name + '.rws')).write_bytes(b'old map with a sleeping mech lord' * 20)
+
+            def scan_of(dirty):
+                def fake_scan(path, bays=None):
+                    return dict(state='READ', sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(), total=1,
+                                interferers=int(dirty), counts={},
+                                findings=[dict(klass='hostile', what='a lord of hostile Mechanoid', place='map 0',
+                                               held=False)] if dirty else [])
+                return fake_scan
+            with patch.object(S, 'game_saves_dir', return_value=saves):
+                S.adopt_sitting(root, 'Example', 'Steve1', 'the staging run', 'BENCH', scan=scan_of(True))
+            old = S.entry(S.read(root, 'Example'), name)
+            self.assertEqual(old['pending']['reason'], 'interferer')
+            new = root / 'restaged' / (name + '.rws')
+            new.parent.mkdir()
+            new.write_bytes(b'the same scene on the stage map' * 20)
+            row = S.restage(root, 'Example', new, 'Steve1', 'staged again on RM_Stage_Example', 'BENCH',
+                            native_path='C:\\Saves\\%s.rws' % name, scan=scan_of(False))
+            self.assertNotIn('pending', row)
+            self.assertEqual(row['revision'], old['revision'] + 1)
+            self.assertEqual(row['sha256'], hashlib.sha256(new.read_bytes()).hexdigest())
+            self.assertEqual(row['path'], 'C:\\Saves\\%s.rws' % name)
+            self.assertEqual(row['changes'][-1]['reason'], 'interferer')
+            self.assertIn('a lord of hostile Mechanoid', row['changes'][-1]['evidence'])
+            self.assertIn('staged again on RM_Stage_Example', row['changes'][-1]['evidence'])
+            self.assertEqual(row['last_scan']['interferers'], 0)
+            self.assertEqual(row['bays'][0]['revision'], row['revision'])
+            self.assertEqual(S.read(root, 'Example')['saves'][0], row)
+            other = new.parent / 'other' / new.name
+            other.parent.mkdir()
+            other.write_bytes(b'new bytes, but nothing asked for them' * 20)
+            with self.assertRaises(S.SaveFault):     # no pending reason now: nothing of the closed list asks for it
+                S.restage(root, 'Example', other, 'Steve1', 'again', 'BENCH', scan=scan_of(False))
+            S.note_reason(root, 'Example', name, 'interferer', 'a fire', 'BENCH')
+            with self.assertRaises(S.SaveFault):     # the same bytes are no restage
+                S.restage(root, 'Example', new, 'Steve1', 'again', 'BENCH', scan=scan_of(False))
+            new.write_bytes(b'staged a third time, a hostile left on it' * 20)
+            row = S.restage(root, 'Example', new, 'Steve1', 'third', 'BENCH', scan=scan_of(True))
+            self.assertEqual(row['pending']['reason'], 'interferer')     # a dirty restage stands pending again
+            with self.assertRaises(S.SaveFault):
+                S.restage(root, 'Example', new.parent / 'absent.rws', 'Steve1', 'x', 'BENCH', scan=scan_of(False))
+
     def test_saves_lists_every_mod_under_development(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
