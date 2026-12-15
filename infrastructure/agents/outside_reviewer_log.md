@@ -15435,3 +15435,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC 7e780daeb`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 12 left of 2756 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE failed-before-reads and idle-assets-wake (3 files)   Tue Dec 15 11:23:10 PST 2026
+- files: src/RimMandrake/rimflow/acceptance/lint_reads_failed_before_breaks_accept.py, design/specs/2026-11-19-failed-before-reads/boundary.md, design/specs/2026-12-05-idle-assets-wake/boundary.md
+- result: CLEAN
+- what: Read `lint_reads_failed_before_breaks_accept.py` and `2026-11-19-failed-before-reads/boundary.md` whole beside `selftest_failed_before_reads.py` and `maturation_hands.py`. Verified 13 of 13 planted faults caught, 13 of 13 promises covered, `style_door.py` GREEN, and all four modules CLEAN. Read `2026-12-05-idle-assets-wake/boundary.md` whole beside `idle_assets_check.py` and `selftest_idle_assets_check.py`. Verified `waits_on_him` and all 12 promises covered, 16 of 16 tests passing, and `style_door.py` GREEN. Marked all three clean at `6e4965006d` (`RESULT: 9 left of 2756 matched`).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
