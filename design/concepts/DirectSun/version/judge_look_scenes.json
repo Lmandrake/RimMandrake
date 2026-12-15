@@ -1,0 +1,29 @@
+{
+ "mod": "DirectSun",
+ "version": "0.1.0",
+ "why": "Committed scene contract for judge_beside.live_look of scene_drawn_shade (src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py, check sc_drawn_shade). Written 2026-12-15 by the direct line RIMMANDRAKE_DIRECT_SUN_REFRESH_THE_BUILD_RECORD_BY_A_NON. The scene stages a desert map of the fixed-sun world on a mid-sun tile and on a low-sun tile; on each it builds a wall, a sandstone rock, a long-shade mast, a lure awning and a shade tent, and a colonist wears a parasol, near the middle of the map. One rect covers that site on both maps.",
+ "scenes": {
+  "sc_drawn_shade": {
+   "bars": [
+    "drawn_shade_is_real_shade"
+   ],
+   "why": "site (now): the low-sun map (sun elevation 8 to 20 degrees) with every Direct Sun row on, as the scene leaves it. Earlier states, each taken by the program when the scene staged it: mid_sun is the same rect on the mid-sun map (sun elevation 25 to 45 degrees), every row on; low_sun_drawn_shade_off is the low-sun map with the row 'Draw the real shade' (drawnShadeEnabled) switched off, which gives back the base game's own clock shadows. The grid still cools the same cells in all three.",
+   "captures": {
+    "site": [18, 18, 45, 45]
+   },
+   "capture_with": "screen",
+   "ppc": 28,
+   "state_reads": ["map", "site"],
+   "states": {
+    "mid_sun": {
+     "captures": ["site"],
+     "state_reads": ["map", "site"]
+    },
+    "low_sun_drawn_shade_off": {
+     "captures": ["site"],
+     "state_reads": ["map", "site"]
+    }
+   }
+  }
+ }
+}
