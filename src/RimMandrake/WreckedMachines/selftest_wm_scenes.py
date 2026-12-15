@@ -172,6 +172,11 @@ class FakeSession(object):
             return {"success": True, "messages": []}
         return {"success": True}
 
+    @staticmethod
+    def advance_until(n, until, probes=None):
+        """validation._until's clock on a fake game: the condition comes true at once."""
+        return {"hit": True, "executed": 1, "why": "hit", "track": []}
+
     def answer(self, method, args):
         ms = ["MACHINE %s | on true | wrecked RM_%s_W | kludged RM_%s_K | refurbished RM_%s_R | original %s" % (k, k, k, k, v)
               for k, v in (("smelter", "VFEFactory_AutomatedSmelter"), ("autoloom", "VFEFactory_Autoloom"),
@@ -247,6 +252,11 @@ def text_scene(mod):
 class StalledSession(FakeSession):
     """A game that answers every call but whose world never moves: a Deconstruct order takes nothing apart, a repair is ordered
     and never delivers. The reads that a start needs answer as a healthy game would."""
+
+    @staticmethod
+    def advance_until(n, until, probes=None):
+        """Every clock run plays its whole length and its condition never comes true."""
+        return {"hit": False, "executed": n, "why": "limit", "track": []}
 
     def call(self, tool, **kw):
         if tool == "jawa/thing_set_sample" and kw.get("kind") == "list":
@@ -324,6 +334,12 @@ PLANTS = [
     ('    r = t.bridge_call("jawa/research_progress", project=project, action="set_current") or {}',
      '    r = t.bridge_call("jawa/research_progress", project=project, action="add", amount=99999) or {}', "no_forbidden"),
     ('    return "north" if value is False or str(value).lower() == "false" else rot\n', '    return rot\n', "upright"),
+    # the one clock run (2026-12-15): a stopped run read as a reading; the range run that lost its condition; the direct
+    # run's budget left at the companion's 30,000-tick default (refused before any tick on a populated map)
+    ('    if not out["hit"] and (out["why"] != "limit" or out["executed"] < int(ticks)):', "    if False:", "until"),
+    ('    res = s.run(until=until, limit=int(ticks), speed="Normal", record=tracks)',
+     '    res = s.run(until=int(ticks), limit=int(ticks) + 60, speed="Normal", record=tracks)', "until"),
+    ("    args = dict(ticks=int(ticks), budgetTicks=int(ticks), stopOn=", "    args = dict(ticks=int(ticks), stopOn=", "until"),
 ]
 
 
@@ -417,8 +433,92 @@ def upright(mod):
     return bad
 
 
+class _Run(object):
+    def __init__(self, why, tick_from, tick, detail=None):
+        self.why, self.tick_from, self.tick, self.detail, self.trace = why, tick_from, tick, detail, None
+
+
+class _RangeScene(object):
+    """The scene library's session on the quiet range: s.run(until=<tree>, limit=<ticks>) plays once."""
+
+    def __init__(self, why, played):
+        self.why, self.played, self.runs = why, played, []
+
+    def run(self, until, limit=None, speed="Normal", record=None, rand=None):
+        self.runs.append({"until": until, "limit": limit, "record": record})
+        return _Run(self.why, 1000, 1000 + (limit if self.why == "limit" else self.played))
+
+
+class _RangeBridge(FakeSession):
+    advance_until = None
+
+    def __init__(self, why, played=0):
+        FakeSession.__init__(self, True)
+        self.s = _RangeScene(why, played)
+
+
+class _DirectGame(FakeSession):
+    advance_until = None
+
+    def __init__(self, state, executed):
+        FakeSession.__init__(self, True)
+        self.state, self.executed = state, executed
+
+    def call(self, tool, **kw):
+        if tool == "jawa/safe_advance":
+            self.calls.append((tool, kw))
+            return {"success": True, "state": self.state, "executed": self.executed}
+        return FakeSession.call(self, tool, **kw)
+
+
+def until_paths(mod):
+    """_until, the one clock run that ends on its condition's tick (2026-12-15): on the range one s.run with the tree and
+    the most ticks; on a direct session one jawa/safe_advance with `until` and a budget of the whole run; a run that ends
+    on its condition is a hit; one that plays its whole length without it is no hit and no fault; one stopped by anything
+    else is UNMEASURED, never a reading."""
+    from suite import TestContext
+    bad = []
+    tree = mod._gone("Thing_X1")
+
+    def one(session, ticks=5000):
+        t = TestContext(session)
+        t.feed = False
+        try:
+            return mod._until(t, ticks, tree), None
+        except Exception as e:  # noqa: BLE001 - the helper's verdict is what is checked
+            return None, e
+
+    r = _RangeBridge("hit", 340)
+    out, err = one(r)
+    if err or not out or out["hit"] is not True or out["executed"] != 340:
+        bad.append("until: a range run that hit its condition on tick 340 read %r / %r" % (out, err))
+    if not r.s.runs or r.s.runs[0]["until"] != tree or r.s.runs[0]["limit"] != 5000:
+        bad.append("until: the range run was not one s.run of the tree and the most ticks: %r" % r.s.runs)
+    out, err = one(_RangeBridge("limit"))
+    if err or not out or out["hit"] is not False or out["executed"] != 5000:
+        bad.append("until: a range run that played its whole length read %r / %r (want no hit, no fault)" % (out, err))
+    out, err = one(_RangeBridge("fault", 12))
+    if err is None or "UNMEASURED" not in str(err):
+        bad.append("until: a range run stopped on tick 12 by a fault read %r (want UNMEASURED)" % (out,))
+    d = _DirectGame("hit", 120)
+    out, err = one(d)
+    adv = [kw for tool, kw in d.calls if tool == "jawa/safe_advance"]
+    if err or not out or out["hit"] is not True or len(adv) != 1:
+        bad.append("until: a direct run that hit read %r / %r with %d safe_advance calls" % (out, err, len(adv)))
+    elif json.loads(adv[0].get("until") or "null") != tree or adv[0].get("ticks") != 5000 or adv[0].get("budgetTicks") != 5000:
+        bad.append("until: the direct run did not send the tree and the whole run's ticks as its budget: %r" % adv[0])
+    out, err = one(_DirectGame("done", 5000))
+    if err or not out or out["hit"] is not False:
+        bad.append("until: a direct run that played its whole length read %r / %r" % (out, err))
+    out, err = one(_DirectGame("stopped", 700))
+    if err is None or "UNMEASURED" not in str(err):
+        bad.append("until: a direct run stopped after 700 of 5000 ticks read %r (want UNMEASURED)" % (out,))
+    return bad
+
+
 def checks(mod):
-    return structure(mod) + fakes(mod) + stalls(mod) + text_scene(mod) + project_visibility(mod) + upright(mod)
+    return (structure(mod) + fakes(mod) + stalls(mod) + text_scene(mod) + project_visibility(mod) + upright(mod)
+            + until_paths(mod))
 
 
 def main(argv):

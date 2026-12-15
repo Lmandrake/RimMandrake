@@ -56,6 +56,40 @@ class Fake(object):
     def wait_ticks(self, n):
         self.tick += n
 
+    def _record(self, *a):
+        pass
+
+    def _holds(self, node, start):
+        """validation._until's condition on this timeline: a thing is gone once its level differs from the run's start,
+        rec.phase 2 is the word 'working', rec.delivered[0] > 0 is any delivery; any other probe reads true."""
+        if "any" in node or "all" in node:
+            kids = [self._holds(k, start) for k in node.get("any") or node.get("all")]
+            return any(kids) if "any" in node else all(kids)
+        probe, op, want = node["cmp"]
+        wid = str(probe.get("thing") or probe.get("of", "")).replace("thing:", "")
+        word, delivered, level = self.phase(wid)
+        gone = level != start.get(wid, level)
+        if probe["p"] == "thing.exists":
+            return (not gone) == want
+        if probe["p"] == "value.state":
+            return ("gone" if gone else "ok") == want
+        if probe["p"] == "value" and probe["path"].endswith(".phase"):
+            return {"ordered": 1, "working": 2}.get(word, 0) == want
+        if probe["p"] == "value" and probe["path"].endswith(".delivered[0]"):
+            return bool(delivered)
+        return True
+
+    def advance_until(self, n, until, probes=None):
+        """One clock run on the timeline: it ends on the first timeline tick (or each 50 ticks) where `until` holds."""
+        t0 = self.tick
+        start = {w: self.phase(w)[2] for w in self.timeline}
+        for tick in range(t0 + 50, t0 + n + 1, 50):
+            self.tick = tick
+            if self._holds(until, start):
+                return {"hit": True, "executed": tick - t0, "why": "hit", "track": []}
+        self.tick = t0 + n
+        return {"hit": False, "executed": n, "why": "limit", "track": []}
+
     def phase(self, wid):
         """-> (phase word, delivered, level) of wid now: the last timeline row at or before this tick."""
         rows = [r for r in self.timeline.get(wid, ()) if r[0] <= self.tick]
@@ -230,7 +264,7 @@ def checks(mod):
 
     t = Fake({"w9": [(0, "delivering", "", "Wrecked")]})
     try:
-        mod._cancel_at_stages(t, (("working", "w9"),), lambda wid: None, reads=4)
+        mod._cancel_at_stages(t, (("working", "w9"),), lambda wid: None, ticks=200)
         msg = "returned"
     except Exception as exc:  # noqa: BLE001
         msg = str(exc)
@@ -275,14 +309,14 @@ PLANTS = [
     ("carried forms read map-wide",
      'defName="MinifiedThing", rect=_site(t), limit=200', 'defName="MinifiedThing", limit=200'),
     ("repair_needs_ground lists map-wide again",
-     '                mini = next((r_.get("id") for r_ in _carried_forms(t) if "Wrecked" in str(r_)), None)',
-     '                mini = ((t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=20) or {}).get("things") or [{}])[0].get("id")'),
+     '            mini = next((r_.get("id") for r_ in _carried_forms(t) if "Wrecked" in str(r_)), None)',
+     '            mini = ((t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=20) or {}).get("things") or [{}])[0].get("id")'),
     ("repair_needs_ground delegates to a map-wide lookup",
-     '                mini = next((r_.get("id") for r_ in _carried_forms(t) if "Wrecked" in str(r_)), None)',
-     '                mini = next((r_.get("id") for r_ in _counted_forms(t) if "Wrecked" in str(r_)), None)'),
+     '            mini = next((r_.get("id") for r_ in _carried_forms(t) if "Wrecked" in str(r_)), None)',
+     '            mini = next((r_.get("id") for r_ in _counted_forms(t) if "Wrecked" in str(r_)), None)'),
     ("uninstall_during_repair delegates to a map-wide lookup",
-     '                mini = (_carried_forms(t) or [{}])[0].get("id")',
-     '                mini = (_counted_forms(t) or [{}])[0].get("id")'),
+     '            mini = (_carried_forms(t) or [{}])[0].get("id")',
+     '            mini = (_counted_forms(t) or [{}])[0].get("id")'),
     ("the scene watches its repairs sequentially",
      '            _cancel_at_stages(t, (("delivered", st["w"][1]), ("working", st["w"][2])), cancel)',
      '            _cancel_at_stages(t, (("delivered", st["w"][1]),), cancel)\n'

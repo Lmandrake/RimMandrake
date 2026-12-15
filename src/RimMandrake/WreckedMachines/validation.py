@@ -891,14 +891,173 @@ def _study(t, defname):
 
 
 def _wait_level(t, tid, want, budget_days):
-    """Advance in quarter days until the machine reads `want` (or the budget ends); returns the last level read."""
-    lvl = None
-    for _ in range(int(budget_days * 4)):
-        t.wait_ticks(15000)
+    """Play until the machine reads `want` (or the budget ends); returns the last level read. Each level change swaps the
+    machine for the next level's thing (CompWreckedMachine.Swap, the same id number), so one clock run ends on the tick
+    the thing standing now is replaced; the level is then read by id number (the proof type's FindThing). Before
+    2026-12-15 it stopped the game each quarter day to read, up to 15,000 ticks past the change."""
+    lvl = _level(t, tid)
+    left = int(budget_days * 60000)
+    while lvl != want and lvl not in (None, "none") and left > 0:
+        out = _until(t, left, _gone(tid))  # advance-for: the repair's level change, ended on its tick
+        if out is None:
+            return lvl
+        left -= int(out["executed"] or 0)
         lvl = _level(t, tid)
-        if lvl == want:
+        if not out["hit"]:
             break
     return lvl
+
+
+# One clock run that stops on the tick its condition comes true, in place of a loop that stopped the game every N ticks to
+# read (his order of 2026-12-14 11:14 PM PST: no redundant or wasteful pause; the pattern of the DirectSun herd watch,
+# caf1721784). On the quiet range it is one s.run of the scene library; on a direct session one jawa/safe_advance with
+# `until` (and `record`): the game tests the condition at the end of every tick and stops on the tick it turns true.
+UNTIL_START_MS = 50000      # the start call waits this long inside the SDK window; a longer run is read by status
+UNTIL_POLL_S = 2.0          # wait-for: the end of a direct run longer than the start call's window
+UNTIL_TRACE_S = 30.0        # wait-for: the game's close record of a recorded direct run
+
+
+def _gone(tid):
+    """True once the thing is no longer in the game: a level change replaces the machine (RM_MachineRepair spawns the
+    next level's def and the old thing is destroyed), a take-apart destroys it."""
+    return {"cmp": [{"p": "thing.exists", "thing": str(tid)}, "==", False]}
+
+
+def _spawned(tid, yes=True):
+    """A building uninstalled into its carried form is not spawned; installed again, the same thing is spawned."""
+    return {"cmp": [{"p": "thing.spawned", "thing": str(tid)}, "==", bool(yes)]}
+
+
+def _field(tid, path, op, value):
+    """A field of a thing compared, true too once the thing is gone (gone_ok), so a machine replaced mid-run ends the run
+    instead of making the condition unreadable."""
+    of = "thing:%s" % tid
+    return {"any": [{"cmp": [{"p": "value.state", "of": of, "path": path}, "==", "gone"]},
+                    {"cmp": [{"p": "value", "of": of, "path": path}, op, value]}]}
+
+
+def _finished(project):
+    return {"cmp": [{"p": "value", "of": "def:ResearchProjectDef/%s" % project, "path": "IsFinished"}, "==", True]}
+
+
+def _appears(defname, rect, before=0):
+    """True once a thing of `defname` lies in `rect` ("x,z,w,h") where none lay. The game counts stacks (map.count), so
+    with some already there (`before` > 0) it cannot see a stack grow: then the condition is never true and the run plays
+    its whole length, the wait it replaces; the caller reads the total after the run either way."""
+    if before:
+        return {"cmp": [{"p": "game.tick"}, "<", 0]}
+    r = [int(v) for v in str(rect).split(",")]
+    return {"cmp": [{"p": "map.count", "def": defname, "rect": r}, ">", 0]}
+
+
+def _laid(terrain, x, z, w, h):
+    """True once every cell of the rect is `terrain`."""
+    return {"cmp": [{"p": "cell.terrain", "rect": [x, z, w, h], "reduce": "all", "where": ["==", terrain]}, "==", True]}
+
+
+def _any(*conds):
+    return {"any": list(conds)}
+
+
+def _all(*conds):
+    return {"all": list(conds)}
+
+
+def _trace_rows(path, probes):
+    rows = []
+    if path and probes and os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                if r.get("rec") == "track" and r.get("name") in probes and r.get("st", "ok") == "ok":
+                    rows.append({"name": r.get("name"), "tick": r.get("tick"), "v": r.get("v")})
+    return rows
+
+
+def _until_range(s, ticks, until, probes):
+    import scene_cond
+    tracks = [scene_cond.ProbeTrack(n, p) for n, p in sorted((probes or {}).items())]
+    res = s.run(until=until, limit=int(ticks), speed="Normal", record=tracks)
+    why = res.why if res.why in ("hit", "limit") else "%s%s" % (res.why, (": %s" % res.detail) if res.detail else "")
+    return {"hit": res.why == "hit", "executed": (res.tick or 0) - (res.tick_from or 0), "why": why,
+            "track": _trace_rows(res.trace, probes)}
+
+
+def _until_direct(t, ticks, until, probes):
+    import time
+    args = dict(ticks=int(ticks), budgetTicks=int(ticks), stopOn="default", timeoutMs=UNTIL_START_MS,
+                until=json.dumps(until, sort_keys=True))
+    if probes:
+        args["record"] = json.dumps(probes, sort_keys=True)
+    r = t.bridge_call("jawa/safe_advance", **args) or {}
+    end = time.time() + max(120.0, ticks / 50.0)       # danger: a run that never ends holds the check; 50 ticks/s is the floor
+    while r.get("state") == "running" and time.time() < end:
+        time.sleep(UNTIL_POLL_S)  # wait-for: the end of the one clock run (a status read, the game is not paused by it)
+        st = t.bridge_call("jawa/safe_advance", action="status") or {}
+        r = dict(st.get("advance") or r, scene=r.get("scene"))
+    state = r.get("state")
+    out = {"hit": state == "hit", "executed": int(r.get("executed") or 0),
+           "why": {"hit": "hit", "done": "limit"}.get(state, "%s: %s" % (state, r.get("stopBy") or r.get("refused")
+                                                                        or r.get("abortWhy") or str(r)[:160])),
+           "track": []}
+    sc = r.get("scene") or {}
+    if probes and state in ("hit", "done") and sc.get("run"):
+        import scene_world
+        cache, stop = {}, time.time() + UNTIL_TRACE_S
+        while True:
+            trace = scene_world.read_trace(sc.get("recordDir"), sc.get("session"), sc["run"], cache)
+            if any(x.get("rec") == "close" for x in trace) or time.time() > stop:
+                break
+            time.sleep(0.2)  # wait-for: the game's close record of the recorded run
+        out["track"] = [{"name": x.get("name"), "tick": x.get("tick"), "v": x.get("v")} for x in trace
+                        if x.get("rec") == "track" and x.get("name") in probes and x.get("st", "ok") == "ok"]
+    return out
+
+
+def _until(t, ticks, until, probes=None):
+    """Play the clock ONCE, at most `ticks`, stopping on the tick `until` (a jawa/cond_eval tree) turns true.
+    probes: {name: a conds.PROBES probe} whose values the game records on each tick they change.
+    -> {"hit": bool, "executed": ticks played, "why": "hit" | "limit" | <a stop>, "track": [{name, tick, v}]}.
+    A run that stopped before its end without its condition (a death, a modal, an unreadable condition) is UNMEASURED.
+    The caller still reads the state it decides on after the run: the run only ends the wait. A context or session with
+    `advance_until` (the selftests' fake games) answers for the clock."""
+    if not t._guard():
+        return None
+    sess = getattr(t, "session", None)
+    hook = getattr(t, "advance_until", None) or getattr(sess, "advance_until", None)
+    s = getattr(sess, "s", None)
+    if callable(hook):
+        out = hook(int(ticks), until, probes)
+    elif s is not None and callable(getattr(s, "run", None)):
+        out = _until_range(s, ticks, until, probes)
+    else:
+        out = _until_direct(t, ticks, until, probes)
+    t._record("until(%d) -> %s after %s tick(s)" % (ticks, out["why"], out["executed"]), out)
+    if not out["hit"] and (out["why"] != "limit" or out["executed"] < int(ticks)):
+        raise ExpectationFailed("UNMEASURED: the clock run stopped after %s of %d tick(s): %s"
+                                % (out["executed"], ticks, out["why"]))
+    return out
+
+
+UNTIL_GROUP = 20     # things whose ends one clock run waits for: a condition holds at most conds.MAX_NODES (64) nodes
+
+
+def _until_all_gone(t, tids, ticks):
+    """Play until every thing of `tids` is gone (taken apart, or swapped for another level), or `ticks` pass: one clock
+    run per group of UNTIL_GROUP, each ended on the tick its last thing goes. -> ticks played."""
+    played = 0
+    for k in range(0, len(tids), UNTIL_GROUP):
+        if played >= ticks:
+            break
+        # a thing already gone cannot be bound by the game's condition (its id finds nothing): only the standing ones
+        left = [tid for tid in tids[k:k + UNTIL_GROUP] if _level(t, tid) not in (None, "none")]
+        if not left:
+            continue
+        out = _until(t, ticks - played, _all(*[_gone(tid) for tid in left]))
+        if out is None:
+            break
+        played += int(out["executed"] or 0)
+    return played
 
 
 def _log_errors_naming_mod(t):
@@ -1076,10 +1235,7 @@ def scene_no_handouts(t):
             for parts in st["parts"]:          # one staged set of every level per repeat, taken apart in turn
                 for tid in parts:
                     _designate(t, "Deconstruct", tid)
-                for _ in range(20):
-                    _wait_days(t, 0.25)
-                    if not any(_level(t, tid) not in (None, "none") for tid in parts):
-                        break
+                _until_all_gone(t, parts, 5 * 60000)   # advance-for: the take-aparts, ended on the tick the last is gone
                 standing = [tid for tid in parts if _level(t, tid) not in (None, "none")]
                 if standing:       # a wait that ran out says nothing about what a take-apart leaves
                     raise ExpectationFailed("UNMEASURED: %d of %d machines still stand after 5 days of take-apart orders: %s"
@@ -1356,21 +1512,21 @@ def scene_carry_wreck_home(t):
             seen = set()
             for i, wid in enumerate(st["w"]):
                 _designate(t, "Uninstall", wid)
-                carried = None
-                for _ in range(40):
-                    t.wait_ticks(250)
-                    seen.add(_job(t, st["pid"]).split("(")[0][:40])
-                    rows = _carried_forms(t)
-                    carried = next((r for r in rows if r.get("inner") == wid or str(wid) in str(r)), rows[0] if rows else None)
-                    if carried:
-                        break
+                job = {"job": {"p": "pawn.job", "pawn": st["pid"], "f": "def"}}
+                # advance-for: the uninstall, ended on the tick the wreck leaves its cell (it was 40 stops of 250 ticks)
+                out = _until(t, 10000, _spawned(wid, False), probes=job)
+                seen.update(str(r["v"])[:40] for r in (out or {}).get("track") or [] if r.get("v"))
+                rows = _carried_forms(t)
+                carried = next((r for r in rows if r.get("inner") == wid or str(wid) in str(r)), rows[0] if rows else None)
                 if not carried:
                     raise ExpectationFailed("wreck %s was not uninstalled into a carried form (jobs seen %s)" % (wid, sorted(seen)))
                 r = t.bridge_call("jawa/install_blueprint", thing=carried["id"], x=x + 15 + 4 * i, z=z,
                                   rot=_facing(t, st["wd"][i], "south"))
                 if not (r or {}).get("success"):
                     raise ExpectationFailed("install blueprint refused for %s: %s" % (carried["id"], str(r)[:200]))
-                _wait_days(t, 0.5)
+                # advance-for: the install, ended on the tick the carried form is used up (it was a fixed half day)
+                out = _until(t, 30000, _gone(carried["id"]), probes=job)
+                seen.update(str(r["v"])[:40] for r in (out or {}).get("track") or [] if r.get("v"))
                 lvl = (t.bridge_call("jawa/list_things", rect="%d,%d,5,5" % (x + 13 + 4 * i, z - 2), limit=20) or {}).get("things") or []
                 if not any(_level(t, th["id"]) == "Wrecked" for th in lvl if th.get("id")):
                     raise ExpectationFailed("no Wrecked machine stands at the far cell after the install (jobs %s)" % sorted(seen))
@@ -1696,21 +1852,41 @@ def scene_repair_on_machine(t):
             _give_repair(t, st["w"])
     with t.component("wreck_stands_while_repaired_and_after_reload"):
         if _live(t):
-            reads, saved = [], False
-            for i in range(32):
-                t.wait_ticks(2500)
+            # Two clock runs where there were 32 stops of 2,500 ticks: to the tick the repair turns to work (phase Working, 2,
+            # RM_WreckedMachinesRepair), a save and a reload there, then to the tick the wreck is swapped for its next level.
+            # The game records whether the wreck stands (spawned) on every tick that it changes: a wreck taken off its cell
+            # while it is repaired reads False before the swap.
+            w, reads, saved, left = st["w"], [], False, 80000
+            stands = {"stands": {"p": "thing.spawned", "thing": str(w)}}
+
+            def here_read(i):
                 here = (t.bridge_call("jawa/list_things", rect="%d,%d,3,3" % (x - 9, z - 1), limit=10) or {}).get("things") or []
-                lvl = _level(t, st["w"])
+                lvl = _level(t, w)
                 reads.append(lvl)
                 if lvl not in ("Wrecked", "Kludged") or not here:
                     raise ExpectationFailed("read %d: the machine is not at its cell (level %r, things %d)" % (i, lvl, len(here)))
-                rec = _proof(t, "Repair", st["w"])
-                if not saved and rec and rec[0]["_word"] == "working":
-                    t.bridge_call("rimworld/save_game", saveName="wm_repair_mid")
-                    t.bridge_call("rimworld/load_game_ready", saveName="wm_repair_mid", timeoutMs=240000)
-                    saved = True
-                if lvl == "Kludged":
-                    break
+                return lvl
+
+            # advance-for: the repair's first work, ended on its tick
+            out = _until(t, left, _any(_field(w, "comp<CompWreckedMachine>.rec.phase", "==", 2), _gone(w)), probes=stands)
+            left -= int(out["executed"] or 0)
+            off = [r for r in out["track"] if r.get("v") in (False, "false", "False")]
+            if off:
+                raise ExpectationFailed("the wreck left its cell while it was repaired: %s" % off[:3])
+            if here_read(0) == "Wrecked" and (_proof(t, "Repair", w) or [{}])[0].get("_word") == "working":
+                t.bridge_call("rimworld/save_game", saveName="wm_repair_mid")
+                t.bridge_call("rimworld/load_game_ready", saveName="wm_repair_mid", timeoutMs=240000)
+                saved = True
+                here_read(1)
+                # advance-for: the rest of the repair, ended on the tick of the level change
+                out = _until(t, max(left, 1), _gone(w), probes=stands)
+                # the swap destroys this thing, so it reads not spawned on the run's last tick: only an earlier False is a fault
+                end = max([int(r.get("tick") or 0) for r in out["track"]] or [0])
+                off = [r for r in out["track"] if r.get("v") in (False, "false", "False")
+                       and (int(r.get("tick") or 0) < end or not out["hit"])]
+                if off:
+                    raise ExpectationFailed("the wreck left its cell while it was repaired: %s" % off[:3])
+                here_read(2)
             if reads[-1] != "Kludged" or not saved:
                 raise ExpectationFailed("the repair did not end Kludged after a reload mid-work: levels %s, reloaded %s" % (reads, saved))
     with t.component("kludged_faces_east_signal_once"):
@@ -1802,23 +1978,45 @@ def scene_repair_cancelled(t):
                 raise ExpectationFailed("the fourth, uncancelled repair ended %r: no repair could complete in this scene" % lvl)
 
 
-def _cancel_at_stages(t, stages, cancel, reads=240, step=250):
+REPAIR_PHASE = {"ordered": 1, "working": 2}     # RM_WreckedMachinesRepair.Ordered, .Working
+REPAIR_PATH = "comp<CompWreckedMachine>.rec."
+
+
+def _stage_reached(want, wid):
+    """The game's condition that a repair stands at `want`: 'delivered' (part of its materials in: the first material's
+    count above 0) or a phase word. A machine swapped for its next level reads true too (gone_ok): the run ends and the
+    read after it names the stage that was missed."""
+    if want == "delivered":
+        return _field(wid, REPAIR_PATH + "delivered[0]", ">", 0)
+    return _field(wid, REPAIR_PATH + "phase", "==", REPAIR_PHASE[want])
+
+
+def _cancel_at_stages(t, stages, cancel, ticks=60000):  # advance-for: the most a repair may take to reach its stage; ended on it
     """Cancel each repair of `stages` ([(want, wid)]: want 'delivered', part of its materials in, or a phase word such as
-    'working') at its stage, watching every one at each read. Watched one after the other, the second repair could reach its
+    'working') at its stage, watching every one at once. Watched one after the other, the second repair could reach its
     stage while the first was still awaited, and finish: it then read 'REPAIR none' and the run read UNMEASURED (ArchBig
     rehearsal 2026-12-13). A cancel at the wrong stage would pass for the stage the row names, so a stage never seen raises
-    UNMEASURED with each such wreck's last repair line and its level."""
-    left, last = list(stages), {}
-    for _ in range(reads):
-        t.wait_ticks(step)
+    UNMEASURED with each such wreck's last repair line and its level. One clock run ends on the tick the first watched
+    repair reaches its stage (before 2026-12-15: up to 240 stops of 250 ticks, each a pause and a read of each repair)."""
+    left, last, played = list(stages), {}, 0
+    while left and played < ticks:
+        # advance-for: the first watched repair's stage, ended on its tick
+        out = _until(t, ticks - played, _any(*[_stage_reached(want, wid) for want, wid in left]))
+        if out is None:
+            return
+        played += int(out["executed"] or 0)
+        before = len(left)
         for want, wid in list(left):
             rec = (_proof(t, "Repair", wid) or [{}])[0]
             last[wid] = rec
             if (want == "delivered" and rec.get("delivered")) or rec.get("_word") == want:
                 cancel(wid)
                 left.remove((want, wid))
-        if not left:
-            return
+        if not out["hit"] or len(left) == before:     # a hit that matched no stage is a machine swapped past it
+            break
+    if not left:
+        return
+    reads, step = 1, ticks
     raise ExpectationFailed("UNMEASURED: %s" % "; ".join(
         "the repair of %s never reached %r in %d reads of %d ticks: last %s, level %s" % (
             wid, want, reads, step, last.get(wid), _level(t, wid)) for want, wid in left))
@@ -2118,11 +2316,9 @@ def scene_forge_plasteel(t):
                 raise ExpectationFailed("plasteel's inputs could not be placed: %s" % str(f)[:200])
             # 20000 ticks at refurbishedRatio 0.75 and "Not in factory: 50% work speed" is ~53000 ticks, inside a day (60000;
             # the smelter ran 5% over its own reckoning in sc_levels_do_their_work); read every 1000 ticks, stop on the first
-            for _i in range(60):
-                t.wait_ticks(1000)
-                if _count(t, "Plasteel", cell) > before:
-                    break
-            else:
+            # advance-for: the first plasteel, ended on its tick (it was 60 stops of 1,000 ticks)
+            _until(t, 60000, _appears("Plasteel", cell, before))
+            if _count(t, "Plasteel", cell) <= before:
                 raise ExpectationFailed("the Refurbished forge made no plasteel in a day: %s" % _inspect(t, st["ids"]["refurbished"])[-200:])
     with t.component("old_forge_projects_and_settings_gone"):
         if _live(t):
@@ -3672,10 +3868,8 @@ def scene_uninstall_during_repair(t):
             _items(t, "ComponentIndustrial", x + 2, z - 8, 20)
             _colonist(t, x, z - 6)
             _give_repair(t, st["c"])
-            for _ in range(60):
-                t.wait_ticks(500)
-                if (_proof(t, "Repair", st["c"]) or [{}])[0].get("delivered"):
-                    break
+            # advance-for: the first delivery to the repair, ended on its tick (it was up to 60 stops of 500 ticks)
+            _until(t, 30000, _stage_reached("delivered", st["c"]))
             if not (_proof(t, "Repair", st["c"]) or [{}])[0].get("delivered"):
                 raise ExpectationFailed("start: no materials delivered to the cell's repair")
             st["deliv"] = (_proof(t, "Repair", st["c"]) or [{}])[0].get("delivered")
@@ -3683,25 +3877,20 @@ def scene_uninstall_during_repair(t):
     with t.component("uninstall_cancels_and_gives_back"):
         if _live(t):
             _designate(t, "Uninstall", st["c"])
-            mini = None
-            for _ in range(5):                 # the wait ends at the reading: the colonist may be mid-haul when the order is given
-                t.wait_ticks(1500)
-                mini = (_carried_forms(t) or [{}])[0].get("id")
-                if mini:
-                    break
+            # advance-for: the uninstall, ended on the tick the cell leaves its place (the colonist may be mid-haul when the
+            # order is given; it was up to 5 stops of 1,500 ticks)
+            _until(t, 7500, _spawned(st["c"], False))
+            mini = (_carried_forms(t) or [{}])[0].get("id")
             near = {d: _count(t, d, "%d,%d,7,7" % (x - 9, z - 3)) for d in ("Steel", "ComponentIndustrial")}
             if not mini:
                 raise ExpectationFailed("the cell was not carried")
             r = t.bridge_call("jawa/install_blueprint", thing=mini, x=x - 6, z=z + 10) or {}
             # the machine of this mod that stands there, not the first thing listed in the rect: on a fresh map a rock or a
             # chunk lies there too, and its level reads 'none' (seen live, 2026-11-27). The wait ends at the reading.
-            stood = []
-            for _ in range(5):
-                t.wait_ticks(2000)
-                stood = [th for th in (t.bridge_call("jawa/list_things", rect="%d,%d,5,5" % (x - 8, z + 8), limit=30) or {}).get("things") or []
-                         if str(th.get("def") or th.get("defName") or "").startswith("RM_WM_")]
-                if stood:
-                    break
+            if mini and (r or {}).get("success"):
+                _until(t, 10000, _gone(mini))   # advance-for: the install, ended on the tick the carried form is used up
+            stood = [th for th in (t.bridge_call("jawa/list_things", rect="%d,%d,5,5" % (x - 8, z + 8), limit=30) or {}).get("things") or []
+                     if str(th.get("def") or th.get("defName") or "").startswith("RM_WM_")]
             lvl = _level(t, stood[0]["id"]) if stood else None
             if not any(near.values()) or lvl != "Wrecked":
                 raise ExpectationFailed("delivered %s; near the old cell %s; installed level %r (%s)" % (st["deliv"], near, lvl, str(r)[:80]))
@@ -3764,10 +3953,8 @@ def scene_repair_needs_ground(t):
             if refused:
                 raise ExpectationFailed("the floor order under the standing wreck was refused at %d cells: %s"
                                         % (len(refused), refused[:3]))
-            for _ in range(24):
-                t.wait_ticks(2500)
-                if _repair_order(t, st["a"])[1]:
-                    break
+            # advance-for: the floor, ended on the tick its last cell is laid (it was up to 24 stops of 2,500 ticks)
+            _until(t, 60000, _laid(FACTORY_FLOOR, x - 15, z - 3, 7, 7))
             if _level(t, st["a"]) != "Wrecked" or not _repair_order(t, st["a"])[1]:
                 ground = (t.bridge_call("jawa/get_terrain_batch", rects="%d,%d,7,7" % (x - 15, z - 3)) or {}).get("distinctTerrains")
                 skill = (t.bridge_call("jawa/set_pawn_skill", pawn=st.get("pid"), skill="Construction") or {}).get("levelRaw")
@@ -3777,12 +3964,9 @@ def scene_repair_needs_ground(t):
     with t.component("carried_onto_factory_floor"):
         if _live(t):
             _designate(t, "Uninstall", st["c"])
-            mini = None
-            for _ in range(8):                 # the wait ends at the reading: the colonist may be mid-haul when the order is given
-                t.wait_ticks(1000)
-                mini = next((r_.get("id") for r_ in _carried_forms(t) if "Wrecked" in str(r_)), None)
-                if mini:
-                    break
+            # advance-for: the uninstall, ended on the tick the wreck leaves its place (it was up to 8 stops of 1,000 ticks)
+            _until(t, 8000, _spawned(st["c"], False))
+            mini = next((r_.get("id") for r_ in _carried_forms(t) if "Wrecked" in str(r_)), None)
             if not mini:
                 raise ExpectationFailed("the wreck on the plain floor was not uninstalled into a carried form in 8000 ticks")
             r = t.bridge_call("jawa/install_blueprint", thing=mini, x=x, z=z + 14) or {}
@@ -3790,14 +3974,10 @@ def scene_repair_needs_ground(t):
                 raise ExpectationFailed("the wreck could not be placed on factory floor: %s" % str(r)[:200])
             # The wait ends at the reading: the colonist first finishes the floor frames ordered under the standing wreck
             # (its job read FinishFrame when one fixed wait of 8000 ticks ran out, ArchSmall rehearsal 2026-12-14), then
-            # installs. 24 steps of 2500 ticks, as the floor's own wait above.
-            stood = []
-            for _ in range(24):
-                t.wait_ticks(2500)
-                stood = [r_ for r_ in (t.bridge_call("jawa/list_things", rect="%d,%d,5,5" % (x - 2, z + 12), limit=10) or {}).get("things") or []
-                         if str(r_.get("def", "")).startswith("RM_WM_")]      # the mod's machine, not the first thing in the rect
-                if stood:
-                    break
+            # installs. One clock run up to a day, as the floor's own wait above.
+            _until(t, 60000, _gone(mini))   # advance-for: the install, ended on the tick the carried form is used up
+            stood = [r_ for r_ in (t.bridge_call("jawa/list_things", rect="%d,%d,5,5" % (x - 2, z + 12), limit=10) or {}).get("things") or []
+                     if str(r_.get("def", "")).startswith("RM_WM_")]      # the mod's machine, not the first thing in the rect
             if not stood or not _repair_order(t, stood[0]["id"])[1]:
                 raise ExpectationFailed("the carried wreck did not install on factory floor with its order available: at the "
                                         "cell %s, order %s, the colonist's job %s" % (
@@ -4034,13 +4214,10 @@ def scene_caravan_wreck_home(t):
     with t.component("caravan_brings_the_wreck_home"):
         if _live(t):
             _designate(t, "Uninstall", st["w"])
-            mini = None
-            for _ in range(40):
-                t.wait_ticks(500)
-                rows = (t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=20) or {}).get("things") or []
-                if rows:
-                    mini = rows[0]
-                    break
+            # advance-for: the uninstall, ended on the tick the wreck leaves its place (it was up to 40 stops of 500 ticks)
+            _until(t, 20000, _spawned(st["w"], False))
+            rows = (t.bridge_call("jawa/list_things", defName="MinifiedThing", limit=20) or {}).get("things") or []
+            mini = rows[0] if rows else None
             if not mini:
                 raise ExpectationFailed("the wreck was not uninstalled into a carried form")
             st["mini"] = mini["id"]

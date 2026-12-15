@@ -75,6 +75,14 @@ class CaravanArrival(Fake):
     def _guard(self):
         return True
 
+    def _record(self, *a):
+        pass
+
+    @staticmethod
+    def advance_until(n, until, probes=None):
+        """validation._until's clock (the uninstall's one run): its condition comes true at once."""
+        return {"hit": True, "executed": 1, "why": "hit", "track": []}
+
     def bridge_call(self, tool, **args):
         if tool == "jawa/map_info":
             return dict(super().bridge_call(tool, **args), tile=self.tile)
