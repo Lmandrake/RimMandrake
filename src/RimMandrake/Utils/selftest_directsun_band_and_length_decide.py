@@ -127,7 +127,7 @@ LENGTH_PLANTS = [
     ("L7_gear_floor", "C_no_condition_lengthens", GRID,
      r"len = Mathf\.Max\(len, 1f\);", r"len = Mathf.Max(len, 1f) * " + RAIN + ";"),
     ("L8_castinto_len", "C_no_condition_lengthens", GRID,
-     r"(RM_SunHeatMath\.CastInto\(gearShade, width, height, c\.x, c\.z, dx, dz, )len(, ShadowTipShade, depth\);)",
+     r"(RM_SunHeatMath\.CastInto\(gearLeeShade, width, height, c\.x, c\.z, dx, dz, )len(, ShadowTipShade, depth\);)",
      r"\g<1>len * " + RAIN + r"\g<2>"),
 ]
 

@@ -111,6 +111,10 @@ namespace RimMandrake.CreatureBehaviors
 		private float[] mountainHeights;
 		private bool[] mountainMass;
 		private float[] castNoCrowns;
+		// RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR: the solids' cast alone (walls, rock, buildings, trunk
+		// strips), before the mountain band and the crowns join it; the drawn layer shows it (RM_ShadeOverlayDrawers).
+		private float[] solidLee;
+		private readonly List<RM_ParasolWearer> parasolWearers = new List<RM_ParasolWearer>();
 		private bool mountainRoofChanged = true;
 		private int mountainBandCells;
 		private string mountainKey;
@@ -523,6 +527,37 @@ namespace RimMandrake.CreatureBehaviors
 		/// <summary>The mountain band's raw cell array (0..1 per cell, or null when off), read by RM_ShadeOverlayDrawers
 		/// to stamp into the shared rendered-shadow layer (R_drawn_band_one_layer).</summary>
 		public float[] MountainBand => mountainBand;
+
+		/// <summary>RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR: true when this map's real shade is drawn and
+		/// the game's shadows are pinned to its sun: the row "Draw the real shade" is on, the grid is on, and the grid
+		/// casts along a fixed sun (IsDirectional). On a world whose sun turns with the clock the grid does not cast along
+		/// a sun, and the game draws its own shadows as before.</summary>
+		public bool DrawsRealShade
+		{
+			get
+			{
+				if (!RM_CreatureBehaviorsSettings.drawnShadeEnabled || !RM_CreatureBehaviorsSettings.shadeGridEnabled)
+				{
+					return false;
+				}
+				EnsureSun();
+				return directional;
+			}
+		}
+
+		/// <summary>Cells of shadow per unit of caster height from the last sun resolve (cot E, haze included); 0 with
+		/// no sun direction.</summary>
+		public float SunLengthPerHeight => directional ? sunLengthPerHeight : 0f;
+
+		/// <summary>The solids' cast alone (no band, no crowns), the gear cover (tents, standing lees) and the roof
+		/// layer, from the last recompute; null before the first. Read by the drawn layer only.</summary>
+		public float[] SolidLee => solidLee;
+		public float[] GearShadeLayer => gearShade;
+		public float[] RoofShadeLayer => roofShade;
+
+		/// <summary>The parasol wearers of the last parasol refresh (every ParasolRefreshTicks), with their cover and
+		/// their parasol's adjacent factor: the drawer draws their shade at each wearer's drawn position every frame.</summary>
+		public List<RM_ParasolWearer> ParasolWearers => parasolWearers;
 
 		/// <summary>Every frame: the shade overlay and the canopy ground tint (RM_ShadeOverlay.cs), current map only.
 		/// Each rebuilds its mesh only when GridVersion moved.</summary>
@@ -1126,6 +1161,11 @@ namespace RimMandrake.CreatureBehaviors
 		{
 			// The mountain's band joins the cast layer by max (R_mountain_layer), before the crowns, so castNoCrowns holds
 			// every cast shade but the crowns'.
+			if (solidLee == null || solidLee.Length != n)
+			{
+				solidLee = new float[n];
+			}
+			System.Array.Copy(castShade, solidLee, n);
 			RebuildMountainBand(width, height);
 			if (castNoCrowns == null || castNoCrowns.Length != n)
 			{
@@ -1340,6 +1380,7 @@ namespace RimMandrake.CreatureBehaviors
 				parasolShade[parasolTouched[k]] = 0f;
 			}
 			parasolTouched.Clear();
+			parasolWearers.Clear();
 			if (!RM_CreatureBehaviorsSettings.shadeGridEnabled || !RM_CreatureBehaviorsSettings.parasolShadeEnabled)
 			{
 				return;
@@ -1357,7 +1398,9 @@ namespace RimMandrake.CreatureBehaviors
 				{
 					continue;
 				}
-				float adj = cover * best.def.GetCompProperties<RM_CompProperties_ShadeGear>().adjacentFactor;
+				float adjFactor = best.def.GetCompProperties<RM_CompProperties_ShadeGear>().adjacentFactor;
+				float adj = cover * adjFactor;
+				parasolWearers.Add(new RM_ParasolWearer(pawn, cover, adjFactor));
 				float dx, dz;
 				if (directional)
 				{
@@ -1645,6 +1688,21 @@ namespace RimMandrake.CreatureBehaviors
 			{
 				grid.Dispose();
 			}
+		}
+	}
+
+	/// <summary>One parasol wearer of the last parasol refresh (RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR).</summary>
+	public struct RM_ParasolWearer
+	{
+		public readonly Pawn pawn;
+		public readonly float cover;
+		public readonly float adjacentFactor;
+
+		public RM_ParasolWearer(Pawn pawn, float cover, float adjacentFactor)
+		{
+			this.pawn = pawn;
+			this.cover = cover;
+			this.adjacentFactor = adjacentFactor;
 		}
 	}
 }

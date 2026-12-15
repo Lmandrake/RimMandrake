@@ -14,6 +14,7 @@ import collections
 import contextlib
 import io
 import json
+import math
 import os
 import sys
 import tempfile
@@ -55,6 +56,9 @@ class Fake:
         # the clock: test maps were generated at local night in visit 1 (hour 2.6); vanilla's sky glow follows it
         s.clock = 500000; s.hour = 2.6
     def day(s): return 6.0 <= s.hour <= 18.0
+    CLOCK = (-5.0, -2.0)    # the base game's shadow vector by the clock in this toy world (a morning: west and south)
+    def real_shade(s):     # RM_MapComponent_ShadeGrid.DrawsRealShade: the row, the grid, and a grid that casts along a sun
+        return s.on('drawnShadeEnabled') and s.on('shadeGridEnabled') and s.on('directionalShadeEnabled')
     def on(s, f, d=True): v = s.set.get(f); return d if v is None else v.lower() == 'true'
     def elev(s): return 90.0 - abs((s.tile if s.tile is not None else 45) - 90.0)
     def weather_factor(s): return 0.5 if s.weather == 'Overcast' else 1.0
@@ -152,12 +156,25 @@ class Fake:
                     if ',' not in pair: continue
                     x, z = (int(v) for v in pair.split(','))
                     a = 1.0 if (s.on('renderedCrownShadows') and s.on('shadeGridEnabled') and s.in_mountain_band((x, z))) else 0.0
+                    if s.real_shade():   # RM_ShadeOverlayDrawers stamps the solids' lee and the gear at the grid's value
+                        c = s.cell((x, z))
+                        if c['cause'] in ('lee', 'shade tent') and (x, z) not in s.roof:
+                            a = max(a, c['shade'])
                     parts.append('%d,%d=%.3f' % (x, z, a))
                 return {'success': True, 'result': ';'.join(parts)}
             if m == 'CrownShadowReport':
                 bd = 50 if (s.on('renderedCrownShadows') and s.on('mountainShadeEnabled') and (s.mroof_thick or s.mroof_thin)) else 0
-                return {'success': True, 'result': 'enabled=%s built=0 drawn=0 meshes=%d rebuildMs=0.5 drawUsMean=10 frameMsMean=16 frames=5 bandBuilt=%d bandDrawn=%d' % (
-                    s.on('renderedCrownShadows'), 1 if bd else 0, bd, bd)}
+                pd = len(s.worn) if (s.real_shade() and s.on('parasolShadeEnabled')) else 0
+                return {'success': True, 'result': 'enabled=%s built=0 drawn=0 meshes=%d rebuildMs=0.5 drawUsMean=10 frameMsMean=16 frames=5 bandBuilt=%d bandDrawn=%d realShade=%s parasolsDrawn=%d' % (
+                    s.on('renderedCrownShadows'), 1 if bd else 0, bd, bd, s.real_shade(), pd)}
+            if m == 'ShadowVectorReport':
+                # the game's shadow vector: the grid's (east here) times cot E clamped where the real shade is drawn,
+                # else the base game's clock vector (a fixed morning one in this toy world)
+                real = s.real_shade()
+                lph = 1.0 / max(1e-3, math.tan(math.radians(max(0.5, s.elev()))))
+                cast = (min(15.0, max(0.25, lph)), 0.0) if real else s.CLOCK
+                return {'success': True, 'result': 'castVect=%.4f,%.4f,1 clockVect=%.3f,%.3f gridDir=1,0 lph=%.4f offDeg=0 realShade=%s pinsShadow=%s current=True' % (
+                    cast[0], cast[1], s.CLOCK[0], s.CLOCK[1], lph, real, real)}
             return {'success': True, 'result': '1.0'}
         if tool == 'jawa/read_paths':
             reads = json.loads(kw.get('reads') or '[]')
@@ -541,6 +558,11 @@ MUT = {
  'shade_takes_air_heat': ("                    air = 15.0 if (s.biome == 'RM_TheForge' and s.on('airHeatEnabled')) else 0.0",
                           "                    air = 0.0  # planted: the air heat never reaches a colonist's felt temperature"),
  'felled_crown_stays': ("                    s.trees -= pts\n", "                    s.trees -= pts - s.big_trees\n"),
+ # scene_drawn_shade (his card 2026-12-15): the game's shadows keep the clock; a lee or tent is not drawn; the row is inert
+ 'drawn_vector_by_clock': ("cast = (min(15.0, max(0.25, lph)), 0.0) if real else s.CLOCK", "cast = s.CLOCK"),
+ 'drawn_lee_missing': ("if c['cause'] in ('lee', 'shade tent') and (x, z) not in s.roof:", "if c['cause'] == 'shade tent':"),
+ 'drawn_row_inert': ("return s.on('drawnShadeEnabled') and s.on('shadeGridEnabled') and s.on('directionalShadeEnabled')",
+                     "return s.on('shadeGridEnabled') and s.on('directionalShadeEnabled')"),
 }
 
 

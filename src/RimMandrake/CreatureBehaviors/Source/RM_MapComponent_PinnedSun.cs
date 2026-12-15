@@ -30,6 +30,14 @@ namespace RimMandrake.CreatureBehaviors
     /// Gated on the BIOME (the map's BiomeDef must carry RM_PinnedSunExtension)
     /// and on a valid planet tile (pocket maps never get one).
     ///
+    /// SHADOW-ONLY MODE (RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR, his card of 2026-12-15: "the
+    /// game's shadows MUST obey the fixed sun too"): on every other map whose shade grid casts along a fixed sun
+    /// (RM_MapComponent_ShadeGrid.DrawsRealShade), the same event pins the shadow VECTOR only, to the grid's own
+    /// direction and cot E (RM_SunHeatMath.PinnedShadowVector), and leaves the sky, glow and colours to the weather
+    /// and the clock. GetOverridenShadowVector is read before GenCelestial.GetLightSourceInfo, so this pin also wins
+    /// over the tidal-lock mod's own fixed vector (AlienWorlds.TidallyLocked LightSourceInfoPatch), which points by
+    /// its own formula, not away from the substellar point.
+    ///
     /// PUBLIC CONTRACT for the directional shade grid (SOLAR_HEAT_EXPOSURE_1
     /// spec 3), the smoke calendar's haze, and anything else that needs the
     /// sun: For(map), IsActive, ShadowDirection, SunElevationDegrees,
@@ -69,6 +77,24 @@ namespace RimMandrake.CreatureBehaviors
                                 && Extension != null
                                 && map.Tile.Valid;
 
+        /// <summary>True when this map pins the shadow vector only: no pinned sky here, and the shade grid draws the
+        /// real shade along a fixed sun.</summary>
+        public bool PinsShadowOnly
+        {
+            get
+            {
+                if (IsActive || !map.Tile.Valid)
+                {
+                    return false;
+                }
+                RM_MapComponent_ShadeGrid grid = RM_MapComponent_ShadeGrid.For(map);
+                return grid != null && grid.DrawsRealShade;
+            }
+        }
+
+        /// <summary>True when the event must be live: a pinned sky, or a shadow-only pin.</summary>
+        public bool PinsShadow => IsActive || PinsShadowOnly;
+
         /// <summary>Unit vector, map space (x = east, y = north/z), pointing
         /// the way shadows fall — away from the sun.</summary>
         public Vector2 ShadowDirection
@@ -94,14 +120,21 @@ namespace RimMandrake.CreatureBehaviors
             }
         }
 
-        /// <summary>The vector SkyManager renders shadows along.</summary>
+        /// <summary>The vector SkyManager renders shadows along: the pinned sky's own (cot of its clamped elevation ×
+        /// renderLengthScale) where the sky is pinned, else the shade grid's (shadow-only mode).</summary>
         public Vector2 RenderedShadowVector
         {
             get
             {
                 RM_PinnedSunExtension ext = Extension;
-                if (ext == null)
+                if (ext == null || !IsActive)
                 {
+                    RM_MapComponent_ShadeGrid grid = RM_MapComponent_ShadeGrid.For(map);
+                    if (grid != null && RM_SunHeatMath.PinnedShadowVector(grid.SunShadowDirection.x, grid.SunShadowDirection.y,
+                        grid.SunLengthPerHeight, out float vx, out float vz))
+                    {
+                        return new Vector2(vx, vz);
+                    }
                     return shadowDirection;
                 }
                 float length = Mathf.Clamp(ShadowLengthPerHeight * ext.renderLengthScale,
@@ -134,7 +167,7 @@ namespace RimMandrake.CreatureBehaviors
             }
             List<WeatherEvent> live = map.weatherManager.eventHandler.LiveEventsListForReading;
             bool present = liveEvent != null && live.Contains(liveEvent);
-            if (IsActive)
+            if (PinsShadow)
             {
                 if (!present)
                 {
@@ -214,7 +247,7 @@ namespace RimMandrake.CreatureBehaviors
 
         // Expires the moment the pin is switched off (setting, biome, removal);
         // the handler then drops it and the component will not re-add it.
-        public override bool Expired => owner == null || !owner.IsActive;
+        public override bool Expired => owner == null || !owner.PinsShadow;
 
         public override SkyTarget SkyTarget
         {
@@ -273,7 +306,7 @@ namespace RimMandrake.CreatureBehaviors
         {
             get
             {
-                if (owner == null || !owner.IsActive || map.gameConditionManager.IsAlwaysDarkOutside)
+                if (owner == null || !owner.PinsShadow || map.gameConditionManager.IsAlwaysDarkOutside)
                 {
                     return null;
                 }

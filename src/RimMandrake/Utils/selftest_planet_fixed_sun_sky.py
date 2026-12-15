@@ -45,7 +45,7 @@ PLANTS = [
      "Mathf.Clamp(rawElev, ext.minElevationDegrees, ext.maxElevationDegrees);",
      "Mathf.Max(rawElev, -90f);"),
     ("F6 pinned drawn-sky patch inert", CB + "RM_PinnedSunPatches.cs",
-     "if (pin == null || !pin.IsActive)",
+     "if (pin == null || !pin.PinsShadow)",
      "if (true)"),
 ]
 

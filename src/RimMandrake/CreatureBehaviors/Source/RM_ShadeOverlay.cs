@@ -47,6 +47,35 @@ namespace RimMandrake.CreatureBehaviors
             return g.DrawnShadowCells(cellsSpec);
         }
 
+        /// <summary>RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR: what the game's shadows are drawn along on
+        /// this map, read by the live scene (live_direct_sun_scenes.py drawn_* components, by jawa/static_call). Keys:
+        /// castVect (the shader's _CastVect x,z,w, the vector every game shadow is drawn along; meaningful for the
+        /// current map), clockVect (the base game's own vector by the clock, GenCelestial.GetLightSourceInfo),
+        /// gridDir (the shade grid's shadow direction), lph (its cot E), offDeg (degrees between castVect and gridDir),
+        /// realShade (DrawsRealShade: the real shade drawn and the base game's building shadows hidden), pinsShadow.</summary>
+        public static string ShadowVectorReport(Map map)
+        {
+            RM_MapComponent_ShadeGrid g = map?.GetComponent<RM_MapComponent_ShadeGrid>();
+            if (g == null)
+            {
+                return "grid=none";
+            }
+            Vector4 cast = Shader.GetGlobalVector(ShaderPropertyIDs.MapSunLightDirection);
+            Vector2 clock = GenCelestial.GetLightSourceInfo(map, GenCelestial.LightType.Shadow).vector;
+            Vector2 dir = g.SunShadowDirection;
+            RM_MapComponent_PinnedSun pin = RM_MapComponent_PinnedSun.For(map);
+            float off = float.NaN;
+            Vector2 c2 = new Vector2(cast.x, cast.z);
+            if (c2.sqrMagnitude > 1e-8f && dir.sqrMagnitude > 1e-8f)
+            {
+                off = Vector2.Angle(c2, dir);
+            }
+            return string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                "castVect={0:0.####},{1:0.####},{2:0.###} clockVect={3:0.###},{4:0.###} gridDir={5:0.####},{6:0.####} lph={7:0.####} offDeg={8:0.###} realShade={9} pinsShadow={10} current={11}",
+                cast.x, cast.z, cast.w, clock.x, clock.y, dir.x, dir.y, g.SunLengthPerHeight, off, g.DrawsRealShade,
+                pin != null && pin.PinsShadow, map == Find.CurrentMap);
+        }
+
         /// <summary>A procedural icon (a sun with a dark half): no texture file.</summary>
         public static readonly Texture2D Icon = MakeIcon();
 
@@ -137,6 +166,14 @@ namespace RimMandrake.CreatureBehaviors
         private int shadowsDrawnLastFrame;
         private int bandCellsBuilt;
         private int bandCellsDrawnLastFrame;
+        // RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR: the solids' lee and the gear cover join the same
+        // layer by max (one kind of shadow), and each parasol wearer's shade is drawn at the wearer every frame.
+        private float[] leeCells;
+        private int leeCellsBuilt;
+        private int leeCellsDrawnLastFrame;
+        private int parasolsDrawnLastFrame;
+        private Texture2D parasolDisc;
+        private readonly Dictionary<int, Material> parasolMats = new Dictionary<int, Material>();
         private int shadowMeshCount;
         private double shadowRebuildMs;
         private readonly System.Diagnostics.Stopwatch drawWatch = new System.Diagnostics.Stopwatch();
@@ -155,12 +192,12 @@ namespace RimMandrake.CreatureBehaviors
         /// are off or no layer is built. DirectSun 0.1.0: lets live_direct_sun_scenes.py read the drawn band.</summary>
         public float DrawnShadowAt(int x, int z)
         {
-            if (!RM_CreatureBehaviorsSettings.renderedCrownShadows || !RM_CreatureBehaviorsSettings.shadeGridEnabled
-                || shadowAlpha == null || x < 0 || z < 0 || x >= map.Size.x || z >= map.Size.z)
+            if (!RM_CreatureBehaviorsSettings.shadeGridEnabled || shadowAlpha == null || shadowMeshCount == 0
+                || x < 0 || z < 0 || x >= map.Size.x || z >= map.Size.z)
             {
                 return 0f;
             }
-            if (!RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled && !RM_CreatureBehaviorsSettings.mountainShadeEnabled)
+            if (!CrownLayerOn() && !RealShadeOn())
             {
                 return 0f;
             }
@@ -177,11 +214,12 @@ namespace RimMandrake.CreatureBehaviors
         public string Report(bool reset)
         {
             string r = string.Format(System.Globalization.CultureInfo.InvariantCulture,
-                "enabled={0} built={1} drawn={2} meshes={3} rebuildMs={4:0.###} drawUsMean={5:0.###} frameMsMean={6:0.###} frames={7} bandBuilt={8} bandDrawn={9}",
+                "enabled={0} built={1} drawn={2} meshes={3} rebuildMs={4:0.###} drawUsMean={5:0.###} frameMsMean={6:0.###} frames={7} bandBuilt={8} bandDrawn={9} realShade={10} leeBuilt={11} leeDrawn={12} parasolsDrawn={13}",
                 RM_CreatureBehaviorsSettings.renderedCrownShadows, shadowsBuilt, shadowsDrawnLastFrame, shadowMeshCount,
                 shadowRebuildMs, drawFrames > 0 ? drawUsSum / drawFrames : 0.0,
                 frameCount > 0 ? frameSecSum * 1000f / frameCount : 0f, frameCount,
-                bandCellsBuilt, bandCellsDrawnLastFrame);
+                bandCellsBuilt, bandCellsDrawnLastFrame, RealShadeOn(), leeCellsBuilt, leeCellsDrawnLastFrame,
+                parasolsDrawnLastFrame);
             if (reset)
             {
                 drawUsSum = 0;
@@ -237,25 +275,46 @@ namespace RimMandrake.CreatureBehaviors
             DrawCrownShadows();
         }
 
+        /// <summary>The crown and band sources of the layer are on (the greatbole experiment's row and its sources).</summary>
+        private static bool CrownLayerOn()
+        {
+            return RM_CreatureBehaviorsSettings.renderedCrownShadows
+                && (RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled || RM_CreatureBehaviorsSettings.mountainShadeEnabled);
+        }
+
+        /// <summary>The real shade is drawn on this map (RM_MapComponent_ShadeGrid.DrawsRealShade).</summary>
+        private bool RealShadeOn()
+        {
+            return grid.DrawsRealShade;
+        }
+
         private void DrawCrownShadows()
         {
             shadowsDrawnLastFrame = 0;
             bandCellsDrawnLastFrame = 0;
-            bool crownsOn = RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled;
-            bool mountainOn = RM_CreatureBehaviorsSettings.mountainShadeEnabled;
-            if (!RM_CreatureBehaviorsSettings.renderedCrownShadows || (!crownsOn && !mountainOn))
+            leeCellsDrawnLastFrame = 0;
+            parasolsDrawnLastFrame = 0;
+            bool layerOn = CrownLayerOn();
+            bool realOn = RealShadeOn();
+            if (!layerOn && !realOn)
             {
                 return;
             }
             drawWatch.Restart();
-            // Rebuild when the grid changes or either source layer switches on/off (R_drawn_band_one_layer).
-            int key = grid.GridVersion * 4 + (crownsOn ? 2 : 0) + (mountainOn ? 1 : 0);
+            // Rebuild when the grid changes or any source switches on/off (R_drawn_band_one_layer).
+            bool crownsOn = layerOn && RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled;
+            bool mountainOn = layerOn && RM_CreatureBehaviorsSettings.mountainShadeEnabled;
+            int key = grid.GridVersion * 8 + (crownsOn ? 4 : 0) + (mountainOn ? 2 : 0) + (realOn ? 1 : 0);
             if (shadowVersion != key)
             {
-                RebuildShadows();
+                RebuildShadows(crownsOn, mountainOn, realOn);
                 shadowVersion = key;
             }
-            if (shadowsBuilt > 0 || bandCellsBuilt > 0)
+            if (realOn && RM_CreatureBehaviorsSettings.parasolShadeEnabled)
+            {
+                DrawParasolShade();
+            }
+            if (shadowsBuilt > 0 || bandCellsBuilt > 0 || leeCellsBuilt > 0)
             {
                 if (shadowMat == null)
                 {
@@ -265,13 +324,14 @@ namespace RimMandrake.CreatureBehaviors
                 Graphics.DrawMesh(shadowQuad, Vector3.zero, Quaternion.identity, shadowMat, 0);
                 shadowsDrawnLastFrame = shadowsBuilt;
                 bandCellsDrawnLastFrame = bandCellsBuilt;
+                leeCellsDrawnLastFrame = leeCellsBuilt;
             }
             drawWatch.Stop();
             drawUsSum += drawWatch.Elapsed.TotalMilliseconds * 1000.0;
             drawFrames++;
         }
 
-        private void RebuildShadows()
+        private void RebuildShadows(bool crownsOn, bool mountainOn, bool realOn)
         {
             System.Diagnostics.Stopwatch w = System.Diagnostics.Stopwatch.StartNew();
             int tw = map.Size.x * TexelsPerCell;
@@ -303,7 +363,7 @@ namespace RimMandrake.CreatureBehaviors
             }
             System.Array.Clear(shadowAlpha, 0, shadowAlpha.Length);
             int built = 0;
-            if (RM_CreatureBehaviorsSettings.treeCanopyShadeEnabled)
+            if (crownsOn)
             {
                 List<RM_RenderedCrown> crowns = grid.RenderedCrowns;
                 for (int c = 0; c < crowns.Count; c++)
@@ -319,10 +379,27 @@ namespace RimMandrake.CreatureBehaviors
             // DirectSun 0.1.0 (R_drawn_band_one_layer, R_drawn_reads_grid_sun): the mountain band joins the same layer
             // by max, directly from the shade grid's band array (never a pinned sky's clamped height).
             int bandCells = 0;
-            if (RM_CreatureBehaviorsSettings.mountainShadeEnabled && grid.MountainBand != null)
+            if (mountainOn && grid.MountainBand != null)
             {
                 bandCells = RM_MountainShade.StampBandShadow(shadowAlpha, tw, th, TexelsPerCell,
                     grid.MountainBand, map.Size.x, map.Size.z);
+            }
+            // RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR: the lee of every solid and the cover of every
+            // tent and standing lee, cell by cell from the grid (RM_SunHeatMath.DrawnLeeCells), by the same bilinear
+            // stamp as the band: at each cell's centre the drawing equals the grid's shade there.
+            int leeCellCount = 0;
+            if (realOn)
+            {
+                int n = map.Size.x * map.Size.z;
+                if (leeCells == null || leeCells.Length != n)
+                {
+                    leeCells = new float[n];
+                }
+                leeCellCount = RM_SunHeatMath.DrawnLeeCells(grid.SolidLee, grid.GearShadeLayer, grid.RoofShadeLayer, leeCells);
+                if (leeCellCount > 0)
+                {
+                    RM_MountainShade.StampBandShadow(shadowAlpha, tw, th, TexelsPerCell, leeCells, map.Size.x, map.Size.z);
+                }
             }
             // An empty layer is uploaded too, so a forest or mountain band that is gone leaves no stale shadow.
             for (int i = 0; i < shadowAlpha.Length; i++)
@@ -333,8 +410,81 @@ namespace RimMandrake.CreatureBehaviors
             shadowLayer.Apply(false);
             shadowsBuilt = built;
             bandCellsBuilt = bandCells;
-            shadowMeshCount = (built > 0 || bandCells > 0) ? 1 : 0;
+            leeCellsBuilt = leeCellCount;
+            shadowMeshCount = (built > 0 || bandCells > 0 || leeCellCount > 0) ? 1 : 0;
             shadowRebuildMs = w.Elapsed.TotalMilliseconds;
+        }
+
+        /// <summary>Each parasol wearer's shade at the wearer's drawn position, every frame: a soft disc over the
+        /// wearer (alpha by the wearer's cover) and one over the cell the grid shades beside the wearer (alpha by cover ×
+        /// adjacentFactor), the same cells RM_MapComponent_ShadeGrid.RefreshParasolLayer and ExposureFor read.</summary>
+        private void DrawParasolShade()
+        {
+            List<RM_ParasolWearer> wearers = grid.ParasolWearers;
+            if (wearers.Count == 0)
+            {
+                return;
+            }
+            Vector2 dir = grid.SunShadowDirection;
+            float y = AltitudeLayer.Filth.AltitudeFor() - 0.011f;
+            for (int k = 0; k < wearers.Count; k++)
+            {
+                RM_ParasolWearer w = wearers[k];
+                if (w.pawn == null || !w.pawn.Spawned || w.pawn.Map != map)
+                {
+                    continue;
+                }
+                if (!RM_SunHeatMath.ParasolDiscs(dir.x, dir.y, w.cover, w.adjacentFactor, out int sx, out int sz,
+                    out float wearerAlpha, out float adjacentAlpha))
+                {
+                    continue;
+                }
+                Vector3 at = w.pawn.DrawPos;
+                DrawDisc(new Vector3(at.x, y, at.z), ParasolDiscSize, wearerAlpha);
+                DrawDisc(new Vector3(at.x + sx, y, at.z + sz), ParasolDiscSize, adjacentAlpha);
+                parasolsDrawnLastFrame++;
+            }
+        }
+
+        /// <summary>A parasol's drawn disc is a little over one cell, so its soft rim covers the cell's edge.</summary>
+        private const float ParasolDiscSize = 1.3f;
+
+        private void DrawDisc(Vector3 centre, float size, float alpha)
+        {
+            if (alpha <= 0f)
+            {
+                return;
+            }
+            if (parasolDisc == null)
+            {
+                const int N = 32;
+                parasolDisc = new Texture2D(N, N, TextureFormat.RGBA32, false)
+                {
+                    name = "RM_ParasolShadeDisc",
+                    wrapMode = TextureWrapMode.Clamp,
+                    filterMode = FilterMode.Bilinear
+                };
+                for (int py = 0; py < N; py++)
+                {
+                    for (int px = 0; px < N; px++)
+                    {
+                        float dx = (px + 0.5f) / N * 2f - 1f;
+                        float dz = (py + 0.5f) / N * 2f - 1f;
+                        float a = RM_SunHeatMath.CrownShadowAlpha(Mathf.Sqrt(dx * dx + dz * dz), 0.55f);
+                        parasolDisc.SetPixel(px, py, new Color(1f, 1f, 1f, a));
+                    }
+                }
+                parasolDisc.Apply(false);
+            }
+            // One material per twentieth of alpha: a handful of materials, never one per frame.
+            int q = Mathf.Clamp(Mathf.RoundToInt(alpha * 20f), 1, 20);
+            if (!parasolMats.TryGetValue(q, out Material mat))
+            {
+                mat = MaterialPool.MatFrom(parasolDisc, ShaderDatabase.Transparent,
+                    new Color(0f, 0.02f, 0.03f, CrownShadowAlpha * q / 20f));
+                parasolMats[q] = mat;
+            }
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(centre, Quaternion.identity, new Vector3(size, 1f, size)), mat, 0);
         }
 
         private void RebuildTint()

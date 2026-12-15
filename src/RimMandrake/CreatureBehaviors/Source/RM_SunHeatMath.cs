@@ -631,6 +631,76 @@ namespace RimMandrake.CreatureBehaviors
             return raised;
         }
 
+        // ── The drawn real shade (RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR, his card of 2026-12-15:
+        // "Draw DirectSun's real shade for every solid, tent and parasol, and switch off the base game's clock shadows
+        // on DirectSun worlds"). Geometry solved first in design/concepts/DirectSun/version/evidence/drawn_shade_geometry.py.
+
+        /// <summary>The shortest vector the game's shadow shader gets under a fixed sun: near the zenith cot E goes to
+        /// 0, and a zero vector would leave a pawn's blob shadow with no side to lean to.</summary>
+        public const float PinnedShadowMinLength = 0.25f;
+
+        /// <summary>The longest: the base game's own dusk vector is 15 long on its horizontal axis
+        /// (GenCelestial.GetLightSourceInfo), the longest shadow its shader was made to draw.</summary>
+        public const float PinnedShadowMaxLength = 15f;
+
+        /// <summary>The vector the game draws every shadow along (the shader's _CastVect) when the shade grid casts along
+        /// a fixed sun: the grid's own shadow direction (unit, map x and z), times the grid's cells of shadow per unit
+        /// of height (cot E, haze included), clamped to [PinnedShadowMinLength, PinnedShadowMaxLength]. So every
+        /// shadow the game draws points where the grid casts. False (and a zero vector) with no direction.</summary>
+        public static bool PinnedShadowVector(float dirX, float dirZ, float lengthPerHeight, out float vx, out float vz)
+        {
+            vx = 0f;
+            vz = 0f;
+            float norm = (float)Math.Sqrt(dirX * dirX + dirZ * dirZ);
+            if (norm < 1e-4f || float.IsNaN(lengthPerHeight))
+            {
+                return false;
+            }
+            float len = lengthPerHeight < PinnedShadowMinLength ? PinnedShadowMinLength
+                : (lengthPerHeight > PinnedShadowMaxLength ? PinnedShadowMaxLength : lengthPerHeight);
+            vx = dirX / norm * len;
+            vz = dirZ / norm * len;
+            return true;
+        }
+
+        /// <summary>The per-cell shade the drawn layer shows for solids and shade gear: the larger of the solids' lee
+        /// (`solidLee`, the cast of walls, rock, buildings and trunks) and the gear cover (`gear`, tent footprints and
+        /// standing lees), written into `into`. A roofed cell (`roof` &gt; 0) is drawn as nothing: under a roof the
+        /// whole cell is shade by the roof, and a lee drawn on a room's floor would be a shadow of a sun that does not
+        /// reach it. Returns the cells with shade drawn. Any null array: 0, and `into` untouched.</summary>
+        public static int DrawnLeeCells(float[] solidLee, float[] gear, float[] roof, float[] into)
+        {
+            if (solidLee == null || gear == null || roof == null || into == null)
+            {
+                return 0;
+            }
+            int n = Math.Min(Math.Min(solidLee.Length, gear.Length), Math.Min(roof.Length, into.Length));
+            int cells = 0;
+            for (int i = 0; i < n; i++)
+            {
+                float v = solidLee[i] > gear[i] ? solidLee[i] : gear[i];
+                if (roof[i] > 0f || v <= 0f)
+                {
+                    into[i] = 0f;
+                    continue;
+                }
+                into[i] = Clamp01(v);
+                cells++;
+            }
+            return cells;
+        }
+
+        /// <summary>The two soft discs a parasol's shade is drawn as, in cells from the wearer's drawn position: the
+        /// wearer's own (centre 0,0, alpha = the wearer's cover) and the one cell its shadow falls on (the same
+        /// AdjacentShadowCell step the grid shades, alpha = cover × adjacentFactor). False with no direction.</summary>
+        public static bool ParasolDiscs(float dirX, float dirZ, float cover, float adjacentFactor,
+            out int stepX, out int stepZ, out float wearerAlpha, out float adjacentAlpha)
+        {
+            wearerAlpha = Clamp01(cover);
+            adjacentAlpha = Clamp01(cover * adjacentFactor);
+            return AdjacentShadowCell(0, 0, dirX, dirZ, out stepX, out stepZ);
+        }
+
         public static float Clamp01(float v)
         {
             return v < 0f ? 0f : (v > 1f ? 1f : v);

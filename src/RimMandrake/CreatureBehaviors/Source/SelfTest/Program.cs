@@ -1976,6 +1976,112 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 Console.WriteLine("  sun dash READ: clear " + clearFelt.ToString("0.0") + " C (dash), bloom " + bloomFelt.ToString("0.0") + " C / gentle " + gentleFelt.ToString("0.0") + " C / cold " + coldFelt.ToString("0.0") + " C (graze)");
             });
 
+            // ── RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR (his card of 2026-12-15): the drawn real shade.
+            // Geometry first solved in design/concepts/DirectSun/version/evidence/drawn_shade_geometry.py.
+            Case("drawn_shade_vector_points_where_the_grid_casts", () =>
+            {
+                // Every sun: the game's pinned shadow vector is the grid's own shadow direction (the grid's ResolveSun:
+                // (-sin b, -cos b)) times cot E clamped. A vector that is off by more than a hundredth of a degree, or
+                // of another length, would draw a pawn's shadow where no shade is.
+                int suns = 0;
+                for (int e = 1; e <= 89; e++)
+                {
+                    for (int b = 0; b < 360; b += 5)
+                    {
+                        double rad = b * Math.PI / 180.0;
+                        float dx = (float)-Math.Sin(rad), dz = (float)-Math.Cos(rad);
+                        float lph = RM_SunHeatMath.ShadowLengthPerHeight(e);
+                        Assert(RM_SunHeatMath.PinnedShadowVector(dx, dz, lph, out float vx, out float vz), "no vector at E " + e + " b " + b);
+                        double len = Math.Sqrt(vx * vx + vz * vz);
+                        double want = Math.Min(RM_SunHeatMath.PinnedShadowMaxLength, Math.Max(RM_SunHeatMath.PinnedShadowMinLength, lph));
+                        Assert(Math.Abs(len - want) < 1e-4, "E " + e + " b " + b + ": length " + len + ", want " + want);
+                        // sin of the angle between them (cross / len, dx dz unit) under sin 0.01 deg, and the same side
+                        double cross = Math.Abs((double)vx * dz - (double)vz * dx) / len;
+                        double dot = ((double)vx * dx + (double)vz * dz) / len;
+                        Assert(dot > 0 && cross < Math.Sin(0.01 * Math.PI / 180.0), "E " + e + " b " + b + ": vector off the grid's direction");
+                        suns++;
+                    }
+                }
+                Assert(!RM_SunHeatMath.PinnedShadowVector(0f, 0f, 1f, out _, out _), "a zero direction gave a vector");
+                Assert(!RM_SunHeatMath.PinnedShadowVector(1f, 0f, float.NaN, out _, out _), "an unknown sun gave a vector");
+                Console.WriteLine("  drawn shade READ: " + suns + " suns, the pinned vector lies on the grid's direction at cot E within ["
+                    + RM_SunHeatMath.PinnedShadowMinLength + ", " + RM_SunHeatMath.PinnedShadowMaxLength + "]");
+            });
+
+            Case("drawn_shade_lee_equals_the_grid_at_every_cell_centre", () =>
+            {
+                // A wall, a mast's lee (gear, depth 0.8), a 3x3 tent footprint and a roofed cell in a wall's lee, at every
+                // E and every 15 degrees of bearing: the drawn alpha at each cell's centre equals the grid's shade there
+                // (the larger of the solids' lee and the gear), roofed cells and lit cells draw 0.
+                const int W = 26, H = 26, tpc = 3;
+                int suns = 0, shadedCells = 0;
+                for (int e = 1; e <= 89; e += 2)
+                {
+                    for (int b = 0; b < 360; b += 15)
+                    {
+                        double rad = b * Math.PI / 180.0;
+                        float dx = (float)-Math.Sin(rad), dz = (float)-Math.Cos(rad);
+                        float lph = RM_SunHeatMath.ShadowLengthPerHeight(e);
+                        var solid = new float[W * H];
+                        var gear = new float[W * H];
+                        var roof = new float[W * H];
+                        RM_SunHeatMath.CastInto(solid, W, H, 8, 13, dx, dz, RM_SunHeatMath.ShadowLength(1f, lph, 16f), 0.6f);
+                        RM_SunHeatMath.CastInto(gear, W, H, 17, 13, dx, dz, Math.Max(1f, RM_SunHeatMath.ShadowLength(3.5f, lph, 16f)), 0.6f, 0.8f);
+                        RM_SunHeatMath.FillRect(gear, W, H, 12, 3, 14, 5, 0.8f);
+                        int rx = 8 + (int)Math.Round(dx, MidpointRounding.AwayFromZero), rz = 13 + (int)Math.Round(dz, MidpointRounding.AwayFromZero);
+                        roof[rz * W + rx] = 1f;
+                        var cells = new float[W * H];
+                        int drawn = RM_SunHeatMath.DrawnLeeCells(solid, gear, roof, cells);
+                        var alpha = new float[W * tpc * H * tpc];
+                        RM_MountainShade.StampBandShadow(alpha, W * tpc, H * tpc, tpc, cells, W, H);
+                        int counted = 0;
+                        for (int z = 0; z < H; z++) for (int x = 0; x < W; x++)
+                        {
+                            int i = z * W + x;
+                            float g = roof[i] > 0f ? 0f : Math.Max(solid[i], gear[i]);
+                            float a = alpha[(z * tpc + tpc / 2) * (W * tpc) + x * tpc + tpc / 2];
+                            Assert(Math.Abs(a - g) < 1e-5f, "E " + e + " b " + b + " cell (" + x + "," + z + "): drawn " + a + ", grid " + g);
+                            if (g > 0f) counted++;
+                        }
+                        Assert(drawn == counted, "DrawnLeeCells counted " + drawn + ", the grid holds " + counted);
+                        shadedCells += counted;
+                        suns++;
+                    }
+                }
+                Assert(RM_SunHeatMath.DrawnLeeCells(null, new float[1], new float[1], new float[1]) == 0, "a null layer drew cells");
+                Console.WriteLine("  drawn shade READ: " + suns + " suns, " + shadedCells + " shaded cells, each drawn at its centre as the grid reads it; roofed and lit cells draw nothing");
+            });
+
+            Case("drawn_shade_parasol_falls_where_the_grid_shades", () =>
+            {
+                // The second disc lies on the one cell RefreshParasolLayer shades (AdjacentShadowCell from the wearer).
+                for (int b = 0; b < 360; b += 5)
+                {
+                    double rad = b * Math.PI / 180.0;
+                    float dx = (float)-Math.Sin(rad), dz = (float)-Math.Cos(rad);
+                    Assert(RM_SunHeatMath.ParasolDiscs(dx, dz, 0.75f, 0.4f, out int sx, out int sz, out float wa, out float aa), "no disc at b " + b);
+                    Assert(RM_SunHeatMath.AdjacentShadowCell(40, 40, dx, dz, out int ax, out int az), "no adjacent cell at b " + b);
+                    Assert(sx == ax - 40 && sz == az - 40, "b " + b + ": disc step (" + sx + "," + sz + ") is not the grid's cell (" + (ax - 40) + "," + (az - 40) + ")");
+                    Assert(Math.Abs(wa - 0.75f) < 1e-6f && Math.Abs(aa - 0.3f) < 1e-6f, "b " + b + ": alphas " + wa + ", " + aa);
+                }
+                Assert(!RM_SunHeatMath.ParasolDiscs(0f, 0f, 0.75f, 0.4f, out _, out _, out _, out _), "a parasol with no sun drew a disc");
+            });
+
+            Case("drawn_shade_wiring_in_the_shipped_files", () =>
+            {
+                // The map-side wiring that only a live game runs: the pin goes live on a shadow-only map, the base game's
+                // building shadows are hidden there, and the drawer stamps the lee. The live check is sc_drawn_shade.
+                string pin = ReadShipped("CreatureBehaviors", "Source", "RM_MapComponent_PinnedSun.cs");
+                Assert(pin.Contains("if (PinsShadow)"), "the pinned sun event is not made live on a shadow-only map");
+                Assert(pin.Contains("RM_SunHeatMath.PinnedShadowVector("), "the shadow-only vector is not the grid's");
+                string patches = ReadShipped("CreatureBehaviors", "Source", "RM_PinnedSunPatches.cs");
+                Assert(patches.Contains("\"Verse.SectionLayer_SunShadows\"") && patches.Contains("grid.DrawsRealShade"),
+                    "the base game's building shadows are not hidden where the real shade is drawn");
+                string drawer = ReadShipped("CreatureBehaviors", "Source", "RM_ShadeOverlay.cs");
+                Assert(drawer.Contains("RM_SunHeatMath.DrawnLeeCells(grid.SolidLee, grid.GearShadeLayer, grid.RoofShadeLayer"),
+                    "the drawer does not stamp the solids' lee and the gear");
+            });
+
             foreach (string p in Pass) Console.WriteLine("PASS " + p);
             foreach (string f in Fail) Console.WriteLine("FAIL " + f);
             Console.WriteLine(Pass.Count + "/" + (Pass.Count + Fail.Count) + " passed");

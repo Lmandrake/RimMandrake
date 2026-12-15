@@ -13,6 +13,7 @@ Scenes here (each scene's row in scenes.json is its contract; the bar it decides
   scene_cover_at_two_heights      cover_takes_sun, inv_cover
   scene_lee_of_solids             solid_things_cast_lee, inv_wall_lee, inv_standing_lee_casters
   scene_creature_lee_moves        solid_things_cast_lee, inv_moving_shade
+  scene_drawn_shade               drawn_shade_is_real_shade (his card 2026-12-15): the game's shadows obey the fixed sun
   scene_forest_floor              crowns_shade_ground, inv_tree_crowns
   scene_mountain_bulk_and_height  mountain_long_shadow, inv_mountain_shade
   scene_mountain_mined_and_unroofed mountain_long_shadow, inv_mountain_shade
@@ -2109,6 +2110,161 @@ if Suite is not None:
             t._record("sunShieldEnabled off: mast %d wall %d" % (m_off, w_off), [m_off, w_off])
             if m_off > 0 or w_off <= 0:
                 fail("with sunShieldEnabled off: mast lee %d (want 0), wall lee %d (want > 0)" % (m_off, w_off))
+
+    # ---- scene_drawn_shade (sc_drawn_shade; RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR) ----
+    # His card of 2026-12-15: "Draw DirectSun's real shade for every solid, tent and parasol, and switch off the base
+    # game's clock shadows on DirectSun worlds", and "the game's shadows MUST obey the fixed sun too".
+    # PASS reads: on each tile the game's shadow vector (_CastVect) lies within DRAWN_OFF_DEG of the grid's shadow
+    # direction; every lee cell of the wall, the rock, the mast and the awning and every footprint cell of the tent is
+    # drawn (alpha > DRAWN_MIN) at the grid's shade (|alpha - shade| <= DRAWN_TOL); the cell up-sun of each caster and
+    # the cell where the clock put its stub are drawn as nothing; the parasol wearer's shade is drawn (parasolsDrawn > 0).
+    # FAIL reads: a vector off the grid's direction by more than DRAWN_OFF_DEG, a lee or tent cell drawn as nothing or
+    # at another shade than the grid's, a lit cell drawn dark, or no parasol shade drawn.
+    # Foils: "Draw the real shade" off gives the base game's clock vector back and draws no lee while the grid still
+    # shades; "Shadows fall one way" off (the grid casts along no sun, the state of a world whose sun turns) draws no
+    # real shade and leaves the clock vector alone.
+
+    DRAWN_OFF_DEG = 1.0     # the vector is the grid's own direction (offline: drawn_shade_vector_points_where_the_grid_casts
+                            # reads it within 0.01 deg); 1 deg is far below any angle a player could see
+    DRAWN_MIN = 0.05        # the band scene's own drawn threshold (scene_mountain_band_drawn)
+    DRAWN_TOL = 0.05        # the drawn layer stamps the grid's value at each cell centre (offline: exact); 0.05 covers a
+                            # moving-shade or parasol cell that the grid holds and the solids' layer does not
+
+    def vector_report(s):
+        """RM_ShadeOverlay.ShadowVectorReport(current) -> dict."""
+        raw = looked(A.static, s, "RimMandrake.CreatureBehaviors.RM_ShadeOverlay", "ShadowVectorReport", "current")
+        need(raw and "=" in str(raw) and "grid=none" not in str(raw), "ShadowVectorReport unreadable: %r" % (raw,))
+        return dict(kv.split("=", 1) for kv in str(raw).split() if "=" in kv)
+
+    def vec(rep, key):
+        parts = [num(v) for v in str(rep.get(key, "")).split(",")]
+        need(len(parts) >= 2 and all(p is not None for p in parts[:2]), "report key %s unreadable: %r" % (key, rep))
+        return parts
+
+    def angle_deg(a, b):
+        la, lb = math.hypot(a[0], a[1]), math.hypot(b[0], b[1])
+        if la < 1e-6 or lb < 1e-6:
+            return float("nan")
+        c = max(-1.0, min(1.0, (a[0] * b[0] + a[1] * b[1]) / (la * lb)))
+        return math.degrees(math.acos(c))
+
+    def drawn_look(s, t, name, cells, comp):
+        """A capture of the drawn shade for the judge (DIRECTSUN_LOOK); never decides the scene."""
+        if not LOOK.get("dir"):
+            return
+        keep = dict(LOOK)
+        LOOK.update(cells={tuple(c): {} for c in cells}, placed=set(), by={})
+        try:
+            call(s, "rimworld/pause_game")
+            look_capture(s, t, name, comp)
+        finally:
+            LOOK.update(cells=keep.get("cells") or {}, placed=keep.get("placed") or set(), by=keep.get("by") or {})
+
+    @suite.chain("scene_drawn_shade", tick_cap=40000)
+    def scene_drawn_shade(t):
+        s = bind(t)
+        st = {}
+        with t.component("start_small_list"):
+            assert_small_list(s)
+        for tag, band in (("mid", E_MID), ("low", E_LOW)):
+            with t.component("drawn_shade_%s" % tag):
+                map_at(s, band, "Desert")
+                looked(A.hold_sky_clear, s, "drawn_" + tag)
+                e, sdir = assert_fixed_sun(s, band)
+                mi = call(s, "jawa/map_info")
+                cx, cz = site(s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
+                side = (0, 1) if abs(sdir[0]) >= abs(sdir[1]) else (1, 0)
+                pos = {"wall": (cx - 6 * side[0], cz - 6 * side[1]), "rock": (cx - 2 * side[0], cz - 2 * side[1]),
+                       "mast": (cx + 2 * side[0], cz + 2 * side[1]), "awning": (cx + 6 * side[0], cz + 6 * side[1])}
+                tent = (cx - 6 * side[1] + 7 * side[0], cz - 6 * side[0] + 7 * side[1])
+                b = call(s, "jawa/build_batch", ops="Wall:%d,%d;Sandstone:%d,%d;RM_LongShadeMast:%d,%d" % (
+                    pos["wall"] + pos["rock"] + pos["mast"]), stuff="Steel", faction="player")
+                ba = call(s, "jawa/build_batch", ops="RM_LureAwning:%d,%d;RM_ShadeTent:%d,%d" % (pos["awning"] + tent),
+                          stuff="Cloth", faction="player")
+                need(b.get("success") and ba.get("success"), "%s: casters build failed: %s | %s" % (
+                    tag, json.dumps(b)[:200], json.dumps(ba)[:200]))
+                pc = (cx - 8 * side[1] - 4 * side[0], cz - 8 * side[0] - 4 * side[1])
+                need(open_cells(s, [pc]), "%s: the parasol cell %s is not open" % (tag, pc))
+                pid = adult(s, pc)
+                w = call(s, "jawa/pawn_gear", **{"pawn": pid, "action": "wear", "def": "RM_Parasol", "stuff": "Cloth"})
+                need(w.get("success"), "%s: the parasol could not be worn: %s" % (tag, w.get("message")))
+                hold(s, pid)
+                looked(A.advance, s, RECOMPUTE)
+                call(s, "rimworld/jump_camera_to_cell", x=cx, z=cz)
+                looked(A.advance, s, 5)     # a frame: the sky manager writes the vector and the drawer builds the layer
+                rep = vector_report(s)
+                cast, grid_dir = vec(rep, "castVect"), vec(rep, "gridDir")
+                off = angle_deg(cast, grid_dir)
+                clock_off = angle_deg(vec(rep, "clockVect"), grid_dir)
+                lee, up_cells, stub_cells = {}, [], []
+                for k, c in pos.items():
+                    rlen, pts, rows = lee_run(s, c, sdir, limit=25)
+                    lee[k] = [(p, (rows.get(p) or {}).get("shade") or 0.0) for p in pts[:rlen]]
+                    up_cells.append(ray_cells(c, (-sdir[0], -sdir[1]), FOOT_HALF.get(k, 0) + 1)[-1])
+                cv = vec(rep, "clockVect")
+                for k in ("wall", "rock"):    # where the base game's clock stub lay: one cell along the clock's vector
+                    m = max(abs(cv[0]), abs(cv[1]), 1e-6)
+                    stub = (pos[k][0] + int(round(cv[0] / m)), pos[k][1] + int(round(cv[1] / m)))
+                    if stub not in [p for p, _ in lee[k]]:
+                        stub_cells.append(stub)
+                tent_cells = [(tent[0] + i, tent[1] + j) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+                _, trows = sun(s, tent_cells + up_cells + stub_cells)
+                want = [(p, v) for k in lee for p, v in lee[k]] + [(c, (trows.get(c) or {}).get("shade") or 0.0)
+                                                                    for c in tent_cells]
+                dc = drawn_cells(s, [p for p, _ in want] + up_cells + stub_cells)
+                crep = crown_report(s)
+                bad = [(p, round(v, 3), round(dc.get(p, 0.0), 3)) for p, v in want
+                       if v > 0 and (dc.get(p, 0.0) <= DRAWN_MIN or abs(dc.get(p, 0.0) - v) > DRAWN_TOL)]
+                lit_drawn = [(p, round(dc.get(p, 0.0), 3)) for p in up_cells + stub_cells
+                             if not ((trows.get(p) or {}).get("shade") or 0) and dc.get(p, 0.0) > DRAWN_MIN]
+                parasols = int(float(crep.get("parasolsDrawn", "0")))
+                t._record("%s E %.1f vector off %.2f deg (clock off %.0f deg) realShade %s; lees %s; tent %d cells; "
+                          "unmatched %s; lit drawn %s; parasols %d; report %s" % (
+                              tag, e, off, clock_off, rep.get("realShade"), {k: len(v) for k, v in lee.items()},
+                              len(tent_cells), bad, lit_drawn, parasols, crep),
+                          {"rep": rep, "crep": crep, "bad": bad, "lit_drawn": lit_drawn})
+                drawn_look(s, t, "scene_drawn_shade_%s" % tag, list(pos.values()) + tent_cells + [pc], "drawn_shade_%s" % tag)
+                st[tag] = {"pos": pos, "dir": sdir, "want": want, "tent": tent_cells, "pc": pc}
+                if not (off <= DRAWN_OFF_DEG) or rep.get("realShade") != "True" or rep.get("pinsShadow") != "True":
+                    fail("%s: the game's shadows are drawn along %s, %.2f deg off the grid's %s (realShade %s, pinsShadow %s)"
+                         % (tag, cast, off, grid_dir, rep.get("realShade"), rep.get("pinsShadow")))
+                if bad or lit_drawn or parasols <= 0 or not lee["wall"] and tag == "low":
+                    fail("%s: drawn shade disagrees with the grid: unmatched (cell, grid, drawn) %s; lit cells drawn %s; "
+                         "parasols drawn %d; wall lee %d cells" % (tag, bad[:8], lit_drawn[:8], parasols, len(lee["wall"])))
+        with t.component("foil_drawn_shade_off"):
+            need("low" in st, "low-sun fixture missing")
+            set_rows(t, drawnShadeEnabled=False)
+            looked(A.advance, s, 5)
+            rep = vector_report(s)
+            cast, clock = vec(rep, "castVect"), vec(rep, "clockVect")
+            dc = drawn_cells(s, [p for p, _ in st["low"]["want"]])
+            _, grows = sun(s, [p for p, _ in st["low"]["want"]])
+            drawn_look(s, t, "scene_drawn_shade_low_row_off", list(st["low"]["pos"].values()) + st["low"]["tent"],
+                       "foil_drawn_shade_off")
+            set_rows(t, drawnShadeEnabled=True)
+            still = [p for p, _ in st["low"]["want"] if dc.get(p, 0.0) > DRAWN_MIN]
+            shaded = [p for p, _ in st["low"]["want"] if (grows.get(p) or {}).get("shade")]
+            clock_back = angle_deg(cast, clock) <= DRAWN_OFF_DEG and abs(math.hypot(*cast[:2]) - math.hypot(*clock[:2])) < 0.05
+            t._record("drawnShadeEnabled off: realShade %s cast %s clock %s; drawn %d of %d, grid %d" % (
+                rep.get("realShade"), cast, clock, len(still), len(st["low"]["want"]), len(shaded)), rep)
+            if rep.get("realShade") != "False" or not clock_back or still or not shaded:
+                fail("with drawnShadeEnabled off: realShade %s, vector %s (clock %s), drawn cells %d (want 0), grid cells %d "
+                     "(want > 0)" % (rep.get("realShade"), cast, clock, len(still), len(shaded)))
+        with t.component("foil_sun_casts_no_way"):
+            need("low" in st, "low-sun fixture missing")
+            set_rows(t, directionalShadeEnabled=False)
+            looked(A.advance, s, RECOMPUTE)
+            rep = vector_report(s)
+            cast, clock = vec(rep, "castVect"), vec(rep, "clockVect")
+            dc = drawn_cells(s, [p for p, _ in st["low"]["want"]])
+            set_rows(t, directionalShadeEnabled=True)
+            looked(A.advance, s, RECOMPUTE)
+            still = [p for p, _ in st["low"]["want"] if dc.get(p, 0.0) > DRAWN_MIN]
+            t._record("directionalShadeEnabled off: realShade %s cast %s clock %s drawn %d" % (
+                rep.get("realShade"), cast, clock, len(still)), rep)
+            if rep.get("realShade") != "False" or angle_deg(cast, clock) > DRAWN_OFF_DEG or still:
+                fail("with the grid casting along no sun: realShade %s, vector %s (clock %s), drawn lee cells %d (want 0)" % (
+                    rep.get("realShade"), cast, clock, len(still)))
 
     # ---- scene_creature_lee_moves (sc_creature_lee_moves) ----
 

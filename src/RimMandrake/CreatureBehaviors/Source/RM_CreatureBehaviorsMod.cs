@@ -276,6 +276,11 @@ namespace RimMandrake.CreatureBehaviors
     //      greatbole's crown shadow drawn as a soft disc down-sun, the
     //      owner's experiment (card 2026-10-19 Q3). shadeOverlayButton — the shade
     //      overlay toggle in the play-settings row, and the readout line.
+    //      drawnShadeEnabled — under a fixed sun the game's shadow vector is
+    //      pinned to the shade grid's (RM_MapComponent_PinnedSun shadow-only
+    //      mode), the solids' lee, tent and parasol shade are drawn
+    //      (RM_ShadeOverlayDrawers) and the base game's building shadows
+    //      (SectionLayer_SunShadows) are hidden. Off: vanilla clock shadows.
     //      sunPathingEnabled / sunPathCostMultiplier — undrafted pawns
     //      route shade-to-shade. sunLoadBarEnabled — the inspect bar.
     //      mountainShadeEnabled — DirectSun 0.1.0: a mountain casts its band
@@ -482,6 +487,10 @@ namespace RimMandrake.CreatureBehaviors
         public static bool canopyGroundTint = true;
         // RIMMANDRAKE_TRY_RENDERED_CROWN_SHADOW_ON_ONE_GIANT_TREE: the greatbole's crown shadow drawn as a soft disc.
         public static bool renderedCrownShadows = true;
+        // RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR (his card, 2026-12-15): where the shade grid casts
+        // along a fixed sun, every shadow the game draws obeys that sun, the lee of every solid and the shade of every
+        // tent and parasol is drawn, and the base game's building shadows by the clock are not drawn.
+        public static bool drawnShadeEnabled = true;
         public static bool sunPathingEnabled = true;
         public static float sunPathCostMultiplier = 1f;
         public static bool sunLoadBarEnabled = true;
@@ -731,6 +740,7 @@ namespace RimMandrake.CreatureBehaviors
             Scribe_Values.Look(ref shadeOverlayButton, "shadeOverlayButton", true);
             Scribe_Values.Look(ref canopyGroundTint, "canopyGroundTint", true);
             Scribe_Values.Look(ref renderedCrownShadows, "renderedCrownShadows", true);
+            Scribe_Values.Look(ref drawnShadeEnabled, "drawnShadeEnabled", true);
             Scribe_Values.Look(ref sunPathingEnabled, "sunPathingEnabled", true);
             Scribe_Values.Look(ref sunPathCostMultiplier, "sunPathCostMultiplier", 1f);
             Scribe_Values.Look(ref sunLoadBarEnabled, "sunLoadBarEnabled", true);
@@ -1157,7 +1167,7 @@ namespace RimMandrake.CreatureBehaviors
                   + "creatures hostile to them, so wild prey is ignored.");
                 list.GapLine();
             }
-            if (Group(list, "Direct Sun", new[] { "sunHeatEnabled", "sunHeatStrength", "directSunZenithC", "directSunWeatherDims", "directionalShadeEnabled", "mountainShadeEnabled", "mountainShadeSteepness", "mountainShadePeak", "shadeTakesLightEnabled", "lightShareDiffuseFloor", "treeCanopyShadeEnabled", "canopyShadeStrength", "shadeOverlayButton", "canopyGroundTint", "renderedCrownShadows", "sunPathingEnabled", "sunPathCostMultiplier", "sunLoadBarEnabled", "shadeHopEnabled", "shadeHopRangeMultiplier", "dashRingEnabled", "heatSoundscapeEnabled", "heatSoundscapeVolume", "creatureHeatSoundsEnabled", "sandGlareEnabled", "sandGlareStrength", "glareBlindEnabled", "glareBlindRateMultiplier", "mirageEnabled", "mirageBreakChanceMultiplier" }, new[] { "SunHeat", "DirectSun", "SunDash", "HeatSoundscape", "GlareProtection", "Footfalls" }, RimMandrake.Shared.SettingScope.NextPulse))
+            if (Group(list, "Direct Sun", new[] { "sunHeatEnabled", "sunHeatStrength", "directSunZenithC", "directSunWeatherDims", "directionalShadeEnabled", "mountainShadeEnabled", "mountainShadeSteepness", "mountainShadePeak", "shadeTakesLightEnabled", "lightShareDiffuseFloor", "treeCanopyShadeEnabled", "canopyShadeStrength", "shadeOverlayButton", "canopyGroundTint", "renderedCrownShadows", "drawnShadeEnabled", "sunPathingEnabled", "sunPathCostMultiplier", "sunLoadBarEnabled", "shadeHopEnabled", "shadeHopRangeMultiplier", "dashRingEnabled", "heatSoundscapeEnabled", "heatSoundscapeVolume", "creatureHeatSoundsEnabled", "sandGlareEnabled", "sandGlareStrength", "glareBlindEnabled", "glareBlindRateMultiplier", "mirageEnabled", "mirageBreakChanceMultiplier" }, new[] { "SunHeat", "DirectSun", "SunDash", "HeatSoundscape", "GlareProtection", "Footfalls" }, RimMandrake.Shared.SettingScope.NextPulse))
             {
                 list.Label("Direct Sun — the same on every sunlit map: the higher the sun stands, the hotter it is, "
                          + "and the shorter the shadows. A roof or a parasol always protects.");
@@ -1185,6 +1195,12 @@ namespace RimMandrake.CreatureBehaviors
                       + "where the sun throws it, instead of the flat darkening. Off: the greatbole's shade is shown "
                       + "like every other tree's (the shade still counts either way).");
                 }
+                list.CheckboxLabeled("Draw the real shade", ref drawnShadeEnabled,
+                    "On: under a fixed sun, every shadow the game draws falls away from that sun, and the shade of "
+                  + "every wall, rock, building, tent and parasol is drawn on the ground exactly where a colonist is "
+                  + "cooler. The base game's own building shadows, which turn with the clock, are not drawn. "
+                  + "Off: the game draws its own shadows by the clock again, which can point another way than the "
+                  + "shade that counts (the shade still counts either way). Acts at once.");
                 list.CheckboxLabeled("Shade overlay button", ref shadeOverlayButton,
                     "On: a button in the bottom-right row shows where the sun is blocked, and how much: roofs, "
                   + "trees, rock, walls and tents. Pointing at a square also names what shades it and what "

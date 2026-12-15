@@ -592,13 +592,13 @@ def pinned_sky_fails(files):
         fails.append("8 pinned patch: Postfix_SkyManagerUpdate is not installed on SkyManager.SkyManagerUpdate")
     post = method_body(pp, "Postfix_SkyManagerUpdate")
     want = ws("{ try { if (___map == null || ___map != Find.CurrentMap || ___map.gameConditionManager.IsAlwaysDarkOutside) { return; }"
-              " RM_MapComponent_PinnedSun pin = RM_MapComponent_PinnedSun.For(___map); if (pin == null || !pin.IsActive) { return; }"
-              " Vector2 v = pin.RenderedShadowVector; float strength = Mathf.Clamp01(pin.Extension.shadowStrength);"
+              " RM_MapComponent_PinnedSun pin = RM_MapComponent_PinnedSun.For(___map); if (pin == null || !pin.PinsShadow) { return; }"
+              " Vector2 v = pin.RenderedShadowVector; float strength = pin.IsActive ? Mathf.Clamp01(pin.Extension.shadowStrength) : 1f;"
               " Shader.SetGlobalVector(ShaderPropertyIDs.MapSunLightDirection, new Vector4(v.x, 0f, v.y, strength)); }"
               " catch (Exception e) {") + r"[^{}]*\}\s*\}$"
     if post is None or not re.match(want, post):
         fails.append("8 pinned patch: Postfix_SkyManagerUpdate does not write the pinned vector with the clamped strength "
-                     "whenever the pin is active on the current map")
+                     "whenever the pin holds the shadow on the current map (full opacity on a shadow-only pin)")
     return fails
 
 
@@ -884,9 +884,9 @@ PLANTS = [
      "Mathf.Clamp(rawElev, ext.minElevationDegrees, 90f);", "8 pinned: ResolveGeometry does not clamp"),
     ("drawn length unclamped", "pinned", "float length = Mathf.Clamp(ShadowLengthPerHeight * ext.renderLengthScale,",
      "float length = Mathf.Max(ShadowLengthPerHeight * ext.renderLengthScale,", "8 pinned: RenderedShadowVector"),
-    ("pinned sky patch inert", "pinned_patches", "if (pin == null || !pin.IsActive)", "if (true)", "8 pinned patch: Postfix_SkyManagerUpdate does not write"),
-    ("pinned sky strength unclamped", "pinned_patches", "float strength = Mathf.Clamp01(pin.Extension.shadowStrength);",
-     "float strength = pin.Extension.shadowStrength;", "8 pinned patch: Postfix_SkyManagerUpdate does not write"),
+    ("pinned sky patch inert", "pinned_patches", "if (pin == null || !pin.PinsShadow)", "if (true)", "8 pinned patch: Postfix_SkyManagerUpdate does not write"),
+    ("pinned sky strength unclamped", "pinned_patches", "float strength = pin.IsActive ? Mathf.Clamp01(pin.Extension.shadowStrength) : 1f;",
+     "float strength = pin.IsActive ? pin.Extension.shadowStrength : 1f;", "8 pinned patch: Postfix_SkyManagerUpdate does not write"),
     ("pinned sky follows the real sun", "pinned_patches", "new Vector4(v.x, 0f, v.y, strength)", "new Vector4(v.x, 0f, v.y, GenCelestial.CurShadowStrength(___map))",
      "8 pinned patch: Postfix_SkyManagerUpdate does not write"),
     # Blind look LOOK-DirectSun-blind_round-1-5442d9 (inv_sky_light): the def's sun point and the flare's reflection
