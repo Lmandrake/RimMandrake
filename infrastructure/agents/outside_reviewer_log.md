@@ -14766,3 +14766,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 4d9cdcfcf -> 2573a3701`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2650 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2734 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Re-checking `origin/main` after landing PREFLIGHT.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE stage-review-midday (1 file)   Mon Dec 14 19:19:15 PST 2026
+- files: design/specs/2026-11-23-stage-review-midday/boundary.md, src/RimMandrake/Utils/selftest_stage_review.py
+- result: TEST GAP
+- what: Read `design/specs/2026-11-23-stage-review-midday/boundary.md` whole beside `stage_review.py`, `scene_cast.py`, and `selftest_stage_review.py`. `boundary_check.py` covers 5 of 5 promises, `code_review_status.py check` reads CLEAN, and `style_door.py` reads GREEN. Found three Reason 2 test gaps in `selftest_stage_review.py`. Starting at 13.5 h with `--daylight --weather Fog --settle 4000`, the second `--two-pass` weather settle duration, and fixing cast before needs were untested. Added all three checks, verified each planted fault fails, and saw all 27 checks pass on real code. Published the test-gap fix as `4681ca53ad10` and marked `boundary.md` and `selftest_stage_review.py` clean (`stage_review.py` stays flagged).
+- landed: main 4681ca53ad10 (test-gap fix); main (2 clean records and this log entry)
+- machine: nothing
