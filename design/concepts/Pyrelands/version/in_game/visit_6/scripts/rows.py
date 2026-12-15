@@ -12,7 +12,10 @@ ROOT = os.path.normpath(os.path.join(VD, *[".."] * 6))
 REL = os.path.relpath(VD, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "src", "RimMandrake", "rimflow"))
 import refusal_grounds as RG  # noqa: E402
-T = json.load(open(os.path.join(ROOT, "design/concepts/Pyrelands/version/test_table.json")))["tests"]
+_TT = json.load(open(os.path.join(ROOT, "design/concepts/Pyrelands/version/test_table.json")))
+T, BARS = _TT["tests"], _TT["bars"]
+LEAVES = {l["id"]: l.get("experience") for l in json.load(open(os.path.join(ROOT, "design/concepts/Pyrelands/tree.json")))["leaves"]}
+INVENTORY = {i["id"]: i.get("what") for i in json.load(open(os.path.join(ROOT, "design/concepts/Pyrelands/record.json")))["inventory"]}
 SPEC = json.load(open(os.path.join(H, "rows_spec.json")))
 IDENT = open(os.path.join(E, "identity_pyrelands.json")).read().strip()
 HELD = [
@@ -24,6 +27,24 @@ OUT = {"PASS": "SUCCESS", "FAIL": "MOD FAILURE"}
 SITES = {
     "registered": "NS_Pyrelands_site_1_417df172fdb5_v030 (tile 4326, test_site_saves pyrelands; Steve3 copy), reloaded before every scene and gate B CLEAN this visit (evidence/gateB_v030.json)",
 }
+
+
+def bar_text(tid):
+    """The wording of the locked bars that test `tid` decides: a tree.json leaf's `experience`, else a record.json
+    inventory item's `what`. A test's own `observes` is a description of the check, never the bar's words. With no
+    bar text found the sentinel is returned, so that no BAR quote checks out (the NO reads NOTE) and a PLAYER NO still stands."""
+    ids = [b["id"] for b in BARS if tid in b.get("decides", [])]
+    words = []
+    for i in ids:
+        w = LEAVES.get(i) or INVENTORY.get(i)
+        if w:
+            words.append(str(w))
+    return " ".join(words) or "no bar text found for test %s" % tid
+
+
+def read_judge(tid, j):
+    """One judge answer file (j["file"] under evidence/, or an absolute path) read against the wanted reply -> RG.read_text's dict."""
+    return RG.read_text(open(os.path.join(E, j["file"]), errors="replace").read(), j["want"], bar_text(tid))
 
 
 def row_of(s):
@@ -38,7 +59,7 @@ def row_of(s):
     for j in s.get("judges", []):
         # A NO stands only with its grounds (refusal_grounds.read_text): the bar's words or a fault a player minds. A
         # NOTE decides nothing: it stays in the detail; a NOTE in place of an UNDECIDED component leaves it UNMEASURED.
-        got = RG.read_text(open(os.path.join(E, j["file"]), errors="replace").read(), j["want"], T[tid].get("observes"))
+        got = read_judge(tid, j)
         v = got["verdict"]
         if v == "NOTE" and j.get("replaces"):
             v = "UNMEASURED"

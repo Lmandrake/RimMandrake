@@ -215,6 +215,37 @@ def t_a_free_text_no_needs_a_grounds_line():
     _free_text_no_citing_nothing_reads_note()
 
 
+def t_a_visits_rows_check_a_bar_quote_against_the_bar():
+    """rows.py's wiring: it must hand read_text the bar's own words, not a test description (the sealed finding)."""
+    import importlib.util
+    import tempfile
+    root = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+    path = os.path.join(root, "design/concepts/Pyrelands/version/in_game/visit_6/scripts/rows.py")
+    spec = importlib.util.spec_from_file_location("pyre_v6_rows", path)
+    rows = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rows)
+
+    def read(tid, text):
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+            f.write(text)
+        try:
+            return rows.read_judge(tid, {"file": f.name, "want": WANT})["verdict"]
+        finally:
+            os.unlink(f.name)
+
+    no = "VERDICT: NO / CONFIDENCE: high\nWHY: x\n"
+    check("rows.py: a BAR quote the bar does not hold reads NOTE (tree.json bar)",
+          read("sc_grass_regrows", no + 'GROUNDS: BAR "drawn bright green, never ash-dusted"') == "NOTE")
+    check("rows.py: a BAR quote the bar holds stays FAIL",
+          read("sc_grass_regrows", no + 'GROUNDS: BAR "has largely grown back within about a week"') == "FAIL")
+    check("rows.py: a BAR quote the bar does not hold reads NOTE (record.json bar)",
+          read("sc_smoke_weather_chokes", no + 'GROUNDS: BAR "drawn bright green, never ash-dusted"') == "NOTE")
+    check("rows.py: with no bar text found a BAR NO reads NOTE, never FAIL",
+          read("P_mapgen_log", no + 'GROUNDS: BAR "drawn bright green, never ash-dusted"') == "NOTE")
+    check("rows.py: a PLAYER NO still stands with no bar text",
+          read("P_mapgen_log", no + "GROUNDS: PLAYER pink squares cover the whole patch of grass") == "FAIL")
+
+
 def main():
     t_a_groundless_no_is_a_note()
     t_a_bar_no_quotes_the_bar()
@@ -223,6 +254,7 @@ def main():
     t_a_free_text_no_needs_a_grounds_line()
     t_the_walk_look_standard_stands()
     t_the_rule_is_in_the_judges_prompt()
+    t_a_visits_rows_check_a_bar_quote_against_the_bar()
     print("selftest_refusal_grounds: %s" % ("FAIL %d: %s" % (len(FAILS), ", ".join(FAILS)) if FAILS else "PASS"))
     return 1 if FAILS else 0
 
