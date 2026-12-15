@@ -103,6 +103,8 @@ class Preparation(unittest.TestCase):
         with self.transport(visit_driver):
             visited=L.R.visit(visit_driver,visit_driver.spec,'fp1',prior)
         self.assertEqual(visited['state'],'COMPLETE')
+        first_read = next(i for i, call in enumerate(self.calls) if call[0] == 'read')
+        self.assertIn(('load', prior['save']), self.calls[:first_read])
         self.assertNotIn('prepare',self.calls);self.assertNotIn('build',self.calls)
         self.assertEqual(visited['scenes']['one']['readings']['bar']['evidence'],{'native':'original proof'})
         self.assertEqual(prior,before)
