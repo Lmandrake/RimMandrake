@@ -202,8 +202,16 @@ def t_wait_returns_the_moment_a_game_is_free():
     holders = [hold(bx, "a"), hold(bx, "b")]
     w = sleeper()
     p = spawn(bx, w, "wait", "--any", "--machine", "archmagi", "--for", "wait test", "--poll", "1")
-    ok = until(lambda: tickets(bx.b))
-    check(ok, "a waiter leaves a ticket beside the lock of each game it wants", (tickets(bx.a), tickets(bx.b)))
+
+    def waiter_has_ticket(path):
+        names = tickets(path)
+        if len(names) != 1 or not names[0].endswith(".json"):
+            return False
+        with open(os.path.join(path + ".queue", names[0]), encoding="utf-8") as f:
+            return json.load(f).get("identity", {}).get("pid") == p.pid
+
+    ok = until(lambda: waiter_has_ticket(bx.a) and waiter_has_ticket(bx.b))
+    check(ok, "each wanted game has exactly one ticket naming the wait process", (tickets(bx.a), tickets(bx.b)))
     time.sleep(3)
     check(p.poll() is None, "wait does not return while every game is held, and has no time limit of its own")
     t0 = time.time()
