@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797370653.3392773,
+ "last_act_at": 1797371761.5035944,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -25,12 +25,12 @@
    "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   "ColdStorage": {
-   "act": "ct_001118",
-   "at_pacific": "2026-12-15 08:43:27 AM PST",
+   "act": "ct_001172",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
    "control": true,
    "date": "2026-12-15",
    "mod": "ColdStorage",
-   "said": "needs interactive design pass with user; no end written"
+   "said": "the mod needs an interactive design pass with the user before any build (his words of 8:43 AM PST 2026-12-15); a lift at the one-day default would start work on an undesigned mod"
   },
   "Contagion": {
    "act": "ct_001009",
@@ -41,12 +41,12 @@
    "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   "ExplosiveKnockback": {
-   "act": "ct_001032",
-   "at_pacific": "2026-12-14 11:13:02 AM PST",
+   "act": "ct_001171",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
    "control": true,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "mod": "ExplosiveKnockback",
-   "said": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
   "FeverWood": {
    "act": "ct_001010",
@@ -57,12 +57,12 @@
    "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   "FlowWorks": {
-   "act": "ct_001029",
-   "at_pacific": "2026-12-14 11:13:00 AM PST",
+   "act": "ct_001166",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
    "control": true,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "mod": "FlowWorks",
-   "said": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
   "GelatinousSlime": {
    "act": "ct_001011",
@@ -73,44 +73,44 @@
    "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   "GimmeSomeSlack": {
-   "act": "ct_001031",
-   "at_pacific": "2026-12-14 11:13:01 AM PST",
+   "act": "ct_001167",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
    "control": true,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "mod": "GimmeSomeSlack",
-   "said": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
   "Ignition": {
-   "act": "ct_001030",
-   "at_pacific": "2026-12-14 11:13:00 AM PST",
+   "act": "ct_001168",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
    "control": true,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "mod": "Ignition",
-   "said": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
   "LeaningScrub": {
-   "act": "ct_001027",
-   "at_pacific": "2026-12-14 11:12:58 AM PST",
+   "act": "ct_001169",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
    "control": true,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "mod": "LeaningScrub",
-   "said": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
   "MachineLooks": {
-   "act": "ct_001119",
-   "at_pacific": "2026-12-15 08:43:27 AM PST",
+   "act": "ct_001173",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
    "control": true,
    "date": "2026-12-15",
    "mod": "MachineLooks",
-   "said": "needs interactive design pass with user; no end written"
+   "said": "the mod needs an interactive design pass with the user before any build (his words of 8:43 AM PST 2026-12-15); a lift at the one-day default would start work on an undesigned mod"
   },
   "Pyrelands": {
-   "act": "ct_001026",
-   "at_pacific": "2026-12-14 11:12:58 AM PST",
+   "act": "ct_001170",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
    "control": true,
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "mod": "Pyrelands",
-   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; on again by his word or the Conductor's after that sitting"
+   "said": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
   "PyrelandsMechanics": {
    "act": "ct_000028",
@@ -137,10 +137,10 @@
    "store": true
   }
  },
- "rev": 1165,
+ "rev": 1173,
  "schema": 1,
- "sent_at": 1797370882.8765185,
- "sent_at_utc": "2026-12-15T21:41:22Z",
+ "sent_at": 1797371783.3613288,
+ "sent_at_utc": "2026-12-15T21:56:23Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -918,15 +918,15 @@
    "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   {
-   "act": "ct_001118",
-   "at_pacific": "2026-12-15 08:43:27 AM PST",
+   "act": "ct_001172",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
    "date": "2026-12-15",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on ColdStorage\", \"why\": \"the mod needs an interactive design pass with the user (his words of 8:43 AM PST 2026-12-15)\", \"expected_end\": \"not stated\", \"expected_end_at\": null, \"ages_out_at\": 1797453157.052173, \"started_at\": 1797366757.052173, \"stated_by\": \"user\", \"owner_words\": \"Cold storage: update to \\\"needs interactive design pass with user\\\" and leave no end written. Machine Looks: \\\"needs interactive design pass with user\\\" and no end.\", \"targets\": [\"mod:ColdStorage\"], \"missing\": [\"ages_out\", \"expected_end\"], \"migrated\": true}}",
+   "extra": "{\"standing\": {\"rule\": \"his card answer of 1:54 PM PST 2026-12-15: hold until the interactive design pass with him is done\"}}",
    "layer": "control",
-   "said": "Cold storage: update to \"needs interactive design pass with user\" and leave no end written. Machine Looks: \"needs interactive design pass with user\" and no end.",
+   "said": "card, 1:54 PM PST 2026-12-15, question: What should happen to the stop on Cold Storage and Machine Looks? His answer: Hold until design pass (Recommended)",
    "scope": "mod:ColdStorage",
-   "until": 1797453157.052173,
-   "why": "needs interactive design pass with user; no end written"
+   "until": null,
+   "why": "the mod needs an interactive design pass with the user before any build (his words of 8:43 AM PST 2026-12-15); a lift at the one-day default would start work on an undesigned mod"
   },
   {
    "act": "ct_001009",
@@ -940,15 +940,15 @@
    "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   {
-   "act": "ct_001032",
-   "at_pacific": "2026-12-14 11:13:02 AM PST",
-   "date": "2026-12-14",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on ExplosiveKnockback (builder, judge, live driver, fixer)\", \"why\": \"the unfinished mods stop until the step-through sitting finds why their live tests fail (his order of 11:12 AM PST 2026-12-14)\", \"expected_end\": \"the step-through sitting finds why the live tests fail; on again by his word or the Conductor's after that sitting\", \"expected_end_at\": null, \"ages_out_at\": 1797453157.052173, \"started_at\": 1797366757.052173, \"stated_by\": \"user\", \"owner_words\": \"please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.\", \"targets\": [\"mod:ExplosiveKnockback\"], \"missing\": [\"ages_out\"], \"migrated\": true}}",
+   "act": "ct_001171",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
+   "date": "2026-12-15",
+   "extra": "{\"temporary_stop\": {\"what\": \"every new start by program on the mod (builder, judge, live driver, fixer); work the Conductor orders by hand still runs\", \"why\": \"his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod\", \"expected_end\": \"the Conductor lifts each mod when its saved test maps stand and its live tests read cleanly, and tells him after\", \"expected_end_at\": null, \"ages_out_at\": 1797976561.2940984, \"started_at\": 1797371761.2940984, \"stated_by\": \"user\", \"owner_words\": \"card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)\", \"targets\": [\"mod:FlowWorks\", \"mod:GimmeSomeSlack\", \"mod:Ignition\", \"mod:LeaningScrub\", \"mod:Pyrelands\", \"mod:ExplosiveKnockback\"], \"missing\": []}}",
    "layer": "control",
-   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
+   "said": "card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)",
    "scope": "mod:ExplosiveKnockback",
-   "until": 1797453157.052173,
-   "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+   "until": 1797976561.2940984,
+   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
   {
    "act": "ct_001010",
@@ -962,15 +962,15 @@
    "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   {
-   "act": "ct_001029",
-   "at_pacific": "2026-12-14 11:13:00 AM PST",
-   "date": "2026-12-14",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on FlowWorks (builder, judge, live driver, fixer)\", \"why\": \"the unfinished mods stop until the step-through sitting finds why their live tests fail (his order of 11:12 AM PST 2026-12-14)\", \"expected_end\": \"the step-through sitting finds why the live tests fail; on again by his word or the Conductor's after that sitting\", \"expected_end_at\": null, \"ages_out_at\": 1797453157.052173, \"started_at\": 1797366757.052173, \"stated_by\": \"user\", \"owner_words\": \"please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.\", \"targets\": [\"mod:FlowWorks\"], \"missing\": [\"ages_out\"], \"migrated\": true}}",
+   "act": "ct_001166",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
+   "date": "2026-12-15",
+   "extra": "{\"temporary_stop\": {\"what\": \"every new start by program on the mod (builder, judge, live driver, fixer); work the Conductor orders by hand still runs\", \"why\": \"his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod\", \"expected_end\": \"the Conductor lifts each mod when its saved test maps stand and its live tests read cleanly, and tells him after\", \"expected_end_at\": null, \"ages_out_at\": 1797976561.2940984, \"started_at\": 1797371761.2940984, \"stated_by\": \"user\", \"owner_words\": \"card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)\", \"targets\": [\"mod:FlowWorks\", \"mod:GimmeSomeSlack\", \"mod:Ignition\", \"mod:LeaningScrub\", \"mod:Pyrelands\", \"mod:ExplosiveKnockback\"], \"missing\": []}}",
    "layer": "control",
-   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
+   "said": "card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)",
    "scope": "mod:FlowWorks",
-   "until": 1797453157.052173,
-   "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
+   "until": 1797976561.2940984,
+   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
   {
    "act": "ct_001011",
@@ -984,59 +984,59 @@
    "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   {
-   "act": "ct_001031",
-   "at_pacific": "2026-12-14 11:13:01 AM PST",
-   "date": "2026-12-14",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on GimmeSomeSlack (builder, judge, live driver, fixer)\", \"why\": \"the unfinished mods stop until the step-through sitting finds why their live tests fail (his order of 11:12 AM PST 2026-12-14)\", \"expected_end\": \"the step-through sitting finds why the live tests fail; on again by his word or the Conductor's after that sitting\", \"expected_end_at\": null, \"ages_out_at\": 1797453157.052173, \"started_at\": 1797366757.052173, \"stated_by\": \"user\", \"owner_words\": \"please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.\", \"targets\": [\"mod:GimmeSomeSlack\"], \"missing\": [\"ages_out\"], \"migrated\": true}}",
-   "layer": "control",
-   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
-   "scope": "mod:GimmeSomeSlack",
-   "until": 1797453157.052173,
-   "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
-  },
-  {
-   "act": "ct_001030",
-   "at_pacific": "2026-12-14 11:13:00 AM PST",
-   "date": "2026-12-14",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on Ignition (builder, judge, live driver, fixer)\", \"why\": \"the unfinished mods stop until the step-through sitting finds why their live tests fail (his order of 11:12 AM PST 2026-12-14)\", \"expected_end\": \"the step-through sitting finds why the live tests fail; on again by his word or the Conductor's after that sitting\", \"expected_end_at\": null, \"ages_out_at\": 1797453157.052173, \"started_at\": 1797366757.052173, \"stated_by\": \"user\", \"owner_words\": \"please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.\", \"targets\": [\"mod:Ignition\"], \"missing\": [\"ages_out\"], \"migrated\": true}}",
-   "layer": "control",
-   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
-   "scope": "mod:Ignition",
-   "until": 1797453157.052173,
-   "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
-  },
-  {
-   "act": "ct_001027",
-   "at_pacific": "2026-12-14 11:12:58 AM PST",
-   "date": "2026-12-14",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on LeaningScrub (builder, judge, live driver, fixer)\", \"why\": \"the unfinished mods stop until the step-through sitting finds why their live tests fail (his order of 11:12 AM PST 2026-12-14)\", \"expected_end\": \"the step-through sitting finds why the live tests fail; on again by his word or the Conductor's after that sitting\", \"expected_end_at\": null, \"ages_out_at\": 1797453157.052173, \"started_at\": 1797366757.052173, \"stated_by\": \"user\", \"owner_words\": \"please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.\", \"targets\": [\"mod:LeaningScrub\"], \"missing\": [\"ages_out\"], \"migrated\": true}}",
-   "layer": "control",
-   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
-   "scope": "mod:LeaningScrub",
-   "until": 1797453157.052173,
-   "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
-  },
-  {
-   "act": "ct_001119",
-   "at_pacific": "2026-12-15 08:43:27 AM PST",
+   "act": "ct_001167",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
    "date": "2026-12-15",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on MachineLooks\", \"why\": \"the mod needs an interactive design pass with the user (his words of 8:43 AM PST 2026-12-15)\", \"expected_end\": \"not stated\", \"expected_end_at\": null, \"ages_out_at\": 1797453157.052173, \"started_at\": 1797366757.052173, \"stated_by\": \"user\", \"owner_words\": \"Cold storage: update to \\\"needs interactive design pass with user\\\" and leave no end written. Machine Looks: \\\"needs interactive design pass with user\\\" and no end.\", \"targets\": [\"mod:MachineLooks\"], \"missing\": [\"ages_out\", \"expected_end\"], \"migrated\": true}}",
+   "extra": "{\"temporary_stop\": {\"what\": \"every new start by program on the mod (builder, judge, live driver, fixer); work the Conductor orders by hand still runs\", \"why\": \"his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod\", \"expected_end\": \"the Conductor lifts each mod when its saved test maps stand and its live tests read cleanly, and tells him after\", \"expected_end_at\": null, \"ages_out_at\": 1797976561.2940984, \"started_at\": 1797371761.2940984, \"stated_by\": \"user\", \"owner_words\": \"card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)\", \"targets\": [\"mod:FlowWorks\", \"mod:GimmeSomeSlack\", \"mod:Ignition\", \"mod:LeaningScrub\", \"mod:Pyrelands\", \"mod:ExplosiveKnockback\"], \"missing\": []}}",
    "layer": "control",
-   "said": "Cold storage: update to \"needs interactive design pass with user\" and leave no end written. Machine Looks: \"needs interactive design pass with user\" and no end.",
-   "scope": "mod:MachineLooks",
-   "until": 1797453157.052173,
-   "why": "needs interactive design pass with user; no end written"
+   "said": "card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)",
+   "scope": "mod:GimmeSomeSlack",
+   "until": 1797976561.2940984,
+   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
   {
-   "act": "ct_001026",
-   "at_pacific": "2026-12-14 11:12:58 AM PST",
-   "date": "2026-12-14",
-   "extra": "{\"temporary_stop\": {\"what\": \"every new start on Pyrelands (builder, judge, live driver, fixer)\", \"why\": \"the unfinished mods stop until the step-through sitting finds why their live tests fail (his order of 11:12 AM PST 2026-12-14)\", \"expected_end\": \"the step-through sitting finds why the live tests fail; on again by his word or the Conductor's after that sitting\", \"expected_end_at\": null, \"ages_out_at\": 1797453157.052173, \"started_at\": 1797366757.052173, \"stated_by\": \"user\", \"owner_words\": \"please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.\", \"targets\": [\"mod:Pyrelands\"], \"missing\": [\"ages_out\"], \"migrated\": true}}",
+   "act": "ct_001168",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
+   "date": "2026-12-15",
+   "extra": "{\"temporary_stop\": {\"what\": \"every new start by program on the mod (builder, judge, live driver, fixer); work the Conductor orders by hand still runs\", \"why\": \"his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod\", \"expected_end\": \"the Conductor lifts each mod when its saved test maps stand and its live tests read cleanly, and tells him after\", \"expected_end_at\": null, \"ages_out_at\": 1797976561.2940984, \"started_at\": 1797371761.2940984, \"stated_by\": \"user\", \"owner_words\": \"card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)\", \"targets\": [\"mod:FlowWorks\", \"mod:GimmeSomeSlack\", \"mod:Ignition\", \"mod:LeaningScrub\", \"mod:Pyrelands\", \"mod:ExplosiveKnockback\"], \"missing\": []}}",
    "layer": "control",
-   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
+   "said": "card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)",
+   "scope": "mod:Ignition",
+   "until": 1797976561.2940984,
+   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
+  },
+  {
+   "act": "ct_001169",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
+   "date": "2026-12-15",
+   "extra": "{\"temporary_stop\": {\"what\": \"every new start by program on the mod (builder, judge, live driver, fixer); work the Conductor orders by hand still runs\", \"why\": \"his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod\", \"expected_end\": \"the Conductor lifts each mod when its saved test maps stand and its live tests read cleanly, and tells him after\", \"expected_end_at\": null, \"ages_out_at\": 1797976561.2940984, \"started_at\": 1797371761.2940984, \"stated_by\": \"user\", \"owner_words\": \"card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)\", \"targets\": [\"mod:FlowWorks\", \"mod:GimmeSomeSlack\", \"mod:Ignition\", \"mod:LeaningScrub\", \"mod:Pyrelands\", \"mod:ExplosiveKnockback\"], \"missing\": []}}",
+   "layer": "control",
+   "said": "card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)",
+   "scope": "mod:LeaningScrub",
+   "until": 1797976561.2940984,
+   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
+  },
+  {
+   "act": "ct_001173",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
+   "date": "2026-12-15",
+   "extra": "{\"standing\": {\"rule\": \"his card answer of 1:54 PM PST 2026-12-15: hold until the interactive design pass with him is done\"}}",
+   "layer": "control",
+   "said": "card, 1:54 PM PST 2026-12-15, question: What should happen to the stop on Cold Storage and Machine Looks? His answer: Hold until design pass (Recommended)",
+   "scope": "mod:MachineLooks",
+   "until": null,
+   "why": "the mod needs an interactive design pass with the user before any build (his words of 8:43 AM PST 2026-12-15); a lift at the one-day default would start work on an undesigned mod"
+  },
+  {
+   "act": "ct_001170",
+   "at_pacific": "2026-12-15 01:56:01 PM PST",
+   "date": "2026-12-15",
+   "extra": "{\"temporary_stop\": {\"what\": \"every new start by program on the mod (builder, judge, live driver, fixer); work the Conductor orders by hand still runs\", \"why\": \"his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod\", \"expected_end\": \"the Conductor lifts each mod when its saved test maps stand and its live tests read cleanly, and tells him after\", \"expected_end_at\": null, \"ages_out_at\": 1797976561.2940984, \"started_at\": 1797371761.2940984, \"stated_by\": \"user\", \"owner_words\": \"card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)\", \"targets\": [\"mod:FlowWorks\", \"mod:GimmeSomeSlack\", \"mod:Ignition\", \"mod:LeaningScrub\", \"mod:Pyrelands\", \"mod:ExplosiveKnockback\"], \"missing\": []}}",
+   "layer": "control",
+   "said": "card, 1:54 PM PST 2026-12-15, question: When should the stop on these six mods end? His answer: I end it per mod (Recommended)",
    "scope": "mod:Pyrelands",
-   "until": 1797453157.052173,
-   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; on again by his word or the Conductor's after that sitting"
+   "until": 1797976561.2940984,
+   "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; by his card answer of 1:54 PM PST 2026-12-15 the Conductor ends the stop per mod"
   },
   {
    "act": "ct_000028",
