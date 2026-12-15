@@ -104,7 +104,30 @@
           "who": "BENCH"
         }
       ],
-      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/DirectSun/RM_Range_DirectSun.rws"
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/DirectSun/RM_Range_DirectSun.rws",
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:23:26-08:00",
+        "sha256": "1d4621b63d62bee559ec5e19b4c9968ea2585534ba73ff1bd3a27b60cacba5a0"
+      }
     }
   ]
 }
