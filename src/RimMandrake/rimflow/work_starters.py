@@ -280,6 +280,8 @@ NOT_STARTERS = {
     "Utils/northstar_driver/live_session.py": "a tool that a live driver run or a person runs to bring a game up for its "
                                               "own session; a starter on this list started that run",
     "Utils/run_selftests.py": "it runs tests in a memory scope for its caller (./publish, a person, the nightly)",
+    "Utils/scene_sitting_run.py": "a sitting tool that a person or a live run runs over a manifest of scenes; it "
+                                  "launches only its own game again after that game stopped answering mid-manifest",
     "Utils/scratch_reap.py": "it starts the scratch reap under disk pressure (maintenance)",
     "Utils/testq/steward.py::restart_tick": "it restarts the test lane's own tick unit after a fault: a repair, no new job",
     "Utils/timers_guard.py": "it pauses and restarts timers on an order; it is a guard of the timers",

@@ -6,6 +6,7 @@ boundary.md); they are not recorded. A fake proves what the Python does, never w
 import copy
 import json
 import os
+import tempfile
 from types import SimpleNamespace
 
 from scene_core import CallFailed, Fault, ReplyLost
@@ -441,6 +442,11 @@ class FakeWorld(object):
     """Everything outside the library, in memory."""
 
     def __init__(self, game=None, repo=None):
+        # Danger guarded: scene._site_reading reads the quiet-reading journal of its game's port, and that journal lies on
+        # the shared disk (site_watch.journal_dir). A fake world read a live ArchBig run's refused readings and turned
+        # selftest_scene_conversion COULD NOT LOOK on the tip check (2026-12-15). A fake world gets a journal of its own.
+        if not os.environ.get("RM_SITE_WATCH_DIR"):
+            os.environ["RM_SITE_WATCH_DIR"] = tempfile.mkdtemp(prefix="fake_site_watch_")
         self.games = {"b": game or FakeGame()}
         self.lock, self.lock_code, self.released = None, 0, 0
         self.files, self.t, self.dead = {}, 0.0, False

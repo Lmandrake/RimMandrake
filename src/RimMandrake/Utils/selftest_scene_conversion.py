@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Selftest of RIMMANDRAKE_CONVERT_THREE_SCENES_SHOW_IF_TEN_NAMES_HELP: three real scenes on the scene library 0.3.0, against the
-fake game (scene_fake.py) and kept traces. No game, no bridge. 21 checks; `--mutants` plants the four wrong codes of the ticket
+fake game (scene_fake.py) and kept traces. No game, no bridge. 22 checks; `--mutants` plants the four wrong codes of the ticket
 and shows that each turns a check red.
 
 The replies of the new hands are made from their wire pages, not recorded in a game. The two moat traces are made from the hits
@@ -561,7 +561,37 @@ def t_the_camera_goes_to_the_staged_site():
         must(not blind and noted, "a jump that %s: could-not-look %s, notes %s" % (how, blind, noted))
 
 
-CHECKS = [t_the_camera_goes_to_the_staged_site, t_every_staging_verb_refuses_a_cut_def, t_a_job_to_a_cell_alone_reaches_the_game_as_its_first_target, t_moat_imports_only_scene, t_storeroom_imports_only_scene, t_wall_lamps_imports_only_scene,
+def t_a_fake_world_never_reads_a_real_games_journal():
+    """A fake world reads no quiet-reading journal of a real game. The journal of a game's port lies on the shared disk
+    (rmpaths scratch/site_watch); on 2026-12-15 a live run on ArchBig journalled readings that the companion refused
+    (RUN_ACTIVE), and this test read them for its fake ArchBig and went COULD NOT LOOK on the tip check. Here a "live"
+    journal holds such a refused reading; a lamp run on a fake world must still judge SUCCESS."""
+    import rmpaths
+    import site_watch
+    live = tempfile.mkdtemp(prefix="live_", dir=TMP)
+    saved_env, saved_rm = os.environ.pop("RM_SITE_WATCH_DIR", None), rmpaths.rm_str
+    rmpaths.rm_str = lambda name, *parts: os.path.join(live, name, *parts)
+    try:
+        W = lamp_world()
+        refused = {"at": 4102444800.0, "trigger": "jawa/run_until", "source": "fallback", "maps": [],
+                   "unread": ["the fallback census: ValueError: REFUSED: RUN_ACTIVE. Run S78_r30 is live"]}
+        path = os.path.join(live, "scratch", "site_watch", "port_%d.jsonl" % site_watch.port_of("ArchBig"))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(json.dumps(refused) + "\n")
+        must(not site_watch.journal_dir().startswith(live), "a fake world reads the real journal at %s" % site_watch.journal_dir())
+        folder, _text = play(SCENES["wall_lamps"], W)
+        got = judged(folder).outcome
+        must(got == "SUCCESS", "a live game's refused reading reached the fake run: %s" % got)
+    finally:
+        rmpaths.rm_str = saved_rm
+        if saved_env is None:
+            os.environ.pop("RM_SITE_WATCH_DIR", None)
+        else:
+            os.environ["RM_SITE_WATCH_DIR"] = saved_env
+
+
+CHECKS = [t_a_fake_world_never_reads_a_real_games_journal, t_the_camera_goes_to_the_staged_site, t_every_staging_verb_refuses_a_cut_def, t_a_job_to_a_cell_alone_reaches_the_game_as_its_first_target, t_moat_imports_only_scene, t_storeroom_imports_only_scene, t_wall_lamps_imports_only_scene,
           t_moat_plays_to_its_end, t_storeroom_plays_to_its_end, t_wall_lamps_plays_to_its_end,
           t_contract_refuses_success_with_no_exposure, t_contract_refuses_kind_b_with_no_budget,
           t_contract_refuses_a_tap_that_is_not_built, t_contract_makes_no_bridge_call_and_is_checked_before_the_load,
@@ -678,7 +708,7 @@ def main(argv):
     finally:
         shutil.rmtree(TMP, ignore_errors=True)
     print("scene conversion: %d of %d checks passed" % (good, len(CHECKS)))
-    return 0 if good == len(CHECKS) == 21 else 1
+    return 0 if good == len(CHECKS) == 22 else 1
 
 
 if __name__ == "__main__":
