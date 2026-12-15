@@ -164,13 +164,16 @@ def alarm(subject, why, now=None, family=None, detail=None):
 
 
 def clear(subject, why, now=None, by=None):
-    """A release: the row closes (kept, with its history), so the next trip tells again. -> the row or None."""
+    """A release: the row closes (kept, with its history), so the next trip tells again. -> the row or None. A row that
+    is already closed is returned as it is, with no write."""
     now = time.time() if now is None else now
     path = alarms_path()
     rows = _read(path)
     row = rows.get(subject)
     if not isinstance(row, dict):
         return None
+    if not row.get("open"):     # already closed: a repeat release adds nothing (a watch clears every tick)
+        return row
     row.update(open=False)
     rel = {"at": iso(now), "why": str(why)}
     if by:

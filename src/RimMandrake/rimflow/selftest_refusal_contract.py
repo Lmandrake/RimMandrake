@@ -366,6 +366,24 @@ def told_stays_in_test_dir(root):
           row.get("told_error"), (os.listdir(iso) if os.path.isdir(iso) else "no dir", row.get("told_error")))
 
 
+def clear_of_closed_row_writes_nothing(root):
+    """A release of a row that is already closed adds nothing and does not rewrite the file. Measured 2026-12-15: the
+    calibration watch cleared every CALIBRATED family each minute, so closed rows held thousands of identical releases
+    (set_down_judge 6336) and alarms.json reached 3.0 MB, rewritten on the D: drive at every tick."""
+    RC.alarm("calibration:test_closed", "FAILED", now=1794400000)
+    RC.clear("calibration:test_closed", "reads CALIBRATED", now=1794400060, by="watch")
+    path = RC.alarms_path()
+    before, mtime = open(path).read(), os.stat(path).st_mtime_ns
+    row = RC.clear("calibration:test_closed", "reads CALIBRATED", now=1794400120, by="watch")
+    check("a second release of a closed row appends no release and leaves the file as it was",
+          open(path).read() == before and os.stat(path).st_mtime_ns == mtime and len(row["releases"]) == 1
+          and row["open"] is False, row)
+    RC.alarm("calibration:test_closed", "FAILED again", now=1794400180)
+    row = RC.clear("calibration:test_closed", "reads CALIBRATED", now=1794400240, by="watch")
+    check("a release after a fresh trip is still recorded", len(row["releases"]) == 2 and row["open"] is False, row)
+    check("a release of a subject with no row returns None", RC.clear("calibration:no_such", "x") is None)
+
+
 def main():
     env = {k: os.environ.get(k) for k in ("RM_REFUSAL_DIR", "RM_OPS_WATCH_DIR", "RM_DISPATCHER_STATE",
                                           "RM_JUDGE_CALIBRATION", "RM_CALIBRATION_ROOT")}
@@ -392,6 +410,7 @@ def main():
             release_cli(root)
             advance_tuning(root)
             told_stays_in_test_dir(root)
+            clear_of_closed_row_writes_nothing(root)
     finally:
         for k, v in env.items():
             if v is None:
