@@ -21,6 +21,11 @@ sys.path.insert(0, HERE)
 import detached_helper as DH  # noqa: E402
 import machine_line as ML  # noqa: E402
 import run_host  # noqa: E402
+import hand_queue as HQ  # noqa: E402
+
+# the hold is tested here on a machine where no tick drains the hand queue, so a held launch stays a refusal (exit 2);
+# where a drain runs, the held launch is queued instead (selftest_hand_queue.py, design/specs/2026-12-15-hand-launch-queue)
+HQ.DRAINER_CHECK = lambda: (False, "no drainer in this selftest")
 
 FAILS = []
 FIXTURE = Path(__file__).resolve().parent / "fixtures/settings/rimflow/list_dispatch.json"

@@ -1,0 +1,73 @@
+# Hand launch queue: a hand launch refused for machine load or full slots waits, and the dispatcher starts it
+
+Version 0.1.0.
+
+Code: `src/RimMandrake/rimflow/hand_queue.py` (the queue and its drain), `src/RimMandrake/rimflow/detached_helper.py`
+(`capacity_queue`, `forget_queued`, `main`'s two refusals for room), `src/RimMandrake/rimflow/list_dispatch.py`
+(`drain_hand_queue`, called by `main` before an applied tick). Tests: `src/RimMandrake/rimflow/selftest_hand_queue.py`.
+Line: `RIMMANDRAKE_ROUTER_DISPATCHER_FORM_ERROR_A_HAND_LAUNCH`.
+
+Why: on 2026-12-15 `detached_helper.py launch` refused four of the Conductor's hand launches (7:14, 7:33 and 8:28 AM
+and one more) with "wait for a Claude host with room: SteveDesktop: no free Claude slots; Archmagi: 1.27 per CPU (load
+17.73, 14 CPUs) is at or over the machine's line of 17.5 (1.25 per core)". The launcher kept nothing, so the Conductor
+had to retry each one by hand. The owner's order is to let the Router/Dispatcher handle machine load.
+
+## The rule
+
+A hand launch (no `--by-program`) is refused for room when the work router's wait names, for some machine, a full
+Claude slot count or a load line, or when this machine's own hand load hold (`machine_line.hand_hold`) holds it. Such a
+launch is kept in the hand queue (`<dispatcher state>/hand_queue/`, one JSON entry and one brief file each) with its
+argv, its brief as given and the principal's environment (`RM_ROLE_UNIT`, `RIMFLOW_SEAT`, `AGENT_SEAT`,
+`RM_PICKED_ACCOUNT`), and the launch exits 3 with a `QUEUED:` line that names the entry. Nothing is written to the
+ledger: a direct line opens only when its launch starts.
+
+Each applied `list_dispatch.py tick --apply` (rm-list-dispatch.timer) first drains the queue: it runs each entry's
+launch again, oldest first. A start (exit 0) takes the entry out and writes one `QUEUED LAUNCH STARTED` line in the
+Conductor log. A launch that still waits for room (exit 3) stays, and no later entry is tried in that drain: first
+come, first served. Any other refusal (an account line, a pause, a hold, a closed item) takes the entry out with one
+`QUEUED LAUNCH DROPPED` line that names the refusal, since room does not end it. A replay that raises or hangs keeps
+the entry and stops the drain; the next tick tries again.
+
+A refusal that room does not end (an account at its line, a pause, a blind boundary, a hold) is not queued and reads
+as before. A program's launch is never queued: its program retries it. On a machine where the drain's timer is not
+active (`systemctl --user is-active rm-list-dispatch.timer`), nothing is queued and the refusal says so.
+
+Offline simulation: yes. The test runs the real `detached_helper.main` with the router, the load reader, the ledger
+reader and `launch()` stood in, and the real drain with its runner calling that main in the same process.
+
+## ACCEPTS
+
+- `hand_queue.DRAINER_CHECK`: a test's stand-in for `drainer_running` (-> (bool, why)).
+- `RM_HAND_QUEUE_DIR`: the queue's folder (a test); default `<RM_DISPATCHER_STATE>/hand_queue`.
+- `hand_queue.drain(runner=...)`: the runner of each replayed launch.
+
+## DOES NOT SURVIVE (not handled)
+
+- **a-head-that-waits-for-one-machine-holds-the-rest.** First come, first served is strict: an oldest entry that only
+  one full machine can take holds back later entries that another machine could start.
+- **a-launch-started-on-another-machine.** A hand launch on SteveDesktop that starts there does not take an Archmagi
+  queue entry out; the drain meets ONE LIVE RUN PER ITEM and drops the entry with its line.
+- **the-ticks-ten-minutes.** The drain runs at the list tick's cadence (its timer, 10 minutes), not the moment the load
+  falls.
+
+## PROMISES (each one is owed a test of the same name)
+
+- **a-capacity-refused-hand-launch-is-queued.** A router wait that names full slots or a load line queues the launch
+  (exit 3), starts nothing, keeps the brief whole in its own file, and names the entry in its output.
+- **the-load-hold-is-queued.** This machine's own load hold queues the launch the same way.
+- **other-refusals-are-not-queued.** An account line, a pause and a blind boundary stay refusals (exit 2), queued nowhere.
+- **a-programs-launch-is-not-queued.** A `--by-program` launch keeps its refusal.
+- **no-drainer-no-queue.** Where no drain runs, the refusal stands and says why.
+- **a-queued-launch-starts-when-the-load-drops.** While the router still waits, a drain leaves the entry and starts
+  nothing; once it routes, the drain starts the launch with its queued brief and model, takes the entry out and
+  writes one Conductor log line; a second drain starts nothing more. The replay runs with the launcher's principal
+  environment, never the tick's own `RM_ROLE_UNIT`, so the Conductor's launch stays the Conductor's.
+- **first-come-first-served.** While the oldest entry waits, no later one is tried; with room they start oldest first.
+- **a-refusal-of-another-kind-drops-the-entry-with-a-line.** A replay refused for a reason that room does not end takes
+  the entry out with one Conductor log line each.
+- **one-entry-per-item.** A second launch of a queued item replaces its entry and keeps its place; a launch of the
+  item that starts another way takes its entry out.
+- **a-relaunch-from-the-queue-adds-no-entry.** A launch the drain runs that still waits exits 3 and writes no entry.
+- **capacity-reading.** Load and slot waits read as room; account, pause and other refusals do not.
+- **the-list-tick-drains-first.** An applied list tick drains before its own starts; a dry tick and a run-now
+  (`--only`) do not drain; a drain that raises is said and the lane tick goes on.

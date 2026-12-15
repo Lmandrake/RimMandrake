@@ -20,7 +20,8 @@ minute load averages is at or over the machine's line, `list_dispatch.json` `mac
 lane gate's own reading and line). The hold exits 2 and names its paths to pass: later, another machine (`--host`), or
 `--despite-load "<why>"`, which starts the run and keeps the reason and the reading on its run record. A `--host` launch
 passes the reason to the host's own launcher, which holds at the host's own line. A program's launch passed its own load
-gate and is never held here. A load that cannot be read is said, and the launch goes on.
+gate and is never held here. A load that cannot be read is said, and the launch goes on. Where the list tick's drain
+runs, a held hand launch is queued instead (exit 3) and started when the load falls: `design/specs/2026-12-15-hand-launch-queue/boundary.md`. The tests here run with no drain, so the hold exits 2.
 
 Offline simulation: yes. The test runs the real `detached_helper.main` with the load reader and `launch()` stood in.
 

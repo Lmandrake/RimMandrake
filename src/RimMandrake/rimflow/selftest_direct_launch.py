@@ -219,7 +219,8 @@ def t_a_refused_launch_writes_no_mark():
               "%s refuses the filed ticket before any mark or start" % reason, (rc, calls, out[-200:]))
     heavy = (lambda: {"cores": 2, "load1": 90.0, "load5": 90.0, "load15": 90.0})
     rc, out, calls, launched = _main(BASE + ["--direct", "fix the smoke sign"], load=heavy)
-    check(rc == 2 and not calls and not launched, "a load-line hold writes no line", (rc, calls, out[-200:]))
+    # held, or queued for the dispatcher where a drain runs (hand_queue.QUEUED_RC = 3): either way no line, no start
+    check(rc in (2, 3) and not calls and not launched, "a load-line hold writes no line", (rc, calls, out[-200:]))
     nocap = [a for a in BASE if a not in ("--budget-usd", "5")]
     rc, out, calls, launched = _main(nocap + ["--direct", "fix the smoke sign"])
     check(rc == 2 and not calls and not launched, "a launch with no spend cap writes no line", (rc, calls))

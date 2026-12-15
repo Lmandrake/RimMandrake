@@ -6632,6 +6632,19 @@ def _print(rd):
               % (rn.get("at_pac") or "-", ", ".join(rn.get("items") or [])))
 
 
+def drain_hand_queue(drain=None):
+    """The hand queue's drain, before the lane's own starts: the Conductor's hand launches refused for machine load or
+    full slots start here, oldest first, when a host has room (hand_queue.py; page
+    design/specs/2026-12-15-hand-launch-queue/boundary.md). A drain that raises is said and the lane tick goes on."""
+    try:
+        if drain is None:
+            import hand_queue
+            drain = hand_queue.drain
+        return drain()
+    except Exception as e:  # noqa: BLE001 - the lane's tick never stops for the hand queue
+        return "hand queue: DRAIN FAILED (%s: %s); the lane tick goes on" % (type(e).__name__, e)
+
+
 def main(argv=None):
     import ledger_index     # every read and fold of the ledger here is the machine's kept current state (equal to a
     ledger_index.share()    # whole read and fold; design/specs/2026-12-12-ledger-current-state/boundary.md)
@@ -6651,6 +6664,8 @@ def main(argv=None):
     c.add_argument("--why", required=True)
     o = ap.parse_args(argv)
     if o.cmd == "tick":
+        if o.apply and not o.only:
+            print(drain_hand_queue())
         _print(tick(load_cfg(), o.apply, only=o.only))
         return 0
     if o.cmd == "status":

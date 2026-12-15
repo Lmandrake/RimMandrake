@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-15-hand-launch-queue/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_hand_queue.py"
+}

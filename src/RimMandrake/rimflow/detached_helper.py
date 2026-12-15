@@ -4854,6 +4854,32 @@ def open_direct(args):
     return None, text, iid
 
 
+def capacity_queue(args, raw_argv, brief, text, env=None):
+    """-> (rc, text) for a hand launch refused with `text`. A refusal that room ends (machine load or full slots:
+    hand_queue.capacity_wait) of a hand launch (no --by-program) is kept in the hand queue with its brief and flags and
+    exits hand_queue.QUEUED_RC; the list-dispatch tick starts it when a host has room, first come first served, so the
+    Conductor never retries it by hand (owner 2026-12-15: "let the Router/Dispatcher handle machine load, you shouldn't
+    have to do that"). A launch the drain runs again (hand_queue.ENTRY_ENV) that still waits exits QUEUED_RC and adds no
+    entry. On a machine where no drain runs, the refusal stands with the reason. Any other refusal is unchanged (2).
+    Page: design/specs/2026-12-15-hand-launch-queue/boundary.md."""
+    import hand_queue as HQ
+    env = os.environ if env is None else env
+    if getattr(args, "by_program", None) or not HQ.capacity_wait(text):
+        return 2, text
+    if env.get(HQ.ENTRY_ENV):
+        return HQ.QUEUED_RC, "STILL WAITING (queued launch %s): %s" % (env[HQ.ENTRY_ENV], text)
+    ok, why = HQ.drainer_running()
+    if not ok:
+        return 2, "%s\nNOTE: not queued: no dispatcher drains the hand queue on this machine (%s)" % (text, why)
+    e, replaced, ahead = HQ.put(raw_argv, brief, args.item, args.direct, text, environ=env)
+    return HQ.QUEUED_RC, (
+        "QUEUED: kept as %s%s: %s\nThe list-dispatch tick (%s) starts it when a host has room, first come first served "
+        "(%d ahead of it), and writes one line in the Conductor log when it starts; nothing to retry. See it: "
+        "python3 src/RimMandrake/rimflow/hand_queue.py show; withdraw it: python3 src/RimMandrake/rimflow/hand_queue.py "
+        "drop %s --why \"<why>\"" % (e["id"], " (replaces the queued launch of %s; it keeps its place)" % e["key"]
+                                     if replaced else "", text, HQ.DRAINER_TIMER, ahead, e["id"]))
+
+
 HAND_ROUTER_FX = None      # a test's stand-in for router.binds / snapshot / holds / stops on hand launches
 
 
@@ -4935,6 +4961,20 @@ def route_hand_launch(args, env, *, model_stated=False, router_fx=None):
         why = (route or {}).get("why") if isinstance(route, dict) else "router returned no route"
         return {"ok": False, "why": str(why or "no open route"), "route": route}
     return {"ok": True, "route": route}
+
+
+def forget_queued(args, env=None):
+    """A hand launch that started takes its item's entry out of the hand queue (a launch past the hold with
+    --despite-load, say), or the drain would meet ONE LIVE RUN PER ITEM. A launch the drain runs is taken out by the
+    drain itself. -> a line to print, or ""."""
+    import hand_queue as HQ
+    if (os.environ if env is None else env).get(HQ.ENTRY_ENV):
+        return ""
+    try:
+        gone = HQ.forget(args.item, args.direct)
+    except OSError as e:
+        return "\nNOTE: the hand queue could not be read to take this item's queued launch out (%s)" % e
+    return "\nqueued launch %s taken out of the hand queue: this launch started" % ", ".join(gone) if gone else ""
 
 
 _SAID_LAUNCH = {}      # a launch with --said: its args, read after the launch to bind the entries (main)
@@ -5074,6 +5114,7 @@ def _main(argv=None):
         code = run_card_unit(rec, args.argv[1:])
         return 128 - code if code < 0 else code
     if args.cmd == "launch":
+        raw_argv = list(sys.argv[1:] if argv is None else argv)    # a launch refused for room is queued as given
         model_stated = args.model is not None
         if args.model is None:
             args.model = "sonnet"
@@ -5081,6 +5122,7 @@ def _main(argv=None):
         if args.brief_file:
             with open(args.brief_file, encoding="utf-8") as fh:
                 brief = fh.read()
+        brief_given = brief     # before --said's block: the queue's replay adds it again
         if args.said:       # his words, whole, at the top of the brief; an unknown key starts nothing
             import said as SAID
             try:
@@ -5169,8 +5211,9 @@ def _main(argv=None):
         routed = route_hand_launch(args, env, model_stated=model_stated)
         if routed is not None:
             if not routed["ok"]:
-                print("REFUSED: %s" % routed["why"])
-                return 2
+                rc_q, text_q = capacity_queue(args, raw_argv, brief_given, "REFUSED: %s" % routed["why"])
+                print(text_q)
+                return rc_q
             r_choice = routed["route"]
             if r_choice.get("model"):
                 args.model = r_choice["model"]
@@ -5209,7 +5252,7 @@ def _main(argv=None):
         elif budget < 0:
             rc, text = 2, "REFUSED: --budget-usd %g is negative (0 = no cap)" % budget
         elif held:
-            rc, text = 2, held
+            rc, text = capacity_queue(args, raw_argv, brief_given, held)
         elif (rc_open := open_now()) is not None:
             rc, text = rc_open, "nothing starts: the direct line is not open"
         else:
@@ -5249,6 +5292,8 @@ def _main(argv=None):
                 text = (first + "\n" if first else "") + carried + text
             if load_note:
                 text += "\n" + load_note
+            if rc == 0 and not args.by_program:
+                text += forget_queued(args)
             if rc == 0 and launch is OWN_LAUNCH:     # the writer reads the faults of the brief's new sentences; it refuses nothing
                 prose = prose_after(written, args.item, pre)
                 text += "\n" + prose if prose else ""

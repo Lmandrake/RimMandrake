@@ -2443,7 +2443,7 @@ def t_a_despite_load_launch_notes_the_item_in_the_ledger():
 
     # 4. Refused blank --despite-load: held -> no launch and no ledger note
     rc4, _text4, sysd4, ncalls4, notes4, _rec4, _c4 = run_case(["--despite-load", "   "], over)
-    check(rc4 == 2 and sysd4 == [] and ncalls4 == [] and notes4 == [],
+    check(rc4 in (2, 3) and sysd4 == [] and ncalls4 == [] and notes4 == [],    # 3: queued (hand_queue.QUEUED_RC)
           "despite-load: blank reason is held and writes no ledger note (rc %s)" % rc4)
 
     # 5. Ledger note failure does not fail an already-started run, records status and warns in output

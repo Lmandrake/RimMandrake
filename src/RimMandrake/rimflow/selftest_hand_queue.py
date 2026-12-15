@@ -1,0 +1,336 @@
+#!/usr/bin/env python3
+"""selftest_hand_queue.py -- a hand launch refused for machine load or full slots is queued, and the dispatcher starts it.
+
+Page: design/specs/2026-12-15-hand-launch-queue/boundary.md (line RIMMANDRAKE_ROUTER_DISPATCHER_FORM_ERROR_A_HAND_LAUNCH).
+On 2026-12-15 four hand launches of the Conductor were refused with "wait for a Claude host with room: SteveDesktop: no
+free Claude slots; Archmagi: 1.27 per CPU (load 17.73, 14 CPUs) is at or over the machine's line of 17.5" and dropped,
+so the Conductor retried by hand. Each case runs the real `detached_helper.main(["launch", ...])` with the router, the
+load reader, the ledger reader and launch() stood in, and the real `hand_queue.drain` with its runner calling that main
+in this process: no clone, no unit, no model run, no systemd. The Conductor log is a temp file.
+
+    python3 src/RimMandrake/rimflow/selftest_hand_queue.py      exit 0: every check passes
+"""
+import contextlib
+import io
+import os
+import shlex
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TMP = tempfile.mkdtemp(prefix="selftest_hand_queue_")
+os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
+os.environ["RM_CONDUCTOR_LOG"] = os.path.join(TMP, "conductor.md")
+os.environ["RM_HAND_QUEUE_DIR"] = os.path.join(TMP, "hand_queue")
+os.environ.pop("RM_HAND_QUEUE_ENTRY", None)
+os.environ.pop("RM_ROLE_UNIT", None)
+sys.path.insert(0, HERE)
+import detached_helper as DH  # noqa: E402
+import hand_queue as HQ  # noqa: E402
+
+FAILS = []
+REAL_WAIT = ("wait for a Claude host with room: SteveDesktop: no free Claude slots; Archmagi: 1.27 per CPU (load 17.73, "
+             "14 CPUs) is at or over the machine's line of 17.5 (1.25 per core)")    # the 2026-12-15 text, whole
+SLOTS_ONLY = "wait for a Claude host with room: SteveDesktop: no free Claude slots; Archmagi: no free Claude slots"
+ACCOUNT = "wait for a Claude host with room on its plan account"
+PAUSED = "Archmagi: Claude starts paused (the owner's pause); SteveDesktop: Claude starts paused (the owner's pause)"
+LOW = {"load1": 1.0, "load5": 1.0, "load15": 1.0, "cores": 14}
+HIGH = {"load1": 40.0, "load5": 40.0, "load15": 30.0, "cores": 14}
+
+
+def check(ok, msg):
+    print(("PASS " if ok else "FAIL ") + msg)
+    if not ok:
+        FAILS.append(msg)
+
+
+class World:
+    """The stood-in machine: the router's answer, the load reading, and the starts launch() was asked for."""
+
+    def __init__(self):
+        self.route_why = None       # None: the router routes to Archmagi; text: it refuses with that text
+        self.load = LOW
+        self.starts = []
+        self.drainer = True
+
+    def route(self, req):
+        if self.route_why:
+            return {"provider": None, "machine": None, "why": self.route_why}
+        return {"provider": "claude", "machine": "Archmagi", "model": req.get("model") or "sonnet", "why": "the host has room"}
+
+
+W = World()
+
+
+def reset():
+    W.__init__()
+    for d in (os.environ["RM_HAND_QUEUE_DIR"],):
+        if os.path.isdir(d):
+            for f in os.listdir(d):
+                os.remove(os.path.join(d, f))
+    if os.path.exists(os.environ["RM_CONDUCTOR_LOG"]):
+        os.remove(os.environ["RM_CONDUCTOR_LOG"])
+
+
+def cli(argv, env_extra=None):
+    """The real detached_helper.main(argv) in the stood-in world -> (rc, printed text)."""
+    saved = (DH.launch, DH.LOAD_READER, DH.HAND_ROUTER_FX, DH.PARK_READER, HQ.DRAINER_CHECK)
+    DH.launch = lambda *a, **k: W.starts.append((a, k)) or (0, "DETACHED rm-detached-bench-%s-1 started" % a[1].lower())
+    DH.LOAD_READER = lambda: dict(W.load)
+    DH.HAND_ROUTER_FX = {"router_binds": True, "router_route": W.route}
+    DH.PARK_READER = lambda: {}
+    HQ.DRAINER_CHECK = lambda: (W.drainer, "the stood-in drainer" if W.drainer else "no drainer timer runs here")
+    keep = {k: os.environ.get(k) for k in (env_extra or {})}
+    os.environ.update(env_extra or {})
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            try:
+                rc = DH.main(list(argv))
+            except SystemExit as e:
+                rc = e.code
+    finally:
+        DH.launch, DH.LOAD_READER, DH.HAND_ROUTER_FX, DH.PARK_READER, HQ.DRAINER_CHECK = saved
+        for k, v in keep.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    return rc, buf.getvalue()
+
+
+def launch_argv(item, brief="the job", extra=()):
+    return ["launch", "--seat", "BENCH", "--item", item, "--brief", brief, "--budget-usd", "0"] + list(extra)
+
+
+def runner(argv, env=None, **k):
+    """hand_queue.drain's runner: `python3 <detached_helper.py> launch ...` run as the real main in this process."""
+    i = next(n for n, a in enumerate(argv) if a.endswith("detached_helper.py"))
+    rc, out = cli(argv[i + 1:], {k2: v for k2, v in (env or {}).items() if k2 in HQ.REPLAY_KEYS + (HQ.ENTRY_ENV,)})
+    return type("R", (), {"returncode": rc, "stdout": out, "stderr": ""})()
+
+
+def log_text():
+    p = os.environ["RM_CONDUCTOR_LOG"]
+    return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+
+
+def t_a_capacity_refused_hand_launch_is_queued():
+    for name, why in (("the 2026-12-15 text (slots and load)", REAL_WAIT), ("full slots alone", SLOTS_ONLY)):
+        reset()
+        W.route_why = why
+        rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD", "build the thing"))
+        q = HQ.entries()
+        check(rc == HQ.QUEUED_RC and not W.starts and len(q) == 1 and q[0]["item"] == "SOME_ITEM_TO_BUILD"
+              and text.startswith("QUEUED:") and why in text and q[0]["id"] in text,
+              "queued: %s -> exit %d, nothing started, one entry named in the output (rc %s, %d starts, %d entries, %r)"
+              % (name, HQ.QUEUED_RC, rc, len(W.starts), len(q), text[:240]))
+        if q:
+            brief = open(q[0]["brief_file"], encoding="utf-8").read()
+            check(brief == "build the thing" and "--brief" not in q[0]["argv"] and "--brief-file" in q[0]["argv"],
+                  "queued: the entry keeps the brief whole in its own file and its argv names that file (%r)"
+                  % (q[0]["argv"],))
+
+
+def t_the_load_hold_is_queued():
+    reset()
+    W.load = HIGH
+    saved = DH.route_hand_launch
+    DH.route_hand_launch = lambda *a, **k: None      # the router does not bind here (SteveDesktop reads it off)
+    try:
+        rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD"))
+    finally:
+        DH.route_hand_launch = saved
+    q = HQ.entries()
+    check(rc == HQ.QUEUED_RC and not W.starts and len(q) == 1 and "HELD: the load on" in text,
+          "load hold: this machine's own load hold queues the launch (rc %s, %d entries, %r)" % (rc, len(q), text[:200]))
+
+
+def t_other_refusals_are_not_queued():
+    for name, why in (("the account line", ACCOUNT), ("a pause", PAUSED), ("a blind boundary",
+                                                                         "blind boundary: judge route cannot reuse a maker session")):
+        reset()
+        W.route_why = why
+        rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD"))
+        check(rc == 2 and not HQ.entries() and text.startswith("REFUSED:"),
+              "not queued: %s stays a refusal (rc %s, %d entries, %r)" % (name, rc, len(HQ.entries()), text[:160]))
+
+
+def t_a_programs_launch_is_not_queued():
+    reset()
+    W.route_why = REAL_WAIT
+    rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD", extra=["--by-program", "list_dispatch"]))
+    check(rc == 2 and not HQ.entries(), "program: a --by-program launch keeps its refusal; its program retries (rc %s)" % rc)
+
+
+def t_no_drainer_no_queue():
+    reset()
+    W.route_why = REAL_WAIT
+    W.drainer = False
+    rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD"))
+    check(rc == 2 and not HQ.entries() and "no drainer" in text,
+          "no drainer: on a machine where no tick drains the queue the refusal stands and says why (rc %s, %r)"
+          % (rc, text[-200:]))
+
+
+def t_a_queued_launch_starts_when_the_load_drops():
+    reset()
+    W.route_why = REAL_WAIT
+    cli(launch_argv("SOME_ITEM_TO_BUILD", "build the thing", ["--model", "opus"]))
+    check(len(HQ.entries()) == 1, "drain: one launch queued (%d)" % len(HQ.entries()))
+    out = HQ.drain(runner=runner)
+    check(len(HQ.entries()) == 1 and not W.starts and "STARTED" not in log_text(),
+          "drain: while the router still waits the entry stays and nothing starts (%d entries, %r)" % (
+              len(HQ.entries()), out[-200:]))
+    W.route_why = None          # the load reading drops: the router routes
+    envs = []
+
+    def seen(argv, env=None, **k):
+        envs.append(dict(env or {}))
+        return runner(argv, env=env, **k)
+    os.environ["RM_ROLE_UNIT"] = "rm-list-dispatch.service"     # the tick's own unit (its service file sets it)
+    try:
+        out = HQ.drain(runner=seen)
+    finally:
+        os.environ.pop("RM_ROLE_UNIT", None)
+    check(envs and "RM_ROLE_UNIT" not in envs[0] and envs[0].get(HQ.ENTRY_ENV),
+          "drain: the replay carries the launcher's principal, not the tick's unit (the Conductor's launch stays his) "
+          "(%r)" % ({k: v for k, v in (envs or [{}])[0].items() if k in HQ.REPLAY_KEYS + (HQ.ENTRY_ENV,)},))
+    log = log_text()
+    check(len(W.starts) == 1 and not HQ.entries() and log.count("QUEUED LAUNCH STARTED") == 1
+          and "SOME_ITEM_TO_BUILD" in log,
+          "drain: once the host has room the entry starts, leaves the queue, and writes one Conductor log line "
+          "(%d starts, %d entries, %r)" % (len(W.starts), len(HQ.entries()), log[-300:]))
+    if W.starts:
+        a, k = W.starts[0]
+        check(a[2] == "build the thing" and a[3] == "opus",
+              "drain: the started run carries the queued brief and model (%r)" % (a[2:4],))
+    HQ.drain(runner=runner)
+    check(len(W.starts) == 1 and log_text().count("QUEUED LAUNCH STARTED") == 1,
+          "drain: a second drain starts nothing more and writes no second line")
+
+
+def t_first_come_first_served():
+    reset()
+    W.route_why = REAL_WAIT
+    for item in ("FIRST_ITEM_QUEUED", "SECOND_ITEM_QUEUED"):
+        cli(launch_argv(item))
+    order = []
+    real = runner
+
+    def seen(argv, env=None, **k):
+        order.append(argv[argv.index("--item") + 1])
+        return real(argv, env=env, **k)
+    HQ.drain(runner=seen)
+    check(order == ["FIRST_ITEM_QUEUED"], "fifo: while the oldest waits, no later entry is tried (%r)" % order)
+    W.route_why = None
+    order.clear()
+    HQ.drain(runner=seen)
+    started = [a[1] for a, k in W.starts]
+    check(started == ["FIRST_ITEM_QUEUED", "SECOND_ITEM_QUEUED"] and not HQ.entries(),
+          "fifo: with room, they start oldest first (%r)" % started)
+
+
+def t_a_refusal_of_another_kind_drops_the_entry_with_a_line():
+    reset()
+    W.route_why = REAL_WAIT
+    cli(launch_argv("FIRST_ITEM_QUEUED"))
+    cli(launch_argv("SECOND_ITEM_QUEUED"))
+    W.route_why = ACCOUNT           # the account reached its line meanwhile: no longer a wait for room
+    HQ.drain(runner=runner)
+    log = log_text()
+    check(not HQ.entries() and log.count("QUEUED LAUNCH DROPPED") == 2 and ACCOUNT in log and not W.starts,
+          "drop: a refusal that is not load or slots drops the entry, one Conductor log line each (%d left, %r)"
+          % (len(HQ.entries()), log[-300:]))
+
+
+def t_one_entry_per_item():
+    reset()
+    W.route_why = REAL_WAIT
+    cli(launch_argv("SOME_ITEM_TO_BUILD", "first brief"))
+    first = HQ.entries()
+    rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD", "second brief"))
+    q = HQ.entries()
+    check(len(q) == 1 and first and q[0]["queued_at"] == first[0]["queued_at"]
+          and open(q[0]["brief_file"], encoding="utf-8").read() == "second brief" and "replaces" in text,
+          "one per item: a second launch of a queued item replaces its entry and keeps its place (%d, %r)"
+          % (len(q), text[:200]))
+    W.route_why = None
+    rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD", "by hand", ["--despite-load", "it must start now"]))
+    check(rc == 0 and not HQ.entries(),
+          "one per item: a hand launch of the item that starts takes its entry out of the queue (rc %s, %d)"
+          % (rc, len(HQ.entries())))
+
+
+def t_a_relaunch_from_the_queue_adds_no_entry():
+    reset()
+    W.route_why = REAL_WAIT
+    rc, text = cli(launch_argv("SOME_ITEM_TO_BUILD"), {HQ.ENTRY_ENV: "hq-stand-in"})
+    check(rc == HQ.QUEUED_RC and not HQ.entries(),
+          "relaunch: a launch run from the queue that still waits says so (exit %d) and writes no new entry (rc %s, %d)"
+          % (HQ.QUEUED_RC, rc, len(HQ.entries())))
+
+
+def t_capacity_reading():
+    yes = [REAL_WAIT, SLOTS_ONLY, "REFUSED: " + REAL_WAIT,
+           "pinned machine Archmagi is closed: Archmagi: 1.30 per CPU (load 18.2, 14 CPUs) is at or over the machine's line",
+           "HELD: the load on archmagi (1 min 40.0) is at or over its line of 17.5"]
+    no = [ACCOUNT, PAUSED, "", None, "router returned no route",
+          "wait for a Claude host with room: Archmagi: account a is at its line (3% left <= 5% line)"]
+    check(all(HQ.capacity_wait(t) for t in yes) and not any(HQ.capacity_wait(t) for t in no),
+          "reading: load and slot waits read as capacity; account, pause and other refusals do not (%r / %r)" % (
+              [HQ.capacity_wait(t) for t in yes], [HQ.capacity_wait(t) for t in no]))
+
+
+def t_the_list_tick_drains_first():
+    import list_dispatch as LD
+    order = []
+    saved = (LD.tick, LD.drain_hand_queue, LD.load_cfg, LD._print)
+    LD._print = lambda rd: None
+    LD.tick = lambda cfg, apply, only=None, **k: order.append(("tick", apply, only)) or {}
+    LD.load_cfg = lambda *a, **k: {}
+    real_drain = saved[1]
+    LD.drain_hand_queue = lambda: order.append("drain") or "hand queue: empty"
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            LD.main(["tick", "--apply"])
+            LD.main(["tick"])
+            LD.main(["tick", "--apply", "--only", "SOME_ITEM_TO_BUILD"])
+    finally:
+        LD.tick, LD.drain_hand_queue, LD.load_cfg, LD._print = saved
+    check(order == ["drain", ("tick", True, None), ("tick", False, None), ("tick", True, ["SOME_ITEM_TO_BUILD"])],
+          "tick: an applied lane tick drains the hand queue before its own starts; a dry tick and a run-now do not (%r)"
+          % (order,))
+    got = real_drain(drain=lambda: 1 / 0)
+    check("DRAIN FAILED" in got and "ZeroDivisionError" in got,
+          "tick: a drain that raises is said and the lane tick goes on (%r)" % got)
+
+
+def _run(t):
+    try:
+        t()
+    except Exception as e:  # noqa: BLE001 - a case that cannot run is a FAIL
+        import traceback
+        traceback.print_exc()
+        check(False, "%s could not run (%s: %s)" % (t.__name__, type(e).__name__, str(e)[:300]))
+
+
+def main():
+    _run(t_a_capacity_refused_hand_launch_is_queued)
+    _run(t_the_load_hold_is_queued)
+    _run(t_other_refusals_are_not_queued)
+    _run(t_a_programs_launch_is_not_queued)
+    _run(t_no_drainer_no_queue)
+    _run(t_a_queued_launch_starts_when_the_load_drops)
+    _run(t_first_come_first_served)
+    _run(t_a_refusal_of_another_kind_drops_the_entry_with_a_line)
+    _run(t_one_entry_per_item)
+    _run(t_a_relaunch_from_the_queue_adds_no_entry)
+    _run(t_capacity_reading)
+    _run(t_the_list_tick_drains_first)
+    print("selftest_hand_queue: %s (%d fail)" % ("PASS" if not FAILS else "FAIL", len(FAILS)))
+    return 1 if FAILS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
