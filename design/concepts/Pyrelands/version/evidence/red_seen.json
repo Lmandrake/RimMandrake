@@ -39,7 +39,7 @@
   "test_blob": "ae9aad95803b2bfee67e89777ac2a4c99f5d601f"
  },
  "T_BURN_ECOLOGY": {
-  "at": "2026-12-11T21:48:38Z",
+  "at": "2026-12-15T16:36:07Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_burn_ecology.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_burn_ecology.py",
   "last": "FAIL: 14 of 18 rows hold",
@@ -49,7 +49,7 @@
   ],
   "patch_sha": "676d186a5c42f116",
   "rc": 1,
-  "test_blob": "36578638f026ee891e704e945e4d929d2a8acd98"
+  "test_blob": "e2788900048b01449d374ba79d24685f035a2aeb"
  },
  "T_BURN_LANES": {
   "at": "2026-11-23T21:45:31Z",
@@ -301,7 +301,7 @@
   "test_blob": "f7beb8db34e5a5bcb33412850a6d56b6d56e748c"
  },
  "T_SITE": {
-  "at": "2026-12-14T03:27:24Z",
+  "at": "2026-12-15T16:36:32Z",
   "command": "python3 src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "file": "src/RimMandrake/Pyrelands/selftest_pyrelands_site.py",
   "last": "FAIL: 1 failure(s)",
@@ -311,7 +311,7 @@
   ],
   "patch_sha": "832000d1aecccda1",
   "rc": 1,
-  "test_blob": "2a871c6cd77409177bab08958cd004fa61556793"
+  "test_blob": "6d6a5b29a6be58fe22a4f29a4e409de74cfcd193"
  },
  "T_SMOKE_WEATHER_ACCEPT": {
   "at": "2026-11-27T10:54:15Z",
