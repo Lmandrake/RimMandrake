@@ -207,8 +207,16 @@ brk("a-refusal-names-the-ordered-fix-path", "order_path() names no path in any r
     ('    if valid_order(spec.get("ordered_fix")):\n        return ""\n    if r["layer"] == "rule":',
      '    if True:\n        return ""\n    if r["layer"] == "rule":'))
 brk("an-ordered-fix-passes-its-mod-off-by-its-own-act", "ordered_fix_passes() passes no off at all",
-    ('    if not valid_order(order) or r["layer"] != "control":\n        return False\n    scope = str(r["scope"])',
-     '    if True:\n        return False\n    scope = str(r["scope"])'))
+    ('    if not valid_order(order) or r["layer"] != "control":\n        return False\n    if order.get("auto")',
+     '    if True:\n        return False\n    if order.get("auto")'))
+brk("an-order-covers-the-mods-its-brief-names", "gate_order() covers only the spec's mods, never the brief's",
+    ('        covered += [k for k in (key(m) for m in order.get("mods") or [] if m) if k and k not in covered]',
+     '        covered += []'))
+brk("a-conductor-launch-is-its-own-order", "gate_order() never reads a launch order",
+    ('    if not valid_order(order) and valid_order(spec.get("launch_order")):',
+     '    if False and valid_order(spec.get("launch_order")):'))
+brk("a-conductor-launch-is-its-own-order", "an auto order passes an off with his words",
+    ('    if order.get("auto") and _said(r):', '    if False and order.get("auto") and _said(r):'))
 brk("gates-on-stevedesktop-read-archmagis-copy", "use_snapshot() is never true: SteveDesktop's gates read their own store",
     ("control_snapshot.py",
      '    if os.environ.get("RM_CONTROL_SNAPSHOT"):\n        return True\n    return is_stevedesktop() and not C.test_process()',

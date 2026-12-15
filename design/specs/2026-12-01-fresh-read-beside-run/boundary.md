@@ -70,8 +70,10 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   one of them; the read ended with two FIX and three TEST GAP findings unrepaired and counted complete.
 - **an-ordered-fix-passes-the-mod-off-and-none-does-not.** The read stops while his owner hold or a stop holds a mod
   of its files. An ordered fix passes the control-layer off of those mods (`pipe off <Mod>`), of `all` and of
-  family:role: the order that the reading run's launch carries (`detached_helper.py launch --ordered-fix`), read from
-  that run's admitted spec in the control store, or the Conductor window's `fresh_reader.py read --ordered "<why>"`.
+  family:role: the order that the reading run's launch carries (`detached_helper.py launch --ordered-fix`, or, for the
+  Conductor window's hand launch with no flag, its launch order, which never passes an off with his words: control
+  page promise a-conductor-launch-is-its-own-order), read from that run's admitted spec in the control store, or the
+  Conductor window's `fresh_reader.py read --ordered "<why>"`.
   The same order passes the check before the reader's repair. Each pass writes one control act of kind `ordered_fix`
   that names who ordered it, why and the offs it passed. A run with no order is refused as before; his owner hold and a
   narrow off (an item, a unit, a role) still refuse; a launched run's own `--ordered` is refused with its path to pass.

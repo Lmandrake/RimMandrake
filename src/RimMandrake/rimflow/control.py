@@ -753,11 +753,22 @@ def spec_mods(spec):
     return out
 
 
+def _said(r):
+    """-> his words on switch row `r` (a `pipe off --owner-said` of his), or "". Pure."""
+    try:
+        return str(r["said"] or "").strip()
+    except (KeyError, IndexError, TypeError):
+        return ""
+
+
 def ordered_fix_passes(r, spec):
     """-> True when switch row `r` is a control off of `all`, of the run's own family or of one of the spec's mods, and
-    `spec` carries an ordered fix. Pure."""
+    `spec` carries an ordered fix. A launch order (`auto`: the Conductor window's hand launch carried no --ordered-fix,
+    so its launch is the order; gate_order) never passes a stop that carries his words. Pure."""
     order = (spec or {}).get("ordered_fix")
     if not valid_order(order) or r["layer"] != "control":
+        return False
+    if order.get("auto") and _said(r):
         return False
     scope = str(r["scope"])
     return (scope in ("all", "family:%s" % (spec or {}).get("family"))
@@ -881,7 +892,9 @@ def own_unit(env=None):
 def gate_order(c, mods, hand=None, env=None):
     """-> the ordered fix that lets a gate (./tweak, the fresh reader) pass a control off of `mods`, or None.
     A launched run's order is read from its own admitted spec in the store (a run never gives itself one): it covers
-    the mods that spec names. A principal's (the Conductor window's, the owner's) `hand` WHY covers `mods`. Raises
+    the mods that spec names. A spec with no ordered_fix but a `launch_order` (the Conductor window's or the owner's hand
+    launch, detached_helper.launch_order) gives the same order marked `auto`: it never passes a stop with his words
+    (ordered_fix_passes). A principal's (the Conductor window's, the owner's) `hand` WHY covers `mods`. Raises
     Refused when a launched run or another seat gives `hand`, with the path to pass."""
     import principal
     env = os.environ if env is None else env
@@ -902,6 +915,12 @@ def gate_order(c, mods, hand=None, env=None):
     except (TypeError, ValueError) as e:     # could not look: the gate stops and says so, never "no order"
         raise Unreadable("the admitted spec of run %s cannot be read (%s)" % (unit, e)) from e
     order = spec.get("ordered_fix")
+    if not valid_order(order) and valid_order(spec.get("launch_order")):
+        # the Conductor window's hand launch with no --ordered-fix: the launch itself is the order, for the gates inside
+        # the run only (admission, the start check and a later off never read `launch_order`). Two runs on 2026-12-15
+        # (Pyrelands, LeaningScrub) ended FRESH READ: NOT RUN for want of the flag. Item
+        # RIMMANDRAKE_A_WORKER_THE_CONDUCTOR_WINDOW_LAUNCHES_ON_A_PIPE
+        order = dict(spec["launch_order"], auto=True)
     # the mods the spec names, and the mods whose files the launch's brief names (the order's own `mods`, written by
     # detached_helper.brief_off_note): a direct line names no mod in its spec, so its order covered nothing and its
     # fresh read was refused (rm-detached-bench-rimmandrake-repair-shorten-and-check-eve-1797319071, 2026-12-14)
@@ -916,7 +935,8 @@ def gate_order(c, mods, hand=None, env=None):
 def _order_act(c, order, gate, passed, subject, now=None, **after):
     """Write one act of kind ordered_fix inside the caller's transaction: who ordered it, why, and what it passed."""
     return _act(c, "ordered_fix", subject, {"passed": passed},
-                dict({"gate": gate, "by": order.get("by"), "unit": order.get("unit"), "mods": order.get("mods")}, **after),
+                dict({"gate": gate, "by": order.get("by"), "unit": order.get("unit"), "mods": order.get("mods")},
+                     **({"launch_order": True} if order.get("auto") else {}), **after),
                 order["why"], owner_said=order.get("owner_said"), per_ruling=order.get("per_ruling"), now=now)
 
 

@@ -157,8 +157,9 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   `src/RimMandrake/rimflow/selftest_detached_helper.py`). Tested by `t_an_ordered_fix_passes_its_mod_off_by_its_own_act`.
 - **an-order-covers-the-mods-its-brief-names.** A hand launch from the Conductor window (or the owner's) whose brief
   names files of a mod that `pipe off <Mod>` holds (a repo path `src/<Tier>/<Mod>/...` or `design/concepts/<Mod>/...`,
-  read by the fresh reader's own `_mod_of_rel`), with no `--ordered-fix`, prints a WARNING at launch that names the
-  mod, its off, the flag and the Conductor window's hand read (`fresh_reader.py read --ordered`); a mod he holds is
+  read by the fresh reader's own `_mod_of_rel`), with no `--ordered-fix`, prints a NOTE at launch that names the
+  mod, its off, that the launch's own launch order passes it (promise a-conductor-launch-is-its-own-order), and the
+  Conductor window's hand read (`fresh_reader.py read --ordered`) for an off with his words; a mod he holds is
   named too, with or without an order. The launch goes on either way. A hold store that cannot be read is said, never
   read as no off; a program's launch and a launched run get no note (`brief_off_note`). With `--ordered-fix` the
   order carries the brief's mods (`ordered_fix.mods`), and `gate_order` covers them besides the mods the spec names, so
@@ -169,6 +170,21 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   RIMMANDRAKE_MAKE_DETACHED_HELPER_PY_LAUNCH_FROM_THE_CONDUCTOR. The launcher's half is
   `t_a_brief_naming_an_off_mod_is_said_at_launch` in `src/RimMandrake/rimflow/selftest_detached_helper.py`. Tested by
   `t_an_order_covers_the_mods_its_brief_names`.
+- **a-conductor-launch-is-its-own-order.** A hand launch from the Conductor window (or the owner's) with no
+  `--ordered-fix` and no `--by-program` IS the order of the run's own fix: its record and control spec carry
+  `launch_order` ({why, by, mods}: WHY is "Conductor launch: " and the direct line's one-line job or the item's title,
+  `mods` the brief's mods) (`detached_helper.launch_order`). Inside that run `gate_order` gives ./tweak and the fresh
+  reader that order, marked `auto`, for the spec's and the brief's mods, so the run's own fresh read of a fix on a
+  `pipe off <Mod>` mod passes; each pass is an `ordered_fix` act marked `launch_order`. Admission, the start check and
+  a later off never read `launch_order`: a launch that admission refused before is refused now, with the same path.
+  An auto order never passes an off that carries his words (`pipe off --owner-said`, `ordered_fix_passes`); his owner
+  hold, every narrow off, a launch from another seat or a launched run, and a program's launch get no pass. Why: two
+  runs that the Conductor window launched on 2026-12-15 (Pyrelands, LeaningScrub) ended `FRESH READ: NOT RUN` for want
+  of the flag, and the Conductor ordered each read by hand. A launch on another host carries no launch order (that
+  host's launcher is not the Conductor window); the Conductor passes `--ordered-fix` there. Item
+  RIMMANDRAKE_A_WORKER_THE_CONDUCTOR_WINDOW_LAUNCHES_ON_A_PIPE. The launcher's half is
+  `t_a_conductor_launch_carries_its_own_order_for_its_gates` in `src/RimMandrake/rimflow/selftest_detached_helper.py`.
+  Tested by `t_a_conductor_launch_is_its_own_order`.
 - **a-refusal-names-the-ordered-fix-path.** A refusal that an ordered fix would pass names that path. Admission adds
   `ORDER_PATH` (the launch flag `--ordered-fix "<why>"`, and the hand flags of ./tweak and the fresh reader) to the
   refusal of a run with no order, when the refusing row is a control off of `all`, of the run's family or of one of

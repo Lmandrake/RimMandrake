@@ -2634,9 +2634,9 @@ def t_a_brief_naming_an_off_mod_is_said_at_launch():
     mine = types.SimpleNamespace(seat="BENCH", by_program=None, ordered_fix=None)
     brief = "Fix src/RimMandrake/Pyrelands/Source/Heat.cs now."
     note, mods = DH.brief_off_note(mine, brief, env={}, holds=lambda: off)
-    check(note and note.startswith("WARNING") and "Pyrelands" in note and "--ordered-fix" in note
+    check(note and note.startswith("NOTE") and "Pyrelands" in note and "This launch is the order" in note
           and "fresh_reader.py read --ordered" in note and mods == ["Pyrelands"],
-          "no order: the launch says the off and the flag (%r)" % note)
+          "no flag: the launch says the off and that its own launch order passes it (%r)" % note)
     ordered = types.SimpleNamespace(seat="BENCH", by_program=None, ordered_fix="the owner ordered it")
     check(DH.brief_off_note(ordered, brief, env={}, holds=lambda: off) == (None, ["Pyrelands"]),
           "with --ordered-fix nothing is said, and the mods go to the order")
@@ -2686,7 +2686,7 @@ def t_a_brief_naming_an_off_mod_is_said_at_launch():
         S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
         C.switch("mod:Pyrelands", True, "pipe off Pyrelands", p=db)
         rc, out = main_out(argv)
-        check(rc == 0 and len(seen) == 1 and "WARNING: the brief names files of Pyrelands" in out,
+        check(rc == 0 and len(seen) == 1 and "NOTE: the brief names files of Pyrelands" in out,
               "the launch with no order goes on and says the off (rc %r: %s)" % (rc, out[-400:]))
         rc, out = main_out(argv + ["--ordered-fix", "the owner ordered it"])
         order = seen[-1]["extra"].get("ordered_fix") if len(seen) == 2 else None
@@ -2709,6 +2709,141 @@ def t_a_brief_naming_an_off_mod_is_said_at_launch():
         DH.launch, DH.PARK_READER = real, real_reader
         os.environ.clear()
         os.environ.update(env_before)
+
+
+def t_a_conductor_launch_carries_its_own_order_for_its_gates():
+    """RIMMANDRAKE_A_WORKER_THE_CONDUCTOR_WINDOW_LAUNCHES_ON_A_PIPE: two runs the Conductor window launched on 2026-12-15
+    fixed code of Pyrelands and LeaningScrub (`pipe off`) and ended FRESH READ: NOT RUN, because the launch carried no
+    --ordered-fix; the Conductor ordered each read by hand. A hand launch from the Conductor window with no flag now
+    carries a launch order (the line's job or the item's title as WHY, the brief's mods), and the run's own fresh read
+    of that mod's files passes the off. A launch from another seat, a program's launch, a stop with his words and his
+    hold stay refused; admission is unchanged. Red on the parent: the record carries no launch_order and the read is
+    refused "OFF by pipe"."""
+    import contextlib
+    import io
+    import control as C
+    import fresh_read_beside as FRB
+    seen = []
+
+    def stand_in(seat, item, brief, mdl, max_s, budget, **kw):
+        seen.append({"item": item, "extra": dict(kw.get("extra") or {})})
+        return 0, "launched (stand-in)"
+    real, real_reader, env_before = DH.launch, DH.PARK_READER, dict(os.environ)
+    DH.launch, DH.PARK_READER = stand_in, (lambda: {})
+    db = os.path.join(TMP, "launch_order_control.db")
+    holds = os.path.join(TMP, "launch_order_holds.json")
+    with open(holds, "w") as fh:
+        fh.write('{"holds": []}')
+    if os.path.exists(db):
+        os.remove(db)
+    os.environ.update(RM_CONTROL_DB=db, RM_CONTROL_UNSEEDED="1", AGENT_SEAT="BENCH", RIMFLOW_SEAT="BENCH",
+                      RM_CONTROL_MODS="Pyrelands,Graffiti", RM_OWNER_HOLD_FILE=holds)
+    for k in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_CONTROL_SNAPSHOT", "RM_CONTROL_ITEM"):
+        os.environ.pop(k, None)
+    brief = "Fix src/RimMandrake/Pyrelands/Source/Heat.cs now."
+    path = ["src/RimMandrake/Pyrelands/Source/Heat.cs"]
+    argv = ["launch", "--seat", "BENCH", "--item", "SOME_ITEM_TO_FIX", "--brief", brief, "--model", "sonnet",
+            "--budget-usd", "1"]
+
+    def main_out(args):
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                rc = DH.main(args)
+        except SystemExit as e:
+            rc = e.code
+        return rc, buf.getvalue()
+
+    def read_in(unit, extra_env=None):
+        """-> "PASSED <why>" or "REFUSED <text>": the fresh reader's stop check inside run `unit`."""
+        keep = dict(os.environ)
+        os.environ.update(RM_ROLE_UNIT=unit, RIMFLOW_SEAT="", AGENT_SEAT="", **(extra_env or {}))
+        try:
+            got = FRB.check_stops(path)
+            return "PASSED %s" % ((got or {}).get("order") or {}).get("why")
+        except FRB.CouldNotLook as e:
+            return "REFUSED %s" % e
+        finally:
+            os.environ.clear()
+            os.environ.update(keep)
+    try:
+        C.init(db)
+        import control_settings as S
+        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
+        C.switch("mod:Pyrelands", True, "pipe off Pyrelands", p=db)
+        rc, out = main_out(argv)
+        lo = seen[-1]["extra"].get("launch_order") if seen else None
+        check(rc == 0 and lo and lo.get("by") == "conductor" and "SOME_ITEM_TO_FIX" in lo.get("why", "")
+              and lo.get("mods") == ["Pyrelands"] and not seen[-1]["extra"].get("ordered_fix"),
+              "a Conductor hand launch with no flag carries a launch order with the item as WHY and the brief's mods "
+              "(rc %r: %r; %s)" % (rc, lo, out[-300:]))
+        unit = "rm-detached-bench-launch-order-probe-1"
+        sp = DH.control_spec(dict(seen[-1]["extra"] if seen else {}, env={}), unit, "SOME_ITEM_TO_FIX", "sonnet",
+                             "BENCH")
+        check(sp.get("launch_order") and not sp.get("ordered_fix"), "the spec carries it as launch_order (%r)" % sp)
+        a = C.admit(sp, p=db)
+        acts = [dict(x) for x in C._q("SELECT * FROM acts WHERE kind='ordered_fix'", p=db)]
+        check(a["ok"] and not acts, "admission is unchanged: no order act at launch (%r; %r)" % (a, acts))
+        got = read_in(unit)
+        check(got.startswith("PASSED") and "Conductor launch" in got, "the run's own fresh read of the pipe-off "
+              "mod's fix passes by the launch order (%s)" % got)
+        acts = [dict(x) for x in C._q("SELECT * FROM acts WHERE kind='ordered_fix'", p=db)]
+        check(len(acts) == 1 and '"launch_order": true' in acts[0]["after"], "the pass is one ordered_fix act marked "
+              "launch_order (%r)" % acts)
+        # a direct line: the one-line job is the WHY (launch_order alone: a direct launch opens a line in the ledger)
+        lo = DH.launch_order(types_ns(seat="BENCH", by_program=None, ordered_fix=None, item=None,
+                                      direct="shorten and check every heat call"), env={})
+        check(lo == {"launch_order": {"why": "Conductor launch: shorten and check every heat call", "by": "conductor"}},
+              "a direct line's launch order names its job (%r)" % lo)
+        lo = DH.launch_order(types_ns(seat="BENCH", by_program=None, ordered_fix=None, item="SOME_ITEM", direct=None),
+                             reader=lambda: {"SOME_ITEM": types_ns(title="fix the heat sum")}, env={})
+        check(lo["launch_order"]["why"] == "Conductor launch: fix the heat sum (SOME_ITEM)",
+              "an item's launch order names its title (%r)" % lo)
+        check(DH.launch_order(types_ns(seat="BENCH", by_program=None, ordered_fix="the owner said", item="X",
+                                       direct=None), env={}) == {}, "an explicit --ordered-fix wins: no launch order")
+        # planted: a launch from another seat carries no order, and its run's read is refused
+        n = len(seen)
+        rc, out = main_out(["launch", "--seat", "LANE", "--item", "SOME_ITEM_TO_FIX", "--brief", brief, "--model",
+                            "sonnet", "--budget-usd", "1"])
+        other = seen[-1]["extra"] if len(seen) > n else {}
+        check(not other.get("launch_order"), "a launch from another seat carries no launch order (rc %r: %r)"
+              % (rc, other))
+        sp_o = DH.control_spec(dict(other, env={}), "rm-detached-bench-other-probe-1", "SOME_ITEM_TO_FIX", "sonnet",
+                               "LANE")
+        C.admit(sp_o, p=db)
+        got = read_in("rm-detached-bench-other-probe-1")
+        check(got.startswith("REFUSED") and "OFF by pipe" in got, "planted: that run's read is refused (%s)" % got)
+        check(DH.launch_order(types_ns(seat="BENCH", by_program="list_dispatch", ordered_fix=None,
+                                       direct=None, item="X"), env={}) == {},
+              "planted: a program's launch carries no launch order")
+        check(DH.launch_order(types_ns(seat="BENCH", by_program=None, ordered_fix=None, direct=None, item="X"),
+                              env={"RM_ROLE_UNIT": "rm-detached-bench-x-1"}) == {},
+              "planted: a launched run's launch carries no launch order")
+        # admission is unchanged: an item on the off mod with only a launch order is refused as before
+        sp_i = DH.control_spec(dict(seen[0]["extra"], env={"RM_CONTROL_MOD": "Pyrelands"}),
+                               "rm-detached-bench-item-probe-1", "SOME_ITEM_TO_FIX", "sonnet", "BENCH")
+        t = C.admit(sp_i, p=db)
+        check(not t["ok"] and "mod:Pyrelands" in (t["why"] or "") and "--ordered-fix" in (t["why"] or ""),
+              "planted: an item launch on the off mod is still refused at admission, with its path (%r)" % t)
+        # planted: a stop with his words is never passed by a launch order
+        C.switch("mod:Pyrelands", True, "his stop", owner_said="stop Pyrelands", p=db)
+        got = read_in(unit)
+        check(got.startswith("REFUSED") and "his stop" in got, "a pipe off with his words refuses the launch "
+              "order's read (%s)" % got)
+        C.switch("mod:Pyrelands", True, "pipe off Pyrelands", p=db)
+        check(read_in(unit).startswith("PASSED"), "the Conductor's own off again passes")
+        C.switch("mod:Pyrelands", True, "his hold", layer="owner", said="hold Pyrelands", p=db)
+        got = read_in(unit)
+        check(got.startswith("REFUSED") and "HELD BY OWNER" in got, "planted: his hold refuses the read (%s)" % got)
+    finally:
+        DH.launch, DH.PARK_READER = real, real_reader
+        os.environ.clear()
+        os.environ.update(env_before)
+
+
+def types_ns(**kw):
+    import types
+    return types.SimpleNamespace(**kw)
 
 
 def t_a_return_unit_is_not_ended_by_the_clock_while_it_works():
@@ -2747,6 +2882,10 @@ def main():
         t_a_brief_naming_an_off_mod_is_said_at_launch()
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
         return 1 if FAILS else 0
+    if sys.argv[1:] == ["--launch-order-only"]:
+        t_a_conductor_launch_carries_its_own_order_for_its_gates()
+        print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+        return 1 if FAILS else 0
     if sys.argv[1:] == ["--host-flags-only"]:
         t_remote_host_launch_refuses_local_only_or_invalid_flags()
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
@@ -2755,6 +2894,7 @@ def main():
     t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused()
     t_an_ordered_fix_launch_passes_its_mod_off()
     t_a_brief_naming_an_off_mod_is_said_at_launch()
+    t_a_conductor_launch_carries_its_own_order_for_its_gates()
     test_clone_shape()
     test_refuse()
     t_a_launch_on_a_missing_clone_takes_a_pool_clone_instead()

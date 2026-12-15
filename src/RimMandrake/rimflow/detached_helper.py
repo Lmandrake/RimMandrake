@@ -2747,6 +2747,8 @@ def control_spec(rec, unit, item, model, seat):
         spec["despite_off"] = rec["despite_off"]
     if rec.get("ordered_fix"):          # an ordered fix passes its mods' control off: control admits it by its own act
         spec["ordered_fix"] = rec["ordered_fix"]
+    elif rec.get("launch_order"):       # the hand launch is the order, for the gates inside the run only (gate_order)
+        spec["launch_order"] = rec["launch_order"]
     return spec
 
 
@@ -4723,6 +4725,37 @@ def hand_order_pass(args, env=None):
     return None, {"ordered_fix": {"why": why, "by": by}}
 
 
+def launch_order(args, reader=None, env=None):
+    """-> {"launch_order": {why, by}} for the run's record, or {}. A hand launch from the Conductor window (or the
+    owner's) with no --ordered-fix IS the Conductor's order of the run's own fix: the record carries it, with the line's
+    one-line job or the item's title as WHY, so ./tweak and the fresh reader inside the run pass a `pipe off <Mod>` of
+    the brief's mods (control.gate_order). Admission, the start check and a later off never read it, and it never
+    passes a stop that carries his words or his hold. A program's launch (--by-program) and any other seat or launched
+    run get none. Two runs the Conductor launched on 2026-12-15 (Pyrelands, LeaningScrub) ended FRESH READ: NOT RUN
+    for want of the flag, and the Conductor ordered each read by hand. Item
+    RIMMANDRAKE_A_WORKER_THE_CONDUCTOR_WINDOW_LAUNCHES_ON_A_PIPE. `reader`: the launch's one ledger read (-> items)."""
+    import principal
+    if (getattr(args, "ordered_fix", None) or "").strip() or getattr(args, "by_program", None):
+        return {}
+    by = principal.who(env=env, seat=getattr(args, "seat", None))
+    if by is None:
+        return {}
+    what = (getattr(args, "direct", None) or "").strip()
+    item = getattr(args, "item", None)
+    if not what and item:
+        title = None
+        if reader is not None:
+            try:
+                it = (reader() or {}).get(item)
+                title = getattr(it, "title", None) or (it.get("title") if isinstance(it, dict) else None)
+            except Exception:   # noqa: BLE001 - a ledger that cannot be read leaves the item's name as the WHY
+                title = None
+        what = "%s (%s)" % (title, item) if title else item
+    if not what:
+        return {}
+    return {"launch_order": {"why": "%s launch: %s" % ("Conductor" if by == "conductor" else "owner", what), "by": by}}
+
+
 # A repo path of a mod's files in a brief: src/<Tier>/<Mod>/... or design/concepts/<Mod>/..., bare or inside a clone's
 # absolute path (/home/mandrake/rm/bench/src/...). fresh_read_beside._mod_of_rel decides the mod, as the fresh reader does.
 BRIEF_PATH = re.compile(r"(?<![\w.-])(?:src|design/concepts)/[\w.-]+/[\w./-]*[\w-]")
@@ -4742,9 +4775,9 @@ def brief_mods(brief):
 
 def brief_off_note(args, brief, env=None, holds=None):
     """-> (note or None, the brief's mods). A hand launch from the Conductor window (or the owner's) whose brief names
-    files of a mod that `pipe off <Mod>` holds, with no --ordered-fix, is told at launch: the run's ./tweak and its
-    fresh read will be refused, and a launched run never orders itself (three workers on 2026-12-14 landed a fix and
-    could not run their own fresh read; the lesson 20261205T183554Z did not prevent it). A mod he holds is named too:
+    files of a mod that `pipe off <Mod>` holds, with no --ordered-fix, is told at launch that its launch order
+    (launch_order) passes that off in the run's ./tweak and fresh read, and that an off with his words does not (three
+    workers on 2026-12-14 landed a fix and could not run their own fresh read). A mod he holds is named too:
     no order passes his hold. The launch goes on either way. A hold store that cannot be read is said, never read as
     "no off". A program's launch and a launched run get no note. `holds`: a test's stand-in for mod_owner_hold.load.
     With --ordered-fix, main() writes the returned mods on the order, so the run's gates cover them
@@ -4767,11 +4800,12 @@ def brief_off_note(args, brief, env=None, holds=None):
     his = [(m, h) for m, h in held if h and not h.get("control")]
     lines = []
     if offs and not (getattr(args, "ordered_fix", None) or "").strip():
+        # the hand launch carries its own launch order (launch_order): the run's gates pass these offs by it
         lines.append(
-            "WARNING: the brief names files of %s, switched off: %s. This run carries no order, so its ./tweak and its "
-            "fresh read of those files will be refused, and a launched run never orders itself. Launch it with "
-            "--ordered-fix \"<why>\"; for a run already started, read its fix from the Conductor window: "
-            "fresh_reader.py read --ordered \"<why>\" --fix <sha> <paths>" % (
+            "NOTE: the brief names files of %s, switched off: %s. This launch is the order: the run's ./tweak and its "
+            "fresh read of those files pass that off by it (an off with his words and his hold still refuse; for "
+            "such an off, read the fix from the Conductor window: fresh_reader.py read --ordered \"<why>\" --fix "
+            "<sha> <paths>)" % (
                 ", ".join(m for m, _ in offs), "; ".join("%s %s" % (m, MOH.status(h)) for m, h in offs)))
     for m, h in his:
         lines.append("WARNING: the brief names files of %s: %s. No order passes his hold: the run cannot land or read "
@@ -5288,8 +5322,11 @@ def _main(argv=None):
         brief_note, b_mods = brief_off_note(args, brief)
         if brief_note:
             print(brief_note)
-        if order_extra.get("ordered_fix") and b_mods:     # the order covers the brief's mods in the run's gates
-            order_extra["ordered_fix"]["mods"] = b_mods
+        if not order_extra:     # a hand launch with no --ordered-fix is the Conductor's (or the owner's) order
+            order_extra = launch_order(args, reader=once)
+        for k in ("ordered_fix", "launch_order"):
+            if order_extra.get(k) and b_mods:   # the order covers the brief's mods in the run's gates
+                order_extra[k]["mods"] = b_mods
         off_extra = dict(off_extra, **order_extra)
         mods_held, mods_extra = hand_game_mods(args, env, reader=once)
         if mods_held:
