@@ -236,8 +236,8 @@ def t_one_verdict_line_last():
     need(wa("run", "--")[0] == 2 and wa("run")[0] == 2 and wa()[0] == 2, "no command is not usage")
     need(wa("run", "--max", "soon", "--", "true")[0] == 2 and wa("run", "--max", "0", "--", "true")[0] == 2, "a bad duration")
     need(wa("attach")[0] == 2, "attach with no name")
-    codes = [W.FINISHED, W.FAILED, W.USAGE, W.HUNG, W.RUNNING, W.BLIND, W.DIED]
-    need(codes == list(range(7)), "the exits: %s" % codes)
+    codes = [W.FINISHED, W.FAILED, W.USAGE, W.HUNG, W.RUNNING, W.BLIND, W.DIED, W.STOPPED]
+    need(codes == list(range(8)), "the exits: %s" % codes)
 
 
 def t_a_taken_name_is_repaired():
@@ -505,28 +505,40 @@ def t_a_stop_order_ends_the_wait():
     C.init(db)
     unit = "rm-detached-selftest-stop"
     c = sqlite3.connect(db)
-    c.execute("INSERT INTO stops (unit, mode, act, why, at, deadline, state) VALUES (?,?,?,?,?,?,?)",
-              (unit + "-easy", "at_easy_spot", "ct_e", "w", T.time(), T.time() + 300, "pending"))
-    c.commit()
-    e = dict(env(unit=unit), RM_CONTROL_DB=db)
-    rc, out, last = wa("run", "--max", "8s", "--silence", "30s", "--", "sleep", "3", env=e)
-    need(rc == 0, "no order: the wait runs to the end (rc %s, %s)" % (rc, last))
-    rc, out, last = wa("run", "--max", "8s", "--silence", "30s", "--", "sleep", "3", env=dict(e, RM_DETACHED_UNIT=unit + "-easy"))
-    need(rc == 0, "an at-easy-spot order lets the command in hand finish (rc %s, %s)" % (rc, last))
-    # a store that cannot be read ends nothing: the wait runs to the job's end, with its verdict line last
-    unreadable = os.path.join(TMP, "stop_control_not_a_database.db")
-    with open(unreadable, "wb") as fh:
-        fh.write(b"this file is not a sqlite database " * 200)
-    rc, out, last = wa("run", "--max", "8s", "--silence", "30s", "--", "sleep", "3", env=dict(e, RM_CONTROL_DB=unreadable))
-    need(rc == 0 and last.startswith("waitalive: FINISHED rc=0"),
-         "a store that cannot be read ended the wait (rc %s, %s)" % (rc, last))
-    c.execute("INSERT INTO stops (unit, mode, act, why, at, deadline, state) VALUES (?,?,?,?,?,?,?)",
-              (unit, "write_now", "ct_w", "w", T.time(), T.time() + 300, "pending"))
-    c.commit()
-    t = T.time()
-    rc, out, last = wa("run", "--max", "50s", "--silence", "60s", "--", "sleep", "40", env=e)
-    need(rc == 7 and "STOP ORDER" in last and T.time() - t < 30,
-         "a write-now order ends the wait at once (rc %s, %.0f s, %s)" % (rc, T.time() - t, last))
+    try:
+        c.execute("INSERT INTO stops (unit, mode, act, why, at, deadline, state) VALUES (?,?,?,?,?,?,?)",
+                  (unit + "-easy", "at_easy_spot", "ct_e", "w", T.time(), T.time() + 300, "pending"))
+        c.commit()
+        e = dict(env(unit=unit), RM_CONTROL_DB=db)
+        rc, out, last = wa("run", "--max", "8s", "--silence", "30s", "--", "sleep", "3", env=e)
+        need(rc == 0, "no order: the wait runs to the end (rc %s, %s)" % (rc, last))
+        rc, out, last = wa("run", "--max", "8s", "--silence", "30s", "--", "sleep", "3", env=dict(e, RM_DETACHED_UNIT=unit + "-easy"))
+        need(rc == 0, "an at-easy-spot order lets the command in hand finish (rc %s, %s)" % (rc, last))
+        # a store that cannot be read ends nothing: the wait runs to the job's end, with its verdict line last
+        unreadable = os.path.join(TMP, "stop_control_not_a_database.db")
+        with open(unreadable, "wb") as fh:
+            fh.write(b"this file is not a sqlite database " * 200)
+        rc, out, last = wa("run", "--max", "8s", "--silence", "30s", "--", "sleep", "3", env=dict(e, RM_CONTROL_DB=unreadable))
+        need(rc == 0 and last.startswith("waitalive: FINISHED rc=0"),
+             "a store that cannot be read ended the wait (rc %s, %s)" % (rc, last))
+        c.execute("INSERT INTO stops (unit, mode, act, why, at, deadline, state) VALUES (?,?,?,?,?,?,?)",
+                  (unit, "write_now", "ct_w", "w", T.time(), T.time() + 300, "pending"))
+        c.execute("INSERT INTO stops (unit, mode, act, why, at, deadline, state) VALUES (?,?,?,?,?,?,?)",
+                  (unit + "-role", "write_now", "ct_r", "w", T.time(), T.time() + 300, "pending"))
+        c.commit()
+        t = T.time()
+        rc, out, last = wa("run", "--max", "50s", "--silence", "60s", "--", "sleep", "40", env=e)
+        need(rc == 7 and "STOP ORDER" in last and T.time() - t < 30,
+             "a write-now order ends the wait at once (rc %s, %.0f s, %s)" % (rc, T.time() - t, last))
+        need(is_alive(int(re.search(r"pid (\d+)", last).group(1))), "STOPPED killed the job: %s" % last)
+        t = T.time()
+        rc, out, last = wa("run", "--max", "10s", "--silence", "30s", "--", "sleep", "5",
+                           env=dict(e, RM_DETACHED_UNIT=unit + "-other", RM_ROLE_UNIT=unit + "-role"))
+        need(rc == 7 and "STOP ORDER" in last and "ct_r" in last and T.time() - t < 5,
+             "RM_ROLE_UNIT overrides RM_DETACHED_UNIT (rc %s, %.0f s, %s)" % (rc, T.time() - t, last))
+        need(is_alive(int(re.search(r"pid (\d+)", last).group(1))), "STOPPED (role unit) killed the job: %s" % last)
+    finally:
+        c.close()
 
 
 def t_a_job_drives_under_the_callers_take():
@@ -625,9 +637,10 @@ def main():
              t_a_reading_that_cannot_be_taken_is_not_silence, t_a_publish_and_a_live_pass_need_no_flag,
              t_the_ignition_pass_two_is_alive, t_a_hung_verdict_names_its_evidence,
              t_a_job_drives_under_the_callers_take, t_a_job_claims_for_the_callers_driver]
-    # The take test temporarily changes the caller environment.
-    serial = [t_a_job_drives_under_the_callers_take, t_no_wait_outlives_the_cache, t_the_setting_stands_on_the_experiment,
-              t_the_brief_names_the_command]
+    # Tests that patch shared module W or os.environ run serially.
+    serial = [t_could_not_look_is_its_own_answer, t_a_job_claims_for_the_callers_driver,
+              t_a_job_drives_under_the_callers_take, t_no_wait_outlives_the_cache,
+              t_the_setting_stands_on_the_experiment, t_the_brief_names_the_command]
     if not os.path.exists("/proc/self/stat"):
         portable = [t_the_setting_stands_on_the_experiment, t_the_brief_names_the_command, _no_proc_contract]
         got = {t: run_one(t) for t in portable}
