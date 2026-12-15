@@ -852,7 +852,8 @@ def visit(driver, spec, current, record, scene_name=None, *, scene_fingerprints=
             lift(driver, spec)
             started = time.monotonic()
             values = driver.read(scene, record['staged'][scene['name']])
-            runs = [dict(speed=r.get('speed'), ticks=(r['tick_to'] - r['tick_from']) if isinstance(r.get('tick_to'), int) and isinstance(r.get('tick_from'), int) else None)
+            runs = [dict(speed=r.get('speed'), ticks=(r['tick_to'] - r['tick_from']) if isinstance(r.get('tick_to'), int) and isinstance(r.get('tick_from'), int) else None,
+                         **{k: r[k] for k in ('tick_from', 'trace', 'rand_written', 'rand_start') if k in r})
                     for r in getattr(driver, 'run_log', [])]
             out['scenes'][scene['name']] = dict(readings=values, null=null, wall_seconds=time.monotonic() - started, runs=runs)
             if any(not isinstance(values.get(bar), dict) or values[bar].get('value') in (None, 'UNRUN', 'UNMEASURED', 'INVALID', 'COULD NOT LOOK')

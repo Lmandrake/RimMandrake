@@ -614,6 +614,39 @@ def guard_load_tick(session, rows):
     session._load_tick_guarded = True
 
 
+def pair_probes(pawn_ids):
+    """The tracks of a speed pair's recorded run: each given pawn's cell (x, z) and job def, written on each tick one changes."""
+    import scene_cond
+    out = []
+    for pid in pawn_ids:
+        pid = str(pid)
+        pid = pid[6:] if pid.startswith('thing:') else pid
+        for field, probe, arg in (('x', 'pawn.pos', 'x'), ('z', 'pawn.pos', 'z'), ('job', 'pawn.job', 'def')):
+            out.append(scene_cond.ProbeTrack('%s/%s' % (pid, field), {'p': probe, 'pawn': pid, 'f': arg}))
+    return out
+
+
+def read_pair_rands(path):
+    """-> the random states (decimal strings) a --pair-rands file lists, in order; [] when no file is named (a visit that writes none back)."""
+    if not path:
+        return []
+    with open(path, encoding='utf-8') as f:
+        return [str(x) for x in json.load(f)]
+
+
+def open_rand(trace):
+    """-> the random state (decimal string) that the open record of a run's trace holds, None when the trace cannot be read."""
+    try:
+        with open(trace, encoding='utf-8') as f:
+            for line in f:
+                row = json.loads(line)
+                if row.get('rec') == 'open':
+                    return str(row['rand']) if row.get('rand') is not None else None
+    except (OSError, TypeError, ValueError):
+        pass
+    return None
+
+
 class _SingleMapDriver:
     def __init__(self, session, spec, rehearsal_speed="Normal", declared_speeds=None):
         self.s, self.spec = session, spec
@@ -1166,11 +1199,24 @@ class _SingleMapDriver:
         speed = self.rehearsal_speed if self.rehearsal_speed != 'Normal' else self.declared_speeds.get(scene.get('name'), 'Normal')
         self.run_log = []
 
+        # A speed pair (scene_speed_pair.py): record each cast pawn's cell and job on every tick it changes, keep each run's
+        # trace path and random state in run_log, and write back the random states of an earlier run, in order, one per run.
+        pair = getattr(self, 'pair', None)
+        probes = pair_probes((staged.get('data') or {}).get('bay_pawns') or []) if pair else []
+        rands = list((pair or {}).get('rands') or [])
+
         def rehearsal_run(*args, **kwargs):
             if speed != 'Normal':      # at Normal a scene's own speed argument stands
                 kwargs['speed'] = speed
+            if probes and kwargs.get('record') is None:
+                kwargs['record'] = probes
+            if rands and kwargs.get('rand') is None:
+                kwargs['rand'] = rands.pop(0)
             res = original(*args, **kwargs)
-            self.run_log.append(dict(speed=kwargs.get('speed', 'Normal'), tick_from=getattr(res, 'tick_from', None), tick_to=getattr(res, 'tick', None)))
+            row = dict(speed=kwargs.get('speed', 'Normal'), tick_from=getattr(res, 'tick_from', None), tick_to=getattr(res, 'tick', None))
+            if pair:
+                row.update(trace=getattr(res, 'trace', None), rand_written=kwargs.get('rand'), rand_start=open_rand(getattr(res, 'trace', None)))
+            self.run_log.append(row)
             return res
 
         def watch(call):
@@ -1269,7 +1315,14 @@ def main(argv=None):
                     help='the clock of the scenes (rehearse and visit): absent, each scene plays at the speed its scene_speeds.json '
                          'record declares while that record says AGREE and was not set aside, else Normal; given, every scene plays at '
                          'it (a receipt at a speed no record agreed carries no compared mark, so it counts for no bar)')
+    ap.add_argument('--pair', action='store_true',
+                    help='a speed pair (scene_speed_pair.py; visit): record each cast pawn\'s cell and job on every tick it changes, and put '
+                         'each run\'s trace path and random state in the output')
+    ap.add_argument('--pair-rands', help='a JSON list of decimal random states (an earlier --pair visit\'s rand_start of each run, in order): '
+                                         'written back at the start of the same-numbered run')
     args = ap.parse_args(argv)
+    if args.pair_rands and not args.pair:
+        ap.error('--pair-rands needs --pair')
     if args.rebuild and not (args.evidence or '').strip():
         ap.error('--rebuild names its --evidence')
     verb = args.verb if args.verb in ('rehearse', 'visit', 'plant-fire') else 'rehearse'
@@ -1393,6 +1446,8 @@ def main(argv=None):
             import scene_speed
             declared = {} if args.speed else scene_speed.declared_speeds(ROOT, args.mod)
             driver = LibraryDriver(session, spec, rehearsal_speed=args.speed or 'Normal', declared_speeds=declared)
+            if args.pair:
+                driver.pair = dict(rands=read_pair_rands(args.pair_rands))
             # Invalidate the old complete record before any live action.
             if args.verb != 'visit':
                 starting = dict(state='INCOMPLETE', command=command, fingerprint=current)
