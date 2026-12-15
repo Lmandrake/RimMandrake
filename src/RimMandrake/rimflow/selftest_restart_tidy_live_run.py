@@ -114,9 +114,10 @@ def t_every_other_unlanded_clone_rings():
         check(len(alarms) == 1 and "/left (" in alarms[0]["why"], "unlanded work with %s rings" % what, alarms)
     _, alarms = tidy({"builder": ["unreadable: git failed"]}, [("builder", DETACHED)])
     check(len(alarms) == 1, "an unreadable clone rings even with a live run in it", alarms)
-    _, alarms = tidy({"builder": WORK, "left": WORK, "clean": []}, [("builder", DETACHED)])
+    _, alarms = tidy({"builder": WORK, "left": WORK, "other": WORK, "clean": []}, [("builder", DETACHED)])
     why = alarms[0]["why"] if alarms else ""
-    check("/left (" in why and "/builder" not in why and "/clean" not in why, "the alarm names only what rings", why)
+    check("/left (" in why and "/other (" in why and "/builder" not in why and "/clean" not in why,
+          "the alarm names both unlanded clones and only those that ring", why)
 
 
 def main():
