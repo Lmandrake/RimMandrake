@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-17-0819-727e4685",
+ "record_path": "conversations/2026-11-17-0819-727e4685.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T01:04:55-0800",
+   "seconds": 898.6,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "80f8075fa170ec76e718a97a70998e5344d2ec2dc0a791f3d46e9efa276a50b8",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"the order's entry point (for example a right-click option on the target stating the contact risk)\",\n      \"line\": 337\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"PASS THESE THINGS THROUGH THE PIPELINE.\",\n      \"line\": 27\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 25,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 55,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Leaning Scrub design review\",\n    \"Acceptance criteria and false passes\",\n    \"Vine routes and expedition consent\",\n    \"Animal disease and tree care\",\n    \"First version scope reduction\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a structured reviewer launch brief containing previously recorded owner quotations.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"writes up passing bars for what it found. But it seems like ambiguity is really hurting us lately.\",\n      \"line\": 20\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"A builder and a judge would build and judge two different expedition systems.\",\n      \"line\": 337\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The promise is also unreachable in ordinary play.\",\n      \"line\": 337\n    }\n  ],\n  \"project_state\": \"Leaning Scrub had existing code and a cleansing proposal, but its read-only whole-mod review returned seven refusals concerning contradictions, undefined behavior, weakened promises and scope.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "657bedfc34ffbb086dc5615ae767c4b401343fa756c810b82a4eebd5029c5b4b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "the order's entry point (for example a right-click option on the target stating the contact risk)",
+    "line": 337
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "PASS THESE THINGS THROUGH THE PIPELINE.",
+    "line": 27
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Leaning Scrub design review",
+   "Acceptance criteria and false passes",
+   "Vine routes and expedition consent",
+   "Animal disease and tree care",
+   "First version scope reduction"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a structured reviewer launch brief containing previously recorded owner quotations.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "writes up passing bars for what it found. But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "A builder and a judge would build and judge two different expedition systems.",
+    "line": 337
+   },
+   {
+    "who": "agent",
+    "text": "The promise is also unreachable in ordinary play.",
+    "line": 337
+   }
+  ],
+  "project_state": "Leaning Scrub had existing code and a cleansing proposal, but its read-only whole-mod review returned seven refusals concerning contradictions, undefined behavior, weakened promises and scope."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T01:04:55-0800",
+ "seconds": 898.6,
+ "state": "good"
+}

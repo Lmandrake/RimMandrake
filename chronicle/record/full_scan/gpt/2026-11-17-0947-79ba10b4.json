@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-17-0947-79ba10b4",
+ "record_path": "conversations/2026-11-17-0947-79ba10b4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T01:35:04-0800",
+   "seconds": 899.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "d035850f2bae586b548f991b296f11c689ca3557ba5eccdff43853dc7469ee00",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"either onset at the start of harm (felt temperature above the pawn's safe maximum, where vanilla Heatstroke starts building) or a tolerated-exposure budget like the animals' RangeCost\",\n      \"line\": 337\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"PASS THESE THINGS THROUGH THE PIPELINE.\",\n      \"line\": 27\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 30,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 55,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"LongShade cleansing proposal review\",\n    \"Colonist heat response oscillation\",\n    \"Acceptance bars and scope reduction\",\n    \"Missing decoy shelter capability\",\n    \"Predation and shelter movement loops\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a structured reviewer launch brief containing previously recorded owner statements.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"But it seems like ambiguity is really hurting us lately.\",\n      \"line\": 20\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've finished the review. I changed no file and ran nothing that writes. There are three refusals:\",\n      \"line\": 325\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The contract has no hysteresis, no tolerated-exposure budget and no minimum work interval, so any exposed leg longer than one poll never finishes.\",\n      \"line\": 336\n    }\n  ],\n  \"project_state\": \"LongShade's cleansing proposal received three refusals and findings about an omitted decoy capability and interacting ecological loops; revisions remained necessary, and no files were changed.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3b41b9feb0ff84d41074bef2f36d1ceec11cff520e1dce57b8502272f71a8dec",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "either onset at the start of harm (felt temperature above the pawn's safe maximum, where vanilla Heatstroke starts building) or a tolerated-exposure budget like the animals' RangeCost",
+    "line": 337
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "PASS THESE THINGS THROUGH THE PIPELINE.",
+    "line": 27
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 55,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "LongShade cleansing proposal review",
+   "Colonist heat response oscillation",
+   "Acceptance bars and scope reduction",
+   "Missing decoy shelter capability",
+   "Predation and shelter movement loops"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a structured reviewer launch brief containing previously recorded owner statements.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   {
+    "who": "agent",
+    "text": "I've finished the review. I changed no file and ran nothing that writes. There are three refusals:",
+    "line": 325
+   },
+   {
+    "who": "agent",
+    "text": "The contract has no hysteresis, no tolerated-exposure budget and no minimum work interval, so any exposed leg longer than one poll never finishes.",
+    "line": 336
+   }
+  ],
+  "project_state": "LongShade's cleansing proposal received three refusals and findings about an omitted decoy capability and interacting ecological loops; revisions remained necessary, and no files were changed."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T01:35:04-0800",
+ "seconds": 899.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-17-1438-0bd894ec",
+ "record_path": "conversations/2026-11-17-1438-0bd894ec.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T02:04:56-0800",
+   "seconds": 905.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "97a05249d37e15a8c34279dc1e9132fb8343c059dab9fff61d91f4f5e127dc30",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"or a refuge in the comfort-to-safe band holds severity steady and has an explicit release rule that cannot stall\",\n      \"line\": 1108\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The acceptance arm can therefore never pass truthfully, and the contract and B7 cannot hold together in that air band.\",\n      \"line\": 1108\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"This removes the comfort-onset oscillation the record named.\",\n      \"line\": 1103\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 25,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"LongShade proposal verification\",\n    \"Colonist heat response\",\n    \"Heatstroke recovery thresholds\",\n    \"Dewfringe rim gate deferral\",\n    \"Figurative acceptance criteria\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a structured convergence verification prompt containing review records, supplied changes and an output schema.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Still checking the fixes for consistency: I'm confirming the census counts match result.json.\",\n      \"line\": 1094\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Between the comfortable and safe maxima, Heatstroke neither rises nor falls.\",\n      \"line\": 1108\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The hot-air definition that came with the fix is wrong against vanilla; that is filed below as a regression.\",\n      \"line\": 1103\n    }\n  ],\n  \"project_state\": \"LongShade remained an unapplied proposal: the reviewer accepted all three targeted fixes but found recovery-rule regressions that could stall workers, while the shared colonist response still awaited implementation.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "91b6da2ec04c018a0942600e749f7ae4b011f351f93c17da1a3fb1d2fa042c24",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "or a refuge in the comfort-to-safe band holds severity steady and has an explicit release rule that cannot stall",
+    "line": 1108
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The acceptance arm can therefore never pass truthfully, and the contract and B7 cannot hold together in that air band.",
+    "line": 1108
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "This removes the comfort-onset oscillation the record named.",
+    "line": 1103
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "LongShade proposal verification",
+   "Colonist heat response",
+   "Heatstroke recovery thresholds",
+   "Dewfringe rim gate deferral",
+   "Figurative acceptance criteria"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a structured convergence verification prompt containing review records, supplied changes and an output schema.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Still checking the fixes for consistency: I'm confirming the census counts match result.json.",
+    "line": 1094
+   },
+   {
+    "who": "agent",
+    "text": "Between the comfortable and safe maxima, Heatstroke neither rises nor falls.",
+    "line": 1108
+   },
+   {
+    "who": "agent",
+    "text": "The hot-air definition that came with the fix is wrong against vanilla; that is filed below as a regression.",
+    "line": 1103
+   }
+  ],
+  "project_state": "LongShade remained an unapplied proposal: the reviewer accepted all three targeted fixes but found recovery-rule regressions that could stall workers, while the shared colonist response still awaited implementation."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T02:04:56-0800",
+ "seconds": 905.3,
+ "state": "good"
+}
