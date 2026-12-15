@@ -6,10 +6,10 @@
 Cases:
   works_approved_one_source  sc_works_rebuild_turn reads the approved footprints from RM_WorksFootprintMath.ApprovedSpecs,
                              and they equal the <size> of every grade's def. Planted: the scene's old copy (tar refinery
-                             2x4) disagrees with the defs, so the case goes red on it.
+                             2x4) disagrees with the defs. Even a current copy misses a change injected into ApprovedSpecs.
   raid_scene_stops_on_pause  sc_raid_finds_its_way loads nothing while raid tests are paused: raid_paused_why gives the
                              pause's words for the raid scene, None for a scene with no raid and None when the pause is
-                             lifted. Planted: a refusal that always answers None turns the case red.
+                             lifted. A site load before the CLI returns UNMEASURED turns the case red.
   film_canal_inside_reach    sc_canal_film_crops fills its 4-notch canal so that, after a day's draw (930 dL a square
                              measured, 0.1 notch; taken as 0.2), the water still stands within one notch of the ground,
                              the film's reach line (RM_FilmMath.MaxDryWallDl, read from the C# source). Red on the old
@@ -19,7 +19,7 @@ Cases:
                              2026-12-15 (no b4_wanted).
   v2_phases_alone            validation_v2 --phases X runs the preflight, the site paint and phase X only (sc_canal_fire's
                              claim X10), in suite order; no flag runs every phase; an unknown phase refuses. Red on the
-                             validation_v2.py of before 2026-12-15 (no phases_to_run).
+                             CLI dispatching the full suite despite --phases X.
   table_commands_run         every stage-6 command of the test table normalises to an argv (sitting_step), carries no
                              shell $(...) (the runners pass argv, so the text reached argparse whole: rc 2 on nine checks),
                              and sc_river names its verb and scene. Red on the table of before 2026-12-15.
@@ -33,10 +33,15 @@ Cases:
   hung_bridge_b_drafted      sc_hung_bridge drafts pawn b before a's 900-tick order (b wandered off undrafted: UNMEASURED 3 in
                              3 on the calm site). Red on the suspension_bridge_proof.py of before 2026-12-15.
 """
+import importlib.util
 import json
 import re
 import sys
+from contextlib import ExitStack, redirect_stdout
+from io import StringIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import Mock, patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -80,24 +85,74 @@ def approved_mismatches(table, sizes):
     return bad
 
 
+def works_verdict(scenes, sizes):
+    import validation_core as V
+    stage = Mock()
+    readings = ['WORKS']
+    for base, turns in C.WRT_TURNS:
+        for rot in turns:
+            w, h = sizes[base]
+            if rot % 2:
+                w, h = h, w
+            readings.append(f'WORKT base={base} rot={rot} minX=0 minZ=0 w={w} h={h} label=Refurbished')
+    stage.sc.return_value = '|'.join(readings)
+    with patch.object(scenes, '_Stage', return_value=stage), patch.object(V, 'tap_start') as tap:
+        tap.return_value.lost = 0
+        scenes.scene_works_rebuild_turn(Mock(), Mock(), Mock(), {})
+    return [(call.args[1], call.kwargs['unmeasured']) for call in stage.row.call_args_list
+            if call.args[0] == 'WRT_footprints_approved']
+
+
 def case_works_approved_one_source():
     sizes = def_sizes()
     real = approved_mismatches(C.WRT_APPROVED, sizes)
     planted = approved_mismatches(OLD_TABLE, sizes)
-    ok = not real and len(C.WRT_APPROVED) == 4 and planted
-    return ok, 'real build: %d mismatch(es) %s; planted old table: %d mismatch(es)' % (len(real), real[:2], len(planted))
+    # Import a separate scene with a different ApprovedSpecs input so a matching local copy goes red.
+    changed = dict(C.WRT_APPROVED)
+    width, height = changed['RM_TarRefinery']
+    changed['RM_TarRefinery'] = (width + 1, height)
+    specs = '\n'.join(f'new WorksSpec {{ BaseName = "{base}", Width = {w}, Height = {h} }},'
+                      for base, (w, h) in changed.items())
+    source = HERE.parent / 'Source/Machinery/RM_WorksFootprintMath.cs'
+    read = Path.read_text
+
+    def read_specs(path, *args, **kwargs):
+        return specs if path == source else read(path, *args, **kwargs)
+
+    scenes = importlib.util.module_from_spec(C.__spec__)
+    with patch.object(sys, 'path', sys.path.copy()), patch.object(Path, 'read_text', read_specs):
+        C.__spec__.loader.exec_module(scenes)
+    match = works_verdict(scenes, changed)
+    stale = works_verdict(scenes, C.WRT_APPROVED)
+    ok = (not real and len(C.WRT_APPROVED) == 4 and bool(planted)
+          and match == [(True, False)] and stale == [(False, False)])
+    return ok, f'def mismatches {real[:2]}, old table {len(planted)}, changed spec {match}, stale size {stale}'
 
 
 def case_raid_scene_stops_on_pause():
-    paused = lambda t, p: 'PAUSED: raid tests wait for the tools'   # noqa: E731
-    lifted = lambda t, p: None                                         # noqa: E731
+    reason = 'PAUSED: raid tests wait for the tools'
+    paused = Mock(return_value=reason)
+    lifted = Mock(return_value=None)
     a = C.raid_paused_why('scene_raid_finds_its_way', refusal=paused)
     b = C.raid_paused_why('scene_fill_front', refusal=paused)
     c = C.raid_paused_why('scene_raid_finds_its_way', refusal=lifted)
     rows = C.RAID_SCENES.get('scene_raid_finds_its_way') or ()
-    ok = bool(a) and b is None and c is None and len(rows) == 3
-    planted = C.raid_paused_why('scene_raid_finds_its_way', refusal=lifted)   # a pause reader that never sees the pause
-    return ok and not planted, 'paused->%r, no-raid scene->%r, lifted->%r, rows=%s' % (a, b, c, rows)
+    import rimbridge_client as RC
+    import test_site_saves as sites
+    import validation_core as V
+    with TemporaryDirectory() as folder, redirect_stdout(StringIO()), ExitStack() as stack:
+        out = Path(folder) / 'raid.json'
+        stack.enter_context(patch.object(sys, 'argv', [C.__file__, '--scene', 'scene_raid_finds_its_way', '--out', str(out)]))
+        stack.enter_context(patch.object(RC, '_raid_refusal', paused))
+        bridge = stack.enter_context(patch.object(V, 'Bridge'))
+        load = stack.enter_context(patch.object(sites, 'load_site', return_value={'verified': False}))
+        rc = C.main()
+        result = json.loads(out.read_text(encoding='utf-8'))
+    expected = [{'id': rid, 'status': 'UNMEASURED', 'kind': 'HARNESS', 'detail': reason} for rid in rows]
+    ok = (a == reason and b is None and c is None and len(rows) == 3
+          and rc == 2 and result['status'] == 'UNMEASURED' and result['rows'] == expected
+          and not load.called and not bridge.return_value.call.called)
+    return ok, f'paused {a!r}, no raid {b!r}, lifted {c!r}, loads {load.call_count}, CLI {rc}, rows match {result.get("rows") == expected}'
 
 
 def case_v2_phases_alone():
@@ -109,8 +164,18 @@ def case_v2_phases_alone():
         refused = False
     except SystemExit:
         refused = True
-    ok = one == ('L', 'site', 'X') and every == V2.PHASES and refused
-    return ok, 'X->%s, none->%d phases, unknown refused=%s' % (one, len(every), refused)
+    import test_site_saves as sites
+    calls = []
+    with TemporaryDirectory() as folder, redirect_stdout(StringIO()), ExitStack() as stack:
+        stack.enter_context(patch.object(V2, 'RealBridge', V2.MockBridge))
+        stack.enter_context(patch.object(V2, 'run_identity_module', return_value=None))
+        stack.enter_context(patch.object(sites, 'load_site', return_value={'verified': True}))
+        stack.enter_context(patch.dict(sys.modules, status=Mock(mod_hash=lambda mod: None, run_manifest=lambda *args: {})))
+        for phase in V2.PHASES:
+            stack.enter_context(patch.object(V2, 'phase_' + phase, lambda live, args, name=phase: calls.append(name)))
+        rc = V2.main(['--live', '--phases', 'X', '--out', str(Path(folder) / 'validation.json')])
+    ok = one == ('L', 'site', 'X') and every == V2.PHASES and refused and rc == 0 and tuple(calls) == one
+    return ok, f'X calls {calls}, none {len(every)} phases, unknown refused={refused}'
 
 
 def film_fill_ok(fill_m, notches=4, draw_notches=0.2):
