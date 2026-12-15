@@ -6,8 +6,8 @@
   make  builds, frames the camera on the contract rect, then saves GSS_STAND_<scene>
   make  a build that misses what the contract names is FAIL/HARNESS and saves nothing
   unset builds and saves nothing (the old path)
-  every scene that calls standing.stand(...) in scene_rows.py and validation_aerial.py has a keeper contract, and every
-  contract is a scene that calls it
+  every scene that calls standing.stand(...) in scene_rows.py and validation_aerial.py, and gravship_scene.py's STAND, has a
+  keeper contract, and every contract is such a scene
 Run: python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_standing.py   (exit 0 = every promise holds)
 """
 import os
@@ -106,6 +106,7 @@ def main():
     called = set()
     for f in ("scene_rows.py", os.path.join("..", "validation_aerial.py")):
         called |= set(re.findall(r'stand\(B, V, rows, "([a-z_]+)"', open(os.path.join(HERE, f), encoding="utf-8").read()))
+    called |= set(re.findall(r'^STAND = "GSS_STAND_([a-z_]+)"', open(os.path.join(HERE, "gravship_scene.py"), encoding="utf-8").read(), re.M))
     import json
     declared = set(json.load(open(standing.CONTRACTS, encoding="utf-8"))["scenes"])
     check("every_standing_scene_has_a_contract_and_back", called and called == declared,

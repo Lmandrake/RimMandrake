@@ -483,6 +483,59 @@
     }
    ],
    "note": "validation_aerial.SF1_shock_floor_live_and_dead stage"
+  },
+  "gravship": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "GravEngine",
+     "count": 1
+    },
+    {
+     "def": "PilotConsole",
+     "count": 1
+    },
+    {
+     "def": "ChemfuelTank",
+     "count": 1
+    },
+    {
+     "def": "SmallThruster",
+     "count": 1
+    },
+    {
+     "def": "RM_AerialWallBracket",
+     "count": 2
+    },
+    {
+     "def": "RM_AerialMast",
+     "count": 2
+    },
+    {
+     "def": "Battery",
+     "count": 1
+    },
+    {
+     "def": "StandingLamp",
+     "count": 2
+    }
+   ],
+   "rect": "around_cast",
+   "pad": 8,
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "gravship_scene.py on|off|off_autolink pre-launch: the ship authored by prove_gravship on the calm site, colonists aboard, both spans strung; pad corner and target tile in the sidecar scratch/gss_standing/GSS_STAND_gravship.json"
   }
  }
 }
