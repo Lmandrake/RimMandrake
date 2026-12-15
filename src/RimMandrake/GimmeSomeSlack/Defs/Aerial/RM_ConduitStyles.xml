@@ -269,16 +269,6 @@
         <cornerBR>Damage/Corner</cornerBR>
       </damageData>
     </graphicData>
-    <modExtensions>
-      <!-- the charge bar's window on this art, cells from the draw centre (measured from Battery_north.png and Battery_east.png,
-           px boxes (113, 169, 33, 9) and (172, 117, 35, 10) at 128 px a cell): Core/BatteryGauge.cs, his sitting of 2026-12-14 -->
-      <li Class="RimMandrake.GimmeSomeSlack.BatteryGaugeExtension">
-        <northCentre>(0.0117,0.1445)</northCentre>
-        <northSize>(0.2578,0.0703)</northSize>
-        <eastCentre>(-0.0195,0.0469)</eastCentre>
-        <eastSize>(0.2734,0.0781)</eastSize>
-      </li>
-    </modExtensions>
   </ThingStyleDef>
   <ThingStyleDef>
     <defName>Battery_Industrial</defName>
@@ -294,16 +284,6 @@
         <cornerBR>Damage/Corner</cornerBR>
       </damageData>
     </graphicData>
-    <modExtensions>
-      <!-- the charge bar's window on this art, cells from the draw centre (measured from Battery_north.png and Battery_east.png,
-           px boxes (109, 190, 37, 14) and (176, 104, 16, 30) at 128 px a cell): Core/BatteryGauge.cs, his sitting of 2026-12-14 -->
-      <li Class="RimMandrake.GimmeSomeSlack.BatteryGaugeExtension">
-        <northCentre>(-0.0039,-0.0391)</northCentre>
-        <northSize>(0.2891,0.1094)</northSize>
-        <eastCentre>(-0.0625,0.0703)</eastCentre>
-        <eastSize>(0.125,0.2344)</eastSize>
-      </li>
-    </modExtensions>
   </ThingStyleDef>
   <ThingStyleDef>
     <defName>Battery_Modern</defName>
@@ -319,16 +299,6 @@
         <cornerBR>Damage/Corner</cornerBR>
       </damageData>
     </graphicData>
-    <modExtensions>
-      <!-- the charge bar's window on this art, cells from the draw centre (measured from Battery_north.png and Battery_east.png,
-           px boxes (87, 168, 81, 22) and (181, 78, 23, 48) at 128 px a cell): Core/BatteryGauge.cs, his sitting of 2026-12-14 -->
-      <li Class="RimMandrake.GimmeSomeSlack.BatteryGaugeExtension">
-        <northCentre>(-0.0039,0.1016)</northCentre>
-        <northSize>(0.6328,0.1719)</northSize>
-        <eastCentre>(0.0039,0.2031)</eastCentre>
-        <eastSize>(0.1797,0.375)</eastSize>
-      </li>
-    </modExtensions>
   </ThingStyleDef>
   <ThingStyleDef>
     <defName>Battery_Futuristic</defName>
@@ -344,15 +314,5 @@
         <cornerBR>Damage/Corner</cornerBR>
       </damageData>
     </graphicData>
-    <modExtensions>
-      <!-- the charge bar's window on this art, cells from the draw centre (measured from Battery_north.png and Battery_east.png,
-           px boxes (105, 184, 47, 20) and (183, 104, 19, 41) at 128 px a cell): Core/BatteryGauge.cs, his sitting of 2026-12-14 -->
-      <li Class="RimMandrake.GimmeSomeSlack.BatteryGaugeExtension">
-        <northCentre>(0.0039,-0.0156)</northCentre>
-        <northSize>(0.3672,0.1562)</northSize>
-        <eastCentre>(0.0039,0.0273)</eastCentre>
-        <eastSize>(0.1484,0.3203)</eastSize>
-      </li>
-    </modExtensions>
   </ThingStyleDef>
 </Defs>

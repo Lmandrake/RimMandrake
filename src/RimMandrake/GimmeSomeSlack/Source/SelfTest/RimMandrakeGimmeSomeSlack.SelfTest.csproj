@@ -30,10 +30,6 @@
     <Compile Include="..\..\..\_Shared\SlackGeometry\CordWorld.cs" Link="Shared\SlackGeometry\CordWorld.cs" />
     <Compile Include="..\Core\CordGraph.cs" />
     <Compile Include="..\Core\CordEntry.cs" />
-    <Compile Include="..\Core\ArtFoot.cs" />
-    <Compile Include="ArtFootChecks.cs" />
-    <Compile Include="..\Core\BatteryGauge.cs" />
-    <Compile Include="BatteryGaugeChecks.cs" />
     <Compile Include="..\Core\CordShapeAudit.cs" />
     <Compile Include="..\Core\CordSlacken.cs" />
     <Compile Include="..\Core\CordPlugExit.cs" />

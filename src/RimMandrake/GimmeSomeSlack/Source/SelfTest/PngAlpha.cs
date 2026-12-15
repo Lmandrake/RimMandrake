@@ -10,8 +10,6 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
     {
         public int W, H;
         private byte[] px;   // RGBA rows, top first
-        /// <summary>The RGBA bytes, rows top first (BatteryGaugeChecks reads the colours).</summary>
-        internal byte[] Pixels => px;
         public byte A(int x, int y) => px[(y * W + x) * 4 + 3];
         public int Lum(int x, int y) { int i = (y * W + x) * 4; return (px[i] + px[i + 1] + px[i + 2]) / 3; }
 
