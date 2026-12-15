@@ -1073,15 +1073,15 @@ def scribe_round_trip(t):
                 _fail("save A wrote %s with keys=%r values=%r (want equal and non-zero)" % (label, k, v))
         if counts_a["soakUntil"][0] == counts_a["suppressedUntil"][0]:
             _unmeasured(t, "SITE: soak and suppression counts are equal (%r); a swap could not show" % (counts_a,))
-        for k in ("soaked", "suppressed", "charging", "ruptures", "ashRestarts"):
-            if rep1["head"].get(k) != h0.get(k):
-                _fail("Report %s changed across save/load: %r -> %r" % (k, h0.get(k), rep1["head"].get(k)))
-        # live 2026-11-02: the load runs ONE tick before H.pause lands (3903 -> 3904) and the node was still identical.
-        # Ticks can only break identity (a decaying entry, a charge advancing), never forge it, so identity at any tick
-        # is the pass; a DIFFERENCE is judged only at the same tick, and with the clock moved it is not comparable.
-        if not same and (tick_a is None or tick_a != tick_b):
-            _unmeasured(t, "HARNESS: the node differs and the clock moved between save A and save B (%r -> %r); "
-                           "not comparable" % (tick_a, tick_b))
+        # A tick before pause can advance a charge or arm another plant, changing either observation.
+        fields = ("soaked", "suppressed", "charging", "ruptures", "ashRestarts")
+        changed = [k for k in fields if rep1["head"].get(k) != h0.get(k)]
+        if (changed or not same) and (tick_a is None or tick_a != tick_b):
+            _unmeasured(t, "HARNESS: save ticks are not comparable (%r -> %r), changed Report fields=%r, "
+                           "identical node=%s" % (tick_a, tick_b, changed, same))
+        if changed:
+            k = changed[0]
+            _fail("Report %s changed across save/load: %r -> %r" % (k, h0.get(k), rep1["head"].get(k)))
         if not same:
             _fail("the component node differs after save -> load -> save at the same tick: A %r, B %r"
                   % (counts_a, counts_b))

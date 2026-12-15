@@ -267,11 +267,16 @@ def loaded_walk(shots_only):
 
     w.call.side_effect = call
     w.clear_site.side_effect = lambda rect: events.append(("staging", tuple(windows)))
-    args = ["--load", "WALK", "--no-save", "--no-shots"]
-    args += ["--shots-only", "all"] if shots_only else ["--only", "dig"]
+    def capture(stage, walk, args, common, out):
+        if not args.no_shots and stage.stations:
+            events.append(("capture", tuple(windows)))
+        return []
+
+    args = ["--load", "WALK", "--no-save"]
+    args += ["--shots-only", "all"] if shots_only else ["--only", "dig", "--no-shots"]
     with patch.object(C, "make_walk", return_value=w), patch(
         "await_lifecycle.await_lifecycle", return_value=SimpleNamespace(ok=True)
-    ), patch.object(W, "place_signs"), contextlib.redirect_stdout(io.StringIO()):
+    ), patch.object(W, "place_signs"), patch.object(W, "capture", capture), contextlib.redirect_stdout(io.StringIO()):
         rc = W.main(args)
     return rc, events
 
@@ -282,6 +287,11 @@ _answers = [e for e in _events[:_stage] if isinstance(e, tuple) and e[0] == "ans
 check("load answers both faction prompts before staging", _rc == 0 and _stage < len(_events)
       and _answers == [("answered", 7), ("answered", 8)], _events)
 _rc, _events = loaded_walk(True)
+_shot = next((i for i, event in enumerate(_events) if isinstance(event, tuple) and event[0] == "capture"), None)
+_answers = [e for e in _events[:_shot] if isinstance(e, tuple) and e[0] == "answered"]
+check("shots-only answers both faction prompts before the first capture",
+      _shot is not None and _events[_shot] == ("capture", ())
+      and _answers == [("answered", 7), ("answered", 8)], _events)
 check("shots-only preserves loaded hostiles and weather",
       _rc == 0 and not {"jawa/kill_hostiles", "jawa/weather_set"}.intersection(_events), _events)
 
