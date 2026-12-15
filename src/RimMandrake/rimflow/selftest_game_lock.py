@@ -1129,6 +1129,30 @@ def t_bridge_gate_reads_each_local_games_lock():
           p.stdout[-900:] + p.stderr[-300:])
 
 
+def t_a_session_manager_holder_is_in_no_ones_tree():
+    """2026-12-15 02:05 PST on Archmagi: a hold recorded systemd --user (pid 292) as its holder, and in_my_tree() matched it
+    as an ancestor of EVERY process, so another run's wait read 'already held by this process tree' for a game the first run
+    was stopping. The ancestry walk stops below a session manager: red when it reaches it, green for the claude holder."""
+    import driver_lock
+    import game_lock
+    chain = {500: (400, "bash"), 400: (292, "claude"), 292: (1, "systemd")}
+    saved = (os.getpid, driver_lock._ppid, driver_lock._proc_start, driver_lock._comm, os.environ.pop("RM_DRIVER_PID", None))
+    os.getpid = lambda: 500
+    driver_lock._ppid = lambda p: chain.get(p, (None, ""))[0]
+    driver_lock._proc_start = lambda p: float(p)
+    driver_lock._comm = lambda p: chain.get(p, (None, ""))[1]
+    try:
+        base = {"boot_id": driver_lock.current_boot_id(), "platform": "wsl", "host": driver_lock._local_host()}
+        check(not game_lock.in_my_tree(dict(base, pid=292, start=292.0)),
+              "a session manager holder (systemd --user) is in no caller's tree")
+        check(game_lock.in_my_tree(dict(base, pid=400, start=400.0)), "control: the claude ancestor holder is in the tree")
+        check(game_lock.in_my_tree(dict(base, pid=500, start=500.0)), "control: the caller itself is in its tree")
+    finally:
+        os.getpid, driver_lock._ppid, driver_lock._proc_start, driver_lock._comm = saved[:4]
+        if saved[4] is not None:
+            os.environ["RM_DRIVER_PID"] = saved[4]
+
+
 def main():
     t_a_query_answers_under_100_ms()        # first: the cases below spawn and kill dozens of processes
     t_one_record_per_game()
@@ -1160,6 +1184,7 @@ def main():
     t_each_hold_leaves_a_history_line()
     t_a_span_of_the_hold_history_is_read_or_said_unread()
     t_bridge_gate_reads_each_local_games_lock()
+    t_a_session_manager_holder_is_in_no_ones_tree()
     for p in SLEEPERS:
         if p.poll() is None:
             p.kill()

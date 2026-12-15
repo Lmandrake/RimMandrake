@@ -187,11 +187,16 @@ def game_of_lock(path):
 
 
 # --- the process tree ---------------------------------------------------------------------------------------------
+SESSION_MANAGERS = ("systemd", "init")
+
+
 def _tree():
-    """-> [(pid, start)] for this process and its ancestors (WSL/Linux), nearest first."""
+    """-> [(pid, start)] for this process and its ancestors (WSL/Linux), nearest first. The walk stops below a session
+    manager (systemd, init): it is an ancestor of every process, so a hold that recorded it as holder (an orphaned caller's
+    parent, 2026-12-15 Archmagi pid 292) would read 'held by this process tree' to every run on the machine."""
     out, p = [], os.getpid()
     for _ in range(64):
-        if not p or p <= 1:
+        if not p or p <= 1 or driver_lock._comm(p) in SESSION_MANAGERS:
             break
         out.append((p, driver_lock._proc_start(p)))
         p = driver_lock._ppid(p)
