@@ -530,7 +530,21 @@ namespace RimMandrake.GimmeSomeSlack
             if (Current.ProgramState != ProgramState.Playing) return;
             foreach (var kv in next)
                 if (!prev.TryGetValue(kv.Key, out int was) ? kv.Value != SwitchStubs.All : was != kv.Value)
-                    map.mapDrawer.MapMeshDirty(new IntVec3(kv.Key.X, 0, kv.Key.Z), MapMeshFlagDefOf.Things);
+                    DirtyThingsAt(new IntVec3(kv.Key.X, 0, kv.Key.Z));
+        }
+
+        /// <summary>
+        /// Marks the Things layer dirty at one cell, unless that cell's section does not exist yet. During map load
+        /// (MapDrawer.RegenerateEverythingNow) the Section objects are created one by one, so SectionAt is null (or the
+        /// array itself is missing) while the first sections regenerate; a section not created yet regenerates in that
+        /// same loop and reads the already-published switchDrawn, so skipping it is correct (see DirtySection).
+        /// </summary>
+        private void DirtyThingsAt(IntVec3 c)
+        {
+            if (map == null || !c.InBounds(map)) return;
+            try { if (map.mapDrawer.SectionAt(c) == null) return; }
+            catch (NullReferenceException) { return; }
+            map.mapDrawer.MapMeshDirty(c, MapMeshFlagDefOf.Things);
         }
         private readonly HashSet<IntVec2> sigKeys = new HashSet<IntVec2>();
 
