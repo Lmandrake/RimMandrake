@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797351869.4297123,
+ "last_act_at": 1797353585.6707578,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -25,12 +25,12 @@
    "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   "ColdStorage": {
-   "act": "ct_000910",
-   "at_pacific": "2026-12-10 10:27:42 AM PST",
+   "act": "ct_001118",
+   "at_pacific": "2026-12-15 08:43:27 AM PST",
    "control": true,
-   "date": "2026-12-10",
+   "date": "2026-12-15",
    "mod": "ColdStorage",
-   "said": "his order: no new start for Cold Storage; the live Designer run rm-role-designer-1796926662 finishes and lands its work; nothing is dropped"
+   "said": "needs interactive design pass with user; no end written"
   },
   "Contagion": {
    "act": "ct_001009",
@@ -105,13 +105,12 @@
    "said": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
   },
   "MachineLooks": {
-   "act": "ct_000665",
-   "at_pacific": "2026-12-05 06:50:46 PM PST",
+   "act": "ct_001119",
+   "at_pacific": "2026-12-15 08:43:27 AM PST",
    "control": true,
-   "date": "2026-12-05",
-   "design_ok": true,
+   "date": "2026-12-15",
    "mod": "MachineLooks",
-   "said": "Conductor: Designer only until readiness.md reads READY; his card of 2026-12-05 'End all three' lets the mod advance, and its readiness list (87a9b35cf2) names no block on the Designer stages"
+   "said": "needs interactive design pass with user; no end written"
   },
   "Pyrelands": {
    "act": "ct_001026",
@@ -146,10 +145,10 @@
    "store": true
   }
  },
- "rev": 1117,
+ "rev": 1121,
  "schema": 1,
- "sent_at": 1797351978.9835265,
- "sent_at_utc": "2026-12-15T16:26:18Z",
+ "sent_at": 1797353779.5481992,
+ "sent_at_utc": "2026-12-15T16:56:19Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -893,6 +892,26 @@
  "source_host": "Archmagi",
  "switches": [
   {
+   "act": "ct_001120",
+   "at_pacific": "2026-12-15 08:53:05 AM PST",
+   "date": "2026-12-15",
+   "layer": "control",
+   "said": null,
+   "scope": "family:look_cal",
+   "until": null,
+   "why": "TEMPORARY STOP by the Conductor. WHAT: program starts of family:look_cal (Claude Opus runs that no fix waits on). WHY: account pacing: steven, the only Claude account with room, fell from 43 to 38 percent between 7:13 and 8:43 AM PST 2026-12-15 (about 3.3 points an hour) with 29 h to its reset and 11 fix workers live. EXPECTED END: the Claude resets of Wed Dec 16, 12 PM to 3 PM PST. AGES OUT: Wed Dec 16 3:00 PM PST."
+  },
+  {
+   "act": "ct_001121",
+   "at_pacific": "2026-12-15 08:53:05 AM PST",
+   "date": "2026-12-15",
+   "layer": "control",
+   "said": null,
+   "scope": "family:quiet_scan",
+   "until": null,
+   "why": "TEMPORARY STOP by the Conductor. WHAT: program starts of family:quiet_scan (Claude Opus runs that no fix waits on). WHY: account pacing: steven, the only Claude account with room, fell from 43 to 38 percent between 7:13 and 8:43 AM PST 2026-12-15 (about 3.3 points an hour) with 29 h to its reset and 11 fix workers live. EXPECTED END: the Claude resets of Wed Dec 16, 12 PM to 3 PM PST. AGES OUT: Wed Dec 16 3:00 PM PST."
+  },
+  {
    "act": "ct_001008",
    "at_pacific": "2026-12-13 04:30:26 PM PST",
    "date": "2026-12-14",
@@ -903,14 +922,14 @@
    "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
   },
   {
-   "act": "ct_000910",
-   "at_pacific": "2026-12-10 10:27:42 AM PST",
-   "date": "2026-12-10",
+   "act": "ct_001118",
+   "at_pacific": "2026-12-15 08:43:27 AM PST",
+   "date": "2026-12-15",
    "layer": "control",
-   "said": "Please pause the cold storage after its current design passes. I'm worried it is insufficiently defined to continue and it just burning tokens. Don't throw away its work, just pause that mod after the current efforts.",
+   "said": "Cold storage: update to \"needs interactive design pass with user\" and leave no end written. Machine Looks: \"needs interactive design pass with user\" and no end.",
    "scope": "mod:ColdStorage",
    "until": null,
-   "why": "his order: no new start for Cold Storage; the live Designer run rm-role-designer-1796926662 finishes and lands its work; nothing is dropped"
+   "why": "needs interactive design pass with user; no end written"
   },
   {
    "act": "ct_001009",
@@ -1003,14 +1022,14 @@
    "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
   },
   {
-   "act": "ct_000665",
-   "at_pacific": "2026-12-05 06:50:46 PM PST",
-   "date": "2026-12-06",
+   "act": "ct_001119",
+   "at_pacific": "2026-12-15 08:43:27 AM PST",
+   "date": "2026-12-15",
    "layer": "control",
-   "said": null,
+   "said": "Cold storage: update to \"needs interactive design pass with user\" and leave no end written. Machine Looks: \"needs interactive design pass with user\" and no end.",
    "scope": "mod:MachineLooks",
    "until": null,
-   "why": "Conductor: Designer only until readiness.md reads READY; his card of 2026-12-05 'End all three' lets the mod advance, and its readiness list (87a9b35cf2) names no block on the Designer stages"
+   "why": "needs interactive design pass with user; no end written"
   },
   {
    "act": "ct_001026",
