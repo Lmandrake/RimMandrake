@@ -15453,3 +15453,12 @@ Outcome: CLEAN
 - what: Read `2026-12-15-act-record/boundary.md` and its registration whole beside `act_record.py`, `role_launch.py`, `dispatcher.py`, role texts, and `selftest_act_record.py`. Verified 6 of 6 promises covered, `selftest_act_record.py` PASS, `code_review_status.py check` CLEAN, and `style_door.py` GREEN. Read updated `2026-12-15-scene-telemetry/boundary.md` whole beside `scene.py`, `scene_names.py`, and `selftest_scene_needs_at_close.py`. Verified 34 of 34 promises covered, `selftest_scene_needs_at_close.py` PASS, and `style_door.py` GREEN. Read the five `pipeline_tests.d` JSON entries and `fixtures/settings/rimflow/alarm_routes.json` (identical to live `alarm_routes.json`). Verified all declared inputs exist, `tests_name_their_part.py check` 0 refused, `selftest_shared_lists.py` PASS, and `selftest_land_door.py` PASS. Ran `selftest_joint_checks_red.py` (20 of 20 PASS, 2.5 s), `selftest_job_result.py` (PASS, 29.5 s), and `selftest_result_form_repair.py` (PASS, 9.9 s). Marked all nine files clean at `81dfc3d02f` (`RESULT: 0 left of 2756 matched`).
 - landed: main (9 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE pipeline-control-surface and fresh-read-beside-run (2 files)   Tue Dec 15 11:32:47 PST 2026
+- files: design/specs/2026-11-18-pipeline-control-surface/boundary.md, design/specs/2026-12-01-fresh-read-beside-run/boundary.md
+- result: CLEAN
+- what: Read both boundary pages whole beside `control.py` (`gate_order`, `ordered_fix_passes`) and `detached_helper.py` (`launch_order`, `brief_off_note`). Verified `a-conductor-launch-is-its-own-order` and `an-order-covers-the-mods-its-brief-names` match code and tests. Ran `selftest_control.py` order cases (PASS), `selftest_detached_helper.py` launch-order cases (PASS), and `selftest_fresh_read_beside.py` (60 of 60 OK). Verified `boundary_check.py` covers 49 of 49 and 28 of 28 promises, and `style_door.py` reads GREEN. Marked both files clean at `d6f6e8912f` (`RESULT: 0 left of 2756 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
