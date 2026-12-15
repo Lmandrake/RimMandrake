@@ -140,13 +140,15 @@ def snapshot(bridge, ticks_next, label=""):
         if keep:
             name = keeper_name(run, label)
             rec["save_name"] = name
-            t_save = time.time()
-            r = look("rimworld/save_game", saveName=name)
-            rec["save_reply"] = str(r)[:300]
-            if isinstance(r, dict) and r.get("success") is True:
-                import range_saves
-                v = KC.guard(os.path.join(str(range_saves.game_saves_dir(game)), name + ".rws"), name, since=t_save,
-                             root=ROOT)
+            import range_saves
+            # the scene's quiet profile leaves for the save and the range arms it again (RangeBridge.rearm_quiet; the
+            # end-state keeper has no RangeBridge, so its calm stays armed), and no forced weather is in the bytes
+            k = KC.save_keeper(look, name, os.path.join(str(range_saves.game_saves_dir(game)), name + ".rws"),
+                               rearm=getattr(bridge, "rearm_quiet", None), session=s, root=ROOT)
+            rec.update(save_reply=str(k["reply"])[:300], calm=k["calm"], weather_aside=k["aside"],
+                       weather_put_back=k["put_back"])
+            v = k.get("verdict")
+            if v:
                 rec.update(check=v["answer"], check_line=v["line"], save_path=v["path"])
                 if v["answer"] == KC.EMPTY and not label:
                     H.keeper = H.placed = False      # not the scene yet: the next placement arms the next advance

@@ -124,20 +124,29 @@ class RangeBridge(object):
         self._await_entered()
         print("RELOAD %s: loaded, settled and entered; restore=%s" % (save, callable(getattr(s, "range_restore_scene", None))),
               file=sys.stderr, flush=True)
+        if not callable(getattr(s, "range_restore_scene", None)):
+            s._arm({"did": []}, s.contract, s._receipt("range.chain.rearm"))
+        self.rearm_quiet()
+        self.reloads += 1
+        return {"success": True, "saveName": save}
+
+    def rearm_quiet(self):
+        """The scene's own pins and quiet profile armed again: after the chain's reload, and after a keeper save that took
+        the profile down (keeper_check.save_keeper). A multi-map driver's own restore (range_restore_scene) when it set
+        one. The session's range_quiet_down mark stays up until the profile is armed."""
+        s = self.s
         restore = getattr(s, "range_restore_scene", None)
         if callable(restore):
             restore()
             s.range_quiet_down = None
-            self.reloads += 1
-            return {"success": True, "saveName": save}
-        s._arm({"did": []}, s.contract, s._receipt("range.chain.rearm"))
+            return
         # the scene's own pins and quiet profile (range_live.LibraryDriver.quiet sets session.range_quiet from the scene's
         # `disturbs`): every pin re-armed against a scene that disturbs time and temperature read (True, True) against
         # the driver's (False, False), 'pins expired during the scene' (DirectSun's camp reload, Steve1 2026-12-12)
         want = dict({"time": True, "temperature": True}, **(getattr(s, "range_quiet", None) or {}))
         pins = s._look("jawa/range_environment", action="arm", driver=s.id, time=want["time"], temperature=want["temperature"])
         if pins.get("timePinned") is not want["time"] or pins.get("temperaturePinned") is not want["temperature"]:
-            raise self.fail("range pins did not re-arm after the chain's reload")
+            raise self.fail("range pins did not re-arm after the chain's reload or keeper save")
         # the driver reads the pins on the maps they were armed on; a save of play loaded here has maps of its own ids
         # (WreckedMachines' from_saves_of_play, ArchSmall 2026-12-13: 'pins expired during the scene' at the next renewal)
         rearmed = getattr(s, "range_pins_rearmed", None)
@@ -145,16 +154,14 @@ class RangeBridge(object):
             rearmed(pins)
         pawns = s._look("jawa/list_pawns", limit=10000).get("pawns")
         if not isinstance(pawns, list):
-            raise self.fail("cast census unread after the chain's reload")
+            raise self.fail("cast census unread after the chain's reload or keeper save")
         spec = dict(profile="standard", version=1, clear=False, weather="Clear",
                     holdNeeds=",".join(str(p["id"]) for p in pawns))
         if want.get("except"):
             spec["except"] = want["except"]
         if s._look("jawa/calm_profile", action="arm", driver=s.id, spec=json.dumps(spec)).get("success") is not True:
-            raise self.fail("quiet profile did not re-arm after the chain's reload")
+            raise self.fail("quiet profile did not re-arm after the chain's reload or keeper save")
         s.range_quiet_down = None
-        self.reloads += 1
-        return {"success": True, "saveName": save}
 
     # Right after a load the bridge refuses every quiet-world and debug call until its lifecycle has entered the loaded
     # game; three DirectSun camp reloads on Steve1 (2026-12-12) lost the scene to a refused or dropped re-arm. The limit

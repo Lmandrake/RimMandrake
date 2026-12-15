@@ -525,6 +525,76 @@ def guard(path, save, since, root=ROOT, sleep=None, budget_s=60):
     return v
 
 
+FORCED_WEATHER = 'WeatherController'
+
+
+def save_keeper(call, save, path, check=True, rearm=None, session=None, root=ROOT, sleep=None, budget_s=60):
+    """Save the keeper `save` (the game writes it at `path`) with no forced weather in its bytes, and give the running
+    game back as it was. call(tool, **kw) -> reply. Danger guarded: a keeper saved while a forced weather is in force
+    keeps a permanent WeatherController that no driver owns after a load, so the keeper reads DIRTY (108 keepers of
+    2026-12-14, design/RimMandrake/keeper_check_2026-12-14.md). The route:
+      1. the calm profile (jawa/calm_profile) leaves, as the range leaves it before its own save (range_live `save`), when
+         the caller can arm it again (`rearm`); a calm that the caller cannot arm again stays armed;
+      2. every WeatherController still in force is set aside (jawa/game_condition set_aside): the calm's own when it
+         stays armed, and the ones nobody owns, which an earlier save carried in (RM_TestSite_calm_v3 holds one from
+         tick 1) or which the calm's re-arm after a load left beside its own (a Direct Sun keeper held 11);
+      3. the save, and the wait for the written file: `check` names or refuses it (guard), else wait_written;
+      4. always, even when 3 broke: the set-aside conditions are put back and `rearm` arms the calm again.
+    session: the range session. Its range_quiet_down mark stands while the calm is down, so the range driver's renewal
+    does not read the gap as an expired profile (as scene_modcheck.RangeBridge.reload does).
+    -> {'reply', 'verdict' (check) or 'written' (no check), 'calm', 'aside', 'put_back'}: each part says what it did."""
+    import time
+    out = {'calm': 'not armed', 'aside': None, 'put_back': None, 'reply': None}
+    calm, left = {}, False
+    try:
+        calm = call('jawa/calm_profile', action='read') or {}
+    except Exception as e:  # noqa: BLE001 - an unread calm is said; the set-aside still keeps its weather out
+        out['calm'] = 'COULD NOT READ the calm profile: %s' % e
+    if calm.get('armed') is True:
+        if rearm is None:
+            out['calm'] = 'armed by %s; this tool cannot arm it again, so it stays armed' % calm.get('driver')
+        else:
+            if session is not None:
+                session.range_quiet_down = save
+            try:
+                r = call('jawa/calm_profile', action='leave', driver=calm.get('driver')) or {}
+                left = r.get('armed') is not True
+                out['calm'] = 'left for the save' if left else 'COULD NOT LEAVE: %s' % str(r)[:200]  # cut-ok: a message that a person reads
+            except Exception as e:  # noqa: BLE001
+                out['calm'] = 'COULD NOT LEAVE: %s' % e
+            if not left and session is not None and session.range_quiet_down == save:
+                session.range_quiet_down = None
+    aside = False
+    try:
+        r = call('jawa/game_condition', action='set_aside', condition=FORCED_WEATHER) or {}
+        aside = r.get('success') is True
+        out['aside'] = r.get('setAside') if aside else 'COULD NOT SET ASIDE: %s' % str(r)[:200]  # cut-ok: a message that a person reads
+    except Exception as e:  # noqa: BLE001 - a companion without the action: the guard reads the save as it is
+        out['aside'] = 'COULD NOT SET ASIDE: %s' % e
+    try:
+        since = time.time()
+        out['reply'] = call('rimworld/save_game', saveName=save)
+        if isinstance(out['reply'], dict) and out['reply'].get('success') is True:
+            if check:
+                out['verdict'] = guard(path, save, since, root=root, sleep=sleep, budget_s=budget_s)
+            else:
+                out['written'] = wait_written(path, since, budget_s=budget_s, sleep=sleep)
+    finally:
+        try:
+            if aside:
+                r = call('jawa/game_condition', action='put_back', condition=FORCED_WEATHER) or {}
+                out['put_back'] = r.get('putBack') if r.get('success') is True else 'NOT ALL PUT BACK: %s' % str(r)[:300]  # cut-ok: a message that a person reads
+        finally:
+            try:
+                if left:
+                    rearm()
+                    out['calm'] = 'left for the save and armed again'
+            finally:
+                if session is not None and getattr(session, 'range_quiet_down', None) == save:
+                    session.range_quiet_down = None
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ finding the saves
 def keepers(mod, remote=False):
     """-> ([(save, where, path)], blind lines): the START keepers of the mod on this machine's games (and the other

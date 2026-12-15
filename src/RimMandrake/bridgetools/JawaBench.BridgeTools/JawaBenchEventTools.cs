@@ -402,16 +402,21 @@ namespace JawaBench.BridgeTools
             Description =
                 "*** ACTS ON THE LIVE COLONY *** Start or end a GameCondition - eclipse, " +
                 "solar flare, toxic fallout, heat wave, cold snap, aurora, psychic drone and " +
-                "the rest. action='start' | 'end'. " +
+                "the rest. action='start' | 'end' | 'set_aside' | 'put_back'. " +
                 "⚠️ There is no EndNow(); ending sets Duration = TicksPassed so it expires " +
                 "next tick. " +
+                "set_aside takes EVERY active instance of the def off every map and the world (the same objects are held, " +
+                "nothing is ended) so a save that follows holds none; put_back gives the same objects back to their managers. " +
+                "set_aside refuses a running game (an unforced weather may change before put_back) and a second set_aside " +
+                "before put_back; a condition whose map or game is gone at put_back is listed in notPutBack, never dropped silently. " +
+                "Used by keeper_check.save_keeper (a keeper saved with no forced WeatherController). " +
                 "⛔ `Planetkiller` is HARD-BLOCKED - it ends the game and that is never a " +
                 "bridge operation.",
             ResultDescription = "success, active conditions after.")]
         public static async Task<object> GameConditionTool(
             IRimBridgeContext ctx,
             CancellationToken cancellationToken,
-            [ToolParameter(Description = "'start' | 'end'.")] string action = "start",
+            [ToolParameter(Description = "'start' | 'end' | 'set_aside' | 'put_back'.")] string action = "start",
             [ToolParameter(Description = "GameConditionDef name.")] string condition = null,
             [ToolParameter(Description = "Duration in ticks. <=0 uses 60000 (one in-game day) - GameConditionDef carries NO default duration.")] int durationTicks = 0,
             [ToolParameter(Description = "Make it permanent.")] bool permanent = false,
@@ -430,8 +435,10 @@ namespace JawaBench.BridgeTools
                 var cd = DefDatabase<GameConditionDef>.GetNamedSilentFail(name);
                 if (cd == null) return Fail("No GameConditionDef '" + name + "'.", DefSuggestions<GameConditionDef>(name));
 
-                var mgr = worldWide ? Find.World.gameConditionManager : map.gameConditionManager;
                 string A = (action ?? "start").Trim().ToLowerInvariant();
+                if (A == "set_aside") return SetConditionsAside(cd);
+                if (A == "put_back") return PutConditionsBack(cd);
+                var mgr = worldWide ? Find.World.gameConditionManager : map.gameConditionManager;
                 var notes = new List<string>();
 
                 if (A == "start")
@@ -485,6 +492,62 @@ namespace JawaBench.BridgeTools
                     activeConditions = active, ticksGame = TicksGameSafe()
                 };
             }, cancellationToken);
+        }
+
+        // jawa/game_condition set_aside / put_back: the conditions held off their managers, with the manager each came from
+        private static readonly List<KeyValuePair<GameConditionManager, GameCondition>> AsideConditions =
+            new List<KeyValuePair<GameConditionManager, GameCondition>>();
+
+        private static object AsideRow(GameConditionManager mgr, GameCondition c) => new
+        {
+            mapId = mgr.ownerMap?.uniqueID ?? -1, def = c.def?.defName, uniqueID = c.uniqueID, startTick = c.startTick,
+            permanent = c.Permanent, weather = (c as GameCondition_ForceWeather)?.weather?.defName,
+        };
+
+        private static object SetConditionsAside(GameConditionDef cd)
+        {
+            if (AsideConditions.Count > 0)
+                return Fail(AsideConditions.Count + " condition(s) are already set aside: put_back first.");
+            if (Find.TickManager == null || !Find.TickManager.Paused)
+                return Fail("set_aside refuses a running game: pause it first (an unforced weather may change before put_back).");
+            var mgrs = new List<GameConditionManager>();
+            if (Find.World?.gameConditionManager != null) mgrs.Add(Find.World.gameConditionManager);
+            mgrs.AddRange(Find.Maps.Select(m => m.gameConditionManager).Where(m => m != null));
+            var rows = new List<object>();
+            foreach (var mgr in mgrs)
+                foreach (var c in mgr.ActiveConditions.Where(c => c.def == cd).ToList())
+                {
+                    mgr.ActiveConditions.Remove(c);
+                    AsideConditions.Add(new KeyValuePair<GameConditionManager, GameCondition>(mgr, c));
+                    rows.Add(AsideRow(mgr, c));
+                }
+            int left = mgrs.Sum(m => m.ActiveConditions.Count(c => c.def == cd));
+            return (object)new
+            {
+                success = left == 0, action = "set_aside", condition = cd.defName, setAside = rows.Count, conditions = rows,
+                stillActive = left, ticksGame = TicksGameSafe(),
+            };
+        }
+
+        private static object PutConditionsBack(GameConditionDef cd)
+        {
+            var back = new List<object>();
+            var lost = new List<object>();
+            foreach (var kv in AsideConditions)
+            {
+                var mgr = kv.Key;
+                bool live = Current.Game != null && (mgr.ownerMap != null ? Find.Maps.Contains(mgr.ownerMap)
+                                                                           : ReferenceEquals(mgr, Find.World?.gameConditionManager));
+                if (!live) { lost.Add(new { row = AsideRow(mgr, kv.Value), why = "its map or game is gone" }); continue; }
+                if (!mgr.ActiveConditions.Contains(kv.Value)) mgr.ActiveConditions.Add(kv.Value);
+                back.Add(AsideRow(mgr, kv.Value));
+            }
+            AsideConditions.Clear();
+            return (object)new
+            {
+                success = lost.Count == 0, action = "put_back", condition = cd.defName, putBack = back.Count, conditions = back,
+                notPutBack = lost, ticksGame = TicksGameSafe(),
+            };
         }
 
         [Tool(

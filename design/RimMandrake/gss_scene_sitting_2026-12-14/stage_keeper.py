@@ -77,14 +77,19 @@ def keep(B, tag, name, rect):
             return False
     try:
         B.call("rimworld/set_time_speed", speed=0)
-        sv = B.call("rimworld/save_game", saveName=name) or {}
-        rec["save_call"] = bool(sv.get("success"))
+        # no forced weather in the bytes (keeper_check.save_keeper); the drivers arm no calm profile, so one that
+        # another tool armed stays armed
+        k = KC.save_keeper(lambda tool, **kw: B.call(tool, **kw), name, os.path.join(VC.SAVES, name + ".rws"),
+                           check=tag == "START", root=ROOT)
+        rec.update(save_call=isinstance(k["reply"], dict) and k["reply"].get("success") is True, calm=k["calm"],
+                   weather_aside=k["aside"], weather_put_back=k["put_back"])
         if tag == "START":
-            v = KC.guard(os.path.join(VC.SAVES, name + ".rws"), name, since=t0, root=ROOT)
+            v = k.get("verdict") or {"answer": KC.COULD_NOT_LOOK, "line": "the save call did not answer success",
+                                     "path": None}
             rec.update(check=v["answer"], check_line=v["line"], save_path=v["path"])
             rec["save_written"] = v["answer"] != KC.COULD_NOT_LOOK
         else:
-            rec["save_written"] = bool(VC._wait_saved(name))
+            rec["save_written"] = bool(k.get("written"))
         if rec.get("check") not in (KC.EMPTY, KC.DIRTY):
             rec["shot"] = _shot(B, name, rect)
     except Exception as ex:  # noqa: BLE001

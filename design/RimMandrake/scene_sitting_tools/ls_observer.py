@@ -138,13 +138,15 @@ def snapshot(driver, scene, index):
         if keep:
             save = "SITTING_LeaningScrub_%d_%s" % (index, name)
             rec["save_name"] = save
-            t_save = time.time()
-            r = look("rimworld/save_game", saveName=save)
-            rec["save_reply"] = str(r)[:300]
-            if isinstance(r, dict) and r.get("success") is True:
-                import range_saves
-                v = KC.guard(os.path.join(str(range_saves.game_saves_dir(game)), save + ".rws"), save, since=t_save,
-                             root=ROOT)
+            import range_saves
+            # the range's quiet profile leaves for the save and the range arms it again (driver.quiet), and no forced
+            # weather is in the bytes (keeper_check.save_keeper)
+            k = KC.save_keeper(look, save, os.path.join(str(range_saves.game_saves_dir(game)), save + ".rws"),
+                               rearm=lambda: driver.quiet(scene), session=s, root=ROOT)
+            rec.update(save_reply=str(k["reply"])[:300], calm=k["calm"], weather_aside=k["aside"],
+                       weather_put_back=k["put_back"])
+            v = k.get("verdict")
+            if v:
                 rec.update(check=v["answer"], check_line=v["line"], save_path=v["path"])
             else:
                 rec["check"] = "UNREAD: the save call did not answer success"

@@ -62,6 +62,62 @@ SCENE_MAP = pawn('Human', PLAYER, 45, 45, 'Human2') + pawn('Human', PLAYER, 50, 
     'SolarGenerator', 55, 55, PLAYER, 'Sol1')
 
 
+KEEPER = 'SITTING_Fake_1_yard_lamp'
+FORCED = '<li Class="GameCondition_ForceWeather"><def>WeatherController</def><permanent>True</permanent></li>'
+
+
+class ForcedWeatherGame(object):
+    """A paused game with the scene's cast in place, a calm profile armed by 'drv' that forces Clear weather ('calm'),
+    and a forced weather that an earlier save carried in and nobody owns ('orphan', as RM_TestSite_calm_v3 holds from
+    tick 1). Its save writes each forced weather in force onto the scene map, as RimWorld 1.7 does."""
+
+    def __init__(self, folder, save_breaks=False, set_aside=True):
+        self.folder, self.save_breaks, self.has_set_aside = folder, save_breaks, set_aside
+        self.calls, self.calm, self.conds, self.aside = [], 'drv', ['orphan', 'calm'], []
+        self.saved_conditions, self.mark_at_save, self.session = None, None, None
+
+    def rearm(self):
+        return self.call('jawa/calm_profile', action='arm', driver='drv')
+
+    def call(self, tool, **kw):
+        self.calls.append((tool, kw.get('action')))
+        if tool == 'jawa/calm_profile':
+            if kw['action'] == 'read':
+                return {'armed': self.calm is not None, 'driver': self.calm}
+            if kw['action'] == 'leave':
+                if kw.get('driver') != self.calm:
+                    return {'success': False, 'armed': True, 'error': 'another driver'}
+                self.calm = None
+                self.conds.remove('calm')
+                return {'success': True, 'armed': False}
+            if kw['action'] == 'arm':
+                self.calm = kw['driver']
+                self.conds.append('calm')
+                return {'success': True, 'armed': True}
+        if tool == 'jawa/game_condition':
+            if not self.has_set_aside:
+                return {'success': False, 'error': "action must be start|end."}
+            if kw['action'] == 'set_aside':
+                self.aside, self.conds = self.conds, []
+                return {'success': True, 'setAside': len(self.aside)}
+            if kw['action'] == 'put_back':
+                back, self.aside = self.aside, []
+                self.conds += back
+                return {'success': True, 'putBack': len(back), 'notPutBack': []}
+        if tool == 'jawa/list_pawns':
+            return {'pawns': [{'def': 'Human', 'isPlayer': True}, {'def': 'Human', 'isPlayer': True}]}
+        if tool == 'rimworld/save_game':
+            if self.save_breaks:
+                raise RuntimeError('the save call broke')
+            self.saved_conditions = list(self.conds)
+            self.mark_at_save = getattr(self.session, 'range_quiet_down', None)
+            with open(os.path.join(self.folder, kw['saveName'] + '.rws'), 'w', encoding='utf-8') as f:
+                f.write(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP,
+                                                conditions=FORCED * len(self.conds))]))
+            return {'success': True}
+        return {'success': True}
+
+
 class KeeperCheck(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
@@ -421,6 +477,112 @@ class KeeperCheck(unittest.TestCase):
     def test_line_has_one_line_per_save(self):
         v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)]))
         self.assertNotIn('\n', K.line('SITTING_Fake_1_yard_lamp', v))
+
+    # ------------------------------------------------------------------------------------- the save without forced weather
+    def test_a_keeper_is_saved_with_no_forced_weather_and_the_calm_armed_again(self):
+        game, session = ForcedWeatherGame(self.dir), Mock(range_quiet_down=None)
+        game.session = session
+        path = os.path.join(self.dir, KEEPER + '.rws')
+        with patch.object(K, 'contract_for', return_value=('lamp', CONTRACT)):
+            out = K.save_keeper(game.call, KEEPER, path, rearm=game.rearm, session=session, sleep=lambda s: None)
+        self.assertEqual(out['verdict']['answer'], K.HOLDS, out)
+        self.assertEqual(game.saved_conditions, [])
+        self.assertEqual(game.mark_at_save, KEEPER)               # the range's renewal reads the gap as ours
+        self.assertIsNone(session.range_quiet_down)
+        self.assertEqual(sorted(game.conds), ['calm', 'orphan'])  # the running game is given back as it was
+        self.assertEqual(game.calm, 'drv')
+        order = [t for t in game.calls if t[0] != 'jawa/list_pawns']
+        self.assertLess(order.index(('jawa/calm_profile', 'leave')), order.index(('jawa/game_condition', 'set_aside')))
+        self.assertLess(order.index(('jawa/game_condition', 'set_aside')), order.index(('rimworld/save_game', None)))
+        self.assertLess(order.index(('rimworld/save_game', None)), order.index(('jawa/game_condition', 'put_back')))
+        self.assertLess(order.index(('jawa/game_condition', 'put_back')), order.index(('jawa/calm_profile', 'arm')))
+
+    def test_put_back_and_the_calm_arm_run_when_the_save_breaks(self):
+        game, session = ForcedWeatherGame(self.dir, save_breaks=True), Mock(range_quiet_down=None)
+        with self.assertRaises(RuntimeError):
+            K.save_keeper(game.call, KEEPER, os.path.join(self.dir, KEEPER + '.rws'), rearm=game.rearm,
+                          session=session, sleep=lambda s: None)
+        self.assertEqual(sorted(game.conds), ['calm', 'orphan'])
+        self.assertEqual(game.calm, 'drv')
+        self.assertIsNone(session.range_quiet_down)
+
+    def test_a_calm_the_tool_cannot_arm_again_stays_armed_and_its_weather_is_still_set_aside(self):
+        game = ForcedWeatherGame(self.dir)
+        with patch.object(K, 'contract_for', return_value=('lamp', CONTRACT)):
+            out = K.save_keeper(game.call, KEEPER, os.path.join(self.dir, KEEPER + '.rws'), sleep=lambda s: None)
+        self.assertNotIn(('jawa/calm_profile', 'leave'), game.calls)
+        self.assertEqual(out['verdict']['answer'], K.HOLDS, out)
+        self.assertIn('stays armed', out['calm'])
+        self.assertEqual(sorted(game.conds), ['calm', 'orphan'])
+
+    def test_a_companion_without_set_aside_is_said_and_the_keeper_is_refused_dirty(self):
+        game = ForcedWeatherGame(self.dir, set_aside=False)
+        with patch.object(K, 'contract_for', return_value=('lamp', CONTRACT)):
+            out = K.save_keeper(game.call, KEEPER, os.path.join(self.dir, KEEPER + '.rws'), sleep=lambda s: None)
+        self.assertIn('COULD NOT', str(out['aside']))
+        self.assertEqual(out['verdict']['answer'], K.DIRTY)
+        self.assertNotIn(('jawa/game_condition', 'put_back'), game.calls)
+
+    def test_each_sitting_tool_saves_its_keeper_without_forced_weather(self):
+        """ls_observer, ds_observer and stage_keeper: the keeper each one writes holds no saved condition, and the
+        running game keeps its forced weather and its calm (red before save_keeper: 108 keepers of 2026-12-14)."""
+        for tool in ('ls_observer', 'ds_observer', 'stage_keeper'):
+            with self.subTest(tool=tool):
+                d = tempfile.mkdtemp(dir=self.dir)
+                game = ForcedWeatherGame(d)
+                with patch.object(K, 'contract_for', return_value=('lamp', CONTRACT)), \
+                        patch.object(K, 'wait_written', return_value=True):
+                    saved = getattr(self, '_keeper_by_' + tool)(game, d)
+                self.assertTrue(saved.is_file(), (tool, sorted(os.listdir(d))))
+                self.assertEqual(game.saved_conditions, [], tool)
+                self.assertEqual(sorted(game.conds), ['calm', 'orphan'], tool)
+                self.assertEqual(game.calm, 'drv', tool)
+
+    def _keeper_by_ls_observer(self, game, d):
+        observer = K.ROOT / 'design/RimMandrake/scene_sitting_tools/ls_observer.py'
+        modules = {'range_live': Mock(), 'range_saves': Mock(), 'shotsettle': Mock(), 'rimbridge_client': Mock()}
+        modules['range_saves'].game_saves_dir.return_value = d
+        modules['shotsettle'].settled_shot.return_value = {}
+        driver = Mock(bays={})
+        driver.s = game.session = Mock(range_quiet_down=None, _look=game.call)
+        driver.quiet = lambda scene: game.rearm()
+        with patch.dict(sys.modules, modules), patch.object(sys, 'argv', [str(observer), d]), \
+                patch.object(sys, 'path', sys.path[:]), patch.object(sys, 'exit'), patch('sys.stdout', io.StringIO()):
+            runpy.run_path(str(observer))['snapshot'](driver, {'name': 'lamp'}, 1)
+        return Path(d, 'SITTING_LeaningScrub_1_lamp.rws')
+
+    def _keeper_by_ds_observer(self, game, d):
+        observer = K.ROOT / 'design/RimMandrake/scene_sitting_tools/ds_observer.py'
+        modules = {'range_live': Mock(), 'range_saves': Mock(), 'shotsettle': Mock(), 'rimbridge_client': Mock(),
+                   'scene_modcheck': Mock()}
+        modules['range_live'].main.return_value = 0
+        modules['range_saves'].game_saves_dir.return_value = d
+        modules['shotsettle'].settled_shot.return_value = {}
+        game.session = Mock(range_quiet_down=None, _look=game.call)
+        bridge = Mock(s=game.session, rearm_quiet=game.rearm)
+        with patch.dict(sys.modules, modules), patch.object(sys, 'argv', [str(observer), 'ds_x', '1', d]), \
+                patch.object(sys, 'path', sys.path[:]), patch.object(sys, 'exit'), patch('sys.stdout', io.StringIO()):
+            g = runpy.run_path(str(observer))
+            g['H'].run = 'scene_lamp'
+            g['snapshot'](bridge, 10)
+        return Path(d, 'SITTING_DirectSun_1_ds_x_lamp.rws')
+
+    def _keeper_by_stage_keeper(self, game, d):
+        import types
+        core = types.SimpleNamespace(_BridgeBase=object, SuiteBridge=object, Bridge=object, SAVES=d,
+                                     _wait_saved=lambda name: True)
+        sys.path.insert(0, str(K.ROOT / 'design/RimMandrake/gss_scene_sitting_2026-12-14'))
+        try:
+            with patch.dict(sys.modules, validation_core=core):
+                sys.modules.pop('stage_keeper', None)
+                import stage_keeper
+            stage_keeper.VC = core
+            with patch.object(stage_keeper, '_shot', return_value='shot'), patch('sys.stdout', io.StringIO()):
+                stage_keeper.keep(Mock(call=game.call), 'START', 'GSS_SITTING_9_lamp', None)
+        finally:
+            sys.path.remove(str(K.ROOT / 'design/RimMandrake/gss_scene_sitting_2026-12-14'))
+            sys.modules.pop('stage_keeper', None)
+        return Path(d, 'GSS_SITTING_9_lamp.rws')
 
     def test_committed_contracts_are_well_formed(self):
         root = HERE.parents[2]
