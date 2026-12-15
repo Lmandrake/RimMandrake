@@ -191,6 +191,33 @@
     "weather"
    ],
    "reads_needs": false
+  },
+  {
+   "name": "ds_drawn_shade",
+   "runs": [
+    "sc_drawn_shade"
+   ],
+   "bars": [
+    "drawn_shade_is_real_shade"
+   ],
+   "module": "src/RimMandrake/CreatureBehaviors/direct_sun_range_scenes.py",
+   "disturbs": [
+    "time",
+    "weather",
+    "temperature"
+   ],
+   "size": [
+    5,
+    5
+   ],
+   "interferers": [
+    "fire",
+    "hostile",
+    "downed",
+    "error",
+    "weather"
+   ],
+   "reads_needs": false
   }
  ]
 }

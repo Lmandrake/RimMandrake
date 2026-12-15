@@ -42,6 +42,7 @@ SCENES = {
     "ds_forest_crowns_and_herds": ("sc_crown_disc_and_felling", "sc_animals_dash"),
     "ds_fixed_sun_and_biomes": ("sc_sun_stands_still", "sc_air_heat_not_cooled"),
     "ds_settings_switches": ("sc_settings_each_off",),
+    "ds_drawn_shade": ("sc_drawn_shade",),
 }
 BAY = 5             # the token square of a scene that stages nothing in the range
 PLANT_ENV = "DIRECTSUN_PLANT"

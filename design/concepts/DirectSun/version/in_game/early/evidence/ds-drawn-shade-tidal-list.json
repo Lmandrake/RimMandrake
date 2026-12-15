@@ -1,0 +1,148 @@
+{
+ "scene": "scene_drawn_shade",
+ "at": "2026-12-15T17:07:19Z",
+ "components": [
+  {
+   "name": "start_small_list",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "name": "drawn_shade_mid",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "mid E 35.0 vector off 0.00 deg (clock off 136 deg) realShade True; lees {'wall': 1, 'rock': 1, 'mast': 5, 'awning': 1}; tent 9 cells; unmatched []; lit drawn []; parasols 1; report {'enabled': 'True', 'built': '0', 'drawn': '0', 'meshes': '1', 'rebuildMs': '1.429', 'drawUsMean': '70.62', 'frameMsMean': '104.886', 'frames': '140', 'bandBuilt': '0', 'bandDrawn': '0', 'realShade': 'True', 'leeBuilt': '50', 'leeDrawn': '50', 'parasolsDrawn': '1'}",
+     "result": {
+      "rep": {
+       "castVect": "1.113,0.895,1",
+       "clockVect": "-0.182,-1.501",
+       "gridDir": "0.7793,0.6267",
+       "lph": "1.4282",
+       "offDeg": "0.02",
+       "realShade": "True",
+       "pinsShadow": "True",
+       "current": "True"
+      },
+      "crep": {
+       "enabled": "True",
+       "built": "0",
+       "drawn": "0",
+       "meshes": "1",
+       "rebuildMs": "1.429",
+       "drawUsMean": "70.62",
+       "frameMsMean": "104.886",
+       "frames": "140",
+       "bandBuilt": "0",
+       "bandDrawn": "0",
+       "realShade": "True",
+       "leeBuilt": "50",
+       "leeDrawn": "50",
+       "parasolsDrawn": "1"
+      },
+      "bad": [],
+      "lit_drawn": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "drawn_shade_low",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "low E 14.0 vector off 0.00 deg (clock off 121 deg) realShade True; lees {'wall': 4, 'rock': 4, 'mast': 16, 'awning': 1}; tent 9 cells; unmatched []; lit drawn []; parasols 1; report {'enabled': 'True', 'built': '0', 'drawn': '0', 'meshes': '1', 'rebuildMs': '1.374', 'drawUsMean': '169.288', 'frameMsMean': '132.579', 'frames': '233', 'bandBuilt': '0', 'bandDrawn': '0', 'realShade': 'True', 'leeBuilt': '102', 'leeDrawn': '102', 'parasolsDrawn': '1'}",
+     "result": {
+      "rep": {
+       "castVect": "0.5553,3.9766,1",
+       "clockVect": "-14.515,-6.167",
+       "gridDir": "0.1383,0.9904",
+       "lph": "4.0151",
+       "offDeg": "0",
+       "realShade": "True",
+       "pinsShadow": "True",
+       "current": "True"
+      },
+      "crep": {
+       "enabled": "True",
+       "built": "0",
+       "drawn": "0",
+       "meshes": "1",
+       "rebuildMs": "1.374",
+       "drawUsMean": "169.288",
+       "frameMsMean": "132.579",
+       "frames": "233",
+       "bandBuilt": "0",
+       "bandDrawn": "0",
+       "realShade": "True",
+       "leeBuilt": "102",
+       "leeDrawn": "102",
+       "parasolsDrawn": "1"
+      },
+      "bad": [],
+      "lit_drawn": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "foil_drawn_shade_off",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "set_setting(RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings, {'drawnShadeEnabled': 'false'})",
+     "result": true
+    },
+    {
+     "call": "set_setting(RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings, {'drawnShadeEnabled': 'true'})",
+     "result": true
+    },
+    {
+     "call": "drawnShadeEnabled off: realShade False cast [-14.512, -6.165, 1.0] clock [-14.512, -6.165]; drawn 0 of 34, grid 34",
+     "result": {
+      "castVect": "-14.512,-6.165,1",
+      "clockVect": "-14.512,-6.165",
+      "gridDir": "0.1383,0.9904",
+      "lph": "4.0151",
+      "offDeg": "120.966",
+      "realShade": "False",
+      "pinsShadow": "False",
+      "current": "True"
+     }
+    }
+   ]
+  },
+  {
+   "name": "foil_sun_casts_no_way",
+   "verdict": "PASS",
+   "detail": "",
+   "evidence": [
+    {
+     "call": "set_setting(RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings, {'directionalShadeEnabled': 'false'})",
+     "result": true
+    },
+    {
+     "call": "set_setting(RimMandrake.CreatureBehaviors.RM_CreatureBehaviorsSettings, {'directionalShadeEnabled': 'true'})",
+     "result": true
+    },
+    {
+     "call": "directionalShadeEnabled off: realShade False cast [-13.477, -5.4407, 1.0] clock [-13.477, -5.441] drawn 0",
+     "result": {
+      "castVect": "-13.477,-5.4407,1",
+      "clockVect": "-13.477,-5.441",
+      "gridDir": "0.1383,0.9904",
+      "lph": "0",
+      "offDeg": "119.933",
+      "realShade": "False",
+      "pinsShadow": "False",
+      "current": "True"
+     }
+    }
+   ]
+  }
+ ]
+}
