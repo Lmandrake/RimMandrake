@@ -1,10 +1,8 @@
 {
   "ticket": "RIMMANDRAKE_RENDER_CHRONICLE_PASS_ONE_REST_HE_LIKED_THE_EXAMPLE",
-  "measured_at": "2026-12-15T02:50:07.058387-08:00",
+  "measured_at": "2026-12-15T03:19:48.316954-08:00",
   "red_ref": "0f2399afcc43a30a9f08ea308c632685aece1b97",
-  "green_ref": "d63a8658aaa5293cd484d3d59d77a570d8e7e996",
-  "acceptance_command": "for n in 01 02 03 04 05; do git ls-tree -r --name-only origin/main chronicle/art/pass1/$n; done",
-  "decode_method": "Read published PNG bytes with git show; Pillow verify, reopen and load. No picture displayed.",
+  "green_ref": "c47e09fd37f37de2e0b058a4fc2d0edb4a3cbf78",
   "images": [
     {
       "span": "01",
@@ -14,15 +12,13 @@
         "chronicle/art/pass1/01/prompt.md",
         "chronicle/art/pass1/01/reading.md"
       ],
-      "format": "PNG",
       "size": [
         1536,
         1024
       ],
-      "mode": "RGB",
-      "sha256": "cecb3dc264f7542b4c77ce3fb46da1afa711aa6b9006b1c775f39bb2c1fa10e4",
       "verify": "PASS",
-      "full_decode": "PASS"
+      "full_decode": "PASS",
+      "original_bytes": "PASS"
     },
     {
       "span": "02",
@@ -32,15 +28,13 @@
         "chronicle/art/pass1/02/prompt.md",
         "chronicle/art/pass1/02/reading.md"
       ],
-      "format": "PNG",
       "size": [
         1536,
         1024
       ],
-      "mode": "RGB",
-      "sha256": "64fefe92b90290dae5a4e523b313f72fd83aeaa5d8d3718b297dcf3e10c9d439",
       "verify": "PASS",
-      "full_decode": "PASS"
+      "full_decode": "PASS",
+      "original_bytes": "PASS"
     },
     {
       "span": "03",
@@ -50,15 +44,13 @@
         "chronicle/art/pass1/03/prompt.md",
         "chronicle/art/pass1/03/reading.md"
       ],
-      "format": "PNG",
       "size": [
         1536,
         1024
       ],
-      "mode": "RGB",
-      "sha256": "139d6210fd74f92014d66d38793d3714833fbaaa0280b85eb2a95827f357602a",
       "verify": "PASS",
-      "full_decode": "PASS"
+      "full_decode": "PASS",
+      "original_bytes": "PASS"
     },
     {
       "span": "04",
@@ -68,15 +60,13 @@
         "chronicle/art/pass1/04/prompt.md",
         "chronicle/art/pass1/04/reading.md"
       ],
-      "format": "PNG",
       "size": [
         1536,
         1024
       ],
-      "mode": "RGB",
-      "sha256": "bbb75f1e1576d4546ada52a531d76c2acf169aa264de591adfaf1ff848023f3e",
       "verify": "PASS",
-      "full_decode": "PASS"
+      "full_decode": "PASS",
+      "original_bytes": "PASS"
     },
     {
       "span": "05",
@@ -86,17 +76,24 @@
         "chronicle/art/pass1/05/prompt.md",
         "chronicle/art/pass1/05/reading.md"
       ],
-      "format": "PNG",
       "size": [
         1536,
         1024
       ],
-      "mode": "RGB",
-      "sha256": "374402ba6cf39ad521882e9f35d22573b3669378e8f2a181c8f67aa424d2f238",
       "verify": "PASS",
-      "full_decode": "PASS"
+      "full_decode": "PASS",
+      "original_bytes": "PASS"
     }
   ],
+  "sessions": [
+    "Made-in-session: 01a27536-32ca-7ff0-b13c-c0ee53c26de6",
+    "Made-in-session: 01a27536-a8c4-73b2-ba6c-d5b69edc6c68",
+    "Made-in-session: 01a27536-ebfc-7031-8772-0695b9ee787e",
+    "Made-in-session: 01a2753c-1293-7be2-b0bf-4abcdab270ac",
+    "Made-in-session: 01a2753c-dd9e-7962-b85b-fdf3573f4806"
+  ],
+  "span06_unchanged": true,
+  "pass2_absent": true,
   "span07": {
     "pool": 456,
     "rated": 365,
@@ -196,18 +193,9 @@
     ],
     "local_matches_origin": true,
     "eligible": false,
-    "rendered": false,
-    "action": "Leave span 07 unrendered while ratings are incomplete, as the ticket directs."
+    "rendered": false
   },
-  "scope": "Published delivery and provenance verification only; artistic quality and owner approval are untested.",
-  "separate_session_commit_records": [
-    "Made-in-session: 01a27536-32ca-7ff0-b13c-c0ee53c26de6",
-    "Made-in-session: 01a27536-a8c4-73b2-ba6c-d5b69edc6c68",
-    "Made-in-session: 01a27536-ebfc-7031-8772-0695b9ee787e",
-    "Made-in-session: 01a2753c-1293-7be2-b0bf-4abcdab270ac",
-    "Made-in-session: 01a2753c-dd9e-7962-b85b-fdf3573f4806"
-  ],
-  "span06_unchanged": true,
   "historical_red": "PASS: all five required span folders absent",
-  "verified_by_job": "585882f1b09b4c82ab853e49871a2c9d"
+  "verified_by_job": "ceb0e753c5834badbb38c00101bd9c9d",
+  "scope": "Delivery, image integrity and separate-session provenance; artistic quality and owner approval are untested."
 }
