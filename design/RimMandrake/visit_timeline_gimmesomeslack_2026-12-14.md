@@ -28,7 +28,7 @@ Preserved inputs and reproduction files:
 - `/home/mandrake/rm/runs/conductor_jobs/adbf8d7f18af4cd39183c95b87dfc48d/evidence/archmagi-record.json` — SHA-256 `ed1b9ed5c3b34ead6113c1d0034e442eae2de95cb325223a425991ed9afc5e96`.
 - `/home/mandrake/rm/runs/conductor_jobs/adbf8d7f18af4cd39183c95b87dfc48d/evidence/result.json` — SHA-256 `c42f33f08721b41ee197777f58587ecb7b4c5f963e480120c0664df8c5789807`.
 - `/home/mandrake/rm/runs/conductor_jobs/adbf8d7f18af4cd39183c95b87dfc48d/evidence/bridge-calls.jsonl` — SHA-256 `d415826ba4e82f4fc5a226115ea04ef06ce82fd10affab1a3de03b5b3f8fe859`.
-- `/home/mandrake/rm/runs/conductor_jobs/adbf8d7f18af4cd39183c95b87dfc48d/build_timeline.py` — SHA-256 `8695d76990737e3a8efbf2f975aa461c99498a7f8b1f455e8bb1e8dabc03fac7`.
+- `/home/mandrake/rm/runs/conductor_jobs/adbf8d7f18af4cd39183c95b87dfc48d/build_timeline.py` — SHA-256 `bb314b866d908c68fef9e76187090e478362945dae1c25cb7b6325d1c0e4368f`.
 - `/home/mandrake/rm/runs/conductor_jobs/adbf8d7f18af4cd39183c95b87dfc48d/timeline-data.json` — SHA-256 `2e0b2dbcf4101fd99c695b51ca2809b4a48a1017377634436c6a66b26e9ca629`.
 
 The transcript and compaction record were copied read-only from SteveDesktop’s session folder under `/home/mandrake/.claude/projects/-home-mandrake-rm-runs-clones-RIMMANDRAKE-DRIVE-GIMMESOMESLACK-IN-GAME-VISIT-TWO-RUN-SIX-det/`. The host record and CLI output came from `/mnt/d/ClaudeWork/rimmandrake/dispatcher/detached/` on SteveDesktop. Bridge pairs were extracted from `/mnt/e/telemetry/raw/bridge.stevedesktop/2026-12-12.jsonl.gz` on Archmagi, retaining Steve2 endpoint `127.0.0.1:5175` between 13:36 and 17:42 UTC. Line references below refer to the preserved files.
@@ -1251,6 +1251,8 @@ M = response; T = tool action; C = compaction; N = notification delivery; H = la
 ## Outcome check and limits
 
 Acceptance test: none, as specified by the ticket: this is a read-only report whose outcome check is reading the report against the transcript. The reconstruction checks coverage of every API response, tool invocation, background notification and compaction charge. Every tool has a result. Tokens agree exactly after rounding; wall buckets cover the host interval. The accounting checks do not replace reading the commands and outputs.
+
+Source inspection caught incorrect post-exit attribution, omitted task deliveries, wrong action labels and distorted class totals. The report corrects those faults against the preserved evidence.
 
 No live game was driven to make this report. The historical mod’s remaining work is not part of this report item. Complete child billing, times inside compound shells and tokens per inner game call remain unknown. Detailed post-CLI work before the sweep remains unknown. Cleanup timestamps are partial and do not establish each cleanup duration. The Linux SQLite reader could not open the live Windows WAL database (disk I/O error); the Windows reader succeeded, and the archived raw bridge source supplied the retained call evidence.
 
