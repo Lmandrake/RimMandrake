@@ -57,6 +57,7 @@ def main():
     ap.add_argument('--name', required=True)
     ap.add_argument('--shots', required=True)
     ap.add_argument('--report', required=True)
+    ap.add_argument('--result-file', help='attempt result filename relative to --shots')
     ap.add_argument('--label', default='')
     ap.add_argument('--hold-on', default='', help='comma list of tool names that also count as the hold point (a read-only scene that never advances the clock)')
     ap.add_argument('--skip-clock', type=int, default=0, help='the first N clock calls do not count as the hold point (a preflight that advances before it stages)')
@@ -128,15 +129,23 @@ def main():
                 import game_paths
                 saves = game_paths.SAVES
                 before = set(os.listdir(saves))
+                path = os.path.join(saves, a.name + '.rws')
+                previous = os.stat(path) if os.path.isfile(path) else None
                 r = orig(self, 'rimworld/save_game', {'saveName': a.name}, check=False)
-                h['save_reply'] = str(r)[:200]  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
+                h['save_reply'] = str(r)[:200]  # cut-ok: diagnostic text in the scene log
                 end = time.time() + 180
-                f = a.name + '.rws'
-                while f not in os.listdir(saves) and time.time() < end:
+                while time.time() < end:
+                    if os.path.isfile(path):
+                        current = os.stat(path)
+                        if current.st_size and (previous is None or current.st_mtime_ns != previous.st_mtime_ns):
+                            time.sleep(2.0)
+                            if os.stat(path).st_size == current.st_size:
+                                h['save'] = path
+                                h['save_bytes'] = current.st_size
+                                break
                     time.sleep(0.5)
-                time.sleep(2.0)
-                h['save'] = os.path.join(saves, f) if f in os.listdir(saves) else None
-                h['save_bytes'] = os.path.getsize(h['save']) if h['save'] else None
+                else:
+                    h['save_error'] = 'No fresh nonempty keeper within 180 seconds'
                 h['new_files'] = sorted(set(os.listdir(saves)) - before)
             except Exception as ex:  # noqa: BLE001
                 h['save_error'] = repr(ex)[:300]  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
@@ -209,6 +218,8 @@ def main():
                        'bridge_other': round(st['by_kind']['other'], 1),
                        'outside_bridge': round(wall - (st.get('hold_cost') or 0.0) - bridge, 1)},
            'calls': st['n'], 'clock_calls': st['clock_calls'], 'tool_seq': [x[0] + ('x%d' % x[1] if x[1] > 1 else '') for x in st['seq']][:150]}  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
+    if a.result_file:
+        row['result_file'] = a.result_file
     with open(a.report, 'a', encoding='utf-8') as f:
         f.write(json.dumps(row, default=str) + '\n')
     print(json.dumps(row, default=str))

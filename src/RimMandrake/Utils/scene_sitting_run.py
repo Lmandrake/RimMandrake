@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 import time
+import uuid
 
 # Danger guarded: a hung game or bridge would block the whole manifest for ever. Each limit is over 10 times the longest measured run:
 # a scene 1263 s (Pyrelands, 2026-12-14), a fixture reload 20 s, a game launch 79 s.
@@ -147,6 +148,30 @@ PRE = {'Pyrelands': ['python.exe', 'src/RimMandrake/Pyrelands/northstar_site.py'
                      '--reload-only', '--tile', '4326', '--map-id', '1', '--out', 'Transient/pv1_030_site_reload.json']}
 
 
+def has_keeper(row):
+    hold = row.get('hold') or {}
+    return bool(row.get('triggered') and hold.get('save') and hold.get('save_bytes') and not hold.get('save_error'))
+
+
+def run_timed(cmd, limit):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=limit), None
+    except subprocess.TimeoutExpired as ex:
+        # TimeoutExpired carries bytes even in text mode.
+        out = (ex.stdout or b'').decode('utf-8', 'replace')
+        err = (ex.stderr or b'').decode('utf-8', 'replace')
+        reason = 'timeout after %ds running %s' % (limit, cmd[1])
+        return subprocess.CompletedProcess(cmd, 124, out, err + '\n' + reason), reason
+
+
+def record_timeout(shots_wsl, label, name, start, reason, result_file=None):
+    row = {'label': label, 'name': name, 'triggered': False, 'hold': {}, 'error': reason, 'exit': 124,
+           'started': time.strftime('%H:%M:%S', time.localtime(start)), 'ended': time.strftime('%H:%M:%S'),
+           'wall_s': round(time.time() - start, 1), 'split_s': {}, 'calls': {}, 'result_file': result_file}
+    with open(os.path.join(shots_wsl, 'sitting.jsonl'), 'a', encoding='utf-8') as report:
+        report.write(json.dumps(row) + '\n')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('mod')
@@ -170,37 +195,52 @@ def main():
             continue
         n = order.index(sc) + 1
         name = 'SITTING_%s_%d_%s_%s' % (a.mod, n, sc, sid)
-        out = shots + '\\' + sid + '.json'
-        args2 = [x.replace('{out}', out).replace('{outdir}', shots + '\\' + sid + '_out') for x in args]
-        hold_on = a.hold_on
         for t in range(1, a.tries + 1):
+            label = '%s try %d' % (sid, t)
+            keeper = name if t == 1 else name + '_try%d' % t
+            stem = sid + '_' + uuid.uuid4().hex
+            result_file = stem + '.json' if '{out}' in args else None
+            out = shots + '\\' + stem
+            args2 = [x.replace('{out}', out + '.json').replace('{outdir}', out + '_out') for x in args]
             if a.mod in PRE:                          # the pipeline's own route: reload the registered site fixture before each chain
                 t1 = time.time()
-                q = subprocess.run(PRE[a.mod], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=SHORT_LIMIT_S)
+                q, timeout = run_timed(PRE[a.mod], SHORT_LIMIT_S)
                 open('%s/logs/%s_reload_try%d.log' % (shots_wsl, sid, t), 'w', encoding='utf-8').write(q.stdout + '\n--- stderr\n' + q.stderr)
                 open(shots_wsl + '/reloads.jsonl', 'a').write(json.dumps({'scene': sid, 'try': t, 'rc': q.returncode, 'wall_s': round(time.time() - t1, 1), 'at': time.strftime('%H:%M:%S')}) + '\n')
                 print('  reload of the site fixture for %s: rc %s %.0fs' % (sid, q.returncode, time.time() - t1), flush=True)
-            cmd = ['python.exe', 'src/RimMandrake/Utils/scene_sitting.py', '--name', name if t == 1 else name + '_try%d' % t, '--shots', shots,
-                   '--report', shots + '\\sitting.jsonl', '--label', '%s try %d' % (sid, t)]
-            if hold_on:
-                cmd += ['--hold-on', hold_on]
+                if timeout:
+                    record_timeout(shots_wsl, label, keeper, t1, timeout)
+                    continue
+            cmd = ['python.exe', 'src/RimMandrake/Utils/scene_sitting.py', '--name', keeper, '--shots', shots,
+                   '--report', shots + '\\sitting.jsonl', '--label', label]
+            if result_file:
+                cmd += ['--result-file', result_file]
+            if a.hold_on:
+                cmd += ['--hold-on', a.hold_on]
             if a.hold_at_end:
                 cmd += ['--hold-at-end']
             cmd += ['--', script] + args2
             t0 = time.time()
-            p = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=SCENE_LIMIT_S)
+            p, timeout = run_timed(cmd, SCENE_LIMIT_S)
             log = '%s/logs/%s_try%d.log' % (shots_wsl, sid, t)
             open(log, 'w', encoding='utf-8').write('CMD: %s\n--- rc %s, %.1fs\n%s\n--- stderr\n%s' % (' '.join(cmd), p.returncode, time.time() - t0, p.stdout, p.stderr))
-            last = [l for l in p.stdout.splitlines() if l.startswith('{"name"')]
+            if timeout:
+                record_timeout(shots_wsl, label, keeper, t0, timeout, result_file)
+            last = [] if timeout else [l for l in p.stdout.splitlines() if l.startswith('{"name"')]
             if not last:
-                alive = subprocess.run(['python.exe', 'src/RimMandrake/Utils/rimbridge_client.py', '--call', 'rimbridge/get_bridge_status', '--yes-i-know-this-is-live'],
-                                       capture_output=True, text=True, timeout=SHORT_LIMIT_S).returncode == 0
-                if not alive:                      # a dead game is not the scene's fault: start it again (same list), the try is not spent
-                    print('  game not answering after %s: relaunching' % sid, flush=True)
-                    subprocess.run(['python3', 'src/RimMandrake/Utils/game_instance.py', 'launch', '--wait', os.environ.get('RM_SITTING_GAME', 'Steve2')], timeout=SHORT_LIMIT_S)
+                probe = ['python.exe', 'src/RimMandrake/Utils/rimbridge_client.py', '--call',
+                         'rimbridge/get_bridge_status', '--yes-i-know-this-is-live']
+                launch = ['python3', 'src/RimMandrake/Utils/game_instance.py', 'launch', '--wait',
+                          os.environ.get('RM_SITTING_GAME', 'Steve2')]
+                with open(log, 'a', encoding='utf-8') as recovery:
+                    for command in (probe, launch):
+                        result, _ = run_timed(command, SHORT_LIMIT_S)
+                        print(command, result.returncode, result.stdout, result.stderr, file=recovery)
+                        if result.returncode == 0:
+                            break
             row = json.loads(last[-1]) if last else {}
             print('%-45s try %d rc %s triggered %s wall %s err %s' % (sid, t, p.returncode, row.get('triggered'), row.get('wall_s'), (row.get('error') or '')[:100]), flush=True)  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
-            if row.get('triggered'):
+            if has_keeper(row):
                 break
 
 

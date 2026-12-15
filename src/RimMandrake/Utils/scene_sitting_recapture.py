@@ -11,6 +11,7 @@ Pyrelands only: FlowWorks scenes do not keep their staging place in one table. A
 """
 import json
 import os
+import ntpath
 import re
 import shutil
 import sys
@@ -47,6 +48,16 @@ def main():
     sys.path.insert(0, os.path.join(root, 'src/RimMandrake/Utils'))
     import scene_sitting_run as R
     pd = pads(root)
+    keepers = {}
+    try:
+        with open(os.path.join(shots, 'sitting.jsonl'), encoding='utf-8') as report:
+            for line in report:
+                row = json.loads(line)
+                if R.has_keeper(row):
+                    sid = row['label'].split(' try')[0]
+                    keepers[sid] = ntpath.splitext(ntpath.basename(row['hold']['save']))[0]
+    except FileNotFoundError:
+        pass
     B = V.Bridge()
     log = []
     for sc, sid, script, args in R.MANIFEST[mod]:
@@ -54,12 +65,18 @@ def main():
             continue
         chains = (args[args.index('--chains') + 1] if '--chains' in args else '').split(',')
         xz = next((pd[c] for c in chains if c in pd), None)
-        save = 'SITTING_%s_%d_%s_%s' % (mod, [s for s in dict.fromkeys(r[0] for r in R.MANIFEST[mod])].index(sc) + 1, sc, sid)
+        save = keepers.get(sid)
+        if not save:
+            log.append({'scene': sid, 'skipped': 'no recorded keeper'})
+            continue
         if not xz:
             log.append({'scene': sid, 'skipped': 'no pad for chains %s' % chains})
             continue
         cx, cz = [c + 12 if c < 40 else c - 12 if c > 210 else c for c in xz]   # a pad near the map edge: keep the frame on the map
-        T.load_site(B.call, 'calm', name=save, check=False)
+        receipt = T.load_site(B.call, 'pyrelands', name=save, check=False)
+        if not receipt.get('verified'):
+            log.append({'scene': sid, 'skipped': 'keeper load failed', 'problems': receipt.get('problems')})
+            continue
         B.call('rimworld/jump_camera_to_cell', x=cx, z=cz)
         B.call('rimworld/pause_game')
         B.call('jawa/clear_ui')

@@ -21,9 +21,11 @@ for r in R.MANIFEST[mod]:
         order.append(r[0])
 
 
-def claims_of(sid, script):
+def claims_of(filename):
+    if not filename:
+        return []
     out = []
-    p = '%s/%s.json' % (SH, sid)
+    p = os.path.join(SH, filename)
     if os.path.exists(p):
         try:
             d = json.load(open(p, encoding='utf-8'))
@@ -50,7 +52,7 @@ if os.path.exists(SH + '/reloads.jsonl'):
 res = []
 for sc, sid, script, args in R.MANIFEST[mod]:
     mine = [r for r in rows if r['label'].split(' try')[0] == sid]
-    ok = [r for r in mine if r['triggered']]
+    ok = [r for r in mine if R.has_keeper(r)]
     last = (ok or mine or [None])[-1]
     d = {'scenario': sc, 'n': order.index(sc) + 1, 'scene': sid, 'tries': len(mine), 'staged': bool(ok), 'script': script, 'args': args}
     if last:
@@ -61,7 +63,12 @@ for sc, sid, script, args in R.MANIFEST[mod]:
                   'error': last['error'], 'hold_at_s': h.get('at_s'), 'hold_tool': h.get('trigger_tool'), 'camera': h.get('camera'),
                   'hostiles': h.get('hostiles_alive'), 'clock': (h.get('clock') or {}).get('ticksGame') if isinstance(h.get('clock'), dict) else None,
                   'all_walls': [(r['label'], r['wall_s'], r['triggered']) for r in mine]})
-    d['claims'] = claims_of(sid, script)
+    # Legacy runs shared sid.json. Only the last legacy attempt can own it.
+    result_file = last.get('result_file') if last else None
+    legacy = [r for r in mine if 'result_file' not in r]
+    if legacy and last is legacy[-1]:
+        result_file = sid + '.json'
+    d['claims'] = claims_of(result_file)
     d['reloads'] = reloads.get(sid, [])
     res.append(d)
 json.dump(res, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'Transient', 'sit', 'sum_%s.json' % mod), 'w'), indent=1)
