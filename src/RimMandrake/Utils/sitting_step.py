@@ -599,7 +599,7 @@ def time_act(drv, act, say):
 
 
 def camera_to(drv, place, say):
-    """Put the camera on `place` (x, z) at play zoom and read it back. -> the line said."""
+    """Put the camera on `place` (x, z) at play zoom. Return the failure line if placement cannot be verified."""
     if not place:
         line = "CAMERA: no place known; the camera stays where the save put it"
         say(line)
@@ -621,7 +621,7 @@ def camera_to(drv, place, say):
     line = "CAMERA on cell (%s, %s) at zoom %s; readback %s" % (
         x, z, PLAY_ZOOM, ("view %sx%s cells" % (vr.get("width"), vr.get("height"))) if vr else json.dumps(cs))
     say(line)
-    return line
+    return None
 
 
 def say_claims(row, tests, say):
@@ -722,7 +722,7 @@ def load(drv, root, mod, row, tests, with_owner=None, say=print, verb="load"):
     part("pause", t)
     t = drv.now()
     place = row.get("place") or save_camera(dst)
-    camera_to(drv, place, say)
+    camera_error = camera_to(drv, place, say)
     part("camera", t)
     t = drv.now()
     try:
@@ -734,11 +734,16 @@ def load(drv, root, mod, row, tests, with_owner=None, say=print, verb="load"):
     part("hostile read", t)
     say_claims(row, tests, say)
     total = drv.now() - t0
-    say("SECONDS: %s; total %.1f s from command to a paused scene in view" % (
+    say("SECONDS: %s; total %.1f s" % (
         ", ".join("%s %.1f" % (n, s) for n, s in parts), total))
-    log(root, mod, save, drv.clock(), verb, "the scene stands in view at tick %s" % p["tick"], total,
-        PASS if p["held"] else UNMEASURED)
-    return 0 if p["held"] else EXIT[UNMEASURED]
+    if camera_error:
+        verdict, reading = CANNOT, camera_error
+    elif not p["held"]:
+        verdict, reading = UNMEASURED, p["line"]
+    else:
+        verdict, reading = PASS, "the scene stands in view at tick %s" % p["tick"]
+    log(root, mod, save, drv.clock(), verb, reading, total, verdict)
+    return EXIT[verdict]
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -798,7 +803,7 @@ def log(root, mod, save, clock, step, reading, seconds, verdict):
 
 
 def run_step(drv, root, mod, row, step, place, with_owner=None, say=print):
-    """Run one step: print it, act, pause (the tool's act), print the reading. -> (verdict, cause)."""
+    """Run one step and return (verdict, cause, pause verified)."""
     say("")
     say("STEP %s" % step["name"])
     say("  does: %s" % (" ".join(step["argv"]) if step.get("argv") else step.get("call") or step.get("text") or "nothing"))
@@ -837,10 +842,11 @@ def run_step(drv, root, mod, row, step, place, with_owner=None, say=print):
     say("  ticks: %s -> %s (%s)%s" % (before["tick"], after["tick"], "%s passed" % ticks if ticks is not None else "not read",
                                     "; " + "; ".join(moved) if moved else ""))
     if p["held"] is not True:
-        say("  the end pause was not proven: %s" % p["line"])
+        verdict = worst([verdict, UNMEASURED])
+        cause = "%s; %s" % (p["line"], cause)
     say("  RESULT %s: %s in %.1f s" % (step["name"], verdict, secs))
     log(root, mod, row["save"], drv.clock(), step["name"], cause + ("; " + "; ".join(moved) if moved else ""), secs, verdict)
-    return verdict, cause
+    return verdict, cause, p["held"] is True
 
 
 def worst(verdicts):
@@ -854,11 +860,11 @@ def run(drv, root, mod, row, step_mode=False, with_owner=None, start=0, say=prin
     """Run the steps from `start`; under step_mode one step, its place written for `next`. -> exit code."""
     steps = steps_of(row)
     sp = state_path(root, mod, row["save"])
+    ok, line = drv.claim("sitting_step %s %s" % (mod, row["save"]), with_owner)
+    if not ok:
+        say("REFUSED: %s" % line)
+        return EXIT["REFUSED"]
     if start == 0:
-        ok, line = drv.claim("sitting_step %s %s" % (mod, row["save"]), with_owner)
-        if not ok:
-            say("REFUSED: %s" % line)
-            return EXIT["REFUSED"]
         state = {"save": row["save"], "game": drv.game, "steps": [s["name"] for s in steps], "next": 0, "results": []}
     else:
         state = json.load(open(sp, encoding="utf-8"))
@@ -867,19 +873,23 @@ def run(drv, root, mod, row, step_mode=False, with_owner=None, start=0, say=prin
         local = os.path.join(drv.saves_dir(), row["save"] + ".rws")
         place = save_camera(local) if os.path.exists(local) else None
     i = start
+    paused = True
     while i < len(steps):
-        verdict, cause = run_step(drv, root, mod, row, steps[i], place, with_owner, say)
+        verdict, cause, paused = run_step(drv, root, mod, row, steps[i], place, with_owner, say)
         state["results"].append({"step": steps[i]["name"], "verdict": verdict, "cause": cause})
         i += 1
         state["next"] = i
         if steps[i - 1]["kind"] == "check" and verdict != PASS:
             state["next"] = len(steps)          # no check runs on a scene that does not stand
             i = len(steps)
-        if step_mode:
+        if not paused or step_mode:
             break
     os.makedirs(os.path.dirname(sp), exist_ok=True)
     with open(sp, "w", encoding="utf-8") as f:
         json.dump(state, f, indent=1)
+    if not paused:
+        say("STOPPED: the end pause was not verified.")
+        return EXIT[worst([r["verdict"] for r in state["results"]])]
     if state["next"] < len(steps):
         say("")
         say("STOPPED PAUSED after step %d of %d. Next: python3 src/RimMandrake/Utils/sitting_step.py next %s %s --game %s"

@@ -245,6 +245,50 @@ def t_test_step_mode_stops_after_each_step_and_next_goes_on(w):
     check(rc == 0 and "Every step of" in w.text() and len(f.commands) == 1, "next after the last step says so")
 
 
+def t_next_refuses_a_new_owner_before_touching_the_game(w):
+    f = Fake(w.mine, loaded=SAVE)
+    args = (MOD, SAVE, "--game", f.game)
+    check(w.main("run", *args, "--step", driver=f) == 0, "open the step run")
+    f.claim = lambda purpose, with_owner=None: (False, "held by another owner")
+    f.calls.clear()
+    rc = w.main("next", *args, driver=f)
+    with open(S.state_path(w.root, MOD, SAVE)) as saved:
+        state = json.load(saved)
+    check(rc == S.EXIT["REFUSED"] and not f.calls and not f.commands and state["next"] == 1,
+          "a refused next leaves the game and cursor alone: %s" % w.text())
+
+
+def t_run_stops_when_the_command_pause_does_not_hold(w):
+    class MovingGame(Fake):
+        def call(self, tool, **kw):
+            if tool == "rimworld/pause_game" and self.commands:
+                return {}
+            return super().call(tool, **kw)
+
+    save = "SITTING_FakeMod_1_yard_one"
+    f = MovingGame(w.mine, loaded=save)
+    rc = w.main("run", MOD, save, "--game", f.game, driver=f)
+    check(rc == S.EXIT[S.UNMEASURED] and len(f.commands) == 1 and "PAUSED" not in w.text(),
+          "stop before the second command when ticks keep advancing: %s" % w.text())
+    result = S.last_result(w.root, MOD, save)
+    check("NOT HELD" in result and S.UNMEASURED in result, "record the failed pause: %s" % result)
+
+
+def t_load_reports_camera_failure(w):
+    class FailedCamera(Fake):
+        def call(self, tool, **kw):
+            if tool == "rimworld/jump_camera_to_cell":
+                raise S.CallError("jump failed")
+            return super().call(tool, **kw)
+
+    f = FailedCamera(w.mine)
+    rc = w.main("load", MOD, SAVE, "--game", f.game, driver=f)
+    check(rc == S.EXIT[S.CANNOT] and f.paused and "jump failed" in w.text(),
+          "a failed jump prevents a successful load: %s" % w.text())
+    result = S.last_result(w.root, MOD, SAVE)
+    check(S.CANNOT in result and "jump failed" in result, "record the camera failure: %s" % result)
+
+
 def t_test_every_end_is_paused_with_no_reload(w):
     f = Fake(w.mine, loaded=SAVE, cmd=lambda argv: (1, "scene_lamp_glow: FAIL"))
     rc = w.main("run", MOD, SAVE, "--game", "ArchSmall", driver=f)
@@ -312,6 +356,8 @@ def main():
              t_test_load_ends_paused_on_the_place_and_prints_the_claims, t_test_load_refuses_a_missing_mod_before_any_load,
              t_test_every_time_act_is_named_with_tick_and_clock, t_test_run_prints_each_step_before_and_after,
              t_test_step_mode_stops_after_each_step_and_next_goes_on, t_test_every_end_is_paused_with_no_reload,
+             t_next_refuses_a_new_owner_before_touching_the_game, t_run_stops_when_the_command_pause_does_not_hold,
+             t_load_reports_camera_failure,
              t_test_scene_not_loaded_cannot_look, t_test_command_verdict_reads_rows_then_exit_code,
              t_test_step_log_has_one_line_per_step]
     bad = 0
