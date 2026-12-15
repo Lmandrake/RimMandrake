@@ -90,7 +90,7 @@ namespace JawaBench.BridgeTools
                     foreach (var lord in map.lordManager?.lords ?? new List<Lord>())
                         if (lord?.faction != null && lord.faction.HostileTo(player) && lord.ownedPawns != null)
                             foreach (var p in lord.ownedPawns)
-                                if (p != null && !p.Dead && !p.Spawned && !found.Contains(p)) found.Add(p);
+                                if (p != null && !p.Spawned && !found.Contains(p)) found.Add(p);
                     return found;
                 }
 
@@ -111,12 +111,15 @@ namespace JawaBench.BridgeTools
                     {
                         if (hiddenOnly)
                         {
-                            if (p.Destroyed) continue;
-                            if (!p.Spawned) p.holdingOwner?.Remove(p);
-                            // the map's own lord of an off-map member: GetLord reads the pawn's map, which it has not
+                            // the map's own lord first, also of a member already destroyed that the lord still lists
+                            // (GetLord reads the pawn's map, which an off-map member has not)
                             foreach (var lord in (map.lordManager?.lords ?? new List<Lord>()).ToList())
                                 if (lord?.ownedPawns != null && lord.ownedPawns.Contains(p)) lord.Notify_PawnLost(p, PawnLostCondition.Vanished);
-                            if (!p.Destroyed) p.Destroy(DestroyMode.Vanish);
+                            if (!p.Destroyed)
+                            {
+                                if (!p.Spawned) p.holdingOwner?.Remove(p);
+                                p.Destroy(DestroyMode.Vanish);
+                            }
                             killed++;
                             continue;
                         }
