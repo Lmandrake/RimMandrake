@@ -14,6 +14,7 @@ import json
 import os
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -332,16 +333,16 @@ def advance_tuning(root):
     os.remove(RC.counters_path())
     r = RC.submit(adv("Fresh@0.1.0", 0), g, now=t0)
     check("(d) empty history: counted, no trip", r["counted"] and not r["alarms"], r)
-    d = RC.state_dir()
-    os.chmod(d, 0o500)
-    try:
-        RC.submit(adv("Fresh@0.1.0", 1), g, now=t0 + 60)
-        got = "no raise"
-    except OSError as e:
-        got = type(e).__name__
-    finally:
-        os.chmod(d, 0o700)
-    check("(d) a failed write raises (its own answer), never 'no trip'", got != "no raise", got)
+    # A privileged runner can still write to a directory with mode 0500.
+    denied = PermissionError("counter write denied")
+    got = None
+    with patch.object(RC, "_write", side_effect=denied) as write_state:
+        try:
+            RC.submit(adv("Fresh@0.1.0", 1), g, now=t0 + 60)
+        except OSError as e:
+            got = e
+    check("(d) a failed write raises (its own answer), never 'no trip'",
+          got is denied and write_state.call_args.args[0] == RC.counters_path(), got)
 
 
 def told_stays_in_test_dir(root):
