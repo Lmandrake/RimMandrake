@@ -375,6 +375,23 @@ def t_a_known_process_is_listed_once(d):
         r = W.read_known("a", known, d, now=NOW)
         r2 = W.read_known("a", known, d, now=NOW)
     assert r.state == r2.state == "frames_stopped" and listing.call_count == 2, (r, r2, listing.call_count)
+    write(d, HB)                # a game named, not lettered: the folder is looked up by its letter, as read() does
+    by_name = {}
+    with patch.object(GI, "procs", return_value=[PROC]), \
+         patch.object(W, "record_dir", side_effect=lambda g: d if g == "a" else 1 / 0):
+        states = [W.read_known("ArchBig", by_name, now=NOW).state for _ in range(2)]
+    assert states == ["ticking", "ticking"], states
+    # the known heartbeat file is read alone: 33 files on Steve1 cost 0.12 s a read over the Windows drive (2026-12-14)
+    for i in range(5):
+        write(d, dict(HB, pid=PID + 1 + i, session="other%d" % i))
+    opened = []
+    real_open = Path.open
+    with patch.object(GI, "procs", return_value=[PROC]), \
+         patch.object(Path, "open", lambda self, *a, **k: (opened.append(self.name), real_open(self, *a, **k))[1]):
+        W.read_known("a", known, d, now=NOW)
+        opened.clear()
+        r = W.read_known("a", known, d, now=NOW)
+    assert r.state == "ticking" and opened == ["hb_abc.json"], (r.state, opened)
 
 
 def main():

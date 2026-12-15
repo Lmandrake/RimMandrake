@@ -29,6 +29,7 @@ class Reading:
     pid: int = None
     start: float = None
     heartbeat: dict = None
+    path: str = None        # the heartbeat file read, when one matched
 
 
 def record_dir(game):
@@ -40,10 +41,11 @@ def record_dir(game):
     return Path(root) / "JawaBench" / "tps"
 
 
-def _heartbeat(directory, proc):
-    """Read bytes and mtime from the same open file, even across atomic replacement."""
+def _heartbeat(directory, proc, paths=None):
+    """Read bytes and mtime from the same open file, even across atomic replacement. paths: read only these files
+    (read_known's file of the known process), not every hb_*.json of the folder."""
     matches, errors = [], []
-    for path in Path(directory).iterdir():
+    for path in (paths if paths is not None else Path(directory).iterdir()):
         if not (path.name.startswith("hb_") and path.suffix == ".json"):
             continue
         try:
@@ -117,15 +119,15 @@ def read(game, directory=None, *, now=None):
     return _read_proc(game, procs[0], directory, now)
 
 
-def _read_proc(game, proc, directory, now):
+def _read_proc(game, proc, directory, now, paths=None):
     try:
-        hb, mtime, path = _heartbeat(directory if directory is not None else record_dir(game), proc)
+        hb, mtime, path = _heartbeat(directory if directory is not None else record_dir(game), proc, paths)
     except (OSError, ValueError) as e:
         return Reading("could_not_look", str(e), proc["pid"], proc["start"])
     age = (time.time() if now is None else now) - mtime
     state, detail = _state(hb) if 0 <= age <= HB_FRESH_SECONDS else (
         "could_not_look", "heartbeat timestamp outside freshness window (age %.1fs)" % age)
-    return Reading(state, "%s: %s" % (path, detail), proc["pid"], proc["start"], hb)
+    return Reading(state, "%s: %s" % (path, detail), proc["pid"], proc["start"], hb, str(path))
 
 
 # The states that the known process's own fresh heartbeat may answer without a new process list. A fresh heartbeat
@@ -139,15 +141,18 @@ def read_known(game, known, directory=None, *, now=None):
     PowerShell call (0.69 to 0.84 s on SteveDesktop, 2026-12-14), and scene.py read it before each run: DirectSun's herd
     watch paid 0.82 s of a paused game for each of 568 runs (ArchBig, 2026-12-14). What a known read does not see: a
     second game process started on the same instance (read() names it could_not_look) until the next full read."""
+    game = games.check_name(game)
     proc = known.get(game)
     if proc is not None:
         directory = directory if directory is not None else record_dir(game)     # one lookup serves both reads
-        r = _read_proc(game, proc, directory, now)
+        # the known process's own heartbeat file alone: Steve1's folder held 33, and opening each over the Windows
+        # drive cost 0.12 s a read (2026-12-14). A file that is gone, stale or another's falls to the full read.
+        r = _read_proc(game, proc, directory, now, [Path(directory) / proc["file"]])
         if r.state in KNOWN_OK:
             return r
     r = read(game, directory, now=now)
-    if r.state in KNOWN_OK and r.pid is not None and r.start is not None:
-        known[game] = {"pid": r.pid, "start": r.start}
+    if r.state in KNOWN_OK and r.pid is not None and r.start is not None and r.path:
+        known[game] = {"pid": r.pid, "start": r.start, "file": Path(r.path).name}
     else:
         known.pop(game, None)
     return r
