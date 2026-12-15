@@ -16907,3 +16907,5 @@
 {"seat":"RUNNER","event":"live","id":"LIVE_RESTORE_RM_FAMILY_CLEAN","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-15T09:33:23Z","tsn":1797327203994459750}
 {"seat":"RUNNER","event":"live","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","result":"kept","detail":"sweep: running again","by":"sweep","ts":"2026-12-15T09:33:31Z","tsn":1797327211229705645}
 {"seat":"RUNNER","event":"note","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","text":"ops_watch: cleared at 2026-12-15T10:13:15Z (disk.pool_breach now 0)","ts":"2026-12-15T10:13:27Z","tsn":1797329607535030121}
+{"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_REPAIR_WALK_ROOM_YLUA","text":"ops_watch: cleared at 2026-12-15T11:35:35Z (testing.red_atglmy now 0)","ts":"2026-12-15T11:35:49Z","tsn":1797334549445157872}
+{"seat":"RUNNER","event":"note","id":"SELFTEST_FIX_DRAWBRIDGE_PROOF_PHBJ","text":"ops_watch: cleared at 2026-12-15T11:35:35Z (testing.red_ntwudp now 0)","ts":"2026-12-15T11:35:56Z","tsn":1797334556837599227}
