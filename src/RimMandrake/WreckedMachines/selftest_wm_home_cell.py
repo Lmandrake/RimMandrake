@@ -19,6 +19,7 @@ Cases (each also shown red on a planted fault in a copy of validation.py, below)
   beyond_edge_and_bays  a crew home at (5, 205) beside the walled bays finds a cell out on the open ground: the strip
                     between the bays and the edge lies in the no-build edge (ArchSmall rehearsals 2026-12-14)
   caravan_installs_on_open_ground  the arriving caravan orders installation of its carried wreck at the reachable grid cell
+  caravan_retries  a refused blueprint sends the same carried loom to the next reachable cell
   nothing_is_empty  an unanswered map_info or reach_edge gives [] and never raises
 Run: python3 src/RimMandrake/WreckedMachines/selftest_wm_home_cell.py
 """
@@ -64,8 +65,10 @@ class CaravanArrival(Fake):
     session = object()
     anchor = (200, 200)
 
-    def __init__(self):
+    def __init__(self, refuse_first=False):
         super().__init__(size=(492, 492), reach={(4, 205), (9, 209), (16, 298)})
+        if refuse_first:
+            self.reach.add((12, 205))
         self.tile = 1
 
     @contextmanager
@@ -101,7 +104,9 @@ class CaravanArrival(Fake):
             return {"over": True}
         if tool == "jawa/wild_spawner_block":
             return {"blocked": True}
-        if tool in ("jawa/destroy_bulk", "jawa/caravan_form_load", "jawa/safe_advance", "jawa/install_blueprint"):
+        if tool == "jawa/install_blueprint":
+            return {"success": (args["x"], args["z"]) != (12, 205)}
+        if tool in ("jawa/destroy_bulk", "jawa/caravan_form_load", "jawa/safe_advance"):
             return {"success": True}
         raise AssertionError("an unexpected caravan call: " + tool)
 
@@ -109,8 +114,8 @@ class CaravanArrival(Fake):
         pass
 
 
-def caravan_install_orders(mod):
-    game = CaravanArrival()
+def caravan_install_orders(mod, refuse_first=False):
+    game = CaravanArrival(refuse_first)
     machines = {"autoloom": {"wrecked": "RM_WM_Autoloom_Wrecked"}}
     with patch.multiple(mod, _start=lambda *a: machines, _floor=lambda *a: None,
                         _gen_map=lambda t, **kw: setattr(t, "tile", 2),
@@ -177,6 +182,13 @@ def checks(mod):
     out.append(("caravan_installs_on_open_ground", orders == [("CarriedLoom", 16, 298)], "ordered %s" % orders))
 
     try:
+        orders = caravan_install_orders(mod, refuse_first=True)
+        expected = [("CarriedLoom", 12, 205), ("CarriedLoom", 16, 298)]
+        out.append(("caravan_retries", orders == expected, "ordered %s" % orders))
+    except mod.ExpectationFailed as exc:
+        out.append(("caravan_retries", False, str(exc)))
+
+    try:
         ti = Fake(reach={(100 - d, 100 - d) for d in range(4, 13)}, info=False)
         a = near(ti, (100, 100))
         b = near(Fake(reach={(100 + d, 100 + d) for d in range(4, 13)}, edge=False), (100, 100))
@@ -189,6 +201,9 @@ def checks(mod):
 
 
 PLANTS = [
+    ("the caravan tries only the first reachable cell",
+     "                for home_cell in _home_cells_near(t, at):",
+     "                for home_cell in _home_cells_near(t, at)[:1]:"),
     ("the reach answer is not read", 'row.get("canReachEdge") is True', 'True'),
     ("an omitted cell is taken",
      "    return [c for c in cells if c in ok]",
@@ -231,8 +246,10 @@ def main():
                 red = [n for n, ok, _ in checks(WS.load(p)) if not ok]
             except Exception as exc:  # noqa: BLE001
                 red = ["raised %s" % type(exc).__name__]
+        if label == "the caravan tries only the first reachable cell" and red != ["caravan_retries"]:
+            red = []
         if label in ("the caravan installs in its fixed bay", "the caravan installs the wrong wreck") and red != [
-                "caravan_installs_on_open_ground"]:
+                "caravan_installs_on_open_ground", "caravan_retries"]:
             red = []
         print("%s  plant %-40s red on %s" % ("PASS" if red else "FAIL", label, red or "nothing"))
         bad += 0 if red else 1

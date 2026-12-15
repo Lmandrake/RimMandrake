@@ -13,6 +13,7 @@ The dangers it guards (ArchBig rehearsal 2026-12-13, the scene's bar repair_on_t
 Cases (each also shown red on a planted fault in a copy of validation.py, below):
   carried_own_site     _carried_forms asks list_things for MinifiedThing in the run's _site rect
   no_map_wide_carried  the chains of the scene that uninstall list no carried form map-wide
+  carries_own_pair     the carry-home chain installs its own smelter and cell when neither row names the inner thing
   installs_own_wreck   the ground-repair chain orders the install of its own carried wreck on a shared map
   reinstalls_own_cell  the uninstall-during-repair chain orders its own carried power cell on a shared map
   race_caught          a second repair that works and finishes before the first is delivered is cancelled while working
@@ -132,6 +133,36 @@ class SharedMap(Fake):
         raise AssertionError('unexpected shared-map call: %s %s' % (tool, args))
 
 
+class CarryMap(SharedMap):
+    def _guard(self):
+        return self.component_name in ("start_carry_wreck_home", "colonist_carries_each_wreck_home")
+
+    def bridge_call(self, tool, **args):
+        if tool == "jawa/get_terrain_batch":
+            return {"distinctTerrains": ["WoodPlankFloor"]}
+        if tool == "jawa/list_things" and args.get("defName") == "MinifiedThing":
+            self.calls.append((tool, args))
+            own = {"id": self.carried}
+            foreign = {"id": "OtherBayWreck"}
+            return {"things": [own] if args.get("rect") == "170,70,60,60" else [foreign, own]}
+        return super().bridge_call(tool, **args)
+
+
+def carry_home_installs(mod):
+    game = CarryMap()
+    game._current = SimpleNamespace(detail="")
+    machines = {"smelter": {"wrecked": "SmelterDef"}, "powercell": {"wrecked": "CellDef"}}
+
+    def uninstall(t, designation, wid):
+        t.carried = {"SmelterDef": "OwnSmelter", "CellDef": "OwnCell"}[wid]
+
+    with patch.multiple(mod, _start=lambda *a: machines, _build=lambda t, d, *a, **kw: d,
+                        _floor=lambda *a: None, _colonist=lambda *a: "Pawn", _designate=uninstall,
+                        _facing=lambda *a: "south", _level=lambda *a: "Wrecked"):
+        mod.scene_carry_wreck_home(game)
+    return [args["thing"] for tool, args in game.calls if tool == "jawa/install_blueprint"]
+
+
 def ground_repair_install(mod):
     game = SharedMap()
     with patch.multiple(mod, _start=lambda *a: {}, _researched=lambda *a: True,
@@ -234,6 +265,9 @@ def checks(mod):
     wide = [name for name in CHAINS if '"MinifiedThing"' in inspect.getsource(getattr(mod, name))]
     out.append(("no_map_wide_carried", not wide, "map-wide carried forms in %s" % wide))
 
+    pair = carry_home_installs(mod)
+    out.append(("carries_own_pair", pair == ["OwnSmelter", "OwnCell"], "ordered %s" % pair))
+
     installed = ground_repair_install(mod)
     out.append(("installs_own_wreck", installed == ['OwnWreck'], "ordered %s" % installed))
 
@@ -306,6 +340,8 @@ def checks(mod):
 
 
 PLANTS = [
+    ("carry_wreck_home delegates to a map-wide lookup",
+     "                rows = _carried_forms(t)", "                rows = _counted_forms(t)"),
     ("carried forms read map-wide",
      'defName="MinifiedThing", rect=_site(t), limit=200', 'defName="MinifiedThing", limit=200'),
     ("repair_needs_ground lists map-wide again",
@@ -354,6 +390,8 @@ def main():
                 red = [n for n, ok, _ in checks(WS.load(p)) if not ok]
             except Exception as exc:  # noqa: BLE001
                 red = ["raised %s" % type(exc).__name__]
+        if label == "carry_wreck_home delegates to a map-wide lookup" and red != ["carries_own_pair"]:
+            red = []
         if label == "repair_needs_ground delegates to a map-wide lookup" and red != ["installs_own_wreck"]:
             red = []
         if label == "uninstall_during_repair delegates to a map-wide lookup" and red != ["reinstalls_own_cell"]:
