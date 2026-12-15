@@ -46,7 +46,8 @@ def run_case(reply, errs=None):
 
 def stage_case(plant=None):
     """--stage-only on selftest_moat_scene's fake map (it already plays _moat_stage's tools), taught the three pieces the raid
-    scene adds: a downed hostile, TRAP_COVER lids and their ProofCover read, the capture. plant: 'nodown' (the downing does not
+    scene adds: a downed hostile, TRAP_COVER lids and their ProofCover read, the capture. plant: 'nowinch' (winch lost after
+    moat setup), 'nodown' (the downing does not
     take), 'nocover' (the lids are not built). -> ({row: status}, the tools called)."""
     import types
     # selftest_moat_scene runs its checks and exits at import: take only its fake map (everything before its run())
@@ -60,6 +61,13 @@ def stage_case(plant=None):
         def __init__(self):
             super().__init__()
             self.lids, self.tools = set(), []
+
+        def static(self, typ, method, arg):
+            result = super().static(typ, method, arg)
+            # Let the moat's placement check succeed, then lose the winch before the cast is read back.
+            if plant == 'nowinch' and method == 'ProofLeaf' and self.lids:
+                return result.replace('winch=True', 'winch=False')
+            return result
 
         def call(self, tool, _answer=False, **kw):
             self.tools.append(tool)
@@ -123,12 +131,14 @@ def main():
     assert {k: rows.get(k) for k in want} == want, f'staged cast must read PASS: {rows}'
     assert not any(k.startswith('RAID_') and not k.startswith('RAID_STAGE_') for k in rows), f'--stage-only ran the raid: {rows}'
     assert 'jawa/lord_assault_spawn' not in tools and 'jawa/fire_raid' not in tools, 'staging made a raid call'
+    rows, _ = stage_case('nowinch')
+    assert rows['RAID_STAGE_island_winch'] == 'FAIL', f'a missing island winch must fail: {rows}'
     rows, _ = stage_case('nodown')
     assert rows['RAID_STAGE_fallen_in_pit'] == 'FAIL', f'a raider that is not down must fail: {rows}'
     rows, _ = stage_case('nocover')
     assert rows['RAID_STAGE_trench_covered'] == 'FAIL', f'a trench with no lids must fail: {rows}'
 
-    print('PASS: selftest_raid_finds_its_way_scene (8/8)')
+    print('PASS: selftest_raid_finds_its_way_scene (9/9)')
     return 0
 
 
