@@ -344,7 +344,13 @@ def main():
     ap.add_argument("mode", choices=("on", "off", "off_autolink", "launch_warning"))
     ap.add_argument("--shot", default=None)
     ap.add_argument("--out", default=None, help="write the verdict row as a result JSON here")
+    ap.add_argument("--standing", action="store_true", help="on|off|off_autolink: load %s (the pre-launch ship, staged, colonists "
+                    "aboard) instead of a fresh quicktest and its authoring" % STAND)
+    ap.add_argument("--make-standing", action="store_true", help="on|off|off_autolink: author and stage on the map in hand (load "
+                    "the calm site first), save %s before the launch, then fly as usual" % STAND)
     a = ap.parse_args()
+    if a.standing or a.make_standing:
+        os.environ["GSS_STANDING"] = "use" if a.standing else "make"
     if a.mode == "launch_warning":
         return gs5_main(a)
     started = time.strftime("%Y-%m-%dT%H:%M:%S")
@@ -373,11 +379,45 @@ def main():
     return rc
 
 
+STAND = "GSS_STAND_gravship"   # the standing pre-launch map of on, off and off_autolink (northstar/standing.py)
+
+
+def _stand_mode():
+    m = (os.environ.get("GSS_STANDING") or "").strip().lower()
+    return m if m in ("use", "make") else ""
+
+
+def _sidecar(name):
+    """The standing save's own facts that a load does not give back: the pad corner X, Z and the launch target tile."""
+    from rmpaths import rm_path
+    return rm_path("scratch", "gss_standing", name + ".json")
+
+
 def scene(a, det):
     src = open(PROVE, encoding="utf-8").read()
     head, rest = src.split("# -- 5. launch", 1)
     g = {"__file__": PROVE, "__name__": "prove_gravship_scene"}
-    exec(compile(head, PROVE, "exec"), g)                    # authors the ship, refuels, walks the colonists aboard
+    m = _stand_mode()
+    det["standing"] = m or "built"
+    if m == "use":
+        # the bridge, call() and need() only: no quicktest, no ship authoring, no walk aboard; the standing save holds them
+        exec(compile(head.split("# -- 0. scratch map", 1)[0], PROVE, "exec"), g)
+        try:
+            side = json.load(open(_sidecar(STAND), encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            det["unmeasured"] = "no standing sidecar for %s: %s (make it with --make-standing)" % (STAND, e)
+            return 2
+        g.update(X=side["X"], Z=side["Z"], target=side["target"])
+        ld = g["call"]("rimworld/load_game_ready", saveName=STAND)
+        gs = g["call"]("jawa/gravship_status")
+        if ld.get("success") is False or gs.get("engineCount") != 1:
+            det["unmeasured"] = "the standing save %s did not load with its ship: load %s, engines %s" % (
+                STAND, str(ld)[:200], gs.get("engineCount"))
+            return 2
+    else:
+        if m == "make":   # build on the map in hand: load the calm site first (test_site_saves.py load calm)
+            head = head.replace("\nfresh_quicktest()\n", "\n", 1)
+        exec(compile(head, PROVE, "exec"), g)                # authors the ship, refuels, walks the colonists aboard
     import run_live as RL
     B = RL.LiveBridge()
     X, Z = g["X"], g["Z"]
@@ -388,23 +428,26 @@ def scene(a, det):
         B.ap("set:autoLink=False")
         brackets = [(X + 3, Z + 17), (X + 16, Z + 17)]           # each on the south face of its own wall
         pole, ground = (X + 1, Z + 14), (X + 1, Z + 24)
-        B.call("jawa/destroy_batch", rects="%d,%d,3,3" % (ground[0] - 1, ground[1] - 1), categories="Plant,Item,Filth,Building")
-        B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,3,3" % (ground[0] - 1, ground[1] - 1))
-        B.call("jawa/build_batch", ops=";".join("Wall:%d,%d" % (x, z + 1) for x, z in brackets), stuff="Steel", faction="player", wipeExisting=False)
-        for c in brackets:
-            B.ap("place:RM_AerialWallBracket:Industrial:%d,%d:0:god" % c)
-        for c in (pole, ground):
-            B.ap("place:RM_AerialMast:Industrial:%d,%d:god" % c)
-        for x in range(X + 3, X + 11):
-            B.ap("cplace:PowerConduit:Industrial:%d,%d:god" % (x, Z + 16))
-        B.ap("cprocess")
         consumers = [(X + 9, Z + 15), (X + 12, Z + 15)]
-        B.call("jawa/build_batch", ops="Battery:%d,%d,0;" % (X + 6, Z + 14) + ";".join("StandingLamp:%d,%d" % c for c in consumers), faction="player", wipeExisting=False)
-        B.ticks(3)
         pad = "%d,%d,20,20" % (X, Z)
-        for t in B.call("jawa/list_things", defName="Battery", rect=pad, limit=20).get("things") or []:
-            B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
-        B.ticks(3)
+        if m != "use":
+            B.call("jawa/destroy_batch", rects="%d,%d,3,3" % (ground[0] - 1, ground[1] - 1), categories="Plant,Item,Filth,Building")
+            B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,3,3" % (ground[0] - 1, ground[1] - 1))
+            B.call("jawa/build_batch", ops=";".join("Wall:%d,%d" % (x, z + 1) for x, z in brackets), stuff="Steel", faction="player", wipeExisting=False)
+            for c in brackets:
+                B.ap("place:RM_AerialWallBracket:Industrial:%d,%d:0:god" % c)
+            for c in (pole, ground):
+                B.ap("place:RM_AerialMast:Industrial:%d,%d:god" % c)
+            for x in range(X + 3, X + 11):
+                B.ap("cplace:PowerConduit:Industrial:%d,%d:god" % (x, Z + 16))
+            B.ap("cprocess")
+            B.call("jawa/build_batch", ops="Battery:%d,%d,0;" % (X + 6, Z + 14) + ";".join("StandingLamp:%d,%d" % c for c in consumers), faction="player", wipeExisting=False)
+            B.ticks(3)
+            for t in B.call("jawa/list_things", defName="Battery", rect=pad, limit=20).get("things") or []:
+                B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
+            B.ticks(3)
+        else:
+            B.ticks(2)                                        # as after the build: nets and cords form on the first ticks
 
         def devices(ids=None):
             """[(ThingID, (x, z))] of the battery and the consumers: on the pad before the launch, by id anywhere after it."""
@@ -434,8 +477,23 @@ def scene(a, det):
             print("UNMEASURED: the battery and two consumers are not one net before the launch: %s" % (reads,))
             det["unmeasured"] = "the battery and two consumers are not one net before the launch"
             return 2
-        print("links", B.ap("link:%d,%d" % (ids[0], ids[1])).get("verdict"), B.ap("link:%d,%d" % (ids[2], ids[3])).get("verdict"))
+        if m != "use":                                        # the standing save holds both spans strung
+            print("links", B.ap("link:%d,%d" % (ids[0], ids[1])).get("verdict"), B.ap("link:%d,%d" % (ids[2], ids[3])).get("verdict"))
         B.call("rimworld/set_god_mode", enabled=False)
+        if m == "make":
+            B.ticks(2)
+            B.call("rimworld/frame_cell_rect", x=X, z=Z, width=20, height=26, paddingCells=1)
+            B.call("rimworld/save_game", saveName=STAND)
+            sys.path.insert(0, os.path.join(REPO, "src", "RimMandrake", "Utils"))
+            import validation_core as VC
+            if not VC._wait_saved(STAND):
+                det["unmeasured"] = "the standing save %s did not land" % STAND
+                return 2
+            p = _sidecar(STAND)
+            os.makedirs(os.path.dirname(str(p)), exist_ok=True)
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump({"X": X, "Z": Z, "target": g.get("target"), "save": STAND, "made": time.strftime("%Y-%m-%dT%H:%M:%S")}, f)
+            det["standingMade"] = str(p)
         B.ticks(2)
         B.probe("rebuild")
         before, cords_before = B.ap("census"), cord_edges(B.probe("census"))
