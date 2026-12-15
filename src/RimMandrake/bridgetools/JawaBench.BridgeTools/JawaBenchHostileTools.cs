@@ -85,6 +85,12 @@ namespace JawaBench.BridgeTools
                         if (p != null && !p.Dead && !p.Spawned && p.holdingOwner != null && p.Faction != player &&
                             !p.IsPrisonerOfColony && (p.Faction?.HostileTo(player) == true || p.GetLord()?.faction?.HostileTo(player) == true))
                             found.Add(p);
+                    // A sleeping lord can own a member that is neither spawned nor among the map's pawns (Steve3
+                    // 2026-12-15: RM_CathedralRoach745059 of a LordJob_SleepThenAssaultColony, read only via the lord).
+                    foreach (var lord in map.lordManager?.lords ?? new List<Lord>())
+                        if (lord?.faction != null && lord.faction.HostileTo(player) && lord.ownedPawns != null)
+                            foreach (var p in lord.ownedPawns)
+                                if (p != null && !p.Dead && !p.Spawned && !found.Contains(p)) found.Add(p);
                     return found;
                 }
 
@@ -107,7 +113,10 @@ namespace JawaBench.BridgeTools
                         {
                             if (p.Destroyed) continue;
                             if (!p.Spawned) p.holdingOwner?.Remove(p);
-                            p.Destroy(DestroyMode.Vanish);
+                            // the map's own lord of an off-map member: GetLord reads the pawn's map, which it has not
+                            foreach (var lord in (map.lordManager?.lords ?? new List<Lord>()).ToList())
+                                if (lord?.ownedPawns != null && lord.ownedPawns.Contains(p)) lord.Notify_PawnLost(p, PawnLostCondition.Vanished);
+                            if (!p.Destroyed) p.Destroy(DestroyMode.Vanish);
                             killed++;
                             continue;
                         }
