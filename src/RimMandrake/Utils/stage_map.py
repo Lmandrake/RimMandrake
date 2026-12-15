@@ -133,6 +133,27 @@ def pawns_on(c, rect=None):
     return r["pawns"]
 
 
+# jawa/clear_area destroys only def.destroyable things; a steam geyser stays under the stage, a plant staged on its cell is
+# lost on reload and the scene reads UNKNOWN_THING (Ignition dn_steady_front, SteamGeyser49171, 2026-12-14).
+UNDESTROYABLES = ("JawaBench.BridgeTools.JawaBenchStageUndestroyables", "DespawnUndestroyables")
+OLD_COMPANION = ("Type not found", "No public static")
+
+
+def despawn_undestroyables(c, say):
+    """-> the count despawned, or None when the game's companion predates the helper (said: the old stage is kept)."""
+    r = call(c, "jawa/static_call", type=UNDESTROYABLES[0], method=UNDESTROYABLES[1], args="current")
+    why = str(r.get("message") or r.get("error") or "")
+    if r.get("success") is False and why.startswith(OLD_COMPANION):
+        say("undestroyables KEPT (steam geysers stay under the stage): this game's JawaBench companion predates %s.%s; "
+            "deploy it (bridgetools/build.py --apply) and relaunch" % UNDESTROYABLES)
+        return None
+    must(r, "despawn undestroyables")
+    try:
+        return int(r.get("result"))
+    except (TypeError, ValueError):
+        raise Stop(1, "despawn undestroyables returned %r, not a count" % (r.get("result"),))
+
+
 def empty_map(c, sx, sz, say):
     """Vanish every pawn, clear every destroyable thing and roof, lay one terrain, lift the fog. -> the census after."""
     t0 = time.time()
@@ -157,10 +178,11 @@ def empty_map(c, sx, sz, say):
             destroyed += cl.get('destroyedCount', 0)
             rows += (te.get('readBack') or {}).get('rows', 0)
             terrain_ok = terrain_ok and (te.get('readBack') or {}).get('ok') is True
+    kept = despawn_undestroyables(c, say)
     must(call(c, "jawa/set_fog", action="unfogAll"), "set_fog unfogAll")
     left = pawns_on(c)
-    say("emptied: %d pawn(s) vanished, %s thing(s) cleared, terrain %s on %s cell(s) (read-back ok=%s), fog lifted, %d pawn(s) left, %.1f s"
-        % (gone, destroyed, TERRAIN, rows, terrain_ok, len(left), time.time() - t0))
+    say("emptied: %d pawn(s) vanished, %s thing(s) cleared, %s undestroyable(s) despawned, terrain %s on %s cell(s) (read-back ok=%s), fog lifted, %d pawn(s) left, %.1f s"
+        % (gone, destroyed, "no" if kept is None else kept, TERRAIN, rows, terrain_ok, len(left), time.time() - t0))
     return left
 
 

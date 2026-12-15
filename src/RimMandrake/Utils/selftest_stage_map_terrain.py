@@ -42,6 +42,8 @@ class Fake:
             return {"success": True, "pawns": []}
         if tool == "jawa/set_terrain_batch":
             return {"success": True, "readBack": {"rows": 100, "ok": True}}
+        if tool == "jawa/static_call":
+            return {"success": True, "result": "0"}
         return {"success": True}
 
 
@@ -56,6 +58,40 @@ def check_empty_map():
     if paints[0].get("ops") != "%s:0,0,100,100" % stage_map.TERRAIN:
         return "the paint covers the wrong cells: %r" % paints[0]
     return None
+
+
+def check_empty_map_despawns_undestroyables():
+    """jawa/clear_area destroys only def.destroyable things, so a steam geyser stays on the empty stage; a staged plant
+    on its cell is lost on reload and the scene reads UNKNOWN_THING (Ignition dn_steady_front, keeper SITTING_Ignition_3,
+    Plant_Grass64063 at (39,0,97) on SteamGeyser49171, 2026-12-14). empty_map despawns them once, on the whole map."""
+    c = Fake()
+    stage_map.empty_map(c, 100, 100, lambda s: None)
+    sc = [a for t, a in c.calls if t == "jawa/static_call"]
+    want = dict(type=stage_map.UNDESTROYABLES[0], method=stage_map.UNDESTROYABLES[1], args="current")
+    if sc != [want]:
+        return "want one static_call %r, got %r" % (want, sc)
+    tools = [t for t, _ in c.calls]
+    if tools.index("jawa/static_call") < max(i for i, t in enumerate(tools) if t == "jawa/clear_area"):
+        return "the undestroyables were despawned before the last clear_area"
+
+    def answering(reply):
+        class F(Fake):
+            def call(self, tool, args, check=False):
+                if tool == "jawa/static_call":
+                    self.calls.append((tool, dict(args)))
+                    return dict(reply)
+                return Fake.call(self, tool, args, check)
+        return F()
+    said = []
+    stage_map.empty_map(answering({"success": False, "error": "Type not found: " + stage_map.UNDESTROYABLES[0]}),
+                        100, 100, said.append)
+    if not any("undestroyables KEPT" in line for line in said):
+        return "a companion without the helper was not said: %r" % said
+    try:
+        stage_map.empty_map(answering({"success": False, "error": "NullReferenceException"}), 100, 100, lambda s: None)
+    except stage_map.Stop:
+        return None
+    return "empty_map accepted a failed despawn of undestroyables"
 
 
 def check_empty_map_refuses_failed_unfog():
@@ -253,7 +289,7 @@ class StormWorld(Fake):
 
     def call(self, tool, args, check=False):
         if tool in ("jawa/world_tile_get", "jawa/tile_settleable", "rimworld/get_game_info", "jawa/list_pawns",
-                    "jawa/set_terrain_batch"):
+                    "jawa/set_terrain_batch", "jawa/static_call"):
             r = Fake.call(self, tool, args, check)
             if tool == "jawa/world_tile_get":
                 r["tilesCount"] = self.count
@@ -564,6 +600,7 @@ def main():
         ("the make records the proof of a storm-free tile", check_make_records_the_proof_of_a_storm_free_tile),
         ("the stage sky is settled clear before the empty", check_stage_sky_is_settled_clear_before_the_empty),
         ("make treats unreadable game_info as exit 2 and stuck menu as exit 1", check_unreadable_game_info_exits_two),
+        ("empty_map despawns undestroyables (steam geysers) once, after the clears", check_empty_map_despawns_undestroyables),
     ]
     bad = 0
     for name, fn in checks:
