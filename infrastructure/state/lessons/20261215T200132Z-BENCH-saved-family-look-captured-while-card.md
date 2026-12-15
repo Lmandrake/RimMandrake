@@ -1,0 +1,3 @@
+A saved-family look captured while card_look or the mod is OFF shows only the scene's first epoch, and that epoch is often an instant act (a property Take, a gizmo read) that a save/reload closes at its own tick, so it reads 0 ticks. The refused judge start latches HookBlocked and ends the read before every epoch that plays the clock. Read hook_state.json (group, runs, before/current tick) before you call a look's phases tickless; an unheld look runs them (design/RimMandrake/scene_walk_LeaningScrub_2026-12-15/epoch_replay.py).
+item: RIMMANDRAKE_FIND_LEANINGSCRUB_LOOK_PHASES_THAT_RUN_ZERO_TICKS
+home: skills/live-debugging-proof-harness/SKILL.md
