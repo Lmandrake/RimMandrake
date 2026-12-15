@@ -52,6 +52,12 @@ MUT = [
  ("maturation_hands", "t_conductor_reasoned_act_folds_by_itself",
   "        if not (_has_conductor_reason(a.get(\"why\")) or has_auth):",
   "        if True:"),
+ ("maturation_hands", "t_lane_whole_job_of_a_direct_line_is_no_hand_run",
+  'if isinstance(it, dict) and it.get("direct"):', "if False:"),
+ ("maturation_hands", "t_resumed_run_is_no_hand_run",
+  '(rec.get("continued_from") or rec.get("resumed_from"))', 'rec.get("continued_from")'),
+ ("maturation_hands", "t_rm_attempt_marker_is_no_run",
+  'if str(r["unit"]).startswith("rm-attempt-"):', "if False:"),
 ]
 
 

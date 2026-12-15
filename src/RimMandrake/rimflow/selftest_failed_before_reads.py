@@ -382,11 +382,20 @@ def t_conductor_reasoned_act_folds_by_itself():
 
 
 def _hands_section(name):
-    """Run one section of selftest_maturation_hands.py (the cases of a promise) and -> (rc, output)."""
-    import subprocess
-    r = subprocess.run([sys.executable, os.path.join(HERE, "selftest_maturation_hands.py"), "--only", "lane_and_resume"],
-                       capture_output=True, text=True)
-    return r.returncode, r.stdout + r.stderr
+    """Run one section of selftest_maturation_hands.py (the cases of a promise) in this process, so a maturation_hands that a
+    planted fault replaced in sys.modules is the one it tests, and -> (rc, output)."""
+    import contextlib
+    import importlib
+    import io
+    sys.modules.pop("selftest_maturation_hands", None)
+    try:
+        sh = importlib.import_module("selftest_maturation_hands")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            sh.guard(dict(sh.SECTIONS)[name], "%s: the section ran to its end" % name)
+        return (1 if sh.FAILS else 0), buf.getvalue()
+    finally:
+        sys.modules.pop("selftest_maturation_hands", None)
 
 
 def _hands_cases(prefixes):
