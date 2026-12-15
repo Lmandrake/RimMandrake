@@ -15318,3 +15318,12 @@ Outcome: CLEAN
 - what: Read `infrastructure/state/judge_calibration/art.json` whole beside `2026-11-30-judge-calibration-folder/boundary.md`, `2026-12-05-art-walk-look-calibration/boundary.md`, and `2026-12-07-keep-judge-authority/boundary.md`. Verified valid JSON, narrowed prompt roots in `brief`, preserved `CALIBRATED` status and hash, and recorded incomplete watch attempt in `last_attempt`. Ran `refusal_contract.py calibrate --no-run`, `selftest_judge_calibration.py`, `selftest_calibration_rows_current.py`, `selftest_refusal_contract.py`, `selftest_art_walk_look_calibration.py`, and `selftest_judge_authority.py`. All five selftests passed. Marked clean at `854b7c5888` (`RESULT: 0 left of 2742 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE queued-game-wait and blind_round (2 files)   Tue Dec 15 08:42:11 PST 2026
+- files: design/specs/2026-12-14-queued-game-wait/boundary.md, infrastructure/state/judge_calibration/blind_round.json
+- result: CLEAN
+- what: Read updated `design/specs/2026-12-14-queued-game-wait/boundary.md` whole beside `game_wait.py`, `game_lock.py`, and `selftest_game_wait.py`. Verified the new far-game refresh and release promise (`far_verb`, `--identity-json`), 15 of 15 promises covered, `style_door.py` GREEN, and `selftest_game_wait.py` (0 failed). Read `infrastructure/state/judge_calibration/blind_round.json` whole beside its calibration boundary pages. Verified valid JSON, narrowed prompt roots, calibrated `last_run` (2 planted cases), and `selftest_look_judge_calibration.py` PASS. Marked both files clean at `45608d8913` (`2 left of 2744 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
