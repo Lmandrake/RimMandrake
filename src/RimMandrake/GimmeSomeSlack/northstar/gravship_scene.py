@@ -368,6 +368,8 @@ def main():
     finally:
         if a.out:
             st, cl = {0: ("PASS", "MOD"), 1: ("FAIL", "MOD")}.get(rc, ("UNMEASURED", "HARNESS"))
+            if st == "UNMEASURED":
+                cl = det.get("unmeasuredClass", cl)
             c_st, c_cl, c_det = det.pop("control", None) or ("UNMEASURED", "HARNESS", "the flight did not reach its landed read")
             s_st, s_cl, s_det = det.pop("snap", None) or ("UNMEASURED", "HARNESS", "the flight did not reach its landed read")
             with open(a.out, "w", encoding="utf-8") as f:
@@ -497,6 +499,14 @@ def scene(a, det):
         B.ticks(2)
         B.probe("rebuild")
         before, cords_before = B.ap("census"), cord_edges(B.probe("census"))
+        up = {(i, other) for i, other, state in link_set(before, ids) if state == "Up"}
+        pairs = [("bracket-to-bracket", ids[0], ids[1]), ("ship-to-ground", ids[2], ids[3])]
+        missing = [label for label, i, j in pairs if (i, j) not in up or (j, i) not in up]
+        if not before.get("success") or missing or before.get("spansUp") != 2:
+            det["unmeasuredClass"] = "SITE" if before.get("success") else "HARNESS"
+            det["unmeasured"] = {"prelaunchSpansUp": before.get("spansUp"), "missingPairs": missing}
+            print("UNMEASURED:", det["unmeasured"])
+            return 2
         if a.mode == "off_autolink":
             B.ap("set:autoLink=True")
         g["call"]("rimworld/step_game_ticks", ticks=60)
@@ -530,10 +540,10 @@ def scene(a, det):
         lay = {k: gr.get(k) for k in ("cordEdges", "cordsAcrossNets", "verticesInUnwalkable", "conduitCells")}
         # a failed census reads as no anchors and zero counters: measured only when both censuses answered and both spans
         # were up before the launch (Codex review 2026-11-09)
-        measured = bool(after.get("success")) and bool(gr.get("success")) and before.get("spansUp") == 2 and len(anchors) >= 3
+        measured = bool(after.get("success")) and bool(gr.get("success")) and len(anchors) >= 3
         if not measured:
             why = {"before": before.get("spansUp"), "after": after.get("success"), "graph": gr.get("success"), "anchors": len(anchors)}
-            print("UNMEASURED: census failed or the spans were not up before launch: %s" % json.dumps(why))
+            print("UNMEASURED: landing census failed or anchors missing: %s" % json.dumps(why))
             det["unmeasured"] = why
             return 2
         det["snap"] = snap_verdict((fallen_of(before, ids[3]), fallen_of(before, ids[2])), fallen_of(left, ids[3]), fallen_of(after, ids[2]))

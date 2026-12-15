@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline regression for design/specs/2026-12-10-delta-rerun-cause/boundary.md. No game access."""
 import io
+import json
 import os
 import tempfile
 import unittest
@@ -91,25 +92,34 @@ def t_sitting_brief_uses_source_relation():
     ASSERT.assertIn("rerun_relation.py --mod <Mod>", duties)
     ASSERT.assertEqual(duties.count("rerun_relation.py --mod <Mod>"), 2)
 
-def t_gss_poll_fix_reruns_only_related_checks():
-    tt, err = M.read_json(B.REPO, "GimmeSomeSlack", "version/test_table.json")
-    ASSERT.assertIsNotNone(tt, err)
-    tests = M.ingame_tests(tt)
-    last = {t: dict(row(), mod_sha="faba43d998~1") for t, _ in tests}
-    rel = R.relate(B.REPO, "GimmeSomeSlack", dict(tests), last, new="faba43d998")
-    # the live table: 2026-12-15 six commands gained --standing (each check loads its standing saved map), and a check
-    # whose command changed since its last run is rerun (run_key "command"): 159/75 -> 165/69
-    ASSERT.assertEqual((len(rel["touched"]), len(rel["untouched"])), (165, 69))
+def check_poll_relation(table_rev, touched, waiting):
+    new = "faba43d998"
+    table = R.Git(B.REPO).show(table_rev, "design/concepts/GimmeSomeSlack/version/test_table.json")
+    ASSERT.assertIsNotNone(table, table_rev)
+    tests = M.ingame_tests(json.loads(table))
+    last = {t: dict(row(), mod_sha=new + "~1") for t, _ in tests}
+    rel = R.relate(B.REPO, "GimmeSomeSlack", dict(tests), last, new=new)
+    ASSERT.assertEqual((len(rel["touched"]), len(rel["untouched"])), (touched, waiting))
     res = B.compare(tests, last, {"why": ["the walk savegame (none named) is not on disk"]},
                     lambda _: (None, "unused"), rel)
     ASSERT.assertEqual(set(res["rerun"]), set(rel["touched"]))
-    ASSERT.assertEqual(len(res["waiting"]), 69)
+    ASSERT.assertEqual(len(res["waiting"]), waiting)
     ASSERT.assertEqual(res["count"], 0)
+
+
+def t_gss_poll_fix_reruns_only_related_checks():
+    check_poll_relation("faba43d998", 159, 75)
+
+
+def test_later_standing_commands():
+    # Six more commands differ from the original run when using the standing table.
+    check_poll_relation("46859c0ec9", 165, 69)
 
 
 def main():
     tests = (t_missing_walk_defers_untouched_rows, t_readable_walk_still_checks_build_and_list,
-             t_sitting_brief_uses_source_relation, t_gss_poll_fix_reruns_only_related_checks)
+             t_sitting_brief_uses_source_relation, t_gss_poll_fix_reruns_only_related_checks,
+             test_later_standing_commands)
     bad = 0
     for test in tests:
         try:

@@ -10,9 +10,13 @@
   keeper contract, and every contract is such a scene
 Run: python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_standing.py   (exit 0 = every promise holds)
 """
+import contextlib
+import io
 import os
 import re
 import sys
+import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -65,7 +69,10 @@ def main():
     built = []
     B, rows = FakeB(full("switch_light")), []
     got = standing.begin(B, FakeV(), rows, "switch_light", lambda: built.append(1), m=standing.USE)
-    check("use_settles_one_aerial_sweep_after_the_load", ("ticks", standing.SETTLE_TICKS) in B.calls and standing.SETTLE_TICKS > 250, B.calls)
+    settle = ("ticks", standing.SETTLE_TICKS)
+    check("use_settles_one_aerial_sweep_after_the_load", "rimworld/load_game_ready" in tools(B)
+          and settle in B.calls and tools(B).index("rimworld/load_game_ready") < B.calls.index(settle)
+          and standing.SETTLE_TICKS > 250, B.calls)
     check("use_loads_and_skips_the_build", got == "loaded" and not built and "rimworld/load_game_ready" in tools(B) and not rows,
           (got, built, rows))
 
@@ -85,7 +92,33 @@ def main():
                                                                  m=standing.USE) is False and rows and not built, rows)
 
     B, rows, order = FakeB(full("shock_floor")), [], []
-    got = standing.begin(B, FakeV(), rows, "shock_floor", lambda: order.append("build"), m=standing.MAKE)
+    V = FakeV()
+    with tempfile.TemporaryDirectory() as V.SAVES:
+        path = os.path.join(V.SAVES, "GSS_STAND_shock_floor.rws")
+        with open(path, "wb") as f:
+            f.write(b"old")
+        for refused in (True, False):
+            bridge, failures = FakeB(full("shock_floor")), []
+
+            def stale(tool, **kw):
+                if tool == "rimworld/save_game":
+                    return {"success": not refused}
+                return FakeB.call(bridge, tool, **kw)
+
+            bridge.call = stale
+            result = standing.stand(bridge, V, failures, "shock_floor", lambda: None, m=standing.MAKE)
+            check("make_rejects_" + ("refused_save" if refused else "unchanged_file"),
+                  result is False and failures and failures[0]["status"] == "UNMEASURED"
+                  and failures[0]["class"] == "HARNESS", (result, failures))
+
+        def save(tool, **kw):
+            if tool == "rimworld/save_game":
+                with open(path, "wb") as f:
+                    f.write(b"new stage")
+            return FakeB.call(B, tool, **kw)
+
+        B.call = save
+        got = standing.begin(B, V, rows, "shock_floor", lambda: order.append("build"), m=standing.MAKE)
     t = tools(B)
     check("make_builds_frames_then_saves", got == "made" and order == ["build"] and "rimworld/save_game" in t
           and t.index("rimworld/frame_cell_rect") < t.index("rimworld/save_game")
@@ -103,6 +136,21 @@ def main():
     B, rows, order = FakeB({}), [], []
     got = standing.begin(B, FakeV(), rows, "shock_floor", lambda: order.append("build"), m="")
     check("unset_builds_and_saves_nothing", got == "built" and order == ["build"] and tools(B) == [], tools(B))
+
+    sys.path.insert(0, os.path.dirname(HERE))
+    from live_probes import cord_entry_pump_live as pump
+    bridge = FakeB({}, load_ok=False)
+
+    def pump_call(tool, **kw):
+        if tool == "jawa/running_mods":
+            return {"packageIds": ["mandrake.rm.gimmesomeslack", "mandrake.rm.flowworks"]}
+        return FakeB.call(bridge, tool, **kw)
+
+    bridge.call = pump_call
+    with patch.object(pump.V, "Bridge", return_value=bridge), patch.dict(os.environ), contextlib.redirect_stdout(io.StringIO()):
+        rc = pump.main(["--standing"])
+    check("pump_refused_load_leaves_open_map_alone", rc == 3 and "rimworld/load_game_ready" in tools(bridge)
+          and "jawa/destroy_batch" not in tools(bridge), tools(bridge))
 
     called = set()
     for f in ("scene_rows.py", os.path.join("..", "validation_aerial.py")):

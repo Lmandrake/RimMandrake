@@ -362,6 +362,8 @@ class Ship:
             self.add(p[1], int(x), int(z))
         elif p[0] == "link":
             a, b = p[1].split(",")
+            if self.plant == "wrong aboard pair" and not self.links:
+                b = next(i for i, d, x, z in self.things if d == "RM_AerialMast")
             self.links.append((int(a), int(b)))
             return {"success": True, "verdict": "Ok"}
         elif cmd.startswith("set:autoLink"):
@@ -429,6 +431,11 @@ def fly(mode, plant=None):
         os.remove(src)
     return rc, det, ship
 
+
+rc, det, ship = fly("off", "wrong aboard pair")
+check("flight off: two spans with the wrong aboard pair stop before launch",
+      rc == 2 and not ship.landed and det.get("unmeasuredClass") == "SITE"
+      and "bracket" in str(det.get("unmeasured")), det)
 
 for mode in ("on", "off", "off_autolink"):
     rc, det, ship = fly(mode)

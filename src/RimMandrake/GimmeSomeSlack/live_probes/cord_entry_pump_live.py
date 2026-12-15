@@ -174,8 +174,11 @@ def main(argv=None):
         rec["outcome"] = "COULD NOT LOOK"
         rec["why"] = "the standing save holds the stage at the default origin 150,150 only"
         return finish(rec, a.out, 3)
+    cleanup = False
     try:
         def stage():
+            nonlocal cleanup
+            cleanup = True
             B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
             B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
             B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
@@ -199,6 +202,7 @@ def main(argv=None):
             rec["outcome"] = "COULD NOT LOOK"
             rec["why"] = "the standing save cannot stand in for the build: %s" % srows
             return finish(rec, a.out, 3)
+        cleanup = True
         B.call("rimworld/jump_camera_to_cell", x=X0 + 8, z=Z0 + 3)
         B.ticks(2)
         B.probe("rebuild")
@@ -221,7 +225,8 @@ def main(argv=None):
                       "nodes": [n for n in nodes if outside(fp, (n["c"][0] + 0.5, n["c"][1] + 0.5)) <= 1.5]}
         rec["devices"] = res
     finally:
-        B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+        if cleanup:
+            B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
         lg1 = B.call("rimbridge/list_logs", limit=500, minimumLevel="warning")
         rec["newGssErrors"] = [x.get("Message", "")[:200] for x in lg1.get("logs") or [] if x.get("Sequence", 0) > seq0
                                and "GimmeSomeSlack" in (x.get("Message", "") + x.get("StackTrace", ""))

@@ -29,6 +29,7 @@ import json
 import os
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -546,6 +547,17 @@ with tempfile.TemporaryDirectory() as sd:
             "RM_gss_control_2026120920345.rws"]
     for n in own + keep:
         open(os.path.join(sd, n), "w").close()
+    with tempfile.TemporaryDirectory() as live, patch.object(PA.V, "SAVES", live):
+        for name in own + keep:
+            open(os.path.join(live, name), "w").close()
+        P = PA.Proof(args(["core"]))
+        P.args.live = True
+        P.identity_start = lambda: None
+        P.out_path = os.path.join(sd, "unused.json")
+        stub_blocks(P)
+        with patch.object(PA, "install_draft_hold"), patch.object(P, "checkpoint"):
+            P.run(None)
+        check("15 live startup prunes only generated saves", sorted(os.listdir(live)) == sorted(keep), os.listdir(live))
     gone = PA.prune_own_saves(sd)
     check("15 save litter red: every save an earlier run wrote (proof, _uncut, _d4, control) is removed", sorted(gone) == sorted(own), gone)
     check("15 save litter green: a --save-name save, a standing map, a backup, a site save and a near-miss name stay",

@@ -59,6 +59,14 @@ def missing(B, scene):
     return out
 
 
+def _save_stamp(path):
+    try:
+        st = os.stat(path)
+    except FileNotFoundError:
+        return None
+    return st.st_ino, st.st_mtime_ns, st.st_size
+
+
 def begin(B, V, rows, scene, stage, m=None):
     """Run the scene's stage, or load its standing save in place of it. -> "built", "loaded" or "made".
     Raises NotStanding after writing the STANDING_<scene> row when the standing save cannot stand in for the build."""
@@ -87,9 +95,14 @@ def begin(B, V, rows, scene, stage, m=None):
             V.row(rows, "STANDING_" + scene, "FAIL", "HARNESS", {"save": name, "missing_after_build": lack,
                                                                   "why": "the contract names what the stage does not build"})
             raise NotStanding(name)
-        B.call("rimworld/save_game", saveName=name)
-        if not V._wait_saved(name):
-            V.row(rows, "STANDING_" + scene, "UNMEASURED", "HARNESS", {"save": name, "why": "the save file did not land"})
+        path = os.path.join(V.SAVES, name + ".rws")
+        previous = _save_stamp(path)
+        reply = B.call("rimworld/save_game", saveName=name)
+        refused = reply.get("success") is False
+        current = _save_stamp(path) if not refused and V._wait_saved(name) else None
+        if current is None or current == previous:
+            V.row(rows, "STANDING_" + scene, "UNMEASURED", "HARNESS",
+                  {"save": name, "why": "save refused" if refused else "no new or updated save file"})
             raise NotStanding(name)
         return "made"
     return "built"
