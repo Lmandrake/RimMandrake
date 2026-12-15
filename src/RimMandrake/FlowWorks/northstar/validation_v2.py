@@ -4045,6 +4045,20 @@ class RealBridge(object):
 
 FROZEN_BIOMES = ("IceSheet", "SeaIce")   # temp-layer ice the site painter cannot clear (run 6)
 PHASES = ("L", "site", "S", "A", "B", "C", "R", "J", "rain", "P", "X", "tail")
+PHASES_ALWAYS = ("L", "site")      # the preflight and the painted site: every other phase stands on them
+
+
+def phases_to_run(only=None):
+    """The phases of a live run, in suite order. ONLY (a comma list, e.g. "X") runs just those, after the preflight and the
+    site paint. A live check that owns one phase runs it alone: sc_canal_fire's claim X10 sits in phase X, and the whole
+    suite (12 phases, 671 s on 2026-12-14) ran for that one claim until 2026-12-15. An unknown name refuses."""
+    if not only:
+        return PHASES
+    want = {p.strip() for p in str(only).split(",") if p.strip()}
+    bad = sorted(want - set(PHASES))
+    if bad:
+        raise SystemExit("validation_v2: unknown phase(s) %s; known: %s" % (bad, ",".join(PHASES)))
+    return tuple(p for p in PHASES if p in want or p in PHASES_ALWAYS)
 
 
 def abort_class(msg):
@@ -4193,7 +4207,7 @@ def run_live(args, B=None, identity=None):
                rain=phase_rain, P=phase_P, X=phase_X, tail=phase_tail)
     try:
         ticks0 = L.eng().get("ticksGame")
-        for ph in PHASES:
+        for ph in phases_to_run(getattr(args, "phases", None)):
             fns[ph](L, args)
     except Abort as ex:
         aborted = str(ex)
@@ -4330,6 +4344,7 @@ def main(argv=None):
     ap.add_argument("--site-save", default="calm", help="the clean saved site --live loads (test_site_saves.py; default calm)")
     ap.add_argument("--reset-settings", action="store_true", help="reset drifted Mod Settings instead of refusing")
     ap.add_argument("--max-job-ticks", type=int, default=9000)
+    ap.add_argument("--phases", default=None, help="live: run only these phases (comma list, e.g. X), after L and site")
     ap.add_argument("--progress", default=None, help="append per-step progress here")
     ap.add_argument("--out", default=None, help="result JSON (default: beside this script)")
     ap.add_argument("--compare", nargs=2, metavar="RESULT_JSON", help="determinism across runs: diff the 0-tick rows")

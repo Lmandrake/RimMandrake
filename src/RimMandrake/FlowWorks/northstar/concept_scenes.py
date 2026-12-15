@@ -4434,9 +4434,24 @@ def _bridges_walked(S):
 # sc_works_rebuild_turn (FlowWorks 0.2.0 bar works_on_approved_footprints): each of the four works wrecked, then rebuilt on the
 # same square as Kludged and then Refurbished; the two rotatable works turned through all four facings. After each grade the
 # scene reads every work the map holds: the footprint it occupies, its inspect name, and its four port squares. The approved
-# footprints (the owner's: pumping station 3x3, tar refinery 2x4, desalination plant 4x3, detox works 3x3) are the scene's.
+# footprints are the owner's, held in one place: RM_WorksFootprintMath.ApprovedSpecs (the scene read its own copy until
+# 2026-12-15, which kept the tar refinery at 2x4 after his picked art of 2026-12-12 (ac87b57633) turned it to 4x2 in the
+# spec and the defs, so the row read FAIL on a correct build).
 WRT_SCATTER = 'RimMandrake.FlowWorks.Machinery.GenStep_RM_LiquidWorksScatter'
-WRT_APPROVED = {'RM_PumpingStation': (3, 3), 'RM_DetoxWorks': (3, 3), 'RM_DesalPlant': (4, 3), 'RM_TarRefinery': (2, 4)}
+
+
+def _wrt_approved(path=None):
+    """{base: (w, h)} from the mod's approved-footprint table (the C# source), the one decider of the approved sizes."""
+    import re
+    path = path or (HERE.parent / 'Source/Machinery/RM_WorksFootprintMath.cs')
+    rows = re.findall(r'BaseName\s*=\s*"(\w+)"\s*,\s*Width\s*=\s*(\d+)\s*,\s*Height\s*=\s*(\d+)',
+                      Path(path).read_text(encoding='utf-8'))
+    out = {b: (int(w), int(h)) for b, w, h in rows}
+    require(len(out) == 4, 'approved-footprint table unreadable: %s' % out)
+    return out
+
+
+WRT_APPROVED = _wrt_approved()
 WRT_TURNS = (('RM_PumpingStation', (0,)), ('RM_DetoxWorks', (0,)), ('RM_DesalPlant', (0, 1, 2, 3)), ('RM_TarRefinery', (0, 1, 2, 3)))
 WRT_GRADES = ('Wrecked', 'Kludged', 'Repaired')
 
@@ -5895,6 +5910,22 @@ STAGE3_SCENES['scene_hole_prison'] = _hole_prison_stage
 
 
 
+# A scene whose bar needs a storyteller raid, with the rows it writes. While raid tests are paused (raid_pause.py) the
+# scene loads nothing and advances no clock: its rows read UNMEASURED with the pause's words. Until 2026-12-15 it loaded
+# the calm site, saved, advanced 600 ticks waiting for a raid the pause forbids, and reloaded (21 s for a known UNMEASURED).
+RAID_SCENES = {'scene_raid_finds_its_way': ('RAID_own_jobs_traced', 'RAID_no_cage_cover', 'RAID_no_new_error_line')}
+
+
+def raid_paused_why(scene, refusal=None):
+    """The raid pause's words when SCENE needs a raid and raid tests are paused; else None."""
+    if scene not in RAID_SCENES:
+        return None
+    if refusal is None:
+        import rimbridge_client as RC
+        refusal = RC._raid_refusal
+    return refusal('jawa/lord_assault_spawn', {})
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
@@ -5913,6 +5944,11 @@ def main():
     res = {'script': __file__, 'started': time.time(), 'mode': 'live', 'calls': [], 'plants': sorted(SP.PLANTS)}
     name = ('WHITTLE_HolePrison_Begin_' if a.scene == 'scene_hole_prison' else 'FW_%s_Begin_' % a.scene) + time.strftime('%Y%m%dT%H%M%S')
     try:
+        why = raid_paused_why(a.scene)
+        if why:
+            res['status'], res['rows'] = 'UNMEASURED', [{'id': rid, 'status': 'UNMEASURED', 'kind': 'HARNESS',
+                                                         'detail': why} for rid in RAID_SCENES[a.scene]]
+            return 2
         loaded = T.load_site(B.call, 'calm')
         res['site'] = loaded
         require(loaded['verified'], 'disposable calm site failed to load: '+str(loaded))

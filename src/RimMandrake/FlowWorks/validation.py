@@ -3,8 +3,8 @@
 Densified 2026-10-05 (owner: "simplify and compress the northstar validation script for flow works ... separate the
 extension tests"; lessons: design/RimMandrake/northstar_densification_lessons.md). Three layers, three files:
 
-  CORE proof   northstar/validation_v2.py   one live session on one fresh quicktest map (python.exe, --live
-               --fresh-map), every mechanism row once, one log budget, one result JSON recorded with
+  CORE proof   northstar/validation_v2.py   one live session on the calm saved test site (python.exe, --live;
+               --phases X runs one phase), every mechanism row once, one log budget, one result JSON recorded with
                `modcheck record FlowWorks --result <json> --tier flowworks`. Offline tier O + --mock first.
   EXTENSIONS   northstar/extensions.py      the visual-trial plots (golden site, judge screenshots) and the
                optional-feature toggle chains; run on request (northstar/extension_proof.py), never by the core.
@@ -263,7 +263,7 @@ def core_live_rows(t):
         else:
             rows = [{"id": rid, "status": "UNMEASURED", "cls": "HARNESS",
                      "detail": "no v2 live result at the current mod hash: run `python.exe "
-                               "src/RimMandrake/FlowWorks/northstar/validation_v2.py --live --fresh-map`, then "
+                               "src/RimMandrake/FlowWorks/northstar/validation_v2.py --live` (the calm saved site), then "
                                "`modcheck record FlowWorks --result <json> --tier flowworks`"} for rid in CORE_LIVE_IDS]
     _report_rows(t, rows, declare=CORE_LIVE_IDS)
     if rows and not found:
@@ -1915,8 +1915,11 @@ for _src in (EXT.suite, RIV.suite):
 # --drivers on` (the SteveDesktop worker) runs each, before the chains, when one of its chains is selected
 # (Utils/modcheck/drivers.py), so a sweep measures those rows at the mod hash instead of reading UNMEASURED. Order is
 # deliberate: thirst then sprinklers on the run's own map (they shared a map in the desk runs of 2026-10-22), then the
-# --fresh-map drivers; live_session B2,B4 on the trench driver's map. No row that needs a saved test site: SteveDesktop
-# has none (thirst T15R is opt-in and is left out; v2 runs --fresh-map).
+# --fresh-map drivers; live_session B2,B4 on the trench driver's map. v2 loads the calm saved test site
+# (RM_TestSite_calm_v3, on all three SteveDesktop games since; read 2026-12-15) instead of a fresh random map, which
+# can hold sleeping mechanoids and gives a verdict partly of the map's luck (lessons 20261215T022031Z, 20261215T063254Z);
+# on ArchBig 2026-12-15 both runs on the calm site read X10_canal_fire PASS (full suite 376 s, phase X alone 139 s).
+# Thirst T15R stays opt-in and is left out.
 # timeout_s is the wall a driver may take AND what testq reserves for it (a targeted job's timeout is sized from it;
 # a driver whose timeout exceeds the budget left is never started): keep it near 1.5-3x the observed worst, not padded.
 # TESTQ_SIZING_FIX_DRIVER_BUDGET_FROM_PLAN, measured started->ended in the result JSONs: thirst_live full 26-row runs
@@ -1937,7 +1940,7 @@ suite.live_drivers = [
      "chains": ["trench_cover_and_raiders"], "timeout_s": 900},
     {"name": "live_session_B2_B4", "script": "northstar/live_session.py", "args": ["--only", "B2,B4", "--no-owner-save"],
      "chains": ["limitless_endless", "pit_access_gear_ladders", "pit_travel_fly_jump_float"], "timeout_s": 1500},
-    {"name": "validation_v2_live", "script": "northstar/validation_v2.py", "args": ["--live", "--fresh-map"],
+    {"name": "validation_v2_live", "script": "northstar/validation_v2.py", "args": ["--live"],
      "chains": ["core_live_rows"], "timeout_s": 1500},
     {"name": "mission_fixture_probe", "script": "northstar/mission_fixture_probe.py", "args": ["--fresh-map"],
      "chains": ["player_missions"], "timeout_s": 1200},

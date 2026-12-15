@@ -3652,7 +3652,7 @@
     "src/RimMandrake/FlowWorks/northstar/validation_v2.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\validation_v2.py  (entry _x10_canal_fire; bridge held, minimal list)",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\validation_v2.py --live --phases X --out <json>  (entry _x10_canal_fire; phase X alone after the preflight and site paint: 139 s against 376 s for the whole suite, same X10 verdict, ArchBig 2026-12-15; the calm saved site; bridge held, minimal list)",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
