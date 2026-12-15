@@ -228,7 +228,7 @@
   {
    "id": "c4.3",
    "round": 4,
-   "claim": "The new systemd-run option reader misses forms like `-uNAME`, `--root-directory` and the operand-free clock flags.",
+   "claim": "The new systemd-run option reader misses forms like `-uNAME`, `--root-directory` and the operand-free clock flags. No launch site in the repo passes any of those forms (measured by grep), so today they reach the reader only from an input that no call site produces.",
    "expect": "pass",
    "analyst": "POLISH: no launch site uses those forms",
    "tag": "measured (grep)",
