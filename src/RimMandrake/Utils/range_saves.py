@@ -4,6 +4,7 @@
   range_saves.py saves                          each mod under development: its standing saves, or NONE and the REPAIR
   range_saves.py show <Mod>                     the manifest (design/concepts/<Mod>/version/range_saves.json)
   range_saves.py adopt <Mod> --file <rws> --game <Game> --why "<what made it>" [--bay NAME] [--who W] [--durable]
+                     [--native <the path on the game's machine, when --file is a local copy>]
   range_saves.py copy <Mod>                     keep each standing save in its durable home and ArchBig's saves
   range_saves.py scan <Mod> [--save NAME] [--record] | scan --file <rws>   the quiet scan (save_scan.py)
   range_saves.py reason <Mod> --save NAME --reason <load_failed|interferer|placement|mod_list> --evidence "<seen>"
@@ -262,8 +263,9 @@ def record_rehearsal(root, mod, out, *, who, rebuild=None, sizes=None):
     return row
 
 
-def adopt(root, mod, file, game, why, who, bays=(), durable=False, camera=None):
-    """Adopt a save made outside the range (a sitting's keeper save) as a standing save of the mod."""
+def adopt(root, mod, file, game, why, who, bays=(), durable=False, camera=None, native_path=None):
+    """Adopt a save made outside the range (a sitting's keeper save) as a standing save of the mod. native_path is the
+    save's path on its game's machine when file is a local copy of it (a save on Archmagi read on SteveDesktop)."""
     native = Path(file)
     if not native.is_file():
         raise SaveFault('no save file at %s' % native)
@@ -278,7 +280,7 @@ def adopt(root, mod, file, game, why, who, bays=(), durable=False, camera=None):
     if not first and row.get('sha256') == digest:
         return row
     import game_paths
-    row.update(path=game_paths.wsl_to_win(str(native)),
+    row.update(path=native_path or game_paths.wsl_to_win(str(native)),
                sha256=digest, bytes=native.stat().st_size, game=game, machine=machine_of(game), build=build_id(root),
                revision=int(row.get('revision') or 0) + 1, made=row.get('made') or now(), updated=now(), kind='sitting',
                last_null=row.get('last_null') or dict(state='UNRUN', interferers=[], at=None,
@@ -457,6 +459,7 @@ def main(argv=None):
     ad.add_argument('--bay', action='append', default=[])
     ad.add_argument('--camera')
     ad.add_argument('--durable', action='store_true', help='also keep a gzip copy in the repo (under 50 MB)')
+    ad.add_argument('--native', help="the save's path on its game's machine, when --file is a local copy of it")
     cp = sub.add_parser('copy')
     cp.add_argument('mod')
     cp.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH')
@@ -481,7 +484,7 @@ def main(argv=None):
             print(json.dumps(read(ROOT, a.mod), indent=2))
             return 0
         if a.cmd == 'adopt':
-            row = adopt(ROOT, a.mod, a.file, a.game, a.why, a.who, a.bay, a.durable, a.camera)
+            row = adopt(ROOT, a.mod, a.file, a.game, a.why, a.who, a.bay, a.durable, a.camera, a.native)
             print('ADOPTED %s for %s, rev %s, %s' % (row['save'], a.mod, row['revision'], row.get('durable_note', '')))
             return 0
         if a.cmd == 'copy':
@@ -493,8 +496,8 @@ def main(argv=None):
             return 0
         if a.cmd == 'scan':
             import save_scan
-            if a.file:
-                files = [(None, Path(a.file))]
+            if a.file:      # a file of its own, or (with <Mod> --save) a local copy of a standing save on the other machine
+                files = [(entry(read(ROOT, a.mod), a.save) if a.mod and a.save else None, Path(a.file))]
             else:
                 if not a.mod:
                     ap.error('scan names a mod or --file')

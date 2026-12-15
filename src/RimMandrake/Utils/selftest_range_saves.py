@@ -165,6 +165,9 @@ class StandingTests(unittest.TestCase):
             self.assertEqual(row['sha256'], hashlib.sha256(f.read_bytes()).hexdigest())
             self.assertEqual(gzip.decompress((root / row['durable']).read_bytes()), f.read_bytes())
             self.assertEqual(S.adopt(root, 'Example', f, 'Steve2', 'again', 'BENCH')['revision'], 1)
+            far = S.adopt(root, 'Other', f, 'ArchBig', 'a local copy of an ArchBig save', 'BENCH',
+                          native_path='C:\\Saves\\SITTING_Example_1_scene.rws')
+            self.assertEqual((far['path'], far['machine']), ('C:\\Saves\\SITTING_Example_1_scene.rws', 'archmagi'))
             # copy <Mod> keeps each standing save in its durable home and ArchBig's saves folder, reads each copy's
             # hash back, and never overwrites ArchBig's own different file of that name (the copy is <save>_STANDING)
             home, dst_dir = root / 'home', root / 'archbig_saves'

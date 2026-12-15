@@ -1,0 +1,1962 @@
+{
+  "schema": 1,
+  "mod": "GimmeSomeSlack",
+  "saves": [
+    {
+      "save": "GSS_SITTING_1_workshop_floor_and_looks_every_switch_off",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_1_workshop_floor_and_looks_every_switch_off.rws",
+      "sha256": "72122930bfa25f31535b32551b2faedfd9be5fb1dfb3968a6aac14150d43f673",
+      "bytes": 7035864,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:03-08:00",
+      "updated": "2026-12-14T16:18:03-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_1_workshop_floor_and_looks_every_switch_off --record"
+      },
+      "bays": [
+        {
+          "name": "sc_every_switch_off",
+          "place": "the scene sc_every_switch_off, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Workshop Plot: the whole loaded colony of the calm site, 32 feature switches read and flipped off (a lamp on a battery line is the landmark)",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_1_workshop_floor_and_looks_every_switch_off (7035864 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:03-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:10-08:00",
+        "sha256": "72122930bfa25f31535b32551b2faedfd9be5fb1dfb3968a6aac14150d43f673"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_1_workshop_floor_and_looks_every_switch_off.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_every_switch_off.rws",
+          "sha256": "72122930bfa25f31535b32551b2faedfd9be5fb1dfb3968a6aac14150d43f673",
+          "at": "2026-12-14T16:18:37-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_1_workshop_floor_and_looks_look_menu_icons",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_1_workshop_floor_and_looks_look_menu_icons.rws",
+      "sha256": "3ce02fb4dbb620c59c62de9003a2bcfa47c33a02a7bb8146124dd1956c58c623",
+      "bytes": 7037238,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:03-08:00",
+      "updated": "2026-12-14T16:18:03-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_1_workshop_floor_and_looks_look_menu_icons --record"
+      },
+      "bays": [
+        {
+          "name": "sc_look_menu_icons",
+          "place": "the scene sc_look_menu_icons, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Workshop Plot: the build-menu look choice and the Restyle menu (the map under them is the workshop line; the icons themselves are UI and are not in a map capture)",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_1_workshop_floor_and_looks_look_menu_icons (7037238 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:03-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:11-08:00",
+        "sha256": "3ce02fb4dbb620c59c62de9003a2bcfa47c33a02a7bb8146124dd1956c58c623"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_1_workshop_floor_and_looks_look_menu_icons.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_look_menu_icons.rws",
+          "sha256": "3ce02fb4dbb620c59c62de9003a2bcfa47c33a02a7bb8146124dd1956c58c623",
+          "at": "2026-12-14T16:18:38-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_1_workshop_floor_and_looks_proof_all_aerial",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_1_workshop_floor_and_looks_proof_all_aerial.rws",
+      "sha256": "f665ccf39c512285253c96737a1669465defc4f1f470c7c7d6ff138d359a7607",
+      "bytes": 5531281,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:03-08:00",
+      "updated": "2026-12-14T16:18:03-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_1_workshop_floor_and_looks_proof_all_aerial --record"
+      },
+      "bays": [
+        {
+          "name": "sc_cut_ends",
+          "place": "the scene sc_cut_ends, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no edge across either gap; run one: the generator side live, the far side dead, and after switch-off both dead within one poll; run two: both ends live after the cut, and after switch-off the generator side dead within one poll wh... Rows come from the dense p",
+          "revision": 1
+        },
+        {
+          "name": "sc_four_looks",
+          "place": "the scene sc_four_looks, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no edge across either gap; run one: the generator side live, the far side dead, and after switch-off both dead within one poll; run two: both ends live after the cut, and after switch-off the generator side dead within one poll wh... Rows come from the dense p",
+          "revision": 1
+        },
+        {
+          "name": "sc_spans",
+          "place": "the scene sc_spans, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no edge across either gap; run one: the generator side live, the far side dead, and after switch-off both dead within one poll; run two: both ends live after the cut, and after switch-off the generator side dead within one poll wh... Rows come from the dense p",
+          "revision": 1
+        },
+        {
+          "name": "sc_fallen_span",
+          "place": "the scene sc_fallen_span, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no edge across either gap; run one: the generator side live, the far side dead, and after switch-off both dead within one poll; run two: both ends live after the cut, and after switch-off the generator side dead within one poll wh... Rows come from the dense p",
+          "revision": 1
+        },
+        {
+          "name": "sc_restring",
+          "place": "the scene sc_restring, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no edge across either gap; run one: the generator side live, the far side dead, and after switch-off both dead within one poll; run two: both ends live after the cut, and after switch-off the generator side dead within one poll wh... Rows come from the dense p",
+          "revision": 1
+        },
+        {
+          "name": "sc_tap_theft",
+          "place": "the scene sc_tap_theft, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no edge across either gap; run one: the generator side live, the far side dead, and after switch-off both dead within one poll; run two: both ends live after the cut, and after switch-off the generator side dead within one poll wh... Rows come from the dense p",
+          "revision": 1
+        },
+        {
+          "name": "sc_owner_change",
+          "place": "the scene sc_owner_change, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no edge across either gap; run one: the generator side live, the far side dead, and after switch-off both dead within one poll; run two: both ends live after the cut, and after switch-off the generator side dead within one poll wh... Rows come from the dense p",
+          "revision": 1
+        },
+        {
+          "name": "sc_fuel_ignition",
+          "place": "the scene sc_fuel_ignition, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no edge across either gap; run one: the generator side live, the far side dead, and after switch-off both dead within one poll; run two: both ends live after the cut, and after switch-off the generator side dead within one poll wh... Rows come from the dense p",
+          "revision": 1
+        },
+        {
+          "name": "sc_shock",
+          "place": "the scene sc_shock, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no edge across either gap; run one: the generator side live, the far side dead, and after switch-off both dead within one poll; run two: both ends live after the cut, and after switch-off the generator side dead within one poll wh... Rows come from the dense p",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the proof_all block keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_1_workshop_floor_and_looks_proof_all_aerial (5531281 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:03-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 12,
+        "interferers": 2,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 1,
+          "fire": 0,
+          "downed": 1,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:12-08:00",
+        "sha256": "f665ccf39c512285253c96737a1669465defc4f1f470c7c7d6ff138d359a7607"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "Muffalo Muffalo26791 is downed at map 0 (WorldObject_109), cell 101,135, centre part",
+        "who": "save_scan",
+        "at": "2026-12-14T16:18:12-08:00"
+      }
+    },
+    {
+      "save": "GSS_SITTING_1_workshop_floor_and_looks_proof_all_core",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_1_workshop_floor_and_looks_proof_all_core.rws",
+      "sha256": "7f2326b1ba41f991154d872f74686a8016e0aaf60e213fc29370a10d9dbe196b",
+      "bytes": 5666884,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:03-08:00",
+      "updated": "2026-12-14T16:18:03-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_1_workshop_floor_and_looks_proof_all_core --record"
+      },
+      "bays": [
+        {
+          "name": "sc_conduit_invisible",
+          "place": "the scene sc_conduit_invisible, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no pipe drawn on any PowerConduit or WaterproofConduit cell, a cord per edge on both runs, overlay connector lines present; the HiddenConduit run owns no cord Rows come from the dense proof run, not a scene of their own: core 7, offline rows 1; places: the Cor",
+          "revision": 1
+        },
+        {
+          "name": "sc_cords_slack",
+          "place": "the scene sc_cords_slack, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no pipe drawn on any PowerConduit or WaterproofConduit cell, a cord per edge on both runs, overlay connector lines present; the HiddenConduit run owns no cord Rows come from the dense proof run, not a scene of their own: core 7, offline rows 1; places: the Cor",
+          "revision": 1
+        },
+        {
+          "name": "sc_no_sharp_turn",
+          "place": "the scene sc_no_sharp_turn, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no pipe drawn on any PowerConduit or WaterproofConduit cell, a cord per edge on both runs, overlay connector lines present; the HiddenConduit run owns no cord Rows come from the dense proof run, not a scene of their own: core 7, offline rows 1; places: the Cor",
+          "revision": 1
+        },
+        {
+          "name": "sc_walls",
+          "place": "the scene sc_walls, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no pipe drawn on any PowerConduit or WaterproofConduit cell, a cord per edge on both runs, overlay connector lines present; the HiddenConduit run owns no cord Rows come from the dense proof run, not a scene of their own: core 7, offline rows 1; places: the Cor",
+          "revision": 1
+        },
+        {
+          "name": "sc_junction_strips",
+          "place": "the scene sc_junction_strips, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no pipe drawn on any PowerConduit or WaterproofConduit cell, a cord per edge on both runs, overlay connector lines present; the HiddenConduit run owns no cord Rows come from the dense proof run, not a scene of their own: core 7, offline rows 1; places: the Cor",
+          "revision": 1
+        },
+        {
+          "name": "sc_dense_tangle",
+          "place": "the scene sc_dense_tangle, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no pipe drawn on any PowerConduit or WaterproofConduit cell, a cord per edge on both runs, overlay connector lines present; the HiddenConduit run owns no cord Rows come from the dense proof run, not a scene of their own: core 7, offline rows 1; places: the Cor",
+          "revision": 1
+        },
+        {
+          "name": "sc_cut_ends",
+          "place": "the scene sc_cut_ends, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no pipe drawn on any PowerConduit or WaterproofConduit cell, a cord per edge on both runs, overlay connector lines present; the HiddenConduit run owns no cord Rows come from the dense proof run, not a scene of their own: core 7, offline rows 1; places: the Cor",
+          "revision": 1
+        },
+        {
+          "name": "sc_rewire_cost",
+          "place": "the scene sc_rewire_cost, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no pipe drawn on any PowerConduit or WaterproofConduit cell, a cord per edge on both runs, overlay connector lines present; the HiddenConduit run owns no cord Rows come from the dense proof run, not a scene of their own: core 7, offline rows 1; places: the Cor",
+          "revision": 1
+        },
+        {
+          "name": "sc_four_looks",
+          "place": "the scene sc_four_looks, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no pipe drawn on any PowerConduit or WaterproofConduit cell, a cord per edge on both runs, overlay connector lines present; the HiddenConduit run owns no cord Rows come from the dense proof run, not a scene of their own: core 7, offline rows 1; places: the Cor",
+          "revision": 1
+        },
+        {
+          "name": "sc_gravship",
+          "place": "the scene sc_gravship, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: no pipe drawn on any PowerConduit or WaterproofConduit cell, a cord per edge on both runs, overlay connector lines present; the HiddenConduit run owns no cord Rows come from the dense proof run, not a scene of their own: core 7, offline rows 1; places: the Cor",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the proof_all block keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_1_workshop_floor_and_looks_proof_all_core (5666884 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:03-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:12-08:00",
+        "sha256": "7f2326b1ba41f991154d872f74686a8016e0aaf60e213fc29370a10d9dbe196b"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_1_workshop_floor_and_looks_proof_all_core.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_proof_all_core.rws",
+          "sha256": "7f2326b1ba41f991154d872f74686a8016e0aaf60e213fc29370a10d9dbe196b",
+          "at": "2026-12-14T16:18:40-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_1_workshop_floor_and_looks_proof_all_scenes",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_1_workshop_floor_and_looks_proof_all_scenes.rws",
+      "sha256": "d1e80cbac11b293ef85c82079ebac53b3304909d72fea1d4109cd31583fb6fcc",
+      "bytes": 5598692,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:03-08:00",
+      "updated": "2026-12-14T16:18:03-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_1_workshop_floor_and_looks_proof_all_scenes --record"
+      },
+      "bays": [
+        {
+          "name": "sc_cords_slack",
+          "place": "the scene sc_cords_slack, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every edge at least 1.4 times its chord, no bend tighter than the minimum radius, an excursion off the conduit line on edges over four cells Rows come from the dense proof run, not a scene of their own: core 3, matrix 16, scenes 1, offline rows 1; places: the ",
+          "revision": 1
+        },
+        {
+          "name": "sc_no_sharp_turn",
+          "place": "the scene sc_no_sharp_turn, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every edge at least 1.4 times its chord, no bend tighter than the minimum radius, an excursion off the conduit line on edges over four cells Rows come from the dense proof run, not a scene of their own: core 3, matrix 16, scenes 1, offline rows 1; places: the ",
+          "revision": 1
+        },
+        {
+          "name": "sc_walls",
+          "place": "the scene sc_walls, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every edge at least 1.4 times its chord, no bend tighter than the minimum radius, an excursion off the conduit line on edges over four cells Rows come from the dense proof run, not a scene of their own: core 3, matrix 16, scenes 1, offline rows 1; places: the ",
+          "revision": 1
+        },
+        {
+          "name": "sc_junction_strips",
+          "place": "the scene sc_junction_strips, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every edge at least 1.4 times its chord, no bend tighter than the minimum radius, an excursion off the conduit line on edges over four cells Rows come from the dense proof run, not a scene of their own: core 3, matrix 16, scenes 1, offline rows 1; places: the ",
+          "revision": 1
+        },
+        {
+          "name": "sc_dense_tangle",
+          "place": "the scene sc_dense_tangle, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every edge at least 1.4 times its chord, no bend tighter than the minimum radius, an excursion off the conduit line on edges over four cells Rows come from the dense proof run, not a scene of their own: core 3, matrix 16, scenes 1, offline rows 1; places: the ",
+          "revision": 1
+        },
+        {
+          "name": "sc_no_repeat",
+          "place": "the scene sc_no_repeat, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every edge at least 1.4 times its chord, no bend tighter than the minimum radius, an excursion off the conduit line on edges over four cells Rows come from the dense proof run, not a scene of their own: core 3, matrix 16, scenes 1, offline rows 1; places: the ",
+          "revision": 1
+        },
+        {
+          "name": "sc_cut_ends",
+          "place": "the scene sc_cut_ends, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every edge at least 1.4 times its chord, no bend tighter than the minimum radius, an excursion off the conduit line on edges over four cells Rows come from the dense proof run, not a scene of their own: core 3, matrix 16, scenes 1, offline rows 1; places: the ",
+          "revision": 1
+        },
+        {
+          "name": "sc_restring",
+          "place": "the scene sc_restring, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every edge at least 1.4 times its chord, no bend tighter than the minimum radius, an excursion off the conduit line on edges over four cells Rows come from the dense proof run, not a scene of their own: core 3, matrix 16, scenes 1, offline rows 1; places: the ",
+          "revision": 1
+        },
+        {
+          "name": "sc_floor_end_shock",
+          "place": "the scene sc_floor_end_shock, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every edge at least 1.4 times its chord, no bend tighter than the minimum radius, an excursion off the conduit line on edges over four cells Rows come from the dense proof run, not a scene of their own: core 3, matrix 16, scenes 1, offline rows 1; places: the ",
+          "revision": 1
+        },
+        {
+          "name": "sc_fuel_ignition",
+          "place": "the scene sc_fuel_ignition, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every edge at least 1.4 times its chord, no bend tighter than the minimum radius, an excursion off the conduit line on edges over four cells Rows come from the dense proof run, not a scene of their own: core 3, matrix 16, scenes 1, offline rows 1; places: the ",
+          "revision": 1
+        },
+        {
+          "name": "sc_shock_reach",
+          "place": "the scene sc_shock_reach, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every edge at least 1.4 times its chord, no bend tighter than the minimum radius, an excursion off the conduit line on edges over four cells Rows come from the dense proof run, not a scene of their own: core 3, matrix 16, scenes 1, offline rows 1; places: the ",
+          "revision": 1
+        },
+        {
+          "name": "sc_shock",
+          "place": "the scene sc_shock, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every edge at least 1.4 times its chord, no bend tighter than the minimum radius, an excursion off the conduit line on edges over four cells Rows come from the dense proof run, not a scene of their own: core 3, matrix 16, scenes 1, offline rows 1; places: the ",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the proof_all block keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_1_workshop_floor_and_looks_proof_all_scenes (5598692 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:03-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 45,
+        "interferers": 35,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 18,
+          "fire": 0,
+          "downed": 17,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:13-08:00",
+        "sha256": "d1e80cbac11b293ef85c82079ebac53b3304909d72fea1d4109cd31583fb6fcc"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "Muffalo Muffalo27150 is downed at map 0 (WorldObject_109), cell 20,166, west part",
+        "who": "save_scan",
+        "at": "2026-12-14T16:18:13-08:00"
+      }
+    },
+    {
+      "save": "GSS_SITTING_1_workshop_floor_and_looks_proof_all_style",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_1_workshop_floor_and_looks_proof_all_style.rws",
+      "sha256": "3f2c9704d6ecee5f8c1cdf4c49c6486eca2bbc527c9c52bace3158b2f6977554",
+      "bytes": 5512243,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:03-08:00",
+      "updated": "2026-12-14T16:18:03-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_1_workshop_floor_and_looks_proof_all_style --record"
+      },
+      "bays": [
+        {
+          "name": "sc_rewire_cost",
+          "place": "the scene sc_rewire_cost, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: max slice under 20 ms and no frame over the bar for each lone and burst action; the touched edge's drawing current after Rows come from the dense proof run, not a scene of their own: core 5, style 2; places: the Core Plot, the Style Plot",
+          "revision": 1
+        },
+        {
+          "name": "sc_four_looks",
+          "place": "the scene sc_four_looks, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: max slice under 20 ms and no frame over the bar for each lone and burst action; the touched edge's drawing current after Rows come from the dense proof run, not a scene of their own: core 5, style 2; places: the Core Plot, the Style Plot",
+          "revision": 1
+        },
+        {
+          "name": "sc_spans",
+          "place": "the scene sc_spans, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: max slice under 20 ms and no frame over the bar for each lone and burst action; the touched edge's drawing current after Rows come from the dense proof run, not a scene of their own: core 5, style 2; places: the Core Plot, the Style Plot",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the proof_all block keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_1_workshop_floor_and_looks_proof_all_style (5512243 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:03-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:13-08:00",
+        "sha256": "3f2c9704d6ecee5f8c1cdf4c49c6486eca2bbc527c9c52bace3158b2f6977554"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_1_workshop_floor_and_looks_proof_all_style.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_proof_all_style.rws",
+          "sha256": "3f2c9704d6ecee5f8c1cdf4c49c6486eca2bbc527c9c52bace3158b2f6977554",
+          "at": "2026-12-14T16:18:41-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_1_workshop_floor_and_looks_restyle_whole_line",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_1_workshop_floor_and_looks_restyle_whole_line.rws",
+      "sha256": "03d694ec5dd764461b33b1b3fef3272a73954f0e59a7c17ecf0c15f79c09d922",
+      "bytes": 7039463,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:03-08:00",
+      "updated": "2026-12-14T16:18:03-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_1_workshop_floor_and_looks_restyle_whole_line --record"
+      },
+      "bays": [
+        {
+          "name": "sc_restyle_whole_line",
+          "place": "the scene sc_restyle_whole_line, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Workshop Plot: one cord line with a power switch, two poles and an overhead span, a wall bracket and a hooked lamp",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_1_workshop_floor_and_looks_restyle_whole_line (7039463 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:03-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:14-08:00",
+        "sha256": "03d694ec5dd764461b33b1b3fef3272a73954f0e59a7c17ecf0c15f79c09d922"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_1_workshop_floor_and_looks_restyle_whole_line.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_restyle_whole_line.rws",
+          "sha256": "03d694ec5dd764461b33b1b3fef3272a73954f0e59a7c17ecf0c15f79c09d922",
+          "at": "2026-12-14T16:18:42-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_1_workshop_floor_and_looks_switch_light",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_1_workshop_floor_and_looks_switch_light.rws",
+      "sha256": "164bc3343fc85df2d1c94e67ee02e39e3698c26cb0694f19ef2b83cd69dcdcbc",
+      "bytes": 7035876,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:03-08:00",
+      "updated": "2026-12-14T16:18:03-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_1_workshop_floor_and_looks_switch_light --record"
+      },
+      "bays": [
+        {
+          "name": "sc_switch_light",
+          "place": "the scene sc_switch_light, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Workshop Plot: two batteries and an in-line switch with its status lamp (dark / green / red)",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_1_workshop_floor_and_looks_switch_light (7035876 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:03-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:15-08:00",
+        "sha256": "164bc3343fc85df2d1c94e67ee02e39e3698c26cb0694f19ef2b83cd69dcdcbc"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_1_workshop_floor_and_looks_switch_light.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_switch_light.rws",
+          "sha256": "164bc3343fc85df2d1c94e67ee02e39e3698c26cb0694f19ef2b83cd69dcdcbc",
+          "at": "2026-12-14T16:18:43-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_1_workshop_floor_and_looks_switch_off_ends",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_1_workshop_floor_and_looks_switch_off_ends.rws",
+      "sha256": "91399ce65f47a502d37a3d56005460f55d2106f0006da56495f0f6830b43556e",
+      "bytes": 7031716,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:03-08:00",
+      "updated": "2026-12-14T16:18:03-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_1_workshop_floor_and_looks_switch_off_ends --record"
+      },
+      "bays": [
+        {
+          "name": "sc_switch_off_ends",
+          "place": "the scene sc_switch_off_ends, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Workshop Plot: two batteries and an in-line power switch on a floor-cord line; the switch is the landmark",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_1_workshop_floor_and_looks_switch_off_ends (7031716 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:03-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:15-08:00",
+        "sha256": "91399ce65f47a502d37a3d56005460f55d2106f0006da56495f0f6830b43556e"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_1_workshop_floor_and_looks_switch_off_ends.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_switch_off_ends.rws",
+          "sha256": "91399ce65f47a502d37a3d56005460f55d2106f0006da56495f0f6830b43556e",
+          "at": "2026-12-14T16:18:44-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks.rws",
+      "sha256": "35125ae7b714b851eafa797070c0bb97943a40663a958bad6fb228132804705a",
+      "bytes": 7069155,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:03-08:00",
+      "updated": "2026-12-14T16:18:03-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks --record"
+      },
+      "bays": [
+        {
+          "name": "sc_wall_lamp_looks",
+          "place": "the scene sc_wall_lamp_looks, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Workshop Plot: a steel wall carrying wall lamps in all four looks and every facing, beside a standing lamp",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks (7069155 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:03-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:16-08:00",
+        "sha256": "35125ae7b714b851eafa797070c0bb97943a40663a958bad6fb228132804705a"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks.rws",
+          "sha256": "35125ae7b714b851eafa797070c0bb97943a40663a958bad6fb228132804705a",
+          "at": "2026-12-14T16:18:46-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_1_workshop_floor_and_looks_zero_four_switches",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_1_workshop_floor_and_looks_zero_four_switches.rws",
+      "sha256": "fe9067f2b9a9c425f8c7206e495923f827171f88e7c30cebd4ef704627f1edd5",
+      "bytes": 7024490,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:03-08:00",
+      "updated": "2026-12-14T16:18:03-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_1_workshop_floor_and_looks_zero_four_switches --record"
+      },
+      "bays": [
+        {
+          "name": "sc_zero_four_switches_live",
+          "place": "the scene sc_zero_four_switches_live, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Workshop Plot frame; the liquid and shock switch parts stand at the Core Plot (outside the keeper frame: the capture shows only the workshop line)",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_1_workshop_floor_and_looks_zero_four_switches (7024490 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:03-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:17-08:00",
+        "sha256": "fe9067f2b9a9c425f8c7206e495923f827171f88e7c30cebd4ef704627f1edd5"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_1_workshop_floor_and_looks_zero_four_switches.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_1_workshop_floor_and_looks_zero_four_switches.rws",
+          "sha256": "fe9067f2b9a9c425f8c7206e495923f827171f88e7c30cebd4ef704627f1edd5",
+          "at": "2026-12-14T16:18:47-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_2_aerial_yard_and_wire_jobs_fallen_wire_curve",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_2_aerial_yard_and_wire_jobs_fallen_wire_curve.rws",
+      "sha256": "29ea17d150381c93178e079de17d5df6d47b1bab345f9c22e72c92456023164b",
+      "bytes": 5588500,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:03-08:00",
+      "updated": "2026-12-14T16:18:03-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_2_aerial_yard_and_wire_jobs_fallen_wire_curve --record"
+      },
+      "bays": [
+        {
+          "name": "sc_fallen_wire_curve_look",
+          "place": "the scene sc_fallen_wire_curve_look, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Aerial Yard: two masts killed, one wire falls on open ground, one beside a wall that forces a turn; live end sparks, dead end does not",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_2_aerial_yard_and_wire_jobs_fallen_wire_curve (5588500 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:03-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:18-08:00",
+        "sha256": "29ea17d150381c93178e079de17d5df6d47b1bab345f9c22e72c92456023164b"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_2_aerial_yard_and_wire_jobs_fallen_wire_curve.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_fallen_wire_curve.rws",
+          "sha256": "29ea17d150381c93178e079de17d5df6d47b1bab345f9c22e72c92456023164b",
+          "at": "2026-12-14T16:18:48-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_2_aerial_yard_and_wire_jobs_no_roof_over_pole",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_2_aerial_yard_and_wire_jobs_no_roof_over_pole.rws",
+      "sha256": "73a868b44cfe643401769ff4b19bf4901910500e0c3edf3f0c3ea6b0018e29af",
+      "bytes": 5740908,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:04-08:00",
+      "updated": "2026-12-14T16:18:04-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_2_aerial_yard_and_wire_jobs_no_roof_over_pole --record"
+      },
+      "bays": [
+        {
+          "name": "sc_no_roof_over_pole",
+          "place": "the scene sc_no_roof_over_pole, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Workshop Plot frame: a mast, with a roof designator and auto-roof run over its cell",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_2_aerial_yard_and_wire_jobs_no_roof_over_pole (5740908 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:04-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:18-08:00",
+        "sha256": "73a868b44cfe643401769ff4b19bf4901910500e0c3edf3f0c3ea6b0018e29af"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_2_aerial_yard_and_wire_jobs_no_roof_over_pole.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_no_roof_over_pole.rws",
+          "sha256": "73a868b44cfe643401769ff4b19bf4901910500e0c3edf3f0c3ea6b0018e29af",
+          "at": "2026-12-14T16:18:50-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_icons",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_icons.rws",
+      "sha256": "fe5745c4a4bcc996dd8e969e127914bccb19da7e31c346c78c04ff191bc1e0f9",
+      "bytes": 5728804,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:04-08:00",
+      "updated": "2026-12-14T16:18:04-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_icons --record"
+      },
+      "bays": [
+        {
+          "name": "sc_pole_icons_loaded",
+          "place": "the scene sc_pole_icons_loaded, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Workshop Plot frame: a scrap power mast; the claim is the Link, Unlink and Retract button icons after a cold load (read from the log, not from a picture)",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_icons (5728804 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:04-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:19-08:00",
+        "sha256": "fe5745c4a4bcc996dd8e969e127914bccb19da7e31c346c78c04ff191bc1e0f9"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_icons.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_icons.rws",
+          "sha256": "fe5745c4a4bcc996dd8e969e127914bccb19da7e31c346c78c04ff191bc1e0f9",
+          "at": "2026-12-14T16:18:51-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_south_of_tree",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_south_of_tree.rws",
+      "sha256": "c4c1cfc0263aa0d0ef20085fc48c1fbb1c8b4272081b6a78c6e2c01d495c3a2b",
+      "bytes": 5729903,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:04-08:00",
+      "updated": "2026-12-14T16:18:04-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_south_of_tree --record"
+      },
+      "bays": [
+        {
+          "name": "sc_pole_south_of_tree",
+          "place": "the scene sc_pole_south_of_tree, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Workshop Plot frame: a mast north of a tree and a mast south of it",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_south_of_tree (5729903 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:04-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:19-08:00",
+        "sha256": "c4c1cfc0263aa0d0ef20085fc48c1fbb1c8b4272081b6a78c6e2c01d495c3a2b"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_south_of_tree.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_pole_south_of_tree.rws",
+          "sha256": "c4c1cfc0263aa0d0ef20085fc48c1fbb1c8b4272081b6a78c6e2c01d495c3a2b",
+          "at": "2026-12-14T16:18:52-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_2_aerial_yard_and_wire_jobs_wire_jobs",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_2_aerial_yard_and_wire_jobs_wire_jobs.rws",
+      "sha256": "985c73996a4585f24abeebd687f14e1e4cde524924804a99016f66ab84365615",
+      "bytes": 5585418,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:04-08:00",
+      "updated": "2026-12-14T16:18:04-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_2_aerial_yard_and_wire_jobs_wire_jobs --record"
+      },
+      "bays": [
+        {
+          "name": "sc_wire_jobs_live",
+          "place": "the scene sc_wire_jobs_live, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Aerial Yard: poles with planned, unlinking and broken wires, a colonist who does the Link, Unlink and Retract jobs",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_2_aerial_yard_and_wire_jobs_wire_jobs (5585418 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:04-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:20-08:00",
+        "sha256": "985c73996a4585f24abeebd687f14e1e4cde524924804a99016f66ab84365615"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_2_aerial_yard_and_wire_jobs_wire_jobs.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_2_aerial_yard_and_wire_jobs_wire_jobs.rws",
+          "sha256": "985c73996a4585f24abeebd687f14e1e4cde524924804a99016f66ab84365615",
+          "at": "2026-12-14T16:18:53-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_3_shock_and_liquid_yard_electrified_liquid",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_3_shock_and_liquid_yard_electrified_liquid.rws",
+      "sha256": "7a9ed107f9f6e43903cb4c5b3f0e0798d43e82f27a9f12babedc8aa747ff4648",
+      "bytes": 7019386,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:04-08:00",
+      "updated": "2026-12-14T16:18:04-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_3_shock_and_liquid_yard_electrified_liquid --record"
+      },
+      "bays": [
+        {
+          "name": "sc_electrified_liquid_live",
+          "place": "the scene sc_electrified_liquid_live, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Aerial Yard: a live wire end in shallow water, in sea water and beside fuel",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_3_shock_and_liquid_yard_electrified_liquid (7019386 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:04-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:21-08:00",
+        "sha256": "7a9ed107f9f6e43903cb4c5b3f0e0798d43e82f27a9f12babedc8aa747ff4648"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_3_shock_and_liquid_yard_electrified_liquid.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_3_shock_and_liquid_yard_electrified_liquid.rws",
+          "sha256": "7a9ed107f9f6e43903cb4c5b3f0e0798d43e82f27a9f12babedc8aa747ff4648",
+          "at": "2026-12-14T16:18:54-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_3_shock_and_liquid_yard_shock_floor",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_3_shock_and_liquid_yard_shock_floor.rws",
+      "sha256": "83a8bb0d783f30024b3c9cf61a51c04603f530ea7940b8efaaec12f3c167007d",
+      "bytes": 7132158,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:04-08:00",
+      "updated": "2026-12-14T16:18:04-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_3_shock_and_liquid_yard_shock_floor --record"
+      },
+      "bays": [
+        {
+          "name": "sc_shock_floor_live",
+          "place": "the scene sc_shock_floor_live, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Aerial Yard: a patch of shock floor laid cell by cell on a powered grid through a power switch (small, 4 cells)",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_3_shock_and_liquid_yard_shock_floor (7132158 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:04-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:21-08:00",
+        "sha256": "83a8bb0d783f30024b3c9cf61a51c04603f530ea7940b8efaaec12f3c167007d"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_3_shock_and_liquid_yard_shock_floor.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_3_shock_and_liquid_yard_shock_floor.rws",
+          "sha256": "83a8bb0d783f30024b3c9cf61a51c04603f530ea7940b8efaaec12f3c167007d",
+          "at": "2026-12-14T16:18:56-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_3_shock_and_liquid_yard_zap_bodies",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_3_shock_and_liquid_yard_zap_bodies.rws",
+      "sha256": "8f258e3d6d05fe1ea235badbe2363a3414d7613e6a09c9e07d562c8a34f25672",
+      "bytes": 7006509,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:04-08:00",
+      "updated": "2026-12-14T16:18:04-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_3_shock_and_liquid_yard_zap_bodies --record"
+      },
+      "bays": [
+        {
+          "name": "sc_zap_bodies_live",
+          "place": "the scene sc_zap_bodies_live, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Aerial Yard: a fallen live wire with a healthy colonist, a weak-heart colonist, a very large animal and a mechanoid crossing its shock cells",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_3_shock_and_liquid_yard_zap_bodies (7006509 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:04-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:22-08:00",
+        "sha256": "8f258e3d6d05fe1ea235badbe2363a3414d7613e6a09c9e07d562c8a34f25672"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_3_shock_and_liquid_yard_zap_bodies.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_3_shock_and_liquid_yard_zap_bodies.rws",
+          "sha256": "8f258e3d6d05fe1ea235badbe2363a3414d7613e6a09c9e07d562c8a34f25672",
+          "at": "2026-12-14T16:18:57-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_5_flowworks_joint_yard_cord_entry_pump",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_5_flowworks_joint_yard_cord_entry_pump.rws",
+      "sha256": "5d183ba693320a7146331df8533a49dbfe950eb12fbd844dd10510b64eb054cb",
+      "bytes": 6104105,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:04-08:00",
+      "updated": "2026-12-14T16:18:04-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_5_flowworks_joint_yard_cord_entry_pump --record"
+      },
+      "bays": [
+        {
+          "name": "sc_cord_entry_pump",
+          "place": "the scene sc_cord_entry_pump, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Core Plot: a FlowWorks pump and a heater on a floor cord; the battery at the west end of the cord is the landmark",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_5_flowworks_joint_yard_cord_entry_pump (6104105 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:04-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 55,
+        "interferers": 43,
+        "counts": {
+          "hostile": 3,
+          "raid": 1,
+          "manhunter": 0,
+          "predator": 2,
+          "wild_animal": 37,
+          "fire": 0,
+          "downed": 0,
+          "needs": 11,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:23-08:00",
+        "sha256": "5d183ba693320a7146331df8533a49dbfe950eb12fbd844dd10510b64eb054cb"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "a lord of hostile Entities (LordJob_FleshbeastAssault) at map 0 (WorldObject_108)",
+        "who": "save_scan",
+        "at": "2026-12-14T16:18:23-08:00"
+      }
+    },
+    {
+      "save": "GSS_SITTING_5_flowworks_joint_yard_proof_all_aerial",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_5_flowworks_joint_yard_proof_all_aerial.rws",
+      "sha256": "d6990145e52d4483ec2d8835b0105e71e733a3cd9e3394564795b6f40da2c9f9",
+      "bytes": 5535768,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:04-08:00",
+      "updated": "2026-12-14T16:18:04-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_5_flowworks_joint_yard_proof_all_aerial --record"
+      },
+      "bays": [
+        {
+          "name": "sc_true_to_grid",
+          "place": "the scene sc_true_to_grid, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every cord's ends on one net, one cord end per power connection, no second cable at the pump, no plug on a pipe slot; the cord reaching the dual-port device enters its footprint on a diagonal segment and ends under it Rows come from the dense proof run, not a ",
+          "revision": 1
+        },
+        {
+          "name": "sc_settings",
+          "place": "the scene sc_settings, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every cord's ends on one net, one cord end per power connection, no second cable at the pump, no plug on a pipe slot; the cord reaching the dual-port device enters its footprint on a diagonal segment and ends under it Rows come from the dense proof run, not a ",
+          "revision": 1
+        },
+        {
+          "name": "sc_owner_change",
+          "place": "the scene sc_owner_change, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every cord's ends on one net, one cord end per power connection, no second cable at the pump, no plug on a pipe slot; the cord reaching the dual-port device enters its footprint on a diagonal segment and ends under it Rows come from the dense proof run, not a ",
+          "revision": 1
+        },
+        {
+          "name": "sc_gravship",
+          "place": "the scene sc_gravship, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every cord's ends on one net, one cord end per power connection, no second cable at the pump, no plug on a pipe slot; the cord reaching the dual-port device enters its footprint on a diagonal segment and ends under it Rows come from the dense proof run, not a ",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the proof_all block keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_5_flowworks_joint_yard_proof_all_aerial (5535768 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:04-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 12,
+        "interferers": 2,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 1,
+          "fire": 0,
+          "downed": 1,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:23-08:00",
+        "sha256": "d6990145e52d4483ec2d8835b0105e71e733a3cd9e3394564795b6f40da2c9f9"
+      },
+      "pending": {
+        "reason": "interferer",
+        "evidence": "Muffalo Muffalo26835 is downed at map 0 (WorldObject_109), cell 96,134, centre part",
+        "who": "save_scan",
+        "at": "2026-12-14T16:18:23-08:00"
+      }
+    },
+    {
+      "save": "GSS_SITTING_5_flowworks_joint_yard_proof_all_core",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_5_flowworks_joint_yard_proof_all_core.rws",
+      "sha256": "f72590f4c6cb38d0cc718f80ed544eb21ef277d1293cb2afe87459cddd793bf9",
+      "bytes": 5678934,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:04-08:00",
+      "updated": "2026-12-14T16:18:04-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_5_flowworks_joint_yard_proof_all_core --record"
+      },
+      "bays": [
+        {
+          "name": "sc_true_to_grid",
+          "place": "the scene sc_true_to_grid, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every cord's ends on one net, one cord end per power connection, no second cable at the pump, no plug on a pipe slot; the cord reaching the dual-port device enters its footprint on a diagonal segment and ends under it Rows come from the dense proof run, not a ",
+          "revision": 1
+        },
+        {
+          "name": "sc_settings",
+          "place": "the scene sc_settings, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every cord's ends on one net, one cord end per power connection, no second cable at the pump, no plug on a pipe slot; the cord reaching the dual-port device enters its footprint on a diagonal segment and ends under it Rows come from the dense proof run, not a ",
+          "revision": 1
+        },
+        {
+          "name": "sc_gravship",
+          "place": "the scene sc_gravship, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every cord's ends on one net, one cord end per power connection, no second cable at the pump, no plug on a pipe slot; the cord reaching the dual-port device enters its footprint on a diagonal segment and ends under it Rows come from the dense proof run, not a ",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the proof_all block keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_5_flowworks_joint_yard_proof_all_core (5678934 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:04-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:24-08:00",
+        "sha256": "f72590f4c6cb38d0cc718f80ed544eb21ef277d1293cb2afe87459cddd793bf9"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_5_flowworks_joint_yard_proof_all_core.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_5_flowworks_joint_yard_proof_all_core.rws",
+          "sha256": "f72590f4c6cb38d0cc718f80ed544eb21ef277d1293cb2afe87459cddd793bf9",
+          "at": "2026-12-14T16:18:58-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_5_flowworks_joint_yard_proof_all_scenes",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_5_flowworks_joint_yard_proof_all_scenes.rws",
+      "sha256": "d826e7f76ad12c63355fb7b756024021d9bc115e0bdc7f5f4a20278820bf3de5",
+      "bytes": 5258574,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:04-08:00",
+      "updated": "2026-12-14T16:18:04-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_5_flowworks_joint_yard_proof_all_scenes --record"
+      },
+      "bays": [
+        {
+          "name": "sc_true_to_grid",
+          "place": "the scene sc_true_to_grid, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every cord's ends on one net, one cord end per power connection, no second cable at the pump, no plug on a pipe slot; the cord reaching the dual-port device enters its footprint on a diagonal segment and ends under it Rows come from the dense proof run, not a ",
+          "revision": 1
+        },
+        {
+          "name": "sc_cords_under_items",
+          "place": "the scene sc_cords_under_items, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every cord's ends on one net, one cord end per power connection, no second cable at the pump, no plug on a pipe slot; the cord reaching the dual-port device enters its footprint on a diagonal segment and ends under it Rows come from the dense proof run, not a ",
+          "revision": 1
+        },
+        {
+          "name": "sc_shock_reach",
+          "place": "the scene sc_shock_reach, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: every cord's ends on one net, one cord end per power connection, no second cable at the pump, no plug on a pipe slot; the cord reaching the dual-port device enters its footprint on a diagonal segment and ends under it Rows come from the dense proof run, not a ",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the proof_all block keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_5_flowworks_joint_yard_proof_all_scenes (5258574 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:04-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 19,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 18,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:25-08:00",
+        "sha256": "d826e7f76ad12c63355fb7b756024021d9bc115e0bdc7f5f4a20278820bf3de5"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_5_flowworks_joint_yard_proof_all_scenes.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_5_flowworks_joint_yard_proof_all_scenes.rws",
+          "sha256": "d826e7f76ad12c63355fb7b756024021d9bc115e0bdc7f5f4a20278820bf3de5",
+          "at": "2026-12-14T16:18:59-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_5_flowworks_joint_yard_proof_all_style",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_5_flowworks_joint_yard_proof_all_style.rws",
+      "sha256": "a2c300a38f2bb95f2eee139ec49adac44d20d04027bd0a2e2bb75258b6a69238",
+      "bytes": 5515549,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:04-08:00",
+      "updated": "2026-12-14T16:18:04-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_5_flowworks_joint_yard_proof_all_style --record"
+      },
+      "bays": [
+        {
+          "name": "sc_settings",
+          "place": "the scene sc_settings, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: each feature's observable state changes with its switch and returns on flip-back, no restart: drip loops drawn or not at a mast; slideUnder off makes the dual-port device's cord reach it straight along the axis, on puts it back on... Rows come from the dense p",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the proof_all block keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_5_flowworks_joint_yard_proof_all_style (5515549 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:04-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:25-08:00",
+        "sha256": "a2c300a38f2bb95f2eee139ec49adac44d20d04027bd0a2e2bb75258b6a69238"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_5_flowworks_joint_yard_proof_all_style.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_5_flowworks_joint_yard_proof_all_style.rws",
+          "sha256": "a2c300a38f2bb95f2eee139ec49adac44d20d04027bd0a2e2bb75258b6a69238",
+          "at": "2026-12-14T16:19:00-08:00",
+          "who": "BENCH"
+        }
+      ]
+    },
+    {
+      "save": "GSS_SITTING_6_ignition_joint_wind_yard_ignition_wind",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_SITTING_6_ignition_joint_wind_yard_ignition_wind.rws",
+      "sha256": "fd365c3e4ad7583326a1923c65209dd1f58bcc2068c69a3ce9dfa3a1c3d35151",
+      "bytes": 7606638,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f9be94fe745",
+      "revision": 1,
+      "made": "2026-12-14T16:18:04-08:00",
+      "updated": "2026-12-14T16:18:04-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_SITTING_6_ignition_joint_wind_yard_ignition_wind --record"
+      },
+      "bays": [
+        {
+          "name": "sc_ignition_wind_sway_live",
+          "place": "the scene sc_ignition_wind_sway_live, staged on this save's map",
+          "landmark": "the camera the keeper keeps, framed on: the Aerial Yard: an overhead span between two masts, swaying with the Ignition wind",
+          "revision": 1
+        }
+      ],
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the START keeper save of the GSS scene sitting on ArchBig, 2026-12-14 (design/RimMandrake/gss_scene_sitting_2026-12-14.md)",
+          "what": "the save GSS_SITTING_6_ignition_joint_wind_yard_ignition_wind (7606638 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-14T16:18:04-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 10,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 9,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-14T16:18:26-08:00",
+        "sha256": "fd365c3e4ad7583326a1923c65209dd1f58bcc2068c69a3ce9dfa3a1c3d35151"
+      },
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/GimmeSomeSlack/GSS_SITTING_6_ignition_joint_wind_yard_ignition_wind.rws",
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/GSS_SITTING_6_ignition_joint_wind_yard_ignition_wind.rws",
+          "sha256": "fd365c3e4ad7583326a1923c65209dd1f58bcc2068c69a3ce9dfa3a1c3d35151",
+          "at": "2026-12-14T16:19:02-08:00",
+          "who": "BENCH"
+        }
+      ]
+    }
+  ]
+}

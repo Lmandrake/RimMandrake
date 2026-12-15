@@ -536,6 +536,9 @@ save: not a fingerprint, a def census, the plan, a scene's code, the shared harn
   (`rmpaths.rm_str('range_saves', <Mod>)` read on Archmagi, outside every clone) and ArchBig's saves folder, where the
   user loads it. A different file of the same name in ArchBig's folder is never overwritten: the copy is named
   `<save>_STANDING`. Each copy is read back and its sha256 must equal the manifest's, or the copy raises.
+  A save marked pending is not copied: it waits for its rebuild. `adopt --native <path>` records the save's path on
+  its own game's machine when `--file` is a local copy, and `scan <Mod> --save <S> --file <copy> --record` scans that
+  copy and records against the manifest row (the hash must match).
 - **test_saves_lists_every_mod_under_development**: `python3 src/RimMandrake/Utils/range_saves.py saves` prints each mod
   under development (a live plan and a stage record that does not read passed) with its saves, or NONE and the REPAIR
   that makes one.
