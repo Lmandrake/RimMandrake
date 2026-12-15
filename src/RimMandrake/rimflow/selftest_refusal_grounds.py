@@ -58,10 +58,15 @@ def _free_text_no_citing_nothing_reads_note():
 def _free_text_no_quoting_the_bar_stays_no():
     got = RG.read_text(REGROW_NO + '\nGROUNDS: BAR "largely green again within about a week"', WANT, BAR)
     check("a NO quoting the bar's words stays FAIL", got["verdict"] == "FAIL" and got["grounds"] == "bar", repr(got))
+    got = RG.read_text(REGROW_NO + '\nGROUNDS: BAR "Visibly, RE-GREENS within a few days!"', WANT, BAR)
+    check("a NO quote matches with case and punctuation normalized",
+          got["verdict"] == "FAIL" and got["grounds"] == "bar", repr(got))
     got = RG.read_text(REGROW_NO + '\nGROUNDS: BAR "drawn bright green, never ash-dusted"', WANT, BAR)
     check("a NO whose quote is not in the bar reads NOTE", got["verdict"] == "NOTE", repr(got))
     got = RG.read_text(REGROW_NO + '\nGROUNDS: BAR "green"', WANT, BAR)
     check("a one-word quote reads NOTE", got["verdict"] == "NOTE", repr(got))
+    got = RG.read_text(REGROW_NO + '\nGROUNDS: BAR "is largely"', WANT, BAR)
+    check("a quote with fewer than two content words reads NOTE", got["verdict"] == "NOTE", repr(got))
 
 
 def _free_text_player_ground_stays_no():
@@ -78,6 +83,12 @@ def _free_text_other_answers():
           RG.read_text("(no answer) Traceback: rc 1", WANT, BAR)["verdict"] == "UNMEASURED")
     check("a choice answer that misses the key stays FAIL",
           RG.read_text("GRASS: A / CONFIDENCE: high\nWHY: x", r"GRASS:\s*B", BAR)["verdict"] == "FAIL")
+    got = RG.read_text("DISTINCT: NO / CONFIDENCE: high\nWHY: two look similar", r"DISTINCT:\s*YES", BAR)
+    check("a DISTINCT: NO with no grounds reads NOTE", got["verdict"] == "NOTE", repr(got))
+    got = RG.read_text("DISTINCT: NO / CONFIDENCE: high\nGROUNDS: PLAYER both weather captures show blank white frames",
+                       r"DISTINCT:\s*YES", BAR)
+    check("a DISTINCT: NO with valid player grounds stays FAIL",
+          got["verdict"] == "FAIL" and got["grounds"] == "player", repr(got))
 
 
 def _json_refusal_citing_nothing_reads_note_and_passes():
@@ -90,6 +101,23 @@ def _json_refusal_citing_nothing_reads_note_and_passes():
           out["verdict"] == "PASS" and any(p.get("clause") == "grass_carpets_and_regreens" for p in out["passed"]),
           repr(out))
     check("... and the move is listed", any(m.get("to") == "note" for m in moved), repr(moved))
+    same_bar = {"verdict": "REFUSE", "refusals": [
+        _ref(),
+        _ref(grounds="player", player_sees="the burned patch renders as a solid magenta square"),
+    ], "passed": []}
+    out, _ = JB.normalize_and_classify_verdict(same_bar, scope=["grass_carpets_and_regreens"],
+                                               bars={"grass_carpets_and_regreens": BAR}, kind="live_game")
+    check("a grounded refusal on the same bar keeps the bar out of passed",
+          out["verdict"] == "REFUSE" and len(out.get("refusals") or []) == 1
+          and len(out.get("notes") or []) == 1
+          and not any(p.get("clause") == "grass_carpets_and_regreens" for p in out.get("passed") or ()),
+          repr(out))
+    with_bucket = {"verdict": "REFUSE", "refusals": [_ref()], "passed": [],
+                   "later_stage": [{"clause": "b2", "stage": "in_game", "why": "live only"}]}
+    out, _ = JB.normalize_and_classify_verdict(with_bucket, scope=["grass_carpets_and_regreens", "b2"],
+                                               bars={"grass_carpets_and_regreens": BAR, "b2": "b2"}, kind="blind_round")
+    check("a REFUSE with no refusal left becomes the bucket verdict",
+          out["verdict"] == "LATER STAGE" and not out.get("refusals"), repr(out))
 
 
 def t_a_form_fault_is_asked_again():
@@ -99,6 +127,17 @@ def t_a_form_fault_is_asked_again():
     check("an empty refusal record stays for validate_verdict (a form fault, never a note)",
           out.get("refusals") == [{}] and not out.get("notes") and JB.validate_verdict(out, {"criteria": {}}),
           repr(out))
+    for label, bad_ref in (
+        ("clause without observation", {"clause": "grass_carpets_and_regreens", "observed": ""}),
+        ("observation without clause", {"clause": "", "observed": "the patch stayed bare"}),
+    ):
+        v = {"verdict": "REFUSE", "refusals": [bad_ref], "passed": []}
+        out, _ = JB.normalize_and_classify_verdict(v, scope=["grass_carpets_and_regreens"],
+                                                   bars={"grass_carpets_and_regreens": BAR}, kind="live_game")
+        check("a refusal with %s stays for validate_verdict (never a note)" % label,
+              out.get("refusals") == [bad_ref] and not out.get("notes")
+              and bool(JB.validate_verdict(out, {"criteria": {"grass_carpets_and_regreens": "h"}})),
+              repr(out))
 
 
 def _json_refusal_quoting_the_bar_stays_refuse():
@@ -111,6 +150,12 @@ def _json_refusal_quoting_the_bar_stays_refuse():
                                               bars={"grass_carpets_and_regreens": BAR}, kind="live_game")
     check("a JSON refusal whose quote is not in the bar is a note", out["verdict"] == "PASS" and not out["refusals"],
           repr(out))
+    v = {"verdict": "REFUSE", "refusals": [_ref(grounds="bar", bar_quote="burn line stalls early")]}
+    out, _ = JB.normalize_and_classify_verdict(
+        v, scope=["grass_carpets_and_regreens"],
+        bars={"grass_carpets_and_regreens": "grass_carpets_and_regreens"}, kind="live_game")
+    check("when the packet holds only the bar id, a bar quote is unchecked and the refusal stands",
+          out["verdict"] == "REFUSE" and len(out["refusals"]) == 1, repr(out))
 
 
 def _json_player_refusal_stays_and_mixed_keeps_the_real_one():
@@ -122,6 +167,11 @@ def _json_player_refusal_stays_and_mixed_keeps_the_real_one():
     check("a player-grounded refusal stays REFUSE beside a note", out["verdict"] == "REFUSE"
           and [r["clause"] for r in out["refusals"]] == ["b2"], repr(out))
     check("... the note's clause passes", any(p.get("clause") == "grass_carpets_and_regreens" for p in out["passed"]))
+    short_player = {"verdict": "REFUSE", "refusals": [_ref(grounds="player", player_sees="it looks very grey")]}
+    out, _ = JB.normalize_and_classify_verdict(short_player, scope=["grass_carpets_and_regreens"],
+                                               bars={"grass_carpets_and_regreens": BAR}, kind="live_game")
+    check("a JSON player refusal with fewer than four content words reads as a note",
+          out["verdict"] == "PASS" and not out.get("refusals") and len(out.get("notes") or []) == 1, repr(out))
 
 
 def t_the_walk_look_standard_stands():
