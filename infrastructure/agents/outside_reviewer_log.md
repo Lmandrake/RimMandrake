@@ -14586,3 +14586,30 @@ Outcome: CLEAN
 - what: Read `selftest_phase_observation.py` whole beside `design/specs/2026-12-12-phase-observation-look/boundary.md`, `phase_observation.py`, and `judge_beside.py`. `boundary_check.py` covers 3 of 3 promises, and `selftest_phase_observation.py` passes (0 protocol faults across 4 cases). All 12 contract faults, support-only non-acceptance, `run_look` sealing/rebuild, and reuse checks hold in isolated temp dirs. Marked clean.
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE judge-loop-preflight (3 files)   Mon Dec 14 17:23:08 PST 2026
+- files: design/specs/2026-12-14-judge-loop-preflight/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-14-judge-loop-preflight.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_judge_loop_preflight.py.json, src/RimMandrake/rimflow/selftest_judge_loop_preflight.py
+- result: TEST GAP
+- what: Read all three unread files whole beside `judge_beside.py` and `selftest_judge_loop_preflight.py`. `boundary_check.py` covers 8 of 8 promises, `code_review_status.py check` reads CLEAN, and `style_door.py` reads GREEN. Found two Reason 2 test gaps in `selftest_judge_loop_preflight.py`. `cut_by_reference` tier order (`repair_readings` and `state_reads` before `eye_checks` and `round_checks`) was untested. `fit_prompt` folding `files` before cutting by reference was also untested. Added both checks, saw both planted faults fail, and saw 0 failures on real code. Published the test-gap fix as `f62277e5597e` and marked all four files clean.
+- landed: main f62277e5597e (test-gap fix); main (4 clean records and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE scene-size-known (1 file)   Mon Dec 14 17:23:08 PST 2026
+- files: src/RimMandrake/rimflow/scene_size_known.json
+- result: CLEAN
+- what: Read `scene_size_known.json` whole beside `scene_size.py`, `design/specs/2026-11-24-scene-size/boundary.md`, and `selftest_scene_size.py`. `boundary_check.py` covers 11 of 11 promises, `selftest_scene_size.py` passes, and `code_review_status.py check` reads CLEAN. `scene_size.py check --all` reads 0 new oversized and 0 known across 10 tables. Noted the 16 unused grandfathered entries on `design/specs/2026-11-24-scene-size/polish.md` and marked clean.
+- landed: main (1 clean record, polish line, and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE queued-game-wait (4 files)   Mon Dec 14 17:23:08 PST 2026
+- files: design/specs/2026-12-14-queued-game-wait/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-14-queued-game-wait.boundary.md.json, src/RimMandrake/rimflow/roles/builder.md, design/specs/2026-12-01-stages-are-report-cards/boundary.md
+- result: CLEAN
+- what: Read all four unread files whole beside `game_wait.py`, `game_lock.py`, `driver_lock.py`, `report_cards.py`, and their selftests. `boundary_check.py` covers 13 of 13 queued-wait promises and 152 of 152 report-cards promises. `selftest_game_wait.py`, `selftest_game_lock.py`, and `t_a_wait_for_a_game_is_the_games_own_queue` all pass, and `style_door.py` reads GREEN. No broken promise, test gap, or wrong page line found. Marked all four files clean.
+- landed: main (4 clean records and this log entry)
+- machine: nothing
