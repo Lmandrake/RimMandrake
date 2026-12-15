@@ -9,9 +9,15 @@ One station of 64 x 40 cells on the game's stage map, soil, clear sky held; the 
   3        (x 38..50, z 18)      a torch lamp, a brazier (both throw embers) and a fueled stove (throws none)
   4 START  (x 53..57, z 3..7)    a penned muffalo, not burning
   4 AFTER  (x 53..57, z 17..21)  a penned muffalo set alight (RM_IgnitionFixture_AttachFire)
+  5        (x 2..20, z 30..35)   the catch: a 6 x 6 grass field lit along its west column in the night gale, a bare break of
+                                 3 cells (x 8..10), then three 2 x 3 dry grass tufts downwind. A campfire's ember lands too
+                                 cool to light grass in all but rare landings (its catch chance 1 - exp(-0.95 heat^4 fl) is
+                                 about 0.002 at hearth heat 0.2; the Steve1 run of 2026-12-15 saw 8 landings, none lit), so a
+                                 grass fire's hotter embers make the catch, as sc_embers' bank does across its 3-cell break
 Order: midday calm (no ember lands) -> midday gale (some land, on tufts only) -> night calm -> night gale -> the
-muffalo lit -> signs, paused, saved as IGNITION_EMBER_LOOK_20261215_B (never unpaused after). Every capture is the on-screen
-frame (screen=True): the off-screen render showed no light (sc_embers' note of 2026-12-15).
+muffalo lit -> the catch field lit, played in short steps until an ember lights a tuft, paused at that step so the
+flare and the young flame stand in the frame -> signs, paused, saved as IGNITION_EMBER_LOOK_20261215_C (never unpaused
+after). Every capture is the on-screen frame (screen=True): the off-screen render showed no light (sc_embers' note of 2026-12-15).
 
     python3 src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/northstar/ember_look.py --game <game>
 With EMBER_LOOK_LOAD=1 set, it only loads the saved look (for judge_beside.py capture and look).
@@ -27,7 +33,7 @@ import common as K  # noqa: E402
 import ash_cover_look as A  # noqa: E402  (its K_find helper)
 
 SIZE = (64, 40)
-SAVE = "IGNITION_EMBER_LOOK_20261215_B"   # run 1 wrote IGNITION_EMBER_LOOK_20261215 with no tuft on the flight axis
+SAVE = "IGNITION_EMBER_LOOK_20261215_C"   # _B (Steve1, 2026-12-15) had no catch; run 1 had no tuft on the flight axis
 HEARTH = (4, 20)
 # 2 x 3 grass tufts across the flight axis (z 19..21; the campfire stands on z 20), 2 bare cells between them, so a landing
 # lights one tuft and direct spread does not walk the row (run 1 put every tuft off the axis: no flight could land)
@@ -40,6 +46,10 @@ BEAST_AFTER, BEAST_START = (55, 19), (55, 5)
 WIND_AT = (62, 38)
 A_RECT, ROOM_RECT, ROW_RECT = (0, 12, 28, 16), (24, 10, 16, 16), (34, 10, 20, 16)
 BEAST_RECT = (48, 12, 16, 14)
+FIELD = [(x, z) for x in range(2, 8) for z in range(30, 36)]        # the catch field; lit along x 2
+TUFTS_CATCH = [(x, 31) for x in (11, 15, 19)]                       # beyond the bare break x 8..10
+CATCH_RECT = (0, 27, 28, 12)
+CATCH_STEP, CATCH_MAX = 4, 2400      # ticks between looks for a catch (a flare fades in about 0.3 s), and the last look
 SHOW = "comp<RM_IgnitionMapComponent>.emberShow."
 NEEDS_MODS = []
 
@@ -137,6 +147,31 @@ def _sign(rd, cell, key, name, look, decide):
     return "%d|%d|%s|%s" % (x, z, title, body)
 
 
+def _catch(s, rd):
+    """Light the catch field's west column in the held gale; play CATCH_STEP ticks at a time until an ember lights a tuft
+    (emberLitTick >= 0), then stop there, paused: the flare and the young flame are in the frame. -> the readings."""
+    with s.act.batch() as b:
+        for z in range(30, 36):
+            b.place("Fire", rd.at((2, z)))
+    cells = [c for t in TUFTS_CATCH for c in _tuft(t)]
+    played, lit = 0, []
+    while played < CATCH_MAX:
+        K.play(s, CATCH_STEP)
+        played += CATCH_STEP
+        got = rd.cells("catch.lit", "emberLitTick", cells)
+        lit = [(c, v) for c, v in zip(cells, got.get("v") or []) if isinstance(v, (int, float)) and v >= 0]
+        if lit:
+            break
+    land = dict(zip(cells, rd.cells("catch.land", "emberLandTick", cells).get("v") or []))
+    spread = dict(zip(cells, rd.cells("catch.spread", "spreadLitTick", cells).get("v") or []))
+    vals = {"played": played, "ember_lit": [[c[0], c[1], v, land.get(c), spread.get(c)] for c, v in lit],
+            "columns": "station x, z, emberLitTick, emberLandTick, spreadLitTick"}
+    print("READING catch %s" % json.dumps(vals), flush=True)
+    rd.put("count.catch", K.ok(vals))
+    _shots(rd, "night_catch", [("catch", CATCH_RECT)])
+    return vals
+
+
 def collect(s, rd):
     s.raw("jawa/weather_set", weather="Clear", lockWeather=True)
     print("DAY %s" % _set_hour(s, 11.0), flush=True)
@@ -153,6 +188,7 @@ def collect(s, rd):
         "stove": dict(thing="FueledStove", at=STOVE),
         "pen_after": dict(thing="Wall", at=_ring(BEAST_AFTER), stuff="BlocksGranite"),
         "pen_start": dict(thing="Wall", at=_ring(BEAST_START), stuff="BlocksGranite"),
+        "catch_grass": dict(thing="Plant_Grass", at=FIELD + [c for t in TUFTS_CATCH for c in _tuft(t)]),
     }
     K.stage(s, rd, station=dict(size=SIZE, margin=4), things=things,
             terrain={"soil": dict(rect=(0, 0, SIZE[0], SIZE[1]), terrain="Soil")},
@@ -180,6 +216,7 @@ def collect(s, rd):
     K.play(s, 150)
     _counts(s, rd, "night_pawn")
     _shots(rd, "night_pawn", [("burning_pawn", BEAST_RECT)])
+    _catch(s, rd)
     signs = [
         _sign(rd, (1, 3), "1", "campfire tufts START", "the grass tufts as they stood before any ember: nothing burns here",
               "compare with 1 AFTER"),
@@ -191,6 +228,8 @@ def collect(s, rd):
               "right sources?"),
         _sign(rd, (52, 3), "4", "burning muffalo START", "the muffalo before it burns", "compare with 4 AFTER"),
         _sign(rd, (52, 23), "4", "burning muffalo AFTER", "a burning muffalo throws embers", "does it read?"),
+        _sign(rd, (1, 37), "5", "the catch", "a grass fire in the gale: its embers arc over the bare break; one landed on a "
+              "tuft, flared and lit a young flame (paused at that moment)", "does the catch read as the mock-up's?"),
     ]
     print("SIGNS %s" % str(s.raw("jawa/review_sign", action="clear", prefix="SIGN "))[:160], flush=True)
     print("SIGNS %s" % str(s.raw("jawa/review_sign", action="place", ops="\n".join(signs)))[:300], flush=True)
