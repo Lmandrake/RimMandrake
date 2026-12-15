@@ -530,6 +530,75 @@ class ScanTests(unittest.TestCase):
             existing = S.note_reason(S.ROOT, 'Example', 'Yard', 'load_failed', 'load error', 'BENCH')
             self.assertEqual(recorded()['pending'], existing['pending'])
 
+    def test_a_bay_declares_its_own_cast_inside_its_rect(self):
+        """RIMMANDRAKE_RESTAGE_ROUND_2_OF_THE_EXPLOSIVEKNOCKBACK_SITTING (2026-12-15): 13 sitting keepers hold their scene's
+        own fire, enemy or creatures, each inside the scene's 15-cell rect; the scan read each one as an interferer. A bay
+        that declares a class in its cast, with a why, holds a finding of that class inside its rect (counted, no
+        interferer). The same class outside the rect, another class, a declaration with no why, and a bay with no rect
+        excuse nothing."""
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / 'keeper.rws'
+            fires = ''.join('<thing><def>Fire</def><pos>(%d, 0, %d)</pos></thing>' % c for c in ((10, 10), (40, 40)))
+            f.write_text('<savegame><game><maps><li><things>%s</things></li></maps></game></savegame>' % fires)
+            why = "the scene's blast lights the storeroom"
+            bay = dict(name='storeroom', rect=[5, 5, 15, 15], cast=[dict(klass='fire', why=why)])
+            rep = save_scan.scan(f, bays=[bay], races=RACES)
+            inside, outside = rep['findings']
+            self.assertTrue(inside['held'])
+            self.assertIn(why, inside['declared'])
+            self.assertFalse(outside['held'])
+            self.assertEqual(rep['interferers'], 1)
+            for other in (dict(bay, cast=[dict(klass='hostile', why=why)]), dict(bay, cast=[dict(klass='fire')]),
+                          dict(bay, cast=[dict(klass='fire', why='  ')]), dict(name='storeroom', cast=bay['cast'])):
+                self.assertEqual(save_scan.scan(f, bays=[other], races=RACES)['interferers'], 2, other)
+
+    def test_cast_declares_a_bays_own_cast_on_the_bytes_on_record_and_scans_again(self):
+        """range_saves cast: the bay gets its rect and cast, the change is recorded with the pending reason, and the scan
+        of the bytes on record decides: clean lifts the pending mark, dirty keeps it. It refuses other bytes, a class
+        the scan does not know or already holds, a cast with no why, and a save of several bays with no bay named."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            saves = root / 'saves'
+            saves.mkdir()
+            name = 'SITTING_Example_2_goods__storeroom_mortar'
+            keeper = saves / (name + '.rws')
+            keeper.write_bytes(b'a storeroom and the fire its blast lit' * 20)
+
+            def scan_of(dirty):
+                def fake_scan(path, bays=None):
+                    return dict(state='READ', sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(), total=1,
+                                interferers=int(dirty), counts={},
+                                findings=[dict(klass='fire', what='a fire', place='map 0', held=not dirty)])
+                return fake_scan
+            with patch.object(S, 'game_saves_dir', return_value=saves):
+                S.adopt_sitting(root, 'Example', 'Steve1', 'the staging run', 'BENCH', scan=scan_of(True))
+            old = S.entry(S.read(root, 'Example'), name)
+            self.assertEqual(old['pending']['reason'], 'interferer')
+            cast = [dict(klass='fire', why="Table B: the storeroom scene's mortar shell lights it")]
+            row = S.declare_cast(root, 'Example', name, keeper, [5, 5, 15, 15], cast, 'stays pending', 'BENCH',
+                                 scan=scan_of(True))
+            self.assertEqual(row['pending']['reason'], 'interferer')     # a dirty scan keeps it pending
+            row = S.declare_cast(root, 'Example', name, keeper, [5, 5, 15, 15], cast, 'the live census', 'BENCH',
+                                 scan=scan_of(False))
+            self.assertNotIn('pending', row)
+            self.assertEqual(row['bays'][0]['rect'], [5, 5, 15, 15])
+            self.assertEqual(row['bays'][0]['cast'], cast)
+            self.assertEqual(row['changes'][-1]['reason'], 'interferer')
+            self.assertIn('fire', row['changes'][-1]['what'])
+            self.assertEqual(row['revision'], old['revision'])
+            for bad in ([dict(klass='fire')], [dict(klass='storyteller', why='x y z')], [dict(klass='lava', why='x y z')]):
+                with self.assertRaises(S.SaveFault):
+                    S.declare_cast(root, 'Example', name, keeper, [5, 5, 15, 15], bad, 'e', 'BENCH', scan=scan_of(False))
+            other = root / 'other.rws'
+            other.write_bytes(b'other bytes' * 20)
+            with self.assertRaises(S.SaveFault):
+                S.declare_cast(root, 'Example', name, other, [5, 5, 15, 15], cast, 'e', 'BENCH', scan=scan_of(False))
+            doc = S.read(root, 'Example')
+            S.entry(doc, name)['bays'].append(dict(name='second', place='p', landmark='l', revision=1))
+            S.write(root, 'Example', doc)
+            with self.assertRaises(S.SaveFault):
+                S.declare_cast(root, 'Example', name, keeper, [5, 5, 15, 15], cast, 'e', 'BENCH', scan=scan_of(False))
+
     def test_fire_uses_only_bays_on_its_saved_map(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / 'range.rws'

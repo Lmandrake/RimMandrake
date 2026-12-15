@@ -11,7 +11,10 @@ storyteller). Each finding names its place and the mitigation our skills name; n
 A class marked `held` is one that the quiet profile the range arms on every load holds off (jawa/calm_profile: the
 storyteller switch, the incident queue held aside, a forced Clear weather, the needs hold): it is counted, and it is no
 interferer. A permanent map condition of a map that holds no bay (class `offstage_condition`) is counted the same way: a
-map condition acts only on its own map. Every other finding is an interferer (range_saves reason `interferer`).
+map condition acts only on its own map. A bay may declare its own cast, a list of {klass, why}
+(`range_saves.py cast`): a finding of a declared class inside that bay's rect is the scene's own, counted and held, the
+declaration named beside it (a sitting keeper holds the fire its blast lit, the enemy it stages). Every other finding is
+an interferer (range_saves reason `interferer`).
 """
 import argparse
 import glob
@@ -172,6 +175,21 @@ def place(map_i, map_name, pos, bays, size):
     return 'map %d (%s), cell %d,%d, %s part%s' % (map_i, map_name, x, z, range_saves.compass(x, z, size), near)
 
 
+def cast_of(bays, pos, klass):
+    """-> 'bay <name>: <why>' when a bay whose rect holds pos declares klass in its cast with a why; else None."""
+    if pos is None:
+        return None
+    x, z = pos
+    for bay in bays or []:
+        r = bay.get('rect')
+        if not (r and r[0] <= x < r[0] + r[2] and r[1] <= z < r[1] + r[3]):
+            continue
+        for c in bay.get('cast') or []:
+            if isinstance(c, dict) and c.get('klass') == klass and str(c.get('why') or '').strip():
+                return 'bay %s: %s' % (bay.get('name'), c['why'])
+    return None
+
+
 def scan(path, bays=None, horizon=HORIZON, races=None):
     """-> {state: READ | COULD NOT LOOK, counts, findings, interferers, total, ...}. A file that cannot be read is
     COULD NOT LOOK, never a count of zero."""
@@ -193,10 +211,13 @@ def scan(path, bays=None, horizon=HORIZON, races=None):
     maps = game.findall('maps/li')
     current = game.findtext('currentMapIndex') or '0'
 
-    def add(klass, what, where):
+    def add(klass, what, where, declared=None):
         out['counts'][klass] += 1
-        out['findings'].append(dict(klass=klass, what=what, place=where, held=klass in HELD or klass in OFFSTAGE,
-                                    mitigation=MITIGATION[klass]))
+        f = dict(klass=klass, what=what, place=where, held=klass in HELD or klass in OFFSTAGE or declared is not None,
+                 mitigation=MITIGATION[klass])
+        if declared is not None:
+            f['declared'] = declared
+        out['findings'].append(f)
 
     factions = {}
     for fac in game.findall('world/factionManager/allFactions/li'):
@@ -246,8 +267,9 @@ def scan(path, bays=None, horizon=HORIZON, races=None):
         for th in m.findall('things/thing'):
             d = th.findtext('def')
             where = lambda: place(i, name, _pos(th.findtext('pos')), map_bays, size)
+            own = lambda klass: cast_of(map_bays, _pos(th.findtext('pos')), klass)
             if d == 'Fire':
-                add('fire', 'a fire', where())
+                add('fire', 'a fire', where(), own('fire'))
                 continue
             if th.get('Class') != 'Pawn' and th.find('healthTracker') is None:
                 continue
@@ -264,20 +286,21 @@ def scan(path, bays=None, horizon=HORIZON, races=None):
             except ValueError:
                 pinned = False
             if th.findtext('healthTracker/healthState') == 'Down':
-                add('downed', '%s is downed' % ident, where())
+                add('downed', '%s is downed' % ident, where(), own('downed'))
             if mental and 'Manhunter' in mental:
-                add('manhunter', '%s is manhunter' % ident, where())
+                add('manhunter', '%s is manhunter' % ident, where(), own('manhunter'))
             elif pinned:
                 add('pinned_cast', '%s waits under a pin%s' % (ident, ' (hostile)' if fac in hostile else ''), where())
             elif fac in hostile and not prisoner:
-                add('hostile', '%s of hostile %s' % (ident, factions[fac]['def_']), where())
+                add('hostile', '%s of hostile %s' % (ident, factions[fac]['def_']), where(), own('hostile'))
             elif fac is None and race.get('intelligence', 'Animal') == 'Animal' and race.get('flesh') != 'Mechanoid':
                 spot = where()
                 reach = '' if not walled or spot.startswith('in bay') else ' (outside the walled bays)'
                 if race.get('predator'):
-                    add('predator', '%s is a wild predator%s' % (ident, reach), spot)
+                    add('predator', '%s is a wild predator%s' % (ident, reach), spot, own('predator'))
                 else:
-                    add('wild_animal', '%s is wild%s%s' % (ident, reach, '' if race else ' (race not in the def index)'), spot)
+                    add('wild_animal', '%s is wild%s%s' % (ident, reach, '' if race else ' (race not in the def index)'), spot,
+                        own('wild_animal'))
             if fac == player:
                 for need in th.findall('needs/needs/li'):
                     cls, lvl = need.get('Class') or '', need.findtext('curLevel')

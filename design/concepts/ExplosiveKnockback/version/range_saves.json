@@ -5,14 +5,14 @@
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__door_water",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__door_water.rws",
-      "sha256": "a628d161445f9391f0cc6088257bbff64cb98ae1304ed62ce9e3806f1517d7c5",
-      "bytes": 8603574,
+      "sha256": "54602599b7b030d1fd9bda761612e2f5ae607dcb763b9e590f4ae3dad93531db",
+      "bytes": 4123889,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:36-08:00",
-      "updated": "2026-12-14T17:11:36-08:00",
+      "updated": "2026-12-15T12:35:13-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -25,7 +25,7 @@
           "name": "door_water",
           "place": "the scene door_water, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -36,49 +36,60 @@
           "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__door_water (8603574 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:36-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__door_water (4124015 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:11:16-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__door_water (4123889 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:13-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 30,
-        "interferers": 15,
+        "total": 13,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 14,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:37-08:00",
-        "sha256": "a628d161445f9391f0cc6088257bbff64cb98ae1304ed62ce9e3806f1517d7c5"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:37-08:00"
+        "at": "2026-12-15T12:35:14-08:00",
+        "sha256": "54602599b7b030d1fd9bda761612e2f5ae607dcb763b9e590f4ae3dad93531db"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mass_and_power",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mass_and_power.rws",
-      "sha256": "c65ecb2b94b5b931b37bacfda28581d2ad32645e9b84d456e13923cc94a731ce",
-      "bytes": 8233602,
+      "sha256": "8a595b472272e2e2a6f7f1f2825c7c6b60cc8c3ac63994445cc721dec6bb750f",
+      "bytes": 4150844,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:37-08:00",
-      "updated": "2026-12-14T17:11:37-08:00",
+      "updated": "2026-12-15T12:35:14-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -91,7 +102,23 @@
           "name": "mass_and_power",
           "place": "the scene mass_and_power, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3,
+          "rect": [
+            5,
+            5,
+            15,
+            15
+          ],
+          "cast": [
+            {
+              "klass": "predator",
+              "why": "Table B mass_and_power: the gorekite among the four creatures of rising weight the scene stages"
+            },
+            {
+              "klass": "wild_animal",
+              "why": "Table B mass_and_power: the gripper and gromma among the four creatures of rising weight the scene stages"
+            }
+          ]
         }
       ],
       "changes": [
@@ -102,49 +129,68 @@
           "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mass_and_power (8233602 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:37-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mass_and_power (4151611 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:05-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mass_and_power (4150844 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:14-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "RM_Gripper RM_Gripper21031 is wild at map 1 (WorldObject_108), cell 12,13, south-west part; then: restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST): the live census read QUIET before staging and nothing foreign after; every scan finding of each declared class lies in the scene's rect CellRect.CenteredOn(12,12, 7) on the stage map's 100x100 map",
+          "what": "bay mass_and_power declares its own cast predator, wild_animal in rect [5, 5, 15, 15]",
+          "who": "BENCH",
+          "at": "2026-12-15T12:38:18-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 33,
-        "interferers": 18,
+        "total": 16,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 6,
-          "wild_animal": 8,
+          "predator": 1,
+          "wild_animal": 2,
           "fire": 0,
           "downed": 0,
-          "needs": 14,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:38-08:00",
-        "sha256": "c65ecb2b94b5b931b37bacfda28581d2ad32645e9b84d456e13923cc94a731ce"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:38-08:00"
+        "at": "2026-12-15T12:38:19-08:00",
+        "sha256": "8a595b472272e2e2a6f7f1f2825c7c6b60cc8c3ac63994445cc721dec6bb750f"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw.rws",
-      "sha256": "e9962e62bbe1d09387e55f10841e28d41dc7b51c617056e2fab7ce2f008a25e7",
-      "bytes": 7949629,
+      "sha256": "05351d65f3ec4f85bbee1ff0e59eb84352b9e073f851d1aac5a149f5fb3df93f",
+      "bytes": 4120560,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:38-08:00",
-      "updated": "2026-12-14T17:11:38-08:00",
+      "updated": "2026-12-15T12:35:15-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -157,7 +203,7 @@
           "name": "mortar_throw",
           "place": "the scene mortar_throw, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -168,49 +214,60 @@
           "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw (7949629 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:38-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw (4121136 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:06-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw (4120560 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:15-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 30,
-        "interferers": 15,
+        "total": 13,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 14,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:38-08:00",
-        "sha256": "e9962e62bbe1d09387e55f10841e28d41dc7b51c617056e2fab7ce2f008a25e7"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:38-08:00"
+        "at": "2026-12-15T12:35:15-08:00",
+        "sha256": "05351d65f3ec4f85bbee1ff0e59eb84352b9e073f851d1aac5a149f5fb3df93f"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__over_sandbags",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__over_sandbags.rws",
-      "sha256": "008d2f360b300722261ffcca049397bd280e888de33746d3195e8bf5036cb510",
-      "bytes": 7977429,
+      "sha256": "b0b76b547e1914263d50248964b34ed5f21ada21af563b8c870909e258c818cd",
+      "bytes": 4122480,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:38-08:00",
-      "updated": "2026-12-14T17:11:38-08:00",
+      "updated": "2026-12-15T12:35:15-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -223,7 +280,7 @@
           "name": "over_sandbags",
           "place": "the scene over_sandbags, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -234,49 +291,60 @@
           "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__over_sandbags (7977429 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:38-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__over_sandbags (4123117 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:06-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__over_sandbags (4122480 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:15-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 30,
-        "interferers": 15,
+        "total": 13,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 14,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:39-08:00",
-        "sha256": "008d2f360b300722261ffcca049397bd280e888de33746d3195e8bf5036cb510"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:39-08:00"
+        "at": "2026-12-15T12:35:15-08:00",
+        "sha256": "b0b76b547e1914263d50248964b34ed5f21ada21af563b8c870909e258c818cd"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc.rws",
-      "sha256": "34a0f5c14b6b4022682944f41d97edfc89e5ddbe8bd864c2317cfa316d31567b",
-      "bytes": 8137073,
+      "sha256": "c8eeb3757c32c014e50f8a69907b80170ea89b9e7ee06251ba185632602c1dd3",
+      "bytes": 4268890,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:39-08:00",
-      "updated": "2026-12-14T17:11:39-08:00",
+      "updated": "2026-12-15T12:35:16-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -289,7 +357,7 @@
           "name": "pawn_arc",
           "place": "the scene pawn_arc, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -300,36 +368,47 @@
           "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc (8137073 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:39-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc (4253961 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:07-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_arc (4268890 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:16-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 36,
-        "interferers": 15,
+        "total": 19,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 20,
+          "needs": 18,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:39-08:00",
-        "sha256": "34a0f5c14b6b4022682944f41d97edfc89e5ddbe8bd864c2317cfa316d31567b"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:39-08:00"
+        "at": "2026-12-15T12:35:16-08:00",
+        "sha256": "c8eeb3757c32c014e50f8a69907b80170ea89b9e7ee06251ba185632602c1dd3"
       }
     },
     {
@@ -545,14 +624,14 @@
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_hits_pawn",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_hits_pawn.rws",
-      "sha256": "7b0a169fb9830e50d0fad5f496055f7aad0e670f635f013cbb0079674a1f151b",
-      "bytes": 8577007,
+      "sha256": "70bd8257320b6e6923ccaeeb1b054ee210cce7dc57431fb6d2bcb17ee5f4fc35",
+      "bytes": 4214590,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:40-08:00",
-      "updated": "2026-12-14T17:11:40-08:00",
+      "updated": "2026-12-15T12:35:16-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -565,7 +644,7 @@
           "name": "pawn_hits_pawn",
           "place": "the scene pawn_hits_pawn, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -576,36 +655,47 @@
           "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_hits_pawn (8577007 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:40-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_hits_pawn (4215868 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:08-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__pawn_hits_pawn (4214590 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:16-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 42,
-        "interferers": 15,
+        "total": 25,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 26,
+          "needs": 24,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:41-08:00",
-        "sha256": "7b0a169fb9830e50d0fad5f496055f7aad0e670f635f013cbb0079674a1f151b"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:41-08:00"
+        "at": "2026-12-15T12:35:16-08:00",
+        "sha256": "70bd8257320b6e6923ccaeeb1b054ee210cce7dc57431fb6d2bcb17ee5f4fc35"
       }
     },
     {
@@ -681,14 +771,14 @@
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__recovery",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__recovery.rws",
-      "sha256": "26f7080528e147ea6a31079925be1da2a4b20036f8369e952e28eccaca830d57",
-      "bytes": 8416285,
+      "sha256": "eb0917ee04907e9f49519f51c5d6e5849717164edb309f281f10c90e878b033f",
+      "bytes": 4121602,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:41-08:00",
-      "updated": "2026-12-14T17:11:41-08:00",
+      "updated": "2026-12-15T12:35:17-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -701,7 +791,7 @@
           "name": "recovery",
           "place": "the scene recovery, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -712,49 +802,60 @@
           "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__recovery (8416285 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:41-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__recovery (4123957 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:09-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__recovery (4121602 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:17-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 30,
-        "interferers": 15,
+        "total": 13,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 14,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:42-08:00",
-        "sha256": "26f7080528e147ea6a31079925be1da2a4b20036f8369e952e28eccaca830d57"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:42-08:00"
+        "at": "2026-12-15T12:35:17-08:00",
+        "sha256": "eb0917ee04907e9f49519f51c5d6e5849717164edb309f281f10c90e878b033f"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__shield",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__shield.rws",
-      "sha256": "ed44e510785f2e9c1eaf03457c57e211fa28fe52ab17ce47c9b221bc40a7d837",
-      "bytes": 8630922,
+      "sha256": "893852689c969a1b2d5c03a72933f054a06a29036c67ee726e008a97051fbcde",
+      "bytes": 4123520,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:42-08:00",
-      "updated": "2026-12-14T17:11:42-08:00",
+      "updated": "2026-12-15T12:35:17-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -767,7 +868,7 @@
           "name": "shield",
           "place": "the scene shield, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -778,49 +879,60 @@
           "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__shield (8630922 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:42-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__shield (4123153 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:10-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__shield (4123520 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:17-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 30,
-        "interferers": 15,
+        "total": 13,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 14,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:43-08:00",
-        "sha256": "ed44e510785f2e9c1eaf03457c57e211fa28fe52ab17ce47c9b221bc40a7d837"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:43-08:00"
+        "at": "2026-12-15T12:35:18-08:00",
+        "sha256": "893852689c969a1b2d5c03a72933f054a06a29036c67ee726e008a97051fbcde"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__spared",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__spared.rws",
-      "sha256": "1cf54e9949882eb34e38bd6e3c63adfbf8c404af91b933b15068e1b771b51dc8",
-      "bytes": 8153545,
+      "sha256": "b64f8d14f06e106312e87cbb631092264076517c45adb5afa4a405bba5e15b27",
+      "bytes": 4188449,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:43-08:00",
-      "updated": "2026-12-14T17:11:43-08:00",
+      "updated": "2026-12-15T12:35:18-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -833,7 +945,19 @@
           "name": "spared",
           "place": "the scene spared, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3,
+          "rect": [
+            5,
+            5,
+            15,
+            15
+          ],
+          "cast": [
+            {
+              "klass": "wild_animal",
+              "why": "Table B spared_states: the heavy creature among the six pawns that must stay put"
+            }
+          ]
         }
       ],
       "changes": [
@@ -844,49 +968,68 @@
           "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__spared (8153545 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:43-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__spared (4187629 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:11-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__spared (4188449 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:18-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "RM_Agaripod RM_Agaripod21031 is wild at map 1 (WorldObject_108), cell 13,12, south-west part; then: restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST): the live census read QUIET before staging and nothing foreign after; every scan finding of each declared class lies in the scene's rect CellRect.CenteredOn(12,12, 7) on the stage map's 100x100 map",
+          "what": "bay spared declares its own cast wild_animal in rect [5, 5, 15, 15]",
+          "who": "BENCH",
+          "at": "2026-12-15T12:38:19-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 37,
-        "interferers": 16,
+        "total": 20,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 7,
+          "predator": 0,
+          "wild_animal": 1,
           "fire": 0,
           "downed": 0,
-          "needs": 20,
+          "needs": 18,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:43-08:00",
-        "sha256": "1cf54e9949882eb34e38bd6e3c63adfbf8c404af91b933b15068e1b771b51dc8"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:43-08:00"
+        "at": "2026-12-15T12:38:19-08:00",
+        "sha256": "b64f8d14f06e106312e87cbb631092264076517c45adb5afa4a405bba5e15b27"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__wall_stop",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__wall_stop.rws",
-      "sha256": "b17e00a2a15a5d851934a705b1d3178d93a5a64edad71509ee050d8e06e393cb",
-      "bytes": 8446583,
+      "sha256": "539dce8b1bf590f66f686ebb905817618edcd78e1bb2731ab5c6d67a4107a598",
+      "bytes": 4121186,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:43-08:00",
-      "updated": "2026-12-14T17:11:43-08:00",
+      "updated": "2026-12-15T12:35:18-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -899,7 +1042,7 @@
           "name": "wall_stop",
           "place": "the scene wall_stop, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -910,49 +1053,60 @@
           "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__wall_stop (8446583 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:43-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__wall_stop (4123270 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:11-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__wall_stop (4121186 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:18-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 30,
-        "interferers": 15,
+        "total": 13,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 14,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:44-08:00",
-        "sha256": "b17e00a2a15a5d851934a705b1d3178d93a5a64edad71509ee050d8e06e393cb"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:44-08:00"
+        "at": "2026-12-15T12:35:19-08:00",
+        "sha256": "539dce8b1bf590f66f686ebb905817618edcd78e1bb2731ab5c6d67a4107a598"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__all_fly_no_cap",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__all_fly_no_cap.rws",
-      "sha256": "542107e8bac50094fbca6b5ba4307662873060e993ee2614047ea8e4a11b4d5c",
-      "bytes": 8980243,
+      "sha256": "d6fba2fd7b192889e686d92e4d02ac0ad5816d8abf067e8764768487a0f19398",
+      "bytes": 4345678,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:44-08:00",
-      "updated": "2026-12-14T17:11:44-08:00",
+      "updated": "2026-12-15T12:35:19-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -965,7 +1119,7 @@
           "name": "all_fly_no_cap",
           "place": "the scene all_fly_no_cap, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -976,49 +1130,60 @@
           "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__all_fly_no_cap (8980243 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:44-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__all_fly_no_cap (4349438 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:12-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__all_fly_no_cap (4345678 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:19-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 51,
-        "interferers": 15,
+        "total": 40,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 35,
+          "needs": 39,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:44-08:00",
-        "sha256": "542107e8bac50094fbca6b5ba4307662873060e993ee2614047ea8e4a11b4d5c"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:44-08:00"
+        "at": "2026-12-15T12:35:19-08:00",
+        "sha256": "d6fba2fd7b192889e686d92e4d02ac0ad5816d8abf067e8764768487a0f19398"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__blast_kinds",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__blast_kinds.rws",
-      "sha256": "c447197861314a3af6fa23f7a5df451191df0f25716b36263569b80aca1fc5bb",
-      "bytes": 9341344,
+      "sha256": "663abbc295ad482449432c01f1614ca9b4e4adc8a5f56505ad728778ad24c07f",
+      "bytes": 4280004,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:44-08:00",
-      "updated": "2026-12-14T17:11:44-08:00",
+      "updated": "2026-12-15T12:35:19-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -1031,7 +1196,7 @@
           "name": "blast_kinds",
           "place": "the scene blast_kinds, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -1042,49 +1207,60 @@
           "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__blast_kinds (9341344 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:44-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__blast_kinds (4279652 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:13-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__blast_kinds (4280004 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:19-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 48,
-        "interferers": 15,
+        "total": 37,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 32,
+          "needs": 36,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:45-08:00",
-        "sha256": "c447197861314a3af6fa23f7a5df451191df0f25716b36263569b80aca1fc5bb"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:45-08:00"
+        "at": "2026-12-15T12:35:19-08:00",
+        "sha256": "663abbc295ad482449432c01f1614ca9b4e4adc8a5f56505ad728778ad24c07f"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__closed_containers",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__closed_containers.rws",
-      "sha256": "9499972395585b197fed9bcb392432e2ec52ffb22d3cc4c35e77fca4f345edf7",
-      "bytes": 9054253,
+      "sha256": "d720c65ae4931b6a70f0ebd8ef909bc5a0fa7dd8cd151dbcea72edad3e5fc594",
+      "bytes": 4150936,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 2,
       "made": "2026-12-14T17:11:45-08:00",
-      "updated": "2026-12-14T17:11:45-08:00",
+      "updated": "2026-12-15T12:35:20-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -1097,7 +1273,19 @@
           "name": "closed_containers",
           "place": "the scene closed_containers, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 2,
+          "rect": [
+            5,
+            5,
+            15,
+            15
+          ],
+          "cast": [
+            {
+              "klass": "fire",
+              "why": "the scene's own blast lit it as RM_KnockbackProof.Stage built the scene (tick 4504, the clock paused; the live census read no fire before staging)"
+            }
+          ]
         }
       ],
       "changes": [
@@ -1108,49 +1296,60 @@
           "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__closed_containers (9054253 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:45-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__closed_containers (4150936 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:20-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a fire at map 1 (WorldObject_108), cell 12,11, south-west part; then: restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST): the live census read QUIET before staging and nothing foreign after; every scan finding of each declared class lies in the scene's rect CellRect.CenteredOn(12,12, 7) on the stage map's 100x100 map",
+          "what": "bay closed_containers declares its own cast fire in rect [5, 5, 15, 15]",
+          "who": "BENCH",
+          "at": "2026-12-15T12:38:19-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 29,
-        "interferers": 20,
+        "total": 18,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 5,
           "downed": 0,
-          "needs": 8,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:46-08:00",
-        "sha256": "9499972395585b197fed9bcb392432e2ec52ffb22d3cc4c35e77fca4f345edf7"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:46-08:00"
+        "at": "2026-12-15T12:38:20-08:00",
+        "sha256": "d720c65ae4931b6a70f0ebd8ef909bc5a0fa7dd8cd151dbcea72edad3e5fc594"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__goods_obstacles",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__goods_obstacles.rws",
-      "sha256": "400e36ce09b904cc254c7db10ecb2f2dbc64b9b56f829b175afada2dd5b23e5d",
-      "bytes": 8659533,
+      "sha256": "9a88b72f30aa2a6d1a5671e7dd743d395a92cee050b575132ea6e63244c3fdf8",
+      "bytes": 4128343,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 2,
       "made": "2026-12-14T17:11:46-08:00",
-      "updated": "2026-12-14T17:11:46-08:00",
+      "updated": "2026-12-15T12:35:20-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -1163,7 +1362,19 @@
           "name": "goods_obstacles",
           "place": "the scene goods_obstacles, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 2,
+          "rect": [
+            5,
+            5,
+            15,
+            15
+          ],
+          "cast": [
+            {
+              "klass": "fire",
+              "why": "the scene's own blast lit it as RM_KnockbackProof.Stage built the scene (tick 4504, the clock paused; the live census read no fire before staging)"
+            }
+          ]
         }
       ],
       "changes": [
@@ -1174,49 +1385,60 @@
           "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__goods_obstacles (8659533 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:46-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__goods_obstacles (4128343 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:20-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a fire at map 1 (WorldObject_108), cell 13,12, south-west part; then: restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST): the live census read QUIET before staging and nothing foreign after; every scan finding of each declared class lies in the scene's rect CellRect.CenteredOn(12,12, 7) on the stage map's 100x100 map",
+          "what": "bay goods_obstacles declares its own cast fire in rect [5, 5, 15, 15]",
+          "who": "BENCH",
+          "at": "2026-12-15T12:38:21-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 30,
-        "interferers": 18,
+        "total": 13,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 3,
           "downed": 0,
-          "needs": 11,
+          "needs": 9,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:46-08:00",
-        "sha256": "400e36ce09b904cc254c7db10ecb2f2dbc64b9b56f829b175afada2dd5b23e5d"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:46-08:00"
+        "at": "2026-12-15T12:38:22-08:00",
+        "sha256": "9a88b72f30aa2a6d1a5671e7dd743d395a92cee050b575132ea6e63244c3fdf8"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__heavy_knock",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__heavy_knock.rws",
-      "sha256": "86f040165ffb9aa9a0459dcf4e2144d4e546f17ab0bc8714a115a8cdbcb06ddc",
-      "bytes": 9105186,
+      "sha256": "378b85bb046ecaeba87b6c3f0d504d394d90a4bbee5e979e68cf93e224d7e93d",
+      "bytes": 4141624,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 2,
       "made": "2026-12-14T17:11:46-08:00",
-      "updated": "2026-12-14T17:11:46-08:00",
+      "updated": "2026-12-15T12:35:21-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -1229,7 +1451,19 @@
           "name": "heavy_knock",
           "place": "the scene heavy_knock, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 2,
+          "rect": [
+            5,
+            5,
+            15,
+            15
+          ],
+          "cast": [
+            {
+              "klass": "fire",
+              "why": "the scene's own blast lit it as RM_KnockbackProof.Stage built the scene (tick 4504, the clock paused; the live census read no fire before staging)"
+            }
+          ]
         }
       ],
       "changes": [
@@ -1240,49 +1474,60 @@
           "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__heavy_knock (9105186 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:46-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__heavy_knock (4141624 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:21-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a fire at map 1 (WorldObject_108), cell 11,12, south-west part; then: restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST): the live census read QUIET before staging and nothing foreign after; every scan finding of each declared class lies in the scene's rect CellRect.CenteredOn(12,12, 7) on the stage map's 100x100 map",
+          "what": "bay heavy_knock declares its own cast fire in rect [5, 5, 15, 15]",
+          "who": "BENCH",
+          "at": "2026-12-15T12:38:22-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 28,
-        "interferers": 16,
+        "total": 17,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 1,
           "downed": 0,
-          "needs": 11,
+          "needs": 15,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:47-08:00",
-        "sha256": "86f040165ffb9aa9a0459dcf4e2144d4e546f17ab0bc8714a115a8cdbcb06ddc"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:47-08:00"
+        "at": "2026-12-15T12:38:22-08:00",
+        "sha256": "378b85bb046ecaeba87b6c3f0d504d394d90a4bbee5e979e68cf93e224d7e93d"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__killed_thrown",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__killed_thrown.rws",
-      "sha256": "7c19a87c89898370bea420a1635530f5bbca5c666ea90687c50b50fbef389a3b",
-      "bytes": 8702538,
+      "sha256": "69faeaa41916db253b68e8a4d32186c1b1c8579a3d5151434de8aa23957e1021",
+      "bytes": 4159061,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:47-08:00",
-      "updated": "2026-12-14T17:11:47-08:00",
+      "updated": "2026-12-15T12:35:21-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -1295,7 +1540,7 @@
           "name": "killed_thrown",
           "place": "the scene killed_thrown, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -1306,49 +1551,60 @@
           "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__killed_thrown (8702538 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:47-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__killed_thrown (4159007 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:13-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__killed_thrown (4159061 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:21-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 33,
-        "interferers": 15,
+        "total": 19,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 17,
+          "needs": 18,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:47-08:00",
-        "sha256": "7c19a87c89898370bea420a1635530f5bbca5c666ea90687c50b50fbef389a3b"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:47-08:00"
+        "at": "2026-12-15T12:35:21-08:00",
+        "sha256": "69faeaa41916db253b68e8a4d32186c1b1c8579a3d5151434de8aa23957e1021"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup.rws",
-      "sha256": "7209b5a0c640a8d90a6874d4205d112484b605c6fb4cebd8d66e3516ec437f96",
-      "bytes": 9419557,
+      "sha256": "9076ac95fdad158e1dfdc6fc306300aab552c7ba754196c466d61911f959bc4b",
+      "bytes": 4121680,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:48-08:00",
-      "updated": "2026-12-14T17:11:48-08:00",
+      "updated": "2026-12-15T12:35:22-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -1361,7 +1617,7 @@
           "name": "lookup",
           "place": "the scene lookup, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -1372,36 +1628,47 @@
           "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup (9419557 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:48-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup (4121195 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:14-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__lookup (4121680 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:22-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 21,
-        "interferers": 15,
+        "total": 13,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 5,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:48-08:00",
-        "sha256": "7209b5a0c640a8d90a6874d4205d112484b605c6fb4cebd8d66e3516ec437f96"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:48-08:00"
+        "at": "2026-12-15T12:35:22-08:00",
+        "sha256": "9076ac95fdad158e1dfdc6fc306300aab552c7ba754196c466d61911f959bc4b"
       }
     },
     {
@@ -1477,14 +1744,14 @@
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__only_explosions",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__only_explosions.rws",
-      "sha256": "ada4d2eff7c170b20663aa67faf29089bde7ae84b619948c3611baafbcfe259d",
-      "bytes": 9396401,
+      "sha256": "d3cf0f9d22780bfa6d9e4c5d4a4776552c08c4ec5705af09e607111d60fcfa4d",
+      "bytes": 4144535,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:49-08:00",
-      "updated": "2026-12-14T17:11:49-08:00",
+      "updated": "2026-12-15T12:35:22-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -1497,7 +1764,7 @@
           "name": "only_explosions",
           "place": "the scene only_explosions, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -1508,49 +1775,60 @@
           "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__only_explosions (9396401 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:49-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__only_explosions (4144965 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:15-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__only_explosions (4144535 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:22-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 27,
-        "interferers": 15,
+        "total": 16,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 11,
+          "needs": 15,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:49-08:00",
-        "sha256": "ada4d2eff7c170b20663aa67faf29089bde7ae84b619948c3611baafbcfe259d"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:49-08:00"
+        "at": "2026-12-15T12:35:22-08:00",
+        "sha256": "d3cf0f9d22780bfa6d9e4c5d4a4776552c08c4ec5705af09e607111d60fcfa4d"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__open_storage",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__open_storage.rws",
-      "sha256": "2a88bab25c6a448dfdff027a5bb5c28a61ca56d9d33a454dfd9ca04881001c0a",
-      "bytes": 9244413,
+      "sha256": "5025aa19655bab3be68053b4ee8255346ee7520b971fecc4b13e768f88b92658",
+      "bytes": 4343664,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 2,
       "made": "2026-12-14T17:11:49-08:00",
-      "updated": "2026-12-14T17:11:49-08:00",
+      "updated": "2026-12-15T12:35:22-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -1563,7 +1841,19 @@
           "name": "open_storage",
           "place": "the scene open_storage, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 2,
+          "rect": [
+            5,
+            5,
+            15,
+            15
+          ],
+          "cast": [
+            {
+              "klass": "fire",
+              "why": "the scene's own blast lit it as RM_KnockbackProof.Stage built the scene (tick 4504, the clock paused; the live census read no fire before staging)"
+            }
+          ]
         }
       ],
       "changes": [
@@ -1574,49 +1864,60 @@
           "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__open_storage (9244413 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:49-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__open_storage (4343664 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:22-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a fire at map 1 (WorldObject_108), cell 12,10, south-west part; then: restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST): the live census read QUIET before staging and nothing foreign after; every scan finding of each declared class lies in the scene's rect CellRect.CenteredOn(12,12, 7) on the stage map's 100x100 map",
+          "what": "bay open_storage declares its own cast fire in rect [5, 5, 15, 15]",
+          "who": "BENCH",
+          "at": "2026-12-15T12:38:22-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 29,
-        "interferers": 23,
+        "total": 18,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 8,
           "downed": 0,
-          "needs": 5,
+          "needs": 9,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:50-08:00",
-        "sha256": "2a88bab25c6a448dfdff027a5bb5c28a61ca56d9d33a454dfd9ca04881001c0a"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:50-08:00"
+        "at": "2026-12-15T12:38:23-08:00",
+        "sha256": "5025aa19655bab3be68053b4ee8255346ee7520b971fecc4b13e768f88b92658"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar.rws",
-      "sha256": "7c1b57c1062a93223ef3f9e6cec1092452999279cf9f31bdc6ad9685e3a6433d",
-      "bytes": 8635951,
+      "sha256": "406467ba0cb23da96455f71b9547ee2b204c13ac7f484cbfcbaad0cb2c4a9bfd",
+      "bytes": 4104609,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 2,
       "made": "2026-12-14T17:11:50-08:00",
-      "updated": "2026-12-14T17:11:50-08:00",
+      "updated": "2026-12-15T12:35:23-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -1629,7 +1930,19 @@
           "name": "storeroom_mortar",
           "place": "the scene storeroom_mortar, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 2,
+          "rect": [
+            5,
+            5,
+            15,
+            15
+          ],
+          "cast": [
+            {
+              "klass": "fire",
+              "why": "the scene's own blast lit it as RM_KnockbackProof.Stage built the scene (tick 4504, the clock paused; the live census read no fire before staging)"
+            }
+          ]
         }
       ],
       "changes": [
@@ -1640,36 +1953,47 @@
           "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar (8635951 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:50-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_2_goods_storage_and_weapons__storeroom_mortar (4104609 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:23-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a fire at map 1 (WorldObject_108), cell 13,12, south-west part; then: restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST): the live census read QUIET before staging and nothing foreign after; every scan finding of each declared class lies in the scene's rect CellRect.CenteredOn(12,12, 7) on the stage map's 100x100 map",
+          "what": "bay storeroom_mortar declares its own cast fire in rect [5, 5, 15, 15]",
+          "who": "BENCH",
+          "at": "2026-12-15T12:38:23-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 28,
-        "interferers": 16,
+        "total": 11,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 1,
           "downed": 0,
-          "needs": 11,
+          "needs": 9,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:50-08:00",
-        "sha256": "7c1b57c1062a93223ef3f9e6cec1092452999279cf9f31bdc6ad9685e3a6433d"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:50-08:00"
+        "at": "2026-12-15T12:38:23-08:00",
+        "sha256": "406467ba0cb23da96455f71b9547ee2b204c13ac7f484cbfcbaad0cb2c4a9bfd"
       }
     },
     {
@@ -1745,14 +2069,14 @@
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cauldron_gas",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cauldron_gas.rws",
-      "sha256": "4c3f385caf4eb34b0368730e2b0f7e7307f2bfe9d4f00dc10a1cd7d9b512230a",
-      "bytes": 9480084,
+      "sha256": "c4efa1fa258a2549d84d2b0504009b6f0cda32a2c5ce3be38c942f010b4e7816",
+      "bytes": 4112454,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 2,
       "made": "2026-12-14T17:11:51-08:00",
-      "updated": "2026-12-14T17:11:51-08:00",
+      "updated": "2026-12-15T12:35:24-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -1765,7 +2089,19 @@
           "name": "cauldron_gas",
           "place": "the scene cauldron_gas, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 2,
+          "rect": [
+            5,
+            5,
+            15,
+            15
+          ],
+          "cast": [
+            {
+              "klass": "fire",
+              "why": "the scene's own blast lit it as RM_KnockbackProof.Stage built the scene (tick 4504, the clock paused; the live census read no fire before staging)"
+            }
+          ]
         }
       ],
       "changes": [
@@ -1776,49 +2112,60 @@
           "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cauldron_gas (9480084 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:51-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cauldron_gas (4112454 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:24-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a fire at map 1 (WorldObject_108), cell 12,12, south-west part; then: restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST): the live census read QUIET before staging and nothing foreign after; every scan finding of each declared class lies in the scene's rect CellRect.CenteredOn(12,12, 7) on the stage map's 100x100 map",
+          "what": "bay cauldron_gas declares its own cast fire in rect [5, 5, 15, 15]",
+          "who": "BENCH",
+          "at": "2026-12-15T12:38:23-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 25,
-        "interferers": 16,
+        "total": 14,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 1,
           "downed": 0,
-          "needs": 8,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:51-08:00",
-        "sha256": "4c3f385caf4eb34b0368730e2b0f7e7307f2bfe9d4f00dc10a1cd7d9b512230a"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:51-08:00"
+        "at": "2026-12-15T12:38:24-08:00",
+        "sha256": "c4efa1fa258a2549d84d2b0504009b6f0cda32a2c5ce3be38c942f010b4e7816"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cover_breaks",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cover_breaks.rws",
-      "sha256": "1e991da816238177ab617f519d379b8691a341a696233494c1f94eb6b58e39e9",
-      "bytes": 9514549,
+      "sha256": "e42a0057038a354d4caa34221fd5338c35e66caaf3d1930e8dcf62e4966b8dc7",
+      "bytes": 4130615,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 2,
       "made": "2026-12-14T17:11:52-08:00",
-      "updated": "2026-12-14T17:11:52-08:00",
+      "updated": "2026-12-15T12:35:24-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -1831,7 +2178,19 @@
           "name": "cover_breaks",
           "place": "the scene cover_breaks, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 2,
+          "rect": [
+            5,
+            5,
+            15,
+            15
+          ],
+          "cast": [
+            {
+              "klass": "fire",
+              "why": "the scene's own blast lit it as RM_KnockbackProof.Stage built the scene (tick 4504, the clock paused; the live census read no fire before staging)"
+            }
+          ]
         }
       ],
       "changes": [
@@ -1842,49 +2201,60 @@
           "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cover_breaks (9514549 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:52-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__cover_breaks (4130615 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:24-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a fire at map 1 (WorldObject_108), cell 11,10, south-west part; then: restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST): the live census read QUIET before staging and nothing foreign after; every scan finding of each declared class lies in the scene's rect CellRect.CenteredOn(12,12, 7) on the stage map's 100x100 map",
+          "what": "bay cover_breaks declares its own cast fire in rect [5, 5, 15, 15]",
+          "who": "BENCH",
+          "at": "2026-12-15T12:38:24-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 33,
-        "interferers": 24,
+        "total": 22,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 9,
           "downed": 0,
-          "needs": 8,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:52-08:00",
-        "sha256": "1e991da816238177ab617f519d379b8691a341a696233494c1f94eb6b58e39e9"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:52-08:00"
+        "at": "2026-12-15T12:38:25-08:00",
+        "sha256": "e42a0057038a354d4caa34221fd5338c35e66caaf3d1930e8dcf62e4966b8dc7"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain.rws",
-      "sha256": "b30282db3767ef747b1a08a4b9f2b26153d235047bcc7bd871ccf32b1a8c522b",
-      "bytes": 9451136,
+      "sha256": "91f93e88d95c7bc17800ba2c9f656d94404804aa8d2fed95b959584f177590f4",
+      "bytes": 4112216,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 2,
       "made": "2026-12-14T17:11:52-08:00",
-      "updated": "2026-12-14T17:11:52-08:00",
+      "updated": "2026-12-15T12:35:25-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -1897,7 +2267,19 @@
           "name": "gas_chain",
           "place": "the scene gas_chain, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 2,
+          "rect": [
+            5,
+            5,
+            15,
+            15
+          ],
+          "cast": [
+            {
+              "klass": "fire",
+              "why": "the scene's own blast lit it as RM_KnockbackProof.Stage built the scene (tick 4504, the clock paused; the live census read no fire before staging)"
+            }
+          ]
         }
       ],
       "changes": [
@@ -1908,36 +2290,47 @@
           "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain (9451136 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:52-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__gas_chain (4112216 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:25-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a fire at map 1 (WorldObject_108), cell 12,12, south-west part; then: restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST): the live census read QUIET before staging and nothing foreign after; every scan finding of each declared class lies in the scene's rect CellRect.CenteredOn(12,12, 7) on the stage map's 100x100 map",
+          "what": "bay gas_chain declares its own cast fire in rect [5, 5, 15, 15]",
+          "who": "BENCH",
+          "at": "2026-12-15T12:38:25-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 25,
-        "interferers": 16,
+        "total": 14,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 1,
           "downed": 0,
-          "needs": 8,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:53-08:00",
-        "sha256": "b30282db3767ef747b1a08a4b9f2b26153d235047bcc7bd871ccf32b1a8c522b"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:53-08:00"
+        "at": "2026-12-15T12:38:25-08:00",
+        "sha256": "91f93e88d95c7bc17800ba2c9f656d94404804aa8d2fed95b959584f177590f4"
       }
     },
     {
@@ -2013,14 +2406,14 @@
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__hose_drop",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__hose_drop.rws",
-      "sha256": "533053c923904c6882a9eba2f8010b795cad0037f14f7a033608c0be5cdda9e4",
-      "bytes": 9636783,
+      "sha256": "9825d238f3efa244ddced7025fa156d04c5db5b03cbd6812bbf3f09150f3d2cc",
+      "bytes": 4115741,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:53-08:00",
-      "updated": "2026-12-14T17:11:53-08:00",
+      "updated": "2026-12-15T12:35:26-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -2033,7 +2426,7 @@
           "name": "hose_drop",
           "place": "the scene hose_drop, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -2044,49 +2437,60 @@
           "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__hose_drop (9636783 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:53-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__hose_drop (4113076 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:15-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__hose_drop (4115741 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:26-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 26,
-        "interferers": 15,
+        "total": 13,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 10,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:54-08:00",
-        "sha256": "533053c923904c6882a9eba2f8010b795cad0037f14f7a033608c0be5cdda9e4"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:54-08:00"
+        "at": "2026-12-15T12:35:26-08:00",
+        "sha256": "9825d238f3efa244ddced7025fa156d04c5db5b03cbd6812bbf3f09150f3d2cc"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__no_careless_fall",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__no_careless_fall.rws",
-      "sha256": "1375538ddb7e01eb3719f6102bf4bb46301fa820439b8d5564d3c5e5935f4d1a",
-      "bytes": 9617746,
+      "sha256": "3be1c9033e009cb41429a7eeb634962f48aca38b0661a1ddf701e7fdc45110b7",
+      "bytes": 4133666,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:54-08:00",
-      "updated": "2026-12-14T17:11:54-08:00",
+      "updated": "2026-12-15T12:35:26-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -2099,7 +2503,7 @@
           "name": "no_careless_fall",
           "place": "the scene no_careless_fall, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -2110,49 +2514,60 @@
           "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__no_careless_fall (9617746 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:54-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__no_careless_fall (4133085 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:16-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__no_careless_fall (4133666 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:26-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 29,
-        "interferers": 15,
+        "total": 16,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 13,
+          "needs": 15,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:54-08:00",
-        "sha256": "1375538ddb7e01eb3719f6102bf4bb46301fa820439b8d5564d3c5e5935f4d1a"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:54-08:00"
+        "at": "2026-12-15T12:35:26-08:00",
+        "sha256": "3be1c9033e009cb41429a7eeb634962f48aca38b0661a1ddf701e7fdc45110b7"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_enemy",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_enemy.rws",
-      "sha256": "f0480d9e3e952d8ea1d204f3670ca4625a5f09dff795322d6b77c8b90beb6038",
-      "bytes": 9640059,
+      "sha256": "c341fac4d8297775c3fd075aa00f81b282e4593555c6ebbf7d2f8e644943ebd1",
+      "bytes": 4120026,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:55-08:00",
-      "updated": "2026-12-14T17:11:55-08:00",
+      "updated": "2026-12-15T12:35:27-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -2165,7 +2580,19 @@
           "name": "pit_enemy",
           "place": "the scene pit_enemy, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3,
+          "rect": [
+            5,
+            5,
+            15,
+            15
+          ],
+          "cast": [
+            {
+              "klass": "hostile",
+              "why": "Table B pit_enemy: the enemy the scene throws two cells onto the first pit cell"
+            }
+          ]
         }
       ],
       "changes": [
@@ -2176,49 +2603,68 @@
           "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_enemy (9640059 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:55-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_enemy (4120414 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:17-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_enemy (4120026 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:27-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "Human Human21031 of hostile PirateYttakin at map 1 (WorldObject_108), cell 13,12, south-west part; then: restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST): the live census read QUIET before staging and nothing foreign after; every scan finding of each declared class lies in the scene's rect CellRect.CenteredOn(12,12, 7) on the stage map's 100x100 map",
+          "what": "bay pit_enemy declares its own cast hostile in rect [5, 5, 15, 15]",
+          "who": "BENCH",
+          "at": "2026-12-15T12:38:26-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 22,
-        "interferers": 16,
+        "total": 11,
+        "interferers": 0,
         "counts": {
-          "hostile": 4,
-          "raid": 1,
+          "hostile": 1,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 5,
+          "needs": 9,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:55-08:00",
-        "sha256": "f0480d9e3e952d8ea1d204f3670ca4625a5f09dff795322d6b77c8b90beb6038"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:55-08:00"
+        "at": "2026-12-15T12:38:26-08:00",
+        "sha256": "c341fac4d8297775c3fd075aa00f81b282e4593555c6ebbf7d2f8e644943ebd1"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fall",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fall.rws",
-      "sha256": "4ad4726b59324596454d40b1e5a2fdc8c7b04929f0edcea706a176420b8609c6",
-      "bytes": 9611558,
+      "sha256": "5a31ff3cf0571e50455c10c08c718914eafb1be81fea32f08fe49fd3469329d8",
+      "bytes": 4163873,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:55-08:00",
-      "updated": "2026-12-14T17:11:55-08:00",
+      "updated": "2026-12-15T12:35:27-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -2231,7 +2677,7 @@
           "name": "pit_fall",
           "place": "the scene pit_fall, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -2242,49 +2688,60 @@
           "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fall (9611558 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:55-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fall (4163564 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:18-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fall (4163873 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:27-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 30,
-        "interferers": 15,
+        "total": 19,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 14,
+          "needs": 18,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:56-08:00",
-        "sha256": "4ad4726b59324596454d40b1e5a2fdc8c7b04929f0edcea706a176420b8609c6"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:56-08:00"
+        "at": "2026-12-15T12:35:27-08:00",
+        "sha256": "5a31ff3cf0571e50455c10c08c718914eafb1be81fea32f08fe49fd3469329d8"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fetch",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fetch.rws",
-      "sha256": "1abe28df9e1057a63b6e5d0fa1f5ccf63cadb73fb7edb82fee024edbf9b4d9ce",
-      "bytes": 9814156,
+      "sha256": "5f1a1e531ec0a88266f2dfe885d3023ef67849b3943ac2de5d5923bb8c38004d",
+      "bytes": 4267560,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:56-08:00",
-      "updated": "2026-12-14T17:11:56-08:00",
+      "updated": "2026-12-15T12:35:27-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -2297,7 +2754,7 @@
           "name": "pit_fetch",
           "place": "the scene pit_fetch, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -2308,36 +2765,47 @@
           "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fetch (9814156 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:56-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fetch (4268104 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:19-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_3_pits_hoses_and_gas__pit_fetch (4267560 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:27-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 24,
-        "interferers": 15,
+        "total": 13,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 8,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:56-08:00",
-        "sha256": "1abe28df9e1057a63b6e5d0fa1f5ccf63cadb73fb7edb82fee024edbf9b4d9ce"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:56-08:00"
+        "at": "2026-12-15T12:35:28-08:00",
+        "sha256": "5f1a1e531ec0a88266f2dfe885d3023ef67849b3943ac2de5d5923bb8c38004d"
       }
     },
     {
@@ -2413,14 +2881,14 @@
     {
       "save": "SITTING_ExplosiveKnockback_5_settings_and_switches__settings_off",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_5_settings_and_switches__settings_off.rws",
-      "sha256": "fe22f0d9d7e9837baa078df7615e6e22c3d8b82cf66c4427ac2111b082f55685",
-      "bytes": 9685188,
+      "sha256": "df05c3f1d46bdf3216a1197b0e029a68258cc400a2bfaa089d68fffc0df026dc",
+      "bytes": 4121235,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:11:57-08:00",
-      "updated": "2026-12-14T17:11:57-08:00",
+      "updated": "2026-12-15T12:35:28-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -2433,7 +2901,7 @@
           "name": "settings_off",
           "place": "the scene settings_off, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -2444,49 +2912,60 @@
           "what": "the save SITTING_ExplosiveKnockback_5_settings_and_switches__settings_off (9685188 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:57-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_5_settings_and_switches__settings_off (4122473 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:19-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_5_settings_and_switches__settings_off (4121235 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:28-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 26,
-        "interferers": 15,
+        "total": 13,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
           "downed": 0,
-          "needs": 10,
+          "needs": 12,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:57-08:00",
-        "sha256": "fe22f0d9d7e9837baa078df7615e6e22c3d8b82cf66c4427ac2111b082f55685"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:57-08:00"
+        "at": "2026-12-15T12:35:28-08:00",
+        "sha256": "df05c3f1d46bdf3216a1197b0e029a68258cc400a2bfaa089d68fffc0df026dc"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep.rws",
-      "sha256": "14aa322af0010e3befd57ae0194ac7da2926dec31c57a3685cfa05763126ba78",
-      "bytes": 9837632,
+      "sha256": "62eab1544eec3d82c5e1cfe322ad19becc45bcbda576a6195a635b6db6386c33",
+      "bytes": 4247070,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 2,
       "made": "2026-12-14T17:11:57-08:00",
-      "updated": "2026-12-14T17:11:57-08:00",
+      "updated": "2026-12-15T12:35:28-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -2499,7 +2978,27 @@
           "name": "settings_sweep",
           "place": "the scene settings_sweep, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 2,
+          "rect": [
+            5,
+            5,
+            15,
+            15
+          ],
+          "cast": [
+            {
+              "klass": "fire",
+              "why": "the scene's own blast lit it as RM_KnockbackProof.Stage built the scene (tick 4504, the clock paused; the live census read no fire before staging)"
+            },
+            {
+              "klass": "downed",
+              "why": "Table B settings_sweep: the downed pawn of the sweep lanes"
+            },
+            {
+              "klass": "wild_animal",
+              "why": "Table B settings_sweep: the animal of the sweep lanes"
+            }
+          ]
         }
       ],
       "changes": [
@@ -2510,36 +3009,47 @@
           "what": "the save SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep (9837632 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:57-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_5_settings_and_switches__settings_sweep (4247070 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:28-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "RM_Colossia RM_Colossia21034 is wild at map 1 (WorldObject_108), cell 11,12, south-west part; then: restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST): the live census read QUIET before staging and nothing foreign after; every scan finding of each declared class lies in the scene's rect CellRect.CenteredOn(12,12, 7) on the stage map's 100x100 map",
+          "what": "bay settings_sweep declares its own cast fire, downed, wild_animal in rect [5, 5, 15, 15]",
+          "who": "BENCH",
+          "at": "2026-12-15T12:38:26-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 40,
-        "interferers": 20,
+        "total": 27,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 7,
+          "predator": 0,
+          "wild_animal": 1,
           "fire": 3,
           "downed": 1,
-          "needs": 19,
+          "needs": 21,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:58-08:00",
-        "sha256": "14aa322af0010e3befd57ae0194ac7da2926dec31c57a3685cfa05763126ba78"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:58-08:00"
+        "at": "2026-12-15T12:38:26-08:00",
+        "sha256": "62eab1544eec3d82c5e1cfe322ad19becc45bcbda576a6195a635b6db6386c33"
       }
     },
     {
@@ -2615,14 +3125,14 @@
     {
       "save": "SITTING_ExplosiveKnockback_6_save_reload_in_air__save_in_air_items_stage",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_6_save_reload_in_air__save_in_air_items_stage.rws",
-      "sha256": "339fe1cb047282776d5eeeb38599159ca72b2dc1658f5f81e2d54c720bd3e1a8",
-      "bytes": 12297757,
+      "sha256": "ebe7cbaad56ee9d50463c26d479fdc5abea566b31e2545a52438def263bac1d7",
+      "bytes": 4104952,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 2,
       "made": "2026-12-14T17:11:59-08:00",
-      "updated": "2026-12-14T17:11:59-08:00",
+      "updated": "2026-12-15T12:35:29-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -2635,7 +3145,19 @@
           "name": "save_in_air_items_stage",
           "place": "the scene save_in_air_items_stage, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 2,
+          "rect": [
+            5,
+            5,
+            15,
+            15
+          ],
+          "cast": [
+            {
+              "klass": "fire",
+              "why": "the scene's own blast lit it as RM_KnockbackProof.Stage built the scene (tick 4504, the clock paused; the live census read no fire before staging)"
+            }
+          ]
         }
       ],
       "changes": [
@@ -2646,49 +3168,60 @@
           "what": "the save SITTING_ExplosiveKnockback_6_save_reload_in_air__save_in_air_items_stage (12297757 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:59-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_6_save_reload_in_air__save_in_air_items_stage (4104952 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:29-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a fire at map 1 (WorldObject_108), cell 12,13, south-west part; then: restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST): the live census read QUIET before staging and nothing foreign after; every scan finding of each declared class lies in the scene's rect CellRect.CenteredOn(12,12, 7) on the stage map's 100x100 map",
+          "what": "bay save_in_air_items_stage declares its own cast fire in rect [5, 5, 15, 15]",
+          "who": "BENCH",
+          "at": "2026-12-15T12:38:25-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 24,
-        "interferers": 19,
+        "total": 11,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 1,
-          "downed": 3,
-          "needs": 4,
+          "downed": 0,
+          "needs": 9,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:11:59-08:00",
-        "sha256": "339fe1cb047282776d5eeeb38599159ca72b2dc1658f5f81e2d54c720bd3e1a8"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:11:59-08:00"
+        "at": "2026-12-15T12:38:25-08:00",
+        "sha256": "ebe7cbaad56ee9d50463c26d479fdc5abea566b31e2545a52438def263bac1d7"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf.rws",
-      "sha256": "e09578c3e7c296e5df78f37b690bf3f280f3ef91b0da6433350fd1c2f4209b0e",
-      "bytes": 12386215,
+      "sha256": "a880ea6c2ae8bf9336a1435d0cbaa99d91f271248a7a58b4b19ae2388e58577b",
+      "bytes": 4232409,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 2,
       "made": "2026-12-14T17:11:59-08:00",
-      "updated": "2026-12-14T17:11:59-08:00",
+      "updated": "2026-12-15T12:35:29-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -2701,7 +3234,7 @@
           "name": "barrage_perf",
           "place": "the scene barrage_perf, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 2
         }
       ],
       "changes": [
@@ -2712,49 +3245,52 @@
           "what": "the save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf (12386215 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:11:59-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf (4232409 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:29-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 21,
-        "interferers": 18,
+        "total": 10,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
-          "downed": 3,
-          "needs": 2,
+          "downed": 0,
+          "needs": 9,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:12:00-08:00",
-        "sha256": "e09578c3e7c296e5df78f37b690bf3f280f3ef91b0da6433350fd1c2f4209b0e"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:12:00-08:00"
+        "at": "2026-12-15T12:35:29-08:00",
+        "sha256": "a880ea6c2ae8bf9336a1435d0cbaa99d91f271248a7a58b4b19ae2388e58577b"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf_off",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf_off.rws",
-      "sha256": "86311485f9e10469db58dcea5a75a8fd284dd3125e099ecc1356cdbea83c4204",
-      "bytes": 12394259,
+      "sha256": "78be005246c8eb70aaf6c693620b8793015ab270ad20650a1423e647609cb2c5",
+      "bytes": 4232413,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 2,
       "made": "2026-12-14T17:12:01-08:00",
-      "updated": "2026-12-14T17:12:01-08:00",
+      "updated": "2026-12-15T12:35:30-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -2767,7 +3303,7 @@
           "name": "barrage_perf_off",
           "place": "the scene barrage_perf_off, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 2
         }
       ],
       "changes": [
@@ -2778,49 +3314,52 @@
           "what": "the save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf_off (12394259 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:12:01-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__barrage_perf_off (4232413 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:30-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 21,
-        "interferers": 18,
+        "total": 10,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
-          "downed": 3,
-          "needs": 2,
+          "downed": 0,
+          "needs": 9,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:12:02-08:00",
-        "sha256": "86311485f9e10469db58dcea5a75a8fd284dd3125e099ecc1356cdbea83c4204"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:12:02-08:00"
+        "at": "2026-12-15T12:35:30-08:00",
+        "sha256": "78be005246c8eb70aaf6c693620b8793015ab270ad20650a1423e647609cb2c5"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_7_frame_budget_and_probe__frame_probe_check",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_7_frame_budget_and_probe__frame_probe_check.rws",
-      "sha256": "edfb0c3b686403b980bc73d0acc3127e3e4b65d8a63367b29ca1b1ab450b8bdb",
-      "bytes": 12294535,
+      "sha256": "ebb19e9bbd633daf8d0b0959a5a7848e5c3290ec0de5414bde93bfa1c3c72d97",
+      "bytes": 4093900,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 3,
       "made": "2026-12-14T17:12:02-08:00",
-      "updated": "2026-12-14T17:12:02-08:00",
+      "updated": "2026-12-15T12:35:30-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -2833,7 +3372,7 @@
           "name": "frame_probe_check",
           "place": "the scene frame_probe_check, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 3
         }
       ],
       "changes": [
@@ -2844,49 +3383,60 @@
           "what": "the save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__frame_probe_check (12294535 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:12:02-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve3 (2026-12-15 11:52-12:04 PST, run 1797318306): site census QUIET before staging, nothing foreign after; copied to Steve1's Saves",
+          "what": "the save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__frame_probe_check (4094267 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:13:20-08:00"
+        },
+        {
+          "revision": 3,
+          "reason": "interferer",
+          "evidence": "map condition WeatherController at map 1 (WorldObject_108); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__frame_probe_check (4093900 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:30-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 23,
-        "interferers": 18,
+        "total": 10,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
-          "downed": 3,
-          "needs": 4,
+          "downed": 0,
+          "needs": 9,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:12:03-08:00",
-        "sha256": "edfb0c3b686403b980bc73d0acc3127e3e4b65d8a63367b29ca1b1ab450b8bdb"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:12:03-08:00"
+        "at": "2026-12-15T12:35:30-08:00",
+        "sha256": "ebb19e9bbd633daf8d0b0959a5a7848e5c3290ec0de5414bde93bfa1c3c72d97"
       }
     },
     {
       "save": "SITTING_ExplosiveKnockback_7_frame_budget_and_probe__walk_frames_colony",
       "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\SITTING_ExplosiveKnockback_7_frame_budget_and_probe__walk_frames_colony.rws",
-      "sha256": "3b62540c366875a3f1f041b8c6166ab27b66fb2853704294e2d508836ccfe58f",
-      "bytes": 12191179,
+      "sha256": "1658f00760e18c8bd09f3cfbace94c35e5312a2e513cae8a313f1f926a03e144",
+      "bytes": 4396167,
       "game": "Steve1",
       "machine": "stevedesktop",
-      "build": "5b682af8523d",
-      "revision": 1,
+      "build": "b1272befceeb",
+      "revision": 2,
       "made": "2026-12-14T17:12:03-08:00",
-      "updated": "2026-12-14T17:12:03-08:00",
+      "updated": "2026-12-15T12:35:31-08:00",
       "kind": "sitting",
       "last_null": {
         "state": "UNRUN",
@@ -2899,7 +3449,7 @@
           "name": "walk_frames_colony",
           "place": "the scene walk_frames_colony, staged on this save's map",
           "landmark": "the camera the sitting save keeps, framed on its scene",
-          "revision": 1
+          "revision": 2
         }
       ],
       "changes": [
@@ -2910,36 +3460,39 @@
           "what": "the save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__walk_frames_colony (12191179 bytes) is adopted as standing",
           "who": "BENCH",
           "at": "2026-12-14T17:12:03-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "interferer",
+          "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114); then: restaged on the stage map RM_Stage_ExplosiveKnockback by proof/restage_keepers.py on Steve1 (2026-12-15 12:23-12:33 PST, run 1797318306, calm armed without its weather control): site census QUIET before staging, nothing foreign after, Verdict PASS",
+          "what": "the save SITTING_ExplosiveKnockback_7_frame_budget_and_probe__walk_frames_colony (4396167 bytes) was staged again",
+          "who": "BENCH",
+          "at": "2026-12-15T12:35:31-08:00"
         }
       ],
       "last_scan": {
         "state": "READ",
-        "total": 36,
-        "interferers": 18,
+        "total": 25,
+        "interferers": 0,
         "counts": {
-          "hostile": 3,
-          "raid": 1,
+          "hostile": 0,
+          "raid": 0,
           "manhunter": 0,
-          "predator": 5,
-          "wild_animal": 6,
+          "predator": 0,
+          "wild_animal": 0,
           "fire": 0,
-          "downed": 3,
-          "needs": 17,
+          "downed": 0,
+          "needs": 24,
           "mood": 0,
           "weather": 0,
           "condition": 0,
+          "offstage_condition": 0,
           "incident_pending": 0,
           "storyteller": 1,
           "pinned_cast": 0
         },
-        "at": "2026-12-14T17:12:04-08:00",
-        "sha256": "3b62540c366875a3f1f041b8c6166ab27b66fb2853704294e2d508836ccfe58f"
-      },
-      "pending": {
-        "reason": "interferer",
-        "evidence": "a lord of hostile Mechanoid (LordJob_SleepThenAssaultColony) at map 0 (WorldObject_114)",
-        "who": "save_scan",
-        "at": "2026-12-14T17:12:04-08:00"
+        "at": "2026-12-15T12:35:31-08:00",
+        "sha256": "1658f00760e18c8bd09f3cfbace94c35e5312a2e513cae8a313f1f926a03e144"
       }
     }
   ]

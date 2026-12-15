@@ -552,6 +552,15 @@ save: not a fingerprint, a def census, the plan, a scene's code, the shared harn
   takes the new bytes and the next revision, the pending mark is lifted, and the new quiet scan alone decides whether it
   stands (an interferer marks it pending again). It refuses a save with no pending reason, a missing file, and a file
   with the bytes on record. Test: `selftest_range_saves.py::test_restage_rebuilds_a_pending_sitting_save_for_its_reason_and_scans_it_again`.
+- **test_a_bay_declares_its_own_cast_inside_its_rect**: a scene save holds its scene's own cast (the fire its blast lit,
+  the enemy or creatures it stages). A bay may declare a cast, a list of {klass, why}. The quiet scan holds a finding of
+  a declared class inside that bay's rect: the finding is counted, names the declaration, and is no interferer. The same
+  class outside the rect, another class, a declaration with no why, or a bay with no rect excuses nothing.
+- **test_cast_declares_a_bays_own_cast_on_the_bytes_on_record_and_scans_again**: `range_saves.py cast <Mod> --save
+  --file --rect x,z,w,h --cast klass=why... --evidence` writes the rect and cast into the save's bay. It records the change
+  under the pending reason, then scans the bytes on record again, and that scan alone decides whether the save stands. It
+  refuses other bytes, a class outside fire, hostile, downed, manhunter, predator and wild_animal, a cast with no why, and
+  a save of several bays with no `--bay`.
 - **test_saves_lists_every_mod_under_development**: `python3 src/RimMandrake/Utils/range_saves.py saves` prints each mod
   under development (a live plan and a stage record that does not read passed) with its saves, or NONE and the REPAIR
   that makes one.

@@ -381,6 +381,44 @@ def restage(root, mod, file, game, evidence, who, native_path=None, scan=None):
     return record_scan(root, mod, native.stem, scan(native, bays=row['bays']))
 
 
+# The classes a bay may declare as its own cast: the ones save_scan places on a cell (a held class needs no declaration).
+CAST_CLASSES = ('fire', 'hostile', 'downed', 'manhunter', 'predator', 'wild_animal')
+
+
+def declare_cast(root, mod, save, file, rect, cast, evidence, who, bay=None, scan=None):
+    """A scene save holds its scene's own cast (the fire its blast lit, the enemy or creatures it stages): give its bay the
+    scene's rect and the cast, each class with its why, record the change under the pending reason (or bay_restaged),
+    and scan the bytes on record again; the scan alone decides whether it stands. `file` is a local copy whose sha must
+    be the manifest's."""
+    for c in cast or []:
+        if not isinstance(c, dict) or c.get('klass') not in CAST_CLASSES or not str(c.get('why') or '').strip():
+            raise SaveFault('a cast entry is {klass, why} with klass one of %s: %r' % (', '.join(CAST_CLASSES), c))
+    if not cast or len(rect or ()) != 4:
+        raise SaveFault('a cast declaration names a rect (x, z, w, h) and at least one class')
+    native = Path(file)
+    doc = read(root, mod)
+    row = entry(doc, save)
+    if row is None:
+        raise SaveFault('%s has no save %s in its manifest' % (mod, save))
+    if not native.is_file() or file_sha(native) != row.get('sha256'):
+        raise SaveFault('%s is not the bytes on record for %s: a cast is declared on the save that stands' % (native, save))
+    bays = row.get('bays') or []
+    named = [b for b in bays if bay is None or b.get('name') == bay]
+    if len(named) != 1:
+        raise SaveFault('%s has %d bay(s) matching %r: name one with --bay' % (save, len(named), bay))
+    named[0].update(rect=[int(v) for v in rect], cast=[dict(klass=c['klass'], why=str(c['why'])) for c in cast])
+    pending = row.pop('pending', None) or {}
+    change(row, pending.get('reason') or 'bay_restaged',
+           '%s; then: %s' % (pending['evidence'], evidence) if pending.get('evidence') else evidence,
+           'bay %s declares its own cast %s in rect %s' % (named[0]['name'], ', '.join(c['klass'] for c in cast),
+                                                         named[0]['rect']), who)
+    write(root, mod, doc)
+    if scan is None:
+        import save_scan
+        scan = save_scan.scan
+    return record_scan(root, mod, save, scan(native, bays=row['bays']))
+
+
 def under_development(root):
     """-> the mods under development: a live plan, and a stage record whose stage is not passed (nightly_scope's reading
     of a passed version)."""
@@ -565,6 +603,15 @@ def main(argv=None):
     rst.add_argument('--evidence', required=True)
     rst.add_argument('--native', help="the save's path on its game's machine, when --file is a local copy of it")
     rst.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH')
+    cs = sub.add_parser('cast', help="declare a bay's own cast (class=why) inside its rect, then scan the bytes on record")
+    cs.add_argument('mod')
+    cs.add_argument('--save', required=True)
+    cs.add_argument('--file', required=True, help='the save on record, or a local copy of it (its sha is checked)')
+    cs.add_argument('--rect', required=True, help='x,z,w,h of the scene in the bay')
+    cs.add_argument('--cast', action='append', required=True, help='klass=why, once per class')
+    cs.add_argument('--bay')
+    cs.add_argument('--evidence', required=True)
+    cs.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH')
     rs = sub.add_parser('reason')
     rs.add_argument('mod')
     rs.add_argument('--save', required=True)
@@ -596,6 +643,14 @@ def main(argv=None):
             print('RESTAGED %s rev %s: scan %s, %s interferer(s)%s' % (
                 row['save'], row['revision'], scan.get('state'), scan.get('interferers'),
                 '; PENDING ' + row['pending']['reason'] if row.get('pending') else '; it stands'))
+            return 0 if not row.get('pending') else 1
+        if a.cmd == 'cast':
+            cast = [dict(zip(('klass', 'why'), c.split('=', 1))) for c in a.cast]
+            row = declare_cast(ROOT, a.mod, a.save, a.file, [int(v) for v in a.rect.split(',')], cast, a.evidence, a.who,
+                               bay=a.bay)
+            scan = row.get('last_scan') or {}
+            print('CAST %s: scan %s, %s interferer(s)%s' % (row['save'], scan.get('state'), scan.get('interferers'),
+                  '; PENDING ' + row['pending']['reason'] if row.get('pending') else '; it stands'))
             return 0 if not row.get('pending') else 1
         if a.cmd == 'adopt-sitting':
             print('\n'.join(adopt_sitting(ROOT, a.mod, a.game, a.why, a.who)) or 'NONE: no SITTING_%s_ save in %s' % (a.mod, a.game))
