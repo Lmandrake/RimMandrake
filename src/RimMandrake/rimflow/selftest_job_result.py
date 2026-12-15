@@ -209,6 +209,9 @@ def t_end_step_never_refuses_on_template():
                 {"outcome": "done", "state": "whole_returned", "result_path": str(malformed)},
                 {}, NOW, path=log,
             )
+            form = ended["handoff"].get("result_form", "")
+            check(form.startswith("RESULT FORM: ") and "fault" in form and "MALFORMED STATUS" in form,
+                  f"whole_jobs.record_end missed the malformed status: {form!r}")
             recs = [r for r in HR.state(HR.read_events(journal)).values()
                     if r.get("about") == "run:rm-codex-job-badtpl"]
             check(len(recs) == 1, f"whole_jobs.record_end refused malformed template: {recs}")
@@ -218,12 +221,14 @@ def t_end_step_never_refuses_on_template():
                       f"whole_jobs.record_end evidence mismatch: {parsed!r}")
 
             # whole_jobs.record_end on complete template
-            WJ.record_end(
+            good_end = WJ.record_end(
                 ITEM,
                 {"unit": "rm-codex-job-goodtpl", "host": WJ.ARCH, "request": {"provider": "codex"}},
                 {"outcome": "done", "state": "whole_returned", "result_path": str(good)},
                 {}, NOW, path=log,
             )
+            good_form = good_end["handoff"].get("result_form", "")
+            check(good_form.startswith("RESULT FORM: OK ("), f"complete whole-job result: {good_form!r}")
             good_recs = [r for r in HR.state(HR.read_events(journal)).values()
                          if r.get("about") == "run:rm-codex-job-goodtpl"]
             check(len(good_recs) == 1, f"whole_jobs.record_end missing good record: {good_recs}")
@@ -533,7 +538,9 @@ def t_end_step_checks_the_result_form():
     says the reading in one line that refuses nothing (a planted fault reads red, a complete result reads OK)."""
     import job_result as JR
     good_text = "\n".join(BASE_LINES) + "\n"
-    ok = JR.end_reading(result_text=good_text)
+    with patch.object(JR, "_fetch") as fetch:
+        ok = JR.end_reading(result_text=good_text)
+        fetch.assert_not_called()
     check(ok.startswith("RESULT FORM: OK ("), f"a complete result reads OK at the end step ({ok})")
     bad = JR.end_reading(result_text=good_text.replace("STATUS: DONE", "STATUS: FINISHED"))
     check(bad.startswith("RESULT FORM: 1 fault (") and "MALFORMED STATUS" in bad and "job_result.py check" in bad,

@@ -64,8 +64,9 @@ def main():
     check("a rewritten clause keeping its numbers and controls is replace",
           classes(RC.diffguard(OLD, new, owner_bars=BARS)) == {"wall_stop": "replace"})
     new = dict(OLD, throw_range=OLD["throw_range"] + "; at least 2 trials")
-    check("a new clause or added bound is tighten",
-          classes(RC.diffguard(OLD, dict(new, extra="the steel stack keeps its count")))["extra"] == "tighten")
+    g = RC.diffguard(OLD, dict(new, extra="the steel stack keeps its count"))
+    check("a new clause and an added bound both tighten",
+          classes(g) == {"throw_range": "tighten", "extra": "tighten"}, g)
     sway = {"sway": "the wire sways in wind of 5 m/s or more, seen in two captures"}
     g = RC.diffguard(sway, {"sway": "the wire sways, seen in two captures"})
     check("a trailing bound dropped ('5 m/s or more') is loosen, refused without a card or second read",
