@@ -198,7 +198,10 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertTrue(RM_EmberKernel.IgnitionChance(heat, 1.0) < 0.01, "a hearth spark rarely lights what it lands on");
                 TestRunner.AssertTrue(landed.Count > 0, "calm sparks settle");
                 foreach (EmberLanding ev in landed)
-                    TestRunner.AssertTrue(Math.Abs(ev.Target.X - hearth.X) <= 1 && Math.Abs(ev.Target.Y - hearth.Y) <= 1, "calm sparks settle beside the hearth");
+                {
+                    TestRunner.AssertTrue(Math.Abs(ev.Target.X - hearth.X) <= 1 && Math.Abs(ev.Target.Y - hearth.Y) <= 1, "calm sparks end beside the hearth");
+                    TestRunner.AssertTrue(!ev.TouchedDown, "calm sparks wink out in the air: none touches down");
+                }
                 var gale = new RM_EmberKernel(77UL);
                 double far = 0;
                 for (int tk = 60; tk <= 600; tk += 10)

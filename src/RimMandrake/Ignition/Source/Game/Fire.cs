@@ -15,6 +15,11 @@ namespace RimMandrake.Ignition
 
         internal RM_FireEdgeKernel fireEdge;
         internal RM_EmberKernel embers;
+        /// <summary>The drawn embers (RM_EmberShow: his approved look). Draw only and not saved: after a load it starts empty
+        /// and fills from the next step.</summary>
+        internal readonly RM_EmberShow emberShow = new RM_EmberShow();
+        private long lastShownSerial = -1;
+        private readonly List<Fire> thingFires = new List<Fire>();
         private readonly List<int> fireNowCells = new List<int>();
         private readonly List<int> emberOverCells = new List<int>();
         private Dictionary<int, string> burnCause = new Dictionary<int, string>();
@@ -207,6 +212,7 @@ namespace RimMandrake.Ignition
 
             List<Thing> fires = map.listerThings.ThingsOfDef(ThingDefOf.Fire);
             var standing = new HashSet<Cell2>();
+            thingFires.Clear();
             for (int k = 0; k < fires.Count; k++)
             {
                 var f = (Fire)fires[k];
@@ -218,13 +224,15 @@ namespace RimMandrake.Ignition
                 if (f.parent == null && litTick[i] < 0) litTick[i] = t;
                 if (f.parent != null)
                 {
-                    if (S.MovingFireEnabled) LaunchAttachedEmbers(f, t);
+                    if (S.EmbersOn) LaunchAttachedEmbers(f, t);
                     continue;
                 }
                 standing.Add(C2(pos));
                 // adopt a fire the front does not know (a placed fire, a vanilla ignition, a lightning strike)
                 if (S.MovingFireEnabled && !fireEdge.Fires.ContainsKey(C2(pos)))
                     fireEdge.Light(gameMap, C2(pos), t, WeatherWind, 0.1, "vanilla", "unknown", OnKernelIgnited);
+                // a fire the front cannot hold (burning furniture or items on ground that is not fuel) still throws embers
+                if (!fireEdge.Fires.ContainsKey(C2(pos))) thingFires.Add(f);
             }
 
             WindSample wind = WeatherWind;
@@ -270,6 +278,8 @@ namespace RimMandrake.Ignition
                     burnActor.TryGetValue(si, out string ba) ? ba : "unknown");
             });
             EmitHearths(t);
+            EmitThingFires(t);
+            PopFront(t);
             TickEmbers(t, before, wind);
             TickFireWeather(t);
             frontCellCount = fireEdge.Fires.Count;
@@ -279,6 +289,7 @@ namespace RimMandrake.Ignition
         {
             embers.Step(gameMap, fireEdge, t, before, now, S, onLanding: landing =>
             {
+                emberShow.Landed(landing, t);
                 Cell2 tg = landing.Target;
                 if (!gameMap.InBounds(tg)) return;
                 int i = Idx(tg.X, tg.Y);
@@ -303,13 +314,16 @@ namespace RimMandrake.Ignition
                     IntVec3 c = IV(tg);
                     if (c.GetFirstThing(map, ThingDefOf.Fire) == null)
                     {
+                        // the catch: a young flame on the touchdown spot that grows (vanilla Fire grows its size)
                         Fire f = (Fire)ThingMaker.MakeThing(ThingDefOf.Fire);
-                        f.fireSize = 0.25f;
+                        f.fireSize = YoungFlameSize;
                         GenSpawn.Spawn(f, c, map, Rot4.North);
                     }
                 }
             }, localWind: (lx, lz) => WindAt(new IntVec3((int)Math.Round(lx), 0, (int)Math.Round(lz))),
-            loftAt: c => gameMap.InBounds(c) ? loft[Idx(c.X, c.Y)] : 0.0);
+            loftAt: c => gameMap.InBounds(c) ? loft[Idx(c.X, c.Y)] : 0.0,
+            shelteredAt: c => ShelteredAt(IV(c)));
+            ShowNewFlights();
             // counts, the flights aloft over each cell, and their drift
             for (int k = 0; k < emberOverCells.Count; k++)
             {
@@ -348,19 +362,49 @@ namespace RimMandrake.Ignition
 
         private static List<ThingDef> hearthDefs;
 
-        /// <summary>Every def whose building shows a contained flame (CompFireOverlay): a campfire, a fueled stove, a
-        /// torch. Read once from the loaded defs.</summary>
+        /// <summary>The flame size of a spot fire an ember lit: a young flame that grows (the catch of his approved look).</summary>
+        public const float YoungFlameSize = 0.1f;
+
+        /// <summary>The drawn trickle and log pops of a campfire (ember_mockup.py: 12 a second in all with the kernel's own
+        /// sparks, and a pop of 4 to 8 about every 0.6 s), scaled for a smaller flame by its heat output against a campfire's
+        /// 21/s (never under ShowMinScale); a burning pawn and a burning thing the front cannot hold throw fewer.</summary>
+        public const double HearthTricklePerSecond = 8.5, HearthPopsPerSecond = 1.6, ShowMinScale = 0.3;
+        public const double AttachedTricklePerSecond = 5.0, AttachedPopsPerSecond = 0.8;
+        public const double ThingTricklePerSecond = 3.0, ThingPopsPerSecond = 0.4;
+        /// <summary>A burning tree, brush or wooden wall pops now and then (wood cracks); grass does not.</summary>
+        public const double WoodPopsPerSecond = 0.25;
+
+        /// <summary>Every def whose building shows a flame of its own and throws embers by his rulings
+        /// (RM_EmberSources.HearthThrows: a campfire, a torch, a brazier, a darktorch, a pyre, an effigy; never a stove or a
+        /// fireplace). Read once from the loaded defs.</summary>
         private static List<ThingDef> HearthDefs()
         {
             if (hearthDefs != null) return hearthDefs;
             hearthDefs = new List<ThingDef>();
             foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
-                if (d.HasComp(typeof(CompFireOverlay))) hearthDefs.Add(d);
+            {
+                if (d.comps == null) continue;
+                foreach (CompProperties c in d.comps)
+                    if (c.compClass != null && RM_EmberSources.HearthThrows(d.defName, d.label, c.compClass.Name)) { hearthDefs.Add(d); break; }
+            }
             return hearthDefs;
         }
 
-        /// <summary>A lit hearth is a fire too: it launches sparks (the kernel's steady-source draw at the hearth's heat).
-        /// Lit = fuel left (CompRefuelable) and switched on (CompFlickable), where the building has those comps.</summary>
+        /// <summary>A closed roofed room holds the cell: its embers take no map wind (his ruling, 10:57 AM PST 2026-12-15).
+        /// Outdoors, under an open roof or in a room open to the outside (vanilla's own test: UsesOutdoorTemperature) the
+        /// wind takes them.</summary>
+        public bool ShelteredAt(IntVec3 c)
+        {
+            if (!c.InBounds(map) || !c.Roofed(map)) return false;
+            Room room = c.GetRoom(map);
+            return room != null && !room.UsesOutdoorTemperature && !room.TouchesMapEdge;
+        }
+
+        private Vec2 AirAt(IntVec3 c, bool sheltered) => RM_EmberShow.AirOf(WindAt(c), sheltered);
+
+        /// <summary>A lit hearth is a fire too: it launches sparks (the kernel's steady-source draw at the hearth's heat) and
+        /// the show adds its trickle and log pops. Lit = fuel left (CompRefuelable) and switched on (CompFlickable), where the
+        /// building has those comps; a ritual fire (pyre, effigy) burns while its ritual burns it.</summary>
         private void EmitHearths(int t)
         {
             List<ThingDef> defs = HearthDefs();
@@ -370,13 +414,79 @@ namespace RimMandrake.Ignition
                 for (int k = 0; k < things.Count; k++)
                 {
                     Thing h = things[k];
-                    if (!h.Spawned || !IsLitHearth(h)) continue;
+                    if (!h.Spawned || !IsEmberHearthLit(h)) continue;
                     var push = h.def.GetCompProperties<CompProperties_HeatPusher>();
-                    double heat = RM_EmberKernel.HearthHeat(push != null ? push.heatPerSecond : 21f);
-                    embers.EmitSteady(t, C2(h.Position), heat, WindAt(h.Position).Strength, S.MovingFireEnabled, "hearth", h.ThingID,
-                        FireStepTicks, RM_EmberKernel.HearthSparkRate);
+                    float perSecond = push != null ? push.heatPerSecond : 21f;
+                    double heat = RM_EmberKernel.HearthHeat(perSecond);
+                    bool sheltered = ShelteredAt(h.Position);
+                    embers.EmitSteady(t, C2(h.Position), heat, WindAt(h.Position).Strength, S.EmbersOn, "hearth", h.ThingID,
+                        FireStepTicks, RM_EmberKernel.HearthSparkRate, sheltered);
+                    if (!S.EmbersOn) continue;
+                    double scale = Math.Max(ShowMinScale, Math.Min(1.0, perSecond / 21.0));
+                    UnityEngine.Vector3 at = h.TrueCenter();
+                    Vec2 air = AirAt(h.Position, sheltered);
+                    emberShow.Trickle(t, FireStepTicks, at.x, at.z, HearthTricklePerSecond * scale * (1.0 + 0.055 * WindAt(h.Position).Strength), air);
+                    emberShow.Pops(t, FireStepTicks, at.x, at.z, HearthPopsPerSecond * scale, air);
                 }
             }
+        }
+
+        /// <summary>A building that throws embers is burning now: a ritual fire while its ritual burns it, any other while
+        /// lit (IsLitHearth).</summary>
+        public static bool IsEmberHearthLit(Thing h)
+        {
+            var ritual = h.TryGetComp<CompRitualFireOverlay>();
+            if (ritual != null)
+            {
+                LordJob_Ritual job = h.TargetOfRitual();
+                return job != null && job.Progress >= ritual.Props.minRitualProgress;
+            }
+            return IsLitHearth(h);
+        }
+
+        /// <summary>A vanilla fire the front cannot hold (burning furniture, items, a corpse on ground that is not fuel) throws
+        /// embers at its own size, as a steady source.</summary>
+        private void EmitThingFires(int t)
+        {
+            if (!S.EmbersOn) return;
+            for (int k = 0; k < thingFires.Count; k++)
+            {
+                Fire f = thingFires[k];
+                if (!f.Spawned) continue;
+                IntVec3 pos = f.Position;
+                bool sheltered = ShelteredAt(pos);
+                double heat = 0.5 + 0.5 * f.fireSize;
+                embers.EmitSteady(t, C2(pos), heat, WindAt(pos).Strength, true, "vanilla", "unknown", FireStepTicks, 1.0, sheltered);
+                Vec2 air = AirAt(pos, sheltered);
+                emberShow.Trickle(t, FireStepTicks, pos.x + 0.5, pos.z + 0.5, ThingTricklePerSecond, air);
+                emberShow.Pops(t, FireStepTicks, pos.x + 0.5, pos.z + 0.5, ThingPopsPerSecond, air);
+            }
+        }
+
+        /// <summary>The log pops of the front's wood: a burning tree, brush or wooden wall cracks and throws 4 to 8 embers now
+        /// and then (draw only).</summary>
+        private void PopFront(int t)
+        {
+            if (!S.EmbersOn) return;
+            foreach (KeyValuePair<Cell2, BurnRecord> kv in fireEdge.Fires)
+            {
+                if (kv.Value.Fuel != FuelKind.Wood && kv.Value.Fuel != FuelKind.Brush) continue;
+                IntVec3 c = IV(kv.Key);
+                emberShow.Pops(t, FireStepTicks, c.x + 0.5, c.z + 0.5, WoodPopsPerSecond, AirAt(c, ShelteredAt(c)));
+            }
+        }
+
+        /// <summary>Hands the show every kernel flight it has not seen (after the Step that decided its kind).</summary>
+        private void ShowNewFlights()
+        {
+            long max = lastShownSerial;
+            foreach (EmberFlight fl in embers.Flights.Values)
+            {
+                if (fl.Serial <= lastShownSerial) continue;
+                if (fl.Serial > max) max = fl.Serial;
+                if (S.EmbersOn) emberShow.SeeFlight(fl, AirAt(IV(fl.Source), fl.Sheltered), embers, c => fireEdge.IsAvailable(gameMap, c));
+            }
+            lastShownSerial = max;
         }
 
         public static bool IsLitHearth(Thing h)
@@ -388,13 +498,20 @@ namespace RimMandrake.Ignition
             return true;
         }
 
-        /// <summary>A fire attached to a thing (a burning pawn) launches embers from where it stands.</summary>
+        /// <summary>A fire attached to a thing (a burning pawn) launches embers from where it stands, and the show adds its
+        /// trickle and pops at the pawn's drawn place.</summary>
         private void LaunchAttachedEmbers(Fire f, int t)
         {
-            if (t % IgnitionMath.TicksPerSecond != 0 || !f.parent.Spawned) return;
+            if (!f.parent.Spawned) return;
             IntVec3 pos = f.parent.Position;
+            bool sheltered = ShelteredAt(pos);
+            UnityEngine.Vector3 at = f.parent.DrawPos;
+            Vec2 air = AirAt(pos, sheltered);
+            emberShow.Trickle(t, FireStepTicks, at.x, at.z, AttachedTricklePerSecond, air);
+            emberShow.Pops(t, FireStepTicks, at.x, at.z, AttachedPopsPerSecond, air);
+            if (t % IgnitionMath.TicksPerSecond != 0) return;
             double heat = 0.6 + f.fireSize;
-            embers.Launch(t, C2(pos), heat, "attached", f.parent.ThingID);
+            embers.Launch(t, C2(pos), heat, "attached", f.parent.ThingID, 0.0, sheltered);
             emberLaunchedAttached++;
         }
 

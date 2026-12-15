@@ -48,6 +48,7 @@ namespace RimMandrake.Ignition.SelfTest
             if (Run("wind")) KernelTests.RunWindSuite(runner, caseDir);
             if (Run("fire_edge")) KernelTests.RunFireEdgeSuite(runner, caseDir);
             if (Run("embers")) KernelTests.RunEmberSuite(runner, caseDir);
+            if (Run("embers") || Run("ember_look")) EmberLookTests.Run(runner);
             if (Run("plumes")) KernelTests.RunPlumeSuite(runner, caseDir);
             if (Run("rooms")) KernelTests.RunRoomExchangeSuite(runner, caseDir);
             if (Run("contracts")) KernelTests.RunContractsSuite(runner);

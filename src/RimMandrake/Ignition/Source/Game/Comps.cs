@@ -190,40 +190,47 @@ namespace RimMandrake.Ignition
     [StaticConstructorOnStartup]
     public static class RM_IgnitionDraw
     {
-        /// <summary>Every ember aloft on the current map, drawn each frame from the live flights (plan.md §Embers: "Pool draw
-        /// data and batch visible flight instances. Flight, draw and landing share identity"). Each flight draws as a small
-        /// hot ember (RM_EmberLook.Of: a warm glow that flickers and cools from orange to deep red) with a faint, warm, short
-        /// trail along the path it flew. The drawn point moves every frame: the tick is fractional (DrawTick) and the kernel
-        /// carries the last step's drift between its steps (RM_EmberKernel.DrawPositionOf). The user's look of 2026-12-15:
-        /// "jerky little glowing dots with white tails that lurch and stutter forward".</summary>
-        public static void EmberGlow(Map map, RM_EmberKernel embers, double tick)
+        /// <summary>Every ember on the current map, drawn each frame in the look he approved (11:00 AM PST 2026-12-15:
+        /// "Those are superb!"; specification src/RimMandrake/Ignition/ember_mockup.py; RM_EmberShow makes the pieces): an
+        /// orange body with a yellow-white core and a soft glow, a streak along the last tenth of a second of its path, a pale
+        /// smoke trail on most, a glow on the ground where one touched down and a flare where it lit. The tick is fractional
+        /// (DrawTick), so every piece moves every frame. Glowing pieces draw after the light (darkness does not dim them);
+        /// the smoke is lit like smoke.</summary>
+        public static void EmberGlow(Map map, RM_EmberKernel embers, RM_EmberShow show, double tick)
         {
-            if (embers == null || embers.Flights.Count == 0) return;
-            CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(2);
-            for (int k = 0; k < Pictures; k++) glowMatrices[k].Clear();
-            foreach (EmberFlight fl in embers.Flights.Values)
+            if (show == null) return;
+            pieces.Clear();
+            show.Frame(embers, tick, pieces);
+            if (pieces.Count == 0) return;
+            CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(3);
+            for (int n = 0; n < pieces.Count; n++)
             {
-                EmberSprite s = RM_EmberLook.Of(embers, fl, tick);
-                if (!s.Visible || !view.Contains(new IntVec3((int)s.X, 0, (int)s.Z))) continue;
-                int level = Level(s.Glow);
-                var head = new Vector3((float)s.X, 0f, (float)s.Z);
-                var trail = new Vector3((float)s.TrailX, 0f, (float)s.TrailZ);
-                if ((head - trail).sqrMagnitude > 0.0004f)
-                    AddStreak(glowMatrices[TailPicture], level, trail, head, (float)s.Size * 0.7f, TailAlt);
-                float halo = (float)s.Size * HaloScale;
-                glowMatrices[HaloPicture].Add(new Drawn(level, Matrix4x4.TRS(new Vector3(head.x, HaloAlt, head.z), Quaternion.identity,
-                    new Vector3(halo, 1f, halo))));
-                glowMatrices[HeadPicture].Add(new Drawn(level, Matrix4x4.TRS(new Vector3(head.x, HeadAlt, head.z), Quaternion.identity,
-                    new Vector3((float)s.Size, 1f, (float)s.Size))));
-            }
-            // One DrawMesh for each piece, as vanilla draws a mote: an instanced draw of a mote shader showed each ember red
-            // and green (live look, Steve2, 2026-12-12).
-            for (int k = 0; k < Pictures; k++)
-            {
-                List<Drawn> all = glowMatrices[k];
-                for (int n = 0; n < all.Count; n++) Graphics.DrawMesh(MeshPool.plane10, all[n].Matrix, EmberMat[k][all[n].Level], 0);
+                EmberPiece p = pieces[n];
+                if (p.Alpha <= 0.004 || !view.Contains(new IntVec3((int)p.X, 0, (int)p.Z))) continue;
+                Material mat = MaterialFor(p);
+                float alt = Alt[(int)p.Kind];
+                Matrix4x4 m;
+                if (p.Kind == EmberPieceKind.Streak || p.Kind == EmberPieceKind.Smoke)
+                {
+                    float dx = (float)(p.X - p.X2), dz = (float)(p.Z - p.Z2);
+                    float len = Mathf.Sqrt(dx * dx + dz * dz);
+                    if (len < 0.001f) continue;
+                    // a smoke segment is a soft blob from tail to head, its ends rounded by its width
+                    float length = p.Kind == EmberPieceKind.Smoke ? len + (float)p.Width : len;
+                    float angle = Mathf.Atan2(-dz, dx) * Mathf.Rad2Deg;
+                    var centre = new Vector3((float)(p.X + p.X2) * 0.5f, alt, (float)(p.Z + p.Z2) * 0.5f);
+                    m = Matrix4x4.TRS(centre, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(length, 1f, (float)p.Width));
+                }
+                else
+                {
+                    float w = (float)p.Width;
+                    m = Matrix4x4.TRS(new Vector3((float)p.X, alt, (float)p.Z), Quaternion.identity, new Vector3(w, 1f, w));
+                }
+                Graphics.DrawMesh(MeshPool.plane10, m, mat, 0);
             }
         }
+
+        private static readonly List<EmberPiece> pieces = new List<EmberPiece>();
 
         /// <summary>The fractional game tick of this frame: the whole tick plus the share of the next tick the tick manager
         /// has already run through in real time (TickManager.realTimeToTickThrough lies in (-time per tick, 0] after its
@@ -237,66 +244,108 @@ namespace RimMandrake.Ignition
             return tm.TicksGame + drawTickShare;
         }
 
-        private static int Level(double glow) => Mathf.Clamp((int)Math.Round(glow * (Levels - 1)), 0, Levels - 1);
+        /// <summary>Opacity steps of a piece's material (and of its colour for a body, which cools from hot to deep
+        /// orange): enough that a fading ember never steps visibly.</summary>
+        private const int AlphaLevels = 32, ColourLevels = 8;
+        private static readonly Dictionary<int, Material> mats = new Dictionary<int, Material>();
 
-        /// <summary>A streak picture from <paramref name="tail"/> to <paramref name="head"/>: the picture's bright right end
-        /// sits at the head, its length is the distance flown (never under <paramref name="minLength"/>; a flight that has
-        /// not moved streaks straight down, as a rising spark's tail hangs below it).</summary>
-        private static void AddStreak(List<Drawn> into, int level, Vector3 tail, Vector3 head, float width, float alt)
+        private static Material MaterialFor(EmberPiece p)
         {
-            float dx = head.x - tail.x, dz = head.z - tail.z;
-            float len = Mathf.Sqrt(dx * dx + dz * dz);
-            float length = Mathf.Max(len, TailMinLength);
-            if (len < 0.001f) { dx = 0f; dz = 1f; len = 1f; }
-            float angle = Mathf.Atan2(-dz, dx) * Mathf.Rad2Deg;
-            Vector3 centre = head - new Vector3(dx / len, 0f, dz / len) * (length * 0.5f);
-            centre.y = alt;
-            into.Add(new Drawn(level, Matrix4x4.TRS(centre, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(length, 1f, width))));
+            int a = Mathf.Clamp(Mathf.RoundToInt((float)p.Alpha * (AlphaLevels - 1)), 0, AlphaLevels - 1);
+            // a body's colour runs from its cool orange (red 240) to its hot orange (red 255): its colour step
+            int c = p.Kind == EmberPieceKind.Body || p.Kind == EmberPieceKind.Streak || p.Kind == EmberPieceKind.GroundBody
+                ? Mathf.Clamp(Mathf.RoundToInt((float)((p.R * 255.0 - 240.0) / 15.0) * (ColourLevels - 1)), 0, ColourLevels - 1) : 0;
+            int key = ((int)p.Kind * ColourLevels + c) * AlphaLevels + a;
+            if (mats.TryGetValue(key, out Material mat)) return mat;
+            float alpha = a / (float)(AlphaLevels - 1);
+            Color colour;
+            Shader shader;
+            Texture2D tex = p.Kind == EmberPieceKind.Streak ? StreakTex : DotTex;
+            if (p.Kind == EmberPieceKind.Halo || p.Kind == EmberPieceKind.GroundHalo || p.Kind == EmberPieceKind.Flare)
+            {
+                // additive light: the colour times the amount (the mock-up's HALO * amount added to the ground)
+                shader = ShaderDatabase.MoteGlow;
+                colour = new Color((float)p.R * alpha, (float)p.G * alpha, (float)p.B * alpha, alpha);
+            }
+            else if (p.Kind == EmberPieceKind.Smoke)
+            {
+                shader = ShaderDatabase.Transparent;
+                colour = new Color((float)p.R, (float)p.G, (float)p.B, alpha);
+            }
+            else
+            {
+                shader = ShaderDatabase.TransparentPostLight;
+                double r = p.Kind == EmberPieceKind.Core || p.Kind == EmberPieceKind.GroundCore ? p.R : (240.0 + 15.0 * c / (ColourLevels - 1)) / 255.0;
+                double g = p.Kind == EmberPieceKind.Core || p.Kind == EmberPieceKind.GroundCore ? p.G : (105.0 + 45.0 * c / (ColourLevels - 1)) / 255.0;
+                double b = p.Kind == EmberPieceKind.Core || p.Kind == EmberPieceKind.GroundCore ? p.B : (18.0 + 12.0 * c / (ColourLevels - 1)) / 255.0;
+                colour = new Color((float)r, (float)g, (float)b, alpha);
+            }
+            mat = MaterialPool.MatFrom(new MaterialRequest(tex, shader, colour));
+            mats[key] = mat;
+            return mat;
         }
 
-        private struct Drawn
+        /// <summary>Altitude of each piece kind (EmberPieceKind order): smoke lowest, then the streak, the glow, the body and
+        /// the core on top; ground pieces just above the ground layer of motes.</summary>
+        private static readonly float[] Alt =
         {
-            public readonly int Level;
-            public readonly Matrix4x4 Matrix;
-            public Drawn(int level, Matrix4x4 matrix) { Level = level; Matrix = matrix; }
-        }
-
-        private const float TailMinLength = 0.06f;
-        private const int TailPicture = 0, HaloPicture = 1, HeadPicture = 2, Pictures = 3;
-        /// <summary>The halo: the head's picture at HaloScale times its width and HaloShare of its opacity, a soft warm glow
-        /// around the ember.</summary>
-        private const float HaloScale = 2.6f, HaloShare = 0.22f;
-        /// <summary>How many tints of the glow ramp have a material (RM_EmberLook.Colour at Glow = level / (Levels - 1)).</summary>
-        private const int Levels = 24;
-        /// <summary>The trail's brightness and opacity against the head's: faint.</summary>
-        private const float TrailShare = 0.45f;
-        private static readonly float TailAlt = AltitudeLayer.MoteOverhead.AltitudeFor() + 0.01f;
-        private static readonly float HaloAlt = AltitudeLayer.MoteOverhead.AltitudeFor() + 0.015f;
-        private static readonly float HeadAlt = AltitudeLayer.MoteOverhead.AltitudeFor() + 0.02f;
-        private static readonly List<Drawn>[] glowMatrices = { new List<Drawn>(), new List<Drawn>(), new List<Drawn>() };
-        private static float drawTickShare;
-        private static readonly AccessTools.FieldRef<TickManager, float> RealTimeToTickThrough = RealTimeField();
-        /// <summary>The pictures of an ember (trail, halo, head) (Textures/Things/Mote/, make_ember_textures.py), each tinted along the glow
-        /// ramp, on the post-light alpha shader: the tint is what shows (the old additive glow shader summed a white-yellow
-        /// core over bright sand into white), and darkness does not dim an ember. Clamped so bilinear filtering never wraps
-        /// bright pixels.</summary>
-        private static readonly Material[][] EmberMat =
-        {
-            Tints("Things/Mote/RM_EmberStreak", TrailShare), Tints("Things/Mote/RM_EmberHead", HaloShare), Tints("Things/Mote/RM_EmberHead", 1f),
+            AltitudeLayer.MoteOverhead.AltitudeFor() + 0.005f,   // Smoke
+            AltitudeLayer.MoteOverhead.AltitudeFor() + 0.010f,   // Streak
+            AltitudeLayer.MoteOverhead.AltitudeFor() + 0.015f,   // Halo
+            AltitudeLayer.MoteOverhead.AltitudeFor() + 0.020f,   // Body
+            AltitudeLayer.MoteOverhead.AltitudeFor() + 0.025f,   // Core
+            AltitudeLayer.MoteLow.AltitudeFor() + 0.005f,        // GroundHalo
+            AltitudeLayer.MoteLow.AltitudeFor() + 0.010f,        // GroundBody
+            AltitudeLayer.MoteLow.AltitudeFor() + 0.015f,        // GroundCore
+            AltitudeLayer.MoteOverhead.AltitudeFor() + 0.012f,   // Flare
         };
 
-        private static Material[] Tints(string path, float share)
+        /// <summary>The two pictures, made at startup (no art file): a white round gaussian dot whose opacity reaches zero at
+        /// its edge (3 sigma), and a white streak, a gaussian across its width whose opacity rises from its tail (left) to
+        /// its head (right). The tint gives every colour.</summary>
+        private static readonly Texture2D DotTex = MakeDot(64);
+        private static readonly Texture2D StreakTex = MakeStreak(128, 32);
+
+        private static Texture2D MakeDot(int n)
         {
-            var mats = new Material[Levels];
-            for (int i = 0; i < Levels; i++)
-            {
-                double glow = i / (double)(Levels - 1);
-                RM_EmberLook.Colour(glow, out double r, out double g, out double b);
-                float a = Mathf.Clamp01((float)glow * 1.8f) * share;
-                mats[i] = MaterialPool.MatFrom(path, ShaderDatabase.TransparentPostLight, new Color((float)r, (float)g, (float)b, a));
-            }
-            return mats;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            float c = (n - 1) / 2f, sigma = n / 6f;
+            var px = new Color[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float d2 = (x - c) * (x - c) + (y - c) * (y - c);
+                    float a = Mathf.Exp(-d2 / (2f * sigma * sigma));
+                    if (a < 0.012f) a = 0f;
+                    px[y * n + x] = new Color(1f, 1f, 1f, a);
+                }
+            tex.SetPixels(px);
+            tex.Apply(false, true);
+            return tex;
         }
+
+        private static Texture2D MakeStreak(int w, int h)
+        {
+            var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            float c = (h - 1) / 2f, sigma = h / 6f;
+            var px = new Color[w * h];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float q = x / (float)(w - 1);                    // 0 tail .. 1 head
+                    float along = (0.15f + 0.85f * q * q) * Mathf.Clamp01((1f - q) * 12f + 0.35f);
+                    float across = Mathf.Exp(-(y - c) * (y - c) / (2f * sigma * sigma));
+                    float a = along * across;
+                    if (a < 0.012f || x == 0 || x == w - 1) a = 0f;
+                    px[y * w + x] = new Color(1f, 1f, 1f, a);
+                }
+            tex.SetPixels(px);
+            tex.Apply(false, true);
+            return tex;
+        }
+
+        private static float drawTickShare;
+        private static readonly AccessTools.FieldRef<TickManager, float> RealTimeToTickThrough = RealTimeField();
 
         private static AccessTools.FieldRef<TickManager, float> RealTimeField()
         {
@@ -306,13 +355,6 @@ namespace RimMandrake.Ignition
                 Log.Warning("[Ignition] embers draw on whole ticks: TickManager.realTimeToTickThrough not found (" + e.Message + ")");
                 return null;
             }
-        }
-
-        static RM_IgnitionDraw()
-        {
-            foreach (Material[] mats in EmberMat)
-                foreach (Material m in mats)
-                    if (m?.mainTexture != null) m.mainTexture.wrapMode = TextureWrapMode.Clamp;
         }
 
         /// <summary>A fire-weather column (placeholder art: rising dark smoke over the centre, sized by strength).</summary>

@@ -181,6 +181,7 @@ namespace RimMandrake.Ignition
         public int paintRebuilds, paintBlobVerts, paintFlowVerts;
         public float paintBlobMs, paintFlowMs;
         private object embers = null;
+        private object emberShow = null;
         private int ignitionTick, pocketsBuiltTick;
         private readonly RM_PlumeKernel plumes = new RM_PlumeKernel(), overheadPlumes = new RM_PlumeKernel(), underDeckPlumes = new RM_PlumeKernel();
         private readonly RM_RoomExchangeKernel rooms = new RM_RoomExchangeKernel();
@@ -270,7 +271,7 @@ namespace RimMandrake.Ignition
         public static double FrameFraction;
         public static readonly List<double> EmberTimes = new List<double>();
         public static double DrawTick() => Find.TickManager.TicksGame + FrameFraction;
-        public static void EmberGlow(Map map, object embers, double tick) => EmberTimes.Add(tick);
+        public static void EmberGlow(Map map, object embers, object show, double tick) => EmberTimes.Add(tick);
     }
     static class RM_IgnitionSettings
     {

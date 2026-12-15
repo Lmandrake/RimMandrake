@@ -890,3 +890,28 @@ Alone on the joint list (Ignition + Explosive Knockback + Baroque Biomes/Pyrelan
 - `sc_incoming_fire_upwind` (`incoming_fire_from_upwind`): PASS when `upwind_east_wind`, `blocked_upwind_waits`, `turned_wind_north_upwind` all PASS; FAIL if blocked upwind lights downwind fuel, warning target mismatches lit cell, or wind turn is ignored.
 
 
+
+## Ember look: bar `ember_look` (his look of 11:00 AM PST 2026-12-15; awaiting its lock)
+
+His words, 11:00 AM PST 2026-12-15 (S20261215T190049Z-2816): "As far as the animated embers outside yourself. Those are
+superb! I can't read any lighting or smoke in them in the surrounding area at all. Not clear if that's the gif or not. I
+would have expected the campfire to have a ring of light around it to some degree." The bar: in the game, embers look and
+move as the mock-ups he approved (`src/RimMandrake/Ignition/ember_mockup.py`), from the sources of his rulings of 9:54 AM
+and 10:57 AM PST 2026-12-15, and the campfire's light and smoke show around them. Not yet one of the 0.2.0 locked bars:
+the lock is `python3 src/RimMandrake/rimflow/maturation.py lock-bars Ignition --add ember_look --source OWNER:<tsn>` on his
+event or the Conductor window's act; until then no scenario of the tables above decides it.
+
+What it stages: on Ignition's `small_list.json`, a lit campfire on the Jawa sand with dry grass downwind, at day and at
+night, in calm and in a held wind (gust, then gale); a campfire in a closed roofed room under the same gale; a lit torch
+lamp, a lit brazier, a burning pawn, and a lit fueled stove beside them. Readings by `scene.py` reads of the map component
+(`emberShow.Touchdowns`, `emberShow.Count`, `emberLitTick`, `emberLandTick`) and captures; a fresh judge beside the game
+(`judge_beside.py`) gets the captures, his words and his reference picture.
+
+| row | PASS reading | FAIL reading |
+|---|---|---|
+| `calm_none_land` | 1200 ticks of true calm: the campfire's embers rise and wink out; `emberShow.Touchdowns` rises by 0 and no cell is ember-lit | a touchdown or an ember-lit cell in calm |
+| `wind_some_land` | 1800 ticks of held gust or gale with dry grass downwind: `emberShow.Touchdowns` rises by 1 or more, and fewer touchdowns than kernel flight ends (many wink out) | no touchdown while grass at risk lies downwind (UNDECIDED when no grass cell was at risk), or every flight touches down |
+| `landing_truthful` | every ember-lit grass cell has an ember touchdown no later than its lighting (`emberLandTick` <= `emberLitTick`) | an ember-lit cell with no touchdown before it |
+| `indoors_no_wind` | the closed room's campfire in the gale: every drawn ember stays within 1.6 cells of the fire across the wind and none touches down | an indoor ember drawn more than 1.6 cells downwind of its fire, or an indoor touchdown |
+| `sources_by_his_rulings` | the torch lamp, the brazier and the burning pawn each show drawn embers within 2 cells of them; the fueled stove shows none | a ruled source with no embers, or embers from the stove |
+| `judge_reads_the_look` | the fresh judge, given the captures, his words and his reference picture, finds glowing orange bits with a hot core and soft glow, a short streak, pale smoke on most, readable at day and at night against lit and unlit ground, and the campfire's ring of light and its smoke shown | the judge names a fault a player would notice and mind: green, dim red or white dots, a jump, embers lost at night or on the lit ground, or no light ring or smoke at the campfire |

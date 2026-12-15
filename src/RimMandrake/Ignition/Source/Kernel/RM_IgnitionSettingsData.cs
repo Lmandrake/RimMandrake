@@ -9,7 +9,8 @@ namespace RimMandrake.Ignition
     public sealed class RM_IgnitionSettingsData
     {
         // Plain on/off switches (all default ON per plan.md §Settings, save and load).
-        // Embers ride movingFireEnabled ("Embers ride the moving fire switch. When fire is on, every fire has them.")
+        // Embers ride movingFireEnabled ("Embers ride the moving fire switch. When fire is on, every fire has them.") and
+        // have their own switch (EmbersEnabled, default on).
         public bool WindEnabled = true;
         public bool MovingFireEnabled = true;
         public bool FireWeatherEnabled = true;
@@ -31,6 +32,12 @@ namespace RimMandrake.Ignition
         public bool MealBeforeFireDutyEnabled = true;
         public bool IncomingFiresEnabled = true;
         public bool FireStartMarkEnabled = true;
+        // Embers (his look of 2026-12-15): sparks from open fires that rise and wink out, and in wind touch down on cells at
+        // risk. They need the moving fire (EmbersOn); off, no new ember launches and none aloft lights anything.
+        public bool EmbersEnabled = true;
+
+        /// <summary>Embers fly: the moving fire is on and the Embers switch is on.</summary>
+        public bool EmbersOn { get { return MovingFireEnabled && EmbersEnabled; } }
 
         // Tuning controls (defaults equal the shipped behaviour).
         public float WindStrengthScale = 1.0f;
@@ -71,6 +78,7 @@ namespace RimMandrake.Ignition
                 MealBeforeFireDutyEnabled = false,
                 IncomingFiresEnabled = false,
                 FireStartMarkEnabled = false,
+                EmbersEnabled = false,
                 WindStrengthScale = 1.0f,
                 PrevailingBearingOverrideEnabled = false,
                 PrevailingBearingDegrees = 0.0f,
@@ -108,7 +116,8 @@ namespace RimMandrake.Ignition
                 || FireSenseEnabled
                 || MealBeforeFireDutyEnabled
                 || IncomingFiresEnabled
-                || FireStartMarkEnabled;
+                || FireStartMarkEnabled
+                || EmbersEnabled;
         }
     }
 }

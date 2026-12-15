@@ -33,6 +33,7 @@ namespace RimMandrake.Ignition
         public static bool mealBeforeFireDutyEnabled = true;
         public static bool incomingFiresEnabled = true;
         public static bool fireStartMarkEnabled = true;
+        public static bool embersEnabled = true;
 
         // Tuning controls — defaults equal shipped behaviour.
         public static float windStrengthScale = 1.0f;
@@ -68,6 +69,7 @@ namespace RimMandrake.Ignition
                 MealBeforeFireDutyEnabled = mealBeforeFireDutyEnabled,
                 IncomingFiresEnabled = incomingFiresEnabled,
                 FireStartMarkEnabled = fireStartMarkEnabled,
+                EmbersEnabled = embersEnabled,
                 WindStrengthScale = windStrengthScale,
                 PrevailingBearingOverrideEnabled = prevailingBearingOverrideEnabled,
                 PrevailingBearingDegrees = prevailingBearingDegrees,
@@ -102,6 +104,7 @@ namespace RimMandrake.Ignition
             Scribe_Values.Look(ref mealBeforeFireDutyEnabled, "mealBeforeFireDutyEnabled", true);
             Scribe_Values.Look(ref incomingFiresEnabled, "incomingFiresEnabled", true);
             Scribe_Values.Look(ref fireStartMarkEnabled, "fireStartMarkEnabled", true);
+            Scribe_Values.Look(ref embersEnabled, "embersEnabled", true);
 
             Scribe_Values.Look(ref windStrengthScale, "windStrengthScale", 1.0f);
             Scribe_Values.Look(ref prevailingBearingOverrideEnabled, "prevailingBearingOverrideEnabled", false);
@@ -185,7 +188,7 @@ namespace RimMandrake.Ignition
             if (Group(list, "Wind and Fire", RimMandrake.Shared.SettingScope.Now, new[]
             {
                 "windEnabled", "windStrengthScale", "prevailingBearingOverrideEnabled",
-                "prevailingBearingDegrees", "prevailingBearingBias", "movingFireEnabled", "firePace",
+                "prevailingBearingDegrees", "prevailingBearingBias", "movingFireEnabled", "embersEnabled", "firePace",
                 "fireWeatherEnabled", "fireOrdersEnabled", "hotWallsEnabled",
                 "foamPathEnabled", "fireSenseEnabled", "mealBeforeFireDutyEnabled",
                 "incomingFiresEnabled", "fireStartMarkEnabled",
@@ -206,6 +209,8 @@ namespace RimMandrake.Ignition
                 }
                 list.CheckboxLabeled("Moving fire front and continuous embers", ref movingFireEnabled,
                     "Sparse wind-driven fuel front and airborne embers on every fire. Off: restores vanilla fire spread.");
+                list.CheckboxLabeled("Embers", ref embersEnabled,
+                    "Glowing orange embers rise from open fires (campfires, torches, braziers, pyres, burning plants, walls, furniture and pawns; never a stove or fireplace) and wink out; in wind some arc downwind and touch down on dry fuel, where they can start a fire. Indoors in a closed room they rise without wind. Needs the moving fire. Off: no embers and no ember-started fires.");
                 list.Label("Fire pace: " + firePace.ToString("0.00") + "x");
                 firePace = list.Slider(firePace, 0.25f, 2.5f);
                 list.CheckboxLabeled("Firefoam path (automatic foam)", ref foamPathEnabled,

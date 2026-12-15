@@ -34,7 +34,6 @@ ASH_COVER_LOOK_CS = os.path.join(HERE, "Source", "Kernel", "RM_AshCoverLook.cs")
 SOOT_KERNEL_CS = os.path.join(HERE, "Source", "Kernel", "RM_SootKernel.cs")
 SOOT_GAME_CS = os.path.join(HERE, "Source", "Game", "Soot.cs")
 COMPS_GAME_CS = os.path.join(HERE, "Source", "Game", "Comps.cs")
-MAKE_EMBER_PY = os.path.join(HERE, "make_ember_textures.py")
 MAKE_MARK_PY = os.path.join(HERE, "make_fire_start_mark_texture.py")
 WALK_STAGE_JSON = os.path.join(REPO, "design", "concepts", "Ignition", "version", "walk_stage.json")
 BLAST_GAME_CS = os.path.join(HERE, "Source", "Game", "Blast.cs")
@@ -315,55 +314,29 @@ def check_campfire_and_ash_cover():
           "RM_AshCoverLook.cs missing SubQuadUV or powdery cinder/fleck relief")
 
 
-def check_ember_textures_no_border_wrap():
-    from PIL import Image
-    with tempfile.TemporaryDirectory(prefix="ign_ember_check_") as td:
-        rc = subprocess.call([sys.executable, MAKE_EMBER_PY, td])
-        check("ember_texture_generator_runs", rc == 0, "rc=%d" % rc)
-        bad = []
-        for fn in ("RM_EmberHead.png", "RM_EmberStreak.png"):
-            im = Image.open(os.path.join(td, fn)).convert("RGBA")
-            w, h = im.size
-            px = im.load()
-            max_border_a = 0
-            for x in range(w):
-                for y in (0, 1, h - 2, h - 1):
-                    max_border_a = max(max_border_a, px[x, y][3])
-            for y in range(h):
-                for x in (0, 1, w - 2, w - 1):
-                    max_border_a = max(max_border_a, px[x, y][3])
-            if max_border_a > 0:
-                bad.append("%s:border_alpha=%d" % (fn, max_border_a))
-        check("ember_textures_have_2px_transparent_border", not bad, bad)
-        st_im = Image.open(os.path.join(td, "RM_EmberStreak.png")).convert("RGBA")
-        alpha = st_im.getchannel("A")
-        # A transparent streak passes the softness limit but leaves no visible trail.
-        visible = sum(alpha.histogram()[40:])
-        check("ember_streak_has_visible_pixels", visible > 100,
-              f"{visible} pixels at alpha >= 40 (same visibility requirement as the shipped streak)")
-        max_st_a = alpha.getextrema()[1]
-        check("ember_streak_is_soft_not_hard_saturated_spike",
-              max_st_a <= 200,
-              "RM_EmberStreak max_alpha=%d (want <= 200 to prevent hard blown-out spikes)" % max_st_a)
+def check_ember_look_compact():
+    # The walk-look fixes that stay with the Ember look he approved (RM_EmberShow; his words 11:00 AM PST 2026-12-15): a
+    # compact spark, never a blob, and a fresh ember leaving its flame's top, not pasted over the flame. The pictures are
+    # made in code (Comps.cs MakeDot, MakeStreak) with a clamped edge, so bilinear sampling never wraps a bright border.
+    stxt = open(os.path.join(HERE, "Source", "Kernel", "RM_EmberShow.cs"), encoding="utf-8").read()
+    cpp = re.search(r"CellsPerPixel\s*=\s*([0-9.]+);", stxt)
+    body = re.search(r"BodySigma\s*=\s*([0-9.]+)\s*\*\s*CellsPerPixel", stxt)
+    # the body is a gaussian picture: its visible width is its width at half opacity, 2.355 sigma, at the largest size
+    # factor 1.25 (the old picture filled its quad, so the old check read the quad)
+    biggest = cpp and body and float(cpp.group(1)) * float(body.group(1)) * 2.355 * 1.25
+    check("ember_draw_compact_sparks",
+          biggest is not None and biggest <= 0.28,
+          "largest ember body %s cells at half opacity (want <= 0.28: a compact spark, never a blob)" % biggest)
+    top = re.search(r"FlameTop\s*=\s*([0-9.]+);", stxt)
+    hts = re.search(r"HeightToScreen\s*=\s*([0-9.]+);", stxt)
+    check("ember_draw_starts_above_its_flame",
+          top is not None and hts is not None and float(top.group(1)) * float(hts.group(1)) >= 0.25,
+          "FlameTop=%s HeightToScreen=%s (want a fresh ember leaving the flame top, >= 0.25 cells above its centre)"
+          % (top and top.group(1), hts and hts.group(1)))
     ctxt = open(COMPS_GAME_CS, encoding="utf-8").read()
     check("ember_draw_sets_texture_wrap_clamp",
           "TextureWrapMode.Clamp" in ctxt,
           "Comps.cs RM_IgnitionDraw does not clamp ember texture wrapMode")
-    # The smoke streamer, its night brightness and its length clamps went with the user's look of 2026-12-15 ("white
-    # tails"); the ember's look is RM_EmberLook (selftest_ember_moves_smoothly.py reads its motion and colour). What stays
-    # from the walk-look fixes: compact sparks, and a fresh ember starting above its flame's tip, not pasted over it.
-    ltxt = open(os.path.join(HERE, "Source", "Kernel", "RM_EmberLook.cs"), encoding="utf-8").read()
-    msz = re.search(r"s\.Size\s*=\s*\(([0-9.]+)\s*\+\s*([0-9.]+)\s*\*\s*Unit\(h, \d+\)\s*\+\s*([0-9.]+)\s*\*\s*heat\)", ltxt)
-    biggest = msz and sum(float(msz.group(k)) for k in (1, 2, 3)) * 1.15
-    check("ember_draw_compact_sparks",
-          biggest is not None and biggest <= 0.28,
-          "largest ember head %s cells (want <= 0.28: a compact spark, never a blob)" % biggest)
-    msl = re.search(r"StartLift\s*=\s*([0-9.]+);", ltxt)
-    mht = re.search(r"HeightToScreen\s*=\s*([0-9.]+);", ltxt)
-    check("ember_draw_starts_above_its_flame",
-          msl is not None and float(msl.group(1)) >= 0.50 and mht is not None and float(mht.group(1)) >= 0.45,
-          "StartLift=%s HeightToScreen=%s (want a fresh ember at the flame tip, >= 0.50 above its cell centre)"
-          % (msl and msl.group(1), mht and mht.group(1)))
 
 
 def check_fire_start_mark_organic():
@@ -460,7 +433,7 @@ def main():
     check_soot_wall_paint_colors()
     check_pawn_soot_head_and_animal()
     check_campfire_and_ash_cover()
-    check_ember_textures_no_border_wrap()
+    check_ember_look_compact()
     check_fire_start_mark_organic()
     check_shut_room_haze_isolation()
     check_walk_stage_prose()

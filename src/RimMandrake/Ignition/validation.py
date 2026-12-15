@@ -117,6 +117,7 @@ EXPECTED_FEATURE_TOGGLES = (
     "mealBeforeFireDutyEnabled",
     "incomingFiresEnabled",
     "fireStartMarkEnabled",
+    "embersEnabled",
 )
 
 CRITERIA = [

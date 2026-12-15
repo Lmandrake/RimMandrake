@@ -600,6 +600,7 @@ namespace RimMandrake.Ignition.SelfTest
                 {
                     TestRunner.AssertTrue(Math.Abs(ev.Target.X - src.X) <= 1 && Math.Abs(ev.Target.Y - src.Y) <= 1, "calm ember landed too far");
                     TestRunner.AssertTrue(!ev.Lit, "bare ground must not ignite");
+                    TestRunner.AssertTrue(!ev.TouchedDown, "a calm ember winks out in the air: none touches down (his ruling, 9:42 AM PST 2026-12-15)");
                 }
 
                 // Mid-flight wind turn + survival after source extinction + reload parity
@@ -635,6 +636,11 @@ namespace RimMandrake.Ignition.SelfTest
                 EmberPosition proj = reloadedEmbers.ProjectLanding(reloadedEmbers.Flights[tracked.Serial], sim2.Tick, new WindSample(24.0, 90.0));
                 var landingCell = new Cell2((int)Math.Round(proj.X, MidpointRounding.ToEven), (int)Math.Round(proj.Y, MidpointRounding.ToEven));
                 map2.SetFuel(landingCell, FuelKind.Dry);
+                // the flight was decided at launch over bare ground (a Rise: it would wink out); the fuel placed under its
+                // projected end now stands for a cell at risk at launch, so it flies as a landing flight
+                EmberFlight asLanding = reloadedEmbers.Flights[tracked.Serial];
+                asLanding.Kind = EmberFlightKind.Lands;
+                reloadedEmbers.Flights[tracked.Serial] = asLanding;
 
                 var events = new List<EmberLanding>();
                 sim2.AdvanceTo(tracked.LandsTick, onLanding: events.Add, ignitionChanceOverride: (_, flam) => flam > 0 ? 1.0 : 0.0);
