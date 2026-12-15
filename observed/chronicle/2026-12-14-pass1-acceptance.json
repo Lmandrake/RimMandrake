@@ -1,8 +1,8 @@
 {
   "ticket": "RIMMANDRAKE_RENDER_CHRONICLE_PASS_ONE_REST_HE_LIKED_THE_EXAMPLE",
-  "measured_at": "2026-12-15T01:10:32.085611-08:00",
+  "measured_at": "2026-12-15T01:19:25.850526-08:00",
   "red_ref": "0f2399afcc43a30a9f08ea308c632685aece1b97",
-  "green_ref": "1d92efb4a6e85577d99c8c7975b78ff9d55a4b14",
+  "green_ref": "a09e94e04f06000e0bf419f4598902f0b76e57d8",
   "acceptance_command": "for n in 01 02 03 04 05; do git ls-tree -r --name-only origin/main chronicle/art/pass1/$n; done",
   "decode_method": "Read frame.png bytes using git show <green_ref>:<path>; Image.open(BytesIO(bytes)).verify(); reopen and .load(). No picture was displayed.",
   "images": [
