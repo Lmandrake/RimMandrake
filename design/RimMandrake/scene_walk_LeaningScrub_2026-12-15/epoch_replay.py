@@ -11,16 +11,26 @@ def shape(s):
     s._load({},'property_positive',None)              # PropertyPort: save + reload at the same tick
     s.run(until=60,limit=60)                           # the observer's walk
     s._look('jawa/static_call',type='RimMandrake.Property.RM_PropertyEvidenceObservation',method='Take',args='y')
-seen={}
 for arm,fails in (('A unheld',False),('B held',True)):
     with T.fixture() as (s,h):
         s.judge_fails=fails;err=None
+        blocked = False
         try:
             with h:shape(s)
-        except BaseException as e:err=type(e).__name__+': '+str(e)[:80]
+        except Exception as e:
+            err = type(e).__name__ + ': ' + str(e)[:80]
+            # The first seal propagates the fixture refusal. The next load must hit its latch.
+            if fails and isinstance(e, ValueError) and h.blocked is e:
+                try:
+                    s._load({}, 'property_positive', None)
+                except H.HookBlocked as refusal:
+                    blocked = refusal.__cause__ is e
+        judges = sum(event[0] == 'judge' for event in s.events)
         ticks=[sum(r['tick']-r['tick_from'] for r in rec.get('runs',[])) for rec in h.records]
-        print(arm,'| judges',sum(e[0]=='judge' for e in s.events),'| records',[(r['kind'],r['reason']) for r in h.records],'| ticks per epoch',ticks,'| clock',s.tick,'| error',err)
-        seen[fails]=(ticks,s.tick,err)
-unheld,held=seen[False],seen[True]
-ok=unheld[0][:1]==[0] and any(n>0 for n in unheld[0][1:]) and unheld[2] is None and held[0]==[] and held[1]==10 and held[2] is not None
+        print(arm,'| judges',judges,'| records',[(r['kind'],r['reason']) for r in h.records],'| ticks per epoch',ticks,'| clock',s.tick,'| error',err)
+        if fails:
+            held_ok = blocked and judges == 1 and not ticks and s.tick == 10
+        else:
+            unheld_ok = err is None and ticks[:1] == [0] and any(n > 0 for n in ticks[1:])
+ok = unheld_ok and held_ok
 print('MET' if ok else 'UNMET');sys.exit(0 if ok else 1)

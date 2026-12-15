@@ -221,8 +221,9 @@ biome cast hold on a lived-in map. Run 2 read for 33 minutes and then met WrongB
 
 ## Where his eye is needed
 
-- Lift `card_look` and the LeaningScrub OFF when he wants the looks to run (`./pipe on ...`); every scene now reaches
-  the look.
+- Lift `card_look` and the LeaningScrub OFF when he wants the looks to run (`./pipe on ...`).
+  `runway_ecology` and `loaded_colony` still need the build census and a live rerun of each scene to verify that they
+  reach the look.
 - The 0-tick captures of fire_accountability and sweetline_economy come from the hold, not the look: the hold ended each
   read after its instant first epoch, and an unheld look goes on to the epochs that play the clock (above, "What the
   picture showed"). home_routes's 96-tick phase is not examined here.
