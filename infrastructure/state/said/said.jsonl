@@ -273,3 +273,4 @@
 {"at": "2026-12-15T15:29:47Z", "by": "BENCH", "eid": "S20261215T152411Z-7bb9-b-2bd261", "ev": "bind", "key": "S20261215T152411Z-7bb9", "to": ["item:RIMMANDRAKE_GIMME_SOME_SLACK_REGRESSION_HE_SAW_2026_12_15"]}
 {"at": "2026-12-15T15:30:05Z", "by": "BENCH", "eid": "S20261215T152728Z-eb42-b-6b2375", "ev": "bind", "key": "S20261215T152728Z-eb42", "to": ["item:RIMMANDRAKE_GIMME_SOME_SLACK_WALK_FAULT_OF_2026_12_15"]}
 {"at": "2026-12-15T15:31:51Z", "by": "BENCH", "eid": "S20261215T152933Z-8527-b-33791c", "ev": "bind", "key": "S20261215T152933Z-8527", "to": ["item:RIMMANDRAKE_BUILD_THE_THREE_FAST_DIAGNOSIS_RULES_INTO_THE"]}
+{"at": "2026-12-15T16:03:10Z", "by": "detached_helper launch --said", "eid": "S20261215T152933Z-8527-b-3bae78", "ev": "bind", "key": "S20261215T152933Z-8527", "to": ["unit:rm-detached-bench-rimmandrake-build-the-three-fast-diagnos-1797350566", "item:RIMMANDRAKE_BUILD_THE_THREE_FAST_DIAGNOSIS_RULES_INTO_THE"]}
