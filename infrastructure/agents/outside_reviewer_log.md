@@ -15327,3 +15327,12 @@ Outcome: CLEAN
 - what: Read updated `design/specs/2026-12-14-queued-game-wait/boundary.md` whole beside `game_wait.py`, `game_lock.py`, and `selftest_game_wait.py`. Verified the new far-game refresh and release promise (`far_verb`, `--identity-json`), 15 of 15 promises covered, `style_door.py` GREEN, and `selftest_game_wait.py` (0 failed). Read `infrastructure/state/judge_calibration/blind_round.json` whole beside its calibration boundary pages. Verified valid JSON, narrowed prompt roots, calibrated `last_run` (2 planted cases), and `selftest_look_judge_calibration.py` PASS. Marked both files clean at `45608d8913` (`2 left of 2744 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE scene-telemetry (2 files + 3 test files)   Tue Dec 15 08:47:58 PST 2026
+- files: design/specs/2026-12-15-scene-telemetry/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-15-scene-telemetry.boundary.md.json, src/RimMandrake/Utils/selftest_scene_telemetry.py, src/RimMandrake/Utils/selftest_range_fast_diagnosis.py, src/RimMandrake/rimflow/selftest_judge_fault_source.py
+- result: TEST GAP
+- what: Read `design/specs/2026-12-15-scene-telemetry/boundary.md` and its `boundary_pages.d` registration whole beside `scene_telemetry.py`, `rimbridge_client.py`, `scene_range.py`, `range_live.py`, `suite.py`, `first_fault_census.py`, and `judge_beside.py`. Verified all 11 cited paths, 23 of 23 promises covered, `style_door.py` GREEN, and `code_review_status.py check` CLEAN on `scene_telemetry.py`. Found four Reason 2 test gaps across three test files. `selftest_scene_telemetry.py` left unreadable `Player.log` untested in `t_the_reading_tells_staging_from_mod`. `selftest_range_fast_diagnosis.py` discarded stderr and never checked that `--unprobed-ok` recorded its reason. `selftest_judge_fault_source.py` never exercised `live_given` with `validate_verdict` or `run_judge_loop` stopping on `all_test_fault`. Verified all four planted faults passed the old tests and failed after adding assertions. All four selftests pass on real code. Published test fixes as `b80ab642e0c6` and marked all five files clean at `b80ab642e0` (`RESULT: 2 left of 2744 matched`).
+- landed: main b80ab642e0c6 (test-gap fixes); main (5 clean records and this log entry)
+- machine: nothing
