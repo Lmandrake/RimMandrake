@@ -219,6 +219,41 @@ def t_the_tick_and_the_page_read_it():
     src = open(os.path.join(HERE, "maturation_dispatch.py")).read()
     i, j = src.find("POE.safe_sweep(True, now)"), src.find("holds = OH.load()")
     assert 0 < i < j, "the tick does not sweep the end conditions before it reads the holds"
+    import maturation_dispatch as MD
+    C, root = fresh()
+    C.switch("mod:GSS", True, "until A closes", now=NOW - 60, extra={"end": E().parse("closed:A")})
+    assert [row["scope"] for row in C.switches(now=NOW)] == ["mod:GSS"]
+
+    class HoldsRead(Exception):
+        """End the applied tick at its first hold read, before dispatch."""
+
+    def read_holds():
+        assert not C.switches(now=NOW), "tick read holds before lifting the closed:A stop"
+        raise HoldsRead
+
+    # Exercise the timer's actual safe_sweep branch. Supplying fx skips that branch.
+    import fleet_mods
+    import judge_calibration_watch
+    cfg = dict(MD.load_cfg(), advancing=[])
+    with (
+        patch.dict(os.environ, RM_MATURATION_DISPATCH_DIR=root),
+        patch.multiple(MD, running_code=lambda root: None, repair_landing=lambda *args: None,
+                       sync_clone=lambda *args: None, gather=lambda *args: {},
+                       game_reserve_sync=lambda *args: ({}, []), game_deploy_sync=lambda *args: None,
+                       account_gate=lambda: (True, "fixture"), read_releases=lambda: {}),
+        patch("machine_line.read_local", return_value={}),
+        patch.object(MD.AUT, "widen", return_value=cfg),
+        patch.object(judge_calibration_watch, "tick", return_value={"launched": [], "rang": []}),
+        patch.object(fleet_mods, "ledger", return_value=(None, NS(items=items(A="done")))),
+        patch.object(MD.OH, "load", read_holds),
+    ):
+        try:
+            MD.tick(root, cfg, apply=True, now=NOW)
+        except HoldsRead:
+            pass
+        else:
+            raise AssertionError("applied tick skipped its hold read")
+
     import maturation_now as MN
     md = "\n".join(MN.offs_md({"offs": [{"scope": "mod:GSS", "why": "w", "age": "2d", "end_text": "ready:GSS",
                                          "reading": "false: x"}]}))

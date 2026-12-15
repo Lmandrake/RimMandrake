@@ -11,6 +11,7 @@ import re
 import sys
 import tempfile
 import time
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_run_end_wake_result_")
@@ -62,6 +63,16 @@ def t_the_whole_last_message():
     got = RW.render([rec("\n".join(parts))])
     check(all(p in got for p in parts), "the-whole-last-message: every one of 900 lines stands (90,000 characters)")
     check(RW.report_of(rec("hello"))["text"] == "hello", "the-whole-last-message: a short message is as written")
+    # The result file lives on the sending host. The relay carries the whole report.
+    report = {"status": "value", "text": "remote first line\nremote last line", "why": ""}
+    remote = dict(rec(missing=True), report=report)
+    with patch("builtins.open", wraps=open) as opened:
+        received = RW.report_of(remote)
+        rendered = RW.render([remote])
+    check(received == report and report["text"] in rendered,
+          "the-whole-last-message: the relay supplies the complete remote report")
+    check(all(call.args[0] != remote["result"] for call in opened.call_args_list),
+          "the-whole-last-message: the receiver never opens the remote result path")
     transcript("sess-late", ["THE REPORT", "late remark"])
     r = RW.report_of(rec("late remark", result_index=1, session_id="sess-late"))
     check(r["status"] == "value" and r["text"].startswith("THE REPORT") and "late remark" in r["text"],

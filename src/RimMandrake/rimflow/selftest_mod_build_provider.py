@@ -387,7 +387,12 @@ def t_two_whole_job_failures_stop_and_post_conductor():
     root, db, sd, clog, saved = make_env()
     try:
         S.set_values({"mod_pipeline.build_provider": "gemini"}, "test two failures stop", p=db)
-        base, world, fx, run_tick = make_harness(root, sd, clog, autonomy=False)
+        base, world, fx, run_tick = make_harness(root, sd, clog, autonomy=True)
+        # Keep the account open so a mistaken steward launch reaches the brief launcher.
+        def unexpected_steward(*args, **kwargs):
+            raise AssertionError("whole-job failure launched a Claude steward")
+
+        fx["launch_brief"] = unexpected_steward
 
         # Tick 1: first send
         rd1 = run_tick(apply=True, at=0)

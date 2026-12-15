@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import selectors
 import shlex
 import sqlite3
 import subprocess
@@ -276,10 +277,28 @@ def t_an_act_binds_at_the_next_launch_decision(tmp):
             S.migrate(d.step, root=tmp)
         spec = {"family": "probe", "unit": "settings-probe", "settings": {name: True}}
         assert S.setting(name) is True
-        S.set_values({name: False}, WHY)
-        child = subprocess.run([sys.executable, "-c", "import control_settings as s; print(s.setting('ticket_lane.enabled'))"],
-                               cwd=Path(S.__file__).parent, check=True, capture_output=True, text=True)
-        assert child.stdout.strip() == "False"
+        # A worker already running when the act lands must see it on its next read.
+        import time_budget
+        probe = """
+import sys
+import control_settings as settings
+print(settings.setting(sys.argv[1]), flush=True)
+input()
+print(settings.setting(sys.argv[1]))
+"""
+        with subprocess.Popen([sys.executable, "-c", probe, name], cwd=Path(S.__file__).parent,
+                              stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as child:
+            try:
+                with selectors.DefaultSelector() as ready:
+                    ready.register(child.stdout, selectors.EVENT_READ)
+                    assert ready.select(time_budget.CALL_S), "worker did not report its initial setting"
+                    assert child.stdout.readline().strip() == "True"
+                S.set_values({name: False}, WHY)
+                answer, _ = child.communicate("\n", timeout=time_budget.CALL_S)
+                assert child.returncode == 0 and answer.strip() == "False", answer
+            finally:
+                if child.poll() is None:
+                    child.kill()
         original = S.setting
 
         def read_in_transaction(name, *, conn):
