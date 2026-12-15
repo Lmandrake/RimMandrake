@@ -67,3 +67,14 @@ version: 0.3.0
 | biome_text_says_engineered | offline: T_DEFS_OFFLINE |
 | flamefang_bite_carries_venom | fauna_and_fire_cast |
 | ullai_cross_the_map_as_vanilla_herds | site_roster_ruins_and_sand, offline: T_ULLAI_HERD_MIGRATES, offline: T_CUT_STAYS_CUT |
+
+## Standing saves
+
+Each live check LOADS its standing save first, then stages its own pad on that save. The pad is staged on the loaded save because the check's claim consumes the pad; a save with the pad already staged would save only the seconds of staging. The saves and their bays are in `design/concepts/Pyrelands/version/range_saves.json` (`python3 src/RimMandrake/Utils/range_saves.py show Pyrelands`). The scene route (`src/RimMandrake/Utils/scene_sitting_run.py`, `pre_for`) reloads each scene's own save; `selftest_pyrelands_standing_saves.py` holds the route to the bays.
+
+| save | checks | load (Steve1, from the clone root) |
+|---|---|---|
+| `NS_Pyrelands_site_1_417df172fdb5_v030q` (quiet: no wild animals, loads at 10.9h, 0 interferers) | every check not named on the row below | `python.exe src/RimMandrake/Pyrelands/northstar_site.py --site 1 --fingerprint 417df172fdb5e402 --tag v030q --reload-only --tile 4326 --map-id 1` |
+| `NS_Pyrelands_site_1_417df172fdb5_v030` (natural: the biome's own wild cast, loads at 13.2h) | sc_populations, sc_scorchfruit, P_animal_census, sc_foreign_arrivals: they read the biome's own fauna and flora | the same command with `--tag v030` |
+
+Then run the check alone: `python.exe src/RimMandrake/Utils/northstar_driver/cli.py run --mod Pyrelands --plan src/RimMandrake/Pyrelands/northstar_plan.py --no-record --chains <the check's chains> --out <file>`.
