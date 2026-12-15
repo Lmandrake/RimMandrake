@@ -6,6 +6,7 @@ import gzip
 import hashlib
 import json
 import sys
+import subprocess
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -164,20 +165,35 @@ class StandingTests(unittest.TestCase):
             self.assertEqual(row['sha256'], hashlib.sha256(f.read_bytes()).hexdigest())
             self.assertEqual(gzip.decompress((root / row['durable']).read_bytes()), f.read_bytes())
             self.assertEqual(S.adopt(root, 'Example', f, 'Steve2', 'again', 'BENCH')['revision'], 1)
-            # copy <Mod> --to ArchBig copies each standing save to ArchBig's saves folder and records it
-            dst_dir = root / 'archbig_saves'
+            # copy <Mod> keeps each standing save in its durable home and ArchBig's saves folder, reads each copy's
+            # hash back, and never overwrites ArchBig's own different file of that name (the copy is <save>_STANDING)
+            home, dst_dir = root / 'home', root / 'archbig_saves'
             dst_dir.mkdir()
+            (dst_dir / f.name).write_bytes(b'ArchBig own save of that name')
+
+            def local_ssh(command, stdin=None, timeout=60):
+                out = subprocess.run(['bash', '-c', command], stdin=stdin, capture_output=True, timeout=timeout)
+                if out.returncode:
+                    raise S.SaveFault(out.stderr.decode())
+                return out.stdout.decode()
             with patch.object(S, 'machine_of_here', return_value='stevedesktop'), \
-                 patch.object(S, 'game_saves_dir', return_value=dst_dir):
-                done = S.copy_to(root, 'Example', 'ArchBig', 'BENCH')
-            self.assertEqual(len(done), 1)
-            copied = dst_dir / f.name
-            self.assertTrue(copied.is_file())
-            self.assertEqual(copied.read_bytes(), f.read_bytes())
-            copies = S.read(root, 'Example')['saves'][0]['copies']
-            self.assertEqual(len(copies), 1)
-            self.assertEqual(copies[0]['game'], 'ArchBig')
-            self.assertEqual(copies[0]['sha256'], row['sha256'])
+                 patch.object(S, '_ssh', side_effect=local_ssh), \
+                 patch.object(S, 'archmagi_dirs', return_value=(str(dst_dir), str(home))):
+                done = S.copy_to(root, 'Example', 'BENCH')
+                self.assertEqual(len(done), 1)
+                self.assertEqual((home / f.name).read_bytes(), f.read_bytes())
+                self.assertEqual((dst_dir / f.name).read_bytes(), b'ArchBig own save of that name')
+                standing = dst_dir / (f.stem + '_STANDING.rws')
+                self.assertEqual(standing.read_bytes(), f.read_bytes())
+                again = S.copy_to(root, 'Example', 'BENCH')   # a copy already there with the save's hash is kept
+                self.assertEqual(len(S.read(root, 'Example')['saves'][0]['copies']), 1)
+                f.write_bytes(b'changed after adoption')        # a file that no longer matches its hash is not copied
+                self.assertIn('SKIPPED', S.copy_to(root, 'Example', 'BENCH')[0])
+            row = S.read(root, 'Example')['saves'][0]
+            self.assertEqual(row['home'], 'archmagi:%s/%s' % (home, f.name))
+            self.assertEqual(row['copies'][0]['game'], 'ArchBig')
+            self.assertEqual(row['copies'][0]['path'], 'archmagi:%s' % standing)
+            self.assertEqual(row['copies'][0]['sha256'], hashlib.sha256(standing.read_bytes()).hexdigest())
 
     def test_saves_lists_every_mod_under_development(self):
         with tempfile.TemporaryDirectory() as tmp:

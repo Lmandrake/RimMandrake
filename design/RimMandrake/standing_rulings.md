@@ -355,7 +355,8 @@
   again. Each change writes a record: reason, evidence, what changed, who.
 - The record is `design/concepts/<Mod>/version/range_saves.json`: each save with its path, game, build, bays (place
   name, landmark, the revision that last staged it), last null and last scan. A copy of each standing save goes to
-  ArchBig's saves folder (`range_saves.py copy <Mod> --to ArchBig`) so the user can load it.
+  ArchBig's saves folder, and one to the mod's durable home on Archmagi (the agent storage root's `range_saves/<Mod>/`),
+  by `range_saves.py copy <Mod>`; the repo keeps the manifest, not the save (618 MB of saves on 2026-12-14).
 - `report_cards.py live-gate` refuses a live scene read of a mod under development that has no standing save, with the
   REPAIR that makes one; `python3 src/RimMandrake/Utils/range_saves.py saves` lists each such mod with its saves or
   NONE. Scan a save before a round with `range_saves.py scan <Mod> --record`; a mitigation it names is applied to a save

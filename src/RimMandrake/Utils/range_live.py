@@ -303,8 +303,7 @@ def standing_reason(root, mod, spec, previous, game, loaded, sizes, asked=None):
                            % local)
     recorded = save_mod_ids(local)
     missing = sorted(set(recorded or []) - {str(x).lower() for x in loaded.get('packages') or []})
-    placement = R.stable_layout(spec, previous.get('bays') or [b for b in M.layout(spec) if b['name'] in previous['staged']],
-                                sizes)[1]
+    placement = R.stable_layout(spec, R.saved_bays(spec, previous), sizes)[1]
     return range_saves.rebuild_reason(dict(missing_mods=missing, placement=placement))
 
 

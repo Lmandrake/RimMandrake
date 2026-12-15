@@ -532,7 +532,10 @@ save: not a fingerprint, a def census, the plan, a scene's code, the shared harn
 - **test_manifest_lists_bays_with_place_and_landmark** and **test_adopt_records_a_sitting_save_and_keeps_it_for_people**:
   a save made outside the range (a sitting's keeper save) is adopted with its hash, game, bays and change; `--durable`
   keeps a gzip in `<version>/range_saves/` when it is under 50 MB (danger: GitHub refuses large blobs, and each stays in
-  every clone). `copy <Mod> --to ArchBig` puts each standing save in ArchBig's saves folder on Archmagi and records it.
+  every clone). `copy <Mod>` keeps each standing save in two places on Archmagi and records both: the mod's durable home
+  (`rmpaths.rm_str('range_saves', <Mod>)` read on Archmagi, outside every clone) and ArchBig's saves folder, where the
+  user loads it. A different file of the same name in ArchBig's folder is never overwritten: the copy is named
+  `<save>_STANDING`. Each copy is read back and its sha256 must equal the manifest's, or the copy raises.
 - **test_saves_lists_every_mod_under_development**: `python3 src/RimMandrake/Utils/range_saves.py saves` prints each mod
   under development (a live plan and a stage record that does not read passed) with its saves, or NONE and the REPAIR
   that makes one.

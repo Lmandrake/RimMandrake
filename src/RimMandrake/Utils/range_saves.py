@@ -4,7 +4,7 @@
   range_saves.py saves                          each mod under development: its standing saves, or NONE and the REPAIR
   range_saves.py show <Mod>                     the manifest (design/concepts/<Mod>/version/range_saves.json)
   range_saves.py adopt <Mod> --file <rws> --game <Game> --why "<what made it>" [--bay NAME] [--who W] [--durable]
-  range_saves.py copy <Mod> [--to ArchBig]      put a copy of each standing save in that game's saves folder
+  range_saves.py copy <Mod>                     keep each standing save in its durable home and ArchBig's saves
   range_saves.py scan <Mod> [--save NAME] [--record] | scan --file <rws>   the quiet scan (save_scan.py)
   range_saves.py reason <Mod> --save NAME --reason <load_failed|interferer|placement|mod_list> --evidence "<seen>"
 
@@ -361,29 +361,76 @@ def native_of(row):
     return Path(path if os.name == 'nt' or path.startswith('/') else game_paths.win_to_wsl(path))
 
 
-def copy_to(root, mod, game, who):
-    """Copy each standing save of the mod into the saves folder of `game` (on this machine, or over ssh to Archmagi)."""
+ARCHMAGI = 'mandrake@archmagi-wsl'
+
+
+def _ssh(command, stdin=None, timeout=3600):
+    out = subprocess.run(['ssh', ARCHMAGI, command], stdin=stdin, capture_output=True, timeout=timeout)
+    if out.returncode != 0:
+        raise SaveFault('Archmagi refused %r: %s' % (command[:120], out.stderr[-300:].decode('utf-8', 'replace')))  # cut-ok: error text
+    return out.stdout.decode('utf-8', 'replace')
+
+
+def archmagi_dirs(mod):
+    """-> (ArchBig's saves folder, the mod's durable home) on Archmagi, read there (game_instance, rmpaths)."""
+    py = ('import sys; sys.path.insert(0, \\"src/RimMandrake/Utils\\"); import game_instance, rmpaths; '
+          'print(game_instance.a_saves_dir()); print(rmpaths.rm_str(\\"range_saves\\", \\"%s\\"))' % mod)
+    lines = [x for x in _ssh('cd ~/rm/bench && python3 -c "%s"' % py, timeout=600).splitlines() if x.startswith('/')]
+    if len(lines) != 2:
+        raise SaveFault('ArchBig\'s saves folder and the durable home could not be read on Archmagi: %s' % lines)
+    return lines[0], lines[1]
+
+
+def _place(row, src_local, dst):
+    """Put the save at dst on Archmagi from this machine's copy (ssh stdin) or Archmagi's own file; -> the sha read back."""
+    folder = dst.rsplit('/', 1)[0]
+    if src_local is not None:
+        with open(src_local, 'rb') as f:
+            _ssh('mkdir -p "%s" && cat > "%s.part"' % (folder, dst), stdin=f)
+    else:
+        import game_paths
+        src = game_paths.win_to_wsl(row['path']) if not str(row['path']).startswith('/') else row['path']
+        _ssh('mkdir -p "%s" && cp "%s" "%s.part"' % (folder, src, dst))
+    got = _ssh('mv "%s.part" "%s" && sha256sum "%s"' % (dst, dst, dst)).split()[0]
+    if got != row['sha256']:
+        raise SaveFault('the copy at %s reads %s, not the save\'s %s' % (dst, got[:12], row['sha256'][:12]))
+    return got
+
+
+def copy_to(root, mod, who):
+    """Keep each standing save of the mod for people: one copy in the mod's durable home on Archmagi (the agent storage
+    root's range_saves/<Mod>/, outside every clone) and one in ArchBig's saves folder, where the user loads it. A save of
+    another name already in ArchBig's folder is never overwritten: the copy is named <save>_STANDING."""
     doc = read(root, mod)
+    saves_dir, home = archmagi_dirs(mod)
     done = []
     for row in doc['saves']:
-        if row.get('pending') or machine_of(row['game']) != machine_of_here():
+        if row.get('pending'):
             continue
-        src = native_of(row)
-        if not src.is_file() or file_sha(src) != row.get('sha256'):
-            done.append('%s: SKIPPED, the file at %s does not match its manifest hash' % (row['save'], src))
+        local = None
+        if row.get('machine') == machine_of_here():
+            local = native_of(row)
+            if not local.is_file() or file_sha(local) != row.get('sha256'):
+                done.append('%s: SKIPPED, the file at %s does not match its manifest hash' % (row['save'], local))
+                continue
+        elif row.get('machine') != 'archmagi':
+            done.append('%s: SKIPPED, made on %s' % (row['save'], row.get('machine')))
             continue
-        target = game_saves_dir(game)
-        if target is not None:
-            dst = target / src.name
-            shutil.copyfile(src, str(dst) + '.part')
-            os.replace(str(dst) + '.part', dst)
-            where = str(dst)
-        else:
-            where = remote_copy(src, game)
-        row.setdefault('copies', [])
-        row['copies'] = [c for c in row['copies'] if c.get('game') != game] + [
-            dict(game=game, path=where, sha256=row['sha256'], at=now(), who=who)]
-        done.append('%s -> %s: %s' % (row['save'], game, where))
+        name = row['save'] + '.rws'
+        kept = []
+        for folder, label in ((home, 'home'), (saves_dir, 'ArchBig')):
+            dst = folder + '/' + name
+            there = _ssh('test -f "%s" && sha256sum "%s" || true' % (dst, dst)).split()
+            if label == 'ArchBig' and there and there[0] != row['sha256']:
+                dst = folder + '/' + row['save'] + '_STANDING.rws'
+                there = _ssh('test -f "%s" && sha256sum "%s" || true' % (dst, dst)).split()
+            if not (there and there[0] == row['sha256']):
+                _place(row, local, dst)        # a file already there with the save's hash is the save; no copy
+            kept.append((label, dst))
+        row['home'] = 'archmagi:' + dict(kept)['home']
+        row['copies'] = [c for c in row.get('copies') or [] if c.get('game') != 'ArchBig'] + [
+            dict(game='ArchBig', path='archmagi:' + dict(kept)['ArchBig'], sha256=row['sha256'], at=now(), who=who)]
+        done.append('%s -> %s' % (row['save'], ', '.join('%s %s' % kv for kv in kept)))
     write(root, mod, doc)
     return done
 
@@ -391,29 +438,6 @@ def copy_to(root, mod, game, who):
 def machine_of_here():
     import game_names
     return game_names.machine()
-
-
-def remote_copy(src, game):
-    """scp a save to ArchBig's saves folder on Archmagi; the folder is read there by game_instance.a_saves_dir."""
-    if game_row(game)[3] != 'a' or game_row(game)[2] != 'archmagi':
-        raise SaveFault('a copy over the network goes to ArchBig only (asked: %s)' % game)
-    folder = subprocess.run(['ssh', 'mandrake@archmagi-wsl', 'cd ~/rm/bench && python3 -c "import sys; '
-                             'sys.path.insert(0, \'src/RimMandrake/Utils\'); import game_instance; '
-                             'print(game_instance.a_saves_dir())"'], capture_output=True, text=True, timeout=600)
-    path = folder.stdout.strip().splitlines()[-1] if folder.returncode == 0 and folder.stdout.strip() else ''
-    if not path.startswith('/'):
-        raise SaveFault('ArchBig\'s saves folder could not be read on Archmagi: %s' % (folder.stderr or folder.stdout)[-300:])  # cut-ok: error text
-    dst = path.rstrip('/') + '/' + src.name
-    with open(src, 'rb') as f:      # the bytes go through ssh's stdin: no path is parsed twice (scp's sftp mode is literal)
-        cp = subprocess.run(['ssh', 'mandrake@archmagi-wsl', 'cat > "%s.part"' % dst], stdin=f, capture_output=True,
-                            timeout=3600)
-    if cp.returncode != 0:
-        raise SaveFault('the copy to Archmagi failed: %s' % cp.stderr[-300:].decode('utf-8', 'replace'))  # cut-ok: error text
-    mv = subprocess.run(['ssh', 'mandrake@archmagi-wsl', 'mv "%s.part" "%s" && sha256sum "%s"' % (dst, dst, dst)],
-                        capture_output=True, text=True, timeout=600)
-    if mv.returncode != 0 or file_sha(src) not in mv.stdout:
-        raise SaveFault('the copy on Archmagi does not read back its hash: %s' % (mv.stderr or mv.stdout)[-300:])  # cut-ok: error text
-    return 'archmagi:' + dst
 
 
 def main(argv=None):
@@ -433,7 +457,6 @@ def main(argv=None):
     ad.add_argument('--durable', action='store_true', help='also keep a gzip copy in the repo (under 50 MB)')
     cp = sub.add_parser('copy')
     cp.add_argument('mod')
-    cp.add_argument('--to', default='ArchBig')
     cp.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH')
     sc = sub.add_parser('scan')
     sc.add_argument('mod', nargs='?')
@@ -460,7 +483,7 @@ def main(argv=None):
             print('ADOPTED %s for %s, rev %s, %s' % (row['save'], a.mod, row['revision'], row.get('durable_note', '')))
             return 0
         if a.cmd == 'copy':
-            print('\n'.join(copy_to(ROOT, a.mod, a.to, a.who)) or 'nothing to copy')
+            print('\n'.join(copy_to(ROOT, a.mod, a.who)) or 'nothing to copy')
             return 0
         if a.cmd == 'reason':
             note_reason(ROOT, a.mod, a.save, a.reason, a.evidence, a.who)

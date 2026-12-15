@@ -184,6 +184,15 @@ def standing(previous):
     return bool(previous and previous.get('saved', {}).get('confirmed') and isinstance(previous.get('staged'), dict))
 
 
+def saved_bays(spec, previous):
+    """-> the bays a standing save holds: its record's rects, or for a record made before bays were recorded, today's
+    packing of the scenes that record staged or read."""
+    if previous.get('bays'):
+        return previous['bays']
+    names = set(previous.get('staged') or {}) | set(previous.get('scenes') or {})
+    return [b for b in M.layout(spec) if b['name'] in names]
+
+
 def _padded(bay):
     """-> the bay's rect grown by the room it keeps from its neighbours (layout's padding)."""
     x, z, w, h = bay['rect']
@@ -369,12 +378,9 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
         held = standing(previous)
         if held:
             # placement is decided before the load: a save that cannot hold the bays is never loaded to stage over it
-            stable_layout(spec, previous.get('bays') or [b for b in M.layout(spec) if b['name'] in previous['staged']], sizes)
+            stable_layout(spec, saved_bays(spec, previous), sizes)
         record['null'] = prepare(driver, spec, previous, current)
-        saved_bays = None
-        if held:
-            saved_bays = previous.get('bays') or [b for b in M.layout(spec) if b['name'] in previous['staged']]
-        laid, placement = stable_layout(spec, saved_bays, sizes)
+        laid, placement = stable_layout(spec, saved_bays(spec, previous) if held else None, sizes)
         if placement:
             # the caller decides a rebuild before the session opens; a placement met here is never staged over
             raise RangeFault('SITE: ' + '; '.join(placement))

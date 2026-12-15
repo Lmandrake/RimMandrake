@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "mod": "DirectSun",
+  "saves": [
+    {
+      "save": "RM_Range_DirectSun",
+      "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_DirectSun.rws",
+      "sha256": "1d4621b63d62bee559ec5e19b4c9968ea2585534ba73ff1bd3a27b60cacba5a0",
+      "game": "ArchSmall",
+      "machine": "archmagi",
+      "build": "UNMEASURED: the 2026-12-13 12:12 rehearsal record kept no commit",
+      "revision": 1,
+      "bays": [
+        {
+          "name": "ds_mountain_camp_and_light",
+          "place": "bay ds_mountain_camp_and_light: the range map, cells x 10-14, z 10-14",
+          "landmark": "a granite-block wall ring 5x5 in the south-west part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            10,
+            10,
+            5,
+            5
+          ],
+          "map": null,
+          "revision": 1
+        },
+        {
+          "name": "ds_sun_cover_and_casters",
+          "place": "bay ds_sun_cover_and_casters: the range map, cells x 19-23, z 10-14",
+          "landmark": "a granite-block wall ring 5x5 in the south part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            19,
+            10,
+            5,
+            5
+          ],
+          "map": null,
+          "revision": 1
+        },
+        {
+          "name": "ds_forest_crowns_and_herds",
+          "place": "bay ds_forest_crowns_and_herds: the range map, cells x 28-32, z 10-14",
+          "landmark": "a granite-block wall ring 5x5 in the south-east part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            28,
+            10,
+            5,
+            5
+          ],
+          "map": null,
+          "revision": 1
+        },
+        {
+          "name": "ds_fixed_sun_and_biomes",
+          "place": "bay ds_fixed_sun_and_biomes: the range map, cells x 10-14, z 19-23",
+          "landmark": "a granite-block wall ring 5x5 in the west part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            10,
+            19,
+            5,
+            5
+          ],
+          "map": null,
+          "revision": 1
+        },
+        {
+          "name": "ds_settings_switches",
+          "place": "bay ds_settings_switches: the range map, cells x 19-23, z 19-23",
+          "landmark": "a granite-block wall ring 5x5 in the centre part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            19,
+            19,
+            5,
+            5
+          ],
+          "map": null,
+          "revision": 1
+        }
+      ],
+      "made": "2026-12-14T16:09:38-08:00",
+      "updated": "2026-12-14T16:09:38-08:00",
+      "last_null": {
+        "state": "PASS",
+        "interferers": [],
+        "at": "2026-12-14T16:09:38-08:00"
+      },
+      "kind": "range",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "the COMPLETE rehearsal of 2026-12-13 12:12 on ArchSmall (design/concepts/DirectSun/version/range_rehearsal.json); the save on ArchSmall reads its recorded sha256 1d4621b63d62 on 2026-12-14",
+          "what": "RM_Range_DirectSun on ArchSmall is recorded as the standing save; its bays are today's packing of its five scenes (the record kept no rects)",
+          "who": "BENCH (RIMMANDRAKE_KEEP_EACH_MOD_S_SAVED_TEST_MAP_STANDING_UNTIL)",
+          "at": "2026-12-14T16:09:38-08:00"
+        }
+      ],
+      "copies": [
+        {
+          "game": "ArchBig",
+          "path": "archmagi:/mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Saves/RM_Range_DirectSun_STANDING.rws",
+          "sha256": "1d4621b63d62bee559ec5e19b4c9968ea2585534ba73ff1bd3a27b60cacba5a0",
+          "at": "2026-12-14T16:12:37-08:00",
+          "who": "BENCH"
+        }
+      ],
+      "home": "archmagi:/mnt/d/ClaudeWork/rimmandrake/range_saves/DirectSun/RM_Range_DirectSun.rws"
+    }
+  ]
+}
