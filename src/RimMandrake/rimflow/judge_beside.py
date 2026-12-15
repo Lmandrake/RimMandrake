@@ -112,6 +112,7 @@ FORBIDDEN_MOD_PATHS = (
 # on turn 1, 6.4M weighted tokens), and resuming the same judge session once per refusal swelled context further.
 FOLD_FILES_LIMIT = 80
 PACKET_MAX_CHARS = 120_000
+BUILD_FAULTS = ("WRONG_BUILD", "NOT_LOADED", "FOREIGN_COPY")     # loaded_build verdicts that a deploy and a reload cure
 SEALED_REL = os.path.join("version", "judge_looks", "verdicts.jsonl")
 GENERIC_TARGETS = frozenset({"", "none", "n/a", "na", "any", "general", "all", "unknown", "unspecified"})
 NON_JUDGE_ACTORS = frozenset({"program", "fixer", "builder"})
@@ -124,6 +125,20 @@ class Refused(Exception):
 class RouteWait(Refused):
     """The work router gave the judge no route for a cause that ends by itself (no host with room on its account, a
     hold, a ./pipe stop, a held game): the caller waits and owes no repair (WreckedMachines' blind look, 2026-12-09)."""
+
+
+class WrongBuild(Refused):
+    """The game does not play the build under judgement: its deployed files differ from the judged commit's, a file
+    changed at or after the game start, or a DLL it loaded is not in the committed file. A deploy and one reload of the
+    game cure it, so a live look reads it apart from a Refused that no reload cures (a wrong game, a wrong mod list).
+    Danger: seven judge loops (12.3 million weighted tokens, a week to 2026-12-14) ended as real_stop on "the loaded code
+    is not in the committed file" after their fixers published a repair and did not load it
+    (design/RimMandrake/waste_scan_2026-12-14.md §4)."""
+
+
+class HarnessFault(Refused):
+    """A fault of the harness, never of the mod: the judge's verdict stayed malformed after its one re-ask. The judge
+    loop ends with cause `wait` and a `harness_fault` line, which spends no trial of the mod (look_retriable)."""
 
 
 # a router answer that never ends by itself: a fault of form in the request, never a wait (work_router._route_offer)
@@ -765,8 +780,73 @@ def fold_room_files(files, max_entries=None, *, mod=None, existing_counts=None):
     return sorted(entries), folded_counts
 
 
-def bound_packet(packet, *, max_chars=None, max_files=None, mod=None):
-    """Fold `packet['files']` when large and enforce the look packet size guard.
+CUT_MIN_CHARS = 400     # a field shorter than its reference stub is never cut
+CUT_NOTE = ("Each field named in cut_by_reference was too long for this packet. Its whole text is in the room file "
+            "named there, and the packet holds a short reference in its place. Read that file before you judge.")
+
+
+def _cut_fields(packet):
+    """-> [(tier, chars, label, get, put)] for each field that the cut rule may move to a room file. Tier 1 is the
+    evidence of the look: each state read's data, and the repaired check's readings. Tier 2 is the context of the checks:
+    eye_checks and round_checks. Nothing else is listed: the bars, the scope, the criterion hashes, the look id, the
+    commit and the role file are the judge's claim and its instructions, and are never cut."""
+    out = []
+
+    def add(tier, label, holder, key):
+        value = holder.get(key) if isinstance(holder, dict) else None
+        if value is None or (isinstance(value, dict) and set(value) == {"by_reference", "chars"}):
+            return
+        chars = len(json.dumps(value, ensure_ascii=False))
+        if chars >= CUT_MIN_CHARS:
+            out.append((tier, chars, label, holder, key))
+
+    evidence = packet.get("evidence")
+    if isinstance(evidence, dict):
+        for i, row in enumerate(evidence.get("state_reads") or ()):
+            add(1, "evidence.state_reads[%d].%s" % (i, row.get("name") if isinstance(row, dict) else i), row, "data")
+        add(1, "evidence.repair_readings", evidence, "repair_readings")
+    add(2, "eye_checks", packet, "eye_checks")
+    add(2, "round_checks", packet, "round_checks")
+    return out
+
+
+def cut_by_reference(packet, room, excess):
+    """The cut rule of a look packet that is over the size guard (after its files are folded): move whole fields to files
+    of the judge's room, and leave a short reference in the packet, until `excess` characters are saved or no field is
+    left to move. Order: the evidence of the look first (tier 1), then the context of the checks (tier 2); the largest
+    field first within a tier. The bars, the scope, the criterion hashes and the commit are never cut. -> the list of
+    {"field", "file", "chars"} moved. Danger: a look whose evidence (a state read of every thing in a capture rect) or
+    check context is long ended the whole judge loop on "look prompt is N characters, over the size guard", four loops
+    and 3.6 million weighted tokens in the week to 2026-12-14."""
+    if not room or not os.path.isdir(room):
+        return []
+    evidence = packet.get("evidence")
+    if isinstance(evidence, dict):       # the caller's evidence is read again later: the cut changes the packet's copy only
+        evidence = dict(evidence)
+        if isinstance(evidence.get("state_reads"), list):
+            evidence["state_reads"] = [dict(r) if isinstance(r, dict) else r for r in evidence["state_reads"]]
+        packet["evidence"] = evidence
+    moved = list(packet.get("cut_by_reference") or ())
+    saved = 0
+    for tier, chars, label, holder, key in sorted(_cut_fields(packet), key=lambda f: (f[0], -f[1], f[2])):
+        if saved >= excess:
+            break
+        rel = "cut/%s.json" % re.sub(r"[^A-Za-z0-9_.-]+", "_", label).strip("_")
+        data = json.dumps(holder[key], ensure_ascii=False, indent=1)
+        _write_room_file(room, rel, data)
+        stub = {"by_reference": rel, "chars": chars}
+        holder[key] = stub
+        saved += chars - len(json.dumps(stub))
+        moved.append({"field": label, "file": rel, "chars": chars})
+    if moved:
+        packet["cut_by_reference"] = moved
+        packet["cut_note"] = CUT_NOTE
+    return moved
+
+
+def bound_packet(packet, *, max_chars=None, max_files=None, mod=None, room=None):
+    """Fold `packet['files']` when large, move long fields by reference when a `room` is given (cut_by_reference), and
+    enforce the look packet size guard.
     Raises CouldNotLook if the serialized packet still exceeds `max_chars`."""
     cap = PACKET_MAX_CHARS if max_chars is None else int(max_chars)
     file_limit = FOLD_FILES_LIMIT if max_files is None else int(max_files)
@@ -787,6 +867,9 @@ def bound_packet(packet, *, max_chars=None, max_files=None, mod=None):
         if folded_counts:
             packet["files_folded"] = folded_counts
         size = len(json.dumps(packet, ensure_ascii=False))
+    if size > cap and room:
+        cut_by_reference(packet, room, size - cap)
+        size = len(json.dumps(packet, ensure_ascii=False))
     if size > cap:
         largest = max(packet, key=lambda k: len(json.dumps(packet[k], ensure_ascii=False)))
         raise CouldNotLook("look packet is %d characters, over the size guard of %d (largest field: %s)"
@@ -794,7 +877,28 @@ def bound_packet(packet, *, max_chars=None, max_files=None, mod=None):
     return packet
 
 
-def build_packet(req, computed_scope, role_file, bars, evidence, room_manifest, look_id):
+def fit_prompt(packet, render, room, *, mod=None, cap=None):
+    """-> the prompt text of a look, measured before any judge starts and cut to the size guard by a named rule: fold the
+    room's file list to one entry, then move whole long fields to room files by reference (cut_by_reference: evidence
+    first, then the checks' context; never the bars, the scope or the criterion hashes). `render()` gives the prompt of the
+    packet as it stands. Raises CouldNotLook only when the prompt is over the guard with nothing left to cut."""
+    cap = PACKET_MAX_CHARS if cap is None else int(cap)
+    prompt = render()
+    if len(prompt) > cap and len(packet.get("files") or ()) > 1:
+        entries, folded_counts = fold_room_files(packet["files"], max_entries=1, mod=mod,
+                                                 existing_counts=packet.get("files_folded"))
+        packet["files"] = entries
+        if folded_counts:
+            packet["files_folded"] = folded_counts
+        prompt = render()
+    if len(prompt) > cap and cut_by_reference(packet, room, len(prompt) - cap):
+        prompt = render()
+    if len(prompt) > cap:
+        raise CouldNotLook("look prompt is %d characters, over the size guard of %d" % (len(prompt), cap))
+    return prompt
+
+
+def build_packet(req, computed_scope, role_file, bars, evidence, room_manifest, look_id, room=None):
     """Build the judge's packet strictly from fixed allowed inputs — ZERO words from the builder."""
     validate_request(req, computed_scope)
     pkt = {
@@ -810,7 +914,7 @@ def build_packet(req, computed_scope, role_file, bars, evidence, room_manifest, 
         "files": list(room_manifest["files"]),
         **({"support_note": SUPPORT_NOTE} if room_manifest.get("support") else {}),
     }
-    return bound_packet(pkt, mod=req["mod"])
+    return bound_packet(pkt, mod=req["mod"], room=room)
 
 
 # ------------------------------------------------------------------ clean environment, prepared sessions, blindness
@@ -2117,12 +2221,12 @@ def run_look(
                         capture["path"] = copied
                         manifest["files"].append(copied)
             evidence_payload = live_ev if is_live else {"commit": commit}
-            packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id)
+            packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id, room=room)
             if phase_observation is not None:
                 packet.update(phase_only=True, bar_acceptance=False, phase_observation=phase_observation)
             if kind in ("live_game", "art", "walk_brief"):
                 packet["eye_checks"] = eye_context(root, mod, test_table, computed_scope)
-                packet = bound_packet(packet, mod=mod)
+                packet = bound_packet(packet, mod=mod, room=room)
 
             # Decide fork vs cold start
             can_fork, fork_why = verify_fork_target(prep_rec, work_markers=work_markers, repo_root=root) if prep_rec else (False, "no prepared session")
@@ -2223,7 +2327,7 @@ def run_look(
                     verdict_obj, set_aside, errs = set_aside_malformed(verdict_obj, errs, given)
                 if errs:
                     _book(spend_tokens + total_reask_spend, look_id, True)
-                    raise Refused("malformed judge verdict after re-ask: %s" % "; ".join(errs[:4]))
+                    raise HarnessFault("malformed judge verdict after re-ask: %s" % "; ".join(errs[:4]))
                 res = res2
 
             # Check 4: on COULD NOT LOOK naming missing commit files, repair the room once and ask again (no fixer).
@@ -2239,7 +2343,7 @@ def run_look(
                     break
                 room_repairs += 1
                 repaired_room_files.extend(rep["added"])
-                packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id)
+                packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id, room=room)
                 if phase_observation is not None:
                     packet.update(phase_only=True, bar_acceptance=False, phase_observation=phase_observation)
                 given = given_builder(packet) if given_builder else look_given(commit, computed_scope, bars, manifest, room, is_live)
@@ -2260,7 +2364,7 @@ def run_look(
                     verdict_obj, set_aside, errs = set_aside_malformed(verdict_obj, errs, given)
                 if errs:
                     _book(spend_tokens + total_reask_spend, look_id, True)
-                    raise Refused("malformed judge verdict after room repair: %s" % "; ".join(errs[:4]))
+                    raise HarnessFault("malformed judge verdict after room repair: %s" % "; ".join(errs[:4]))
                 res = res_rep
             if retake_outer:
                 continue
@@ -3825,6 +3929,35 @@ def repaired_checks_with_sealed_pass(root, mod, commit, checks):
     return done
 
 
+REASK_PROMPT = ("Your last answer broke the answer form. Correct these contract errors and return only the corrected "
+                "JSON object, in the form you were given. The packet and the room are unchanged: ")
+
+
+def reask_argv(argv, session_id):
+    """The argv of the one re-ask of a malformed verdict: the judge's own session resumed (not forked), so the judge
+    corrects its answer from the context that holds the packet and its reading, and the packet is not sent a second
+    time. -> the argv, or None when no session id is known."""
+    if not session_id:
+        return None
+    out, skip = [], False
+    for word in argv:
+        if skip:
+            skip = False
+        elif word in ("--resume", "--session-id"):
+            skip = True
+        elif word != "--fork-session":
+            out.append(word)
+    return out + ["--resume", session_id]
+
+
+def reask_or_same(argv, prompt, retry_errors, session_id, *, provider=None, remote=None):
+    """-> (argv, prompt) of a judge call. A call that asks again for a malformed verdict (`retry_errors`) resumes the
+    judge's own Claude session with the form's faults named (reask_argv, REASK_PROMPT); a first call, a routed provider
+    (its session cannot be resumed) and a judge on another machine (its session is not here) go on as given."""
+    again = reask_argv(argv, session_id) if retry_errors and not provider and not remote else None
+    return (again, REASK_PROMPT + json.dumps(retry_errors)) if again else (argv, prompt)
+
+
 def _judge_process(argv, cwd, env, prompt, runner, *, limit=None, remote=None):
     """Run one judge process. `remote` (a router machine name) starts it on that machine through judge_remote.py: the room
     goes there, the transcript comes back, and everything else the look reads stays here."""
@@ -4102,6 +4235,8 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
             options["later_stage_evidence"] = lambda result: verify_cycle_evidence(
                 root, mod, cycle, commit, table, lane_one, _later_stage_receipt(result.get("blind_receipt")))
 
+    answered = {}       # the Claude session that gave the last answer: the one re-ask of a malformed verdict resumes it
+
     def judge(packet, launch, retry_errors, **_):
         if scene_input is not None:
             try:
@@ -4114,7 +4249,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
             packet["round_checks"] = round_checks(table, packet["scope"])
         if repaired:
             packet["evidence"]["repair_readings"] = repaired
-        bound_packet(packet, mod=mod)
+        bound_packet(packet, mod=mod, room=launch["cwd"])
 
         def _render_prompt():
             text = "Judge packet\n" + json.dumps(packet, ensure_ascii=False)
@@ -4126,22 +4261,16 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
                 text += lane_two_text(lane_one, launch.get("cwd"), PACKET_MAX_CHARS - len(text))
             return text
 
-        prompt = _render_prompt()
-        if len(prompt) > PACKET_MAX_CHARS and len(packet.get("files") or ()) > 1:
-            entries, folded_counts = fold_room_files(packet["files"], max_entries=1, mod=mod,
-                                                     existing_counts=packet.get("files_folded"))
-            packet["files"] = entries
-            if folded_counts:
-                packet["files_folded"] = folded_counts
-            prompt = _render_prompt()
-        if len(prompt) > PACKET_MAX_CHARS:
-            raise CouldNotLook("look prompt is %d characters, over the size guard of %d"
-                               % (len(prompt), PACKET_MAX_CHARS))
+        prompt = fit_prompt(packet, _render_prompt, launch["cwd"], mod=mod)
         argv = [*launch["argv"], "--tools", "Read,Glob,Grep,Bash,Write,Edit" if cycle else "Read,Glob,Grep"]
         if "--resume" not in argv and not launch.get("provider"):
             argv[argv.index("--model") + 1] = RL.launch_model(model)
+        argv, prompt = reask_or_same(argv, prompt, retry_errors, answered.get("session_id"),
+                                     provider=launch.get("provider"), remote=remote)
         result = _judge_process(argv, launch["cwd"], launch["env"], prompt, runner,
                                 limit=time_budget.LAUNCH_S if cycle else None, remote=remote)
+        if not launch.get("provider"):
+            answered["session_id"] = result.get("session_id")
         if result.get("session_id") in (routed.get("excluded_sessions") or ()):
             raise CouldNotLook("blind boundary: provider reused an excluded maker session")
         answer = _json_answer(result)
@@ -5009,6 +5138,8 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
         cause, details = exc.cause, {"why": str(exc)}
     except RouteWait as exc:        # no room, a hold or a stop: it ends by itself and spends no trial of the look
         cause, details = "wait", {"why": str(exc)}
+    except HarnessFault as exc:     # the judge's verdict stayed malformed after its one re-ask: ours, never the mod's
+        cause, details = "wait", {"why": "harness fault: %s" % exc, "harness_fault": "malformed_verdict"}
     except (Refused, CouldNotLook, OSError, ValueError, C.Unreadable, RL.UnknownModel, subprocess.SubprocessError) as exc:
         cause, details = "real_stop", {"why": str(exc)}
     finally:
@@ -5112,6 +5243,14 @@ def _homed_parts(root, mod, commit, homes, shippable):
     return parts
 
 
+def build_refusal(reading):
+    """-> the refusal of a loaded_build reading that holds a fault: a WrongBuild when a deploy and a reload cure it (a loaded
+    DLL that is not the committed file, a DLL not loaded, a DLL loaded from outside the mod), else a Refused (a wrong game
+    or a wrong mod list: a reload of this mod does not cure it)."""
+    why = "%s. Path to pass: load the judged build on the named game." % "; ".join(reading["why"])
+    return (WrongBuild if reading["verdict"] in BUILD_FAULTS else Refused)(why)
+
+
 def deployed_commit(root, mod, commit, folder, started, *, expected_folder=None, payload_holds=None):
     """Read the deploy payload against Git's blob IDs and show it was in place before the game started. folder: the
     mod's deployed folder; for a mod built inside other mods' folders (design/concepts/<Mod>/code_home.json), the list
@@ -5167,7 +5306,7 @@ def deployed_commit(root, mod, commit, folder, started, *, expected_folder=None,
                 def named(rels):            # the first few names, so the refusal says which files differ
                     rels = sorted(rels)
                     return ", ".join(rels[:5]) + (" and %d more" % (len(rels) - 5) if len(rels) > 5 else "") or "none"
-                raise Refused("the deployed payload%s has a different file list from %s (missing: %s; extra: %s); "
+                raise WrongBuild("the deployed payload%s has a different file list from %s (missing: %s; extra: %s); "
                               "deploy and load that commit"
                               % (" of " + label.rstrip("/") if label else "", commit,
                                  named(set(expected) - deployed_rels), named(deployed_rels - set(expected))))
@@ -5191,13 +5330,13 @@ def deployed_commit(root, mod, commit, folder, started, *, expected_folder=None,
                         after.st_ino, after.st_size, after.st_ctime_ns, after.st_mtime_ns):
                     raise CouldNotLook("the deployed file changed during the reading: %s" % (label + rel))
                 if blob.hexdigest().encode("ascii") != expected[rel]:
-                    raise Refused("the deployed %s differs from %s; deploy and load that commit" % (label + rel, commit))
+                    raise WrongBuild("the deployed %s differs from %s; deploy and load that commit" % (label + rel, commit))
                 if max(after.st_mtime, after.st_ctime) >= started:
-                    raise Refused("the deployed %s changed at or after the game start; reload that build" % (label + rel))
+                    raise WrongBuild("the deployed %s changed at or after the game start; reload that build" % (label + rel))
             for path in dirs:
                 st = os.stat(path)
                 if max(st.st_mtime, st.st_ctime) >= started:
-                    raise Refused("a deployed directory changed at or after the game start; reload that build")
+                    raise WrongBuild("a deployed directory changed at or after the game start; reload that build")
     except OSError as exc:
         raise CouldNotLook("the deployed payload could not be read: %s" % exc) from exc
     return "sha256:" + digest.hexdigest()
@@ -5275,7 +5414,7 @@ class LiveEvidence:
         except CC.CouldNotCompose as exc:
             raise CouldNotLook(str(exc)) from exc
         if reading["verdict"] in LB.FAULTS:
-            raise Refused("%s. Path to pass: load the judged build on the named game." % "; ".join(reading["why"]))
+            raise build_refusal(reading)
         if reading["verdict"] not in (LB.MATCH, LB.NO_ASM) or not reading.get("fingerprint"):
             raise CouldNotLook("the game could not identify its loaded build: %s" % "; ".join(reading["why"]))
         return deployed, reading["fingerprint"]
@@ -5604,7 +5743,63 @@ def capture_state(root, mod, commit, game, scene, state, despite=None):
         bridge.close()
 
 
-def live_look(root, mod, commit, model, runner, game, scene, *, take=None, despite=None):
+def read_build_or_reload(read, reload_once, reloads):
+    """-> read(), the identity of the build that the game has loaded and deployed. When the read raises WrongBuild (the
+    game does not play the build under judgement) and `reload_once` is given, the build is deployed and the game
+    reloaded ONCE for this judge loop (`reloads` holds that one use, shared by every look of the loop), and the identity is
+    read again; a second WrongBuild goes up as it is. Never a second reload: a deploy that did not cure the build is a
+    fault that a loop cannot repair. Danger: the loop ends as real_stop on a loaded DLL that is not the committed build
+    (seven loops, 12.3 million weighted tokens in the week to 2026-12-14)."""
+    try:
+        return read()
+    except WrongBuild as exc:
+        if reloads or reload_once is None:
+            raise
+        reloads.append(str(exc))
+        reload_once(str(exc))
+        try:
+            return read()
+        except WrongBuild as again:
+            raise WrongBuild("after one deploy and reload of the game: %s" % again) from again
+
+
+def reload_deployed_build(root, mod, commit, game, restage, why, *, runner=subprocess.run, ops=None):
+    """Deploy the tree at `root` to `game`, reload the game, and stage the scene again with the `restage` command (the
+    builder's own: a reload ends the scene that the builder staged). Raises Refused when the clone's payload of `mod` is
+    not the payload of `commit` (a deploy would put another build in the game), CouldNotLook when the deploy, the reload
+    or the staging did not finish, and RouteWait when a hold stops the game. `ops`: the module of deploy_state and
+    deploy_repair (maturation.py), a stand-in in the selftests."""
+    import shlex
+    if ops is None:
+        import maturation as ops
+    paths = ops.deploy_paths(root, mod)
+    try:
+        diff = runner(["git", "-C", root, "diff", "--quiet", commit, "--", *paths], capture_output=True, timeout=time_budget.CALL_S)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise CouldNotLook("the clone's payload could not be compared with %s: %s" % (commit[:12], exc)) from exc
+    if diff.returncode == 1:
+        raise Refused("the clone's payload of %s differs from the judged commit %s, so a deploy would load another build "
+                      "(%s). Path to pass: run the look from a clone at that commit, or deploy and load it by hand."
+                      % (mod, commit[:12], why))
+    if diff.returncode:
+        raise CouldNotLook("the clone's payload could not be compared with %s (git exit %d)" % (commit[:12], diff.returncode))
+    reading = ops.deploy_state(root, mod, game=game)
+    if reading["state"] not in ("current", "drift"):
+        raise CouldNotLook("the deploy plan of %s could not be read: %s" % (mod, reading["why"]))
+    state, text = ops.deploy_repair(root, mod, game, reading if reading["state"] == "drift" else None, ops._game_ops(),
+                                    "judge loop: load the judged build of %s" % mod,
+                                    seat=os.environ.get("RIMFLOW_SEAT") or "BENCH")
+    if state == "wait":
+        raise RouteWait(text)
+    if state != "ok":
+        raise CouldNotLook("deploy and reload of the game for the judged build: %s" % text)
+    staged = runner(shlex.split(restage), cwd=root, capture_output=True, text=True, timeout=time_budget.LAUNCH_S)
+    if staged.returncode:
+        raise CouldNotLook("the scene could not be staged again after the reload (`%s` exit %d): %s"
+                           % (restage, staged.returncode, (staged.stderr or staged.stdout or "").strip()[-300:]))
+
+
+def live_look(root, mod, commit, model, runner, game, scene, *, take=None, despite=None, restage=None):
     """The look holds its game's look marker (driver_lock.look_mark) for its whole life: the builder does not give the
     game back while the judge looks, and the held reading reads the silent hold as a look
     (design/specs/2026-12-13-held-game-use/boundary.md)."""
@@ -5614,12 +5809,12 @@ def live_look(root, mod, commit, model, runner, game, scene, *, take=None, despi
     g, shown = _held_game(game)
     path = GL.lock_path(g)
     if not path:
-        return _live_look(root, mod, commit, model, runner, g, shown, scene, take=take, despite=despite)
+        return _live_look(root, mod, commit, model, runner, g, shown, scene, take=take, despite=despite, restage=restage)
     with driver_lock.look_mark(path, mod, scene):
-        return _live_look(root, mod, commit, model, runner, g, shown, scene, take=take, despite=despite)
+        return _live_look(root, mod, commit, model, runner, g, shown, scene, take=take, despite=despite, restage=restage)
 
 
-def _live_look(root, mod, commit, model, runner, g, game, scene, *, take=None, despite=None):
+def _live_look(root, mod, commit, model, runner, g, game, scene, *, take=None, despite=None, restage=None):
     import scene_world
     from scene_core import Fault
 
@@ -5641,6 +5836,12 @@ def _live_look(root, mod, commit, model, runner, g, game, scene, *, take=None, d
             live = LiveEvidence(root, mod, g, contract, folder, bridge, commit, scene=scene, despite=despite)
             generation = live.holder(g)
             live.generation = generation
+            reloads = []        # the one deploy and reload that this loop may make (read_build_or_reload)
+
+            def read_identity():
+                reload_once = ((lambda why: reload_deployed_build(root, mod, live.commit, g, restage, why))
+                               if restage else None)
+                return read_build_or_reload(live.identity, reload_once, reloads)
 
             def inspect(pin, prep, room, scope):
                 if live.holder(g) != generation:
@@ -5648,7 +5849,7 @@ def _live_look(root, mod, commit, model, runner, g, game, scene, *, take=None, d
                 scene_contract = scene_at(pin)
                 live.commit = pin
                 live.contract = scene_contract
-                build, mod_list = live.identity()
+                build, mod_list = read_identity()
                 applicable = scene_contract["bars"] if scope is None else set(scene_contract["bars"]) & set(scope)
                 options = {"bridge": live, "game_lock": live, "scene_contract": scene_contract, "deployed_build": build,
                            "mod_list_hash": mod_list, "evidence_roots": [folder], "applicable": applicable}
@@ -5658,7 +5859,7 @@ def _live_look(root, mod, commit, model, runner, g, game, scene, *, take=None, d
             def build_at(pin):
                 live.commit = pin
                 live.contract = scene_at(pin)
-                return live.identity()
+                return read_identity()
 
             return run_card_remediation(root, mod, "live_game", commit, model, bounded, inspect, game=game, take=take,
                                         scene=scene, scene_at=scene_at, build_at=build_at)
@@ -5780,6 +5981,10 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
     subp.add_argument("--despite-hold", dest="despite", metavar="WHY", default=None,
                       help="act under the named game's pipe hold (pipe off game:<g>), as walk_stage.py does; his OWNER "
                            "hold still refuses")
+    subp.add_argument("--restage", metavar="COMMAND", default=None,
+                      help="the command that stages this scene again (the builder's own). When the game does not play "
+                           "the judged build, a live look deploys the tree, reloads the game ONCE, runs this command and "
+                           "goes on; with no command it refuses as before")
     subp.add_argument("--cycle", type=int, help=argparse.SUPPRESS)
     subp.add_argument("--cap-tokens", type=float, help=argparse.SUPPRESS)
     cp = sub.add_parser("capture", help="seal the program's evidence of an earlier state of a live scene (its contract's "
@@ -5841,7 +6046,8 @@ def main(argv=None, *, root=REPO, runner=subprocess.run, take=None, publish=None
                 print(json.dumps(verdict, sort_keys=True))
                 return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE", "TO HIS EYE") else 1
             if a.cmd == "look" and a.kind == "live_game":
-                verdict = live_look(root, a.mod, commit, a.model, runner, a.game, a.scene, take=take, despite=a.despite)
+                verdict = live_look(root, a.mod, commit, a.model, runner, a.game, a.scene, take=take, despite=a.despite,
+                                     restage=a.restage)
                 print(json.dumps(verdict, sort_keys=True))
                 return 0 if verdict.get("verdict") in ("PASS", "POLISH", "LATER STAGE", "TO HIS EYE") else 1
             prep = prepare(root, a.mod, a.kind, commit, a.model, runner, game=getattr(a, "game", None))

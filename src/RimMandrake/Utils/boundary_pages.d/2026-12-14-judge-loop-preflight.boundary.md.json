@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-14-judge-loop-preflight/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_judge_loop_preflight.py"
+}

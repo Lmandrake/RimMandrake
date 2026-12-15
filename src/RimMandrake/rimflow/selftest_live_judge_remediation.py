@@ -76,6 +76,7 @@ def simulate(case, kind="live_game"):
     git(fixer_clone, "config", "user.name", "t")
     git(fixer_clone, "update-ref", "refs/remotes/origin/main", sha)
     prepared, judged, fixed, checks, captured, closed, publications = [], [], [], [], [], [], []
+    packet_inputs = {}
     if case in LATER_CASES and case != "later_stage_open":      # "open": the offline bar holds no sealed blind PASS
         JB.seal_verdict(root, MOD, {
             "look_id": "LOOK-%s-blind_round-1-seed01" % MOD, "mod": MOD, "kind": "blind_round", "card": "blind_challenge",
@@ -121,6 +122,13 @@ def simulate(case, kind="live_game"):
         answer = "READY"
         resume = argv[argv.index("--resume") + 1] if "--resume" in argv else None
         sid = argv[argv.index("--session-id") + 1] if "--session-id" in argv else resume
+        # the one re-ask of a malformed verdict resumes the judge's own session with the faults named (JB.reask_or_same):
+        # the fixture answers it from the packet that the session was given, as the real session holds it
+        reask = input.startswith(JB.REASK_PROMPT) and "--fork-session" not in argv
+        if reask:
+            input = packet_inputs[resume] + "\nCorrect these contract errors in your answer: " + input[len(JB.REASK_PROMPT):]
+        elif input.startswith("Judge packet\n"):
+            packet_inputs[sid] = input
         if "--tools" in argv and argv[argv.index("--tools") + 1] == "Read":
             prepared.append(sid)
         elif "--add-dir" in argv:
@@ -174,7 +182,7 @@ def simulate(case, kind="live_game"):
         elif input.startswith("Judge packet\n"):
             packet_text, _, correction = input.partition("\nCorrect these contract errors in your answer: ")
             packet, _ = json.JSONDecoder().raw_decode(packet_text.split("\n", 1)[1])
-            assert "--fork-session" in argv and resume == prepared[0] and sid != resume
+            assert reask or ("--fork-session" in argv and resume == prepared[0] and sid != resume)
             assert not closed and "RM_JUDGE_FIXER" not in env
             assert "wrong number" not in packet_text and "smallest_fix" not in packet_text
             assert packet["commit"] == game_commit
@@ -281,7 +289,8 @@ def simulate(case, kind="live_game"):
         assert checks == [(1, 0)], (result, rc, judged)
         expected = [sha, sha, fixed[0]] if case == "corrected_refusal" else [sha, fixed[0]]
         assert [commit for _, commit, _ in judged] == expected
-        assert len({sid for sid, _, _ in judged}) == len(expected)
+        # a re-ask for the form resumes the judge's own session, so it is one more call of a session already counted
+        assert len({sid for sid, _, _ in judged}) == len(expected) - sum(bool(asked) for _, _, asked in judged)
         assert [row["forked_from"] for row in seals] == [prepared[0]] * 2
         assert seals[-1]["commit"] == fixed[0]
         if case == "circle":

@@ -261,7 +261,7 @@ class Phase(unittest.TestCase):
                  )), \
                  patch.object(J, 'build_room', return_value=dict(files=['orig.png'], room=str(room))), \
                  patch.object(J, 'eye_context', return_value={}), \
-                 patch.object(J, 'bound_packet', side_effect=lambda pkt, mod=None: pkt):
+                 patch.object(J, 'bound_packet', side_effect=lambda pkt, mod=None, **_: pkt):
                 descriptor = P.contract(str(root), mod, 'a' * 40, 'saved_family_fixture_range', c)
                 criteria = P.criteria(descriptor)
                 role = root / 'role.md'
@@ -368,7 +368,7 @@ class Phase(unittest.TestCase):
                  patch.object(J, 'build_room', return_value=dict(files=['orig.png'], room=str(room))), \
                  patch.object(J, 'repair_room', return_value=dict(added=['producer.py'], skipped=[])), \
                  patch.object(J, 'eye_context', return_value={}), \
-                 patch.object(J, 'bound_packet', side_effect=lambda pkt, mod=None: pkt):
+                 patch.object(J, 'bound_packet', side_effect=lambda pkt, mod=None, **_: pkt):
                 sealed_pass = J.run_look(
                     str(root),
                     req=dict(mod=mod, kind='live_game', sha='a' * 40, game='FixtureGame', scene='saved_family_fixture_range'),

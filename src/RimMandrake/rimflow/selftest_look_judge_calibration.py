@@ -81,6 +81,7 @@ class Fake:
     def __init__(self, policy, transcripts):
         self.policy, self.transcripts = policy, transcripts
         self.calls = []
+        self.packets = {}       # session id -> the look prompt that session was given
 
     def __call__(self, argv, *, cwd, env, input=None, **_):
         resume = argv[argv.index("--resume") + 1] if "--resume" in argv else None
@@ -88,6 +89,12 @@ class Fake:
         tools = argv[argv.index("--tools") + 1] if "--tools" in argv else None
         call = {"argv": list(argv), "cwd": cwd, "input": input, "sid": sid, "resume": resume, "tools": tools}
         self.calls.append(call)
+        # the one re-ask of a malformed verdict resumes the judge's own session with the faults named: the fixture answers
+        # it from the packet that session was given (JB.reask_or_same)
+        if input and input.startswith(JB.REASK_PROMPT) and "--fork-session" not in argv:
+            input = self.packets[resume]
+        elif input and "Judge packet\n" in input:
+            self.packets[sid] = input
         rc = 0
         if tools == "Read" and input.startswith("Read judge.md"):
             call["role"] = "prepare"

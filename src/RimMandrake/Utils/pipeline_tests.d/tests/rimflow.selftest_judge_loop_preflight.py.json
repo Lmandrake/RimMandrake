@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_judge_loop_preflight.py",
+  "seconds": 30,
+  "inputs": [
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/selftest_report_cards.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py",
+    "design/specs/2026-12-14-judge-loop-preflight/boundary.md"
+  ],
+  "_why": "a judge loop is not ended by a pipeline fault that is known before the judge starts: the loaded build, the prompt size, a malformed verdict (waste_scan_2026-12-14.md section 4); no game, no model"
+}
