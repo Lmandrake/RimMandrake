@@ -1,0 +1,77 @@
+Autodoor size=1.000x1.000 foot=-0.344 base=0.117 top=0.117 baseW=0.531 stemW=0.000 standing=False end=0.000
+Autodoor/Techist_Autodoor size=1.000x1.000 foot=-0.328 base=0.133 top=0.133 baseW=0.516 stemW=0.000 standing=False end=0.000
+Cooler size=1.000x1.000 foot=-0.500 base=-0.039 top=-0.039 baseW=1.000 stemW=0.000 standing=False end=0.000
+DBHSaunaHeaterElec size=2.000x2.000 foot=-0.500 base=-0.039 top=-0.039 baseW=0.813 stemW=0.000 standing=False end=0.000
+DeepDrill size=2.000x2.000 foot=-0.563 base=-0.102 top=-0.102 baseW=0.594 stemW=0.000 standing=False end=0.000
+FloodLight size=2.500x2.500 foot=-0.596 base=-0.142 top=-0.142 baseW=0.723 stemW=0.000 standing=False end=0.000
+FrenzyInducer size=1.500x1.500 foot=-0.492 base=-0.041 top=-0.041 baseW=0.762 stemW=0.000 standing=False end=0.000
+GravcorePowerCell size=1.000x1.000 foot=-0.500 base=-0.039 top=-0.039 baseW=0.938 stemW=0.000 standing=False end=0.000
+Heater size=1.000x1.000 foot=-0.500 base=-0.039 top=-0.039 baseW=0.516 stemW=0.000 standing=False end=0.000
+HiddenConduit size=1.000x1.000 foot=-0.402 base=-0.328 top=-0.254 baseW=0.941 stemW=0.047 standing=True end=-0.328
+KCSG_PowerConduit size=1.000x1.000 UNMEASURED end=0.000
+LightBall size=1.000x1.000 foot=-0.391 base=0.070 top=0.070 baseW=0.656 stemW=0.000 standing=False end=0.000
+Loudspeaker size=1.320x1.320 foot=-0.465 base=-0.012 top=-0.012 baseW=0.982 stemW=0.000 standing=False end=0.000
+MoisturePump size=1.000x1.000 foot=-0.500 base=-0.039 top=-0.039 baseW=1.000 stemW=0.000 standing=False end=0.000
+OrbitalTradeBeacon size=1.000x1.000 foot=-0.438 base=0.023 top=0.023 baseW=0.813 stemW=0.000 standing=False end=0.000
+PilotSubpersonaCore size=1.000x1.000 foot=-0.500 base=-0.039 top=-0.039 baseW=1.000 stemW=0.000 standing=False end=0.000
+PollutionPump size=1.000x1.000 foot=-0.484 base=-0.023 top=-0.023 baseW=1.000 stemW=0.000 standing=False end=0.000
+PowerConduit size=1.000x1.000 UNMEASURED end=0.000
+PowerSwitch size=1.000x1.000 foot=-0.430 base=0.027 top=0.027 baseW=0.906 stemW=0.000 standing=False end=0.000
+PowerSwitch/PowerSwitch_Scrapper size=1.000x1.000 foot=-0.430 base=0.027 top=0.027 baseW=0.906 stemW=0.000 standing=False end=0.000
+PowerSwitch/PowerSwitch_Industrial size=1.000x1.000 foot=-0.438 base=0.020 top=0.020 baseW=0.891 stemW=0.000 standing=False end=0.000
+PowerSwitch/PowerSwitch_Modern size=1.000x1.000 foot=-0.336 base=0.121 top=0.121 baseW=0.695 stemW=0.000 standing=False end=0.000
+PowerSwitch/PowerSwitch_Futuristic size=1.000x1.000 foot=-0.430 base=0.027 top=0.027 baseW=0.898 stemW=0.000 standing=False end=0.000
+ProximityDetector size=1.000x1.000 foot=-0.500 base=-0.039 top=-0.039 baseW=0.781 stemW=0.000 standing=False end=0.000
+PsychicEmanator size=2.000x2.000 foot=-0.422 base=-0.234 top=-0.047 baseW=0.672 stemW=0.281 standing=True end=-0.234
+RM_AerialLampMast size=2.000x4.000 foot=-0.453 base=0.008 top=0.008 baseW=0.609 stemW=0.000 standing=False end=0.000
+RM_AerialLampMast/RM_AerialLampMast_Scrapper size=2.000x4.000 foot=-0.391 base=0.070 top=0.070 baseW=0.750 stemW=0.000 standing=False end=0.000
+RM_AerialLampMast/RM_AerialLampMast_Industrial size=2.000x4.000 foot=-0.453 base=0.008 top=0.008 baseW=0.719 stemW=0.000 standing=False end=0.000
+RM_AerialLampMast/RM_AerialLampMast_Modern size=2.000x4.000 foot=-0.484 base=-0.023 top=-0.023 baseW=0.453 stemW=0.000 standing=False end=0.000
+RM_AerialLampMast/RM_AerialLampMast_Futuristic size=2.000x4.000 foot=-0.484 base=-0.023 top=-0.023 baseW=0.656 stemW=0.000 standing=False end=0.000
+RM_AerialMast size=2.000x4.000 foot=-0.406 base=-0.258 top=-0.109 baseW=0.781 stemW=0.344 standing=True end=-0.258
+RM_AerialMast/RM_AerialMast_Scrapper size=2.000x4.000 foot=-0.422 base=0.039 top=0.039 baseW=0.906 stemW=0.000 standing=False end=0.000
+RM_AerialMast/RM_AerialMast_Industrial size=2.000x4.000 foot=-0.484 base=-0.281 top=-0.078 baseW=0.859 stemW=0.344 standing=True end=-0.281
+RM_AerialMast/RM_AerialMast_Modern size=2.000x4.000 foot=-0.438 base=0.023 top=0.023 baseW=0.531 stemW=0.000 standing=False end=0.000
+RM_AerialMast/RM_AerialMast_Futuristic size=2.000x4.000 foot=-0.500 base=-0.039 top=-0.039 baseW=0.922 stemW=0.000 standing=False end=0.000
+RM_ChillAuroraCollector size=1.000x1.400 foot=-0.623 base=-0.172 top=-0.172 baseW=0.625 stemW=0.000 standing=False end=0.000
+RM_DrawbridgeWinch_Steel size=1.500x1.500 foot=-0.586 base=-0.132 top=-0.132 baseW=0.984 stemW=0.000 standing=False end=0.000
+RM_DrawbridgeWinch_Timber size=1.500x1.500 foot=-0.604 base=-0.149 top=-0.149 baseW=1.354 stemW=0.000 standing=False end=0.000
+RM_DryAirBlower size=1.000x1.000 foot=-0.316 base=0.135 top=0.135 baseW=0.891 stemW=0.000 standing=False end=0.000
+RM_GasFan size=1.000x1.000 foot=-0.500 base=-0.039 top=-0.039 baseW=0.953 stemW=0.000 standing=False end=0.000
+RM_LiquidPump size=1.000x1.000 foot=-0.457 base=-0.006 top=-0.006 baseW=0.977 stemW=0.000 standing=False end=0.000
+RM_LiquidPump/RM_LiquidPump_Scrapper size=1.000x1.000 foot=-0.457 base=-0.006 top=-0.006 baseW=0.977 stemW=0.000 standing=False end=0.000
+RM_LiquidPump/RM_LiquidPump_Industrial size=1.000x1.000 foot=-0.453 base=-0.002 top=-0.002 baseW=0.965 stemW=0.000 standing=False end=0.000
+RM_LiquidPump/RM_LiquidPump_Modern size=1.000x1.000 foot=-0.461 base=-0.010 top=-0.010 baseW=0.977 stemW=0.000 standing=False end=0.000
+RM_LiquidPump/RM_LiquidPump_Futuristic size=1.000x1.000 foot=-0.461 base=-0.010 top=-0.010 baseW=0.977 stemW=0.000 standing=False end=0.000
+RM_PowerCord size=1.000x1.000 UNMEASURED end=0.000
+RM_PowerTapClamp size=1.000x1.000 UNMEASURED end=0.000
+RM_ShockFloor size=1.000x1.000 foot=-0.500 base=-0.049 top=-0.049 baseW=1.000 stemW=0.000 standing=False end=0.000
+RM_ShockFloor/RM_ShockFloor_Scrapper size=1.000x1.000 foot=-0.500 base=-0.049 top=-0.049 baseW=1.000 stemW=0.000 standing=False end=0.000
+RM_ShockFloor/RM_ShockFloor_Industrial size=1.000x1.000 foot=-0.500 base=-0.049 top=-0.049 baseW=1.000 stemW=0.000 standing=False end=0.000
+RM_ShockFloor/RM_ShockFloor_Modern size=1.000x1.000 foot=-0.500 base=-0.049 top=-0.049 baseW=0.980 stemW=0.000 standing=False end=0.000
+RM_ShockFloor/RM_ShockFloor_Futuristic size=1.000x1.000 foot=-0.500 base=-0.049 top=-0.049 baseW=1.000 stemW=0.000 standing=False end=0.000
+RM_TractionLance size=1.000x1.000 foot=-0.477 base=-0.025 top=-0.025 baseW=0.680 stemW=0.000 standing=False end=0.000
+RM_WindVaporator size=1.000x2.000 foot=-0.414 base=0.043 top=0.043 baseW=0.516 stemW=0.000 standing=False end=0.000
+ShipLandingBeacon size=1.000x1.000 foot=-0.328 base=0.133 top=0.133 baseW=0.641 stemW=0.000 standing=False end=0.000
+ShowerAdvStuff size=2.000x2.000 foot=-0.500 base=-0.039 top=-0.039 baseW=1.000 stemW=0.000 standing=False end=0.000
+SleepAccelerator size=1.000x1.000 foot=-0.500 base=-0.039 top=-0.039 baseW=0.906 stemW=0.000 standing=False end=0.000
+StandingLamp size=1.000x1.000 foot=-0.344 base=-0.148 top=0.047 baseW=0.531 stemW=0.406 standing=False end=0.000
+StandingLamp/StandingLamp_Scrapper size=1.000x1.000 foot=-0.438 base=-0.340 top=-0.242 baseW=0.258 stemW=0.039 standing=True end=-0.340
+StandingLamp/StandingLamp_Industrial size=1.000x1.000 foot=-0.438 base=-0.324 top=-0.211 baseW=0.266 stemW=0.086 standing=True end=-0.324
+StandingLamp/StandingLamp_Modern size=1.000x1.000 foot=-0.438 base=-0.344 top=-0.250 baseW=0.227 stemW=0.039 standing=True end=-0.344
+StandingLamp/StandingLamp_Futuristic size=1.000x1.000 foot=-0.438 base=-0.340 top=-0.242 baseW=0.242 stemW=0.055 standing=True end=-0.340
+StandingLamp/Morbid_StandingLamp size=1.000x1.000 foot=-0.469 base=-0.008 top=-0.008 baseW=0.438 stemW=0.000 standing=False end=0.000
+StandingLamp/Totemic_StandingLamp size=1.000x1.000 foot=-0.391 base=0.070 top=0.070 baseW=0.563 stemW=0.000 standing=False end=0.000
+StandingLamp/Spikecore_StandingLamp size=1.000x1.000 foot=-0.469 base=-0.008 top=-0.008 baseW=0.406 stemW=0.000 standing=False end=0.000
+StandingLamp/Rustic_StandingLamp size=1.000x1.000 foot=-0.469 base=-0.305 top=-0.141 baseW=0.438 stemW=0.625 standing=False end=0.000
+StandingLamp/Techist_StandingLamp size=1.000x1.000 foot=-0.484 base=-0.023 top=-0.023 baseW=0.438 stemW=0.000 standing=False end=0.000
+SunLamp size=1.000x1.000 foot=-0.344 base=0.117 top=0.117 baseW=0.563 stemW=0.000 standing=False end=0.000
+ToiletAdvStuff size=2.000x2.000 foot=-0.578 base=-0.117 top=-0.117 baseW=0.594 stemW=0.000 standing=False end=0.000
+TubeTelevision size=1.000x1.000 foot=-0.500 base=-0.039 top=-0.039 baseW=0.859 stemW=0.000 standing=False end=0.000
+Turret_FoamTurret size=3.000x3.000 foot=-0.625 base=-0.164 top=-0.164 baseW=0.203 stemW=0.000 standing=False end=0.000
+Turret_MiniTurret size=3.000x3.000 foot=-0.625 base=-0.164 top=-0.164 baseW=0.203 stemW=0.000 standing=False end=0.000
+UnstablePowerCell size=1.000x1.000 foot=-0.500 base=-0.039 top=-0.039 baseW=0.938 stemW=0.000 standing=False end=0.000
+VacBarrier size=1.500x1.500 UNMEASURED end=0.000
+VitalsMonitor size=1.000x1.000 foot=-0.500 base=-0.039 top=-0.039 baseW=0.859 stemW=0.000 standing=False end=0.000
+WaterproofConduit size=1.000x1.000 UNMEASURED end=0.000
+readFailures=0

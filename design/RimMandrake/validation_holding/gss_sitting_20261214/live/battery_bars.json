@@ -1,0 +1,43 @@
+{
+ "styled": {
+  "Battery24679@22,23": "RimMandrake/GimmeSomeSlack/Styles/Scrapper/Battery rot=0 vertical=False outer=(0.012,0.145 0.258x0.070)",
+  "Battery24680@26,23": "RimMandrake/GimmeSomeSlack/Styles/Scrapper/Battery rot=1 vertical=False outer=(-0.020,0.047 0.273x0.078)",
+  "Battery24681@34,23": "RimMandrake/GimmeSomeSlack/Styles/Scrapper/Battery rot=3 vertical=False outer=(0.020,0.047 0.273x0.078)",
+  "Battery24698@22,27": "RimMandrake/GimmeSomeSlack/Styles/Industrial/Battery rot=0 vertical=False outer=(-0.004,-0.039 0.289x0.109)",
+  "Battery24699@26,27": "RimMandrake/GimmeSomeSlack/Styles/Industrial/Battery rot=1 vertical=True outer=(-0.063,0.070 0.125x0.234)",
+  "Battery24700@34,27": "RimMandrake/GimmeSomeSlack/Styles/Industrial/Battery rot=3 vertical=True outer=(0.063,0.070 0.125x0.234)",
+  "Battery24717@22,31": "RimMandrake/GimmeSomeSlack/Styles/Modern/Battery rot=0 vertical=False outer=(-0.004,0.102 0.633x0.172)",
+  "Battery24718@26,31": "RimMandrake/GimmeSomeSlack/Styles/Modern/Battery rot=1 vertical=True outer=(0.004,0.203 0.180x0.375)",
+  "Battery24719@34,31": "RimMandrake/GimmeSomeSlack/Styles/Modern/Battery rot=3 vertical=True outer=(-0.004,0.203 0.180x0.375)",
+  "Battery24736@22,35": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/Battery rot=0 vertical=False outer=(0.004,-0.016 0.367x0.156)",
+  "Battery24737@26,35": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/Battery rot=1 vertical=True outer=(0.004,0.027 0.148x0.320)",
+  "Battery24738@34,35": "RimMandrake/GimmeSomeSlack/Styles/Futuristic/Battery rot=3 vertical=True outer=(-0.004,0.027 0.148x0.320)"
+ },
+ "plain": {
+  "Battery24534@25,58": "vanilla Things/Building/Power/Battery",
+  "Battery24539@39,54": "vanilla Things/Building/Power/Battery",
+  "Battery24544@45,49": "vanilla Things/Building/Power/Battery",
+  "Battery24549@51,54": "vanilla Things/Building/Power/Battery",
+  "Battery24554@25,70": "vanilla Things/Building/Power/Battery",
+  "Battery24559@39,66": "vanilla Things/Building/Power/Battery",
+  "Battery24564@45,61": "vanilla Things/Building/Power/Battery",
+  "Battery24569@51,66": "vanilla Things/Building/Power/Battery",
+  "Battery24574@25,82": "vanilla Things/Building/Power/Battery",
+  "Battery24579@39,78": "vanilla Things/Building/Power/Battery",
+  "Battery24584@45,73": "vanilla Things/Building/Power/Battery",
+  "Battery24589@51,78": "vanilla Things/Building/Power/Battery",
+  "Battery24594@25,94": "vanilla Things/Building/Power/Battery",
+  "Battery24599@39,90": "vanilla Things/Building/Power/Battery",
+  "Battery24604@45,85": "vanilla Things/Building/Power/Battery",
+  "Battery24609@51,90": "vanilla Things/Building/Power/Battery",
+  "Battery24611@67,49": "vanilla Things/Building/Power/Battery",
+  "Battery24619@67,61": "vanilla Things/Building/Power/Battery",
+  "Battery24627@67,73": "vanilla Things/Building/Power/Battery",
+  "Battery24635@67,85": "vanilla Things/Building/Power/Battery",
+  "Battery24647@27,41": "vanilla Things/Building/Power/Battery",
+  "Battery24652@35,41": "vanilla Things/Building/Power/Battery",
+  "Battery24657@43,41": "vanilla Things/Building/Power/Battery",
+  "Battery24662@51,41": "vanilla Things/Building/Power/Battery",
+  "Battery24743@59,41": "vanilla Things/Building/Power/Battery"
+ }
+}

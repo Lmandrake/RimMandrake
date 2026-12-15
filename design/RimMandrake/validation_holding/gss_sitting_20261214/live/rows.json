@@ -1,0 +1,111 @@
+{
+ "rows": [
+  [
+   "census",
+   "PASS",
+   {
+    "lines": 77
+   }
+  ],
+  [
+   "scrapper_art_probe",
+   "PASS",
+   {
+    "reply": "{\"dropDz\":-0.3398438,\"dx\":0.01169968,\"dz\":0.1445007,\"length\":0.240225,\"thickness\":0.052725,\"margin\":0.017575,\"vertical\":false}"
+   }
+  ],
+  [
+   "battery_looks_draw_their_window",
+   "PASS",
+   {
+    "batteries": 12,
+    "vanilla_bars": [],
+    "facings": {
+     "Scrapper": [
+      "0",
+      "1",
+      "3"
+     ],
+     "Industrial": [
+      "0",
+      "1",
+      "3"
+     ],
+     "Modern": [
+      "0",
+      "1",
+      "3"
+     ],
+     "Futuristic": [
+      "0",
+      "1",
+      "3"
+     ]
+    }
+   }
+  ],
+  [
+   "plain_batteries_keep_vanilla_bar",
+   "PASS",
+   {
+    "batteries": 25,
+    "not_vanilla": []
+   }
+  ]
+ ],
+ "shots": [
+  "lamp_Scrapper_floor_cord_from_north.jpg",
+  "lamp_Scrapper_floor_cord_from_east.jpg",
+  "lamp_Scrapper_floor_cord_from_south.jpg",
+  "lamp_Scrapper_floor_cord_from_west.jpg",
+  "lamp_Industrial_floor_cord_from_north.jpg",
+  "lamp_Industrial_floor_cord_from_east.jpg",
+  "lamp_Industrial_floor_cord_from_south.jpg",
+  "lamp_Industrial_floor_cord_from_west.jpg",
+  "lamp_Modern_floor_cord_from_north.jpg",
+  "lamp_Modern_floor_cord_from_east.jpg",
+  "lamp_Modern_floor_cord_from_south.jpg",
+  "lamp_Modern_floor_cord_from_west.jpg",
+  "lamp_Futuristic_floor_cord_from_north.jpg",
+  "lamp_Futuristic_floor_cord_from_east.jpg",
+  "lamp_Futuristic_floor_cord_from_south.jpg",
+  "lamp_Futuristic_floor_cord_from_west.jpg",
+  "lamp_Scrapper_drop_wire_south_east_of_mast.jpg",
+  "lamp_Scrapper_drop_wire_north_west_of_mast.jpg",
+  "lamp_Scrapper_drop_wire_overview.jpg",
+  "lamp_Industrial_drop_wire_south_east_of_mast.jpg",
+  "lamp_Industrial_drop_wire_north_west_of_mast.jpg",
+  "lamp_Industrial_drop_wire_overview.jpg",
+  "lamp_Modern_drop_wire_south_east_of_mast.jpg",
+  "lamp_Modern_drop_wire_north_west_of_mast.jpg",
+  "lamp_Modern_drop_wire_overview.jpg",
+  "lamp_Futuristic_drop_wire_south_east_of_mast.jpg",
+  "lamp_Futuristic_drop_wire_north_west_of_mast.jpg",
+  "lamp_Futuristic_drop_wire_overview.jpg",
+  "tall_HiddenConduit_cord_from_east.jpg",
+  "tall_PsychicEmanator_cord_from_east.jpg",
+  "tall_RM_AerialMast_cord_from_east.jpg",
+  "tall_SunLamp_cord_from_east.jpg",
+  "battery_Scrapper_empty.jpg",
+  "battery_Industrial_empty.jpg",
+  "battery_Modern_empty.jpg",
+  "battery_Futuristic_empty.jpg",
+  "battery_Scrapper_half.jpg",
+  "battery_Industrial_half.jpg",
+  "battery_Modern_half.jpg",
+  "battery_Futuristic_half.jpg",
+  "battery_Scrapper_half_normal_zoom.jpg",
+  "battery_Scrapper_full.jpg",
+  "battery_Industrial_full.jpg",
+  "battery_Modern_full.jpg",
+  "battery_Futuristic_full.jpg",
+  "tall_StandingLamp_vanilla_cord_from_east.jpg"
+ ],
+ "standing": [
+  "HiddenConduit",
+  "PsychicEmanator",
+  "RM_AerialMast",
+  "SunLamp"
+ ],
+ "note": "captures stored as JPEG q92, longest side 1600 px (the PNGs were 3-7 MB each); tall_StandingLamp_vanilla_cord_from_east was taken by hand on the same map (StandingLamp built unstyled at 55,41, fed from the east)"
+}
