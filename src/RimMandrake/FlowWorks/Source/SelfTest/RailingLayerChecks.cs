@@ -200,6 +200,18 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Report("north and south railing pieces stand upright on their own edge", badUpright, 0, n, firstUpright);
             });
 
+            Case("RailingLayer_futuristic_east_jetty_tip", () =>
+            {
+                // The 0.64-cell Futuristic jetty has a deck to its west. In the 256 px railing texture,
+                // the last opaque row is row 30 from the top. Project its lower edge independently of Piece.
+                const float measuredFoot = 0.5f - 31f / 256f;
+                float footLine = RM_RailingLayerMath.RailFootForLook("Futuristic");
+                var south = RM_RailingLayerMath.Piece(2, 0.5f, 0.32f, true, true, true, false, footLine);
+                var east = RM_RailingLayerMath.Piece(1, 0.5f, 0.32f, true, true, true, false, footLine);
+                float gap = Math.Abs((east.cz - east.length * 0.5f) - (south.cz + measuredFoot));
+                Assert(gap <= RM_RailingLayerMath.PostWidth, $"Futuristic east jetty tip south joint gap {gap} exceeds one post width");
+            });
+
             Case("RailingLayer_runtime_wiring", () =>
             {
                 int bad = 0, n = 0;
@@ -208,7 +220,8 @@ namespace RimMandrake.FlowWorks.SelfTest
 
                 string deck = Src("Pits", "Suspension", "Building_SuspensionDeck.cs");
                 Need(deck.Contains("RM_RailingLayerMath.AltitudeForEdge"), "Building_SuspensionRailing does not split near/far railing altitude");
-                Need(deck.Contains("RM_RailingLayerMath.Piece(i, hx, hz, drawn[0], drawn[1], drawn[2], drawn[3])")
+                Need(deck.Contains("RM_RailingLayerMath.RailFootForLook(Machinery.PipeLook.LookOfThing(this))")
+                    && deck.Contains("RM_RailingLayerMath.Piece(i, hx, hz, drawn[0], drawn[1], drawn[2], drawn[3], footLine)")
                     && deck.Contains("Printer_Plane.PrintPlane(layer, center, new Vector2(p.length, 1f), mat, p.angle, false, uvs);"), "Building_SuspensionRailing does not draw the pieces RM_RailingLayerMath.Piece places");
 
                 string art = Src("Pits", "Suspension", "RM_DeckArt.cs");

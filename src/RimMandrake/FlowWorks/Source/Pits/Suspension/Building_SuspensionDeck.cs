@@ -534,6 +534,7 @@ namespace RimMandrake.FlowWorks.Pits
 			{
 				drawn[i] = !RM_MapComponent_SuspensionBridges.HoldsBridgeEnd(map, Position + new Rot4(i).FacingCell);
 			}
+			float footLine = RM_RailingLayerMath.RailFootForLook(Machinery.PipeLook.LookOfThing(this));
 			Vector3 baseCenter = Position.ToVector3Shifted();
 			for (int i = 0; i < 4; i++)
 			{
@@ -545,7 +546,7 @@ namespace RimMandrake.FlowWorks.Pits
 				// with its foot resting on the deck edge, and far draws behind crossing pawns.
 				// His live sitting of 2026-12-15 (stations 59 and 61): the north and south pieces stand upright, posts rising north,
 				// and every piece ends on the line of the piece it meets at a corner (RM_RailingLayerMath.Piece).
-				RM_RailingLayerMath.RailPiece p = RM_RailingLayerMath.Piece(i, hx, hz, drawn[0], drawn[1], drawn[2], drawn[3]);
+				RM_RailingLayerMath.RailPiece p = RM_RailingLayerMath.Piece(i, hx, hz, drawn[0], drawn[1], drawn[2], drawn[3], footLine);
 				Vector3 center = baseCenter + new Vector3(p.cx, 0f, p.cz);
 				center.y = EdgeAltitude(i);
 				Vector2[] uvs = { new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(p.u1, 1f), new Vector2(p.u1, 0f) };

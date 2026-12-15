@@ -57,6 +57,8 @@ namespace RimMandrake.FlowWorks.Pits
 		/// plane's centre toward the edge it is turned to (measured 0.320..0.328; Futuristic's thinner band 0.379).</summary>
 		public const float RailFootLine = 0.32f;
 
+		public static float RailFootForLook(string look) => look == "Futuristic" ? 0.379f : RailFootLine;
+
 		/// <summary>The railing pictures' posts: one every PostPitch of the picture's length, each PostWidth wide, the first at
 		/// 0 and the last ending at 1 (measured on the four looks: 0.000-0.055, 0.242-0.29, .., 0.945-1.0).</summary>
 		public const float PostPitch = 0.2365f;
@@ -89,15 +91,15 @@ namespace RimMandrake.FlowWorks.Pits
 		/// north from a foot on its own edge (station 61: the south piece was the north one turned 180 degrees, so it pointed
 		/// outward), and at a corner each piece ends on the other's line instead of running a full square past it (station 59:
 		/// a jetty tip's end piece ran a cell across a 0.65 deck and the side pieces ran past it).</summary>
-		public static RailPiece Piece(int edge, float hx, float hz, bool dN, bool dE, bool dS, bool dW)
+		public static RailPiece Piece(int edge, float hx, float hz, bool dN, bool dE, bool dS, bool dW, float footLine = RailFootLine)
 		{
-			float inset = EdgeRailLine - RailFootLine;   // the foot stands this far in from the edge (the north piece's foot)
+			float inset = EdgeRailLine - footLine;   // the foot stands this far in from the edge (the north piece's foot)
 			var p = new RailPiece();
 			float lo, hi;
 			if (edge == 0 || edge == 2)
 			{
 				p.angle = 0f;
-				p.cz = edge == 0 ? hz - EdgeRailLine : -hz + inset - RailFootLine;
+				p.cz = edge == 0 ? hz - EdgeRailLine : -hz + inset - footLine;
 				lo = dW ? -hx : -0.5f;
 				hi = dE ? hx : 0.5f;
 				p.cx = (lo + hi) * 0.5f;
