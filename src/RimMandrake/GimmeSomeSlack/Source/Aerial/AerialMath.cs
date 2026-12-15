@@ -979,14 +979,21 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
 
         // ------------------------------------------------------------------ the overhead cable's texture (look of 2026-12-15)
         /// <summary>How far (cells) each edge of an overhead cable is softened either side of where it stood: the edge's alpha ramps over
-        /// twice this, one pixel at the close look (34.2 px per cell). A ribbon a few pixels wide drawn with a hard edge steps in pixel
-        /// staircases along a sagging span (look of 2026-12-15: "the wire's top and bottom edges step in coarse pixel staircases"); a
-        /// one-pixel ramp blends each step into its neighbour. A ramp of a quarter of the wire's width each side was tried first: the
-        /// thin Futuristic wire then peaked at 0.7 alpha at play zoom and read broken (selftest_gss_span_raster.py, dashes 20).</summary>
-        public const double CableFeatherCells = 0.015;
+        /// twice this, two pixels at the close look (34.2 px per cell). A ribbon a few pixels wide drawn with a hard edge steps in pixel
+        /// staircases along a sagging span (look of 2026-12-15: "the wire's top and bottom edges step in coarse pixel staircases"). A
+        /// one-pixel ramp (0.015) still read as stair-steps where the span runs flattest into its insulator and down each fallen
+        /// wire's hang (live look of the fix, Steve3 2026-12-15, 3 of 3 passes; the wire's ink per column measured even, 3-4 px).
+        /// The dashes reading of selftest_gss_span_raster.py guards the thin wire at play zoom.</summary>
+        public const double CableFeatherCells = 0.03;
 
         /// <summary>The softened rows either side, as a share of the strand art's height, for a cable of drawn core <paramref name="width"/>.</summary>
-        public static double CableFeatherShare(double width) => width > 1e-6 ? CableFeatherCells / width : 0;
+        public static double CableFeatherShare(double width) =>
+            width > 1e-6 ? Math.Max(0, Math.Min(CableFeatherCells, (width - CableSolidCore) / 2)) / width : 0;
+
+        /// <summary>The middle of a cable (cells) that no softening reaches, so a thin wire keeps its strength at play zoom: the
+        /// 0.0665-cell Futuristic wire with a 0.02 or 0.03 ramp peaked under half alpha there and broke into dashes, with 0.015 it
+        /// held; the 0.095 wires held with 0.03 (selftest_gss_span_raster.py, 2026-12-15).</summary>
+        public const double CableSolidCore = 0.036;
 
         /// <summary>How much wider than the cable's core width its ribbon is drawn to hold the softened rows (the core keeps its width):
         /// the remade texture's height over the source's.</summary>
