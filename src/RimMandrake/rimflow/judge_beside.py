@@ -151,6 +151,12 @@ class HarnessFault(Refused):
 ROUTER_FAULT = re.compile(r"^(?:refused:|unknown model |blind boundary|pinned game \S+ runs on )|order is unreadable")
 
 
+class SiteBreach(Refused):
+    """A live look refused as SITE before any judge is started: the quiet reading found an interferer that the scene's
+    contract does not declare (site_watch.py; RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED). No trial is spent:
+    the site, not the mod, is at fault."""
+
+
 class CouldNotLook(Exception):
     """An input, capture, or build reading could not be made: COULD NOT LOOK, never PASS or REFUSE."""
 
@@ -1839,6 +1845,7 @@ def gather_live_evidence(scene_contract, bridge, loaded_build, builder_captures=
     fp_start = bridge.scene_fingerprint()
     if fp_start is None:
         raise CouldNotLook("could not read scene fingerprint at start of look")
+    site = site_reading(bridge, scene_contract)
     # Validate any builder-supplied captures offered alongside
     for bc in builder_captures or ():
         if not isinstance(bc, dict):
@@ -1880,9 +1887,34 @@ def gather_live_evidence(scene_contract, bridge, loaded_build, builder_captures=
         "loaded_build": loaded_build,
         "tick_start": tick_start,
         "scene_fp_start": fp_start,
+        "site": site,
         "captures": captures,
         "state_reads": state_reads,
     }
+
+
+def site_reading(bridge, scene_contract):
+    """The quiet reading of every map of the game, taken before any judge starts and put in the packet as `site`
+    (site_watch.judge against the contract's `declared` list). A breach the contract does not declare raises SiteBreach (the
+    look is SITE: no judge, no trial); a reading that could not see every map raises CouldNotLook. A bridge with no
+    `site_census` is could-not-look: no route opts out of the reading."""
+    import site_watch as SW
+    take = getattr(bridge, "site_census", None)
+    if not callable(take):
+        raise CouldNotLook("the look's bridge takes no quiet reading (no site_census): a site nobody read is not judged")
+    reading = take()
+    j = SW.judge([reading], (scene_contract or {}).get("declared") or [])
+    out = {"state": j["state"], "tick": reading.get("tick"), "source": reading.get("source"),
+           "maps": len(reading.get("maps") or []), "storyteller_on": bool(reading.get("storyteller")),
+           "queued": reading.get("queued"), "breaches": SW.lines(j["breaches"]), "excused": SW.lines(j["excused"]),
+           "unread": j["unread"][:10], "journal": "python3 src/RimMandrake/Utils/site_watch.py show <Game>"}
+    if j["state"] == SW.BREACH:
+        raise SiteBreach("SITE: the site was not quiet, so no judge is started: %s. Path to pass: clear the interferer "
+                         "(or stage the scene on a quiet map), or declare it in the scene contract's `declared` list with "
+                         "its why when the scene needs it." % "; ".join(out["breaches"][:8]))
+    if j["state"] == SW.UNREAD:
+        raise CouldNotLook("the quiet reading is not complete: %s" % "; ".join(out["unread"][:4]))
+    return out
 
 
 # ------------------------------------------------------------------ sealing & persistence
@@ -3447,6 +3479,9 @@ Every bar of the scope is in exactly one of passed, refusals, could_not_look, la
   The program checks the recorded readings and refuses a grant by a maker of the check or scene. Use the
   TO HIS EYE verdict with the other decided bars in passed. His walk still decides the bar and version.
 Give no verdict when the evidence cannot be read.
+The quiet reading of the game's site is the packet's evidence.site (state, breaches, excused, unread): the program
+refuses a look whose site was not quiet before you are started, so an interferer you see that it does not list is a
+finding of the reading; name it in could_not_look.
 """ + RG.RULE_TEXT + """
 A blind_round look comes before the live pass. It judges the checks of each bar, not the finished game. The packet's
 round_checks names, for each bar, the checks judged in this look (they run offline) and the checks of a later card
@@ -5452,6 +5487,11 @@ class LiveEvidence:
             raise CouldNotLook("%s gave no usable evidence" % tool)
         return answer
 
+    def site_census(self):
+        """One quiet reading of every map through this look's bridge (site_watch.census; judged by site_reading)."""
+        import site_watch as SW
+        return SW.census(lambda tool, params: self.call(tool, **params), trigger="judge_beside")
+
     def identity(self):
         import build_match as BM
         import game_instance as GI
@@ -5719,7 +5759,9 @@ def check_scene_contract(contract):
     (name -> {captures: [capture names], state_reads: [...]}: an earlier
     state of the scene whose evidence `judge_beside.py capture` seals before the look, for a bar that one frozen look
     cannot show, such as a switch flipped and back), and animated_reads (state read name -> [field names]: fields that move in
-    real time on a paused map, such as a live wire's writhing end, masked in the recheck between scope and judge only)."""
+    real time on a paused map, such as a live wire's writhing end, masked in the recheck between scope and judge only), and
+    declared ([{kind, def?, id?, faction?, why}]: the interferer the scene needs, the only thing the quiet reading excuses;
+    site_watch.check_declared)."""
     if not isinstance(contract, dict) or not contract.get("bars") or not isinstance(contract.get("captures"), dict) \
             or not contract["captures"]:
         raise Refused("name a committed scene with bars and capture rects in version/judge_look_scenes.json")
@@ -5766,6 +5808,11 @@ def check_scene_contract(contract):
             and all(isinstance(f, str) and re.fullmatch(_THING_MEMBER, f) for f in fs) for name, fs in animated.items())):
         raise Refused("the committed scene's animated_reads is a map of one of its state reads to the field names that move "
                       "on a paused map")
+    import site_watch as SW
+    bad = SW.check_declared(contract.get("declared") or []) if isinstance(contract.get("declared") or [], list) \
+        else ["declared is a list"]
+    if bad:
+        raise Refused("the committed scene's declared list is malformed: %s" % "; ".join(bad))
     states = contract.get("states") or {}
     if not isinstance(states, dict):
         raise Refused("the committed scene's states is a map of name to {captures, state_reads}")

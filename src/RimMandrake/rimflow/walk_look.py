@@ -75,6 +75,13 @@ STATIONS_FILE = "look_stations.json"
 RECORD, TABLE = "walk_look.json", "walk_look.md"
 TILE_DIR = "look"
 READY, NOT_READY, COULD_NOT_LOOK = "READY", "NOT READY", "COULD NOT LOOK"
+# What a walk's site may hold (site_watch.judge's `declared`): the user's walk save plays with its storyteller, and
+# walk_stage takes every capture paused and refuses a tick that moved, so no incident can fire between the reading and the
+# pictures. Every other interferer (a hostile, asleep, dormant or fogged; a lord; a fire; a downed colonist) is SITE.
+WALK_DECLARED = (
+    {"kind": "storyteller", "why": "the user's walk save plays with its storyteller; the captures are taken paused"},
+    {"kind": "incident", "why": "the user's walk save keeps its queue; the captures are taken paused, tick unmoved"},
+)
 EXIT = {READY: 0, NOT_READY: 1, COULD_NOT_LOOK: 2}
 
 
@@ -304,15 +311,42 @@ FAULT names at least one fault, each with one of this station's pictures. CLEAN 
 """
 
 
+def site_check(doc):
+    """The quiet reading that walk_stage took with the tiles (look_stations.json `site`), judged by site_watch.judge
+    against the walk's declared list. -> {state QUIET|BREACH|UNREAD, breaches, excused, unread, tick, maps}; a capture
+    folder without a reading is UNREAD (no look judges a site nobody read)."""
+    import site_watch as SW
+    reading = doc.get("site")
+    if not isinstance(reading, dict):
+        return {"state": SW.UNREAD, "breaches": [], "excused": [], "tick": None, "maps": 0,
+                "unread": ["%s holds no quiet reading (`site`): stage the walk again with walk_stage.py" % STATIONS_FILE]}
+    try:
+        j = SW.judge([reading], doc.get("declared") or list(WALK_DECLARED))
+    except ValueError as e:
+        return {"state": SW.UNREAD, "breaches": [], "excused": [], "tick": None, "maps": 0,
+                "unread": ["the walk's declared list: %s" % e]}
+    return {"state": j["state"], "breaches": SW.lines(j["breaches"]), "excused": SW.lines(j["excused"]),
+            "unread": j["unread"][:10], "tick": reading.get("tick"), "maps": len(reading.get("maps") or [])}
+
+
 def prompt(part, room):
     """-> one part's prompt: the brief, then its station's key, number, name, LOOK and TEST NOW lines and its pictures
     (paths in the room). Nothing else of the walk: no OPEN line, test row, bar or builder note."""
     pics = ([os.path.join(room, part["overview_room"])] if part.get("overview_room") else []) + [
         os.path.join(room, c["room"]) for c in part["crops"]]
     of = " (part %d of %d)" % (part["part"], part["parts"]) if part["parts"] > 1 else ""
-    return "%s\nThe station%s:\n\nstation key: %s\nnumber: %s  name: %s\nLOOK: %s\nTEST NOW: %s\npictures:\n%s\n" % (
+    return "%s\nThe station%s:\n\nstation key: %s\nnumber: %s  name: %s\nLOOK: %s\nTEST NOW: %s\n%spictures:\n%s\n" % (
         BRIEF, of, part["key"], part["n"], part["name"], part["look"] or "(none)", part["test_now"] or "(none)",
-        "\n".join("  " + x for x in pics) or "  (none)")
+        "site: %s\n" % part["site"] if part.get("site") else "", "\n".join("  " + x for x in pics) or "  (none)")
+
+
+def site_line(site):
+    """The quiet reading's line in each judge's prompt: the state, its tick and maps, and what the walk excuses."""
+    if not isinstance(site, dict):
+        return None
+    return "the quiet reading taken with these pictures reads %s at tick %s over %s map(s) (no hostile, lord, fire or " \
+           "downed colonist)%s" % (site.get("state"), site.get("tick"), site.get("maps"),
+                                   "; excused: " + "; ".join(site["excused"]) if site.get("excused") else "")
 
 
 # ------------------------------------------------------------------ the answer
@@ -972,6 +1006,15 @@ def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None
         rec["why"] = "%s cannot be read: %s" % (os.path.join(folder, STATIONS_FILE), e)
         return _finish(folder, rec, None)
     rec["mod"] = mod = mod or "+".join(dict.fromkeys(str(s.get("mod")) for s in doc["stations"] if s.get("mod"))) or "walk"
+    rec["site"] = site = site_check(doc)
+    if site["state"] != "QUIET":        # before any judge is started: a site that was not quiet, or not read, is no look
+        if site["state"] == "BREACH":
+            rec.update(state=NOT_READY, site_breach=True, lines=["SITE: %s" % b for b in site["breaches"]],
+                       why="SITE: the walk's site was not quiet when its tiles were taken (%s); no judge was started"
+                       % "; ".join(site["breaches"][:4]))
+        else:
+            rec["why"] = "the quiet reading of the walk's site is not complete: %s" % "; ".join(site["unread"][:4])
+        return _finish(folder, rec, doc)
     try:
         passes = int(passes or _passes())
     except Exception as e:  # noqa: BLE001 - a store that cannot say how many passes is COULD NOT LOOK, named
@@ -1034,7 +1077,8 @@ def judge(folder, *, mod=None, model=None, launch=None, route=None, workers=None
                         shutil.copyfile(os.path.join(cut, c["room"]), os.path.join(room, c["room"]))
                     part = {"key": st["key"], "n": st["n"], "name": st["name"], "look": st["look"],
                             "test_now": st["test_now"], "rect": st["rect"], "overview": st.get("overview"),
-                            "crops": group, "files": files, "part": i, "parts": len(groups), "pass": k}
+                            "crops": group, "files": files, "part": i, "parts": len(groups), "pass": k,
+                            "site": site_line(rec.get("site"))}
                     if ov and os.path.isfile(ov):
                         part["overview_room"] = "whole" + (os.path.splitext(ov)[1] or ".png")
                         shutil.copyfile(ov, os.path.join(room, part["overview_room"]))

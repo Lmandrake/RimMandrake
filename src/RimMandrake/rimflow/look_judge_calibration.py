@@ -367,6 +367,12 @@ class SavedScene:
     def scene_fingerprint(self):
         return sha256_bytes(self.crop + json.dumps(self.pit, sort_keys=True).encode())
 
+    def site_census(self):
+        """A calibration case is a saved picture with no game behind it: no site can act on it. Its reading is a quiet
+        one-map reading named as saved (judge_beside.site_reading reads it as every live look's)."""
+        import site_watch as SW
+        return dict(SW.quiet_fixture(tick=0), source="saved calibration case", trigger="look_judge_calibration")
+
     def take_capture(self, name):
         path = os.path.join(self.folder, "%s.png" % name)
         with open(path, "wb") as f:

@@ -960,7 +960,7 @@ RUN_TOOLS = ("jawa/run_until", "jawa/scene_slice")
 # marker and the CLI exited 3 (bridge code review 2026-12-13, read-tools-refused-as-mutations).
 # selftest_bridge_evidence.py fails when a READ ONLY companion tool is missing here or a name here is no companion tool.
 # jawa/thing_read and jawa/comp_read are left out on purpose: they run caller-chosen getters.
-READ_ONLY_TOOLS = ("jawa/companion_handshake", "jawa/site_census", "jawa/running_mods", "jawa/map_info", "jawa/thing_graphic",
+READ_ONLY_TOOLS = ("jawa/companion_handshake", "jawa/site_census", "jawa/section_layers", "jawa/running_mods", "jawa/map_info", "jawa/thing_graphic",
                    "jawa/thing_explain", "jawa/texture_memory", "jawa/pawn_get", "jawa/flowworks_excavation_report",
                    "jawa/flowworks_excavation_rect",
                    "jawa/animal_trainable_visibility", "jawa/cell_draw_census", "jawa/colonists_every_map",

@@ -139,7 +139,8 @@ humans of the FlowWorks pit and prison scenes) [guess ~65%].
 - Ignition's and LeaningScrub's range saves are not adopted, because no record shows that they passed a null run
   [measured 4:35 PM PST]: Ignition's rehearsal record on Archmagi
   (`D:\ClaudeWork\rimmandrake\scratch\scene_ranges\Ignition\rehearsal.json`, written 12-12 11:02 PM) reads UNRUN,
-  and LeaningScrub has no rehearsal record on Archmagi or SteveDesktop. The repair is a new rehearsal on a free
+  and LeaningScrub's rehearsal record on SteveDesktop (`/mnt/d/RimTest/data/scratch/scene_ranges/LeaningScrub/rehearsal.json`,
+  written 12-14 8:39 AM) reads INCOMPLETE and keeps no null. The repair is a new rehearsal on a free
   game: `python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <free game>`.
 
 ## Limits of this scan

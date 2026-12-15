@@ -1817,6 +1817,10 @@ class FakeBridge:
             return self._tick_after
         return self._tick
 
+    def site_census(self):
+        import site_watch as SW     # a quiet site (judge_beside.site_reading: no look without the quiet reading)
+        return SW.quiet_fixture(tick=self._tick)
+
     def scene_fingerprint(self):
         self._fp_reads += 1
         if self._fp_after is not None and self._fp_reads == 2:
@@ -3333,6 +3337,10 @@ def t_program_live_look_takes_the_picture_in_the_held_game():
                 return {"fileSizeBytes": len(image_bytes), "cameraRestored": True}
             if tool == "rimworld/get_game_info":
                 return {"ticksGame": 42}
+            if tool == "jawa/site_census":       # a quiet site: one map, nothing on it (judge_beside.site_reading)
+                import site_watch as SW
+                return {"success": True, "ticksGame": 42, "storyteller": False, "queued": 0,
+                        "maps": SW.quiet_fixture()["maps"]}
             return {"success": True, "isCompleteList": True}
 
         def close(self):
@@ -3364,8 +3372,9 @@ def t_program_live_look_takes_the_picture_in_the_held_game():
                      root=root, runner=model)
     return ok(rc == 0 and connector.call_count == 1 and connector.call_args.args == ("b",) and closed == [True]
               and pictures == [("fixture-build", 42, image_bytes)]
-              and calls.count("jawa/artboard_capture") == 3 and calls[0] == "rimworld/pause_game",
-              "the program takes, stamps, fences and sends the named game's fresh capture")
+              and calls.count("jawa/artboard_capture") == 3 and calls[0] == "rimworld/pause_game"
+              and "jawa/site_census" in calls,
+              "the program takes, stamps, fences and sends the named game's fresh capture, after its quiet reading")
 
 
 def t_live_look_reads_every_thing_of_a_crowded_station():
@@ -5444,6 +5453,9 @@ def t_a_look_taken_again_for_our_fault_counts_and_stops_at_two():
             self.t += 5
             return self.t
         def scene_fingerprint(self): return "fp1"
+        def site_census(self):
+            import site_watch as SW
+            return SW.quiet_fixture(tick=self.t)
         def capture(self, name): return os.path.join(_TMP, name + ".png")
         def state_read(self, name): return {"ok": True}
 

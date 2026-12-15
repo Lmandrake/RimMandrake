@@ -239,6 +239,9 @@ class Cases(unittest.TestCase):
                 def pause(self):pass
                 def read_tick(self):return 12
                 def scene_fingerprint(self):return 'native-original-fingerprint'
+                def site_census(self):
+                    import site_watch as SW
+                    return SW.quiet_fixture(tick=12)
                 def take_capture(self,name):return {'path':str(png)}
                 def read_state(self,name):return {'original':'actor-A','health':100}
             live=Ordinary(t,'InputFixture','Fixture',{'captures':{'original':[1,1,2,2]},'state_reads':['original']},t,None,'a'*40)

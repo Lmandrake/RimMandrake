@@ -341,6 +341,77 @@ def t_a_breach_spends_no_trial():
           (kept["why"], spent["why"]))
 
 
+def t_a_live_look_with_an_undeclared_breach_is_site_before_any_judge():
+    import judge_beside as JB
+
+    class Look(object):
+        def __init__(self, maps, census=True):
+            self.maps, self.census, self.captured = maps, census, []
+
+        def pause(self):
+            return None
+
+        def read_tick(self):
+            return 500
+
+        def scene_fingerprint(self):
+            return "fp"
+
+        def take_capture(self, name):
+            self.captured.append(name)
+            return {"path": "/captures/%s.png" % name}
+
+        def read_state(self, name):
+            return {"ok": True}
+
+    def with_census(maps):
+        b = Look(maps)
+        b.site_census = lambda: dict(SW.quiet_fixture(tick=500), maps=maps)
+        return b
+    contract = {"captures": ["station"], "state_reads": ["station"]}
+    for name in ("dormant cluster", "fogged hostile", "raid lord", "manhunter", "fire", "downed colonist"):
+        b = with_census(planted(name))
+        try:
+            JB.gather_live_evidence(contract, b, "build1")
+            got = "no refusal"
+        except JB.SiteBreach as e:
+            got = str(e)
+        check("judge_beside: planted %s refuses the look as SITE before any capture or judge" % name,
+              got.startswith("SITE:") and "map 0" in got and b.captured == [], got)
+    decl = dict(contract, declared=[{"kind": "hostile", "def": "Mech_Cyclops", "why": "the scene shows one mechanoid"}])
+    ev = JB.gather_live_evidence(decl, with_census(planted("dormant cluster")), "build1")
+    check("judge_beside: a declared hostile is excused, and the packet's evidence carries the reading",
+          ev["site"]["state"] == "QUIET" and ev["site"]["excused"] and ev["captures"], ev.get("site"))
+    try:
+        JB.gather_live_evidence(contract, Look([empty_map()]), "build1")
+        got = "no refusal"
+    except JB.CouldNotLook as e:
+        got = str(e)
+    check("judge_beside: a bridge that takes no quiet reading cannot look", "quiet reading" in got, got)
+
+
+def t_a_walk_look_with_an_undeclared_breach_is_site_before_any_judge():
+    import walk_look as WL
+    doc = {"stations": [{"key": "s1"}], "site": dict(SW.quiet_fixture(), storyteller=True, maps=planted("dormant cluster"))}
+    s = WL.site_check(doc)
+    check("walk_look: a dormant cluster on the walk's site is a breach; its storyteller is the walk's declared own",
+          s["state"] == "BREACH" and not any("storyteller" in b for b in s["breaches"])
+          and any("storyteller" in x for x in s["excused"]), s)
+    check("walk_look: a capture folder with no reading is UNREAD", WL.site_check({"stations": []})["state"] == "UNREAD")
+    d = tempfile.mkdtemp(prefix="selftest_site_watch_walk_")
+    try:
+        with open(os.path.join(d, WL.STATIONS_FILE), "w") as f:
+            json.dump(dict(doc, stations=[{"key": "s1", "n": 1, "name": "s1", "rect": [1, 1, 2, 2], "tiles": []}]), f)
+        started = []
+        rec = WL.judge(d, mod="Fixture", launch=lambda *a, **k: started.append(a), route=lambda *a, **k: started.append(a),
+                       passes=1, last=None)
+        check("walk_look: the look is refused as SITE and no judge or route is started",
+              rec["state"] == WL.NOT_READY and rec.get("site_breach") and rec["why"].startswith("SITE:") and not started,
+              {k: rec.get(k) for k in ("state", "why", "site_breach")})
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def main():
     try:
         for name, fn in sorted(globals().items()):

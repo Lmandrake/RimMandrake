@@ -53,6 +53,8 @@ def _folder(d, stations=STATIONS, drop=()):
             p = os.path.join(d, t["file"])
             os.makedirs(os.path.dirname(p), exist_ok=True)
             _capture(p, t["rect"], doc["padding"])
+    import site_watch
+    doc["site"] = site_watch.quiet_fixture()       # walk_stage's quiet reading of a quiet walk site
     WL.write_stations(d, doc)
     return doc
 

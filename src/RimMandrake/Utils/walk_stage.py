@@ -1474,6 +1474,11 @@ def _stage(job, call, res, step):
                     os.makedirs(os.path.dirname(dst), exist_ok=True)
                     if src and os.path.exists(src):
                         shutil.copyfile(src, dst)
+            # the quiet reading of every map, taken with the tiles (site_watch.py): walk_look judges it before any judge
+            # starts, and a breach makes the look SITE (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED)
+            import site_watch as SW
+            doc["site"] = SW.census(lambda tool, params: call(tool, **params), trigger="walk_stage capture")
+            doc["declared"] = list(WL.WALK_DECLARED)
             WL.write_stations(job["out"], doc)
             have = WL.present(job["out"], doc)
             res["tiles"] = {k: have[k] for k in ("files", "planned")}
