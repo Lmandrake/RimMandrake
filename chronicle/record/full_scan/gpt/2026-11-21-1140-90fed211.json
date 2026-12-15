@@ -1,0 +1,101 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-21-1140-90fed211",
+ "record_path": "conversations/2026-11-21-1140-90fed211.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:19:53-0800",
+   "seconds": 898.1,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "fde7989af3facb2fb37400fffeede7ee9b0393fe4c1183701fa098a8d09f7451",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The engine source confirms it: the first `_` inside `{...}` starts a sub-symbol. Now I'm renaming the four labels in the C# and the Keyed XML.\", \"line\": 105},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The rename turns the deciding selftest `T_FH_LETTER` red: it had pinned the broken names. I'm repairing that check so it enforces the engine's underscore rule, and I'll show it both ways.\", \"line\": 113},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"The DLL carries the new labels and five related selftests pass. Now recording the red run, the UNRUN live check, and the other ledger steps.\", \"line\": 134}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 45,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Fire-hawk sighting letter blanks\",\n    \"Grammar symbol underscore parsing\",\n    \"Regression test repair\",\n    \"Offline acceptance and live verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole prompt is a detached helper launch brief running in its own systemd unit.\",\n    \"line\": 57\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"The rename turns the deciding selftest `T_FH_LETTER` red: it had pinned the broken names. I'm repairing that check so it enforces the engine's underscore rule, and I'll show it both ways.\", \"line\": 113},\n    {\"who\": \"agent\", \"text\": \"Both planted faults fail and the real build passes. Next: rebuild the mod DLL, since the C# changed, and scan the other mods for the same underscore pattern.\", \"line\": 121},\n    {\"who\": \"agent\", \"text\": \"5. **Nothing left open:** the clone is clean and both commits are pushed. At close, `rimflow` noted that no level-tagged pass existed on the fix commit, so the item closed on my own word.\", \"line\": 159}\n  ],\n  \"project_state\": \"The Pyrelands letter fix and repaired regression check were published and the item closed after offline tests passed, while in-game verification remained UNRUN for Stage 6.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ffec2fe1f53e6d6e4f34c1fb844c25c80d00260f1e6a6dde28b9e39778cd1a5d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The engine source confirms it: the first `_` inside `{...}` starts a sub-symbol. Now I'm renaming the four labels in the C# and the Keyed XML.",
+    "line": 105
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The rename turns the deciding selftest `T_FH_LETTER` red: it had pinned the broken names. I'm repairing that check so it enforces the engine's underscore rule, and I'll show it both ways.",
+    "line": 113
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The DLL carries the new labels and five related selftests pass. Now recording the red run, the UNRUN live check, and the other ledger steps.",
+    "line": 134
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 45,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fire-hawk sighting letter blanks",
+   "Grammar symbol underscore parsing",
+   "Regression test repair",
+   "Offline acceptance and live verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole prompt is a detached helper launch brief running in its own systemd unit.",
+   "line": 57
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The rename turns the deciding selftest `T_FH_LETTER` red: it had pinned the broken names. I'm repairing that check so it enforces the engine's underscore rule, and I'll show it both ways.",
+    "line": 113
+   },
+   {
+    "who": "agent",
+    "text": "Both planted faults fail and the real build passes. Next: rebuild the mod DLL, since the C# changed, and scan the other mods for the same underscore pattern.",
+    "line": 121
+   },
+   {
+    "who": "agent",
+    "text": "5. **Nothing left open:** the clone is clean and both commits are pushed. At close, `rimflow` noted that no level-tagged pass existed on the fix commit, so the item closed on my own word.",
+    "line": 159
+   }
+  ],
+  "project_state": "The Pyrelands letter fix and repaired regression check were published and the item closed after offline tests passed, while in-game verification remained UNRUN for Stage 6."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:19:53-0800",
+ "seconds": 898.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1750-df578b2e",
+ "record_path": "conversations/2026-11-15-1750-df578b2e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:13:13-0800",
+   "seconds": 39.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "156bb87a5abdeaa8de746d24704843840b740d274eb0f14caf3be33d3d992f06",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"the system account's runway is 0.02 and has fallen 8 readings in a row. [measured] Lukas is at 10 and Steven at 3.34, with a loan of 10. The FLOOR throttle band is already applied, and I proposed no loosening.\", \"line\": 35},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations alarm triage\",\n  \"unclaimed steward incident alarm\",\n  \"low system account runway\",\n  \"FLOOR throttle band status\",\n  \"SteveDesktop CPU fault pause\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794765012]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both alarms are diagnosed, and I filed no new item and made no change to any rule or limit.\",\n   \"line\": 32\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"nothing is wrong in the software. [measured] The brake is not set (`brake_release` state `none`) and the lane has been paused by hand since 13:59Z. It is waiting on Mandrake's hardware decision for SteveDesktop's CPU fault, options A–D\",\n   \"line\": 34\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"the system account's runway is 0.02 and has fallen 8 readings in a row. [measured] Lukas is at 10 and Steven at 3.34, with a loan of 10. The FLOOR throttle band is already applied, and I proposed no loosening.\",\n   \"line\": 35\n  }\n ],\n \"project_state\": \"The RimFlow pipeline is running at its FLOOR throttle band with system account runway at 0.02 after eight consecutive drops, while Steve's lane remains manually paused awaiting a hardware decision on SteveDesktop's CPU fault.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "348514eb644740af9b5d9dcc1f525c85b8c220a27eb4be57a164fa8075f28192",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the system account's runway is 0.02 and has fallen 8 readings in a row. [measured] Lukas is at 10 and Steven at 3.34, with a loan of 10. The FLOOR throttle band is already applied, and I proposed no loosening.",
+    "line": 35
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations alarm triage",
+   "unclaimed steward incident alarm",
+   "low system account runway",
+   "FLOOR throttle band status",
+   "SteveDesktop CPU fault pause"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794765012]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both alarms are diagnosed, and I filed no new item and made no change to any rule or limit.",
+    "line": 32
+   },
+   {
+    "who": "agent",
+    "text": "nothing is wrong in the software. [measured] The brake is not set (`brake_release` state `none`) and the lane has been paused by hand since 13:59Z. It is waiting on Mandrake's hardware decision for SteveDesktop's CPU fault, options A–D",
+    "line": 34
+   },
+   {
+    "who": "agent",
+    "text": "the system account's runway is 0.02 and has fallen 8 readings in a row. [measured] Lukas is at 10 and Steven at 3.34, with a loan of 10. The FLOOR throttle band is already applied, and I proposed no loosening.",
+    "line": 35
+   }
+  ],
+  "project_state": "The RimFlow pipeline is running at its FLOOR throttle band with system account runway at 0.02 after eight consecutive drops, while Steve's lane remains manually paused awaiting a hardware decision on SteveDesktop's CPU fault."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:13:13-0800",
+ "seconds": 39.2,
+ "state": "good"
+}

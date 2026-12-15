@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1623-45d9b6bf",
+ "record_path": "conversations/2026-11-15-1623-45d9b6bf.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:08:21-0800",
+   "seconds": 64.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "62a62bb28629a6b0a54e2a3d790308ce352318db5a67ce62b78a5aa34aec8fa6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"2. Retry fix `79a4ef9107`; publish lock wait `c77730479f`; lesson correction `45c8c78cc2`.\", \"line\": 231},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The close wants a level-tagged pass on the sha first. Recording one with the selftest run as evidence:\", \"line\": 196},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"**SAW it**: the 08:30:27 PST live tick launched ExplosiveKnockback's steward by itself, on the same filed item. Confirming the unit is alive and reading the state record:\", \"line\": 180}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"maturation pipeline hardening\",\n  \"transient steward launch retries\",\n  \"git index.lock publish race\",\n  \"dispatch clear command fix\",\n  \"dispatch clone sync lesson correction\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached builder launched by the Conductor (owner authority, `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`).\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"58 PASS, 0 FAIL (base: 7 FAIL). Checking other readers of the decision names before running the wider tests.\",\n   \"line\": 138\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**SAW it**: the 08:30:27 PST live tick launched ExplosiveKnockback's steward by itself, on the same filed item. Confirming the unit is alive and reading the state record:\",\n   \"line\": 180\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**3. The \\\"clone only pulls when it publishes\\\" lesson was false.** testq-tick fast-forwards the dispatch clone about once a minute; the reflog shows it, and my fix was picked up within minutes. No code was needed; I corrected the lesson in place (`45c8c78cc2`).\",\n   \"line\": 216\n  }\n ],\n \"project_state\": \"The RimMandrake autonomous maturation pipeline is running live on systemd timers while the owner is away, undergoing hardening; this detached run fixed transient steward launch retries and git lock races so ExplosiveKnockback resumed autonomously, leaving Pyrelands paused and three owner-decision items untouched.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2224876974a096a373d54f643fac732a5fb01c27aa313495a7b5719057d4d6ae",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "2. Retry fix `79a4ef9107`; publish lock wait `c77730479f`; lesson correction `45c8c78cc2`.",
+    "line": 231
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The close wants a level-tagged pass on the sha first. Recording one with the selftest run as evidence:",
+    "line": 196
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**SAW it**: the 08:30:27 PST live tick launched ExplosiveKnockback's steward by itself, on the same filed item. Confirming the unit is alive and reading the state record:",
+    "line": 180
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation pipeline hardening",
+   "transient steward launch retries",
+   "git index.lock publish race",
+   "dispatch clear command fix",
+   "dispatch clone sync lesson correction"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached builder launched by the Conductor (owner authority, `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM`).",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "58 PASS, 0 FAIL (base: 7 FAIL). Checking other readers of the decision names before running the wider tests.",
+    "line": 138
+   },
+   {
+    "who": "agent",
+    "text": "**SAW it**: the 08:30:27 PST live tick launched ExplosiveKnockback's steward by itself, on the same filed item. Confirming the unit is alive and reading the state record:",
+    "line": 180
+   },
+   {
+    "who": "agent",
+    "text": "**3. The \"clone only pulls when it publishes\" lesson was false.** testq-tick fast-forwards the dispatch clone about once a minute; the reflog shows it, and my fix was picked up within minutes. No code was needed; I corrected the lesson in place (`45c8c78cc2`).",
+    "line": 216
+   }
+  ],
+  "project_state": "The RimMandrake autonomous maturation pipeline is running live on systemd timers while the owner is away, undergoing hardening; this detached run fixed transient steward launch retries and git lock races so ExplosiveKnockback resumed autonomously, leaving Pyrelands paused and three owner-decision items untouched."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:08:21-0800",
+ "seconds": 64.2,
+ "state": "good"
+}

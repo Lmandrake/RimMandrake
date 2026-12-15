@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-21-1123-f4f0b4b4",
+ "record_path": "conversations/2026-11-21-1123-f4f0b4b4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T13:49:57-0800",
+   "seconds": 897.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "26026cb69467a20b5281ac9e7a35ffb4e8873d610a0511ce66daf20769e9bec7",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Two form reasons, both mine to repair: P_M8 is missing from the block, and strange.jsonl uses field names the reader doesn't know. Checking visit 1's strange.jsonl shape.\",\n      \"line\": 461\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The runner records none of these, so I put one line on the polish list and read the process memory by hand for the row. I found no tool that reads texture memory.\",\n      \"line\": 500\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The pipeline's reader now says exit met: 203 of 203 checks PASS, strange things all explained, savegame on disk [measured]. Releasing game a's bridge and landing the record.\",\n      \"line\": 475\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 90,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"GimmeSomeSlack in-game acceptance\",\n    \"Full mod list compatibility\",\n    \"Cord rendering and stub joins\",\n    \"Switch light visual states\",\n    \"Acceptance evidence and stage exit\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief GimmeSomeSlack`\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The scene reads the switch lamp's state through the mod's probe, not the picture. The bar is about what the player sees, so I'll capture the switch drawn green, red and dark on the same site.\",\n      \"line\": 421\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The runner records none of these, so I put one line on the polish list and read the process memory by hand for the row. I found no tool that reads texture memory.\",\n      \"line\": 500\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The pipeline's reader now says exit met: 203 of 203 checks PASS, strange things all explained, savegame on disk [measured]. Releasing game a's bridge and landing the record.\",\n      \"line\": 475\n    }\n  ],\n  \"project_state\": \"GimmeSomeSlack 0.1.1 had a published acceptance record reporting all 203 checks passing and awaited the Conductor's approval to advance, with gaps acknowledged in the walk runner's measurements.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "64cf17159fc108e40cf9f76a8302556a3821b13f5667b41e974b192376a25b4c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Two form reasons, both mine to repair: P_M8 is missing from the block, and strange.jsonl uses field names the reader doesn't know. Checking visit 1's strange.jsonl shape.",
+    "line": 461
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The runner records none of these, so I put one line on the polish list and read the process memory by hand for the row. I found no tool that reads texture memory.",
+    "line": 500
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The pipeline's reader now says exit met: 203 of 203 checks PASS, strange things all explained, savegame on disk [measured]. Releasing game a's bridge and landing the record.",
+    "line": 475
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 90,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack in-game acceptance",
+   "Full mod list compatibility",
+   "Cord rendering and stub joins",
+   "Switch light visual states",
+   "Acceptance evidence and stage exit"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief GimmeSomeSlack`",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The scene reads the switch lamp's state through the mod's probe, not the picture. The bar is about what the player sees, so I'll capture the switch drawn green, red and dark on the same site.",
+    "line": 421
+   },
+   {
+    "who": "agent",
+    "text": "The runner records none of these, so I put one line on the polish list and read the process memory by hand for the row. I found no tool that reads texture memory.",
+    "line": 500
+   },
+   {
+    "who": "agent",
+    "text": "The pipeline's reader now says exit met: 203 of 203 checks PASS, strange things all explained, savegame on disk [measured]. Releasing game a's bridge and landing the record.",
+    "line": 475
+   }
+  ],
+  "project_state": "GimmeSomeSlack 0.1.1 had a published acceptance record reporting all 203 checks passing and awaited the Conductor's approval to advance, with gaps acknowledged in the walk runner's measurements."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T13:49:57-0800",
+ "seconds": 897.9,
+ "state": "good"
+}

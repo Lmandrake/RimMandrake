@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1648-14895b3f",
+ "record_path": "conversations/2026-11-15-1648-14895b3f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:12:34-0800",
+   "seconds": 34.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "cf814c6e2d8e1ee9de8e2bc4c81ff482bc20b3d15b56dcf24979ffb7fc45f3eb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"**`RUNWAY_LOW` on the system account (0.03):** I did nothing. At the FLOOR band, the account is already out of room and the only lever is switching or waiting. It stays open in `alarms.json`, and any change to the account plan is a loosening that goes to the Conductor.\", \"line\": 41},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations alarm triage\",\n  \"Maturation queue idle investigation\",\n  \"System account runway low\",\n  \"Paused FlowWorks and Pyrelands mods\",\n  \"FLOOR throttle band status\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794761310]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"**`OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ`:** the 75-minute reading is not a dead dispatcher. [measured, from `maturation_dispatch.py status`] Two mods are paused and waiting on a Conductor step:\",\n   \"line\": 35\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I noted this on the item. There's nothing for Operations to fix.\",\n   \"line\": 39\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**`RUNWAY_LOW` on the system account (0.03):** I did nothing. At the FLOOR band, the account is already out of room and the only lever is switching or waiting. It stays open in `alarms.json`, and any change to the account plan is a loosening that goes to the Conductor.\",\n   \"line\": 41\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline was operating at the FLOOR throttle band with the system account nearly depleted (runway 0.03, 5% of the week left) while two mods—FlowWorks and Pyrelands—sat paused in maturation waiting on Conductor intervention.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3ed68b9a2ec381dbef3fb8b2b06dd5cfee94f27ce23d20247fd5118af7920ce2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**`RUNWAY_LOW` on the system account (0.03):** I did nothing. At the FLOOR band, the account is already out of room and the only lever is switching or waiting. It stays open in `alarms.json`, and any change to the account plan is a loosening that goes to the Conductor.",
+    "line": 41
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations alarm triage",
+   "Maturation queue idle investigation",
+   "System account runway low",
+   "Paused FlowWorks and Pyrelands mods",
+   "FLOOR throttle band status"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794761310]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**`OPS_MATURATION_IDLE_ADVANCING_MOD_CBFQ`:** the 75-minute reading is not a dead dispatcher. [measured, from `maturation_dispatch.py status`] Two mods are paused and waiting on a Conductor step:",
+    "line": 35
+   },
+   {
+    "who": "agent",
+    "text": "I noted this on the item. There's nothing for Operations to fix.",
+    "line": 39
+   },
+   {
+    "who": "agent",
+    "text": "**`RUNWAY_LOW` on the system account (0.03):** I did nothing. At the FLOOR band, the account is already out of room and the only lever is switching or waiting. It stays open in `alarms.json`, and any change to the account plan is a loosening that goes to the Conductor.",
+    "line": 41
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline was operating at the FLOOR throttle band with the system account nearly depleted (runway 0.03, 5% of the week left) while two mods—FlowWorks and Pyrelands—sat paused in maturation waiting on Conductor intervention."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:12:34-0800",
+ "seconds": 34.0,
+ "state": "good"
+}

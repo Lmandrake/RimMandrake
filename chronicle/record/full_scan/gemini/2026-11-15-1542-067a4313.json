@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1542-067a4313",
+ "record_path": "conversations/2026-11-15-1542-067a4313.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:03:54-0800",
+   "seconds": 60.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ccd0fef3abd8e0881b5d7908ba000569bb503352175fc77c32a21c838ea0d994",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"New 142/0; base 3 FAIL / 126 PASS. Running the suite, then recording the four locked mods' bars with the real command.\",\n      \"line\": 261\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Close refused until the dispatch timer writes a reading after the commit (due within the hour); I'll close it then. Moving to item 2.\",\n      \"line\": 137\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, all three items are closed and published. Every new test failed on the old code first and passes now. About $6.3 of the $20 bound was spent.\",\n      \"line\": 318\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"maturation pipeline hardening\",\n    \"maturation.stalled blind spot fixes\",\n    \"designer exam gate and exam-control\",\n    \"locked bar checks and lock-bars\",\n    \"detached autonomous builder run\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a detached builder launched by the Conductor\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Close refused until the dispatch timer writes a reading after the commit (due within the hour); I'll close it then. Moving to item 2.\",\n      \"line\": 137\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"New 142/0; base 3 FAIL / 126 PASS. Running the suite, then recording the four locked mods' bars with the real command.\",\n      \"line\": 261\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, all three items are closed and published. Every new test failed on the old code first and passes now. About $6.3 of the $20 bound was spent.\",\n      \"line\": 318\n    }\n  ],\n  \"project_state\": \"The automated maturation pipeline is live with four locked mods (Pyrelands paused on a coverage stop) and has finished all three remaining hardening fixes for stall reporting, Designer exam gating, and locked-bar checks, while three owner-decision items remain open and the six existing exams will need updating if retaken.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "42b5470e63c0f402beda5797825a23397fef188d0d1a4559a38d7a36c31b1405",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "New 142/0; base 3 FAIL / 126 PASS. Running the suite, then recording the four locked mods' bars with the real command.",
+    "line": 261
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Close refused until the dispatch timer writes a reading after the commit (due within the hour); I'll close it then. Moving to item 2.",
+    "line": 137
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, all three items are closed and published. Every new test failed on the old code first and passes now. About $6.3 of the $20 bound was spent.",
+    "line": 318
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "maturation pipeline hardening",
+   "maturation.stalled blind spot fixes",
+   "designer exam gate and exam-control",
+   "locked bar checks and lock-bars",
+   "detached autonomous builder run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached builder launched by the Conductor",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Close refused until the dispatch timer writes a reading after the commit (due within the hour); I'll close it then. Moving to item 2.",
+    "line": 137
+   },
+   {
+    "who": "agent",
+    "text": "New 142/0; base 3 FAIL / 126 PASS. Running the suite, then recording the four locked mods' bars with the real command.",
+    "line": 261
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, all three items are closed and published. Every new test failed on the old code first and passes now. About $6.3 of the $20 bound was spent.",
+    "line": 318
+   }
+  ],
+  "project_state": "The automated maturation pipeline is live with four locked mods (Pyrelands paused on a coverage stop) and has finished all three remaining hardening fixes for stall reporting, Designer exam gating, and locked-bar checks, while three owner-decision items remain open and the six existing exams will need updating if retaken."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:03:54-0800",
+ "seconds": 60.8,
+ "state": "good"
+}

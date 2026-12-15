@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1835-6a30b35a",
+ "record_path": "conversations/2026-11-15-1835-6a30b35a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:15:10-0800",
+   "seconds": 63.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0dcfa3e7ef5f1d549cad139fe083623c281bef913aad4828de293c8a3e0132f8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"For ALL questions and choices from now on, Conductor must have evidence why it does not select the obvious answer before it pauses for the human, alright? This is a RimMandrake-wide ruling for all pausing agents. Let's call it the Evidence-for-Ask rule.\", \"line\": 145},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Mandrake, the Evidence-for-Ask rule is now in the code and the main rule files, all published. The item stays open for the remaining pieces.\", \"line\": 608},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"You are repeatedly asking me to rule on whether 0.1.0 is appropriate for a new mod. So far it is every single time. You must have evidence why 0.1.0 is NOT appropriate to pause to query me from now on.\", \"line\": 145},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Every pending card is now cleared by the rule or by your certification.\", \"line\": 580}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 60,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Evidence-for-Ask agent ruling\",\n  \"Pending owner card triage\",\n  \"Account switch and handoff preparation\",\n  \"Contagion design certification\",\n  \"Graffiti lock and status-page fix\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am at the keyboard and present.\",\n  \"line\": 79\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"For ALL questions and choices from now on, Conductor must have evidence why it does not select the obvious answer before it pauses for the human, alright? This is a RimMandrake-wide ruling for all pausing agents. Let's call it the Evidence-for-Ask rule.\",\n   \"line\": 145\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Prepare for account switch shortly. You are burning hot on a diminishing account. Is the system design to automatically resume still onto the new account or will you get stuck? Ensure it handles this gracefully.\",\n   \"line\": 504\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the switch is prepared and the handoff is published (`894712cb0a`). The honest answer on resuming is: partly automatic, and one part would get stuck, so I have put a guard around that part.\",\n   \"line\": 520\n  }\n ],\n \"project_state\": \"The maturation pipeline is actively running multiple RimWorld mods—with Graffiti locked at 0.1.0, Contagion's design certified, the spend limit raised to $100, and all pending owner cards cleared by the new Evidence-for-Ask rule—while nightly selftests remain red, SteveDesktop's CPU is still faulting, and the system account is down to 2% runway pending an imminent handoff switch.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "944a99be92328edede52e50f8637099ea6016676b6e03d769e5c5c7ee123ce41",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "For ALL questions and choices from now on, Conductor must have evidence why it does not select the obvious answer before it pauses for the human, alright? This is a RimMandrake-wide ruling for all pausing agents. Let's call it the Evidence-for-Ask rule.",
+    "line": 145
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Mandrake, the Evidence-for-Ask rule is now in the code and the main rule files, all published. The item stays open for the remaining pieces.",
+    "line": 608
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "You are repeatedly asking me to rule on whether 0.1.0 is appropriate for a new mod. So far it is every single time. You must have evidence why 0.1.0 is NOT appropriate to pause to query me from now on.",
+    "line": 145
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Every pending card is now cleared by the rule or by your certification.",
+    "line": 580
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 10,
+   "pipeline": 60,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Evidence-for-Ask agent ruling",
+   "Pending owner card triage",
+   "Account switch and handoff preparation",
+   "Contagion design certification",
+   "Graffiti lock and status-page fix"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am at the keyboard and present.",
+   "line": 79
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "For ALL questions and choices from now on, Conductor must have evidence why it does not select the obvious answer before it pauses for the human, alright? This is a RimMandrake-wide ruling for all pausing agents. Let's call it the Evidence-for-Ask rule.",
+    "line": 145
+   },
+   {
+    "who": "user",
+    "text": "Prepare for account switch shortly. You are burning hot on a diminishing account. Is the system design to automatically resume still onto the new account or will you get stuck? Ensure it handles this gracefully.",
+    "line": 504
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the switch is prepared and the handoff is published (`894712cb0a`). The honest answer on resuming is: partly automatic, and one part would get stuck, so I have put a guard around that part.",
+    "line": 520
+   }
+  ],
+  "project_state": "The maturation pipeline is actively running multiple RimWorld mods—with Graffiti locked at 0.1.0, Contagion's design certified, the spend limit raised to $100, and all pending owner cards cleared by the new Evidence-for-Ask rule—while nightly selftests remain red, SteveDesktop's CPU is still faulting, and the system account is down to 2% runway pending an imminent handoff switch."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:15:10-0800",
+ "seconds": 63.4,
+ "state": "good"
+}

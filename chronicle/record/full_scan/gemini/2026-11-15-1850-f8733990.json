@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1850-f8733990",
+ "record_path": "conversations/2026-11-15-1850-f8733990.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:15:46-0800",
+   "seconds": 34.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "237d79133932f6919365b2becde1e5b4a32988dda25d225b69d72dd18cb38c18",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"12 of 33 jobs in the last 24 hours ended INVALID, all 12 GAME-class host faults and none TEST or DELIVERY. Four were `world_start_no_map` and two were `native_crash_in_load`.\",\n      \"line\": 41\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Operations alarm triage\",\n    \"maturation idle alarm diagnosis\",\n    \"Steve invalid job share alarm\",\n    \"stage spend ceiling paused mods\",\n    \"GAME-class host failure classification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794768656]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"All 12 INVALID are GAME-class (host), already with diagnose items filed. Note both and stop.\",\n      \"line\": 31\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both alarms diagnosed and noted on their items. I filed no new items, and neither needs Operations to fix anything.\",\n      \"line\": 38\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"three mods are paused, none are dead. FlowWorks and ExplosiveKnockback have hit the stage spend ceiling. Pyrelands has had coverage judging stopped, and `coverage_judge.py release` would un-pause it. Raising a ceiling loosens a limit, so that decision is the Conductor's.\",\n      \"line\": 40\n    }\n  ],\n  \"project_state\": \"The project's automated RimFlow pipeline is operating in the FLOOR throttle band near the end of its weekly allowance, with three mods paused on spend ceilings or stopped coverage judging and elevated host-class invalid test jobs already tracked by existing diagnostic items.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8bb4f75f300409943f8d8b501d6b2850c56452e2a594c42cd72d91783a6b8a3f",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "12 of 33 jobs in the last 24 hours ended INVALID, all 12 GAME-class host faults and none TEST or DELIVERY. Four were `world_start_no_map` and two were `native_crash_in_load`.",
+    "line": 41
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations alarm triage",
+   "maturation idle alarm diagnosis",
+   "Steve invalid job share alarm",
+   "stage spend ceiling paused mods",
+   "GAME-class host failure classification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794768656]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "All 12 INVALID are GAME-class (host), already with diagnose items filed. Note both and stop.",
+    "line": 31
+   },
+   {
+    "who": "agent",
+    "text": "Both alarms diagnosed and noted on their items. I filed no new items, and neither needs Operations to fix anything.",
+    "line": 38
+   },
+   {
+    "who": "agent",
+    "text": "three mods are paused, none are dead. FlowWorks and ExplosiveKnockback have hit the stage spend ceiling. Pyrelands has had coverage judging stopped, and `coverage_judge.py release` would un-pause it. Raising a ceiling loosens a limit, so that decision is the Conductor's.",
+    "line": 40
+   }
+  ],
+  "project_state": "The project's automated RimFlow pipeline is operating in the FLOOR throttle band near the end of its weekly allowance, with three mods paused on spend ceilings or stopped coverage judging and elevated host-class invalid test jobs already tracked by existing diagnostic items."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:15:46-0800",
+ "seconds": 34.9,
+ "state": "good"
+}

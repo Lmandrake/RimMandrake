@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-1941-efaddb29",
+ "record_path": "conversations/2026-11-15-1941-efaddb29.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:17:21-0800",
+   "seconds": 50.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1d79bf88634d6da2b021f49ba2473d96a519b2a82b0039531a53e2597f571eba",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The GoodsObstacles source-text test pins the old layout (restore inside `GoodsObstacles`). I'll extend its N2/R1 checks to the new layout without loosening them, and log that in tests_edited.json.\",\n      \"line\": 315\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Two FAILs are my own test bugs (clock run backwards in the ledger case; regex matched `goodsSpinDegPerTick`). Fixing before recording.\",\n      \"line\": 255\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Fix published (`dac4c3f560`). Recording green at the fix sha, then planted faults.\",\n      \"line\": 338\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 15,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback blind challenge cycle 3\",\n    \"lane 1 blind kernel testing\",\n    \"fixing T_RESTORE proof leak\",\n    \"updating GoodsObstacles test guards\",\n    \"planted fault mutation testing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief ExplosiveKnockback` at 2026-11-15 11:41 AM PST\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Lane 1: 33 PASS, 0 FAIL, 3 INFO, 12 UNSETTLED (game-side). Mapping changed files to bars, then committing lane 1.\",\n      \"line\": 269\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The GoodsObstacles source-text test pins the old layout (restore inside `GoodsObstacles`). I'll extend its N2/R1 checks to the new layout without loosening them, and log that in tests_edited.json.\",\n      \"line\": 315\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Baseline all green (40 s per pass). Running the 48 faults in batches of ~11.\",\n      \"line\": 372\n    }\n  ],\n  \"project_state\": \"ExplosiveKnockback 0.1.0 is in cycle 3 of its offline blind-challenge maturation stage, with a detached judge agent having published passing lane-1 kernel tests and a fix for the red T_RESTORE proof leak while mid-way through running 48 planted-fault tests.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a35c3448851432e660ace0b5833bb98e1c66519a73affae87aad01aef15431ac",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The GoodsObstacles source-text test pins the old layout (restore inside `GoodsObstacles`). I'll extend its N2/R1 checks to the new layout without loosening them, and log that in tests_edited.json.",
+    "line": 315
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Two FAILs are my own test bugs (clock run backwards in the ledger case; regex matched `goodsSpinDegPerTick`). Fixing before recording.",
+    "line": 255
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Fix published (`dac4c3f560`). Recording green at the fix sha, then planted faults.",
+    "line": 338
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 75,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback blind challenge cycle 3",
+   "lane 1 blind kernel testing",
+   "fixing T_RESTORE proof leak",
+   "updating GoodsObstacles test guards",
+   "planted fault mutation testing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief ExplosiveKnockback` at 2026-11-15 11:41 AM PST",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Lane 1: 33 PASS, 0 FAIL, 3 INFO, 12 UNSETTLED (game-side). Mapping changed files to bars, then committing lane 1.",
+    "line": 269
+   },
+   {
+    "who": "agent",
+    "text": "The GoodsObstacles source-text test pins the old layout (restore inside `GoodsObstacles`). I'll extend its N2/R1 checks to the new layout without loosening them, and log that in tests_edited.json.",
+    "line": 315
+   },
+   {
+    "who": "agent",
+    "text": "Baseline all green (40 s per pass). Running the 48 faults in batches of ~11.",
+    "line": 372
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.1.0 is in cycle 3 of its offline blind-challenge maturation stage, with a detached judge agent having published passing lane-1 kernel tests and a fix for the red T_RESTORE proof leak while mid-way through running 48 planted-fault tests."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:17:21-0800",
+ "seconds": 50.2,
+ "state": "good"
+}

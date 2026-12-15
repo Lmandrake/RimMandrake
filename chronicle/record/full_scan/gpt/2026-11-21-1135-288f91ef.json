@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-21-1135-288f91ef",
+ "record_path": "conversations/2026-11-21-1135-288f91ef.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T14:04:55-0800",
+   "seconds": 897.5,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "5c1ccb1051a97e69d1c89278f6548918721ca8788c68c53fab68cae8c95db63d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Game b is up and answering; I'm now writing a trace script that stages the raised-bridge moat and reads each raider's job and reachability per poll.\",\n      \"line\": 635\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Scene fix is written (moat dug to its water line, winch moved into the plot, control ends at the crossing); running the full scene on game b now.\",\n      \"line\": 671\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The stop reset this clone to origin/main, so my uncommitted scene edits are out of the tree; locating the bundle that holds them before redoing anything.\",\n      \"line\": 761\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The sitting is finished: the moat raid scene now passes six of six rows live on game b, and the item is closed at `eb15c22de9cd`.\",\n      \"line\": 810\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 85,\n    \"pipeline\": 15,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Moat swimming reachability\",\n    \"Drawbridge control repair\",\n    \"Pit trap raid staging\",\n    \"Planted fault verification\",\n    \"Interrupted work recovery\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"All three Lukas turns are automated task briefs or a Conductor resume prompt for a detached helper.\",\n    \"line\": 594\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The stop reset this clone to origin/main, so my uncommitted scene edits are out of the tree; locating the bundle that holds them before redoing anything.\",\n      \"line\": 761\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All six rows of the moat raid scene pass on game b [measured]. Publishing the scene fix right away so it cannot be lost again, then the planted-fault run for the red reading.\",\n      \"line\": 770\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both live runs pass and the planted fault goes red. Now filing the one case that is still unexplained (a held raider out of a 4 m trench, seen once on the old staging) as its own item.\",\n      \"line\": 1488\n    }\n  ],\n  \"project_state\": \"FlowWorks remained in live validation with many open findings, while repaired moat and pit-trap scenes passed live checks and isolated warden and escaped-captive anomalies remained filed for investigation.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "aea27116068fe7f1b5af072e31ced8be74b442bbcaea0f1ff8ab455429562d72",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Game b is up and answering; I'm now writing a trace script that stages the raised-bridge moat and reads each raider's job and reachability per poll.",
+    "line": 635
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Scene fix is written (moat dug to its water line, winch moved into the plot, control ends at the crossing); running the full scene on game b now.",
+    "line": 671
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The stop reset this clone to origin/main, so my uncommitted scene edits are out of the tree; locating the bundle that holds them before redoing anything.",
+    "line": 761
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The sitting is finished: the moat raid scene now passes six of six rows live on game b, and the item is closed at `eb15c22de9cd`.",
+    "line": 810
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 85,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Moat swimming reachability",
+   "Drawbridge control repair",
+   "Pit trap raid staging",
+   "Planted fault verification",
+   "Interrupted work recovery"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All three Lukas turns are automated task briefs or a Conductor resume prompt for a detached helper.",
+   "line": 594
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The stop reset this clone to origin/main, so my uncommitted scene edits are out of the tree; locating the bundle that holds them before redoing anything.",
+    "line": 761
+   },
+   {
+    "who": "agent",
+    "text": "All six rows of the moat raid scene pass on game b [measured]. Publishing the scene fix right away so it cannot be lost again, then the planted-fault run for the red reading.",
+    "line": 770
+   },
+   {
+    "who": "agent",
+    "text": "Both live runs pass and the planted fault goes red. Now filing the one case that is still unexplained (a held raider out of a 4 m trench, seen once on the old staging) as its own item.",
+    "line": 1488
+   }
+  ],
+  "project_state": "FlowWorks remained in live validation with many open findings, while repaired moat and pit-trap scenes passed live checks and isolated warden and escaped-captive anomalies remained filed for investigation."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T14:04:55-0800",
+ "seconds": 897.5,
+ "state": "good"
+}
