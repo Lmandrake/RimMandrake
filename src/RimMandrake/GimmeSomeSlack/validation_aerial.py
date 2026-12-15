@@ -1124,10 +1124,19 @@ def _run_live(args, B, tap):
     s_off = B.ap("census")
     B.ap("set:sway=Auto")
     # CPU is the "Always" mode: with the game's plant-sway pref off it still sways, reason "cpu (Always: ...)" (WireSway.Active)
-    on_ok = s_on.get("swayDraws", 0) > 0 if (s_on.get("swayReason") or "").startswith("cpu") else s_on.get("swayReason") == "no wind"
+    # With Ignition loaded its wind law moves the spans instead of the vanilla wind, and in its calm air a span rests by
+    # design (RM_MapComponent_Aerial.MapComponentUpdate): the same reading as vanilla "no wind". Measured 2026-12-15 on
+    # the GSS small list (Ignition in it): spanDraws 2, swayDraws 0, ignitionwind calm, 4 runs of 4 -- not a mod fault.
+    iw = B.ap("ignitionwind")
+    ign_calm = bool(iw.get("available")) and bool(iw.get("calm"))
+    on_ok = (s_on.get("swayDraws", 0) > 0 or (ign_calm and s_on.get("swayDraws", 0) == 0)) \
+        if (s_on.get("swayReason") or "").startswith("cpu") else s_on.get("swayReason") == "no wind"
     V.row(rows, "R3_sway_proxy", "PASS" if on_ok and s_off.get("swayDraws") == 0 and s_off.get("swayReason") == "setting off" else "FAIL", "MOD",
-          {"on": {k: s_on.get(k) for k in ("swayReason", "swayDraws", "wind", "plantSwayPref")},
-           "off": {k: s_off.get(k) for k in ("swayReason", "swayDraws")}})
+          {"on": {k: s_on.get(k) for k in ("swayReason", "swayDraws", "spanDraws", "wind", "plantSwayPref")},
+           "off": {k: s_off.get(k) for k in ("swayReason", "swayDraws")},
+           # spanDraws 0 = no span in the camera view (nothing could sway); the Ignition wind at the map centre, when that
+           # mod is loaded, is the wind the spans follow instead of the vanilla wind (calm -> spans rest)
+           "ignitionWind": iw})
     # R3b (owner 2026-11-16, "They're too stiff."): each hanging-wire look draws when chosen; the pins and the shape are
     # offline (AerialSelfTest.SwayLooks: attachment error 0 at every frame); this row proves the setting reaches the draw
     looks = {}
@@ -1136,12 +1145,13 @@ def _run_live(args, B, tap):
         B.ap("set:swayLook=%s" % lk)
         time.sleep(0.6)
         c = B.ap("census")
-        looks[lk] = {k: c.get(k) for k in ("swayLook", "swayDraws", "swayReason", "wind")}
+        looks[lk] = {k: c.get(k) for k in ("swayLook", "swayDraws", "spanDraws", "swayReason", "wind")}
     B.ap("set:swayLook=Gust")                       # back to the shipped default (Gust since 0.1.1)
     B.ap("set:sway=Auto")
-    calm = all((v.get("swayReason") or "") == "no wind" for v in looks.values())
+    calm = ign_calm or all((v.get("swayReason") or "") == "no wind" for v in looks.values())   # no wind moves a span to show a look
     drew = all(v.get("swayLook") == k and (v.get("swayDraws") or 0) > 0 for k, v in looks.items())
-    V.row(rows, "R3b_sway_looks_each_draw", "UNMEASURED" if calm else ("PASS" if drew else "FAIL"), "MOD" if not calm else "SITE", looks)
+    V.row(rows, "R3b_sway_looks_each_draw", "UNMEASURED" if calm else ("PASS" if drew else "FAIL"), "MOD" if not calm else "SITE",
+          dict(looks, ignitionCalm=ign_calm))
 
     # ---------------------------------------------------------------- M19: the one-way power tap
     tb = [B.call("jawa/build_batch", ops="Battery:%d,%d,0" % HBAT, faction="hostile"),
