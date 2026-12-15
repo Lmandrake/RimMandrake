@@ -122,6 +122,8 @@ def row(readings, rid):
 
 v = row(dict(good, **{"E.t2.head": 0.276, "C.t2.head": 0.218}), "dense_door_no_clear")
 say(v == "FAIL", "dense_door_no_clear on the reading of 2026-12-15 (E 0.276 against C 0.218, alike to the eye) FAILs (got %s)" % v)
+v = row(dict(good, **{"E.t2.head": 0.400, "C.t2.head": 0.218}), "dense_door_no_clear")
+say(v == "FAIL", "dense_door_no_clear with E above 1.5 times C but below twice C FAILs (got %s)" % v)
 v = row(dict(good, **{"E.t2.head": 0.6, "C.t2.head": 0.218}), "dense_door_no_clear")
 say(v == "PASS", "dense_door_no_clear with E at more than twice C PASSes (got %s)" % v)
 

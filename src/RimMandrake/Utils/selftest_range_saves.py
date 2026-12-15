@@ -559,16 +559,18 @@ class ScanTests(unittest.TestCase):
             f = Path(tmp) / 'range.rws'
 
             def scan(home_permanent, bays):
-                maps = ('<li><uniqueID>0</uniqueID>%s</li><li><uniqueID>1</uniqueID>%s</li>'
+                maps = ('<li><uniqueID>7</uniqueID>%s</li><li><uniqueID>42</uniqueID>%s</li>'
                         % (cond % home_permanent, cond % 'True'))
                 f.write_text('<savegame><game><currentMapIndex>1</currentMapIndex><maps>' + maps
                              + '</maps></game></savegame>')
                 return save_scan.scan(f, bays=bays, races=RACES)
 
-            bay = [dict(name='stage', map_id=1, rect=[5, 5, 20, 20])]
+            bay = [dict(name='stage', map_id=42, rect=[5, 5, 20, 20])]
             rep = scan('True', bay)
             self.assertEqual(rep['interferers'], 1)       # the bay's own map still counts
-            self.assertEqual(sum(1 for x in rep['findings'] if x['held']), 1)
+            home, stage = rep['findings']  # saved map IDs 7 and 42 in list positions 0 and 1
+            self.assertTrue(home['held'])
+            self.assertFalse(stage['held'])
             self.assertEqual(scan('False', bay)['interferers'], 2)   # an ending condition can be ended before the save
             self.assertEqual(scan('True', None)['interferers'], 2)  # no bays known: nothing is off-stage
 
