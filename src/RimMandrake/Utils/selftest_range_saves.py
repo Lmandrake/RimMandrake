@@ -83,6 +83,18 @@ class StandingTests(unittest.TestCase):
         again = R.rehearse(game, spec(), 'newer', out, bay_fingerprints=dict(quiet='q1', burn='b2'))
         self.assertEqual(staged_calls(game), [])
         self.assertEqual(again['revision'], out['revision'])
+        # a bay that owns auxiliary maps is not restaged in place: its saved cast is kept and a HARNESS fault is recorded
+        aux_held = copy.deepcopy(held)
+        aux_held['staged']['burn'] = dict(aux_held['staged']['burn'], data=dict(range_maps=['aux_burn']))
+        aux_game = BayGame()
+        aux_out = R.rehearse(aux_game, spec(), 'aux-new', aux_held, bay_fingerprints=dict(quiet='q1', burn='b2'))
+        self.assertNotIn(('clear_bay', 'burn'), aux_game.calls)
+        self.assertEqual(staged_calls(aux_game), [])
+        self.assertEqual(aux_out['staged']['burn'], aux_held['staged']['burn'])
+        self.assertEqual(aux_out['bay_revisions']['burn'], 1)
+        self.assertEqual(aux_out['state'], 'INCOMPLETE')
+        self.assertTrue(any(f['scene'] == 'burn' and f['class'] == 'HARNESS' and 'auxiliary maps' in f['why']
+                            for f in aux_out['fault_list']))
 
     def test_a_new_scene_is_placed_beside_the_saved_bays(self):
         held = R.rehearse(BayGame(), spec(), 'old', bay_fingerprints=dict(quiet='q', burn='b'))
@@ -152,6 +164,20 @@ class StandingTests(unittest.TestCase):
             self.assertEqual(row['sha256'], hashlib.sha256(f.read_bytes()).hexdigest())
             self.assertEqual(gzip.decompress((root / row['durable']).read_bytes()), f.read_bytes())
             self.assertEqual(S.adopt(root, 'Example', f, 'Steve2', 'again', 'BENCH')['revision'], 1)
+            # copy <Mod> --to ArchBig copies each standing save to ArchBig's saves folder and records it
+            dst_dir = root / 'archbig_saves'
+            dst_dir.mkdir()
+            with patch.object(S, 'machine_of_here', return_value='stevedesktop'), \
+                 patch.object(S, 'game_saves_dir', return_value=dst_dir):
+                done = S.copy_to(root, 'Example', 'ArchBig', 'BENCH')
+            self.assertEqual(len(done), 1)
+            copied = dst_dir / f.name
+            self.assertTrue(copied.is_file())
+            self.assertEqual(copied.read_bytes(), f.read_bytes())
+            copies = S.read(root, 'Example')['saves'][0]['copies']
+            self.assertEqual(len(copies), 1)
+            self.assertEqual(copies[0]['game'], 'ArchBig')
+            self.assertEqual(copies[0]['sha256'], row['sha256'])
 
     def test_saves_lists_every_mod_under_development(self):
         with tempfile.TemporaryDirectory() as tmp:
