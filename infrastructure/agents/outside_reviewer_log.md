@@ -15300,3 +15300,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED d0b075484 -> 67a073732`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2742 matched`: `design/specs/2026-12-14-queued-game-wait/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE queued-game-wait (1 file)   Tue Dec 15 08:32:15 PST 2026
+- files: design/specs/2026-12-14-queued-game-wait/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-14-queued-game-wait/boundary.md` whole beside `game_wait.py`, `game_lock.py`, `driver_lock.py`, `report_cards.py`, and `other_machine_share.py`. Verified every cited path, command, queue rule, and promise against code and tests. `boundary_check.py` covers 14 of 14 promises and `style_door.py` reads `RESULT: GREEN`. `code_review_status.py check` reads `CLEAN` on `game_wait.py`. Ran `selftest_game_wait.py` (0 failed) and `selftest_game_lock.py` (0 failed). Marked clean at `4b775125fd` (`RESULT: 1 left of 2742 matched`; `art.json` updated on `origin/main`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
