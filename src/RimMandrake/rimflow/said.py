@@ -459,6 +459,18 @@ def _peers():
         return []
 
 
+def binding_on():
+    """-> (on, line): the one switch of the binding of his words, read from the control store at each call
+    (control.said_binding; set with `rimflow said switch on|off`). A store that cannot be read acts as OFF and the line
+    says so; a hook never blocks a reply because of its own fault."""
+    try:
+        import control as C
+        return C.said_binding()["on"], ""
+    except Exception as e:  # noqa: BLE001 - OFF, said once
+        return False, "said.py: the binding switch could not be read (%s: %s); acting as OFF, capture goes on" % (
+            type(e).__name__, e)
+
+
 def prompt_hook_main(stdin=None, env=None, out=sys.stdout):
     """UserPromptSubmit: capture the message, print its key and any entry the last reply left unbound. Never blocks."""
     env = os.environ if env is None else env
@@ -471,13 +483,16 @@ def prompt_hook_main(stdin=None, env=None, out=sys.stdout):
     prompt = payload.get("prompt")
     session = payload.get("session_id") or ""
     try:
+        on, unread = binding_on()
+        if unread:
+            out.write(unread + "\n")
         if isinstance(prompt, str):
-            ev, _why = capture(prompt, session)
-            if ev:
+            ev, _why = capture(prompt, session)    # the capture goes on when the binding is OFF: it costs and loses nothing
+            if ev and on:
                 out.write("SAID %s: his message is recorded by program (said.py). Bind it to its work, or release it: "
                           "`rimflow said bind %s [--to <item|direct line|run unit>]`, `rimflow said answered %s`, "
                           "`rimflow said noted %s --why \"<one line>\"`.\n" % (ev["key"], ev["key"], ev["key"], ev["key"]))
-        for line in reminder_lines(session):
+        for line in (reminder_lines(session) if on else []):
             out.write(line + "\n")
     except Exception as e:  # noqa: BLE001 - never block his message
         sys.stderr.write("said capture: %s: %s\n" % (type(e).__name__, e))
@@ -615,9 +630,10 @@ def reminder_lines(session):
     return out
 
 
-def stop_hook_main(stdin=None, env=None, hold=False, err=sys.stderr, out=sys.stdout):
-    """Stop: capture queued messages from the transcript, mark this session's unbound entries, and (hold) hold a reply
-    that leaves an already-marked entry unbound. Exit 2 holds; any failure exits 0."""
+def stop_hook_main(stdin=None, env=None, err=sys.stderr, out=sys.stdout):
+    """Stop: capture queued messages from the transcript; when the binding is ON, mark this session's unbound entries
+    and hold a reply that leaves an already-marked entry unbound. OFF (or an unreadable switch): capture only, nothing
+    printed (an unreadable switch prints one line). Exit 2 holds; any failure exits 0."""
     env = os.environ if env is None else env
     try:
         payload = json.load(stdin or sys.stdin)
@@ -630,6 +646,12 @@ def stop_hook_main(stdin=None, env=None, hold=False, err=sys.stderr, out=sys.std
     try:
         if payload.get("transcript_path"):
             sweep(payload["transcript_path"], session, _peers())
+        on, unread = binding_on()
+        if not on:
+            if unread:
+                out.write(json.dumps({"systemMessage": unread}) + "\n")
+            spawn_lander()
+            return 0
         left = unbound_of_session(session)
         p, m = _marks(session)
         warned = set(m.get("warned") or [])
@@ -640,7 +662,7 @@ def stop_hook_main(stdin=None, env=None, hold=False, err=sys.stderr, out=sys.std
             _save_marks(p, m)
             out.write(json.dumps({"systemMessage": "said.py: %d message(s) of his left unbound by this reply: %s. The "
                                   "next prompt shows the command that binds each." % (len(new), ", ".join(new))}) + "\n")
-        if again and hold:
+        if again:
             st = state_of_events(events())
             err.write("HELD (said_stop.py): a second reply left his message(s) unbound. Bind or release each, then "
                       "end the reply:\n" + "\n".join("  %s  \"%s\"\n    %s" % (k, clip(st[k]["entry"].get("words"), 160),
@@ -781,7 +803,11 @@ def for_him_lines(rows):
 
 
 def wake_lines(now=None):
-    """The wake block: every UNBOUND, OPEN and WAITING entry, oldest first, with its bound work read now."""
+    """The wake block: every UNBOUND, OPEN and WAITING entry, oldest first, with its bound work read now. Binding OFF:
+    no block (an unreadable switch: one line saying so)."""
+    on, unread = binding_on()
+    if not on:
+        return [unread] if unread else []
     try:
         rows = [r for r in entry_rows(now=now) if r["state"] in OPEN_STATES]
     except Exception as e:  # noqa: BLE001 - the wake must reach its last line
@@ -1004,6 +1030,19 @@ def cmd_backfill(a):
 
 # ------------------------------------------------------------------ CLI
 
+def cmd_switch(a):
+    """`said switch` prints the switch; `said switch on|off --why "<reason>"` sets it (this host's control store)."""
+    try:
+        import control as C
+        if a.state:
+            C.set_said_binding(a.state == "on", a.why)
+        print(C.said_binding_line(C.said_binding()))
+        return 0
+    except Exception as e:  # noqa: BLE001 - say it, exit 3 (could not look / act)
+        print("said switch: the control store could not be read or written (%s: %s)" % (type(e).__name__, e))
+        return 3
+
+
 def build_parser():
     ap = argparse.ArgumentParser(prog="rimflow said", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1028,8 +1067,10 @@ def build_parser():
     s.add_argument("page")
     s.add_argument("--apply", action="store_true")
     sub.add_parser("hook-prompt")
-    s = sub.add_parser("hook-stop")
-    s.add_argument("--hold", action="store_true")
+    sub.add_parser("hook-stop")
+    s = sub.add_parser("switch", help="the one switch of the binding of his words: no argument prints it")
+    s.add_argument("state", nargs="?", choices=("on", "off"))
+    s.add_argument("--why", default="")
     return ap
 
 
@@ -1050,7 +1091,9 @@ def main(argv=None):
     if a.cmd == "hook-prompt":
         return prompt_hook_main()
     if a.cmd == "hook-stop":
-        return stop_hook_main(hold=a.hold)
+        return stop_hook_main()
+    if a.cmd == "switch":
+        return cmd_switch(a)
     return 1
 
 

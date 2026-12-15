@@ -42,6 +42,13 @@ Record each act with its provenance (`CLAUDE.md`):
   with `lost:` and `undo:` in the `--why` for the four acts `CLAUDE.md` names;
 - a worker you launch: `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` (card `brief.md`).
 
+## His words
+A program captures each typed message of the user (`design/specs/2026-12-14-his-words-stay-open/boundary.md`). One switch
+decides whether the binding is on: `python3 src/RimMandrake/rimflow/cli.py said switch` prints it (ON or OFF, who, when,
+why); `said switch on|off --why "<reason>"` sets it for this machine's control store; `./pipe show` prints it while it is OFF.
+OFF: capture goes on silently, and no SAID line, reminder, hold or OPEN list shows. ON: the SAID line, the reminder, the
+hold of a reply that leaves a message unbound, and the OPEN list in the wake.
+
 ## Effort
 Each turn starts at medium effort; `effort-high` for a hard problem.
 BENCH is your seat's alias; pass `--seat CONDUCTOR`.

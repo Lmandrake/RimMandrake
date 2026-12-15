@@ -1143,6 +1143,49 @@ def heartbeat(name, p=None):
         return None
 
 
+SAID_BINDING_KEY = "said_binding"   # the one switch of the binding of his words (said.py hooks, wake); absent = ON
+
+
+def said_binding(c=None, p=None):
+    """-> {"on": bool, "who", "at", "why", "set": bool}: the switch of the binding of his words, read from this
+    host's store. No row means ON (shipped state), set=False. Raises Unreadable when the store cannot be read."""
+    own = c is None
+    if own:
+        c = read(p)
+    try:
+        row = c.execute("SELECT v FROM meta WHERE k=?", (SAID_BINDING_KEY,)).fetchone()
+    except sqlite3.Error as e:
+        raise Unreadable(_err(e))
+    finally:
+        if own:
+            c.close()
+    if row is None:
+        return {"on": True, "who": "", "at": "", "why": "shipped state", "set": False}
+    try:
+        d = json.loads(row[0])
+        return {"on": bool(d["on"]), "who": str(d.get("who", "")), "at": str(d.get("at", "")),
+                "why": str(d.get("why", "")), "set": True}
+    except (ValueError, KeyError, TypeError) as e:
+        raise Unreadable("meta %s holds %r: %s" % (SAID_BINDING_KEY, row[0], e))
+
+
+def set_said_binding(on, why, p=None, now=None):
+    """Switch the binding of his words ON or OFF in this host's store, with one audit act. -> the new said_binding()."""
+    now = time.time() if now is None else now
+    why = (why or "").strip() or "no reason given"
+    with txn(p) as c:
+        before = said_binding(c)
+        val = {"on": bool(on), "who": who(), "at": pac(now), "why": why}
+        _act(c, "note", SAID_BINDING_KEY, {"on": before["on"]}, {"on": bool(on)}, why, now=now)
+        c.execute("INSERT OR REPLACE INTO meta (k, v) VALUES (?, ?)", (SAID_BINDING_KEY, json.dumps(val)))
+    return said_binding(p=p)
+
+
+def said_binding_line(s):
+    return "binding of his words: %s (set by %s at %s: %s)" % (
+        "ON" if s["on"] else "OFF", s["who"] or "nobody (shipped state)", s["at"] or "-", s["why"])
+
+
 def note(kind, scope, why, after=None, p=None, now=None):
     """One act that records without switching (a stop-live list, say). -> the act."""
     with txn(p) as c:
@@ -3969,8 +4012,12 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
     c = read(p)
     try:
         r0 = rev(c)
+        try:
+            said_sw = said_binding(c)
+        except Unreadable as e:
+            said_sw = {"on": False, "who": "", "at": "", "why": "UNREADABLE: %s" % e, "set": True}
         sw = [dict(r) for r in c.execute("SELECT * FROM switches ORDER BY scope, layer").fetchall() if _live(r, now)]
-        live = [dict(r) for r in c.execute("SELECT * FROM runs WHERE state IN ('admitted','started') ORDER BY "
+        live =[dict(r) for r in c.execute("SELECT * FROM runs WHERE state IN ('admitted','started') ORDER BY "
                                            "admitted_at").fetchall()]
         looks = [dict(r) for r in c.execute("SELECT DISTINCT mod, win FROM reservations WHERE resource=? UNION "
                                             "SELECT DISTINCT mod, win FROM grants WHERE resource=?",
@@ -4040,7 +4087,7 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
         return [json.dumps({"rev": r0, "switches": sw, "live": live, "stops": stops,
                             "looks": {"%s@%s" % k: v for k, v in accts.items()}, "flags": flags,
                             "faults": {r["mod"]: r["n"] for r in nf}, "tick": rd.get("at_pac") if rd else None,
-                            "switches_from": "archmagi_copy" if on_copy else "store",
+                            "said_binding": said_sw, "switches_from": "archmagi_copy" if on_copy else "store",
                             "switches_unmeasured": copy_why},
                            sort_keys=True, default=str)]
     out = ["STORE LOCKED: %s; this is the last committed state, and every launch and act waits up to 3 s then "
@@ -4054,6 +4101,8 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
                                                  "; ".join(describe(s) for s in glob) if glob else "ON"))
     out += game_lines()
     out += closed_machine_lines(p)
+    if not said_sw["on"]:
+        out.append(said_binding_line(said_sw) + "  (this machine's store; `rimflow said switch on --why ...`)")
     for s in sw:
         if not s["scope"].startswith("mod:") and s["scope"] != "all":
             out.append("%s %s" % (s["scope"], label(s)[:150]))  # cut-ok: terminal display

@@ -3765,7 +3765,9 @@ def cmd_last_reply(args):
         pid = doorbell.claude_ancestor()
         _wake_last_reply(rec, cfg, (session_file(pid) or {}).get("sessionId") if pid else None)
         _print_words(ww)
-        print("\n" + "\n".join(_wake_said_lines()))
+        said_lines = _wake_said_lines()
+        if said_lines:                   # none when the binding switch is OFF
+            print("\n" + "\n".join(said_lines))
         _wake_owed()
         _wake_idle()
         print()
@@ -4400,7 +4402,9 @@ def cmd_wake(args):
         pid = doorbell.claude_ancestor()
         _wake_last_reply(rec, cfg, (session_file(pid) or {}).get("sessionId") if pid else None)
         _print_words(ww)
-        print("\n" + "\n".join(_wake_said_lines()))
+        said_lines = _wake_said_lines()
+        if said_lines:                   # none when the binding switch is OFF
+            print("\n" + "\n".join(said_lines))
         _wake_owed()
         _wake_idle()
         _wake_conductor(seat, cfg, rec, gen=args.gen, me=session_file(pid) if pid else None)

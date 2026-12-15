@@ -94,8 +94,7 @@ words) and binds it. A direct line marked mine is the Conductor's: no pipeline l
   ticket that `list_shape.filer_owns` names) out of its offer.
 - **the-reply-end-prints-an-unbound-entry-then-holds-it.** At the first Stop that finds an entry of this session
   unbound, the hook records it and the next prompt prints it with the command that binds it; at a later Stop with the
-  same entry still unbound, `said_stop.py --hold` holds the reply (exit 2) with that command. Without `--hold` nothing
-  is held.
+  same entry still unbound, `said_stop.py` holds the reply (exit 2) with that command, while the switch is ON.
 - **a-wake-prints-every-open-entry-of-any-window.** `seat_restart.py wake` prints each UNBOUND, OPEN and WAITING
   entry, oldest first, with its bound work read now, also an entry that the old window never bound.
 - **the-list-for-him-is-plain-words.** `said list --for-him` gives each open entry as his words, their time in Pacific
@@ -110,8 +109,29 @@ words) and binds it. A direct line marked mine is the Conductor's: no pipeline l
 
 ## The switch
 
-The hold of the reply end is the `--hold` argument of the `said_stop.py` registration in `.claude/settings.json`. It is
-ON since the live proof of 2026-12-14 passed. OFF: remove `--hold` from that line (the sweep and the printing stay).
+One switch decides the binding of his words: the key `said_binding` of the control store's `meta` table, on this
+machine's store (`control.said_binding`, `control.set_said_binding`). No row means ON (shipped state).
+
+```
+python3 src/RimMandrake/rimflow/cli.py said switch                       prints one line: ON or OFF, who set it, when, why
+python3 src/RimMandrake/rimflow/cli.py said switch on|off --why "<reason>"   sets it (one audit act in the store)
+./pipe show                                                              prints the line while the switch is OFF
+```
+
+Both hooks are registered always, with no argument; each reads the switch at each call. OFF: the capture into
+`said.jsonl` goes on silently (it costs nothing and loses nothing; `said list` works); no SAID line, no reminder, no hold,
+no OPEN list in the wake. ON: all of it, hold included.
+
+- **the-switch-off-holds-nothing-and-prints-nothing.** With the switch OFF, the capture hook, the Stop hook and the wake
+  print nothing and hold nothing.
+- **the-switch-on-holds-as-before.** With the switch ON, a second reply that leaves an entry unbound is held, the SAID
+  line prints, and the wake lists the open entries.
+- **an-unreadable-switch-acts-as-off-with-its-line.** A control store that cannot be read acts as OFF, prints one line
+  that says so, and never blocks a reply or a message; the capture goes on.
+- **capture-still-writes-when-the-switch-is-off.** A message typed while the switch is OFF is on the spool, and `said
+  list` shows it.
+- **the-switch-command-sets-and-prints-one-line.** `said switch` prints one line; `said switch off|on --why` sets it;
+  `./pipe show` prints the line while OFF.
 
 ## Proof
 

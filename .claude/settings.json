@@ -302,7 +302,7 @@
           {
             "type": "command",
             "timeout": 60,
-            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/said_stop.py\" --hold"
+            "command": "python3 \"${CLAUDE_PROJECT_DIR:-.}/.claude/hooks/said_stop.py\""
           }
         ]
       },

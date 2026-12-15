@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
+import control as C                 # noqa: E402
 import said as S                    # noqa: E402
 from rimflow import model as LM     # noqa: E402
 
@@ -60,7 +61,9 @@ class Box:
         run(["git", "-C", self.clone, "add", "README"], g)
         run(["git", "-C", self.clone, "commit", "-q", "-m", "init"], g)
         run(["git", "-C", self.clone, "push", "-q", "origin", "HEAD:main"], g)
-        self.env = dict(g, RM_SAID_REPO=self.clone, RM_SAID_SPOOL=self.spool, RM_SAID_NO_PUSH_LOCK="1",
+        self.db = os.path.join(self.d, "control.db")       # a throwaway control store: the binding switch lives there
+        C.init(self.db)
+        self.env = dict(g, RM_CONTROL_DB=self.db, RM_SAID_REPO=self.clone, RM_SAID_SPOOL=self.spool, RM_SAID_NO_PUSH_LOCK="1",
                         RIMFLOW_LEDGER=self.ledger, RIMFLOW_ITEMS=os.path.join(self.d, "ledger", "items"),
                         RIMFLOW_SEAT="BENCH", RIMFLOW_PROBE="no-reading", RIMFLOW_DRIVER_LOCK="",
                         RIMFLOW_SCHEDULE=os.path.join(self.d, "no_schedule.json"), AGENT_STORAGE_ROOT=self.d)
@@ -81,6 +84,9 @@ class Box:
                 os.environ.pop(k, None)
             else:
                 os.environ[k] = v
+
+    def switch(self, on):
+        C.set_said_binding(on, "selftest", p=self.db)
 
     def window(self, **kw):
         return dict(self.env, AGENT_SEAT="BENCH", **kw)
@@ -313,7 +319,7 @@ def t_a_queued_message_is_captured_at_the_reply_end():
         r2 = run([sys.executable, STOP], box.window(RM_SAID_NO_LAND="1"), payload)
         words = [e["words"] for e in box.spool_events() if e["ev"] == "said"]
         want = [ORDER, "And file the ash colour question as a ticket.", "Keep the Pyrelands ash dry."]
-        good = r.returncode == 0 and r2.returncode == 0 and words == want
+        good = r.returncode == 0 and r2.returncode in (0, 2) and words == want   # the second Stop may hold: the entries are unbound
         return good, (words, r.stderr, r2.stderr)
 
 
@@ -450,23 +456,22 @@ def t_the_reply_end_prints_an_unbound_entry_then_holds_it():
         env = box.window(RM_SAID_NO_LAND="1")
         hook(box, ORDER)
         payload = json.dumps({"session_id": "sess-1", "transcript_path": "", "stop_hook_active": False})
-        s1 = run([sys.executable, STOP, "--hold"], env, payload)
+        s1 = run([sys.executable, STOP], env, payload)
         nxt = hook(box, "Another thing: what time is it?")
-        s2 = run([sys.executable, STOP, "--hold"], env, payload)
-        s2_soft = run([sys.executable, STOP], env, payload)
+        s2 = run([sys.executable, STOP], env, payload)
         k = [e for e in box.spool_events() if e["ev"] == "said"][0]["key"]
         S._append(box.spool, [{"ev": "bind", "eid": k + "-b", "key": k, "at": S.iso(), "to": ["unit:" + UNIT]}])
         k2 = [e for e in box.spool_events() if e["ev"] == "said"][1]["key"]
         S._append(box.spool, [{"ev": "answered", "eid": k2 + "-a", "key": k2, "at": S.iso(), "why": "the time"}])
-        s3 = run([sys.executable, STOP, "--hold"], env, payload)
+        s3 = run([sys.executable, STOP], env, payload)
         # the lander may land and empty the spool before the reply ends: a landed entry is still read and marked
         hook(box, "A third order, landed before the reply ends.")
         S.land()
-        s4 = run([sys.executable, STOP, "--hold"], env, payload)
+        s4 = run([sys.executable, STOP], env, payload)
         landed_first = box.spool_events() == [] and "said.py" in s4.stdout and s4.returncode == 0
         good = landed_first and (s1.returncode == 0 and "UNBOUND" in nxt.stdout and k in nxt.stdout and "rimflow said bind" in nxt.stdout
-                and s2.returncode == 2 and k in s2.stderr and s2_soft.returncode == 0 and s3.returncode == 0)
-        return good, (s1.returncode, s1.stdout, nxt.stdout, s2.returncode, s2.stderr, s2_soft.returncode, s3.returncode,
+                and s2.returncode == 2 and k in s2.stderr and s3.returncode == 0)
+        return good, (s1.returncode, s1.stdout, nxt.stdout, s2.returncode, s2.stderr, s3.returncode,
                       landed_first, s4.stdout)
 
 
@@ -592,6 +597,79 @@ def t_the_audit_page_backfills_open_entries():
         return good, (r1.stdout + r1.stderr, r2.stdout, said, binds)
 
 
+# ------------------------------------------------------------------------------------------- the one switch
+
+def _stop(box, env, session="sess-1"):
+    return run([sys.executable, STOP], env, json.dumps({"session_id": session, "transcript_path": "", "stop_hook_active": False}))
+
+
+def t_the_switch_off_holds_nothing_and_prints_nothing():
+    with Box() as box:
+        box.switch(False)
+        env = box.window(RM_SAID_NO_LAND="1")
+        r1 = hook(box, ORDER, env=env)
+        s1, s2, s3 = _stop(box, env), _stop(box, env), _stop(box, env)
+        r2 = hook(box, "Another thing.", env=env)
+        out = "".join(x.stdout + x.stderr for x in (r1, s1, s2, s3, r2))
+        import seat_restart as SR
+        wake = S.wake_lines()
+        good = (out == "" and all(x.returncode == 0 for x in (r1, s1, s2, s3, r2)) and wake == []
+                and SR._wake_said_lines() == [])
+        return good, (out, wake)
+
+
+def t_the_switch_on_holds_as_before():
+    with Box() as box:
+        box.switch(True)
+        env = box.window(RM_SAID_NO_LAND="1")
+        r1 = hook(box, ORDER, env=env)
+        _stop(box, env)
+        s2 = _stop(box, env)
+        wake = "\n".join(S.wake_lines())
+        good = "SAID S" in r1.stdout and s2.returncode == 2 and "HELD" in s2.stderr and "HIS WORDS STILL OPEN" in wake
+        return good, (r1.stdout, s2.returncode, s2.stderr, wake)
+
+
+def t_an_unreadable_switch_acts_as_off_with_its_line():
+    with Box() as box:
+        env = box.window(RM_SAID_NO_LAND="1", RM_CONTROL_DB=os.path.join(box.d, "no_such_store.db"))
+        r1 = hook(box, ORDER, env=env)
+        s1, s2 = _stop(box, env), _stop(box, env)
+        lines = [x for x in r1.stdout.splitlines() if x.strip()]
+        good = (len(lines) == 1 and "could not be read" in lines[0] and "SAID S" not in r1.stdout
+                and r1.returncode == 0 and s1.returncode == 0 and s2.returncode == 0 and "HELD" not in s2.stderr
+                and "could not be read" in s2.stdout
+                and any(e["ev"] == "said" for e in box.spool_events()))
+        return good, (r1.stdout, r1.stderr, s2.returncode, s2.stdout, s2.stderr)
+
+
+def t_capture_still_writes_when_the_switch_is_off():
+    with Box() as box:
+        box.switch(False)
+        env = box.window(RM_SAID_NO_LAND="1")
+        hook(box, ORDER, env=env)
+        got = [e for e in box.spool_events() if e["ev"] == "said"]
+        rows = S.entry_rows()
+        listed = said_cli(box, "list").stdout
+        good = len(got) == 1 and got[0]["words"] == ORDER and bool(rows) and got[0]["key"] in listed
+        return good, (got, listed)
+
+
+def t_the_switch_command_sets_and_prints_one_line():
+    with Box() as box:
+        p0 = said_cli(box, "switch")
+        p1 = said_cli(box, "switch", "off", "--why", "he is typing a lot")
+        p2 = said_cli(box, "switch")
+        show = run([sys.executable, os.path.join(HERE, "control.py"), "show"], box.env).stdout
+        p3 = said_cli(box, "switch", "on", "--why", "back")
+        show2 = run([sys.executable, os.path.join(HERE, "control.py"), "show"], box.env).stdout
+        good = (p0.stdout.startswith("binding of his words: ON") and p1.stdout == p2.stdout
+                and p2.stdout.startswith("binding of his words: OFF") and "he is typing a lot" in p2.stdout
+                and "binding of his words: OFF" in show and p3.stdout.startswith("binding of his words: ON")
+                and "binding of his words" not in show2 and len(p2.stdout.splitlines()) == 1)
+        return good, (p0.stdout, p1.stdout, p2.stdout, p3.stdout, show[:600], show2[:300])
+
+
 def main():
     tests = (t_unicode_separators_survive_landing, t_repeated_submissions_stay_distinct,
              t_same_second_repeat_after_landing, t_repeated_queued_words_match_once_each,
@@ -604,7 +682,9 @@ def main():
              t_a_direct_line_of_said_bind_is_never_offered_to_a_lane, t_the_reply_end_prints_an_unbound_entry_then_holds_it,
              t_a_wake_prints_every_open_entry_of_any_window, t_the_list_for_him_is_plain_words,
              t_launch_said_binds_the_run_and_carries_his_words, t_a_split_card_records_each_answer_once,
-             t_the_audit_page_backfills_open_entries)
+             t_the_audit_page_backfills_open_entries, t_the_switch_off_holds_nothing_and_prints_nothing,
+             t_the_switch_on_holds_as_before, t_an_unreadable_switch_acts_as_off_with_its_line,
+             t_capture_still_writes_when_the_switch_is_off, t_the_switch_command_sets_and_prints_one_line)
     only = set(sys.argv[1:])
     bad = 0
     for t in tests:
