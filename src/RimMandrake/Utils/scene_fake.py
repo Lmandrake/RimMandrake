@@ -119,6 +119,8 @@ class FakeGame(object):
             self.status = rec("status_playing")
             if a.get("saveName"):           # VEF opens them a few frames after the load returns (live on ArchBig 2026-11-25)
                 self.windows_soon = [dict(w) for w in self.load_windows]
+                if getattr(self, "load_windows_one_at_a_time", False):    # VEF's order: the next opens as one is answered
+                    self.windows_soon, self.windows_next = self.windows_soon[:1], self.windows_soon[1:]
             return {"success": True}
         if tool == "jawa/window_list_close" and a.get("action") == "list":
             return {"success": True, "windows": [dict(w) for w in self.windows]}
@@ -129,6 +131,8 @@ class FakeGame(object):
             wid, label = a["targetId"].split("/", 1)
             self.windows = [w for w in self.windows if str(w["ID"]) != wid]
             self.clicked = getattr(self, "clicked", []) + [label]
+            if getattr(self, "windows_next", None):
+                self.windows.append(self.windows_next.pop(0))
             return {"success": True}
         if tool == "rimworld/go_to_main_menu":
             self.menu_polls = 2

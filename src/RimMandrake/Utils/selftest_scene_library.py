@@ -1226,6 +1226,15 @@ def test_load_answers_the_known_load_windows_only():
     must(W.game.windows == [] and getattr(W.game, "clicked", []) == ["Do nothing", "Do nothing"], "windows %s clicked %s" % (
         W.game.windows, getattr(W.game, "clicked", None)))
     must(any("answered 2 load window" in x and "Do nothing" in x for x in did), "the settle does not say what it answered: %s" % did)
+    W = world()                                     # VEF's own order: the next window opens only as one is answered
+    W.game.saves.append("RM_TestSite_river")
+    W.game.load_windows = [dict(FACTION_DIALOG, ID=7), dict(FACTION_DIALOG, ID=8), dict(FACTION_DIALOG, ID=11)]
+    W.game.load_windows_one_at_a_time = True
+    with scene.open("ArchSmall", needs={"map": "RM_TestSite_river"}) as s:
+        did = s.opened[3]["did"]
+    must(W.game.windows == [] and getattr(W.game, "clicked", []) == ["Do nothing"] * 3, "one at a time: windows %s clicked %s" % (
+        W.game.windows, getattr(W.game, "clicked", None)))
+    must(any("answered 3 load window" in x for x in did), "one at a time: the settle says %s" % did)
     W = world()
     W.game.saves.append("RM_TestSite_river")
     W.game.load_windows = [{"ID": 9, "type": "Dialog_MessageBox", "forcePause": True, "buttons": ["OK"]}]
