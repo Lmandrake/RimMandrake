@@ -57,6 +57,11 @@ class Plan:
         self.bat_rows = {look: z0 + 2 + 4 * i for i, look in enumerate(LOOKS)}
         self.bat_x = [x0 + 2, x0 + 6, x0 + 10, x0 + 14]
 
+    def battery_cells(self, look):
+        # A south-facing battery extends one cell south of its anchor. Keep that cell beside the run.
+        z = self.bat_rows[look]
+        return {(x, z + (2 if rot == 2 else 1)): rot for rot, x in enumerate(self.bat_x)}
+
     def tall_cell(self, i):
         return self.x0 + 3 + 8 * (i % TALL_PER_ROW), self.z0 + 21 + 4 * (i // TALL_PER_ROW)
         # fault 2: one run per look, the batteries north of it, facing north, east, south, west
@@ -120,7 +125,7 @@ def stage(B, P, standing):
     for look in LOOKS:
         z = P.bat_rows[look]
         B.ap("cline:PowerConduit:%s:%d,%d:%d,%d:god" % (KEY.get(look, look), P.bat_x[0] - 1, z, P.bat_x[-1] + 2, z))
-        ops = ";".join("Battery:%d,%d,%d" % (x, z + 1, rot) for rot, x in enumerate(P.bat_x))
+        ops = ";".join("Battery:%d,%d,%d" % (x, bz, rot) for (x, bz), rot in P.battery_cells(look).items())
         print("batteries", look, B.call("jawa/build_batch", ops=ops, faction="player", wipeExisting=False).get("survived"))
     B.call("jawa/map_commit")
     B.ticks(5)
@@ -130,22 +135,27 @@ def stage(B, P, standing):
     B.ap("cprocess")
     charge(B, P.site, 1.0)
     B.ticks(30)
-    lit(B)
 
 
-def lit(B):
+def lit(B, P):
     """Advance until every standing lamp is powered. The net switches its consumers on a few at a time, so 30 ticks after
     the build left all 24 lamps off (2026-12-15 ArchSmall: off at tick 319, on at 439), and an unpowered lamp draws the
-    no-power bolt over its base, the very place the captures must show. -> the count still off (0 when all are lit)."""
-    off = None
-    for _ in range(20):                                                # 20 x 30 ticks: 5 times the 120 measured
-        lamps = B.call("jawa/list_things", defName="StandingLamp", limit=200).get("things") or []
-        off = [t["id"] for t in lamps if not B.call("jawa/power_net", thing=t["id"]).get("powerOnBefore")]
-        if not off:
+    no-power bolt over its base, the very place the captures must show. -> the count missing or still off (0 when all are lit)."""
+    expected = set(P.lamp_bays.values())
+    for pair in P.drop_lamps.values():
+        expected.update(pair)
+    lamps = B.call("jawa/list_things", defName="StandingLamp", rect="%d,%d,%d,%d" % P.site, limit=200).get("things") or []
+    by_cell = {(t["x"], t["z"]): t["id"] for t in lamps}
+    missing = sorted(expected - by_cell.keys())
+    lamp_ids = [by_cell[cell] for cell in sorted(expected & by_cell.keys())]
+    for attempt in range(21):  # initial read plus up to 20 x 30 ticks, five times the measured delay
+        if attempt:
+            B.ticks(30)
+        off = [tid for tid in lamp_ids if not B.call("jawa/power_net", thing=tid).get("powerOnBefore")]
+        if missing or not off:
             break
-        B.ticks(30)
-    row("lamps_lit", "PASS" if not off else "COULD NOT LOOK", {"off": (off or [])[:6]})
-    return len(off or [])
+    row("lamps_lit", "COULD NOT LOOK" if missing or off else "PASS", {"missing": missing, "off": off[:6]})
+    return len(missing) + len(off)
 
 
 def shot(B, name, rect, root, out):
@@ -172,6 +182,8 @@ def shot(B, name, rect, root, out):
 
 
 def read_and_shoot(B, P, out, standing):
+    if lit(B, P):
+        return
     V.frame_fit(B, P.site)
     time.sleep(1.0)
     B.probe("rebuild"); B.probe("poll"); B.ap("poll")
@@ -218,18 +230,19 @@ def read_and_shoot(B, P, out, standing):
     # keep the vanilla bar (the control: a run that read them as faults counted 36 batteries, 16 of them plain)
     rows_rect = (P.x0, P.z0, P.bat_x[-1] - P.x0 + 3, P.bat_rows[LOOKS[-1]] - P.z0 + 4)
     styled = {(x, z) for _t, x, z, _r in battery_ids(B, rows_rect)}
+    expected = {cell: (look, str(rot)) for look in LOOKS for cell, rot in P.battery_cells(look).items()}
     bars, plain, facings = {}, {}, {look: set() for look in LOOKS}
     for tid, x, z, rot in battery_ids(B, P.site):
         r = B.call("jawa/static_call", type="RimMandrake.GimmeSomeSlack.BatteryGaugeDraw", method="Read", args=str(tid))
         (bars if (x, z) in styled else plain)["%s@%s,%s" % (tid, x, z)] = r.get("result") or r.get("value") or r
-        for look in LOOKS:
-            if (x, z) in styled and z == P.bat_rows[look] + 1:
-                facings[look].add(str(rot))
+        if (x, z) in styled and (x, z) in expected:
+            look, facing = expected[x, z]
+            if str(rot) == facing:
+                facings[look].add(facing)
     with open(os.path.join(out, "battery_bars.json"), "w", encoding="utf-8") as f:
         json.dump({"styled": bars, "plain": plain}, f, indent=1, default=str)
     vanilla = [k for k, v in bars.items() if str(v).startswith("vanilla")]
-    # north and east are the facings his look needs; a south-facing battery does not fit beside the run (3 of 4 stand)
-    lacking = {look: f for look, f in facings.items() if not {"0", "1"} <= f}       # Rot4 0 = north, 1 = east
+    lacking = any(f != {"0", "1", "2", "3"} for f in facings.values())
     row("battery_looks_draw_their_window", "COULD NOT LOOK" if not bars or lacking else "FAIL" if vanilla else "PASS",
         {"batteries": len(bars), "vanilla_bars": vanilla[:6], "facings": {k: sorted(v) for k, v in facings.items()}})
     styled_plain = [k for k, v in plain.items() if not str(v).startswith("vanilla")]
