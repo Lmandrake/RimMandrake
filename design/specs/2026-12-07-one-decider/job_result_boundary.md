@@ -3,9 +3,11 @@
 Design: `result_template.md` and `tickets.md` (`RIMMANDRAKE_BUILD_RESULT_TEMPLATE_CHECK_FOR_EVERY_JOB_END`) beside this page.
 
 Code: `src/RimMandrake/rimflow/job_result.py` (`check_text`, `check_file`, `read_text`, `read_file`, `read_for_end`,
-`format_evidence`, `parse_evidence`, `main`), `src/RimMandrake/rimflow/whole_jobs.py` (`job_prompt`, `record_end`),
-`src/RimMandrake/rimflow/detached_helper.py` (`FOOTER`, `DIRECT_FOOTER`, `write_end_record`, `finish`).
-Tests: `src/RimMandrake/rimflow/selftest_job_result.py` (unit promises), `src/RimMandrake/rimflow/selftest_accept_job_result.py` (acceptance scenarios).
+`format_evidence`, `parse_evidence`, `end_reading`, `end_faults`, `main`), `src/RimMandrake/rimflow/whole_jobs.py`
+(`job_prompt`, `record_end`), `src/RimMandrake/rimflow/detached_helper.py` (`FOOTER`, `DIRECT_FOOTER`,
+`write_end_record`, `finish`, `form_repair_plan`, `form_repair_line`, `form_repair_start`, `form_repair_carried`),
+`src/RimMandrake/rimflow/result_form_repair.py` (`decide`, `line`, `brief`, `step_argv`, `kick`, `run`, `main`).
+Tests: `src/RimMandrake/rimflow/selftest_job_result.py` (unit promises), `src/RimMandrake/rimflow/selftest_accept_job_result.py` (acceptance scenarios), `src/RimMandrake/rimflow/selftest_result_form_repair.py` (the form repair).
 
 ## Accepts
 
