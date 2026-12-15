@@ -80,6 +80,8 @@ class SiteFake(ToxFake, FakeWorld):
                 "lettersUnsentAfter": len([l for l in self.letters if not l["sent"]])}
 
     def _t_jawa_set_draft(self, pawnId=None, drafted=True, **_):
+        if pawnId in self.pawns:
+            self.pawns[pawnId]["drafted"] = drafted
         return {"success": pawnId in self.pawns, "drafted": drafted}
 
     def _t_jawa_window_list_close(self, action="list", **_):
@@ -301,7 +303,7 @@ def main():
     r = Q.ensure_colonists(w, count=3)
     v = qs.verify()
     check("ensure_colonists spawns 3 drafted colonists", r["spawned"] == 3 and not r["problems"] and v["livingColonists"] == 3
-          and v["quiet"], str(r))
+          and v["quiet"] and all(p.get("drafted") is True for p in w.pawns.values()), str(r))
     check("ensure_colonists is a no-op when enough are home", Q.ensure_colonists(w, count=3)["spawned"] == 0)
 
     # 10. toxic sources (TESTENV_TOXIC_DIAGNOSE_RIVER_SITE_SNIFFLES): conditions, gas, polluted cells near a colonist
