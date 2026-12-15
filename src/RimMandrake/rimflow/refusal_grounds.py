@@ -128,4 +128,5 @@ def read_text(text, want, bar_text=None):
         return {"verdict": "FAIL" if ok else "NOTE", "grounds": kind if ok else None, "why": why}
     if _REPLY_LINE.search(text):
         return {"verdict": "FAIL", "grounds": "bar", "why": "the answer is not the wanted %s" % want}
+    # cut-ok: the head of an error text, shown in a row's detail; the answer file keeps it whole
     return {"verdict": "UNMEASURED", "grounds": None, "why": "no answer to read: %s" % " ".join(text.split())[:120]}

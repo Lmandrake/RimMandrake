@@ -1,1 +1,3 @@
 The FlowWorks C# selftest wrapper (selftest_flowworks_stock.py) on SteveDesktop rewrote every mod's Assemblies/*.dll.srchash in the clone with changed line endings (copy-back from the D: stage), 120 files dirty after one --only run: restore them with git checkout before committing; never commit them as part of a FlowWorks change.
+
+Seen again 2026-12-14 17:07 PST on Archmagi with another C# selftest wrapper (likely src/RimMandrake/Utils/selftest_sand_buried_graphic.py): 103 .dll.srchash files went CRLF to LF, content identical (git diff --ignore-cr-at-eol empty). So it is any C# selftest wrapper through winbuild's copy-back, not only FlowWorks.
