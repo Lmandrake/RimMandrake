@@ -3,6 +3,7 @@
   "seconds": 1.1,
   "inputs": [
     "design/RimMandrake/standing_rulings.md",
+    "design/specs/2026-11-13-maturation-pipeline.md",
     "src/RimMandrake/rimflow/roles/*.md"
   ],
   "any_change": true,
