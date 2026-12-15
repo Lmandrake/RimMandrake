@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-16-1123-18a0c1e9",
+ "record_path": "conversations/2026-11-16-1123-18a0c1e9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T22:20:04-0800",
+   "seconds": 906.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "a2fcbf5cd4c60dc01d2a5b0c909a02882c7a66c17c4f59d11f3e4cbb7b465612",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Adding a planted control so the scene can be watched failing: an env var keeps one named switch on, and the art row must go red.\",\n      \"line\": 2382\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"The fallen wire now gets the same kink rounding the ground cords use, and the shock area matches the cells the wire is drawn over.\",\n      \"line\": 2795\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The remake ran, but 3 of the 33 older offline tests now read FAIL [measured]. A test that passed before and fails now is a stop, so finding which ones and why.\",\n      \"line\": 2659\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I built checks that run for all four bars in this batch, and the item is closed at `fda2ed183e`.\",\n      \"line\": 2789\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 25,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Gimme Some Slack acceptance testing\",\n    \"Fallen wire geometry and shocks\",\n    \"Gravship launch warnings\",\n    \"Test-table generation repairs\",\n    \"Publishing and ledger recovery\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"All three Lukas turns are automated launch or resume briefs for detached helpers.\",\n    \"line\": 2253\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The fixer colonist was shocked too, yet he never moved off the cell. Either his job ended before the check, or the exemption does not hold. Reading his current job tick by tick.\",\n      \"line\": 1790\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"My own first fallen-wire change broke two offline checks (the explode-parse check and the offline gate). Both are green again.\",\n      \"line\": 2803\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"A fresh judge passed the real captures but could not tell a planted bad build apart on this one scene. The offline sweep is what decides this bar.\",\n      \"line\": 2797\n    }\n  ],\n  \"project_state\": \"Gimme Some Slack reached version 0.3.0 in offline build, with four acceptance bars made runnable and wire and launch-warning fixes tested, while two bars still lacked runnable checks.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9cffb4c0cbeff5087ebb82414cead6dffe5df1272236650117813f76ebcbea00",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Adding a planted control so the scene can be watched failing: an env var keeps one named switch on, and the art row must go red.",
+    "line": 2382
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The fallen wire now gets the same kink rounding the ground cords use, and the shock area matches the cells the wire is drawn over.",
+    "line": 2795
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The remake ran, but 3 of the 33 older offline tests now read FAIL [measured]. A test that passed before and fails now is a stop, so finding which ones and why.",
+    "line": 2659
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I built checks that run for all four bars in this batch, and the item is closed at `fda2ed183e`.",
+    "line": 2789
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 40,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Gimme Some Slack acceptance testing",
+   "Fallen wire geometry and shocks",
+   "Gravship launch warnings",
+   "Test-table generation repairs",
+   "Publishing and ledger recovery"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All three Lukas turns are automated launch or resume briefs for detached helpers.",
+   "line": 2253
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The fixer colonist was shocked too, yet he never moved off the cell. Either his job ended before the check, or the exemption does not hold. Reading his current job tick by tick.",
+    "line": 1790
+   },
+   {
+    "who": "agent",
+    "text": "My own first fallen-wire change broke two offline checks (the explode-parse check and the offline gate). Both are green again.",
+    "line": 2803
+   },
+   {
+    "who": "agent",
+    "text": "A fresh judge passed the real captures but could not tell a planted bad build apart on this one scene. The offline sweep is what decides this bar.",
+    "line": 2797
+   }
+  ],
+  "project_state": "Gimme Some Slack reached version 0.3.0 in offline build, with four acceptance bars made runnable and wire and launch-warning fixes tested, while two bars still lacked runnable checks."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T22:20:04-0800",
+ "seconds": 906.3,
+ "state": "good"
+}
