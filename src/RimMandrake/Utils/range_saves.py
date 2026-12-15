@@ -235,7 +235,9 @@ def record_rehearsal(root, mod, out, *, who, rebuild=None, sizes=None):
     bays = []
     for bay in out.get('bays') or []:
         place, landmark = bay_place(bay, (sizes or {}).get(bay.get('map')) or size)
-        bays.append(dict(name=bay['name'], place=place, landmark=landmark, rect=bay['rect'], map=bay.get('map'),
+        slot = (saved.get('maps') or {}).get(bay.get('map'), {})
+        bays.append(dict(name=bay['name'], place=place, landmark=landmark, rect=bay['rect'],
+                         map=bay.get('map'), map_id=slot.get('mapId'),
                          revision=(out.get('bay_revisions') or {}).get(bay['name'])))
     row.update(path=saved.get('path'), sha256=saved.get('sha256'), game=out.get('game'),
                machine=machine_of(out['game']) if out.get('game') else None, build=build_id(root),
@@ -513,6 +515,11 @@ def main(argv=None):
                     target = entry(doc, row['save'])
                     target['last_scan'] = dict(state=rep['state'], total=rep.get('total'), interferers=rep.get('interferers'),
                                                counts=rep.get('counts'), at=now(), sha256=rep.get('sha256'))
+                    if (rep['state'] == 'READ' and rep['sha256'] == target.get('sha256')
+                            and rep['interferers'] and not target.get('pending')):
+                        finding = next(f for f in rep['findings'] if not f['held'])
+                        evidence = '%s at %s' % (finding['what'], finding['place'])
+                        target['pending'] = dict(reason='interferer', evidence=evidence, who='save_scan', at=now())
                     write(ROOT, a.mod, doc)
             return code
     except SaveFault as exc:

@@ -340,6 +340,71 @@ RACES = {'Human': dict(predator=False, intelligence='Humanlike', flesh='Normal')
 
 
 class ScanTests(unittest.TestCase):
+    def test_recorded_fire_marks_only_matching_standing_bytes_pending(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(S, 'ROOT', Path(tmp)), \
+             patch.object(save_scan, 'race_index', return_value=RACES), redirect_stdout(StringIO()):
+            f = Path(tmp) / 'Yard.rws'
+            fire = '<thing><def>Fire</def><pos>(10, 0, 10)</pos></thing>'
+            xml = '<savegame><game><maps><li><things>%s</things></li></maps></game></savegame>' % fire
+            f.write_text(xml)
+            S.adopt(S.ROOT, 'Example', f, 'Steve2', 'staged Yard', 'BENCH')
+
+            def recorded():
+                self.assertEqual(S.main(['scan', 'Example', '--save', 'Yard', '--record']), 0)
+                return S.entry(S.read(S.ROOT, 'Example'), 'Yard')
+
+            f.write_text(xml + ' ')
+            self.assertNotIn('pending', recorded())
+            f.write_text(xml)
+            row = recorded()
+            self.assertEqual(row['last_scan']['counts']['fire'], 1)
+            self.assertIn('pending', row)
+            self.assertEqual(row['pending']['reason'], 'interferer')
+            self.assertIn('fire', row['pending']['evidence'])
+            self.assertIn('10,10', row['pending']['evidence'])
+            self.assertEqual(S.standing(S.ROOT, 'Example'), [])
+            existing = S.note_reason(S.ROOT, 'Example', 'Yard', 'load_failed', 'load error', 'BENCH')
+            self.assertEqual(recorded()['pending'], existing['pending'])
+
+    def test_fire_uses_only_bays_on_its_saved_map(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / 'range.rws'
+            fire = '<thing><def>Fire</def><pos>(10, 0, 10)</pos></thing>'
+            maps = ''.join('<li><uniqueID>%d</uniqueID><things>%s</things></li>' % (uid, fire)
+                           for uid in (7, 42, 53))
+            f.write_text('<savegame><game><maps>' + maps + '</maps></game></savegame>')
+            out = dict(R.rehearse(Game(), spec(), 'old'), game='Steve2')
+            out['saved']['maps'] = dict(home=dict(mapId=7), camp=dict(mapId=42))
+            out['bays'] = [dict(name='quiet', map='home', rect=[5, 5, 20, 20]),
+                           dict(name='burn', map='camp', rect=[30, 30, 20, 20])]
+            row = S.record_rehearsal(Path(tmp), 'Example', out, who='BENCH')
+            rep = save_scan.scan(f, bays=row['bays'], races=RACES)
+            home, camp, other = [finding['place'] for finding in rep['findings']]
+            self.assertIn('in bay quiet', home)
+            self.assertIn('cells from bay burn', camp)
+            self.assertNotIn('bay', other)
+
+    def test_unslotted_bay_belongs_to_saved_current_map(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / 'range.rws'
+            world = '<li><things><thing><def>Fire</def><pos>(10, 0, 10)</pos></thing></things></li>'
+            f.write_text('<savegame><game><currentMapIndex>1</currentMapIndex><maps>' + world * 2
+                         + '</maps></game></savegame>')
+            rep = save_scan.scan(f, bays=[dict(name='quiet', rect=[5, 5, 20, 20])], races=RACES)
+            self.assertNotIn('bay', rep['findings'][0]['place'])
+            self.assertIn('in bay quiet', rep['findings'][1]['place'])
+
+    def test_player_wait_counts_as_pinned_and_keeps_needs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / 'player.rws'
+            wait = '<jobs><curJob><def>Wait</def><expiryInterval>600000</expiryInterval></curJob></jobs>'
+            f.write_text(SAVE.replace('<needs><needs>', wait + '<needs><needs>'))
+            rep = save_scan.scan(f, races=RACES)
+            pins = [finding for finding in rep['findings'] if finding['klass'] == 'pinned_cast']
+            self.assertTrue(any('Human1' in pin['what'] and pin['held'] for pin in pins))
+            self.assertEqual(rep['counts']['needs'], 2)
+            self.assertEqual(rep['counts']['mood'], 1)
+
     def test_quiet_scan_counts_each_class_with_a_place(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / 'a.rws'

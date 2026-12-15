@@ -184,7 +184,8 @@ def scan(path, bays=None, horizon=HORIZON, races=None):
         return out
     races = races if races is not None else race_index()
     out['races_known'] = len(races)
-    walled = bool(bays and any(b.get('rect') for b in bays))
+    maps = game.findall('maps/li')
+    current = game.findtext('currentMapIndex') or '0'
 
     def add(klass, what, where):
         out['counts'][klass] += 1
@@ -208,7 +209,17 @@ def scan(path, bays=None, horizon=HORIZON, races=None):
                                                                        inc.findtext('fireTick')), 'the whole game')
     for cond in game.findall('world/gameConditionManager/conditions/li'):
         add('condition', 'world condition %s' % (cond.findtext('def') or cond.get('Class')), 'every map')
-    for i, m in enumerate(game.findall('maps/li')):
+    for i, m in enumerate(maps):
+        # Slot IDs survive map removal and reordering. An unslotted range saves with its map current.
+        uid = m.findtext('uniqueID') or '0'
+        map_bays = []
+        for bay in bays or []:
+            if bay.get('map_id') is not None:
+                if str(bay['map_id']) == uid:
+                    map_bays.append(bay)
+            elif len(maps) == 1 or (not bay.get('map') and str(i) == current):
+                map_bays.append(bay)
+        walled = any(b.get('rect') for b in map_bays)
         name = m.findtext('mapInfo/parent') or 'map'
         size = _pos(m.findtext('mapInfo/size'))
         weather = m.findtext('weatherManager/curWeather')
@@ -223,7 +234,7 @@ def scan(path, bays=None, horizon=HORIZON, races=None):
                     'map %d (%s)' % (i, name))
         for th in m.findall('things/thing'):
             d = th.findtext('def')
-            where = lambda: place(i, name, _pos(th.findtext('pos')), bays, size)
+            where = lambda: place(i, name, _pos(th.findtext('pos')), map_bays, size)
             if d == 'Fire':
                 add('fire', 'a fire', where())
                 continue
@@ -245,7 +256,7 @@ def scan(path, bays=None, horizon=HORIZON, races=None):
                 add('downed', '%s is downed' % ident, where())
             if mental and 'Manhunter' in mental:
                 add('manhunter', '%s is manhunter' % ident, where())
-            elif pinned and fac != player:
+            elif pinned:
                 add('pinned_cast', '%s waits under a pin%s' % (ident, ' (hostile)' if fac in hostile else ''), where())
             elif fac in hostile and not prisoner:
                 add('hostile', '%s of hostile %s' % (ident, factions[fac]['def_']), where())
