@@ -14793,3 +14793,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 647749516 -> 9be4bdf14`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2650 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2734 matched`: `design/specs/2026-12-14-sitting-stepper/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE sitting-stepper (1 file)   Mon Dec 14 19:49:09 PST 2026
+- files: design/specs/2026-12-14-sitting-stepper/boundary.md, src/RimMandrake/Utils/selftest_sitting_step.py
+- result: TEST GAP
+- what: Read `design/specs/2026-12-14-sitting-stepper/boundary.md` whole beside `sitting_step.py`, `selftest_sitting_step.py`, and GimmeSomeSlack `sitting_steps.py`. `boundary_check.py` covers 16 of 16 promises, `selftest_gss_sitting_steps.py` passed 6 of 6, and `style_door.py` reads GREEN. Found five Reason 2 test gaps in `selftest_sitting_step.py`. The `_AFTER` check used a wrong name, leaving `_AFTER` rows untested. The `proof_all.py` grain, `load` claim refusal, `load` `answer_windows`, and post-load save check were also untested. Closed all five gaps, verified all five planted faults fail, and saw 20 of 20 checks pass on real code. Noted `sitting_step.py:410` slicing `proof_all_` on gravship part keys in `polish.md`. Published the test-gap fix and polish note as `168960bfda32` and marked `boundary.md` and `selftest_sitting_step.py` clean. `sitting_step.py` stays flagged (`RESULT: 0 left of 2734 matched`).
+- landed: main 168960bfda32 (test-gap fix and polish note); main (2 clean records and this log entry)
+- machine: nothing
