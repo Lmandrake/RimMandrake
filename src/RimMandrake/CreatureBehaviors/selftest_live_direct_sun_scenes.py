@@ -1475,7 +1475,14 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
                 return {'success': True, 'controls': [{'name': 'storyteller', 'status': 'HELD'},
                                                       {'name': 'incident_gate', 'status': 'CALM'}]}
             if tool == 'jawa/site_census':
-                return {'success': True, 'maps': [{'id': 7, 'hostiles': list(getattr(s, 'hostiles', []))}]}
+                return {'success': True, 'maps': [{'id': 7, 'hostiles': list(getattr(s, 'hostiles', []))
+                                                   + list(getattr(s, 'sealed', []))}]}
+            if tool == 'jawa/kill_hostiles':        # hiddenOnly vanishes only what map generation sealed away
+                s.kills = getattr(s, 'kills', []) + [kw]
+                if kw.get('hiddenOnly') is True and not kw.get('dryRun'):
+                    gone, s.sealed = list(getattr(s, 'sealed', [])), []
+                    return {'success': True, 'killed': len(gone), 'killedPawns': gone, 'hostilesLeft': 0}
+                return {'success': True, 'killed': 0, 'killedPawns': [], 'hostilesLeft': 0}
             if tool == 'rimworld/get_game_info':     # the loaded game plays only after a MapInitializing read
                 s.reads = getattr(s, 'reads', 0) + 1
                 return {'success': True, 'state': {'programState': 'Playing' if s.reads % 2 == 0 else 'MapInitializing'}}
@@ -1516,17 +1523,30 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
             assert 'not quiet' in str(e), e
         assert len(f.saves) == saved, "a map with a hostile left was saved: %s" % sorted(f.saves)
         f.hostiles = []
+        # ancient soldiers asleep in the quicktest home map's caskets (dormant, held, fogged) are not a threat that the
+        # calm clears; they vanish by kill_hostiles hiddenOnly and the map is saved (ArchSmall 2026-12-15: six
+        # AncientSoldier of AncientsHostile held every scene_drawn_shade run UNMEASURED 'not quiet before its save')
+        f.sealed = [{'id': 'Human3227', 'def': 'Human', 'kind': 'AncientSoldier', 'dormant': True, 'held': True,
+                     'fogged': True}]
+        M.STANDING.update(scene=None, n=0)
+        with SE._VirtualClock():
+            scene_toy(biome='AridShrubland')
+        assert not f.sealed and len(f.saves) == saved + 1, \
+            "sealed sleepers kept the standing map from its save: sealed %s, saves %s" % (f.sealed, sorted(f.saves))
+        assert all(k.get('hiddenOnly') is True for k in f.kills), "the quiet killed more than the sealed: %s" % f.kills
+        saved += 1
+        f.gen -= 1
         f.gen -= 1
         M.STANDING.update(scene=None, n=0)
         with SE._VirtualClock():
             scene_toy(biome='TemperateForest')
-        assert f.gen == 2 and len(f.saves) == 2, "a changed ask loaded the old map: %s" % sorted(f.saves)
+        assert f.gen == 2 and len(f.saves) == 3, "a changed ask loaded the old map: %s" % sorted(f.saves)
         assert f.lists == 2, "the saves were listed %d times for two runs: one listing serves every map of a run" % f.lists
         M.STANDING.update(scene=None, n=0)
         M.KEEP_TILES = {999}
         with SE._VirtualClock():
             scene_toy()
-        assert f.gen == 3 and len(f.saves) == 2 and len(f.loads) == 1, "inside the range a save was made or loaded"
+        assert f.gen == 3 and len(f.saves) == 3 and len(f.loads) == 1, "inside the range a save was made or loaded"
     finally:
         M.KEEP_TILES = set()
         M.STANDING.clear(); M.STANDING.update(was)

@@ -606,6 +606,16 @@ def make_quiet(s, tile):
         if t != tile:
             hold_calm(s, "calm", clear=True, map_id=uid)
     hold_calm(s, "calm", clear=True)
+    # What map generation sealed away (ancient soldiers asleep in caskets, dormant and fogged) is not cleared by the
+    # calm; it vanishes here, with no death and no corpse, its casket left (ArchSmall 2026-12-15: six AncientSoldier
+    # on the quicktest home map held every scene_drawn_shade run UNMEASURED). Awake hostiles stay for the census.
+    for _, uid in ids:
+        k = call(s, "jawa/kill_hostiles", mapId=uid, hiddenOnly=True)
+        need(k.get("success") is not False, "the sealed hostiles of map %s could not be cleared: %s" % (
+            uid, json.dumps(k)[:200]))
+        if k.get("killed"):
+            print("QUIET map %s: %s sealed hostile(s) vanished %s" % (uid, k.get("killed"), [
+                p.get("kind") or p.get("id") for p in (k.get("killedPawns") or [])][:6]), flush=True)
     c = call(s, "jawa/site_census")
     hostile = [h.get("id") for m in c.get("maps") or [] for h in m.get("hostiles") or []]
     need(c.get("success") is not False and isinstance(c.get("maps"), list) and not hostile,
