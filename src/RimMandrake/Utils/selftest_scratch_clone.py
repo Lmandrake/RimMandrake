@@ -234,12 +234,17 @@ def t_clone_unlanded_skips_unchecked_and_creating_clones(work: Path, scr: Path, 
     """Page: design/specs/2026-12-03-unlanded-asks-github/boundary.md (OPS_SEATS_READING_RESTORE_IMJA_SQKP).
     Verifies --no-checkout and actively creating clones do not report false dirty files, while real work stays held."""
     import fcntl
+    from unittest.mock import patch
     import scratch_reap as sr
     sr._MIRROR_TIPS = sc._MAIN_PRINTS = None
     sr._TRUE_TIP.clear()
     nc = scr / "no_checkout_unchecked"
     sh("git", "clone", "-q", "--shared", "--no-checkout", str(work), str(nc))
-    check(sc.clone_unlanded(nc)[0] == [], f"clean --no-checkout clone reads no dirty files: {sc.clone_unlanded(nc)}")
+    with patch.object(subprocess, "Popen", wraps=subprocess.Popen) as spawned:
+        holds, _ = sc.clone_unlanded(nc)
+    check(holds == [], f"clean --no-checkout clone reads no dirty files: {holds}")
+    status_calls = [call.args[0] for call in spawned.call_args_list if "status" in call.args[0]]
+    check(not status_calls, f"clean --no-checkout clone skips git status: {status_calls}")
     (nc / "stray.txt").write_text("stray\n")
     check(any("dirty file(s)" in h for h in sc.clone_unlanded(nc)[0]),
           f"--no-checkout clone with a file outside .git still reads dirty: {sc.clone_unlanded(nc)}")
