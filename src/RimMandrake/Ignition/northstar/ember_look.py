@@ -3,14 +3,14 @@ his look of 11:00 AM PST 2026-12-15 at the mock-up, and his rulings of 9:42, 9:5
 any bar: its raw calls stamp the run EXPLORED. The bar ember_look is read from these captures by judge_beside.py.
 
 One station of 64 x 40 cells on the game's stage map, soil, clear sky held; the wind toward +x (bearing 0):
-  1 START  (x 0..24,  z 2..12)   the grass tufts of station 1 with no campfire: the ground before any ember
-  1 AFTER  (x 0..24,  z 14..26)  a campfire at (4,20) and 2 x 2 grass tufts downwind (east), bare soil between them
+  1 START  (x 0..26,  z 2..12)   the grass tufts of station 1 with no campfire: the ground before any ember
+  1 AFTER  (x 0..26,  z 14..26)  a campfire at (4,20) and five 2 x 3 grass tufts downwind (east) across its row, 2 bare cells apart
   2        (x 28..34, z 15..21)  a closed granite room, roofed (RM_IgnitionFixture_RoofFiveSquare), a campfire inside
   3        (x 38..50, z 18)      a torch lamp, a brazier (both throw embers) and a fueled stove (throws none)
   4 START  (x 53..57, z 3..7)    a penned muffalo, not burning
   4 AFTER  (x 53..57, z 17..21)  a penned muffalo set alight (RM_IgnitionFixture_AttachFire)
 Order: midday calm (no ember lands) -> midday gale (some land, on tufts only) -> night calm -> night gale -> the
-muffalo lit -> signs, paused, saved as IGNITION_EMBER_LOOK_20261215 (never unpaused after). Every capture is the on-screen
+muffalo lit -> signs, paused, saved as IGNITION_EMBER_LOOK_20261215_B (never unpaused after). Every capture is the on-screen
 frame (screen=True): the off-screen render showed no light (sc_embers' note of 2026-12-15).
 
     python3 src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/northstar/ember_look.py --game <game>
@@ -27,23 +27,25 @@ import common as K  # noqa: E402
 import ash_cover_look as A  # noqa: E402  (its K_find helper)
 
 SIZE = (64, 40)
-SAVE = "IGNITION_EMBER_LOOK_20261215"
+SAVE = "IGNITION_EMBER_LOOK_20261215_B"   # run 1 wrote IGNITION_EMBER_LOOK_20261215 with no tuft on the flight axis
 HEARTH = (4, 20)
-TUFTS_AFTER = [(8, 18), (11, 22), (14, 18), (17, 22), (20, 18), (8, 22), (14, 22), (20, 22), (11, 16), (17, 16)]
+# 2 x 3 grass tufts across the flight axis (z 19..21; the campfire stands on z 20), 2 bare cells between them, so a landing
+# lights one tuft and direct spread does not walk the row (run 1 put every tuft off the axis: no flight could land)
+TUFTS_AFTER = [(x, 19) for x in (7, 11, 15, 19, 23)]
 TUFTS_START = [(x, z - 14) for x, z in TUFTS_AFTER]
 ROOM = (28, 15)                      # the room's south-west wall corner; 7 x 7 walls, 5 x 5 inside
 ROOM_HEARTH = (31, 18)
 TORCH, BRAZIER, STOVE = (38, 18), (43, 18), (48, 18)
 BEAST_AFTER, BEAST_START = (55, 19), (55, 5)
 WIND_AT = (62, 38)
-A_RECT, ROOM_RECT, ROW_RECT = (0, 12, 26, 16), (24, 10, 16, 16), (34, 10, 20, 16)
+A_RECT, ROOM_RECT, ROW_RECT = (0, 12, 28, 16), (24, 10, 16, 16), (34, 10, 20, 16)
 BEAST_RECT = (48, 12, 16, 14)
 SHOW = "comp<RM_IgnitionMapComponent>.emberShow."
 NEEDS_MODS = []
 
 
 def _tuft(c):
-    return [(c[0] + i, c[1] + j) for i in (0, 1) for j in (0, 1)]
+    return [(c[0] + i, c[1] + j) for i in (0, 1) for j in (0, 1, 2)]
 
 
 def _ring(c):
@@ -100,7 +102,7 @@ def _refuel(s, rd, defs):
 
 def _counts(s, rd, tag):
     vals = {}
-    for f in ("Count", "Arcs", "Duds", "Touchdowns"):
+    for f in ("Arcs", "Duds", "Touchdowns"):   # Count is a property, refused by the reviewed read list
         try:
             v = s.read("map", SHOW + f)
             vals[f] = getattr(v, "v", None) if getattr(v, "state", "") == "ok" else "unread: %s" % getattr(v, "detail", "")
@@ -175,7 +177,7 @@ def collect(s, rd):
     _counts(s, rd, "night_gale")
     _shots(rd, "night_gale", everything)
     s.act.place("RM_IgnitionFixture_AttachFire", rd.at((BEAST_AFTER[0], BEAST_AFTER[1] + 2)))
-    K.play(s, 90)
+    K.play(s, 150)
     _counts(s, rd, "night_pawn")
     _shots(rd, "night_pawn", [("burning_pawn", BEAST_RECT)])
     signs = [
