@@ -7,6 +7,9 @@
   * no two cells' things overlap and the grid fits inside the no-build edge of a 250 x 250 map.
 Exit 0 green, 1 red (each failure printed).
 """
+from contextlib import redirect_stderr
+from io import StringIO
+from unittest.mock import patch
 import os
 import sys
 
@@ -44,10 +47,34 @@ def main():
           "coverage did not name a def no row shows")
     check("RM_SuspensionJetty_Steel" in G.defs_in_mod() and "RM_SuspensionDeck_Rope" in G.defs_in_mod(),
           "defs_in_mod did not read the Defs")
+    for selection in ("steelgrate", "steel,steelgrate"):
+        errors = StringIO()
+        with patch.object(G, "capture") as capture, redirect_stderr(errors):
+            try:
+                G.main(["capture", "--only", selection])
+            except SystemExit as exc:
+                check(exc.code != 0 and "steelgrate" in errors.getvalue(), "missing unknown row error")
+            else:
+                check(False, "unknown row accepted in " + selection)
+            check(not capture.called, "capture started with unknown row in " + selection)
+    with patch.object(G, "capture") as capture:
+        G.main(["capture", "--only", "steel,steelgrated"])
+        check(capture.called and capture.call_args.args[0].only == ["steel", "steelgrated"], "valid rows lost")
     for row in G.ROWS:
         wet = water_cells(row)
+        occupied = set()
+        shared_anchors = set()
+
+        def occupy(squares, way):
+            overlap = occupied.intersection(squares)
+            check(not overlap, "%s %s: overlapping squares %s" % (row["key"], way, sorted(overlap)))
+            occupied.update(squares)
+
         for a, b, way in G.spans(row):
             sq = line(a, b)
+            occupy(sq, way)
+            if row["kind"] == "corner":
+                shared_anchors.update((a, b))
             check(a not in wet and b not in wet, "%s %s: an end stands in water" % (row["key"], way))
             check(all(c in wet for c in sq[1:-1]), "%s %s: a span square is not over water" % (row["key"], way))
             if row["kind"] == "draw":
@@ -56,6 +83,9 @@ def main():
                       "%s %s: no ground square for the winch past end A" % (row["key"], way))
         for root, tip, way in G.jetties(row):
             sq = line(root, tip)
+            # Each corner anchor can also be the root of one jetty.
+            occupy(sq[1:] if root in shared_anchors else sq, way)
+            shared_anchors.discard(root)
             check(root not in wet, "%s jetty %s: the root stands in water" % (row["key"], way))
             check(all(c in wet for c in sq[1:]), "%s jetty %s: a jetty square is not over water" % (row["key"], way))
         for c in wet:

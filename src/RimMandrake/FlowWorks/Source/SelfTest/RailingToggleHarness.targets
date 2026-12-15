@@ -3,6 +3,7 @@
   <UsingTask TaskName="ExtractRailingToggle" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
     <ParameterGroup>
       <Source ParameterType="System.String" Required="true"/>
+      <PatchSource ParameterType="System.String" Required="true"/>
       <ProofSource ParameterType="System.String" Required="true"/>
       <Output ParameterType="System.String" Required="true"/>
     </ParameterGroup>
@@ -25,20 +26,20 @@
             "private void RemoveRailing("
         };
         var text = new StringBuilder("// GENERATED: complete production methods.\nnamespace RimMandrake.FlowWorks.SelfTest.RailingHarness { internal sealed partial class RM_MapComponent_SuspensionBridges {\n");
-        foreach (string sig in sigs)
+        bool AppendMethod(string source, string sig)
         {
-            int i = s.IndexOf(sig, StringComparison.Ordinal), open = i < 0 ? -1 : s.IndexOf('{', i + sig.Length), end = -1, depth = 0;
+            int i = source.IndexOf(sig, StringComparison.Ordinal), open = i < 0 ? -1 : source.IndexOf('{', i + sig.Length), end = -1, depth = 0;
             if (open < 0)
             {
                 Log.LogError("Railing method missing: " + sig);
                 return false;
             }
 
-            for (int k = open; k < s.Length; k++)
+            for (int k = open; k < source.Length; k++)
             {
-                if (s[k] == '{')
+                if (source[k] == '{')
                     depth++;
-                else if (s[k] == '}' && --depth == 0)
+                else if (source[k] == '}' && --depth == 0)
                 {
                     end = k;
                     break;
@@ -51,44 +52,26 @@
                 return false;
             }
 
-            text.Append(s.Substring(i, end + 1 - i)).Append("\n");
+            text.Append(source.Substring(i, end + 1 - i)).Append("\n");
+            return true;
         }
+
+        foreach (string sig in sigs)
+            if (!AppendMethod(s, sig)) return false;
 
         text.Append("} internal static partial class RM_SuspensionProofs {\n");
-        s = File.ReadAllText(ProofSource);
-        string proofSig = "public static string ProofRails(";
-        int pi = s.IndexOf(proofSig, StringComparison.Ordinal), po = pi < 0 ? -1 : s.IndexOf('{', pi + proofSig.Length), pe = -1, pd = 0;
-        if (po < 0)
-        {
-            Log.LogError("ProofRails missing");
-            return false;
-        }
+        if (!AppendMethod(File.ReadAllText(ProofSource), "public static string ProofRails(")) return false;
 
-        for (int k = po; k < s.Length; k++)
-        {
-            if (s[k] == '{')
-                pd++;
-            else if (s[k] == '}' && --pd == 0)
-            {
-                pe = k;
-                break;
-            }
-        }
-
-        if (pe < 0)
-        {
-            Log.LogError("ProofRails unbalanced");
-            return false;
-        }
-
-        text.Append(s.Substring(pi, pe + 1 - pi)).Append("} }\n");
+        text.Append("} internal static partial class RM_Patch_DeckHidesGroundShadow {\n");
+        if (!AppendMethod(File.ReadAllText(PatchSource), "public static bool Prefix(PawnRenderer __instance)")) return false;
+        text.Append("} }\n");
         Directory.CreateDirectory(Path.GetDirectoryName(Output));
         File.WriteAllText(Output, text.ToString());
       ]]></Code>
     </Task>
   </UsingTask>
   <Target Name="ExtractRailingToggle" BeforeTargets="CoreCompile">
-    <ExtractRailingToggle Source="$(RailingProductionSource)" ProofSource="$(RailingProofSource)" Output="$(MSBuildProjectDirectory)\$(IntermediateOutputPath)RailingToggle.g.cs"/>
+    <ExtractRailingToggle Source="$(RailingProductionSource)" PatchSource="$(MSBuildProjectDirectory)\..\Pits\Suspension\RM_SuspensionPatches.cs" ProofSource="$(RailingProofSource)" Output="$(MSBuildProjectDirectory)\$(IntermediateOutputPath)RailingToggle.g.cs"/>
     <ItemGroup>
       <Compile Include="$(MSBuildProjectDirectory)\$(IntermediateOutputPath)RailingToggle.g.cs"/>
     </ItemGroup>

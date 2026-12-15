@@ -9,6 +9,7 @@
 //   - Steel looks: Scrapper (base 0.114), Industrial (base 0.1013), Modern (base 0.036), Futuristic (base 0.042).
 // LEFT OUT, and why: rendered pixel alignment of pawn boots and cable art at play zoom (live scene scene_steel_span_pawn).
 using System;
+using Shadow = RimMandrake.FlowWorks.SelfTest.RailingHarness;
 using System.Collections.Generic;
 using System.IO;
 using RimMandrake.FlowWorks.Pits;
@@ -212,6 +213,16 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(gap <= RM_RailingLayerMath.PostWidth, $"Futuristic east jetty tip south joint gap {gap} exceeds one post width");
             });
 
+            Case("RailingLayer_ground_shadow", () =>
+            {
+                bool Draw(bool onDeck, bool flying) =>
+                    Shadow.RM_Patch_DeckHidesGroundShadow.Prefix(new Shadow.PawnRenderer(new Shadow.Pawn(onDeck, flying)));
+
+                Assert(!Draw(true, false), "grounded pawn on a deck casts a ground shadow");
+                Assert(Draw(false, false), "grounded pawn on soil lost its shadow");
+                Assert(Draw(true, true), "flying pawn over a deck lost its shadow");
+            });
+
             Case("RailingLayer_runtime_wiring", () =>
             {
                 int bad = 0, n = 0;
@@ -243,5 +254,23 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Report("steel bridge railing/pawn runtime wiring", bad, 0, n, first);
             });
         }
+    }
+}
+
+
+// The harness compiles the production shadow prefix against these engine doubles.
+namespace RimMandrake.FlowWorks.SelfTest.RailingHarness
+{
+    internal record Pawn(bool OnDeck, bool Flying);
+    internal record PawnRenderer(Pawn Pawn);
+
+    internal static class RM_SuspensionUnderpass
+    {
+        public static bool OnDeck(Pawn pawn) => pawn.OnDeck;
+    }
+
+    internal static partial class RM_Patch_DeckHidesGroundShadow
+    {
+        private static Pawn PawnOf(PawnRenderer renderer) => renderer.Pawn;
     }
 }

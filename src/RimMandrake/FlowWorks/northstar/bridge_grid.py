@@ -452,7 +452,6 @@ def capture(a):
     stamp = time.strftime("%Y%m%d_%H%M")
     out = a.out or os.path.join(REPO, "Transient", "flowworks_bridge_grid", stamp)
     os.makedirs(out, exist_ok=True)
-    only = [x for x in (a.only or "").split(",") if x]
     with connect() as B:
         g = Grid(B)
         if a.load:
@@ -468,7 +467,7 @@ def capture(a):
         g.call("jawa/map_commit")
         files = []
         for r, row in enumerate(ROWS):
-            if only and row["key"] not in only:
+            if a.only and row["key"] not in a.only:
                 continue
             for c, look in enumerate(LOOKS):
                 name = "r%02d_%s__c%d_%s.png" % (r + 1, row["key"], c + 1, look)
@@ -489,6 +488,14 @@ def capture(a):
         return 1 if g.notes else 0
 
 
+def capture_rows(value):
+    keys = [key.strip() for key in value.split(",")]
+    unknown = set(keys) - {row["key"] for row in ROWS}
+    if unknown:
+        raise argparse.ArgumentTypeError("unknown row keys: " + ", ".join(map(repr, sorted(unknown))))
+    return keys
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -500,7 +507,7 @@ def main(argv=None):
     c = sub.add_parser("capture")
     c.add_argument("--load", default="", help="load this save first (the grid save: %s)" % SAVE_NAME)
     c.add_argument("--out", default="", help="folder (default Transient/flowworks_bridge_grid/<date_time>)")
-    c.add_argument("--only", default="", help="row keys, comma-separated")
+    c.add_argument("--only", type=capture_rows, help="row keys, comma-separated")
     c.add_argument("--ppc", type=int, default=96, help="pixels per cell (96: a railing post reads)")
     a = ap.parse_args(argv)
     probs = plan_problems()
