@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline game watcher acceptance. Every process, bridge, stop and clock is faked."""
 import contextlib
+from dataclasses import replace
 import io
 import json
 import os
@@ -152,6 +153,7 @@ def t_frames_stopped(d):
     first = read(d, "frames_stopped", "a fresh writer sees stopped frames despite the last pause flag")
     write(d, dict(hb, hbSeq=43, watchdogMono=3610, silentS=110))
     second = read(d, "frames_stopped", "the same main-thread stall still holds")
+    other_session = replace(second, heartbeat=dict(second.heartbeat, session="def"))
     write(d, dict(hb, watchdogMono=3610, silentS=110))
     same_sequence = read(d, "frames_stopped", "a newer watchdog timestamp with the same heartbeat sequence")
     write(d, dict(hb, hbSeq=43, watchdogMono=3601, silentS=101))
@@ -163,6 +165,7 @@ def t_frames_stopped(d):
     for name, latest, elapsed, proc, code in (
         ("ArchBig", first, 10, PROC, 3),
         ("ArchBig", same_sequence, 10, PROC, 3),
+        ("ArchBig", other_session, 10, PROC, 3),
         ("ArchBig", warmup_pair, 10, PROC, 3),
         ("ArchBig", other_stall, 10, PROC, 3),
         ("ArchBig", second, too_early, PROC, 3),
@@ -449,7 +452,7 @@ def t_warm_process_list(d):
     f, rows, _ = WL.run("ok", 3)
     assert f.started() == 1 and f.cold == 0 and all(r and r[0]["pid"] == 4242 for r in rows), (f.started(), f.cold, rows)
     f, rows, _ = WL.run("nolistok", 1)
-    assert f.cold == 1 and rows[0] and rows[0][0]["pid"] == 4242, (f.cold, rows)
+    assert f.cold == 1 and [row["pid"] for row in rows[0]] == [5151], (f.cold, rows)
 
 
 def main():

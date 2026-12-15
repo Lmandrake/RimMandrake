@@ -71,7 +71,8 @@ class Fake(object):
 
     def cold_ps(self, script, timeout=60):
         self.cold += 1
-        return subprocess.CompletedProcess([], 0, ROW + "\r\n" + G.LIST_OK + "\r\n", "")
+        row = ROW.replace("4242|", "5151|", 1) if self.mode == "nolistok" else ROW
+        return subprocess.CompletedProcess([], 0, row + "\r\n" + G.LIST_OK + "\r\n", "")
 
 
 def run(mode, calls, on=True, warm_s=None):
@@ -118,8 +119,9 @@ def t_a_silent_shell_is_ended_and_the_list_read_cold():
 
 def t_an_answer_without_the_list_mark_is_never_trusted():
     f, rows, _ = run("nolistok", 1)
-    check(f.cold == 1 and rows[0] and rows[0][0]["pid"] == 4242,
-          "a warm answer without %s: the list is read cold, never 'no game' (cold %d)" % (G.LIST_OK, f.cold))
+    pids = [row["pid"] for row in rows[0]]
+    check(f.cold == 1 and pids == [5151],
+          "without %s only cold PID 5151 should survive (cold %d, PIDs %s)" % (G.LIST_OK, f.cold, pids))
 
 
 def main():
