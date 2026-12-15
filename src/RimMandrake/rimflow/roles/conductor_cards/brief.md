@@ -27,6 +27,7 @@ launch a worker for an act that costs less than its brief.
 - The SKILL.md paths for its kind of work (`skills/BY_WORK.md`); a worker sees only the skills its brief names.
 - The two tests, when the work can touch code, file a ticket or judge (`CLAUDE.md` §Touching code has a cost). One
   brief per cause or file set.
+- Never forbid a worker to fix a fault that it finds and understands. A brief may withhold a fix only when the change is big or has parts that nobody has measured; then the worker writes what must be measured first.
 - A defect with a known fix is fixed in that run: The pipeline fixes its own defects (`CLAUDE.md` §Stops that the work did not cause).
 - `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` with your text in `--why`. Never the ruling
   RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS: rimflow refuses it for a launched run.
