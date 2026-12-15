@@ -222,6 +222,34 @@ class Fake:
         if tool == 'jawa/game_condition':
             (s.conds.add if kw.get('action') == 'start' else s.conds.discard)(kw.get('condition')); return {'success': True}
         if tool == 'jawa/weather_set': s.weather = kw.get('weather', 'Clear'); return {'success': True}
+        if tool == 'jawa/time_clock': return {'success': True, 'ticksGame': s.clock}
+        if tool == 'jawa/safe_advance' and kw.get('record'):
+            # a recorded run (live_direct_sun_scenes.recorded_run): the game writes each probe on the ticks it changed to
+            # its record folder; this toy world reads the census of the recorded pawns each 30 ticks and writes a row
+            # whenever a value changed, in the game's trace form (kind scene, run, seq)
+            probes, t0, n, last = json.loads(kw['record']), s.clock, 0, {}
+            ids = sorted({p['pawn'] for p in probes.values()})
+            run, lines = 'fake_r%d' % s.clock, []
+            def row(rec, tick, **more):
+                lines.append(json.dumps(dict(kind='scene', run=run, seq=len(lines), rec=rec, tick=tick, **more), separators=(',', ':')))
+            row('open', t0)
+            for k in range(0, kw['ticks'] // 30 + 1):
+                if k: s.call('jawa/safe_advance', ticks=30)
+                got = {p['id']: p for p in s.call('jawa/pawn_census', ids=','.join(ids)).get('pawns') or []}
+                for name, p in sorted(probes.items()):
+                    c = got.get(p['pawn'])
+                    v = None if c is None else c[p['f']] if p['f'] in ('x', 'z') else (
+                        c.get('job') if p['f'] == 'def' else 1 + sorted({'Wander', 'Wait', 'RM_ShadeDash', c.get('job')}).index(c.get('job')))
+                    if last.get(name, ()) != v:
+                        last[name] = v; row('track', s.clock, name=name, st='ok' if c is not None else 'gone', v=v)
+            left = t0 + kw['ticks'] - s.clock
+            if left: s.call('jawa/safe_advance', ticks=left)
+            row('close', s.clock, rows=len(lines), dropped=0)
+            folder = tempfile.mkdtemp(prefix='ds_trace_')
+            with open(os.path.join(folder, 'tps_0_fakesess_1.jsonl'), 'w') as f:
+                f.write(''.join(l + '\n' for l in lines))
+            return {'success': True, 'state': 'hit', 'executed': kw['ticks'], 'tickFrom': t0, 'tickTo': s.clock,
+                    'scene': {'run': run, 'recordDir': folder, 'session': 'fakesess', 'stage': 'closed'}}
         if tool == 'jawa/safe_advance':
             s.ticks += kw.get('ticks', 0); s.clock += kw.get('ticks', 0); s.hour = (s.hour + kw.get('ticks', 0) / 2500.0) % 24.0
             return {'success': True, 'executed': kw.get('ticks', 0), 'state': 'done'}
@@ -1610,6 +1638,41 @@ def advance_goes_on_after_a_part():
         assert "420 of 4200" in str(e), str(e)
 
 
+def the_herd_watch_is_one_recorded_run():
+    """On the quiet range a herd watch plays its WATCH_TICKS in one recorded run (RangeBridge.advance_recorded) and never
+    stops the clock to read a census: it was 167 runs of 30 ticks a herd, each about 18 calls with the game paused
+    (DirectSun herd rehearse, Steve1 2026-12-14: 501 s, paused 81% of it). A dash seen in the run's tracks is a dash, and
+    a herd with no dash reads none."""
+    class Range(Fake):
+        def __init__(s):
+            Fake.__init__(s); s.sent = []; s.recorded = []
+        def call(s, tool, **kw):
+            s.sent.append(tool); return Fake.call(s, tool, **kw)
+        def advance_recorded(s, ticks, probes):
+            s.recorded.append((ticks, sorted(probes)))
+            t0 = s.clock; s.clock += ticks
+            first = sorted({p['pawn'] for p in probes.values()})[0]
+            rows = []
+            for pid in sorted({p['pawn'] for p in probes.values()}):
+                rows += [{'name': pid + '/x', 'tick': t0, 'st': 'ok', 'v': 50.0}, {'name': pid + '/z', 'tick': t0, 'st': 'ok', 'v': 60.0},
+                         {'name': pid + '/job', 'tick': t0, 'st': 'ok', 'v': 'Wander'}, {'name': pid + '/jobid', 'tick': t0, 'st': 'ok', 'v': 7.0}]
+                if pid == first and s.dash:
+                    rows += [{'name': pid + '/job', 'tick': t0 + 900, 'st': 'ok', 'v': 'RM_ShadeDash'},
+                             {'name': pid + '/jobid', 'tick': t0 + 900, 'st': 'ok', 'v': 8.0},
+                             {'name': pid + '/x', 'tick': t0 + 950, 'st': 'ok', 'v': 54.0}]
+            return {'success': True, 'executed': ticks, 'track': rows}
+    for dash in (True, False):
+        f = Range(); f.dash = dash
+        got = M.watch_herd(f, 'Alpaca', (50, 60))
+        assert len(f.recorded) == 1 and f.recorded[0][0] == M.WATCH_TICKS, "one run of %d ticks: %s" % (M.WATCH_TICKS, f.recorded)
+        assert len(f.recorded[0][1]) == 4 * M.HERD, "each animal's x, z, job and job id: %s" % (f.recorded[0][1],)
+        assert 'jawa/pawn_census' not in f.sent and 'jawa/safe_advance' not in f.sent, "the clock stopped to read: %s" % f.sent
+        first = sorted(got['jobs'])[0]
+        assert got['dashed'] == ([first] if dash else []), got['dashed']
+        if dash:
+            assert got['seen'][first] == {'jobs': ['Wander', 'RM_ShadeDash'], 'thinks': 2, 'from': [(50, 60)], 'to': [(54, 60)]}, got['seen'][first]
+
+
 def advance_keeps_map():
     """A.advance puts the current map back when an advance moves the view (visit 1, Steve2 2026-12-11: a 4200-tick
     weather settle on a fresh E 14 map handed the view to the earlier E 35 map, and the scene read the wrong sun)."""
@@ -1642,7 +1705,7 @@ KNOWN_OPEN = {}
 
 def main():
     bad = []
-    for check in (silent_chain_is_reported, advance_keeps_map, advance_goes_on_after_a_part, the_moving_shade_is_read_in_the_tick_of_its_refresh,
+    for check in (silent_chain_is_reported, advance_keeps_map, the_herd_watch_is_one_recorded_run, advance_goes_on_after_a_part, the_moving_shade_is_read_in_the_tick_of_its_refresh,
                   the_harrok_stands_clear_of_other_shade_when_its_lee_is_read,
                   shared_wrong_sun_offset_fails, wrong_canopy_species_fails,
                   air_heat_waits_from_the_tick_it_reads, a_resting_open_crop_is_no_comparison,

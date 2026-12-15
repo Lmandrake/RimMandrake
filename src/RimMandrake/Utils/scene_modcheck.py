@@ -80,7 +80,29 @@ class RangeBridge(object):
         return out.get("ticksGame") if isinstance(out, dict) else None
 
     def advance(self, ticks):
-        result = self.s.run(until=int(ticks), limit=int(ticks) + 60, speed="Normal")
+        return self._advanced(self.s.run(until=int(ticks), limit=int(ticks) + 60, speed="Normal"), ticks)
+
+    def advance_recorded(self, ticks, probes):
+        """advance() in one s.run that records each probe ({name: a conds.PROBES probe dict}) as it plays: -> advance's
+        dict and "track", the run's rows of those probes in trace order ({name, tick, st, v}; a probe's row is written
+        on the run's first and last tick and on each tick its value changed). One run instead of a stop and a read
+        each N ticks: a DirectSun herd watch of 5,000 ticks read each 30 ticks was 167 runs of about 18 calls each, the
+        game paused between them."""
+        import scene_cond
+        tracks = [scene_cond.ProbeTrack(n, p) for n, p in sorted(probes.items())]
+        result = self.s.run(until=int(ticks), limit=int(ticks) + 60, speed="Normal", record=tracks)
+        out = self._advanced(result, ticks)
+        rows = []
+        with open(result.trace, encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                if r.get("rec") == "track" and r.get("name") in probes:
+                    rows.append({k: r.get(k) for k in ("name", "tick", "st", "v")})
+        out["track"] = rows
+        return out
+
+    @staticmethod
+    def _advanced(result, ticks):
         done = result.why == "hit" and result.tick - result.tick_from == int(ticks)
         return {"success": done, "state": "done" if done else "stopped", "executed": result.tick - result.tick_from,
                 "tickTo": result.tick, "why": "%s%s" % (result.why, (": %s" % result.detail)

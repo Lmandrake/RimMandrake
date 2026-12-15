@@ -322,6 +322,10 @@ is live, because another bay's staging or the settings file changed them since. 
 - **test_refused_call_is_unmeasured_never_fail**: a call that the session refuses or breaks ends the component
   UNMEASURED, never FAIL.
 - **test_stopped_clock_is_unmeasured**: a clock that stops short ends the component UNMEASURED.
+- **test_recorded_advance_is_one_run_with_its_tracks**: `advance_recorded(ticks, probes)` plays the ticks in one
+  `s.run` that records each named probe, and returns `advance`'s answer with the run's rows of those probes only; a
+  run that stops short reads `success` false. Danger guarded: a watch that stops the clock each N ticks to read (a
+  DirectSun herd watch was 167 runs of about 18 calls each, the game paused about 81% of the wall time).
 - **test_spoiled_is_not_failed**: a run's FAIL decides it; a later UNMEASURED is `spoiled_by` that FAIL. A bar joins
   its deciding runs: any FAIL, else any UNMEASURED, else PASS.
 - **test_save_then_load_in_a_scene_rearms_the_range**: a save then a load inside a chain leaves the quiet profile

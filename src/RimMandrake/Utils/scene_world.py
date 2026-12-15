@@ -694,31 +694,38 @@ class RealWorld(object):
 
     def read_trace(self, folder, writer, run):
         """-> the records of one run in seq order, or [] (looked, none yet). An unreadable folder raises Fault."""
-        out = []
-        if folder and os.name != "nt":
-            import game_paths
-            folder = game_paths.win_to_wsl(folder)
-        if not folder or not os.path.isdir(folder):
-            raise Fault("COULD_NOT_LOOK", detail="the game's record folder could not be read: %r" % folder)
-        readers = self._trace_readers.setdefault((folder, writer), {})
-        paths = sorted(glob.glob(os.path.join(folder, "tps_*_%s_*.jsonl" % writer)))
-        for path in readers.keys() - set(paths):
+        return read_trace(folder, writer, run, self._trace_readers)
+
+
+def read_trace(folder, writer, run, cache=None):
+    """-> the records of run `run` in the game's record folder `folder` written by session `writer`, in seq order, or []
+    (looked, none yet). An unreadable folder raises Fault. cache: {} kept between calls, so a segment already read is
+    read again only from where it grew."""
+    out = []
+    if folder and os.name != "nt":
+        import game_paths
+        folder = game_paths.win_to_wsl(folder)
+    if not folder or not os.path.isdir(folder):
+        raise Fault("COULD_NOT_LOOK", detail="the game's record folder could not be read: %r" % folder)
+    readers = (cache if cache is not None else {}).setdefault((folder, writer), {})
+    paths = sorted(glob.glob(os.path.join(folder, "tps_*_%s_*.jsonl" % writer)))
+    for path in readers.keys() - set(paths):
+        del readers[path]
+    for path in paths:
+        segment = readers.get(path)
+        if segment is None:
+            segment = readers[path] = _TraceSegment()
+        try:
+            out.extend(wait_out_enomem(lambda: segment.read(path, run)))
+        except FileNotFoundError:
+            # Retention can unlink a segment between listing it and opening it.
             del readers[path]
-        for path in paths:
-            segment = readers.get(path)
-            if segment is None:
-                segment = readers[path] = _TraceSegment()
-            try:
-                out.extend(wait_out_enomem(lambda: segment.read(path, run)))
-            except FileNotFoundError:
-                # Retention can unlink a segment between listing it and opening it.
-                del readers[path]
-            except OSError as e:
-                if e.errno != errno.ENOMEM:
-                    raise
-                raise Fault("COULD_NOT_LOOK", detail="the game's record %s could not be read: the drive refused each of %d "
-                            "reads with ENOMEM (%s)" % (os.path.basename(path), len(ENOMEM_WAITS) + 1, e))
-        return sorted(out, key=lambda r: r["seq"])
+        except OSError as e:
+            if e.errno != errno.ENOMEM:
+                raise
+            raise Fault("COULD_NOT_LOOK", detail="the game's record %s could not be read: the drive refused each of %d "
+                        "reads with ENOMEM (%s)" % (os.path.basename(path), len(ENOMEM_WAITS) + 1, e))
+    return sorted(out, key=lambda r: r["seq"])
 
 
 if __name__ == "__main__":

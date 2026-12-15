@@ -115,6 +115,20 @@ def shade(s, cells):
 STOP_ON = "modal_stuck,colony_loss,clock_discontinuity"
 
 
+def put_back_map(s, home, stop_by=None):
+    """After an advance: the current map is `home` again (an advance may hand the view back to an earlier test map), or
+    CouldNotLook. home None: nothing to put back."""
+    if home is None:
+        return
+    now = call(s, "jawa/map_info").get("mapId")
+    if now != home:
+        print("NOTE advance: the current map moved from %s to %s (stopBy %s); put back" % (home, now, stop_by), flush=True)
+        back = call(s, "jawa/set_current_map", mapId=home)
+        if call(s, "jawa/map_info").get("mapId") != home:
+            raise CouldNotLook("the current map moved from %s to %s during an advance and could not be put "
+                               "back: %s" % (home, now, json.dumps(back)[:160]))
+
+
 def advance(s, ticks):
     """Runs exactly `ticks` ticks (in parts when a stop interrupts), or CouldNotLook naming the stop. The current map
     is put back after each part: a long advance handed the view back to an earlier test map, and the next read took
@@ -125,15 +139,7 @@ def advance(s, ticks):
         if left <= 0:
             return
         r = call(s, "jawa/safe_advance", action="start", ticks=left, stopOn=STOP_ON, budgetTicks=max(left, 30000))
-        if home is not None:
-            now = call(s, "jawa/map_info").get("mapId")
-            if now != home:
-                print("NOTE advance: the current map moved from %s to %s (stopBy %s); put back" % (
-                    home, now, r.get("stopBy")), flush=True)
-                back = call(s, "jawa/set_current_map", mapId=home)
-                if call(s, "jawa/map_info").get("mapId") != home:
-                    raise CouldNotLook("the current map moved from %s to %s during an advance and could not be put "
-                                       "back: %s" % (home, now, json.dumps(back)[:160]))
+        put_back_map(s, home, r.get("stopBy"))
         ran = int(r.get("executed") or 0)
         left -= ran
         # a part that ran ticks goes on, whatever its state reads: the client's tick wrapper can hand back the game's

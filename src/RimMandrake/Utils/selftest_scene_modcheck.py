@@ -197,6 +197,38 @@ def test_incomplete_replay_stops_before_post_mark_actions():
     assert reader.tick == 1000 and all(tool != "jawa/designate_batch" for tool, _ in reader.sent), reader.sent
 
 
+def test_recorded_advance_is_one_run_with_its_tracks():
+    import json
+    import tempfile
+
+    class Recording(FakeSession):
+        def __init__(self, stop_clock=False):
+            FakeSession.__init__(self, stop_clock)
+            self.runs = []
+
+        def run(self, until, limit, speed, record=None):
+            self.runs.append([(t.name, t.probe) for t in record or []])
+            r = FakeSession.run(self, until, limit, speed)
+            rows = [{"rec": "open", "tick": r.tick_from},
+                    {"rec": "track", "name": "world.weather", "tick": r.tick_from, "st": "ok", "v": "Clear"}]
+            for t in (r.tick_from, r.tick_from + 7, r.tick):
+                rows.append({"rec": "track", "name": "P1/job", "tick": t, "st": "ok", "v": "Wander" if t != r.tick_from + 7 else "RM_ShadeDash"})
+            rows.append({"rec": "end", "tick": r.tick})
+            with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as f:
+                f.write("".join(json.dumps(x) + "\n" for x in rows))
+            r.trace, r.detail = f.name, None
+            return r
+
+    probe = {"p": "pawn.job", "pawn": "P1", "f": "def"}
+    s = Recording()
+    out = M.RangeBridge(s, "live").advance_recorded(5000, {"P1/job": probe})
+    assert s.runs == [[("P1/job", probe)]], "one run, recording the probe: %s" % s.runs
+    assert out["success"] and out["executed"] == 5000, out
+    assert [(r["tick"], r["v"]) for r in out["track"]] == [(1000, "Wander"), (1007, "RM_ShadeDash"), (6000, "Wander")], out
+    short = M.RangeBridge(Recording(stop_clock=True), "live").advance_recorded(5000, {"P1/job": probe})
+    assert not short["success"] and short["executed"] == 2500, short
+
+
 def test_stopped_clock_is_unmeasured():
     v = fake_validation()
     staged = M.stage_chain(v, FakeSession(), "scene_yard", (10, 20))

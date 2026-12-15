@@ -234,6 +234,85 @@ def num(x):
     return v if not math.isnan(v) else None
 
 
+# How long a closed run's trace may take to show its close record on disk. Danger guarded: a trace whose close record
+# never comes would hold the scene and its game for ever. The same writer's close is waited for as long by scene.py
+# (CLOSE_RECORD_S); a 600-tick direct run's close was on disk at the first read (Steve1 2026-12-14).
+TRACE_CLOSE_S = 20.0
+
+
+def recorded_run(s, ticks, probes):
+    """Plays `ticks` ticks in one run of the clock and records each probe ({name: conds probe dict}) on every tick it
+    changed: -> [{name, tick, v}] of the ok readings, in tick order; UNMEASURED when the run stopped short or its trace
+    could not be read. On the quiet range it is one s.run (scene_modcheck.RangeBridge.advance_recorded); on a direct
+    session one jawa/safe_advance with `until` and `record`, whose rows the game writes to its record folder. The game
+    is never stopped to read: the herd watch it replaces stopped the clock each 30 ticks, 167 runs of about 18 calls each
+    a herd, the game paused 81% of the wall time (DirectSun herd rehearse, Steve1 2026-12-14)."""
+    home = call(s, "jawa/map_info").get("mapId")
+    rec = getattr(s, "advance_recorded", None)
+    stop_by = None
+    if callable(rec):
+        out = rec(ticks, probes)
+        need(out.get("success"), "the recorded run stopped after %s of %d ticks: %s" % (out.get("executed"), ticks,
+                                                                                       out.get("why")))
+        rows = out.get("track") or []
+    else:
+        import scene_world
+        t0 = call(s, "jawa/time_clock").get("ticksGame")
+        need(isinstance(t0, (int, float)), "the game's tick could not be read before the recorded run")
+        r = call(s, "jawa/safe_advance", action="start", ticks=int(ticks), stopOn=A.STOP_ON,
+                 budgetTicks=max(int(ticks), 30000), until=json.dumps({"cmp": [{"p": "game.tick"}, ">=", int(t0) + int(ticks)]}),
+                 record=json.dumps(probes, sort_keys=True))
+        stop_by, sc = r.get("stopBy"), r.get("scene") or {}
+        need(r.get("state") == "hit" and int(r.get("executed") or 0) == int(ticks) and sc.get("run"),
+             "the recorded run ended %s after %s of %d ticks: stopBy %s, refused %s" % (
+                 r.get("state"), r.get("executed"), ticks, stop_by, r.get("refused") or r.get("message")))
+        cache, end = {}, time.time() + TRACE_CLOSE_S
+        while True:
+            try:
+                trace = scene_world.read_trace(sc.get("recordDir"), sc.get("session"), sc["run"], cache)
+            except Exception as e:  # noqa: BLE001  scene_core.Fault: the record folder could not be read
+                unmeasured("the recorded run's trace could not be read: %s" % e)
+            close = [x for x in trace if x.get("rec") == "close"]
+            if close or time.time() > end:
+                break
+            time.sleep(0.2)
+        need(close, "the recorded run's trace has no close record after %.0f s (run %s)" % (TRACE_CLOSE_S, sc["run"]))
+        need(not close[0].get("dropped"), "the recorded run's trace dropped %s rows" % close[0].get("dropped"))
+        rows = [x for x in trace if x.get("rec") == "track"]
+    looked(A.put_back_map, s, home, stop_by)
+    rows = [{"name": x.get("name"), "tick": x.get("tick"), "v": x.get("v")} for x in rows
+            if x.get("st") == "ok" and x.get("name") in probes]
+    return sorted(rows, key=lambda x: (x["tick"], x["name"]))
+
+
+HERD_FIELDS = {"x": ("pawn.pos", "x"), "z": ("pawn.pos", "z"), "job": ("pawn.job", "def"), "jobid": ("pawn.job", "id")}
+
+
+def herd_probes(ids):
+    """-> the probes of a herd's recorded run: each animal's cell (x, z) and its job (def and load id)."""
+    return {"%s/%s" % (i, f): {"p": p, "pawn": i, "f": a} for i in ids for f, (p, a) in HERD_FIELDS.items()}
+
+
+def herd_tracks(rows, ids):
+    """-> (jobs, cells): each animal's job ("<def>#<load id>") at each reading of its job and its cell at each reading
+    of its place, in tick order, a field carried forward from its last reading."""
+    jobs, cells = {i: [] for i in ids}, {i: [] for i in ids}
+    by = {}
+    for r in rows:
+        pid, _, f = r["name"].rpartition("/")
+        by.setdefault(pid, {}).setdefault(r["tick"], {})[f] = r["v"]
+    for i in ids:
+        now = {}
+        for tick in sorted(by.get(i, {})):
+            got = by[i][tick]
+            now.update(got)
+            if ("job" in got or "jobid" in got) and "job" in now:
+                jobs[i].append("%s#%s" % (now["job"] or "None", int(now["jobid"]) if now.get("jobid") is not None else "?"))
+            if ("x" in got or "z" in got) and "x" in now and "z" in now:
+                cells[i].append((int(now["x"]), int(now["z"])))
+    return jobs, cells
+
+
 def START_MARK(t, sid):
     """The point where a chain's staging ends (scene_modcheck splits a chain there). No DirectSun chain marks: every
     run makes its own map on a tile chosen by its sun, so the quiet range starts each run in its read
@@ -1146,7 +1225,6 @@ if Suite is not None:
 
     HERD = 5           # a herd: five of one kind, spawned at one patch
     WATCH_TICKS = 5000 # about 83 s of play: long enough for a heat-driven dash (live_shade_spread.py saw dashes in 2,500)
-    SAMPLE = 30        # the census interval of live_shade_spread.py
 
     def stage_patches(s, band, biome):
         """Two shade patches 14 cells apart on open ground (two shade tents, shade at any E), hot open sand between."""
@@ -1170,25 +1248,16 @@ if Suite is not None:
         sp = call(s, "jawa/spawn_pawn", kindDef=kind, x=at[0], z=at[1], faction="none", count=HERD)
         ids = [p.get("id") or p.get("thingId") for p in sp.get("pawns") or [] if isinstance(p, dict)]
         need(len(ids) == HERD, "the herd of %s did not spawn: %s" % (kind, json.dumps(sp)[:200]))
-        jobs, cells, left = {i: [] for i in ids}, {i: [] for i in ids}, ticks
-        while left > 0:
-            looked(A.advance, s, SAMPLE)
-            left -= SAMPLE
-            r = call(s, "jawa/pawn_census", ids=",".join(ids), limit=HERD + 5)
-            for p in r.get("pawns") or []:
-                pid = p.get("id") or p.get("thingId")
-                if pid in jobs:
-                    jobs[pid].append(str(p.get("job") or p.get("curJob") or p.get("jobDef")))
-                    cells[pid].append((p.get("x"), p.get("z")))
+        # one run of the clock, recorded: each animal's cell and job as it changes (recorded_run)
+        jobs, cells = herd_tracks(recorded_run(s, ticks, herd_probes(ids)), ids)
         dashed = sorted(i for i in ids if any("RM_ShadeDash" in j for j in jobs[i]))
-        # what a run with no dash saw, for its refusal: each animal's job defs and givers in order of first sight, its
-        # distinct jobs (its thinks) and its first and last cell
+        # what a run with no dash saw, for its refusal: each animal's job defs in order of first sight, its distinct
+        # jobs (its thinks) and its first and last cell
         seen = {}
         for i in ids:
             names = []
             for j in jobs[i]:
-                m = re.search(r"'def': '([^']+)'(?:.*?'giver': '([^']+)')?", j)
-                nm = "%s%s" % (m.group(1), "/" + m.group(2) if m.group(2) else "") if m else j[:40]
+                nm = j.rsplit("#", 1)[0]
                 if nm not in names:
                     names.append(nm)
             seen[i] = {"jobs": names, "thinks": len(set(jobs[i])), "from": cells[i][:1], "to": cells[i][-1:]}
