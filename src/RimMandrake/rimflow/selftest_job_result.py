@@ -558,6 +558,17 @@ def t_end_step_checks_the_result_form():
     check(broke.startswith("RESULT FORM: NOT READ: the check broke"), f"a broken check reads NOT READ, never raises ({broke})")
 
 
+def t_a_faulty_result_form_resumes_the_run_once_for_form_only():
+    """a_faulty_result_form_resumes_the_run_once_for_form_only: the form repair's own selftest runs the real finish and
+    the real step on fake ends (its fixtures set a temp state dir and log at import, so it runs in its own process)."""
+    test = Path(__file__).with_name("selftest_result_form_repair.py")
+    # budget: danger=a hung finish fixture holds this selftest; longest=4.65s (one run, 2026-12-15)
+    r = subprocess.run([sys.executable, str(test)], capture_output=True, text=True, timeout=120,
+                       stdin=subprocess.DEVNULL)
+    last = (r.stdout.strip().splitlines() or ["(no output)"])[-1]
+    check(r.returncode == 0 and last.startswith("ALL PASS"), f"the form repair selftest passes ({last})")
+
+
 def main():
     for fn in (
         t_check_names_every_missing_key,
@@ -567,6 +578,7 @@ def main():
         t_read_marks_absent_field_could_not_look,
         t_end_step_never_refuses_on_template,
         t_end_step_checks_the_result_form,
+        t_a_faulty_result_form_resumes_the_run_once_for_form_only,
         t_repeated_key_reads_as_a_list,
         t_check_rejects_coined_fixed_list_values,
         t_check_runs_guiding_prose_on_free_text,

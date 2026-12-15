@@ -6,7 +6,9 @@
     "src/RimMandrake/rimflow/whole_jobs.py",
     "src/RimMandrake/rimflow/detached_helper.py",
     "design/specs/2026-12-07-one-decider/result_template.md",
-    "design/specs/2026-12-07-one-decider/job_result_boundary.md"
+    "design/specs/2026-12-07-one-decider/job_result_boundary.md",
+    "src/RimMandrake/rimflow/result_form_repair.py",
+    "src/RimMandrake/rimflow/selftest_result_form_repair.py"
   ],
   "_why": "Unit tests for job_result.py promises and non-refusing end steps"
 }
