@@ -76,6 +76,13 @@ class Preparation(unittest.TestCase):
         self.assertEqual(reused['staged']['one']['data']['proof'],{'native':'original proof'})
         self.assertEqual(reused['scenes']['one']['readings']['bar']['evidence'],{'native':'original proof'})
         self.assertEqual(prior,before)
+        missing_proof = copy.deepcopy(prior)
+        missing_proof['staged']['one']['data'] = {}
+        with self.transport(reuse_driver):
+            refused = L.R.rehearse(reuse_driver, reuse_driver.spec, 'fp1', previous=missing_proof)
+        self.assertNotEqual(refused['state'], 'COMPLETE')
+        self.assertIn('missing staged preparation proof', refused['why'])
+
         missing_staged=copy.deepcopy(prior);missing_staged.pop('staged')
         # A record with no staged map is no standing save (scene_range.standing): the run stages the range afresh, with its preparation.
         self.assertFalse(L.R.standing(missing_staged))

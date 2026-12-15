@@ -121,9 +121,11 @@ class FixtureVisits(unittest.TestCase):
                     if selected is not None:
                         command += ['--scene', selected]
                     rc = L.main(command)
-                    # a changed mod list refuses the visit; changed defs do not (a def change is no reason to take the standing save)
-                    if changed=='list':
+                    if changed in ('defs', 'list'):
                         self.assertEqual(rc,2);opened.assert_not_called();self.assertEqual(game.calls,[])
+                        if changed == 'defs':
+                            self.assertFalse(record.with_name('visit.json').exists())
+                            self.assertEqual(json.loads(record.read_text()), row)
                     else:
                         self.assertEqual(rc,1);opened.assert_called_once()
                         self.assertEqual(opened.call_args.kwargs['needs']['map'],row['save'])

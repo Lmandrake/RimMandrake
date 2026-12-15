@@ -718,7 +718,7 @@ class _SingleMapDriver:
         return def_census(self.call, self.spec)
 
     def load(self, save):
-        # A def change is no reason to rebuild a standing save (range_saves.REASONS): the census is recorded, never compared.
+        # Rehearsal refreshes the census on the standing save even when definitions changed.
         self._baseline_errors()
         if self.s._insession:
             self.s._end_hand('close', self.s.id)
@@ -1279,6 +1279,10 @@ def main(argv=None):
             previous = None
         if fresh and args.verb == 'visit':
             raise R.RangeFault('saved range is stale or absent; rehearse before visiting')
+        if args.verb == 'visit' and runtime_defs(args.game, spec) != previous['saved'].get('defs'):
+            print(json.dumps(dict(state='UNRUN', command=command,
+                                  why='native definitions changed; rehearse before visiting'), indent=2))
+            return 2
         if fresh:
             import stage_map
             bays = M.layout(spec)
