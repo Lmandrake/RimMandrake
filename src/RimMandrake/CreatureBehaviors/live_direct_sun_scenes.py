@@ -532,18 +532,25 @@ def standing_stem(scene, n, ask):
     return "%s%s_%d_%s_t" % (STANDING_PREFIX, scene[len("scene_"):] if scene.startswith("scene_") else scene, n, h)
 
 
+SAVES_SEEN = {"names": None}    # the game's save names, listed once per run (Steve2 held 14 pages: 56 calls, 5-8 s a run)
+
+
 def saves_named(s, stem):
-    """-> the save names of the game that start with stem (rimworld/list_saves, every page)."""
-    at, out = 0, []
-    while True:
-        r = call(s, "rimworld/list_saves", offset=at)
-        need(r.get("success") is not False and isinstance(r.get("saves"), list), "the saves could not be listed: %s" % (
-            json.dumps(r)[:200]))
-        out += [str(x.get("name")) for x in r["saves"] if str(x.get("name") or "").startswith(stem)]
-        nxt = (r.get("page") or {}).get("nextOffset")
-        if not nxt or nxt <= at:
-            return out
-        at = nxt
+    """-> the save names of the game that start with stem (rimworld/list_saves, every page, once per run; a standing
+    save this run makes is added to the list by map_at)."""
+    if SAVES_SEEN["names"] is None:
+        at, out = 0, []
+        while True:
+            r = call(s, "rimworld/list_saves", offset=at)
+            need(r.get("success") is not False and isinstance(r.get("saves"), list), "the saves could not be listed: %s" % (
+                json.dumps(r)[:200]))
+            out += [str(x.get("name")) for x in r["saves"]]
+            nxt = (r.get("page") or {}).get("nextOffset")
+            if not nxt or nxt <= at:
+                break
+            at = nxt
+        SAVES_SEEN["names"] = out
+    return [n for n in SAVES_SEEN["names"] if n.startswith(stem)]
 
 
 # The quiet of a standing map (version 1): made once, before its save. A loaded standing map replays its save's random
@@ -648,6 +655,8 @@ def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_air=Non
     name = "%s%s" % (stem, mi.get("tile"))
     r = call(s, "rimworld/save_game", saveName=name)
     need(r.get("success"), "the standing map %s could not be saved: %s" % (name, json.dumps(r)[:200]))
+    if SAVES_SEEN["names"] is not None:
+        SAVES_SEEN["names"].append(name)
     print("STANDING MAP made %s" % name, flush=True)
     return mi
 

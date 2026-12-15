@@ -1406,6 +1406,7 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
             s.saves, s.gen, s.loads, s.calm = {}, 0, [], []
         def call(s, tool, **kw):
             if tool == 'rimworld/list_saves':
+                s.lists = getattr(s, 'lists', 0) + 1
                 return {'success': True, 'saves': [{'name': n} for n in sorted(s.saves)], 'page': {}}
             if tool == 'rimworld/save_game':
                 s.saves[kw['saveName']] = (s.tile, s.biome, s.weather); return {'success': True}
@@ -1430,6 +1431,7 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
     was = dict(M.STANDING)
     try:
         M.STANDING.update(on=True, scene=None, n=0)
+        M.SAVES_SEEN['names'] = None
         with SE._VirtualClock():
             mi = scene_toy()
         assert f.gen == 1 and len(f.saves) == 1 and not f.loads, "the first run did not make one standing map: %s" % f.saves
@@ -1439,6 +1441,7 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
         assert not getattr(f, 'home_dropped', False), \
             "the home map was dropped before the standing save: no colonist is left and the loaded game ends (Game Over)"
         M.STANDING.update(scene=None, n=0)
+        M.SAVES_SEEN['names'] = None        # a new run by the entry point lists the saves again
         with SE._VirtualClock():
             mi2 = scene_toy()
         assert f.gen == 1 and f.loads == [name] and mi2.get('tile') == mi.get('tile'), \
@@ -1461,6 +1464,7 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
         with SE._VirtualClock():
             scene_toy(biome='TemperateForest')
         assert f.gen == 2 and len(f.saves) == 2, "a changed ask loaded the old map: %s" % sorted(f.saves)
+        assert f.lists == 2, "the saves were listed %d times for two runs: one listing serves every map of a run" % f.lists
         M.STANDING.update(scene=None, n=0)
         M.KEEP_TILES = {999}
         with SE._VirtualClock():
@@ -1469,6 +1473,7 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
     finally:
         M.KEEP_TILES = set()
         M.STANDING.clear(); M.STANDING.update(was)
+        M.SAVES_SEEN['names'] = None
 
 
 def a_held_colonist_stays_held_through_a_long_scene():
