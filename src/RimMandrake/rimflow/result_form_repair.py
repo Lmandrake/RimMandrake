@@ -25,6 +25,7 @@ a_faulty_result_form_resumes_the_run_once_for_form_only (selftest_result_form_re
     python3 src/RimMandrake/rimflow/result_form_repair.py show --unit <unit>    (the plan on the record)
 """
 import argparse
+import fcntl
 import os
 import re
 import sys
@@ -154,19 +155,25 @@ def _say(text, now, log_path):
 def run(unit, now=None, launch_fn=None, projects=None, log_path=None, root=None):
     """The step unit's work: resume the run's own session once with the repair brief. -> {act, why[, new]}."""
     now = now or time.time()
-    rec = DH.read_record(unit, root)
-    if not rec:
-        return {"act": "none", "why": "no record of %s" % unit}
-    p = dict(rec.get("form_repair") or {})
-    if p.get("act") != "resume":
-        return {"act": "none", "why": "no form repair planned on %s (%s)" % (unit, p.get("why") or "no plan")}
-    if p.get("by"):
-        return {"act": "none", "why": "already resumed as %s" % p["by"]}
-    if p.get("claim") and now - p["claim"] < CLAIM_S:
-        return {"act": "none", "why": "another step claimed it at %s" % DH.iso(p["claim"])}
-    p["claim"] = now
-    rec["form_repair"] = p
-    DH.write_record(rec, root)
+    # write_record replaces the record inode. Keep the lock on a stable path beside it.
+    with open(DH.record_path(unit, root) + ".form.lock", "a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return {"act": "none", "why": "another step is claiming %s" % unit}
+        rec = DH.read_record(unit, root)
+        if not rec:
+            return {"act": "none", "why": "no record of %s" % unit}
+        p = dict(rec.get("form_repair") or {})
+        if p.get("act") != "resume":
+            return {"act": "none", "why": "no form repair planned on %s (%s)" % (unit, p.get("why") or "no plan")}
+        if p.get("by"):
+            return {"act": "none", "why": "already resumed as %s" % p["by"]}
+        if p.get("claim") and now - p["claim"] < CLAIM_S:
+            return {"act": "none", "why": "another step claimed it at %s" % DH.iso(p["claim"])}
+        p["claim"] = now
+        rec["form_repair"] = p
+        DH.write_record(rec, root)
     import left_open_continue as LOC
     sid, transcript = LOC.ended_transcript(rec, projects)
     if not transcript:

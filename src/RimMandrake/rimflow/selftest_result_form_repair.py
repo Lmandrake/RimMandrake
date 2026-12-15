@@ -11,6 +11,7 @@ the live journal, log, ledger or systemd.
     python3 src/RimMandrake/rimflow/selftest_result_form_repair.py
 """
 import json
+import multiprocessing
 import os
 import sys
 from unittest.mock import patch
@@ -150,6 +151,49 @@ def t_the_step_resumes_the_session_once_with_the_faults_and_the_repair():
     check("rm-detached-form-repaired-1" in said and SID in said, "the Conductor's line names the resume (%r)" % said[-200:])
     again = RFR.run(unit, launch_fn=launch, projects=PROJECTS)
     check(again["act"] == "none" and len(calls) == 1, "a second step changes nothing: once only (%s)" % again)
+
+
+def t_overlapping_steps_launch_only_once():
+    _, _, unit, _ = finish_with("formoverlap", BAD, [])
+    _transcript()
+    ctx = multiprocessing.get_context("fork")
+    claiming, release = ctx.Event(), ctx.Event()
+    launches = ctx.Value("i", 0)
+    write = DH.write_record
+
+    def launch(*args, **kwargs):
+        with launches.get_lock():
+            launches.value += 1
+        return 0, "DETACHED rm-detached-overlap started"
+
+    def pause_claim(rec, root):
+        if rec["form_repair"].get("claim"):
+            claiming.set()
+            if not release.wait(10):
+                raise RuntimeError("second step did not return during the claim")
+        write(rec, root)
+
+    def first_step():
+        with patch.object(DH, "write_record", pause_claim):
+            result = RFR.run(unit, launch_fn=launch, projects=PROJECTS)
+            if result["act"] != "resumed":
+                raise AssertionError(result)
+
+    first = ctx.Process(target=first_step)
+    first.start()
+    try:
+        if not claiming.wait(10):
+            raise RuntimeError("first step did not reach its claim")
+        second = RFR.run(unit, launch_fn=launch, projects=PROJECTS)
+    finally:
+        release.set()
+        first.join(10)
+        if first.is_alive():
+            first.kill()
+            first.join()
+    check(first.exitcode == 0 and second["act"] == "none" and launches.value == 1,
+          "overlapping steps launch once (first exit %s, second %s, launches %d)"
+          % (first.exitcode, second["act"], launches.value))
 
 
 def t_the_step_with_no_transcript_resumes_nothing_and_says_it():
