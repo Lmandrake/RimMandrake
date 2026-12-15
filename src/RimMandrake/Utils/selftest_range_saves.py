@@ -214,6 +214,25 @@ class StandingTests(unittest.TestCase):
                  patch.object(S, 'archmagi_dirs', return_value=(str(bad_dst), str(bad_home))):
                 with self.assertRaises(S.SaveFault):
                     S.copy_to(root, 'CopyCheck', 'BENCH')
+            # With a verified home, corrupt only ArchBig's transfer before the destination hash is read.
+            transfer = bad_dst / (f_clean.name + '.part')
+            corrupted = False
+
+            def corrupt_archbig(command, stdin=None, timeout=60):
+                nonlocal corrupted
+                result = local_ssh(command, stdin=stdin, timeout=timeout)
+                if stdin is not None and transfer.exists():
+                    transfer.write_bytes(b'truncated save')
+                    corrupted = True
+                return result
+
+            with patch.object(S, 'machine_of_here', return_value='stevedesktop'), \
+                 patch.object(S, '_ssh', side_effect=corrupt_archbig), \
+                 patch.object(S, 'archmagi_dirs', return_value=(str(bad_dst), str(bad_home))):
+                with self.assertRaises(S.SaveFault):
+                    S.copy_to(root, 'CopyCheck', 'BENCH')
+            self.assertTrue(corrupted)
+            self.assertFalse(S.entry(S.read(root, 'CopyCheck'), 'CleanCopy').get('copies'))
             # a save marked pending is not copied: it waits for its rebuild
             S.note_reason(root, 'CopyCheck', 'CleanCopy', 'interferer', 'fire seen', 'BENCH')
             pend_home, pend_dst = root / 'pend_home', root / 'pend_dst'
