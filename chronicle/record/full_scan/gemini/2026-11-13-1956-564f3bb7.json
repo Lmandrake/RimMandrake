@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-1956-564f3bb7",
+ "record_path": "conversations/2026-11-13-1956-564f3bb7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:51:50-0800",
+   "seconds": 49.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d3848dc9a92b182ae133e6d8842f9f8b0e4a75a283dde2d6a2c9eb19b2effa70",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Red confirmed (kernel absent, build fails). Writing the kernel, then running once against the old 18/6 constants to see a runtime red.\",\n      \"line\": 73\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Builds and selftests:** `winbuild.py Pyrelands` builds clean, and `run_selftests.py --only` passed 5 of 5 (fuzz, lint, review map, site, fruit clear).\",\n      \"line\": 119\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 50,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Fire-hawk reach and fuel targeting\",\n    \"Pyrelands pure picker kernel extraction\",\n    \"Red-first offline fuzz selftests\",\n    \"Mutation testing planted kernel faults\",\n    \"Updating tuning constants and docs\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_TRIPLE_FIREHAWK_REACH_PREFERS_FARTHEST_FUEL.det (your cwd).\",\n    \"line\": 25\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Red confirmed (kernel absent, build fails). Writing the kernel, then running once against the old 18/6 constants to see a runtime red.\",\n      \"line\": 73\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"All three planted faults caught; kernel restored and green. Now the docs that state 18/6.\",\n      \"line\": 100\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Untested:** the hawk in a live game. Also, the review gallery keeps pens only 30 cells from burning stations, now inside the hawk's 54-cell sight, so the gallery relies on its hawk staying in its closed pen.\",\n      \"line\": 122\n    }\n  ],\n  \"project_state\": \"The Pyrelands fire-hawk reach increase (54-cell scan, 18-cell carry) and farthest-fuel picker kernel are implemented, verified by 5/5 offline selftests and three planted-fault checks, and landed as commit `051eedadb542`, awaiting deployment and a live in-game check.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "71acf86d1a634dd7a41195a8eebdd0079ce0bfb0272f94b02d62306d37160c06",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Red confirmed (kernel absent, build fails). Writing the kernel, then running once against the old 18/6 constants to see a runtime red.",
+    "line": 73
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Builds and selftests:** `winbuild.py Pyrelands` builds clean, and `run_selftests.py --only` passed 5 of 5 (fuzz, lint, review map, site, fruit clear).",
+    "line": 119
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 50,
+   "testing_and_debugging": 40,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fire-hawk reach and fuel targeting",
+   "Pyrelands pure picker kernel extraction",
+   "Red-first offline fuzz selftests",
+   "Mutation testing planted kernel faults",
+   "Updating tuning constants and docs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_TRIPLE_FIREHAWK_REACH_PREFERS_FARTHEST_FUEL.det (your cwd).",
+   "line": 25
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Red confirmed (kernel absent, build fails). Writing the kernel, then running once against the old 18/6 constants to see a runtime red.",
+    "line": 73
+   },
+   {
+    "who": "agent",
+    "text": "All three planted faults caught; kernel restored and green. Now the docs that state 18/6.",
+    "line": 100
+   },
+   {
+    "who": "agent",
+    "text": "- **Untested:** the hawk in a live game. Also, the review gallery keeps pens only 30 cells from burning stations, now inside the hawk's 54-cell sight, so the gallery relies on its hawk staying in its closed pen.",
+    "line": 122
+   }
+  ],
+  "project_state": "The Pyrelands fire-hawk reach increase (54-cell scan, 18-cell carry) and farthest-fuel picker kernel are implemented, verified by 5/5 offline selftests and three planted-fault checks, and landed as commit `051eedadb542`, awaiting deployment and a live in-game check."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:51:50-0800",
+ "seconds": 49.7,
+ "state": "good"
+}

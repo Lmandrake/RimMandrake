@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-0521-85dd799d",
+ "record_path": "conversations/2026-11-14-0521-85dd799d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:18:31-0800",
+   "seconds": 40.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5ef2abc22c059909f5d63181abcb849e0e1d7a2d1244403e639ed9461c3a802f",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the fix now: a Verse-free store with its math, the map component with the cancel hook, and the shared shovel driver.\", \"line\": 75},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Full suite green: 1326/1326, i.e. 1318 + 8 new; hose 188/188 and 457/457 [measured]. Rebuilding with the hardening edit and re-running the DigProgress cases:\", \"line\": 125}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 55,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks dig progress persistence\",\n  \"reviewing prior Pyrelands patch\",\n  \"FlowWorks C# selftest suite\",\n  \"detached Conductor helper run\",\n  \"landing fix to main\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_KEEP_DIG_PROGRESS_ACROSS_MEALS_AND_NAPS.det (your cwd).\",\n  \"line\": 42\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"# Brief: a dig cut keeps its progress when interrupted (item RIMMANDRAKE_KEEP_DIG_PROGRESS_ACROSS_MEALS_AND_NAPS)\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Full suite green: 1326/1326, i.e. 1318 + 8 new; hose 188/188 and 457/457 [measured]. Rebuilding with the hardening edit and re-running the DigProgress cases:\",\n   \"line\": 125\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"A dig or fill cut now keeps its progress per square, and the fix is on origin/main as `d23e9b6a83`. It is not deployed and the live test hasn't run. The ledger note is `0dae3b0654`; I finished at 21:43 PST. The item is still open.\",\n   \"line\": 145\n  }\n ],\n \"project_state\": \"FlowWorks is locked at Design Version 0.1.0 with 1,326 passing C# selftests and is receiving convergent bug fixes from detached Conductor-dispatched helpers, with per-cell dig progress persistence now landed on main awaiting deployment and live testing.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "acc7271c66a4431603f2da1499111f5e63600119a0827ec12562256b9fa6b350",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the fix now: a Verse-free store with its math, the map component with the cancel hook, and the shared shovel driver.",
+    "line": 75
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Full suite green: 1326/1326, i.e. 1318 + 8 new; hose 188/188 and 457/457 [measured]. Rebuilding with the hardening edit and re-running the DigProgress cases:",
+    "line": 125
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 55,
+   "testing_and_debugging": 35,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks dig progress persistence",
+   "reviewing prior Pyrelands patch",
+   "FlowWorks C# selftest suite",
+   "detached Conductor helper run",
+   "landing fix to main"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_KEEP_DIG_PROGRESS_ACROSS_MEALS_AND_NAPS.det (your cwd).",
+   "line": 42
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "# Brief: a dig cut keeps its progress when interrupted (item RIMMANDRAKE_KEEP_DIG_PROGRESS_ACROSS_MEALS_AND_NAPS)",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Full suite green: 1326/1326, i.e. 1318 + 8 new; hose 188/188 and 457/457 [measured]. Rebuilding with the hardening edit and re-running the DigProgress cases:",
+    "line": 125
+   },
+   {
+    "who": "agent",
+    "text": "A dig or fill cut now keeps its progress per square, and the fix is on origin/main as `d23e9b6a83`. It is not deployed and the live test hasn't run. The ledger note is `0dae3b0654`; I finished at 21:43 PST. The item is still open.",
+    "line": 145
+   }
+  ],
+  "project_state": "FlowWorks is locked at Design Version 0.1.0 with 1,326 passing C# selftests and is receiving convergent bug fixes from detached Conductor-dispatched helpers, with per-cell dig progress persistence now landed on main awaiting deployment and live testing."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:18:31-0800",
+ "seconds": 40.0,
+ "state": "good"
+}

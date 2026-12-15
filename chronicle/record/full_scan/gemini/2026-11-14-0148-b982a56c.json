@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-0148-b982a56c",
+ "record_path": "conversations/2026-11-14-0148-b982a56c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:14:14-0800",
+   "seconds": 81.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "33d034262f41a3a422d653ba8d3704aec86f2d2ecbd8d161d8a322d9dd933537",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"The runner may refuse a run where the deployed DLL differs from the repo build, so I'm restarting now with the Pyrelands fix deployed and running both fire-hawk checks on the new build.\", \"line\": 416},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The AFTER-row animals wandered between scenes (lane 1's thrumbo walked 11 squares), which spoils the at-a-glance read. Looking for a way to hold them in place.\", \"line\": 177},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All seven items have a verdict. Two mod bugs are fixed, deployed and passing live; the map-wide carry fails because that change hasn't been built.\", \"line\": 543}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"evening live verification round\",\n  \"FlowWorks geyser bubbles and exposure\",\n  \"pit sink visual offset measurement\",\n  \"Explosive Knockback showing restage\",\n  \"Pyrelands fire-hawk letter and carry\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Single Lukas turn is a Conductor launch brief for a detached helper stating 'The owner is away until ~11 PM PST'\",\n  \"line\": 15\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Bubbles do spawn: 27 at G2 and 24 at Gbrim with the camera on them, 0 with the camera away. The earlier zero was a camera-placement harness artefact, not a mod bug. Grabbing a capture, then logging.\",\n   \"line\": 103\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Using a non-injuring Stun hit, sized to expire just as the last lane finishes, to hold each lane's animals after its verdict.\",\n   \"line\": 196\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All seven items have a verdict. Two mod bugs are fixed, deployed and passing live; the map-wide carry fails because that change hasn't been built.\",\n   \"line\": 543\n  }\n ],\n \"project_state\": \"The FlowWorks, Explosive Knockback, and Pyrelands mods were in live pre-showing verification before an owner review, with geyser bubbles, knockback restaging, raised-ladder exposure, and the fire-hawk first-sighting letter passing or fixed, while map-wide carry implementation, fire-hawk letter edge cases, and the pit-sink visual look remained open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "37d8585df6b53c167278f8a49b2b4fea0038040a490dc711eff761d79481319b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "The runner may refuse a run where the deployed DLL differs from the repo build, so I'm restarting now with the Pyrelands fix deployed and running both fire-hawk checks on the new build.",
+    "line": 416
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The AFTER-row animals wandered between scenes (lane 1's thrumbo walked 11 squares), which spoils the at-a-glance read. Looking for a way to hold them in place.",
+    "line": 177
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All seven items have a verdict. Two mod bugs are fixed, deployed and passing live; the map-wide carry fails because that change hasn't been built.",
+    "line": 543
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 65,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "evening live verification round",
+   "FlowWorks geyser bubbles and exposure",
+   "pit sink visual offset measurement",
+   "Explosive Knockback showing restage",
+   "Pyrelands fire-hawk letter and carry"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single Lukas turn is a Conductor launch brief for a detached helper stating 'The owner is away until ~11 PM PST'",
+   "line": 15
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Bubbles do spawn: 27 at G2 and 24 at Gbrim with the camera on them, 0 with the camera away. The earlier zero was a camera-placement harness artefact, not a mod bug. Grabbing a capture, then logging.",
+    "line": 103
+   },
+   {
+    "who": "agent",
+    "text": "Using a non-injuring Stun hit, sized to expire just as the last lane finishes, to hold each lane's animals after its verdict.",
+    "line": 196
+   },
+   {
+    "who": "agent",
+    "text": "All seven items have a verdict. Two mod bugs are fixed, deployed and passing live; the map-wide carry fails because that change hasn't been built.",
+    "line": 543
+   }
+  ],
+  "project_state": "The FlowWorks, Explosive Knockback, and Pyrelands mods were in live pre-showing verification before an owner review, with geyser bubbles, knockback restaging, raised-ladder exposure, and the fire-hawk first-sighting letter passing or fixed, while map-wide carry implementation, fire-hawk letter edge cases, and the pit-sink visual look remained open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:14:14-0800",
+ "seconds": 81.2,
+ "state": "good"
+}

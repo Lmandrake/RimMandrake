@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-2357-fa3d2511",
+ "record_path": "conversations/2026-11-13-2357-fa3d2511.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:10:48-0800",
+   "seconds": 54.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "660490a64249c83a10de1cc7e086c7a34309a24e21e0b883d7aeda9575dbfa91",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Static and mock validation pass (41/41 scenes staged). Next: linters, the mutation harness, About text, then the builds.\",\n      \"line\": 142\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The regenerated manifest also rewrites rows for six other mods, which are stale or path-dependent on main. I'm reverting it and noting this rather than committing other mods' rows.\",\n      \"line\": 190\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Both rules are built and pushed in `40f4e851`. Nothing is deployed and nothing was run live; the showcase scenes are written but untested in game.\",\n      \"line\": 225\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 45,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback creature mass limit\",\n    \"Blast power scaling by damage\",\n    \"KineticArms weapon reference damage tuning\",\n    \"Knockback showcase proof scenes\",\n    \"Selftests, fuzzing, and mutation testing\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUILD_KNOCKBACK_CREATURE_MASS_AND_BLAST_POWER.det (your cwd).\",\n    \"line\": 29\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Static and mock validation pass (41/41 scenes staged). Next: linters, the mutation harness, About text, then the builds.\",\n      \"line\": 142\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The fuzz missed one of my new planted faults (\\\"blast power ignores damage\\\"): its properties only checked monotonicity and the at-reference case. Adding a proportionality property.\",\n      \"line\": 182\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both rules are built and pushed in `40f4e851`. Nothing is deployed and nothing was run live; the showcase scenes are written but untested in game.\",\n      \"line\": 225\n    }\n  ],\n  \"project_state\": \"The ExplosiveKnockback creature mass limit and blast-power scaling rules, KineticArms adjustments, and six showcase proof scenes are implemented, verified by passing offline tests, fuzzing, and builds, and pushed in commit 40f4e851, awaiting live in-game inspection and review of the 26 dirty files.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d7f27f05bee1107a2f8225769ab373d62a2cd59886e9161fc9fa2b6760f7c718",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Static and mock validation pass (41/41 scenes staged). Next: linters, the mutation harness, About text, then the builds.",
+    "line": 142
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The regenerated manifest also rewrites rows for six other mods, which are stale or path-dependent on main. I'm reverting it and noting this rather than committing other mods' rows.",
+    "line": 190
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Both rules are built and pushed in `40f4e851`. Nothing is deployed and nothing was run live; the showcase scenes are written but untested in game.",
+    "line": 225
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 35,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback creature mass limit",
+   "Blast power scaling by damage",
+   "KineticArms weapon reference damage tuning",
+   "Knockback showcase proof scenes",
+   "Selftests, fuzzing, and mutation testing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BUILD_KNOCKBACK_CREATURE_MASS_AND_BLAST_POWER.det (your cwd).",
+   "line": 29
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Static and mock validation pass (41/41 scenes staged). Next: linters, the mutation harness, About text, then the builds.",
+    "line": 142
+   },
+   {
+    "who": "agent",
+    "text": "The fuzz missed one of my new planted faults (\"blast power ignores damage\"): its properties only checked monotonicity and the at-reference case. Adding a proportionality property.",
+    "line": 182
+   },
+   {
+    "who": "agent",
+    "text": "Both rules are built and pushed in `40f4e851`. Nothing is deployed and nothing was run live; the showcase scenes are written but untested in game.",
+    "line": 225
+   }
+  ],
+  "project_state": "The ExplosiveKnockback creature mass limit and blast-power scaling rules, KineticArms adjustments, and six showcase proof scenes are implemented, verified by passing offline tests, fuzzing, and builds, and pushed in commit 40f4e851, awaiting live in-game inspection and review of the 26 dirty files."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:10:48-0800",
+ "seconds": 54.8,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-1926-db87b2fb",
+ "record_path": "conversations/2026-11-13-1926-db87b2fb.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:48:46-0800",
+   "seconds": 56.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4ec66bf7b1ff88e189aa8e002bf2a880f64c075d077eaf816532c1d155819c60",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Six of the seven items are built and on main; none is deployed and none is closed. The Cooler item was not built because it needs a design answer.\",\n      \"line\": 269\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **Root cause of images 1, 3 and 6:** the geyser's draw shift was applied twice, so the vent drew about 4 squares south of its pit and the bubbles 2 squares south. In image 6 the vent was most likely inside the pit, not beside it. Fixing a removes all three effects.\",\n      \"line\": 281\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 55,\n    \"testing_and_debugging\": 45,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks geyser heat and alignment fixes\",\n    \"G2 geyser pit ladder scene staging\",\n    \"drafted pit move target fix\",\n    \"pit exposure hediff on ladder entry\",\n    \"Cooler height under tar design blocker\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PROVE_UNDER_LIQUID_LAW_LIVE.det (your cwd).\",\n    \"line\": 43\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found the likely cause of a/c: the geyser's print shift is applied twice (PrintPlane prefix re-enters through Split). Checking image 3 and the law numbers.\",\n      \"line\": 93\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Six of the seven items are built and on main; none is deployed and none is closed. The Cooler item was not built because it needs a design answer.\",\n      \"line\": 269\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Untested in game:** everything. Live walks are owed for a, b, c, f and g, and the live half of `geyser_pit_scene.py stage` (d) has never run. The selftest `selftest_static_game_state.py` fails 14 checks in files I didn't touch; the count was the same before and after my changes.\",\n      \"line\": 284\n    }\n  ],\n  \"project_state\": \"Six of seven FlowWorks bug fixes from the owner's live look have been built, offline-tested, and committed to main pending a bundled deploy and live in-game verification, while the Cooler-under-tar item awaits a design decision on Cooler height and 14 pre-existing static-game-state selftest failures remain.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "09bc263ca93af5729175728a67385ab1e10042bed9a98a4c8c6f056baa9737c8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Six of the seven items are built and on main; none is deployed and none is closed. The Cooler item was not built because it needs a design answer.",
+    "line": 269
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Root cause of images 1, 3 and 6:** the geyser's draw shift was applied twice, so the vent drew about 4 squares south of its pit and the bubbles 2 squares south. In image 6 the vent was most likely inside the pit, not beside it. Fixing a removes all three effects.",
+    "line": 281
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 55,
+   "testing_and_debugging": 45,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks geyser heat and alignment fixes",
+   "G2 geyser pit ladder scene staging",
+   "drafted pit move target fix",
+   "pit exposure hediff on ladder entry",
+   "Cooler height under tar design blocker"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PROVE_UNDER_LIQUID_LAW_LIVE.det (your cwd).",
+   "line": 43
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found the likely cause of a/c: the geyser's print shift is applied twice (PrintPlane prefix re-enters through Split). Checking image 3 and the law numbers.",
+    "line": 93
+   },
+   {
+    "who": "agent",
+    "text": "Six of the seven items are built and on main; none is deployed and none is closed. The Cooler item was not built because it needs a design answer.",
+    "line": 269
+   },
+   {
+    "who": "agent",
+    "text": "- **Untested in game:** everything. Live walks are owed for a, b, c, f and g, and the live half of `geyser_pit_scene.py stage` (d) has never run. The selftest `selftest_static_game_state.py` fails 14 checks in files I didn't touch; the count was the same before and after my changes.",
+    "line": 284
+   }
+  ],
+  "project_state": "Six of seven FlowWorks bug fixes from the owner's live look have been built, offline-tested, and committed to main pending a bundled deploy and live in-game verification, while the Cooler-under-tar item awaits a design decision on Cooler height and 14 pre-existing static-game-state selftest failures remain."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:48:46-0800",
+ "seconds": 56.5,
+ "state": "good"
+}

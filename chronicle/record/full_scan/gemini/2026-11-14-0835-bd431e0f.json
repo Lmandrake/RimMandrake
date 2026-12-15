@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-0835-bd431e0f",
+ "record_path": "conversations/2026-11-14-0835-bd431e0f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:22:09-0800",
+   "seconds": 57.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8365eab16f3ad25141964134578b17971678943ae059cdc072d297c50459f76a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"- **Fixed and published:** 9 tests are green again (`103c26db34`, `0948eb0397`), and 23 cured entries came off the known-red list (`982dbe8edc`).\",\n      \"line\": 205\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **The second water pass died in that outage.** Its first cycle had landed and deployed (`ee3911b71a`) and taken its captures, but no verdicts were written.\",\n      \"line\": 66\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"**Water look: the second pass finished at 2:22 AM PST and says every group reads right in round eight.** I looked at three of the captures myself and mostly agree, with two reservations you should judge.\",\n      \"line\": 154\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 30,\n    \"pipeline\": 60,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Overnight outage and incident triage\",\n    \"Conductor seat restart and handoff\",\n    \"FlowWorks water look capture review\",\n    \"Nightly selftest triage and fixes\",\n    \"Dispatcher and clone-race bug fixes\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"i need to sleep another 1 hour or so. Anything you can do in the meantime yourself?\",\n    \"line\": 131\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"i need to sleep another 1 hour or so. Anything you can do in the meantime yourself?\",\n      \"line\": 131\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Yes, and it is already running; nothing needs you before you wake. It is 6:45 AM PST.\",\n      \"line\": 146\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the alarm triage is back: the outage explains most of the overnight alarms, and one real defect turned up underneath them. Nothing needs you.\",\n      \"line\": 118\n    }\n  ],\n  \"project_state\": \"The project's autonomous overnight pipeline had just recovered from a network outage while advancing FlowWorks water visuals, clearing ops alarms, fixing 9 of 46 failing or crashing nightly selftests, and running background tasks for Dispatcher, clone-return, and river-bruise issues.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8ae2d800f1ea1e7c0c8340acfb660f37c0b37c7d4591d80a09af303fe4ca1445",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Fixed and published:** 9 tests are green again (`103c26db34`, `0948eb0397`), and 23 cured entries came off the known-red list (`982dbe8edc`).",
+    "line": 205
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **The second water pass died in that outage.** Its first cycle had landed and deployed (`ee3911b71a`) and taken its captures, but no verdicts were written.",
+    "line": 66
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "**Water look: the second pass finished at 2:22 AM PST and says every group reads right in round eight.** I looked at three of the captures myself and mostly agree, with two reservations you should judge.",
+    "line": 154
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 30,
+   "pipeline": 60,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Overnight outage and incident triage",
+   "Conductor seat restart and handoff",
+   "FlowWorks water look capture review",
+   "Nightly selftest triage and fixes",
+   "Dispatcher and clone-race bug fixes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "i need to sleep another 1 hour or so. Anything you can do in the meantime yourself?",
+   "line": 131
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "i need to sleep another 1 hour or so. Anything you can do in the meantime yourself?",
+    "line": 131
+   },
+   {
+    "who": "agent",
+    "text": "Yes, and it is already running; nothing needs you before you wake. It is 6:45 AM PST.",
+    "line": 146
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the alarm triage is back: the outage explains most of the overnight alarms, and one real defect turned up underneath them. Nothing needs you.",
+    "line": 118
+   }
+  ],
+  "project_state": "The project's autonomous overnight pipeline had just recovered from a network outage while advancing FlowWorks water visuals, clearing ops alarms, fixing 9 of 46 failing or crashing nightly selftests, and running background tasks for Dispatcher, clone-return, and river-bruise issues."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:22:09-0800",
+ "seconds": 57.6,
+ "state": "good"
+}

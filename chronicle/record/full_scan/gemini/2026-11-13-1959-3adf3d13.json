@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-1959-3adf3d13",
+ "record_path": "conversations/2026-11-13-1959-3adf3d13.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:52:58-0800",
+   "seconds": 68.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9d46cef8fb76eb48718bf621f40f3c3245b9bf5e792d49e9709eec2bd4731bb9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 40,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback coverage re-judge round 12\",\n  \"proof scene contract verification\",\n  \"creature mass limit and blast power\",\n  \"flammable gas clump chain scenes\",\n  \"vanilla def mass checks\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback, on a re-judge: round 12.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback, on a re-judge: round 12. A previous judge listed every gap; the Designer says it fixed some of them. You judge ONLY what is below.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm checking the masses that sc_mass_and_power states (rat, muffalo, thrumbo) against the vanilla defs, then I'll write the checklist.\",\n   \"line\": 53\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I'm checking one possible new gap: whether sc_settings_sweep's creatureMassLimit 90 run could also skip its unweighed animal or mech.\",\n   \"line\": 64\n  }\n ],\n \"project_state\": \"The RimMandrake ExplosiveKnockback concept was undergoing round 12 of automated coverage re-judging on its updated proof scenes (covering creature mass limits, blast power scaling, flammable gas chains, and settings sweeps) while five previously filed coverage gaps remained open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "54d776a75b3e4cf7055d924c55ff21c639d24377855b1c6ac368ad0d701f1efd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback coverage re-judge round 12",
+   "proof scene contract verification",
+   "creature mass limit and blast power",
+   "flammable gas clump chain scenes",
+   "vanilla def mass checks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback, on a re-judge: round 12.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback, on a re-judge: round 12. A previous judge listed every gap; the Designer says it fixed some of them. You judge ONLY what is below.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "I'm checking the masses that sc_mass_and_power states (rat, muffalo, thrumbo) against the vanilla defs, then I'll write the checklist.",
+    "line": 53
+   },
+   {
+    "who": "agent",
+    "text": "I'm checking one possible new gap: whether sc_settings_sweep's creatureMassLimit 90 run could also skip its unweighed animal or mech.",
+    "line": 64
+   }
+  ],
+  "project_state": "The RimMandrake ExplosiveKnockback concept was undergoing round 12 of automated coverage re-judging on its updated proof scenes (covering creature mass limits, blast power scaling, flammable gas chains, and settings sweeps) while five previously filed coverage gaps remained open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:52:58-0800",
+ "seconds": 68.2,
+ "state": "good"
+}

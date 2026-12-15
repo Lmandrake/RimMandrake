@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-2029-2d2580e2",
+ "record_path": "conversations/2026-11-13-2029-2d2580e2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:55:16-0800",
+   "seconds": 63.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fdd80ead9b7ac616352828c8f6c442a4b9d17545fd952fde18dd4f38bc896f93",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"All four rows register (preview: 3 of 35 chains). Rebuilding the DLL with the probes, then running the Pyrelands selftests.\", \"line\": 265},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"My clone directory was deleted out from under the session; checking, read-only, what removed it.\", \"line\": 69},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Commits:** `8bd38615e345` has the letter, the code shared by both items and the live chains. `6b30bbf55d7b` has the crestfeather def and art list. `c1aff654b04d` has the ledger notes, the new ticket and one lesson. The clone is in sync with origin/main.\", \"line\": 361}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 35,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Fire-hawk first-sighting ember letter\",\n  \"Pristine Firehawk Crestfeather hunt trophy\",\n  \"Offline selftests, fuzzing, and live scripts\",\n  \"Detached clone eviction recovery\",\n  \"Art pipeline eligibility gate queuing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ANNOUNCE_FIREHAWK_EMBER_LETTER_ON_FIRST_SIGHTING.det (your cwd).\",\n  \"line\": 27\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"My clone directory was deleted out from under the session; checking, read-only, what removed it.\", \"line\": 69},\n  {\"who\": \"agent\", \"text\": \"Fuzz green (4082 cases; crestfeather rate 35.07% over 40,000 hawks). Planting two kernel faults to confirm the fuzz goes red.\", \"line\": 208},\n  {\"who\": \"agent\", \"text\": \"Both items are built and pushed but not deployed or closed. All three live chains are written but have never run: there was no game in this run.\", \"line\": 359}\n ],\n \"project_state\": \"The Pyrelands mod's Fire-hawk first-sighting letter, Pristine Firehawk Crestfeather trophy, offline and fuzz tests, queued sprite job, and three unrun live bridge chains have been built and pushed to main by a detached agent, awaiting deployment and live verification in the running game.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7f9fd8343f17dae944721d83ecf574724016db7306c5e67eef5dd075ef0b8756",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All four rows register (preview: 3 of 35 chains). Rebuilding the DLL with the probes, then running the Pyrelands selftests.",
+    "line": 265
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My clone directory was deleted out from under the session; checking, read-only, what removed it.",
+    "line": 69
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Commits:** `8bd38615e345` has the letter, the code shared by both items and the live chains. `6b30bbf55d7b` has the crestfeather def and art list. `c1aff654b04d` has the ledger notes, the new ticket and one lesson. The clone is in sync with origin/main.",
+    "line": 361
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 35,
+   "testing_and_debugging": 40,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fire-hawk first-sighting ember letter",
+   "Pristine Firehawk Crestfeather hunt trophy",
+   "Offline selftests, fuzzing, and live scripts",
+   "Detached clone eviction recovery",
+   "Art pipeline eligibility gate queuing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ANNOUNCE_FIREHAWK_EMBER_LETTER_ON_FIRST_SIGHTING.det (your cwd).",
+   "line": 27
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "My clone directory was deleted out from under the session; checking, read-only, what removed it.",
+    "line": 69
+   },
+   {
+    "who": "agent",
+    "text": "Fuzz green (4082 cases; crestfeather rate 35.07% over 40,000 hawks). Planting two kernel faults to confirm the fuzz goes red.",
+    "line": 208
+   },
+   {
+    "who": "agent",
+    "text": "Both items are built and pushed but not deployed or closed. All three live chains are written but have never run: there was no game in this run.",
+    "line": 359
+   }
+  ],
+  "project_state": "The Pyrelands mod's Fire-hawk first-sighting letter, Pristine Firehawk Crestfeather trophy, offline and fuzz tests, queued sprite job, and three unrun live bridge chains have been built and pushed to main by a detached agent, awaiting deployment and live verification in the running game."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:55:16-0800",
+ "seconds": 63.1,
+ "state": "good"
+}

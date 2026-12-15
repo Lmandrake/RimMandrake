@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-2231-f3a4e5f7",
+ "record_path": "conversations/2026-11-13-2231-f3a4e5f7.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:08:29-0800",
+   "seconds": 35.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "30290deaddf7a0d79921b73605f4257b2c342cf5277eeb0f00879269be55d60c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, the low-runway alarm on the main account `accounts-20261101160557` is real, not a broken meter. I've taken ownership of it and written the line you'll see.\",\n      \"line\": 46\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Claude account runway incident\",\n    \"RimFlow Operations automated triage\",\n    \"Main account token burn projection\",\n    \"Throttle band and switchover plan\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794609054]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading the account readings now: system-account runway is down to 0.44, a measured value, so I'm checking what is burning it.\",\n      \"line\": 29\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the low-runway alarm on the main account `accounts-20261101160557` is real, not a broken meter. I've taken ownership of it and written the line you'll see.\",\n      \"line\": 46\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Projection:** at this pace it runs out around Sunday 11-15 in the evening, PST. That is roughly 2.5–3 days before the reset [guess ~60%; nights usually burn less, so it may last longer].\",\n      \"line\": 49\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is running headless operations while the main Claude account (Archmagi BENCH) is burning quickly at 0.44 runway—projected to run out about three days before its Wednesday reset—with throttle bands disabled and the spare Lukas account still untouched at 100%.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fbdfdfc50b5085442695ec56a033731a1b21709baa11b4ac91a6889dff93ce66",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, the low-runway alarm on the main account `accounts-20261101160557` is real, not a broken meter. I've taken ownership of it and written the line you'll see.",
+    "line": 46
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Claude account runway incident",
+   "RimFlow Operations automated triage",
+   "Main account token burn projection",
+   "Throttle band and switchover plan"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794609054]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading the account readings now: system-account runway is down to 0.44, a measured value, so I'm checking what is burning it.",
+    "line": 29
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the low-runway alarm on the main account `accounts-20261101160557` is real, not a broken meter. I've taken ownership of it and written the line you'll see.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "- **Projection:** at this pace it runs out around Sunday 11-15 in the evening, PST. That is roughly 2.5–3 days before the reset [guess ~60%; nights usually burn less, so it may last longer].",
+    "line": 49
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is running headless operations while the main Claude account (Archmagi BENCH) is burning quickly at 0.44 runway—projected to run out about three days before its Wednesday reset—with throttle bands disabled and the spare Lukas account still untouched at 100%."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:08:29-0800",
+ "seconds": 35.2,
+ "state": "good"
+}

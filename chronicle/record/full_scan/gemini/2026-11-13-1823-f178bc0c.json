@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-1823-f178bc0c",
+ "record_path": "conversations/2026-11-13-1823-f178bc0c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:43:23-0800",
+   "seconds": 83.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2ea09a0ecd6ff4b242dcd385a2d49d5467063efb47f74a6f05c7927cb8dbd321",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"1. **World switch (`e36d2374af`):** `biomeGenerationEnabled` now ships OFF in Pyrelands only, and its Mod Settings label says \\\"(unsupported)\\\". The DLL is rebuilt and three new selftest rows guard it; they go red when the default is reverted [measured].\", \"line\": 201},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, all four Pyrelands cards are carried out and published; the latest landing is `9102b5b960`, at 10:39 PST.\", \"line\": 199}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 25,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands owner decision cards\",\n  \"Pyrelands world switch default off\",\n  \"Pyrelands concept tree and sheet\",\n  \"dry ash native grass bug\",\n  \"red-first acceptance test\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PROVE_PYRELANDS_IN_FOUR_SCENES.det (your cwd).\",\n  \"line\": 27\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Writing the red-first acceptance test for the native-grass dry-ash mismatch (runs the real C# `MoistureFactor` body under node).\",\n   \"line\": 115\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, all four Pyrelands cards are carried out and published; the latest landing is `9102b5b960`, at 10:39 PST.\",\n   \"line\": 199\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Grasses on old dry ash:** mismatch. They grow at ×0.1, a tenth of their speed. Filed as `RIMMANDRAKE_FIX_PYRE_GRASS_CRAWLS_ON_DRY_ASH` with an acceptance test. It fails on today's code (11 of 12 rows pass) and passes 12 of 12 with a trial fix [measured].\",\n   \"line\": 207\n  }\n ],\n \"project_state\": \"The Pyrelands biome mod is in design verification and refinement, with its world-generation switch now shipped off as unsupported, its concept tree updated to match owner rulings, and follow-up items filed for a native-grass dry-ash growth bug and an outdated paving claim in the concept root.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fb3c97fe764496350d35ec3bcc55583bcfe25ce73a9281bf1ad1cf55ee8cb8a8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "1. **World switch (`e36d2374af`):** `biomeGenerationEnabled` now ships OFF in Pyrelands only, and its Mod Settings label says \"(unsupported)\". The DLL is rebuilt and three new selftest rows guard it; they go red when the default is reverted [measured].",
+    "line": 201
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, all four Pyrelands cards are carried out and published; the latest landing is `9102b5b960`, at 10:39 PST.",
+    "line": 199
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 45,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands owner decision cards",
+   "Pyrelands world switch default off",
+   "Pyrelands concept tree and sheet",
+   "dry ash native grass bug",
+   "red-first acceptance test"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PROVE_PYRELANDS_IN_FOUR_SCENES.det (your cwd).",
+   "line": 27
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the red-first acceptance test for the native-grass dry-ash mismatch (runs the real C# `MoistureFactor` body under node).",
+    "line": 115
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, all four Pyrelands cards are carried out and published; the latest landing is `9102b5b960`, at 10:39 PST.",
+    "line": 199
+   },
+   {
+    "who": "agent",
+    "text": "- **Grasses on old dry ash:** mismatch. They grow at ×0.1, a tenth of their speed. Filed as `RIMMANDRAKE_FIX_PYRE_GRASS_CRAWLS_ON_DRY_ASH` with an acceptance test. It fails on today's code (11 of 12 rows pass) and passes 12 of 12 with a trial fix [measured].",
+    "line": 207
+   }
+  ],
+  "project_state": "The Pyrelands biome mod is in design verification and refinement, with its world-generation switch now shipped off as unsupported, its concept tree updated to match owner rulings, and follow-up items filed for a native-grass dry-ash growth bug and an outdated paving claim in the concept root."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:43:23-0800",
+ "seconds": 83.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-1833-44cea500",
+ "record_path": "conversations/2026-11-13-1833-44cea500.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:44:30-0800",
+   "seconds": 48.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "23a3e907c38d4fddeb90265a606a516934fac286abfc13438c4cae9b84d4308d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 69},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 65,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands concept coverage audit\",\n  \"proof scene and checklist verification\",\n  \"Pyrelands owner rulings check\",\n  \"refusal contract validation failure\",\n  \"artifact diffs and line numbers\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"This is judge round 3. The third not_covered verdict on a concept stops judging and blocks it for the Conductor, so the list must be whole now.\",\n   \"line\": 14\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking two owner cards from 2026-11-13 on the ledger (the world switch and ash fertility) that came after the concept was frozen. Then I'll write the checklist.\",\n   \"line\": 51\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Your verdict's refusal records do not meet the refusal contract:\",\n   \"line\": 69\n  }\n ],\n \"project_state\": \"The Pyrelands concept in RimMandrake was in automated coverage-judge round 3 with post-freeze owner rulings under review, and the judge's verdict had just been rejected by the refusal-contract validator for invalid evidence citations, forcing a re-check of artifact diffs and exact line numbers.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5d54c3c714710cbe0804b6431f2e8d789aa2da4b02be769acaa5b52a55a20f3c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 69
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands concept coverage audit",
+   "proof scene and checklist verification",
+   "Pyrelands owner rulings check",
+   "refusal contract validation failure",
+   "artifact diffs and line numbers"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "This is judge round 3. The third not_covered verdict on a concept stops judging and blocks it for the Conductor, so the list must be whole now.",
+    "line": 14
+   },
+   {
+    "who": "agent",
+    "text": "Checking two owner cards from 2026-11-13 on the ledger (the world switch and ash fertility) that came after the concept was frozen. Then I'll write the checklist.",
+    "line": 51
+   },
+   {
+    "who": "user",
+    "text": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 69
+   }
+  ],
+  "project_state": "The Pyrelands concept in RimMandrake was in automated coverage-judge round 3 with post-freeze owner rulings under review, and the judge's verdict had just been rejected by the refusal-contract validator for invalid evidence citations, forcing a re-check of artifact diffs and exact line numbers."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:44:30-0800",
+ "seconds": 48.8,
+ "state": "good"
+}

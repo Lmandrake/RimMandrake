@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-19-0748-c156f6e0",
+ "record_path": "conversations/2026-11-19-0748-c156f6e0.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:20:00-0800",
+   "seconds": 897.2,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "5f0003b7ead871745c4b538ab47399929c6c6cebfd5efe8ff0f90e05363c59f3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Examples: bank-silt wild fertility above open floor, with crop fertility handled separately; a bank-only harvestable species added to the bank's spawn set; or a custom spawner weight on the tag.\",\n      \"line\": 138\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"PASS THESE THINGS THROUGH THE PIPELINE.\",\n      \"line\": 27\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 30,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"TerminalBiomes cleansing proposal review\",\n    \"Acceptance bars and false passes\",\n    \"First-version scope reduction\",\n    \"Undefined bank forage mechanics\",\n    \"Standing rulings and lore\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a structured reviewer launch brief containing previously recorded owner statements.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"But it seems like ambiguity is really hurting us lately.\",\n      \"line\": 20\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"PASS THESE THINGS THROUGH THE PIPELINE.\",\n      \"line\": 27\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I found five things to refuse; the JSON verdict follows.\",\n      \"line\": 126\n    }\n  ],\n  \"project_state\": \"TerminalBiomes had existing source and a cleansing proposal under read-only review, which identified five grounds for refusal, a missing census capability, and an unresolved interaction between persistent maps, currents, and return landings.\"\n}",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c4a1c1da8955bdb6622cbf50604521985ca9cc49b4146c9f5ad8370a5bee4a67",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Examples: bank-silt wild fertility above open floor, with crop fertility handled separately; a bank-only harvestable species added to the bank's spawn set; or a custom spawner weight on the tag.",
+    "line": 138
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "PASS THESE THINGS THROUGH THE PIPELINE.",
+    "line": 27
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "TerminalBiomes cleansing proposal review",
+   "Acceptance bars and false passes",
+   "First-version scope reduction",
+   "Undefined bank forage mechanics",
+   "Standing rulings and lore"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a structured reviewer launch brief containing previously recorded owner statements.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "But it seems like ambiguity is really hurting us lately.",
+    "line": 20
+   },
+   {
+    "who": "user",
+    "text": "PASS THESE THINGS THROUGH THE PIPELINE.",
+    "line": 27
+   },
+   {
+    "who": "agent",
+    "text": "I found five things to refuse; the JSON verdict follows.",
+    "line": 126
+   }
+  ],
+  "project_state": "TerminalBiomes had existing source and a cleansing proposal under read-only review, which identified five grounds for refusal, a missing census capability, and an unresolved interaction between persistent maps, currents, and return landings."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:20:00-0800",
+ "seconds": 897.2,
+ "state": "good"
+}

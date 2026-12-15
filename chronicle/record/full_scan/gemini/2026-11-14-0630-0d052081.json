@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-0630-0d052081",
+ "record_path": "conversations/2026-11-14-0630-0d052081.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:19:22-0800",
+   "seconds": 73.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c80d777c4255a3c9f6ee27e22c0f3f1c509c766ff6a3406aa7d4fa92275fcc98",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Fix works: the guard goes red with the line removed, and a live process-table read now shows no blind processes. Committing.\",\n      \"line\": 43\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The list is 9 days old (set Nov 5), still lists a finished task, `MINERAL_SHEET_REBUILD_FROM_PAINTED_MAP`, and its other entries haven't advanced in 8 to 12 days.\",\n      \"line\": 108\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I worked all four incidents, Mandrake. One is fixed, two should clear on their own today, and one needs the Conductor. The fix and the lesson are published (`a05a991adf`), and all four incidents are acked with plans and new lines for you.\",\n      \"line\": 103\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 90,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow operations incident triage\",\n    \"scratch cleaner Tailscale process fix\",\n    \"unlanded clone transcript cleanup\",\n    \"findings judge backlog check\",\n    \"stale Conductor priority list\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794637811]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Fix works: the guard goes red with the line removed, and a live process-table read now shows no blind processes. Committing.\",\n      \"line\": 43\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The two remaining clone rows are just two unlanded conversation exports in a finished run's clone. Landing them, then cleaning the clone.\",\n      \"line\": 79\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I worked all four incidents, Mandrake. One is fixed, two should clear on their own today, and one needs the Conductor. The fix and the lesson are published (`a05a991adf`), and all four incidents are acked with plans and new lines for you.\",\n      \"line\": 103\n    }\n  ],\n  \"project_state\": \"The RimFlow pipeline is running under a RED throttle band over its daily token cap with Producer disabled, Relentless retired, and a stale priority list awaiting Conductor action, while Operations resolved a scratch-cleaner bug and trimmed leftover clone items.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dbf6f3d29bdeb151b2af7be5a047987e5d99ba0bc48300a817147488d9c4833c",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Fix works: the guard goes red with the line removed, and a live process-table read now shows no blind processes. Committing.",
+    "line": 43
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The list is 9 days old (set Nov 5), still lists a finished task, `MINERAL_SHEET_REBUILD_FROM_PAINTED_MAP`, and its other entries haven't advanced in 8 to 12 days.",
+    "line": 108
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I worked all four incidents, Mandrake. One is fixed, two should clear on their own today, and one needs the Conductor. The fix and the lesson are published (`a05a991adf`), and all four incidents are acked with plans and new lines for you.",
+    "line": 103
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow operations incident triage",
+   "scratch cleaner Tailscale process fix",
+   "unlanded clone transcript cleanup",
+   "findings judge backlog check",
+   "stale Conductor priority list"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794637811]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fix works: the guard goes red with the line removed, and a live process-table read now shows no blind processes. Committing.",
+    "line": 43
+   },
+   {
+    "who": "agent",
+    "text": "The two remaining clone rows are just two unlanded conversation exports in a finished run's clone. Landing them, then cleaning the clone.",
+    "line": 79
+   },
+   {
+    "who": "agent",
+    "text": "I worked all four incidents, Mandrake. One is fixed, two should clear on their own today, and one needs the Conductor. The fix and the lesson are published (`a05a991adf`), and all four incidents are acked with plans and new lines for you.",
+    "line": 103
+   }
+  ],
+  "project_state": "The RimFlow pipeline is running under a RED throttle band over its daily token cap with Producer disabled, Relentless retired, and a stale priority list awaiting Conductor action, while Operations resolved a scratch-cleaner bug and trimmed leftover clone items."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:19:22-0800",
+ "seconds": 73.6,
+ "state": "good"
+}

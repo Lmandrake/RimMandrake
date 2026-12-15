@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-2357-031429d5",
+ "record_path": "conversations/2026-11-13-2357-031429d5.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:10:26-0800",
+   "seconds": 63.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "43efa74bcd1ec85cf547e56093d1473c3eeb03e7d49eea9acb3d4c59f4dee7a8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Down to 3 reds. Re-pinning the digest, porting the Ruling 2 scene to a pond the exact engine can draw from, and adding diagnostics to the map-control case.\", \"line\": 224},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Slime** (`cf8487d5c3`, fixed in `91db1ee65f`): the slip chance now follows the exact water in dL, not a rounded notch count. My first commit didn't compile in the mod, and only building the mod DLL caught it; the C# selftests don't build that file. I filed a lesson.\", \"line\": 293},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Whole-notch kernel deleted** (`11977bc06f`): `RM_FlowKernel.cs` went from 2906 to about 1640 lines, and the DLL is rebuilt. Nothing changes in game, because the game has run only the exact engine since 2026-10-17.\", \"line\": 294}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 5,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks whole-notch kernel deletion\",\n  \"Exact water dL slime slip\",\n  \"FlowWorks C# selftests and DLL build\",\n  \"Python oracle and selftest updates\",\n  \"Detached Conductor chunk 3 landing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a detached helper for the RimMandrake Conductor. The Conductor's instructions carry the owner's authority.\",\n  \"line\": 14\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The last red is the test's whole-notch tap model (a pour needs a full free notch, which an exactly levelled channel never has). Porting its taps to pour/drain decilitres.\",\n   \"line\": 234\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, chunk 3 is partly landed on main as `fea16f3a04`. It is not deployed, I didn't touch the game or the bridge, and the item stays open.\",\n   \"line\": 290\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Slime** (`cf8487d5c3`, fixed in `91db1ee65f`): the slip chance now follows the exact water in dL, not a rounded notch count. My first commit didn't compile in the mod, and only building the mod DLL caught it; the C# selftests don't build that file. I filed a lesson.\",\n   \"line\": 293\n  }\n ],\n \"project_state\": \"With FlowWorks Design Version 0.1.0 locked, chunk 3 of the fill-number deletion partially landed on main—converting slime slip to exact decilitres, deleting ~1,266 lines of legacy whole-notch kernel code, rebuilding the mod DLL, and passing all 1,318 C# selftests and the exact-only Python oracle—while the unified int[] water grid, legacy validation_v2 Python model, deployment, and live slime probe remain.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4341ece83e30be62a92038dfd3060366d2de34aac6d38b4f2955052edf7f3abe",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Down to 3 reds. Re-pinning the digest, porting the Ruling 2 scene to a pond the exact engine can draw from, and adding diagnostics to the map-control case.",
+    "line": 224
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Slime** (`cf8487d5c3`, fixed in `91db1ee65f`): the slip chance now follows the exact water in dL, not a rounded notch count. My first commit didn't compile in the mod, and only building the mod DLL caught it; the C# selftests don't build that file. I filed a lesson.",
+    "line": 293
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Whole-notch kernel deleted** (`11977bc06f`): `RM_FlowKernel.cs` went from 2906 to about 1640 lines, and the DLL is rebuilt. Nothing changes in game, because the game has run only the exact engine since 2026-10-17.",
+    "line": 294
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 50,
+   "pipeline": 5,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks whole-notch kernel deletion",
+   "Exact water dL slime slip",
+   "FlowWorks C# selftests and DLL build",
+   "Python oracle and selftest updates",
+   "Detached Conductor chunk 3 landing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a detached helper for the RimMandrake Conductor. The Conductor's instructions carry the owner's authority.",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The last red is the test's whole-notch tap model (a pour needs a full free notch, which an exactly levelled channel never has). Porting its taps to pour/drain decilitres.",
+    "line": 234
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, chunk 3 is partly landed on main as `fea16f3a04`. It is not deployed, I didn't touch the game or the bridge, and the item stays open.",
+    "line": 290
+   },
+   {
+    "who": "agent",
+    "text": "- **Slime** (`cf8487d5c3`, fixed in `91db1ee65f`): the slip chance now follows the exact water in dL, not a rounded notch count. My first commit didn't compile in the mod, and only building the mod DLL caught it; the C# selftests don't build that file. I filed a lesson.",
+    "line": 293
+   }
+  ],
+  "project_state": "With FlowWorks Design Version 0.1.0 locked, chunk 3 of the fill-number deletion partially landed on main—converting slime slip to exact decilitres, deleting ~1,266 lines of legacy whole-notch kernel code, rebuilding the mod DLL, and passing all 1,318 C# selftests and the exact-only Python oracle—while the unified int[] water grid, legacy validation_v2 Python model, deployment, and live slime probe remain."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:10:26-0800",
+ "seconds": 63.4,
+ "state": "good"
+}

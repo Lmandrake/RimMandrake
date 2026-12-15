@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-0348-09c7679e",
+ "record_path": "conversations/2026-11-14-0348-09c7679e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:17:37-0800",
+   "seconds": 81.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c71ff347fe8731baf93c77b0b1e64151c37f6375a548ff8e7e77ca39d1a2e801",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Fixed the runner's settings table (6 fields). Publishing; the refill-off run continues.\", \"line\": 241},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The modcheck run hit a harness error (its bridge client was never opened); checking runner.py.\", \"line\": 103},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The refill-off run confirms the theory: with refill off, the six per-cell rows (channels, recession, budget ×2, every-cell oracle) all PASS. Waiting for it to finish.\", \"line\": 248}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Fire-hawk live validation and timing\",\n  \"FlowWorks live validation runs\",\n  \"Pond refill test-harness fixes\",\n  \"Pulse-proof P2 exact-engine recheck\",\n  \"Modcheck runner bridge error fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 51\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Round-trip timing can't resolve it (frame wait ~46 ms swamps the work; difference −1 ms). Adding a Stopwatch reading to the probe for a real number.\", \"line\": 122},\n  {\"who\": \"agent\", \"text\": \"The refill-off run confirms the theory: with refill off, the six per-cell rows (channels, recession, budget ×2, every-cell oracle) all PASS. Waiting for it to finish.\", \"line\": 248},\n  {\"who\": \"agent\", \"text\": \"All work is done and pushed by 20:40 PST, well before the 22:20 deadline.\", \"line\": 373}\n ],\n \"project_state\": \"Fire-hawk state-read validation and P2 pulse-proof checks all pass, FlowWorks live validation stands at 58 pass, 2 fail, and 3 unmeasured with E8 and E9 left to debug, and the game is paused cleanly on the evening showing save ahead of the owner's return.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "470476e74f8a5216adc4b6573016cf7b9ba1986d05c9aff87fd4714a932d37d6",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Fixed the runner's settings table (6 fields). Publishing; the refill-off run continues.",
+    "line": 241
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The modcheck run hit a harness error (its bridge client was never opened); checking runner.py.",
+    "line": 103
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The refill-off run confirms the theory: with refill off, the six per-cell rows (channels, recession, budget ×2, every-cell oracle) all PASS. Waiting for it to finish.",
+    "line": 248
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 70,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fire-hawk live validation and timing",
+   "FlowWorks live validation runs",
+   "Pond refill test-harness fixes",
+   "Pulse-proof P2 exact-engine recheck",
+   "Modcheck runner bridge error fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 51
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Round-trip timing can't resolve it (frame wait ~46 ms swamps the work; difference −1 ms). Adding a Stopwatch reading to the probe for a real number.",
+    "line": 122
+   },
+   {
+    "who": "agent",
+    "text": "The refill-off run confirms the theory: with refill off, the six per-cell rows (channels, recession, budget ×2, every-cell oracle) all PASS. Waiting for it to finish.",
+    "line": 248
+   },
+   {
+    "who": "agent",
+    "text": "All work is done and pushed by 20:40 PST, well before the 22:20 deadline.",
+    "line": 373
+   }
+  ],
+  "project_state": "Fire-hawk state-read validation and P2 pulse-proof checks all pass, FlowWorks live validation stands at 58 pass, 2 fail, and 3 unmeasured with E8 and E9 left to debug, and the game is paused cleanly on the evening showing save ahead of the owner's return."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:17:37-0800",
+ "seconds": 81.1,
+ "state": "good"
+}

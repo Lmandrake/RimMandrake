@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-2320-76b51b94",
+ "record_path": "conversations/2026-11-13-2320-76b51b94.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:09:23-0800",
+   "seconds": 88.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "811fa716f690b79f52683262efe1ebb6733573d427cd590fdbfc1333a115ae66",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"After three cycles, Conductor is brought in (Fable 5.2 class reasoner) to make a decision on what to do. When the user is next available, they are informed and the decision is confirmed or changes made. Conductor may choose any of the options you offered, or yet more creative ones\", \"line\": 200},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Mandrake, round six deployed everything from your look and captured it. I looked at the captures myself: part of it is right, but shallow water is not, so a second pass is running. Do not take the water look as fixed yet.\", \"line\": 1803},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"WTF is that Thrumbo creature?! We shouldn't have anything called a Thrumbo in the game anymore, and that is a HIDEOUS image. I don't even know what it is!\", \"line\": 1316},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Correct. The settings you changed fixed the walking around problem.\", \"line\": 1142}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 25,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Retiring Relentless, Artisan, and Whittle loops\",\n  \"Maturation pipeline rulings and 0.1.0 locks\",\n  \"FlowWorks water, pit, and dig fixes\",\n  \"Live evening walkthrough and visual defects\",\n  \"Knockback mass tuning and Thrumbo removal\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Colonists still can't walk around a pit properly. It's really strange. I just took two in-game screenshots.\",\n  \"line\": 957\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"I want to ensure right now that the old Relentless per-ticket work will NOT come back on, nor will the Artisan or Whittle loops. Please don't just \\\"pause\\\" things there, stop those processes such that there's nothing to resume, fully documented of course.\", \"line\": 163},\n  {\"who\": \"user\", \"text\": \"Bubbles are centered on vent itself, yes. They are too large and too transparent. It should be bubbling water, not faint ghost bubbles rising up. No, the vent does not appear to be under water. The blue seems to fade away, and the vent looks on top of the water. But you could see that for yourself.\", \"line\": 1186},\n  {\"who\": \"agent\", \"text\": \"You are right, and I should have caught it. I looked at this same pit's capture earlier tonight and reported the vent as \\\"a dark hole under the water\\\". The brown halo where the blue fades out was plainly in that image, and I passed it.\", \"line\": 1194}\n ],\n \"project_state\": \"The old Relentless, Artisan, and Whittle agent loops are permanently retired and monitored, the core mods are locked at 0.1.0 under the new maturation pipeline, and FlowWorks, Explosive Knockback, and Pyrelands are undergoing intensive live in-game build-and-visual-verification passes with shallow-water rendering still in a second fix cycle.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6a571dc942184a33de07e1b05ea02c4aad272b83b41c87e1d2f0f35b723cd988",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "After three cycles, Conductor is brought in (Fable 5.2 class reasoner) to make a decision on what to do. When the user is next available, they are informed and the decision is confirmed or changes made. Conductor may choose any of the options you offered, or yet more creative ones",
+    "line": 200
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Mandrake, round six deployed everything from your look and captured it. I looked at the captures myself: part of it is right, but shallow water is not, so a second pass is running. Do not take the water look as fixed yet.",
+    "line": 1803
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "WTF is that Thrumbo creature?! We shouldn't have anything called a Thrumbo in the game anymore, and that is a HIDEOUS image. I don't even know what it is!",
+    "line": 1316
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Correct. The settings you changed fixed the walking around problem.",
+    "line": 1142
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 25,
+   "testing_and_debugging": 30,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Retiring Relentless, Artisan, and Whittle loops",
+   "Maturation pipeline rulings and 0.1.0 locks",
+   "FlowWorks water, pit, and dig fixes",
+   "Live evening walkthrough and visual defects",
+   "Knockback mass tuning and Thrumbo removal"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Colonists still can't walk around a pit properly. It's really strange. I just took two in-game screenshots.",
+   "line": 957
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I want to ensure right now that the old Relentless per-ticket work will NOT come back on, nor will the Artisan or Whittle loops. Please don't just \"pause\" things there, stop those processes such that there's nothing to resume, fully documented of course.",
+    "line": 163
+   },
+   {
+    "who": "user",
+    "text": "Bubbles are centered on vent itself, yes. They are too large and too transparent. It should be bubbling water, not faint ghost bubbles rising up. No, the vent does not appear to be under water. The blue seems to fade away, and the vent looks on top of the water. But you could see that for yourself.",
+    "line": 1186
+   },
+   {
+    "who": "agent",
+    "text": "You are right, and I should have caught it. I looked at this same pit's capture earlier tonight and reported the vent as \"a dark hole under the water\". The brown halo where the blue fades out was plainly in that image, and I passed it.",
+    "line": 1194
+   }
+  ],
+  "project_state": "The old Relentless, Artisan, and Whittle agent loops are permanently retired and monitored, the core mods are locked at 0.1.0 under the new maturation pipeline, and FlowWorks, Explosive Knockback, and Pyrelands are undergoing intensive live in-game build-and-visual-verification passes with shallow-water rendering still in a second fix cycle."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:09:23-0800",
+ "seconds": 88.5,
+ "state": "good"
+}

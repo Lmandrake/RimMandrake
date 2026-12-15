@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-0705-887aced5",
+ "record_path": "conversations/2026-11-14-0705-887aced5.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:20:22-0800",
+   "seconds": 63.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0749954297e63ddeff357ed5f2a9055d9af1c27412b04db45707494dffa0fe5a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The game's abstract Mass read already multiplies by body size, so my first fix counted it twice. Correcting that.\", \"line\": 189},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Round 6 is done. FlowWorks and the Knockback proof build are live; four of the six capture groups still have looks the owner will likely reject.\", \"line\": 223},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Knockback 6/6 PASS. Landing the fix.\", \"line\": 203}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks liquid-look visual verification\",\n  \"live game deployment and captures\",\n  \"Explosive Knockback mass-picker bug fixes\",\n  \"dig-reset live ratio check\",\n  \"detached round 6 showing update\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The owner is AWAY (said so ~10:12 PM PST)\",\n  \"line\": 15\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"The game's abstract Mass read already multiplies by body size, so my first fix counted it twice. Correcting that.\", \"line\": 189},\n  {\"who\": \"agent\", \"text\": \"Knockback 6/6 PASS. Landing the fix.\", \"line\": 203},\n  {\"who\": \"agent\", \"text\": \"Round 6 is done. FlowWorks and the Knockback proof build are live; four of the six capture groups still have looks the owner will likely reject.\", \"line\": 223}\n ],\n \"project_state\": \"FlowWorks and the Explosive Knockback proof build are live with dig-reset and Knockback mass checks passing (6/6 after fixing animal mass selection), while four of six FlowWorks liquid-look capture groups still fail visual review and two dry scratch pits showed unexplained water behavior.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "116378eb576ef1e0130a344fee62104f01981c21b14a5b7002691744c898bf25",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The game's abstract Mass read already multiplies by body size, so my first fix counted it twice. Correcting that.",
+    "line": 189
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Round 6 is done. FlowWorks and the Knockback proof build are live; four of the six capture groups still have looks the owner will likely reject.",
+    "line": 223
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Knockback 6/6 PASS. Landing the fix.",
+    "line": 203
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 75,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks liquid-look visual verification",
+   "live game deployment and captures",
+   "Explosive Knockback mass-picker bug fixes",
+   "dig-reset live ratio check",
+   "detached round 6 showing update"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The owner is AWAY (said so ~10:12 PM PST)",
+   "line": 15
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The game's abstract Mass read already multiplies by body size, so my first fix counted it twice. Correcting that.",
+    "line": 189
+   },
+   {
+    "who": "agent",
+    "text": "Knockback 6/6 PASS. Landing the fix.",
+    "line": 203
+   },
+   {
+    "who": "agent",
+    "text": "Round 6 is done. FlowWorks and the Knockback proof build are live; four of the six capture groups still have looks the owner will likely reject.",
+    "line": 223
+   }
+  ],
+  "project_state": "FlowWorks and the Explosive Knockback proof build are live with dig-reset and Knockback mass checks passing (6/6 after fixing animal mass selection), while four of six FlowWorks liquid-look capture groups still fail visual review and two dry scratch pits showed unexplained water behavior."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:20:22-0800",
+ "seconds": 63.3,
+ "state": "good"
+}

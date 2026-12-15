@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-0046-4fdcca7a",
+ "record_path": "conversations/2026-11-14-0046-4fdcca7a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:12:53-0800",
+   "seconds": 80.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "34fcee0db8ffc3034e8ca24dd6b0241b423531395d8f4ae11dc5cdb39c9f24cf",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"It took four restarts instead of one, because three things only showed up live: a missing framework mod, a stale bridge companion, and the Knockback scenes needing their special test build.\", \"line\": 706},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"All six scenes come back INVALID: the scene couldn't generate a colonist weighing 64–76 kg. Reading that gate.\", \"line\": 503},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Knockback:** 6 of 6 new scenes passed, plus 7 of 7 older ones. A plain test confirms damage 25 / 50 / 100 pushes 2 / 4 / 6 squares. The first run was 6 of 6 invalid: the test expected colonists to weigh 64–76 kg but they weigh 49–61. I fixed the test (`92fe261f36`).\", \"line\": 714}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Bundled mod deploy and live testing\",\n  \"FlowWorks liquid checks and water regression\",\n  \"Explosive Knockback mass and blast scenes\",\n  \"Pyrelands fire-hawk state checks\",\n  \"Staging showing saves for owner\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PROVE_UNDER_LIQUID_LAW_LIVE.det (your cwd).\",\n  \"line\": 74\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Every pit reads Water 0.00 m, though the save had 1–4 m. Checking the load log for a FlowWorks save-format break.\",\n   \"line\": 263\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The matrix reads right: thrumbos unmoved, colonists east, a rat thrown north. But the giant Rot mushrooms bury the muffalos that landed south. Clearing plants around the lanes and re-saving.\",\n   \"line\": 535\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, two showing saves are ready and the game is up, paused on the first one. Two things broke: a fire-hawk letter that never fired, and old saves losing their pit water.\",\n   \"line\": 704\n  }\n ],\n \"project_state\": \"Four RimWorld mod feature groups (FlowWorks liquid-look, pit furniture, Explosive Knockback mass and blast power, and Pyrelands fire-hawk) were deployed on a 22-mod test list and checked live with two paused showing saves staged for owner review, while an old-save pit-water loss regression and an unfired fire-hawk first-sighting letter remain broken.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "746395007fca9eb656a7427021aefdf216401e49ec15f29af7f7749cd3907b22",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "It took four restarts instead of one, because three things only showed up live: a missing framework mod, a stale bridge companion, and the Knockback scenes needing their special test build.",
+    "line": 706
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "All six scenes come back INVALID: the scene couldn't generate a colonist weighing 64–76 kg. Reading that gate.",
+    "line": 503
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Knockback:** 6 of 6 new scenes passed, plus 7 of 7 older ones. A plain test confirms damage 25 / 50 / 100 pushes 2 / 4 / 6 squares. The first run was 6 of 6 invalid: the test expected colonists to weigh 64–76 kg but they weigh 49–61. I fixed the test (`92fe261f36`).",
+    "line": 714
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 60,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Bundled mod deploy and live testing",
+   "FlowWorks liquid checks and water regression",
+   "Explosive Knockback mass and blast scenes",
+   "Pyrelands fire-hawk state checks",
+   "Staging showing saves for owner"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_PROVE_UNDER_LIQUID_LAW_LIVE.det (your cwd).",
+   "line": 74
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Every pit reads Water 0.00 m, though the save had 1–4 m. Checking the load log for a FlowWorks save-format break.",
+    "line": 263
+   },
+   {
+    "who": "agent",
+    "text": "The matrix reads right: thrumbos unmoved, colonists east, a rat thrown north. But the giant Rot mushrooms bury the muffalos that landed south. Clearing plants around the lanes and re-saving.",
+    "line": 535
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, two showing saves are ready and the game is up, paused on the first one. Two things broke: a fire-hawk letter that never fired, and old saves losing their pit water.",
+    "line": 704
+   }
+  ],
+  "project_state": "Four RimWorld mod feature groups (FlowWorks liquid-look, pit furniture, Explosive Knockback mass and blast power, and Pyrelands fire-hawk) were deployed on a 22-mod test list and checked live with two paused showing saves staged for owner review, while an old-save pit-water loss regression and an unfired fire-hawk first-sighting letter remain broken."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:12:53-0800",
+ "seconds": 80.5,
+ "state": "good"
+}

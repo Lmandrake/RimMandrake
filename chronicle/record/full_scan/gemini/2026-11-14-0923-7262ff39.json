@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-0923-7262ff39",
+ "record_path": "conversations/2026-11-14-0923-7262ff39.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T08:23:01-0800",
+   "seconds": 48.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0fe33d0d5c09de5d7d2f8615c80cbe44a385644b85c7ff80ad5f3e135b3014b5",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Status: still no source for the tan puffs. I'll build a small instrument that lists the live flecks by name near a cell, and ship it with the cycle-2 fixes.\",\n   \"line\": 144\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"EH built and its selftests pass [measured: ventcol 55 cases ok, ENVHAZARDS FUZZ PASS]. Publishing, then restarting to deploy the composed Biomes mod.\",\n   \"line\": 274\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"winbuild built FlowWorks instead of EnvironmentalHazards. Checking what it matched.\",\n   \"line\": 267\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Two cycles were enough: in round 8 every capture group reads right, so I didn't use the third cycle. The cause of the self-filling pits is found and is designed behaviour, not a bug.\",\n   \"line\": 341\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 30,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"submerged water look visual verification\",\n  \"drowned geyser ash puff debugging\",\n  \"FlowWorks froth and plume fixes\",\n  \"Baroque Biomes vapour column fix\",\n  \"self-filling marsh pit investigation\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"# Water look round 7: RESUME after a network outage (Conductor, 2026-11-14 01:30 AM PST)\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Status: still no source for the tan puffs. I'll build a small instrument that lists the live flecks by name near a cell, and ship it with the cycle-2 fixes.\",\n   \"line\": 144\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Zero dust puffs at G2 now [measured: only 1587 bubbles and 36 froth rings in 900 ticks]. Capturing round 8.\",\n   \"line\": 288\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Two cycles were enough: in round 8 every capture group reads right, so I didn't use the third cycle. The cause of the self-filling pits is found and is designed behaviour, not a bug.\",\n   \"line\": 341\n  }\n ],\n \"project_state\": \"The FlowWorks and Baroque Biomes submerged-water visual polish passes all round-8 capture checks with all selftests green and the game paused on the showing save, leaving only the untested green move ring and an owner decision on hiding icons at surface level.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bff78e7cf447f671a54c5d4cbb9ab438add94bbc6a179e6beae1cf3e14e48e96",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Status: still no source for the tan puffs. I'll build a small instrument that lists the live flecks by name near a cell, and ship it with the cycle-2 fixes.",
+    "line": 144
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "EH built and its selftests pass [measured: ventcol 55 cases ok, ENVHAZARDS FUZZ PASS]. Publishing, then restarting to deploy the composed Biomes mod.",
+    "line": 274
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "winbuild built FlowWorks instead of EnvironmentalHazards. Checking what it matched.",
+    "line": 267
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Two cycles were enough: in round 8 every capture group reads right, so I didn't use the third cycle. The cause of the self-filling pits is found and is designed behaviour, not a bug.",
+    "line": 341
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 55,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "submerged water look visual verification",
+   "drowned geyser ash puff debugging",
+   "FlowWorks froth and plume fixes",
+   "Baroque Biomes vapour column fix",
+   "self-filling marsh pit investigation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "# Water look round 7: RESUME after a network outage (Conductor, 2026-11-14 01:30 AM PST)",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Status: still no source for the tan puffs. I'll build a small instrument that lists the live flecks by name near a cell, and ship it with the cycle-2 fixes.",
+    "line": 144
+   },
+   {
+    "who": "agent",
+    "text": "Zero dust puffs at G2 now [measured: only 1587 bubbles and 36 froth rings in 900 ticks]. Capturing round 8.",
+    "line": 288
+   },
+   {
+    "who": "agent",
+    "text": "Two cycles were enough: in round 8 every capture group reads right, so I didn't use the third cycle. The cause of the self-filling pits is found and is designed behaviour, not a bug.",
+    "line": 341
+   }
+  ],
+  "project_state": "The FlowWorks and Baroque Biomes submerged-water visual polish passes all round-8 capture checks with all selftests green and the game paused on the showing save, leaving only the untested green move ring and an owner decision on hiding icons at surface level."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T08:23:01-0800",
+ "seconds": 48.9,
+ "state": "good"
+}
