@@ -1878,6 +1878,10 @@ def converge_mod(mod, fx, clone=None):
         why = _hold_refusal(mod)
         if why:
             return blocked(why)
+        if any(r.get("head") != "self_check" for r in open_):
+            stopped = _stopped_reviewer(mod)
+            if stopped:
+                return blocked(stopped)
         rnd = len(rounds) + 1
         fx.status(mod, "running", "converge round %d: author fixing %d records" % (rnd, len(open_)))
         before = proposal_entries(lambda n: fx.head_text(clone, out_rel + n))

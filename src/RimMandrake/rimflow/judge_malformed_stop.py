@@ -136,7 +136,7 @@ def _flat(text, n=None):
 def alert_text(rec):
     """-> the words of the NEEDS CONDUCTOR line (the prefix `NEEDS CONDUCTOR (judge malformed): ` is written by the log's writer)."""
     a = list(rec.get("answers") or [])
-    answers = " ".join("Answer %d: %r." % (i, _flat(x, ANSWER_CHARS)) for i, x in enumerate(a, 1)) or "No answer text kept."
+    answers = " ".join("Answer %d: %r." % (i, x[:ANSWER_CHARS]) for i, x in enumerate(a, 1)) or "No answer text kept."
     return ("stop %s: the %s judge (model %s) of %s on %s answered MALFORMED twice, which is a harness fault, never the mod's. "
             "Every further %s look of it on that check is refused until you lift the stop: %s. The form's fault: %s. %s"
             % (rec["id"], rec["kind"], rec.get("model") or "unknown", rec["mod"], ",".join(rec.get("checks") or ()) or "-",
@@ -162,7 +162,7 @@ def record(kind, mod, checks, model, answers, fault, *, scene=None, now=None, ne
         seed = "%s|%s|%s|%s|%r" % (mod, kind, scene, ",".join(checks), now)
         rec = {"event": "stop", "id": "JMS-%s-%s-%s" % (mod, kind, hashlib.sha256(seed.encode()).hexdigest()[:6]),
                "mod": mod, "kind": kind, "scene": scene, "checks": checks, "model": model, "at": now,
-               "answers": [_flat(a, ANSWER_CHARS) for a in list(answers or ())[:2]], "fault": _flat(fault, 600)}
+               "answers": [str(a or "")[:ANSWER_CHARS] for a in list(answers or ())[:2]], "fault": _flat(fault, 600)}
         _append(rec, store)
     try:
         (need or _conductor_need)(alert_text(rec), now)

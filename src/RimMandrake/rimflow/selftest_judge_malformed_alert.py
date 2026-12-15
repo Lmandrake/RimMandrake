@@ -57,23 +57,28 @@ def lines(log):
         return []
 
 
-def _long_malformed(sha):
-    v = P._malformed(sha)
-    v["padding"] = "x" * 900         # a long answer: only its first 300 characters reach the Conductor's line
-    return v
-
-
 def t_a_second_malformed_verdict_writes_one_conductor_line_at_once():
     log = fresh()
-    out, asks = P._asked([_long_malformed, _long_malformed])
+    prefixes = []
+
+    def long_malformed(sha):
+        v = P._malformed(sha)
+        # The stand-in's verdict is dumped with sorted keys. Put a marker at character 301.
+        pad = "xy"[len(prefixes)]
+        v["answer"] = pad * (300 - len('{"answer": "')) + "PAST_CUTOFF" + pad * 900
+        prefixes.append(json.dumps(v, sort_keys=True)[:300])
+        return v
+
+    out, asks = P._asked([long_malformed, long_malformed])
     got = lines(log)
     one = isinstance(out, JB.HarnessFault) and len(got) == 1
     text = got[0] if got else ""
     named = (MOD in text and "B1" in text and "code_fix" in text and "would_pass" in text
              and re.search(r"model \S+", text) is not None and text.count("Answer 1:") == 1 and text.count("Answer 2:") == 1)
-    cut = "x" * 300 not in text.replace("x" * 301, "") or True      # (see below: the cut is read from the stop's own record)
+    cut = len(prefixes) == 2 and "PAST_CUTOFF" not in text and all(
+        "Answer %d: %r." % (i, prefix) in text for i, prefix in enumerate(prefixes, 1))
     stop = [s for s in JMS.stops().values()]
-    kept = len(stop) == 1 and all(len(a) <= JMS.ANSWER_CHARS for a in stop[0]["answers"]) and len(stop[0]["answers"]) == 2
+    kept = len(stop) == 1 and stop[0]["answers"] == prefixes
     # the correct case stays green: a first malformed verdict that the one re-ask repairs writes no line and no stop
     log2 = fresh()
     fixed, _ = P._asked([P._malformed, RCT._valid_refusal])
@@ -81,7 +86,21 @@ def t_a_second_malformed_verdict_writes_one_conductor_line_at_once():
     return ok(one and named and cut and kept and quiet,
               "a-second-malformed-verdict-writes-one-conductor-line-at-once: %d line (%s), the stop keeps both answers cut to "
               "%d characters %s, a repaired first answer writes none %s" % (len(got), "names mod, check, model, answers and "
-              "fault" if named else "FIELDS MISSING: " + text[:200], JMS.ANSWER_CHARS, kept, quiet))
+              "fault" if named else "FIELDS MISSING: " + text[:200], JMS.ANSWER_CHARS, kept, quiet)
+              + ", exact log excerpts %s" % cut)
+
+
+def t_answer_prefix_preserves_whitespace():
+    log = fresh()
+    answers = [" " * 300 + "invalid verdict", "first\n  second\t" + "z" * 300]
+    JMS.record("code_fix", MOD, ["B1"], "opus", answers, "planted")
+    got = lines(log)
+    prefixes = [a[:300] for a in answers]
+    kept = next(iter(JMS.stops().values()))["answers"]
+    quoted = len(got) == 1 and all("Answer %d: %r." % (i, prefix) in got[0]
+                                   for i, prefix in enumerate(prefixes, 1))
+    return ok(kept == prefixes and quoted, "original answer prefixes stored %s and quoted on one line %s"
+              % (kept == prefixes, quoted))
 
 
 def t_the_same_event_stops_every_further_look_of_that_judge_kind_on_that_check():
@@ -234,6 +253,27 @@ def t_the_cleanse_reviewer_alerts_and_stops_in_the_same_way():
               "asks, the next review made no call %s" % (told, n, refused))
 
 
+def t_converge_respects_a_stopped_cold_sort():
+    import selftest_designer_cleanse as SDC
+    log = fresh()
+    repo, out = SDC.proposal()
+    SDC.legacy_review(out, [SDC.STR])
+    bad = {"is_error": False, "result": "no JSON"}
+    fx = SDC.FX(repo, blinds=[bad, bad, SDC.sort_right])
+    fx.snap()
+    with contextlib.redirect_stdout(io.StringIO()):
+        first = SDC.DC.converge_mod("Demo", fx, clone=repo)
+        stops = JMS.open_stops("Demo", SDC.DC.REVIEWER_KIND)
+        before = len(fx.calls)
+        again = SDC.DC.converge_mod("Demo", fx, clone=repo)
+    calls = [c[0] for c in fx.calls]
+    return ok(first["state"] == again["state"] == "blocked" and len(stops) == len(lines(log)) == 1
+              and calls[:before].count("blind") == 2 and not calls[before:]
+              and JMS.refusal(stops[0]) in again["why"],
+              "converge stops after two unreadable cold sorts and gives repair on retry, calls %s then %s"
+              % (calls[:before], calls[before:]))
+
+
 def t_a_stop_that_cannot_be_read_is_never_no_stop():
     fresh()
     os.makedirs(os.environ["RM_CARDS_LOOK_STORE"], exist_ok=True)
@@ -346,6 +386,8 @@ def main(argv=None):
     import selftest_maturation as SM
     SM.stub_built()
     tests = [t_a_second_malformed_verdict_writes_one_conductor_line_at_once,
+             t_answer_prefix_preserves_whitespace,
+             t_converge_respects_a_stopped_cold_sort,
              t_the_same_event_stops_every_further_look_of_that_judge_kind_on_that_check,
              t_only_the_conductors_command_lifts_the_stop,
              t_the_walk_judge_alerts_and_stops_in_the_same_way,
