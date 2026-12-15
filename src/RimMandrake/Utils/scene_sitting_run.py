@@ -16,6 +16,11 @@ import subprocess
 import sys
 import time
 
+# Danger guarded: a hung game or bridge would block the whole manifest for ever. Each limit is over 10 times the longest measured run:
+# a scene 1263 s (Pyrelands, 2026-12-14), a fixture reload 20 s, a game launch 79 s.
+SCENE_LIMIT_S = 14400
+SHORT_LIMIT_S = 900
+
 CS = 'src/RimMandrake/FlowWorks/northstar/concept_scenes.py'
 EP = 'src/RimMandrake/FlowWorks/northstar/extension_proof.py'
 NS = 'src/RimMandrake/FlowWorks/northstar/'
@@ -153,7 +158,7 @@ def main():
     a = ap.parse_args()
     rows = MANIFEST[a.mod]
     shots = a.shots or 'D:\\ClaudeWork\\rimmandrake\\showings\\scene_sitting_%s_20261214' % a.mod
-    shots_wsl = subprocess.run(['wslpath', '-u', shots], capture_output=True, text=True).stdout.strip()
+    shots_wsl = subprocess.run(['wslpath', '-u', shots], capture_output=True, text=True, timeout=SHORT_LIMIT_S).stdout.strip()
     os.makedirs(shots_wsl + '/logs', exist_ok=True)
     only = [x for x in a.only.split(',') if x]
     order = []
@@ -171,7 +176,7 @@ def main():
         for t in range(1, a.tries + 1):
             if a.mod in PRE:                          # the pipeline's own route: reload the registered site fixture before each chain
                 t1 = time.time()
-                q = subprocess.run(PRE[a.mod], capture_output=True, text=True, encoding='utf-8', errors='replace')
+                q = subprocess.run(PRE[a.mod], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=SHORT_LIMIT_S)
                 open('%s/logs/%s_reload_try%d.log' % (shots_wsl, sid, t), 'w', encoding='utf-8').write(q.stdout + '\n--- stderr\n' + q.stderr)
                 open(shots_wsl + '/reloads.jsonl', 'a').write(json.dumps({'scene': sid, 'try': t, 'rc': q.returncode, 'wall_s': round(time.time() - t1, 1), 'at': time.strftime('%H:%M:%S')}) + '\n')
                 print('  reload of the site fixture for %s: rc %s %.0fs' % (sid, q.returncode, time.time() - t1), flush=True)
@@ -183,18 +188,18 @@ def main():
                 cmd += ['--hold-at-end']
             cmd += ['--', script] + args2
             t0 = time.time()
-            p = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace')
+            p = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=SCENE_LIMIT_S)
             log = '%s/logs/%s_try%d.log' % (shots_wsl, sid, t)
             open(log, 'w', encoding='utf-8').write('CMD: %s\n--- rc %s, %.1fs\n%s\n--- stderr\n%s' % (' '.join(cmd), p.returncode, time.time() - t0, p.stdout, p.stderr))
             last = [l for l in p.stdout.splitlines() if l.startswith('{"name"')]
             if not last:
                 alive = subprocess.run(['python.exe', 'src/RimMandrake/Utils/rimbridge_client.py', '--call', 'rimbridge/get_bridge_status', '--yes-i-know-this-is-live'],
-                                       capture_output=True, text=True).returncode == 0
+                                       capture_output=True, text=True, timeout=SHORT_LIMIT_S).returncode == 0
                 if not alive:                      # a dead game is not the scene's fault: start it again (same list), the try is not spent
                     print('  game not answering after %s: relaunching' % sid, flush=True)
-                    subprocess.run(['python3', 'src/RimMandrake/Utils/game_instance.py', 'launch', '--wait', os.environ.get('RM_SITTING_GAME', 'Steve2')])
+                    subprocess.run(['python3', 'src/RimMandrake/Utils/game_instance.py', 'launch', '--wait', os.environ.get('RM_SITTING_GAME', 'Steve2')], timeout=SHORT_LIMIT_S)
             row = json.loads(last[-1]) if last else {}
-            print('%-45s try %d rc %s triggered %s wall %s err %s' % (sid, t, p.returncode, row.get('triggered'), row.get('wall_s'), (row.get('error') or '')[:100]), flush=True)
+            print('%-45s try %d rc %s triggered %s wall %s err %s' % (sid, t, p.returncode, row.get('triggered'), row.get('wall_s'), (row.get('error') or '')[:100]), flush=True)  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
             if row.get('triggered'):
                 break
 

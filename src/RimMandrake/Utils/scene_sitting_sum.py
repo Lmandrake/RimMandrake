@@ -32,13 +32,13 @@ def claims_of(sid, script):
         if isinstance(d, dict):
             if isinstance(d.get('rows'), list):             # a concept scene or a proof with rows
                 for x in d['rows']:
-                    out.append((x.get('id') or x.get('name'), x.get('status') or x.get('verdict'), x.get('kind') or x.get('class') or '', str(x.get('detail', ''))[:200]))
+                    out.append((x.get('id') or x.get('name'), x.get('status') or x.get('verdict'), x.get('kind') or x.get('class') or '', str(x.get('detail', ''))[:200]))  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
             for c in d.get('components') or []:               # the northstar driver (Pyrelands): its chains; a chain not run is skipped#n
                 if c.get('chain') and not str(c.get('name', '')).startswith('skipped'):
-                    out.append((c['chain'] + '.' + c['name'], c.get('verdict'), '', str(c.get('evidenceFull') or '')[:240]))
+                    out.append((c['chain'] + '.' + c['name'], c.get('verdict'), '', str(c.get('evidenceFull') or '')[:240]))  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
             for ch in d.get('chains') or []:                # a modcheck chain
                 for c in ch.get('components') or []:
-                    out.append((ch['name'] + '.' + c['name'], c.get('verdict'), c.get('execution') or '', str(c.get('detail') or '')[:200]))
+                    out.append((ch['name'] + '.' + c['name'], c.get('verdict'), c.get('execution') or '', str(c.get('detail') or '')[:200]))  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
     return out
 
 

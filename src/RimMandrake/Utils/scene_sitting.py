@@ -88,30 +88,30 @@ def main():
                 note = aim.before_clock(lambda tool, **kw: orig(self, tool, kw, check=False))
                 h['camera'] = note if note else 'aim: no jump (%s)' % ('no site cells seen' if not aim.cells and not aim.prior else 'already on site')
             except Exception as ex:  # noqa: BLE001
-                h['camera_error'] = repr(ex)[:200]
+                h['camera_error'] = repr(ex)[:200]  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
             if a.aim:
                 try:
                     ax, az = [int(v) for v in a.aim.split(',')]
                     orig(self, 'rimworld/jump_camera_to_cell', {'x': ax, 'z': az}, check=False)
                     h['camera'] = 'camera on %d,%d (--aim)' % (ax, az)
                 except Exception as ex:  # noqa: BLE001
-                    h['aim_error'] = repr(ex)[:200]
+                    h['aim_error'] = repr(ex)[:200]  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
             for name, args in (('pause', ('rimworld/pause_game', {})), ('clear_ui', ('jawa/clear_ui', {}))):
                 try:
                     orig(self, *args, check=False)
                 except Exception as ex:  # noqa: BLE001
-                    h[name + '_error'] = repr(ex)[:200]
+                    h[name + '_error'] = repr(ex)[:200]  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
             try:
                 r = orig(self, 'rimworld/take_screenshot', {'fileName': a.name, 'suppressMessage': True}, check=False)
                 d = rb._reply_dict(r)[0] if hasattr(rb, '_reply_dict') else r
                 p = (d or {}).get('path') if isinstance(d, dict) else None
-                h['shot_reply'] = {k: d.get(k) for k in ('success', 'path', 'message')} if isinstance(d, dict) else str(d)[:200]
+                h['shot_reply'] = {k: d.get(k) for k in ('success', 'path', 'message')} if isinstance(d, dict) else str(d)[:200]  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
                 if p and os.path.exists(p):
                     dst = os.path.join(a.shots, a.name + os.path.splitext(p)[1])
                     shutil.copy2(p, dst)
                     h['capture'] = dst
             except Exception as ex:  # noqa: BLE001
-                h['shot_error'] = repr(ex)[:300]
+                h['shot_error'] = repr(ex)[:300]  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
             try:
                 for fac in ('hostile',):
                     r = orig(self, 'jawa/list_pawns', {'faction': fac, 'limit': 200}, check=False)
@@ -121,15 +121,15 @@ def main():
                     h['hostile_kinds'] = sorted({str(x.get('kindDef') or x.get('kind') or x.get('def')) for x in ps})[:8] if ps else []
                 r = orig(self, 'jawa/time_clock', {}, check=False)
                 d = rb._reply_dict(r)[0] if hasattr(rb, '_reply_dict') else r
-                h['clock'] = {k: d.get(k) for k in list(d)[:8]} if isinstance(d, dict) else str(d)[:120]
+                h['clock'] = {k: d.get(k) for k in list(d)[:8]} if isinstance(d, dict) else str(d)[:120]  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
             except Exception as ex:  # noqa: BLE001
-                h['census_error'] = repr(ex)[:200]
+                h['census_error'] = repr(ex)[:200]  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
             try:
                 import game_paths
                 saves = game_paths.SAVES
                 before = set(os.listdir(saves))
                 r = orig(self, 'rimworld/save_game', {'saveName': a.name}, check=False)
-                h['save_reply'] = str(r)[:200]
+                h['save_reply'] = str(r)[:200]  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
                 end = time.time() + 180
                 f = a.name + '.rws'
                 while f not in os.listdir(saves) and time.time() < end:
@@ -139,7 +139,7 @@ def main():
                 h['save_bytes'] = os.path.getsize(h['save']) if h['save'] else None
                 h['new_files'] = sorted(set(os.listdir(saves)) - before)
             except Exception as ex:  # noqa: BLE001
-                h['save_error'] = repr(ex)[:300]
+                h['save_error'] = repr(ex)[:300]  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
         finally:
             st['busy'] = False
             h['cost_s'] = round(time.time() - t, 2)
@@ -189,7 +189,7 @@ def main():
     except SystemExit as e:
         st['exit'] = e.code
     except BaseException as e:  # noqa: BLE001
-        err = ''.join(traceback.format_exception_only(type(e), e)).strip()[:500]
+        err = ''.join(traceback.format_exception_only(type(e), e)).strip()[:500]  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
     if a.hold_at_end and not st['triggered'] and not a.no_hold:
         try:
             c = rb.RimBridge(*rb.resolve_endpoint())
@@ -197,7 +197,7 @@ def main():
             hold(c, 'script-end', {})
             st['hold']['note'] = 'held at the end of the script (it never advanced the clock)'
         except Exception as ex:  # noqa: BLE001
-            st['hold']['end_error'] = repr(ex)[:300]
+            st['hold']['end_error'] = repr(ex)[:300]  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
     t1 = time.time()
     wall = t1 - st['t0']
     bridge = sum(st['by_kind'].values())
@@ -208,7 +208,7 @@ def main():
            'split_s': {'load': round(st['by_kind']['load'], 1), 'clock': round(st['by_kind']['clock'], 1),
                        'bridge_other': round(st['by_kind']['other'], 1),
                        'outside_bridge': round(wall - (st.get('hold_cost') or 0.0) - bridge, 1)},
-           'calls': st['n'], 'clock_calls': st['clock_calls'], 'tool_seq': [x[0] + ('x%d' % x[1] if x[1] > 1 else '') for x in st['seq']][:150]}
+           'calls': st['n'], 'clock_calls': st['clock_calls'], 'tool_seq': [x[0] + ('x%d' % x[1] if x[1] > 1 else '') for x in st['seq']][:150]}  # cut-ok: diagnostic text in a run record; the full text is in the scene's own log
     with open(a.report, 'a', encoding='utf-8') as f:
         f.write(json.dumps(row, default=str) + '\n')
     print(json.dumps(row, default=str))
