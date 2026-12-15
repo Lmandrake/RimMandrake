@@ -673,16 +673,15 @@ now takes that end itself (`maturation_dispatch.decide_blind`, `bar_text_repair.
   A run whose context passed the holder ceiling is never ended by the tick for that; the run reloads at its next
   natural boundary.
 - **a-waiting-run-wakes-within-fifty-minutes.**
-  The wait command that a run is given for a look or a game returns at the latest 50 minutes after its start, with
+  The wait command that a run is given for a look returns at the latest 50 minutes after its start, with
   the words "still waiting" when the wait is not over.
 - **a-wait-returns-when-the-tick-waits-on-the-waiting-run.**
   The wait returns at once, with exit 5 and the tick's line, when a Dispatch tick reading taken after the wait began
   names the waiting run, and no other run, in a row's `waits_on` (the mod's row with `--mod`). A reading from before
   the wait, a row that also names another run, another mod's row, or no readable reading leaves the wait as it was.
-- **a-game-wait-is-not-owed-for-its-own-live-row.**
-  A wait for a game (`--for game`) does not return owed on that row: while a driver waits for a game, the tick's row
-  names it as the mod's live run, because its game work is owed, and that is the work it waits for a game to do.
-  The same row still ends a look wait with exit 5.
+- **a-wait-for-a-game-is-the-games-own-queue.**
+  `report_cards.py wait` no longer offers `--for game`: a free game is claimed through `game_lock.py wait`, first come
+  first served (`design/specs/2026-12-14-queued-game-wait/boundary.md`). A `--for game` is refused with exit 2.
 
 ### Spend on the card
 

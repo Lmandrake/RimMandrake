@@ -217,7 +217,7 @@ def far_claims(machine, games, purpose, seat, ident, with_owner=None, despite=No
             out.append(d)
     if not out:
         cause = (p.stderr or p.stdout or "no answer").strip().splitlines()[-1:] or ["no answer"]
-        return [dict(game=g, ok=False, code=2, line="%s: COULD NOT LOOK: %s (ssh exit %s)" % (g, cause[0][:200], p.returncode))
+        return [dict(game=g, ok=False, code=2, line="%s: COULD NOT LOOK: %s (ssh exit %s)" % (g, cause[0][:200], p.returncode))  # cut-ok: terminal display
                 for g in games]
     for g, d in zip(games, out):         # the far side answers by letter, in the order asked
         d["game"] = g
