@@ -35,6 +35,12 @@ When the evidence says a mod passes a stage, pass it: `maturation.py advance <Mo
 "<decision and evidence>"`. A gate asking for the user's word outside the six acts is a defect: repair it. Before a card,
 name the evidence that the user decides better. With none, decide and tell the user after.
 
+A program records each message that the user types (`SAID <key>` at the top of the turn; page
+`design/specs/2026-12-14-his-words-stay-open/boundary.md`). In the same reply, bind each key to its work with `rimflow said
+bind <key> [--to <item | direct line | run unit>]` (no `--to` opens a direct line marked mine), or release it with `rimflow
+said answered <key>...` or `rimflow said noted <key>... --why "<one line>"`. Launch a worker for his words with
+`detached_helper.py launch --said <key>`: the brief then carries his words, and you copy none by hand.
+
 Record each act with its provenance (`CLAUDE.md` §Owner authority on the ledger):
 - the user's words: `--owner-said`, or `--by-card` for a card answer;
 - a delegated call: `--why "delegated: <class>"`, with no `--per-ruling` (`design/RimMandrake/delegation_policy.md` §3);

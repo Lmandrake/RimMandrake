@@ -348,10 +348,12 @@ def parked(items, it, now, starter=None):
 def offer(items, ids, modset, reading=None, now=None, any_provider=False, game_pause=None):
     """-> {"offer": [ids], "mods": {mod: [ids]}, "parked": {id: why}, "blind": {id: cause}} over the open list tickets
     `ids`. A parked ticket (a block that holds, a dated wait ahead, or game work held by the one-mod rule) is not
-    offered; a ticket that is one mod's work waits for that mod's Maturation Pipeline run; a ticket whose home or game
+    offered, nor a ticket its filer owns (list_shape.filer_owns: a direct line marked mine or taken, an owed act, the
+    Conductor window's claim); a ticket that is one mod's work waits for that mod's Maturation Pipeline run; a ticket whose home or game
     pause cannot be read is not offered. A multi-provider view can ask whether an ordered ticket is otherwise ready for
     its assigned provider."""
     import list_dispatch as LD
+    import list_shape as LS
     import mod_work as MW
     reading = reading or (lambda it: MW.reading(it, modset))
     now = time.time() if now is None else now
@@ -370,7 +372,7 @@ def offer(items, ids, modset, reading=None, now=None, any_provider=False, game_p
         if it.state in CLOSED:
             continue
         starter = getattr(it, "provider", None) if any_provider else None
-        why = parked(items, it, now, starter)
+        why = LS.filer_owns(it) or parked(items, it, now, starter)    # a direct line marked mine, an owed act: no lane
         if why:
             out["parked"][i] = why
             continue

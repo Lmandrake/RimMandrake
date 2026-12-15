@@ -3698,6 +3698,17 @@ def _wake_owed():
         print("\n== OWED view did not run (%s: %s): run `rimflow queue CONDUCTOR --owed` yourself" % (type(e).__name__, e))
 
 
+def _wake_said_lines():
+    """Every entry of his words still UNBOUND, OPEN or WAITING, oldest first, with its bound work read now (said.py;
+    design/specs/2026-12-14-his-words-stay-open/boundary.md), also one that the old window never bound. It never stops
+    the wake."""
+    try:
+        import said
+        return said.wake_lines()
+    except Exception as e:                                     # noqa: BLE001 - the wake must reach its last line
+        return ["== HIS WORDS STILL OPEN: the reader did not run (%s: %s): run `rimflow said list`" % (type(e).__name__, e)]
+
+
 def _wake_idle():
     """One line: the idle assets check's last reading (idle_assets_check.wake_line), so a fresh window starts with what
     waits beside idle assets or on its act (design/specs/2026-12-05-idle-assets-wake/boundary.md). It never stops the
@@ -3743,6 +3754,7 @@ def cmd_last_reply(args):
         pid = doorbell.claude_ancestor()
         _wake_last_reply(rec, cfg, (session_file(pid) or {}).get("sessionId") if pid else None)
         _print_words(ww)
+        print("\n" + "\n".join(_wake_said_lines()))
         _wake_owed()
         _wake_idle()
         print()
@@ -4201,6 +4213,8 @@ def _compact_conductor_wake(seat, cfg, rec, args):
                 add(block, reserve)
     words_complete = not omitted
     rest_reserve = sum(len((line + "\n").encode("utf-8")) for line in summary) + account_bytes
+    for row in _wake_said_lines():               # his words still open, any window's (said.py)
+        add(row, rest_reserve)
     log_all_printed = add(log_head, rest_reserve)
     for row in log_lines:
         if not add(row, rest_reserve):
@@ -4341,6 +4355,7 @@ def cmd_wake(args):
         pid = doorbell.claude_ancestor()
         _wake_last_reply(rec, cfg, (session_file(pid) or {}).get("sessionId") if pid else None)
         _print_words(ww)
+        print("\n" + "\n".join(_wake_said_lines()))
         _wake_owed()
         _wake_idle()
         _wake_conductor(seat, cfg, rec, gen=args.gen, me=session_file(pid) if pid else None)

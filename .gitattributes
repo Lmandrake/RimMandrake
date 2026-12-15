@@ -24,3 +24,6 @@ design/concepts/*/version/in_game/early_rows.jsonl merge=union
 # Gemini worker claim ledger (gemini_worker.py): append-only unique single-line JSONL per claim event,
 # like the rimflow ledger shards; union merge avoids replay conflicts across concurrent worker slots.
 infrastructure/state/gemini_worker/claims.jsonl merge=union
+
+# His words (rimflow/said.py): append-only, one event per line; readers merge by eid.
+infrastructure/state/said/*.jsonl merge=union

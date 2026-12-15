@@ -294,14 +294,51 @@ def _split_card(ev):
     if _line_probe(ev) < model.PIPE_BUF - 256:     # prose spills to a side file; only the rest must fit
         return None, []
     ev["card"] = dict(card, questions=qs[:1])
+    parts = _by_card_parts(ev.get("byCard"), qs)
     rest = []
     for i, q in enumerate(qs[1:], 2):
         extra = {k: ev[k] for k in ("seat", "id", "byCard", "perRuling", "why", "ownerSaid", "role_unit", "ts") if k in ev}
         extra.update(event="note", text="card question %d of %d, split from the %s that stamped it (a card over one "
                      "ledger line is one event per question)" % (i, len(qs), ev.get("event")),
                      card=dict(card, questions=[q]))
+        if parts and parts[i - 1]:
+            extra["byCard"] = parts[i - 1]
         rest.append(extra)
+    if parts:       # the first event keeps its own part and every part no question took
+        ev["byCard"] = parts[0]
     return card, rest
+
+
+def _by_card_parts(by_card, qs):
+    """-> [the --by-card text of each question], or None when the text cannot be split so that each question takes
+    its own part (then every event keeps the whole text, as before). A card split over N events wrote the whole relay N
+    times, so each answer stood N times on the ledger (the Conductor's count, 2026-12-14; item
+    RIMMANDRAKE_CAPTURE_HIS_TYPED_WORDS_BY_A_PROGRAM_AT_ONCE_2). Each 'question → answer' pair goes to the question
+    whose header or words it names, or whose picked answer it relays; a pair no question takes stays on the first."""
+    if not isinstance(by_card, str) or not by_card.strip():
+        return None
+    import card_capture
+    pairs = card_capture._pairs(by_card)
+    if len(pairs) < 2:
+        return None
+    got = [[] for _ in qs]
+    for qtext, answer in pairs:
+        best, score = None, 0
+        for n, q in enumerate(qs):
+            s = 0
+            if qtext.strip() and card_capture.norm(qtext) == card_capture.norm(q.get("header")):
+                s = 100
+            elif qtext.strip():
+                s = len(card_capture._words(qtext) & card_capture._words(q.get("question", "") + " " + q.get("header", "")))
+            if s and card_capture._answer_hits(q, answer):
+                s += 10
+            if s > score:
+                best, score = n, s
+        text = ("%s → %s" % (qtext.strip(), answer.strip())) if qtext.strip() else answer.strip()
+        got[0 if best is None else best].append(text)
+    if not all(got):
+        return None
+    return ["; ".join(g) for g in got]
 
 
 CARD_FIT_FIELDS = ("his_words", "answer", "question")   # never a picked description: the brief and close gates read those
@@ -6354,6 +6391,10 @@ def main(argv=None):
         import control
         return control.main(av[1:])
     _bind_paths()
+    if av[:1] == ["said"]:      # `rimflow said ...`: his typed words and what each is bound to (said.py; page
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # design/specs/2026-12-14-his-words-stay-open)
+        import said
+        return said.main(av[1:])
     p = build_parser()
     args = p.parse_args(argv)
     if not getattr(args, "cmd", None):

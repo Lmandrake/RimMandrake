@@ -12,6 +12,9 @@ one runs. A detached run lives in its own transient systemd unit and survives th
                                          Conductor window the line is `mine`, from anywhere else it opens `open` and
                                          the lane starts it once.
                                          Page: design/specs/2026-12-05-direct-launch/boundary.md)
+  ... launch ... --said KEY            (his words of entry KEY go whole at the top of the brief, and the entry is bound to
+                                         the run's unit and item once it starts: rimflow/said.py,
+                                         design/specs/2026-12-14-his-words-stay-open/boundary.md)
   python3 src/RimMandrake/rimflow/detached_helper.py status [--all]
   python3 src/RimMandrake/rimflow/detached_helper.py finish --unit U     (the unit's ExecStopPost; never by hand)
   python3 src/RimMandrake/rimflow/detached_helper.py return --unit U [--no-publish-ledger]   (the unit's last ExecStopPost)
@@ -4866,7 +4869,44 @@ def route_hand_launch(args, env, *, model_stated=False, router_fx=None):
     return {"ok": True, "route": route}
 
 
+_SAID_LAUNCH = {}      # a launch with --said: its args, read after the launch to bind the entries (main)
+
+
 def main(argv=None):
+    """The command line. A `launch --said` that started binds each entry to the run's unit (from the launch's printed
+    lines) and its item (said.bind_launch)."""
+    _SAID_LAUNCH.clear()
+    if "--said" not in (sys.argv[1:] if argv is None else argv):
+        return _main(argv)
+    import io
+    import said as SAID
+
+    class Tee(io.TextIOBase):
+        def __init__(self, out):
+            self.out, self.buf = out, []
+
+        def write(self, s):
+            self.buf.append(s)
+            return self.out.write(s)
+
+        def flush(self):
+            self.out.flush()
+    tee, keep = Tee(sys.stdout), sys.stdout
+    sys.stdout = tee
+    try:
+        rc = _main(argv)
+    finally:
+        sys.stdout = keep
+    a = _SAID_LAUNCH.get("args")
+    if rc == 0 and a is not None and a.said:
+        try:
+            print(SAID.bind_launch(a.said, "".join(tee.buf), getattr(a, "item", None)))
+        except Exception as e:  # noqa: BLE001 - the run started; the binding is said, never lost silently
+            print("said: NOT BOUND (%s: %s); bind by hand: %s" % (type(e).__name__, e, SAID.bind_command(a.said[0])))
+    return rc
+
+
+def _main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     segments = sub.add_parser("segments", help=argparse.SUPPRESS)
@@ -4935,6 +4975,10 @@ def main(argv=None):
     a.add_argument("--next-act-owner", metavar="NAME",
                    help="the program that reads this run's LEFT OPEN: note and decides its next run (list_dispatch: the "
                         "Workshop Pipeline's two-run rule); left_open_continue.py does not continue such a run")
+    a.add_argument("--said", action="append", default=[], metavar="KEY",
+                   help="an entry of his words (rimflow said list): his words go at the top of the brief, whole, and the "
+                        "entry is bound to this run's unit and its item once it starts (said.py; page "
+                        "design/specs/2026-12-14-his-words-stay-open/boundary.md). Repeat for several")
     a.add_argument("--why-chosen", metavar="TEXT",
                    help="the reason the caller or work router chose this start, kept on the run record and written "
                         "to route_journal's why_chosen field")
@@ -4969,6 +5013,15 @@ def main(argv=None):
         if args.brief_file:
             with open(args.brief_file, encoding="utf-8") as fh:
                 brief = fh.read()
+        if args.said:       # his words, whole, at the top of the brief; an unknown key starts nothing
+            import said as SAID
+            try:
+                block, args.said = SAID.brief_block(args.said)
+            except SystemExit as e:
+                print("REFUSED: %s" % e)
+                return 2
+            brief = block + brief
+            _SAID_LAUNCH["args"] = args
         env = env_of(args)
         bad = [k for k in env if not re.match(r"^RM_[A-Z0-9_]+$", k)]
         if bad:
