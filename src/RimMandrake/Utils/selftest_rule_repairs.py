@@ -150,6 +150,25 @@ def t_a_changed_design_without_its_offline_answer_is_refused():
         rc, out = lint("offline_sim_lint.py", root)
         check(rc == 1 and "New/plan.md" in out and "scope_proposal_0.2.0.md" in out,
               "an offline heading with no yes or no, and a scope paragraph naming it with none: exit 1, both named", (rc, out))
+        scope = "design/concepts/Good/version/next_version/scope_proposal_0.2.0.md"
+        for what, plan, sc in (
+                ("a template placeholder under the heading", "# plan\n\n## offline simulation\n\n_yes or no, and why_\n",
+                 "# scope\n\nOffline simulation: yes or no, and why.\n"),
+                ("TBD with a no later in the sentence", "# plan\n\n## offline simulation\n\nTBD, there is no decision yet.\n",
+                 "# scope\n\nWithout an offline simulation we have no plan yet.\n")):
+            write(root, "design/concepts/New/plan.md", plan)
+            write(root, scope, sc)
+            git(root, "add", "-A")
+            git(root, "commit", "-q", "-m", what)
+            rc, out = lint("offline_sim_lint.py", root)
+            check(rc == 1 and "New/plan.md" in out and "scope_proposal_0.2.0.md" in out,
+                  "%s answers nothing: exit 1, both named" % what, (rc, out))
+        write(root, "design/concepts/New/plan.md", "# plan\n\n## offline simulation\n\n0.3.0 (2026-12-06): **yes, on the kernels.** Fake clock.\n")
+        write(root, scope, "# scope\n\n## Offline simulation: yes or no, and why\n\n**No.** Art only.\n\n## Other\n\nyes\n")
+        git(root, "add", "-A")
+        git(root, "commit", "-q", "-m", "answers in the forms real designs use")
+        rc, out = lint("offline_sim_lint.py", root)
+        check(rc == 0, "a dated-version-prefixed bold answer, and a heading whose section body answers: exit 0", (rc, out))
         git(root, "update-ref", "-d", "refs/remotes/origin/main")
         rc, out = lint("offline_sim_lint.py", root)
         check(rc == 3 and "COULD NOT LOOK" in out, "no base to diff against: exit 3, never a pass", (rc, out))

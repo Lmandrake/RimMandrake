@@ -25,18 +25,40 @@ import time_budget  # noqa: E402
 TOP = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 PLAN = "design/concepts/*/plan.md"
 SCOPE = "design/concepts/*/version/next_version/scope_proposal_*.md"
-ANSWER = re.compile(r"\b(yes|no)\b", re.I)
+# An answer is the first word of the text after the label (markup and "is" skipped): yes or no, and not the template's
+# own "yes or no" / "yes/no". A dated version prefix ("0.3.0 (2026-12-06): ") is skipped.
+ANSWER = re.compile(r"[\s:*_`>#\-\u2013\u2014.,()\"'\[\]]*(?:\d+(?:\.\d+)+\s*(?:\([^)\n]*\))?\s*:\s*[*_]*)?(?:is\s+)?(?:yes|no)\b(?!\s*(?:or|/)\s*(?:yes|no)\b)", re.I)
+LABEL = re.compile(r"offline simulation", re.I)
+HEADING = re.compile(r"^\s*#+\s")
 
 
 def plan_answers(text):
     m = re.search(r"^##\s+offline simulation\s*$(.*?)(?=^##\s|\Z)", text, re.I | re.M | re.S)
-    return bool(m and ANSWER.search(m.group(1)))
+    return bool(m and ANSWER.match(m.group(1)))
 
 
 def scope_answers(text):
-    for para in re.split(r"\n\s*\n", text):
-        if re.search(r"offline simulation", para, re.I) and ANSWER.search(para.lower().split("offline simulation", 1)[1]):
-            return True
+    """A paragraph that names the label and answers right after it; or a heading that names it, the answer after it
+    on the heading line or at the start of its section."""
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        for m in LABEL.finditer(line):
+            if HEADING.match(line):
+                body = []
+                for nxt in lines[i + 1:]:
+                    if HEADING.match(nxt):
+                        break
+                    body.append(nxt)
+                if ANSWER.match(line[m.end():]) or ANSWER.match("\n".join(body)):
+                    return True
+            else:
+                para = [line[m.end():]]
+                for nxt in lines[i + 1:]:
+                    if not nxt.strip():
+                        break
+                    para.append(nxt)
+                if ANSWER.match("\n".join(para)):
+                    return True
     return False
 
 
