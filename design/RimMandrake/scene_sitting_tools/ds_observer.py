@@ -120,7 +120,7 @@ def snapshot(bridge, ticks_next, label=""):
             shot = shotsettle.settled_shot(lambda tool, **kw: look(tool, **kw), "SITTING_DirectSun_%s_%s%s" % (index, run, label), True)
             rec["shot_game_path"] = shot.get("path")
             gp = str(shot.get("path") or "")
-            if len(gp) > 2 and gp[1] == ":":
+            if RC.WSL and len(gp) > 2 and gp[1] == ":":
                 shot["path"] = "/mnt/" + gp[0].lower() + gp[2:].replace("\\", "/")
             dst = outdir / ("%s%s_%s.png" % (run, label, "play_zoom"))
             try:
