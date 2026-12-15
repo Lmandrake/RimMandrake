@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""selftest_judge_malformed_alert.py: the promises of design/specs/2026-12-14-judge-loop-preflight/boundary.md §A twice-malformed
-judge, one test each, by name, each with a planted fault.
+"""selftest_judge_malformed_alert.py: the promises of design/specs/2026-12-14-judge-malformed-alert/boundary.md,
+one test each, by name, each with a planted fault.
 
 The user, 2026-12-14: "A judge emitting malformed results should alert the conductor immediately. That's a major fault."
 Danger: a judge that always answered malformed ended its loop as `wait`, which spends no trial and starts a fresh look, so it was
@@ -14,6 +14,8 @@ import io
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 from unittest.mock import patch
@@ -78,15 +80,16 @@ def t_a_second_malformed_verdict_writes_one_conductor_line_at_once():
     cut = len(prefixes) == 2 and "PAST_CUTOFF" not in text and all(
         "Answer %d: %r." % (i, prefix) in text for i, prefix in enumerate(prefixes, 1))
     stop = [s for s in JMS.stops().values()]
+    lift_cmd = len(stop) == 1 and ("judge_beside.py lift " + stop[0]["id"]) in text
     kept = len(stop) == 1 and stop[0]["answers"] == prefixes
     # the correct case stays green: a first malformed verdict that the one re-ask repairs writes no line and no stop
     log2 = fresh()
     fixed, _ = P._asked([P._malformed, RCT._valid_refusal])
     quiet = isinstance(fixed, dict) and fixed.get("verdict") == "REFUSE" and not lines(log2) and not JMS.stops()
-    return ok(one and named and cut and kept and quiet,
-              "a-second-malformed-verdict-writes-one-conductor-line-at-once: %d line (%s), the stop keeps both answers cut to "
+    return ok(one and named and cut and lift_cmd and kept and quiet,
+              "a-second-malformed-verdict-writes-one-conductor-line-at-once: %d line (%s), lift command %s, the stop keeps both answers cut to "
               "%d characters %s, a repaired first answer writes none %s" % (len(got), "names mod, check, model, answers and "
-              "fault" if named else "FIELDS MISSING: " + text[:200], JMS.ANSWER_CHARS, kept, quiet)
+              "fault" if named else "FIELDS MISSING: " + text[:200], lift_cmd, JMS.ANSWER_CHARS, kept, quiet)
               + ", exact log excerpts %s" % cut)
 
 
@@ -115,25 +118,35 @@ def t_the_same_event_stops_every_further_look_of_that_judge_kind_on_that_check()
     import maturation_autonomy as AUT
     import maturation_dispatch as MD
     waits = AUT.wait_refusal(text) and MD.card_look_refusal_spends(text) is False
-    # another judge kind, another check and another mod are not stopped
+    # another judge kind, another check, another scene and another mod are not stopped
     other_kind = not JMS.open_stops(MOD, "blind_round", checks=["B1"])
     other_check = not JMS.open_stops(MOD, "code_fix", checks=["B9"])
     other_mod = not JMS.open_stops("OtherMod", "code_fix", checks=["B1"])
     same = bool(JMS.open_stops(MOD, "code_fix", checks=["B1"]))
-    one_line = len(lines(log)) == 1                          # the refused look wrote no second line
+    JMS.record("live_game", MOD, ["B1"], "opus", ["a", "b"], "planted", scene="bay_a", store=os.environ["RM_CARDS_LOOK_STORE"])
+    other_scene = not JMS.open_stops(MOD, "live_game", scene="bay_b", checks=["B1"])
+    same_scene = bool(JMS.open_stops(MOD, "live_game", scene="bay_a", checks=["B1"]))
+    one_line = len(lines(log)) == 2                          # only code_fix and live_game stops wrote a line; refused look wrote none
     # the tick's launch of a blind look reads the same stop before it makes a clone or starts a unit
     JMS.record("blind_round", MOD, ["B1", "B2"], "opus", ["a", "b"], "planted", store=os.environ["RM_CARDS_LOOK_STORE"])
-    stopped_launch = None
-    try:
-        JB.refuse_if_malformed_stopped(MOD, "blind_round")
-    except JB.MalformedStop as exc:
-        stopped_launch = str(exc)
-    tick = stopped_launch is not None and AUT.wait_refusal(stopped_launch)
+    launched = []
+
+    def never_called(*a, **k):
+        launched.append((a, k))
+        return subprocess.CompletedProcess(a, 0, "", "")
+
+    with patch.object(MD.RC, "git_head", return_value="a" * 40), \
+            patch.object(MD.subprocess, "run", return_value=subprocess.CompletedProcess(["git"], 0, "", "")), \
+            patch.object(JB, "built_or_refuse", lambda *a, **k: None):
+        rc_tick, msg_tick, unit_tick = MD.launch_card_look(_ISOLATE, MOD, "opus", 1, 0.0, 1000.0, runner=never_called)
+    tick = (rc_tick == 2 and unit_tick is None and not launched and AUT.wait_refusal(msg_tick)
+            and MD.card_look_refusal_spends(msg_tick) is False and "REPAIR:" in msg_tick)
     return ok(first is not None and refused and repair and waits and other_kind and other_check and other_mod and same
-              and one_line and tick,
+              and other_scene and same_scene and one_line and tick,
               "the-same-event-stops-every-further-look-of-that-judge-kind-on-that-check: refused %s with a REPAIR line naming "
-              "the stop and its log line %s, a wait that spends no trial %s, other kind/check/mod free %s, one log line %s, the "
-              "tick's launch reads it %s" % (refused, repair, waits, other_kind and other_check and other_mod, one_line, tick))
+              "the stop and its log line %s, a wait that spends no trial %s, other kind/check/mod/scene free %s, one log line %s, the "
+              "tick's launch reads it %s" % (refused, repair, waits, other_kind and other_check and other_mod and other_scene and same_scene,
+                                             one_line, tick))
 
 
 def t_only_the_conductors_command_lifts_the_stop():
@@ -155,7 +168,6 @@ def t_only_the_conductors_command_lifts_the_stop():
     free = not JMS.open_stops(MOD, "code_fix")
     again, asks = P._asked([RCT._valid_refusal])           # after the lift the judge is asked
     asked = isinstance(again, dict) and len(asks) == 1
-    twice = JB.main(["lift", stop_id, "--why", "again"]) if False else None
     with contextlib.redirect_stderr(io.StringIO()):
         twice = JB.main(["lift", stop_id, "--why", "again"])
     return ok(no_why == 2 and unknown == 2 and still and lifted == 0 and free and asked and twice == 2,
@@ -327,11 +339,46 @@ def t_a_live_look_without_restage_prints_the_repair_line_that_names_the_flag():
     rc1, e1 = run([])
     rc2, e2 = run(["--restage", "python3 stage.py --scene sc"])
     flag_passed = seen.get("restage") == "python3 stage.py --scene sc"
+    # --restage reaches reload_deployed_build inside _live_look when the loaded build is wrong
+    reloaded = []
+
+    class FakeBridge:
+        def close(self):
+            pass
+
+    class FakeLive:
+        def __init__(self, *a, **k):
+            self.commit = "a" * 40
+            self.contract = {"bars": ["B1"]}
+            self.calls = 0
+
+        def holder(self, _g):
+            return "gen-1"
+
+        def identity(self):
+            self.calls += 1
+            if self.calls == 1:
+                raise JB.WrongBuild("stale dll")
+            return "build-ok", "list-ok"
+
+    import scene_world
+    with patch.object(JB, "scene_contract_at", lambda *a, **k: {"bars": ["B1"]}), \
+            patch.object(scene_world, "bridge", lambda _g: FakeBridge()), \
+            patch.object(JB, "card_launch_runner", lambda *a, **k: (lambda *_a, **_k: {})), \
+            patch.object(JB, "LiveEvidence", FakeLive), \
+            patch.object(JB, "reload_deployed_build", lambda root, mod, commit, g, restage, why: reloaded.append(restage)), \
+            patch.object(JB, "look", lambda *a, **k: {"verdict": "PASS"}), \
+            patch.object(JB, "run_card_remediation",
+                         lambda root, mod, kind, commit, model, runner, inspect, **k: inspect(commit, None, None, None)):
+        res_live = JB._live_look(_ISOLATE, MOD, "a" * 40, "opus", lambda *a, **k: {}, "ArchBig", "ArchBig", "sc",
+                                 restage="python3 stage.py --scene sc")
+    reached_reload = res_live == {"verdict": "PASS"} and reloaded == ["python3 stage.py --scene sc"]
     return ok(named and not err2.getvalue() and rc1 == 0 and "REPAIR:" in e1 and "--restage" in e1 and rc2 == 0
-              and "REPAIR:" not in e2 and flag_passed,
+              and "REPAIR:" not in e2 and flag_passed and reached_reload,
               "a-live-look-without-restage-prints-the-repair-line-that-names-the-flag: the line names the flag %s, with the "
-              "flag or the reason none is printed %s, main prints it for a bare call %s and passes the command on %s"
-              % (named, not err2.getvalue(), "REPAIR:" in e1, flag_passed))
+              "flag or the reason none is printed %s, main prints it for a bare call %s, passes the command on %s, and reaches "
+              "reload_deployed_build %s"
+              % (named, not err2.getvalue(), "REPAIR:" in e1, flag_passed, reached_reload))
 
 
 SCAN_SKIP = ("selftest_", "Calibration", "calibration", "judge_beside.py")
@@ -397,9 +444,12 @@ def main(argv=None):
              t_a_test_process_never_writes_a_stop_to_the_real_look_store,
              t_a_live_look_without_restage_prints_the_repair_line_that_names_the_flag,
              t_every_caller_that_stages_a_scene_and_starts_a_live_look_passes_restage]
-    for test in tests:
-        if only is None or test.__name__ in only:
-            test()
+    try:
+        for test in tests:
+            if only is None or test.__name__ in only:
+                test()
+    finally:
+        shutil.rmtree(_ISOLATE, ignore_errors=True)
     print("%d failure(s)" % len(FAILS))
     return 1 if FAILS else 0
 
