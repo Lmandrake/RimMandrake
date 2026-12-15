@@ -341,6 +341,15 @@ class Consts(object):
                 for t in (node.targets if isinstance(node, ast.Assign) else [node.target]):
                     if isinstance(t, ast.Name):
                         counts[t.id] = counts.get(t.id, 0) + 1
+                    elif isinstance(t, ast.Subscript) and isinstance(t.value, ast.Name):    # x[k] = v grows x
+                        counts[t.value.id] = counts.get(t.value.id, 0) + 2
+            elif isinstance(node, ast.AugAssign) and isinstance(node.target, ast.Name):    # x += [...]
+                counts[node.target.id] = counts.get(node.target.id, 0) + 2
+            elif (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                  and isinstance(node.func.value, ast.Name)
+                  and node.func.attr in ('append', 'extend', 'insert', 'update', 'add', 'setdefault')):
+                # a list bound once to [] then appended is not the empty literal (sc_fire_start_mark's grass read [])
+                counts[node.func.value.id] = counts.get(node.func.value.id, 0) + 2
         for node in ast.walk(tree):     # a name bound once in the whole file, at any depth (HOT_HERDS inside a scene)
             if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
                 name = node.targets[0].id

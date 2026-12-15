@@ -134,6 +134,28 @@ class Rules(unittest.TestCase):
         self.assertEqual(rules("session.stage(cast={'a': dict(kind='Colonist', at=[20, 24])})"), ['stage_args'])
         self.assertEqual(rules("session.stage(cast={'a.b': dict(kind='Colonist', at=(20, 24))})"), ['stage_args'])
 
+    def test_a_list_bound_once_then_appended_is_not_the_empty_literal(self):
+        # Ignition sc_fire_start_mark.py:118 (2026-12-15): grass = [] then grass.append(...) read as at=[] and shut the gate
+        self.assertEqual(rules("""
+            def stage(session):
+                grass = []
+                for x in range(3):
+                    grass.append((x, 1))
+                session.stage(things={'grass': dict(thing='Wall', at=grass)})
+            """), [])
+        self.assertEqual(rules("""
+            def stage(session):
+                grass = []
+                grass += [(1, 1)]
+                session.stage(things={'grass': dict(thing='Wall', at=grass)})
+            """), [])
+        # a list that nothing changes after its binding is still read, and an empty one still refused
+        self.assertEqual(rules("""
+            def stage(session):
+                grass = []
+                session.stage(things={'grass': dict(thing='Wall', at=grass)})
+            """), ['stage_args'])
+
     def test_plant_ground(self):
         self.assertEqual(rules("p.call('jawa/set_plants', ops='RM_Grellspine:1,1,3,3')"), ['plant_ground'])
         self.assertEqual(rules("p.call('jawa/set_terrain_batch', ops='Soil:1,1,3,3')\n"
