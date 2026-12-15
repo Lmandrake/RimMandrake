@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-07-1833-6f6af08c",
+ "record_path": "conversations/2026-11-07-1833-6f6af08c.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T05:38:30-0800",
+   "seconds": 90.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8ef834d170a761f3b66dc836ac0cc20306c76dc13ece56734492fbeaa36fd92e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Would it be helpful if we incorporated Artisan's ability to \\\"phone for help\\\" occasionally to GPT? Like if it's getting stuck it can document it up and submit it so that the next helper gets a blast of creativity different than itself from a different model?\",\n      \"line\": 930\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"All four owed FlowWorks fixes are on main (682e7b4e72) and closed; none turned out to be already fixed. Each one's planted fault made its new test fail, as it should, and the related tests pass except `PitCapture_follows`, a failure that was already filed.\",\n      \"line\": 629\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The game is playing very jerky right now. VERY FAST, then pause, then VERY FAST, then pause. Not a good look.\",\n      \"line\": 421\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Your cards are carried out, SteveDesktop is healthy, and the two-games trial passed.\",\n      \"line\": 783\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 15,\n    \"coding_and_implementation\": 5,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 65,\n    \"hardware\": 5,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Artisan loops and Conductor orchestration\",\n    \"Graffiti and Pyrelands design rulings\",\n    \"Two-games trial on SteveDesktop\",\n    \"ARTISAN_NOW status sheet and graphics\",\n    \"GPT help and clone pool cleanup\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Please rename RUNNING_NOW.md to RELENTLESS_NOW.md, close the old sheet, and re-open it and the new ARTISAN_NOW.md (when ready) so I have both sheets on my desktop in Typora. Thanks.\",\n    \"line\": 492\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Try it on SteveDesktop first. Good call. Then if successful we can reason about Archmagi. We likely need fewer agents than Relentless Pipeline was configured for and more live games, since that seems to be the bottleneck.\",\n      \"line\": 297\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"The game is playing very jerky right now. VERY FAST, then pause, then VERY FAST, then pause. Not a good look.\",\n      \"line\": 421\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**The weak spot is surprise:** an agent can't surprise itself. So the skill now says surprise needs fresh eyes, and the blind judge gets all four and must say which ones its evidence can't speak to. Stills can't show time or reaction, so that will expose thin evidence.\",\n      \"line\": 575\n    }\n  ],\n  \"project_state\": \"With the Relentless pipeline stopped and no mods accepted yet (0 of 135), the project is focusing on three active Artisan loops (Pyrelands, GSS, and Graffiti) while upgrading their telemetry, dashboards, player-experience guidance, GPT consultation, and multi-game capacity after a passing two-games trial on SteveDesktop.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1ec45ad071b087314dd8dfe08361016bf009753721f249598a303008944860d0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Would it be helpful if we incorporated Artisan's ability to \"phone for help\" occasionally to GPT? Like if it's getting stuck it can document it up and submit it so that the next helper gets a blast of creativity different than itself from a different model?",
+    "line": 930
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All four owed FlowWorks fixes are on main (682e7b4e72) and closed; none turned out to be already fixed. Each one's planted fault made its new test fail, as it should, and the related tests pass except `PitCapture_follows`, a failure that was already filed.",
+    "line": 629
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The game is playing very jerky right now. VERY FAST, then pause, then VERY FAST, then pause. Not a good look.",
+    "line": 421
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Your cards are carried out, SteveDesktop is healthy, and the two-games trial passed.",
+    "line": 783
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 10,
+   "pipeline": 65,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Artisan loops and Conductor orchestration",
+   "Graffiti and Pyrelands design rulings",
+   "Two-games trial on SteveDesktop",
+   "ARTISAN_NOW status sheet and graphics",
+   "GPT help and clone pool cleanup"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Please rename RUNNING_NOW.md to RELENTLESS_NOW.md, close the old sheet, and re-open it and the new ARTISAN_NOW.md (when ready) so I have both sheets on my desktop in Typora. Thanks.",
+   "line": 492
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Try it on SteveDesktop first. Good call. Then if successful we can reason about Archmagi. We likely need fewer agents than Relentless Pipeline was configured for and more live games, since that seems to be the bottleneck.",
+    "line": 297
+   },
+   {
+    "who": "user",
+    "text": "The game is playing very jerky right now. VERY FAST, then pause, then VERY FAST, then pause. Not a good look.",
+    "line": 421
+   },
+   {
+    "who": "agent",
+    "text": "**The weak spot is surprise:** an agent can't surprise itself. So the skill now says surprise needs fresh eyes, and the blind judge gets all four and must say which ones its evidence can't speak to. Stills can't show time or reaction, so that will expose thin evidence.",
+    "line": 575
+   }
+  ],
+  "project_state": "With the Relentless pipeline stopped and no mods accepted yet (0 of 135), the project is focusing on three active Artisan loops (Pyrelands, GSS, and Graffiti) while upgrading their telemetry, dashboards, player-experience guidance, GPT consultation, and multi-game capacity after a passing two-games trial on SteveDesktop."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T05:38:30-0800",
+ "seconds": 90.3,
+ "state": "good"
+}

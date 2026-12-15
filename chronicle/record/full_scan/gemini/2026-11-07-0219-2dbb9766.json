@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-07-0219-2dbb9766",
+ "record_path": "conversations/2026-11-07-0219-2dbb9766.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T05:34:30-0800",
+   "seconds": 40.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "044c575113f0a94352b0720163d0048ebf1f37ed72cb72e13ca08ddcd86f2119",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The RAM test has no verdict: Steve never came back, so the result is UNMEASURED, not a pass.\", \"line\": 165},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 20,\n  \"hardware\": 80,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop remote RAM diagnostic\",\n  \"Windows Memory Diagnostic timeout\",\n  \"fault monitor pause workaround\",\n  \"detached helper ledger reporting\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Detached helper launch brief (\\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\") followed only by two <task-notification> turns.\",\n  \"line\": 32\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **My own pause was refused.** The fault monitor's pause (held until 05:11Z) was already in place. I created `src/RimMandrake/Utils/testq/fault_monitor.stop` instead, which makes the monitor passive. That file must be removed once the test is read, and I've noted that on the item.\",\n   \"line\": 68\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The first watcher hit its background time limit and was stopped. Steve is still unreachable at 04:21Z, so the test is still running.\",\n   \"line\": 127\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The RAM test has no verdict: Steve never came back, so the result is UNMEASURED, not a pass.\",\n   \"line\": 165\n  }\n ],\n \"project_state\": \"The SteveDesktop test machine was repeatedly crashing with its test lane paused and 16+ jobs queued, and a remote Windows Memory Diagnostic run ended without the machine returning after 3.5 hours, leaving its RAM health unmeasured and awaiting further inspection.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f723cd57e2ff3f9ad8da631d41695ecdd075cd596fe980660d83754098d683c2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The RAM test has no verdict: Steve never came back, so the result is UNMEASURED, not a pass.",
+    "line": 165
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 20,
+   "hardware": 80,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop remote RAM diagnostic",
+   "Windows Memory Diagnostic timeout",
+   "fault monitor pause workaround",
+   "detached helper ledger reporting"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Detached helper launch brief (\"You are a DETACHED helper: you run in your own systemd unit, outside any window\") followed only by two <task-notification> turns.",
+   "line": 32
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "- **My own pause was refused.** The fault monitor's pause (held until 05:11Z) was already in place. I created `src/RimMandrake/Utils/testq/fault_monitor.stop` instead, which makes the monitor passive. That file must be removed once the test is read, and I've noted that on the item.",
+    "line": 68
+   },
+   {
+    "who": "agent",
+    "text": "The first watcher hit its background time limit and was stopped. Steve is still unreachable at 04:21Z, so the test is still running.",
+    "line": 127
+   },
+   {
+    "who": "agent",
+    "text": "The RAM test has no verdict: Steve never came back, so the result is UNMEASURED, not a pass.",
+    "line": 165
+   }
+  ],
+  "project_state": "The SteveDesktop test machine was repeatedly crashing with its test lane paused and 16+ jobs queued, and a remote Windows Memory Diagnostic run ended without the machine returning after 3.5 hours, leaving its RAM health unmeasured and awaiting further inspection."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T05:34:30-0800",
+ "seconds": 40.0,
+ "state": "good"
+}

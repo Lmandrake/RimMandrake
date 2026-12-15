@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-07-0444-79d5c12a",
+ "record_path": "conversations/2026-11-07-0444-79d5c12a.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T05:36:07-0800",
+   "seconds": 97.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "7812874fa3a4757ee85220a8ae2ee871660d1594de9897efd377ccb8d5a6b857",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Please capture what we've learned about this kind of Ralph loop so far in MandrakeWorkflows under a new name... give us ten potential names to describe this strategy or approach, as opposed to Test Pilot and Relentless its colleagues\",\n   \"line\": 739\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Good night, Mandrake. Artisan is written up, the GPT brainstorm is running, Pyrelands is started, and your GSS notes reached the running pass. I'll stay light overnight, and it can all run without you.\",\n   \"line\": 900\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Why in GSS did I see three separate cables coming out of a doorway to go to a single terminal node of conduit? There were multiple cables for no reason. Not power lines, just normal cables... that's not ok.\",\n   \"line\": 874\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- **Two real bugs found by playing:** cords folding into spikes, and machines wired through walls or rock. The second meant `conduit_reads_invisible` was false, and the old proof passed anyway. Neither had a proof row until tonight, and now both do. That's the best evidence the method works.\",\n   \"line\": 574\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 55,\n  \"hardware\": 5,\n  \"other\": 5\n },\n \"topics\": [\n  \"Naming and documenting Artisan workflow\",\n  \"Overnight Graffiti, GSS, and Pyrelands loops\",\n  \"Blind screenshot judging and contrast sheet\",\n  \"Context limits and test-tools grant\",\n  \"Repurposing SteveDesktop as second looper\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Please create a whimsical markdown that displays the status of the two Ralph experiments in a playful and surprising way. Then open it in typora\",\n  \"line\": 456\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Please create a whimsical markdown that displays the status of the two Ralph experiments in a playful and surprising way. Then open it in typora\",\n   \"line\": 456\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, nothing measures progress towards done. I've been reporting activity and spend, and calling that \\\"making progress\\\" was my judgement from reading the log, not a measurement.\",\n   \"line\": 193\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Mods accepted:** still 0 of 135. The trailer says so outright, so don't read the drama as a win.\",\n   \"line\": 686\n  }\n ],\n \"project_state\": \"The main pipeline remained paused with 0 of 135 mods accepted while the team formalized and ran overnight Artisan autonomous mod-finishing loops on Graffiti, GSS, and Pyrelands (with FlowWorks queued and SteveDesktop being set up as a second remote looper), finding real gameplay bugs and improving loop controls even as blind judges rejected Graffiti's and GSS's done claims.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5700e1cbbfafba944a0a8e3a44329af1280b86137a78cc7a966443a412b81d75",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Please capture what we've learned about this kind of Ralph loop so far in MandrakeWorkflows under a new name... give us ten potential names to describe this strategy or approach, as opposed to Test Pilot and Relentless its colleagues",
+    "line": 739
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Good night, Mandrake. Artisan is written up, the GPT brainstorm is running, Pyrelands is started, and your GSS notes reached the running pass. I'll stay light overnight, and it can all run without you.",
+    "line": 900
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Why in GSS did I see three separate cables coming out of a doorway to go to a single terminal node of conduit? There were multiple cables for no reason. Not power lines, just normal cables... that's not ok.",
+    "line": 874
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Two real bugs found by playing:** cords folding into spikes, and machines wired through walls or rock. The second meant `conduit_reads_invisible` was false, and the old proof passed anyway. Neither had a proof row until tonight, and now both do. That's the best evidence the method works.",
+    "line": 574
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 55,
+   "hardware": 5,
+   "other": 5
+  },
+  "topics": [
+   "Naming and documenting Artisan workflow",
+   "Overnight Graffiti, GSS, and Pyrelands loops",
+   "Blind screenshot judging and contrast sheet",
+   "Context limits and test-tools grant",
+   "Repurposing SteveDesktop as second looper"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Please create a whimsical markdown that displays the status of the two Ralph experiments in a playful and surprising way. Then open it in typora",
+   "line": 456
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Please create a whimsical markdown that displays the status of the two Ralph experiments in a playful and surprising way. Then open it in typora",
+    "line": 456
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, nothing measures progress towards done. I've been reporting activity and spend, and calling that \"making progress\" was my judgement from reading the log, not a measurement.",
+    "line": 193
+   },
+   {
+    "who": "agent",
+    "text": "- **Mods accepted:** still 0 of 135. The trailer says so outright, so don't read the drama as a win.",
+    "line": 686
+   }
+  ],
+  "project_state": "The main pipeline remained paused with 0 of 135 mods accepted while the team formalized and ran overnight Artisan autonomous mod-finishing loops on Graffiti, GSS, and Pyrelands (with FlowWorks queued and SteveDesktop being set up as a second remote looper), finding real gameplay bugs and improving loop controls even as blind judges rejected Graffiti's and GSS's done claims."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T05:36:07-0800",
+ "seconds": 97.0,
+ "state": "good"
+}

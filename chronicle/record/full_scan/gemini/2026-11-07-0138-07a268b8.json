@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-07-0138-07a268b8",
+ "record_path": "conversations/2026-11-07-0138-07a268b8.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T05:34:02-0800",
+   "seconds": 52.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0bae2b066b4de1b3ff063df865310da3e905fc34252cd32b8273ca79006a59f0",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"Reload checks out: 7 Beer stacks, 16 labels and drafted colonists all match. The overview shot failed because its rect ran off the map edge, so I'm fixing that and then writing the manifest.\",\n      \"line\": 68\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The first launch never started the game, so the bridge is down. The 12-mod list is written, so I'm launching again through Steam and waiting for the bridge token.\",\n      \"line\": 42\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The showing for `BEER_CUT_DECIDE_BARREL_STILL_BREWS_IT` is rebuilt at `ea838f3ee8` and its manifest is written; it still needs the blind judge.\",\n      \"line\": 78\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 30,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Beer cut live review showing\",\n    \"RimWorld save reload verification\",\n    \"Station screenshot capture and recropping\",\n    \"Cherry Picker Beer reference mismatch\",\n    \"Relentless showing manifest generation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are Relentless's SHOWING builder for BEER_CUT_DECIDE_BARREL_STILL_BREWS_IT (OWNER_REVIEW_BUILD_SHOWS_READY_BEFORE_ASKED).\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The first launch never started the game, so the bridge is down. The 12-mod list is written, so I'm launching again through Steam and waiting for the bridge token.\",\n      \"line\": 42\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reload checks out: 7 Beer stacks, 16 labels and drafted colonists all match. The overview shot failed because its rect ran off the map edge, so I'm fixing that and then writing the manifest.\",\n      \"line\": 68\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The showing for `BEER_CUT_DECIDE_BARREL_STILL_BREWS_IT` is rebuilt at `ea838f3ee8` and its manifest is written; it still needs the blind judge.\",\n      \"line\": 78\n    }\n  ],\n  \"project_state\": \"The project has an automated Relentless pipeline pre-building live RimWorld review showings for owner decisions, and the showing for the Cherry Picker Beer cut inconsistency has been rebuilt at commit ea838f3ee8 and awaits blind judging before human review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e1885ffd5e0fdc1be24b0af1948c9387aa643151544acfdeec4fcfc1379679af",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Reload checks out: 7 Beer stacks, 16 labels and drafted colonists all match. The overview shot failed because its rect ran off the map edge, so I'm fixing that and then writing the manifest.",
+    "line": 68
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The first launch never started the game, so the bridge is down. The 12-mod list is written, so I'm launching again through Steam and waiting for the bridge token.",
+    "line": 42
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The showing for `BEER_CUT_DECIDE_BARREL_STILL_BREWS_IT` is rebuilt at `ea838f3ee8` and its manifest is written; it still needs the blind judge.",
+    "line": 78
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Beer cut live review showing",
+   "RimWorld save reload verification",
+   "Station screenshot capture and recropping",
+   "Cherry Picker Beer reference mismatch",
+   "Relentless showing manifest generation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are Relentless's SHOWING builder for BEER_CUT_DECIDE_BARREL_STILL_BREWS_IT (OWNER_REVIEW_BUILD_SHOWS_READY_BEFORE_ASKED).",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The first launch never started the game, so the bridge is down. The 12-mod list is written, so I'm launching again through Steam and waiting for the bridge token.",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "Reload checks out: 7 Beer stacks, 16 labels and drafted colonists all match. The overview shot failed because its rect ran off the map edge, so I'm fixing that and then writing the manifest.",
+    "line": 68
+   },
+   {
+    "who": "agent",
+    "text": "The showing for `BEER_CUT_DECIDE_BARREL_STILL_BREWS_IT` is rebuilt at `ea838f3ee8` and its manifest is written; it still needs the blind judge.",
+    "line": 78
+   }
+  ],
+  "project_state": "The project has an automated Relentless pipeline pre-building live RimWorld review showings for owner decisions, and the showing for the Cherry Picker Beer cut inconsistency has been rebuilt at commit ea838f3ee8 and awaits blind judging before human review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T05:34:02-0800",
+ "seconds": 52.2,
+ "state": "good"
+}

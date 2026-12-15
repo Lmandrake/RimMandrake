@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-07-2218-330496a2",
+ "record_path": "conversations/2026-11-07-2218-330496a2.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T05:45:16-0800",
+   "seconds": 90.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "81bc4319748c98b7824f560ae87eefbb2b7cfbb7b3ebb4c851452622801816d8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"- **The free trial that tests Pocock's idea:** 38 tests in 21 mods just restate one-line checks. We plant mistakes in the code that calls those checks and see whether the tests catch them. If the mistakes escape, he's right about this codebase.\", \"line\": 140},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **Spring cleaning:** the first run ended at 2:36 PM. I've started the second run on its leftover list: newer lessons, splitting the 128 KB bridge traps file, fixing 305 links into Transient, culling more old handoffs, moving the two image skills, and trimming oversized skill files.\", \"line\": 401},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"**Are the Artisans making progress?** They are doing real work, but nothing has been accepted yet. About 71M tokens went on the loops today:\", \"line\": 612},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I can certify by eye that the sparks now follow the moving broken wires. Good job!\", \"line\": 48}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 70,\n  \"hardware\": 15,\n  \"other\": 0\n },\n \"topics\": [\n  \"Artisan loop monitoring and token budgets\",\n  \"Spring cleaning and skill propagation\",\n  \"SteveDesktop reboots and Archmagi capacity\",\n  \"Matt Pocock software engineering practices\",\n  \"Early look judging and art queue\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I need to go AFK. Please handoff now\",\n  \"line\": 658\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"I can certify by eye that the sparks now follow the moving broken wires. Good job!\", \"line\": 48},\n  {\"who\": \"user\", \"text\": \"Do we have any evidence about xhigh vs med effort for Opus 5.5 in the Artisan yet?\", \"line\": 545},\n  {\"who\": \"agent\", \"text\": \"Mandrake, the handoff is written and pushed. Everything you decided on today's cards is on the ledger, and a background helper is carrying out each one. Detached helpers survive the restart.\", \"line\": 610}\n ],\n \"project_state\": \"The project has four Artisan mod loops active or queued across SteveDesktop and Archmagi (about 71M tokens spent with zero mods accepted yet), while the Conductor coordinates major pipeline cleanup, software-engineering practice trials, art backlog push-through, and multi-game machine reconfiguration.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "17c5135fb141435ea8b484bc90819a151a855d63543b950006c0542be4563e1a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "- **The free trial that tests Pocock's idea:** 38 tests in 21 mods just restate one-line checks. We plant mistakes in the code that calls those checks and see whether the tests catch them. If the mistakes escape, he's right about this codebase.",
+    "line": 140
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Spring cleaning:** the first run ended at 2:36 PM. I've started the second run on its leftover list: newer lessons, splitting the 128 KB bridge traps file, fixing 305 links into Transient, culling more old handoffs, moving the two image skills, and trimming oversized skill files.",
+    "line": 401
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "**Are the Artisans making progress?** They are doing real work, but nothing has been accepted yet. About 71M tokens went on the loops today:",
+    "line": 612
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I can certify by eye that the sparks now follow the moving broken wires. Good job!",
+    "line": 48
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 70,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "Artisan loop monitoring and token budgets",
+   "Spring cleaning and skill propagation",
+   "SteveDesktop reboots and Archmagi capacity",
+   "Matt Pocock software engineering practices",
+   "Early look judging and art queue"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I need to go AFK. Please handoff now",
+   "line": 658
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I can certify by eye that the sparks now follow the moving broken wires. Good job!",
+    "line": 48
+   },
+   {
+    "who": "user",
+    "text": "Do we have any evidence about xhigh vs med effort for Opus 5.5 in the Artisan yet?",
+    "line": 545
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the handoff is written and pushed. Everything you decided on today's cards is on the ledger, and a background helper is carrying out each one. Detached helpers survive the restart.",
+    "line": 610
+   }
+  ],
+  "project_state": "The project has four Artisan mod loops active or queued across SteveDesktop and Archmagi (about 71M tokens spent with zero mods accepted yet), while the Conductor coordinates major pipeline cleanup, software-engineering practice trials, art backlog push-through, and multi-game machine reconfiguration."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T05:45:16-0800",
+ "seconds": 90.8,
+ "state": "good"
+}

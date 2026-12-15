@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-07-2106-2b75e286",
+ "record_path": "conversations/2026-11-07-2106-2b75e286.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T05:42:52-0800",
+   "seconds": 52.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d5f44f646b4948e7cfb871062a074f45d9b8f9984c724b66f05f289934983ee6",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The census is finished, but it has 208 rows, not 120. The original script wasn't saved, so I regenerated the list myself.\",\n      \"line\": 144\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"mod-owed queue item census\",\n    \"read-only ledger triage\",\n    \"git history and branch audit\",\n    \"GPT-review findings classification\",\n    \"Conductor closeable item evidence\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 27\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The brief says to start no helpers, so I'll classify the items myself, in batches.\",\n      \"line\": 130\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The census is finished, but it has 208 rows, not 120. The original script wasn't saved, so I regenerated the list myself.\",\n      \"line\": 144\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Weak spots:** the `APPLY_NOW` calls on GPT-review findings rest on the cited code still being present, not on re-reproducing each defect. The `PROOF_ONLY` rows come mostly from ledger state and commit history, not from reading each implementation.\",\n      \"line\": 157\n    }\n  ],\n  \"project_state\": \"The project has a large backlog of live queue items across its RimWorld mods managed by automated Conductor and Artisan-loop pipelines, with detached helpers triaging which items still owe fixes, can be closed, or need proof while finding no unlanded fixes left on loop branches.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1323b48ca4bb2a81813edf147dd35f937d3e50d5f177edaff3f796b699e441ee",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The census is finished, but it has 208 rows, not 120. The original script wasn't saved, so I regenerated the list myself.",
+    "line": 144
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "mod-owed queue item census",
+   "read-only ledger triage",
+   "git history and branch audit",
+   "GPT-review findings classification",
+   "Conductor closeable item evidence"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 27
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The brief says to start no helpers, so I'll classify the items myself, in batches.",
+    "line": 130
+   },
+   {
+    "who": "agent",
+    "text": "The census is finished, but it has 208 rows, not 120. The original script wasn't saved, so I regenerated the list myself.",
+    "line": 144
+   },
+   {
+    "who": "agent",
+    "text": "- **Weak spots:** the `APPLY_NOW` calls on GPT-review findings rest on the cited code still being present, not on re-reproducing each defect. The `PROOF_ONLY` rows come mostly from ledger state and commit history, not from reading each implementation.",
+    "line": 157
+   }
+  ],
+  "project_state": "The project has a large backlog of live queue items across its RimWorld mods managed by automated Conductor and Artisan-loop pipelines, with detached helpers triaging which items still owe fixes, can be closed, or need proof while finding no unlanded fixes left on loop branches."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T05:42:52-0800",
+ "seconds": 52.2,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-07-2102-b307296f",
+ "record_path": "conversations/2026-11-07-2102-b307296f.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T05:42:00-0800",
+   "seconds": 60.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f645c84545d97dc8ba0eb16cd64b2f56d2fb481697c75a9e92077d63f102b70c",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Spot-checks of the Artisan digest match the loop files. I'm now rewriting `artisan` and splitting out `artisan-head` and `artisan-judge`, leaving RimWorld facts in a thin project skill.\",\n      \"line\": 176\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Lessons are down from 2,005 to 177 at HEAD, with two batches still running. One problem: `tool_traps.md` grew from 8 KB to 122 KB, too much to read whole. Looking at its sections to plan a split.\",\n      \"line\": 613\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"My memory backup was wrong: `cp -r` copied the symlink, not the files, so no real backup existed when I deleted. I'm recovering from Lodestar's committed memory snapshot and taking a real backup now.\",\n      \"line\": 289\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"1. **Stores, before and after:** lessons inbox 2,005 → 2, all folded into the skills and fact files an agent opens first; memory 164 → 72 files (index 16.7 → 9.0 KB); handoffs 229 → 119.\",\n      \"line\": 854\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"skills spring cleaning and promotion\",\n    \"folding lessons inbox into skills\",\n    \"culling memory and handoff files\",\n    \"extracting Artisan and Relentless skills\",\n    \"repointing unsafe documentation references\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMASTER_PROMOTE_SKILLS_SPRING_CLEAN_HANDOFFS_TO_LESSONS.det (your cwd).\",\n    \"line\": 116\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"> Please skillfully extract skills across all our agents, handoff files, processes, conventions, memory files, claude.md...\",\n      \"line\": 18\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"My memory backup was wrong: `cp -r` copied the symlink, not the files, so no real backup existed when I deleted. I'm recovering from Lodestar's committed memory snapshot and taking a real backup now.\",\n      \"line\": 289\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"1. **Stores, before and after:** lessons inbox 2,005 → 2, all folded into the skills and fact files an agent opens first; memory 164 → 72 files (index 16.7 → 9.0 KB); handoffs 229 → 119.\",\n      \"line\": 854\n    }\n  ],\n  \"project_state\": \"The project is running three live Artisan loops with the Relentless pipeline paused pending a rethink, and has just completed run 1 of a major agent-knowledge spring cleaning that drained the lessons inbox from 2,005 to 2, culled memory and handoffs, and promoted ten generalized skills to MandrakeWorkflows with a short second run still owed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0fc5fab13630489199e9bf84cf593f82ce88341485cf3402b6564078cbcbc545",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Spot-checks of the Artisan digest match the loop files. I'm now rewriting `artisan` and splitting out `artisan-head` and `artisan-judge`, leaving RimWorld facts in a thin project skill.",
+    "line": 176
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Lessons are down from 2,005 to 177 at HEAD, with two batches still running. One problem: `tool_traps.md` grew from 8 KB to 122 KB, too much to read whole. Looking at its sections to plan a split.",
+    "line": 613
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My memory backup was wrong: `cp -r` copied the symlink, not the files, so no real backup existed when I deleted. I'm recovering from Lodestar's committed memory snapshot and taking a real backup now.",
+    "line": 289
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "1. **Stores, before and after:** lessons inbox 2,005 → 2, all folded into the skills and fact files an agent opens first; memory 164 → 72 files (index 16.7 → 9.0 KB); handoffs 229 → 119.",
+    "line": 854
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "skills spring cleaning and promotion",
+   "folding lessons inbox into skills",
+   "culling memory and handoff files",
+   "extracting Artisan and Relentless skills",
+   "repointing unsafe documentation references"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMASTER_PROMOTE_SKILLS_SPRING_CLEAN_HANDOFFS_TO_LESSONS.det (your cwd).",
+   "line": 116
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "> Please skillfully extract skills across all our agents, handoff files, processes, conventions, memory files, claude.md...",
+    "line": 18
+   },
+   {
+    "who": "agent",
+    "text": "My memory backup was wrong: `cp -r` copied the symlink, not the files, so no real backup existed when I deleted. I'm recovering from Lodestar's committed memory snapshot and taking a real backup now.",
+    "line": 289
+   },
+   {
+    "who": "agent",
+    "text": "1. **Stores, before and after:** lessons inbox 2,005 → 2, all folded into the skills and fact files an agent opens first; memory 164 → 72 files (index 16.7 → 9.0 KB); handoffs 229 → 119.",
+    "line": 854
+   }
+  ],
+  "project_state": "The project is running three live Artisan loops with the Relentless pipeline paused pending a rethink, and has just completed run 1 of a major agent-knowledge spring cleaning that drained the lessons inbox from 2,005 to 2, culled memory and handoffs, and promoted ten generalized skills to MandrakeWorkflows with a short second run still owed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T05:42:00-0800",
+ "seconds": 60.3,
+ "state": "good"
+}

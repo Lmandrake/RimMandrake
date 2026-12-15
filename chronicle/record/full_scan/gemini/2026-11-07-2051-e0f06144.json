@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-07-2051-e0f06144",
+ "record_path": "conversations/2026-11-07-2051-e0f06144.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T05:41:30-0800",
+   "seconds": 83.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "113fc23225c5faedc79a59a9a8a989b8cff7a675855ea7d38fcc3a415da435e9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Then do a deep design pass on RimMandrake on where we might benefit from a test to see where they can help us, as well as whether they could inform Artisan so it doesn't create nonsense code as it iteratively gropes forward. I an open to your recommendations.\",\n   \"line\": 510\n  },\n  \"repair_and_implementation\": {\n   \"level\": 1,\n   \"quote\": \"The launch guard and the old test's fix pass their tests.\",\n   \"line\": 746\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Stop. JUST QUOTE IT\",\n   \"line\": 601\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Graffiti's move to game B is proven and its item closed. Pass 4 finished there cleanly, and each game kept running while the other was stopped.\",\n   \"line\": 764\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor orchestration and Artisan monitoring\",\n  \"Skills spring cleaning and promotion\",\n  \"FireHawk flight animation blind review\",\n  \"Evaluating Matt Pocock workflow skills\",\n  \"ARTISAN_NOW and launch guard fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Please open both ARTISAN_NOW concepts. I only see one right now\",\n  \"line\": 165\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Yes, I got all this from mattpocock/skills a talk I just watched, arguing that I should be more involved in the design of the interfaces and modules within our code than I normally am.\",\n   \"line\": 510\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Stop. JUST QUOTE IT\",\n   \"line\": 601\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, spring cleaning and the FireHawk work are both running in the background, and I'm staying a light orchestrator. Your review is better news than it felt like.\",\n   \"line\": 107\n  }\n ],\n \"project_state\": \"Three Artisan mod loops (GSS, Pyrelands, and Graffiti) are running concurrently across three games with no mods accepted yet, while FireHawk flight art awaits review of a new candidate and background helpers run a skills spring cleaning and a workflow design pass.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c74d50487c7be5899023ab39620e973168b2753225a44b239d14a424490c7bb7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Then do a deep design pass on RimMandrake on where we might benefit from a test to see where they can help us, as well as whether they could inform Artisan so it doesn't create nonsense code as it iteratively gropes forward. I an open to your recommendations.",
+    "line": 510
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The launch guard and the old test's fix pass their tests.",
+    "line": 746
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Stop. JUST QUOTE IT",
+    "line": 601
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Graffiti's move to game B is proven and its item closed. Pass 4 finished there cleanly, and each game kept running while the other was stopped.",
+    "line": 764
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor orchestration and Artisan monitoring",
+   "Skills spring cleaning and promotion",
+   "FireHawk flight animation blind review",
+   "Evaluating Matt Pocock workflow skills",
+   "ARTISAN_NOW and launch guard fixes"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Please open both ARTISAN_NOW concepts. I only see one right now",
+   "line": 165
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Yes, I got all this from mattpocock/skills a talk I just watched, arguing that I should be more involved in the design of the interfaces and modules within our code than I normally am.",
+    "line": 510
+   },
+   {
+    "who": "user",
+    "text": "Stop. JUST QUOTE IT",
+    "line": 601
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, spring cleaning and the FireHawk work are both running in the background, and I'm staying a light orchestrator. Your review is better news than it felt like.",
+    "line": 107
+   }
+  ],
+  "project_state": "Three Artisan mod loops (GSS, Pyrelands, and Graffiti) are running concurrently across three games with no mods accepted yet, while FireHawk flight art awaits review of a new candidate and background helpers run a skills spring cleaning and a workflow design pass."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T05:41:30-0800",
+ "seconds": 83.3,
+ "state": "good"
+}

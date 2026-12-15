@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-07-2256-48717e01",
+ "record_path": "conversations/2026-11-07-2256-48717e01.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T05:45:58-0800",
+   "seconds": 49.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "aa709805b133f36d127796633401f198278c357b6ae6eaaa72eacf83a1031460",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- I left Graffiti (game B) and Pyrelands (Archmagi) out of the queue on purpose, and said so in a comment in the gate. They never share game A, so listing them would only make FlowWorks wait for nothing.\",\n   \"line\": 308\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"Writing the loop's files now: `loop.sh`, gate, `steve.sh`, the how-to-run `CLAUDE.md` and the prompt.\",\n   \"line\": 137\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"The clone came out dissociated, at 23 GB, which counts against the 70 GB pool cap. The other loop clones borrow from the shared store, so I'm remaking it that way. The first clone holds nothing yet.\",\n   \"line\": 120\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"I set up the FlowWorks loop and started it: `rm-ralph-flowworks` is running, and pass 1 has been going since 15:10 PST.\",\n   \"line\": 302\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 95,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks Artisan loop setup\",\n  \"SteveDesktop game A queue gating\",\n  \"FlowWorks aspect splitting and prompt\",\n  \"game gate wrapper detection fix\",\n  \"Artisan method findings and lessons\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/FLOWWORKS_FINISH_ARTISAN_LOOP_DREAD_FOURTH.det (your cwd).\",\n  \"line\": 58\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The clone came out dissociated, at 23 GB, which counts against the 70 GB pool cap. The other loop clones borrow from the shared store, so I'm remaking it that way. The first clone holds nothing yet.\",\n   \"line\": 120\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Four refusals so far, all of the \\\"drives a game on this machine\\\" kind. Checking which commands caused them, in case my wrapper detection over-matches.\",\n   \"line\": 258\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I set up the FlowWorks loop and started it: `rm-ralph-flowworks` is running, and pass 1 has been going since 15:10 PST.\",\n   \"line\": 302\n  }\n ],\n \"project_state\": \"The project is running multiple autonomous Artisan loops across Archmagi and SteveDesktop, with GSS paused for review and a fourth loop for FlowWorks newly launched on SteveDesktop game A starting on its pits and depth aspect.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8b88db2cdb0bfe82176977f41aef7dd6ae70fb8868bfefcc1a2def2b28fb45f8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- I left Graffiti (game B) and Pyrelands (Archmagi) out of the queue on purpose, and said so in a comment in the gate. They never share game A, so listing them would only make FlowWorks wait for nothing.",
+    "line": 308
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the loop's files now: `loop.sh`, gate, `steve.sh`, the how-to-run `CLAUDE.md` and the prompt.",
+    "line": 137
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The clone came out dissociated, at 23 GB, which counts against the 70 GB pool cap. The other loop clones borrow from the shared store, so I'm remaking it that way. The first clone holds nothing yet.",
+    "line": 120
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I set up the FlowWorks loop and started it: `rm-ralph-flowworks` is running, and pass 1 has been going since 15:10 PST.",
+    "line": 302
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 95,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks Artisan loop setup",
+   "SteveDesktop game A queue gating",
+   "FlowWorks aspect splitting and prompt",
+   "game gate wrapper detection fix",
+   "Artisan method findings and lessons"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/FLOWWORKS_FINISH_ARTISAN_LOOP_DREAD_FOURTH.det (your cwd).",
+   "line": 58
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The clone came out dissociated, at 23 GB, which counts against the 70 GB pool cap. The other loop clones borrow from the shared store, so I'm remaking it that way. The first clone holds nothing yet.",
+    "line": 120
+   },
+   {
+    "who": "agent",
+    "text": "Four refusals so far, all of the \"drives a game on this machine\" kind. Checking which commands caused them, in case my wrapper detection over-matches.",
+    "line": 258
+   },
+   {
+    "who": "agent",
+    "text": "I set up the FlowWorks loop and started it: `rm-ralph-flowworks` is running, and pass 1 has been going since 15:10 PST.",
+    "line": 302
+   }
+  ],
+  "project_state": "The project is running multiple autonomous Artisan loops across Archmagi and SteveDesktop, with GSS paused for review and a fourth loop for FlowWorks newly launched on SteveDesktop game A starting on its pits and depth aspect."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T05:45:58-0800",
+ "seconds": 49.7,
+ "state": "good"
+}

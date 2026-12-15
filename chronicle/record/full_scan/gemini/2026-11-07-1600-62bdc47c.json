@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-07-1600-62bdc47c",
+ "record_path": "conversations/2026-11-07-1600-62bdc47c.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T05:39:15-0800",
+   "seconds": 135.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "30281de7021483b00b87aad5d605ebdcc4df04b288f03ded2d215885536e103e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"The mod sacred graffiti however is the big deal. Utinni scenario should TAKE OVER this mod and make it shine. Jawa graffiti will NOT look terran. Strange Star Wars esque symbols. Writing in Aurebesh. Droids. Jawa figures. The Nine Gods.\",\n      \"line\": 362\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"The Empire patch is split across the two tiers and published (`f826b4ee10`), but it hasn't run in the game. It's a split rather than a whole move because RimStarWars can't name Utinni's defs.\",\n      \"line\": 698\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"There is no pipeline right now. YOU do DEPLOY_UPDATE right now. And that's how we're going to work from now on during this artisan testing phase.\",\n      \"line\": 362\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"**It works as a second game machine.** With the agent on Archmagi and no credential moved, Steve's game came up in 55 seconds on the small list. A 47-check GSS proof then passed 47 of 47 in 185 seconds (MEASURED).\",\n      \"line\": 445\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 35,\n    \"coding_and_implementation\": 10,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 30,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Graffiti social and personality design\",\n    \"Star Wars and Sacred Graffiti series\",\n    \"Empire patch split to RimStarWars\",\n    \"Artisan loops and SteveDesktop stability\",\n    \"FireHawk replay and dual RimWorld\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Go with D. I was against touching the top of the wall, but the extra space does add something. I think we have a winner!\",\n    \"line\": 179\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Go with D. I was against touching the top of the wall, but the extra space does add something. I think we have a winner!\",\n      \"line\": 179\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Yes, loosen the rule and monitor CPU faults in parallel instead. Even with CPU faults, rebooting the game often clears any damage caused sufficient for this kind of testing. Don't keep rebooting it. It's slow and hard on the machine.\",\n      \"line\": 1000\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The FireHawk replay finished, and its result is bad, which was a useful outcome. Today's checks miss an erased wing, a single frozen wing and wrong frame order on north, and they raise false alarms on vanilla Chicken and on a cycle that simply starts on another frame.\",\n      \"line\": 1354\n    }\n  ],\n  \"project_state\": \"The main pipeline is stopped while three Artisan loops (Pyrelands, GSS running remotely on SteveDesktop, and Graffiti waiting for the game) operate under direct Conductor oversight, with the Empire patch split across RimStarWars and RimUtinni, Graffiti's social, personality, and follow-on Star Wars/Utinni series designs documented, and offline FireHawk replay and dual-RimWorld investigations completed ahead of a window handoff.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "61747d0a76449b97e2b9866f0a2c654a055b1db89da012135f388381982e99b2",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "The mod sacred graffiti however is the big deal. Utinni scenario should TAKE OVER this mod and make it shine. Jawa graffiti will NOT look terran. Strange Star Wars esque symbols. Writing in Aurebesh. Droids. Jawa figures. The Nine Gods.",
+    "line": 362
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The Empire patch is split across the two tiers and published (`f826b4ee10`), but it hasn't run in the game. It's a split rather than a whole move because RimStarWars can't name Utinni's defs.",
+    "line": 698
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "There is no pipeline right now. YOU do DEPLOY_UPDATE right now. And that's how we're going to work from now on during this artisan testing phase.",
+    "line": 362
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**It works as a second game machine.** With the agent on Archmagi and no credential moved, Steve's game came up in 55 seconds on the small list. A 47-check GSS proof then passed 47 of 47 in 185 seconds (MEASURED).",
+    "line": 445
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 35,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 15,
+   "pipeline": 30,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti social and personality design",
+   "Star Wars and Sacred Graffiti series",
+   "Empire patch split to RimStarWars",
+   "Artisan loops and SteveDesktop stability",
+   "FireHawk replay and dual RimWorld"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Go with D. I was against touching the top of the wall, but the extra space does add something. I think we have a winner!",
+   "line": 179
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Go with D. I was against touching the top of the wall, but the extra space does add something. I think we have a winner!",
+    "line": 179
+   },
+   {
+    "who": "user",
+    "text": "Yes, loosen the rule and monitor CPU faults in parallel instead. Even with CPU faults, rebooting the game often clears any damage caused sufficient for this kind of testing. Don't keep rebooting it. It's slow and hard on the machine.",
+    "line": 1000
+   },
+   {
+    "who": "agent",
+    "text": "The FireHawk replay finished, and its result is bad, which was a useful outcome. Today's checks miss an erased wing, a single frozen wing and wrong frame order on north, and they raise false alarms on vanilla Chicken and on a cycle that simply starts on another frame.",
+    "line": 1354
+   }
+  ],
+  "project_state": "The main pipeline is stopped while three Artisan loops (Pyrelands, GSS running remotely on SteveDesktop, and Graffiti waiting for the game) operate under direct Conductor oversight, with the Empire patch split across RimStarWars and RimUtinni, Graffiti's social, personality, and follow-on Star Wars/Utinni series designs documented, and offline FireHawk replay and dual-RimWorld investigations completed ahead of a window handoff."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T05:39:15-0800",
+ "seconds": 135.4,
+ "state": "good"
+}
