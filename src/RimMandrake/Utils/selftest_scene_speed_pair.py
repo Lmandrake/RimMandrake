@@ -168,13 +168,24 @@ class Matrix(unittest.TestCase):
 
 
 class Analyze(unittest.TestCase):
-    def write(self, d, tag, speed, hp, verdict="PASS"):
+    def write(self, d, tag, speed, hp, verdict="PASS", run_count=1):
         trace = os.path.join(d, "t_%s_%s.jsonl" % (tag, speed))
         with open(trace, "w") as f:
             f.write("".join(json.dumps(r) + "\n" for r in T.trace(hp=hp)))
-        out = {"state": "COMPLETE", "scenes": {"sc": row({"b": rd(s={"verdict": verdict, "evidence": "x"})}, [run(0, trace)])}}
+        runs = [run(i, trace) for i in range(run_count)]
+        out = {"state": "COMPLETE", "scenes": {"sc": row({"b": rd(s={"verdict": verdict, "evidence": "x"})}, runs)}}
         with open(os.path.join(d, "sc_%s_%s.out" % (tag, speed)), "w") as f:
             f.write(json.dumps(out, indent=2) + "\n--- stderr ---\n")
+
+    def test_an_extra_run_only_at_the_fast_speed_keeps_the_pair_different(self):
+        quiet = (100, 100, 100, 90, 90, 80)
+        with tempfile.TemporaryDirectory() as d:
+            self.write(d, "pair", "Normal", quiet)
+            self.write(d, "ctl", "Normal", quiet)
+            self.write(d, "pair", "Ultrafast", quiet, run_count=2)
+            rec = P.analyze("sc", d)
+            self.assertEqual(rec["raw"]["verdict"], P.DIFFERS)
+            self.assertEqual(rec["final"][0], P.DIFFERS, rec["final"])
 
     def test_a_pair_that_diverges_as_much_within_one_speed_is_agrees_by_spread_and_a_speed_only_divergence_differs(self):
         quiet, other = (100, 100, 100, 90, 90, 80), (100, 100, 100, 90, 70, 70)

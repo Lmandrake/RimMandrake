@@ -174,8 +174,16 @@ def final_verdict(rec):
         k, v = sorted(worse.items())[0]
         return DIFFERS, "claim %s did not read PASS in %d of %d fastest-speed visits and %d of %d speed-1 visits%s: the fastest speed fails it more often (too few visits to call it the speed, so speed 1 stays)" % (
             k, v["fast"][0], v["fast"][1], v["slow"][0], v["slow"][1], "" if len(worse) == 1 else "; so do %d other claims" % (len(worse) - 1))
-    first_same = min(same["first_runs"]) if same["first_runs"] else None
-    first_cross = min(cross["first_runs"]) if cross["first_runs"] else None
+    # A plan can end or change before any shared trace diverges.
+    def first_difference(group, same_speed):
+        runs = list(group["first_runs"])
+        for pair in sp["matrix"]["pairs"]:
+            if pair["same_speed"] == same_speed and pair.get("first_plan_difference") is not None:
+                runs.append(pair["first_plan_difference"])
+        return min(runs, default=None)
+
+    first_same = first_difference(same, True)
+    first_cross = first_difference(cross, False)
     if first_cross is not None and (first_same is None or first_same > first_cross):
         return DIFFERS, "two visits of the fastest speed or of speed 1 never diverge before run %s, and speed 1 against the fastest speed does at run %s: %s" % (
             first_same, first_cross, why)
