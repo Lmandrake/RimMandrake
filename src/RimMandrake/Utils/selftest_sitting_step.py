@@ -168,12 +168,25 @@ def t_test_list_names_save_place_bars_and_last_result(w):
     check("place:" in t, "each row names its place")
     check("SITTING_FakeMod_1_yard_one_AFTER" not in [l.strip("- ").split()[0] for l in w.out if l.startswith("- ")],
           "an AFTER twin is never a row of its own")
+    # an unreadable machine is named with its cause, never read as "no save"
+    out = []
+    class _FailRun(object):
+        returncode, stdout, stderr = 255, "", "Connection timed out"
+    lines, why = S.remote_listing(run=lambda *a, **kw: _FailRun())
+    check(lines == [] and why and "Connection timed out" in why, "failed remote listing returns its cause: %r" % (why,))
+    S.print_list(MOD, [], ["the other machine: " + why], say=out.append, root=w.root)
+    joined = "\n".join(out)
+    check("COULD NOT LOOK:" in joined and "Connection timed out" in joined,
+          "list names an unreadable machine with its cause: %s" % joined)
 
 
 def t_test_scene_part_picks_its_checks(w):
     runs = ["sc_lamp_glow", "sc_wire_sag", "sc_rejoin_clears_cut_wire"]
     check(S.pick_checks("lamp_glow", runs, {})[0] == ["sc_lamp_glow"], "an exact scene part picks its check")
     check(S.pick_checks("wire", runs, {})[0] == ["sc_wire_sag"], "a prefix picks the check that starts with it")
+    stem_tests = {"sc_lamp_glow": {"command": "python3 src/FakeMod/glow_probe.py --live"}}
+    check(S.pick_checks("glow_probe_bay", runs, stem_tests)[0] == ["sc_lamp_glow"],
+          "the stem of the command's script picks its check")
     check(S.pick_checks("rejoin_cut_wire", runs, {})[0] == ["sc_rejoin_clears_cut_wire"], "the words of a part pick")
     got, how = S.pick_checks("proof_all_core", runs, {})
     check(got == runs and "names no check" in how, "a part that names none gives every check and says so")
