@@ -1512,7 +1512,7 @@ def b4_shared(s):
     for n in SHARED:
         clear_zone(s, n)
     s.ride_stop = False
-    want = b4_wanted(getattr(s.args, "b4", ""))
+    want = b4_wanted(getattr(getattr(s, "args", None), "b4", ""))
     gens = {n: f(s) for n, f in SHARED_GENS if want is None or n in want}
     if want is None or "ride" in want:
         gens["ride"] = g_dehydration_ride(s)
