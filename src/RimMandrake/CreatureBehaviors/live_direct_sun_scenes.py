@@ -1258,7 +1258,16 @@ if Suite is not None:
             base = log_base(s)
             set_rows(t, **{n: False for n in [r[0] for r in ROWS] + QUIET_ROWS})
             # advance-for: the bar's own words, "plays a day" (switches_off_cleanly): one game day is 60,000 ticks
-            looked(A.advance, s, 60000)
+            # in six steps, reading the held colonist at each: a colonist the day took (heat, hunger, an animal) is a site
+            # that did not hold, said with its census row, not "could not be undrafted" ten minutes after (rehearsals 15
+            # and 16, ArchSmall 2026-12-15: 'No pawn matching' after the day, the cause unread)
+            for step in range(6):
+                # advance-for: the bar's own words, 'plays a day' (switches_off_cleanly): six steps of the 60,000 ticks of one game day
+                looked(A.advance, s, 10000)
+                gone = call(s, "jawa/pawn_census", ids=camp["pid"], limit=2)
+                if not gone.get("pawns"):
+                    unmeasured("the held colonist %s was gone %d ticks into the day with every row off; census: %s; last "
+                               "seen at %s" % (camp["pid"], 10000 * (step + 1), json.dumps(gone)[:500], camp.get("cell")))
             post, ev = parts(s, camp)
             errs = log_errors(s, base)
             t._record("every row off: parts %s, errors %d" % (post, len(errs)), ev)
@@ -2050,7 +2059,11 @@ if Suite is not None:
 
     # ---- scene_lee_of_solids (sc_lee_of_solids) ----
 
-    FOOT_HALF = {"awning": 1}   # cells from a caster's centre to its footprint's edge (RM_LureAwning size 3 x 3)
+    # cells from a caster's centre to its footprint's edge: RM_LureAwning is 3 x 3 and RM_LongShadeMast is 3 x 1 (turned
+    # either way); the drawing stamps a caster's own square and the grid shades only down-sun of it, so a cell up-sun of
+    # the centre is "lit" only beyond this reach (rehearsals 15 and 16, ArchSmall 2026-12-15: the mast's own end cell
+    # drawn 0.9 and read as a lit cell drawn)
+    FOOT_HALF = {"awning": 1, "mast": 1}
 
     @suite.chain("scene_lee_of_solids", tick_cap=80000)
     def scene_lee_of_solids(t):
@@ -2969,7 +2982,8 @@ if Suite is not None:
             pi, po = power_output(s, st["gen_in"]), power_output(s, st["gen_out"])
             _, out_cells = sun(s, panel_cells(st["p_out_c"]))
             set_rows(t, mountainShadeEnabled=True)
-            need(all(v is not None for v in (ri, ro, pi, po)), "foil reads empty")
+            need(all(v is not None for v in (ri, ro, pi, po)), "foil reads empty: rice in/out %s/%s, panel in/out %s/%s; "
+                 "lines %s" % (ri, ro, pi, po, [(k, (inspect_lines(s, st[k]) or [])[:6]) for k in ("crop_in", "crop_out", "gen_in", "gen_out")]))
             # the band's direction only: the in-band half is no darker than the open half. The open half's panel may keep a
             # shaded cell of its own (1636 W of 1700, the same with the row on and off: DirectSun rehearsals 2026-12-12);
             # its cells' shade and cause are recorded beside the reading

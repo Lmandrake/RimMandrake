@@ -167,6 +167,11 @@ class Fake:
                         lee = c['cause'] in ('lee', 'shade tent') or s.in_solid_lee((x, z))
                         if lee and (x, z) not in s.roof:
                             a = max(a, c['shade'])
+                        # the mast is three cells wide (RM_LongShadeMast size 3 x 1): the drawing stamps the caster's own
+                        # square and the grid shades only the cells down-sun of it (DirectSun rehearsals 15 and 16,
+                        # ArchSmall 2026-12-15: the cell one up-sun of the mast's centre drawn 0.9 while lit)
+                        if any(z == b and abs(x - a0) <= 1 for a0, b in s.masts):
+                            a = max(a, 0.9)
                     parts.append('%d,%d=%.3f' % (x, z, a))
                 return {'success': True, 'result': ';'.join(parts)}
             if m == 'CrownShadowReport':
