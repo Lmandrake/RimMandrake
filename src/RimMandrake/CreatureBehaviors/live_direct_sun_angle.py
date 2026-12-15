@@ -178,7 +178,7 @@ def wait_new_map(s, old_id, limit=300):
         mi = call(s, "jawa/map_info")
         if mi.get("success") and mi.get("mapId") != old_id:
             return mi
-        time.sleep(3)
+        time.sleep(1)  # wait-for: the regenerated map to replace the old one (a poll, ended by the new map id)
     return None
 
 
@@ -187,7 +187,6 @@ def regenerate(s, biome):
     w = call(s, "jawa/world_tile_set", tiles=str(mi0.get("tile")), biome=biome, hilliness="Flat")
     call(s, "jawa/world_commit")
     g = call(s, "rimworld/execute_debug_action", path=r"Actions\Regenerate Current Map")
-    time.sleep(5)
     mi = wait_new_map(s, mi0.get("mapId"))
     if not (w.get("success") and g.get("success") and mi and mi.get("mapBiome") == biome):
         raise CouldNotLook("regenerate as %s: tile_set %s, regen %s, map biome %s" % (
@@ -324,6 +323,20 @@ def strike_conditions(s, defs):
     return [d for d, v in zip(defs, vals) if str(v.get("v")) in STRIKE_CLASSES]
 
 
+def settle_ticks(w):
+    """-> the ticks still needed for the sky to stand Clear, from one jawa/weather_get reply: 0 when the weather is Clear
+    and was Clear before (no lerp under way: a freshly generated map starts so), else the rest of WEATHER_SETTLE after
+    the weather's age. A reply with no `last` or no `curWeatherAge` (an older companion) gets the whole WEATHER_SETTLE.
+    The flat 4,200-tick settle ran on every map of every scene, about 30 maps a pass: at Normal speed 70 s each."""
+    wx = (w or {}).get("weather") or {}
+    cur, last, age = wx.get("current"), wx.get("last"), wx.get("curWeatherAge")
+    if cur == "Clear" and last == "Clear":
+        return 0
+    if cur == "Clear" and isinstance(age, (int, float)):
+        return max(0, WEATHER_SETTLE - int(age))
+    return WEATHER_SETTLE
+
+
 def hold_sky_clear(s, biome):
     """Ends every condition that is neither permanent nor ours (a rolled Gray Pall forces its own weather over the lock:
     measured 2026-11-26 on the Forge, sun factor 0.3) and every lightning storm, permanent or not (STRIKE_CLASSES),
@@ -331,11 +344,16 @@ def hold_sky_clear(s, biome):
     w = call(s, "jawa/weather_get")
     conds = w.get("conditions") or []
     strikes = strike_conditions(s, [c.get("def") for c in conds if c.get("def") != "WeatherController"])
+    ended = 0
     for cnd in conds:
         if cnd.get("def") in strikes or (not cnd.get("permanent") and cnd.get("def") != "WeatherController"):
             call(s, "jawa/game_condition", action="end", condition=cnd.get("def"))
+            ended += 1
     call(s, "jawa/weather_set", weather="Clear", lockWeather=True)
-    advance(s, WEATHER_SETTLE)
+    # an ended condition may have forced its own weather: its fade is not in the weather's age, so the whole settle runs
+    left_ticks = WEATHER_SETTLE if ended else settle_ticks(call(s, "jawa/weather_get"))
+    if left_ticks:
+        advance(s, left_ticks)  # advance-for: the rest of the weather's own lerp into Clear (settle_ticks)
     w = call(s, "jawa/weather_get")
     cur = (w.get("weather") or {}).get("current")
     left = [c.get("def") for c in w.get("conditions") or []]
@@ -466,7 +484,7 @@ def start_quicktest(s, budget_s=600):
         gi = call(s, "rimworld/get_game_info")
         if gi.get("ticksGame") is not None:
             return
-        time.sleep(5)
+        time.sleep(2)  # wait-for: the quicktest game to report a tick (a poll, ended by ticksGame)
     raise CouldNotLook("the quicktest game did not start within %d s" % budget_s)
 
 

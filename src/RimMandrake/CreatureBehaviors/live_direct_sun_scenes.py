@@ -275,7 +275,7 @@ def recorded_run(s, ticks, probes):
             close = [x for x in trace if x.get("rec") == "close"]
             if close or time.time() > end:
                 break
-            time.sleep(0.2)
+            time.sleep(0.2)  # wait-for: the game's close record of the recorded run (a poll, ended by the close row)
         need(close, "the recorded run's trace has no close record after %.0f s (run %s)" % (TRACE_CLOSE_S, sc["run"]))
         need(not close[0].get("dropped"), "the recorded run's trace dropped %s rows" % close[0].get("dropped"))
         rows = [x for x in trace if x.get("rec") == "track"]
@@ -503,7 +503,80 @@ def name_settlements(s):
          "a naming dialog stays open: %s" % json.dumps(w)[:200])
 
 
+# The standing map of each scene (his order of 2026-12-14, 11:14 PM PST: "move to saved maps that are tightly controlled
+# for testing purposes"). Run by its own entry point (main), a scene's map_at loads the save that holds the map it asked
+# for, generated once, its sky settled Clear, before anything of the scene stood on it; the first run makes that save.
+# A fresh random map each run made the verdict partly the map's luck (scene_sun_by_height FAIL 1 run in 9 on ArchBig,
+# the crown scene FAIL in the afternoon and PASS in the evening, 2026-12-14). The save's name carries the scene, the
+# map's place in the scene, a hash of the asking arguments (a changed ask is a new map, never a stale one: the closed
+# list's `placement`) and the tile. The cast is built on the standing map in each run: every DirectSun claim reads how
+# the grid or a pawn answers a placement in the run (a lee after a wall goes up, Heatstroke over the advance, a crown
+# gone after felling), which a save of the staged cast would skip. Inside the quiet range (KEEP_TILES set) the range's
+# world stands and map_at generates as before.
+STANDING = {"on": False, "scene": None, "n": 0}
+STANDING_PREFIX = "DS_MAP_"
+
+
+def _scene_of_stack():
+    f = sys._getframe(1)
+    while f is not None:
+        if f.f_code.co_name.startswith(("scene_", "check_")):
+            return f.f_code.co_name
+        f = f.f_back
+    return None
+
+
+def standing_stem(scene, n, ask):
+    import hashlib
+    h = hashlib.sha1(json.dumps(ask, sort_keys=True, default=list).encode()).hexdigest()[:6]
+    return "%s%s_%d_%s_t" % (STANDING_PREFIX, scene[len("scene_"):] if scene.startswith("scene_") else scene, n, h)
+
+
+def saves_named(s, stem):
+    """-> the save names of the game that start with stem (rimworld/list_saves, every page)."""
+    at, out = 0, []
+    while True:
+        r = call(s, "rimworld/list_saves", offset=at)
+        need(r.get("success") is not False and isinstance(r.get("saves"), list), "the saves could not be listed: %s" % (
+            json.dumps(r)[:200]))
+        out += [str(x.get("name")) for x in r["saves"] if str(x.get("name") or "").startswith(stem)]
+        nxt = (r.get("page") or {}).get("nextOffset")
+        if not nxt or nxt <= at:
+            return out
+        at = nxt
+
+
 def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_air=None, hottest=False):
+    """The scene's test map of `biome` on a tile whose E lies in band (and whose yearly air temperature is at most
+    max_air, when given), made current: its standing map when the scene runs by its own entry point (STANDING above),
+    else a fresh generated one. -> map_info."""
+    scene = _scene_of_stack() if STANDING["on"] and not KEEP_TILES else None
+    if scene is None:
+        return fresh_map_at(s, band, biome, hilliness, avoid, max_air, min_air, hottest)
+    if STANDING["scene"] != scene:
+        STANDING.update(scene=scene, n=0)
+    STANDING["n"] += 1
+    stem = standing_stem(scene, STANDING["n"], [band, biome, hilliness, sorted(avoid), max_air, min_air, hottest])
+    have = sorted(saves_named(s, stem))
+    if have:
+        name = have[-1]
+        r = call(s, "rimworld/load_game_ready", saveName=name, timeoutMs=280000, readiness="mapData", pauseIfNeeded=True)
+        need(r.get("success"), "the standing map %s did not load: %s" % (name, json.dumps(r)[:200]))
+        name_settlements(s)
+        mi = call(s, "jawa/map_info")
+        need(str(mi.get("tile")) == name[len(stem):], "the standing map %s loaded with tile %s current" % (name, mi.get("tile")))
+        print("STANDING MAP loaded %s" % name, flush=True)
+        return mi
+    mi = fresh_map_at(s, band, biome, hilliness, avoid, max_air, min_air, hottest)
+    looked(A.hold_sky_clear, s, scene)
+    name = "%s%s" % (stem, mi.get("tile"))
+    r = call(s, "rimworld/save_game", saveName=name)
+    need(r.get("success"), "the standing map %s could not be saved: %s" % (name, json.dumps(r)[:200]))
+    print("STANDING MAP made %s" % name, flush=True)
+    return mi
+
+
+def fresh_map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_air=None, hottest=False):
     """Generates a fresh test map of `biome` on a tile whose E lies in band (and whose yearly air temperature is at most
     max_air, when given) and makes it current. -> map_info."""
     tile, _ = tile_in_band(s, band, avoid, max_air=max_air, min_air=min_air, hottest=hottest)
@@ -548,6 +621,7 @@ def keep_held(s, pid, cell):
     at = where(s, pid)
     need(at is not None, "the held colonist %s is not on the map" % pid)
     if at != tuple(cell):
+        # advance-for: a cap, not a wait: the walk ends on the tick the colonist stands on its cell (walk_trace)
         back = walk_trace(s, pid, cell, drafted=True, ticks=3000)
         need(back and back[-1] == tuple(cell), "the held colonist %s did not come back to %s from %s: %s" % (pid, cell, at, back[-3:]))
 
@@ -1083,7 +1157,8 @@ if Suite is not None:
             need(camp is not None, "the camp was not staged")
             base = log_base(s)
             set_rows(t, **{n: False for n in [r[0] for r in ROWS] + QUIET_ROWS})
-            looked(A.advance, s, 60000)     # "plays a day" (switches_off_cleanly): one game day is 60,000 ticks
+            # advance-for: the bar's own words, "plays a day" (switches_off_cleanly): one game day is 60,000 ticks
+            looked(A.advance, s, 60000)
             post, ev = parts(s, camp)
             errs = log_errors(s, base)
             t._record("every row off: parts %s, errors %d" % (post, len(errs)), ev)
@@ -1244,6 +1319,7 @@ if Suite is not None:
         need(all(not (rows.get(c) or {}).get("shade") for c in between), "the ground between the patches is not open sun")
         return {"a": a, "b": b, "E": e}
 
+    # advance-for: a heat-driven dash, one recorded run (the herd watch of caf1721784; dashes seen within 2,500 ticks)
     def watch_herd(s, kind, at, ticks=WATCH_TICKS):
         # stage-check-ok: a herd of the animal kinds of HOT_HERDS, never a humanlike pawn
         sp = call(s, "jawa/spawn_pawn", kindDef=kind, x=at[0], z=at[1], faction="none", count=HERD)
@@ -2904,7 +2980,9 @@ def main(argv=None):
     from northstar_driver.session import FastSession
     rc, failed = 0, False
     with FastSession(strict=False, focus=False) as s:
+        STANDING["on"] = os.environ.get("DIRECTSUN_FRESH_MAPS") != "1"   # 1: the old fresh random map, for a comparison
         for n in names:
+            STANDING.update(scene=None, n=0)
             try:
                 drop_maps(s)    # each scene starts with only the quicktest home map
             except Exception as e:  # noqa: BLE001  the judge's own ExpectationFailed, whichever module made it

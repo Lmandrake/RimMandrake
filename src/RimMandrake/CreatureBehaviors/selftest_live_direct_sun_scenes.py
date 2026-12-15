@@ -1347,6 +1347,92 @@ def a_standing_lightning_front_is_ended_before_a_scene_reads():
         pass
 
 
+def the_sky_settle_waits_only_for_a_lerp_under_way():
+    """The sky lock ran a flat 4,200-tick settle on every map of every scene (about 30 maps a pass; 70 s each at Normal
+    speed), also on a fresh map whose weather was Clear before and after. It waits only for the rest of a lerp into
+    Clear, and the whole settle when the reply cannot say (an older companion) or a condition was ended."""
+    assert A.settle_ticks({'weather': {'current': 'Clear', 'last': 'Clear', 'curWeatherAge': 10}}) == 0
+    assert A.settle_ticks({'weather': {'current': 'Clear', 'last': 'Rain', 'curWeatherAge': 1000}}) == A.WEATHER_SETTLE - 1000
+    assert A.settle_ticks({'weather': {'current': 'Clear', 'last': 'Rain', 'curWeatherAge': 9000}}) == 0
+    assert A.settle_ticks({'weather': {'current': 'Clear'}}) == A.WEATHER_SETTLE, "an unknown lerp was skipped"
+    assert A.settle_ticks({'weather': {'current': 'Rain', 'last': 'Rain', 'curWeatherAge': 50}}) == A.WEATHER_SETTLE
+    class Settled(Fake):
+        def call(s, tool, **kw):
+            if tool == 'jawa/weather_get':
+                return {'success': True, 'weather': {'current': s.weather, 'last': 'Clear', 'curWeatherAge': 5},
+                        'conditions': [{'def': c, 'permanent': True} for c in sorted(s.conds)]}
+            return Fake.call(s, tool, **kw)
+    f = Settled()
+    f.conds = set()
+    t0 = f.clock
+    with SE._VirtualClock():
+        A.hold_sky_clear(f, 'toy')
+    assert f.clock == t0, "a settled clear sky still ran %d ticks" % (f.clock - t0)
+    class Ended(Settled):
+        def call(s, tool, **kw):
+            if tool == 'jawa/weather_get':
+                return {'success': True, 'weather': {'current': s.weather, 'last': 'Clear', 'curWeatherAge': 5},
+                        'conditions': [{'def': c, 'permanent': False} for c in sorted(s.conds)]}
+            return Fake.call(s, tool, **kw)
+    f = Ended()
+    f.conds = {'GrayPall'}
+    t0 = f.clock
+    with SE._VirtualClock():
+        A.hold_sky_clear(f, 'toy')
+    assert f.clock - t0 == A.WEATHER_SETTLE, "an ended condition did not get the whole settle: %d" % (f.clock - t0)
+
+
+def a_scene_run_by_its_entry_point_loads_its_standing_map():
+    """His order of 2026-12-14 (11:14 PM PST): tightly controlled saved maps for every test. A fresh random map each run
+    made a verdict partly the map's luck (sun_by_height FAIL 1 in 9, the crown scene FAIL by afternoon map). Run by its
+    entry point, the scene's first run makes the standing map (generated, sky settled, nothing of the scene on it) and
+    saves it; a later run loads that save and generates nothing; a changed ask is a new map; inside the range (KEEP_TILES)
+    the range's world stands and nothing is saved or loaded."""
+    class Saves(Fake):
+        def __init__(s):
+            Fake.__init__(s)
+            s.saves, s.gen, s.loads = {}, 0, []
+        def call(s, tool, **kw):
+            if tool == 'rimworld/list_saves':
+                return {'success': True, 'saves': [{'name': n} for n in sorted(s.saves)], 'page': {}}
+            if tool == 'rimworld/save_game':
+                s.saves[kw['saveName']] = (s.tile, s.biome, s.weather); return {'success': True}
+            if tool == 'rimworld/load_game_ready':
+                s.tile, s.biome, s.weather = s.saves[kw['saveName']]; s.loads.append(kw['saveName'])
+                s.walls.clear(); s.roof.clear(); return {'success': True}
+            if tool == 'jawa/world_tile_map_generate':
+                s.gen += 1
+            return Fake.call(s, tool, **kw)
+    f = Saves()
+    def scene_toy(band=M.E_MID, biome='Desert'):
+        return M.map_at(f, band, biome)
+    was = dict(M.STANDING)
+    try:
+        M.STANDING.update(on=True, scene=None, n=0)
+        with SE._VirtualClock():
+            mi = scene_toy()
+        assert f.gen == 1 and len(f.saves) == 1 and not f.loads, "the first run did not make one standing map: %s" % f.saves
+        name = list(f.saves)[0]
+        assert name.startswith('DS_MAP_toy_1_') and name.endswith('_t%s' % mi.get('tile')), name
+        M.STANDING.update(scene=None, n=0)
+        with SE._VirtualClock():
+            mi2 = scene_toy()
+        assert f.gen == 1 and f.loads == [name] and mi2.get('tile') == mi.get('tile'), \
+            "a second run generated a map instead of loading %s (generated %d, loads %s)" % (name, f.gen, f.loads)
+        M.STANDING.update(scene=None, n=0)
+        with SE._VirtualClock():
+            scene_toy(biome='TemperateForest')
+        assert f.gen == 2 and len(f.saves) == 2, "a changed ask loaded the old map: %s" % sorted(f.saves)
+        M.STANDING.update(scene=None, n=0)
+        M.KEEP_TILES = {999}
+        with SE._VirtualClock():
+            scene_toy()
+        assert f.gen == 3 and len(f.saves) == 2 and len(f.loads) == 1, "inside the range a save was made or loaded"
+    finally:
+        M.KEEP_TILES = set()
+        M.STANDING.clear(); M.STANDING.update(was)
+
+
 def a_held_colonist_stays_held_through_a_long_scene():
     """The game undrafts a drafted colonist that has only waited for 10,000 ticks (AutoUndrafter), and a clock jump passes
     that at once: the settings camp's open colonist took an idle job and left its cell, and where it stood in shade the
@@ -1748,6 +1834,8 @@ def main():
                   crop_scenes_take_a_tile_where_crops_grow,
                   a_held_colonist_stays_held_through_a_long_scene,
                   a_standing_lightning_front_is_ended_before_a_scene_reads,
+                  the_sky_settle_waits_only_for_a_lerp_under_way,
+                  a_scene_run_by_its_entry_point_loads_its_standing_map,
                   camp_herd_is_a_kind_the_sun_heats, band_foil_reads_the_map_that_stands,
                   band_foil_lets_the_open_half_carry_its_own_shade, settings_camp_colonist_outlives_the_scene,
                   lamp_row_matches_a_lamp_lit_twin, crops_take_no_band_where_the_high_sun_throws_none,
