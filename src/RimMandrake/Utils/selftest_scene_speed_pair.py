@@ -365,6 +365,39 @@ class RecordSubset(unittest.TestCase):
 
 
 class RangeLive(unittest.TestCase):
+    def test_pair_visit_keeps_each_runs_trace_and_random_start_in_order(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock, patch
+        import range_live
+        import scene_range
+
+        def read(session, data):
+            session.run(until=5, limit=5)
+            session.run(until=5, limit=5)
+            return {"b": rd(s={"verdict": "PASS"})}
+
+        with tempfile.TemporaryDirectory() as d:
+            expected = [(os.path.join(d, "first.jsonl"), "111"), (os.path.join(d, "second.jsonl"), "222")]
+            results = []
+            for path, rand in expected:
+                with open(path, "w") as f:
+                    for event in T.trace(rand=rand):
+                        f.write(json.dumps(event) + "\n")
+                results.append(SimpleNamespace(trace=path))
+
+            driver = range_live.LibraryDriver(SimpleNamespace(run=Mock(side_effect=results)), {})
+            driver.pair = {"rands": []}
+            driver.modules["sc"] = SimpleNamespace(read=read)
+            driver.quiet = lambda scene: None
+            driver.refresh_environment = lambda: None
+            spec = dict(scenes=[dict(name="sc", bars=["b"])], null_ticks=1)
+            record = dict(save="test", saved={}, staged={"sc": dict(aliases={}, data={})})
+            with patch.object(scene_range, "record_reading", return_value={"state": "FIXTURE_READY"}), \
+                    patch.object(scene_range, "restore_range", return_value={"state": "PASS"}):
+                out = scene_range.visit(driver, spec, "same", record)
+            runs = out["scenes"]["sc"]["runs"]
+            self.assertEqual([(r.get("trace"), r.get("rand_start")) for r in runs], expected)
+
     def test_pair_probes_record_cell_and_job_per_pawn(self):
         import range_live
         t = range_live.pair_probes(["thing:12", "34"])
