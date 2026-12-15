@@ -2,7 +2,7 @@
 
 Item: RIMMANDRAKE_A_STANDING_SAVED_MAP_PER_LIVE_SCENE_AND_A (the Conductor's order of 2026-12-14, on the user's rulings
 of that day on saved test maps).
-Code: `src/RimMandrake/Utils/keeper_check.py`; the staging guard in
+Code: `src/RimMandrake/Utils/keeper_check.py`; `jawa/game_condition` set_aside and put_back (`JawaBenchEventTools.cs`); the staging guard in
 `design/RimMandrake/gss_scene_sitting_2026-12-14/stage_keeper.py`, `design/RimMandrake/scene_sitting_tools/ds_observer.py`
 and `design/RimMandrake/scene_sitting_tools/ls_observer.py`; the camera reader of `src/RimMandrake/Utils/sitting_step.py`;
 the condition element of `src/RimMandrake/Utils/save_scan.py`.
@@ -87,6 +87,24 @@ A keeper is named for its scene only when it can be the scene:
   test_guard_waits_for_the_file_then_refuses_an_empty_keeper, test_a_refused_name_is_no_keeper_of_any_mod.
 - `ls_observer.py` saves after the range has staged the bay; it runs the same `guard` after its save. Its own run is not
   tested offline (it runs range_live's rehearse at import); the guard it calls is.
+- **Saved with no forced weather.** The three tools save through one function, `keeper_check.save_keeper`. It reads the
+  calm profile (`jawa/calm_profile`). When the tool can arm the profile again, the profile leaves for the save, as the
+  range leaves it before its own save (`range_live` `save`). `ds_observer.py` arms it again by
+  `scene_modcheck.RangeBridge.rearm_quiet` (the route of the chain's reload), and `ls_observer.py` by the range driver's
+  `quiet(scene)`. `stage_keeper.py` drives Gimme Some Slack's drivers, which arm no profile, so a profile that another tool
+  armed stays armed. Then every `WeatherController` still in force is set aside (`jawa/game_condition set_aside`: the same
+  objects held off their managers, nothing ended; it refuses a running game). This covers the forced weather that nobody
+  owns: the calm test site `RM_TestSite_calm_v3` holds one from tick 1, and the profile's re-arm after a load adds its
+  own beside the one the save carried in (a Direct Sun keeper held 11). After the written file is checked, the conditions
+  are put back (`put_back`) and the profile is armed again, also when the save broke. The range session's
+  `range_quiet_down` mark stands while the profile is down, so the range's renewal does not read the gap as an expired
+  profile. A companion without the action is said in the KEEPER line (`COULD NOT SET ASIDE`), and the guard reads the save
+  as it is. Danger: 108 keepers of 2026-12-14 read DIRTY only by a forced weather. Tests:
+  test_a_keeper_is_saved_with_no_forced_weather_and_the_calm_armed_again,
+  test_put_back_and_the_calm_arm_run_when_the_save_breaks,
+  test_a_calm_the_tool_cannot_arm_again_stays_armed_and_its_weather_is_still_set_aside,
+  test_a_companion_without_set_aside_is_said_and_the_keeper_is_refused_dirty,
+  test_each_sitting_tool_saves_its_keeper_without_forced_weather (red before this change: each tool's keeper read DIRTY).
 
 Enforced by: `src/RimMandrake/Utils/selftest_keeper_check.py` and the two staging-tool tests named above.
 

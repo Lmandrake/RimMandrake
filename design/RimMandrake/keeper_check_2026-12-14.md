@@ -45,8 +45,8 @@ What the interferers are:
 - **Flow Works, 5**: hostile tribal pawns in 3 (`sc_hole_prison` holds two downed ones, maybe its own prisoners: a contract
   would declare them), a downed colonist in 1 and 2 fires in 1.
 - **Ignition, 13 of 13** hold The Rot's permanent `RM_SheenExposureLock` condition (its carrier hediff acts on pawns).
-- **The calm profile's forced Clear weather (`WeatherController`, permanent) is saved in 108 saves where it is the only
-  interferer, and in more beside other interferers.** The range drops it before its own save (`range_live` `save`: "A
+- **A forced Clear weather (`WeatherController`, permanent) is saved in 108 saves where it is the only interferer, and in
+  more beside other interferers.** Its three sources are under "The faults this found" below. The range drops it before its own save (`range_live` `save`: "A
   forced-weather condition is scribed into the map. Leave it out of the fixture"); the sitting tools save mid-run with the
   calm armed, so their keepers keep it. After a load no driver owns it, so the live census reads it as a breach (Explosive
   Knockback on Steve1).
@@ -75,9 +75,15 @@ save's, and is printed as a note.
   was the WSL spelling only. Fixed; read back under both interpreters.
 - **The sitting tools saved a keeper before its scene was placed and named any save.** Fixed: they save only when the cast
   stands on the current map, and rename an EMPTY or DIRTY keeper `REFUSED_<ANSWER>_<name>`.
-- **Not fixed: the sitting tools save the calm profile's forced weather into each keeper.** The fix is the range's own
-  (take the calm down for the save, arm it again after); its proof needs a live sitting of each tool. Until then the
-  guard refuses such a keeper as DIRTY and names the condition.
+- **The sitting tools saved a forced weather into each keeper.** Fixed by `keeper_check.save_keeper` (line
+  `RIMMANDRAKE_SITTING_TOOLS_TAKE_THE_CALM_PROFILE_OFF_BEFORE`): the calm profile leaves for the save, and every
+  `WeatherController` still in force is set aside for it. The calm profile was not the only source. A read of the
+  `startTick` of each saved WeatherController on SteveDesktop (2026-12-15) shows three sources: the calm profile's own;
+  one that the loaded base save carried in (the calm test site `RM_TestSite_calm_v3` holds one from tick 1, so each Gimme
+  Some Slack keeper and each Flow Works keeper on that site has it, and Gimme Some Slack's drivers arm no calm profile at
+  all); and the profile's re-arm after a load, which adds its own beside the one the save carried in (a Direct Sun keeper
+  held 11, a Leaning Scrub keeper 16). So the column "only by the calm profile's forced Clear weather" above counts saves
+  dirty only by a forced Clear weather, of any of these sources.
 
 ## Direct Sun: how its scenes can stand on saved maps
 

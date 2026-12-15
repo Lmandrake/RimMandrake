@@ -614,6 +614,11 @@ GROUPS = {
               'test_empty_and_dirty_together_answer_empty_and_name_both'),
     'live': ('test_live_reading_is_judged_by_the_same_decider', 'test_live_reading_with_an_unread_census_could_not_look',
              'test_lacking_mods_lists_missing_and_raises_when_unread'),
+    'weather': ('test_a_keeper_is_saved_with_no_forced_weather_and_the_calm_armed_again',
+                'test_put_back_and_the_calm_arm_run_when_the_save_breaks',
+                'test_a_calm_the_tool_cannot_arm_again_stays_armed_and_its_weather_is_still_set_aside',
+                'test_a_companion_without_set_aside_is_said_and_the_keeper_is_refused_dirty',
+                'test_each_sitting_tool_saves_its_keeper_without_forced_weather'),
     'form': ('test_a_malformed_contract_refuses', 'test_committed_contracts_are_well_formed',
              'test_contract_of_a_save_takes_the_longest_scene_key_it_ends_with', 'test_line_has_one_line_per_save'),
 }
@@ -650,6 +655,10 @@ def t_test_a_malformed_contract_refuses():
     _run(GROUPS['form'])
 
 
+def t_test_a_keeper_is_saved_with_no_forced_weather_and_the_calm_armed_again():
+    _run(GROUPS['weather'])
+
+
 def t_every_other_case():
     """The staging guard's cases and every case no promise line names."""
     grouped = {n for names in GROUPS.values() for n in names}
@@ -661,7 +670,8 @@ def main():
              t_test_no_contract_is_a_finding_against_the_scene_and_never_holds,
              t_test_the_camera_is_read_from_the_current_map_never_the_first,
              t_test_a_hostile_on_any_map_and_a_hostile_lord_are_dirty,
-             t_test_live_reading_is_judged_by_the_same_decider, t_test_a_malformed_contract_refuses, t_every_other_case]
+             t_test_live_reading_is_judged_by_the_same_decider, t_test_a_malformed_contract_refuses,
+             t_test_a_keeper_is_saved_with_no_forced_weather_and_the_calm_armed_again, t_every_other_case]
     bad = 0
     for t in tests:
         try:
