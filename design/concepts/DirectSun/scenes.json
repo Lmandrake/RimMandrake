@@ -541,6 +541,27 @@
    "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_low_sun_flood",
    "entry_point_item": "RIMMANDRAKE_SCRIPT_DIRECT_SUN_SCENES_EACH_WITH_ITS_FOIL",
    "question": "On a mountainous map near the terminator, what share of the open ground lies in a mountain's band? It informs his planning case (d_mountain_reach_geometry) and the diffuse-share tuning; it decides no bar."
+  },
+  {
+   "id": "sc_drawn_shade",
+   "kind": "acceptance",
+   "requirement": [
+    "drawn_shade_is_real_shade"
+   ],
+   "staged_by": "script",
+   "entry_point": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py::scene_drawn_shade",
+   "entry_point_item": "RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR",
+   "start": [
+    "the Direct Sun small list with all five expansions (asserted by a ModsConfig read)",
+    "a fixed-sun world: shadegrid_read reports directional true and a sun elevation above 0 (asserted)",
+    "a Desert map on a mid-E tile, then one on a low-E tile, each its own standing map"
+   ],
+   "action": "build a wall, a sandstone rock, a long-shade mast, a lure awning and a shade tent, put a parasol on a held colonist, read the game's shadow vector and the drawn layer at every lee and tent cell, and take a play-zoom capture",
+   "expect": "the game's shadow vector lies on the grid's shadow direction; every lee cell and tent cell is drawn at the grid's shade and the up-sun and clock-stub cells are drawn as nothing; the parasol's shade is drawn",
+   "control": {
+    "case": "'Draw the real shade' off: the clock's vector comes back and no lee is drawn while the grid shades; 'Shadows fall one way' off: no real shade is drawn and the clock's vector stands",
+    "expect": "both foils read as stated"
+   }
   }
  ],
  "showcases": [

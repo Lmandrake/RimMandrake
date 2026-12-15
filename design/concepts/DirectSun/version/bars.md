@@ -20,5 +20,5 @@ Lock commit: `4a8fc1dca9b9454c145fc9a1fee1c626ddec5c4f`. Written by `maturation.
 
 ## Counts at the lock
 
-- Bars: **37**, the ids in `locked_bars.json`.
+- Bars: **38**, the ids in `locked_bars.json`.
 - A locked file changed after the lock ONLY in test text, check wording or bookkeeping fields is re-pinned here with a journal line; a changed bar is his card (re-pin rule, 2026-11-14).

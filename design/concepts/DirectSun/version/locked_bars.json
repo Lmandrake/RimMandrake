@@ -40,7 +40,8 @@
   "sand_glare",
   "one_rule_every_map",
   "switches_off_cleanly",
-  "whole_camp_under_the_mountain"
+  "whole_camp_under_the_mountain",
+  "drawn_shade_is_real_shade"
  ],
  "history": [
   {
@@ -52,6 +53,18 @@
    "added": [],
    "removed": [],
    "count": 37
+  },
+  {
+   "at": "2026-12-15T14:54:52Z",
+   "by": "BENCH",
+   "why": "Conductor: his card answer of 2026-12-15, DirectSun drawn shade fixed in this version ('Fix all of it now'): the bar drawn_shade_is_real_shade joins 0.1.0",
+   "how": "changed by his card",
+   "source": "OWNER:1797346008894574831",
+   "added": [
+    "drawn_shade_is_real_shade"
+   ],
+   "removed": [],
+   "count": 38
   }
  ]
 }

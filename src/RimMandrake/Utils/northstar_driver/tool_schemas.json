@@ -1587,6 +1587,7 @@
     "destroyCorpses",
     "dryRun",
     "factionDef",
+    "hiddenOnly",
     "mapId",
     "pawnDef"
    ],
@@ -5033,7 +5034,8 @@
   },
   "rimworld/list_saves": {
    "parameters": [
-    "compatibleOnly"
+    "compatibleOnly",
+    "offset"
    ],
    "required": []
   },

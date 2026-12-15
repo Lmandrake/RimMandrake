@@ -121,6 +121,8 @@ CASE = {    # check id -> the Program.cs case that decides it (a new case is nam
     "C_light_share": "C_light_share",
     "C_no_condition_lengthens": "C_no_condition_lengthens",
     "C_settings_defaults": "C_settings_defaults",
+    "C_drawn_shade_vector": "drawn_shade_vector_points_where_the_grid_casts",
+    "C_drawn_shade_lee": "drawn_shade_lee_equals_the_grid_at_every_cell_centre",
 }
 STEP = {"C_mountain_fake_map": "bundle_0_1_0.md step 1", "C_band_rebuild_equal": "bundle_0_1_0.md step 1",
         "C_light_share": "bundle_0_1_0.md step 1", "C_no_condition_lengthens": "bundle_0_1_0.md step 2",
@@ -223,6 +225,8 @@ BARS = [
                             "C_no_biome_input", "C_no_condition_lengthens"], []),
     ("switches_off_cleanly", ["sc_settings_each_off", "C_settings_defaults"], ["T_DIRECT_SUN"]),
     ("whole_camp_under_the_mountain", ["sc_whole_mountain_camp"], ["LOOK_STAGE8"]),
+    ("drawn_shade_is_real_shade", ["sc_drawn_shade", "C_drawn_shade_vector", "C_drawn_shade_lee"],
+     ["T_PLANET_FIXED_SUN", "LOOK_STAGE8"]),
 ]
 ORDER = {"4-5": 1, "6": 2, "8": 3}
 BARS_BASE = []

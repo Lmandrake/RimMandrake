@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T01:48:59Z",
+ "at": "2026-12-15T14:56:37Z",
  "command": "python3 src/RimMandrake/Utils/stage_check.py run DirectSun --write",
  "facts": {
   "builder": "src/RimMandrake/Utils/stage_check.py facts",
@@ -8,13 +8,13 @@
   "dump": "defs.sqlite"
  },
  "faults": [],
- "fingerprint": "4c6dbf705fd547f413da8fc43b91b9c08c1980e30df8ba35481f48398e6e1c60",
+ "fingerprint": "1cc73e1e931ed015d16fe27d2fc965ac47c854b6fd0a0eb76e6f0677bb35325a",
  "mod": "DirectSun",
  "notes": [
-  "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py:1068 cast_random waived (a herd of the animal kinds of HOT_HERDS, never a humanlike pawn): jawa/spawn_pawn spawns a pawn of a kind not known offline and the function never gives it the fixed cast: a random backstory, trait or age can disable the work the scene orders"
+  "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py:1412 cast_random waived (a herd of the animal kinds of HOT_HERDS, never a humanlike pawn): jawa/spawn_pawn spawns a pawn of a kind not known offline and the function never gives it the fixed cast: a random backstory, trait or age can disable the work the scene orders"
  ],
  "schema": 1,
- "seconds": 2.61,
+ "seconds": 3.71,
  "sources": [
   "src/RimMandrake/CreatureBehaviors/direct_sun_range_scenes.py",
   "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",

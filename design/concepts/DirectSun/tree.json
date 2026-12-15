@@ -741,6 +741,56 @@
    ],
    "live_only": true,
    "experience": "With every part of Direct Sun on, a colony founded beside a mountain under a low fixed sun lives several days in which its colonists feel the sun in the open and are spared in every kind of shade, its field and its panels in the mountain's band give less than those in the sun, its animals dash from shade to shade, and the player reads all of it on the ground, in the overlay and in the readouts; after a reload mid-way, and again in a second order of the main actions, every shade lies where it lay and nothing breaks."
+  },
+  {
+   "id": "drawn_shade_is_real_shade",
+   "says": "Under a fixed sun every shadow the player sees falls away from that sun, and the shade of every wall, rock, building, mast, tent and parasol is drawn on the ground exactly where a colonist standing in it is cooler, with no second shadow pointing another way.",
+   "meant": {
+    "intent": "His words before the card of 2026-12-15: 'The \"shades\" don't case visible shadows, so that's a problem. That's their whole point. I also don't know why there are two kinds of shade in the images.' His card pick: 'Fix all of it now ... Draw DirectSun's real shade for every solid, tent and parasol, and switch off the base game's clock shadows on DirectSun worlds.' His typed answer: 'the game's shadows MUST obey the fixed sun too.' The base game drew its building and pawn shadows by the clock, so they pointed another way than the shade colonists feel, and the lees of solids, tents and parasols were not drawn at all.",
+    "source": "OWNER note on RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR (by card, 2026-12-15); said S20261215T140650Z-3dbf.",
+    "figurative": [
+     {
+      "word": "exactly where a colonist standing in it is cooler",
+      "stands_for": "the drawn shade and the shade grid agree cell by cell, to within the drawing's soft edge",
+      "accept": "A colonist on a drawn lee cell feels less sun than one on the lit cell beside it, and no lit cell is drawn dark."
+     },
+     {
+      "word": "no second shadow pointing another way",
+      "stands_for": "the base game's own shadows (pawns, plants, items) are drawn along the same sun, and its building shadows by the clock are not drawn",
+      "accept": "Every shadow in one frame points the same way."
+     }
+    ]
+   },
+   "accept": [
+    "A player who has never opened the overlay puts a colonist in a wall's drawn lee to cool down, and it works.",
+    "The ground under and around a shade tent, and around a colonist carrying a parasol, is drawn darker.",
+    "A pawn's own small shadow points the same way as the wall's lee beside it."
+   ],
+   "reject": [
+    "A wall's drawn shadow points one way and the shade a colonist feels lies on the other side.",
+    "A tent or a parasol cools a colonist but nothing on the ground shows its shade.",
+    "Two kinds of shadow lie beside one wall: a short stub by the clock and the real lee."
+   ],
+   "lazy": "none: the words tie every drawn shadow to the sun the grid casts along and to the cells it cools.",
+   "range": {
+    "varies": "E mid and low; a wall, a natural rock, a long-shade mast, a lure awning, a shade tent and a parasol carrier; the row 'Draw the real shade' on and off; a grid that casts along no sun (the state of a world whose sun turns with the clock).",
+    "left_out": "A world with the tidal-lock mod (Alien Worlds - Tidally Locked) loaded: the fix's pinned vector is read by the base game before the tidal-lock mod's own vector (decompile, RimWorld 1.7 SkyManager.SkyManagerUpdate), so that world takes the same path; one capture there is owed when a game can load that list. Roofs (the whole roofed cell is shade, drawn as nothing)."
+   },
+   "sees": {
+    "instrument": "Live: RM_ShadeOverlay.ShadowVectorReport (the shader's _CastVect against the grid's direction) and DrawnShadowCells against jawa/shadegrid_read of each lee and tent cell, and a play-zoom capture for a fresh judge beside the two pictures he saw (judge_beside.py).",
+    "start": "A Desert map of a fixed-sun world on a mid-E tile and a low-E tile (asserted), the casters built and a parasol worn.",
+    "on": "'Draw the real shade' on, 'Shadows fall one way' on.",
+    "control": "With 'Draw the real shade' off the game's vector is the clock's again and no lee is drawn while the grid still shades; with 'Shadows fall one way' off (no sun to cast along) no real shade is drawn and the clock's vector stands.",
+    "reset": "The rows put back; the standing map reloads from its save.",
+    "live_only_why": "A drawing and the shader's vector exist only in the rendered game."
+   },
+   "touches": [
+    "ground_drawing",
+    "shade_grid",
+    "shade_gear"
+   ],
+   "live_only": true,
+   "experience": "Under a fixed sun every shadow the player sees falls away from that sun, and the shade of every wall, rock, building, mast, tent and parasol is drawn on the ground exactly where a colonist standing in it is cooler, with no second shadow pointing another way."
   }
  ],
  "checks": [
@@ -775,6 +825,14 @@
   {
    "id": "C_tick_cost",
    "what": "The mountain layer is built at map load and on a roof change only (never per tick), and the light share adds one grid read per plant per long tick and per panel output: read by the tick_cost floor line on the small list."
+  },
+  {
+   "id": "C_drawn_shade_vector",
+   "what": "selftest_sun_heat.py's case 'drawn_shade_vector_points_where_the_grid_casts' stays green: at every E and bearing the game's pinned shadow vector lies on the grid's shadow direction at cot E clamped."
+  },
+  {
+   "id": "C_drawn_shade_lee",
+   "what": "selftest_sun_heat.py's case 'drawn_shade_lee_equals_the_grid_at_every_cell_centre' stays green: the drawn lee of a wall, a mast and a tent equals the grid's shade at every cell centre, roofed and lit cells drawn as nothing."
   }
  ],
  "meetings": [
