@@ -226,7 +226,7 @@ def _say(head, text, now):
 
 def _first_lines(out, n=3):
     lines = [ln.strip() for ln in (out or "").splitlines() if ln.strip()]
-    return " | ".join(lines[:n])[:600] or "no output"
+    return " | ".join(lines[:n]) or "no output"
 
 
 def drain(apply=True, runner=subprocess.run, now=None):
@@ -268,7 +268,7 @@ def drain(apply=True, runner=subprocess.run, now=None):
                 why = _first_lines(text, 1)
                 _update(e["id"], tries=tries, last_try=now, last_why=why)
                 out.append("%s still waits for room (queued %s ago): %s; later entries wait behind it" % (
-                    e["id"], waited, why[:300]))
+                    e["id"], waited, why[:300]))    # cut-ok: the tick's printed line; the entry keeps it whole
                 break
             _take(e["id"])
             out.append(_say("QUEUED LAUNCH DROPPED", "%s (queued %s ago) was refused for a reason that room does not end "
@@ -283,7 +283,7 @@ def show():
     for e in q:
         lines.append("  %s  %s  queued %s; tries %d; last: %s" % (
             e["id"], e["key"], time.strftime("%Y-%m-%d %H:%M", time.localtime(e["queued_at"])), e.get("tries", 0),
-            (e.get("last_why") or e.get("why") or "")[:200]))
+            (e.get("last_why") or e.get("why") or "")[:200]))    # cut-ok: show's line; the entry keeps it whole
     for f in unreadable():
         lines.append("  UNREADABLE %s (kept on disk; never drained)" % f)
     return "\n".join(lines)
