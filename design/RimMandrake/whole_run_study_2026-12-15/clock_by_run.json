@@ -1,0 +1,78 @@
+{
+ "rm-detached-bench-rimmandrake-trace-graffiti-crimson-smear-1797043216": {
+  "folders": 0
+ },
+ "rm-detached-bench-rimmandrake-drive-utilitycreatures-in-ga-1796891664": {
+  "folders": 0
+ },
+ "rm-detached-bench-rimmandrake-read-utilitycreatures-build-1796932473": {
+  "folders": 0
+ },
+ "rm-detached-bench-rimmandrake-drive-wreckedmachines-in-gam-1797156541": {
+  "folders": 0
+ },
+ "rm-detached-bench-rimmandrake-port-wreckedmachines-scenes-1797188418": {
+  "folders": 32,
+  "ticks": 22970881,
+  "clock_s": 69732,
+  "runs": 20649,
+  "clock_Ultrafast": 38608,
+  "clock_Normal": 17227,
+  "clock_Superfast": 13896,
+  "labeled_item_only": {
+   "folders": 6,
+   "runs": 5438,
+   "ticks": 16564821,
+   "clock_s": 36992,
+   "note": "traces whose receipts name RIMMANDRAKE_PORT_WRECKEDMACHINES_SCENES_ONTO_QUIET_RANGE; the totals above also count unlabeled traces on its games inside its calls, which may be another run's"
+  }
+ },
+ "rm-detached-bench-rimmandrake-drive-directsun-in-game-visi-1797120349": {
+  "folders": 18,
+  "ticks": 4501076,
+  "clock_s": 16273,
+  "runs": 13135,
+  "clock_Superfast": 15828,
+  "clock_Normal": 445
+ },
+ "rm-detached-bench-rimmandrake-drive-pyrelands-in-game-visi-1796937741": {
+  "folders": 0
+ },
+ "rm-detached-bench-rimmandrake-drive-ignition-in-game-visit-1797002261": {
+  "folders": 33,
+  "ticks": 315406,
+  "clock_s": 5317,
+  "runs": 1910,
+  "clock_Normal": 5317
+ },
+ "rm-detached-bench-rimmandrake-drive-leaningscrub-in-game-a-1797158619": {
+  "folders": 44,
+  "ticks": 71750,
+  "clock_s": 1241,
+  "runs": 246,
+  "clock_Normal": 1241
+ },
+ "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797169684": {
+  "folders": 0
+ },
+ "rm-detached-bench-rimmandrake-drive-explosiveknockback-in-1797187586": {
+  "folders": 46,
+  "ticks": 29578,
+  "clock_s": 481,
+  "runs": 401,
+  "clock_Normal": 481
+ },
+ "rm-detached-bench-rimmandrake-write-and-stage-flowworks-wa-1796984626": {
+  "folders": 0
+ },
+ "rm-detached-bench-rimmandrake-drive-gimmesomeslack-in-game-1797082582": {
+  "folders": 0
+ },
+ "rm-detached-bench-rimmandrake-stage-every-live-scene-of-fl-1797290252": {
+  "folders": 1,
+  "ticks": 900,
+  "clock_s": 15,
+  "runs": 1,
+  "clock_Normal": 15
+ }
+}
