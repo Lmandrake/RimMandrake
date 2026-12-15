@@ -327,6 +327,80 @@ class ClaimPort(MaterialPort):
 
 class Protocol(unittest.TestCase):
     cases=0
+
+    def test_native_begin_after_baseline_replaces_active_map(self):
+        import os
+        from pathlib import Path
+        import subprocess
+        import tempfile
+
+        # Run both shipped Begin entry points and Live. Only map membership, the
+        # inventory, frame output and per-component capture storage are fixtures.
+        source=(Path(__file__).parent/'Source/RM_StallFormsObservation.cs').read_text()
+        def method(signature):
+            start=source.index(signature)
+            if source.startswith('=>',start+len(signature)):
+                return source[start:source.index(';',start)+1]
+            depth=0
+            for i in range(source.index('{',start),len(source)):
+                depth+=(source[i]=='{')-(source[i]=='}')
+                if depth==0:return source[start:i+1]
+            self.fail('incomplete native method '+signature)
+
+        fixture="""#:property PublishAot=false
+#nullable disable
+using System;
+using System.Collections.Generic;
+class Map {
+    public RM_MapComponent_StallFormsObservation Observer;
+    public Map() { Observer=new RM_MapComponent_StallFormsObservation(this); }
+    public T GetComponent<T>() where T:class => Observer as T;
+}
+static class Find {
+    public static List<Map> Maps=new(){new Map()};
+    public static Map CurrentMap=>Maps[0];
+}
+class Capture {
+    public bool Active;
+    public string Id,Failure;
+    public bool Begin(string id,int events,int objects) { Id=id; return Active=true; }
+    public void Watch(string id) {}
+}
+class RM_MapComponent_StallFormsObservation(Map map) {
+    public Map ObservedMap=>map;
+    public Capture Core=new();
+    public int Reloads,HuntAttacks,HuntAttempts,HuntPasses,RipplePasses;
+    Dictionary<string,string> Roles=new();
+    Dictionary<string,object> Things()=>new(){{"p",new object()}};
+    string Read()=>Core.Failure??Core.Id;
+    // COMPONENT
+}
+static class RM_StallFormsObservation {
+    public static RM_MapComponent_StallFormsObservation Active;
+    // LIVE
+    // ENTRY
+    static void Main() {
+        if(Begin("first,10,1;actor=p")!="first" || Active!=Find.CurrentMap.Observer)
+            throw new Exception("first capture did not open");
+        if(Begin("duplicate,10,1;actor=p")!="FAIL observation already active")
+            throw new Exception("live capture was displaced");
+        // Restore an earlier save without calling Stop on the discarded map.
+        Find.Maps[0]=new Map();
+        string result=Begin("second,10,1;actor=p");
+        if(result!="second" || Active!=Find.CurrentMap.Observer || !Active.Core.Active)
+            throw new Exception("replacement map could not begin capture: "+result);
+    }
+}"""
+        for marker,signature in (('COMPONENT','public string Begin(string request)'),
+                                 ('LIVE','public static bool Live()'),('ENTRY','public static string Begin(string request)')):
+            fixture=fixture.replace('// '+marker,method(signature))
+        with tempfile.TemporaryDirectory(prefix='stall-restore-') as directory:
+            program=Path(directory)/'Check.cs'
+            program.write_text(fixture)
+            subprocess.run([str(Path.home()/'.dotnet/dotnet'),'run','--file',str(program)],cwd=directory,
+                           env=dict(os.environ,DOTNET_SYSTEM_GLOBALIZATION_INVARIANT='1'),check=True)
+        Protocol.cases+=1
+
     def rejected(self,mutate):
         r=record();mutate(r)
         with self.assertRaises((P.Unmeasured,KeyError,ValueError,TypeError)):P.validate_record(r)

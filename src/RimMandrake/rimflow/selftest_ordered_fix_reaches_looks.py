@@ -12,6 +12,7 @@ judge_beside.card_launch_runner (the saved-family look's path) read no order at 
            ordered_fix act; with no order, and under his owner hold, the look still stops.
 No game, no bridge: a throwaway control store. Exit 0 all PASS, 1 a FAIL.
 """
+import json
 import os
 import shutil
 import sys
@@ -85,11 +86,18 @@ def t_look(brief):
     case("a look with no order stops at the mod's off", got.startswith("stopped") and not calls, got)
     got, calls = _bounded({"RM_DETACHED_UNIT": UNIT, "RM_BRIEF": brief})
     case("the run's ordered fix passes the mod's off at the judge start", got == "ran" and len(calls) == 1, got)
-    acts = [a for a in C._q("SELECT * FROM acts WHERE kind='ordered_fix'") if "card_look" in str(a)]
+
+    def look_acts():
+        return [a["id"] for a in C._q("SELECT id, after FROM acts WHERE kind='ordered_fix'")
+                if json.loads(a["after"]).get("gate") == "card_look"]
+
+    acts = look_acts()
     case("the pass is one ordered_fix act of the gate card_look", len(acts) == 1, acts)
     C.switch("mod:ModA", True, "his hold", layer="owner", owner_said="hold ModA")
     got, calls = _bounded({"RM_DETACHED_UNIT": UNIT, "RM_BRIEF": brief})
     case("his owner hold still stops the look", got.startswith("stopped") and not calls, got)
+    after = look_acts()
+    case("the owner-held look records no ordered_fix pass", after == acts, after)
 
 
 def main():

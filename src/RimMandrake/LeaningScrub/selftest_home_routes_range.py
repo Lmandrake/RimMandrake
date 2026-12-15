@@ -4,6 +4,7 @@ import importlib
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 
 class Protocol(unittest.TestCase):
@@ -227,9 +228,20 @@ class Protocol(unittest.TestCase):
         held=StageSession('disabled_gate')
         staged=R.stage(held,dict(name='home_routes_expedition',rect=[50,50,*R.SIZE]))
         self.assertNotIn('jawa/mod_settings_field',[t for t,a in held.calls if a.get('action')=='get' and a.get('field')=='contactVenomEnabled'])
-        out=R.read(StageSession('disabled_gate'),staged)
+        out=R.read(held,staged)
         self.assertTrue(out and all(v['value']=='UNMEASURED' for v in out.values()),out)
         self.assertIn('requires enabled',next(iter(out.values()))['evidence']['why'])
+
+        held.fault=None
+        result=dict(outcome='PASS',worst=0,cases=1)
+        with patch.object(R.P.Journey,'run',autospec=True,return_value=result) as run:
+            out=R.read(held,staged)
+        run.assert_called_once()
+        self.assertIs(run.call_args.args[0].m,staged['manifest'])
+        self.assertEqual(set(out),set(R.P.BARS))
+        for bar in R.P.BARS:
+            self.assertEqual(out[bar]['value'],'PASS')
+            self.assertIs(out[bar]['evidence'],result)
 
     def test_stage_gives_a_hauling_disabled_actor_a_neutral_backstory(self):
         import home_routes_range as R
@@ -306,7 +318,7 @@ class StageSession:
         elif tool=='jawa/read_paths':
             value=(False if self.fault=='unarmed_loaded_thicket' else True) if args.get('path','').endswith('avoidRoutine') else .5 if args.get('path','').endswith('minGrowth') else 99 if self.fault=='wrong_loaded_threshold' else 1.5
             reply['values']=[dict(state='ok',v=value)]
-        elif tool=='jawa/mod_settings_field':reply['value']=1 if args['field'].endswith('Multiplier') else False if self.fault=='disabled_gate' else True
+        elif tool=='jawa/mod_settings_field':reply['value']=1 if args['field'].endswith('Multiplier') else False if self.fault=='disabled_gate' and args['field']=='contactVenomEnabled' else True
         return reply
 
 
