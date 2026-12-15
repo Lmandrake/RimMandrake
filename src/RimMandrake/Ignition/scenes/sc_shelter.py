@@ -6,7 +6,7 @@ Staged: eight matched granite rooms (5 x 5 inside, roofed by RM_IgnitionFixture_
 roof verb), true calm (RM_IgnitionFixture_WindScript_Calm). South row, doors onto clean air: C a campfire with its door
 open; F a dirtier hearth (RM_IgnitionFixture_TarSmoke) with its door open; G as F plus an RM_Chimney; H as F plus an
 RM_SmokeHole. North row, doors onto the outside held banks (RM_IgnitionFixture_SmokeBank, 3 x 3 in front of the door): E a
-campfire with its door open into the bank; I clean, no emitter, door open into the bank; J clean, no emitter, door shut
+campfire with its door open into four banks (E_DENSE); I clean, no emitter, door open into the bank; J clean, no emitter, door shut
 before the same bank; D a campfire with its door shut and nothing outside. A door is held open by a colonist ordered to
 Goto the door cell and then to Wait there, re-ordered every 300 ticks (no act opens a door); the kernel's portShare at the door cell is the staging
 read. Samples at +150, +1200 and +3000. Rows:
@@ -19,7 +19,8 @@ read. Samples at +150, +1200 and +3000. Rows:
   door_clears_ordinary  C's head height at +3000 is under half of D's (the open door clears; half is this scene's choice
                         of a difference a player sees)
   shut_trapped          D (the only port shut) holds more head-height smoke than C
-  dense_door_no_clear   E (same hearth, same door, denser outside) holds more than C: a dense doorway is not a clean outlet
+  dense_door_no_clear   E (same hearth, same door, four banks outside) holds at least twice C: a dense doorway is not a
+                        clean outlet
   chimney_vents         G's head height at +3000 is under half of F's
   hole_vents            H's head height at +3000 is under half of F's
   admit_front           I's cell at the door reads smoke at +1200 and at least as much as its far cell (a front from the
@@ -56,6 +57,11 @@ VENT = {"G": "RM_Chimney", "H": "RM_SmokeHole"}
 # INVALID [0.137, 0.217] in the sitting of 2026-12-14. selftest_shelter_dirtier_hearth.py re-derives the count from both
 # sources and goes red when either changes past it.
 TAR_SOURCES = 4
+# E's doorway is the "denser bank" of the bar: one SmokeBank (0.6 per step) laid less smoke at E's door front than C's own
+# campfire vents (outside C 0.477 against I's lone bank 0.376), and E cleared like C (0.276 against 0.218; judge of
+# 2026-12-15). Four banks over E's door front emit 2.4, past twice the campfire (0.95); I and J keep the one shared bank.
+# selftest_shelter_dirtier_hearth.py re-derives the count from both sources.
+E_DENSE = ((-1, 0), (1, 0), (0, -1))     # beside and before E's bank cell, each 3 x 3 bank covering the door front
 TIMES = (("tE", 150), ("t1", 1200), ("t2", 3000))
 HOLD_EVERY, HOLD_WALK = 300, 90          # the keepers are walked back onto their doors every 300 ticks
 
@@ -91,6 +97,9 @@ def _stage():
             th[r + "_vent"] = dict(thing=VENT[r], at=g["vent"])
         if r in BANKED:
             th[r + "_bank"] = dict(thing="RM_IgnitionFixture_SmokeBank", at=g["outside"])
+            if r == "E":
+                th[r + "_bank_more"] = dict(thing="RM_IgnitionFixture_SmokeBank",
+                                            at=[(g["outside"][0] + dx, g["outside"][1] + dz) for dx, dz in E_DENSE])
         if r in OPEN:
             cast[r + "_keeper"] = dict(kind="Colonist", at=g["inside"], faction="player")
     th["calm"] = dict(thing="RM_IgnitionFixture_WindScript_Calm", at=(0, 12))
@@ -210,8 +219,9 @@ def decide(readings):
             lambda c, d: c < d / 2.0, "C.t2.head", "D.t2.head")
     R.check("shut_trapped", "with its only port shut, D holds more head-height smoke than the open room C",
             lambda d, c: d > c, "D.t2.head", "C.t2.head")
-    R.check("dense_door_no_clear", "the same hearth and door onto a dense bank (E) hold more smoke than onto clean air (C)",
-            lambda e, c: e > c, "E.t2.head", "C.t2.head")
+    R.check("dense_door_no_clear", "the same hearth and door onto a dense bank (E) hold at least twice the smoke of C's door "
+            "onto clean air (the scene's half, turned around: a difference a player sees)",
+            lambda e, c: e >= 2.0 * c, "E.t2.head", "C.t2.head")
     R.check("chimney_vents", "the working chimney clears the tar room G to under half of the door-only tar room F",
             lambda g, f: g < f / 2.0, "G.t2.head", "F.t2.head")
     R.check("hole_vents", "the working smoke hole clears the tar room H to under half of the door-only tar room F",
