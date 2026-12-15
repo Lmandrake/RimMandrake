@@ -255,6 +255,16 @@ def scene_hole_prison(B, snapshot, reload_snapshot, receipt, *, relative=True, a
             require(job['job'] in ('FeedPatient', 'DeliverFood'), 'ordinary food work giver refused: '+str(job))
             step(2400)
             s1 = state(p)
+            if mode == 'feed' and s1['downed'] != 'True' and float(s1['food']) <= float(s0['food']) + 0.2:
+                # The scene downs the raiders by force (pawn_force_incapacitate, no bleeding), and that can wear off in the
+                # wait: FeedPatient ends on a patient who stands, and the drafted warden takes no new work by itself. A
+                # standing prisoner's ordinary giver is DeliverFood, read here as for one who started standing (the scene
+                # walk of 2026-12-15 on ArchBig: 1 run of 6 had the second prisoner stand up and eat nothing; 5 PASS).
+                receipt.setdefault('stood_up_during_feed', []).append({'prisoner': p, 'after_feed': s1})
+                job = care(w, p, 'deliver', True)
+                require(job['job'] == 'DeliverFood', 'ordinary food work giver refused a prisoner who stood up: '+str(job))
+                step(2400)
+                s1 = state(p)
             # recorded before the check, so a failing pair leaves its readings (visit 1 of 0.2.0: the second pair failed and
             # left none, and the run could not be classed)
             receipt['feeding'].append({'before': s0, 'workgiver': job, 'after': s1, 'worker': state(w)})

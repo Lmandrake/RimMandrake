@@ -1,6 +1,6 @@
 """Live bridge test for the owner's 2026-11-14 pit look fixes (RIMMANDRAKE_PROVE_UNDER_LIQUID_LAW_LIVE).
 
-    python.exe pit_look_1114_live.py [section ...]     sections: pour_labels pit_walk hot_tub pit_edge pit_floor (default: all;
+    python.exe pit_look_1114_live.py [--save SITTING_20261114_PIT_FIXES] [section ...]     sections: pour_labels pit_walk hot_tub pit_edge pit_floor (default: all;
                                                        pit_floor WRITES to station B2)
 
 Read-only against the loaded save SITTING_20261114_PIT_FIXES (or any map with the same stations); each section prints
@@ -100,7 +100,18 @@ def pit_floor():
 SECTIONS = {"pour_labels": pour_labels, "pit_walk": pit_walk, "hot_tub": hot_tub, "pit_edge": pit_edge, "pit_floor": pit_floor}
 
 if __name__ == "__main__":
-    for name in (sys.argv[1:] or list(SECTIONS)):
+    args = sys.argv[1:]
+    if "--save" in args:       # the stations are fixed squares of this save: load it first (scene walk 2026-12-15)
+        i = args.index("--save")
+        save_name, args = args[i + 1], args[:i] + args[i + 2:]
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import walk_save
+        got = walk_save.load(lambda t, a: B.call(t, **a), save_name)
+        print("save %s: %s" % (save_name, got))
+        if got["problem"]:
+            row("walk_save_loaded", None, got)
+            sys.exit(2)
+    for name in (args or list(SECTIONS)):
         SECTIONS[name]()
     bad = [r for r in ROWS if r[1] is not True]
     print("%d/%d PASS" % (len(ROWS) - len(bad), len(ROWS)))

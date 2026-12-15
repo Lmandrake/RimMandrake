@@ -23,7 +23,7 @@ Contract.
 - end: rows written to the out file; the plot reset (ProofResetRect) in finally.
 
 Usage (Windows python, a game in Playing or --fresh-map):
-  python.exe src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py <out.json> [--fresh-map] [--origin X,Z] [--plant nolift]
+  python.exe src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py <out.json> [--fresh-map | --site-save calm] [--origin X,Z] [--plant nolift]
 Exit 0 PASS, 1 FAIL, 2 UNMEASURED (could not look; the reason is in the row).
 --plant nolift (or scene_plants.PLANTS holding "sluice_nolift", the red-seen patch): the known-bad state for bar
 sluice_drains_on_command (its red: "opening the gate changes its sprite but the moat stays full"): step (c) leaves the sluice
@@ -53,6 +53,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
     ap.add_argument("--fresh-map", action="store_true")
+    ap.add_argument("--site-save", default=None, help="a clean saved site (test_site_saves.py, e.g. calm) to load first: "
+                    "the current map is whatever the last run left (scene walk 2026-12-15: a walk save's stations)")
     ap.add_argument("--origin", default="60,100")
     ap.add_argument("--plant", choices=("nolift",), default=None)
     a = ap.parse_args(argv)
@@ -80,6 +82,14 @@ def main(argv=None):
         r = call("jawa/static_call", type=cls, method=method, args=args)
         return str(r.get("result") or r.get("error") or r)
 
+    if a.site_save:
+        sys.path.insert(0, os.path.join(HERE, "..", "..", "Utils", "modcheck"))
+        import test_site_saves as TSS    # noqa: E402
+        loaded = TSS.load_site(B.call, a.site_save)
+        res["site_save"] = {k: loaded.get(k) for k in ("site", "save", "load_s", "ready_s", "verified", "problems")}
+        if not loaded.get("verified"):
+            row("SLUICE_site", "UNMEASURED", {"why": "the saved site did not load clean", "site": res["site_save"]})
+            return 2
     if a.fresh_map:
         call("rimworld/go_to_main_menu")
         call("rimworld/start_debug_game_ready", readiness="mapData", pauseIfNeeded=True, timeoutMs=280000)

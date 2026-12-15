@@ -15,7 +15,7 @@ and decides by count, not by eye:
 Kind A (deterministic): one valid run decides. A square the census cannot read is UNMEASURED, never PASS.
 Run on the walk save (FLOWWORKS_OWNER_REVIEW_VISIT13_SMALL_20261125_0957 or a copy), on the game you hold:
 
-  python.exe src/RimMandrake/FlowWorks/northstar/water_one_surface_live.py <out.json> [--drain]
+  python.exe src/RimMandrake/FlowWorks/northstar/water_one_surface_live.py <out.json> [--save FLOWWORKS_OWNER_REVIEW_VISIT13_SMALL_20261125_0957] [--drain]
 
 --drain first drains, by the dev "Drain liquid... drain ALL" act a player uses (RM_GodLiquid.DrainAll), the east side of
 station 7, the west side of station 8, the north side of station 9 and the south side of station 10.
@@ -37,6 +37,7 @@ SLUICE_ROWS = {7: [(x, 119) for x in range(28, 33)], 8: [(x, 119) for x in range
                9: [(43, z) for z in range(116, 121)], 10: [(50, z) for z in range(116, 121)]}
 GATES = {7: (30, 119), 8: (37, 119), 9: (43, 118), 10: (50, 118)}
 DRAIN_AT = [(32, 119), (35, 119), (43, 120), (50, 116)]
+DRAIN_SETTLE_TICKS = 240
 SECOND_LAYERS = ("SectionLayer_RMDeepWaterTint", "SectionLayer_RMWetWallBand")
 WALLS = "SectionLayer_RMExcavationWalls"
 SHEET_QUEUE = 2449
@@ -108,14 +109,22 @@ def main(argv):
     out_path = argv[0]
     h, p, t = resolve_endpoint()
     with RimBridge(h, p, t) as B:
+        if "--save" in argv:   # the stations are fixed squares of the walk save: load it first (scene walk 2026-12-15)
+            import walk_save
+            got = walk_save.load(lambda tool, a: B.call(tool, a, check=False), argv[argv.index("--save") + 1])
+            print("save: %s" % got)
+            if got["problem"]:
+                with open(out_path, "w", encoding="utf-8") as f:
+                    json.dump({"rows": [{"id": "WALK_SAVE_LOADED", "status": "UNMEASURED", "detail": got}]}, f, indent=1)
+                return 2
         if "--drain" in argv:
             for x, z in DRAIN_AT:
                 r = B.call("jawa/static_call", {"type": "RimMandrake.FlowWorks.RM_GodLiquid", "method": "DrainAll", "args": "%d,%d" % (x, z)},
                            check=False)
                 print("drain %d,%d: %s" % (x, z, (r or {}).get("result")))
-            B.call("rimworld/set_time_speed", {"speed": "Normal"}, check=False)
-            time.sleep(4)
-            B.call("rimworld/set_time_speed", {"speed": "Paused"}, check=False)
+            # the drain settles in game ticks: 240 of them fast-forwarded, where 4 wall seconds at Normal speed gave the same
+            # 240 (scene walk 2026-12-15)
+            B.call("jawa/safe_advance", {"ticks": DRAIN_SETTLE_TICKS, "stopOn": "cancel", "timeoutMs": 60000}, check=False)
         squares = list(WET)
         for row in SLUICE_ROWS.values():
             squares += row

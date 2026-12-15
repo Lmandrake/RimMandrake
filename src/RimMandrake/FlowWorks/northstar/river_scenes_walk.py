@@ -489,6 +489,8 @@ def main(argv=None):
     ap.add_argument("scene", nargs="?")
     ap.add_argument("--prep", action="store_true", help="all/go: found a river site first (river_site.py)")
     ap.add_argument("--pace", type=float, default=1.0, help="wall seconds between clock steps")
+    ap.add_argument("--site-save", default=None, help="load this clean saved site first (test_site_saves.py: river): "
+                    "the river scenes need a river map, and the current map is whatever the last run left (scene walk 2026-12-15)")
     ap.add_argument("--no-shots", action="store_true")
     ap.add_argument("--mock", action="store_true", help="offline fake game; proves this script's own paths only")
     ap.add_argument("--mock-fail", default=None, help="with --mock: raise inside this scene id to prove a crash is kept and the walk goes on")
@@ -503,6 +505,13 @@ def main(argv=None):
     a.mock_fail = mf
     rc = 0
     try:
+        if a.site_save and not a.mock:
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Utils", "modcheck"))
+            import test_site_saves as TSS  # noqa: E402
+            loaded = TSS.load_site(w.call, a.site_save)
+            w.say("site save %s: %s %s" % (a.site_save, "CLEAN" if loaded.get("verified") else "NOT CLEAN", loaded.get("problems")))
+            if not loaded.get("verified"):
+                return 2
         if not a.mock:
             st = (w.call("rimworld/get_ui_state") or {}).get("programState")
             if st != "Playing":

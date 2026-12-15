@@ -3420,7 +3420,7 @@
     "src/RimMandrake/FlowWorks/northstar/extensions.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\extensions.py  (entry plot_H_depth_ladder; bridge held, minimal list)",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\extension_proof.py --live --site-save calm --chains plot_H_depth_ladder --out <out.json>  (entry plot_H_depth_ladder: the chain of this name in extensions.py, run by its runner; the bare extensions.py of before 2026-12-15 ran nothing; bridge held, minimal list)",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3448,7 +3448,7 @@
     "src/RimMandrake/FlowWorks/northstar/scene_plants.py",
     "src/RimMandrake/FlowWorks/northstar/selftest_extensions.py"
    ],
-   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains dig_finds --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_dig_finds_$(date +%Y%m%dT%H%M%S).json",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --site-save calm --chains dig_finds --out <out.json>",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3501,7 +3501,7 @@
     "src/RimMandrake/FlowWorks/northstar/extensions.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\extensions.py  (entry plot_B_fill_tiers; bridge held, minimal list)",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\extension_proof.py --live --site-save calm --chains plot_B_fill_tiers --out <out.json>  (entry plot_B_fill_tiers: the chain of this name in extensions.py, run by its runner; the bare extensions.py of before 2026-12-15 ran nothing; bridge held, minimal list)",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3527,7 +3527,7 @@
     "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_one_surface --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_one_surface_$(date +%Y%m%dT%H%M%S).json",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_one_surface --out <out.json>",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3678,7 +3678,7 @@
     "src/RimMandrake/FlowWorks/northstar/extensions.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains slime_slip --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_slime_$(date +%Y%m%dT%H%M%S).json",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --site-save calm --chains slime_slip --out <out.json>",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3734,7 +3734,7 @@
     "src/RimMandrake/FlowWorks/northstar/extensions.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\extensions.py  (entry plot_G_pit; bridge held, minimal list)",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\extension_proof.py --live --site-save calm --chains plot_G_pit --out <out.json>  (entry plot_G_pit: the chain of this name in extensions.py, run by its runner; the bare extensions.py of before 2026-12-15 ran nothing; bridge held, minimal list)",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3760,7 +3760,7 @@
     "src/RimMandrake/FlowWorks/northstar/extensions.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains pit_cover_fall --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_covered_pit_$(date +%Y%m%dT%H%M%S).json",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --site-save calm --chains pit_cover_fall --out <out.json>",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3806,7 +3806,7 @@
     "src/RimMandrake/FlowWorks/northstar/extensions.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --chains flow_doors --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_sluice_$(date +%Y%m%dT%H%M%S).json",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/extension_proof.py --live --site-save calm --chains flow_doors --out <out.json>",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3860,7 +3860,7 @@
     "src/RimMandrake/FlowWorks/northstar/scene_plants.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_one_network --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_one_network_$(date +%Y%m%dT%H%M%S).json",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_one_network --out <out.json>",
    "why_game": "the litres that a live pump, tank job and hose move: needs a running map (the calm site save)",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3913,7 +3913,7 @@
     "src/RimMandrake/FlowWorks/northstar/suspension_bridge_proof.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\suspension_bridge_proof.py --only posts,under  (bridge held, minimal list)",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\suspension_bridge_proof.py --site-save calm --only posts,under  (bridge held, minimal list)",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -3968,7 +3968,7 @@
     "src/RimMandrake/FlowWorks/northstar/river_scenes_walk.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\river_scenes_walk.py  (entry scene_R1; bridge held, minimal list)",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\river_scenes_walk.py go R1 --site-save river --pace 0  (entry scene_R1; bridge held, minimal list)",
    "why_game": "an on-screen look and a live state change: needs a running map, which a dev quicktest colony gives in ~90 s",
    "owed_under": "FLOWWORKS_SCENES_BUILD_EACH_WITH_A_FOIL",
    "runs_today": {
@@ -4043,7 +4043,7 @@
     "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
     "design/concepts/FlowWorks/scenes.json"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py  (entry scene_hole_prison; bridge held, minimal list)",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\concept_scenes.py --scene scene_hole_prison --out <out.json>  (entry scene_hole_prison; --out is required: the command of before 2026-12-15 lacked it and refused at once; bridge held, minimal list)",
    "why_game": "a raid with pathing, swimming and capture runs only in a played map; the minimal list plus FlowWorks isolates it",
    "owed_under": "FLOWWORKS_PRISON_BUILD_NO_BED_REQUIRED",
    "runs_today": {
@@ -4440,7 +4440,7 @@
    "reads": [
     "src/RimMandrake/FlowWorks/northstar/pit_look_1114_live.py"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\pit_look_1114_live.py  (bridge held; FlowWorks deployed)",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\pit_look_1114_live.py --save SITTING_20261114_PIT_FIXES  (bridge held; FlowWorks deployed)",
    "why_game": "a mouse-over string, a placement refusal and a drawn body exist only in a played map",
    "owed_under": "RIMMANDRAKE_PROVE_UNDER_LIQUID_LAW_LIVE",
    "runs_today": {
@@ -5300,7 +5300,7 @@
     "src/RimMandrake/FlowWorks/Source/RM_PitReliefMath.cs",
     "src/RimMandrake/FlowWorks/Source/RM_WaterLooks.cs"
    ],
-   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\water_one_surface_live.py <out.json> --drain  (bridge held, flowworks_list, the walk save)",
+   "command": "python.exe src\\RimMandrake\\FlowWorks\\northstar\\water_one_surface_live.py <out.json> --save FLOWWORKS_OWNER_REVIEW_VISIT13_SMALL_20261125_0957 --drain  (bridge held, flowworks_list, the walk save)",
    "why_game": "how many layers tint a square is a live render-state read (section-layer meshes); the geometry itself is decided offline by T_UNDERLIQUID (WaterLook_*)",
    "cheaper_why": "T_UNDERLIQUID decides the sheet's geometry offline; only the game shows which layers draw (the parent's three extra water layers and vanilla's terrain fade were invisible offline)",
    "regression_of": "RIMMANDRAKE_DRILL_FLOWWORKS_WATER_LAYERS_HE_SAW_STACKED_BLUE (owner walk 2026-11-25)",
@@ -5479,7 +5479,7 @@
     "src/RimMandrake/FlowWorks/northstar/scene_plants.py",
     "src/RimMandrake/FlowWorks/northstar/selftest_live_sluice_panel_seal.py"
    ],
-   "command": "python.exe src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sluice_lift_$(date +%Y%m%dT%H%M%S).json",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/live_sluice_panel_seal.py <out.json> --site-save calm",
    "why_game": "the sluice's lift is a live state change of the mod's flow pulse on a running map",
    "cheaper_why": "the offline SelfTest FlowKernelFuzz.SluicePanelSealsItsEdge proves the panel math, not that a lifted gate in the game moves a moat's water; five squares are the fewest that hold two sides and a gate",
    "owed_under": "WB-pipeline-read-other-20261128-214105",
@@ -5512,7 +5512,7 @@
     "src/RimMandrake/FlowWorks/Source/RM_SheetMath.cs",
     "src/RimMandrake/FlowWorks/Source/Sheet/RM_SheetProofs.cs"
    ],
-   "command": "python.exe src/RimMandrake/FlowWorks/northstar/tar_sheet_fire_live.py --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_tar_sheet_fire_$(date +%Y%m%dT%H%M%S).json",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/tar_sheet_fire_live.py --out <out.json>",
    "why_game": "the catch is vanilla's Fire.TrySpread and Fire.SpawnSetup on a real map, through the mod's Harmony postfix on FireUtility.ChanceToStartFireIn; no offline model runs vanilla's fire",
    "cheaper_why": "the offline cases pin the chance arithmetic (SheetWaterChecks: CreepingCatchChance) but not that a vanilla fire beside tar leaves it unlit, nor the front against real grass: blind challenge cycle 5 planted both faults (PF_SHEETFIRE_TAR_FIRE_BESIDE_LIGHTS_AT_ONCE, PF_SHEETFIRE_TAR_CATCHES_EVERY_CHECK) and every offline test missed them; one map, two 1 x 10 strips and one probe square, 6,000 ticks",
    "owed_under": "RIMMANDRAKE_SLOW_TAR_FIRE_IT_WENT_UP_IN_A_WHOOSH",
@@ -6417,7 +6417,7 @@
     "src/RimMandrake/FlowWorks/Source/Machinery/RM_LiquidSpill.cs"
    ],
    "why_game": "the film, the crops and the look are a running map's state",
-   "command": "python.exe src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_canal_film_crops --out D:/ClaudeWork/rimmandrake/scratch/flowworks_live/sc_canal_film_crops_$(date +%Y%m%dT%H%M%S).json",
+   "command": "python.exe src/RimMandrake/FlowWorks/northstar/concept_scenes.py --scene scene_canal_film_crops --out <out.json>",
    "command_note": "entry ABSENT until Stage 3 writes it",
    "built_in_stage": "3",
    "for_bar": "canal_film_crops_drink",

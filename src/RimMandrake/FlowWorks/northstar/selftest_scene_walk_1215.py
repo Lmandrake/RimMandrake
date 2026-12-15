@@ -20,7 +20,20 @@ Cases:
   v2_phases_alone            validation_v2 --phases X runs the preflight, the site paint and phase X only (sc_canal_fire's
                              claim X10), in suite order; no flag runs every phase; an unknown phase refuses. Red on the
                              validation_v2.py of before 2026-12-15 (no phases_to_run).
+  table_commands_run         every stage-6 command of the test table normalises to an argv (sitting_step), carries no
+                             shell $(...) (the runners pass argv, so the text reached argparse whole: rc 2 on nine checks),
+                             and sc_river names its verb and scene. Red on the table of before 2026-12-15.
+  checks_load_their_map      every stage-6 check run by a script that stages on fixed squares or a site names the saved
+                             map it loads (--site-save / --site / --save): the current map held earlier runs' pawns (sc_hung_bridge
+                             UNMEASURED 4 in 4) or a walk save (the sluice trench was dug among its stations). Red on the
+                             table of before 2026-12-15.
+  walk_save_closes_dialogs   walk_save.load loads with the mod header ignored, closes each stacked new-faction dialog and
+                             stops; a failed load and a close that never empties are problems. Planted: a close that
+                             always reports one closed must end as a problem, not loop.
+  hung_bridge_b_drafted      sc_hung_bridge drafts pawn b before a's 900-tick order (b wandered off undrafted: UNMEASURED 3 in
+                             3 on the calm site). Red on the suspension_bridge_proof.py of before 2026-12-15.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -127,7 +140,92 @@ def case_b4_access_alone():
     return ok, 'access->%s, none->%s, unknown refused=%s' % (one, every, refused)
 
 
-CASES = [case_works_approved_one_source, case_b4_access_alone, case_film_canal_inside_reach, case_raid_scene_stops_on_pause, case_v2_phases_alone]
+TABLE = HERE.parents[3] / 'design/concepts/FlowWorks/version/test_table.json'
+MAP_SCRIPTS = {'extension_proof.py': '--site-save', 'suspension_bridge_proof.py': '--site-save', 'live_session.py': '--site',
+               'live_sluice_panel_seal.py': '--site-save', 'river_scenes_walk.py': '--site-save',
+               'pit_look_1114_live.py': '--save', 'water_one_surface_live.py': '--save'}
+
+
+def stage6(table=None):
+    t = table if table is not None else json.loads(TABLE.read_text(encoding='utf-8'))
+    return {k: v for k, v in t['tests'].items() if str(v.get('stage')) == '6'}
+
+
+def table_problems(rows):
+    sys.path.insert(0, str(HERE.parents[1] / 'Utils'))
+    import sitting_step as SS
+    bad = []
+    for k, v in rows.items():
+        cmd = v.get('command') or ''
+        if '$(' in cmd:
+            bad.append((k, 'shell $( in the command'))
+            continue
+        argv, note = SS.normalize_command(cmd, 'ArchBig', entry=v.get('entry'), out_dir='D:/x/out', out_base='D:/x/o')
+        if not argv:
+            bad.append((k, 'no argv: %s' % note))
+        elif 'river_scenes_walk.py' in cmd and 'go' not in argv:
+            bad.append((k, 'river walk with no verb'))
+    return bad
+
+
+def case_table_commands_run():
+    rows = stage6()
+    bad = table_problems(rows)
+    planted = dict(rows)
+    k = next(iter(planted))
+    planted[k] = dict(planted[k], command='python.exe x.py --out D:/a/b_$(date +%Y%m%dT%H%M%S).json')
+    return not bad and table_problems(planted), '%d stage-6 commands, problems %s' % (len(rows), bad[:3])
+
+
+def map_problems(rows):
+    bad = []
+    for k, v in rows.items():
+        cmd = v.get('command') or ''
+        for script, flag in MAP_SCRIPTS.items():
+            if script in cmd and (flag + ' ') not in cmd:
+                bad.append((k, script, flag))
+    return bad
+
+
+def case_checks_load_their_map():
+    rows = stage6()
+    bad = map_problems(rows)
+    seen = sorted({s for v in rows.values() for s in MAP_SCRIPTS if s in (v.get('command') or '')})
+    planted = {'x': {'command': 'python.exe src/RimMandrake/FlowWorks/northstar/suspension_bridge_proof.py --only posts,under'}}
+    return not bad and len(seen) == len(MAP_SCRIPTS) and map_problems(planted), 'scripts %s, problems %s' % (seen, bad[:3])
+
+
+def case_walk_save_closes_dialogs():
+    import walk_save as WS
+    def game(load_ok, dialogs):
+        left = [dialogs]
+        def call(tool, a):
+            if tool == 'rimworld/load_game_ready':
+                return {'success': load_ok and a.get('ignoreModCompatibility') is True}
+            if left[0] is None:
+                return {'closedCount': 1}
+            n = 1 if left[0] > 0 else 0
+            left[0] -= n
+            return {'closedCount': n}
+        return call
+    good = WS.load(game(True, 3), 'S')
+    failed = WS.load(game(False, 0), 'S')
+    stuck = WS.load(game(True, None), 'S', max_dialogs=5)
+    ok = (good['loaded'] and good['dialogsClosed'] == 3 and not good['problem'] and failed['problem']
+          and not failed['loaded'] and stuck['problem'] and stuck['dialogsClosed'] == 5)
+    return ok, 'good %s, failed %s, stuck %s' % (good['dialogsClosed'], failed['problem'], stuck['problem'])
+
+
+def case_hung_bridge_b_drafted():
+    src = (HERE / 'suspension_bridge_proof.py').read_text(encoding='utf-8')
+    body = src[src.index('with V.scope("UND_both"):'):]
+    d = body.find('"jawa/set_draft", pawnId=b_, drafted=True')
+    o = body.find('"jawa/order_pawn", pawnId=a_')
+    return 0 <= d < o, 'set_draft b at %d, order a at %d' % (d, o)
+
+
+CASES = [case_table_commands_run, case_checks_load_their_map, case_walk_save_closes_dialogs, case_hung_bridge_b_drafted,
+         case_works_approved_one_source, case_b4_access_alone, case_film_canal_inside_reach, case_raid_scene_stops_on_pause, case_v2_phases_alone]
 
 
 def main():

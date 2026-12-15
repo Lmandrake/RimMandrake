@@ -2,7 +2,7 @@
 suspension_bridge_construction_design_2026-10-18.md; the debug_process rule: the functional script ships with the build item
 and grows with each later suspension item: underpass, grates, waters, jetty).
 
-  python.exe src/RimMandrake/FlowWorks/northstar/suspension_bridge_proof.py [out.json] [--origin X,Z] [--fresh-map]
+  python.exe src/RimMandrake/FlowWorks/northstar/suspension_bridge_proof.py [out.json] [--origin X,Z] [--fresh-map | --site-save calm]
                                                                           [--only posts,grate,...]
   python3    src/RimMandrake/FlowWorks/northstar/suspension_bridge_proof.py --mock   # every path offline (FakeBridge);
              every row is written SKIP with the verdict it would have reached under "mock" (proves the script, never the game)
@@ -120,6 +120,8 @@ def main(argv=None):
     ap.add_argument("out", nargs="?", default=None)
     ap.add_argument("--origin", default="140,140")
     ap.add_argument("--fresh-map", action="store_true")
+    ap.add_argument("--site-save", default=None, help="a clean saved site (test_site_saves.py, e.g. calm) to load first: "
+                    "the current map keeps the drafted pawns of earlier runs, which stand on the arrival squares (2026-12-15)")
     ap.add_argument("--river", default="", help="x1,z1,x2,z2: a bank-to-bank drag across this map's river")
     ap.add_argument("--lake", default="", help="x1,z1,x2,z2: a bank-to-bank drag over 10 squares across a lake")
     ap.add_argument("--sea", default="", help="x1,z1,x2,z2: a drag across the sea from the shore")
@@ -217,6 +219,17 @@ def main(argv=None):
     FakeBridge.ox, FakeBridge.floor_z = ox, oz
     P = lambda dx, dz: (ox + dx, oz + dz)                        # noqa: E731
     xz = lambda c: "%d,%d" % c                                   # noqa: E731
+    if a.site_save and not a.mock:
+        # scene walk 2026-12-15: on the map of earlier runs UND_both_arrive read UNMEASURED 4 in 4 (drafted pawns left by those
+        # runs stand on the arrival squares in the one-wide trench): a standing saved site gives each run the same ground
+        if os.path.join(UTILS, "modcheck") not in sys.path:
+            sys.path.insert(0, os.path.join(UTILS, "modcheck"))
+        import test_site_saves as TSS
+        loaded = TSS.load_site(raw.call, a.site_save)
+        res["site_save"] = {k: loaded.get(k) for k in ("site", "save", "load_s", "ready_s", "verified", "problems")}
+        if not loaded.get("verified"):
+            row("SB_site_loaded", "UNMEASURED", {"site": a.site_save, "problems": loaded.get("problems")}, cls="SITE")
+            return 2
     if a.fresh_map and not a.mock:
         B.call("rimworld/go_to_main_menu")
         B.call("rimworld/start_debug_game_ready", readiness="mapData", pauseIfNeeded=True, timeoutMs=280000)
@@ -537,6 +550,10 @@ def underpass(ctx, paths_only=False):
             else {"read": txt, "reachAfter": after})
     with V.scope("UND_both"):
         V.adopt(u1, fa, fb)
+        # scene walk 2026-12-15 (HARNESS): b was spawned undrafted, so through a's 900-tick order it wandered off on its own
+        # jobs and its 600-tick order began up to 13 squares away: UNMEASURED 3 in 3 on the calm site; alone it arrives in 605
+        if b_:
+            B.call("jawa/set_draft", pawnId=b_, drafted=True)
         oa = B.call("jawa/order_pawn", pawnId=a_, x=P(8, 40)[0], z=P(8, 40)[1], waitTicks=900, draft=True) or {}
         ob = B.call("jawa/order_pawn", pawnId=b_, x=P(4, 42)[0], z=P(4, 42)[1], waitTicks=600, draft=True) or {}
         # pass 2 (2026-10-19, HARNESS): jawa/order_pawn reports the READ-BACK cell under end{x,z} (null when despawned), not at the
