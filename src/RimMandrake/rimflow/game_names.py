@@ -39,6 +39,11 @@ def keys_on(mach):
     return tuple(k for _n, k, m, _l in GAMES if m == mach)
 
 
+def letters_on(mach):
+    """-> the letters of machine `mach`'s games, in order ('a', 'b', 'c' on stevedesktop): the registry's own list."""
+    return tuple(l for _n, _k, m, l in GAMES if m == mach)
+
+
 def known():
     return ", ".join(n for n, _k, _m, _l in GAMES)
 

@@ -110,6 +110,28 @@ def t_steve_games_up_and_driver():
     assert game(view_of(e), "Steve2")["up"] is False, "a game a successful status omits is down"
 
 
+def t_steve_third_game_is_read_and_shown():
+    """The real probe of 2026-12-14 returned a lock row for game c (Steve3); the reader refused the whole lock list as broken
+    and showed Steve1 and Steve2 with no driver. Every game the registry lists for SteveDesktop is read, and an unregistered
+    game letter is still a broken reading."""
+    import game_names
+    e = Fake()
+    e.reading["locks_json"] = json.dumps({"out": json.dumps({"games": [
+        lockrow("a", "FREE"), lockrow("b", "HELD", "BENCH", "stage scenes"), lockrow("c", "HELD", "BENCH", "stage DirectSun")]})})
+    e.reading["status_json"] = json.dumps({"out": "Steve1     stopped    port 5174  | Steve1: FREE\nSteve2     running pid 4568  port 5175  | x\n"
+                                                  "Steve3     running pid 12608  port 5176  | x\n"})
+    v = view_of(e)
+    names = [r["name"] for r in v["games"]["rows"]]
+    assert names == [game_names.show(l, "stevedesktop") for l in game_names.letters_on("stevedesktop")] and "Steve3" in names, names
+    a, b, c = game(v, "Steve1"), game(v, "Steve2"), game(v, "Steve3")
+    assert a["up"] is False and a["driver_state"] == "FREE" and a["driver_why"] is None, a
+    assert b["up"] is True and b["driver"] == "BENCH" and b["driver_state"] == "HELD", b
+    assert c["up"] is True and c["driver"] == "BENCH" and c["for"] == "stage DirectSun", c
+    e = Fake()
+    e.reading["locks_json"] = json.dumps({"out": json.dumps({"games": [lockrow("a", "FREE"), lockrow("q", "FREE")]})})
+    assert all("broken game lock JSON" in g["driver_why"] for g in view_of(e)["games"]["rows"]), "a game the registry does not list is still broken"
+
+
 def t_steve_jobs_by_name():
     v = view_of(Fake())["jobs"]
     assert v["running"] == [{"name": "FlowWorks guard; chains water,power", "where": "Steve1", "since": NOW - 60, "id": "J-run0"}], v
@@ -382,7 +404,7 @@ def t_steve_check_tells_old_unread_and_decoded_apart():
 
 def main():
     bad = 0
-    tests = [t_steve_games_up_and_driver, t_steve_jobs_by_name, t_steve_services_in_view, t_steve_claude_runs_by_unit_and_item,
+    tests = [t_steve_games_up_and_driver, t_steve_third_game_is_read_and_shown, t_steve_jobs_by_name, t_steve_services_in_view, t_steve_claude_runs_by_unit_and_item,
              t_steve_claude_runs_carry_activity_and_context,
              t_steve_unit_jobs_with_detail, t_steve_every_reading_has_its_time,
              t_steve_unread_is_unknown_with_cause, t_steve_one_ssh_per_probe, t_steve_view_for_augur,

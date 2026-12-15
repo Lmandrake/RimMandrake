@@ -2,7 +2,7 @@
 """steve_reading.py: read SteveDesktop once each PROBE_EVERY seconds and write conductor/running_steve.json.
 
 The reader of that file is Augur's fleet page (`D:\\ClaudeWork\\augur\\dashboard\\FLEET_NOW.md`, config `remote_hosts`): the file's
-`view` block (schema augur.remote_host/1) holds SteveDesktop's machine figures, its two games with their drivers, and the
+`view` block (schema augur.remote_host/1) holds SteveDesktop's machine figures, its games (every one the game registry lists for it) with their drivers, and the
 test-lane jobs by name, and each detached Claude run with its activity and context. One ssh each time, no model, no tokens; it never calls the game bridge. A source that cannot be
 read is {"unknown": cause} or a null list with its cause, never 0 or empty. Run by rm-steve-reading.timer each minute;
 a run inside PROBE_EVERY of the last probe does nothing.
@@ -322,15 +322,18 @@ def collect_steve_games(cache, now, jobs):
 
     def statuses():
         text = read("status_json")
-        rows = dict(re.findall(r"^(Steve[12])\s+(running\b[^\n|]*|stopped\b[^\n|]*)", text, re.M))
+        names = "|".join(re.escape(game_names.show(l, "stevedesktop")) for l in game_names.letters_on("stevedesktop"))
+        rows = dict(re.findall(r"^(%s)\s+(running\b[^\n|]*|stopped\b[^\n|]*)" % names, text, re.M))
         if not rows:
             raise Unmeasured("game status succeeded but no game line was read")
         return rows
 
+    game_letters = game_names.letters_on("stevedesktop")      # the registry's games, not a fixed list
+
     def locks():
         d = json.loads(read("locks_json"))
         rows = d["games"]
-        if not isinstance(rows, list) or any(not isinstance(r, dict) or r.get("game") not in ("a", "b") or r.get("state") not in ("HELD", "FREE", "UNKNOWN", "HIS_HOLD")
+        if not isinstance(rows, list) or any(not isinstance(r, dict) or r.get("game") not in game_letters or r.get("state") not in ("HELD", "FREE", "UNKNOWN", "HIS_HOLD")
                 or any(r.get(k) is not None and not isinstance(r[k], str) for k in ("seat", "purpose", "cause", "line")) for r in rows):
             raise Unmeasured("broken game lock JSON")
         if len({r["game"] for r in rows}) != len(rows):
@@ -339,7 +342,7 @@ def collect_steve_games(cache, now, jobs):
 
     status, status_why = guarded(statuses)
     drivers, driver_why = guarded(locks)
-    for letter in ("a", "b"):
+    for letter in game_letters:
         name = game_names.show(letter, "stevedesktop")
         up = None if status is None else status.get(name, "stopped").startswith("running")
         driver = (drivers or {}).get(letter)
