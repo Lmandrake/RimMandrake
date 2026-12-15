@@ -496,8 +496,11 @@ def t_a_live_run_on_a_companion_without_census_takes_no_reading():
     g.call("rimworld/load_game", {"saveName": "RM_Stage"})
     base = len(SW.window(PORT))
     for _ in range(4):                       # four 30-tick runs: start, one poll of the live run, one poll that closes
+        before = len(g.sent)
         g.call("jawa/run_until", {"action": "start", "ticks_": 30})
         g.call("jawa/run_until", {"action": "status"})      # the run is live
+        live_calls = g.sent[before:]
+        check("start and live poll skip the refused fallback", "jawa/quiet_site" not in live_calls, live_calls)
         g.call("jawa/run_until", {"action": "status"})      # the run has closed
         g.call("jawa/run_until", {"action": "status"})      # the closed run read again
     rows = SW.window(PORT)[base:]

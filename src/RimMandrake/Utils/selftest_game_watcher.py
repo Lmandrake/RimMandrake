@@ -275,7 +275,7 @@ def t_never_start_on_a_broken_game(d):
     s.close()
 
 
-def admission_snapshot(open_dir, run_dir):
+def admission_snapshot(open_dir, run_dir, *, check_reads=True):
     f = scenes.world()
     # Keep ids fixed so the receipts, trace and bridge arguments compare directly.
     with patch.object(scenes.scene.uuid, "uuid4", return_value=SimpleNamespace(hex="0123456789abcdef")), \
@@ -289,7 +289,8 @@ def admission_snapshot(open_dir, run_dir):
             raw = f.files.pop(s.run_dir + "/receipts.jsonl")
             receipts = [s.receipt.as_dict(), r.receipt.as_dict()]
             assert [json.loads(line) for line in raw.splitlines()] == receipts, "saved and returned receipts differ"
-            assert sample.call_args_list == [call("b"), call("b")], "expected one disk reading per entry point"
+            if check_reads:
+                assert sample.call_args_list == [call("b"), call("b")], "expected one disk reading per entry point"
             return receipts, (s.opened, repr(r), list(f.game.log), dict(f.files))
 
 
@@ -353,18 +354,19 @@ def t_could_not_look(d):
     t_blind_admission_records_once(d)
 
 
-def t_a_known_process_is_listed_once(d):
-    """The process list is a PowerShell call (0.69 to 0.84 s, SteveDesktop 2026-12-14) and scene.py's s.run read it
-    before each run: DirectSun's herd watch paid 0.82 s of a paused game for each of its 568 runs (ArchBig 2026-12-14).
-    While the known process's own heartbeat reads healthy, the list is not read again; any other state is read again
-    with the list, so a refusal is never decided without it."""
-    assert hasattr(W, "read_known"), "game_watcher.read_known is missing"
+def t_each_admission_checks_the_process_list(d):
+    """A second process makes the original fresh pause ambiguous between scene.open and s.run."""
+    write(d, dict(HB, paused=True))
+    procs = [PROC, dict(PROC, pid=PID + 1)]
+    with patch.object(GI, "procs", side_effect=[[PROC], procs]) as listing:
+        receipts, _ = admission_snapshot(d, d, check_reads=False)
+    notes = receipts[1]["could_not_look"]
+    assert any("could not identify one process" in note for note in notes), notes
+    assert listing.call_count == 2, listing.call_count
+
     known = {}
     write(d, HB)
-    with patch.object(GI, "procs", return_value=[PROC]) as listing:
-        states = [W.read_known("a", known, d, now=NOW).state for _ in range(3)]
-    assert states == ["ticking"] * 3, states
-    assert listing.call_count == 1, "the list was read %d times for one healthy process" % listing.call_count
+    assert W.read_known("a", known, d, now=NOW).state == "ticking"
     write(d, HB, age=90)        # the known process stopped writing: the list decides
     with patch.object(GI, "procs", return_value=[]) as listing:
         r = W.read_known("a", known, d, now=NOW)
@@ -398,7 +400,7 @@ def main():
     passed = 0
     for check in (t_ticking, t_paused, t_frames_stopped, t_frame_exceptions, t_stuck_load, t_menu,
                   t_no_map, t_process_gone, t_never_start_on_a_broken_game, t_could_not_look,
-                  t_a_known_process_is_listed_once):
+                  t_each_admission_checks_the_process_list):
         with tempfile.TemporaryDirectory() as d, patch.object(GI, "procs", return_value=[PROC]), \
              patch.dict(os.environ, RM_HOST="archmagi"):
             try:

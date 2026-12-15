@@ -107,7 +107,10 @@ def _state(hb):
 
 
 def read(game, directory=None, *, now=None):
-    game = games.check_name(game)
+    return _read_listed(games.check_name(game), directory, now)
+
+
+def _read_listed(game, directory, now, cached=None):
     try:
         procs = games.procs(game)
     except (games.Blind, OSError, ValueError) as e:
@@ -116,7 +119,14 @@ def read(game, directory=None, *, now=None):
         return Reading("process_gone", "no process in the measured list")
     if len(procs) != 1 or procs[0]["start"] is None:
         return Reading("could_not_look", "could not identify one process with a start time: %s" % procs)
-    return _read_proc(game, procs[0], directory, now)
+    proc = procs[0]
+    if cached and (cached["pid"], cached["start"]) == (proc["pid"], proc["start"]):
+        # Opening all 33 files over the Windows drive cost 0.12 s per read on Steve1.
+        directory = directory if directory is not None else record_dir(game)
+        r = _read_proc(game, proc, directory, now, [Path(directory) / cached["file"]])
+        if r.state in KNOWN_OK:
+            return r
+    return _read_proc(game, proc, directory, now)
 
 
 def _read_proc(game, proc, directory, now, paths=None):
@@ -130,27 +140,14 @@ def _read_proc(game, proc, directory, now, paths=None):
     return Reading(state, "%s: %s" % (path, detail), proc["pid"], proc["start"], hb, str(path))
 
 
-# The states that the known process's own fresh heartbeat may answer without a new process list. A fresh heartbeat
-# that names the known pid and start shows that process alive; every other state is read again with the list.
+# A missing, stale or unhealthy cached file gets a full directory scan.
 KNOWN_OK = {"paused", "ticking", "loading", "menu", "no_map"}
 
 
 def read_known(game, known, directory=None, *, now=None):
-    """read(), with the process list taken only when `known` (a dict the caller keeps: game -> {pid, start}) holds no
-    process of this game, or when the known process's heartbeat reads a state outside KNOWN_OK. The list is a
-    PowerShell call (0.69 to 0.84 s on SteveDesktop, 2026-12-14), and scene.py read it before each run: DirectSun's herd
-    watch paid 0.82 s of a paused game for each of 568 runs (ArchBig, 2026-12-14). What a known read does not see: a
-    second game process started on the same instance (read() names it could_not_look) until the next full read."""
+    """List processes on every admission. Reuse the heartbeat filename only for the same sole process."""
     game = games.check_name(game)
-    proc = known.get(game)
-    if proc is not None:
-        directory = directory if directory is not None else record_dir(game)     # one lookup serves both reads
-        # the known process's own heartbeat file alone: Steve1's folder held 33, and opening each over the Windows
-        # drive cost 0.12 s a read (2026-12-14). A file that is gone, stale or another's falls to the full read.
-        r = _read_proc(game, proc, directory, now, [Path(directory) / proc["file"]])
-        if r.state in KNOWN_OK:
-            return r
-    r = read(game, directory, now=now)
+    r = _read_listed(game, directory, now, known.get(game))
     if r.state in KNOWN_OK and r.pid is not None and r.start is not None and r.path:
         known[game] = {"pid": r.pid, "start": r.start, "file": Path(r.path).name}
     else:
