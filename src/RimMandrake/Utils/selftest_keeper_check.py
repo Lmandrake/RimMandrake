@@ -165,6 +165,7 @@ class KeeperCheck(unittest.TestCase):
         v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP + bugs)]))
         self.assertEqual(v['answer'], K.DIRTY, v)
         self.assertIn('Megascarab', ' '.join(v['interferers']))
+        self.assertRegex(K.line(KEEPER, v), r'Megascarab[^;|]*\(map 1, cell 90,90\)')
 
     def test_a_hostile_on_any_map_and_a_hostile_lord_are_dirty(self):
         lord = '<li><faction>%s</faction><lordJob Class="LordJob_SleepThenAssaultColony"/></li>' % INSECT
