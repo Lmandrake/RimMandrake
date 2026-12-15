@@ -366,6 +366,11 @@ class FakeGame(object):
             # fault "carried": a pawn on the CURRENT map that another pawn carries (unspawned); the current-map
             # list_colonists leaves it out, the main-thread roster lists it on its own map
             rows += [{"pawnId": "CARRIED", "mapIndex": self.current, "spawned": False}] if "carried" in f else []
+            # fault "corpse_on_site": a colonist that died on the CURRENT map (the companion lists dead pawns whose
+            # corpses lie on a map; the current-map list_colonists does not). Steve1 2026-12-15: a flamefang bite killed
+            # the venom subject and its corpse read as "1 colonist(s) live OFF the site map" -> four rows RESTART.
+            rows += [{"pawnId": "CORPSE", "mapIndex": self.current, "spawned": False, "dead": True}] \
+                if "corpse_on_site" in f else []
             return {"success": True, "colonists": rows, "readErrors": []}
         if tool == "rimworld/list_colonists":
             if "off_thread" in f and not p.get("currentMapOnly"):
@@ -871,6 +876,7 @@ def test_offsite_note_on_main_thread():
     class _T(object):
         pass
     for faults, want, name in ((("off_thread",), 2, "1.7 off-thread refusal"), ((), 2, "a 1.6 bridge"),
+                               (("off_thread", "corpse_on_site"), 2, "a colonist's corpse on the site map is not off-site"),
                                (("off_thread", "no_roster_tool"), None, "foil: both reads fail -> unread (None)")):
         g = FakeGame(MANIFEST, {}, faults)
         g.colonists = {0: ["A", "B"], 1: ["C"]}

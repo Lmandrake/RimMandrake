@@ -370,7 +370,10 @@ def _colonists(s, current_only):
             if r.get("readErrors"):
                 raise Unmeasured("jawa/colonists_every_map could not read %s" % r["readErrors"])
             if isinstance(r.get("colonists"), list):
-                return r["colonists"]
+                # the living only: the companion also lists dead pawns whose corpses lie on a map, which the current-map
+                # list_colonists leaves out, so a corpse on the site map read as a colonist OFF it (Steve1 2026-12-15:
+                # four flamefang rows RESTART on "1 colonist(s) live OFF the site map"; selftest_pyrelands_site)
+                return [c for c in r["colonists"] if not c.get("dead")]
             raise Unmeasured("jawa/colonists_every_map gave no colonists[]: %s" % str(r)[:200])
         except Unmeasured as ex:
             first = str(ex)
