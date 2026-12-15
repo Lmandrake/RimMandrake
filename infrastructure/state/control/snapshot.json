@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797316673.6607106,
+ "last_act_at": 1797317556.4157033,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -146,10 +146,10 @@
    "store": true
   }
  },
- "rev": 1068,
+ "rev": 1071,
  "schema": 1,
- "sent_at": 1797316860.1244295,
- "sent_at_utc": "2026-12-15T06:41:00Z",
+ "sent_at": 1797317760.8964171,
+ "sent_at_utc": "2026-12-15T06:56:00Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -856,9 +856,9 @@
    "MachineLooks",
    "UtilityCreatures"
   ],
-  "ticket_lane.game_work_pause.on": false,
-  "ticket_lane.game_work_pause.reason": "his word of about 8:15 PM PST 2026-12-09: 'I give you authorization to bring the pipeline up to regular operation. I lift mod restrictions and really any work restrictions.'",
-  "ticket_lane.game_work_pause.since": "",
+  "ticket_lane.game_work_pause.on": true,
+  "ticket_lane.game_work_pause.reason": "Conductor, 10:52 PM PST 2026-12-14: he ordered the non-mod tickets processed; tickets that drive a live game on a mod's scenes stay parked while he debugs live testing and walks at ArchBig. Off again when he says game work may run.",
+  "ticket_lane.game_work_pause.since": "2026-12-14T22:51:58-08:00",
   "ticket_lane.gemini_desktop_max_live": 4,
   "ticket_lane.gemini_max_live": 4,
   "ticket_lane.gemini_tries": 2,
@@ -923,16 +923,6 @@
    "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
   },
   {
-   "act": "ct_001046",
-   "at_pacific": "2026-12-14 11:51:09 AM PST",
-   "date": "2026-12-14",
-   "layer": "control",
-   "said": "We need to bring the Claude spend down now, ok? I need to debug with you tonight. We're only going to let existing running fixes run for the pipeline. No more mod development until we sort this out.",
-   "scope": "family:detached",
-   "until": null,
-   "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
-  },
-  {
    "act": "ct_001045",
    "at_pacific": "2026-12-14 11:51:09 AM PST",
    "date": "2026-12-14",
@@ -971,6 +961,16 @@
    "scope": "family:walk_look",
    "until": null,
    "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
+  },
+  {
+   "act": "ct_001071",
+   "at_pacific": "2026-12-14 10:52:36 PM PST",
+   "date": "2026-12-15",
+   "layer": "control",
+   "said": "Pick a known fault look and let's do this!",
+   "scope": "game:a",
+   "until": null,
+   "why": "the user's walk of the Gimme Some Slack live scenes at ArchBig"
   },
   {
    "act": "ct_001008",
