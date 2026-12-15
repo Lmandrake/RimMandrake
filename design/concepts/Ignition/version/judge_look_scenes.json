@@ -909,6 +909,17 @@
       "state_reads": [
         "map",
         "campfire_tufts"
+      ],
+      "declared": [
+        {
+          "kind": "fogged",
+          "def": "Fingerspike",
+          "why": "two fleshbeasts held unspawned in the fog of the stage save near cell 28,125, far from the ember stations; jawa/list_pawns finds no pawn to remove, and a paused look cannot meet them"
+        },
+        {
+          "kind": "fire",
+          "why": "the scene stages burning on purpose: the campfires, torch lamp and brazier, the ember-lit grass and the muffalo set alight are what the judge reads"
+        }
       ]
     }
   }
