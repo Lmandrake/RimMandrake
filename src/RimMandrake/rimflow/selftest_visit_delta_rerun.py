@@ -97,11 +97,13 @@ def t_gss_poll_fix_reruns_only_related_checks():
     tests = M.ingame_tests(tt)
     last = {t: dict(row(), mod_sha="faba43d998~1") for t, _ in tests}
     rel = R.relate(B.REPO, "GimmeSomeSlack", dict(tests), last, new="faba43d998")
-    ASSERT.assertEqual((len(rel["touched"]), len(rel["untouched"])), (159, 75))
+    # the live table: 2026-12-15 six commands gained --standing (each check loads its standing saved map), and a check
+    # whose command changed since its last run is rerun (run_key "command"): 159/75 -> 165/69
+    ASSERT.assertEqual((len(rel["touched"]), len(rel["untouched"])), (165, 69))
     res = B.compare(tests, last, {"why": ["the walk savegame (none named) is not on disk"]},
                     lambda _: (None, "unused"), rel)
     ASSERT.assertEqual(set(res["rerun"]), set(rel["touched"]))
-    ASSERT.assertEqual(len(res["waiting"]), 75)
+    ASSERT.assertEqual(len(res["waiting"]), 69)
     ASSERT.assertEqual(res["count"], 0)
 
 
