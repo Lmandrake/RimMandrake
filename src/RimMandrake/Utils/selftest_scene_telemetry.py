@@ -157,10 +157,17 @@ def t_the_reading_tells_staging_from_mod():
         staging = a_run(staged_found=False, mod_fail=True)
         mod = a_run(staged_found=True, mod_fail=True)
         blind = a_run(staged_found=True, mod_fail=True, quiet=False)
+        saved_log = ST.PLAYER_LOG
+        ST.PLAYER_LOG = os.path.join(TMP, "no_such_player.log")
+        try:
+            log_blind = a_run(staged_found=True, mod_fail=True, quiet=True)
+        finally:
+            ST.PLAYER_LOG = saved_log
     assert staging["reading"]["state"] == ST.TEST_FAULT and staging["reading"]["kind"] == "staging"
     assert mod["reading"]["state"] == ST.NO_TEST_FAULT, mod["reading"]
     assert mod["log_errors"]["count"] == 1 and "RM_Thing.Tick" in mod["log_errors"]["first"][0], mod["log_errors"]
     assert blind["reading"]["state"] == ST.CANNOT_TELL and any(u.startswith("site:") for u in blind["reading"]["unread"])
+    assert log_blind["reading"]["state"] == ST.CANNOT_TELL and any(u.startswith("log:") for u in log_blind["reading"]["unread"]), log_blind["reading"]
     assert mod["first_fault"]["class"] == "MOD"
 
 

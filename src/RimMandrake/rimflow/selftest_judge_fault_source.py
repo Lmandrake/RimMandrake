@@ -128,6 +128,13 @@ def t_a_mod_fault_against_a_test_fault_reading_names_the_fact():
     assert JB.check_fault_source(claim, mod) == []
     assert JB.check_fault_source(refusal(fault_source="TEST FAULT", test_fault_kind="staging",
                                          fault_source_why="staged_missing:floor"), staging) == []
+    given = JB.live_given({"criteria": {"SF1": "x"}, "inputs": {}, "optional": [], "sha": "c"},
+                          True, {"telemetry": {"record": {"reading": staging}}})
+    v_errs = JB.validate_verdict({"verdict": "REFUSE", "refusals": [claim], "passed": []}, given)
+    assert any("staged_missing:floor" in e for e in v_errs), v_errs
+    ok_claim = dict(claim, fault_source_why="staged_missing:floor is a second floor")
+    ok_errs = JB.validate_verdict({"verdict": "REFUSE", "refusals": [ok_claim], "passed": []}, given)
+    assert not any("staged_missing:floor" in e for e in ok_errs), ok_errs
 
 
 def t_a_test_fault_spends_no_trial():
@@ -140,6 +147,18 @@ def t_a_test_fault_spends_no_trial():
     eff = JB.fault_source_effect([refusal(fault_source="CANNOT TELL", missing_fact="x")], True)
     assert eff["fault_source"] == "CANNOT TELL" and eff["all_test_fault"] is False
     assert JB.fault_source_effect([refusal()], False) == {}
+    fixed = []
+    out = JB.run_judge_loop(
+        root=TMP, mod="GimmeSomeSlack", kind="live_game", initial_commit="c", initial_scope=["SF1"],
+        room=TMP, role_file="judge.md", bars=[{"id": "SF1"}],
+        look_fn=lambda **kw: dict(verdict="REFUSE", starts_fix=False, all_test_fault=True,
+                                  fault_source="TEST FAULT", instrument_repair=["SF1"],
+                                  refusals=[refusal(fault_source="TEST FAULT", test_fault_kind="staging")]),
+        mod_fixer_fn=lambda *a, **kw: fixed.append(a),
+        max_dead_forks=1,
+    )
+    assert fixed == [], fixed
+    assert "TEST FAULT" in out["stopped"].get("SF1", "") and "no trial of the mod" in out["stopped"].get("SF1", ""), out["stopped"]
 
 
 def main(argv=None):

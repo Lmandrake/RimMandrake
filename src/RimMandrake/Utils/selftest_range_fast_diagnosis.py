@@ -114,16 +114,16 @@ def _main_with(last, probes, argv):
     L.input_hash = lambda root, mod, spec, **k: "fp1"
     L.record_path = lambda mod: rec_path
     L.ROOT = folder          # a record that main lands as the repo summary goes to the temp folder, never the repo
-    out = io.StringIO()
+    out, err = io.StringIO(), io.StringIO()
     try:
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             try:
                 rc = L.main(argv)
             except Exception as exc:  # noqa: BLE001 - past the probe rule main goes on to the live gate and the game
                 rc = "past the probe rule: %s" % type(exc).__name__
     finally:
         L.config, L.input_hash, L.record_path, L.ROOT = saved
-    return rc, out.getvalue(), json.loads(rec_path.read_text())
+    return rc, out.getvalue(), err.getvalue(), json.loads(rec_path.read_text())
 
 
 def t_a_full_pass_after_faults_needs_a_probe():
@@ -131,7 +131,7 @@ def t_a_full_pass_after_faults_needs_a_probe():
     last = {"state": "INCOMPLETE", "at": 1000.0, "fault_list": [
         {"id": 1, "phase": "stage", "scene": "burn", "class": "HARNESS", "why": "pit not placed"},
         {"id": 2, "phase": "restore", "scene": None, "class": "SITE", "why": "null dirty"}]}
-    rc, out, kept = _main_with(last, [], ["rehearse", "Example", "--game", "ArchBig"])
+    rc, out, _err, kept = _main_with(last, [], ["rehearse", "Example", "--game", "ArchBig"])
     assert rc == 3 and "PROBE FIRST" in out and "--scene burn" in out, (rc, out)
     assert kept == last, "the refusal must not overwrite the record whose faults it names"
     # a probe of the scene after the record, that read the scene clean, lets the full pass go on
@@ -142,10 +142,11 @@ def t_a_full_pass_after_faults_needs_a_probe():
     still = L.unprobed(last, [dict(probe, state="INCOMPLETE", faults=["burn: stage HARNESS fault: pit not placed"])])
     assert still and "still faults" in still[0], still
     # the why of an override passes and is printed with the pass
-    rc, out, kept = _main_with(last, [], ["rehearse", "Example", "--game", "ArchBig", "--unprobed-ok", "the fault was the game's"])
+    rc, out, err, kept = _main_with(last, [], ["rehearse", "Example", "--game", "ArchBig", "--unprobed-ok", "the fault was the game's"])
     assert rc != 3 and "PROBE FIRST" not in out, (rc, out)
+    assert "unprobed faults passed by --unprobed-ok" in err and "the fault was the game's" in err, err
     # a single-scene probe is never refused by the rule
-    rc, out, kept = _main_with(last, [], ["rehearse", "Example", "--game", "ArchBig", "--scene", "burn"])
+    rc, out, _err, kept = _main_with(last, [], ["rehearse", "Example", "--game", "ArchBig", "--scene", "burn"])
     assert rc != 3, (rc, out)
 
 
