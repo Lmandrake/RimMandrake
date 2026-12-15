@@ -245,8 +245,9 @@ class FakeSession(object):
         self.runs += 1
         return _V(None)
 
-    def shot(self, rect=None, name=None, zoom=None):
+    def shot(self, rect=None, name=None, zoom=None, screen=False):
         self.shots += 1
+        self.shot_names = getattr(self, "shot_names", []) + [(name, screen)]
         if isinstance(rect, (tuple, list)) and len(rect) == 4 and self.rect is not None:
             rx, rz, w, h = self.rect
             if rect[0] + rect[2] <= rx or rect[0] >= rx + w or rect[1] + rect[3] <= rz or rect[1] >= rz + h:
@@ -517,6 +518,19 @@ class ReadingRegressions(unittest.TestCase):
         gone = dict(em.GOOD)
         gone["hearth.gale"] = {"state": "unread", "v": None, "detail": "alias hearth: no thing of that id (gone)"}
         self.assertEqual(verdict(gone), "UNMEASURED")
+
+    def test_embers_hearth_pictures_have_a_play_zoom_twin(self):
+        """Ignition range, ArchSmall 2026-12-15: the off-screen captures of the hearth showed a dark square and no campfire
+        on the cell where staged_hearth read the campfire standing; the fresh judge refused the picture (GROUNDS PLAYER).
+        Each hearth picture gets a twin from the game's on-screen frame at play zoom, so the judge sees what a player sees."""
+        import sc_embers as em
+        session = FakeSession()
+        em.collect(session, K.Reader(session))
+        shots = getattr(session, "shot_names", [])
+        for off, on in (("embers_calm_hearth", "embers_calm_hearth_screen"), ("embers_gale_hearth", "embers_gale_hearth_screen")):
+            with self.subTest(picture=off):
+                self.assertIn((off, False), shots)
+                self.assertIn((on, True), shots)
 
     def test_fan_sealed_decay_is_read_from_the_peak_not_from_plus_60(self):
         """Ignition range, ArchSmall 2026-12-15 (rehearse after the night fixes): the powered sealed BlindSmoke corridor

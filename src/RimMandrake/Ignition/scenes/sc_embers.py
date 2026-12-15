@@ -125,6 +125,15 @@ def _hearth(s, rd, p, drift, instants=None):
     return played
 
 
+def _screen_twin(rd, key, rect, name):
+    """The same picture from the game's on-screen frame at play zoom, for the judge; never a row. The off-screen captures
+    of 2026-12-15 showed a dark square and no campfire on the hearth cell, where staged_hearth read the campfire standing."""
+    try:
+        rd.r[key] = K.ok(getattr(rd.s.shot(rect=rd.rect(rect), name=name, screen=True), "path", None))
+    except Exception as e:
+        rd.r[key] = K.unread("%s: %s" % (type(e).__name__, e))
+
+
 def stage_trial(s, rd):
     grass = _cells(FIELD) + _cells(DRY) + _cells(WET) + _cells(SMALL) + _cells(BIG) + _cells(QPATCH)
     soak = [(WET[0] + 2 * i, WET[1] - 1 + 2 * j) for j in range(4) for i in range(4)]   # Soak2x2 wets dx 0..1, dz 1..2
@@ -150,6 +159,7 @@ def read_trial(s, rd):
             rd.map_field("staged.calm", "windCalm")
         done += _hearth(s, rd, p, p != "c0")
     rd.shot("shot.calm", (0, 48, 24, 16), "embers_calm_hearth")
+    _screen_twin(rd, "shot.calm_screen", (0, 48, 24, 16), "embers_calm_hearth_screen")
     rd.pos("hearth.calm", "hearth")      # beside each hearth picture: does the campfire stand (rehearse5's showed none)
     for i, p in enumerate(RAMP):
         at = 2400 + 600 * i
@@ -179,6 +189,7 @@ def read_trial(s, rd):
     rd.cells("r6.wx", "cellWindX", _cells(HDRIFT))
     rd.cells("r6.wz", "cellWindZ", _cells(HDRIFT))
     rd.shot("shot.gale", (0, 48, 24, 16), "embers_gale_hearth")
+    _screen_twin(rd, "shot.gale_screen", (0, 48, 24, 16), "embers_gale_hearth_screen")
     rd.pos("hearth.gale", "hearth")
     # heat lane: matching grass, two sizes, one tick, the gale held
     rd.cells("h0.small", "emberLaunchedFrom", _cells(SMALL))
