@@ -14739,3 +14739,21 @@ Outcome: CLEAN
 - what: Read all six unread files whole beside `selftest_rule_enforcement.py` and `publish_tree_checks.json`. Found a Reason 1 broken promise (`a-marker-is-a-line-of-its-own`, `a-named-program-must-exist`) in `rule_enforcement.py`. Under `./publish` (`rule_enforcement.py check`, no seat) and the nightly door, `program_path` stripped `./` before requiring `/` or `.py/.sh/.json`. Any root wrapper (`./publish`, `publish`) failed with "names no program", and `./gone` omitted the missing path. Also removed dead `is_rule_file` (zero repo callers) and closed three test gaps in `selftest_rule_enforcement.py`. Added failing tests first, observed 2 failures, fixed `rule_enforcement.py`, and verified 23/23 checks pass and `style_door.py` GREEN. Published the fix as `d1b191dae78f`, flagged `rule_enforcement.py`, and marked the six other files clean.
 - landed: main d1b191dae78f (code and test fix); main (1 flag, 6 clean records, and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE rule-repairs-and-hooks (5 files)   Mon Dec 14 19:08:13 PST 2026
+- files: design/specs/2026-12-14-rule-repairs/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-14-rule-repairs.boundary.md.json, src/RimMandrake/Utils/pipeline_tests.d/tests/claude.hooks.selftest_block_blind_scan.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/claude.hooks.selftest_block_shared_tree_merge.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_self_fix_rule.py.json
+- result: CLEAN
+- what: Read all five unread files whole beside `llm_transport_lint.py`, `alarm_route_lint.py`, `offline_sim_lint.py`, `selftest_rule_repairs.py`, `selftest_block_blind_scan.py`, `selftest_block_shared_tree_merge.py`, and `selftest_self_fix_rule.py`. All three lints passed live (3474 `.cs`, 3021 alarm files, 0 changed designs). `boundary_check.py` covers 3 of 3 promises, `code_review_status.py check` reads CLEAN, and all four suites passed (29/29, 34/34, 97/97, PASS). Repaired form-only test wiring in `rimflow.selftest_self_fix_rule.py.json` so `inputs` includes `design/specs/2026-11-13-maturation-pipeline.md`. Verified `publish.pipeline_selection` selects `selftest_self_fix_rule.py` on that spec, published as `ca0bfd692eec`, and marked all five files clean.
+- landed: main ca0bfd692eec (form wiring fix); main (5 clean records and this log entry)
+- machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE selftests-boundaries-builder (5 files)   Mon Dec 14 19:08:13 PST 2026
+- files: src/RimMandrake/rimflow/selftest_router_binds.py, src/RimMandrake/rimflow/selftest_wrong_check_fixed_in_sitting.py, design/specs/2026-12-12-build-stamp-line-endings/boundary.md, design/specs/2026-12-14-his-words-stay-open/boundary.md, src/RimMandrake/rimflow/roles/builder.md
+- result: CLEAN
+- what: Read all five unread files whole beside `winbuild.py::_copy_back`, `selftest_winbuild_stamp_line_endings.py`, `selftest_said.py`, `.claude/settings.json`, `selftest_site_watch.py`, `selftest_fresh_judge_beside_game.py`, and `selftest_positive_steps_one_source.py`. Verified every promise count and test run: router-binds 16/16 (13/13 covered), wrong-check 25/25 plus all mutants caught (19/19 covered), build-stamp 6/6 (1/1 covered), said 23/23 (19/19 covered, `--hold` on in `.claude/settings.json`), and `builder.md` CLEAN across 5 pages plus `selftest_site_watch.py` PASS. No broken promise, test gap, or false page claim found. Marked all five files clean (`RESULT: 0 left of 2734 matched`).
+- landed: main (5 clean records and this log entry)
+- machine: nothing
