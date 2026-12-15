@@ -28,6 +28,7 @@ import campfire_block_reading as R  # noqa: E402
 
 GAME = "Steve3"                    # accept --game names the free game over this
 STAGE = "fresh:quicktest"
+STATION = (20, 20, 24, 16)         # cleared on the quicktest map (a rect: that map is not a made stage)
 FIRE = (8, 8)                      # station cells
 TICKS = 1800                       # the 2026-12-15 run: the block stood at tick 1802
 PPC = 64
@@ -48,7 +49,7 @@ def cell(v):
 
 def main():
     with scene.open(GAME, contract=contract, needs={"mods": ["Ignition"], "map": STAGE, "calm": "standard"}) as s:
-        s.stage(station=dict(size=(24, 16), margin=4), terrain={"ground": dict(rect=(0, 0, 24, 16), terrain="Soil")},
+        s.stage(station=STATION, terrain={"ground": dict(rect=(0, 0, 24, 16), terrain="Soil")},
                 things={"fire": dict(thing="Campfire", at=FIRE),
                         "script": dict(thing="RM_IgnitionFixture_WindScript_Ramp", at=(1, 14))})
         s.run(until=contract.end, limit=contract.limit)
@@ -56,11 +57,12 @@ def main():
         rect = (fx - 6, fz - 4, 12, 8)
         out = {"note": __doc__.splitlines()[0], "rect": rect, "fire": [fx, fz], "ppc": PPC, "captures": {}}
         for target in ("texture", "frame"):
-            path = os.path.join(s.run_dir, "campfire_%s.png" % target)
-            r = dict(s.raw("jawa/artboard_capture", x=rect[0], z=rect[1], w=rect[2], h=rect[3], ppc=PPC, path=path,
-                           target=target, frames=4))
-            out["captures"][target] = {k: r.get(k) for k in ("success", "path", "draws", "instancedDraws", "instancedRoute",
+            name = "campfire_%s" % target
+            r = dict(s.raw("jawa/artboard_capture", x=rect[0], z=rect[1], w=rect[2], h=rect[3], ppc=PPC,
+                           path=s.W.picture_path(s.run_dir, name), target=target, frames=4))   # the game's own spelling
+            out["captures"][target] = {k: r.get(k) for k in ("success", "draws", "instancedDraws", "instancedRoute",
                                                              "ticksGame", "message")}
+            out["captures"][target]["path"] = os.path.join(s.run_dir, name + ".png")          # where this script reads it
         tex, frm = out["captures"]["texture"], out["captures"]["frame"]
         if not (tex.get("success") and frm.get("success")):
             reading = {"verdict": "UNDECIDED", "why": "a capture failed: texture %s, frame %s" % (tex.get("message"), frm.get("message"))}
