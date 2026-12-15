@@ -299,3 +299,4 @@
 {"at": "2026-12-15T18:57:55Z", "eid": "S20261215T185755Z-d440", "ev": "said", "host": "Archmagi", "key": "S20261215T185755Z-d440", "session": "ff9dc2b0-0121-4f43-9763-1484151efcbf", "source": "typed", "words": "Embers inside a closed roofed building should not respond to map wind of course. Yes effigy and pyres should make them."}
 {"at": "2026-12-15T18:58:08Z", "by": "BENCH", "eid": "S20261215T185755Z-d440-b-27db14", "ev": "bind", "key": "S20261215T185755Z-d440", "to": ["item:RIMMANDRAKE_IGNITION_EMBERS_GET_HIS_VERDICT_ON_THE_SEVEN_MOCK"]}
 {"at": "2026-12-15T18:58:24Z", "eid": "S20261215T185824Z-12d0", "ev": "said", "host": "Archmagi", "key": "S20261215T185824Z-12d0", "session": "ff9dc2b0-0121-4f43-9763-1484151efcbf", "source": "typed", "words": "Can I see those ember animations on my phone?"}
+{"at": "2026-12-15T18:58:38Z", "by": "BENCH", "eid": "S20261215T185824Z-12d0-a", "ev": "answered", "key": "S20261215T185824Z-12d0", "why": ""}
