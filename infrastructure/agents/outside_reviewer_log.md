@@ -15345,3 +15345,12 @@ Outcome: CLEAN
 - what: Read `infrastructure/state/judge_calibration/code_fix.json` and `code_review.json` whole beside their calibration boundary pages. Verified `code_fix.json` kept its `CALIBRATED` status and hash while recording an incomplete watch attempt in `last_attempt`. Verified `code_review.json` declared its `pass_mark` and recorded `FAILED` after agreed polish claim `c4.3` was called a Problem. Ran `refusal_contract.py calibrate --no-run`, `selftest_code_review_calibration.py`, `selftest_judge_calibration.py`, and `selftest_judge_authority.py`. All three selftests passed. Marked both files clean at `78d74e30a2` (`RESULT: 0 left of 2744 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE judge_calibration coverage_judge.json (1 file)   Tue Dec 15 08:52:55 PST 2026
+- files: infrastructure/state/judge_calibration/coverage_judge.json
+- result: CLEAN
+- what: Read `infrastructure/state/judge_calibration/coverage_judge.json` whole beside its calibration boundary pages. Verified valid JSON, narrowed prompt roots in `brief`, 12 planted cases, and `FAILED` status at current hash `02ab8b82af629bbc`. The `last_run` (`2026-12-15T16:43:59Z`) properly marked `FAILED` because `good_one_kind_enough` returned refuse instead of pass. Ran `refusal_contract.py calibrate --no-run`, `selftest_coverage_calibration.py`, `selftest_judge_calibration.py`, and `selftest_judge_authority.py`. All three selftests passed. Marked clean at `864d7ab788` (`RESULT: 0 left of 2744 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
