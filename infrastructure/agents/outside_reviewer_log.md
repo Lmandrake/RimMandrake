@@ -15489,3 +15489,13 @@ Outcome: CLEAN
 - what: Read all three files whole beside their boundary pages, code, and tests. Verified `selftest_accept_step_three.py` passes (11 of 11 scenarios) with full temporary-directory and env isolation and 11 of 11 promises covered. Verified `selftest_fresh_reader.py` passes (8 of 8 tests) and `--mutants` catches both planted faults, with 6 of 6 promises covered. Verified `2026-11-18-pipeline-control-surface/boundary.md` (`every-gate-reads-the-run-order-and-says-what-it-covers`) matches `control.py`, `detached_helper.py`, and `judge_beside.py`. Ran `selftest_judge_beside_despite_hold.py` (21 of 21 PASS), `selftest_control::t_every_gate_reads_the_run_order_and_says_what_it_covers` (PASS), and `selftest_detached_helper::t_an_ordered_fix_covers_the_mod_its_brief_names_and_rides_the_remote_record` (PASS). Verified `boundary_check.py` covers 50 of 50 promises and `style_door.py` reads GREEN. Marked all three clean at `843bf0b538` (`RESULT: 0 left of 2760 matched`).
 - landed: main (3 clean records and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Tue Dec 15 12:15:03 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, synced `3ffceefa3 -> a73583b4f`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2760 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files including both rows at `the_scald_floor_sitting_agenda_2026-10-02.md:218`), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). No jobs left across kinds 1 through 5.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
