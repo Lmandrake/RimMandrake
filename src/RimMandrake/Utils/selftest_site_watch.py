@@ -420,6 +420,94 @@ def t_a_walk_look_with_an_undeclared_breach_is_site_before_any_judge():
         shutil.rmtree(d, ignore_errors=True)
 
 
+class RunGame(FakeGame):
+    """A FakeGame whose jawa/run_until answers as the companion does: a start reply of a live run, then status replies
+    until it closes, each with the game's tick; and whose jawa/site_census is absent as on an old companion (ArchBig and
+    ArchSmall, 2026-12-14: "Tool 'jawa/site_census' not found"). The fallback's jawa/quiet_site read is refused while a
+    run is live, as the companion refuses it (RUN_ACTIVE, 690 times in DirectSun's range rehearse on ArchBig)."""
+
+    def __init__(self, **kw):
+        FakeGame.__init__(self, census=False, **kw)
+        self.live = None
+        self.quiet_read = {"success": True, "mapId": 0, "ticksGame": 0, "calm": True, "controls": [
+            {"name": "storyteller", "status": "HELD"}, {"name": "incident_queue", "status": "CALM", "detail": "0 queued"},
+            {"name": "hostiles", "status": "CALM", "things": []}, {"name": "fires", "status": "CALM", "things": []},
+            {"name": "game_conditions", "status": "CALM", "things": []},
+            {"name": "threat_structures", "status": "CALM", "things": []}]}
+
+    def _call_one(self, tool, params=None, check=True):
+        p = params or {}
+        if tool == SW.CENSUS_TOOL:
+            self.sent.append(tool)
+            raise RC.RimBridgeError("tools/call failed: Tool 'jawa/site_census' not found")
+        if tool == "jawa/quiet_site" and self.live:
+            self.sent.append(tool)
+            return {"success": False, "message": "REFUSED: RUN_ACTIVE. Run %s is live" % self.live["run"]}
+        if tool == "jawa/quiet_site":
+            self.sent.append(tool)
+            return dict(self.quiet_read, ticksGame=self.tick)
+        if tool == "jawa/run_until" and p.get("action") == "start":
+            self.sent.append(tool)
+            self.live = {"run": "r%d" % len(self.sent), "from": self.tick, "to": self.tick + p["ticks_"], "polls": 0}
+            return {"success": True, "run": self.live["run"], "stage": "running", "tick": self.tick, "tickFrom": self.tick}
+        if tool == "jawa/run_until":
+            self.sent.append(tool)
+            if self.live is None:
+                return {"success": True, "run": self.last_run, "stage": "closed", "tick": self.tick, "tickFrom": self.tick}
+            self.live["polls"] += 1
+            if self.live["polls"] == 1:     # the first poll finds the run live, half way
+                return {"success": True, "run": self.live["run"], "stage": "running", "tick": self.tick + 15,
+                        "tickFrom": self.tick}
+            self.tick = self.live["to"]
+            self.last_run, self.live = self.live["run"], None
+            return {"success": True, "run": self.last_run, "stage": "closed", "tick": self.tick, "tickFrom": self.tick - 30}
+        return FakeGame._call_one(self, tool, params, check)
+
+
+def t_an_absent_census_tool_is_asked_once_per_client():
+    """An old companion has no jawa/site_census: DirectSun's range rehearse asked for it 1,275 times on ArchBig
+    (2026-12-14), each refused. The client asks once; each later reading goes to the fallback and still says why."""
+    fresh_journal()
+    g = RunGame()
+    for _ in range(3):
+        g.call("rimworld/load_game", {"saveName": "RM_Stage"})
+    asked = g.sent.count(SW.CENSUS_TOOL)
+    rows = SW.window(PORT)
+    check("site_census asked once in three readings of one client", asked == 1, asked)
+    check("every reading after it is the fallback and names the absent tool",
+          len(rows) == 3 and all(r.get("source") == "fallback" and "not found" in str(r.get("census_refused")) for r in rows),
+          [(r.get("source"), r.get("census_refused")) for r in rows])
+    other = RunGame()
+    other.call("rimworld/load_game", {"saveName": "RM_Stage"})
+    check("a new client (a new connection: the companion may be new) asks again", other.sent.count(SW.CENSUS_TOOL) == 1,
+          other.sent.count(SW.CENSUS_TOOL))
+
+
+def t_a_live_run_on_a_companion_without_census_takes_no_reading():
+    """The fallback's jawa/quiet_site read is refused while a run is live (RUN_ACTIVE): a reading after a run's start or a
+    status poll of a live run read nothing (695 failed reads in DirectSun's range rehearse). A run is read when it has
+    closed, at most once each SAMPLE_TICKS ticks, and the closing reply of one run is read once."""
+    fresh_journal()
+    g = RunGame()
+    g.call("rimworld/load_game", {"saveName": "RM_Stage"})
+    base = len(SW.window(PORT))
+    for _ in range(4):                       # four 30-tick runs: start, one poll of the live run, one poll that closes
+        g.call("jawa/run_until", {"action": "start", "ticks_": 30})
+        g.call("jawa/run_until", {"action": "status"})      # the run is live
+        g.call("jawa/run_until", {"action": "status"})      # the run has closed
+        g.call("jawa/run_until", {"action": "status"})      # the closed run read again
+    rows = SW.window(PORT)[base:]
+    refused = [u for r in rows for u in r.get("unread") or [] if "RUN_ACTIVE" in u]
+    check("no reading of a live run where its census is refused", not refused, refused[:2])
+    check("one reading each %d ticks of closed runs (120 ticks: two)" % SW.SAMPLE_TICKS, len(rows) == 2,
+          [(r.get("trigger"), r.get("tick")) for r in rows])
+    fresh_journal()
+    g = FakeGame()                            # a companion with jawa/site_census reads a live run as before
+    g.call("rimworld/load_game", {"saveName": "RM_Stage"})
+    g.call("jawa/run_until", {"condition": "x"})
+    check("a run tool whose reply names no stage still takes its reading", len(SW.window(PORT)) == 2, len(SW.window(PORT)))
+
+
 def main():
     try:
         for name, fn in sorted(globals().items()):

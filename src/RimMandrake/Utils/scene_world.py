@@ -444,6 +444,7 @@ class RealWorld(object):
 
     def __init__(self):
         self._trace_readers = {}
+        self._known_procs = {}      # game_watcher.read_known: each game's process, listed once while it reads healthy
 
     # ---- the driver lock
     def lock_take(self, letter, purpose, with_owner=None, despite=None):
@@ -524,7 +525,7 @@ class RealWorld(object):
         return bridge(letter)
 
     def game_health(self, letter):
-        return _import("game_watcher", HERE).read(letter)
+        return _import("game_watcher", HERE).read_known(letter, self._known_procs)
 
     # ---- who drives
     def me(self):

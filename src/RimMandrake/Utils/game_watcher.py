@@ -114,7 +114,10 @@ def read(game, directory=None, *, now=None):
         return Reading("process_gone", "no process in the measured list")
     if len(procs) != 1 or procs[0]["start"] is None:
         return Reading("could_not_look", "could not identify one process with a start time: %s" % procs)
-    proc = procs[0]
+    return _read_proc(game, procs[0], directory, now)
+
+
+def _read_proc(game, proc, directory, now):
     try:
         hb, mtime, path = _heartbeat(directory if directory is not None else record_dir(game), proc)
     except (OSError, ValueError) as e:
@@ -123,6 +126,31 @@ def read(game, directory=None, *, now=None):
     state, detail = _state(hb) if 0 <= age <= HB_FRESH_SECONDS else (
         "could_not_look", "heartbeat timestamp outside freshness window (age %.1fs)" % age)
     return Reading(state, "%s: %s" % (path, detail), proc["pid"], proc["start"], hb)
+
+
+# The states that the known process's own fresh heartbeat may answer without a new process list. A fresh heartbeat
+# that names the known pid and start shows that process alive; every other state is read again with the list.
+KNOWN_OK = {"paused", "ticking", "loading", "menu", "no_map"}
+
+
+def read_known(game, known, directory=None, *, now=None):
+    """read(), with the process list taken only when `known` (a dict the caller keeps: game -> {pid, start}) holds no
+    process of this game, or when the known process's heartbeat reads a state outside KNOWN_OK. The list is a
+    PowerShell call (0.69 to 0.84 s on SteveDesktop, 2026-12-14), and scene.py read it before each run: DirectSun's herd
+    watch paid 0.82 s of a paused game for each of 568 runs (ArchBig, 2026-12-14). What a known read does not see: a
+    second game process started on the same instance (read() names it could_not_look) until the next full read."""
+    proc = known.get(game)
+    if proc is not None:
+        directory = directory if directory is not None else record_dir(game)     # one lookup serves both reads
+        r = _read_proc(game, proc, directory, now)
+        if r.state in KNOWN_OK:
+            return r
+    r = read(game, directory, now=now)
+    if r.state in KNOWN_OK and r.pid is not None and r.start is not None:
+        known[game] = {"pid": r.pid, "start": r.start}
+    else:
+        known.pop(game, None)
+    return r
 
 
 def _same_episode(state, a, b):

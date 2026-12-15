@@ -353,10 +353,35 @@ def t_could_not_look(d):
     t_blind_admission_records_once(d)
 
 
+def t_a_known_process_is_listed_once(d):
+    """The process list is a PowerShell call (0.69 to 0.84 s, SteveDesktop 2026-12-14) and scene.py's s.run read it
+    before each run: DirectSun's herd watch paid 0.82 s of a paused game for each of its 568 runs (ArchBig 2026-12-14).
+    While the known process's own heartbeat reads healthy, the list is not read again; any other state is read again
+    with the list, so a refusal is never decided without it."""
+    assert hasattr(W, "read_known"), "game_watcher.read_known is missing"
+    known = {}
+    write(d, HB)
+    with patch.object(GI, "procs", return_value=[PROC]) as listing:
+        states = [W.read_known("a", known, d, now=NOW).state for _ in range(3)]
+    assert states == ["ticking"] * 3, states
+    assert listing.call_count == 1, "the list was read %d times for one healthy process" % listing.call_count
+    write(d, HB, age=90)        # the known process stopped writing: the list decides
+    with patch.object(GI, "procs", return_value=[]) as listing:
+        r = W.read_known("a", known, d, now=NOW)
+    assert r.state == "process_gone" and listing.call_count == 1, (r, listing.call_count)
+    assert "a" not in known, "a gone process stays known"
+    write(d, dict(HB, silentS=400, mainBeatMono=3200))
+    with patch.object(GI, "procs", return_value=[PROC]) as listing:
+        r = W.read_known("a", known, d, now=NOW)
+        r2 = W.read_known("a", known, d, now=NOW)
+    assert r.state == r2.state == "frames_stopped" and listing.call_count == 2, (r, r2, listing.call_count)
+
+
 def main():
     passed = 0
     for check in (t_ticking, t_paused, t_frames_stopped, t_frame_exceptions, t_stuck_load, t_menu,
-                  t_no_map, t_process_gone, t_never_start_on_a_broken_game, t_could_not_look):
+                  t_no_map, t_process_gone, t_never_start_on_a_broken_game, t_could_not_look,
+                  t_a_known_process_is_listed_once):
         with tempfile.TemporaryDirectory() as d, patch.object(GI, "procs", return_value=[PROC]), \
              patch.dict(os.environ, RM_HOST="archmagi"):
             try:
@@ -367,7 +392,7 @@ def main():
                 passed += 1
                 print("PASS %s" % check.__name__)
     print("selftest_game_watcher: %d checks passed" % passed)
-    return int(passed != 10)
+    return int(passed != 11)
 
 
 if __name__ == "__main__":

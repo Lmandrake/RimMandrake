@@ -1732,6 +1732,21 @@ def t_focus_and_screen_shot_capture_without_explored():
         must(not os.path.isfile(raw_path), "raw screenshot must be removed after crop")
 
 
+def t_a_short_run_is_read_soon():
+    """A run of 30 ticks closes in about 50 ms at Superfast. The first status read of a run waited POLL_S (0.3 s), so the
+    game stood paused 0.3 s for each of DirectSun's 690 herd-watch runs (208 s of 856 s, ArchBig 2026-12-14). The wait
+    starts short and doubles up to POLL_S; a run that stays live is polled at POLL_S as before."""
+    W, s = opened()
+    W.game.script = {"state": "hit", "ticks": 20, "tracks": {}, "polls": 6}
+    waits, sleep = [], W.sleep
+    W.sleep = lambda t: (waits.append(t), sleep(t))
+    r = s.run(until=20, limit=200)
+    must(r.hit, "%r" % r)
+    must(waits and waits[0] <= 0.05, "the first status read waited %s s" % (waits[:1],))
+    must(max(waits) <= scene.POLL_S, "a wait over POLL_S: %s" % waits)
+    must(waits[:4] == sorted(waits[:4]), "the waits do not grow: %s" % waits)
+
+
 def main():
     ticket = [test_open_refuses_unknown_game, test_open_refuses_game_held, test_open_refuses_owner_hold, test_open_refuses_session_open,
               test_open_refuses_mod_not_loaded, test_open_refuses_wrong_build, test_open_refuses_canonical_save, test_open_refuses_fixture_missing,
@@ -1768,7 +1783,7 @@ def main():
             t_act_explode_sends_explosion_at, t_act_tune_writes_settings_and_extensions,
             t_act_draft_fire_excavate_vent_gas_and_counts, t_act_damage_allows_explicit_player_target,
             t_a_humanlike_cast_is_the_fixed_cast,
-            t_focus_and_screen_shot_capture_without_explored]
+            t_focus_and_screen_shot_capture_without_explored, t_a_short_run_is_read_soon]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)

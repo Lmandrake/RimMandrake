@@ -58,6 +58,10 @@ SETTLE_S = 600.0
 CLOSE_RECORD_S = 20.0
 CLOSE_SESSION_S = 60.0                  # the companion's writer drain limit (bridge-v2-hands/boundary.md)
 POLL_S = 0.3
+# The first status read of a run waits FIRST_POLL_S and each next wait doubles up to POLL_S: a run of 30 ticks closes in about
+# 50 ms at Superfast, and a first read after a fixed POLL_S held the game paused 0.3 s for each of DirectSun's 690 herd-watch
+# runs (208 s of 856 s, ArchBig 2026-12-14). A run that stays live is polled at POLL_S, as before.
+FIRST_POLL_S = 0.02
 LIFE_CYCLE = re.compile(r"(?:^rimworld/(?:load_game|load_game_ready|start_debug_game|start_debug_game_ready|go_to_main_menu)$)|^jawa/session$|"
                         r"quit|shutdown|restart|set_mods|mod_list_set|enable_mod|disable_mod|modsconfig")
 OLD_LAYERS = {"validation_core", "helpers", "quiet_site", "scenelib", "scenes", "rimbridge_client", "modcheck", "clockgate", "rimdrive",
@@ -1076,8 +1080,10 @@ class Session(object):
     def _wait(self, request, row):
         """-> (the closed run, did its clock stand still)."""
         seen, at, stalled = (row.get("tick"), row.get("rows")), self.W.clock(), False
+        wait = FIRST_POLL_S
         while row.get("stage") != "closed":
-            self.W.sleep(POLL_S)
+            self.W.sleep(wait)
+            wait = min(POLL_S, wait * 2)
             row = self._ask(request)
             if row is None:
                 raise Fault("COULD_NOT_LOOK", detail="the running request is no longer known to the bridge", request=request)

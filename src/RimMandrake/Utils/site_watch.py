@@ -15,7 +15,10 @@ How it closes the hole:
     real time stops (pause, speed). `after_call` takes one census (`jawa/site_census`: every map in one read-only call; on
     a companion without it, the current map through `jawa/quiet_site action=read` + `jawa/list_pawns`, and every other
     map is named UNREAD) and appends it to this machine's journal for the game's port. It never raises and never changes
-    the game: a census that cannot be read is journalled as unread, never as quiet.
+    the game: a census that cannot be read is journalled as unread, never as quiet. A client asks a companion for
+    `jawa/site_census` once: after "not found" each later reading of that client goes to the fallback. A run of
+    `jawa/run_until` is read from its replies' ticks, each SAMPLE_TICKS; on a companion without `jawa/site_census` a live
+    run is not read, because the companion refuses the fallback's read while a run is live (RUN_ACTIVE).
   * JUDGE. `judge(readings, declared)` is the one decider: it lists every breach (a hostile pawn, asleep, dormant, fogged or
     downed included; a manhunter; a hostile lord; a fire; a downed or mental colonist; a game condition other than the
     calm's forced weather), each with its map and cell, minus what the scene's contract declares.
@@ -45,6 +48,8 @@ CLOCK_TOOLS = ("rimworld/step_game_ticks", "jawa/step_game_ticks", "jawa/safe_ad
                "jawa/scene_slice", "jawa/time_set_ticks")
 REALTIME_TOOLS = ("rimworld/pause_game", "rimworld/set_time_speed", "jawa/set_game_speed")
 CENSUS_TOOL = "jawa/site_census"
+# The tools whose reply names a run's stage and the game's tick: the tick, not a count in the call, says how far it moved.
+RUN_TOOLS = ("jawa/run_until", "jawa/scene_slice")
 # A clock advance under this many ticks since the last reading takes none: a frame loop of 1-tick steps would otherwise
 # double its bridge calls. A breach that starts inside the gap is read at the next reading or at the verdict's reading.
 SAMPLE_TICKS = 60
@@ -127,14 +132,27 @@ def _d(reply):
 _PAWN_TEXT = re.compile(r"^(?P<id>\S+) (?P<kind>\S+) \((?P<faction>[^)]*)\) at (?P<x>-?\d+),(?P<z>-?\d+)")
 
 
-def census(call, trigger="", tick_hint=None):
-    """call(tool, params) -> reply. -> one reading (a dict). Never raises: what could not be read is in `unread`."""
+def _absent(message):
+    """True when the companion said that it has no jawa/site_census (the live words: "Tool 'jawa/site_census' not found")."""
+    m = str(message)
+    return CENSUS_TOOL in m and ("not found" in m or "unknown tool" in m)
+
+
+def census(call, trigger="", tick_hint=None, watch=None):
+    """call(tool, params) -> reply. -> one reading (a dict). Never raises: what could not be read is in `unread`.
+    watch: the client's Watch. A companion that said it has no jawa/site_census is not asked again by that client (DirectSun's
+    range rehearse asked ArchBig 1,275 times, 2026-12-14); its readings keep the first refusal in census_refused."""
     reading = {"at": time.time(), "trigger": trigger, "pid": os.getpid(),
                "script": os.path.basename(sys.argv[0]) if sys.argv else "", "maps": [], "unread": []}
+    if watch is not None and watch.no_census:
+        reading["census_refused"] = watch.no_census
+        return _fallback(call, reading)
     try:
         r = _d(call(CENSUS_TOOL, {}))
     except Exception as e:  # noqa: BLE001  (an absent tool raises in some clients)
         r = {"success": False, "message": "%s: %s" % (type(e).__name__, e)}
+    if watch is not None and r.get("success") is not True and _absent(r.get("message") or r.get("error") or r):
+        watch.no_census = "asked once for this client: %s" % str(r.get("message") or r.get("error") or r)[:240]  # cut-ok: a failed reply's opening names its cause; each journal reading stays one short line
     if r.get("success") is True and isinstance(r.get("maps"), list):
         reading.update(source=CENSUS_TOOL, tick=r.get("ticksGame"), storyteller=r.get("storyteller"),
                        queued=r.get("queued"), calm=r.get("calm"), maps=r["maps"])
@@ -397,8 +415,11 @@ class Watch(object):
     def __init__(self):
         self.ticks_since = 0
         self.last = None
+        self.last_tick = None       # the game tick of the last reading, when it was read
+        self.closed_run = None      # the last run whose closing reply was weighed: its repeated status reads take none
+        self.no_census = None       # the companion's refusal of jawa/site_census: set, it is not asked again
 
-    def wants(self, tool, params):
+    def wants(self, tool, params, reply=None):
         p = params or {}
         if tool in LOAD_TOOLS:
             return True
@@ -408,6 +429,17 @@ class Watch(object):
             return False
         if tool in ("jawa/safe_advance",) and p.get("action", "start") not in ("start", None):
             return False
+        if tool in RUN_TOOLS:
+            d = _d(reply) if reply is not None else {}
+            stage, tick = d.get("stage"), d.get("tick")
+            if stage is not None and type(tick) is int:
+                if stage != "closed" and self.no_census:
+                    return False            # the fallback's jawa/quiet_site read is refused while a run is live
+                if stage == "closed":
+                    if d.get("run") is not None and d.get("run") == self.closed_run:
+                        return False
+                    self.closed_run = d.get("run")
+                return self.last_tick is None or abs(tick - self.last_tick) >= SAMPLE_TICKS
         n = p.get("ticks")
         if type(n) is not int:
             return True                     # a run to a condition, or an unknown count: read after it
@@ -422,13 +454,18 @@ def after_call(client, tool, params, reply):
         w = getattr(client, "_site_watch", None)
         if w is None:
             w = client._site_watch = Watch()
-        if not w.wants(tool, params):
+        if not w.wants(tool, params, reply):
             return None
         if _d(reply).get("success") is False and tool in LOAD_TOOLS:
             return None                     # no map was made or loaded
         w.ticks_since = 0
         reading = take(client, trigger=tool)
         w.last = reading
+        tick = reading.get("tick")
+        if type(tick) is not int:
+            d = _d(reply)
+            tick = d.get("tick") if tool in RUN_TOOLS else None
+        w.last_tick = tick if type(tick) is int else None
         return reading
     except Exception:  # noqa: BLE001  (the watch must never break a call that worked)
         return None
@@ -443,7 +480,10 @@ def journal_on():
 
 def take(client, trigger="asked"):
     """Take one reading now through `client` (a RimBridge) and journal it. -> the reading."""
-    reading = census(lambda t, p: client._call_one(t, p, check=False), trigger=trigger)
+    w = getattr(client, "_site_watch", None)
+    if w is None:
+        w = client._site_watch = Watch()
+    reading = census(lambda t, p: client._call_one(t, p, check=False), trigger=trigger, watch=w)
     reading["endpoint"] = "%s:%s" % (getattr(client, "host", "?"), getattr(client, "port", "?"))
     if journal_on():
         try:

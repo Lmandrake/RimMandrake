@@ -162,7 +162,15 @@ read-only `call_many` batches of `northstar_driver/transport.py`.
   call: hostile pawns with `dormant`, `fogged`, `downed`, mental state and lord; hostile lords; threat structures;
   downed or mental colonists; fires and their cells; game conditions; the storyteller switch and the incident queue.
   On a companion without it, the census reads the current map through `jawa/quiet_site action=read` and
-  `jawa/list_pawns`, and names every other map UNREAD.
+  `jawa/list_pawns`, and names every other map UNREAD. A client asks for `jawa/site_census` once: after "not found",
+  each later reading of that client goes straight to the fallback (DirectSun's range rehearse asked ArchBig 1,275 times,
+  2026-12-14).
+- **A run is read by its ticks.** A `jawa/run_until` or `jawa/scene_slice` reply that names its stage and tick takes a
+  reading when the tick moved `SAMPLE_TICKS` or more since the last reading; a closed run's repeated status reads take
+  none. On a companion without `jawa/site_census` a live run takes none: the companion refuses the fallback's read
+  while a run is live (RUN_ACTIVE, 695 refused reads in the same rehearse). The run's state at the verdict is read by
+  the verdict's reading. Tests: `selftest_site_watch.py` `t_an_absent_census_tool_is_asked_once_per_client`,
+  `t_a_live_run_on_a_companion_without_census_takes_no_reading`.
 - **The journal.** Each reading is appended to `<RM data root>/scratch/site_watch/port_<port>.jsonl` on the machine
   that reaches the game (python.exe on Windows; WSL reaches no game). It is cut to its newest half past 20 MB.
 - **The one decider.** `site_watch.judge(readings, declared)` -> QUIET, BREACH or UNREAD, with each breach's kind, map
