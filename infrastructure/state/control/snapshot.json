@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797365848.3620875,
+ "last_act_at": 1797366785.7650106,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -137,10 +137,10 @@
    "store": true
   }
  },
- "rev": 1144,
+ "rev": 1162,
  "schema": 1,
- "sent_at": 1797366382.2376635,
- "sent_at_utc": "2026-12-15T20:26:22Z",
+ "sent_at": 1797367282.2693968,
+ "sent_at_utc": "2026-12-15T20:41:22Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -411,6 +411,7 @@
   "mod_pipeline.local_generation": "parked",
   "mod_pipeline.look_cal_tries": 2,
   "mod_pipeline.max_live": 6,
+  "mod_pipeline.mods_at_once": 4,
   "mod_pipeline.repair_launch_most": 3,
   "mod_pipeline.settle_s": 180,
   "mod_pipeline.stage_ceiling_tokens": 250000000,
@@ -890,7 +891,7 @@
    "layer": "control",
    "said": null,
    "scope": "family:look_cal",
-   "until": null,
+   "until": 1797462000.0,
    "why": "TEMPORARY STOP by the Conductor. WHAT: program starts of family:look_cal (Claude Opus runs that no fix waits on). WHY: account pacing: steven, the only Claude account with room, fell from 43 to 38 percent between 7:13 and 8:43 AM PST 2026-12-15 (about 3.3 points an hour) with 29 h to its reset and 11 fix workers live. EXPECTED END: the Claude resets of Wed Dec 16, 12 PM to 3 PM PST. AGES OUT: Wed Dec 16 3:00 PM PST."
   },
   {
@@ -900,7 +901,7 @@
    "layer": "control",
    "said": null,
    "scope": "family:quiet_scan",
-   "until": null,
+   "until": 1797462000.0,
    "why": "TEMPORARY STOP by the Conductor. WHAT: program starts of family:quiet_scan (Claude Opus runs that no fix waits on). WHY: account pacing: steven, the only Claude account with room, fell from 43 to 38 percent between 7:13 and 8:43 AM PST 2026-12-15 (about 3.3 points an hour) with 29 h to its reset and 11 fix workers live. EXPECTED END: the Claude resets of Wed Dec 16, 12 PM to 3 PM PST. AGES OUT: Wed Dec 16 3:00 PM PST."
   },
   {
@@ -920,7 +921,7 @@
    "layer": "control",
    "said": "Cold storage: update to \"needs interactive design pass with user\" and leave no end written. Machine Looks: \"needs interactive design pass with user\" and no end.",
    "scope": "mod:ColdStorage",
-   "until": null,
+   "until": 1797453157.052173,
    "why": "needs interactive design pass with user; no end written"
   },
   {
@@ -940,7 +941,7 @@
    "layer": "control",
    "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
    "scope": "mod:ExplosiveKnockback",
-   "until": null,
+   "until": 1797453157.052173,
    "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
   },
   {
@@ -960,7 +961,7 @@
    "layer": "control",
    "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
    "scope": "mod:FlowWorks",
-   "until": null,
+   "until": 1797453157.052173,
    "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
   },
   {
@@ -980,7 +981,7 @@
    "layer": "control",
    "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
    "scope": "mod:GimmeSomeSlack",
-   "until": null,
+   "until": 1797453157.052173,
    "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
   },
   {
@@ -990,7 +991,7 @@
    "layer": "control",
    "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
    "scope": "mod:Ignition",
-   "until": null,
+   "until": 1797453157.052173,
    "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
   },
   {
@@ -1000,7 +1001,7 @@
    "layer": "control",
    "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
    "scope": "mod:LeaningScrub",
-   "until": null,
+   "until": 1797453157.052173,
    "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
   },
   {
@@ -1010,7 +1011,7 @@
    "layer": "control",
    "said": "Cold storage: update to \"needs interactive design pass with user\" and leave no end written. Machine Looks: \"needs interactive design pass with user\" and no end.",
    "scope": "mod:MachineLooks",
-   "until": null,
+   "until": 1797453157.052173,
    "why": "needs interactive design pass with user; no end written"
   },
   {
@@ -1020,7 +1021,7 @@
    "layer": "control",
    "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
    "scope": "mod:Pyrelands",
-   "until": null,
+   "until": 1797453157.052173,
    "why": "his order of 11:12 AM PST 2026-12-14: the unfinished mods stop until the step-through sitting finds why their live tests fail; on again by his word or the Conductor's after that sitting"
   },
   {
