@@ -1097,7 +1097,7 @@ class Proof(object):
         install_draft_hold()
         self.block("preflight", lambda: (self.p1_fresh_map(), self.p2_tier_and_startup_log(), self.p2c_control_noise(),
                                           self.p3_probes_and_site(boards)))
-        if any(r["status"] != "PASS" for r in self.rows if r.get("block") == "preflight"):
+        if preflight_aborts(self.rows, getattr(self.args, "rows_of", None)):
             self.res["aborted"] = "preflight not green"
             return
         self.block("matrix", lambda: self.matrix(spec))
@@ -1156,6 +1156,9 @@ def main(argv=None):
     ap.add_argument("--full-matrix", action="store_true", help="the full matrix minus its 9 H hose scenes (FlowWorks runs those) instead of the reduced 30")
     ap.add_argument("--save-name", default=None)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--rows-of", default=None, metavar="SCENE",
+                    help="with ONE block in --only: after the run print scene SCENE's verdict over that block's rows only "
+                         "(exit 0 PASS, 1 FAIL, 2 UNMEASURED); implies --skip-offline (sitting_steps.py: the sitting stepper's command)")
     a = ap.parse_args(argv)
     if a.offline_gate:
         why = offline_gate_refusal()
@@ -1170,6 +1173,10 @@ def main(argv=None):
         ap.print_help()
         return 2
     a.only = [x.strip() for x in a.only.split(",")] if a.only else None
+    if a.rows_of:
+        if not a.only or len(a.only) != 1 or a.only[0] not in BLOCKS:
+            ap.error("--rows-of reads one scene over ONE block: --only must name exactly one of %s" % ",".join(BLOCKS))
+        a.skip_offline = True
     if a.fresh_map and a.no_fresh_map:
         ap.error("--fresh-map and --no-fresh-map exclude each other")
     a.map_mode = "fresh" if a.fresh_map else ("current" if a.no_fresh_map else "save")
@@ -1203,8 +1210,33 @@ def main(argv=None):
         P.identity_end()
         P.checkpoint(final=True)
     summary(P.res)
+    if a.rows_of:
+        return rows_of_report(a.rows_of, a.only[0], P.res)
     bad = [r for r in P.res["rows"] if r["status"] in ("FAIL", "UNMEASURED")]
     return 1 if bad or P.res.get("aborted") else 0
+
+
+def preflight_aborts(rows, rows_of=None):
+    """True when the preflight rows stop the run. With --rows-of the one row P2_tier_running_startup_log_clean does not: it reads the
+    whole Player.log of the session, so a mod error logged once while a keeper save loaded would abort every block run that follows
+    and leave its rows MISSING (2026-12-14, PublishSwitchMasks NRE). The red P2 row stays in the result and in the ROWS_OF line."""
+    return any(r["status"] != "PASS" and not (rows_of and r["id"] == "P2_tier_running_startup_log_clean")
+               for r in rows if r.get("block") == "preflight")
+
+
+def rows_of_report(sid, block, res):
+    """--rows-of: ONE line naming the scene with its verdict over the rows of `block` only (the stepper reads the line),
+    exit 0 PASS, 1 FAIL, 2 UNMEASURED. An aborted or raised run reads UNMEASURED, whatever rows it wrote."""
+    import sitting_steps as SS
+    status, detail = SS.block_verdict(sid, block, res["rows"], DECLARED_ROWS, V.scene_rows_for(sid), V.scene_verdict)
+    if res.get("aborted") or res.get("run_raised"):
+        status = "FAIL" if status == "FAIL" else "UNMEASURED"
+        detail = dict(detail, run_ended=res.get("aborted") or res.get("run_raised"))
+    p2 = [r for r in res["rows"] if r["id"] == "P2_tier_running_startup_log_clean" and r["status"] != "PASS"]
+    print("ROWS_OF %s %s over block %s only (the offline rows and the other blocks' rows are not read%s): %s" % (
+        sid, status, block, "; the preflight log row was red (not read as this scene's reading): %s" % json.dumps(p2[0]["detail"].get("startupErrorsNamingMod"))[:160] if p2 else "", ", ".join("%s=%s" % (k, "/".join(v)) for k, v in (detail.get("rows") or {}).items())
+        or detail.get("why") or "no rows"), flush=True)
+    return {"PASS": 0, "FAIL": 1}.get(status, 2)
 
 
 if __name__ == "__main__":

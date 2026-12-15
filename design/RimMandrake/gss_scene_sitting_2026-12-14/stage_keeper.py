@@ -111,13 +111,18 @@ def main():
     ap.add_argument("--proof-blocks", action="store_true")
     ap.add_argument("--start-before", default=None, help="TOOL:N - START is taken before the Nth call of that bridge tool "
                     "(for a driver that never advances the clock before its checks)")
+    ap.add_argument("--start-when", default=None, help="TOOL|TEXT|N - START is taken before the Nth call of that bridge tool "
+                    "whose arguments hold TEXT (for a driver that makes the call that its check judges through one tool, "
+                    "e.g. the probe commands of jawa/mod_settings_fields: `link:`)")
+    ap.add_argument("--trace", default=None, help="TOOL - print one TRACE line per call of that tool (its number and arguments) "
+                    "and keep nothing: how to find N for --start-when")
     ap.add_argument("--block-rects", default="")
     a = ap.parse_args(sys.argv[1:cut])
     script, rest = sys.argv[cut + 1], sys.argv[cut + 2:]
     STATE["name"] = a.name
     STATE["rect"] = [int(v) for v in a.rect.split(",")] if a.rect else None
-    STATE["started"] = a.no_start or a.proof_blocks
-    _hook_ticks(start_on_tick=not a.start_before)
+    STATE["started"] = a.no_start or a.proof_blocks or bool(a.trace)
+    _hook_ticks(start_on_tick=not (a.start_before or a.start_when or a.trace))
     if a.start_before:
         tool, n = a.start_before.rsplit(":", 1)
         STATE["started"] = False
@@ -133,6 +138,28 @@ def main():
                     keep(VC.Bridge(), "START", STATE["name"], STATE["rect"])
             return orig_call(self, t, *args, **kw)
         rb.RimBridge.call = call
+    if a.start_when or a.trace:
+        import rimbridge_client as rb
+        want = a.start_when.split("|") if a.start_when else None
+        if want and (len(want) != 3 or not want[2].isdigit()):
+            raise SystemExit("--start-when wants TOOL|TEXT|N, got %r" % a.start_when)
+        counts = {"seen": 0, "traced": 0}
+        orig_when = rb.RimBridge.call
+
+        def call_when(self, t, *args, **kw):
+            blob = repr(args) + repr(kw)
+            if a.trace and t == a.trace:
+                counts["traced"] += 1
+                print("TRACE %d %s" % (counts["traced"], blob[:240]), flush=True)
+            if want and t == want[0] and want[1] in blob and not STATE["started"]:
+                counts["seen"] += 1
+                if counts["seen"] == int(want[2]):
+                    STATE["started"] = True
+                    keep(VC.Bridge(), "START", STATE["name"], STATE["rect"])
+            return orig_when(self, t, *args, **kw)
+        rb.RimBridge.call = call_when
+        if want:
+            STATE["started"] = False
     rc = 1
     mod = _load(script)
     if a.proof_blocks:
@@ -157,7 +184,7 @@ def main():
     except SystemExit as e:
         rc = e.code if isinstance(e.code, int) else (0 if e.code in (None, 0) else 1)
     finally:
-        if not a.no_after and not a.proof_blocks:
+        if not a.no_after and not a.proof_blocks and not a.trace:
             B = STATE["bridge"] or VC.Bridge()
             keep(B, "AFTER", a.name + "_AFTER", STATE["rect"])
     print("STAGE_KEEPER_RC %s" % rc, flush=True)

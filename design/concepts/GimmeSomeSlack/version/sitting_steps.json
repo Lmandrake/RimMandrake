@@ -1,0 +1,76 @@
+{
+ "doc": "sitting_steps.py write: the commands that run ONE block of the dense proof and read ONE scene's rows of it (northstar/sitting_steps.py; read by Utils/sitting_step.py). Do not edit by hand.",
+ "from": [
+  "design/RimMandrake/gss_scene_sitting_2026-12-14/evidence/out/proof_all_gss.json.gz",
+  "design/RimMandrake/gss_scene_sitting_2026-12-14/evidence/out/proof_all_flowworks.json.gz"
+ ],
+ "parts": {
+  "gravship_keep_off": {
+   "sc_gravship": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py off",
+   "sc_ship_ground_wire_snaps": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py off"
+  },
+  "gravship_keep_on": {
+   "sc_gravship": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py on",
+   "sc_ship_ground_wire_snaps": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py on"
+  },
+  "gravship_off_autolink": {
+   "sc_gravship": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py off_autolink",
+   "sc_ship_ground_wire_snaps": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py off_autolink"
+  },
+  "launch_warning": {
+   "sc_launch_warns_snapping_wires": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py launch_warning"
+  },
+  "proof_all_aerial": {
+   "sc_cut_ends": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only aerial --rows-of sc_cut_ends",
+   "sc_fallen_span": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only aerial --rows-of sc_fallen_span",
+   "sc_four_looks": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only aerial --rows-of sc_four_looks",
+   "sc_fuel_ignition": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only aerial --rows-of sc_fuel_ignition",
+   "sc_gravship": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only aerial --rows-of sc_gravship",
+   "sc_owner_change": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only aerial --rows-of sc_owner_change",
+   "sc_restring": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only aerial --rows-of sc_restring",
+   "sc_settings": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only aerial --rows-of sc_settings",
+   "sc_shock": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only aerial --rows-of sc_shock",
+   "sc_shock_restring": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only aerial --rows-of sc_shock_restring",
+   "sc_spans": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only aerial --rows-of sc_spans",
+   "sc_tap_theft": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only aerial --rows-of sc_tap_theft",
+   "sc_true_to_grid": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only aerial --rows-of sc_true_to_grid"
+  },
+  "proof_all_core": {
+   "sc_conduit_invisible": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only core --rows-of sc_conduit_invisible",
+   "sc_cords_slack": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only core --rows-of sc_cords_slack",
+   "sc_cut_ends": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only core --rows-of sc_cut_ends",
+   "sc_dense_tangle": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only core --rows-of sc_dense_tangle",
+   "sc_four_looks": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only core --rows-of sc_four_looks",
+   "sc_gravship": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only core --rows-of sc_gravship",
+   "sc_junction_strips": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only core --rows-of sc_junction_strips",
+   "sc_no_sharp_turn": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only core --rows-of sc_no_sharp_turn",
+   "sc_rewire_cost": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only core --rows-of sc_rewire_cost",
+   "sc_settings": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only core --rows-of sc_settings",
+   "sc_true_to_grid": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only core --rows-of sc_true_to_grid",
+   "sc_walls": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only core --rows-of sc_walls"
+  },
+  "proof_all_scenes": {
+   "sc_cords_slack": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_cords_slack",
+   "sc_cords_under_items": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_cords_under_items",
+   "sc_cut_ends": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_cut_ends",
+   "sc_dense_tangle": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_dense_tangle",
+   "sc_floor_end_shock": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_floor_end_shock",
+   "sc_fuel_ignition": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_fuel_ignition",
+   "sc_junction_strips": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_junction_strips",
+   "sc_no_repeat": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_no_repeat",
+   "sc_no_sharp_turn": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_no_sharp_turn",
+   "sc_restring": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_restring",
+   "sc_shock": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_shock",
+   "sc_shock_reach": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_shock_reach",
+   "sc_shock_restring": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_shock_restring",
+   "sc_true_to_grid": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_true_to_grid",
+   "sc_walls": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only scenes --rows-of sc_walls"
+  },
+  "proof_all_style": {
+   "sc_four_looks": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only style --rows-of sc_four_looks",
+   "sc_rewire_cost": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only style --rows-of sc_rewire_cost",
+   "sc_settings": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only style --rows-of sc_settings",
+   "sc_spans": "python.exe -u src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --no-shots --only style --rows-of sc_spans"
+  }
+ }
+}

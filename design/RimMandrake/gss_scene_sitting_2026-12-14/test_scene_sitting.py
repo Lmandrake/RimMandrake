@@ -44,6 +44,51 @@ class SceneSittingTests(unittest.TestCase):
                 self.assertEqual(stage_keeper.main(), 0)
         self.assertEqual(events, ["destroy", "tick", "built", "START", "destroy", "AFTER"])
 
+    def _drive(self, extra, calls):
+        """Run stage_keeper.main over a driver that makes `calls` [(tool, kwargs)] on a RimBridge; -> the events list."""
+        events = []
+
+        class Bridge:
+            def ticks(self, n):
+                events.append("tick")
+
+            def call(self, tool, **kw):
+                events.append("%s %s" % (tool, kw.get("cmd", "")))
+
+        def driver():
+            bridge = Bridge()
+            for tool, kw in calls:
+                bridge.call(tool, **kw)
+            return 0
+
+        core = SimpleNamespace(_BridgeBase=Bridge, SuiteBridge=Bridge, Bridge=Bridge)
+        client = SimpleNamespace(RimBridge=Bridge)
+        args = ["keeper", "--name", "scene"] + extra + ["--", "driver.py"]
+        with patch.dict(sys.modules, validation_core=core, rimbridge_client=client), patch.object(sys, "argv", args):
+            import stage_keeper
+            with patch.object(stage_keeper, "_load", return_value=SimpleNamespace(main=driver)), \
+                    patch.object(stage_keeper, "keep", side_effect=lambda b, tag, name, rect: events.append(tag)):
+                stage_keeper.STATE.update(started=False, done=[])
+                self.assertEqual(stage_keeper.main(), 0)
+        return events
+
+    def test_start_when_waits_for_the_nth_call_that_holds_the_text(self):
+        probe = "jawa/mod_settings_fields"
+        calls = [(probe, {"cmd": "link:1,2"}), (probe, {"cmd": "cut:1,2"}), (probe, {"cmd": "link:3,1"}), (probe, {"cmd": "link:3,2"})]
+        events = self._drive(["--start-when", probe + "|link:|2"], calls)
+        self.assertEqual(events, [probe + " link:1,2", probe + " cut:1,2", "START", probe + " link:3,1", probe + " link:3,2", "AFTER"])
+        # planted: a call of another tool, or a command without the text, never counts
+        events = self._drive(["--start-when", probe + "|link:|1"], [("other/tool", {"cmd": "link:1"}), (probe, {"cmd": "cut:1"}),
+                                                                     (probe, {"cmd": "link:2"})])
+        self.assertEqual(events.index("START"), 2)
+
+    def test_trace_prints_calls_and_keeps_nothing(self):
+        probe = "jawa/mod_settings_fields"
+        events = self._drive(["--trace", probe], [(probe, {"cmd": "link:1,2"}), (probe, {"cmd": "cut:1,2"})])
+        self.assertNotIn("START", events)
+        self.assertNotIn("AFTER", events)
+        self.assertIn("TRACE 2 ", self.output.getvalue())
+
     def test_failed_load_stops_before_reading_previous_map(self):
         bridge = Mock()
         bridge.call.return_value = {"success": False, "message": "missing save"}

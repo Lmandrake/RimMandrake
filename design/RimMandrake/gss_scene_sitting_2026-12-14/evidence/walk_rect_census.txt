@@ -1,0 +1,12 @@
+311 things in the save; the station's things = what lies in its rect
+| station | json rect | things there (own `RM_` things) | brief rect | things there (own `RM_` things) |
+|---|---|---|---|---|
+| ground_cords_modern | 189, 41, 18, 9 | 0 (0) | 16, 30, 18, 9 | 28 (0) |
+| industrial_pole_wire_ends | 63, 37, 26, 37 | 0 (0) | 16, 63, 26, 37 | 16 (6: RM_AerialMast x5, RM_Bryolux x1) |
+| wall_lamps_four_looks | 12, 163, 66, 14 | 4 (4: RM_ChokingSpores x4) | 16, 124, 66, 40 | 107 (1: RM_Bryolux x1) |
+| cord_enters_pump_at_corner | 28, 93, 22, 9 | 2 (2: RM_Bryolux x1, RM_AerialMast x1) | 106, 30, 22, 9 | 18 (0) |
+| rejoined_cut_wire_leaves_ground | 16, 41, 24, 11 | 0 (0) | 106, 63, 24, 11 | 3 (3: RM_AerialMast x3) |
+| fallen_wire_curves_onto_ground | 57, 92, 33, 18 | 0 (0) | 154, 30, 33, 18 | 10 (2: RM_AerialMast x2) |
+| shock_floor_zaps_crossers | 137, 122, 20, 9 | 0 (0) | 154, 72, 20, 9 | 22 (20: RM_ShockFloor x20) |
+| live_wire_electrifies_water | 101, 118, 32, 21 | 1 (1: RM_LilacBeacon x1) | 154, 105, 32, 21 | 4 (4: RM_AerialMast x4) |
+| wire_work_is_a_colonist_job | 147, 106, 26, 12 | 2 (2: RM_AerialMast x2) | 211, 30, 26, 12 | 5 (5: RM_AerialMast x5) |

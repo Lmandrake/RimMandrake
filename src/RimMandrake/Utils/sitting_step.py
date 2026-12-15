@@ -54,8 +54,14 @@ STATUS_RE = re.compile(r"(?<![A-Za-z_])(PASS|FAIL|UNMEASURED|MISSING)(?![A-Za-z_
 GRAIN = ((re.compile(r"scene_runner\.py|knockback_runner\.py"),
           "saves before and reloads after its run (scene_runner.py docstring): the scene is NOT left as the test left it"),
          (re.compile(r"range_live\.py\s+visit"),
-          "loads the saved range itself and reads its saved bays (design/specs/2026-12-10-quiet-range/boundary.md)"))
+          "loads the saved range itself and reads its saved bays (design/specs/2026-12-10-quiet-range/boundary.md)"),
+         (re.compile(r"proof_all\.py"),
+          "loads the clean saved site itself and runs the named block on it: the map in view is NOT the one whose rows it reads"))
 GRAIN_UNREAD = "stages, acts and reads inside one pipeline command; what it does to the map is not read by the stepper"
+# one row of a runner's table: `<id> <STATUS> ...` or `<STATUS> <id> ...` (the status word is a whole word)
+ROWS_OF_RE = re.compile(r"^ROWS_OF (\S+) (PASS|FAIL|UNMEASURED)\b")
+ROW_LINE_RE = re.compile(r"^\s*(?:[A-Za-z][\w.*-]*\s+(PASS|FAIL|UNMEASURED|COULD NOT LOOK|MISSING)\b|(PASS|FAIL|UNMEASURED|COULD NOT LOOK|MISSING)\s+[A-Za-z0-9_])")
+WINDOWS_PYTHON_RE = re.compile(r"Re-run under Windows Python:\s+python\.exe\s+(.+)")
 INTERPRETERS = ("python3", "python", "python.exe", "py")
 PLACEHOLDER_RE = re.compile(r"<(free[ -]game|game|G|Game)>")
 REMOTE = {"archmagi": "mandrake@stevedesktop-wsl", "stevedesktop": "mandrake@archmagi-wsl"}
@@ -94,7 +100,17 @@ def read_plan(root, mod):
             tests = json.load(f).get("tests") or {}
     except (OSError, ValueError) as e:
         raise Refusal("no readable test table for %s (%s): the stepper reads each check's command from it" % (mod, e))
-    return {"scenarios": plan.get("scenarios") or [], "tests": tests}
+    # version/sitting_steps.json (optional, written by the mod's own tool): for a save whose scene part is a key of "parts",
+    # the checks and commands of that part replace the test table's (a block keeper of a dense proof has no command of its own)
+    try:
+        with open(os.path.join(vdir, "sitting_steps.json"), encoding="utf-8") as f:
+            parts = json.load(f).get("parts") or {}
+    except OSError:
+        parts = {}
+    except ValueError as e:
+        raise Refusal("version/sitting_steps.json of %s does not parse (%s): REPAIR: rewrite it with the mod's own tool "
+                      "(its `doc` line names it)" % (mod, e))
+    return {"scenarios": plan.get("scenarios") or [], "tests": tests, "parts": parts}
 
 
 def save_prefixes(mod):
@@ -160,9 +176,9 @@ def normalize_command(text, game, entry=None, root=REPO, out_base=None):
     if t.startswith("bridge:"):
         return None, "the test table names a bridge function (%s), not a command that runs" % t
     note = ""
-    m = re.search(r"\s+\(([^()]*)\)\s*$", t)
+    m = re.search(r"\s+\(([^()]*)\)\s*(;[^()]*)?$", t)     # a bracket note, and a `; clause` after it (prose, never an argument)
     if m:
-        note, t = m.group(1).strip(), t[:m.start()].strip()
+        note, t = "; ".join(x.strip(" ;") for x in (m.group(1), m.group(2) or "") if x.strip(" ;")), t[:m.start()].strip()
     t = PLACEHOLDER_RE.sub(game, t).replace("\\", "/")
     if out_base:
         base = out_base.replace("\\", "/")
@@ -387,12 +403,19 @@ def rows(root, mod, plan, saves, game="<G>"):
     for sc in plan["scenarios"]:
         mine = sorted((p for p in parsed if p["scenario"] == sc["name"] and not p["after"]), key=lambda p: (p["n"], p["part"]))
         for p in mine:
-            checks, how = pick_checks(p["part"], sc.get("runs") or [], plan["tests"])
+            tests = plan["tests"]
+            part = (plan.get("parts") or {}).get(p["part"])
+            if part:
+                checks = [c for c in sc.get("runs") or [] if c in part]
+                how = "the checks whose rows block %s makes (version/sitting_steps.json)" % p["part"][len("proof_all_"):]
+                tests = dict(tests, **{c: dict(tests.get(c) or {}, command=part[c]) for c in checks})
+            else:
+                checks, how = pick_checks(p["part"], sc.get("runs") or [], tests)
             out.append(dict(p, scenario_row=by_sc[p["scenario"]], checks=checks, pick=how,
-                            bars=bars_of(checks, plan["tests"], sc), where=saves[p["save"]],
+                            bars=bars_of(checks, tests, sc), where=saves[p["save"]],
                             after_twin=(p["scenario"], p["part"]) in afters,
-                            groups=command_groups(checks, plan["tests"], game, root,
-                                                  "Transient/sitting/%s/%s" % (mod, p["save"]),
+                            groups=command_groups(checks, tests, game, root,
+                                                  "Transient/sitting/%s/o" % mod,
                                                   (mod, p["scenario"]) if p["scenario"] in ranged else None)))
         if not mine:
             out.append({"save": None, "scenario": sc["name"], "scenario_row": sc, "checks": list(sc.get("runs") or []),
@@ -770,6 +793,10 @@ def verdict_of(rc, text, checks, argv):
     """-> (verdict, cause) of a command step: the output's lines that name a check with a status word; else the exit."""
     names = set(checks) | set(c[3:] for c in checks if c.startswith("sc_"))
     names |= set(a for a in (argv or []) if re.fullmatch(r"scene_[A-Za-z0-9_]+", a))
+    for line in (text or "").splitlines():  # a runner's own ROWS_OF line (proof_all --rows-of) is its decision on that scene
+        m = ROWS_OF_RE.match(line)
+        if m and m.group(1) in checks:
+            return {"PASS": PASS, "FAIL": FAIL}.get(m.group(2), UNMEASURED), line.strip()
     hits = []
     for line in (text or "").splitlines():
         if any(n and n in line for n in names):
@@ -781,6 +808,13 @@ def verdict_of(rc, text, checks, argv):
         if all(w == "PASS" for w in words):
             return PASS, hits[-1][1]
         return UNMEASURED, next(l for w, l in hits if w != "PASS")
+    # no line names the check: the rows that the output prints decide before the exit code does (a runner exits 1 when any row is
+    # not PASS, an UNMEASURED judge-look row included, which is no FAIL)
+    rows = [(m.group(1) or m.group(2), line.strip()) for line in (text or "").splitlines() for m in [ROW_LINE_RE.match(line)] if m]
+    if any(w == "FAIL" for w, _l in rows):
+        return FAIL, next(l for w, l in rows if w == "FAIL")
+    if rows and rc == 1 and any(w != "PASS" for w, _l in rows):
+        return UNMEASURED, ("exit 1 and no FAIL row: %s" % next(l for w, l in rows if w != "PASS"))
     if "Traceback (most recent call last)" in (text or ""):
         last = [x for x in (text or "").splitlines() if x.strip()][-1]
         return UNMEASURED, "the command raised: %s" % last.strip()
@@ -827,7 +861,19 @@ def run_step(drv, root, mod, row, step, place, with_owner=None, say=print):
         verdict, cause = CANNOT, step.get("note") or "no command"
     else:
         camera_to(drv, place, say)
-        rc, text = drv.command(step["argv"], "sitting_step %s %s: %s" % (mod, row["save"], step["name"]), with_owner, say)
+        purpose = "sitting_step %s %s: %s" % (mod, row["save"], step["name"])
+        rc, text = drv.command(step["argv"], purpose, with_owner, say)
+        again = WINDOWS_PYTHON_RE.search(text or "")
+        if again and step["argv"][0] != "python.exe":
+            # a table command written `python3 ...` whose script reaches the bridge: rimbridge_client names the line that works
+            # under WSL (the bridge binds Windows loopback). The refusal is no reading of the scene; run that line once.
+            try:
+                redo = ["python.exe"] + shlex.split(again.group(1))
+            except ValueError:
+                redo = None
+            if redo:
+                say("  the script asked for Windows Python: re-ran it under python.exe: %s" % " ".join(redo))
+                rc, text = drv.command(redo, purpose, with_owner, say)
         verdict, cause = verdict_of(rc, text, step["checks"], step["argv"])
     p = time_act(drv, "pause", say)
     after = game_state(drv)

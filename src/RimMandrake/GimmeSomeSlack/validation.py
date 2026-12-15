@@ -592,7 +592,9 @@ GPT_PRERELEASE_FIX_SHAPES = [
     ("D9 restyle keeps a foreign-styled lamp", "Aerial/RM_MapComponent_ConduitRuns.cs", "drewBefore.Looks, true, ForeignStyled(l))"),
     ("B15 whip resumes its snap cursor", "RM_MapComponent_CordGraph.cs", "CordMotion.WhipInto(tail, now, seed, CordMotion.WhipAmp, bentBuf, ref cur, roomPos, roomNeg);"),
     ("B24 unchanged settings close re-prints nothing", "GimmeSomeSlackMod.cs", "if (GimmeSomeSlackSettings.ChangedSinceApply) GimmeSomeSlackSettings.Apply();"),
-    ("a pole's lead lies from its foot (owner 2026-11-08)", "Aerial/RM_MapComponent_Aerial.cs", "FallenLay lay = AerialMath.LayFootDrop(foot, from, d.thingIDNumber, walk);"),
+    # "a pole's lead lies from its foot" (owner 2026-11-08) is no text pin: SittingChecks.FootDrop (run by the core selftest, O3) lays LayFootDrop
+    # and reads that the lead starts at the foot, never climbs, ends at the device, and still starts at the foot with a wall between.
+    # A pin of the call's text went stale at ad9edb1960 (the call gained an exitDir argument) and refused the proof route for 582 s.
     ("C12 the re-string gizmo only places the order", "Aerial/CompAerialAnchor.cs", "action = () => Restringing.SetDesignated(parent, !Restringing.Designated(parent)),"),
     ("C12 the colonist job restores the span", "Aerial/RestringJob.cs", "int n = Restringing.RestringAll(a, out int refused);"),
     ("re-string worker never shocked by the wire he fixes", "Aerial/RM_FallenWireShock.cs", "AlreadyOut(p), OnOwnCut(p, map, c))"),

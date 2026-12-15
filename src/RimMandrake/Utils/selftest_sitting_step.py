@@ -364,6 +364,121 @@ def t_test_step_log_has_one_line_per_step(w):
 
 
 
+def t_test_block_keeper_save_runs_the_commands_of_its_part_file(w):
+    """version/sitting_steps.json: a save whose scene part is a key of "parts" runs only the checks listed there, each by the
+    command listed there, never the table's (a block keeper of a dense proof has no command of its own in the table)."""
+    save = "SITTING_FakeMod_1_yard_one_proof_all_core"
+    open(os.path.join(w.other, save + ".rws"), "w").write(rws())
+    cmd = "python.exe -u src/FakeMod/proof.py --live --only core --rows-of sc_wire_sag"
+    vdir = os.path.join(w.root, "design", "concepts", MOD, "version")
+    # no file: the old behaviour, every check of the scenario, named so
+    w.main("list", MOD)
+    check("names no check: every check of the scenario" in w.text(), "no part file: the part picks every check: %s" % w.text())
+    json.dump({"parts": {"proof_all_core": {"sc_wire_sag": cmd, "sc_far": "python3 src/FakeMod/other.py"}}},
+              open(os.path.join(vdir, "sitting_steps.json"), "w"))
+    w.main("list", MOD)
+    t = w.text()
+    block = t[t.index(save + "\n"):]
+    block = block[:block.index("last result")]
+    check("checks: sc_wire_sag (the checks whose rows block core makes" in block,
+          "only the check of the part that the scenario runs is picked (sc_far is of the other scenario): %s" % block)
+    check("step `%s` for sc_wire_sag" % cmd in block, "the part's command replaces the table's: %s" % block)
+    check("sc_lamp_glow" not in block, "a check the part does not list is not run: %s" % block)
+    f = Fake(w.mine, loaded=save, cmd=lambda argv: (0, "sc_wire_sag PASS over block core"))
+    rc = w.main("run", MOD, save, "--game", "ArchSmall", driver=f)
+    check(rc == 0 and f.commands and f.commands[0][-2:] == ["--rows-of", "sc_wire_sag"],
+          "run runs the part's command: rc %s, %s\n%s" % (rc, f.commands, w.text()))
+    # a part file that does not parse is refused with its repair, never read as "no part"
+    open(os.path.join(vdir, "sitting_steps.json"), "w").write("{not json")
+    rc = w.main("list", MOD)
+    check(rc == 3 and "REPAIR:" in w.text(), "a broken part file refuses with a REPAIR line: rc %s %s" % (rc, w.text()))
+
+
+def t_test_a_script_that_asks_for_windows_python_is_rerun_there(w):
+    """A pipeline command written `python3 ...` whose script reaches the bridge prints "Re-run under Windows Python:  python.exe
+    <its argv>" and dies (rimbridge_client under WSL). The step re-runs that line once and says so: the refusal is no reading."""
+    asked = "RimBridgeError: cannot reach the bridge\n  Re-run under Windows Python:  python.exe src/FakeMod/validation.py --scene scene_wire_sag"
+
+    def cmd(argv):
+        if argv[0] == "python.exe":
+            return 0, "sc_wire_sag PASS (own driver)"
+        return 1, "Traceback (most recent call last):\n" + asked
+    sv = "SITTING_FakeMod_1_yard_one_wire_sag"
+    open(os.path.join(w.other, sv + ".rws"), "w").write(rws())
+    f = Fake(w.mine, loaded=sv, cmd=cmd)
+    rc = w.main("run", MOD, sv, "--game", "ArchSmall", driver=f)
+    t = w.text()
+    wire = [c for c in f.commands if "scene_wire_sag" in c]
+    check([c[0] for c in wire] == ["python3", "python.exe"] and wire[1][1:] == wire[0][1:],
+          "the command runs once as written and once under python.exe, same arguments: %s" % f.commands)
+    check("re-ran it under python.exe" in t, "the re-run is said: %s" % t)
+    check("RESULT sc_wire_sag: PASS" in t or "sc_wire_sag: PASS" in t, "the reading is the re-run's: %s" % t)
+    # planted: a failure with no such line is not re-run
+    f = Fake(w.mine, loaded=sv, cmd=lambda argv: (1, "Traceback (most recent call last):\nKeyError: 'a'"))
+    w.main("run", MOD, sv, "--game", "ArchSmall", driver=f)
+    check(len([c for c in f.commands if "scene_wire_sag" in c]) == 1, "a plain failure runs once: %s" % f.commands)
+
+
+def t_test_exit_one_with_no_failed_row_is_not_a_fail(w):
+    """A runner exits 1 when not every row is PASS, an UNMEASURED row (a judge look that waits by design) included. With no line
+    that names the check, the rows that the output prints decide: a FAIL row reads FAIL, an UNMEASURED or COULD NOT LOOK row
+    with no FAIL row reads UNMEASURED; only an output with no row at all falls to the exit code (found 2026-12-14: 7 PASS and
+    1 UNMEASURED read FAIL on sc_fallen_wire_curve_look)."""
+    v = S.verdict_of
+    rows = "FW_staged                    PASS      {'a': 1}\nFW_touchdown_curves          PASS      {'b': 2}\n"
+    got = v(1, rows + "FW_look_judged               UNMEASURED {'shots': {}}\n", ["sc_zzz"], [])
+    check(got[0] == S.UNMEASURED and "FW_look_judged" in got[1], "7 PASS and an UNMEASURED row, exit 1: UNMEASURED, not FAIL: %s" % (got,))
+    got = v(1, rows + "FW_no_kink                   FAIL      {'c': 3}\nFW_look_judged UNMEASURED {}\n", ["sc_zzz"], [])
+    check(got[0] == S.FAIL and "FW_no_kink" in got[1], "a FAIL row reads FAIL: %s" % (got,))
+    got = v(1, "PASS           48_cut_staged  {'A': 1}\nCOULD NOT LOOK 48_read {}\n", ["sc_zzz"], [])
+    check(got[0] == S.UNMEASURED, "a row written `STATUS id` (COULD NOT LOOK) reads UNMEASURED: %s" % (got,))
+    check(v(1, "nothing row-shaped here\n", ["sc_zzz"], [])[0] == S.FAIL, "no row at all: the exit code, exit 1 is FAIL")
+    check(v(1, rows, ["sc_zzz"], [])[0] == S.FAIL, "every row PASS but exit 1: the exit code still decides")
+    check(v(0, rows, ["sc_zzz"], [])[0] == S.PASS, "exit 0 stays PASS")
+
+
+def t_test_a_rows_of_line_decides_the_step_over_a_row_line_with_a_longer_name(w):
+    """proof_all prints `ROWS_OF <scene> <STATUS> ...` as its own decision. A row whose id begins with the scene's name
+    (SC_shock_reach_deck_cord_per_value, sc_shock_reach) names the check too, and its detail dict carried the word FAIL
+    (found 2026-12-14: the step read FAIL while the ROWS_OF line read PASS)."""
+    v = S.verdict_of
+    out = ("SC_shock_reach_deck_cord_per_value PASS      {'collapseRows': {'x': 'FAIL'}}\n"
+           "ROWS_OF sc_shock_reach PASS over block scenes only (the offline rows are not read): A=PASS\n")
+    got = v(0, out, ["sc_shock_reach"], [])
+    check(got[0] == S.PASS and got[1].startswith("ROWS_OF sc_shock_reach PASS"), "the ROWS_OF line decides: %s" % (got,))
+    got = v(1, out.replace("sc_shock_reach PASS", "sc_shock_reach FAIL"), ["sc_shock_reach"], [])
+    check(got[0] == S.FAIL, "a ROWS_OF FAIL reads FAIL: %s" % (got,))
+    got = v(2, out.replace("sc_shock_reach PASS", "sc_shock_reach UNMEASURED"), ["sc_shock_reach"], [])
+    check(got[0] == S.UNMEASURED, "a ROWS_OF UNMEASURED reads UNMEASURED: %s" % (got,))
+    got = v(0, out.replace("ROWS_OF sc_shock_reach", "ROWS_OF sc_other"), ["sc_shock_reach"], [])
+    check("ROWS_OF sc_other" not in got[1], "another scene's ROWS_OF line does not decide: %s" % (got,))
+
+
+def t_test_a_bracket_note_with_a_clause_after_it_is_no_argument(w):
+    """The table writes `<command> (game up, bridge held); planted: add --planted`. The note and its `;` clause are prose: the
+    stepper ran `--planted` (the planted control, which must FAIL) as the check (found 2026-12-14 on sc_rejoin_clears_cut_wire)."""
+    argv, note = S.normalize_command("python.exe a/b.py <out dir> (game up, bridge held); planted: add --planted", "ArchSmall", None,
+                                     w.root, "T/s/M/save_sc")
+    check(argv == ["python.exe", "a/b.py", "T/s/M/save_sc_out"], "no word of the note or its clause is an argument: %s" % (argv,))
+    check("planted: add --planted" in note, "the note keeps the clause for the reader: %r" % note)
+    argv, _ = S.normalize_command("python.exe a/b.py --out <json>  (bridge held)", "ArchSmall", None, w.root, "T/s/M/save_sc")
+    check(argv == ["python.exe", "a/b.py", "--out", "T/s/M/save_sc.json"], "a plain trailing note is still stripped: %s" % (argv,))
+
+
+def t_test_an_output_folder_does_not_carry_the_save_name(w):
+    """A command's `<out dir>` is made under Transient/sitting/<Mod>/o_<check>_out. It must not repeat the save name: on a clone under
+    \\\\wsl.localhost\\... a driver's file in it passed the Windows path limit and the driver died with FileNotFoundError (found
+    2026-12-14 on sc_rejoin_clears_cut_wire: the folder name held the save name and the check id, 86 characters)."""
+    v = os.path.join(w.root, "design", "concepts", MOD, "version")
+    tbl = json.loads(json.dumps(TABLE))
+    tbl["tests"]["sc_lamp_glow"]["command"] = "python.exe src/FakeMod/x.py <out dir> (game up); planted: add --planted"
+    json.dump(tbl, open(os.path.join(v, "test_table.json"), "w"))
+    w.main("list", MOD)
+    line = [l for l in w.out if "x.py" in l and l.strip().startswith("step")][0]
+    path = [t for t in line.split("`")[1].split() if t.endswith("_out")][0]
+    check("SITTING_" not in path and "Transient/sitting/%s/" % MOD in path and len(path) < 80, "a short folder without the save name: %s" % path)
+
+
 def main():
     TESTS = [t_test_list_names_save_place_bars_and_last_result, t_test_scene_part_picks_its_checks,
              t_test_load_ends_paused_on_the_place_and_prints_the_claims, t_test_load_refuses_a_missing_mod_before_any_load,
@@ -372,7 +487,13 @@ def main():
              t_next_refuses_a_new_owner_before_touching_the_game, t_run_stops_when_the_command_pause_does_not_hold,
              t_load_reports_camera_failure,
              t_test_scene_not_loaded_cannot_look, t_test_command_verdict_reads_rows_then_exit_code,
-             t_test_step_log_has_one_line_per_step]
+             t_test_step_log_has_one_line_per_step,
+             t_test_block_keeper_save_runs_the_commands_of_its_part_file,
+             t_test_a_script_that_asks_for_windows_python_is_rerun_there,
+             t_test_exit_one_with_no_failed_row_is_not_a_fail,
+             t_test_a_rows_of_line_decides_the_step_over_a_row_line_with_a_longer_name,
+             t_test_a_bracket_note_with_a_clause_after_it_is_no_argument,
+             t_test_an_output_folder_does_not_carry_the_save_name]
     bad = 0
     for t in TESTS:
         w = World()
