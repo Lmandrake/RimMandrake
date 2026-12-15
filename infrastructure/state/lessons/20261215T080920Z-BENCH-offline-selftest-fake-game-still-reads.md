@@ -1,0 +1,3 @@
+An offline selftest on a fake game still reads files on the shared disk keyed by the game's port: scene._site_reading read the REAL ArchBig site_watch journal (rmpaths scratch/site_watch/port_<n>.jsonl), so a live run's RUN_ACTIVE readings turned selftest_scene_conversion.py COULD NOT LOOK on the tip check and held the runner pointer. A fake world must point every port-keyed store at its own temp folder (scene_fake.FakeWorld sets RM_SITE_WATCH_DIR, 7e0760e73d); when an offline test reads COULD NOT LOOK with a real run id in the text, look for such a shared-disk read first.
+item: OPS_RUNNER_OLD_CODE_CHASE_VGBJ
+home: skills/live-debugging-proof-harness/SKILL.md
