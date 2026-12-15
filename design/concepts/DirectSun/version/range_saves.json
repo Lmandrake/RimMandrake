@@ -5,11 +5,11 @@
     {
       "save": "RM_Range_DirectSun",
       "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_DirectSun.rws",
-      "sha256": "1d4621b63d62bee559ec5e19b4c9968ea2585534ba73ff1bd3a27b60cacba5a0",
+      "sha256": "8e77f118733010dba1985178a193d6adbb2d62f38c7b30710a68ed9a7ddae3c2",
       "game": "ArchSmall",
       "machine": "archmagi",
-      "build": "UNMEASURED: the 2026-12-13 12:12 rehearsal record kept no commit",
-      "revision": 1,
+      "build": "709f2f0dbe72",
+      "revision": 2,
       "bays": [
         {
           "name": "ds_mountain_camp_and_light",
@@ -22,7 +22,8 @@
             5
           ],
           "map": null,
-          "revision": 1
+          "map_id": null,
+          "revision": 2
         },
         {
           "name": "ds_sun_cover_and_casters",
@@ -35,7 +36,8 @@
             5
           ],
           "map": null,
-          "revision": 1
+          "map_id": null,
+          "revision": 2
         },
         {
           "name": "ds_forest_crowns_and_herds",
@@ -48,7 +50,8 @@
             5
           ],
           "map": null,
-          "revision": 1
+          "map_id": null,
+          "revision": 2
         },
         {
           "name": "ds_fixed_sun_and_biomes",
@@ -61,7 +64,8 @@
             5
           ],
           "map": null,
-          "revision": 1
+          "map_id": null,
+          "revision": 2
         },
         {
           "name": "ds_settings_switches",
@@ -74,15 +78,30 @@
             5
           ],
           "map": null,
-          "revision": 1
+          "map_id": null,
+          "revision": 2
+        },
+        {
+          "name": "ds_drawn_shade",
+          "place": "bay ds_drawn_shade: the range map, cells x 28-32, z 19-23",
+          "landmark": "a granite-block wall ring 5x5 in the east part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            28,
+            19,
+            5,
+            5
+          ],
+          "map": null,
+          "map_id": null,
+          "revision": 2
         }
       ],
       "made": "2026-12-14T16:09:38-08:00",
-      "updated": "2026-12-14T16:09:38-08:00",
+      "updated": "2026-12-15T10:06:34-08:00",
       "last_null": {
         "state": "PASS",
         "interferers": [],
-        "at": "2026-12-14T16:09:38-08:00"
+        "at": "2026-12-15T10:06:34-08:00"
       },
       "kind": "range",
       "changes": [
@@ -93,6 +112,14 @@
           "what": "RM_Range_DirectSun on ArchSmall is recorded as the standing save; its bays are today's packing of its five scenes (the record kept no rects)",
           "who": "BENCH (RIMMANDRAKE_KEEP_EACH_MOD_S_SAVED_TEST_MAP_STANDING_UNTIL)",
           "at": "2026-12-14T16:09:38-08:00"
+        },
+        {
+          "revision": 2,
+          "reason": "bay_added",
+          "evidence": "the bay fingerprint of ds_mountain_camp_and_light, ds_sun_cover_and_casters, ds_forest_crowns_and_herds, ds_fixed_sun_and_biomes, ds_settings_switches, ds_drawn_shade changed or the save lacked it",
+          "what": "ds_mountain_camp_and_light, ds_sun_cover_and_casters, ds_forest_crowns_and_herds, ds_fixed_sun_and_biomes, ds_settings_switches, ds_drawn_shade staged into the loaded save",
+          "who": "BENCH",
+          "at": "2026-12-15T10:06:34-08:00"
         }
       ],
       "copies": [
