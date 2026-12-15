@@ -16873,3 +16873,4 @@
 {"seat":"RUNNER","event":"note","id":"RIMMANDRAKE_FIX_TIP_CHECK_RED_FF8A9525","text":"ops_watch: cleared at 2026-12-15T07:31:30+00:00: src/RimMandrake/rimflow/selftest_work_starters_census.py read green on the tip check at origin/main 6dbb0d000596","ts":"2026-12-15T07:31:33Z","tsn":1797319893905227861}
 {"seat":"RUNNER","event":"note","id":"OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ","text":"ops_watch: cleared at 2026-12-15T07:35:23Z (disk.rimworld_version_off now 0)","ts":"2026-12-15T07:35:29Z","tsn":1797320129662742948}
 {"seat":"RUNNER","event":"note","id":"OPS_WORKER_CLONE_POOL_RESTORE_HMOQ_PBAL","text":"ops_watch: cleared at 2026-12-15T07:44:31Z (disk.pool_breach now 0)","ts":"2026-12-15T07:44:44Z","tsn":1797320684243806506}
+{"seat":"RUNNER","event":"note","id":"OPS_RUNNER_OLD_CODE_CHASE_VGBJ","text":"ops_watch: cleared at 2026-12-15T08:05:16Z (testing.runner_code_lag_min now 0.0)","ts":"2026-12-15T08:05:34Z","tsn":1797321934954613066}
