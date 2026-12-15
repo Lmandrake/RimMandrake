@@ -14883,3 +14883,12 @@ Outcome: CLEAN
 - what: Read `selftest_game_watcher.py` whole beside `design/specs/2026-11-23-bridge-v2-watcher/boundary.md`, `game_watcher.py`, `game_instance.py`, `scene.py`, `scene_world.py`, and the three C# watcher files. `boundary_check.py` covers 10 of 10 promises, `code_review_status.py check` reads CLEAN on `game_watcher.py`, and `style_door.py` reads GREEN. Found six Reason 2 test gaps in `selftest_game_watcher.py`. Live-frame checks for paused (`frames=0` and silent past 15 s) and confirmation guards for cadence and `mainBeatMono` were untested. Short multi-frame exception bursts, changed `sceneSinceMono` on stuck loads, `process_gone` at the scene gate, and non-zero `W.main` exits were also untested. Added all six test cases and verified all 10 planted faults fail while all 11 checks pass on real code. Published the test-gap fix as `97ded4e76946` and marked `selftest_game_watcher.py` clean (`RESULT: 0 left of 2734 matched`).
 - landed: main 97ded4e76946 (test-gap fix); main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## PREFLIGHT   Mon Dec 14 21:58:00 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC d07ec8d69`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2650 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2734 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Re-checking `origin/main` after landing PREFLIGHT.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
