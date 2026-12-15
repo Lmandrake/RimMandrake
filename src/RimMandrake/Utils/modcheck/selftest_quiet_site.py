@@ -124,7 +124,9 @@ def main():
     # 1. integration suite: nothing applied, said so
     w = world()
     qs = Q.QuietSite(w, suite="integration", row="int")
+    queue_before = [dict(incident) for incident in w.queue]
     rc = qs.apply()
+    check("integration preserves queued incidents", w.queue == queue_before, str(w.queue))
     check("integration applies no control", not mutations(w) and rc["controls"] == [], str(mutations(w)))
     try:
         Q.QuietSite(w, suite="integration", controls=["storyteller_off"])

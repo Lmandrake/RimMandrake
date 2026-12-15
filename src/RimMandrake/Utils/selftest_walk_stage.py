@@ -600,6 +600,18 @@ def t_each_station_gets_a_label():
     check("each_station_gets_a_label_on_the_map", res.get("reached") == "hostiles" and res.get("labels") == 3
           and sorted(l["text"] for l in mine) == sorted(l["title"] for l in labels)
           and all(0 <= l["x"] < 60 and 0 <= l["z"] < 60 for l in mine), "res=%s placed=%s" % (res, placed))
+    base = _fake_label_game([], [], [])
+
+    def missing_ladder(tool, **kw):
+        result = base(tool, **kw)
+        if tool == "jawa/review_label" and kw.get("action") == "list":
+            rows = [row for row in result["labels"] if row["text"] != "STATION 3: LADDER"]
+            return dict(result, labels=rows, count=len(rows))
+        return result
+
+    short = _run_stage(job, missing_ladder)
+    check("missing_station_label_on_readback_is_not_ready",
+          short.get("ok") is False and short.get("step") == "labels", str(short))
     edge = W.label_ops([dict(labels[0], x=80, z=-3)], 60, 60)
     check("a_label_past_the_map_edge_is_moved_onto_the_map",
           [tuple(map(int, o.split("|")[:2])) for o in edge] == [(59, 0)], str(edge))
