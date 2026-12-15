@@ -1,0 +1,137 @@
+{
+  "ticket": "RIMMANDRAKE_RENDER_CHRONICLE_PASS_ONE_REST_HE_LIKED_THE_EXAMPLE",
+  "measured_at": "2026-12-15T07:11:24.996643-08:00",
+  "red_ref": "0f2399afcc43a30a9f08ea308c632685aece1b97",
+  "green_ref": "5775531f1e38ea43aeb32d6d33f1ac37b29f3563",
+  "images": [
+    {
+      "span": "01",
+      "landed": "4af4c242986e3e82d4f4d4a743a190bc1a055a32",
+      "files": [
+        "chronicle/art/pass1/01/frame.png",
+        "chronicle/art/pass1/01/prompt.md",
+        "chronicle/art/pass1/01/reading.md"
+      ],
+      "size": [
+        1536,
+        1024
+      ],
+      "verify": "PASS",
+      "full_decode": "PASS",
+      "original_bytes": "PASS"
+    },
+    {
+      "span": "02",
+      "landed": "bac5ad069f61a75eb47e9fc297a10830312427e4",
+      "files": [
+        "chronicle/art/pass1/02/frame.png",
+        "chronicle/art/pass1/02/prompt.md",
+        "chronicle/art/pass1/02/reading.md"
+      ],
+      "size": [
+        1536,
+        1024
+      ],
+      "verify": "PASS",
+      "full_decode": "PASS",
+      "original_bytes": "PASS"
+    },
+    {
+      "span": "03",
+      "landed": "b29607272cb01774ad6918823cb6c2dca09d0bf2",
+      "files": [
+        "chronicle/art/pass1/03/frame.png",
+        "chronicle/art/pass1/03/prompt.md",
+        "chronicle/art/pass1/03/reading.md"
+      ],
+      "size": [
+        1536,
+        1024
+      ],
+      "verify": "PASS",
+      "full_decode": "PASS",
+      "original_bytes": "PASS"
+    },
+    {
+      "span": "04",
+      "landed": "d7875187a0c5bb3f5f4a1ecee1cdd3218f3b7961",
+      "files": [
+        "chronicle/art/pass1/04/frame.png",
+        "chronicle/art/pass1/04/prompt.md",
+        "chronicle/art/pass1/04/reading.md"
+      ],
+      "size": [
+        1536,
+        1024
+      ],
+      "verify": "PASS",
+      "full_decode": "PASS",
+      "original_bytes": "PASS"
+    },
+    {
+      "span": "05",
+      "landed": "b39208d3d51a9be046e3960bfd4c10c50c59e0a8",
+      "files": [
+        "chronicle/art/pass1/05/frame.png",
+        "chronicle/art/pass1/05/prompt.md",
+        "chronicle/art/pass1/05/reading.md"
+      ],
+      "size": [
+        1536,
+        1024
+      ],
+      "verify": "PASS",
+      "full_decode": "PASS",
+      "original_bytes": "PASS"
+    }
+  ],
+  "sessions": [
+    "Made-in-session: 01a27536-32ca-7ff0-b13c-c0ee53c26de6",
+    "Made-in-session: 01a27536-a8c4-73b2-ba6c-d5b69edc6c68",
+    "Made-in-session: 01a27536-ebfc-7031-8772-0695b9ee787e",
+    "Made-in-session: 01a2753c-1293-7be2-b0bf-4abcdab270ac",
+    "Made-in-session: 01a2753c-dd9e-7962-b85b-fdf3573f4806"
+  ],
+  "historical_red": "PASS: all five required span folders absent",
+  "span06_unchanged": true,
+  "pass2_absent": true,
+  "span07": {
+    "pool": 456,
+    "rated": 429,
+    "missing": 27,
+    "missing_ids": [
+      "2026-11-07-2344-b414a033",
+      "2026-11-08-0034-7539c885",
+      "2026-11-08-0034-b8548f9c",
+      "2026-11-08-0034-e78cde99",
+      "2026-11-08-0034-f7b839cc",
+      "2026-11-08-0037-8984605e",
+      "2026-11-08-0047-b323e0d4",
+      "2026-11-08-0050-3ce7ba35",
+      "2026-11-08-0057-4328bc3d",
+      "2026-11-08-1614-b3adbfe1",
+      "2026-11-08-1713-c0eca0b4",
+      "2026-11-08-1802-2b518b24",
+      "2026-11-08-1930-19ba99c6",
+      "2026-11-08-1930-cb7e102a",
+      "2026-11-08-1938-0810f978",
+      "2026-11-08-1938-ad3f9c1d",
+      "2026-11-08-2119-4834ccc8",
+      "2026-11-09-0135-36db3ca2",
+      "2026-11-09-0135-d76989aa",
+      "2026-11-09-0336-50a79c6e",
+      "2026-11-09-0336-eca4c96a",
+      "2026-11-09-1559-fdea8d13",
+      "2026-11-09-2254-5223cca1",
+      "2026-11-10-1533-ba711af7",
+      "2026-11-10-1638-26725a33",
+      "2026-11-10-1640-9db7871d",
+      "2026-11-10-1651-74e2fa2a"
+    ],
+    "local_matches_origin": true,
+    "eligible": false,
+    "rendered": false
+  },
+  "verified_by_job": "6420ff0611264ddba04a025e944e426f",
+  "scope": "Delivery, image integrity and separate-session provenance; artistic quality and owner approval are untested."
+}
