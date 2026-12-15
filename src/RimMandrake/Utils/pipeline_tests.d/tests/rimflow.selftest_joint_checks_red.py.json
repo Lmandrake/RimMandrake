@@ -12,6 +12,7 @@
     "src/RimMandrake/rimflow/coverage_judge.py",
     "src/RimMandrake/rimflow/refusal_contract.py",
     "src/RimMandrake/rimflow/report_cards.py",
+    "src/RimMandrake/rimflow/act_record.py",
     "design/RimMandrake/pipeline_joint_checks_census_2026-12-15.md"
   ],
   "_why": "each Python check at a pipeline joint goes red on a planted fault and green on a good input (census 2026-12-15)"

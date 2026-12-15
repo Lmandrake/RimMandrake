@@ -30,8 +30,8 @@ after it ends. Told = the text the LLM reads says that the after-check will run 
 | 15 | Workshop ticket lane workers (`list_dispatch.py`, Codex lane) | `filing_gate.py` at filing; `list_dispatch` gate | `list_effect` outcome checks (`check_once`); the Codex lane lands only a passing result | yes: `selftest_list_effect.py` (13 planted cases) | yes: the job prompt carries `Outcome check:` |
 | 16 | Fast add worker (`fast_add.py`) | `fast_add.py open` refuses a held mod | `fast_add.py status`: five records | yes: `selftest_fast_add.py::t_open_refuses_a_held_mod_and_names_the_lift` | yes: `fast_add.md` |
 | 17 | Outside reviewer, on the Mac (`outside_reviewer_keeper.py`) | the keeper's job kinds | `outside_review_lander.py` lands records-only branches; a branch that changes code waits for a reader | partly: `selftest_outside_review_lander.py` passed; its extracted case is a pause case, not a planted fault | partly: `outside_reviewer.md` |
-| 18 | Conductor scheduled check (`role_launch.py`, `conductor_cards/scheduled_check.md`) | partly: `after_ready`, caps, the digest pre-step; nothing reads the form of the trigger | **NONE**: nothing reads the 3 to 5 log lines or the `NEEDS CONDUCTOR` lines it writes | not run: no check exists | no |
-| 19 | Operations runs (`role_launch.py`, `operations.md`) | alarms read only from a MEASURED reading | **NONE** on what it writes | not run: no check exists | no |
+| 18 | Conductor scheduled check (`role_launch.py`, `conductor_cards/scheduled_check.md`) | partly: `after_ready`, caps, the digest pre-step; nothing reads the form of the trigger | **now yes (gap 3, closed)**: `act_record.check_conductor` reads the run's `ACT RECORD` against the Conductor-log lines that name its unit, appended since its launch (`log_at`); `act_record` on the run record, `role:Conductor:act_record` on a FAULT | yes: harness row "a record that claims a NEEDS CONDUCTOR line its log lines lack"; `selftest_act_record.py::t_a_planted_empty_or_contradictory_scheduled_check_record_reads_fault` (10 plants) | **now yes**: the launch message gives the form and names the check; `scheduled_check.md` (f) and (g) |
+| 19 | Operations runs (`role_launch.py`, `operations.md`) | alarms read only from a MEASURED reading | **alarm runs now yes (gap 4, closed)**: `act_record.check_alarms` reads one record line per alarm the run was given (`seen`); scheduled, economy and incident runs: none | yes: harness row "an alarm given to the run with no line in its record"; `selftest_act_record.py::t_a_planted_empty_or_contradictory_alarm_record_reads_fault` (10 plants) | **now yes** for alarm runs: the launch message and `operations.md` §Alarm runs |
 
 Programs between two modules (no LLM): Preflight (`preflight.py run`, Designer → offline build), the certificate
 (`judge_certificate`, offline build → blind challenge), the live gate (`report_cards.py live-gate` with `live_plan.py
@@ -45,8 +45,9 @@ planted fault in its selftest above (`selftest_preflight.py`, `selftest_certific
 
 - Modules that an LLM runs: 19.
 - A program check before: 18 of 19 (row 18 is partly: schedule gates, no form check of its trigger).
-- A program check after: 17 of 19. Before this run 14 of 19: rows 12, 13 and 14 had only the run's own `job_result.py
-  check`, which the run may skip. Rows 18 and 19 have none.
+- A program check after: 19 of 19 (row 19 for alarm runs only). Before this run 14 of 19: rows 12, 13 and 14 had only
+  the run's own `job_result.py check`, which the run may skip. Rows 18 and 19 had none until the direct line of gaps 3
+  and 4 (below).
 - Checks seen red on a planted fault in this sitting: 11 distinct checks in `selftest_joint_checks_red.py` (13 rows,
   13 of 13 red on the plant, green on the good input), and 22 selftests with planted cases passing. One check was
   green on its plant and is fixed (row 11). Two plants stayed green (gaps 1 and 2); the direct line
@@ -54,7 +55,8 @@ planted fault in its selftest above (`selftest_preflight.py`, `selftest_certific
   on the plant and green on the good input, and no GAP row.
 - The harness's own mutation: with `job_result.end_reading` and `set_down_judge.parse` replaced by always-pass
   stubs, `selftest_joint_checks_red.py` exits 1 with 3 rows FAIL.
-- Role texts that say the after-check will run: 14 of 19 yes, 3 partly, 2 no. This run added the line to 7 texts:
+- Role texts that say the after-check will run: 16 of 19 yes, 3 partly (rows 18 and 19 since the direct line of gaps
+  3 and 4). This run added the line to 7 texts:
   the two `detached_helper` footers, `whole_jobs.job_prompt`, `fresh_read_beside.BRIEF`, `walk_look.BRIEF`,
   `set_down_judge.md` and `walk_brief.md`.
 
@@ -79,7 +81,8 @@ the program refused a look whose site was not quiet. The same form fits the othe
 | a builder reads the state file or the unit once before it classes the tickets | the RESULT `CHANGED` and `DIFFERENT FROM THE TICKET` lines | `end_reading` checks the lines are present; a read record per run does not exist (ranked row builder-19 of 2026-12-14, size L) |
 | a set-down claims only what the run did | `claims` with `seen` and `where` | `set_down_judge` checks `where` against the transcript digest |
 | a fixer classes a criteria change honestly | `class` and `why` | `diffguard` classes again from the text alone and refuses an undeclared loosen |
-| the Conductor's scheduled check reports what it found | 3 to 5 log lines with a local time | none (gap 3) |
+| the Conductor's scheduled check reports what it found | 3 to 5 log lines with a local time and its unit; the `ACT RECORD` (read, decided, started, needs_conductor) | `act_record.check_conductor` at the run's end (gap 3, closed) |
+| an Operations alarm run answers each alarm it was given | one `alarm:` line per alarm (read, decided, started) | `act_record.check_alarms` at the run's end (gap 4, closed) |
 
 ## Fixed in this run
 
@@ -117,12 +120,16 @@ the program refused a look whose site was not quiet. The same form fits the othe
   still only read the form.
 - **A test of this table at `./publish`:** `selftest_joint_checks_red.py`, registered in `pipeline_tests.d` with inputs on every checker file that it calls.
 
+Gaps 3 and 4 are closed by the direct line `RIMMANDRAKE_JOINT_CHECKS_CENSUS_GAPS_3_AND_4_NOTHING_READS`
+(`act_record.py`, page `design/specs/2026-12-15-act-record/boundary.md`): the run's final message ends with an
+`ACT RECORD`, and `role_launch` reads it when the run ends `done`. The reading `OK`, `FAULT: …` or `UNREAD: …` goes on the run
+record and its `role_done` line. A FAULT raises `role:<role>:act_record` with a RAISE FIRST line in the Conductor log.
+The harness now has 20 rows, 20 of 20 red on the plant and green on the good input.
+
 ## Gaps left, ranked by harm
 
 | rank | gap | harm | what it needs | size |
 |---|---|---|---|---|
-| 3 | The Conductor's scheduled check (row 18): nothing reads its log lines | a scheduled check that reports nothing, or reports from stale input, reads as done | `role_launch` reads `conductor/log.md` at the end of a `done` scheduled run and writes `REPORT: OK` or `REPORT: NONE IN WINDOW` on the run record; the card names the check | M |
-| 4 | Operations runs (row 19): nothing reads what an alarm run wrote against the alarm it was given | an alarm run that does nothing reads as handled | the alarm run writes one record per alarm (`key`, act, item id or `NONE`); `role_launch` checks one record per alarm in its message | M |
 | 7 | `gemini_worker.py`'s own prompt (line 2766) tells the worker to run `job_result.py check` on DONE.md but does not say the launcher runs it too | a Gemini worker does not know the check runs downstream | one sentence in that prompt | S |
 | 8 | The outside reviewer (row 17) has no planted-fault case for the lander's path class | a code branch could land as records-only unseen | a `selftest_outside_review_lander.py` case: a branch that touches `src/` waits | S |
 

@@ -93,6 +93,7 @@ from contracts import blind_core as BC, compat as CC, jsonl as CJ  # noqa: E402
 import session_match as SM  # noqa: E402
 import doorbell  # noqa: E402
 import role_launch as RL  # noqa: E402
+import act_record as AR  # noqa: E402  (the record a role run owes, read at its end)
 import role_clones  # noqa: E402
 import seat_restart as SR  # noqa: E402
 import login_watch as LW  # noqa: E402
@@ -469,6 +470,15 @@ def answer_seen(events):
 
 NH_DEFAULTS = {"rering_s": [300, 900, 1800], "escalate_after": 3, "escalate_item": None,
                "conductor_log": "/mnt/d/ClaudeWork/rimmandrake/conductor/log.md"}
+
+
+def conductor_log_path(sch):
+    """-> the Conductor log's path (no_handoff.conductor_log), or None when the block does not validate: a reader of the
+    path (act_record) then reads UNREAD, and no run record or tick breaks on it."""
+    try:
+        return no_handoff_rule(sch).get("conductor_log")
+    except (ValueError, TypeError, AttributeError):
+        return None
 
 
 def no_handoff_rule(sch):
@@ -2155,6 +2165,10 @@ def execute(actions, sch, st, root, apply, now, fx=None, persist=None, deadline=
                                        **({"concept": a["concept"]} if a.get("concept") else {}),
                                        # the alarm items an alarm run works: red_dispatch reads them on runs.json
                                        **({"seen": list(a["seen"])} if a.get("seen") else {}),
+                                       # the act record it owes, read at its end (act_record.py): its kind, and for
+                                       # the scheduled check the Conductor log's size now (a resume carries its first)
+                                       **({"act_kind": a["act_kind"]} if a.get("act_kind") else {}),
+                                       **AR.launch_marks(a.get("act_kind"), conductor_log_path(sch), a.get("log_at")),
                                        **({"parent": a["run_now"]["parent"]} if (a.get("run_now") or {}).get("parent")
                                           else {}),
                                        # a resume (role_launch.resume_due): its chain, so a resumed death counts on
@@ -2487,6 +2501,7 @@ def role_obs(sch):
         "unit_exit": RL.unit_exit,
         "fleet_stop_for": RL.fleet_stop_for_end,
         "result": RL.read_result,
+        "conductor_log": lambda: conductor_log_path(sch),
         "transcript": RL.transcript_usage,
         "off": RL.off_switch,
         "scope": RL.scope_of,

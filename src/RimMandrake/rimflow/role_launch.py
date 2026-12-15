@@ -98,6 +98,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from enomem_read import retry_read  # noqa: E402
 import run_tmp  # noqa: E402  (the run's own TMPDIR: TMP_SCRATCH_ENFORCE_MUTANTS_CLEAN_UP)
 import role_clones  # noqa: E402  (a role's own clone: RIMMANDRAKE_MOVE_SEAT_CLONE_WRITERS_INTO_OWN_POOL_CLONES)
+import act_record as AR  # noqa: E402  (the record a run owes and its end check: census gaps 3 and 4)
 
 AUTH_BACKS_PER_DAY = 2
 OVER_REPEAT, OVER_WINDOW_S = 3, 7 * 86400
@@ -1264,6 +1265,7 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
                 run["exit_code"] = 143
         res = res if isinstance(res, dict) else {}
         models = sorted(res.get("modelUsage") or {})
+        act_reading = act_record_reading(run, res, obs) if run["state"] == "done" else None
         act(do="role_done", role=name, unit=run["unit"], ticket=run.get("item"), note=True,
             why=("%s %s run %s %s: Codex usage %s; recorded separately from Claude budgets" % (
                 name, run.get("mode"), run["unit"], run["state"], json.dumps(run["codex_usage"])) if is_codex else
@@ -1278,11 +1280,14 @@ def _supervise_one(name, rs, cfg, obs, now, act, busy):
                 # an auth failure reports subtype `success` with is_error: "failed ... success" hid it on 10-30
                 "%s%s%s" % (res.get("subtype") or "no result",
                             " but is_error (%s)" % (res.get("terminal_reason") or "?") if res.get("is_error") else "",
-                            " (%s)" % fleet_stop_cause if fleet_stop_cause else ""))),
+                            " (%s)" % fleet_stop_cause if fleet_stop_cause else ""))) + (
+                "; ACT RECORD: %s" % act_reading if act_reading else ""),
             # a token-blind role reads its ledger item: its note is a FIXED outcome (blind_note), never the result's
             # subtype or text; the journal and Operations' item keep `why` (review dispatcher-full #2)
             blind=blind(name, "completed" if run["state"] == "done" else "failed", run.get("mode"), run["unit"]))
         finish_slot_alarms(rs, run)
+        if act_reading and not act_reading.startswith("OK"):
+            act(**act_record_alarm(name, run, act_reading))
         if run.get("concept"):
             close_concept(name, rs, cfg, run, res, tok, now, act, obs)
         daily = cfg.get("daily_token_cap")
@@ -1390,6 +1395,32 @@ def limit_reset_at(text, at):
     return LW.limit_reset(text, at)
 
 
+def act_record_reading(run, res, obs):
+    """-> the act record reading of a run that ended done (act_record.check_run), kept on its record, or None when its
+    launch owed no record. The Conductor log path comes from the observers (dispatcher: no_handoff.conductor_log)."""
+    if not run.get("act_kind"):
+        return None
+    try:
+        path = obs["conductor_log"]() if obs.get("conductor_log") else None
+    except Exception as e:  # noqa: BLE001 - unread path: the reading says so
+        run["act_record"] = "UNREAD: the Conductor log path did not resolve: %s: %s" % (type(e).__name__, e)
+        return run["act_record"]
+    run["act_record"] = AR.check_run(run, res.get("result") if isinstance(res, dict) else None, path)
+    return run["act_record"]
+
+
+def act_record_alarm(name, run, reading):
+    """The alarm of a FAULT (raised first in the Conductor log: the run reads done, its act does not) or an UNREAD
+    reading (a note: the program could not look)."""
+    if reading.startswith("FAULT"):
+        return dict(do="alarm", kind="role:%s:act_record" % name, ticket=run.get("item"), note=True,
+                    conductor_log=True, why="%s run %s ended done but its act record %s" % (name, run["unit"], reading),
+                    raise_first="%s run %s: its act record does not hold (%s); read its result and do what it left "
+                    "undone." % (name, run["unit"], reading[:300]))
+    return dict(do="alarm", kind="role:%s:act_record_unread" % name, ticket=run.get("item"), note=True,
+                why="%s run %s: the act record was not read: %s" % (name, run["unit"], reading))
+
+
 def resume_record(run, res, err, now, cfg, account=None):
     """Pure but for the clock it is handed. -> rs["resume"] for a run the account ended after real usage, or (None, why)
     when it is not resumable. The chain count comes from the run (a resumed run carries resume_n)."""
@@ -1413,7 +1444,9 @@ def resume_record(run, res, err, now, cfg, account=None):
             run.get("session"), "account": account, "mode": run.get("mode"), "budget": run.get("budget"), "slot": run.get("slot"),
             "item": run.get("item") or cfg.get("ledger_item"), "error": err,
             "tokens": run.get("tokens"), "n": 1 if worked else n + 1, "at": now,
-            "due": reset if reset is not None else now + wait}, None
+            "due": reset if reset is not None else now + wait,
+            # the record it owes and what its end check reads (act_record): the first launch's log offset and alarms
+            **{k: run[k] for k in ("act_kind", "log_at", "log_at_why", "seen") if run.get(k) is not None}}, None
 
 
 def resume_account(obs):
@@ -1470,6 +1503,7 @@ def resume_due(name, rs, cfg, now, act, busy, gate, account=None, tick_launch=No
               budget=rec.get("budget") or 0, slot="resume of %s" % rec["unit"], seat=cfg["seat"],
               run_max_s=max_s_of({}, cfg), account=pk.get("account"), resume=rec["session"],
               resume_of=rec.get("of") or rec["unit"], resume_n=rec.get("n") or 1, resume_error=rec.get("error"),
+              **{k: rec[k] for k in ("act_kind", "log_at", "log_at_why", "seen") if rec.get(k) is not None},
               why="%s resume %s of %s (cut off by the account: %s, after %s weighted tokens%s), budget %s, unit %s, "
               "session %s" % (name, rec.get("n"), rec["unit"], rec.get("error"), rec.get("tokens"),
                               "; now on another account" if switched and now < due else "", rec.get("budget"), unit,
@@ -2002,6 +2036,10 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                          scope=launch_scope(job))
         if packet:
             message += "\n\n" + packet
+        # the record the run owes and the program that reads it at its end (act_record.py; census gaps 3 and 4)
+        act_kind = AR.kind_for(name, job["mode"], job["key"])
+        if act_kind:
+            message += "\n\n" + "\n".join(AR.prompt_lines(act_kind, unit, job.get("seen") or []))
         if mend.get("session"):
             import designer_mend as DM
             message = DM.head(mend, unit) + "\n\n" + message
@@ -2054,6 +2092,7 @@ def decide_roles(sch, st, obs, now, act, busy=None, gate=None):
                     "" if not mend.get("owed") else "; mend resumes session %s: %s" % (mend["session"], mend["why"])
                     if mend.get("session") else "; the mend starts fresh: %s" % mend["why"]),
             **({"resume": mend["session"], "resume_of": mend["of"]} if mend.get("session") else {}),
+            **({"act_kind": act_kind} if act_kind else {}),
             # the blind item's note: role, mode, unit and a fixed outcome; execute swaps the outcome for the true one
             # (held / failed: review V, V4), never for a reason or an error text (review dispatcher-full #2)
             blind=blind(name, "launched", job["mode"], unit),

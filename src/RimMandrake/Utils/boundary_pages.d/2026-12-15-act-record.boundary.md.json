@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-15-act-record/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_act_record.py"
+}

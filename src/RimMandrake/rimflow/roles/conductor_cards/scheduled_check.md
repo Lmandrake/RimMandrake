@@ -36,6 +36,13 @@ questions of `src/RimMandrake/rimflow/roles/conductor_cards/diagnosis.md`. Take 
 - **(f) Report:** append 3 to 5 lines to the Conductor log `D:\ClaudeWork\rimmandrake\conductor\log.md`: the local
   time from `date` in the same command, what you found, what you filed (with item ids), and what the window should
   raise with the user first. Write `UNMEASURED` for each input that was missing. Never estimate a time from earlier output.
+  Name your unit (`rm-role-conductor-…`, in the first line of your launch message) on every line that you append.
+- **(g) Act record:** end your final message with the `ACT RECORD` block whose form your launch message gives: `read`
+  (each of (a) to (e): READ, MISSING or UNMEASURED), `decided`, `started` (each item id that you filed or fixed, or
+  NONE) and `needs_conductor` (the number of `NEEDS CONDUCTOR` lines that you appended). At your run's end a program
+  reads the block against your log lines. No log line that names your unit, a different count of `NEEDS CONDUCTOR`
+  lines, or a `started` id that none of your log lines names is a fault. The fault goes to the window as a RAISE FIRST line.
+  Enforced by: `src/RimMandrake/rimflow/act_record.py` (`role_launch` runs it when the run ends; `selftest_act_record.py`)
 
 A round, zero or alarming number is a query bug until a probe shows that the instrument can see
 (`infrastructure/state/facts/instrument_traps.md`).

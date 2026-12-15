@@ -46,6 +46,10 @@ GOOD_RESULT = "\n".join([
 GIVEN = {"criteria": {"B1": "the wire sways in wind", "B2": "the cable ends read clean"}, "inputs": ["a.txt"]}
 GOOD_VERDICT = {"verdict": "PASS", "passed": [{"clause": "B1", "evidence": ["a.txt"]},
                                               {"clause": "B2", "evidence": ["a.txt"]}]}
+CONDUCTOR_UNIT = "rm-role-conductor-1"
+CONDUCTOR_RECORD = ("ACT RECORD\nread: rulings READ; canon READ; items READ; digest READ; accounts READ\n"
+                    "decided: one line waits\nstarted: NONE\nneeds_conductor: 1\n")
+ALARM_RECORD = "ACT RECORD\nalarm: OPS_A_ALARM | read: the row | decided: NOT REAL blind meter | started: NONE\n"
 PART = {"key": "S1", "files": {"t1.png": "/x/t1.png"}, "crops": [{"room": "t1.png", "name": "t1", "rect": [0, 0, 1, 1]}]}
 
 
@@ -192,6 +196,17 @@ CHECKS = [
      "a REFUSE whose passed entry names no evidence path (census gap 2)",
      lambda: _jb().validate_verdict(dict(_refuse_b2(), passed=["B1"]), GIVEN),
      lambda: _jb().validate_verdict(_refuse_b2(), GIVEN)),
+    ("Conductor scheduled check", "after", "act_record.check_conductor (role_launch at the run's end)",
+     "a record that claims a NEEDS CONDUCTOR line its log lines lack (census gap 3)",
+     lambda: __import__("act_record").check_conductor(CONDUCTOR_RECORD, "%s: nothing new\n" % CONDUCTOR_UNIT,
+                                                      [CONDUCTOR_UNIT]),
+     lambda: __import__("act_record").check_conductor(
+         CONDUCTOR_RECORD, "%s: nothing new\n%s NEEDS CONDUCTOR: x\n" % (CONDUCTOR_UNIT, CONDUCTOR_UNIT),
+         [CONDUCTOR_UNIT])),
+    ("Operations alarm run", "after", "act_record.check_alarms (role_launch at the run's end)",
+     "an alarm given to the run with no line in its record (census gap 4)",
+     lambda: __import__("act_record").check_alarms(ALARM_RECORD, ["OPS_A_ALARM", "OPS_B_ALARM"]),
+     lambda: __import__("act_record").check_alarms(ALARM_RECORD, ["OPS_A_ALARM"])),
 ]
 
 # Holes the census found: the planted fault stays green today. Each row names its owner file and its repair.
