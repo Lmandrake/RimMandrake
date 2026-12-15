@@ -166,9 +166,11 @@ class Fake:
                 of, path = str(r.get('of') or ''), str(r.get('path') or '')
                 if 'stellar' in path: out.append({'state': 'ok', 'v': 0})
                 elif path == 'tickManager.ticksGameInt': out.append({'state': 'ok', 'v': s.clock})
-                elif path == 'maps.Count': out.append({'state': 'ok', 'v': 2 if s.tile is not None else 1})
+                elif path == 'maps.Count':
+                    out.append({'state': 'ok', 'v': 1 if (s.tile is None or getattr(s, 'home_dropped', False)) else 2})
                 elif path.startswith('maps[') and path.endswith('tile.tileId'):
-                    out.append({'state': 'ok', 'v': s.tile if (path.startswith('maps[1]') and s.tile is not None) else 0})
+                    i = 0 if getattr(s, 'home_dropped', False) else 1
+                    out.append({'state': 'ok', 'v': s.tile if (path.startswith('maps[%d]' % i) and s.tile is not None) else 0})
                 elif path == 'ambientTemp' and of.startswith('thing:'):
                     pid = of.split(':', 1)[1]
                     base = (-15.0 if s.biome == 'IceSheet' else 32.0) - (20.0 if 'ColdSnap' in s.conds else 0.0)
@@ -197,9 +199,13 @@ class Fake:
             return {'success': True, 'ticksGameAfter': s.clock}
         if tool == 'jawa/map_drop':
             had = 2 if s.tile is not None else 1
+            if had == 2 and kw.get('mapIndex') == 0:   # the home map (tile 0) goes; the scene's map stays, now index 0
+                s.home_dropped = True
+                return {'success': True, 'mapCountBefore': 2, 'mapCountAfter': 1}
             s.tile = None
             return {'success': True, 'mapCountBefore': had, 'mapCountAfter': had - 1}
         if tool == 'jawa/world_tile_map_generate':
+            s.home_dropped = False
             s.tile = kw['tile']; s.biome = kw.get('biome', 'Desert'); s.weather = 'Clear'; s.conds = set()
             s.roof.clear(); s.mroof_thick.clear(); s.mroof_thin.clear(); s.tents.clear(); s.walls.clear()
             s.rocks.clear(); s.masts.clear(); s.awnings.clear(); s.trees.clear(); s.lamps.clear()
@@ -1397,7 +1403,7 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
     class Saves(Fake):
         def __init__(s):
             Fake.__init__(s)
-            s.saves, s.gen, s.loads = {}, 0, []
+            s.saves, s.gen, s.loads, s.calm = {}, 0, [], []
         def call(s, tool, **kw):
             if tool == 'rimworld/list_saves':
                 return {'success': True, 'saves': [{'name': n} for n in sorted(s.saves)], 'page': {}}
@@ -1406,6 +1412,12 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
             if tool == 'rimworld/load_game_ready':
                 s.tile, s.biome, s.weather = s.saves[kw['saveName']]; s.loads.append(kw['saveName'])
                 s.walls.clear(); s.roof.clear(); return {'success': True}
+            if tool == 'jawa/quiet_site':
+                s.calm = s.calm + [(kw.get('action'), kw.get('clear'), kw.get('except'))]
+                return {'success': True, 'controls': [{'name': 'storyteller', 'status': 'CALM'},
+                                                      {'name': 'incident_gate', 'status': 'CALM'}]}
+            if tool == 'jawa/site_census':
+                return {'success': True, 'maps': [{'id': 7, 'hostiles': list(getattr(s, 'hostiles', []))}]}
             if tool == 'rimworld/get_game_info':     # the loaded game plays only after a MapInitializing read
                 s.reads = getattr(s, 'reads', 0) + 1
                 return {'success': True, 'state': {'programState': 'Playing' if s.reads % 2 == 0 else 'MapInitializing'}}
@@ -1423,11 +1435,26 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
         assert f.gen == 1 and len(f.saves) == 1 and not f.loads, "the first run did not make one standing map: %s" % f.saves
         name = list(f.saves)[0]
         assert name.startswith('DS_MAP_toy_1_') and name.endswith('_t%s' % mi.get('tile')), name
+        assert ('calm', True, M.CALM_EXCEPT) in f.calm, "the standing map was saved without its quiet: %s" % f.calm
         M.STANDING.update(scene=None, n=0)
         with SE._VirtualClock():
             mi2 = scene_toy()
         assert f.gen == 1 and f.loads == [name] and mi2.get('tile') == mi.get('tile'), \
             "a second run generated a map instead of loading %s (generated %d, loads %s)" % (name, f.gen, f.loads)
+        assert f.calm[-1][0] == 'reassert', "a loaded standing map was not held calm again: %s" % f.calm
+        # a map that keeps a hostile after its quiet is never saved (the panels' Infestation, Steve2 2026-12-15)
+        M.STANDING.update(scene=None, n=0)
+        f.hostiles = [{'id': 'Megaspider1', 'def': 'Megaspider'}]
+        saved = len(f.saves)
+        try:
+            with SE._VirtualClock():
+                scene_toy(biome='RM_Pyrelands')
+            raise AssertionError("a map with a hostile left was saved as a standing map")
+        except Exception as e:  # noqa: BLE001  the judge's ExpectationFailed
+            assert 'not quiet' in str(e), e
+        assert len(f.saves) == saved, "a map with a hostile left was saved: %s" % sorted(f.saves)
+        f.hostiles = []
+        f.gen -= 1
         M.STANDING.update(scene=None, n=0)
         with SE._VirtualClock():
             scene_toy(biome='TemperateForest')

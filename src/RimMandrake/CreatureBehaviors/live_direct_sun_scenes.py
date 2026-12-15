@@ -546,6 +546,48 @@ def saves_named(s, stem):
         at = nxt
 
 
+# The quiet of a standing map (version 1): made once, before its save. A loaded standing map replays its save's random
+# state, so a storyteller Infestation under the staged massif's thick roof came again on every load and its insects
+# destroyed the panels of scene_panels_in_shade (Steve2 2026-12-15: three ChunkSlagSteel where the panels stood,
+# Megaspider and Spelopede under LordJob_DefendAndExpandHive on the scene's map and on the quicktest home map).
+STANDING_QUIET = 1
+# The calm of a run by the entry point: storyteller, random mental states and diseases and every incident off, wild
+# arrivals stopped (jawa/quiet_site action=calm). The scenes set their own weather (Overcast, Clear) and conditions
+# (the Cold Snap), so those two controls are the scenes' own.
+CALM_EXCEPT = "weather,game_conditions"
+CALM_MINUTES = 240      # the bridge's longest lease; danger: a calm that outlives its run is released by main's end
+
+
+def hold_calm(s, action="calm", clear=False):
+    """jawa/quiet_site calm (or reassert after a load) with the scenes' own weather and conditions excepted; the reply's
+    storyteller and incident gate must read CALM, else UNMEASURED (the run would not be quiet)."""
+    kw = dict(action=action, clear=clear)
+    if action == "calm":
+        kw.update(weather="Clear", minutes=CALM_MINUTES, **{"except": CALM_EXCEPT})
+    r = call(s, "jawa/quiet_site", **kw)
+    ctl = {c.get("name"): c.get("status") for c in r.get("controls") or []}
+    need(r.get("success") is not False and ctl.get("storyteller") == "CALM" and ctl.get("incident_gate") == "CALM",
+         "the game could not be held calm (%s): storyteller %s, incident gate %s: %s" % (
+             action, ctl.get("storyteller"), ctl.get("incident_gate"), json.dumps(r)[:200]))
+    return r
+
+
+def make_quiet(s, tile):
+    """Before a standing map is saved: every other map dropped (the quicktest home held hostile insects), the scene's
+    map cleared of hostiles, predators, arrivals and threat structures (quiet_site calm clear), and a census of every
+    map that reads no hostile (jawa/site_census walks each lord's pawns too)."""
+    for i, t in reversed(map_tiles(s)):
+        if t != tile:
+            r = call(s, "jawa/map_drop", mapIndex=i, notifyPlayer=False)
+            need(r.get("success"), "map %d (tile %s) could not be dropped before the standing save: %s" % (
+                i, t, json.dumps(r)[:200]))
+    hold_calm(s, "calm", clear=True)
+    c = call(s, "jawa/site_census")
+    hostile = [h.get("id") for m in c.get("maps") or [] for h in m.get("hostiles") or []]
+    need(c.get("success") is not False and isinstance(c.get("maps"), list) and not hostile,
+         "the standing map is not quiet before its save: hostiles %s" % hostile[:6])
+
+
 def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_air=None, hottest=False, prep=None):
     """The scene's test map of `biome` on a tile whose E lies in band (and whose yearly air temperature is at most
     max_air, when given), made current: its standing map when the scene runs by its own entry point (STANDING above),
@@ -562,7 +604,7 @@ def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_air=Non
         STANDING.update(scene=scene, n=0)
     STANDING["n"] += 1
     stem = standing_stem(scene, STANDING["n"], [band, biome, hilliness, sorted(avoid), max_air, min_air, hottest,
-                                                getattr(prep, "__name__", None)])
+                                                getattr(prep, "__name__", None), STANDING_QUIET])
     have = sorted(saves_named(s, stem))
     if have:
         name = have[-1]
@@ -580,12 +622,14 @@ def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_air=Non
         need(str(mi.get("tile")) == want, "the standing map %s loaded with tile %s current (program %s)" % (
             name, mi.get("tile"), state))
         name_settlements(s)
+        hold_calm(s, "reassert")    # a load makes a new Game: the calm's switches are set on it again
         print("STANDING MAP loaded %s" % name, flush=True)
         return mi
     mi = fresh_map_at(s, band, biome, hilliness, avoid, max_air, min_air, hottest)
     looked(A.hold_sky_clear, s, scene)
     if prep is not None:
         prep(s)
+    make_quiet(s, mi.get("tile"))
     name = "%s%s" % (stem, mi.get("tile"))
     r = call(s, "rimworld/save_game", saveName=name)
     need(r.get("success"), "the standing map %s could not be saved: %s" % (name, json.dumps(r)[:200]))
@@ -3037,6 +3081,14 @@ def main(argv=None):
     with FastSession(strict=False, focus=False) as s:
         tally = count_ticks(s)
         STANDING["on"] = os.environ.get("DIRECTSUN_FRESH_MAPS") != "1"   # 1: the old fresh random map, for a comparison
+        if STANDING["on"]:
+            try:
+                hold_calm(s)
+            except Exception as e:  # noqa: BLE001  the judge's ExpectationFailed: no scene runs on a game not calm
+                if not _is_expectation(e):
+                    raise
+                print("UNMEASURED calm: %s" % e, flush=True)
+                return 2
         for n in names:
             STANDING.update(scene=None, n=0)
             try:
@@ -3071,6 +3123,12 @@ def main(argv=None):
                 failed = True
             elif not (vs and all(v == PASS for v in vs)):
                 rc = 2
+            # the site's reading after the scene: a hostile on any map makes a non-pass the site's to explain first
+            c = call(s, "jawa/site_census")
+            hostile = ["%s@%s" % (h.get("def"), m.get("id")) for m in c.get("maps") or [] for h in m.get("hostiles") or []]
+            print("QUIET %s: %d hostile on %d maps %s" % (n, len(hostile), len(c.get("maps") or []), hostile[:6]), flush=True)
+        if STANDING["on"]:
+            call(s, "jawa/quiet_site", action="release")
     return 1 if failed else rc
 
 
