@@ -257,26 +257,21 @@ class Family(unittest.TestCase):
                 with self.assertRaises(F.LookFault):guard.capture('before',{'native':{}})
                 self.assertEqual(guard.live.states,{})
 
-    def test_semantic_native_inputs_ignore_outer_worker_paths_and_png_metadata(self):
+    def test_look_identity_is_what_was_staged_never_a_reading(self):
+        """Another worker, process, tick, pixel or raw observation leaves the family look's identity unchanged (the owner's
+        ruling of 2026-12-15: readings decide nothing); another staged subject role changes it."""
         contexts=[];capture_bytes=[]
         for suffix in ('first_worker','second_worker'):
             with harness() as h:
                 h.session.id=suffix;h.native.process={'pid':123 if suffix=='first_worker' else 456,'start':suffix}
-                guard=h.make();guard.capture('before',{'native':{'map':1,'tick':42,'original':'OriginalA1'},'commands':[{'transport':suffix}]})
+                if suffix=='second_worker':h.native.capture_colors[2]=(161,20,30);h.native.tick+=60
+                guard=h.make();guard.capture('before',{'native':{'map':1,'tick':h.native.tick,'original':'OriginalA1' if suffix=='first_worker' else 'ChangedOriginal'},'commands':[{'transport':suffix}]})
                 contexts.append(guard.live.look_input_context());capture_bytes.append(guard.live.states['before']['captures'][0]['sha256'])
         self.assertEqual(contexts[0],contexts[1]);self.assertNotEqual(capture_bytes[0],capture_bytes[1])
-        with harness() as h:
+        frame=copy.deepcopy(FRAME);frame['saved_family']['stations']['original_a']['subjects']={'victim':['ids','a']}
+        with harness(frame) as h:
             guard=h.make();guard.capture('before',{'native':{'map':1,'tick':42,'original':'OriginalA1'}})
-            before=guard.live.look_input_context();h.native.tick+=60
-            with self.assertRaises(F.LookFault):guard.live.look_input_context()
-        with harness() as h:
-            h.native.capture_colors[2] = (161, 20, 30)
-            guard = h.make()
-            guard.capture('before', {'native': {'map': 1, 'tick': 42, 'original': 'OriginalA1'}})
-            self.assertNotEqual(before, guard.live.look_input_context(), 'changed station pixels reused the same scene identity')
-        with harness() as h:
-            guard=h.make();guard.capture('before',{'native':{'map':1,'tick':42,'original':'ChangedOriginal'}})
-            self.assertNotEqual(before,guard.live.look_input_context())
+            self.assertNotEqual(contexts[0],guard.live.look_input_context())
 
     def test_no_builder_verdict_and_no_forged_unsealed_or_missing_ledger_decision(self):
         with harness() as h:
@@ -332,7 +327,7 @@ def t_original_native_epoch():
     t=Family();t.test_exact_native_maps_original_rects_and_subjects_captured_without_clock();t.test_no_reload_rearm_restart_or_changed_original_even_when_ticks_identical();t.test_truncated_swapped_moved_native_original_or_clock_never_supplies_capture();t.test_capture_cancel_restores_map_or_preserves_visible_restore_failure();t.test_complete_flag_without_native_pose_and_identity_fields_refuses()
 
 def t_immutable_temporal_evidence():
-    t=Family();t.test_missing_temporal_state_or_corrupted_original_files_refuses();t.test_raw_trace_is_copied_hashed_and_cannot_change_after_capture();t.test_duplicate_source_basenames_keep_distinct_original_bytes();t.test_semantic_native_inputs_ignore_outer_worker_paths_and_png_metadata()
+    t=Family();t.test_missing_temporal_state_or_corrupted_original_files_refuses();t.test_raw_trace_is_copied_hashed_and_cannot_change_after_capture();t.test_duplicate_source_basenames_keep_distinct_original_bytes();t.test_look_identity_is_what_was_staged_never_a_reading()
 
 def t_official_sealed_boundary():
     t=Family();t.test_requires_sealed_original_before_handoff_and_records_refusal_honestly();t.test_official_ledger_and_state_artifacts_must_still_match_at_boundary();t.test_no_builder_verdict_and_no_forged_unsealed_or_missing_ledger_decision();t.test_phase_group_narrows_contract_and_requires_canonical_phase_observation_seal()

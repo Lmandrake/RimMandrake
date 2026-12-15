@@ -45,21 +45,28 @@
       "cases": 14,
       "worst": 1,
       "limit": 0
+    },
+    {
+      "command": "python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py",
+      "reading": "2026-12-15, the new cases on the code before the repair: test_readings_decide_nothing FAIL (one changed pixel and tick gave another identity); test_reuse_returns_the_original_seal_and_rejects_another_scene_or_bar FAIL (None != the original seal after readings moved); test_ordinary_producer_reads_no_game_for_its_identity FAIL (the identity read the game); test_moved_readings_between_scope_and_judge_reach_the_judge ERROR (the recheck); test_a_stamp_from_before_the_ruling_stands_by_its_own_commit ERROR; test_absent_or_caller_supplied_context_cannot_make_a_digest FAIL (a readings-only context made an identity)",
+      "cases": 15,
+      "worst": 6,
+      "limit": 0
     }
   ],
   "green": {
     "command": "python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py",
-    "cases": 14,
+    "cases": 15,
     "worst": 0,
     "limit": 0
   },
   "retained_guards": [
-    "unchanged native context remains OVER if rerun",
+    "unchanged scene remains OVER if rerun",
     "A then B then A reuses the actual A record",
     "build/list changes invalidate",
-    "later refusal invalidates",
+    "later refusal of the same scene and bar invalidates",
     "caller digest is refused",
-    "native drift after scope refuses before model",
+    "another contract, staging or bar words is owed",
     "original sealed record is returned unchanged"
   ]
 }

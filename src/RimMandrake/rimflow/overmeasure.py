@@ -559,7 +559,7 @@ def _picture_look_owed(rec):
             elif cur_ml is not None and p_ml is not None and cur_ml != p_ml:
                 why[li] = "picture look mod list changed (%s -> %s)" % (p_ml, cur_ml)
             elif rec.get("scene_input") is not None and rec["scene_input"] != (prec or {}).get("scene_input"):
-                why[li] = "picture look native scene inputs changed"
+                why[li] = "picture look of another scene contract, staging or bar words"
         return why
     return owed
 
@@ -591,8 +591,9 @@ def disk_looks(root, mod, version):
     kind from `version/previous/<v>/judge_looks/verdicts.jsonl`, earlier-version rows of `verdicts.jsonl`, earlier
     looks of this version, and passed previous walks from `version/passes/<v>.json`)."""
     import maturation as M
+    import judge_beside as JB
     vd = os.path.join(M.mod_dir(root, mod), "version")
-    cur_rows = [r for r in _jsonl(os.path.join(vd, SEALED_LOOKS_REL))
+    cur_rows = [JB.with_scene_input_now(root, mod, r) for r in _jsonl(os.path.join(vd, SEALED_LOOKS_REL))
                 if isinstance(r, dict) and r.get("sealed") and not r.get("void")]
     if not cur_rows:
         return []
@@ -603,6 +604,7 @@ def disk_looks(root, mod, version):
     for v in olds:
         for r in _jsonl(os.path.join(prev, v, SEALED_LOOKS_REL)):
             if isinstance(r, dict) and r.get("sealed") and not r.get("void"):
+                r = JB.with_scene_input_now(root, mod, r)
                 kk = str(r.get("kind") or "")
                 if kk != "blind_round":
                     key = (kk,r.get("scene_input")) if kk in PICTURE_LOOK_KINDS and r.get("scene_input") is not None else kk

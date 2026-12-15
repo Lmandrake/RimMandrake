@@ -3596,6 +3596,7 @@ def _prior_look_passes(root, mod, kind, version=None, *, exclude_cycle_pass_at=N
     for rec in rows:
         if rec.get("void") or rec.get("kind") != kind or not valid_seal(rec):
             continue
+        rec = with_scene_input_now(root, mod, rec)
         if scene_input is not None and rec.get("scene_input") != scene_input:
             continue
         if (exclude_cycle_pass_at and rec.get("cycle") is not None
@@ -3613,6 +3614,40 @@ def _prior_look_passes(root, mod, kind, version=None, *, exclude_cycle_pass_at=N
                     continue
         OM._apply_verdict_to_prior(prior, rec)
     return prior
+
+
+_SCENE_INPUT_AT = {}
+
+
+def record_scene_input(root, mod, rec):
+    """-> the identity (look_input_identity.py) of what the sealed look `rec` was of. A stamp made before 2026-12-15 also
+    held the game's readings (pixels, ticks, state-read values), and no new stamp equals it. For an ordinary live look its
+    identity is recomputed from the record's own commit and scene (the committed contract and the bars' words there, which
+    are what that look was given), so the change of formula sets no valid pass aside. A record this cannot say (a
+    saved-family look, an unreadable commit) keeps its stamp, which matches no new look: it is unmeasured, not refused."""
+    import look_input_identity as LI
+    stamp = rec.get("scene_input") if isinstance(rec, dict) else None
+    if stamp is None or LI.is_current(stamp) or rec.get("kind") != "live_game" or not rec.get("scene") \
+            or not rec.get("commit"):
+        return stamp
+    key = (os.path.abspath(root), mod, rec["commit"], rec["scene"])
+    if key not in _SCENE_INPUT_AT:
+        try:
+            contract = scene_contract_at(root, mod, rec["commit"], rec["scene"])
+            if "saved_family" in contract:
+                raise ValueError("a saved-family look's contract is built from its staging")
+            table = _commit_json(root, rec["commit"], "design/concepts/%s/version/test_table.json" % mod)
+            _SCENE_INPUT_AT[key] = LI.identity(rec["scene"], contract, LI.LIVE_EVIDENCE,
+                                               criteria=_bar_words(root, mod, rec["commit"], table, contract["bars"]))
+        except (CouldNotLook, Refused, OSError, ValueError, TypeError):
+            _SCENE_INPUT_AT[key] = None
+    return _SCENE_INPUT_AT[key] or stamp
+
+
+def with_scene_input_now(root, mod, rec):
+    """-> `rec`, or a copy of it holding `record_scene_input` when that differs (the sealed record itself is unchanged)."""
+    now = record_scene_input(root, mod, rec)
+    return rec if now == (rec.get("scene_input") if isinstance(rec, dict) else None) else dict(rec, scene_input=now)
 
 
 def reusable_live_look(root, mod, commit, *, scene, bridge, scene_contract,
@@ -3660,7 +3695,8 @@ def reusable_live_look(root, mod, commit, *, scene, bridge, scene_contract,
     for record in reversed(records):
         if (isinstance(record, dict) and record.get("look_id") == look_id and valid_seal(record) and not record.get("void")
                 and record.get("kind") == "live_game"
-                and picture_look_valid(record, current_build, mod_list_hash, scene_input=stamp)):
+                and picture_look_valid(with_scene_input_now(root, mod, record), current_build, mod_list_hash,
+                                       scene_input=stamp)):
             return record
     return None
 
@@ -4293,9 +4329,7 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
                 import phase_observation as PO
                 phase_descriptor = PO.contract(root, mod, commit, scene, contract)
             criteria = PO.criteria(phase_descriptor) if phase_descriptor is not None else _bar_words(root,mod,commit,table_at,contract["bars"])
-            native_at_scope = context_read()
-            scene_input = LI.identity(scene,contract,native_at_scope,criteria=criteria)
-            settled_at_scope = LI.identity(scene,contract,LI.settled_context(native_at_scope,contract.get("animated_reads")),criteria=criteria)
+            scene_input = LI.identity(scene,contract,context_read(),criteria=criteria)
         except (OSError,ValueError,TypeError) as exc:
             raise CouldNotLook("the live scene inputs could not be identified: %s" % exc) from exc
     if phase_descriptor is not None:
@@ -4350,12 +4384,6 @@ def look(root, mod, kind, commit, model, runner, *, prep=None, game=None, scene=
     answered = {}       # the Claude session that gave the last answer: the one re-ask of a malformed verdict resumes it
 
     def judge(packet, launch, retry_errors, **_):
-        if scene_input is not None:
-            try:
-                if LI.identity(scene,contract,LI.settled_context(context_read(),contract.get("animated_reads")),criteria=criteria) != settled_at_scope:
-                    raise CouldNotLook("the native scene inputs changed after scope was computed")
-            except (OSError,ValueError,TypeError) as exc:
-                raise CouldNotLook("the live scene inputs became unreadable: %s" % exc) from exc
         packet["criterion_hashes"] = {item: RCON.criterion_hash(words) for item, words in packet["bars"].items()}
         if kind == "blind_round":
             packet["round_checks"] = round_checks(table, packet["scope"])
@@ -5693,12 +5721,10 @@ class LiveEvidence:
                              "captures": {name: self.read_state(name) for name in self.contract["captures"]}})
 
     def look_input_context(self):
-        """Program-read native inputs for scope reuse, with no worker identity."""
+        """What this producer staged beyond its committed contract: nothing. It reads no game: a reading (pixels, tick,
+        state-read values) decides nothing about whether a sealed look still applies (look_input_identity.py)."""
         import look_input_identity as LI
-        evidence = gather_live_evidence(self.contract,self,self.identity()[0])
-        if self.read_tick() != evidence["tick_start"] or self.scene_fingerprint() != evidence["scene_fp_start"]:
-            raise CouldNotLook("the native scene changed while its input context was read")
-        return LI.evidence_context(evidence)
+        return dict(LI.LIVE_EVIDENCE)
 
     def take_capture(self, name):
         import scene_names
@@ -5760,8 +5786,7 @@ def check_scene_contract(contract):
     property names], depth: 1 to 4, default 1}: one read-only jawa/map_comp_read of every entry of those members), and states
     (name -> {captures: [capture names], state_reads: [...]}: an earlier
     state of the scene whose evidence `judge_beside.py capture` seals before the look, for a bar that one frozen look
-    cannot show, such as a switch flipped and back), and animated_reads (state read name -> [field names]: fields that move in
-    real time on a paused map, such as a live wire's writhing end, masked in the recheck between scope and judge only), and
+    cannot show, such as a switch flipped and back), and
     declared ([{kind, def?, id?, faction?, why}]: the interferer the scene needs, the only thing the quiet reading excuses;
     site_watch.check_declared)."""
     if not isinstance(contract, dict) or not contract.get("bars") or not isinstance(contract.get("captures"), dict) \
@@ -5804,12 +5829,6 @@ def check_scene_contract(contract):
     unreadable = [r for r in contract.get("state_reads") or () if r not in readable]
     if unreadable:
         raise Refused("the committed scene names state reads it cannot take: %s" % ", ".join(map(str, unreadable)))
-    animated = contract.get("animated_reads") or {}
-    if not (isinstance(animated, dict) and all(
-            name in (contract.get("state_reads") or ()) and isinstance(fs, list) and fs
-            and all(isinstance(f, str) and re.fullmatch(_THING_MEMBER, f) for f in fs) for name, fs in animated.items())):
-        raise Refused("the committed scene's animated_reads is a map of one of its state reads to the field names that move "
-                      "on a paused map")
     import site_watch as SW
     bad = SW.check_declared(contract.get("declared") or []) if isinstance(contract.get("declared") or [], list) \
         else ["declared is a list"]

@@ -3321,7 +3321,7 @@ def t_program_live_look_takes_the_picture_in_the_held_game():
         "bars": ["B1"], "captures": {"station": [1, 2, 3, 4]}, "state_reads": ["station"]}}}))
     git(root, "update-ref", "refs/remotes/origin/main", sha)
     calls, pictures, closed = [], [], []
-    # Scope now reads decoded pixels too; use real pixels, not an image-shaped byte string.
+    # One capture, for the judge's packet: the look's identity reads no game (look_input_identity.py).
     import io
     from PIL import Image
     pixels = io.BytesIO()
@@ -3372,7 +3372,7 @@ def t_program_live_look_takes_the_picture_in_the_held_game():
                      root=root, runner=model)
     return ok(rc == 0 and connector.call_count == 1 and connector.call_args.args == ("b",) and closed == [True]
               and pictures == [("fixture-build", 42, image_bytes)]
-              and calls.count("jawa/artboard_capture") == 3 and calls[0] == "rimworld/pause_game"
+              and calls.count("jawa/artboard_capture") == 1 and calls[0] == "rimworld/pause_game"
               and "jawa/site_census" in calls,
               "the program takes, stamps, fences and sends the named game's fresh capture, after its quiet reading")
 

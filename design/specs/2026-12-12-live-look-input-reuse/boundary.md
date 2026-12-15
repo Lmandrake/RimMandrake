@@ -1,30 +1,25 @@
-# A live look reuses the native inputs it actually judged
+# A sealed live look stands for what it looked at
 
-Code: `design/specs/2026-12-12-live-look-input-reuse/evidence.json`, `src/RimMandrake/rimflow/judge_beside.py`, `src/RimMandrake/rimflow/overmeasure.py`, `src/RimMandrake/rimflow/look_input_identity.py`, `src/RimMandrake/rimflow/selftest_live_look_input_reuse.py`, `src/RimMandrake/rimflow/selftest_report_cards.py`, `src/RimMandrake/rimflow/selftest_live_judge_remediation.py`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-12-live-look-input-reuse.boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_live_look_input_reuse.py.json`, `design/specs/2026-12-12-live-look-input-reuse/boundary.md`.
+Code: `design/specs/2026-12-12-live-look-input-reuse/evidence.json`, `src/RimMandrake/rimflow/judge_beside.py`, `src/RimMandrake/rimflow/overmeasure.py`, `src/RimMandrake/rimflow/look_input_identity.py`, `src/RimMandrake/LeaningScrub/saved_family_look.py`, `src/RimMandrake/rimflow/selftest_live_look_input_reuse.py`, `src/RimMandrake/rimflow/selftest_report_cards.py`, `src/RimMandrake/rimflow/selftest_live_judge_remediation.py`, `src/RimMandrake/Utils/boundary_pages.d/2026-12-12-live-look-input-reuse.boundary.md.json`, `src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_live_look_input_reuse.py.json`, `design/specs/2026-12-12-live-look-input-reuse/boundary.md`.
 Tests: `src/RimMandrake/rimflow/selftest_live_look_input_reuse.py`.
 Command: `python3 src/RimMandrake/rimflow/selftest_live_look_input_reuse.py`.
 
+The owner's ruling of 2026-12-15 governs this page: a measurement that was valid when it was made stands until concrete
+evidence says it does not apply; "something changed somewhere" is no such evidence (`design/RimMandrake/standing_rulings.md`
+§A valid measurement stands until evidence says it does not apply).
+
 ## PROMISES
 
-- **changed_native_inputs_owe_a_look**: An original live scene is identified by its committed contract and criteria plus the program's native input context. Different original subjects/maps, temporal states, settings, native observations or capture pixels may owe a fresh look on an unchanged build. Worker/session/transport names alone do not.
-- **same_inputs_keep_their_pass**: The same actual inputs on the same build and mod list reuse their valid sealed pass. Other intervening scenes cannot evict that pass. A new worker, another PNG filename, or PNG metadata alone does not justify another judge. Historical records without the new input identity keep legacy behavior when no input context is requested; they do not assert a context they never recorded.
-- **scope_and_overmeasure_agree**: The official look scope, sealed record and over-measurement reader share the native input identity. A changed scene is owed; an unchanged passed scene remains OVER if a caller reruns it. His untouched earlier-version walk pass and existing build/list guards stay in force.
-- **producer_context_is_checked**: The look calls the program bridge's native context hook and binds the actual committed scene/criteria itself. A caller cannot supply a free-form scene digest to force a reread. The ordinary live evidence producer can identify its captures/state reads, and saved-family producers can add their validated original states and observations. Missing or unreadable input evidence gives no invented identity.
+- **changed_subject_or_bar_owes_a_look**: A sealed live look is identified by what it was OF: the scene's committed contract, the bars' words, and the producer's staging (its stations with their subject roles, its test checks and range scene, its states). A look whose contract, staging or bar words differ is owed. The one harm this guards: a pass carried onto a scene or a bar it never looked at.
+- **readings_decide_nothing**: Readings of the game never enter the identity: capture pixels, ticks, state-read values, census and file bytes, settings values, scene fingerprints, thing ids, process ids, worker and session names. A sealed pass of a scene stands across them, and the reuse helper returns the original seal. The ordinary producer reads no game for the identity, and nothing rechecks the game between scope and judge. The readings stay in the sealed record as provenance (`tick_start`, `scene_fp`, each state's record).
+- **same_inputs_keep_their_pass**: The same scene and bar words on the same build and mod list reuse their valid sealed pass. Other intervening scenes cannot evict that pass; a later refusal of the same scene and bar does. A scene label alone is not another scene. A seal whose stamp was made before 2026-12-15 (it held readings) is matched by the identity recomputed from its own commit: the committed contract and bar words there, which are what that look was given. A seal that cannot be recomputed (a saved-family look, an unreadable commit) keeps its stamp and matches no new look.
+- **scope_and_overmeasure_agree**: The official look scope, the sealed record and the over-measurement reader share one identity. A scene of another contract, staging or bar words is owed; an unchanged passed scene remains OVER if a caller reruns it. The owner's untouched earlier-version walk pass and the build/list guards stay in force.
+- **producer_context_is_checked**: The look calls the producer's context hook and binds the committed contract and bar words itself. A caller cannot supply a scene digest. A context that names no staging (none, empty, or readings alone) gives no identity.
 
-Range before repair: two original scenes A/B and return A; same payload/list
-versus changed build/list; actor/map/pose/settings/native facts/capture pixels;
-PNG filenames/text metadata; new worker/session metadata outside the program's
-semantic context; multiple sealed historical passes/refusals by scene. Exercise
-the actual look entry, scope and over-measurement adapters using temporary Git
-records and native-transport fixtures. Synthetic fixture verdicts exist only in
-these disposable records; no mod or game acceptance is claimed and no paid judge
-or game is launched. Clock fields that a producer declares as native temporal
-evidence remain inputs; a worker's wall clock is never an input identity.
+## Not yet decided
 
-The former single-capture fixture used arbitrary text. It now supplies actual PNG pixels and expects the scope read, packet capture and pre-launch stability read. All three run on the same paused original station; no scene is restaged. The earlier generation fence is established before the new scope read.
+- The build and mod-list guards still set a pass aside on any change to a deployed file of the mod or any mod of its list. By the ruling, only a change in what the bar shows should. What must be decided first: which reader names the files a live bar shows (`_item_touched_since` answers it for blind looks and has not been measured for live bars).
+- The identity holds the words of every bar of the scene, so a change to one bar's words also owes the scene's other bars. What must be decided first: a seal that records each bar's own criterion hash, so a prior pass is matched per bar.
 
-`reusable_live_look` re-reads the actual producer context and committed criteria and returns the original sealed record unchanged. Changed payload/list/inputs, a later same-context refusal, or distinct partial prior seals cannot be presented as one new seal. The helper records no launch or verdict.
-
-The full production CLI remediation simulation also retains exact build-to-capture equality using decodable PNG pixels. Its source repair, refusal, form correction, circle, lock-loss, account-stop, scene-scope and blind-round cases keep their original verdict and model-call assertions. Native scope and pre-launch reads are additional captures, never additional model calls.
-
-Additional input-region check before repair: a committed scene alias whose contract, criteria, original native facts and decoded pixels are identical is only a label. It must not defeat unchanged-input reuse or the over-measurement guard. A genuinely different contract/native regime remains owed.
+Offline fixtures only: synthetic verdicts live in disposable records; no mod or game acceptance is claimed and no paid
+judge or game is launched.

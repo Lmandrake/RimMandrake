@@ -99,7 +99,6 @@ def simulate(case, kind="live_game"):
 
     def image_bytes(commit):
         # Actual decodable pixels preserve the old exact build-to-capture check.
-        # Scope compares those pixels before selecting a new look.
         from PIL import Image
         data = io.BytesIO()
         Image.frombytes("L", (len(commit), 1), commit.encode()).save(data, format="PNG")
@@ -312,11 +311,9 @@ def simulate(case, kind="live_game"):
     if kind == "live_game":
         assert driver_events[0][0] == "query", driver_events
         assert closed and all(generation == game_generation for generation in closed)
-        # Each original scene is read for scope and for the actual packet,
-        # then its native inputs are rechecked before each model contract call.
-        expected_captures = []
-        for pin in ([sha] if case == "lock_changed" else [sha] + fixed):
-            expected_captures.extend([pin] * (2 + sum(commit == pin for _, commit, _ in judged)))
+        # Each original scene is captured once, for its packet, however many model calls judge it: the look's identity
+        # reads no game (look_input_identity.py), and no recheck reads it between scope and judge.
+        expected_captures = list([sha] if case == "lock_changed" else [sha] + fixed)
         assert captured == expected_captures, (captured, expected_captures)
     else:
         if case == "later_stage_open":

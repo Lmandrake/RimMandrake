@@ -211,18 +211,12 @@ class FamilyLive(J.LiveEvidence):
         self.fingerprint_parts=dict(list(seen.items())[-4:])   # the last few, so a moved capture can name the part
         return value
     def look_input_context(self):
-        """Validated semantic native inputs, excluding outer worker/transport data."""
-        from look_input_identity import pixel_identity
+        """What this family look staged: its test checks, range scene, stations with their subject roles, and temporal states.
+        Readings (pixels, ticks, observations, settings, census and file bytes, thing ids) are provenance in each state's record
+        and decide nothing about whether a sealed look still applies (look_input_identity.py, the owner's ruling of 2026-12-15)."""
         need(self.states and self.state in self.states,'no captured original native context')
-        need(self.scene_fingerprint()==self.states[self.state]['scene_fp'],'original live scene changed before semantic look input')
-        semantic={}
-        for state in sorted(self.states):
-            self.earlier_state(state);record=self.states[state]
-            captures=[dict(name=c['name'],pixels=pixel_identity(c['path'])) for c in record['captures']]
-            observations={k:v for k,v in record['observations'].items() if k!='commands'}
-            semantic[state]=dict(contract=record['contract'],tick=record['tick'],observations=copy.deepcopy(observations),settings=record['settings'],state_reads=[dict(name=r['name'],data=r['data']) for r in record['state_reads']],captures=captures,native_files=sorted([dict(sha256=f['sha256'],bytes=Path(f['path']).stat().st_size) for f in record['files']],key=lambda f:(f['sha256'],f['bytes'])))
-        origin=next(iter(self.states.values()))['origin']
-        return dict(schema=1,source='saved_family_native',scene=self.scene,origin=dict(path=origin['path'],binding_sha256=digest(self.binding)),checks=self.binding['checks'],range_scene=self.binding['range_scene'],stations=self.binding['stations'],states=semantic)
+        return dict(schema=2,source='saved_family_native',checks=list(self.binding['checks']),range_scene=self.binding['range_scene'],
+                    stations={n:sorted(s['subjects']) for n,s in sorted(self.binding['stations'].items())},states=sorted(self.binding['states']))
 
     def take_capture(self,name):
         with self.station(name):return super().take_capture(name)

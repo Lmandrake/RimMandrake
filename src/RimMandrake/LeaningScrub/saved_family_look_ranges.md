@@ -127,17 +127,14 @@ native pose/identity fields RED. Restored code GREEN
 16 test methods, including seven independent epoch-change regimes, native
 primary250/auxiliary100 map controls, source-file collisions and cancellation/restoration refusal paths. This is instrument evidence, not a game or paid look.
 
-FamilyLive.look_input_context() provides the pipeline's scene_input reader with
-validated semantic native inputs. It includes bound original stations/checks,
-per-state contract/game tick/native observations/settings/native state-read data,
-decoded capture pixels (look_input_identity.pixel_identity) and retained native
-file content identities. It rechecks immutable artifacts and the current live
-scene. It excludes only outer process/session/path/command provenance, the
-unused full staged-manifest hash/commit metadata, PNG encoding metadata, and
-the raw observations.commands transport-provenance channel. Actual native
-job/action effects belong in native/events/traces and are retained. A changed
-original/native observation stays different. Tests vary worker/process/path
-and PNG text metadata while keeping pixels/facts identical, then change a native
-fact; the first reuses semantic identity and the latter differs. The pipeline's
-routes_witness unit owns generic scene_input storage/scope and the shared pixel
-decoder; this helper owns no model route or prior-result override.
+FamilyLive.look_input_context() gives the pipeline's scene_input what this family
+look staged: its test checks, range scene, stations with their subject roles, and
+temporal states. Readings (ticks, pixels, observations, settings, census and file
+bytes, thing ids, process and session) stay in each state's record as provenance
+and decide nothing about whether a sealed look still applies (the owner's ruling
+of 2026-12-15; look_input_identity.py). Test:
+`test_look_identity_is_what_was_staged_never_a_reading` varies worker, process,
+tick, one capture pixel and a raw observation (one identity), then changes a
+station's subject role (another identity). The pipeline's scene_input storage and
+scope live in judge_beside.py; this helper owns no model route or prior-result
+override.
