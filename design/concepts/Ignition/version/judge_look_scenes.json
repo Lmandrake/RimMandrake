@@ -1,7 +1,7 @@
 {
   "mod": "Ignition",
   "version": "0.1.0",
-  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json; capture rects from walk_stage.json). The four scenes with a station on the walk save IGNITION_0.1.0_WALK_LABELLED (sc_plumes, sc_ash, sc_whole_fire, sc_red_sun) capture that station's rect (visit 2, 2026-12-04: the earlier rects named courts of an older dense layout that no save holds). sc_plumes_big_fire (Test Pilot sitting of 2026-12-04, item RIMMANDRAKE_SHOW_IGNITION_PLUME_GREY_DOWNWIND_NOT_GLOW) shows the plumes bar on a broad grass fire: the Plumes station and the Whole fire station with the ground north of it, where the bank's plume goes after the wind turns. Stage it on the walk save at about +2600. sc_second_look_smoke (item RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK) shows the plumes bar on the save IGNITION_0.1.0_SECOND_LOOK on ArchSmall: its 12 grid cells (rows: small grass fire, broad grass fire, tar source, campfire in a closed room; columns A, B, C: the same smoke in three greys), paused at midday, as the owner loads it. Ignition 0.2.0 walk (2026-12-11): the six wk_* scenes are the walk stations 5-10 of walk_stage.json, staged by the walk members src/RimMandrake/Ignition/northstar/wk_*.py on the walk save; each captures its station's rect. sc_red_sun's rect moved to the Red sky station's (121, 55) with walk_stage.json (the incoming-fire station holds (65, 55)). ember_look (item RIMMANDRAKE_IGNITION_EMBERS_PORT_THE_LOOK_HE_APPROVED_AT_11, 2026-12-15): the save IGNITION_EMBER_LOOK_20261215_B staged by src/RimMandrake/Ignition/northstar/ember_look.py on Steve1's stage save (station corner (1,1)): the campfire with grass tufts across its row, the closed roofed room, the torch lamp, brazier and fueled stove, the burning muffalo; paused at night in the gale. 2026-12-15 (line RIMMANDRAKE_IGNITION_A_FRESH_JUDGE_DECIDES_THE_LOCKED_BAR): the scene judges its own bar ember_look (it named embers, so the judge read sc_embers and could not look), and the save IGNITION_EMBER_LOOK_20261215_C adds station 5, the catch (a grass fire's ember lights a tuft across a bare break), captured whole and close.",
+  "why": "Committed scene contracts for judge_beside.live_look (bars from locked_bars.json and test_table.json; capture rects from walk_stage.json). The four scenes with a station on the walk save IGNITION_0.1.0_WALK_LABELLED (sc_plumes, sc_ash, sc_whole_fire, sc_red_sun) capture that station's rect (visit 2, 2026-12-04: the earlier rects named courts of an older dense layout that no save holds). sc_plumes_big_fire (Test Pilot sitting of 2026-12-04, item RIMMANDRAKE_SHOW_IGNITION_PLUME_GREY_DOWNWIND_NOT_GLOW) shows the plumes bar on a broad grass fire: the Plumes station and the Whole fire station with the ground north of it, where the bank's plume goes after the wind turns. Stage it on the walk save at about +2600. sc_second_look_smoke (item RIMMANDRAKE_FIX_IGNITION_SMOKE_SIX_FAULTS_BEFORE_HIS_SECOND_LOOK) shows the plumes bar on the save IGNITION_0.1.0_SECOND_LOOK on ArchSmall: its 12 grid cells (rows: small grass fire, broad grass fire, tar source, campfire in a closed room; columns A, B, C: the same smoke in three greys), paused at midday, as the owner loads it. Ignition 0.2.0 walk (2026-12-11): the six wk_* scenes are the walk stations 5-10 of walk_stage.json, staged by the walk members src/RimMandrake/Ignition/northstar/wk_*.py on the walk save; each captures its station's rect. sc_red_sun's rect moved to the Red sky station's (121, 55) with walk_stage.json (the incoming-fire station holds (65, 55)). ember_look (item RIMMANDRAKE_IGNITION_EMBERS_PORT_THE_LOOK_HE_APPROVED_AT_11, 2026-12-15): the save IGNITION_EMBER_LOOK_20261215_B staged by src/RimMandrake/Ignition/northstar/ember_look.py on Steve1's stage save (station corner (1,1)): the campfire with grass tufts across its row, the closed roofed room, the torch lamp, brazier and fueled stove, the burning muffalo; paused at night in the gale. 2026-12-15 (line RIMMANDRAKE_IGNITION_A_FRESH_JUDGE_DECIDES_THE_LOCKED_BAR): the scene judges its own bar ember_look (it named embers, so the judge read sc_embers and could not look), and the save IGNITION_EMBER_LOOK_20261215_C adds station 5, the catch (a grass fire's ember lights a tuft across a bare break), captured whole and close. The judge's look of 2026-12-15 (LOOK-Ignition-live_game-1-d69cb4) read COULD NOT LOOK: the artboard drew no thing and no light, and only one paused frame stood for day and night, calm and gale. So ember_look captures with the screen at 48 px per cell, and northstar/ember_look_judged.py stages the save in phases whose earlier states (catch, day_calm, day_gale, night_calm) are sealed by judge_beside.py capture before the look at night in the gale.",
   "scenes": {
     "sc_turning_wind": {
       "bars": [
@@ -962,7 +962,55 @@
           "kind": "incident",
           "why": "one HarbingerTreeSpawn sits in the storyteller's queue (due at tick 42225, queued before the look); the calm freezes the queue and holds the storyteller, and a paused look runs no tick, so it cannot fire"
         }
-      ]
+      ],
+      "capture_with": "screen",
+      "ppc": 48,
+      "states": {
+        "catch": {
+          "captures": [
+            "catch",
+            "catch_close",
+            "burning_muffalo"
+          ],
+          "state_reads": [
+            "map",
+            "catch"
+          ]
+        },
+        "day_calm": {
+          "captures": [
+            "campfire_tufts",
+            "closed_room",
+            "torch_brazier_stove"
+          ],
+          "state_reads": [
+            "map",
+            "campfire_tufts"
+          ]
+        },
+        "day_gale": {
+          "captures": [
+            "campfire_tufts",
+            "closed_room",
+            "torch_brazier_stove"
+          ],
+          "state_reads": [
+            "map",
+            "campfire_tufts"
+          ]
+        },
+        "night_calm": {
+          "captures": [
+            "campfire_tufts",
+            "closed_room",
+            "torch_brazier_stove"
+          ],
+          "state_reads": [
+            "map",
+            "campfire_tufts"
+          ]
+        }
+      }
     }
   }
 }

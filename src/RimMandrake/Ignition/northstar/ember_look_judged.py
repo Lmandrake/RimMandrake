@@ -7,7 +7,17 @@ Why a load and not the staging run's own end: on Steve3 (2026-12-15) the map tha
 (jawa/list_things scanned 0, a bridge screen capture drew no campfire, wall, grass or muffalo) while its save held them all,
 and a load of that save listed them again; the judge's room then read COULD NOT LOOK (LOOK-Ignition-live_game-1-d69cb4).
 
-    python.exe src/RimMandrake/Utils/scene.py accept src/RimMandrake/Ignition/northstar/ember_look_judged.py --game <game>
+Phases (EMBER_PHASE, passed to python.exe through WSLENV), each run on the game the last one left, each followed by
+`judge_beside.py capture Ignition --sha <commit> --scene ember_look --state <phase>` (the look's earlier states), the last by
+the look itself:
+  catch       load the save (night, gale, the catch field burning), play until a fresh catch, pause
+  day_calm    set 11:00, the calm wind script, play 600 ticks, pause
+  day_gale    the gale wind script, play 600 ticks, pause
+  night_calm  set 22:00, the calm wind script, play 600 ticks, pause
+  night_gale  the gale wind script, play 600 ticks, pause: the look (no EMBER_PHASE is this phase)
+
+    EMBER_PHASE=<phase> WSLENV=$WSLENV:EMBER_PHASE python.exe src/RimMandrake/Utils/scene.py accept \
+        src/RimMandrake/Ignition/northstar/ember_look_judged.py --game <game>
 """
 import json
 import os
@@ -41,6 +51,11 @@ def wait_for_catch(s, rd):
     return out
 
 
+PHASES = {"day_calm": (11.0, "Calm"), "day_gale": (None, "Gale"), "night_calm": (22.0, "Calm"),
+          "night_gale": (None, "Gale")}
+PHASE_TICKS = 600
+
+
 def main():
     import scene
     game = scene.LAUNCH.get("game") or K.GAME
@@ -51,14 +66,28 @@ def main():
     # no calm profile at open: the standard calm clears with clear=true, which puts out every fire of the save (the catch
     # field's included; a load under it listed no Fire, 2026-12-15). The same calm is held here without the clear, and it
     # stays for the judge's quiet reading after this session (its lease ends by itself; release: jawa/quiet_site release).
-    with scene.open(game, contract=con, needs={"mods": [K.S.MOD], "map": E.SAVE}) as s:
+    phase = os.environ.get("EMBER_PHASE") or "night_gale"
+    if phase != "catch" and phase not in PHASES:
+        raise SystemExit("EMBER_PHASE is catch or one of %s" % ", ".join(PHASES))
+    needs = {"mods": [K.S.MOD]}
+    if phase == "catch":
+        needs["map"] = E.SAVE
+    with scene.open(game, contract=con, needs=needs) as s:
         calm = s.raw("jawa/quiet_site", action="calm", clear=False, minutes=240, weather="Clear")
         print("CALM %s" % str((calm or {}).get("verdict") if isinstance(calm, dict) else calm)[:200], flush=True)
         rd = K.Reader(s)
         rd.origin = (1, 1)          # the station corner of the save (ember_look.py's ORIGIN on Steve1 and Steve3)
-        wait_for_catch(s, rd)
+        if phase == "catch":
+            wait_for_catch(s, rd)
+        else:
+            hour, wind = PHASES[phase]
+            if hour is not None:
+                print("HOUR %s" % E._set_hour(s, hour), flush=True)
+            E._wind(s, rd, "RM_IgnitionFixture_WindScript_" + wind)
+            K.play(s, PHASE_TICKS)
+            E._counts(s, rd, phase)
         s.raw("rimworld/pause_game", pause=True)
-        print("PAUSED for the judge", flush=True)
+        print("PAUSED %s for the judge" % phase, flush=True)
 
 
 if __name__ == "__main__":
