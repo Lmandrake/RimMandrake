@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797353585.6707578,
+ "last_act_at": 1797355391.3299248,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -39,14 +39,6 @@
    "date": "2026-12-13",
    "mod": "Contagion",
    "said": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
-  },
-  "DirectSun": {
-   "act": "ct_001028",
-   "at_pacific": "2026-12-14 11:12:59 AM PST",
-   "control": true,
-   "date": "2026-12-14",
-   "mod": "DirectSun",
-   "said": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
   },
   "ExplosiveKnockback": {
    "act": "ct_001032",
@@ -145,10 +137,10 @@
    "store": true
   }
  },
- "rev": 1121,
+ "rev": 1126,
  "schema": 1,
- "sent_at": 1797353779.5481992,
- "sent_at_utc": "2026-12-15T16:56:19Z",
+ "sent_at": 1797355579.7192497,
+ "sent_at_utc": "2026-12-15T17:26:19Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -940,16 +932,6 @@
    "scope": "mod:Contagion",
    "until": null,
    "why": "undo of my switch-on of 3:41 PM PST 2026-12-13; his word of about 4:32 PM"
-  },
-  {
-   "act": "ct_001028",
-   "at_pacific": "2026-12-14 11:12:59 AM PST",
-   "date": "2026-12-14",
-   "layer": "control",
-   "said": "please stop the mods that are currently just flailing. They need help and are just burning tokens for nothing.",
-   "scope": "mod:DirectSun",
-   "until": null,
-   "why": "stopped (write_now): his order of 11:12 AM PST 2026-12-14: write where you are and end; the mod is off, so no run carries it on until it is switched on"
   },
   {
    "act": "ct_001032",
