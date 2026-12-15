@@ -132,6 +132,18 @@ def t_a_full_list_caller_is_offered_only_the_full_list_game():
 
 
 def t_claim_any_reaches_a_game_of_the_other_machine():
+    for verb in ("claim", "wait"):
+        near, far = world()
+        holder = hold(near, "b")
+        caller = sleeper()
+        r = near.gl(verb, "--any", "--list", "tier", "--for", "tier choice", pid=caller.pid)
+        lock = far.lock(far.a)
+        check(r.returncode == 0 and "Steve1" in r.stdout and lock and lock["identity"]["pid"] == caller.pid
+              and near.lock(near.a) is None, verb + " --any takes Steve1 before ArchBig when ArchSmall is held",
+              (r.stdout, r.stderr, lock, near.lock(near.a)))
+        kill(caller)
+        kill(holder)
+
     near, far = world()
     holders = [hold(near, "a"), hold(near, "b")]
     h = sleeper()

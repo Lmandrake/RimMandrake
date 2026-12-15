@@ -25,6 +25,7 @@ import signal
 import subprocess
 import sys
 import time
+from itertools import groupby
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UTILS = os.path.join(os.path.dirname(HERE), "Utils")
@@ -237,18 +238,16 @@ def attempt(rows, purpose, seat, flyer=False, despite=None, with_owner=None, tid
     gl = _gl()
     here = game_names.machine()
     tried = []
-    far_rows = [r for r in rows if r[1] != here]
-    for row in rows:
-        if row[1] != here:
-            continue
-        a = _local_attempt(gl, row, purpose, seat, flyer, despite, with_owner, tid)
-        tried.append(a)
-        if a["ok"]:
-            return a, tried
-        # a local game that frees later is taken on a later pass; a far one is tried after every local game
-    if far and far_rows:
-        for machine in dict.fromkeys(r[1] for r in far_rows):
-            names = [r[0] for r in far_rows if r[1] == machine]
+    # Keep ArchBig last even on Archmagi, with one ssh call for the intervening tier games.
+    for machine, games in groupby(rows, key=lambda row: row[1]):
+        if machine == here:
+            for row in games:
+                a = _local_attempt(gl, row, purpose, seat, flyer, despite, with_owner, tid)
+                tried.append(a)
+                if a["ok"]:
+                    return a, tried
+        elif far:
+            names = [row[0] for row in games]
             for a in far_claims(machine, names, purpose, seat, ident or driver_lock.my_identity(),
                                 with_owner=with_owner, despite=despite):
                 a = dict(a, machine=machine)
