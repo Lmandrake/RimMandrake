@@ -360,6 +360,14 @@
   "src/RimMandrake/rimflow/job_result.py::_fetch::for attempt in range(3)": {
    "n": 1,
    "why": "git fetch ref-update races with a peer's fetch or push in the same clone; retries a transient ref-lock error and charges no work trial"
+  },
+  "src/RimMandrake/rimflow/said.py::land::for attempt in range(LAND_TRIES * 4)": {
+   "n": 1,
+   "why": "retries one git push of the said record against a moving origin; exhaustion keeps every spool line for the next hook, and no work item, trial or verdict is spent"
+  },
+  "src/RimMandrake/rimflow/said.py::land::attempt >= LAND_TRIES": {
+   "n": 1,
+   "why": "retries one git push of the said record against a moving origin; exhaustion keeps every spool line for the next hook, and no work item, trial or verdict is spent"
   }
  }
 }

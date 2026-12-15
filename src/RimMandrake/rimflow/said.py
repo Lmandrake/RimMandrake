@@ -240,7 +240,7 @@ def _land_once(spool_evs):
         return "landed", tip
     if now_up != up:
         return "race", "origin moved"
-    return "failed", "push refused: %s" % p.stderr.decode("utf-8", "replace").strip()[-400:]
+    return "failed", "push refused: %s" % p.stderr.decode("utf-8", "replace").strip()[-400:]  # cut-ok: the tail of git's refusal shown in one status line
 
 
 @contextlib.contextmanager
@@ -780,8 +780,8 @@ def _direct_open(line):
     said_ = ((r.stdout or "") + (r.stderr or "")).strip()
     m = re.search(r"direct line (\S+) \(mine\)", r.stdout or "")
     if not m:
-        raise SystemExit("said bind: the direct line did not open (exit %d): %s" % (r.returncode, said_[-600:]))
-    return m.group(1), ("" if r.returncode == 0 else "rimflow exit %d: %s" % (r.returncode, said_[-400:]))
+        raise SystemExit("said bind: the direct line did not open (exit %d): %s" % (r.returncode, said_[-600:]))  # cut-ok: the tail of rimflow's output shown in the refusal
+    return m.group(1), ("" if r.returncode == 0 else "rimflow exit %d: %s" % (r.returncode, said_[-400:]))  # cut-ok: the tail of rimflow's output shown beside the binding
 
 
 def cmd_bind(a):
