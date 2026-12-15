@@ -211,7 +211,7 @@ def judge_arms(samples, origin, n):
         # the reference counts by being the reference (PLAY at speed 1 is the game); its own repeatability is reported beside it
         counts = (n >= 1 and bool(valid_refs)) if arm == REFERENCE else (
             n >= 1 and not div and not cnc and len(rows) >= want and len(got) >= n)
-        out[arm] = {"line": line, "counts": counts, "runs": len(got), "self": own, "refused": len(refused),
+        out[arm] = {"line": line, "counts": counts, "diverged": bool(div), "runs": len(got), "self": own, "refused": len(refused),
                     "tps": (min(tps), sum(tps) / len(tps), max(tps)) if tps else None}
     return out
 
@@ -225,6 +225,8 @@ def key(plan_sha, mods, companion, mod_list, arm):
 
 def record(store, k, summary):
     """Write one arm's comparison into the store (a dict). Pure."""
+    if not summary["counts"] and not summary.get("diverged") and store.get(k["id"], {}).get("counts"):
+        return store
     store[k["id"]] = {"key": k["key"], "counts": bool(summary["counts"]), "line": summary["line"]}
     return store
 
@@ -355,6 +357,9 @@ def run_live(plan_path, arms, n, game, out_md, store_path):
             store = json.load(f)
     for arm, j in judged.items():
         record(store, keys[arm], j)
+        if not j["counts"] and store[keys[arm]["id"]]["counts"]:
+            j["line"] += ". The previous comparison still counts"
+            j["counts"] = True
     with open(store_path, "w") as f:
         json.dump(store, f, indent=1, sort_keys=True)
     page = render({"path": os.path.relpath(plan_path, os.path.join(HERE, "..", "..", "..")).replace("\\", "/"), "sha": plan_sha, "game": game,

@@ -288,6 +288,14 @@ class Driver(unittest.TestCase):
         self.assertEqual(s.spoken[0][0], "Ultrafast")
         self.assertIsNone(seen["compared"])
 
+    def test_explicit_speed_matching_the_declaration_is_unmarked(self):
+        import range_live
+        s = self.session()
+        d = range_live.LibraryDriver(s, {}, rehearsal_speed="Ultrafast", declared_speeds=dict(yard="Ultrafast"))
+        seen = self.read(d)
+        self.assertEqual(s.spoken[0][0], "Ultrafast")
+        self.assertIsNone(seen["compared"])
+
     def test_marks_carry_compared_only_for_a_compared_arm(self):
         import scene
         sess = scene.Session.__new__(scene.Session)

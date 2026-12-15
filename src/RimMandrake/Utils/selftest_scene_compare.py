@@ -4,6 +4,7 @@ scene_trace_v1 (design/specs/2026-11-23-bridge-v2/boundary.md §THE TRACE). No g
 
 Planted faults that must turn this red (seen 2026-11-24, recorded on the item): a comparison that ignores taps
 (t_track_or_tap_difference_names_tick_and_value); "could not compare" reported as equal (t_missing_tick_range_is_could_not_compare)."""
+import json
 import os
 import sys
 
@@ -64,6 +65,37 @@ def t_track_or_tap_difference_names_tick_and_value():
     assert c["ref"] is None and "NullReferenceException" in c["arm"], c
     c = SC.compare(trace(taps=[(4, "A")]), trace(taps=[(4, "B")]))
     assert c["verdict"] == SC.DIVERGED and c["tick"] == 4, c
+
+
+def t_act_result_names_tick_and_both_values():
+    arm = trace(run="s2_r1")
+    next(r for r in arm if r["rec"] == "act")["ok"] = False
+    c = SC.compare(trace(), arm)
+    assert c["verdict"] == SC.DIVERGED and c["tick"] == 2 and c["what"] == "event", c
+    assert json.loads(c["ref"]) == {"rec": "act", "name": "hurt", "ok": True}, c
+    assert json.loads(c["arm"]) == {"rec": "act", "name": "hurt", "ok": False}, c
+
+
+def t_valid_comparison_stands_until_a_divergence():
+    key = SC.key("plan1", {}, "c", "l", "step")
+    store = {}
+
+    def rerun(step, n=1):
+        summary = SC.judge_arms([sample(), step], ORIGIN, n)["step"]
+        SC.record(store, key, summary)
+        return summary
+
+    equal = sample("step", trace(run="s2_r1"))
+    assert rerun(equal)["counts"]
+    previous = dict(store[key["id"]])
+    refused = sample("step", failed="lock refused")
+    cut = sample("step", trace(run="s3_r1", end=("cancelled", 3)))
+    for step, n in ((refused, 1), (equal, 2), (cut, 1)):
+        attempt = rerun(step, n)
+        assert not attempt["counts"] and attempt["line"] != previous["line"], attempt
+        assert store[key["id"]] == previous, store
+    rerun(sample("step", trace(run="s4_r1", taps=[(4, "error")])))
+    assert store[key["id"]]["counts"] is False, store
 
 
 def t_wall_time_only_is_no_difference():
@@ -127,6 +159,7 @@ def t_run_whose_rand_was_not_written_back_is_refused():
 
 def main():
     checks = (t_equal_traces_compare_equal, t_track_or_tap_difference_names_tick_and_value, t_wall_time_only_is_no_difference,
+              t_act_result_names_tick_and_both_values, t_valid_comparison_stands_until_a_divergence,
               t_missing_tick_range_is_could_not_compare, t_render_handles_missing_ticks_and_zero_n_never_counts,
               t_replay_is_never_a_sample, t_runs_not_from_one_save_are_refused,
               t_run_whose_rand_was_not_written_back_is_refused)
