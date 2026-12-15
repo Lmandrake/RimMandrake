@@ -167,6 +167,12 @@ STARTERS = {
         "reads": {"owner_hold": "mod_owner_hold.held", "raid_pause": "raid_pause.paused", "pipe_off": "control.blocked",
                   "load_line": "machine_line.loadavg", "account_line": "account_plan.launch_gate"},
         "na": {"game_pause": _CARRIED, "review_pause": _CARRIED, "host_switch": _CARRIED}},
+    "result_form_repair": {
+        "file": "rimflow/result_form_repair.py", "path": ["kick"],
+        "what": "the one resume of a run whose RESULT was faulty in form (its own unit `<unit>-form`, started at the run's finish)",
+        "reads": {"pipe_off": "control.admit"},
+        "na": {"owner_hold": _CARRIED, "raid_pause": _CARRIED, "game_pause": _CARRIED, "review_pause": _CARRIED,
+               "host_switch": _CARRIED, "load_line": _CARRIED, "account_line": _CARRIED}},
     "stop_resume": {
         "file": "rimflow/stop_resume.py", "path": ["kick", "sweep"],
         "what": "the resume of runs that a fleet stop killed (account_actuator's pass kicks it)",
