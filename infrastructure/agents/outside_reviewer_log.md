@@ -15214,3 +15214,11 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED e898d8239 -> 2603b6aa7`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2650 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 2 left of 2742 matched`: `design/specs/2026-11-24-play-vs-step/boundary.md`, `src/RimMandrake/Utils/scene_contracts/run.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+## SCAN_UNREAD_PIPELINE play-vs-step and run contract (2 files)   Tue Dec 15 06:30:24 PST 2026
+- files: design/specs/2026-11-24-play-vs-step/boundary.md, src/RimMandrake/Utils/scene_contracts/run.md
+- result: CLEAN
+- what: Read both pages whole beside `scene_compare.py`, `scene.py`, `scene_core.py`, `scene_speed.py`, `range_live.py`, and `scene-library/boundary.md`. Verified every promise, speed comparison rule, set-aside rule, refusal, and fault claim against code and tests. `boundary_check.py` covers 7 of 7 promises on `play-vs-step/boundary.md`, and `style_door.py` reads `RESULT: GREEN`. `code_review_status.py check` reads `CLEAN` on `scene_compare.py` and `scene.py`. Ran `selftest_scene_compare.py` (10/10), `selftest_scene_speed.py` (29/29), and `selftest_scene_library.py` (22/22 and 70/70): all passed. Marked both files clean at `b7acc633ef` (`RESULT: 0 left of 2742 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
