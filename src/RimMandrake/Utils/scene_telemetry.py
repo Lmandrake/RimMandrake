@@ -286,12 +286,19 @@ class Run(object):
             return {"state": "UNREAD", "why": "no pawn's needs were read in this run (check_needs, or a jawa/pawn_need "
                                               "reply through the bridge client)"}
         rows = [self.needs[k] for k in sorted(self.needs)]
-        read = [r for r in rows if "unread" not in r]
+        unread = []
+        for r in rows:
+            if "unread" in r:
+                unread.append("%s: %s" % (r["pawn"], r["unread"]))
+            elif isinstance(r.get("break"), str) and r["break"].startswith("UNREAD:"):
+                unread.append("%s: %s" % (r["pawn"], r["break"]))
+        read = [r for r in rows if "unread" not in r and not (
+            isinstance(r.get("break"), str) and r["break"].startswith("UNREAD:") and "food_pct" not in r and "food" not in r)]
         return {"state": "READ" if read else "UNREAD", "why": None if read else "every needs read failed",
                 "pawns": rows[:HUNGER_ROWS], "pawns_total": len(rows),  # cut-ok: the first rows and the count; the lists below keep every starving and breaking pawn
                 "starving": [r["pawn"] for r in rows if r.get("starving")],
                 "breaking": [r["pawn"] for r in rows if r.get("breaking")],
-                "unread": ["%s: %s" % (r["pawn"], r["unread"]) for r in rows if "unread" in r]}
+                "unread": unread}
 
     def _print(self, line):
         self.printed += 1

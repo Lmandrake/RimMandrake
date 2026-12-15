@@ -4,10 +4,12 @@
 Each t_<name> is one promise. No game: calls, replies, times, the site journal and Player.log are fed by hand.
     python3 src/RimMandrake/Utils/selftest_scene_telemetry.py
 """
+import atexit
 import contextlib
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 
@@ -15,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 TMP = tempfile.mkdtemp(prefix="scene_telemetry_test_")
+atexit.register(shutil.rmtree, TMP, True)
 os.environ["RM_SITE_WATCH_DIR"] = os.path.join(TMP, "site")
 os.environ["RM_SCENE_TELEMETRY_DIR"] = os.path.join(TMP, "store")
 import scene_telemetry as ST  # noqa: E402
@@ -233,9 +236,11 @@ def t_a_starving_or_breaking_pawn_is_a_site_fault():
     starving = dict(fed, P1=(need_reply(0.0), break_reply(0.6)))
     breaking = dict(fed, P1=(need_reply(0.8), break_reply(0.2)))
     blind = dict(fed, P1=(TimeoutError("timed out after 60 s"), TimeoutError("timed out after 60 s")))
+    break_blind = dict(fed, P1=(need_reply(0.8), {"success": False, "message": "Pawn not spawned"}))
     with contextlib.redirect_stderr(io.StringIO()):
         quiet = a_run(mod_fail=True, pawns=fed)
         cannot = a_run(mod_fail=True, pawns=blind)
+        cannot_break = a_run(mod_fail=True, pawns=break_blind)
     err = io.StringIO()
     with contextlib.redirect_stderr(err):
         hungry = a_run(mod_fail=True, pawns=starving)
@@ -251,6 +256,8 @@ def t_a_starving_or_breaking_pawn_is_a_site_fault():
     assert "HUNGER" in err.getvalue() and "P1 starving" in err.getvalue() and "P1 breaking" in err.getvalue(), err.getvalue()
     r = cannot["reading"]
     assert r["state"] == ST.CANNOT_TELL and any(u.startswith("hunger: P1") for u in r["unread"]), r
+    rb = cannot_break["reading"]
+    assert rb["state"] == ST.CANNOT_TELL and any(u.startswith("hunger: P1") for u in rb["unread"]), rb
     # the funnel's own need replies are read too, and the newest reading of a pawn decides: a starving colonist that the
     # calm fed (site_calm -> bland_world.feed_colonists: a list, then a set whose reply holds the needs after) reads fed
     CLOCK[0] = 5500.0   # before t_the_store_is_bounded's starts (6000+), after t_the_look_finds_the_scene_record's cut (5000)
