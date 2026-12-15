@@ -44,6 +44,12 @@ def owner_cases():
     with patch.dict(os.environ, {}, clear=True), patch.object(D, '_ppid', return_value=1), \
          patch.object(D.os, 'getppid', return_value=88):
         good.append(case('unrecognized launcher retains parent fallback', D.owner_pid() == 88))
+    # an orphan (a waitalive job's process) whose parent is systemd --user: that parent is every detached run's ancestor and
+    # never ends, so a take held by it is read as its own by every other detached run (2026-12-15 02:05, ArchBig)
+    with patch.dict(os.environ, {}, clear=True), patch.object(D, '_ppid', side_effect={555: 292, 292: 1}.get), \
+         patch.object(D, '_comm', side_effect=lambda p: 'systemd' if p == 292 else 'python3'), \
+         patch.object(D.os, 'getppid', return_value=292), patch.object(D.os, 'getpid', return_value=555):
+        good.append(case('an orphan under systemd owns its own take, never systemd', D.owner_pid() == 555))
     return good
 
 

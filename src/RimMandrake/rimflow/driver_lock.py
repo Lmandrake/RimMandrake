@@ -214,7 +214,14 @@ def owner_pid():
             break
         if _comm(p) in ("claude", "codex"):
             return p
-    return os.getppid()
+    parent = os.getppid()
+    # An orphan (a waitalive job runs in its own session) has systemd --user or init for its parent: that process is every
+    # detached run's ancestor and never ends, so a take it held would be read as its own by every other run (ArchBig,
+    # 2026-12-15 02:05). The orphan then owns its take itself; a job that must hold past its own end carries
+    # RM_DRIVER_PID (waitalive.driver_env).
+    if parent <= 1 or _comm(parent) in ("systemd", "init"):
+        return os.getpid()
+    return parent
 
 
 _NT_STARTS = {}     # Windows pid -> its start time, read once per process: a pid's start never changes while we live

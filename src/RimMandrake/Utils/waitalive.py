@@ -294,6 +294,32 @@ def take_env(environ, gl=None):
     return {TAKE_GEN: str(gen), TAKE_GAME: str(g), "WSLENV": ":".join(wsl)}
 
 
+def driver_env(environ, owner=None, comm=None):
+    """-> {RM_DRIVER_PID: the caller's claude or codex process} for the job, or {}. The job runs in its own session, so
+    no claude stands above it and its supervisor's parent becomes systemd --user, every detached run's ancestor: a
+    game_lock.py wait in a job recorded that as its holder, and another detached run read the claim as its own and took
+    the game within the minute (ArchBig, 2026-12-15 02:05). With the caller's driver named, the job's take is the
+    caller's, as when the caller makes it. {} when the caller already names one, or stands under no claude or codex."""
+    if environ.get("RM_DRIVER_PID"):
+        return {}
+    try:
+        if owner is None or comm is None:
+            rimflow = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rimflow")
+            if rimflow not in sys.path:
+                sys.path.insert(0, rimflow)
+            import driver_lock as dl
+            owner, comm = owner or dl.owner_pid, comm or dl._comm
+        pid = owner()
+        if comm(pid) not in ("claude", "codex"):
+            return {}
+    except Exception:  # noqa: BLE001 - a driver that cannot be read is not handed on; the job runs regardless
+        return {}
+    wsl = [x for x in (environ.get("WSLENV") or "").split(":") if x]
+    if "RM_DRIVER_PID" not in wsl:
+        wsl.append("RM_DRIVER_PID")
+    return {"RM_DRIVER_PID": str(pid), "WSLENV": ":".join(wsl)}
+
+
 def start(scope, name, cmd, note):
     """-> the job's folder, started (or the live one it attaches to)."""
     try:
@@ -306,10 +332,13 @@ def start(scope, name, cmd, note):
     except OSError as e:
         raise CouldNotLook("the state folder cannot be written (%s: %s); the command was not started"
                            % (type(e).__name__, e))
+    job_env = dict(os.environ)
+    job_env.update(driver_env(job_env))
+    job_env.update(take_env(job_env))       # each adds its names to the WSLENV the other left
     try:
         r = subprocess.run([sys.executable, os.path.abspath(__file__), "_supervise", d], stdin=subprocess.DEVNULL,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True, timeout=START_S,
-                           env=dict(os.environ, **take_env(os.environ)))
+                           env=job_env)
     except (OSError, subprocess.SubprocessError) as e:
         raise CouldNotLook("the supervisor of %s gave no answer (%s)" % (d, type(e).__name__))
     t = time.time()

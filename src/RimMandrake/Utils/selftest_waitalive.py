@@ -572,6 +572,33 @@ def t_a_job_drives_under_the_callers_take():
     need("TAKE 12 b" in out, "the job ran under the take: %r" % out[-300:])
 
 
+def t_a_job_claims_for_the_callers_driver():
+    """A job runs in its own session, so no claude ancestor stands above it, and its supervisor's parent becomes
+    systemd --user (pid 292 on Archmagi), every detached run's ancestor. A game_lock.py wait in a job recorded that as
+    its holder (2026-12-15 02:05: the claim of RIMMANDRAKE_REPAIR_SHORTEN_AND_CHECK_EVERY_LIVE_TEST_OF_4 was taken over
+    by another detached run within the minute, which read it as its own). The job carries the caller's driver."""
+    need(W.driver_env({}, owner=lambda: 4242, comm=lambda p: "claude") == {"RM_DRIVER_PID": "4242", "WSLENV": "RM_DRIVER_PID"},
+         "a caller under claude hands its driver to the job: %r" % W.driver_env({}, owner=lambda: 4242, comm=lambda p: "claude"))
+    need(W.driver_env({"WSLENV": "A"}, owner=lambda: 7, comm=lambda p: "codex") == {"RM_DRIVER_PID": "7", "WSLENV": "A:RM_DRIVER_PID"},
+         "codex too, WSLENV kept")
+    need(W.driver_env({"RM_DRIVER_PID": "9"}, owner=lambda: 4242, comm=lambda p: "claude") == {},
+         "a caller that already names its driver keeps it")
+    need(W.driver_env({}, owner=lambda: 88, comm=lambda p: "bash") == {}, "a caller under no claude or codex hands on nothing")
+    keep = W.driver_env
+    W.driver_env = lambda environ, owner=None, comm=None: {"RM_DRIVER_PID": "4242"}
+    try:
+        scope = os.path.join(TMP, "driver_scope")
+        d = W.start(scope, "driver", [PY, "-c", "import os; print('DRIVER', os.environ.get('RM_DRIVER_PID'))"], lambda m: None)
+    finally:
+        W.driver_env = keep
+    t = time.time()
+    while time.time() - t < 30 and not os.path.exists(os.path.join(d, "exit.json")):
+        time.sleep(0.05)
+    with open(os.path.join(d, "out"), encoding="utf-8", errors="replace") as f:
+        out = f.read()
+    need("DRIVER 4242" in out, "the job ran under the caller's driver: %r" % out[-300:])
+
+
 def _no_proc_contract():
     need(W.MAX_WAIT_S <= 3300, "MAX_WAIT_S %s" % W.MAX_WAIT_S)
     DH, _ = launch_argv()
@@ -591,7 +618,7 @@ def main():
              t_the_brief_names_the_command, t_a_stop_order_ends_the_wait,
              t_a_reading_that_cannot_be_taken_is_not_silence, t_a_publish_and_a_live_pass_need_no_flag,
              t_the_ignition_pass_two_is_alive, t_a_hung_verdict_names_its_evidence,
-             t_a_job_drives_under_the_callers_take]
+             t_a_job_drives_under_the_callers_take, t_a_job_claims_for_the_callers_driver]
     serial = [t_no_wait_outlives_the_cache, t_the_setting_stands_on_the_experiment,
               t_the_brief_names_the_command]
     if not os.path.exists("/proc/self/stat"):
