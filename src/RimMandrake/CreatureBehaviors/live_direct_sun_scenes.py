@@ -1265,9 +1265,16 @@ if Suite is not None:
                 # advance-for: the bar's own words, 'plays a day' (switches_off_cleanly): six steps of the 60,000 ticks of one game day
                 looked(A.advance, s, 10000)
                 gone = call(s, "jawa/pawn_census", ids=camp["pid"], limit=2)
-                if not gone.get("pawns"):
-                    unmeasured("the held colonist %s was gone %d ticks into the day with every row off; census: %s; last "
-                               "seen at %s" % (camp["pid"], 10000 * (step + 1), json.dumps(gone)[:500], camp.get("cell")))
+                rows = gone.get("pawns") or []
+                # the census still lists a pawn that died: its row says dead true, spawned false
+                if not rows or any(r.get("dead") or r.get("spawned") is False for r in rows):
+                    try:
+                        hurt = json.dumps(call(s, "jawa/pawn_get", pawn=camp["pid"]).get("pawns"))[:700]
+                    except Exception as e:  # noqa: BLE001  the diagnostic must not hide the verdict
+                        hurt = "unreadable: %s" % e
+                    unmeasured("the held colonist %s was gone %d ticks into the day with every row off; census: %s; "
+                               "hediffs: %s; last seen at %s" % (camp["pid"], 10000 * (step + 1), json.dumps(gone)[:500],
+                                                                 hurt, camp.get("cell")))
             post, ev = parts(s, camp)
             errs = log_errors(s, base)
             t._record("every row off: parts %s, errors %d" % (post, len(errs)), ev)

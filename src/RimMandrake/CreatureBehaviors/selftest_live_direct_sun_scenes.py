@@ -1223,6 +1223,31 @@ def reading_at_noon_keeps_the_season():
     assert g.drift_days() < 8, "the scene moved the calendar %d days" % g.drift_days()
 
 
+def a_colonist_the_day_took_is_a_site_that_did_not_hold():
+    """The census still lists a pawn that died (dead true, no longer spawned), so a scene that asked only whether the census
+    held a row read a corpse as present and met 'No pawn matching' at the next set_draft, ten minutes of sim later, as
+    'could not be undrafted' (DirectSun rehearsals 15 to 17, ArchSmall 2026-12-15, the settings scene's day with every row
+    off). The step that reads the colonist says it was gone, with its census row and hediffs, and reads UNMEASURED."""
+    class TakenByTheDay(Fake):
+        def __init__(s): Fake.__init__(s); s.t0 = None
+        def dead(s): return s.t0 is not None and s.clock - s.t0 >= 25000
+        def call(s, tool, **kw):
+            if tool == 'jawa/safe_advance' and s.t0 is None and kw.get('ticks', 0) >= 10000: s.t0 = s.clock
+            if tool == 'jawa/set_draft' and s.dead():
+                return {'success': False, 'message': "No pawn matching '%s'." % kw['pawnId']}
+            r = Fake.call(s, tool, **kw)
+            if tool == 'jawa/pawn_census' and s.dead():
+                for p in r['pawns']: p.update(dead=True, spawned=False)
+            return r
+    chain = dict(M.suite.chains)["scene_settings_each_off"]
+    t = TestContext(TakenByTheDay())
+    with SE._VirtualClock():
+        chain(t)
+    row = {c.name: c for c in t.components}.get("every_row_off_a_day")
+    assert row is not None and row.verdict == "UNMEASURED" and "was gone" in str(row.detail), \
+        "every_row_off_a_day: %s" % str(row and (row.verdict, row.detail))[:400]
+
+
 def a_part_that_cannot_be_read_is_not_a_part_gone():
     """With the open crop at rest (cold, or night) the lee crop cannot be seen to grow slower: 'light' is unread, and a
     row is not said to have taken it (UNMEASURED, the site), where it read FAIL 'changed the shade grid's parts'."""
@@ -1977,7 +2002,7 @@ def main():
                   a_camp_whose_tent_is_lost_is_staged_again_on_another_tile,
                   a_camp_with_no_tent_or_a_strayed_colonist_is_a_site_fault,
                   glow_is_compared_where_no_lamp_shines,
-                  reading_at_noon_keeps_the_season, a_part_that_cannot_be_read_is_not_a_part_gone,
+                  reading_at_noon_keeps_the_season, a_colonist_the_day_took_is_a_site_that_did_not_hold, a_part_that_cannot_be_read_is_not_a_part_gone,
                   a_wait_for_the_shade_grid_covers_a_whole_rebuild,
                   a_dark_season_tile_is_read_in_its_lit_season,
                   crop_scenes_take_a_tile_where_crops_grow,
