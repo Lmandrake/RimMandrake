@@ -79,6 +79,8 @@
 - Do not write a raid into a scene unless the mod's own function is about raiders. A hostile pawn that the scene spawns, holds or orders is not a raid.
 - Run no scene that stages a raid until the tools can hold a raid still. A scene that must stage a raid carries `stages_raid` in the test table. That field says what the scene stages. The bar of that scene stays open until the tools can hold a raid still. Move each part of the bar that one ordered pawn can decide into a cheaper scene.
 
+Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the nightly) for `declared`: `judge_beside.check_scene_contract` refuses a malformed list, and an undeclared interferer makes the run SITE; the section's older lines keep their own checks.
+
 ## The showcase set
 
 - A mod's face is an **ordered list of showcases**. A showcase is a group of scenes from this file that the user judges as the mod's face. In `scenes.json`, write `"showcases"` and `"coverage_rest"` beside `scenes`:

@@ -258,6 +258,8 @@ Most project skills are not registered, so none loads by itself. For other kinds
 - Treat a running testq job as holding its host's guard.
 - No worldgen of any kind.
 
+Enforced by: `src/RimMandrake/Utils/selftest_site_watch.py` (./publish and the nightly) for the quiet reading: a breach in a row's run makes the row SITE whatever the run says; the section's older lines keep their own checks.
+
 ## When you are stuck
 
 - You are stuck when a real attempt did not bring the fix, a check swaps between pass and fail, somebody moves a constant back and forth, the same requirement is refused cycle after cycle, or a mechanic is unspecified. Do not put more effort on the same path. Then change the path.
