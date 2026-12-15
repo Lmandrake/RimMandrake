@@ -15309,3 +15309,12 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-14-queued-game-wait/boundary.md` whole beside `game_wait.py`, `game_lock.py`, `driver_lock.py`, `report_cards.py`, and `other_machine_share.py`. Verified every cited path, command, queue rule, and promise against code and tests. `boundary_check.py` covers 14 of 14 promises and `style_door.py` reads `RESULT: GREEN`. `code_review_status.py check` reads `CLEAN` on `game_wait.py`. Ran `selftest_game_wait.py` (0 failed) and `selftest_game_lock.py` (0 failed). Marked clean at `4b775125fd` (`RESULT: 1 left of 2742 matched`; `art.json` updated on `origin/main`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE judge_calibration art.json (1 file)   Tue Dec 15 08:35:33 PST 2026
+- files: infrastructure/state/judge_calibration/art.json
+- result: CLEAN
+- what: Read `infrastructure/state/judge_calibration/art.json` whole beside `2026-11-30-judge-calibration-folder/boundary.md`, `2026-12-05-art-walk-look-calibration/boundary.md`, and `2026-12-07-keep-judge-authority/boundary.md`. Verified valid JSON, narrowed prompt roots in `brief`, preserved `CALIBRATED` status and hash, and recorded incomplete watch attempt in `last_attempt`. Ran `refusal_contract.py calibrate --no-run`, `selftest_judge_calibration.py`, `selftest_calibration_rows_current.py`, `selftest_refusal_contract.py`, `selftest_art_walk_look_calibration.py`, and `selftest_judge_authority.py`. All five selftests passed. Marked clean at `854b7c5888` (`RESULT: 0 left of 2742 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
