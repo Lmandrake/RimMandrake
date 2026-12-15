@@ -43,6 +43,24 @@ python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENA
   rehearsal). Smaller scenes and `--scene` rehearsals cost less per load; how to design for that:
   `skills/live-acceptance-design/SKILL.md`.
 
+**Put the game on the mod's small list first.** `rehearse` refuses `MOD_NOT_LOADED` when the game runs another list,
+but only after it has made the empty base map (about a minute). Do the whole sequence under one hold,
+`python3 src/RimMandrake/rimflow/game_lock.py run <Game> --for "<why>" -- bash <script>`, because another run takes a
+game in the gap between two calls. The script, in this order:
+
+1. `eval "$(python3 src/RimMandrake/Utils/game_instance.py env <Game>)"` (game a sets nothing; that is correct).
+2. `python3 src/RimMandrake/Utils/game_instance.py stop --instance <letter> --for "<why>"`.
+3. `python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod <Mod> --apply` (and each mod of the small list's `also`).
+   Deploy before the list: `modset_builder.py` refuses `NOT INSTALLED` for a mod that the game's Mods folder lacks.
+4. `python3 src/RimMandrake/Utils/modset_builder.py --tier <tier of small_list.json> --apply`.
+5. `python3 src/RimMandrake/Utils/game_instance.py launch <Game> --wait`.
+6. `python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game> [--scene <scenario>]`.
+
+A Steve1, Steve2 or Steve3 game is driven on SteveDesktop only: from Archmagi the scene library refuses it
+`GAME_HELD`. Run the sequence there (`ssh mandrake@stevedesktop-wsl`), in a run clone that you make under
+`~/rm/runs/clones` (`infrastructure/stevedesktop/RUNBOOK.md`), never in `~/rm/runner` or `~/rm/runner_b`. Publish
+the `range_rehearsal.json` that a production rehearsal writes from that clone.
+
 If rehearsal cannot run, record the reason and rerun command with
 `python3 src/RimMandrake/Utils/range_live.py unrun <Mod> --game <Game> --why "<reason>"`.
 UNRUN never satisfies the saved-range requirement for a visit or PASS live row.
@@ -91,8 +109,10 @@ To debug a new or later scene's instrument, run
 `python3 src/RimMandrake/Utils/range_live.py rehearse MOD --game GAME --scene SCENARIO`.
 Since a44ed666ff (2026-12-14) the diagnostic run builds, stages and saves only the selected scene's maps; before it,
 `--scene` staged every scene and skipped only the other reads, so it cost 35 to 70 minutes on LeaningScrub instead of a
-few. The one-scene staging was not yet run live on 2026-12-14: time your first one. The diagnostic run writes a separate
-map save and `scratch/scene_ranges/MOD/diagnostic.json`.
+few. Measured 2026-12-14 on Steve2: UtilityCreatures `--scene command_yard` took 986 s in all, 815 s of it the scene
+(14 bars read, four null runs clean). The diagnostic run writes a separate map save and `diagnostic.json` in
+`scratch/scene_ranges/MOD/` under the game machine's data root (`rmpaths`; on SteveDesktop
+`/mnt/d/RimTest/data/scratch/scene_ranges/MOD/`), not in the repository.
 `rehearsal.json` and the production save are preserved. A successful diagnostic
 records PARTIAL and does not satisfy saved-range acceptance. Then run the default
 `rehearse MOD --game GAME` to measure all planned scenarios for a current COMPLETE

@@ -209,6 +209,30 @@ def stevedesktop_by_its_lock(tmp, base):
     check(g == "PASS", "Steve1 local: lock holder passes while ledger reads nobody: " + g)
     g = probe(env_a, "FOUNDRY")
     check(g.startswith("REFUSE") and "BENCH" in g, "Steve1 local: another seat refused naming lock holder: " + g)
+    # Steve1 with RM_GAME_INSTANCE unset (`game_instance.py env Steve1` sets nothing: game a is today's game). The list
+    # modset_builder writes is Steve1's, so its gate judges Steve1's lock, never Archmagi's ledger bridge (2026-12-14:
+    # a run holding Steve1 through game_lock.run was refused "holder: nobody" and told to take ArchBig's bridge).
+    env_unset = {k: v for k, v in env_a.items() if k != "RM_GAME_INSTANCE"}
+    utils = os.path.join(root, "Utils")
+
+    def list_gate(env, seat):
+        code = ("import sys; sys.path[:0] = %r; import modset_builder as mb; print('PASS' if mb.bridge_ok(None) else 'REFUSE')"
+                % ([utils, root, HERE],))
+        p = subprocess.run([sys.executable, "-c", code], env=dict(env, RIMFLOW_SEAT=seat), capture_output=True, text=True)
+        return (p.stdout.strip().splitlines() or [p.stderr.strip()[-300:]])[-1]
+    g = list_gate(env_unset, "BENCH")
+    check(g == "PASS", "Steve1 unset instance: the list gate reads Steve1's lock, whose holder passes: " + g)
+    g = list_gate(env_unset, "FOUNDRY")
+    check(g == "REFUSE", "Steve1 unset instance: another seat's list write is refused: " + g)
+    def written_key(env):
+        code = "import sys; sys.path[:0] = %r; from rimflow import model as m; print(repr(m.written_game_bridge_host()))" % ([root, HERE],)
+        p = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True)
+        return (p.stdout.strip() or p.stderr.strip()[-300:])
+    for host, inst, want in (("stevedesktop", None, "'stevedesktop'"), ("archmagi", None, "None"),
+                             ("stevedesktop", "b", "'stevedesktop.b'"), ("archmagi", "b", "'archmagi.b'")):
+        env = dict(env_unset, RM_HOST=host, **({"RM_GAME_INSTANCE": inst} if inst else {}))
+        g = written_key(env)
+        check(g == want, "the written game's key on %s, instance %s: %s (want %s)" % (host, inst or "unset", g, want))
     with open(lock_a) as f:
         cur = json.load(f)
     with open(lock_a, "w") as f:

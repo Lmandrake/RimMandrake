@@ -1394,6 +1394,18 @@ def ambient_bridge_host():
     inst = (os.environ.get("RM_GAME_INSTANCE") or "").strip().lower()
     if not inst:
         return None
+    return _instance_bridge_host(inst)
+
+
+def written_game_bridge_host():
+    """The bridge key of the game whose files this process writes: game_paths follows RM_GAME_INSTANCE, and unset is
+    this machine's game a (Steve1 on SteveDesktop, whose `game_instance.py env` sets nothing). A gate over a write to a
+    game's own files (modset_builder's list) reads this, never ambient_bridge_host: unset there means Archmagi's bridge,
+    so a run holding Steve1 was refused "holder: nobody" and told to take ArchBig's bridge (2026-12-14)."""
+    return _instance_bridge_host((os.environ.get("RM_GAME_INSTANCE") or "").strip().lower() or "a")
+
+
+def _instance_bridge_host(inst):
     machine = (os.environ.get("RM_HOST") or socket.gethostname()).strip().lower()
     if inst == "a":
         # A NAMED game a is this machine's game a: on SteveDesktop that is Steve1, whose lock the test lane honours. Read

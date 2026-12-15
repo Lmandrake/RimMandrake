@@ -1,0 +1,57 @@
+{
+ "source": "SteveDesktop /mnt/d/RimTest/data/waitalive/window/uc_s2b/out (the job's whole output) and /mnt/d/RimTest/data/scratch/scene_ranges/UtilityCreatures/diagnostic.json",
+ "command": "python3 src/RimMandrake/Utils/range_live.py rehearse UtilityCreatures --game Steve2 --scene command_yard",
+ "game": "Steve2",
+ "state": "PARTIAL",
+ "why": "single-scene instrument diagnostic",
+ "rehearsal_speed": "Normal",
+ "fingerprint": "34a7e99f3019b3eec63ebfd290581dda072a544b4036742314ff96b74c9923e3",
+ "loaded_mods": [
+  "brrainz.harmony",
+  "ludeon.rimworld",
+  "ludeon.rimworld.royalty",
+  "ludeon.rimworld.ideology",
+  "ludeon.rimworld.biotech",
+  "ludeon.rimworld.anomaly",
+  "ludeon.rimworld.odyssey",
+  "brrainz.rimbridgeserver",
+  "owlchemist.cherrypicker",
+  "ray1203.simplecamerasetting",
+  "void.charactereditor",
+  "mandrake.rm.flowworks",
+  "mandrake.rm.utilitycreatures"
+ ],
+ "scene": "command_yard",
+ "wall_seconds": 815.5,
+ "whole_job_seconds": 986,
+ "readings": {
+  "inv_two_new_species": "PASS",
+  "two_beasts": "PASS",
+  "inv_training_directs": "PASS",
+  "trained_command": "PASS",
+  "inv_drag_command_one_area": "PASS",
+  "inv_cutter_ordered_cut": "PASS",
+  "clear_trees": "PASS",
+  "inv_digger_ordered_pit": "PASS",
+  "dig_pit": "PASS",
+  "inv_exceptional_at_task": "PASS",
+  "inv_refuse_at_click": "PASS",
+  "refused_at_drag": "PASS",
+  "inv_interrupted_dropped": "PASS",
+  "given_up": "PASS"
+ },
+ "nulls": {
+  "null": "PASS",
+  "null_before_save": "PASS",
+  "null_before_first_scene": "PASS",
+  "null_after_final_load": "PASS"
+ },
+ "null_ticks": {
+  "null": 250,
+  "null_before_save": 250,
+  "null_before_first_scene": 250,
+  "null_after_final_load": 250
+ },
+ "faults": [],
+ "stopped": null
+}

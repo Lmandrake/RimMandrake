@@ -1767,7 +1767,7 @@ def bridge_ok(override):
         print("  (bridge gate skipped: rimflow not importable: %s)" % e)
         return True
     seat = rfmodel.ambient_window_seat()
-    why = rfmodel.bridge_gate(seat, rfmodel.ambient_bridge_host())     # a named game's list: that game's bridge
+    why = rfmodel.bridge_gate(seat, rfmodel.written_game_bridge_host())   # the written list's game: that game's bridge
     if why is None:
         return True
     if override:
