@@ -1,0 +1,2 @@
+A drawing that stamps a caster's own square puts shade on the caster's footprint, which the grid does not shade (it shades only down-sun of the caster): a lit-cell foil must stand outside the footprint of a 3 x 1 mast or 3 x 3 awning, not one cell from its centre (DirectSun drawn-shade scene, ArchSmall 2026-12-15). RM_LongShadeMast is 3 x 1.
+item: RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_VISIT_TWO_RUN_TWO

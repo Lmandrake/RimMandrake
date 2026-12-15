@@ -1,23 +1,22 @@
 {
   "schema": 1,
   "mod": "DirectSun",
-  "fingerprint": "f1cc782029bf68d0e4e011a7acb9e1b6b7e89cf1e4638e936ef6522892f13175",
-  "state": "INCOMPLETE",
-  "at": 1797363944.4702587,
-  "written": 1797366004.2785609,
+  "fingerprint": "83857220e3b4029602094000ab1ed6e5bccefeb34b8d271cd3d5776bf03a3b00",
+  "state": "COMPLETE",
+  "at": 1797372798.739056,
+  "written": 1797374748.8149302,
   "game": "ArchSmall",
   "command": "python3 src/RimMandrake/Utils/range_live.py rehearse DirectSun --game ArchSmall --speed Superfast",
   "rehearsal_speed": "Superfast",
-  "why": "ds_mountain_camp_and_light: missing readings []; unread ['mountain_band_drawn', 'mountain_long_shadow', 'shade_takes_light']; ds_settings_switches: missing readings []; unread ['inv_decoy_tarp', 'inv_mirage', 'inv_settings', 'inv_shade_haze', 'switches_off_cleanly']",
   "fault_list": [],
   "stopped": null,
   "scene_fingerprints": {
-    "ds_mountain_camp_and_light": "f1cc782029bf68d0e4e011a7acb9e1b6b7e89cf1e4638e936ef6522892f13175",
-    "ds_sun_cover_and_casters": "f1cc782029bf68d0e4e011a7acb9e1b6b7e89cf1e4638e936ef6522892f13175",
-    "ds_forest_crowns_and_herds": "f1cc782029bf68d0e4e011a7acb9e1b6b7e89cf1e4638e936ef6522892f13175",
-    "ds_fixed_sun_and_biomes": "f1cc782029bf68d0e4e011a7acb9e1b6b7e89cf1e4638e936ef6522892f13175",
-    "ds_settings_switches": "f1cc782029bf68d0e4e011a7acb9e1b6b7e89cf1e4638e936ef6522892f13175",
-    "ds_drawn_shade": "f1cc782029bf68d0e4e011a7acb9e1b6b7e89cf1e4638e936ef6522892f13175"
+    "ds_mountain_camp_and_light": "83857220e3b4029602094000ab1ed6e5bccefeb34b8d271cd3d5776bf03a3b00",
+    "ds_sun_cover_and_casters": "83857220e3b4029602094000ab1ed6e5bccefeb34b8d271cd3d5776bf03a3b00",
+    "ds_forest_crowns_and_herds": "83857220e3b4029602094000ab1ed6e5bccefeb34b8d271cd3d5776bf03a3b00",
+    "ds_fixed_sun_and_biomes": "83857220e3b4029602094000ab1ed6e5bccefeb34b8d271cd3d5776bf03a3b00",
+    "ds_settings_switches": "83857220e3b4029602094000ab1ed6e5bccefeb34b8d271cd3d5776bf03a3b00",
+    "ds_drawn_shade": "83857220e3b4029602094000ab1ed6e5bccefeb34b8d271cd3d5776bf03a3b00"
   },
   "cast_fixture": {
     "generated": true,
@@ -33,7 +32,7 @@
   "saved": {
     "save": "RM_Range_DirectSun",
     "confirmed": true,
-    "sha256": "b052650d0ee181598014b79427414108ed4caa78ee7f976ac19ff3f09b316cd9",
+    "sha256": "86c7c86e0efda955704f58950cf9014c4c96914217ce552446f87b33c22cecc6",
     "defs": "153c523fba1737522bb4c5c2fa4031dd2566fa232fb244bca6b3c47b2f3c2dcd",
     "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_DirectSun.rws"
   },
@@ -59,7 +58,7 @@
   },
   "scenes": {
     "ds_mountain_camp_and_light": {
-      "wall_seconds": 748.1806571290363,
+      "wall_seconds": 603.1893249349669,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -83,20 +82,20 @@
           "evidence": "{'sc_crops_in_shade': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'crops_low': 'PASS', 'crops_high': 'PASS', 'foil_shade_takes_light_off': 'PASS'}}, 'sc_panels_in_shade': {'value': 'P"
         },
         "mountain_band_drawn": {
-          "value": "UNMEASURED",
-          "evidence": "{'sc_band_takes_heat_and_light': {'value': 'UNMEASURED', 'components': {'start_straddling_camp': 'PASS', 'drawn_heat_and_light_agree': 'PASS', 'foil_mountain_shade_off': 'UNMEASURED: ExpectationFailed"
+          "value": "PASS",
+          "evidence": "{'sc_band_takes_heat_and_light': {'value': 'PASS', 'components': {'start_straddling_camp': 'PASS', 'drawn_heat_and_light_agree': 'PASS', 'foil_mountain_shade_off': 'PASS'}}, 'sc_mountain_band_drawn': "
         },
         "mountain_long_shadow": {
-          "value": "UNMEASURED",
-          "evidence": "{'sc_band_takes_heat_and_light': {'value': 'UNMEASURED', 'components': {'start_straddling_camp': 'PASS', 'drawn_heat_and_light_agree': 'PASS', 'foil_mountain_shade_off': 'UNMEASURED: ExpectationFailed"
+          "value": "PASS",
+          "evidence": "{'sc_band_takes_heat_and_light': {'value': 'PASS', 'components': {'start_straddling_camp': 'PASS', 'drawn_heat_and_light_agree': 'PASS', 'foil_mountain_shade_off': 'PASS'}}, 'sc_mountain_bulk_and_heig"
         },
         "shade_readable": {
           "value": "PASS",
           "evidence": "{'sc_readouts_name_cause': {'value': 'PASS', 'components': {'start_all_causes': 'PASS', 'readouts_and_inspect_lines': 'PASS', 'foil_light_off_clears_crop_line': 'PASS'}}}"
         },
         "shade_takes_light": {
-          "value": "UNMEASURED",
-          "evidence": "{'sc_band_takes_heat_and_light': {'value': 'UNMEASURED', 'components': {'start_straddling_camp': 'PASS', 'drawn_heat_and_light_agree': 'PASS', 'foil_mountain_shade_off': 'UNMEASURED: ExpectationFailed"
+          "value": "PASS",
+          "evidence": "{'sc_band_takes_heat_and_light': {'value': 'PASS', 'components': {'start_straddling_camp': 'PASS', 'drawn_heat_and_light_agree': 'PASS', 'foil_mountain_shade_off': 'PASS'}}, 'sc_crops_in_shade': {'val"
         },
         "whole_camp_under_the_mountain": {
           "value": "PASS",
@@ -105,7 +104,7 @@
       }
     },
     "ds_sun_cover_and_casters": {
-      "wall_seconds": 540.8189360500546,
+      "wall_seconds": 509.972134444979,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -163,7 +162,7 @@
       }
     },
     "ds_forest_crowns_and_herds": {
-      "wall_seconds": 109.72450310504064,
+      "wall_seconds": 130.38300105696544,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -189,7 +188,7 @@
       }
     },
     "ds_fixed_sun_and_biomes": {
-      "wall_seconds": 49.785059377900325,
+      "wall_seconds": 34.21193265391048,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -197,8 +196,8 @@
       },
       "readings": {
         "inv_air_heat": {
-          "value": "FAIL",
-          "evidence": "{'sc_air_heat_not_cooled': {'value': 'FAIL', 'components': {'start_small_list_and_forge': 'PASS', 'air_heat_off_leaves_sun_offset': \"FAIL: ExpectationFailed: the Forge's air heat on and off: the colon"
+          "value": "PASS",
+          "evidence": "{'sc_air_heat_not_cooled': {'value': 'PASS', 'components': {'start_small_list_and_forge': 'PASS', 'air_heat_off_leaves_sun_offset': 'PASS'}}}"
         },
         "inv_fixed_sun": {
           "value": "PASS",
@@ -209,8 +208,8 @@
           "evidence": "{'sc_sun_stands_still': {'value': 'PASS', 'components': {'start_small_list_and_fixed_sun': 'PASS', 'elevation_still_across_a_day': 'PASS'}}}"
         },
         "one_rule_every_map": {
-          "value": "FAIL",
-          "evidence": "{'sc_air_heat_not_cooled': {'value': 'FAIL', 'components': {'start_small_list_and_forge': 'PASS', 'air_heat_off_leaves_sun_offset': \"FAIL: ExpectationFailed: the Forge's air heat on and off: the colon"
+          "value": "PASS",
+          "evidence": "{'sc_air_heat_not_cooled': {'value': 'PASS', 'components': {'start_small_list_and_forge': 'PASS', 'air_heat_off_leaves_sun_offset': 'PASS'}}}"
         },
         "sun_stands_still": {
           "value": "PASS",
@@ -219,7 +218,7 @@
       }
     },
     "ds_settings_switches": {
-      "wall_seconds": 484.3521098959027,
+      "wall_seconds": 545.9592437739484,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -227,29 +226,29 @@
       },
       "readings": {
         "inv_decoy_tarp": {
-          "value": "UNMEASURED",
-          "evidence": "{'sc_settings_each_off': {'value': 'UNMEASURED', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shad"
+          "value": "PASS",
+          "evidence": "{'sc_settings_each_off': {'value': 'PASS', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shadeGridE"
         },
         "inv_mirage": {
-          "value": "UNMEASURED",
-          "evidence": "{'sc_settings_each_off': {'value': 'UNMEASURED', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shad"
+          "value": "PASS",
+          "evidence": "{'sc_settings_each_off': {'value': 'PASS', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shadeGridE"
         },
         "inv_settings": {
-          "value": "UNMEASURED",
-          "evidence": "{'sc_settings_each_off': {'value': 'UNMEASURED', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shad"
+          "value": "PASS",
+          "evidence": "{'sc_settings_each_off': {'value': 'PASS', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shadeGridE"
         },
         "inv_shade_haze": {
-          "value": "UNMEASURED",
-          "evidence": "{'sc_settings_each_off': {'value': 'UNMEASURED', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shad"
+          "value": "PASS",
+          "evidence": "{'sc_settings_each_off': {'value': 'PASS', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shadeGridE"
         },
         "switches_off_cleanly": {
-          "value": "UNMEASURED",
-          "evidence": "{'sc_settings_each_off': {'value': 'UNMEASURED', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shad"
+          "value": "PASS",
+          "evidence": "{'sc_settings_each_off': {'value': 'PASS', 'components': {'start_defaults': 'PASS', 'off_as_shipped_decoy_and_haze': 'PASS', 'stage_camp': 'PASS', 'row_off_sunHeatEnabled': 'PASS', 'row_off_shadeGridE"
         }
       }
     },
     "ds_drawn_shade": {
-      "wall_seconds": 46.164553779992275,
+      "wall_seconds": 46.98592344787903,
       "null_after_load": {
         "state": "PASS",
         "interferers": [],
@@ -257,8 +256,8 @@
       },
       "readings": {
         "drawn_shade_is_real_shade": {
-          "value": "FAIL",
-          "evidence": "{'sc_drawn_shade': {'value': 'FAIL', 'components': {'start_small_list': 'PASS', 'drawn_shade_mid': 'FAIL: ExpectationFailed: mid: drawn shade disagrees with the grid: unmatched (cell, grid, drawn) [];"
+          "value": "PASS",
+          "evidence": "{'sc_drawn_shade': {'value': 'PASS', 'components': {'start_small_list': 'PASS', 'drawn_shade_mid': 'PASS', 'drawn_shade_low': 'PASS', 'foil_drawn_shade_off': 'PASS', 'foil_sun_casts_no_way': 'PASS'}}}"
         }
       }
     }

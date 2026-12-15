@@ -1,20 +1,30 @@
-# DirectSun 0.1.0 in-game acceptance, visit 2 (Steve1)
+# DirectSun 0.1.0 in-game acceptance, visit 2 (ArchSmall)
 
-Driver: detached run RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_VISIT_TWO_RUN_TWO, seat BENCH, game Steve1 (SteveDesktop).
+Driver: detached run RIMMANDRAKE_DRIVE_DIRECTSUN_IN_GAME_VISIT_TWO_RUN_TWO, seat BENCH, game ArchSmall (Archmagi), mod list `mods__mandrake_rm_biomes__mandrake_rm_solarmirrors__mandrake_rut_weathersuite__ray1203_simplecamerasetting__void_charactereditor` (20 mods, md5 b68f79cb, all five expansions). Each row's game build 1.7.5028 rev893. The checks run through the quiet range (`range_live.py visit DirectSun --game ArchSmall --speed Superfast`, six scenes), after a COMPLETE rehearsal at the same inputs.
 
-## Progress
-- 06:35 PST: item claimed, Steve1 bridge taken; road-back item RIMMANDRAKE_SHOW_DIRECTSUN_REPAIRED_SCENES_BOTH_WAYS_LIVE and the range port (RIMMANDRAKE_PORT_DIRECTSUN_SCENES_ONTO_QUIET_RANGE, rehearsal INCOMPLETE) come first; next: game-repair on Steve1.
-- 06:46 PST: Steve1 deployed (game-repair ok), swapped to the DirectSun tier (20 mods, md5 b68f79cb). Two scene repairs written test first (toy world red on parent, green on fix): outcrop placed out of the massif's band (mountain_bulk low), camp herd a kind the open sun heats (whole_camp low_hot). Next: diagnostic rehearsal of ds_mountain_camp_and_light on Steve1 to read the crops' missing slot.
-- 07:08 PST: diagnostic 1 lost its readings: scene_modcheck.RangeBridge.reload re-armed every pin against a scene that disturbs time and temperature ('pins expired during the scene'); fixed test first (selftest_scene_modcheck red 12/13 -> 13/13). waitalive jobs need RM_HOST_GUARD_GAME=a (the lock key), not steve1. Rerunning the diagnostic.
-- 07:48 PST: diagnostic 2 read: mountain_bulk PASS (outcrop fix), readouts PASS, panels PASS; crops UNMEASURED (tent slot: the game sows no plant under a building), camp UNMEASURED (no herd finds a low sun hot), band_drawn foil read the low cells on the pinned map, band_takes foil 1700/1636 (an open-panel lee cell). Four scene repairs written test first (toy red on parent, 92/92 green, 21/21 mutants). Next: full rehearsal on Steve1.
-- 08:22 PST: full rehearsal 1 (after a foreign EnvironmentalHazards deploy forced a redeploy): camp scene 5 of 7 PASS (band_drawn, bulk, readouts, panels, band_takes), camp low+mid incl. herd dash PASS; crops lamp unlit (16 vs 40), camp upper tile band 3 cells. Both repaired test first. Running diagnostics of the 4 other scenes.
-- 09:21 PST: diagnostics of the 4 other scenes: forest (crowns, animals_dash), fixed sun (stands_still, air_heat), sun_by_height, sand_glare, lee_of_solids PASS; creature_lee UNMEASURED (walk_trace drafted an animal: repaired test first); FAIL readings left for the visit to class: cover low (tent colonist = open), colonist path 0 % shade, settings shadeTakesLight row. Running the full rehearsal.
-- 11:42 PST: full rehearsal 6 INCOMPLETE: crops devilstrand never sown (additive set_plants on the rice cell; fixed, clearFirst on its own cells, toy red→green), camp low 'colonist offsets unreadable' (message now carries readings); lamp twin in open sun replaces the lamp-vs-open comparison (toy red→green). Next: diagnostic ds_mountain_camp_and_light, then full rehearsal 7.
-- 12:03 PST: diagnostic camp 5 lost to a calm-arm refusal right after the camp's reload ('TPS lifecycle has not entered this game'); range_live arm_calm now waits on that refusal (bounded, test red→green). Rerunning the diagnostic.
-- 12:35 PST: diagnostic camp 7: crops low PASS (lamp twin + clearFirst), crops high UNMEASURED 'no mountain band cell' (SCENE: the mod's mountain throws no band under the high sun; band row now low-tile only), camp low open colonist in another caster's lee (SCENE: open cell now read as open sun). Toy red→green for both. Full rehearsal 7 next.
-- 13:08 PST: rehearsal 7 stopped at camp low 'camp rice missing' (SCENE: the open cell left the arena's soil; now kept on the arena and clear of the layout, toy red→green); readouts read FAIL moving->'' once (passed 4 times before; to class at the visit). Full rehearsal 8 started.
-- 13:35 PST: rehearsal 8: all camp_and_light bars PASS except camp low 'open rice does not grow (0 %)'; message now carries the crop's inspect lines and glow; diagnostic camp 8 running.
-- 13:57 PST: diag camp 8 lost again to 'TPS lifecycle has not entered this game' (a calm_profile call after the camp's reload); range_live.call now waits that refusal out for every call (test red→green). Diag camp 9.
-- 14:15 PST: diag camp 10: SITE 'quiet profile expired during the scene' after the camp reload. RangeBridge.reload now waits for the game to be entered (gated probe) before it re-arms (test red→green). Diag camp 11.
-- 14:32 PST: diag camp 11 SITE again (quiet profile expired); instrumented the reload and the expiry; diag camp 12.
-- 14:58 PST: diag camp 12: reloads now entered and clean; camp low open rice 'needs light level 51%' at local hour 10 (SCENE: light scenes now read at local noon, toy red→green). Full rehearsal 9 started.
+## What ran
+
+- Earlier on Steve1 and ArchBig (rehearsals 1 to 13, 2026-12-12 to 14): the range's scene and harness faults were found and repaired scene by scene, test first (the notes of the item hold each one). ArchBig was taken by the Ignition night run, so the work moved to ArchSmall.
+- Rehearsal 13 on ArchSmall read COMPLETE, 0 faults; the range fingerprint was stale at once (other runs changed the telemetry and the bridge client while it ran), so rehearsal 14 read COMPLETE and the visit followed (mod build bb1b9dba9b).
+- Visit pass 1 (bb1b9dba9b): 17 of 19 checks PASS. Two FAIL, both classed HARNESS and repaired the same sitting, test first:
+  - `sc_mountain_band_drawn`, `foil_drawn_shadows_off`: 3 cells stayed drawn with `renderedCrownShadows` off. Cause: the drawn layer has carried the real shade's lee cells since e8215e2d03, so the foil read lee cells as the band. The toy world reproduced "drawn cells 3" on the parent foil (red); the repaired foil reads the band's own count (`bandDrawn` 0) and puts the real shade's row off beside it (green).
+  - `sc_air_heat_not_cooled`: the colonist in shade felt -0.04 C when the air fell 15 C. Cause (read with the diagnostic added for it): the shade tent makes a room; the tent cell stood at 36.2 C beside an outdoor 21.2 C, and the room follows the air hundreds of ticks late. The toy world's Forge got `room_lag` (parent red: fall 0.00 C, tent cell 45 beside 30; green on the fix: the row polls the cell until it follows the air, UNMEASURED if it never does).
+- The owner-directed rework of the drawn real shade (7308c81534, 4223773b01: each caster's swept footprint) landed after pass 1. `rerun_relation.py --mod DirectSun` touched all 19 checks, so `build_state.md` was read again to 4223773b01 (the live gate refused two symbols that no longer exist; `mod_built.py check` reads BUILT), the game was redeployed (game-repair) and the range was rehearsed again.
+- Rehearsals 15 to 17 on the new build found three more scene faults, each repaired test first: `scene_drawn_shade` mid read "lit cell drawn" at the cell one up-sun of the mast's centre (RM_LongShadeMast is 3 x 1, so that cell is its own footprint: `FOOT_HALF` names the mast); the band foil's empty read and the settings day's lost colonist did not repeat after diagnostics were added (the settings day now reads the census row, dead or not spawned, and the hediffs, and says UNMEASURED with them). Rehearsal 18 read COMPLETE.
+- Visit pass 2 (1a7f384038, the build of the new drawing): 19 of 19 checks PASS; rows.jsonl holds one PASS row per check with the build identity (`build_match.py identity`), evidence `evidence/range_visit3_20261215.json`. The first pass's rows (17 PASS, 2 FAIL) stay above them; the newest row of each check counts.
+- Landed: 99dd359e57, 1e93353205, f1bc679d82, 1a7f384038 (scene and selftest code; fresh_reader said "No paths need a fresh read"), 48f3169dd2 (build_state.md).
+
+## Owed cases
+
+- Owed from the blind challenge: none on record. Owed from the road back: none on record (`unrun.jsonl`).
+- Red-seen records for the live deciders of `live_direct_sun_scenes.py` and `live_direct_sun_angle.py` (each needs a planted mod fault, a DLL build and a live run; visit 1 left it owed too). The toy world's planted faults (`selftest_live_direct_sun_scenes.py`, every one CAUGHT) are the offline proof; no `red-seen` row was written for the sc_ checks.
+- The labelled walk savegame for his walk is not built: DirectSun has no walk script and no `walk_stage.json`, the six range bays are staged on throwaway scene maps (not a dense labelled map), and the mod's drawing was reworked while this run stood. It is a separate build (stations for the 19 checks, signs, START and AFTER twins, a fresh judge's look). Until it exists, `savegame` reads none and the exit is not met.
+- Strange things: none seen outside the bars (`strange.jsonl` is empty).
+
+## Exit
+```
+ingame_rows: {sc_sun_by_height: pass, sc_sun_stands_still: pass, sc_cover_at_two_heights: pass, sc_lee_of_solids: pass, sc_creature_lee_moves: pass, sc_crown_disc_and_felling: pass, sc_mountain_bulk_and_height: pass, sc_mountain_band_drawn: pass, sc_crops_in_shade: pass, sc_panels_in_shade: pass, sc_readouts_name_cause: pass, sc_animals_dash: pass, sc_colonist_shade_path: pass, sc_sand_glare: pass, sc_air_heat_not_cooled: pass, sc_settings_each_off: pass, sc_whole_mountain_camp: pass, sc_band_takes_heat_and_light: pass, sc_drawn_shade: pass}
+strange_open: 0
+savegame: none (owed: the labelled walk save is not built)
+exit_met: false
+```
