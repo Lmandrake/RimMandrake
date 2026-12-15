@@ -175,10 +175,15 @@ class SavedFamilyHooks:
      x,z,w,h=guard.live.contract['captures'][name];r=cal.k/ppc
      max_h=max(1,math.floor(cal.tall*r)-2*play_zoom.MARGIN_CELLS) if cal.tall else h
      max_w=max(1,math.floor(cal.wide*r)-2*play_zoom.MARGIN_CELLS) if cal.wide else w
-     grid=[[play_zoom._one(guard.live,cal,(bx,bz,bw,bh),ppc,filename+'_b'+str(i)+'c'+str(j),L.LookFault)['path'] for j,(bx,bw) in enumerate(play_zoom.bands(x,w,max_w))] for i,(bz,bh) in enumerate(play_zoom.bands(z,h,max_h))]
+     # the player's screenshot mode hides the panels for the shot and closes no window of the original state; the
+     # panels were stamped into every tile and covered the subject (LeaningScrub walk judge, 2026-12-15)
+     was=bool((guard.live.call('jawa/screenshot_mode') or {}).get('activeAfter'))   # live reply: activeBefore, activeAfter (Steve3, 2026-12-15)
+     guard.live.call('jawa/screenshot_mode',enabled=True)
+     try:grid=[[play_zoom._one(guard.live,cal,(bx,bz,bw,bh),ppc,filename+'_b'+str(i)+'c'+str(j),L.LookFault)['path'] for j,(bx,bw) in enumerate(play_zoom.bands(x,w,max_w))] for i,(bz,bh) in enumerate(play_zoom.bands(z,h,max_h))]
+     finally:guard.live.call('jawa/screenshot_mode',enabled=was)
      made=grid[0][0] if len(grid)==1 and len(grid[0])==1 else play_zoom.stitch(list(reversed(grid)),str(Path(guard.live.folder)/(filename+'_stitched.png')))
     target=Path(guard.live.folder)/(name+'_'+str(len(guard.live.commands))+'.png');shutil.copyfile(L.J.game_path_here(str(made)),target);return dict(path=str(target))
-  guard.live.take_capture=take;guard.live.binding['contract']['native_camera']=dict(rootSize=root,measured_ppc=ppc,camera=camera,mode='original_ui_full_screen' if self.ui_mode else 'world_rect_measured_scale',clear_ui=False)
+  guard.live.take_capture=take;guard.live.binding['contract']['native_camera']=dict(rootSize=root,measured_ppc=ppc,camera=camera,mode='original_ui_full_screen' if self.ui_mode else 'world_rect_measured_scale',clear_ui=False,screenshot_mode=not self.ui_mode)
  def checkpoint(self,why):
   try:current=self.snapshot() if self.original else None
   except BaseException as failure:current=dict(unread=str(failure))

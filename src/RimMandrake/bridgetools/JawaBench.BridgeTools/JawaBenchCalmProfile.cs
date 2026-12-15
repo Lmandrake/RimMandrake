@@ -43,8 +43,13 @@ namespace JawaBench.BridgeTools
         private static bool _explicitScope;
         private static string _weatherWant;
         private static readonly HashSet<GameCondition> WeatherLocks = new HashSet<GameCondition>();
+        // A condition saved while the calm was armed comes back from a load as a new object; its saved uniqueID is how the
+        // calm knows it (Steve3 2026-12-15: after a load, map 0 held the saved WeatherController, read as a SITE breach,
+        // beside the one the re-arm made).
+        private static readonly HashSet<int> WeatherLockIds = new HashSet<int>();
         internal static bool OwnsWeather(GameCondition condition) =>
-            S.Armed && !S.L.Expired(Now) && WeatherLocks.Contains(condition);
+            S.Armed && !S.L.Expired(Now) && condition != null &&
+            (WeatherLocks.Contains(condition) || WeatherLockIds.Contains(condition.uniqueID));
         internal static string RearmPolicy;
         private static bool _weatherOff;
 
@@ -228,11 +233,17 @@ namespace JawaBench.BridgeTools
             if (want == null) return P.Applied.Fail("no WeatherDef '" + weather + "'");
             var def = DefDatabase<GameConditionDef>.GetNamedSilentFail("WeatherController");
             if (def == null) return P.Applied.Fail("no GameConditionDef WeatherController");
-            var cond = GameConditionMaker.MakeConditionPermanent(def) as GameCondition_ForceWeather;
-            if (cond == null) return P.Applied.Fail("WeatherController is not a GameCondition_ForceWeather");
-            cond.weather = want;
-            cond.suppressEndMessage = true;
-            map.gameConditionManager.RegisterCondition(cond);
+            // the re-arm after a load adopts the calm's own saved condition instead of making a second one
+            var cond = map.gameConditionManager.ActiveConditions.OfType<GameCondition_ForceWeather>()
+                .FirstOrDefault(c => WeatherLockIds.Contains(c.uniqueID) && c.weather == want);
+            if (cond == null)
+            {
+                cond = GameConditionMaker.MakeConditionPermanent(def) as GameCondition_ForceWeather;
+                if (cond == null) return P.Applied.Fail("WeatherController is not a GameCondition_ForceWeather");
+                cond.weather = want;
+                cond.suppressEndMessage = true;
+                map.gameConditionManager.RegisterCondition(cond);
+            }
             cond.weather = want;                                   // Init() fills it only when it is null
             map.weatherManager.TransitionTo(want);
             map.weatherManager.TransitionTo(want);                 // lastWeather too: the rain rate is right now
@@ -240,9 +251,11 @@ namespace JawaBench.BridgeTools
             bool Live() => cond.gameConditionManager != null && Current.Game != null && Find.Maps.Contains(cond.gameConditionManager.ownerMap) &&
                            cond.gameConditionManager.ActiveConditions.Contains(cond);
             WeatherLocks.Add(cond);
+            WeatherLockIds.Add(cond.uniqueID);
             r.Add(P.Weather, P.PutBack, "no forced weather of ours", () =>
                   {
                       WeatherLocks.Remove(cond);
+                      WeatherLockIds.Remove(cond.uniqueID);
                       if (Live()) { cond.suppressEndMessage = true; cond.End(); }
                       return null;
                   },

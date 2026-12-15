@@ -192,19 +192,28 @@ class Hooks(unittest.TestCase):
   for ui in (False,True):
    with fixture() as (s,h):
     with h:
-     h.ui_mode=ui;native=h.snapshot();png=s.folder/'native_capture.png';png.write_bytes(b'actual-fixture-capture-bytes');calls=[]
+     h.ui_mode=ui;native=h.snapshot();png=s.folder/'native_capture.png';png.write_bytes(b'actual-fixture-capture-bytes');calls=[];modes=[]
      class Live:
       def __init__(self):self.folder=s.folder/'pictures';self.folder.mkdir();self.commands=[];self.contract={'captures':{'original_scene':[10,10,24,24]}};self.binding={'contract':{}}
       @contextlib.contextmanager
       def station(self,name):yield
       def call(self,tool,**kw):
-       calls.append(tool);self.commands.append(tool)
+       calls.append(tool);self.commands.append(tool);modes.append((tool,kw.get('enabled')))
+       if tool=='jawa/screenshot_mode':return dict(success=True,activeBefore=False,activeAfter=bool(kw.get('enabled')) if 'enabled' in kw else False)
        return dict(success=True,path=str(png),fullyVisible=True,clipRect=dict(width=kw.get('width',1)*10,height=kw.get('height',1)*10),requestedRect=dict(width=kw.get('width',1),height=kw.get('height',1)),appliedRootSize=24,cameraDuringCapture=dict(rootSize=24,viewRect=dict(width=50,height=50)))
      live=Live();guard=SimpleNamespace(live=live)
      original_call=h.call
      def call(tool,**kw):return dict(success=True,rootSize=24) if tool=='rimworld/get_camera_state' else live.call(tool,**kw)
      h.call=call;REAL_CAMERA(h,guard,'Actor1',native);made=live.take_capture('original_scene');h.call=original_call
      self.assertEqual(Path(made['path']).read_bytes(),png.read_bytes());self.assertNotIn('jawa/clear_ui',calls);self.assertNotIn('rimworld/close_window',calls)
+     # a world capture hides the panels with the player's screenshot mode (no window closes) and puts the mode back:
+     # panels stamped into every tile covered the subject (LeaningScrub walk judge, 2026-12-15)
+     sets=[e for t,e in modes if t=='jawa/screenshot_mode' and e is not None];shots=[i for i,(t,e) in enumerate(modes) if t=='rimworld/screenshot_cell_rect']
+     if ui:self.assertEqual(sets,[])
+     else:
+      on=[i for i,(t,e) in enumerate(modes) if t=='jawa/screenshot_mode' and e is True];off=[i for i,(t,e) in enumerate(modes) if t=='jawa/screenshot_mode' and e is False]
+      self.assertTrue(on and off and on[0]<shots[-1]<off[-1],modes)
+      self.assertEqual(sets[-1],False)
      self.assertEqual('rimworld/take_screenshot' in calls,ui);self.assertEqual(live.binding['contract']['native_camera']['mode'],'original_ui_full_screen' if ui else 'world_rect_measured_scale')
 
  def test_flight_refusal_precedes_actual_clock_without_a_visual_acceptance(self):

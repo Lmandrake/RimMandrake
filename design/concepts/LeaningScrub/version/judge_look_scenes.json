@@ -1532,14 +1532,7 @@
         "numerical_only": false,
         "originals": "native census plus retained manifest paths",
         "schema": 1
-      },
-      "declared": [
-        {
-          "kind": "condition",
-          "def": "WeatherController",
-          "why": "the scene disturbs weather and wind on its expedition maps (range.json disturbs) and forces its own gale weather through the vanilla weather controller condition"
-        }
-      ]
+      }
     },
     "saved_family_loaded_colony": {
       "bars": [
