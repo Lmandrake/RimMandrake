@@ -199,7 +199,7 @@ namespace RimMandrake.GimmeSomeSlack
                 foreach (IntVec3 adj in GenAdj.CellsAdjacentCardinal(th))
                     if (world.IsConduit(C(adj)) && !touching.Contains(C(adj))) touching.Add(C(adj));
                 m.Hookups.AddRange(HookupPick.PickCarrier(world, touching, ref conduitRuns));
-                ArtInsets(th.def, m);
+                ArtInsets(th, m);
                 SetWallHome(th, m);   // GPT source read 2026-10-06 A17: a wall-hung transmitter (the bracket) ends under its wall too
                 // a standing pole or mast takes its floor cord under its foot (owner, sitting 2026-11-08: "Items should connect to the bottom of a power pole")
                 if (!m.HasHome && Aerial.CompAerialAnchor.Of(th) != null && !(th.def.building?.isAttachment ?? false)) m.Foot = true;
@@ -230,7 +230,7 @@ namespace RimMandrake.GimmeSomeSlack
                 var m = new MachineInfo { Id = "c" + th.thingIDNumber, Kind = KindOf(c, false) };
                 CellRect r = th.OccupiedRect();
                 m.X0 = r.minX; m.Z0 = r.minZ; m.W = r.Width; m.H = r.Height;
-                ArtInsets(th.def, m);
+                ArtInsets(th, m);
                 SetWallHome(th, m);
                 PowerNet cnet = c.PowerNet;
                 Cell? parentCell = how == HookupDraw.ConduitCell ? C(pt.Position) : (Cell?)null;
@@ -343,7 +343,7 @@ namespace RimMandrake.GimmeSomeSlack
                     var m = new MachineInfo { Id = "r" + th.thingIDNumber, Kind = MachineKind.Consumer };
                     CellRect r = th.OccupiedRect();
                     m.X0 = r.minX; m.Z0 = r.minZ; m.W = r.Width; m.H = r.Height;
-                    ArtInsets(th.def, m);
+                    ArtInsets(th, m);
                     SetWallHome(th, m);
                     List<Cell> near = HookupPick.PickRuin(world, m);
                     if (near == null) continue;
@@ -434,26 +434,6 @@ namespace RimMandrake.GimmeSomeSlack
         public static readonly System.Collections.Generic.Dictionary<string, float[]> InsetsSNEW =
             new System.Collections.Generic.Dictionary<string, float[]> { { "SolarGenerator", new[] { 0.40f, 0f, 0f, 0f } } };
 
-        // Owner 2026-11-08: under to the base centre, 0.25 cell south of the
-        // footprint centroid. Exact names exclude wall lamps, SunLamp and ruins.
-        private static readonly Dictionary<string, double> BaseOffsets =
-            new Dictionary<string, double>(StringComparer.Ordinal)
-            {
-                { "StandingLamp", -0.25 },
-                { "StandingLampColored", -0.25 },
-                { "Morbid_StandingLamp", -0.25 },
-                { "Rustic_StandingLamp", -0.25 },
-                { "Spikecore_StandingLamp", -0.25 },
-                { "Techist_StandingLamp", -0.25 },
-                { "Totemic_StandingLamp", -0.25 },
-                { "TorchLamp", -0.25 },
-                { "Morbid_TorchLamp", -0.25 },
-                { "Rustic_TorchLamp", -0.25 },
-                { "Spikecore_TorchLamp", -0.25 },
-                { "Totemic_TorchLamp", -0.25 },
-                { "BuildTorchLamp", -0.25 }
-            };
-
         private static MachineInfo ParentMachine(CompPower c, Dictionary<Thing, MachineInfo> transmitters,
             Dictionary<string, MachineInfo> machines)
         {
@@ -465,22 +445,26 @@ namespace RimMandrake.GimmeSomeSlack
             m = new MachineInfo { Id = (transmitter ? "t" : "c") + suffix, Kind = KindOf(c, transmitter) };
             CellRect r = th.OccupiedRect();
             m.X0 = r.minX; m.Z0 = r.minZ; m.W = r.Width; m.H = r.Height;
-            ArtInsets(th.def, m);
+            ArtInsets(th, m);
             SetWallHome(th, m);
             if (!m.HasHome && Aerial.CompAerialAnchor.Of(th) != null && !(th.def.building?.isAttachment ?? false)) m.Foot = true;
             machines[m.Id] = m;
             return m;
         }
 
-        private static void ArtInsets(ThingDef d, MachineInfo m)
+        /// <summary>The art insets and the base offset of a machine. A one-cell floor building whose drawn art stands on a base
+        /// (a standing lamp of any look: a thin stem on a plate) takes its cord end at the middle of that base, measured from
+        /// the picture it draws now (ArtFootRegistry, Core/ArtFoot.cs; owner 2026-11-08 "under to the base centre", and his
+        /// sitting of 2026-12-14: "Power cord goes RIGHT into a lamp midsection rather than underneath its base as intended").</summary>
+        private static void ArtInsets(Thing th, MachineInfo m)
         {
+            ThingDef d = th?.def;
             m.DefName = d == null ? null : d.defName;
             m.BaseDz = 0;
             if (d == null) return;
             if (m.W == 1 && m.H == 1 && !m.HasHome && !m.Foot
-                && !(d.building != null && d.building.isAttachment)
-                && BaseOffsets.TryGetValue(d.defName, out double dz))
-                m.BaseDz = dz;
+                && !(d.building != null && d.building.isAttachment))
+                m.BaseDz = ArtFoot.FloorEndDz(ArtFootRegistry.For(th), d.defName);
             if (InsetsSNEW.TryGetValue(d.defName, out float[] v))
             {
                 m.InsetS = v[0]; m.InsetN = v[1]; m.InsetE = v[2]; m.InsetW = v[3];

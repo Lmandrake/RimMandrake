@@ -1004,7 +1004,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 }
                 if (bestDist <= 2) return best.ToVector3Shifted();
             }
-            return d.TrueCenter();
+            Vector3 home = d.TrueCenter();
+            // a one-cell floor building whose art stands on a base (a standing lamp): the drop ends under the middle of that
+            // base, as its floor cord does (Core/ArtFoot.cs). At the centre it ended on the lamp's stem (his sitting of
+            // 2026-12-14, 11:18 PM PST: "Power cord goes RIGHT into a lamp midsection rather than underneath its base as intended")
+            if (r.Area == 1 && CompAerialAnchor.Of(d) == null)
+                home.z += (float)ArtFoot.DropEndDz(ArtFootRegistry.For(d));
+            return home;
         }
 
         /// <summary>A walkability signature of the ground a drop from the mast at <paramref name="home"/> to <paramref name="dev"/> can lie on.</summary>

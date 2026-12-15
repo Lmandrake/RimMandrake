@@ -33,6 +33,43 @@ namespace RimMandrake.GimmeSomeSlack
         /// <summary>The current command finished an owed build before it read (census "settledForRead").</summary>
         private static bool readSettled;
 
+        // Main-thread bridge fixture. Capture only during this battery's synchronous DrawAt call.
+        private static GenDraw.FillableBarRequest? capturedBar;
+        private static void CaptureBar(GenDraw.FillableBarRequest __0)
+        {
+            if (capturedBar.HasValue) throw new InvalidOperationException("Multiple bars in the Scrapper draw");
+            capturedBar = __0;
+        }
+
+        /// <summary>jawa/static_call ScrapperArt lampID|northBatteryID. Pass its result to
+        /// selftest_gimmesomeslack.py --no-export --scrapper-live to judge against the shipped PNGs.</summary>
+        public static string ScrapperArt(Thing lamp, Building_Battery battery)
+        {
+            if (lamp.def.defName != "StandingLamp" || lamp.Graphic.path != DefDatabase<ThingStyleDef>.GetNamed("StandingLamp_Scrapper").graphicData.texPath
+                || battery.Rotation != Rot4.North || battery.Graphic.path != DefDatabase<ThingStyleDef>.GetNamed("Battery_Scrapper").graphicData.texPath)
+                throw new ArgumentException("Expected a Scrapper standing lamp and a north-facing Scrapper battery");
+
+            float dropDz = Aerial.RM_MapComponent_Aerial.DeviceHome(lamp, battery.Position).z - lamp.TrueCenter().z;
+            var origin = battery.DrawPos;
+            var harmony = new Harmony("RimMandrake.GimmeSomeSlack.ScrapperArt");
+            MethodInfo target = AccessTools.Method(typeof(GenDraw), nameof(GenDraw.DrawFillableBar));
+            MethodInfo prefix = AccessTools.Method(typeof(GimmeSomeSlackProbe), nameof(CaptureBar));
+            try
+            {
+                harmony.Patch(target, prefix: new HarmonyMethod(prefix));
+                AccessTools.Method(typeof(Building_Battery), "DrawAt").Invoke(battery, new object[] { origin, false });
+                var r = capturedBar ?? throw new InvalidOperationException("No battery bar reached GenDraw");
+                if (r.preRotationOffset != UnityEngine.Vector2.zero)
+                    throw new InvalidOperationException("Unexpected battery bar pre-rotation offset");
+                return FormattableString.Invariant($"{{\"dropDz\":{dropDz},\"dx\":{r.center.x - origin.x},\"dz\":{r.center.z - origin.z},\"length\":{r.size.x},\"thickness\":{r.size.y},\"margin\":{r.margin},\"vertical\":{(r.rotation.IsHorizontal ? "true" : "false")}}}");
+            }
+            finally
+            {
+                capturedBar = null;
+                harmony.Unpatch(target, prefix);
+            }
+        }
+
         public static void Service(Map map, RM_MapComponent_CordGraph comp)
         {
             if (string.IsNullOrEmpty(request) || Find.CurrentMap != map) return;
