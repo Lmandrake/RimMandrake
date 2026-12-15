@@ -475,6 +475,24 @@ class KeeperCheck(unittest.TestCase):
         with self.assertRaises(K.CallError):
             K.lacking_mods(Drv(['ludeon.rimworld']), os.path.join(self.dir, 'missing.rws'))
 
+    def test_live_check_refuses_a_missing_mod_before_loading(self):
+        import game_lock
+        import sitting_step
+        path = self.put(KEEPER, save([GREEN_ROOM, a_map(1, 120, (50, 50), SCENE_MAP)]).replace(
+            '</modIds>', '<li>mandrake.rm.fake</li></modIds>'))
+        driver = Mock()
+        driver.claim.return_value = (True, '')
+        driver.saves_dir.return_value = self.dir
+        driver.call.return_value = {'packageIds': ['ludeon.rimworld']}
+        with patch.object(K, 'keepers', return_value=([(KEEPER, 'Fake1', path)], [])), \
+                patch.object(K, 'read_contracts', return_value={'scenes': {'lamp': CONTRACT}}), \
+                patch.object(sitting_step, 'RealDriver', return_value=driver), patch.object(game_lock, 'release'), \
+                patch('sys.stdout', new_callable=io.StringIO) as out:
+            status = K.main(['check', 'Fake', '--live', '--game', 'Fake1'])
+        self.assertNotIn('rimworld/load_game_ready', [call.args[0] for call in driver.call.call_args_list])
+        self.assertEqual(status, 2)
+        self.assertRegex(out.getvalue(), r'COULD NOT LOOK\s+' + KEEPER + r'.*mandrake\.rm\.fake')
+
     def test_line_has_one_line_per_save(self):
         v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)]))
         self.assertNotIn('\n', K.line('SITTING_Fake_1_yard_lamp', v))
@@ -614,7 +632,8 @@ GROUPS = {
               'test_a_declared_hostile_is_no_interferer', 'test_the_storyteller_switch_is_the_sessions_not_the_saves',
               'test_empty_and_dirty_together_answer_empty_and_name_both'),
     'live': ('test_live_reading_is_judged_by_the_same_decider', 'test_live_reading_with_an_unread_census_could_not_look',
-             'test_lacking_mods_lists_missing_and_raises_when_unread'),
+             'test_lacking_mods_lists_missing_and_raises_when_unread',
+             'test_live_check_refuses_a_missing_mod_before_loading'),
     'weather': ('test_a_keeper_is_saved_with_no_forced_weather_and_the_calm_armed_again',
                 'test_put_back_and_the_calm_arm_run_when_the_save_breaks',
                 'test_a_calm_the_tool_cannot_arm_again_stays_armed_and_its_weather_is_still_set_aside',
