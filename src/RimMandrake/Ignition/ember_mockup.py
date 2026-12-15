@@ -450,7 +450,10 @@ def save(frames, out_base, base):
     frames[0].save(out_base + ".png", save_all=True, append_images=frames[1:], duration=dur, loop=0, format="PNG")
     pal_img = gif_palette(frames, base)
     pal = [f.quantize(palette=pal_img, dither=Image.Dither.NONE) for f in frames]
-    pal[0].save(out_base + ".gif", save_all=True, append_images=pal[1:], duration=dur, loop=0, optimize=True)
+    # GIF stores centiseconds. Round frame boundaries so rounding errors do not accumulate.
+    boundaries = [round(i * 100 / FPS) for i in range(len(pal) + 1)]
+    delays_ms = [10 * (end - start) for start, end in zip(boundaries, boundaries[1:])]
+    pal[0].save(out_base + ".gif", save_all=True, append_images=pal[1:], duration=delays_ms, loop=0, optimize=True)
 
 
 def stills(frames, out_path, picks=(0, 9, 18, 27, 36, 45)):
