@@ -1,0 +1,2 @@
+A game_lock hold kept by a holder process lasts only as long as that process: a holder started as 'sleep 8h' ended about 8 h later and the lock went free mid-run. Another run claimed ArchSmall at 07:59 and the Ignition speed comparison refused every run after its 5th (UNRUN in about 5 s each, reported as 'no claim was read'). Start a holder as 'sleep infinity' and stop it yourself at the end; a driver that outlives its holder loses the game.
+home: skills/rimbridge
