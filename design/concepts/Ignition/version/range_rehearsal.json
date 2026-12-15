@@ -1,73 +1,408 @@
 {
-  "state": "UNRUN",
-  "written": 1797145330.7561321,
+  "schema": 1,
+  "mod": "Ignition",
+  "fingerprint": "d0588403c51a470f76b10b3668e06d5f59a0e668a2aca090b64091bc3a7e1f59",
+  "state": "COMPLETE",
+  "at": 1797351419.7530682,
+  "written": 1797355501.129622,
+  "game": "ArchBig",
   "command": "python3 src/RimMandrake/Utils/range_live.py rehearse Ignition --game ArchBig",
-  "why": "Fault: NO_GAME: the bridge relay (python.exe) did not reach the game: the bridge did not answer (python.exe, not WSL python, reaches it): cannot reach the bridge at 127.0.0.1:5174 ([WinError 10061] No connection could be made because the target machine actively refused it) - is RimWorld running with RimBridgeServer enabled? | done: nothing",
+  "rehearsal_speed": "Normal",
+  "fault_list": [],
+  "stopped": null,
+  "scene_fingerprints": {
+    "dn_calm_air": "26e1542b72933d1740025e98cf5f5d14f0f96e94893f6578b0068d1c2e0f7d63",
+    "dn_steady_works": "6c43ba36f249ef8bfb7b6b4ec76fc920972f667389b87d533945c4e14d03322b",
+    "dn_steady_front": "016c41cfa5bed03c103752e022f036e230069b0101cd03c40ec111f189a66180",
+    "dn_fire_weather": "48d48f101d0997f34fcb6f40097246ba174d3bfb87b189cd3ddc61d9e4f3063a",
+    "dn_turn_north": "c9052a39b16707503453e9a3a9fc0f6d7c30435022d998a08c9939e12cf2cd5d",
+    "dn_turning_wind": "3e1a57f89da9958aaea949e40fb6a1e3f27755f9010af280be40fc9010cab722",
+    "dn_fire_edge": "58f6a23526fcb51435fbdd4955a9cd5e7057339cfc93f06e71e6e9ef732499a6",
+    "dn_embers": "3d9e9ae76749d63ae4fd81a25a99a386adc5d7a6b2695c9b9901f70938da5bf0",
+    "dn_red_sun": "c0a42dcacc657384fd94d3ad3bbdac39b1a1e8e950a9dcbcd1c6ac5828733b2c",
+    "dn_fire_rules": "c08ffd404126ded869b9be2b81972ab8f3b5cbbe58543f2d2d82986de5def661",
+    "dn_ash_storm": "0400b8b484938363de0e246c93b35d901d219b08df8afa57a54f27683ef8493f",
+    "dn_each_effect_once": "e365c32ea64f54fa25f8d2702a9d5412049c385517f1b4102da376d6570ffb74",
+    "sc_settings": "aa3eabc05f02dc3bf632416a66f208a74d944379650396135c55716f589da046"
+  },
+  "cast_fixture": {
+    "generated": true,
+    "settled": {
+      "healed": [
+        "Human115035",
+        "Human115038",
+        "Human115041",
+        "Human115044",
+        "Human115455",
+        "Human115458",
+        "Human115461",
+        "Human115464",
+        "Human115468",
+        "Human115471",
+        "Human115474",
+        "Human115477",
+        "Human115480",
+        "Human115483",
+        "Human115486",
+        "Human115489",
+        "Human115492",
+        "Human115495",
+        "Human115535",
+        "Human115538",
+        "Human116086",
+        "Human116109",
+        "Human116112",
+        "Human116115",
+        "Muffalo115541",
+        "Muffalo116024"
+      ],
+      "apparel_locked": [
+        "Human113012",
+        "Human113250",
+        "Human109361",
+        "Human109379",
+        "Human109778",
+        "Human109781",
+        "Human109784",
+        "Human110938",
+        "Human110941",
+        "Human111601",
+        "Human111629",
+        "Human113004",
+        "Human112986",
+        "Human113225",
+        "Human112992",
+        "Human113213",
+        "Human112989",
+        "Human112979",
+        "Human113216",
+        "Human112995",
+        "Human113209",
+        "Human112998",
+        "Human113219",
+        "Human113222",
+        "Human112982",
+        "Human113009",
+        "Human113001",
+        "Human112662",
+        "Human112668",
+        "Human112674",
+        "Human112680",
+        "Human112685",
+        "Human112690",
+        "Human112696",
+        "Human114446",
+        "Human115035",
+        "Human115038",
+        "Human115041",
+        "Human115044",
+        "Human115455",
+        "Human115458",
+        "Human115461",
+        "Human115464",
+        "Human115468",
+        "Human115471",
+        "Human115474",
+        "Human115477",
+        "Human115480",
+        "Human115483",
+        "Human115486",
+        "Human115489",
+        "Human115492",
+        "Human115495",
+        "Human115535",
+        "Human115538",
+        "Human116086",
+        "Human116109",
+        "Human116112",
+        "Human116115"
+      ],
+      "wildlife_removed": []
+    }
+  },
+  "loaded_mods": {
+    "hash": "9a5f57e5514ed298969233fac8ea5bceb82e2e007b420cf71284309a2880e6e4"
+  },
+  "saved": {
+    "save": "RM_Range_Ignition",
+    "confirmed": true,
+    "sha256": "208983e3e8a1db4b01bbf6fdc03f4892f766ad15df9b62ba92e24ae6079f7bc0",
+    "defs": "42d789ece417b13b2b96db5a0def492ea6cd9c96ea72d1a6edf777fe431385b4",
+    "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves/RM_Range_Ignition.rws"
+  },
+  "null": {
+    "state": "PASS",
+    "interferers": [],
+    "positions": {}
+  },
+  "null_before_save": {
+    "state": "PASS",
+    "interferers": [],
+    "positions": {}
+  },
+  "null_before_first_scene": {
+    "state": "PASS",
+    "interferers": [],
+    "positions": {}
+  },
+  "null_after_final_load": {
+    "state": "PASS",
+    "interferers": [],
+    "positions": {}
+  },
   "scenes": {
     "dn_calm_air": {
-      "state": "UNRUN",
-      "null_after_load": {},
-      "readings": {}
+      "wall_seconds": 884.344811061048,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "cover": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_none_before', 'verdict': 'PASS', 'text': 'no turret had found a target before the crossing order -- read [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]'}, {'id': 'staged_power', '"
+        },
+        "breathing": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_gear', 'verdict': 'PASS', 'text': 'the mask stops lung dose, the goggles stop eye irritant and no lung dose, u wears nothing -- read [0.949999988079071, 0.8500000238418579, 0."
+        },
+        "shelter": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_roofs', 'verdict': 'PASS', 'text': \"every room's roof was laid -- read [true, true, true, true, true, true, true, true]\"}, {'id': 'staged_fuel', 'verdict': 'PASS', 'text': 'th"
+        },
+        "shimmer": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_sun', 'verdict': 'PASS', 'text': 'Direct Sun reads on both sunlit patches and none under the canopy -- read [1.0, 1.0, 0.0]'}, {'id': 'staged_patch_heat', 'verdict': 'PASS', '"
+        }
+      }
     },
     "dn_steady_works": {
-      "state": "UNRUN",
-      "null_after_load": {},
-      "readings": {}
+      "wall_seconds": 745.4737427479122,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "hot_wall": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_fire_stone', 'verdict': 'PASS', 'text': 'the near fire against the stone run burns at the hot sample -- read [[1.5820481777191162, 1.6835857629776, 1.5820481777191162]]'}, {'i"
+        },
+        "fan": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_released', 'verdict': 'PASS', 'text': 'every gas puff ended its finite release by +60 (the source adds nothing after) -- read [19815.0, 19815.0, 19815.0, 19815.0, 19815.0, 198"
+        },
+        "fire_orders": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_wind', 'verdict': 'PASS', 'text': 'the steady wind blows (the upwind side is the safe side) -- read [3.0]'}, {'id': 'staged_grass_wetted', 'verdict': 'PASS', 'text': 'the wate"
+        },
+        "blast": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_door_shut', 'verdict': 'PASS', 'text': \"the shed's door is shut -- read [false]\"}, {'id': 'staged_clean', 'verdict': 'PASS', 'text': 'before the blast no notice was handled an"
+        },
+        "blast_show_smoke": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_door_shut', 'verdict': 'PASS', 'text': \"the shed's door is shut -- read [false]\"}, {'id': 'staged_clean', 'verdict': 'PASS', 'text': 'before the blast no notice was handled an"
+        },
+        "blast_show_soot_on_things": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_soot_clean', 'verdict': 'PASS', 'text': 'before the blast no wall, floor or pawn wears soot -- read [[0.0, 0.0, 0.0], [0.0, 0.0], 0.0]'}, {'id': 'soot_wall_facing', 'verdict':"
+        },
+        "blast_show_soot_on_pawns": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_soot_clean', 'verdict': 'PASS', 'text': 'before the blast no wall, floor or pawn wears soot -- read [[0.0, 0.0, 0.0], [0.0, 0.0], 0.0]'}, {'id': 'soot_on_pawns', 'verdict': 'P"
+        }
+      }
     },
     "dn_steady_front": {
-      "state": "UNRUN",
-      "null_after_load": {},
-      "readings": {}
+      "wall_seconds": 257.3672057200456,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "black": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_black_spent', 'verdict': 'PASS', 'text': \"every arm's black is spent ground at T_FLEE (burnedTick >= 0 on every cell) -- read [[22030.0, 22160.0, 22280.0, 22410.0, 22530.0, 22"
+        }
+      }
     },
     "dn_fire_weather": {
-      "state": "UNRUN",
-      "null_after_load": {},
-      "readings": {}
+      "wall_seconds": 162.45161007810384,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "fire_weather": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_background', 'verdict': 'PASS', 'text': 'the steady background wind blows before and through the fire -- read [3.0, 3.0, 3.0, 3.0]'}, {'id': 'staged_broad_front', 'verdict': '"
+        }
+      }
     },
     "dn_turn_north": {
-      "state": "UNRUN",
-      "null_after_load": {},
-      "readings": {}
+      "wall_seconds": 462.75883322698064,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "plumes": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_fuel', 'verdict': 'PASS', 'text': 'the campfire has fuel -- read [20.0]'}, {'id': 'staged_materials', 'verdict': 'PASS', 'text': 'tar smoke reads material Tar at the tar sourc"
+        },
+        "ash": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_stacks', 'verdict': 'PASS', 'text': 'the marked stacks have their counts (A, B, C, R, S1, S2) -- read [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]'}, {'id': 'staged_seedling', 'verdict': 'P"
+        },
+        "whole_fire": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_payload', 'verdict': 'PASS', 'text': 'the marked stack is there with its count -- read [1.0]'}, {'id': 'staged_exposed', 'verdict': 'PASS', 'text': 'the crew is really exposed"
+        },
+        "incoming_fire_from_upwind": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'upwind_east_wind', 'verdict': 'PASS', 'text': 'in east wind, Patch A took on its west upwind edge and the warning points at it (S1) -- read [351.0, 99.0, 351.0, 99.0, 345, 89, [-1.0,"
+        }
+      }
     },
     "dn_turning_wind": {
-      "state": "UNRUN",
-      "null_after_load": {},
-      "readings": {}
+      "wall_seconds": 139.76362464705016,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "turning_wind": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_fire_lit', 'verdict': 'PASS', 'text': \"the campfire has fuel (the plume's source burns) -- read [20.0]\"}, {'id': 'gust_lifts_sock', 'verdict': 'PASS', 'text': 'sock leans more"
+        }
+      }
     },
     "dn_fire_edge": {
-      "state": "UNRUN",
-      "null_after_load": {},
-      "readings": {}
+      "wall_seconds": 218.9681627729442,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "fire_edge": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_weather', 'verdict': 'PASS', 'text': 'the script gave true calm, then ordinary wind, then a stronger gale -- read [true, 3.0, 18.0]'}, {'id': 'staged_lanes_lit', 'verdict': 'P"
+        }
+      }
     },
     "dn_embers": {
-      "state": "UNRUN",
-      "null_after_load": {},
-      "readings": {}
+      "wall_seconds": 383.6697877079714,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "embers": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_calm', 'verdict': 'PASS', 'text': 'the weather is true calm during the calm samples -- read [true]'}, {'id': 'staged_gale', 'verdict': 'PASS', 'text': 'the ramp ends stronger "
+        }
+      }
     },
     "dn_red_sun": {
-      "state": "UNRUN",
-      "null_after_load": {},
-      "readings": {}
+      "wall_seconds": 164.09243770199828,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "red_sun": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_daylight', 'verdict': 'PASS', 'text': 'Direct Sun reads on the lit water at every sample and none on the shaded water -- read [1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]'}, {'id'"
+        }
+      }
     },
     "dn_fire_rules": {
-      "state": "UNRUN",
-      "null_after_load": {},
-      "readings": {}
+      "wall_seconds": 156.69435303704813,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "foam_path_through_fire": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_equipped', 'verdict': 'PASS', 'text': 'carrier equipped RM_IgnitionFirefoamSprayer -- read [\"RM_IgnitionFirefoamSprayer\"]'}, {'id': 'foamed_path', 'verdict': 'PASS', 'text': '"
+        },
+        "fire_sense": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_hungry', 'verdict': 'PASS', 'text': 'hungry colonist started urgently hungry (food < 0.2) -- read [0.07999999821186066]'}, {'id': 'stepped_off_fire', 'verdict': 'PASS', 'text'"
+        },
+        "fire_start_mark": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'marks_placed', 'verdict': 'PASS', 'text': 'at least three fire-start marks placed after three large fires (S1) -- read [0.0, 3.0]'}, {'id': 'mark_lightning', 'verdict': 'PASS', 'text"
+        }
+      }
     },
     "dn_ash_storm": {
-      "state": "UNRUN",
-      "null_after_load": {},
-      "readings": {}
+      "wall_seconds": 153.36285151808988,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "ash_storm": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_stacks', 'verdict': 'PASS', 'text': 'the marked stacks have their counts (A, B, R) -- read [1.0, 1.0, 1.0]'}, {'id': 'staged_sweep_started_K1', 'verdict': 'PASS', 'text': 'the"
+        }
+      }
     },
     "dn_each_effect_once": {
-      "state": "UNRUN",
-      "null_after_load": {},
-      "readings": {}
+      "wall_seconds": 13.092537980875932,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "each_effect_once": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'one_blast_smoke', 'verdict': 'PASS', 'text': \"Explosive Knockback drew no smoke for the blast while Ignition's blast smoke stands at it -- read [null, 3.0]\"}, {'id': 'one_wall_soot',"
+        }
+      }
     },
     "sc_settings": {
-      "state": "UNRUN",
-      "null_after_load": {},
-      "readings": {}
+      "wall_seconds": 68.35598624206614,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "settings": {
+          "value": "PASS",
+          "evidence": "{'rows': [{'id': 'staged_overlay', 'verdict': 'PASS', 'text': 'the switches no live plant leaves on read off -- read [false, false, false, false, false, false, false, false]'}, {'id': 'staged_campfire"
+        }
+      }
     }
+  },
+  "staged": {
+    "dn_calm_air": {},
+    "dn_steady_works": {},
+    "dn_steady_front": {},
+    "dn_fire_weather": {},
+    "dn_turn_north": {},
+    "dn_turning_wind": {},
+    "dn_fire_edge": {},
+    "dn_embers": {},
+    "dn_red_sun": {},
+    "dn_fire_rules": {},
+    "dn_ash_storm": {},
+    "dn_each_effect_once": {},
+    "sc_settings": {}
   }
 }

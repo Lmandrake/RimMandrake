@@ -1,0 +1,776 @@
+{
+ "at": 1797364500.5682018,
+ "fast": "Ultrafast",
+ "game": "ArchBig",
+ "mod": "Ignition",
+ "n": 5,
+ "scenes": {
+  "dn_ash_storm": {
+   "at": 1797370642.5335577,
+   "claims": {
+    "dn_ash_storm.ash_storm": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    }
+   },
+   "game": "ArchBig",
+   "key": "0400b8b484938363de0e246c93b35d901d219b08df8afa57a54f27683ef8493f",
+   "runs": [
+    {
+     "claims": {
+      "dn_ash_storm.ash_storm": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 152.7,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 6720,
+     "wall_s": 204.9
+    },
+    {
+     "claims": {
+      "dn_ash_storm.ash_storm": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 48.5,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 6720,
+     "wall_s": 95.4
+    },
+    {
+     "claims": {
+      "dn_ash_storm.ash_storm": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 149.3,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 6720,
+     "wall_s": 198.7
+    },
+    {
+     "claims": {
+      "dn_ash_storm.ash_storm": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 51.8,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 6720,
+     "wall_s": 101.4
+    },
+    {
+     "claims": {
+      "dn_ash_storm.ash_storm": "PASS"
+     },
+     "rc": 0,
+     "run": 3,
+     "scene_wall_s": 149.3,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 6720,
+     "wall_s": 195.5
+    },
+    {
+     "claims": {
+      "dn_ash_storm.ash_storm": "PASS"
+     },
+     "rc": 0,
+     "run": 3,
+     "scene_wall_s": 51.7,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 6720,
+     "wall_s": 104.5
+    },
+    {
+     "claims": {
+      "dn_ash_storm.ash_storm": "PASS"
+     },
+     "rc": 0,
+     "run": 4,
+     "scene_wall_s": 154.0,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 6720,
+     "wall_s": 207.0
+    },
+    {
+     "claims": {
+      "dn_ash_storm.ash_storm": "PASS"
+     },
+     "rc": 0,
+     "run": 4,
+     "scene_wall_s": 54.9,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 6720,
+     "wall_s": 108.1
+    },
+    {
+     "claims": {
+      "dn_ash_storm.ash_storm": "PASS"
+     },
+     "rc": 0,
+     "run": 5,
+     "scene_wall_s": 149.3,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 6720,
+     "wall_s": 199.5
+    },
+    {
+     "claims": {
+      "dn_ash_storm.ash_storm": "PASS"
+     },
+     "rc": 0,
+     "run": 5,
+     "scene_wall_s": 58.1,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 6720,
+     "wall_s": 110.1
+    }
+   ],
+   "seconds": {
+    "fast": 104.5,
+    "saved_per_visit": 95.0,
+    "slow": 199.5
+   },
+   "speed": "Ultrafast",
+   "verdict": "AGREE",
+   "why": "all 1 claims read the same at both speeds in all 10 runs"
+  },
+  "dn_fire_rules": {
+   "at": 1797358982.1976135,
+   "claims": {
+    "dn_fire_rules.fire_sense": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "dn_fire_rules.fire_start_mark": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "dn_fire_rules.foam_path_through_fire": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    }
+   },
+   "game": "ArchBig",
+   "key": "c08ffd404126ded869b9be2b81972ab8f3b5cbbe58543f2d2d82986de5def661",
+   "runs": [
+    {
+     "claims": {
+      "dn_fire_rules.fire_sense": "PASS",
+      "dn_fire_rules.fire_start_mark": "PASS",
+      "dn_fire_rules.foam_path_through_fire": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 159.8,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 3690,
+     "wall_s": 215.8
+    },
+    {
+     "claims": {
+      "dn_fire_rules.fire_sense": "PASS",
+      "dn_fire_rules.fire_start_mark": "PASS",
+      "dn_fire_rules.foam_path_through_fire": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 95.7,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 3690,
+     "wall_s": 142.0
+    },
+    {
+     "claims": {
+      "dn_fire_rules.fire_sense": "PASS",
+      "dn_fire_rules.fire_start_mark": "PASS",
+      "dn_fire_rules.foam_path_through_fire": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 147.9,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 3690,
+     "wall_s": 198.3
+    },
+    {
+     "claims": {
+      "dn_fire_rules.fire_sense": "PASS",
+      "dn_fire_rules.fire_start_mark": "PASS",
+      "dn_fire_rules.foam_path_through_fire": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 118.4,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 3690,
+     "wall_s": 166.9
+    }
+   ],
+   "seconds": {
+    "fast": 154.45,
+    "saved_per_visit": 52.6,
+    "slow": 207.05
+   },
+   "speed": "Normal",
+   "verdict": "UNDECIDED",
+   "why": "2 runs at speed 1 and 2 at the fastest speed; 5 of each are needed"
+  },
+  "dn_fire_weather": {
+   "at": 1797369117.2914135,
+   "claims": {
+    "dn_fire_weather.fire_weather": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    }
+   },
+   "game": "ArchBig",
+   "key": "48d48f101d0997f34fcb6f40097246ba174d3bfb87b189cd3ddc61d9e4f3063a",
+   "runs": [
+    {
+     "claims": {
+      "dn_fire_weather.fire_weather": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 175.0,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 6360,
+     "wall_s": 228.0
+    },
+    {
+     "claims": {
+      "dn_fire_weather.fire_weather": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 67.8,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 6360,
+     "wall_s": 117.0
+    },
+    {
+     "claims": {
+      "dn_fire_weather.fire_weather": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 183.9,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 6360,
+     "wall_s": 231.5
+    },
+    {
+     "claims": {
+      "dn_fire_weather.fire_weather": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 70.2,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 6360,
+     "wall_s": 121.2
+    },
+    {
+     "claims": {
+      "dn_fire_weather.fire_weather": "PASS"
+     },
+     "rc": 0,
+     "run": 3,
+     "scene_wall_s": 172.3,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 6360,
+     "wall_s": 218.8
+    },
+    {
+     "claims": {
+      "dn_fire_weather.fire_weather": "PASS"
+     },
+     "rc": 0,
+     "run": 3,
+     "scene_wall_s": 67.9,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 6360,
+     "wall_s": 130.6
+    },
+    {
+     "claims": {
+      "dn_fire_weather.fire_weather": "PASS"
+     },
+     "rc": 0,
+     "run": 4,
+     "scene_wall_s": 169.4,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 6360,
+     "wall_s": 215.0
+    },
+    {
+     "claims": {
+      "dn_fire_weather.fire_weather": "PASS"
+     },
+     "rc": 0,
+     "run": 4,
+     "scene_wall_s": 67.2,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 6360,
+     "wall_s": 115.2
+    },
+    {
+     "claims": {
+      "dn_fire_weather.fire_weather": "PASS"
+     },
+     "rc": 0,
+     "run": 5,
+     "scene_wall_s": 173.1,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 6360,
+     "wall_s": 227.2
+    },
+    {
+     "claims": {
+      "dn_fire_weather.fire_weather": "PASS"
+     },
+     "rc": 0,
+     "run": 5,
+     "scene_wall_s": 67.2,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 6360,
+     "wall_s": 117.5
+    }
+   ],
+   "seconds": {
+    "fast": 117.5,
+    "saved_per_visit": 109.7,
+    "slow": 227.2
+   },
+   "speed": "Ultrafast",
+   "verdict": "AGREE",
+   "why": "all 1 claims read the same at both speeds in all 10 runs"
+  },
+  "dn_red_sun": {
+   "at": 1797365987.7600477,
+   "claims": {
+    "dn_red_sun.red_sun": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    }
+   },
+   "game": "ArchBig",
+   "key": "c0a42dcacc657384fd94d3ad3bbdac39b1a1e8e950a9dcbcd1c6ac5828733b2c",
+   "runs": [
+    {
+     "claims": {
+      "dn_red_sun.red_sun": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 163.6,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 9060,
+     "wall_s": 221.6
+    },
+    {
+     "claims": {
+      "dn_red_sun.red_sun": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 28.8,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 9060,
+     "wall_s": 86.3
+    },
+    {
+     "claims": {
+      "dn_red_sun.red_sun": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 163.7,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 9060,
+     "wall_s": 215.2
+    },
+    {
+     "claims": {
+      "dn_red_sun.red_sun": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 28.6,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 9060,
+     "wall_s": 77.6
+    },
+    {
+     "claims": {
+      "dn_red_sun.red_sun": "PASS"
+     },
+     "rc": 0,
+     "run": 3,
+     "scene_wall_s": 164.2,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 9060,
+     "wall_s": 212.6
+    },
+    {
+     "claims": {
+      "dn_red_sun.red_sun": "PASS"
+     },
+     "rc": 0,
+     "run": 3,
+     "scene_wall_s": 26.5,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 9060,
+     "wall_s": 72.8
+    },
+    {
+     "claims": {
+      "dn_red_sun.red_sun": "PASS"
+     },
+     "rc": 0,
+     "run": 4,
+     "scene_wall_s": 164.3,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 9060,
+     "wall_s": 213.4
+    },
+    {
+     "claims": {
+      "dn_red_sun.red_sun": "PASS"
+     },
+     "rc": 0,
+     "run": 4,
+     "scene_wall_s": 32.8,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 9060,
+     "wall_s": 86.7
+    },
+    {
+     "claims": {
+      "dn_red_sun.red_sun": "PASS"
+     },
+     "rc": 0,
+     "run": 5,
+     "scene_wall_s": 165.1,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 9060,
+     "wall_s": 220.9
+    },
+    {
+     "claims": {
+      "dn_red_sun.red_sun": "PASS"
+     },
+     "rc": 0,
+     "run": 5,
+     "scene_wall_s": 27.9,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 9060,
+     "wall_s": 80.1
+    }
+   ],
+   "seconds": {
+    "fast": 80.1,
+    "saved_per_visit": 135.1,
+    "slow": 215.2
+   },
+   "speed": "Ultrafast",
+   "verdict": "AGREE",
+   "why": "all 1 claims read the same at both speeds in all 10 runs"
+  },
+  "dn_turning_wind": {
+   "at": 1797367395.213872,
+   "claims": {
+    "dn_turning_wind.turning_wind": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    }
+   },
+   "game": "ArchBig",
+   "key": "3e1a57f89da9958aaea949e40fb6a1e3f27755f9010af280be40fc9010cab722",
+   "runs": [
+    {
+     "claims": {
+      "dn_turning_wind.turning_wind": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 140.7,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 7260,
+     "wall_s": 189.2
+    },
+    {
+     "claims": {
+      "dn_turning_wind.turning_wind": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 26.6,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 7260,
+     "wall_s": 75.6
+    },
+    {
+     "claims": {
+      "dn_turning_wind.turning_wind": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 142.0,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 7260,
+     "wall_s": 188.3
+    },
+    {
+     "claims": {
+      "dn_turning_wind.turning_wind": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 38.3,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 7260,
+     "wall_s": 98.2
+    },
+    {
+     "claims": {
+      "dn_turning_wind.turning_wind": "PASS"
+     },
+     "rc": 0,
+     "run": 3,
+     "scene_wall_s": 145.0,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 7260,
+     "wall_s": 206.4
+    },
+    {
+     "claims": {
+      "dn_turning_wind.turning_wind": "PASS"
+     },
+     "rc": 0,
+     "run": 3,
+     "scene_wall_s": 27.9,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 7260,
+     "wall_s": 76.3
+    },
+    {
+     "claims": {
+      "dn_turning_wind.turning_wind": "PASS"
+     },
+     "rc": 0,
+     "run": 4,
+     "scene_wall_s": 142.6,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 7260,
+     "wall_s": 191.2
+    },
+    {
+     "claims": {
+      "dn_turning_wind.turning_wind": "PASS"
+     },
+     "rc": 0,
+     "run": 4,
+     "scene_wall_s": 33.5,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 7260,
+     "wall_s": 89.3
+    },
+    {
+     "claims": {
+      "dn_turning_wind.turning_wind": "PASS"
+     },
+     "rc": 0,
+     "run": 5,
+     "scene_wall_s": 144.0,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 7260,
+     "wall_s": 200.6
+    },
+    {
+     "claims": {
+      "dn_turning_wind.turning_wind": "PASS"
+     },
+     "rc": 0,
+     "run": 5,
+     "scene_wall_s": 33.8,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 7260,
+     "wall_s": 92.4
+    }
+   ],
+   "seconds": {
+    "fast": 89.3,
+    "saved_per_visit": 101.9,
+    "slow": 191.2
+   },
+   "speed": "Ultrafast",
+   "verdict": "AGREE",
+   "why": "all 1 claims read the same at both speeds in all 10 runs"
+  },
+  "sc_settings": {
+   "at": 1797358259.1929038,
+   "claims": {
+    "sc_settings.settings": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    }
+   },
+   "game": "ArchBig",
+   "key": "aa3eabc05f02dc3bf632416a66f208a74d944379650396135c55716f589da046",
+   "runs": [
+    {
+     "claims": {
+      "sc_settings.settings": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 65.7,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 2700,
+     "wall_s": 119.4
+    },
+    {
+     "claims": {
+      "sc_settings.settings": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 21.3,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 2700,
+     "wall_s": 67.1
+    },
+    {
+     "claims": {
+      "sc_settings.settings": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 62.5,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 2700,
+     "wall_s": 109.8
+    },
+    {
+     "claims": {
+      "sc_settings.settings": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 24.7,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 2700,
+     "wall_s": 80.3
+    }
+   ],
+   "seconds": {
+    "fast": 73.69999999999999,
+    "saved_per_visit": 40.9,
+    "slow": 114.6
+   },
+   "speed": "Normal",
+   "verdict": "UNDECIDED",
+   "why": "2 runs at speed 1 and 2 at the fastest speed; 5 of each are needed"
+  }
+ },
+ "schema": 1
+}
