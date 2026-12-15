@@ -11,13 +11,6 @@
    "filled_from": null
   },
   {
-   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator.png",
-   "sha": "ca0d98d0b269ab6cdac5209e60843ed3865c9f0cfe786f9119595995dbed4cff",
-   "tier": "kludged",
-   "facing": "single",
-   "filled_from": null
-  },
-  {
    "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Refurbished/PsychicEmanator.png",
    "sha": "d298912b195fad437a3ca3fa3ccb121d909a5177c4a20d56d3bd44144bbc87fb",
    "tier": "refurbished",

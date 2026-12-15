@@ -1,0 +1,26 @@
+{
+ "subject": "PsychicEmanator",
+ "line": "emanator",
+ "verdict": "keep",
+ "slots": [
+  {
+   "slot": "src/RimMandrake/WreckedMachines/Textures/WreckedMachines/Mobile/PsychicEmanator/Kludged/PsychicEmanator.png",
+   "sha": "00d76d47afeeda501c008eae5b2dc04af540ee600c94612d0544d98aba1d261e",
+   "tier": "kludged",
+   "facing": "single",
+   "filled_from": null
+  }
+ ],
+ "judge": {
+  "agent": "Gemini 4 Neon (High)",
+  "brief": "design/RimMandrake/art_judge_brief.md@1ef12f225e45e5acda52a2fe49bf7fc960157277",
+  "made_it": false,
+  "verdict_record": "infrastructure/state/delegated/2026-12-14/RM_WM_PsychicEmanator_Kludged.json",
+  "verdict": "KEEP"
+ },
+ "maker": {
+  "agent": "Codex",
+  "commit": "f7c7caf378",
+  "note": "the 2026-12-14 redraw (broad mismatched salvage repairs); it wrote the judge's KEEP under infrastructure/state/delegated but not this record"
+ }
+}
