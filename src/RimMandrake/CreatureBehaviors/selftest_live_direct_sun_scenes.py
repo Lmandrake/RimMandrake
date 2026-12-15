@@ -174,7 +174,8 @@ class Fake:
                 elif path == 'ambientTemp' and of.startswith('thing:'):
                     pid = of.split(':', 1)[1]
                     base = (-15.0 if s.biome == 'IceSheet' else 32.0) - (20.0 if 'ColdSnap' in s.conds else 0.0)
-                    out.append({'state': 'ok', 'v': base + s.pawn_offset(pid)})
+                    air = 15.0 if (s.biome == 'RM_TheForge' and s.on('airHeatEnabled')) else 0.0   # the Forge's air heat
+                    out.append({'state': 'ok', 'v': base + air + s.pawn_offset(pid)})
                 elif path in ('def.graphicData.drawSize.x', 'def.plant.visualSizeRange.max'):
                     big = of.startswith('thing:TREE_') and tuple(int(v) for v in of.split('_')[1:3]) in s.big_trees
                     tree = of.startswith('thing:TREE_') or of.startswith('thing:T')
@@ -537,6 +538,8 @@ MUT = {
                 "'sunElevationDegrees': s.elev() + (s.clock - 500000) / 30000.0, 'isDirectional'"),
  'air_heat_moves_exposure': ("        ex = 1.0 - sh\n",
                              "        ex = 1.0 - sh - (0.2 if s.biome == 'RM_TheForge' and s.on('airHeatEnabled') else 0.0)\n"),
+ 'shade_takes_air_heat': ("                    air = 15.0 if (s.biome == 'RM_TheForge' and s.on('airHeatEnabled')) else 0.0",
+                          "                    air = 0.0  # planted: the air heat never reaches a colonist's felt temperature"),
  'felled_crown_stays': ("                    s.trees -= pts\n", "                    s.trees -= pts - s.big_trees\n"),
 }
 
@@ -602,15 +605,25 @@ class Forge:
     """A Forge whose air heat follows its setting only at the sync tick (RM_MapComponent_AirHeat: TicksGame % 2500 ==
     41) and whose outdoor air follows 120 ticks later, on a clock that stops `over` ticks past each advance's aim (the
     quiet range's scene.py run stops on "tick >= start + n")."""
-    def __init__(self, over):
+    def __init__(self, over, shade_cools_air=False):
         self.over, self.t, self.on, self.cond, self.since = over, 2500 * 40 + 7, True, True, -10 ** 6
+        self.shade_cools_air = shade_cools_air      # the planted fault: shade takes the air's heat too
+
+    def heat(self):
+        return self.cond if self.t - self.since >= 120 else (not self.cond)
 
     def call(self, tool, **kw):
         if tool == "jawa/mod_settings_fields":
             if kw.get("setField"): self.on = kw["setValue"] == "true"; return {"success": True}
             return {"success": True, "values": {"airHeatEnabled": "True", "airHeatC": "15"}}
         if tool == "jawa/static_call": return {"success": True, "result": "1.0"}
-        if tool == "jawa/read_paths": return {"values": [{"state": "ok", "v": self.t}]}
+        if tool == "jawa/read_paths":
+            if "ambientTemp" in kw.get("reads", ""):    # the colonist under the tent: air only, no sun; undrafted, it
+                sun = 0.0 if getattr(self, "drafted", False) or self.on else 27.0   # walks out before the second read
+                return {"values": [{"state": "ok", "v": 30.0 + sun + (15.0 if self.heat() and not self.shade_cools_air else 0.0)}]}
+            return {"values": [{"state": "ok", "v": self.t}]}
+        if tool in ("jawa/build_batch", "jawa/pawn_gear"): return {"success": True}
+        if tool == "jawa/set_draft": self.drafted = kw.get("drafted"); return {"success": True}
         if tool == "jawa/map_info": return {"mapId": 7}
         if tool == "jawa/safe_advance":
             n = kw["ticks"] + self.over
@@ -619,9 +632,9 @@ class Forge:
                 if self.t % 2500 == 41 and self.cond != self.on: self.cond, self.since = self.on, self.t
             return {"success": True, "executed": n, "state": "done"}
         if tool == "jawa/cell_temperature":
-            heat = self.cond if self.t - self.since >= 120 else (not self.cond)
-            return {"outdoorTemp": 30.0 + (15.0 if heat else 0.0)}
-        if tool == "jawa/shadegrid_read": return {"cells": [{"x": 5, "z": 5, "exposure": 1.0}]}
+            return {"outdoorTemp": 30.0 + (15.0 if self.heat() else 0.0)}
+        if tool == "jawa/shadegrid_read":
+            return {"cells": [{"x": 5, "z": 5, "exposure": 1.0}, {"x": 10, "z": 10, "exposure": 0.2, "cause": "tent"}]}
         raise AssertionError(tool)
 
 
@@ -1394,6 +1407,28 @@ def the_sky_settle_waits_only_for_a_lerp_under_way():
     assert f.clock - t0 == A.WEATHER_SETTLE, "an ended condition did not get the whole settle: %d" % (f.clock - t0)
 
 
+def a_look_frames_the_cells_the_scene_read():
+    """DIRECTSUN_LOOK: the picture a judge compares with the test's numbers frames the cells the scene read (2 cells of
+    margin), at most LOOK max_side cells a side about their middle, inside the map; a scene that read nothing has no
+    frame (COULD NOT LOOK, never a picture of somewhere else)."""
+    r = M.look_rect([(10, 10), (20, 15)], (120, 120))
+    assert r[0] <= 10 and r[1] <= 10 and r[0] + r[2] > 20 and r[1] + r[3] > 15, "a read cell is out of frame: %s" % r
+    big = M.look_rect([(0, 0), (100, 100)], (120, 120))
+    assert big[2] <= M.LOOK["max_side"] and big[3] <= M.LOOK["max_side"], big
+    edge = M.look_rect([(118, 118)], (120, 120))
+    assert edge[0] + edge[2] <= 120 and edge[1] + edge[3] <= 120, "the frame leaves the map: %s" % edge
+    assert M.look_rect([], (120, 120)) is None
+    M.LOOK["cells"] = {}
+    read = M.look_cells(lambda s, cells: ({}, {tuple(c): {'shade': 1.0} for c in cells}))
+    read(None, [(3, 4), (5, 6)])
+    assert set(M.LOOK["cells"]) == {(3, 4), (5, 6)}, "the shade read did not keep its cells for the look"
+    got = set(M.look_placed({'x': 3, 'z': 4, 'ops': 'Wall:10,11;SolarGenerator:20,21', 'rect': '5,5,3,3'}))
+    assert got == {(3, 4), (10, 11), (20, 21), (5, 5), (7, 7)}, "the cast a call places is not framed: %s" % got
+    assert not M.look_placed({'rect': '0,0,250,250', 'cells': '1.5,2', 'ops': 'CLEAR:1,1,15,15'}), \
+        "a whole-map rect, a cleared field or a fraction became a cell"
+    assert set(M.look_placed({'ops': 'TreeOak:35,35,1,1'})) == {(35, 35)}
+
+
 def a_scene_run_by_its_entry_point_loads_its_standing_map():
     """His order of 2026-12-14 (11:14 PM PST): tightly controlled saved maps for every test. A fresh random map each run
     made a verdict partly the map's luck (sun_by_height FAIL 1 in 9, the crown scene FAIL by afternoon map). Run by its
@@ -1615,9 +1650,18 @@ def a_resting_open_crop_is_no_comparison():
 
 
 def air_heat_waits_from_the_tick_it_reads():
-    for over in (0, 5):
-        row = A.air_heat_row(Forge(over), (5, 5))
-        assert row["verdict"] == "PASS", "a clock that stops %d tick(s) late: %s" % (over, row)
+    was = A.adult_colonist
+    A.adult_colonist = lambda s, c: "P1"
+    try:
+        for over in (0, 5):
+            row = A.air_heat_row(Forge(over), (5, 5))
+            assert row["verdict"] == "PASS", "a clock that stops %d tick(s) late: %s" % (over, row)
+        # the claim's other half: shade takes the sun's part only, so the colonist in shade still feels the hot air
+        row = A.air_heat_row(Forge(0, shade_cools_air=True), (5, 5))
+        assert row["verdict"] == "FAIL" and "colonist in shade" in " ".join(row.get("fails") or []), \
+            "shade that took the air's heat passed: %s" % row
+    finally:
+        A.adult_colonist = was
 
 
 def the_moving_shade_is_read_in_the_tick_of_its_refresh():
@@ -1878,7 +1922,7 @@ def main():
                   a_held_colonist_stays_held_through_a_long_scene,
                   a_standing_lightning_front_is_ended_before_a_scene_reads,
                   the_sky_settle_waits_only_for_a_lerp_under_way,
-                  a_scene_run_by_its_entry_point_loads_its_standing_map,
+                  a_scene_run_by_its_entry_point_loads_its_standing_map, a_look_frames_the_cells_the_scene_read,
                   camp_herd_is_a_kind_the_sun_heats, band_foil_reads_the_map_that_stands,
                   band_foil_lets_the_open_half_carry_its_own_shade, settings_camp_colonist_outlives_the_scene,
                   lamp_row_matches_a_lamp_lit_twin, crops_take_no_band_where_the_high_sun_throws_none,

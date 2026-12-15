@@ -530,7 +530,19 @@ def same_numbers_row(biomes, wall_height):
     return {"verdict": "PASS" if not fails else "FAIL", "fails": fails, "biomes": names}
 
 
+def felt(s, pid):
+    """-> a pawn's felt temperature (AmbientTemperature, through the bridge's reader ambientTemp on thing:<id>), or None."""
+    r = call(s, "jawa/read_paths", reads=json.dumps([{"of": "thing:%s" % pid, "path": "ambientTemp"}]))
+    v = (r.get("values") or [{}])[0]
+    return fnum(v.get("v")) if v.get("state") == "ok" else None
+
+
 def air_heat_row(s, open_c):
+    """The Forge's air heat on, then off: the open air falls by its offset and the open cell's exposure does not move
+    with it; and the half of the claim that a fresh judge found unread (Steve2 2026-12-15, the claim's own words "the
+    colonist in shade still feels the hot air"): an unclothed adult colonist under a shade tent beside the open cell,
+    in shade by the shade grid's reading, feels the air fall by the same offset (shade takes the sun's part, never the
+    air's)."""
     fs = "RimMandrake.TheForge.RM_TheForgeSettings"
     st = call(s, "jawa/mod_settings_fields", typeName=fs, fields="airHeatEnabled,airHeatC")
     vals = st.get("values") or {}
@@ -539,17 +551,31 @@ def air_heat_row(s, open_c):
     was_on = str(vals["airHeatEnabled"]).lower() == "true"
     offset = fnum(vals["airHeatC"])
     fails = []
+    tent = (open_c[0] + 5, open_c[1] + 5)       # inside find_site's cleared square (HALF 10 about open_c)
     try:
+        b = call(s, "jawa/build_batch", ops="RM_ShadeTent:%d,%d" % tent, stuff="Cloth", faction="player")
+        if not b.get("success"):
+            return {"verdict": "UNMEASURED", "why": "the shade tent could not be built at %s: %s" % (tent, b.get("message"))}
+        pid = adult_colonist(s, tent)
+        call(s, "jawa/pawn_gear", pawn=pid, action="clear", clearWhat="apparel")
+        # drafted, so it stands under the tent: undrafted, it walked into the sun and felt the air rise 11.9 C as the air
+        # heat went off (Steve2 2026-12-15, one run in three); the waits below are far under AutoUndrafter's 10,000 ticks
+        d = call(s, "jawa/set_draft", pawnId=pid, drafted=True)
+        if d.get("success") is False:
+            return {"verdict": "UNMEASURED", "why": "the colonist under the tent could not be drafted: %s" % d.get("message")}
         if not was_on:
             call(s, "jawa/mod_settings_fields", typeName=fs, setField="airHeatEnabled", setValue="true")
             static(s, "RimMandrake.TheForge.RM_TheForgeAirHeatApplier", "Apply")
-            advance(s, SYNC)
+            advance(s, SYNC)   # advance-for: the air heat starts at the next sync (TicksGame % 2500 == 41)
+        else:
+            advance(s, RECOMPUTE)   # advance-for: the grid takes in the tent at its next rebuild
         t = tick(s)
         if t is None:
             return {"verdict": "UNMEASURED", "why": "cannot read the tick"}
         advance(s, (40 - t % SYNC) % SYNC or SYNC)
         on = call(s, "jawa/cell_temperature", cell="%d,%d" % open_c)
-        g_on, c_on = shade(s, [open_c])
+        g_on, c_on = shade(s, [open_c, tent])
+        felt_on = felt(s, pid)
         call(s, "jawa/mod_settings_fields", typeName=fs, setField="airHeatEnabled", setValue="false")
         static(s, "RimMandrake.TheForge.RM_TheForgeAirHeatApplier", "Apply")
         # the condition ends at the sync (tick % 2500 == 41); MapTemperature's outdoor value follows within 120 ticks
@@ -566,6 +592,7 @@ def air_heat_row(s, open_c):
         t_read = tick(s)
         off = call(s, "jawa/cell_temperature", cell="%d,%d" % open_c)
         g_off, c_off = shade(s, [open_c])
+        felt_off = felt(s, pid)
         # outdoorTemp, not temperature: the cell's 'temperature' is its room's value, which lags the outdoor one
         ton, toff = on.get("outdoorTemp"), off.get("outdoorTemp")
         if ton is None or toff is None:
@@ -577,8 +604,18 @@ def air_heat_row(s, open_c):
         e_on, e_off = (c_on.get(open_c) or {}).get("exposure"), (c_off.get(open_c) or {}).get("exposure")
         if e_on is None or e_off is None or abs(e_on - e_off) > TOL:
             fails.append("the open cell's Direct Sun exposure moved with the air heat: %s -> %s" % (e_on, e_off))
+        e_tent = (c_on.get(tent) or {}).get("exposure")
+        if e_tent is None or e_tent >= 1.0 - TOL:
+            return {"verdict": "UNMEASURED", "why": "the tent cell %s is not in shade (exposure %s): no colonist in shade "
+                    "to read" % (tent, e_tent), "on": ton, "off": toff}
+        if felt_on is None or felt_off is None:
+            return {"verdict": "UNMEASURED", "why": "the colonist in shade has no felt temperature: %s / %s" % (felt_on, felt_off)}
+        if abs((felt_on - felt_off) - offset) > 0.5:
+            fails.append("the colonist in shade (exposure %.2f) felt the air fall %.2f C when the air heat went off; its "
+                         "offset is %.2f C" % (e_tent, felt_on - felt_off, offset))
         return {"verdict": "PASS" if not fails else "FAIL", "fails": fails, "on": ton, "off": toff, "offsetC": offset,
-                "exposureOn": e_on, "exposureOff": e_off}
+                "exposureOn": e_on, "exposureOff": e_off, "tentExposure": e_tent, "shadeFeltOn": felt_on,
+                "shadeFeltOff": felt_off}
     finally:
         call(s, "jawa/mod_settings_fields", typeName=fs, setField="airHeatEnabled", setValue="true" if was_on else "false")
         try:

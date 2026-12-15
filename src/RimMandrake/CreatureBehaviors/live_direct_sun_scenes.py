@@ -128,6 +128,7 @@ import json
 import math
 import os
 import re
+import shutil
 import sys
 import time
 
@@ -3087,6 +3088,139 @@ def count_ticks(s):
     return tally
 
 
+LOOK = {"dir": None, "cells": {}, "done": False, "ppc": 28, "max_side": 56}   # 56 cells at 28 px a cell: 1568 px
+
+
+def look_cells(fn):
+    """Wraps the shade read so a look knows the scene's cast: every cell the scene read, with the row it read."""
+    def read(s, cells, *a, **kw):
+        out = fn(s, cells, *a, **kw)
+        rows = out[1] if isinstance(out, tuple) and len(out) > 1 and isinstance(out[1], dict) else {}
+        for c, row in rows.items():
+            LOOK["cells"][tuple(c)] = row
+        return out
+    return read
+
+
+PLACING = re.compile(r"(?:build|spawn|place|plant|terrain|roof|thing_read|shadegrid|walk)", re.I)   # not glow_at: its 0,0 is a sky probe
+
+
+def look_placed(kw):
+    """-> the cells a bridge call names (x and z; cells 'x,z;...'; ops 'Def:x,z;...'; rect 'x,z,w,h' corners)."""
+    out = []
+    if isinstance(kw.get("x"), int) and isinstance(kw.get("z"), int):
+        out.append((kw["x"], kw["z"]))
+    toks = []
+    for key in ("cells", "ops", "cell", "at", "rect"):
+        v = kw.get(key)
+        if isinstance(v, str):
+            toks += [t.split(":")[-1].strip() for t in v.split(";")]
+    for t in toks:
+        n = t.split(",")
+        if not all(re.fullmatch(r"\d{1,3}", v) for v in n):
+            continue
+        n = [int(v) for v in n]
+        if len(n) == 2:
+            out.append((n[0], n[1]))
+        elif len(n) == 4 and n[2] <= 12 and n[3] <= 12:    # a small rect; a cleared field or the whole map is no cast
+            out += [(n[0], n[1]), (n[0] + n[2] - 1, n[1] + n[3] - 1)]
+    return out
+
+
+def look_rect(cells, map_size=None, side=None):
+    """-> [x, z, w, h] around the cells read (2 cells of margin), at most `side` cells a side about their middle, inside
+    the map; None when no cell was read."""
+    side = side or LOOK["max_side"]
+    if not cells:
+        return None
+    xs, zs = [c[0] for c in cells], [c[1] for c in cells]
+    x0, x1, z0, z1 = min(xs) - 2, max(xs) + 2, min(zs) - 2, max(zs) + 2
+    cx, cz = (x0 + x1) // 2, (z0 + z1) // 2
+    w, h = min(side, x1 - x0 + 1), min(side, z1 - z0 + 1)
+    x, z = max(0, cx - w // 2), max(0, cz - h // 2)
+    if map_size:
+        x, z = min(x, map_size[0] - w), min(z, map_size[1] - h)
+    return [x, z, w, h]
+
+
+def look_capture(s, t, scene, component):
+    """DIRECTSUN_LOOK=<folder>: the scene as staged, captured at play zoom (LOOK ppc) over the cells its claim read, with
+    the rows the test read beside it (<scene>.json), for a judge to compare what is drawn with what the test reads.
+    A look that cannot be taken prints COULD NOT LOOK and never changes the scene's verdict."""
+    try:
+        mi = call(s, "jawa/map_info")
+        size = (mi.get("sizeX"), mi.get("sizeZ")) if mi.get("sizeX") else None
+        cast = set(LOOK["cells"]) | set(LOOK.get("placed") or ())
+        if size:
+            cast = {c for c in cast if 0 <= c[0] < size[0] and 0 <= c[1] < size[1]}
+        rect = look_rect(list(cast), size)
+        if rect is None:
+            print("LOOK %s: COULD NOT LOOK: the scene read no shade cell and placed nothing" % scene, flush=True)
+            return
+        if os.path.join(UTILS, "modcheck") not in sys.path:
+            sys.path.insert(0, os.path.join(UTILS, "modcheck"))
+        import play_zoom
+        cal = LOOK.setdefault("cal", play_zoom.Calibration())
+        try:
+            shot = play_zoom.shoot(s, cal, tuple(rect), 0, LOOK["ppc"], "ds_look_" + scene, fail)
+        except Exception as e:  # noqa: BLE001  a band that did not fit the viewport: once more at a smaller zoom
+            print("LOOK %s: at %d px a cell: %s; again at %d" % (scene, LOOK["ppc"], str(e)[:160], LOOK["ppc"] - 6), flush=True)
+            shot = play_zoom.shoot(s, play_zoom.Calibration(), tuple(rect), 0, LOOK["ppc"] - 6, "ds_look_" + scene, fail)
+        shot = play_zoom.local_path(shot)
+        os.makedirs(LOOK["dir"], exist_ok=True)
+        png = os.path.join(LOOK["dir"], scene + ".png")
+        shutil.copyfile(shot, png)
+        rows = {"%d,%d" % c: r for c, r in LOOK["cells"].items() if rect[0] <= c[0] < rect[0] + rect[2]
+                and rect[1] <= c[1] < rect[1] + rect[3]}
+        side = {"scene": scene, "after": component, "rect": rect, "ppc": LOOK["ppc"], "map": mi,
+                "records": [str(e.get("call"))[:300] for c in t.components for e in c.evidence][-12:], "rows_read": rows,
+                "placed_by": {k: sorted(v)[:40] for k, v in (LOOK.get("by") or {}).items()}}
+        with open(os.path.join(LOOK["dir"], scene + ".json"), "w") as fh:
+            json.dump(side, fh, indent=1, default=str)
+        print("LOOK %s: %s (rect %s, %d rows read in frame)" % (scene, png, rect, len(rows)), flush=True)
+    except Exception as e:  # noqa: BLE001  a look never decides the scene
+        print("LOOK %s: COULD NOT LOOK: %s" % (scene, str(e)[:200]), flush=True)
+
+
+class _LookComponent(object):
+    """t.component with a look after the scene's first claim component (not start_, not foil_) that passes."""
+    def __init__(self, inner, s, t, scene, name):
+        self.inner, self.s, self.t, self.scene, self.name = inner, s, t, scene, name
+
+    def __enter__(self):
+        return self.inner.__enter__()
+
+    def __exit__(self, *exc):
+        out = self.inner.__exit__(*exc)
+        if exc[0] is None and not LOOK["done"] and not self.name.startswith(("start_", "foil_")):
+            LOOK["done"] = True
+            look_capture(self.s, self.t, self.scene, self.name)
+        return out
+
+
+def look_on(s, t, scene):
+    """Arms the look for one scene run: the shade reads and the cells the scene builds on or reads things at are kept,
+    and t.component captures after the first claim."""
+    LOOK.update(cells={}, placed=set(), by={}, done=False)
+    if not getattr(s.call, "_look", False):
+        inner = s.call
+
+        def placing(tool, **kw):
+            if PLACING.search(tool):
+                got = look_placed(kw)
+                LOOK["placed"].update(got)
+                if got:
+                    LOOK.setdefault("by", {}).setdefault(tool, set()).update(got)
+            return inner(tool, **kw)
+        placing._look = True
+        s.call = placing
+    plain = t.component
+
+    def component(name, *a, **kw):
+        return _LookComponent(plain(name, *a, **kw), s, t, scene, name)
+    t.component = component
+
+
 def main(argv=None):
     names = list(sys.argv[1:] if argv is None else argv)
     if suite is None:
@@ -3104,6 +3238,10 @@ def main(argv=None):
     rc, failed = 0, False
     with FastSession(strict=False, focus=False) as s:
         tally = count_ticks(s)
+        LOOK["dir"] = os.environ.get("DIRECTSUN_LOOK") or None
+        if LOOK["dir"] and not getattr(A.shade, "_look", False):
+            A.shade = look_cells(A.shade)
+            A.shade._look = True
         STANDING["on"] = os.environ.get("DIRECTSUN_FRESH_MAPS") != "1"   # 1: the old fresh random map, for a comparison
         if STANDING["on"]:
             try:
@@ -3124,6 +3262,8 @@ def main(argv=None):
                 rc = 2
                 continue
             t = TestContext(s)
+            if LOOK["dir"]:
+                look_on(s, t, n)
             base = log_base(s) if hasattr(A, "log_seq") else None
             tally.update(ticks=0, advances=0, t0=time.time())
             chains[n](t)
