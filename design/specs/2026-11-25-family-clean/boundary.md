@@ -51,3 +51,7 @@ folders (`infrastructure/stevedesktop/family_clean/`).
   tried again after every other family; if the second try works, the run ends 0 and the folder is gone.
 - **failure_twice_still_failed.** A removal that fails on both tries reads FAILED and the run ends 2. There is no third
   try and no time limit. The danger guarded: a load spike kills the daily unit for a removal that would pass at once.
+- **citation_search_scales_to_names.** The citation search reads each corpus file once, so its time does not grow with
+  the name count: 60,000 screenshot names finish inside a 120 s guard, a cited name is found and an uncited one is not.
+  The danger guarded: a search that ran past its hang guard made every would-remove screenshot UNMEASURED, and `check`
+  failed on every run from 2026-12-14.

@@ -78,7 +78,8 @@ SHOT_BUDGET_B = 3 * 1024 ** 3
 SHOT_AGE_D = 7.0
 PNG_NAME = re.compile(r"[\w.-]+\.png")
 # Hang guards: each stops one call that hangs, so the daily run does not stall for good (systemd starts no second run).
-# budget: danger=a hung git call stalls the daily run; longest=25s (git grep -l, 2026-11-25)
+# budget: danger=a hung git call or citation search stalls the run; longest=25s (git grep -l, 2026-11-25); the
+# citation search read 21,042 files in 8.5 s (2026-12-15)
 HANG_GIT_S = 3600
 # budget: danger=a hung du on D: stalls the run; longest=45s per backups child (trash scan 2026-11-24); a timeout leaves the size unknown
 HANG_DU_S = 3600
@@ -180,31 +181,40 @@ def tokens(text: str) -> set[str]:
 def repo_citations(names: list[str], errors: list[str]) -> dict[str, str]:
     """name -> the first file that names it, word-bounded (as grep -w): tracked code, docs, configs and live items, and
     the systemd user units. The ledger and closed items are log lines (a past mention is not a reader); conversations/
-    and Transient/ are output. `git grep -l` finds the files that name any name (~25 s); a token set per file then says
-    which name (a `git grep -o` over the same files took 5 min, over the whole repo >50). A search that could not look
-    appends its cause to errors."""
+    and Transient/ are output. Every corpus file is read once and its token set is met with the names, so the time
+    does not grow with the name count: 21,042 files (226 MB) against 29,213 screenshot names took 8.5 s on Archmagi
+    (2026-12-15). A `git grep -F -w -f` with one pattern per name grew faster than the name count and ran past 900 s
+    there, and past this guard on SteveDesktop (2026-12-14). A file with a NUL byte is binary and skipped (as grep -I);
+    a tracked file missing from the work tree names nothing. A search that could not look appends its cause to errors."""
     hits: dict[str, str] = {}
     want = set(names)
     if not want:
         return hits
-    cmd = ["git", "-C", str(ROOT), "grep", "-z", "-I", "-F", "-w", "-l", "-f", "-", "--"] + CORPUS
+    deadline = time.time() + HANG_GIT_S
+    cmd = ["git", "-C", str(ROOT), "ls-files", "-z", "--"] + CORPUS
     try:
-        r = subprocess.run(cmd, input="\n".join(sorted(want)) + "\n", capture_output=True, text=True,
-                           timeout=HANG_GIT_S)
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=HANG_GIT_S)
     except subprocess.TimeoutExpired:
         errors.append("citation search hung past %d s" % HANG_GIT_S)
         return hits
-    if r.returncode not in (0, 1):
+    if r.returncode != 0:
         errors.append("citation search exited %d: %s" % (r.returncode, fulltext.fit((r.stderr or "").strip(), 200)))
         return hits
     files = [ROOT / f for f in r.stdout.split("\0") if f]
     units = Path.home() / ".config" / "systemd" / "user"
     files += sorted(units.glob("*.service")) if units.is_dir() else []
     for f in files:
+        if time.time() > deadline:
+            errors.append("citation search hung past %d s" % HANG_GIT_S)
+            return hits
         try:
             text = f.read_text(encoding="utf-8", errors="replace")
+        except FileNotFoundError:
+            continue
         except OSError as e:
             errors.append("citation search could not read %s: %s" % (f, e))
+            continue
+        if "\0" in text:
             continue
         for n in tokens(text) & want:
             hits.setdefault(n, os.path.relpath(f, ROOT) if str(f).startswith(str(ROOT)) else str(f))

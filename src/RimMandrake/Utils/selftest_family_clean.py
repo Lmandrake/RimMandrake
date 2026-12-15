@@ -19,6 +19,8 @@
   check_reads_host_families        on a host whose family set is `screenshots`, check holds after one --apply run
   removal_retried_once_at_the_end  a removal that fails once (ENOMEM) is tried again after the other families; the run ends 0 and the folder is gone
   failure_twice_still_failed       a removal that fails both times reads FAILED and the run ends 2
+  citation_search_scales_to_names  60,000 screenshot names (twice the lane's count on 2026-12-15) are searched inside a
+                                   120 s guard: a cited name is found, an uncited one is not, and no error is raised
 Items: RIMMANDRAKE_EXTEND_CLEANER_TO_FAMILIES_NO_CLEANER_COVERS_265_GB_ON_D,
 RIMMANDRAKE_PRUNE_STEVE_LANE_SCREENSHOTS_HALF_GIG_A_DAY_ONTO_FULL_C (screenshots).
 """
@@ -306,6 +308,41 @@ def retry_cases() -> list[str]:
     return fails
 
 
+def scale_cases() -> list[str]:
+    """The citation search with twice as many names as SteveDesktop's Screenshots folders held on 2026-12-15 (29,213,
+    and the lane adds thousands a day). A `git grep -F -w -f` with one pattern per name grows faster than the name
+    count when the names start with words the corpus uses (the lane's do): 3,000 real names took 55 s, 29,213 ran past
+    900 s on Archmagi and past the 3600 s guard on SteveDesktop (2026-12-14), so every would-remove row read UNMEASURED
+    and `check` failed for good. The planted names start with words of family_clean.py, as the lane's start with
+    corpus words (30,000 of them took that search 154 s on Archmagi)."""
+    sys.path.insert(0, str(HERE))
+    import re
+    import family_clean as fc
+    # danger: the screenshots run's citation search hangs and check fails for good; measured 8.5 s for 29,213 real
+    # names on Archmagi (2026-12-15), so 120 s is over ten times that
+    guard, fc.HANG_GIT_S = fc.HANG_GIT_S, 120
+    try:
+        words = sorted(set(re.findall(r"[a-z]{3,}", TOOL.read_text(encoding="utf-8"))))
+        cited = "selftest_family_clean.py"          # named by the boundary page, a tracked .md of the corpus
+        names = ["%s_%s_%d_%s.png" % (words[i % len(words)], words[i * 7 % len(words)], i, TAG)
+                 for i in range(60000)] + [cited]
+        errors: list[str] = []
+        t = time.time()
+        hits = fc.repo_citations(names, errors)
+        took = time.time() - t
+    finally:
+        fc.HANG_GIT_S = guard
+    fails = []
+    if errors:
+        fails.append("citation_search_scales_to_names: errors after %.0f s: %s" % (took, errors[:2]))
+    if cited not in hits:
+        fails.append("citation_search_scales_to_names: %s not found (hits %d)" % (cited, len(hits)))
+    stray = [n for n in hits if n != cited]
+    if stray:
+        fails.append("citation_search_scales_to_names: uncited names found: %s" % stray[:3])
+    return fails
+
+
 # The promises of design/specs/2026-11-25-family-clean/boundary.md, each bound to the case run that checks it.
 t_transient_old_unpinned_removed = t_transient_pinned_kept = t_transient_young_kept = fixture_cases
 t_saves_canonical_never_listed = t_d_uncited_old_removed = t_d_unlanded_clone_refused = fixture_cases
@@ -314,13 +351,14 @@ t_check_reads_the_last_apply = fixture_cases
 t_shots_old_uncited_removed = t_shots_result_named_kept = t_shots_young_kept = shots_cases
 t_removal_retried_once_at_the_end = t_failure_twice_still_failed = retry_cases
 t_shots_budget_newest_kept = t_shots_blind_results_unmeasured = t_check_reads_host_families = shots_cases
+t_citation_search_scales_to_names = scale_cases
 
 
 def main() -> int:
-    fails = fixture_cases() + shots_cases() + retry_cases()
+    fails = fixture_cases() + shots_cases() + retry_cases() + scale_cases()
     for f in fails:
         print("FAIL:", f)
-    print("selftest_family_clean: %s" % ("FAIL (%d)" % len(fails) if fails else "OK (18/18)"))
+    print("selftest_family_clean: %s" % ("FAIL (%d)" % len(fails) if fails else "OK (19/19)"))
     return 1 if fails else 0
 
 
