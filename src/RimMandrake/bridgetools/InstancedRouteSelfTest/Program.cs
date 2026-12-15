@@ -6,6 +6,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using System.Runtime.Loader;
 using HarmonyLib;
@@ -43,6 +44,25 @@ internal static class Program
         return item;
     }
 
+    // Reversing the branch preserves all three call counts but swaps the two draw paths.
+    private static bool RoutesCorrectly(System.Collections.Generic.List<CodeInstruction> code)
+    {
+        int decision = code.FindIndex(ci => ci.Calls(typeof(JawaInstancedRoute).GetMethod(nameof(JawaInstancedRoute.UseInstanced))));
+        if (decision < 0 || decision + 1 >= code.Count) return false;
+        var branch = code[decision + 1];
+        if ((branch.opcode != OpCodes.Brfalse && branch.opcode != OpCodes.Brfalse_S) || branch.operand is not Label plain)
+            return false;
+
+        int plainStart = code.FindIndex(ci => ci.labels.Contains(plain));
+        int instancedCall = code.FindIndex(ci => ci.operand is MethodInfo m && m.Name == "DrawBatchInstanced");
+        int plainCall = code.FindIndex(ci => ci.operand is MethodInfo m && m.Name == "DrawBatch");
+        if (instancedCall <= decision + 1 || instancedCall >= plainStart || plainStart > plainCall) return false;
+
+        var skip = code[instancedCall + 1];
+        return (skip.opcode == OpCodes.Br || skip.opcode == OpCodes.Br_S) && skip.operand is Label end
+            && code.FindIndex(ci => ci.labels.Contains(end)) > plainCall;
+    }
+
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static int Run()
     {
@@ -68,6 +88,9 @@ internal static class Program
         int toDecision = code.Count(ci => ci.operand is MethodInfo m && m.Name == nameof(JawaInstancedRoute.UseInstanced));
         Check(toInstanced == 1 && toPlain == 1 && toDecision == 1, "patched_recordbatch_calls_instanced",
             "patched RecordBatch calls DrawBatchInstanced " + toInstanced + ", DrawBatch " + toPlain + ", UseInstanced " + toDecision + " (want 1, 1, 1)");
+
+        Check(RoutesCorrectly(code), "patched_recordbatch_branch_direction",
+            "UseInstanced true calls DrawBatchInstanced and skips DrawBatch, false branches to DrawBatch");
 
         Console.WriteLine(_fails == 0 ? "ALL PASS" : _fails + " FAILED");
         return _fails == 0 ? 0 : 1;

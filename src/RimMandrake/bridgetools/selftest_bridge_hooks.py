@@ -7,7 +7,7 @@
 
 1. TABLE vs SOURCE: every file under JawaBench.BridgeTools with a `.Patch(` call is a row of bridgetools/HOOKS.md,
    its `.Patch(` count equals the row's `sites`, every hook named on the row exists in that file, and every hook
-   method the file hands Harmony by name (nameof/GetMethod "...Pre/Post/Fin/Prefix/Postfix/Finalizer") is on the row.
+   method the file hands Harmony by name (nameof/GetMethod "...Pre/Post/Fin/Prefix/Postfix/Finalizer/Transpiler") is on the row.
 2. RULES per hook, read from its source body: c contained (try/catch, or an expression body calling one helper that
    is), ro `bool __runOriginal` in the signature, th a thread check, or an orphan-safe state read, vf a void
    finalizer, gate a deliberate fail-closed refusal (no rule checked). Tightened (blind check, gen 3): c also refuses
@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 SRC = os.path.join(HERE, "JawaBench.BridgeTools")
 TABLE = os.path.join(HERE, "HOOKS.md")
-HOOK_NAME = re.compile(r'(?:nameof\(|GetMethod\(")([A-Z][A-Za-z0-9]*(?:Pre|Post|Fin|Prefix|Postfix|Finalizer))\b')
+HOOK_NAME = re.compile(r'(?:nameof\(|GetMethod\(")(Transpiler|[A-Z][A-Za-z0-9]*(?:Pre|Post|Fin|Prefix|Postfix|Finalizer|Transpiler))\b')
 ROW = re.compile(r"^\|\s*`(Jawa[A-Za-z0-9]*\.cs)`\s*\|\s*(\d+)\s*\|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)\|([^|]*)\|\s*$")
 HOOK_TOK = re.compile(r"([A-Za-z0-9]+)\[([a-z,]+)\]")
 THREAD = re.compile(r"OnMain\(|MainThreadId|Admit\(|TryEnter\(|IsInMainThread")
@@ -304,6 +304,11 @@ def run_mutants(sources, table_text):
     """A mutant is caught only by a failure the unmutated tree does not have (never by a red baseline)."""
     fails = []
     base = set(audit(sources, table_text))
+    # A correct site count can hide a missing hook and bypass its containment check.
+    missing = re.sub(r"^(\|\s*`JawaFrameOrderRender\.cs`.*)Transpiler\[c\]", r"\1", table_text, flags=re.M)
+    expected = "JawaFrameOrderRender.cs: hook Transpiler is patched but not on HOOKS.md"
+    if expected not in set(audit(sources, missing)) - base:
+        fails.append("mutant 'omit Transpiler from its table row' SURVIVED the audit")
     for name, fn, old, new in MUTANTS:
         src = sources.get(fn, "")
         if old not in src:
@@ -360,7 +365,8 @@ def main(argv):
     if sites == 0 or nhooks == 0:
         fails.append("instrument blind: zero patch sites or zero hooks parsed")
     mf = run_mutants(sources, table_text)
-    print("mutants: %d/%d caught" % (len(MUTANTS) - len(mf), len(MUTANTS)))
+    total = len(MUTANTS) + 1  # source mutants plus the table omission
+    print("mutants: %d/%d caught" % (total - len(mf), total))
     fails += mf
     if "--no-cs" not in argv:
         fails += cs_units()

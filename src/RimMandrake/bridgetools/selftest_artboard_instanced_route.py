@@ -9,7 +9,7 @@ patches RecordBatch to send instanced draws to DrawBatchInstanced, as the frame'
 
 Checks: (1) InstancedRouteSelfTest passes on the production JawaFrameOrderRender.cs against the REAL engine (Waylith.dll of the
 game folder, Harmony 1.7): both engine methods found, the routing decision on real FinalDrawItem objects, the patch installs
-and the patched RecordBatch calls DrawBatchInstanced once; (2) Render turns the route on around the texture render and off in a
+and the patched RecordBatch branches to the correct draw method; (2) Render turns the route on around the texture render and off in a
 finally (read in the source: the harness has no Vulkan device to render with); (3) each planted copy goes red for its own unit.
 The live proof is src/RimMandrake/Ignition/proof/scene_artboard_campfire.py.
 Needs a .NET SDK (dotnet on PATH or ~/.dotnet/dotnet) and the game folder (game_paths.GAME_DIR) with Harmony's 1.7 folder;
@@ -33,7 +33,13 @@ TIMEOUT_S = 600
 ROUTE_ON = re.compile(r"JawaInstancedRoute\.Active = true;\s*try \{ renderer\.Render\(c\.targetTexture, sorted, view, c\.rect, clear\); \}\s*"
                       r"finally \{ JawaInstancedRoute\.Active = false; \}")
 # (planted fault: old -> new in JawaFrameOrderRender.cs, the unit that must go red)
+ROUTE_BLOCK = """            JawaInstancedRoute.Active = true;
+            try { renderer.Render(c.targetTexture, sorted, view, c.rect, clear); }
+            finally { JawaInstancedRoute.Active = false; }"""
 PLANTS = [
+    (ROUTE_BLOCK, "/*\n" + ROUTE_BLOCK + "\n*/\n            renderer.Render(c.targetTexture, sorted, view, c.rect, clear);",
+     "render_turns_route_on"),
+    ("OpCodes.Brfalse, plain", "OpCodes.Brtrue, plain", "patched_recordbatch_branch_direction"),
     ("=> Active && draw != null && draw.Instancing != null;", "=> draw != null && draw.Instancing != null;", "route_off_outside_capture"),
     ("=> Active && draw != null && draw.Instancing != null;", "=> Active && draw != null;", "route_plain_stays_plain"),
     ("outList.Add(new CodeInstruction(OpCodes.Call, _instanced));", "outList.Add(new CodeInstruction(OpCodes.Call, _plain));",
@@ -68,7 +74,9 @@ def folders():
 
 def source_units(src):
     """The units read in the source -> list of (ok, unit, line)."""
-    ok = bool(ROUTE_ON.search(src))
+    # A commented-out activation block can sit beside a live, unrouted render.
+    code = re.sub(r'@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/', " ", src, flags=re.S)
+    ok = bool(ROUTE_ON.search(code))
     return [(ok, "render_turns_route_on", "Render sets JawaInstancedRoute.Active around renderer.Render and clears it in a finally")]
 
 
