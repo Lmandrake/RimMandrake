@@ -44,3 +44,15 @@ an entry that the old window never bound; the hook's failure never blocks a turn
 session of the project (not the Conductor's window): type a message, see the entry, bind, close, see it clear.
 Do not switch the Stop hold of item 4 on in the Conductor's settings until the live proof passes; say in RESULT
 whether it is on. Land with `./publish`; then `fresh_reader.py read --fix <sha> <path>...`. RESULT lines.
+
+## The user's decisions of 5:35 PM PST 2026-12-14 (they change items 2 and 3 above)
+- A filed ticket never clears an entry, unless he asked for a ticket in that message. Then the entry reads TICKETED
+  BY HIS ORDER with the ticket's id and age, and leaves the open list.
+- Work that the Conductor does for an entry is a direct line marked mine (`rimflow direct open`), which no pipeline
+  lane takes. `said bind` opens that direct line by itself when no item is named. The line is the record: closing
+  it takes a sha or one line of what happened, and that text is shown with the cleared entry. No entry clears with
+  no written outcome.
+- Most of his messages are no commands. `said noted <entry>` and `said answered <entry>` release such an entry in
+  one short command, several entries at once (`said noted <e1> <e2> …`), with the Conductor's one-line reason kept.
+  A released entry stays readable (`said list --released`), so he can see what was classed as no command.
+- Test: a direct line opened by `said bind` is never offered to a pipeline lane (`list_home.py offer` does not list it).
