@@ -185,12 +185,16 @@ def t_close_conductor_act():
           rc != 0 and state(names["HELPER"]).state != "done", "%d %s" % (rc, out))
     # 2026-11-21 (form_fault): a missing level-tagged pass refuses no closer; each close goes, recorded uncheckedLifted
     rc, out = cli("close", names["OTHER"], "--sha", sha, "--per-ruling", names["PLAIN"], "--why", why)
-    check("close-conductor-act: a close citing another ruling goes, recorded uncheckedLifted",
+    check("close-conductor-act: a close citing another ruling goes",
           rc == 0 and state(names["OTHER"]).state == "done", "%d %s" % (rc, out))
     rc, out = cli("close", names["PLAIN"], "--sha", sha, "--why", "done")
     evs = [json.loads(l) for l in open(ledger, encoding="utf-8")] if os.path.exists(ledger) else []
     for fn in (os.listdir(shard_dir) if os.path.isdir(shard_dir) else []):
         evs += [json.loads(l) for l in open(os.path.join(shard_dir, fn), encoding="utf-8") if l.strip()]
+    for key in ("OWNERSAID", "OTHER"):
+        closes = [e for e in evs if e.get("event") == "close" and e.get("id") == names[key]]
+        check("close-conductor-act: %s close records uncheckedLifted" % key,
+              bool(closes) and closes[-1].get("uncheckedLifted") is True, closes)
     card_closes = [e for e in evs if e.get("event") == "close" and e.get("id") == names["BYCARD"]]
     check("close-conductor-act: the close records the answered card and uncheckedLifted",
           bool(card_closes) and card_closes[-1].get("uncheckedLifted") is True
