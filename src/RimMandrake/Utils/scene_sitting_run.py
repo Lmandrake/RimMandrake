@@ -116,7 +116,7 @@ MANIFEST['Pyrelands'] = [
     ('upwind_burn_and_front', 'sc_burn_line_walks', *py('burn_line,burn_rain_ends')),
     ('upwind_burn_and_front', 'sc_fire_catches_and_runs', *py('fire_catches_and_runs')),
     ('upwind_burn_and_front', 'sc_scorchfruit', *py('plant_census,scorchfruit_fire_born')),
-    ('upwind_burn_and_front', 'sc_grass_regreens', *py('grass_cover,embergrass_regrow')),
+    ('upwind_burn_and_front', 'sc_grass_regrows', *py('grass_cover,embergrass_regrow')),
     ('upwind_burn_and_front', 'sc_roofed_grass_declines', *py('roofed_grass_declines')),
     ('upwind_burn_and_front', 'sc_rite_hook_alone', *py('rite_hook_alone')),
     ('ash_skies_and_smoke', 'sc_one_ash_one_smoke_harm', *py('one_ash_one_smoke_harm')),
@@ -146,6 +146,30 @@ MANIFEST['Pyrelands'] = [
 
 PRE = {'Pyrelands': ['python.exe', 'src/RimMandrake/Pyrelands/northstar_site.py', '--site', '1', '--fingerprint', '417df172fdb5e402', '--tag', 'v030',
                      '--reload-only', '--tile', '4326', '--map-id', '1', '--out', 'Transient/pv1_030_site_reload.json']}
+
+
+def site_prefix(mod):
+    """-> the name every site save of mod's PRE command starts with: NS_<Mod>_site_<k>_<fp12>_ (northstar_site.py)."""
+    c = PRE[mod]
+    return 'NS_%s_site_%s_%s_' % (mod, c[c.index('--site') + 1], c[c.index('--fingerprint') + 1][:12])
+
+
+def pre_for(mod, sid, root='.'):
+    """-> the reload command for scene sid: its standing save (the bay of that name in the mod's
+    design/concepts/<Mod>/version/range_saves.json, by range_saves.py adopt), else PRE's registered site.
+    Danger guarded: every scene reloaded one save, the natural site with the biome's wild cast, quiet scenes included
+    (Steve1 2026-12-15; selftest_pyrelands_standing_saves.py)."""
+    cmd = list(PRE[mod])
+    try:
+        doc = json.load(open(os.path.join(root, 'design', 'concepts', mod, 'version', 'range_saves.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        return cmd
+    prefix = site_prefix(mod)
+    for row in doc.get('saves') or []:
+        if row.get('save', '').startswith(prefix) and any(b.get('name') == sid for b in row.get('bays') or []):
+            cmd[cmd.index('--tag') + 1] = row['save'][len(prefix):]
+            break
+    return cmd
 
 
 def has_keeper(row):
@@ -202,9 +226,9 @@ def main():
             result_file = stem + '.json' if '{out}' in args else None
             out = shots + '\\' + stem
             args2 = [x.replace('{out}', out + '.json').replace('{outdir}', out + '_out') for x in args]
-            if a.mod in PRE:                          # the pipeline's own route: reload the registered site fixture before each chain
+            if a.mod in PRE:                          # the pipeline's own route: reload the scene's standing save before each chain
                 t1 = time.time()
-                q, timeout = run_timed(PRE[a.mod], SHORT_LIMIT_S)
+                q, timeout = run_timed(pre_for(a.mod, sid), SHORT_LIMIT_S)
                 open('%s/logs/%s_reload_try%d.log' % (shots_wsl, sid, t), 'w', encoding='utf-8').write(q.stdout + '\n--- stderr\n' + q.stderr)
                 open(shots_wsl + '/reloads.jsonl', 'a').write(json.dumps({'scene': sid, 'try': t, 'rc': q.returncode, 'wall_s': round(time.time() - t1, 1), 'at': time.strftime('%H:%M:%S')}) + '\n')
                 print('  reload of the site fixture for %s: rc %s %.0fs' % (sid, q.returncode, time.time() - t1), flush=True)
