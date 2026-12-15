@@ -2,7 +2,7 @@
 
 Line `RIMMANDRAKE_WALK_EVERY_LIVE_SCENE_OF_LEANING_SCRUB_AS_THE`, on his order of 10:40 PM PST 2026-12-14 ("Do you
 think you can walk through the rest of the Leaning scrub now yourself and do what we just did yourself?"). One run
-held Steve3 from 2026-12-14 22:43 to 2026-12-15 11:45 PST on LeaningScrub's walk list. Each scene ran
+held Steve3 from 2026-12-14 22:43 to 2026-12-15 11:26 PST on LeaningScrub's walk list. Each scene ran
 alone by its own entry point: `python3 src/RimMandrake/Utils/range_live.py rehearse LeaningScrub --game Steve3 --scene
 <scene>`, a diagnostic rehearsal that loads the standing save `RM_Range_LeaningScrub` and saves nothing over it.
 
