@@ -352,7 +352,7 @@ def check_game_smoke(dotnet: str, only: str | None = None) -> bool:
         )
         shutil.copyfile(HERE / "Source" / "SelfTest" / "GameVisualChecks.cs.txt", folder / "GameVisualChecks.cs")
         project_arg = _wsl_to_win(project) if stage is not None else str(project)
-        checks = (only,) if only else ("load_biome", "section", "room", "paused", "hover_wisp", "hover_patch", "soot_reach", "ash_filth", "tar_flow", "pawn_soot_overlay")
+        checks = (only,) if only else ("ember_draw_tick", "load_biome", "section", "room", "paused", "hover_wisp", "hover_patch", "soot_reach", "ash_filth", "tar_flow", "pawn_soot_overlay")
         results = []
         for check in checks:
             ok, _ = run_step(f"game_smoke:{check}", [dotnet, "run", "--project", project_arg,
@@ -645,7 +645,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.only == "game_smoke":
         return 0 if check_game_smoke(dotnet) else 1
 
-    if args.only in ("load_biome", "hover_wisp", "hover_patch", "soot_reach", "ash_filth", "tar_flow", "pawn_soot_overlay"):
+    if args.only in ("ember_draw_tick", "load_biome", "hover_wisp", "hover_patch", "soot_reach", "ash_filth", "tar_flow", "pawn_soot_overlay"):
         return 0 if check_game_smoke(dotnet, args.only) else 1
 
     if args.only:

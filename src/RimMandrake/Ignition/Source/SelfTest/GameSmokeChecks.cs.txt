@@ -9,6 +9,19 @@ var before = new RM_IgnitionMapComponent(map);
 
 switch (args[0])
 {
+    case "ember_draw_tick":
+        Find.CurrentMap = map;
+        before.FinalizeInit();
+        // Whole ticks would freeze the ember between game ticks on high refresh displays.
+        int tick = Find.TickManager.TicksGame;
+        RM_IgnitionDraw.FrameFraction = 0.25;
+        before.MapComponentUpdate();
+        RM_IgnitionDraw.FrameFraction = 0.75;
+        before.MapComponentUpdate();
+        var times = RM_IgnitionDraw.EmberTimes;
+        if (times.Count != 2 || times[0] != tick + 0.25 || times[1] != tick + 0.75)
+            throw new Exception("Expected two fractional ember draw times, got " + string.Join(", ", times));
+        break;
     case "load_biome":
         var extension = new RM_IgnitionBiomeWind { prevailingBearingDegrees = 137f, prevailingBias = 0.625f };
         var biome = new RimWorld.BiomeDef { defName = "WindFixture", Extension = extension };
@@ -252,7 +265,13 @@ namespace RimMandrake.Ignition
         public static void RegisterAsh() { }
         public static void RevealAshAt(IntVec3 cell, Map map) { }
     }
-    static class RM_IgnitionDraw { public static void EmberGlow(Map map, object embers, double tick) { } public static double DrawTick() => 0.0; }
+    static class RM_IgnitionDraw
+    {
+        public static double FrameFraction;
+        public static readonly List<double> EmberTimes = new List<double>();
+        public static double DrawTick() => Find.TickManager.TicksGame + FrameFraction;
+        public static void EmberGlow(Map map, object embers, double tick) => EmberTimes.Add(tick);
+    }
     static class RM_IgnitionSettings
     {
         public static bool smokeAndVentilationEnabled = true;

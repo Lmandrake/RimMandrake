@@ -23,7 +23,7 @@ pictures; the check must read it red, else the instrument is blind.
 
     python3 src/RimMandrake/Ignition/selftest_ember_moves_smoothly.py [--strips <dir>] [--plant]
 (--plant checks the planted old draw as if shipped: it must read RED.)
-Exit 0 green, 1 red, 2 not measured (no dotnet, or the plant did not read red).
+Exit 0 green, 1 red, 2 unmeasured (SDK unavailable, probe failed or empty, or plant invalid).
 """
 from __future__ import annotations
 
@@ -118,6 +118,11 @@ PLANT = [
 ]
 
 
+def unmeasured(reason: str):
+    print("UNMEASURED: " + reason, file=sys.stderr)
+    raise SystemExit(2)
+
+
 def run_probe(kernel_dir: str, speed: float, fps: float, frames: int, wind: float, plant: bool):
     sources = sorted(glob.glob(os.path.join(kernel_dir, "*.cs")))
     fake = os.path.join(HERE, "Source", "SelfTest", "FakeWorld.cs")
@@ -127,7 +132,7 @@ def run_probe(kernel_dir: str, speed: float, fps: float, frames: int, wind: floa
             text = open(look, encoding="utf-8").read()
             for old, new in PLANT:
                 if old not in text:
-                    raise SystemExit("UNMEASURED: the plant does not apply (RM_EmberLook.cs changed): %r" % old)
+                    unmeasured("the plant does not apply (RM_EmberLook.cs changed): %r" % old)
                 text = text.replace(old, new, 1)
             planted = os.path.join(td, "RM_EmberLook.cs")
             open(planted, "w", encoding="utf-8").write(text)
@@ -144,7 +149,7 @@ def run_probe(kernel_dir: str, speed: float, fps: float, frames: int, wind: floa
                          tx=float(f[5]), tz=float(f[6]), size=float(f[7]), glow=float(f[8]),
                          r=float(f[9]), g=float(f[10]), b=float(f[11])))
     if not rows:
-        raise SystemExit("UNMEASURED: the probe drew no ember")
+        unmeasured("the probe drew no ember")
     return rows
 
 
@@ -156,7 +161,7 @@ def capture(body: str, sources) -> str:
         ok = selftest_game_methods.run(body, *sources)
     if not ok:
         print(buf.getvalue()[-3000:])
-        raise SystemExit("UNMEASURED: the probe did not build or run")
+        unmeasured("the probe did not build or run")
     return buf.getvalue()
 
 
