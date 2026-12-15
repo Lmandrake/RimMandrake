@@ -55,7 +55,7 @@ class VisitReads(unittest.TestCase):
         root = F.visit('visit_async_filing', F.mod_fixed())
         released, returned = threading.Event(), threading.Event()
         def blocked(*args, **kwargs):
-            released.wait(2)  # technical guard for the planted synchronous call
+            released.wait(6)  # technical guard for the planted synchronous call; longer than the return deadline below
             return []
         def record():
             M.record_visit_row(root, F.MOD, 1, F.mod_fixed()[1])
@@ -67,7 +67,8 @@ class VisitReads(unittest.TestCase):
             worker = threading.Thread(target=record)
             worker.start()
             try:
-                self.assertTrue(returned.wait(.2), 'record_visit_row waited for blocked filing')
+                # the row's own site gate reads the findings log (0.6 s at 883 findings); a planted synchronous filing would hold 6 s
+                self.assertTrue(returned.wait(3), 'record_visit_row waited for blocked filing')
                 self.assertEqual(launched.call_count, 1)
             finally:
                 released.set()
