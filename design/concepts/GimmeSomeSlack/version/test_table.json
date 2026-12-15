@@ -424,11 +424,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 511.4,
-    "last": "6634/6634 checks passed",
-    "at": "2026-12-15T17:36:29Z",
+    "seconds": 506.9,
+    "last": "6636/6636 checks passed",
+    "at": "2026-12-15T19:10:03Z",
     "result": "PASS",
-    "build": "99ec5579b9142272cb93",
+    "build": "9acf72ee4c39c66374aa",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
     "margins": []
    }
@@ -448,11 +448,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 34.41,
+    "seconds": 32.25,
     "last": "14/14 checks passed (stub joins only)",
-    "at": "2026-12-15T17:37:03Z",
+    "at": "2026-12-15T19:10:35Z",
     "result": "PASS",
-    "build": "c73dbcb2f14a3226788a",
+    "build": "448ae69d52c64146a3b9",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --joins-only",
     "margins": []
    }
@@ -553,11 +553,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 4.18,
+    "seconds": 4.38,
     "last": "PASS  G0_clean_copy  want=green got=[]",
-    "at": "2026-12-15T17:46:11Z",
+    "at": "2026-12-15T19:10:40Z",
     "result": "PASS",
-    "build": "392681538715ed52230c",
+    "build": "a5e5fee1f4a2cfca5e51",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_no_hose.py",
     "margins": []
    },
@@ -606,11 +606,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.63,
+    "seconds": 0.32,
     "last": "ALL PASS",
-    "at": "2026-12-15T17:46:11Z",
+    "at": "2026-12-15T19:10:40Z",
     "result": "PASS",
-    "build": "e1cf5e5f6515596541e1",
+    "build": "8f9125105bf566f4e376",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_outlives_wire.py",
     "margins": []
    }
@@ -658,11 +658,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 7.98,
+    "seconds": 7.52,
     "last": "ALL PASS",
-    "at": "2026-12-15T17:46:19Z",
+    "at": "2026-12-15T19:10:48Z",
     "result": "PASS",
-    "build": "1125ef82775e9cf57742",
+    "build": "4f8d2b310ddd0c595a8b",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_outlives_wire_binding.py",
     "margins": []
    }
@@ -710,11 +710,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.38,
+    "seconds": 0.34,
     "last": "ALL PASS",
-    "at": "2026-12-15T17:46:20Z",
+    "at": "2026-12-15T19:10:48Z",
     "result": "PASS",
-    "build": "8003bc1283bd3bdace5a",
+    "build": "b3c9f4a57c38c2f01443",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_shock_still_bites_binding.py",
     "margins": []
    }
@@ -1001,11 +1001,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.46,
+    "seconds": 0.4,
     "last": "{\"fault\": null, \"row\": {\"id\": \"M15f_restring_joined_run_one_look\", \"status\": \"PASS\", \"class\": \"MOD\", \"detail\": {\"schema\": 1, \"jobDef\": \"RM_RestringSpan\", \"readings\": [{\"cmd\": \"colonists\", \"reply\": {\"success\": true, \"cmd\": \"colonists\", \"pawns\": [{\"id\": 7, \"pos\": [80, 180], \"drafted\": true, \"downed\": false, \"job\": null}]}}, {\"cmd\": \"cstyles\", \"reply\": {\"success\": true, \"cmd\": \"cstyles\", \"defaultKey\": \"Scrapper\", \"members\": [{\"id\": 2, \"x\": 104, \"z\": 185, \"look\": \"Scrapper\", \"rawStyle\": \"Style_Scrapper\", \"colour\": null, \"run\": 2}, {\"id\": 3, \"x\": 116, \"z\": 185, \"look\": \"Scrapper\", \"rawStyle\": \"Style_Scrapper\", \"colour\": null, \"run\": 3}]}}, {\"cmd\": \"cut:2,3\", \"reply\": {\"success\": true, \"cmd\": \"cut:2,3\", \"done\": true}}, {\"cmd\": \"cprocess\", \"reply\": {\"success\": true, \"cmd\": \"cprocess\"}}, {\"cmd\": \"census\", \"reply\": {\"success\": true, \"cmd\": \"census\", \"anchors\": [{\"id\": 2, \"x\": 104, \"z\": 185, \"net\": 11, \"links\": [{\"other\": 3, \"state\": \"Cut\"}]}, {\"id\": 3, \"x\": 116, \"z\": 185, \"net\": 22, \"links\": [{\"other\": 2, \"state\": \"Cut\"}]}]}}, {\"cmd\": \"crestyle:104,185:Modern_Orange\", \"reply\": {\"success\": true, \"cmd\": \"crestyle:104,185:Modern_Orange\"}}, {\"cmd\": \"crestyle:116,185:Industrial\", \"reply\": {\"success\": true, \"cmd\": \"crestyle:116,185:Industrial\"}}, {\"cmd\": \"cstyles\", \"reply\": {\"success\": true, \"cmd\": \"cstyles\", \"defaultKey\": \"Scrapper\", \"members\": [{\"id\": 2, \"x\": 104, \"z\": 185, \"look\": \"Modern\", \"rawStyle\": \"Style_Modern\", \"colour\": null, \"run\": 2}, {\"id\": 3, \"x\": 116, \"z\": 185, \"look\": \"Industrial\", \"rawStyle\": \"Style_Industrial\", \"colour\": null, \"run\": 3}]}}, {\"cmd\": \"restringorder:2\", \"reply\": {\"success\": true, \"cmd\": \"restringorder:2\", \"cut\": 1, \"designated\": true, \"jobsDone\": 0, \"spansRestrung\": 0}}, {\"cmd\": \"pawn:7=undraft\", \"reply\": {\"success\": true, \"cmd\": \"pawn:7=undraft\", \"pawn\": {\"id\": 7, \"pos\": [80, 180], \"drafted\": false, \"downed\": false, \"job\": null}}}, {\"cmd\": \"restringjob:2\", \"reply\": {\"success\": true, \"cmd\": \"restringjob:2\", \"cut\": 1, \"designated\": true, \"jobsDone\": 0, \"spansRestrung\": 0, \"by\": \"Human7\"}}, {\"cmd\": \"colonists\", \"reply\": {\"success\": true, \"cmd\": \"colonists\", \"pawns\": [{\"id\": 7, \"pos\": [80, 180], \"drafted\": false, \"downed\": false, \"job\": \"RM_RestringSpan\"}]}}, {\"cmd\": \"restringstate:2\", \"reply\": {\"success\": true, \"cmd\": \"restringstate:2\", \"cut\": 0, \"designated\": false, \"jobsDone\": 1, \"spansRestrung\": 1}}, {\"cmd\": \"cprocess\", \"reply\": {\"success\": true, \"cmd\": \"cprocess\"}}, {\"cmd\": \"census\", \"reply\": {\"success\": true, \"cmd\": \"census\", \"anchors\": [{\"id\": 2, \"x\": 104, \"z\": 185, \"net\": 11, \"links\": [{\"other\": 3, \"state\": \"Up\"}]}, {\"id\": 3, \"x\": 116, \"z\": 185, \"net\": 11, \"links\": [{\"other\": 2, \"state\": \"Up\"}]}]}}, {\"cmd\": \"cstyles\", \"reply\": {\"success\": true, \"cmd\": \"cstyles\", \"defaultKey\": \"Scrapper\", \"members\": [{\"id\": 2, \"x\": 104, \"z\": 185, \"look\": \"Industrial\", \"rawStyle\": \"Style_Industrial\", \"colour\": null, \"run\": 2}, {\"id\": 3, \"x\": 116, \"z\": 185, \"look\": \"Industrial\", \"rawStyle\": \"Style_Industrial\", \"colour\": null, \"run\": 2}]}}, {\"cmd\": \"crestyle:104,185:Scrapper\", \"reply\": {\"success\": true, \"cmd\": \"crestyle:104,185:Scrapper\"}}, {\"cmd\": \"crestyle:116,185:Scrapper\", \"reply\": {\"success\": true, \"cmd\": \"crestyle:116,185:Scrapper\"}}, {\"cmd\": \"cprocess\", \"reply\": {\"success\": true, \"cmd\": \"cprocess\"}}], \"cleanup\": [{\"colonists\": [{\"success\": true, \"cmd\": \"pawn:7=draft\", \"pawn\": {\"id\": 7, \"pos\": [110, 185], \"drafted\": true, \"downed\": false, \"job\": null}}, {\"success\": true, \"cmd\": \"pawn:7=tp:80,180\", \"pawn\": {\"id\": 7, \"pos\": [80, 180], \"drafted\": true, \"downed\": false, \"job\": null}}, {\"success\": true, \"cmd\": \"colonists\", \"pawns\": [{\"id\": 7, \"pos\": [80, 180], \"drafted\": true, \"downed\": false, \"job\": null}]}]}], \"parkBeforeCut\": [{\"success\": true, \"cmd\": \"pawn:7=draft\", \"pawn\": {\"id\": 7, \"pos\": [80, 180], \"drafted\": true, \"downed\": false, \"job\": null}}, {\"success\": true, \"cmd\": \"pawn:7=tp:80,180\", \"pawn\": {\"id\": 7, \"pos\": [80, 180], \"drafted\": true, \"downed\": false, \"job\": null}}, {\"success\": true, \"cmd\": \"colonists\", \"pawns\": [{\"id\": 7, \"pos\": [80, 180], \"drafted\": true, \"downed\": false, \"job\": null}]}], \"splitNets\": [11, 22], \"before\": [[\"Modern\", null, \"Style_Modern\"], [\"Industrial\", null, \"Style_Industrial\"]], \"splitRuns\": [2, 3], \"order\": {\"success\": true, \"cmd\": \"restringorder:2\", \"cut\": 1, \"designated\": true, \"jobsDone\": 0, \"spansRestrung\": 0}, \"job\": {\"success\": true, \"cmd\": \"restringjob:2\", \"cut\": 1, \"designated\": true, \"jobsDone\": 0, \"spansRestrung\": 0, \"by\": \"Human7\"}, \"worker\": {\"success\": true, \"pawns\": [{\"thingId\": \"Human7\", \"thingIdNumber\": 7}]}, \"completion\": {\"success\": true, \"cmd\": \"restringstate:2\", \"cut\": 0, \"designated\": false, \"jobsDone\": 1, \"spansRestrung\": 1}, \"joinedNets\": [11, 11], \"after\": [[\"Industrial\", null, \"Style_Industrial\"], [\"Industrial\", null, \"Style_Industrial\"]], \"joinedRuns\": [2, 2]}}, \"calls\": [\"colonists\", \"pawn:7=draft\", \"pawn:7=tp:80,180\", \"colonists\", \"cstyles\", \"cut:2,3\", [\"ticks\", 2], \"cprocess\", \"census\", \"crestyle:104,185:Modern_Orange\", \"crestyle:116,185:Industrial\", \"cstyles\", \"restringorder:2\", \"pawn:7=undraft\", \"restringjob:2\", [\"jawa/pawn_get\", {\"pawn\": \"Human7\"}], \"colonists\", [\"ticks\", 250], \"restringstate:2\", [\"ticks\", 3], \"cprocess\", \"census\", \"cstyles\", \"pawn:7=draft\", \"pawn:7=tp:80,180\", \"colonists\", \"crestyle:104,185:Scrapper\", \"crestyle:116,185:Scrapper\", \"cprocess\"]}",
-    "at": "2026-12-15T17:46:21Z",
+    "at": "2026-12-15T19:10:48Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_restring_proof.py",
     "margins": []
    }
@@ -1024,11 +1024,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.69,
+    "seconds": 0.63,
     "last": "M22b_kinetic_sway_off_does_nothing FAIL      {'schema': 1, 'setting': 'kineticSway', 'enabled': False, 'damageSelector': 'RM_Repulse_Palm', 'damageDef': 'RM_Repulse_Palm', 'readings': [{'cmd': 'set:kineticSway=False', 'reply': {'success': True, 'cmd': 'set:kineticSway=False', '_probeSerial': 5, 'value': 'False'}}, {'cmd': 'census', 'reply': {'success': True, 'cmd': 'census', '_probeSerial': 6, 'kineticSways': 8, 'explosionCuts': 4, 'settings': {'kineticSway': 'False', 'dripLoops': 'True', 'cutWiresOnOwnerChange': 'True', 'keepWiresOnGravship': 'True'}, 'anchors': [{'id': 4, 'x': 92, 'z': 135, 'net': 11, 'links': [{'other': 5, 'state': 'Up', 'hp': 30.0}]}, {'id': 5, 'x': 104, 'z': 135, 'net': 11, 'links': [{'other': 4, 'state': 'Up', 'hp': 30.0}]}]}}, {'cmd': 'explode:98,135,2.5,50,RM_Repulse_Palm', 'reply': {'success': True, 'cmd': 'explode:98,135,2.5,50,RM_Repulse_Palm', '_probeSerial': 7, 'cuts': 0, 'sways': 0, 'damageDef': 'RM_Repulse_Palm', 'synthetic': False, 'kinetic': True, 'harmsHealth': True, 'spansReached': 1}}, {'cmd': 'census', 'reply': {'success': True, 'cmd': 'census', '_probeSerial': 8, 'kineticSways': 9, 'explosionCuts': 4, 'settings': {'kineticSway': 'False', 'dripLoops': 'True', 'cutWiresOnOwnerChange': 'True', 'keepWiresOnGravship': 'True'}, 'anchors': [{'id': 4, 'x': 92, 'z': 135, 'net': 11, 'links': [{'other': 5, 'state': 'Up', 'hp': 30.0}]}, {'id': 5, 'x': 104, 'z': 135, 'net': 11, 'links': [{'other': 4, 'state': 'Up', 'hp': 30.0}]}]}}], 'anchors': [4, 5], 'censusSwayDelta': 1, 'censusCutDelta': 0, 'spanStillUp': True, 'synthetic': False, 'kinetic': True, 'harmsHealth': True, 'spansReached': 1, 'settingBefore': 'False', 'settingAfter': 'False', 'hpBefore': [30.0, 30.0], 'hpAfter': [30.0, 30.0], 'error': 'ValueError: wrong kineticSways delta'}",
-    "at": "2026-12-15T17:46:22Z",
+    "at": "2026-12-15T19:10:49Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_kinetic_sway.py",
     "margins": []
    }
@@ -1047,11 +1047,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.04,
+    "seconds": 0.98,
     "last": "PASS: 0 failed",
-    "at": "2026-12-15T17:46:23Z",
+    "at": "2026-12-15T19:10:50Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_aerial_probe_batch.py",
     "margins": []
    }
@@ -1070,11 +1070,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 1.38,
+    "seconds": 1.42,
     "last": "failures=0",
-    "at": "2026-12-15T17:46:24Z",
+    "at": "2026-12-15T19:10:51Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_explode_parse.py",
     "margins": []
    }
@@ -1093,11 +1093,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.04,
+    "seconds": 0.02,
     "last": "GREEN: 5 cases",
-    "at": "2026-12-15T17:46:24Z",
+    "at": "2026-12-15T19:10:51Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_no_two_alike_short.py",
     "margins": []
    }
@@ -1116,11 +1116,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.07,
+    "seconds": 0.08,
     "last": "43/43 passed",
-    "at": "2026-12-15T17:46:24Z",
+    "at": "2026-12-15T19:10:52Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_playtest_runner.py",
     "margins": []
    }
@@ -1139,11 +1139,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.45,
+    "seconds": 0.4,
     "last": "gss proof drivers: all ok",
-    "at": "2026-12-15T17:46:25Z",
+    "at": "2026-12-15T19:10:52Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_proof_drivers.py",
     "margins": []
    }
@@ -1162,11 +1162,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.7,
+    "seconds": 0.68,
     "last": "PT_A3_goodwill_day           UNMEASURED UNFINISHED: phase 'day' stopped before its row; rerun the same command with the same --out",
-    "at": "2026-12-15T17:46:25Z",
+    "at": "2026-12-15T19:10:53Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_review_leftovers.py",
     "margins": []
    }
@@ -1187,9 +1187,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "selftest_gss_weakclose_guards: PASS",
-    "at": "2026-12-15T17:46:25Z",
+    "at": "2026-12-15T19:10:53Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_weakclose_guards.py",
     "margins": []
    }
@@ -1208,11 +1208,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.14,
+    "seconds": 0.13,
     "last": "41/41 checks passed",
-    "at": "2026-12-15T17:46:26Z",
+    "at": "2026-12-15T19:10:53Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_human_review.py",
     "margins": []
    }
@@ -1231,11 +1231,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 17.46,
+    "seconds": 20.35,
     "last": "ALL PASS",
-    "at": "2026-12-15T17:46:43Z",
+    "at": "2026-12-15T19:11:13Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_proof_all.py",
     "margins": []
    }
@@ -1297,11 +1297,11 @@
    "runs_today": {
     "ran": true,
     "rc": 1,
-    "seconds": 4.38,
+    "seconds": 4.45,
     "last": "FAIL",
-    "at": "2026-12-15T17:46:48Z",
+    "at": "2026-12-15T19:11:18Z",
     "result": "FAIL",
-    "build": "b1b0b896c10e4ebc8ef2",
+    "build": "9924e49078ffdef83004",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_settings_sweep.py",
     "margins": []
    }
@@ -1352,11 +1352,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 511.4,
-    "last": "6634/6634 checks passed",
-    "at": "2026-12-15T17:46:48Z",
+    "seconds": 506.9,
+    "last": "6636/6636 checks passed",
+    "at": "2026-12-15T19:11:18Z",
     "result": "PASS",
-    "build": "b747f387986ab992c430",
+    "build": "fdb7e3310dc9a35c6c92",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
     "margins": []
    }
@@ -1405,11 +1405,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 508.82,
+    "seconds": 497.04,
     "last": "6643/6643 checks passed",
-    "at": "2026-12-15T17:55:16Z",
+    "at": "2026-12-15T19:19:35Z",
     "result": "PASS",
-    "build": "57ead82a68b7f470ca29",
+    "build": "4da39733fbac6083db81",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --geometry",
     "margins": []
    }
@@ -1565,9 +1565,9 @@
     "rc": 0,
     "seconds": 0.3,
     "last": "PASS",
-    "at": "2026-12-15T17:55:17Z",
+    "at": "2026-12-15T19:19:35Z",
     "result": "PASS",
-    "build": "47b97f6080d8353d74e3",
+    "build": "7ee9db20ec2fec996575",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_main_thread_textures.py",
     "margins": []
    }
@@ -1722,11 +1722,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.18,
+    "seconds": 0.17,
     "last": "PASS",
-    "at": "2026-12-15T17:55:17Z",
+    "at": "2026-12-15T19:19:35Z",
     "result": "PASS",
-    "build": "ab784cbc609f16f40b5f",
+    "build": "670575121ad0880fee6c",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_statics_census.py",
     "margins": []
    }
@@ -1774,11 +1774,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 511.4,
-    "last": "6634/6634 checks passed",
-    "at": "2026-12-15T17:55:17Z",
+    "seconds": 506.9,
+    "last": "6636/6636 checks passed",
+    "at": "2026-12-15T19:19:35Z",
     "result": "PASS",
-    "build": "a844456feff9b40b12c4",
+    "build": "af6007057b6fdc693b1e",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
     "margins": []
    }
@@ -1826,11 +1826,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 3.48,
+    "seconds": 8.93,
     "last": "1060/1060 checks passed (switch light only)",
-    "at": "2026-12-15T17:55:20Z",
+    "at": "2026-12-15T19:19:44Z",
     "result": "PASS",
-    "build": "fa6c7ec7f181b962d92a",
+    "build": "05cabead241b2284a819",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --switchlight-only",
     "margins": []
    }
@@ -1877,11 +1877,11 @@
    "runs_today": {
     "ran": true,
     "rc": 1,
-    "seconds": 26.49,
+    "seconds": 27.11,
     "last": "9/11 checks passed (no kink only)",
-    "at": "2026-12-15T17:55:47Z",
+    "at": "2026-12-15T19:20:11Z",
     "result": "FAIL",
-    "build": "ea55a42f09bf5e34accf",
+    "build": "abf43ace6b78b46d707c",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --kinks-only",
     "margins": []
    }
@@ -1928,11 +1928,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 61.85,
+    "seconds": 65.45,
     "last": "7/7 checks passed (wall plugs only)",
-    "at": "2026-12-15T17:56:49Z",
+    "at": "2026-12-15T19:21:17Z",
     "result": "PASS",
-    "build": "ea55a42f09bf5e34accf",
+    "build": "abf43ace6b78b46d707c",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --wallplugs-only",
     "margins": []
    }
@@ -1982,11 +1982,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 31.25,
+    "seconds": 33.87,
     "last": "36/36 checks passed (cord enters hole only)",
-    "at": "2026-12-15T17:57:20Z",
+    "at": "2026-12-15T19:21:51Z",
     "result": "PASS",
-    "build": "ea55a42f09bf5e34accf",
+    "build": "abf43ace6b78b46d707c",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --holes-only",
     "margins": []
    }
@@ -2049,11 +2049,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 511.4,
-    "last": "6634/6634 checks passed",
-    "at": "2026-12-15T17:57:20Z",
+    "seconds": 506.9,
+    "last": "6636/6636 checks passed",
+    "at": "2026-12-15T19:21:51Z",
     "result": "PASS",
-    "build": "a5e87f4539471236dfbc",
+    "build": "f810ebf16f3f2eae41e5",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
     "margins": []
    }
@@ -2080,11 +2080,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 5.25,
+    "seconds": 3.5,
     "last": "72/72 checks passed (look icons + wall lamp looks only)",
-    "at": "2026-12-15T17:57:25Z",
+    "at": "2026-12-15T19:21:54Z",
     "result": "PASS",
-    "build": "0abcc4c50cc938d7e5d1",
+    "build": "5cfcfa649b89890a034a",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --looks-only",
     "margins": []
    },
@@ -2127,11 +2127,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 5.25,
+    "seconds": 3.5,
     "last": "72/72 checks passed (look icons + wall lamp looks only)",
-    "at": "2026-12-15T17:57:25Z",
+    "at": "2026-12-15T19:21:54Z",
     "result": "PASS",
-    "build": "e68f20728d80e255063c",
+    "build": "01a2bf4c3e4ce8e0b90a",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --looks-only",
     "margins": []
    }
@@ -8978,11 +8978,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 511.4,
-    "last": "6634/6634 checks passed",
-    "at": "2026-12-15T17:57:25Z",
+    "seconds": 506.9,
+    "last": "6636/6636 checks passed",
+    "at": "2026-12-15T19:21:54Z",
     "result": "PASS",
-    "build": "26327bf810e7018100ae",
+    "build": "5216ba2f29d804e30fe3",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
     "margins": []
    },
@@ -9035,9 +9035,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "T_CORD_DRAW_WIRING_OFFLINE: PASS (0 faults)",
-    "at": "2026-12-15T17:57:26Z",
+    "at": "2026-12-15T19:21:54Z",
     "result": "PASS",
-    "build": "88638a4aa1dc3608f502",
+    "build": "2f1e8ee8123145ada445",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_cords_draw_on_one_seven.py",
     "margins": []
    }
@@ -9087,9 +9087,9 @@
     "rc": 0,
     "seconds": 0.02,
     "last": "PASS  M2_old_checkpawns_gate reads red",
-    "at": "2026-12-15T17:57:26Z",
+    "at": "2026-12-15T19:21:54Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_dropped_cords_ignore_aerial_master.py",
     "margins": []
    }
@@ -9111,11 +9111,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 10.47,
-    "last": "379/379 checks passed (aerial only)",
-    "at": "2026-12-15T17:57:36Z",
+    "seconds": 11.71,
+    "last": "381/381 checks passed (aerial only)",
+    "at": "2026-12-15T19:22:06Z",
     "result": "PASS",
-    "build": "31e540858e16c78e4ba7",
+    "build": "b241a266b0be37ea3e9d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
     "margins": []
    },
@@ -9143,11 +9143,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 11.16,
+    "seconds": 14.15,
     "last": "PASS 4. the C# and Python readings use the same window and lines",
-    "at": "2026-12-15T17:57:48Z",
+    "at": "2026-12-15T19:22:20Z",
     "result": "PASS",
-    "build": "53cef65ab4f6c4c877cf",
+    "build": "21803d1ceea473348cce",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_fallen_touchdown_round.py",
     "margins": []
    }
@@ -9166,11 +9166,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.02,
+    "seconds": 0.03,
     "last": "PASS",
-    "at": "2026-12-15T17:57:48Z",
+    "at": "2026-12-15T19:22:20Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_flip_fresh.py",
     "margins": []
    }
@@ -9230,11 +9230,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.39,
+    "seconds": 0.66,
     "last": "PASS  wire-click fixture: 0 problem(s)",
-    "at": "2026-12-15T17:57:48Z",
+    "at": "2026-12-15T19:22:21Z",
     "result": "PASS",
-    "build": "42bf9d96c6c0c9731e85",
+    "build": "9dba50794525cadf1201",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_wire_click_fixture.py",
     "margins": []
    }
@@ -9257,11 +9257,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 10.47,
-    "last": "379/379 checks passed (aerial only)",
-    "at": "2026-12-15T17:57:48Z",
+    "seconds": 11.71,
+    "last": "381/381 checks passed (aerial only)",
+    "at": "2026-12-15T19:22:21Z",
     "result": "PASS",
-    "build": "2b39ae03facdb04ecc2d",
+    "build": "09a786a3bd1109c8c95b",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
     "margins": []
    },
@@ -9287,11 +9287,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 10.47,
-    "last": "379/379 checks passed (aerial only)",
-    "at": "2026-12-15T17:57:48Z",
+    "seconds": 11.71,
+    "last": "381/381 checks passed (aerial only)",
+    "at": "2026-12-15T19:22:21Z",
     "result": "PASS",
-    "build": "9a30f281d7a2b5b8ee52",
+    "build": "7cbb9c4b35368f6933c2",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
     "margins": []
    },
@@ -9314,11 +9314,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 511.4,
-    "last": "6634/6634 checks passed",
-    "at": "2026-12-15T17:57:48Z",
+    "seconds": 506.9,
+    "last": "6636/6636 checks passed",
+    "at": "2026-12-15T19:22:21Z",
     "result": "PASS",
-    "build": "2d50edafc5d887965260",
+    "build": "4ad4f0ca525aea4f65dc",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
     "margins": []
    },
@@ -9342,11 +9342,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 10.47,
-    "last": "379/379 checks passed (aerial only)",
-    "at": "2026-12-15T17:57:48Z",
+    "seconds": 11.71,
+    "last": "381/381 checks passed (aerial only)",
+    "at": "2026-12-15T19:22:21Z",
     "result": "PASS",
-    "build": "14bf87da0816df4a9faa",
+    "build": "fbea1749a7b4aef81006",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
     "margins": []
    },
@@ -9365,11 +9365,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 85.03,
+    "seconds": 155.2,
     "last": "8/8 live end sweep checks pass",
-    "at": "2026-12-15T17:59:14Z",
+    "at": "2026-12-15T19:24:56Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_live_end_sweep.py",
     "margins": []
    }
@@ -9391,11 +9391,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 10.47,
-    "last": "379/379 checks passed (aerial only)",
-    "at": "2026-12-15T17:59:14Z",
+    "seconds": 11.71,
+    "last": "381/381 checks passed (aerial only)",
+    "at": "2026-12-15T19:24:56Z",
     "result": "PASS",
-    "build": "6050e8dd62796fb3e7a6",
+    "build": "1afff2bdc9f1aca39b0e",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
     "margins": []
    },
@@ -9428,11 +9428,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.06,
+    "seconds": 0.16,
     "last": "OK",
-    "at": "2026-12-15T17:59:14Z",
+    "at": "2026-12-15T19:24:56Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gss_no_ground_wind.py",
     "margins": []
    }
@@ -9453,11 +9453,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 4.81,
+    "seconds": 14.94,
     "last": "15/15 checks passed (slideunder only)",
-    "at": "2026-12-15T17:59:18Z",
+    "at": "2026-12-15T19:25:11Z",
     "result": "PASS",
-    "build": "c73dbcb2f14a3226788a",
+    "build": "448ae69d52c64146a3b9",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --slideunder-only",
     "margins": []
    },
@@ -9494,11 +9494,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 10.47,
-    "last": "379/379 checks passed (aerial only)",
-    "at": "2026-12-15T17:59:18Z",
+    "seconds": 11.71,
+    "last": "381/381 checks passed (aerial only)",
+    "at": "2026-12-15T19:25:11Z",
     "result": "PASS",
-    "build": "343ae00250620fd60ae8",
+    "build": "ba74df7d5ea4ff4abaea",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
     "margins": []
    }
@@ -9524,11 +9524,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 10.47,
-    "last": "379/379 checks passed (aerial only)",
-    "at": "2026-12-15T17:59:18Z",
+    "seconds": 11.71,
+    "last": "381/381 checks passed (aerial only)",
+    "at": "2026-12-15T19:25:11Z",
     "result": "PASS",
-    "build": "e3af896adec2a01c38a4",
+    "build": "978bedfcebf2a9023ae1",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
     "margins": []
    },
@@ -9550,11 +9550,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.85,
+    "seconds": 9.44,
     "last": "5/5 checks passed (ribbon never wraps only)",
-    "at": "2026-12-15T17:59:21Z",
+    "at": "2026-12-15T19:25:21Z",
     "result": "PASS",
-    "build": "ea55a42f09bf5e34accf",
+    "build": "abf43ace6b78b46d707c",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --uvrun-only",
     "margins": []
    }
@@ -9605,11 +9605,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 10.47,
-    "last": "379/379 checks passed (aerial only)",
-    "at": "2026-12-15T17:59:21Z",
+    "seconds": 11.71,
+    "last": "381/381 checks passed (aerial only)",
+    "at": "2026-12-15T19:25:21Z",
     "result": "PASS",
-    "build": "6050e8dd62796fb3e7a6",
+    "build": "1afff2bdc9f1aca39b0e",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
     "margins": []
    },
@@ -9645,11 +9645,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 10.47,
-    "last": "379/379 checks passed (aerial only)",
-    "at": "2026-12-15T17:59:21Z",
+    "seconds": 11.71,
+    "last": "381/381 checks passed (aerial only)",
+    "at": "2026-12-15T19:25:21Z",
     "result": "PASS",
-    "build": "17034b2553aa6773b85e",
+    "build": "fb7715d259e9300f7b50",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
     "margins": []
    },
@@ -9676,11 +9676,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 511.4,
-    "last": "6634/6634 checks passed",
-    "at": "2026-12-15T17:59:21Z",
+    "seconds": 506.9,
+    "last": "6636/6636 checks passed",
+    "at": "2026-12-15T19:25:21Z",
     "result": "PASS",
-    "build": "1ab74fa4fc08600f706e",
+    "build": "9282206d1a708947adfc",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
     "margins": []
    },
@@ -9769,11 +9769,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 27.14,
+    "seconds": 31.56,
     "last": "12/12 checks passed (switch exit only)",
-    "at": "2026-12-15T17:59:48Z",
+    "at": "2026-12-15T19:25:52Z",
     "result": "PASS",
-    "build": "07d863b0b7ab1a9db569",
+    "build": "e54e24c401736aa0ca54",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --switchexit-only",
     "margins": []
    }
@@ -9792,11 +9792,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 0.03,
+    "seconds": 0.07,
     "last": "PASS",
-    "at": "2026-12-15T17:59:49Z",
+    "at": "2026-12-15T19:25:53Z",
     "result": "PASS",
-    "build": "1bd889f8b06627241806",
+    "build": "4795c5677fdf3cebe32d",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/selftest_gss_texpath.py",
     "margins": []
    }
@@ -9817,11 +9817,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 2.17,
+    "seconds": 5.79,
     "last": "6/6 checks passed (wall face over lifted wall only)",
-    "at": "2026-12-15T17:59:51Z",
+    "at": "2026-12-15T19:25:58Z",
     "result": "PASS",
-    "build": "ea55a42f09bf5e34accf",
+    "build": "abf43ace6b78b46d707c",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --faceheight-only",
     "margins": []
    }
@@ -9845,11 +9845,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 511.4,
-    "last": "6634/6634 checks passed",
-    "at": "2026-12-15T17:59:51Z",
+    "seconds": 506.9,
+    "last": "6636/6636 checks passed",
+    "at": "2026-12-15T19:25:58Z",
     "result": "PASS",
-    "build": "25fb4122b9fee19578f4",
+    "build": "744f922fe65743af8c00",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py",
     "margins": []
    },
@@ -9875,11 +9875,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 10.47,
-    "last": "379/379 checks passed (aerial only)",
-    "at": "2026-12-15T17:59:51Z",
+    "seconds": 11.71,
+    "last": "381/381 checks passed (aerial only)",
+    "at": "2026-12-15T19:25:58Z",
     "result": "PASS",
-    "build": "49200d98f6dbc963bd49",
+    "build": "67cc4bfe5699cd1e43ae",
     "command": "python3 src/RimMandrake/GimmeSomeSlack/selftest_gimmesomeslack.py --no-export --aerial-only",
     "margins": []
    },
