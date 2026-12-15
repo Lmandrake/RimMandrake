@@ -142,21 +142,28 @@ class WalkOrder(unittest.TestCase):
                                    for i in (0, 1)))
         # The rebuild stages the selected historical recipe and each retained bay, with no old gallery build.
         from types import SimpleNamespace
+        import wall_feed_station as WF
         built, visits = [], []
         review = SimpleNamespace(fresh_map=lambda: visits.append("fresh"), calm=lambda: None, notes=[],
                                  build=lambda recipes, style: built.extend(recipes))
         with patch.object(S.H, "Review", return_value=review), \
              patch.object(S.L, "wall_lamp_looks", side_effect=lambda *a, **kw: visits.append(33)), \
+             patch.object(WF, "stage_bay", side_effect=lambda b, p: visits.append(("bay", list(p.rect))) or True), \
              patch.object(T, "stage_ship", side_effect=lambda b: visits.append(39)), \
              patch.object(T, "stage_pump", side_effect=lambda b: visits.append(47)), \
              patch.object(T, "stage_fallen", side_effect=lambda b: visits.append(43)), \
              patch.object(R, "stage", side_effect=lambda b: (visits.append(48) or {"A": 1}, {})), \
              patch.object(F, "stage", side_effect=lambda b: visits.extend([49, 50, 51])):
             S.build(bridge, cfg)
-            self.assertEqual(visits, ["fresh", 33, 39, 47, 43, 48, 49, 50, 51])
+            # The no-conduit wall lamp bay (his walk of 2026-12-15) stages inside station 33's planned rect, right after it.
+            self.assertEqual(visits, ["fresh", 33, ("bay", stations[33]["rect"]), 39, 47, 43, 48, 49, 50, 51])
             self.assertEqual(list(S.L.SITE), stations[33]["rect"])
             self.assertEqual([s["n"] for s in built], [3])
             self.assertEqual(list(S.H.rect_of(built[0])), stations[3]["rect"])
+            with patch.object(WF, "stage_bay", return_value=False), self.assertRaisesRegex(
+                RuntimeError, "no-conduit wall lamp bay did not stage"
+            ):
+                S.build(bridge, cfg)
             call = bridge.call
 
             def failed_reset(tool, **kwargs):
@@ -195,6 +202,7 @@ class WalkOrder(unittest.TestCase):
         import station_048_rejoin as R
         import stations_040 as F
         from types import SimpleNamespace
+        import wall_feed_station as WF
 
         cfg = W.load_config("GimmeSomeSlack")
         events = []
@@ -224,6 +232,7 @@ class WalkOrder(unittest.TestCase):
         bridge = RecordingBridge()
         with patch.object(S.H, "Review", return_value=review), \
              patch.object(S.L, "wall_lamp_looks", side_effect=lambda *a, **kw: None), \
+             patch.object(WF, "stage_bay", return_value=True), \
              patch.object(T, "stage_ship", side_effect=lambda b: None), \
              patch.object(T, "stage_pump", side_effect=lambda b: None), \
              patch.object(T, "stage_fallen", side_effect=lambda b: None), \
