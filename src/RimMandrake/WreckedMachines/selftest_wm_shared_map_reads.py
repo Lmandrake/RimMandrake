@@ -25,6 +25,8 @@ Cases (each also shown red on a planted fault in a copy of validation.py, below)
   never_names_level    a stage never seen raises UNMEASURED naming the wreck, its last line and its level
   cell_from_crate      with no cell among the sampled generators, the security crate is read up to CELL_PASSES passes and a
                        pass that gives the cell adds it; a crate that never gives it adds nothing
+  sample_halves_on_timeout  a call that passes the bridge's window is asked again in halves, down to one run; a trader
+                       too slow for one run is UNMEASURED
   sample_in_batches    _sample asks a generator's runs in calls of GENERATOR_BATCH (200 runs of Orbital_Empire in one call
                        passed the bridge's 60 s window, ArchSmall 2026-12-13) and sums each def's rows over the calls
 Run: python3 src/RimMandrake/WreckedMachines/selftest_wm_shared_map_reads.py
@@ -336,6 +338,40 @@ def checks(mod):
 
     out.append(("sample_in_batches", sizes == [25, 25, 10] and rows.get("Steel", {}).get("runsWith") == 60
                 and rows["Steel"]["count"] == 30, "calls %s, rows %s" % (sizes, rows)))
+
+    class SlowTrader(Fake):
+        """A trader whose call of more than `most` runs passes the bridge's 60 s window (Orbital_Exotic, 25 runs, ArchSmall
+        rehearsal 2026-12-14: the control of sc_no_handouts read UNMEASURED and three bars of the scene unread)."""
+
+        def __init__(self, most):
+            Fake.__init__(self)
+            self.most = most
+
+        def bridge_call(self, tool, **args):
+            self.calls.append((tool, args))
+            if len(self.calls) > 200:          # a reader that asks the same call forever: the danger is a hung read
+                raise RuntimeError("asked %d times: the read never ends" % len(self.calls))
+            if args["runs"] > self.most:
+                return {"success": False, "message": "The operation did not finish within 60000 ms.",
+                        "exception": "System.TimeoutException: The operation did not finish within 60000 ms."}
+            return {"success": True, "rows": [{"def": "Steel", "runsWith": args["runs"], "things": 1, "count": 10}]}
+
+    t = SlowTrader(most=7)
+    try:
+        rows, err = mod._sample(t, "trader", "Orbital_Exotic", runs=60), None
+    except Exception as exc:  # noqa: BLE001
+        rows, err = {}, exc
+    asked = [a["runs"] for tool, a in t.calls]
+    out.append(("sample_halves_on_timeout", err is None and rows.get("Steel", {}).get("runsWith") == 60
+                and max(asked[-3:]) <= 7, "error %r, calls %s, rows %s" % (err, asked, rows)))
+    t = SlowTrader(most=0)
+    try:
+        mod._sample(t, "trader", "Orbital_Exotic", runs=60)
+        msg = "returned"
+    except Exception as exc:  # noqa: BLE001
+        msg = str(exc)
+    out.append(("sample_halves_on_timeout", msg.startswith("UNMEASURED") and len(t.calls) <= 6,
+                "a trader too slow for one run: %r after %d calls" % (msg[:160], len(t.calls))))
     return out
 
 
@@ -362,7 +398,9 @@ PLANTS = [
     ("the never-seen message drops the level", "last %s, level %s", "last %s%.0s"),
     ("the crate is read once", "    for _ in range(CELL_PASSES):\n        if ORIGINAL[\"powercell\"] in out:", "    for _ in range(1):\n        if ORIGINAL[\"powercell\"] in out:"),
     ("a finished fourth repair's cost is not counted", "            if _level(t, st[\"w\"][3]) == \"Kludged\":", "            if False:"),
-    ("one call asks every run", "        n = min(GENERATOR_BATCH, left)", "        n = left"),
+    ("one call asks every run", "        n = min(batch, left)", "        n = left"),
+    ("a call past the window is not asked again in halves", '            if "did not finish within" in str(r) and n > 1:',
+     "            if False:"),
     ("the calls' rows are not summed", "                have[k] += int(row.get(k) or 0)", "                have[k] = int(row.get(k) or 0)"),
 ]
 

@@ -1145,13 +1145,19 @@ def _sample(t, kind, name, runs=GENERATOR_RUNS):
     """{def: row} of `runs` runs of one generator, asked GENERATOR_BATCH runs a call; a row's runsWith, things and count are
     summed over the calls."""
     out = {}
-    left = runs
+    left, batch = runs, GENERATOR_BATCH
     while left > 0:
-        n = min(GENERATOR_BATCH, left)
-        left -= n
+        n = min(batch, left)
         r = t.bridge_call("jawa/thing_set_sample", kind=kind, runs=n, **{"def": name}) or {}
         if t._guard() and not r.get("success"):
+            # A call that passed the bridge's window is asked again in halves, down to one run (Orbital_Exotic, 25 runs,
+            # ArchSmall rehearsal 2026-12-14: the control read UNMEASURED and three bars of the scene unread). The game
+            # ran that call to its end: its runs are not counted, so the read stays a whole `runs`.
+            if "did not finish within" in str(r) and n > 1:
+                batch = max(1, n // 2)
+                continue
             raise ExpectationFailed("UNMEASURED: thing_set_sample %s %s: %s" % (kind, name, str(r)[:160]))
+        left -= n
         for row in r.get("rows") or []:
             have = out.setdefault(row["def"], {"def": row["def"], "runsWith": 0, "things": 0, "count": 0})
             for k in ("runsWith", "things", "count"):
