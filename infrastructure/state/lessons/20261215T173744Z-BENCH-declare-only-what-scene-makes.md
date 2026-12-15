@@ -1,0 +1,3 @@
+Never declare a site interferer in judge_look_scenes.json because the scene's run keeps tripping on it: a declaration excuses the interferer for every later run, so a harness fault that made it (the calm profile's own WeatherController conditions on expedition maps) passes the quiet reading silently. Declare only what the scene itself makes and shows, on its own map (weather_plain's forced gale); find who made the rest by experiment first. Three false declarations (home_routes, sweetline, runway) were deleted in 7307017514.
+distinct: about declarations, not the census itself
+item: RIMMANDRAKE_WALK_EVERY_LIVE_SCENE_OF_LEANING_SCRUB_AS_THE
