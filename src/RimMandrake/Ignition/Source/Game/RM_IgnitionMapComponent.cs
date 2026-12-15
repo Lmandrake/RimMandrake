@@ -113,7 +113,7 @@ namespace RimMandrake.Ignition
             SectionLayer_RMSmoke.UpdateFlow(WeatherWind);
             UpdateSky();
             UpdateFireSound();
-            if (S.MovingFireEnabled) RM_IgnitionDraw.EmberGlow(map, embers, Find.TickManager.TicksGame, WindAt);
+            if (S.MovingFireEnabled) RM_IgnitionDraw.EmberGlow(map, embers, RM_IgnitionDraw.DrawTick());
         }
 
         public override void ExposeData()

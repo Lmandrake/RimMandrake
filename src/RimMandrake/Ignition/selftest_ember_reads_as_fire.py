@@ -6,16 +6,19 @@ flying out of the fire. They read as green, and look more like little grass seed
 a lot more like bits of fire with smoke streamers or something to indicate motion." The ember was a vanilla mote picture
 (Things/Mote/MicroSparks) drawn as three unrotated dots, so it had no direction and took whatever colour that picture has.
 
+The user's look of 2026-12-15 ("jerky little glowing dots with white tails that lurch and stutter forward") replaced the
+grey smoke streamer and the white-yellow additive glow: an ember is now a tinted head with a faint halo and a short warm
+trail (RM_EmberLook); its motion and drawn colour are read by selftest_ember_moves_smoothly.py.
+
 Each check names what it guards:
-  own art     RM_IgnitionDraw.EmberGlow draws the mod's own three pictures (RM_EmberHead, RM_EmberStreak, RM_EmberSmoke) and
-              no vanilla mote picture; each picture exists in the mod. Guards: a colour that is not ours to set.
-  never green no visible pixel of the head or the tail has a hue outside red-to-yellow (0-60 degrees) and the smoke's
-              visible pixels are grey-brown (red channel >= green >= blue - 12, never green-led). Guards: "read as green".
-  fire colour the head's brightest visible pixels are yellow-white and its body is orange; the tail has orange pixels.
-              Guards: a bit of fire that reads as a dim dot.
-  streamer    the draw turns each streak along the flight's path (an angle from the head-minus-tail vector) and stretches
-              it over the distance flown, with a tail and a smoke streamer separate from the head. Guards: an ember that
-              shows no motion.
+  own art     RM_IgnitionDraw.EmberGlow draws the mod's own two pictures (RM_EmberHead, RM_EmberStreak) and no vanilla
+              mote picture; each picture exists in the mod. Guards: a colour that is not ours to set.
+  never green no visible pixel of the head or the tail has a hue outside red-to-yellow (0-60 degrees). Guards: "read as
+              green".
+  fire colour the head's body and the tail are orange. Guards: a bit of fire that reads as a dim dot.
+  streamer    the draw takes each ember from RM_EmberLook.Of, turns the trail along the path (an angle from the
+              head-minus-tail vector) with the bright end at the head. Guards: an ember that shows no motion, a tail
+              pointing the wrong way.
 Exit 0 green, 1 red.
 
     python3 src/RimMandrake/Ignition/selftest_ember_reads_as_fire.py [--root <tree>]
@@ -27,19 +30,17 @@ import colorsys
 import os
 import re
 import sys
-import tempfile
 
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from make_ember_textures import main as generate_textures  # noqa: E402
 from selftest_fire_start_mark_visible import read_png_rgba  # noqa: E402
 
 from selftest_game_methods import method, run  # noqa: E402
 
 FAILS: list[str] = []
-PICTURES = ("RM_EmberHead", "RM_EmberStreak", "RM_EmberSmoke")
+PICTURES = ("RM_EmberHead", "RM_EmberStreak")
 VISIBLE = 40   # alpha above which a pixel counts as seen
 
 
@@ -73,44 +74,25 @@ def check_source(mod: str) -> None:
     check(all(('"Things/Mote/%s"' % n) in body for n in PICTURES), "own art: EmberGlow draws %s" % ", ".join(PICTURES))
     check(re.search(r"Mathf\.Atan2\(", body) is not None and "Quaternion.AngleAxis(" in body,
           "streamer: each streak is turned along the path (Atan2 of head minus tail -> AngleAxis)")
-    check("TailPicture" in body and "SmokePicture" in body and "HeadPicture" in body,
-          "streamer: a tail and a smoke streamer are drawn apart from the head")
+    check("TailPicture" in body and "HeadPicture" in body,
+          "streamer: a trail is drawn apart from the head")
     # Danger guarded: the glow shader (ShaderDatabase.MoteGlow) has no GPU-instancing variant, and an instanced draw of it
-    # shows each ember red and green, not the picture's orange (live look, Steve2, 2026-12-12: dozens of red heads and green
-    # tails over a burning patch, with this code's pictures all orange: no green pixel). Vanilla draws a mote with one
-    # DrawMesh each. Each ember is drawn with Graphics.DrawMesh.
+    # showed each ember red and green (live look, Steve2, 2026-12-12). Vanilla draws a mote with one DrawMesh each.
     check("DrawMeshInstanced" not in body and "enableInstancing" not in body,
-          "own colours: EmberGlow draws no instanced mesh (the glow shader has no instancing variant)")
+          "own colours: EmberGlow draws no instanced mesh")
     check("Graphics.DrawMesh(" in body, "own colours: EmberGlow draws each ember with Graphics.DrawMesh")
-    # Danger guarded: PositionOf holds the shared wind drift of every tick alike, so a tail drawn from PositionOf(t - n) to
-    # PositionOf(t) shows the scatter only and points any way under a gale (live look, ArchBig, 2026-12-12: a fresh judge
-    # found 33 of 79 embers with tails pointing into an east gale). The tail and the smoke take TrailPosition with the live
-    # wind sampled via windAt (kernel case embers/trail_follows_the_path_flown_wind_drift_included), pass tail before head
-    # to AddStreak, and RM_IgnitionMapComponent passes WindAt into EmberGlow.
+    # Danger guarded: a tail drawn between two PositionOf points shows the scatter only and points any way under a gale
+    # (live look, ArchBig, 2026-12-12); the trail is the drawn path flown (RM_EmberKernel.DrawTrailOf, kernel case
+    # embers/trail_follows_the_path_flown_wind_drift_included), and the draw passes the trail before the head.
     glow = strip_comments(method(body, "public static void EmberGlow("))
-    m_cb = re.search(r"Func<[^,>]+,\s*WindSample>\s+(\w+)", glow)
-    m_wind = m_cb and re.search(r"\bWindSample\s+(\w+)\s*=\s*" + re.escape(m_cb.group(1)) + r"\s*\(", glow)
-    wind_var = m_wind.group(1) if m_wind else None
-    m_head = re.search(r"\bVector3\s+(\w+)\s*=\s*DrawPoint\(\s*p\s*\)", glow)
-    m_tail = wind_var and re.search(
-        r"\bVector3\s+(\w+)\s*=\s*DrawPoint\(\s*embers\.TrailPosition\(\s*fl\s*,\s*t\s*,\s*TailTicks\s*,\s*"
-        + re.escape(wind_var) + r"\s*\)\s*\)", glow)
-    m_smoke = wind_var and re.search(
-        r"\bVector3\s+(\w+)\s*=\s*DrawPoint\(\s*embers\.TrailPosition\(\s*fl\s*,\s*t\s*,\s*SmokeTicks\s*,\s*"
-        + re.escape(wind_var) + r"\s*\)\s*\)", glow)
-    check(bool(m_tail and m_smoke) and "PositionOf(fl, Math.Max(fl.LaunchedTick" not in glow,
-          "streamer: the tail and the smoke trail the path flown using the windAt sample (TrailPosition, not two PositionOf points)")
-    tail_order = bool(m_head and m_tail and re.search(
-        r"\bAddStreak\(\s*glowMatrices\[TailPicture\]\s*,\s*" + re.escape(m_tail.group(1))
-        + r"\s*,\s*" + re.escape(m_head.group(1)) + r"\s*,", glow))
-    smoke_order = bool(m_head and m_smoke and re.search(
-        r"\bAddStreak\(\s*glowMatrices\[SmokePicture\]\s*,\s*" + re.escape(m_smoke.group(1))
-        + r"\s*,\s*" + re.escape(m_head.group(1)) + r"\s*,", glow))
-    check(tail_order and smoke_order,
-          "streamer: EmberGlow passes tail/smoke before head to AddStreak so streaks trail behind the head")
+    look = strip_comments(open(os.path.join(mod, "Source", "Kernel", "RM_EmberLook.cs"), encoding="utf-8").read())
+    check("RM_EmberLook.Of(" in glow and "DrawTrailOf(" in look and "DrawPositionOf(" in look,
+          "streamer: EmberGlow draws RM_EmberLook.Of, whose head and trail are the drawn path (DrawPositionOf, DrawTrailOf)")
+    check(re.search(r"\bAddStreak\(\s*glowMatrices\[TailPicture\]\s*,\s*\w+\s*,\s*trail\s*,\s*head\s*,", glow) is not None,
+          "streamer: EmberGlow passes the trail before the head to AddStreak so the trail runs behind the head")
     comp = strip_comments(open(os.path.join(mod, "Source", "Game", "RM_IgnitionMapComponent.cs"), encoding="utf-8").read())
-    check(re.search(r"\bRM_IgnitionDraw\.EmberGlow\([^;]*,\s*WindAt\s*\)", comp) is not None,
-          "streamer: RM_IgnitionMapComponent passes WindAt to RM_IgnitionDraw.EmberGlow")
+    check(re.search(r"\bRM_IgnitionDraw\.EmberGlow\([^;]*RM_IgnitionDraw\.DrawTick\(\)\s*\)", comp) is not None,
+          "smooth: RM_IgnitionMapComponent draws embers at the fractional tick (RM_IgnitionDraw.DrawTick)")
 
 
 STREAK_PROBE = r"""
@@ -126,7 +108,7 @@ AssertNear(new Vector3(1.5f, 0f, 2f), diag.Point(0.5f), "diagonal bright end at 
 AssertNear(Vector3.Zero, diag.Point(-0.5f), "diagonal dim end behind head");
 var launch = Draw.Streak(Vector3.Zero, Vector3.Zero);
 AssertNear(Vector3.Zero, launch.Point(0.5f), "head at launch");
-AssertNear(new Vector3(0f, 0f, -0.55f), launch.Point(-0.5f), "tail at launch");
+AssertNear(new Vector3(0f, 0f, -0.06f), launch.Point(-0.5f), "tail at launch");
 
 static void AssertNear(Vector3 expected, Vector3 actual, string reading)
 {
@@ -138,12 +120,15 @@ static class Draw
 {
     public static Matrix4x4 Streak(Vector3 tail, Vector3 head)
     {
-        var matrices = new List<Matrix4x4>();
-        AddStreak(matrices, new V(tail), new V(head), 0.26f, 0.55f, 0f);
-        return matrices[0];
+        var matrices = new List<Drawn>();
+        AddStreak(matrices, 0, new V(tail), new V(head), 0.26f, 0f);
+        return matrices[0].Matrix;
     }
+    const float TailMinLength = 0.06f;
     ADD_STREAK
 }
+
+record struct Drawn(int Level, Matrix4x4 Matrix);
 
 struct V
 {
@@ -188,25 +173,12 @@ def check_streak(mod):
     check(run(probe), "streamer: launch, northbound, and diagonal streak endpoints")
 
 
-def check_generated_smoke() -> None:
-    # A blank generator output can pass the installed-art checks until the PNG is reinstalled.
-    with tempfile.TemporaryDirectory() as out:
-        generate_textures(out)
-        with Image.open(os.path.join(out, "RM_EmberSmoke.png")) as smoke:
-            alpha = smoke.getchannel("A")
-            visible_columns = {
-                i % smoke.width for i, a in enumerate(alpha.tobytes())
-                if a >= VISIBLE and 2 <= i % smoke.width < smoke.width - 2
-            }
-    check(len(visible_columns) > 1, "streamer: generated smoke is visible across multiple interior columns")
-
-
 def check_pictures(mod: str) -> None:
     for n in PICTURES:
         px = pixels(mod, n)
         check(px is not None and len(px) > 100, "own art: Textures/Things/Mote/%s.png exists with visible pixels" % n)
-    head, tail, smoke = (pixels(mod, n) for n in PICTURES)
-    if not (head and tail and smoke):
+    head, tail = (pixels(mod, n) for n in PICTURES)
+    if not (head and tail):
         return
 
     def hue(p):
@@ -218,10 +190,6 @@ def check_pictures(mod: str) -> None:
     for label, px in (("head", head), ("tail", tail)):
         bad = [p for p in px if sat(p) > 0.12 and not (0.0 <= hue(p) <= 60.0)]
         check(not bad, "never green: no visible %s pixel has a hue outside 0-60 degrees (%d of %d do)" % (label, len(bad), len(px)))
-    bad = [p for p in smoke if not (p[0] + 2 >= p[1] and p[1] + 2 >= p[2] - 12)]
-    check(not bad, "never green: the smoke is grey-brown, never green-led (%d of %d are not)" % (len(bad), len(smoke)))
-    bright = sorted(head, key=lambda p: -(p[0] + p[1] + p[2]))[:max(1, len(head) // 50)]
-    check(all(p[0] > 240 and p[1] > 200 for p in bright), "fire colour: the head's brightest pixels are yellow-white")
     orange = [p for p in head if 15 <= hue(p) <= 35 and sat(p) > 0.8 and p[0] > 200]
     check(len(orange) > len(head) * 0.15, "fire colour: at least 15%% of the head is orange (%d of %d)" % (len(orange), len(head)))
     orange_t = [p for p in tail if 10 <= hue(p) <= 40 and sat(p) > 0.7 and p[0] > 180]
@@ -235,7 +203,6 @@ def main() -> int:
     mod = os.path.join(os.path.abspath(a.root), "src", "RimMandrake", "Ignition")
     check_source(mod)
     check_streak(mod)
-    check_generated_smoke()
     check_pictures(mod)
     print("%s: %d check(s) failed" % ("RED" if FAILS else "GREEN", len(FAILS)))
     return 1 if FAILS else 0

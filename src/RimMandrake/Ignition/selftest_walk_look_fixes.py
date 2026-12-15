@@ -321,7 +321,7 @@ def check_ember_textures_no_border_wrap():
         rc = subprocess.call([sys.executable, MAKE_EMBER_PY, td])
         check("ember_texture_generator_runs", rc == 0, "rc=%d" % rc)
         bad = []
-        for fn in ("RM_EmberHead.png", "RM_EmberStreak.png", "RM_EmberSmoke.png"):
+        for fn in ("RM_EmberHead.png", "RM_EmberStreak.png"):
             im = Image.open(os.path.join(td, fn)).convert("RGBA")
             w, h = im.size
             px = im.load()
@@ -335,15 +335,6 @@ def check_ember_textures_no_border_wrap():
             if max_border_a > 0:
                 bad.append("%s:border_alpha=%d" % (fn, max_border_a))
         check("ember_textures_have_2px_transparent_border", not bad, bad)
-        sm_im = Image.open(os.path.join(td, "RM_EmberSmoke.png")).convert("RGBA")
-        sm_px = [p for p in getattr(sm_im, "get_flattened_data", sm_im.getdata)() if p[3] >= 40]
-        mean_lum = sum((0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2]) / 255.0 for p in sm_px) / max(1, len(sm_px))
-        mean_rb = sum((p[0] - p[2]) for p in sm_px) / float(max(1, len(sm_px)))
-        max_sm_a = max((p[3] for p in sm_px), default=0)
-        check("ember_smoke_streamer_is_warm_grey_brown_not_cold_blue_streak",
-              0.56 <= mean_lum <= 0.68 and mean_rb >= 18.0 and 110 <= max_sm_a <= 175,
-              "RM_EmberSmoke mean_lum=%.3f mean(R-B)=%.1f max_alpha=%d (want readable warm smoky grey-brown lum 0.56..0.68, R-B>=18, soft alpha 110..175)"
-              % (mean_lum, mean_rb, max_sm_a))
         st_im = Image.open(os.path.join(td, "RM_EmberStreak.png")).convert("RGBA")
         max_st_a = max((p[3] for p in getattr(st_im, "get_flattened_data", st_im.getdata)()), default=0)
         check("ember_streak_is_soft_not_hard_saturated_spike",
@@ -353,35 +344,21 @@ def check_ember_textures_no_border_wrap():
     check("ember_draw_sets_texture_wrap_clamp",
           "TextureWrapMode.Clamp" in ctxt,
           "Comps.cs RM_IgnitionDraw does not clamp ember texture wrapMode")
-    mhs = re.search(r"HeadSize\s*=\s*([0-9.]+)f", ctxt)
-    mtw = re.search(r"TailWidth\s*=\s*([0-9.]+)f", ctxt)
-    mht = re.search(r"HeightToScreen\s*=\s*([0-9.]+)f", ctxt)
-    msm = re.search(r"SmokeMinLength\s*=\s*([0-9.]+)f", ctxt)
-    check("ember_draw_uses_postlight_smoke_and_compact_sparks",
-          "TransparentPostLight" in ctxt and "SetEmberSmokeBrightness" in ctxt
-          and mhs is not None and float(mhs.group(1)) <= 0.28
-          and mtw is not None and float(mtw.group(1)) <= 0.18
-          and mht is not None and float(mht.group(1)) >= 0.25,
-          "HeadSize=%s TailWidth=%s HeightToScreen=%s postlight=%s"
-          % (mhs and mhs.group(1), mtw and mtw.group(1), mht and mht.group(1), "TransparentPostLight" in ctxt))
-    check("ember_smoke_length_clamped_to_flight_no_upwind_overhang",
-          msm is not None and float(msm.group(1)) <= 0.25 and "flown" in ctxt,
-          "SmokeMinLength=%s has_flown_clamp=%s (want <=0.25f and flight-distance clamp so sparks never poke upwind past flames)"
-          % (msm and msm.group(1), "flown" in ctxt))
-    mbl = re.search(r"BaseLift\s*=\s*([0-9.]+)f", ctxt)
-    mnb_e = re.search(r"EmberSmokeNightBrightness\s*=\s*([0-9.]+)f", ctxt)
-    msmax = re.search(r"maxSmoke\s*=\s*Mathf\.Clamp\([^,]+,\s*([0-9.]+)f,\s*([0-9.]+)f\)", ctxt)
-    check("ember_draw_lifts_above_flames_and_clears_active_fires",
-          mbl is not None and float(mbl.group(1)) >= 0.30
-          and mht is not None and float(mht.group(1)) >= 0.45
-          and "ClearActiveFlames(" in ctxt,
-          "BaseLift=%s HeightToScreen=%s has_ClearActiveFlames=%s"
-          % (mbl and mbl.group(1), mht and mht.group(1), "ClearActiveFlames(" in ctxt))
-    check("ember_smoke_keeps_firelit_night_brightness_and_visible_trail",
-          mnb_e is not None and float(mnb_e.group(1)) >= 0.65
-          and msmax is not None and float(msmax.group(1)) >= 0.38 and float(msmax.group(2)) >= 0.55,
-          "EmberSmokeNightBrightness=%s maxSmoke_bounds=%s"
-          % (mnb_e and mnb_e.group(1), msmax and (msmax.group(1), msmax.group(2))))
+    # The smoke streamer, its night brightness and its length clamps went with the user's look of 2026-12-15 ("white
+    # tails"); the ember's look is RM_EmberLook (selftest_ember_moves_smoothly.py reads its motion and colour). What stays
+    # from the walk-look fixes: compact sparks, and a fresh ember starting above its flame's tip, not pasted over it.
+    ltxt = open(os.path.join(HERE, "Source", "Kernel", "RM_EmberLook.cs"), encoding="utf-8").read()
+    msz = re.search(r"s\.Size\s*=\s*\(([0-9.]+)\s*\+\s*([0-9.]+)\s*\*\s*Unit\(h, \d+\)\s*\+\s*([0-9.]+)\s*\*\s*heat\)", ltxt)
+    biggest = msz and sum(float(msz.group(k)) for k in (1, 2, 3)) * 1.15
+    check("ember_draw_compact_sparks",
+          biggest is not None and biggest <= 0.28,
+          "largest ember head %s cells (want <= 0.28: a compact spark, never a blob)" % biggest)
+    msl = re.search(r"StartLift\s*=\s*([0-9.]+);", ltxt)
+    mht = re.search(r"HeightToScreen\s*=\s*([0-9.]+);", ltxt)
+    check("ember_draw_starts_above_its_flame",
+          msl is not None and float(msl.group(1)) >= 0.50 and mht is not None and float(mht.group(1)) >= 0.45,
+          "StartLift=%s HeightToScreen=%s (want a fresh ember at the flame tip, >= 0.50 above its cell centre)"
+          % (msl and msl.group(1), mht and mht.group(1)))
 
 
 def check_fire_start_mark_organic():

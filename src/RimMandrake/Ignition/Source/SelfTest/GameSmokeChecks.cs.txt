@@ -252,7 +252,7 @@ namespace RimMandrake.Ignition
         public static void RegisterAsh() { }
         public static void RevealAshAt(IntVec3 cell, Map map) { }
     }
-    static class RM_IgnitionDraw { public static void EmberGlow(Map map, object embers, int t, Func<IntVec3, WindSample> windAt) { } }
+    static class RM_IgnitionDraw { public static void EmberGlow(Map map, object embers, double tick) { } public static double DrawTick() => 0.0; }
     static class RM_IgnitionSettings
     {
         public static bool smokeAndVentilationEnabled = true;

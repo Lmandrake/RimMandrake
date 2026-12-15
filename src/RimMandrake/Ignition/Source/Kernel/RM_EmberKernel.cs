@@ -30,6 +30,11 @@ namespace RimMandrake.Ignition
         /// the surface flow for the lofted part of its flight (Launch: aloft (1 + Loft) times as long), so only the plain
         /// hop's share of the flight, 1 / (1 + Loft), meets the surface flow (the column's own inflow, a fan).</summary>
         public double Loft;
+        /// <summary>What the local flow added to LocalX/LocalY at the last kernel step (cells per step). Not saved: only
+        /// the draw reads it, to carry the flight on smoothly between steps (DrawPositionOf); 0 after a load until the
+        /// next step.</summary>
+        public double LastLocalX;
+        public double LastLocalY;
 
         public double RemainingHeat => Heat * Math.Exp(-(LandsTick - LaunchedTick) / (120.0 + 60.0 * Heat));
     }
@@ -86,6 +91,13 @@ namespace RimMandrake.Ignition
         public double WindX { get; set; }
         public double WindY { get; set; }
         public DeterministicRng Rng { get; private set; }
+        /// <summary>The tick of the last Step and the shared wind drift it added to WindX/WindY. Not saved: only the draw
+        /// reads them (DrawPositionOf). Step moves the shared drift every StepTicks ticks; a draw that read WindX alone
+        /// showed every ember still for StepTicks ticks and then a jump of the whole step's drift (1.75 cells at wind 24),
+        /// the user's "lurch and stutter forward" (2026-12-15).</summary>
+        public int LastStepTick { get; private set; } = int.MinValue;
+        public double LastDriftX { get; private set; }
+        public double LastDriftY { get; private set; }
         public Dictionary<long, EmberFlight> Flights { get; } = new Dictionary<long, EmberFlight>();
         public HashSet<Cell2> Spots { get; } = new HashSet<Cell2>();
 
@@ -187,19 +199,31 @@ namespace RimMandrake.Ignition
             return Coordinates(flight, tick, WindX, WindY);
         }
 
-        /// <summary>Where a flight was <paramref name="ticksBack"/> ticks ago, on the path it flew (never before its launch),
-        /// for the tail an ember draws. PositionOf puts the wind drift the kernel has accumulated into every tick alike (it
-        /// moves a whole flight with the shared wind), so two PositionOf points of one flight differ by the scatter only: a
-        /// tail drawn between them points along the scatter, whatever the wind (live look, ArchBig, 2026-12-12: tails
-        /// pointing every way under a gale that blows east). The drift flown meanwhile comes back here from the wind over
-        /// the flight.</summary>
-        public EmberPosition TrailPosition(EmberFlight flight, double tick, double ticksBack, WindSample windOver)
+        /// <summary>Where a flight draws at a fractional <paramref name="tick"/> (the game tick plus the share of the next tick
+        /// already elapsed in real time). Between two steps the flight goes on at the drift the last step added (shared and
+        /// local), so the drawn point moves every frame; at the next step the kernel's own drift takes over at the same point
+        /// while the wind holds. The kernel's flight, landing and saved state are untouched.</summary>
+        public EmberPosition DrawPositionOf(EmberFlight flight, double tick)
+        {
+            double k = DrawStepShare(tick);
+            return Coordinates(flight, tick, WindX + k * (LastDriftX + flight.LastLocalX), WindY + k * (LastDriftY + flight.LastLocalY));
+        }
+
+        /// <summary>Where the drawn flight was <paramref name="ticksBack"/> ticks before <paramref name="tick"/> on the same
+        /// drawn path (never before its launch): the trail behind the drawn point.</summary>
+        public EmberPosition DrawTrailOf(EmberFlight flight, double tick, double ticksBack)
         {
             double back = Math.Max(0.0, Math.Min(ticksBack, tick - flight.LaunchedTick));
-            EmberPosition then = PositionOf(flight, tick - back);
-            Vec2 d = DriftStep(windOver);
-            double perTick = DriftScale / IgnitionMath.StepTicks;
-            return new EmberPosition(then.X - d.X * perTick * back, then.Y - d.Y * perTick * back, then.Height);
+            double k = DrawStepShare(tick);
+            double perTick = 1.0 / IgnitionMath.StepTicks;
+            double dx = LastDriftX + flight.LastLocalX, dy = LastDriftY + flight.LastLocalY;
+            return Coordinates(flight, tick - back, WindX + (k - back * perTick) * dx, WindY + (k - back * perTick) * dy);
+        }
+
+        private double DrawStepShare(double tick)
+        {
+            if (LastStepTick == int.MinValue) return 0.0;
+            return IgnitionMath.Clamp((tick - LastStepTick) / IgnitionMath.StepTicks, 0.0, 1.0);
         }
 
         /// <summary>The share of a flight that meets the surface flow: 1 / (1 + Loft) (1 for a flight no column lofted).</summary>
@@ -338,6 +362,9 @@ namespace RimMandrake.Ignition
             Vec2 driftDelta = DriftStep(windBefore);
             WindX += driftDelta.X * DriftScale;
             WindY += driftDelta.Y * DriftScale;
+            LastStepTick = currentTick;
+            LastDriftX = driftDelta.X * DriftScale;
+            LastDriftY = driftDelta.Y * DriftScale;
 
             // plan.md fire weather: the local flow (inflow, a fan) bends the flights over it. Each flight adds the
             // difference between the drift of the wind over it and the shared weather drift, for the share of its flight
@@ -351,8 +378,10 @@ namespace RimMandrake.Ignition
                     EmberPosition at = PositionOf(f, currentTick);
                     Vec2 own = DriftStep(localWind(at.X, at.Y));
                     double share = SurfaceShare(f);
-                    f.LocalX += share * (own.X - driftDelta.X) * DriftScale;
-                    f.LocalY += share * (own.Y - driftDelta.Y) * DriftScale;
+                    f.LastLocalX = share * (own.X - driftDelta.X) * DriftScale;
+                    f.LastLocalY = share * (own.Y - driftDelta.Y) * DriftScale;
+                    f.LocalX += f.LastLocalX;
+                    f.LocalY += f.LastLocalY;
                     Flights[serial] = f;
                 }
             }

@@ -765,7 +765,7 @@ namespace RimMandrake.Ignition.SelfTest
                 }
                 EmberFlight f = k.Flights[1];
                 EmberPosition head = k.PositionOf(f, 100);
-                EmberPosition tail = k.TrailPosition(f, 100, 10, oblique);
+                EmberPosition tail = k.DrawTrailOf(f, 100, 10);
                 Vec2 v = k.VelocityOf(f, 100, oblique);
                 TestRunner.AssertNear(at90.X, tail.X, 1e-9, "tail x matches actual position 10 ticks ago (with DriftScale)");
                 TestRunner.AssertNear(at90.Y, tail.Y, 1e-9, "tail y matches actual position 10 ticks ago (with DriftScale)");
@@ -773,13 +773,50 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertNear(v.X * 10.0, head.X - tail.X, 1e-9, "tail x spans the distance flown in 10 ticks (drift + scatter)");
                 TestRunner.AssertNear(v.Y * 10.0, head.Y - tail.Y, 1e-9, "tail y spans the distance flown in 10 ticks (drift + scatter)");
                 TestRunner.AssertTrue(head.X - tail.X > 0.0 && head.Y - tail.Y > 0.0, "an oblique gale: the flight moves east-north, so its tail trails upwind on both axes");
-                // a flight 5 ticks old has a tail no longer than its life: it reaches back to the launch, not 10 ticks
-                EmberPosition fresh = k.TrailPosition(f, 5, 10, oblique);
-                EmberPosition born = k.PositionOf(f, 0);
-                Vec2 dr = RM_EmberKernel.DriftStep(oblique);
-                TestRunner.AssertNear(born.X - dr.X * driftScale * 5.0 / IgnitionMath.StepTicks, fresh.X, 1e-9, "tail of a young flight stops at its launch (x)");
-                TestRunner.AssertNear(born.Y - dr.Y * driftScale * 5.0 / IgnitionMath.StepTicks, fresh.Y, 1e-9, "tail of a young flight stops at its launch (y)");
+                // a flight 5 ticks old has a tail no longer than its life: it reaches back to the launch point, not 10 ticks
+                var young = new EmberFlight
+                {
+                    Serial = 2, Source = new Cell2(60, 60), LaunchedTick = 100, LandsTick = 200, Heat = 1.0,
+                    ScatterX = 0.2, ScatterY = 0.1, Roll = 0.99, Cause = "test", ActorId = "", WindXAtLaunch = k.WindX, WindYAtLaunch = k.WindY,
+                };
+                EmberPosition born = k.DrawPositionOf(young, 100);
+                EmberPosition fresh = k.DrawTrailOf(young, 105, 10);
+                TestRunner.AssertNear(born.X, fresh.X, 1e-9, "tail of a young flight stops at its launch (x)");
+                TestRunner.AssertNear(born.Y, fresh.Y, 1e-9, "tail of a young flight stops at its launch (y)");
                 TestRunner.AssertNear(born.Height, fresh.Height, 1e-9, "tail of a young flight takes its launch height");
+            });
+
+            // The drawn ember moves every frame and never jumps at a kernel step (the user's look, 2026-12-15: "jerky little
+            // glowing dots ... that lurch and stutter forward"). Step moves the shared drift every StepTicks ticks; the draw
+            // carries the last step's drift between steps, so in a steady wind the drawn point just before a step and at the
+            // step are the same point, and two frames inside one tick draw two points.
+            t.RunCase("embers/drawn_point_moves_every_frame_and_meets_each_step", () =>
+            {
+                var flight = new EmberFlight
+                {
+                    Serial = 1, Source = new Cell2(50, 50), LaunchedTick = 0, LandsTick = 240, Heat = 1.0,
+                    ScatterX = 0.3, ScatterY = -0.2, Roll = 0.99, Cause = "test", ActorId = "",
+                };
+                var gale = new WindSample(24.0, 20.0);
+                var map = new FakeMap(120, FuelKind.Bare, 1.0);
+                var edge = new RM_FireEdgeKernel();
+                var k = new RM_EmberKernel(7UL, 1.0);
+                k.AddFlight(flight);
+                k.Step(map, edge, 10, gale, gale);
+                k.Step(map, edge, 20, gale, gale);
+                EmberPosition before = k.DrawPositionOf(k.Flights[1], 30.0 - 1e-6);
+                EmberPosition a = k.DrawPositionOf(k.Flights[1], 25.25);
+                EmberPosition b = k.DrawPositionOf(k.Flights[1], 25.75);
+                k.Step(map, edge, 30, gale, gale);
+                EmberPosition at = k.DrawPositionOf(k.Flights[1], 30.0);
+                TestRunner.AssertNear(before.X, at.X, 1e-4, "steady gale: no jump in x at the step");
+                TestRunner.AssertNear(before.Y, at.Y, 1e-4, "steady gale: no jump in y at the step");
+                double moved = Math.Sqrt((b.X - a.X) * (b.X - a.X) + (b.Y - a.Y) * (b.Y - a.Y));
+                TestRunner.AssertTrue(moved > 0.01, "two frames inside one tick draw two points (moved " + moved + " cells)");
+                // the kernel's own flight is untouched: on a step tick the drawn point is the flight's point
+                EmberPosition kp = k.PositionOf(k.Flights[1], 30);
+                TestRunner.AssertNear(kp.X, at.X, 1e-12, "on a step tick the draw is the kernel's point (x)");
+                TestRunner.AssertNear(kp.Y, at.Y, 1e-12, "on a step tick the draw is the kernel's point (y)");
             });
 
             // a flight the column lofted rides above the surface flow for the lofted part of its flight (Launch: aloft
