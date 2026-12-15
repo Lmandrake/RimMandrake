@@ -555,21 +555,27 @@ def t_a_job_drives_under_the_callers_take():
     need(W.take_env({}, FakeLock(["b"], owner=["b"])) == {}, "his hold is never handed on")
     need(W.take_env({"RM_HOST_GUARD_GEN": "3"}, FakeLock(["b"])) == {}, "a caller that already carries a take keeps it")
     need(W.take_env({}, FakeLock(["b"], boom=True)) == {}, "a lock that cannot be read hands on nothing, and the job still runs")
-    # the wiring: start() gives the job the take that take_env names
-    keep = W.take_env
-    W.take_env = lambda environ, gl=None: {"RM_HOST_GUARD_GEN": "12", "RM_HOST_GUARD_GAME": "b"}
-    try:
-        scope = os.path.join(TMP, "take_scope")
-        d = W.start(scope, "take", [PY, "-c", "import os; print('TAKE', os.environ.get('RM_HOST_GUARD_GEN'), "
-                                              "os.environ.get('RM_HOST_GUARD_GAME'))"], lambda m: None)
-    finally:
-        W.take_env = keep
+    # Both helpers extend WSLENV. A child can have all three values locally and lose one crossing to Windows.
+    from functools import partial
+    from unittest.mock import patch
+
+    expected = {"RM_DRIVER_PID": "4242", "RM_HOST_GUARD_GEN": "12", "RM_HOST_GUARD_GAME": "b"}
+    probe = "import json, os, sys; print(json.dumps([os.getenv(k) for k in sys.argv[1:]]))"
+    scope = os.path.join(TMP, "take_scope")
+    with patch.dict(os.environ, WSLENV="GABP_TOKEN"), \
+         patch.object(W, "driver_env", partial(W.driver_env, owner=lambda: 4242, comm=lambda p: "claude")), \
+         patch.object(W, "take_env", partial(W.take_env, gl=FakeLock(["b"], {"b": 12}))):
+        for key in expected:
+            os.environ.pop(key, None)
+        d = W.start(scope, "take", [PY, "-c", probe, *expected, "WSLENV"], lambda m: None)
     t = time.time()
     while time.time() - t < 30 and not os.path.exists(os.path.join(d, "exit.json")):
         time.sleep(0.05)
     with open(os.path.join(d, "out"), encoding="utf-8", errors="replace") as f:
         out = f.read()
-    need("TAKE 12 b" in out, "the job ran under the take: %r" % out[-300:])
+    *values, wsl = json.loads(out)
+    need(values == list(expected.values()), "the job lost its driver or take: %r" % values)
+    need(sorted((wsl or "").split(":")) == sorted(["GABP_TOKEN", *expected]), "job WSLENV: %r" % wsl)
 
 
 def t_a_job_claims_for_the_callers_driver():
@@ -619,7 +625,8 @@ def main():
              t_a_reading_that_cannot_be_taken_is_not_silence, t_a_publish_and_a_live_pass_need_no_flag,
              t_the_ignition_pass_two_is_alive, t_a_hung_verdict_names_its_evidence,
              t_a_job_drives_under_the_callers_take, t_a_job_claims_for_the_callers_driver]
-    serial = [t_no_wait_outlives_the_cache, t_the_setting_stands_on_the_experiment,
+    # The take test temporarily changes the caller environment.
+    serial = [t_a_job_drives_under_the_callers_take, t_no_wait_outlives_the_cache, t_the_setting_stands_on_the_experiment,
               t_the_brief_names_the_command]
     if not os.path.exists("/proc/self/stat"):
         portable = [t_the_setting_stands_on_the_experiment, t_the_brief_names_the_command, _no_proc_contract]
