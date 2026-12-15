@@ -15526,3 +15526,13 @@ Outcome: CLEAN
 - what: Read `design/specs/2026-12-10-quiet-range/boundary.md` whole beside `range_saves.py`, `save_scan.py`, and `selftest_range_saves.py`. Verified bay cast declarations (`cast_of`, `CAST_CLASSES`, `declare_cast`), `adopt-sitting`, and `restage` match code and tests. Ran `selftest_range_saves.py` (21 of 21 OK). Verified `code_review_status.py check` reads CLEAN on `range_saves.py` and `save_scan.py` (21 of 21 promises covered in `selftest_scene_range.py`) and `style_door.py` reads GREEN. Marked clean at `ddfac83b33` (`RESULT: 0 left of 2761 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+
+## PREFLIGHT   Tue Dec 15 12:59:15 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC 5641dcb15`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (RC=0, 2655 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2761 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files including both rows at `the_scald_floor_sitting_agenda_2026-10-02.md:218`), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). No jobs left across kinds 1 through 5.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
