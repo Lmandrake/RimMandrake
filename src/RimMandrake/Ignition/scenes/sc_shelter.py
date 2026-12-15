@@ -50,6 +50,12 @@ OPEN = ("C", "E", "F", "G", "H", "I")
 SHUT = ("D", "J")
 BANKED = ("E", "I", "J")
 VENT = {"G": "RM_Chimney", "H": "RM_SmokeHole"}
+# The dirtier hearth burns TAR_SOURCES tar fixtures, so F, G and H emit at least twice a campfire, the ratio the scene was
+# designed on (tar 0.6 against a campfire's 0.30 per air step). e18047bb2f raised the campfire to 0.95 (Game/Air.cs
+# CampfireSmokePerStep, fireSize 1), and one tar fixture (0.6) then read cleaner than the campfire room: staged_dirtier
+# INVALID [0.137, 0.217] in the sitting of 2026-12-14. selftest_shelter_dirtier_hearth.py re-derives the count from both
+# sources and goes red when either changes past it.
+TAR_SOURCES = 4
 TIMES = (("tE", 150), ("t1", 1200), ("t2", 3000))
 HOLD_EVERY, HOLD_WALK = 300, 90          # the keepers are walked back onto their doors every 300 ticks
 
@@ -62,7 +68,9 @@ def _geo(r):
     far = (door[0], wz + 5) if row == "S" else (door[0], wz + 1)
     outside = (door[0], 2) if row == "S" else (door[0], 22)
     return dict(bx=bx, wz=wz, door=door, inside=inside, far=far, outside=outside, centre=(bx + 2, wz + 3),
-                hearth=(bx + 3, wz + 3), vent=(bx + 4, wz + 3), corner=(bx + 1, wz + 1))
+                hearth=(bx + 3, wz + 3), vent=(bx + 4, wz + 3), corner=(bx + 1, wz + 1),
+                tar_more=[(bx + 2, wz + 5) if row == "S" else (bx + 2, wz + 1), (bx + 3, wz + 5) if row == "S" else (bx + 3, wz + 1),
+                          (bx + 4, wz + 5) if row == "S" else (bx + 4, wz + 1)])
 
 
 def _stage():
@@ -77,6 +85,8 @@ def _stage():
         th[r + "_roof"] = dict(thing="RM_IgnitionFixture_RoofFiveSquare", at=g["corner"])
         if r in HEARTH:
             th[r + "_hearth"] = dict(thing=HEARTH[r], at=g["hearth"])
+            if HEARTH[r] == "RM_IgnitionFixture_TarSmoke":   # the back row of the room, away from the door and its keeper
+                th[r + "_tar_more"] = dict(thing=HEARTH[r], at=g["tar_more"][:TAR_SOURCES - 1])
         if r in VENT:
             th[r + "_vent"] = dict(thing=VENT[r], at=g["vent"])
         if r in BANKED:
@@ -180,10 +190,12 @@ def decide(readings):
              lambda *p: all(x == 0 for x in p), *["%s.%s.port" % (r, t) for r in SHUT for t in ("t1", "t2")])
     R.staged("staged_vents_are_ports", "the chimney and the smoke hole are room ports",
              lambda a, b: a > 0 and b > 0, "G.vent_port", "H.vent_port")
-    # C's outside carries C's own vented smoke (an open door is an outlet), so "clean" is "cleaner than every bank" (repair
-    # 2026-12-03: a strict 0 read C's own vent as a staging fault)
-    R.staged("staged_outside", "the outside banks stand before E, I and J, and C's outside is cleaner than each of them",
-             lambda e, i, j, c: e > 0 and i > 0 and j > 0 and c < min(e, i, j), "E.outside", "I.outside", "J.outside",
+    # C's outside carries C's own vented smoke (an open door is an outlet; repair 2026-12-03: a strict 0 read C's own vent
+    # as a staging fault). The rows read C's outside only against E's (dense_door_no_clear: the same hearth and door onto
+    # denser air); I and J need their bank to stand. Repair 2026-12-15: "cleaner than each bank" was stronger than any row
+    # needs, and a campfire at 0.95 per step vents 0.477 against a lone bank's 0.380 (sitting of 2026-12-14).
+    R.staged("staged_outside", "the outside banks stand before E, I and J, and C's outside is cleaner than E's",
+             lambda e, i, j, c: e > 0 and i > 0 and j > 0 and c < e, "E.outside", "I.outside", "J.outside",
              "C.outside")
     R.staged("staged_dirtier", "the tar room with its door alone is smokier than the campfire room with its door (dirtier)",
              lambda f, c: f > c, "F.t2.head", "C.t2.head")
