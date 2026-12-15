@@ -102,6 +102,21 @@ def t_an_unmarked_advance_over_the_line_not_in_the_baseline_is_refused(repo):
 
 
 @with_repo()
+def t_positional_suffixes_and_module_bindings(repo):
+    repo.write(LIVE, "LONG = 6000\n"
+                     "def short(s):\n    LONG = 100\n    s.advance(LONG)\n"
+                     "def dynamic(s, LONG):\n    s.advance(LONG)\n"
+                     "def scene(s):\n    s.advance(LONG)\n"
+                     "    s.safeadvance(6000)\n    looked(s.fastwait_ticks, 3000)\n")
+    rc, out = repo.run("check")
+    for line, ticks in ((8, 6000), (9, 6000), (10, 3000)):
+        check("FAIL: UNMARKED ADVANCE %s:%d %d ticks" % (LIVE, line, ticks) in out,
+              "the long advance on line %d is refused" % line, out)
+    check(rc == 1 and out.count("REPAIR:") == 3,
+          "local assignments and parameters shadow the module constant only in their own scopes", (rc, out))
+
+
+@with_repo()
 def t_an_advance_at_or_under_the_line_needs_no_marker(repo):
     repo.write(LIVE, STANDING + "def more(s):\n    s.advance(2500)\n    s.run(until=30)\n"
                                 "    call(s, 'jawa/pen_pin', pawns='a', ticks=600000)\n"
@@ -135,6 +150,9 @@ def t_a_marker_with_a_reason_clears_the_case(repo):
 
 @with_repo()
 def t_a_standing_case_is_counted_not_refused(repo):
+    rc, out = repo.run("list")
+    check(rc == 0 and "UNMARKED WAIT %s:3:" % LIVE in out and "UNMARKED ADVANCE %s:4 6000 ticks" % LIVE in out,
+          "list reports both standing cases", (rc, out))
     rc, out = repo.run("check")
     check(rc == 0 and "standing 2" in out and "PASS live_wait_lint" in out, "the standing cases are counted, not refused", (rc, out))
     repo.write(LIVE, "import time\n\n\ndef scene(s):\n    time.sleep(3)\n    s.advance(6000)\n")
@@ -188,6 +206,11 @@ def t_a_file_that_does_not_parse_could_not_look(repo):
     repo.write(BASELINE, "{not json\n")
     rc, out = repo.run("check")
     check(rc == 3 and "COULD NOT LOOK" in out, "a malformed baseline could not look", (rc, out))
+    with open(os.path.join(repo.root, BASELINE), "wb") as fh:
+        fh.write(b"\xff")
+    rc, out = repo.run("check")
+    check(rc == 3 and "COULD NOT LOOK" in out and BASELINE in out,
+          "an invalid UTF-8 baseline could not look", (rc, out))
 
 
 @with_repo()
@@ -213,7 +236,8 @@ def t_baseline_keeps_only_the_unmarked(repo):
 
 def main():
     tests = (t_an_unmarked_fixed_wait_not_in_the_baseline_is_refused, t_an_unmarked_advance_over_the_line_not_in_the_baseline_is_refused,
-             t_an_advance_at_or_under_the_line_needs_no_marker, t_a_marker_with_a_reason_clears_the_case,
+             t_positional_suffixes_and_module_bindings, t_an_advance_at_or_under_the_line_needs_no_marker,
+             t_a_marker_with_a_reason_clears_the_case,
              t_a_standing_case_is_counted_not_refused, t_the_baseline_may_not_gain, t_the_baseline_growth_could_not_look_without_a_base,
              t_a_file_that_does_not_parse_could_not_look, t_selftests_are_not_live_code, t_baseline_keeps_only_the_unmarked)
     for t in tests:

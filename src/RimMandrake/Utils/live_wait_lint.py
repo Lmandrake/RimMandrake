@@ -22,6 +22,7 @@ import json
 import os
 import re
 import subprocess
+import symtable
 import sys
 import tokenize
 from collections import Counter
@@ -61,7 +62,7 @@ LIVE_GLOBS = (
 MARK = {"wait": "wait-for", "advance": "advance-for"}
 MARK_RX = re.compile(r"#.*?\b(wait-for|advance-for):\s*(.*)")
 WORD_RX = re.compile(r"[A-Za-z0-9][A-Za-z0-9'-]+")
-ADVANCE_FN = re.compile(r"(?:^|_)advance$|^ticks$|(?:^|_)wait_ticks$|step(?:_game)?_ticks$")
+ADVANCE_FN = re.compile(r"advance$|^ticks$|wait_ticks$|step(?:_game)?_ticks$")
 # A bridge tool named in a call: its tick argument is a clock advance only when the tool plays the clock, or when the
 # argument is a played wait (`waitTicks` of jawa/order_pawn and jawa/ordered_job). Any other tool's ticks are a length
 # (a pen pin), not an advance.
@@ -111,18 +112,46 @@ def _name(fn):
     return None
 
 
+def _local_reads(tree, text, rel, constants):
+    """Find references where a local or enclosing binding shadows a module constant."""
+    local = set()
+    children = {}
+
+    def walk(node, scope):
+        if isinstance(node, ast.Name):
+            if node.id in constants and node.id in scope.get_identifiers() and not scope.lookup(node.id).is_global():
+                local.add(node)
+            return
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+            if scope not in children:
+                children[scope] = {(t.get_lineno(), t.get_name()): t for t in scope.get_children()}
+            name = "lambda" if isinstance(node, ast.Lambda) else node.name
+            inner = children[scope].get((node.lineno, name), scope)
+            # Defaults, decorators and bases are evaluated in the enclosing scope.
+            body = {node.body} if isinstance(node, ast.Lambda) else set(node.body)
+            for part in ast.iter_child_nodes(node):
+                walk(part, inner if part in body else scope)
+            return
+        for part in ast.iter_child_nodes(node):
+            walk(part, scope)
+
+    walk(tree, symtable.symtable(text, rel, "exec"))
+    return local
+
+
 class Consts:
     """Names the module binds once, to a value that resolves to a number."""
 
-    def __init__(self, assigns):
+    def __init__(self, tree, text, rel):
         seen = {}
-        for node in assigns:
+        for node in tree.body:
             if isinstance(node, ast.Assign):
                 for tgt in node.targets:
                     self._bind(seen, tgt, node.value)
             elif isinstance(node, ast.AnnAssign) and node.value is not None:
                 self._bind(seen, node.target, node.value)
         self.exprs = {k: v for k, v in seen.items() if v is not None}
+        self.local_reads = _local_reads(tree, text, rel, self.exprs) if self.exprs else set()
         self.cache = {}
 
     @staticmethod
@@ -143,6 +172,8 @@ class Consts:
         if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
             return node.value
         if isinstance(node, ast.Name):
+            if node in self.local_reads:
+                return None
             if node.id not in self.cache:
                 self.cache[node.id] = None
                 e = self.exprs.get(node.id)
@@ -251,18 +282,14 @@ def file_cases(rel, text):
     """-> [case dict] of one live file: every fixed wait and every advance over TICK_LINE, marked or not."""
     try:
         tree = ast.parse(text, filename=rel)
+        consts = Consts(tree, text, rel)
     except SyntaxError as e:
         raise CouldNotLook("%s does not parse (%s, line %s)" % (rel, e.msg, e.lineno))
     lines = text.splitlines()
-    assigns, nodes = [], []
-    for node in ast.walk(tree):          # one walk: the bindings, and each node that may hold a wait or an advance
-        if isinstance(node, (ast.Assign, ast.AnnAssign)):
-            assigns.append(node)
-        elif isinstance(node, (ast.Call, ast.FunctionDef, ast.AsyncFunctionDef)):
-            nodes.append(node)
-    consts = Consts(assigns)
     found = []
-    for node in nodes:
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.Call, ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
         if isinstance(node, ast.Call) and _name(node.func) == "sleep":
             found.append(("wait", node, node, None))
         for anchor, v in _advance_sites(node, consts):
@@ -311,8 +338,8 @@ def read_baseline(root):
     try:
         with open(os.path.join(root, BASELINE), encoding="utf-8") as fh:
             return read_baseline_text(fh.read(), BASELINE)
-    except OSError as e:
-        raise CouldNotLook("the baseline %s cannot be read (%s)" % (BASELINE, e.strerror or e))
+    except (OSError, UnicodeDecodeError) as e:
+        raise CouldNotLook("the baseline %s cannot be read (%s)" % (BASELINE, e))
 
 
 def base_baseline(root, base):
