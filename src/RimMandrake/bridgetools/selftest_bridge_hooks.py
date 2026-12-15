@@ -300,14 +300,38 @@ MUTANTS = [
 ]
 
 
+# A made patch site handing Harmony a bare `Transpiler` by name, and its HOOKS.md row (the mutant above drops the hook).
+SYNTH_TRANSPILER = """namespace JawaBench.BridgeTools
+{
+    internal static class JawaSynthRoute
+    {
+        internal static void Install(System.Reflection.MethodInfo record)
+        {
+            new Harmony("mandrake.jawabench.synth").Patch(record,
+                transpiler: new HarmonyMethod(typeof(JawaSynthRoute).GetMethod(nameof(Transpiler))));
+        }
+        private static System.Collections.Generic.IEnumerable<CodeInstruction> Transpiler(
+            System.Collections.Generic.IEnumerable<CodeInstruction> ins)
+        {
+            try { return ins; } catch (System.Exception) { return ins; }
+        }
+    }
+}
+"""
+SYNTH_ROW = "| `JawaSynthRoute.cs` | 1 | lazy | off | main only (made for the mutant) | Transpiler[c] | static audit |"
+
+
 def run_mutants(sources, table_text):
     """A mutant is caught only by a failure the unmutated tree does not have (never by a red baseline)."""
     fails = []
     base = set(audit(sources, table_text))
-    # A correct site count can hide a missing hook and bypass its containment check.
-    missing = re.sub(r"^(\|\s*`JawaFrameOrderRender\.cs`.*)Transpiler\[c\]", r"\1", table_text, flags=re.M)
-    expected = "JawaFrameOrderRender.cs: hook Transpiler is patched but not on HOOKS.md"
-    if expected not in set(audit(sources, missing)) - base:
+    # A correct site count can hide a missing hook and bypass its containment check. No production file patches a bare
+    # Transpiler now, so the mutant adds one made file with its row, then drops the hook from that row.
+    synth_src = dict(sources, **{"JawaSynthRoute.cs": SYNTH_TRANSPILER})
+    synth_table = table_text.rstrip("\n") + "\n" + SYNTH_ROW + "\n"
+    missing = synth_table.replace("| Transpiler[c] | static audit |", "|  | static audit |")
+    expected = "JawaSynthRoute.cs: hook Transpiler is patched but not on HOOKS.md"
+    if expected not in set(audit(synth_src, missing)) - set(audit(synth_src, synth_table)):
         fails.append("mutant 'omit Transpiler from its table row' SURVIVED the audit")
     for name, fn, old, new in MUTANTS:
         src = sources.get(fn, "")

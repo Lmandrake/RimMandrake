@@ -8,9 +8,9 @@ saw a fault in Ignition that is not there; or a capture whose render throws leav
 src/RimMandrake/Ignition/proof/scene_artboard_smoke_sections.py; this is the offline half.
 
 Checks: (1) the harness passes on JawaBenchArtboardTools.cs as it is (target 'frame' cases, and target 'texture': one render
-through JawaFrameOrderRender with depth ranks, no Camera.Render() of the main camera, cameras and targets put back, also when
+through JawaFrameOrderRender with depth ranks and scene-grab draws left out, no Camera.Render() of the main camera, cameras and targets put back, also when
 the render throws); variants refuse after a map or view change;
-(2) each planted copy goes red for its own reason: the texture path without depth ranks or on Camera.Render() again, the read-back picture leaked when
+(2) each planted copy goes red for its own reason: the texture path without depth ranks, keeping scene-grab draws or on Camera.Render() again, the read-back picture leaked when
 the read throws, RenderTexture.active left on the capture's texture. The harness has no RimWorld or Unity reference
 (its stand-ins are in Program.cs). Needs a .NET SDK (dotnet on PATH or ~/.dotnet/dotnet); without one it is UNMEASURED.
 Run: python3 src/RimMandrake/bridgetools/selftest_artboard_capture.py
@@ -27,6 +27,7 @@ SOURCE = os.path.join(HERE, "JawaBench.BridgeTools", "JawaBenchArtboardTools.cs"
 # (planted fault: old -> new in JawaBenchArtboardTools.cs, a line the harness must print for it)
 PLANTS = [
     ("c => JawaFrameOrderRender.Render(c)", "c => JawaFrameOrderRender.Render(c, false)", "must use transparent depth ranks"),
+    ("c => JawaFrameOrderRender.Render(c)", "c => JawaFrameOrderRender.Render(c, true, true)", "must leave out scene-grab draws"),
     ("c => JawaFrameOrderRender.Render(c)", "c => { c.Render(); return -1; }", "must never Camera.Render()"),
     ("if (!read && tex != null) UnityEngine.Object.Destroy(tex);", "", "texture readpixels throw: the Texture2D must be destroyed"),
     ("RenderTexture.active = prevActive;\n                cam.targetTexture = camTarget;", "cam.targetTexture = camTarget;",

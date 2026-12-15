@@ -51,7 +51,6 @@ Column meanings:
 | `JawaBenchReviewLabels.cs` | 3 | startup | on | main only (GUI and save/load) | Postfix[c] SavePrefix[c] SavePostfix[c,ro] LoadPrefix[c] | static audit |
 | `JawaBenchHudLease.cs` | 1 | lazy | off | main only (GUI) | Postfix[c] | static audit |
 | `JawaBenchArtboardTools.cs` | 1 | armed | off | main only (camera) | ViewRectPostfix[c] | static audit |
-| `JawaFrameOrderRender.cs` | 1 | lazy | off | main only (the capture's render; the transpiler runs once, at patch time) | Transpiler[c] | `InstancedRouteSelfTest/Program.cs` |
 | `JawaBenchFlowWorksPlaytest.cs` | 1 | armed | off | main only (Root_Play.Update) | PlaytestRootPostfix[c] | static audit |
 | `JawaBenchLogAutoOpenSuppress.cs` | 1 | startup | on | any (Interlocked counter) | Prefix[c] | static audit |
 | `JawaBenchShotSettleTools.cs` | 1 | startup | on | accepted: no state of its own, Interlocked counters | TweenPrefix[c] | live `prove_drawn_positions.py` |

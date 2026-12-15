@@ -289,6 +289,7 @@ internal static class Program
         Check(JawaFrameOrderRender.Calls == 1 && ReferenceEquals(JawaFrameOrderRender.LastCamera, mainCam),
             "texture: the main camera must render once through JawaFrameOrderRender, got " + JawaFrameOrderRender.Calls);
         Check(JawaFrameOrderRender.DepthRankAtRender, "texture: must use transparent depth ranks");
+        Check(!JawaFrameOrderRender.KeepGrabAtRender, "texture: must leave out scene-grab draws");
         Check(mainCam.RenderCalls == 0, "texture: the main camera must never Camera.Render() (raw submission order), got " + mainCam.RenderCalls);
         Check(waterCam.RenderCalls == 1, "texture: the WaterDepth subcamera must render once first, got " + waterCam.RenderCalls);
         Check(JawaFrameOrderRender.TargetAtRender != null && JawaFrameOrderRender.SizeAtRender == 9 / 2f,
@@ -381,24 +382,21 @@ namespace JawaBench.BridgeTools
         public static UnityEngine.RenderTexture TargetAtRender;
         public static float SizeAtRender;
         public static bool DepthRankAtRender;
-        internal static int LastInstanced;
+        public static bool KeepGrabAtRender;
+        internal static List<string> LastGrabSkipped = new List<string>();
         internal static int QueueOf(in Waylith.Rendering.MeshDrawCommand command) => 0;
-        public static void Reset() { Calls = 0; Throw = false; LastCamera = null; TargetAtRender = null; SizeAtRender = 0f; DepthRankAtRender = false; }
-        internal static int Render(UnityEngine.Camera c, bool depthRank = true)
+        public static void Reset() { Calls = 0; Throw = false; LastCamera = null; TargetAtRender = null; SizeAtRender = 0f; DepthRankAtRender = false; KeepGrabAtRender = false; }
+        internal static int Render(UnityEngine.Camera c, bool depthRank = true, bool keepGrab = false)
         {
             Calls++;
             LastCamera = c;
             TargetAtRender = c.targetTexture;
             SizeAtRender = c.orthographicSize;
             DepthRankAtRender = depthRank;
+            KeepGrabAtRender = keepGrab;
             if (Throw) throw new InvalidOperationException("simulated frame-order render failure");
             return 7;
         }
-    }
-
-    internal static class JawaInstancedRoute
-    {
-        internal static string State => "installed";
     }
 }
 

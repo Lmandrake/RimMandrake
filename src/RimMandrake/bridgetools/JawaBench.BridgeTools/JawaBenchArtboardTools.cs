@@ -505,13 +505,15 @@ namespace JawaBench.BridgeTools
                 "v = az*Z + bz (X,Z world cell coordinates, v down), and origin_px = pixel of world corner (0,0) in the " +
                 "artboard board-JSON 'camera' convention. Needs frames to advance: if the game window is minimised with " +
                 "Run-in-background off this times out and says so. Selection brackets are cleared first (clearSelection). " +
-                "Not in target 'texture': the frame's screen-grab and post passes (a screen-distortion fleck shows the main " +
-                "screen's image) and what the camera's pre-render messages queue (weather). For a look at distortion, or " +
+                "Not in target 'texture': the frame's screen-grab and post passes (a draw whose shader samples a scene grab, such " +
+                "as a heat-distortion fleck over a campfire, would paint a patch of the main screen's last grab: it is left out " +
+                "and named in grabSkipped) and what the camera's pre-render messages queue (weather). For a look at distortion, or " +
                 "to compare, use target 'frame', which reads the game's own render of one frame with the camera on the rect.",
             ResultDescription =
                 "success, path, ppc, rect{x,z,w,h}, frame[W,H], origin_px[u0,v0], mapping{ax,bx,az,bz}, frameArmed, " +
-                "frameRendered, ticksGame, skyGlow, foggedCells, roofedCells, cameraRestored, fileSizeBytes, draws, instancedDraws, " +
-                "instancedRoute ('installed', or 'not installed: why': then instanced draws such as smoke render as flat blocks); target " +
+                "frameRendered, ticksGame, skyGlow, foggedCells, roofedCells, cameraRestored, fileSizeBytes, draws, " +
+                "grabSkipped (the draws left out because their shader samples a scene grab, which an off-screen render cannot give " +
+                "them: a heat-distortion fleck; 'material (shader s, grab g) xN'); target " +
                 "'frame': success, path, target, frameRendered, screen[w,h].")]
         public static async Task<object> ArtboardCapture(
             IRimBridgeContext ctx,
@@ -799,8 +801,7 @@ namespace JawaBench.BridgeTools
                 mapping = new { ax, bx, az, bz },
                 method = "offscreen: WaterDepth subcamera, then the main camera's queued draws in the game frame's order, rendered to a RenderTexture after Update",
                 draws,
-                instancedDraws = JawaFrameOrderRender.LastInstanced,
-                instancedRoute = JawaInstancedRoute.State,
+                grabSkipped = JawaFrameOrderRender.LastGrabSkipped,
                 waterSubcamera = water != null,
                 frameArmed = armedFrame,
                 frameRendered = Time.frameCount,

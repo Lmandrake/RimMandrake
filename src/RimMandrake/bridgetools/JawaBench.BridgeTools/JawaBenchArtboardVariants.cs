@@ -9,6 +9,8 @@
 //   nowater   as base, without the WaterDepth subcamera render
 //   sorted    the queued draws opaque first, then by render queue, then submission order
 //   framesort as sorted, the transparent draws of one queue far to near by the frame's depth rank: the capture's own path
+//   withgrab  as framesort, with the scene-grab draws kept that sorted and framesort leave out (JawaFrameOrderRender: they paint
+//             a patch of the main frame's last grab; RIMMANDRAKE_FIX_ARTBOARD_CAPTURE_HIDES_CAMPFIRE_UNDER_A_BLOCK)
 // Measured on Steve2 2026-12-14 (scene_artboard_smoke_sections.py): base, nowater and three more variants since removed (the
 // camera rendered twice, the smoke sub-meshes queued again at the end, the render at end of frame) cut the smoke; sorted and
 // framesort drew it whole. It changes nothing in the game and puts the camera and the subcamera back.
@@ -29,7 +31,7 @@ namespace JawaBench.BridgeTools
 {
     public sealed partial class JawaBenchTerrainTools
     {
-        private static readonly string[] ArtboardVariantNames = { "base", "nowater", "sorted", "framesort" };
+        private static readonly string[] ArtboardVariantNames = { "base", "nowater", "sorted", "framesort", "withgrab" };
 
         [Tool(
             "jawa/artboard_variants",
@@ -39,9 +41,11 @@ namespace JawaBench.BridgeTools
                 "named variant to <dir>/<prefix>_<variant>.png: base (Camera.Render(): the queued draws in raw submission order, " +
                 "the capture before RIMMANDRAKE_REPAIR_ARTBOARD_TEXTURE_CUTTING_SMOKE_AT_SECTIONS), nowater (base without the " +
                 "WaterDepth subcamera), sorted (opaque first, then by render queue), framesort (as sorted, the transparent draws " +
-                "of one queue far to near as the game's frame ranks them: artboard_capture's own path). Also returns the main " +
+                "of one queue far to near as the game's frame ranks them: artboard_capture's own path; sorted and framesort leave out " +
+                "the draws that sample a scene grab, and name them in grabSkipped), withgrab (as framesort with those draws kept). " +
+                "Also returns the main " +
                 "camera's state and how many queued draws raw order puts after a draw the frame sorts later. Changes nothing.",
-            ResultDescription = "success, rect, ppc, renders[] of {variant, path, ok, error, draws, frame}, camera{clearFlags, " +
+            ResultDescription = "success, rect, ppc, renders[] of {variant, path, ok, error, draws, grabSkipped, frame}, camera{clearFlags, " +
                 "cullingMask, orthographic, nearClipPlane, farClipPlane, position, rotation, queue{pending, outOfOrder, perQueue}}, " +
                 "frameArmed, ticksGame.")]
         public static async Task<object> ArtboardVariants(
@@ -177,8 +181,8 @@ namespace JawaBench.BridgeTools
             if (cam == null) return new { variant, path, ok = false, error = "Find.Camera is null", draws = -1, frame = Time.frameCount };
             Camera water = null;
             try { water = Current.SubcameraDriver?.GetSubcamera(SubcameraDefOf.WaterDepth); } catch { }
-            Func<Camera, int> render = variant == "sorted" || variant == "framesort"
-                ? (Func<Camera, int>)(c => JawaFrameOrderRender.Render(c, variant == "framesort"))
+            Func<Camera, int> render = variant == "sorted" || variant == "framesort" || variant == "withgrab"
+                ? (Func<Camera, int>)(c => JawaFrameOrderRender.Render(c, variant != "sorted", variant == "withgrab"))
                 : c => { c.Render(); return -1; };
             string error = null;
             int draws = -1;
@@ -191,7 +195,8 @@ namespace JawaBench.BridgeTools
                 catch (Exception e) { error = "PNG write threw " + Inner(e); }
                 UnityEngine.Object.Destroy(tex);
             }
-            return new { variant, path, ok = error == null, error, draws, frame = Time.frameCount };
+            List<string> grabSkipped = variant == "sorted" || variant == "framesort" ? JawaFrameOrderRender.LastGrabSkipped : null;
+            return new { variant, path, ok = error == null, error, draws, grabSkipped, frame = Time.frameCount };
         }
     }
 }
