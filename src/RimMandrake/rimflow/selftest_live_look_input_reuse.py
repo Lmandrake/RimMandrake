@@ -164,6 +164,14 @@ class Cases(unittest.TestCase):
             current={'kind':'live_game','loaded_build':'same-build','mod_list_hash':'same-list','scene_input':stamp}
             result=O.judge_look(['bar'],prior,lambda rows:{'bar':'untouched'},owed=O._picture_look_owed(current))
             self.assertEqual(result['over'],over)
+        for key,value in (('loaded_build','different-build'),('mod_list_hash','different-list')):
+            current={'kind':'live_game','loaded_build':'same-build','mod_list_hash':'same-list','scene_input':a}
+            current[key]=value
+            self.assertEqual(O.judge_look(['bar'],prior,lambda rows:{'bar':'untouched'},owed=O._picture_look_owed(current))['over'],[])
+        walk={'bar':{'verdict':'PASS','commit':'a'*40}}
+        current={'kind':'live_game','loaded_build':'different-build','mod_list_hash':'different-list','scene_input':b}
+        self.assertEqual(O.judge_look(['bar'],{},lambda rows:{'bar':'untouched'},walk_passes=walk,owed=O._picture_look_owed(current))['over'],['bar'])
+        self.assertEqual(J.compute_scope(['bar'],round_scope=set(),walk_passes=walk,touched=lambda *_:False,kind='live_game',current_build='different-build',mod_list_hash='different-list',scene_input=b)['skipped'],['bar'])
     def test_producer_context_is_checked_by_actual_look(self):
         native=self.context();calls=[]
         class Bridge:
@@ -244,6 +252,25 @@ class Cases(unittest.TestCase):
             self.assertEqual([O.judge_look(r['scope'],r['prior_passes'],r['relate'],walk_passes=r['walk_passes'],owed=r['owed'])['over'] for r in looks],[[],['bar']])
             J._SCENE_INPUT_AT.clear()
 
+    def test_unrecomputable_old_stamp_keeps_its_stamp(self):
+        """A saved-family look or unreadable commit from before 2026-12-15 keeps its old stamp and matches no new look."""
+        old_stamp='sha256:'+'0'*64
+        contract={'bars':['bar'],'captures':{'original':[1,1,3,3]}}
+        saved_contract=dict(contract,saved_family={'schema':1})
+        words={'bar':'locked words'}
+        now=I.identity('scene-A',contract,I.LIVE_EVIDENCE,criteria=words)
+        with tempfile.TemporaryDirectory() as t:
+            rec=J.seal_verdict(t,'InputFixture',dict(look_id='legacy-sf',mod='InputFixture',kind='live_game',version='0.1.0',commit='c'*40,scene='scene-A',loaded_build='same-build',mod_list_hash='same-list',scope=['bar'],passed=[{'clause':'bar'}],refusals=[],verdict='PASS',scene_input=old_stamp))
+            J._SCENE_INPUT_AT.clear()
+            with patch.object(J,'scene_contract_at',return_value=saved_contract),patch.object(J,'_commit_json',return_value={'version':'0.1.0'}),patch.object(J,'_bar_words',return_value=words):
+                self.assertEqual(J.record_scene_input(t,'InputFixture',rec),old_stamp)
+                self.assertEqual(J._prior_look_passes(t,'InputFixture','live_game','0.1.0',scene_input=now),{})
+            J._SCENE_INPUT_AT.clear()
+            with patch.object(J,'scene_contract_at',side_effect=J.CouldNotLook('unreadable commit')):
+                self.assertEqual(J.record_scene_input(t,'InputFixture',rec),old_stamp)
+                self.assertEqual(J._prior_look_passes(t,'InputFixture','live_game','0.1.0',scene_input=now),{})
+            J._SCENE_INPUT_AT.clear()
+
     def test_native_context_is_preserved_in_the_official_seal(self):
         # Reuse the existing disposable official-look fixture, with its fake
         # model/bridge. This is protocol evidence, never a mod acceptance.
@@ -261,7 +288,7 @@ class Cases(unittest.TestCase):
 
 def t_changed_subject_or_bar_owes_a_look():return unittest.TestSuite([Cases('test_changed_subject_or_bar_owes_a_look')])
 def t_readings_decide_nothing():return unittest.TestSuite([Cases('test_readings_decide_nothing'),Cases('test_reuse_returns_the_original_seal_and_rejects_another_scene_or_bar'),Cases('test_ordinary_producer_reads_no_game_for_its_identity'),Cases('test_moved_readings_between_scope_and_judge_reach_the_judge')])
-def t_same_inputs_keep_their_pass():return unittest.TestSuite([Cases('test_scene_alias_alone_does_not_owe_another_look'),Cases('test_prior_pass_is_kept_per_native_scene'),Cases('test_reuse_retains_the_original_archived_seal'),Cases('test_reuse_rejects_distinct_partial_seals_and_writes_no_verdict'),Cases('test_a_stamp_from_before_the_ruling_stands_by_its_own_commit')])
+def t_same_inputs_keep_their_pass():return unittest.TestSuite([Cases('test_same_inputs_keep_their_pass'),Cases('test_scene_alias_alone_does_not_owe_another_look'),Cases('test_prior_pass_is_kept_per_native_scene'),Cases('test_reuse_retains_the_original_archived_seal'),Cases('test_reuse_rejects_distinct_partial_seals_and_writes_no_verdict'),Cases('test_a_stamp_from_before_the_ruling_stands_by_its_own_commit'),Cases('test_unrecomputable_old_stamp_keeps_its_stamp')])
 def t_scope_and_overmeasure_agree():return unittest.TestSuite([Cases('test_scope_and_overmeasure_agree'),Cases('test_an_archived_old_stamp_pass_stands_for_overmeasure'),Cases('test_disk_overmeasure_keeps_intervening_scene_histories_separate')])
 def t_producer_context_is_checked():return unittest.TestSuite([Cases('test_producer_context_is_checked_by_actual_look'),Cases('test_absent_or_caller_supplied_context_cannot_make_a_digest'),Cases('test_native_context_is_preserved_in_the_official_seal')])
 def main():
