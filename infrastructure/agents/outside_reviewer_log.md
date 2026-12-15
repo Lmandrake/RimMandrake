@@ -14514,3 +14514,12 @@ Outcome: CLEAN
 - what: Read `boundary.md` whole beside `range_saves.py`, `save_scan.py`, `scene_range.py`, `range_live.py`, and `selftest_range_saves.py`. All 115 named tests exist and pass across all 12 quiet-range selftest suites. `boundary_check.py` covers 21 of 21 promises and `style_door.py` reads GREEN. Found two Reason 2 test gaps in `selftest_range_saves.py`. First, `test_a_changed_scene_restages_only_its_own_bay` did not check that an auxiliary-map bay keeps its cast and records a HARNESS fault. Second, `test_adopt_records_a_sitting_save_and_keeps_it_for_people` never exercised `copy_to` copying to ArchBig and recording `copies`. Added both checks, saw both planted faults fail, and saw 12 of 12 pass on real code. Published the test-gap fix as `1aa2c7ced951` and marked both files clean (`RESULT: 2 left of 2699 matched`).
 - landed: main 1aa2c7ced951 (test-gap fix); main (2 clean records and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE sitting-stepper (2 files)   Mon Dec 14 16:08:29 PST 2026
+- files: design/specs/2026-12-14-sitting-stepper/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-14-sitting-stepper.boundary.md.json, src/RimMandrake/Utils/selftest_sitting_step.py
+- result: TEST GAP
+- what: Read both unread files whole beside `sitting_step.py` and `selftest_sitting_step.py`. `boundary_check.py` covers 10 of 10 promises, `code_review_status.py check` reads CLEAN, and `style_door.py` reads GREEN. Found two Reason 2 test gaps in `selftest_sitting_step.py`. First, `t_test_list_names_save_place_bars_and_last_result` did not test an unreadable machine named with its cause (`COULD NOT LOOK`). Second, `t_test_scene_part_picks_its_checks` did not test matching a scene part by the command script stem (`_stem`). Added both checks, saw both planted faults fail, and saw 14 of 14 pass on real code. Published the test-gap fix as `ed8630676530` and marked all three files clean (`RESULT: 1 left of 2699 matched`).
+- landed: main ed8630676530 (test-gap fix); main (3 clean records and this log entry)
+- machine: nothing
