@@ -87,6 +87,25 @@ def fixture(kind, offset=(1,0), bank=2.25, suffix='1', origin=100):
 
 
 class Instruments(unittest.TestCase):
+    def test_variant_pool_is_read_from_the_tracked_names_when_the_pngs_are_not_on_disk(self):
+        """Steve3, 2026-12-14: sweetline_economy faulted at staging ('missing/mismatched shipped trunk/canopy pools') in
+        a slim helper clone, which tracks every PNG but holds none on disk. The pool is the set of tracked names; a
+        mismatched pool still refuses."""
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);mod=root/'Mod'
+            def put(letters,parts=('Tree','Trunk','Canopy')):
+                for part in parts:
+                    for x in letters:
+                        f=mod/'Textures/Things/Plant'/('RM_Sweetline'+part)/('RM_Sweetline'+part+x+'.png');f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(b'png')
+            put('AB')
+            git=lambda *a:subprocess.run(['git','-C',str(root)]+list(a),check=True,capture_output=True)
+            git('init','-q');git('add','-A');git('-c','user.name=t','-c','user.email=t@t','commit','-qm','t')
+            for f in (mod/'Textures').rglob('*.png'):f.unlink()
+            self.assertEqual(C.variants(mod),['A','B'])
+            put('C',parts=('Tree',));git('add','-A');C._plant_names.cache_clear()
+            with self.assertRaises(ValueError):C.variants(mod)
+
     def test_surrik_bloom_observes_breach_edge_before_later_travel(self):
         arms=fixture('surrik')
         for a in arms:

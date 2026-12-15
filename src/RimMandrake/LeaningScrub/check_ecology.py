@@ -3,6 +3,7 @@
 Collection/range: version/evidence/ecology_checks/{live,range}.md.
 Fields describe normalized original observations, never guessed reflection paths.
 """
+import functools
 import hashlib
 import json
 import math
@@ -15,11 +16,27 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 
 
-def variants():
-    """Use the actual shipped source graphic pool, matching letters in both split pools."""
-    folder=HERE/'Textures/Things/Plant'
+@functools.lru_cache(maxsize=None)
+def _plant_names(mod):
+    """-> the PNG paths under the mod's Textures/Things/Plant, relative to the mod: the names git tracks, so a slim clone
+    (every PNG tracked, none on disk) reads the same pool as a full one (Steve3 2026-12-14: sweetline_economy faulted at
+    staging in a slim helper clone); a folder outside any git checkout reads its disk. Cached: callers ask per row."""
+    import subprocess
+    try:
+        listed=subprocess.run(['git','-C',str(mod),'ls-files','-z','--','Textures/Things/Plant'],capture_output=True,timeout=60)
+    except (OSError,subprocess.TimeoutExpired):   # timeout: a hung git; ls-files of one folder took 0.03 s (measured)
+        listed=None
+    if listed is not None and listed.returncode==0:
+        return tuple(Path(n) for n in listed.stdout.decode('utf-8','replace').split('\0') if n)
+    return tuple(p.relative_to(Path(mod)) for p in (Path(mod)/'Textures/Things/Plant').rglob('*.png'))
+
+
+def variants(mod=HERE):
+    """Use the actual shipped source graphic pool, matching letters in both split pools (names: _plant_names)."""
+    names=_plant_names(Path(mod).resolve())
     def pool(prefix):
-        return {p.stem.removeprefix(prefix) for p in (folder/prefix).glob(prefix+'*.png')}
+        return {n.stem.removeprefix(prefix) for n in names
+                if n.suffix=='.png' and n.parent.name==prefix and n.name.startswith(prefix)}
     original=pool('RM_SweetlineTree')
     if not original or pool('RM_SweetlineTrunk')!=original or pool('RM_SweetlineCanopy')!=original:
         raise ValueError('missing/mismatched shipped trunk/canopy pools')
