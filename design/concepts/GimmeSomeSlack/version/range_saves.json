@@ -1957,6 +1957,591 @@
           "who": "BENCH"
         }
       ]
+    },
+    {
+      "save": "GSS_STAND_cord_entry_pump",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_cord_entry_pump.rws",
+      "sha256": "67a73f748a8d701a375351504f37f144396259f03246f1d14d3892ef57c386d9",
+      "bytes": 7658227,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:13-08:00",
+      "updated": "2026-12-15T03:52:13-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_cord_entry_pump --record"
+      },
+      "bays": [
+        {
+          "name": "cord_entry_pump",
+          "place": "the scene cord_entry_pump, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_cord_entry_pump.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene cord_entry_pump (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_cord_entry_pump (7658227 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:13-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_electrified_liquid",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_electrified_liquid.rws",
+      "sha256": "da2d705aa7022cbac7e1de7c0c11caba49d964d6457e0a45c7cdc28dbbeb8f24",
+      "bytes": 7516492,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:14-08:00",
+      "updated": "2026-12-15T03:52:14-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_electrified_liquid --record"
+      },
+      "bays": [
+        {
+          "name": "electrified_liquid",
+          "place": "the scene electrified_liquid, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_electrified_liquid.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene electrified_liquid (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_electrified_liquid (7516492 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:14-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_fallen_wire_curve",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_fallen_wire_curve.rws",
+      "sha256": "018d179c666dfbe188cb495b2786880707965f1a5f7664b743db135a9ee3c22c",
+      "bytes": 7493967,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:14-08:00",
+      "updated": "2026-12-15T03:52:14-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_fallen_wire_curve --record"
+      },
+      "bays": [
+        {
+          "name": "fallen_wire_curve",
+          "place": "the scene fallen_wire_curve, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_fallen_wire_curve.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene fallen_wire_curve (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_fallen_wire_curve (7493967 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:14-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_gravship",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_gravship.rws",
+      "sha256": "ed2930ccde21a1008a0b5b0130790f4c761ba22a4bac2cb546d6a2e03b420fd4",
+      "bytes": 7646692,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:14-08:00",
+      "updated": "2026-12-15T03:52:14-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_gravship --record"
+      },
+      "bays": [
+        {
+          "name": "gravship",
+          "place": "the scene gravship, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_gravship.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene gravship (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_gravship (7646692 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:14-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_ignition_wind",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_ignition_wind.rws",
+      "sha256": "5255451d68cbf3c77e355d40a1d0d922820fe5ac98d47743c7d0b32058b52c53",
+      "bytes": 7606847,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:15-08:00",
+      "updated": "2026-12-15T03:52:15-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_ignition_wind --record"
+      },
+      "bays": [
+        {
+          "name": "ignition_wind",
+          "place": "the scene ignition_wind, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_ignition_wind.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene ignition_wind (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_ignition_wind (7606847 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:15-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_look_menu_icons",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_look_menu_icons.rws",
+      "sha256": "fee9da3d1fdc79007942c1edfceb7e802470b4635fa7df2e552b2db4b41590e9",
+      "bytes": 7527783,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:15-08:00",
+      "updated": "2026-12-15T03:52:15-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_look_menu_icons --record"
+      },
+      "bays": [
+        {
+          "name": "look_menu_icons",
+          "place": "the scene look_menu_icons, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_look_menu_icons.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene look_menu_icons (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_look_menu_icons (7527783 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:15-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_no_roof_over_pole",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_no_roof_over_pole.rws",
+      "sha256": "f4ed787f2dcba3005e2ff2c97d6ffbda4b1726ec29bf67f6d59dcfc89c5a3767",
+      "bytes": 7533101,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:15-08:00",
+      "updated": "2026-12-15T03:52:15-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_no_roof_over_pole --record"
+      },
+      "bays": [
+        {
+          "name": "no_roof_over_pole",
+          "place": "the scene no_roof_over_pole, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_no_roof_over_pole.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene no_roof_over_pole (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_no_roof_over_pole (7533101 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:16-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_pole_icons",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_pole_icons.rws",
+      "sha256": "fa8cfea4136b99cbaa3ee7db4157a84817ec322479834776e98ed624a1e28feb",
+      "bytes": 7520835,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:16-08:00",
+      "updated": "2026-12-15T03:52:16-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_pole_icons --record"
+      },
+      "bays": [
+        {
+          "name": "pole_icons",
+          "place": "the scene pole_icons, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_pole_icons.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene pole_icons (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_pole_icons (7520835 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:16-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_pole_south_of_tree",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_pole_south_of_tree.rws",
+      "sha256": "f3f5a8dbe75761ee8d4c1387989cf8ee71e097a1b3b1be51a738f7c58edb338a",
+      "bytes": 7522244,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:16-08:00",
+      "updated": "2026-12-15T03:52:16-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_pole_south_of_tree --record"
+      },
+      "bays": [
+        {
+          "name": "pole_south_of_tree",
+          "place": "the scene pole_south_of_tree, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_pole_south_of_tree.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene pole_south_of_tree (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_pole_south_of_tree (7522244 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:16-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_restyle_whole_line",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_restyle_whole_line.rws",
+      "sha256": "8b67d3a88fc62fc1c7eb869a756829cec447a10d82f68b37486c99c45a1766d1",
+      "bytes": 7530427,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:16-08:00",
+      "updated": "2026-12-15T03:52:16-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_restyle_whole_line --record"
+      },
+      "bays": [
+        {
+          "name": "restyle_whole_line",
+          "place": "the scene restyle_whole_line, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_restyle_whole_line.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene restyle_whole_line (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_restyle_whole_line (7530427 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:17-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_shock_floor",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_shock_floor.rws",
+      "sha256": "ba8a8cb5cebe65631647c19089dc6d90fa72cc9b44870d00f34957a837b36ba0",
+      "bytes": 7628379,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:17-08:00",
+      "updated": "2026-12-15T03:52:17-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_shock_floor --record"
+      },
+      "bays": [
+        {
+          "name": "shock_floor",
+          "place": "the scene shock_floor, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_shock_floor.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene shock_floor (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_shock_floor (7628379 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:17-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_switch_light",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_switch_light.rws",
+      "sha256": "62fd213bb731c0f61ba2af8a8455bd743b9095cc94d4dfa0b90ceae9f8b810d0",
+      "bytes": 7529185,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:17-08:00",
+      "updated": "2026-12-15T03:52:17-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_switch_light --record"
+      },
+      "bays": [
+        {
+          "name": "switch_light",
+          "place": "the scene switch_light, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_switch_light.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene switch_light (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_switch_light (7529185 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:17-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_switch_off_ends",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_switch_off_ends.rws",
+      "sha256": "81262c5c86f30ccc7526d9631e75fcb89506720c89736839a7a9dc4d7fa24065",
+      "bytes": 7529026,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:17-08:00",
+      "updated": "2026-12-15T03:52:17-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_switch_off_ends --record"
+      },
+      "bays": [
+        {
+          "name": "switch_off_ends",
+          "place": "the scene switch_off_ends, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_switch_off_ends.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene switch_off_ends (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_switch_off_ends (7529026 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:18-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_wire_jobs",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_wire_jobs.rws",
+      "sha256": "5d51c5962a798d4f071135ca153d1403048775cf5d57a3137a72ae2f895ad3ed",
+      "bytes": 7578322,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:18-08:00",
+      "updated": "2026-12-15T03:52:18-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_wire_jobs --record"
+      },
+      "bays": [
+        {
+          "name": "wire_jobs",
+          "place": "the scene wire_jobs, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_wire_jobs.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene wire_jobs (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_wire_jobs (7578322 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:18-08:00"
+        }
+      ]
+    },
+    {
+      "save": "GSS_STAND_zap_bodies",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_STAND_zap_bodies.rws",
+      "sha256": "b110236b5b7dd22fdfd93bbfcabe22258f71df3335e27f9e406aaa7e1a3c047b",
+      "bytes": 7503054,
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "d5da7a53ffae",
+      "revision": 1,
+      "made": "2026-12-15T03:52:18-08:00",
+      "updated": "2026-12-15T03:52:18-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan GimmeSomeSlack --save GSS_STAND_zap_bodies --record"
+      },
+      "bays": [
+        {
+          "name": "zap_bodies",
+          "place": "the scene zap_bodies, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/GimmeSomeSlack/version/range_saves/GSS_STAND_zap_bodies.rws.gz",
+      "durable_note": "committed gzip, 1.4 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "standing saved map of the GSS live scene zap_bodies (calm site + its stage; keeper_check HOLDS; the check loads it with --standing/--load): the user's order of 11:14 PM PST 2026-12-14, Part 3",
+          "what": "the save GSS_STAND_zap_bodies (7503054 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T03:52:18-08:00"
+        }
+      ]
     }
   ]
 }

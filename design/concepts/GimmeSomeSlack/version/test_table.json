@@ -2941,7 +2941,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/CompAerialAnchor.cs"
    ],
    "why_game": "a gravship launch and landing run only in the live game",
-   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py (game up on the gimmesomeslack tier, bridge held)",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py on --standing (game up on the gimmesomeslack tier, bridge held)",
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only",
@@ -2964,7 +2964,7 @@
    ],
    "why_game": "the cord pieces at a switch come from the running map's graph and its live power state",
    "for_bar": "switch_off_cords_stay_connected",
-   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_switch_off_ends   (minimal list; entry exists)",
+   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_switch_off_ends --standing   (minimal list; entry exists)",
    "runs_today": {
     "ran": false,
     "why": "live: offline-only run; entry exists in the code"
@@ -2992,7 +2992,7 @@
    ],
    "why_game": "the thread a texture loads on and the icon it yields exist only in the running game's load; Player.log after a cold load is the instrument",
    "for_bar": "pole_buttons_show_icons",
-   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_pole_icons_loaded   (minimal list; entry exists)",
+   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_pole_icons_loaded --standing   (minimal list; entry exists)",
    "runs_today": {
     "ran": false,
     "why": "live: offline-only run; entry exists in the code"
@@ -3020,7 +3020,7 @@
    ],
    "why_game": "draw order is a property of the running renderer; the offline read proves the layer, not the drawn result",
    "for_bar": "poles_draw_in_front_when_south",
-   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_pole_south_of_tree   (minimal list; entry exists)",
+   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_pole_south_of_tree --standing   (minimal list; entry exists)",
    "runs_today": {
     "ran": false,
     "why": "live: offline-only run; entry exists in the code"
@@ -3049,7 +3049,7 @@
    ],
    "why_game": "auto-roof, the roof designator and a god-mode roof run in the live game's roof systems",
    "for_bar": "no_roof_over_pole",
-   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_no_roof_over_pole   (minimal list; entry exists)",
+   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_no_roof_over_pole --standing   (minimal list; entry exists)",
    "runs_today": {
     "ran": false,
     "why": "live: offline-only run; entry exists in the code"
@@ -3078,7 +3078,7 @@
    ],
    "why_game": "the lamp reads the running map's power nets (PowerNetManager rebuilds them on the tick after a flick or a battery change)",
    "for_bar": "switch_light_reads_state",
-   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_switch_light   (minimal list; entry exists)",
+   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_switch_light --standing   (minimal list; entry exists)",
    "runs_today": {
     "ran": false,
     "why": "live: offline-only run; entry exists in the code"
@@ -3108,7 +3108,7 @@
    ],
    "why_game": "a run is worked out from the running map (things, spans and their Up state); only the live map has them",
    "for_bar": "restyle_whole_line",
-   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_restyle_whole_line   (minimal list; entry exists)",
+   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_restyle_whole_line --standing   (minimal list; entry exists)",
    "runs_today": {
     "ran": false,
     "why": "live: offline-only run; entry exists in the code"
@@ -3138,7 +3138,7 @@
    ],
    "why_game": "a float menu and its icons are drawn only by the running game's UI",
    "for_bar": "look_menu_icons",
-   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_look_menu_icons   (minimal list; entry exists)",
+   "command": "python.exe src\\RimMandrake\\GimmeSomeSlack\\validation.py --scene scene_look_menu_icons --standing   (minimal list; entry exists)",
    "runs_today": {
     "ran": false,
     "why": "live: offline-only run; entry exists in the code"
@@ -8855,7 +8855,7 @@
    "leaves": [
     "gravship_keeps_connections"
    ],
-   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py on --standing",
    "why_game": "a live state read through the bridge on the gimmesomeslack tier",
    "runs_today": {
     "ran": false,
@@ -8885,7 +8885,7 @@
    "leaves": [
     "gravship_keeps_connections"
    ],
-   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py off --standing",
    "why_game": "a live state read through the bridge on the gimmesomeslack tier",
    "runs_today": {
     "ran": false,
@@ -8915,7 +8915,7 @@
    "leaves": [
     "gravship_keeps_connections"
    ],
-   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py on --standing",
    "why_game": "a live state read through the bridge on the gimmesomeslack tier",
    "runs_today": {
     "ran": false,
@@ -8945,7 +8945,7 @@
    "leaves": [
     "gravship_keeps_connections"
    ],
-   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py off_autolink --standing",
    "why_game": "a live state read through the bridge on the gimmesomeslack tier",
    "runs_today": {
     "ran": false,
@@ -9898,7 +9898,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Core/UvRun.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/CordMaterials.cs"
    ],
-   "command": "python.exe src/RimMandrake/GimmeSomeSlack/live_probes/cord_texture_capture.py --capture <Windows folder>",
+   "command": "python.exe src/RimMandrake/GimmeSomeSlack/live_probes/cord_texture_capture.py --capture <Windows folder> --load",
    "why_game": "which wrap a game's shader applies to the strip is a fact of that game's renderer (1.7 clamps, 1.6 repeats); only a capture shows it",
    "needs": "the 0.3.0 walk save GSS_030_WALK_REBUILT_20261201_074844 loaded; the game window not minimized (1.7 does not render while minimized)",
    "item": "RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN"
@@ -9915,7 +9915,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/WallFaceLift.cs",
     "src/RimMandrake/GimmeSomeSlack/Source/Core/FaceAltitude.cs"
    ],
-   "command": "python.exe src/RimMandrake/GimmeSomeSlack/live_probes/wall_face_over_wall_live.py --capture <Windows folder>",
+   "command": "python.exe src/RimMandrake/GimmeSomeSlack/live_probes/wall_face_over_wall_live.py --capture <Windows folder> --load",
    "why_game": "which of two depth-writing prints wins is decided by the game's renderer with the Patches mod's print patch loaded",
    "needs": "the 0.3.0 walk save loaded on a list that holds mandrake.rm.patches (South-draws-front on) to read the lifted case; the game window not minimized",
    "item": "RIMMANDRAKE_FIX_GIMMESOMESLACK_GROUND_CORDS_FLAT_ON_ONE_SEVEN"
@@ -9938,7 +9938,7 @@
     "src/RimMandrake/GimmeSomeSlack/live_probes/cord_entry_pump_live.py"
    ],
    "why_game": "the drawn cord at a FlowWorks device needs both mods loaded and the cord layer drawn",
-   "command": "python.exe src/RimMandrake/GimmeSomeSlack/live_probes/cord_entry_pump_live.py",
+   "command": "python.exe src/RimMandrake/GimmeSomeSlack/live_probes/cord_entry_pump_live.py --standing",
    "built_in_stage": "3",
    "for_bar": "cord_enters_pipe_device_at_corner",
    "runs_today": {
@@ -10007,7 +10007,7 @@
    ],
    "why_game": "vanilla terrain IsWater/patch loading, live crackle flecks, cell inspect readout, pawn pathing and real power-cut clearing run only in the game",
    "cheaper_why": "offline checks sweep all four conductivity classes and fixture terrains; one dense live scene on vanilla water, sea and fuel decides all three liquid bars without waiting for FlowWorks",
-   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --electrified-liquid (game up on the gimmesomeslack tier, bridge held)",
+   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --electrified-liquid --standing (game up on the gimmesomeslack tier, bridge held)",
    "built_in_stage": "3",
    "for_bar": "live_wire_electrifies_liquid",
    "contract": {
@@ -10076,7 +10076,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/SectionLayer_RM_AerialGround.cs"
    ],
    "why_game": "the look of the drawn cable at play zoom is decided by a picture of the running game",
-   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --fallen-curve (game up on the gimmesomeslack tier, bridge held)",
+   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --fallen-curve --standing (game up on the gimmesomeslack tier, bridge held)",
    "built_in_stage": "3",
    "for_bar": "fallen_wire_curves_onto_ground",
    "contract": {
@@ -10109,7 +10109,7 @@
    ],
    "why_game": "soft reflection binding to live RM_IgnitionMapComponent.WindAt and live span mesh lean require both mods loaded in the game",
    "cheaper_why": "offline checks verify vector projection and fallback; one joint-list scene proves the live Ignition reflection binding and matching direction",
-   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --ignition-wind (game up on joint GimmeSomeSlack+Ignition list, bridge held)",
+   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --ignition-wind --standing (game up on joint GimmeSomeSlack+Ignition list, bridge held)",
    "built_in_stage": "3",
    "for_bar": "wires_lean_with_ignition_wind",
    "contract": {
@@ -10148,7 +10148,7 @@
     "src/RimMandrake/GimmeSomeSlack/Source/Aerial/AerialSettings.cs"
    ],
    "why_game": "the launch dialog is Odyssey's own window, drawn only in the running game",
-   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py (game up on the gimmesomeslack tier, bridge held)",
+   "command": "python3 src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py launch_warning (game up on the gimmesomeslack tier, bridge held)",
    "built_in_stage": "3",
    "for_bar": "launch_names_wires_that_snap",
    "contract": {
@@ -10399,7 +10399,7 @@
    ],
    "why_game": "floor placement, visual looks/sparks at play zoom, real PowerNet battery drain and live pawn crossings require the running game",
    "cheaper_why": "offline checks prove net liveness and contact logic; one live scene with a single hostile and single animal (no raid) verifies real PowerNet, visual rendering and pawn movement",
-   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --shock-floor (game up on the gimmesomeslack tier, bridge held)",
+   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --shock-floor --standing (game up on the gimmesomeslack tier, bridge held)",
    "built_in_stage": "3",
    "for_bar": "shock_floor_zaps_crossers",
    "contract": {
@@ -10440,7 +10440,7 @@
    ],
    "why_game": "real colonist job AI, work ticks, blueprint draw and gizmo interaction run only in the game",
    "cheaper_why": "offline checks prove the state machine and retract eligibility; only the running game exercises RimWorld JobDriver/WorkGiver execution, pathing and live gizmos",
-   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --wire-jobs (game up on the gimmesomeslack tier, bridge held)",
+   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --wire-jobs --standing (game up on the gimmesomeslack tier, bridge held)",
    "built_in_stage": "3",
    "for_bar": "retract_broken_wires_job",
    "contract": {
@@ -10479,7 +10479,7 @@
    ],
    "why_game": "real RimWorld hediffs, burn injuries, EMP StunHandler, flecks, sound and Messages readout run only in the game",
    "cheaper_why": "offline table sweeps all combinations; one dense live scene confirms real hediffs, EMP stun, burn injury and message dispatch",
-   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --zap-bodies (game up on the gimmesomeslack tier, bridge held)",
+   "command": "python.exe -u src/RimMandrake/GimmeSomeSlack/validation_aerial.py --zap-bodies --standing (game up on the gimmesomeslack tier, bridge held)",
    "built_in_stage": "3",
    "for_bar": "zap_reads_the_body",
    "contract": {
