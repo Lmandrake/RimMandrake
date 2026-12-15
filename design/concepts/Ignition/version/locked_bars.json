@@ -30,7 +30,8 @@
   "fire_sense",
   "incoming_fire_from_upwind",
   "ash_storm",
-  "fire_start_mark"
+  "fire_start_mark",
+  "ember_look"
  ],
  "history": [
   {
@@ -52,6 +53,18 @@
    "added": [],
    "removed": [],
    "count": 27
+  },
+  {
+   "at": "2026-12-15T22:38:11Z",
+   "by": "BENCH",
+   "why": "his look of 11:00 AM PST 2026-12-15 approved the ember mock-ups; the port landed as 343984495194 and the fresh judge (LOOK-Ignition-live_game-1-f757e2) read COULD NOT LOOK only because ember_look was not locked; PASS and FAIL readings are in design/concepts/Ignition/version/live_plan.md",
+   "how": "changed by his card",
+   "source": "OWNER:1797374280916451891",
+   "added": [
+    "ember_look"
+   ],
+   "removed": [],
+   "count": 28
   }
  ]
 }

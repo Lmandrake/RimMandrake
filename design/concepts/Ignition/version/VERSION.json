@@ -34,11 +34,11 @@
   "faction work, held biome mods, remaining next-version menu entries": "later"
  },
  "previous": "version/previous/0.1.0/VERSION.json",
- "bars_total": 27,
+ "bars_total": 28,
  "bars_met": "UNMEASURED",
  "locked_from_commit": "7c9518ea91039fc427d073b99538f04ec62174b9",
  "measured_from": {
-  "bars_total": "required_ids at locked_from_commit 7c9518ea9103 (27): 18 bars of 0.1.0 kept plus 9 new bars in record.json",
+  "bars_total": "the 28 ids of version/locked_bars.json (lock-bars, 2026-12-15T22:38:11Z; was 27)",
   "bars_met": "not measured at the lock: preflight and the stages after it measure it",
   "locked_from_commit": "published Ignition 0.2.0 design commit on origin/main, 2026-12-06"
  },

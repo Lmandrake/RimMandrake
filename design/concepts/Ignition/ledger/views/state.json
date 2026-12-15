@@ -1,9 +1,9 @@
 {
  "_view": {
-  "body_sha256": "075d2f00a059ed1801fd6be8e9dd0436c1f9e2483a896aadc80f956de568bfec",
+  "body_sha256": "6fc58d4165fe9b7270f3b793e167ab2bcb5476126e2aef684e82b527b1a98173",
   "reducer": 1,
   "shards": {
-   "BACKFILL": 56743,
+   "BACKFILL": 57138,
    "DISPATCH": 40192,
    "HOLDER.run-1796262080": 2188,
    "HOLDER.run-1796403488": 3713,
@@ -183,6 +183,12 @@
     "status": "locked",
     "text": "locked for 0.2.0 in version/locked_bars.json (record 2 of 2026-12-06T08:44:04Z): inventory bar, from record.json, proves at stage 6",
     "ts": "2026-12-06T08:44:13Z",
+    "verdict": null
+   },
+   "bar:ember_look": {
+    "status": "locked",
+    "text": "locked for 0.2.0 in version/locked_bars.json (record 3 of 2026-12-15T22:38:11Z)",
+    "ts": "2026-12-15T22:38:11Z",
     "verdict": null
    },
    "bar:embers": {
@@ -386,7 +392,7 @@
     "ts": "2026-12-02T20:23:40Z"
    }
   },
-  "events": 322,
+  "events": 323,
   "exit_claims": [],
   "fenced": [],
   "findings": {
