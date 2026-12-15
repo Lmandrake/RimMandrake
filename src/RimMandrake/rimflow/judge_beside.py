@@ -5486,7 +5486,7 @@ class LiveEvidence:
         if not isinstance(answer, dict) or answer.get("success") is False:
             # the tool's own reason and the arguments: the reading that names the cause at the moment of the fault
             why = (answer.get("message") or answer.get("error")) if isinstance(answer, dict) else type(answer).__name__
-            raise CouldNotLook("%s gave no usable evidence: %s (args %s)" % (tool, str(why)[:300], json.dumps(args, default=str)[:300]))
+            raise CouldNotLook("%s gave no usable evidence: %s (args %s)" % (tool, str(why)[:300], json.dumps(args, default=str)[:300]))  # cut-ok: a display cut of the refusal reason and its arguments, read once
         return answer
 
     def site_census(self):
