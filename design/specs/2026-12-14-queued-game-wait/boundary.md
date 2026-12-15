@@ -7,7 +7,8 @@ loop (`take_first_free.sh`, `wait_game.py`, `until` loops) and a game freed for 
 
 Code: `src/RimMandrake/rimflow/game_wait.py` (all of it), `src/RimMandrake/rimflow/game_lock.py` (`claim`'s `ticket` and its
 queue check, the verbs `claim --any` and `wait`, the waiters line of `query`), `src/RimMandrake/rimflow/driver_lock.py`
-(`QUEUE_SUFFIX`). Tests: `src/RimMandrake/rimflow/selftest_game_wait.py`, each `t_` function one promise by name. The rest
+(`QUEUE_SUFFIX`), `src/RimMandrake/rimflow/report_cards.py` (the `wait` command, which no longer offers `--for game`),
+`design/specs/2026-12-14-queued-game-wait/scripts/other_machine_share.py` (the measurement of the last section). Tests: `src/RimMandrake/rimflow/selftest_game_wait.py`, each `t_` function one promise by name. The rest
 of `game_lock.py` keeps `design/specs/2026-11-21-one-game-lock/boundary.md`.
 
 Offline simulation: yes. Each promise is a state of files (locks, ticket files) and of processes, so the tests run the real
