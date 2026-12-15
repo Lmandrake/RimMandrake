@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "mod": "UtilityCreatures",
+  "saves": [
+    {
+      "save": "RM_Range_UtilityCreatures",
+      "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_UtilityCreatures.rws",
+      "sha256": "359a3d0d0f7413b55547571ec523c1bb4b75e2e13f43a4b9212e2069a58c8422",
+      "game": "ArchSmall",
+      "machine": "archmagi",
+      "build": "1d862df23693",
+      "revision": 2,
+      "bays": [
+        {
+          "name": "left_to_nature",
+          "place": "bay left_to_nature: the range map, cells x 10-52, z 10-52",
+          "landmark": "a granite-block wall ring 43x43 in the south-west part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            10,
+            10,
+            43,
+            43
+          ],
+          "map": null,
+          "map_id": null,
+          "revision": 2
+        },
+        {
+          "name": "command_yard",
+          "place": "bay command_yard: the range map, cells x 57-95, z 10-48",
+          "landmark": "a granite-block wall ring 39x39 in the south-east part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            57,
+            10,
+            39,
+            39
+          ],
+          "map": null,
+          "map_id": null,
+          "revision": 2
+        },
+        {
+          "name": "whole_season",
+          "place": "bay whole_season: the range map, cells x 57-95, z 53-91",
+          "landmark": "a granite-block wall ring 39x39 in the north-east part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            57,
+            53,
+            39,
+            39
+          ],
+          "map": null,
+          "map_id": null,
+          "revision": 2
+        },
+        {
+          "name": "settings_page",
+          "place": "bay settings_page: the range map, cells x 10-12, z 57-59",
+          "landmark": "a granite-block wall ring 3x3 in the west part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            10,
+            57,
+            3,
+            3
+          ],
+          "map": null,
+          "map_id": null,
+          "revision": 2
+        }
+      ],
+      "made": "2026-12-14T19:19:45-08:00",
+      "updated": "2026-12-14T20:31:57-08:00",
+      "last_null": {
+        "state": "PASS",
+        "interferers": [],
+        "at": "2026-12-14T20:31:57-08:00"
+      },
+      "kind": "range",
+      "changes": [
+        {
+          "revision": 2,
+          "reason": "first_make",
+          "evidence": "no standing save of this mod",
+          "what": "the map was built and every bay staged",
+          "who": "BENCH",
+          "at": "2026-12-14T19:19:45-08:00"
+        }
+      ]
+    }
+  ]
+}

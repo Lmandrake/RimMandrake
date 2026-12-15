@@ -186,5 +186,19 @@
       "maps": "all",
       "why": "Grass and dandelions sprout on the living map's open soil during the null run and the restore (ArchSmall rehearsals 2026-12-14: Plant_Dandelion, then Plant_Grass); no UtilityCreatures reading takes a plant that it did not stage from the null run."
     }
+  ],
+  "hold_settings": [
+    {
+      "type": "RimMandrake.UtilityCreatures.UtilityCreaturesSettings",
+      "field": "diggerNatureEnabled",
+      "value": "False",
+      "why": "The loose digger and feller act on their own while nobody reads a scene: after a restore, the null run found a new WoodLog and Mote_Text (ArchSmall rehearsal 2026-12-14); a scene that reads their nature sets its own regime."
+    },
+    {
+      "type": "RimMandrake.UtilityCreatures.UtilityCreaturesSettings",
+      "field": "fellerNatureEnabled",
+      "value": "False",
+      "why": "The loose digger and feller act on their own while nobody reads a scene: after a restore, the null run found a new WoodLog and Mote_Text (ArchSmall rehearsal 2026-12-14); a scene that reads their nature sets its own regime."
+    }
   ]
 }

@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "mod": "UtilityCreatures",
+  "fingerprint": "55177d350512cdc314f75c89d3ba66a472f85ed03d51b9a6b99886cc02dc02ed",
+  "state": "COMPLETE",
+  "at": 1797307153.4369905,
+  "written": 1797309117.8340561,
+  "game": "ArchSmall",
+  "command": "python3 src/RimMandrake/Utils/range_live.py rehearse UtilityCreatures --game ArchSmall --speed Ultrafast",
+  "rehearsal_speed": "Ultrafast",
+  "fault_list": [],
+  "stopped": null,
+  "scene_fingerprints": {
+    "command_yard": "55177d350512cdc314f75c89d3ba66a472f85ed03d51b9a6b99886cc02dc02ed",
+    "left_to_nature": "55177d350512cdc314f75c89d3ba66a472f85ed03d51b9a6b99886cc02dc02ed",
+    "whole_season": "55177d350512cdc314f75c89d3ba66a472f85ed03d51b9a6b99886cc02dc02ed",
+    "settings_page": "55177d350512cdc314f75c89d3ba66a472f85ed03d51b9a6b99886cc02dc02ed"
+  },
+  "cast_fixture": {
+    "generated": false,
+    "settled": {
+      "healed": [
+        "Human45445",
+        "Human45448",
+        "Human45451",
+        "Human45762",
+        "Megavole45443",
+        "Muffalo45444",
+        "RM_UtilityDigger45439",
+        "RM_UtilityDigger45440",
+        "RM_UtilityDigger45706",
+        "RM_UtilityDigger45708",
+        "RM_UtilityDigger45710",
+        "RM_UtilityDigger45760",
+        "RM_UtilityFeller45441",
+        "RM_UtilityFeller45442",
+        "RM_UtilityFeller45707",
+        "RM_UtilityFeller45709",
+        "RM_UtilityFeller45711",
+        "RM_UtilityFeller45761"
+      ],
+      "apparel_locked": [
+        "Human45445",
+        "Human45448",
+        "Human45451",
+        "Human45762"
+      ],
+      "wildlife_removed": []
+    }
+  },
+  "loaded_mods": {
+    "hash": "f103373d4990b8308ed292ceb9f9586b3489d2ce1faa89eec6d7301c67db8a03"
+  },
+  "saved": {
+    "save": "RM_Range_UtilityCreatures",
+    "confirmed": true,
+    "sha256": "359a3d0d0f7413b55547571ec523c1bb4b75e2e13f43a4b9212e2069a58c8422",
+    "defs": "902bb6ca1059a14e03366b0ad3f977564c4b4173415fc8ca3ffa3b1da6cb94a0",
+    "path": "D:\\ClaudeWork\\rimmandrake\\instances\\b\\Saves/RM_Range_UtilityCreatures.rws"
+  },
+  "null": {
+    "state": "PASS",
+    "interferers": [],
+    "positions": {}
+  },
+  "null_before_save": {
+    "state": "PASS",
+    "interferers": [],
+    "positions": {}
+  },
+  "null_before_first_scene": {
+    "state": "PASS",
+    "interferers": [],
+    "positions": {}
+  },
+  "null_after_final_load": {
+    "state": "PASS",
+    "interferers": [],
+    "positions": {}
+  },
+  "scenes": {
+    "command_yard": {
+      "wall_seconds": 1183.210397942923,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "inv_two_new_species": {
+          "value": "PASS",
+          "evidence": "{'two_beasts.defs_load': {'verdict': 'PASS', 'evidence': '7 of 7 defs resolved'}, 'two_beasts.one_home_biome': {'verdict': 'PASS', 'evidence': 'wildAnimals homes read as XML: {\\'RM_UtilityDigger\\': [\\"
+        },
+        "two_beasts": {
+          "value": "PASS",
+          "evidence": "{'two_beasts.tame': {'verdict': 'PASS', 'evidence': \"vanilla taming success path (before, after, def, animal): {'RM_UtilityDigger': ('other', 'player', 'RM_UtilityDigger', True), 'RM_UtilityFeller': ("
+        },
+        "inv_training_directs": {
+          "value": "PASS",
+          "evidence": "{'trained_command.species_columns': {'verdict': 'PASS', 'evidence': \"Training tab visibility (got, want): {'RM_UtilityDigger45440': (['RM_Train_DigPit'], ['RM_Train_DigPit']), 'RM_UtilityFeller45442':"
+        },
+        "trained_command": {
+          "value": "PASS",
+          "evidence": "{'trained_command.gizmo_rule': {'verdict': 'PASS', 'evidence': \"gizmo (got, want): {'dig': ('True', 'True'), 'dig_untrained': ('False', 'False'), 'fel': ('True', 'True'), 'fel_untrained': ('False', 'F"
+        },
+        "inv_drag_command_one_area": {
+          "value": "PASS",
+          "evidence": "{'clear_trees.drag_takes_trees_only': {'verdict': 'PASS', 'evidence': \"feller over 4 oaks + bush, grass, chunk, wall: {'accepted': 'True', 'kind': 'ClearTrees', 'reason': 'None', 'cells': '4', 'target"
+        },
+        "inv_cutter_ordered_cut": {
+          "value": "PASS",
+          "evidence": "{'clear_trees.leaves_non_trees': {'verdict': 'PASS', 'evidence': \"bush, grass, chunk, wall after the clearing: {'66,36': ['Plant_Berry'], '67,36': ['Plant_TallGrass', 'WoodLog'], '68,36': ['ChunkGrani"
+        },
+        "clear_trees": {
+          "value": "PASS",
+          "evidence": "{'clear_trees.left_pen': {'verdict': 'PASS', 'evidence': \"the feller's pen read 'none' during the command: True\"}, 'clear_trees.back_in_pen': {'verdict': 'PASS', 'evidence': \"left the pen True; back i"
+        },
+        "inv_digger_ordered_pit": {
+          "value": "PASS",
+          "evidence": "{'dig_pit.mixed_area_flattens_to_deepest': {'verdict': 'PASS', 'evidence': \"depths before [2, 0], drag {'accepted': 'True', 'kind': 'DigPit', 'reason': 'None', 'cells': '1', 'targetDepth': '2', 'msg':"
+        },
+        "dig_pit": {
+          "value": "PASS",
+          "evidence": "{'dig_pit.spoil': {'verdict': 'PASS', 'evidence': \"RM_Gravel beside the animal's pits after every cut: 2, 0 of it there before the animal's cuts (depths [1, 1, 2, 2, 1, 1]; colonist pit's 0)\"}, 'dig_p"
+        },
+        "inv_exceptional_at_task": {
+          "value": "PASS",
+          "evidence": "{'inv_exceptional_at_task.fell_half': {'verdict': 'PASS', 'evidence': \"fell ticks animal/colonist: {'animal': 1000, 'colonist': 2500, 'animal_end': 'None', 'ratio': 0.4}\"}, 'inv_exceptional_at_task.di"
+        },
+        "inv_refuse_at_click": {
+          "value": "PASS",
+          "evidence": "{'refused_at_drag.bare_ground': {'verdict': 'PASS', 'evidence': \"feller over bare ground: {'accepted': 'False', 'kind': 'None', 'reason': 'NoTreesInArea', 'cells': '0', 'targetDepth': '0', 'msg': 'Can"
+        },
+        "refused_at_drag": {
+          "value": "PASS",
+          "evidence": "{'refused_at_drag.nothing_stored': {'verdict': 'PASS', 'evidence': \"after the refusals: {'fel': ('False', '0'), 'dig': ('False', '0')}\"}, 'refused_at_drag.mixed_not_dug': {'verdict': 'PASS', 'evidence"
+        },
+        "inv_interrupted_dropped": {
+          "value": "PASS",
+          "evidence": "{'given_up.hunger_drops': {'verdict': 'PASS', 'evidence': 'after hunger: activeCmd False giveUp Hunger inspect Last command: Gave up digging: hungry'}, 'given_up.no_return': {'verdict': 'PASS', 'evide"
+        },
+        "given_up": {
+          "value": "PASS",
+          "evidence": "{'given_up.second_drag_finishes': {'verdict': 'PASS', 'evidence': 'second drag True; depths [1, 1]'}, 'given_up.load_keeps_command': {'verdict': 'PASS', 'evidence': 'drag True; before load True/3, aft"
+        }
+      }
+    },
+    "left_to_nature": {
+      "wall_seconds": 552.7001012139954,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "inv_digger_own_digging": {
+          "value": "PASS",
+          "evidence": "{'inv_digger_own_digging.pits_outside_home': {'verdict': 'PASS', 'evidence': \"loose digger's pits inside the home area: []; its signs [(23, 43, 'Pit refilled by Burrow digger 4'), (17, 41, 'Pit dug by"
+        },
+        "digger_nature": {
+          "value": "PASS",
+          "evidence": "{'digger_nature.mines_rock': {'verdict': 'PASS', 'evidence': \"rock mined by the loose digger: [(35, 29, 'Rock mined by Burrow digger 4'), (35, 30, 'Rock mined by Burrow digger 4')]\"}, 'digger_nature.a"
+        },
+        "inv_digger_backfills": {
+          "value": "PASS",
+          "evidence": "{'inv_digger_backfills.raise_with_spoil': {'verdict': 'PASS', 'evidence': \"pit with spoil: depth 6->4, gravel 5->3, refill sign [(33, 33, 'Pit refilled by Burrow digger 4')]\"}, 'inv_digger_backfills.b"
+        },
+        "inv_cutter_own_behaviour": {
+          "value": "FAIL",
+          "evidence": "{'feller_nature.fells_in_and_out_of_home': {'verdict': 'FAIL', 'evidence': 'loose feller trace inside home: False, outside home: True'}}"
+        },
+        "feller_nature": {
+          "value": "PASS",
+          "evidence": "{'feller_nature.acts': {'verdict': 'PASS', 'evidence': 'loose feller acts 19'}, 'feller_nature.names_last_act': {'verdict': 'PASS', 'evidence': 'inspect line names the last own act: Last own act: Fell"
+        },
+        "inv_feller_replants": {
+          "value": "PASS",
+          "evidence": "{'inv_feller_replants.kinds_and_soil': {'verdict': 'PASS', 'evidence': \"felled kinds ['Plant_TreeMaple', 'Plant_TreeOak']; saplings [{'cell': [33, 40], 'plants': ['Plant_TreeOak'], 'on_sand': False}, "
+        },
+        "inv_pen_contains_habit": {
+          "value": "PASS",
+          "evidence": "{'pen_holds.wild_only_inside': {'verdict': 'PASS', 'evidence': \"wild-pen signs outside the fence: []; all wild-pen signs [(41, 21, 'Pit dug by Burrow digger 6'), (44, 22, 'Pit dug by Burrow digger 6')"
+        },
+        "pen_holds": {
+          "value": "PASS",
+          "evidence": "{'pen_holds.tiled_change_nothing': {'verdict': 'PASS', 'evidence': \"tiled pen acts {'tiled_digger': 0, 'tiled_feller': 0} signs []\"}, 'digger_nature.acts': {'verdict': 'PASS', 'evidence': 'loose digge"
+        }
+      }
+    },
+    "whole_season": {
+      "wall_seconds": 161.60770389297977,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "whole_utility": {
+          "value": "PASS",
+          "evidence": "{'whole_utility.order1_finishes': {'verdict': 'PASS', 'evidence': \"drags True/True; trees, depths and end reasons (0, [1, 1], ['None', 'None'])\"}, 'whole_utility.order1_pen_out_and_back': {'verdict': "
+        }
+      }
+    },
+    "settings_page": {
+      "wall_seconds": 1.8639706160174683,
+      "null_after_load": {
+        "state": "PASS",
+        "interferers": [],
+        "positions": {}
+      },
+      "readings": {
+        "inv_mod_settings": {
+          "value": "PASS",
+          "evidence": "{'settings.page_fields': {'verdict': 'PASS', 'evidence': \"the live settings type lists ['commandsEnabled', 'diggerNatureEnabled', 'fellerNatureEnabled', 'diggerNatureFrequency', 'fellerNatureFrequency"
+        },
+        "settings": {
+          "value": "PASS",
+          "evidence": "{'settings.shipped_defaults': {'verdict': 'PASS', 'evidence': \"read {'commandsEnabled': 'True', 'diggerNatureEnabled': 'True', 'fellerNatureEnabled': 'True', 'diggerNatureFrequency': '1', 'fellerNatur"
+        }
+      }
+    }
+  },
+  "staged": {
+    "command_yard": {},
+    "left_to_nature": {},
+    "whole_season": {},
+    "settings_page": {}
+  }
+}
