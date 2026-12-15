@@ -573,8 +573,9 @@ def t_an_off_that_waits_on_him_is_not_off_ready():
     own = dict(COLDSTORAGE_OFF, scope="mod:Conductors", act="ct_11", said=None)   # the Conductor's words alone
     quiet = dict(maturation={"at": NOW - 120, "needs_conductor": [], "idle_owed_mods": [], "mods": {}},
                  pauses={"game": {"on": False}, "review": {"on": False}}, world=_world(), readiness=ready)
-    res = IA.findings(replay_445(switches=[COLDSTORAGE_OFF, PYRELANDS_OFF, KNOCKBACK_OFF, FLOWWORKS_OFF, walk, pick,
-                                           own], **quiet), NOW)
+    mixed = replay_445(switches=[COLDSTORAGE_OFF, PYRELANDS_OFF, KNOCKBACK_OFF, FLOWWORKS_OFF, walk, pick, own],
+                       **quiet)
+    res = IA.findings(mixed, NOW)
     got = _kinds(res)
     want = ["off_ready mod:Conductors", "off_ready mod:ExplosiveKnockback", "off_ready mod:FlowWorks",
             "off_ready mod:Pyrelands"]
@@ -589,6 +590,19 @@ def t_an_off_that_waits_on_him_is_not_off_ready():
     head = [ln for ln in lines if ln.startswith("only he can give:")]
     assert len(head) == 3 and any("ColdStorage" in ln for ln in head), lines
     assert lines[-1].startswith("FOUND 4"), lines
+    with tempfile.TemporaryDirectory(prefix="ia_mixed_") as root:
+        _, _, first = _tick(IA, root, mixed, NOW)
+        assert not first, first
+        _, _, posted = _tick(IA, root, mixed, NOW + 1800)
+        assert len(posted) == 1, posted
+        text, keys = posted[0]
+        assert sorted(keys) == sorted(f["key"] for f in res["findings"]), keys
+        for finding in res["findings"]:
+            assert finding["subject"] in text, text
+        for subject in subj:
+            assert subject not in text and all(subject not in key for key in keys), posted
+        assert "only he can give:" not in text, text
+
     # alone, a wait on him is no finding: the verdict reads nothing found, and the tick posts nothing
     solo = replay_445(switches=[COLDSTORAGE_OFF], **quiet)
     res2 = IA.findings(solo, NOW)
