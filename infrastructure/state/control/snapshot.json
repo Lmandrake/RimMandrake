@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797317556.4157033,
+ "last_act_at": 1797318036.4736094,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -146,10 +146,10 @@
    "store": true
   }
  },
- "rev": 1071,
+ "rev": 1074,
  "schema": 1,
- "sent_at": 1797317760.8964171,
- "sent_at_utc": "2026-12-15T06:56:00Z",
+ "sent_at": 1797318661.4032614,
+ "sent_at_utc": "2026-12-15T07:11:01Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -857,7 +857,7 @@
    "UtilityCreatures"
   ],
   "ticket_lane.game_work_pause.on": true,
-  "ticket_lane.game_work_pause.reason": "Conductor, 10:52 PM PST 2026-12-14: he ordered the non-mod tickets processed; tickets that drive a live game on a mod's scenes stay parked while he debugs live testing and walks at ArchBig. Off again when he says game work may run.",
+  "ticket_lane.game_work_pause.reason": "Conductor, 10:59 PM PST 2026-12-14: he ordered the non-mod tickets processed; tickets that drive a live game stay parked while he debugs live testing and walks at ArchBig. Off again on his word.",
   "ticket_lane.game_work_pause.since": "2026-12-14T22:51:58-08:00",
   "ticket_lane.gemini_desktop_max_live": 4,
   "ticket_lane.gemini_max_live": 4,
