@@ -21,6 +21,8 @@
   <ItemGroup>
     <Compile Include="..\JawaBench.BridgeTools\JawaBenchReceiptCore.cs" />
     <Compile Include="..\JawaBench.BridgeTools\JawaBenchCalmCore.cs" />
+    <Compile Include="..\JawaBench.BridgeTools\JawaBenchSiteCensusTools.cs" />
+    <Compile Include="..\JawaBench.BridgeTools\JawaBenchHostileTools.cs" />
     <Compile Include="..\JawaBench.BridgeTools\JawaBenchCalm.cs" />
     <Compile Include="..\JawaBench.BridgeTools\JawaBenchQuietSiteTools.cs" />
     <Compile Include="..\JawaBench.BridgeTools\JawaBenchMainQueue.cs" />

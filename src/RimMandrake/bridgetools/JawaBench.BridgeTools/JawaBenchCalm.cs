@@ -59,6 +59,7 @@ namespace JawaBench.BridgeTools
         private static int Tick() { try { return Find.TickManager != null ? Find.TickManager.TicksGame : -1; } catch { return -1; } }
 
         internal static bool Active() => Active(Now);
+        internal static bool OwnsWeather(GameCondition condition) => ReferenceEquals(condition, _ours) && Active();
 
         private static bool Active(double now)
         {

@@ -42,6 +42,9 @@ namespace JawaBench.BridgeTools
         private static int _weatherExceptMapId = -1;
         private static bool _explicitScope;
         private static string _weatherWant;
+        private static readonly HashSet<GameCondition> WeatherLocks = new HashSet<GameCondition>();
+        internal static bool OwnsWeather(GameCondition condition) =>
+            S.Armed && !S.L.Expired(Now) && WeatherLocks.Contains(condition);
         internal static string RearmPolicy;
         private static bool _weatherOff;
 
@@ -236,7 +239,13 @@ namespace JawaBench.BridgeTools
             _weatherWant = want.defName;
             bool Live() => cond.gameConditionManager != null && Current.Game != null && Find.Maps.Contains(cond.gameConditionManager.ownerMap) &&
                            cond.gameConditionManager.ActiveConditions.Contains(cond);
-            r.Add(P.Weather, P.PutBack, "no forced weather of ours", () => { if (Live()) { cond.suppressEndMessage = true; cond.End(); } return null; },
+            WeatherLocks.Add(cond);
+            r.Add(P.Weather, P.PutBack, "no forced weather of ours", () =>
+                  {
+                      WeatherLocks.Remove(cond);
+                      if (Live()) { cond.suppressEndMessage = true; cond.End(); }
+                      return null;
+                  },
                   () => Live() ? "forced to " + want.defName + " by ours" : "no forced weather of ours");
             bool ok = map.weatherDecider.ForcedWeather == want && map.weatherManager.curWeather == want;
             return ok ? P.Applied.Ok("forced to " + want.defName)

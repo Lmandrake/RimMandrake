@@ -314,7 +314,9 @@ def judge(readings, declared=()):
             unread.append("the storyteller switch (reading at %s, %s)" % (r.get("tick"), r.get("trigger")))
         if r.get("storyteller"):
             held["storyteller_on"].append(r.get("tick"))
-        if r.get("queued"):
+        if r.get("queued") is None:
+            unread.append("the incident queue (reading at %s, %s)" % (r.get("tick"), r.get("trigger")))
+        elif r.get("queued"):
             held["queued"].append(r.get("queued"))
         for row in findings(r):
             key = (row["kind"], row.get("id") or row["what"], row.get("map"))

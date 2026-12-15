@@ -8,12 +8,12 @@ using RimBridgeServer.Sdk;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
+using Verse.AI.Group;
 
 namespace JawaBench.BridgeTools
 {
     // jawa/kill_hostiles (BRIDGE_KILL_HOSTILES_TOOL_1): review and test maps get contaminated by manhunters and raiders,
-    // and the standing policy is to sweep them. Hostility is the engine's own GenHostility.HostileTo(pawn, player
-    // faction), which also covers manhunting animals; colonists, tamed animals and prisoners are never hostile by it.
+    // and the standing policy is to sweep them. Dormant pawns can answer HostileTo=false even in a hostile group.
     //
     // jawa/world_tile_cache_reset (TILE_TEMP_CACHE_RESET_TOOL_1): Tile's private caches (hillinessLabelCached,
     // cachedMinTemp, cachedMaxTemp, tmpHasSecondaryBiome/tmpSecondaryBiome) are never invalidated by RimWorld, so a
@@ -25,7 +25,7 @@ namespace JawaBench.BridgeTools
         [Tool(
             "jawa/kill_hostiles",
             Description =
-                "Kill every spawned pawn on a map that is hostile to the player (GenHostility.HostileTo, so manhunting " +
+                "Kill every spawned pawn on a map that is hostile by pawn, faction or lord (manhunting " +
                 "animals count; colonists, tamed animals, prisoners and neutral visitors never do). Optional filters " +
                 "narrow it to a faction defName or a pawn kind/race defName. dryRun lists without killing. " +
                 "destroyCorpses removes the bodies too, so a review map is left clean.",
@@ -45,18 +45,34 @@ namespace JawaBench.BridgeTools
                 Map map = FwResolveMap(mapId, out string merr);
                 if (map == null) return Fail(merr ?? "No map.");
                 Faction player = Faction.OfPlayer;
+                // A sleeper may appear only in its lord's roster. Rebuild the same census after killing,
+                // since a death can change a lord's membership or spawn another pawn.
+                List<Pawn> SpawnedHostiles(out int nonHostile)
+                {
+                    var members = new HashSet<Pawn>();
+                    foreach (var lord in map.lordManager?.lords ?? new List<Lord>())
+                        if (lord?.faction != null && lord.faction.HostileTo(player) && lord.ownedPawns != null)
+                            members.UnionWith(lord.ownedPawns);
+
+                    var hostiles = new List<Pawn>();
+                    nonHostile = 0;
+                    foreach (var p in map.mapPawns.AllPawnsSpawned.Union(members))
+                    {
+                        if (p == null || p.Dead || !p.Spawned || p.Map != map) continue;
+                        if (p.Faction != player && !p.IsPrisonerOfColony &&
+                            (members.Contains(p) || p.Faction?.HostileTo(player) == true ||
+                             p.GetLord()?.faction?.HostileTo(player) == true || GenHostility.HostileTo(p, player)))
+                            hostiles.Add(p);
+                        else
+                            nonHostile++;
+                    }
+                    return hostiles;
+                }
+
                 var targets = new List<Pawn>();
-                // the spawned members of a hostile lord too: an ancient danger room's sleeping mechs stood on their lord and
-                // out of the map's pawn list (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED, Steve1 2026-12-14)
-                var candidates = map.mapPawns.AllPawnsSpawned.ToList();
-                foreach (var l in map.lordManager?.lords ?? new List<Verse.AI.Group.Lord>())
-                    if (l?.faction != null && player != null && l.faction.HostileTo(player))
-                        foreach (var m in l.ownedPawns ?? new List<Pawn>())
-                            if (m != null && m.Spawned && !candidates.Contains(m)) candidates.Add(m);
+                var candidates = SpawnedHostiles(out int survivors);
                 foreach (Pawn p in candidates)
                 {
-                    if (p == null || p.Dead || p.Faction == player) continue;
-                    if (!GenHostility.HostileTo(p, player)) continue;
                     if (!string.IsNullOrEmpty(factionDef) && (p.Faction == null || p.Faction.def.defName != factionDef)) continue;
                     if (!string.IsNullOrEmpty(pawnDef) && p.kindDef?.defName != pawnDef && p.def.defName != pawnDef) continue;
                     targets.Add(p);
@@ -67,14 +83,13 @@ namespace JawaBench.BridgeTools
                 {
                     foreach (Pawn p in targets)
                     {
-                        if (p.Dead || !p.Spawned) continue;
+                        if (p.Dead || !p.Spawned || p.Map != map) continue;
                         p.Kill(null);
                         killed++;
                         if (destroyCorpses && p.Corpse != null && !p.Corpse.Destroyed) p.Corpse.Destroy();
                     }
                 }
-                int survivors = map.mapPawns.AllPawnsSpawned.Count(p => !p.Dead && !GenHostility.HostileTo(p, player));
-                int hostilesLeft = map.mapPawns.AllPawnsSpawned.Count(p => !p.Dead && p.Faction != player && GenHostility.HostileTo(p, player));
+                int hostilesLeft = dryRun ? candidates.Count : SpawnedHostiles(out survivors).Count;
                 return new
                 {
                     success = true,

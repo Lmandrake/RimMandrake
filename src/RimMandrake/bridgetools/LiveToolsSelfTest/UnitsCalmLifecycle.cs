@@ -22,6 +22,46 @@ namespace JawaBench.BridgeTools
 
         internal static void Run()
         {
+            Program.Check("site_census.only_calm_weather_is_exempt", () =>
+            {
+                dynamic Read() => Tools.SiteCensus(Context, CancellationToken.None).GetAwaiter().GetResult();
+                var map = SetUp();
+                var other = new GameCondition_ForceWeather { def = new GameConditionDef(), weather = WeatherDef.Clear };
+                map.gameConditionManager.RegisterCondition(other);
+                Require(!Read().maps[0].conditions[0].forcedWeather, "foreign weather exempt with calm off");
+                other.End();
+                Require(Act("calm", 1).success, "calm failed to arm");
+                map.gameConditionManager.RegisterCondition(other);
+                dynamic rows = Read().maps[0].conditions;
+                Require(rows.Count == 2 && rows[0].forcedWeather && !rows[1].forcedWeather,
+                        "two identical weather controllers have different owners");
+                JawaBenchCalmProfile.WeatherLock = other;
+                try { return Read().maps[0].conditions[1].forcedWeather; }
+                finally { JawaBenchCalmProfile.WeatherLock = null; }
+            });
+
+            Program.Check("kill_hostiles.dormant_lord_and_faction", () =>
+            {
+                var map = SetUp();
+                var enemy = new Faction();
+                var lord = new Verse.AI.Group.Lord { faction = enemy };
+                map.lordManager.lords.Add(lord);
+                var sleeper = new Pawn { Map = map, Faction = enemy };
+                var member = new Pawn { Map = map };
+                var prisoner = new Pawn { Map = map, Faction = enemy, IsPrisonerOfColony = true };
+                var colonist = new Pawn { Map = map, Faction = Faction.OfPlayer };
+                var elsewhere = new Pawn { Map = new Map(), Faction = enemy };
+                map.mapPawns.AllPawnsSpawned.AddRange(new[] { sleeper, prisoner, colonist });
+                lord.ownedPawns.AddRange(new[] { sleeper, member, prisoner, colonist, elsewhere });
+                dynamic Sweep(bool dry) => Tools.KillHostiles(Context, CancellationToken.None, dryRun: dry).GetAwaiter().GetResult();
+                dynamic preview = Sweep(true);
+                Require(preview.matched == 2 && preview.hostilesLeft == 2 && preview.survivorsNonHostile == 2
+                        && !member.Dead && !sleeper.Dead, $"dry run matched {preview.matched}, left {preview.hostilesLeft}");
+                dynamic result = Sweep(false);
+                return result.killed == 2 && result.hostilesLeft == 0 && result.survivorsNonHostile == 2
+                    && member.Dead && sleeper.Dead && !prisoner.Dead && !colonist.Dead && !elsewhere.Dead;
+            });
+
             Program.Check("paused_expiry.restores_without_a_tick", () =>
             {
                 var map = SetUp();
@@ -146,6 +186,8 @@ namespace JawaBench.BridgeTools
     internal static class JawaBenchCalmProfile
     {
         internal static void Frame() { }
+        internal static bool OwnsWeather(GameCondition condition) => ReferenceEquals(condition, WeatherLock);
+        internal static GameCondition WeatherLock;
         internal static void Spawned(Pawn pawn, Map map, bool respawningAfterLoad, bool runOriginal) { }
     }
 
@@ -173,6 +215,9 @@ namespace JawaBench.BridgeTools
         private static object Fail(string message, object suggestions = null) => new { success = false, message };
         private static object DefSuggestions<T>(string name) => null;
         private static int TicksGameSafe() => Find.TickManager.TicksGame;
+        private static readonly FieldInfo FiHillinessLabelCached = null, FiCachedMinTemp = null,
+            FiCachedMaxTemp = null, FiTmpHasSecondaryBiome = null;
+        private static Map FwResolveMap(int mapId, out string err) => NorthstarMap(mapId, out err);
         private static Map NorthstarMap(int mapId, out string err) { err = null; return Find.CurrentMap; }
     }
 }
@@ -253,6 +298,7 @@ namespace Verse
 
     internal static class Find
     {
+        internal static RimWorld.Planet.WorldGrid WorldGrid => null;
         internal static Map CurrentMap;
         internal static readonly TickManager TickManager = new TickManager();
         internal static readonly Storyteller Storyteller = new Storyteller();
@@ -278,7 +324,7 @@ namespace Verse
 
     internal enum DestroyMode { Vanish }
     internal sealed class Def { internal string defName => "fixture"; internal bool destroyable => true; }
-    internal sealed class Pos { internal int x => 0; internal int z => 0; }
+    internal sealed class Pos { internal bool InBounds(Map map) => true; internal int x => 0; internal int z => 0; }
     internal class Thing
     {
         internal string ThingID => "fixture";
@@ -299,10 +345,18 @@ namespace Verse
     internal sealed class Building : ThingWithComps { internal Faction Faction => null; }
     internal sealed class Pawn : ThingWithComps
     {
-        internal bool Dead => false;
-        internal Faction Faction => null;
+        internal bool Dead { get; private set; }
+        internal void Kill(object damage) { Dead = true; Map = null; }
+        internal Corpse Corpse => null;
+        internal bool Downed => false;
+        internal Pos PositionHeld => Position;
+        internal Map MapHeld => Map;
+        internal object ParentHolder => null;
+        internal Activity activity => new Activity();
+        internal AI.Group.Lord GetLord() => Map?.lordManager.lords.Find(l => l.ownedPawns.Contains(this));
+        internal Faction Faction;
         internal bool HostileTo(Faction f) => false;
-        internal bool IsPrisonerOfColony => false;
+        internal bool IsPrisonerOfColony;
         internal Def kindDef => def;
         internal RaceProperties RaceProps => null;
         internal int thingIDNumber => 0;
@@ -311,8 +365,8 @@ namespace Verse
         public void SpawnSetup(Map map, bool respawningAfterLoad) { }
     }
 
-    internal sealed class RaceProperties { internal bool Animal => false; internal bool predator => false; }
-    internal sealed class MapPawns { internal readonly List<Pawn> AllPawnsSpawned = new List<Pawn>(); }
+    internal sealed class RaceProperties { internal bool Humanlike => true; internal bool Animal => false; internal bool predator => false; }
+    internal sealed class MapPawns { internal List<Pawn> AllPawns => AllPawnsSpawned; internal readonly List<Pawn> AllPawnsSpawned = new List<Pawn>(); }
     internal sealed class ListerBuildings { internal readonly List<Building> allBuildingsNonColonist = new List<Building>(); }
     internal sealed class ListerThings
     {
@@ -323,6 +377,10 @@ namespace Verse
 
     internal sealed class Map
     {
+        internal readonly AI.Group.LordManager lordManager = new AI.Group.LordManager();
+        internal int Index => 0;
+        internal Pos Size => new Pos();
+        internal FogGrid fogGrid => null;
         internal int uniqueID => 1;
         internal readonly MapPawns mapPawns = new MapPawns();
         internal readonly ListerBuildings listerBuildings = new ListerBuildings();
@@ -346,7 +404,8 @@ namespace RimWorld
     internal sealed class Faction
     {
         internal static readonly Faction OfPlayer = new Faction();
-        internal Def def => null;
+        internal bool HostileTo(Faction other) => this != other;
+        internal Def def => new Def();
         internal string Name => "player";
     }
     internal sealed class CompProximityLetter
@@ -432,4 +491,32 @@ namespace RimWorld
         internal void RegisterCondition(GameCondition c) { c.gameConditionManager = this; ActiveConditions.Add(c); }
         internal void GetAllGameConditionsAffectingMap(Map map, List<GameCondition> all) => all.AddRange(ActiveConditions);
     }
+}
+
+
+namespace Verse.AI.Group
+{
+    internal sealed class LordManager { internal readonly List<Lord> lords = new List<Lord>(); }
+    internal sealed class Lord
+    {
+        internal Faction faction;
+        internal object LordJob => null;
+        internal readonly List<Pawn> ownedPawns = new List<Pawn>();
+    }
+}
+
+namespace Verse
+{
+    internal sealed class Activity { internal bool IsDormant => true; }
+    internal sealed class CompCanBeDormant { internal bool Awake => false; }
+    internal sealed class FogGrid { internal bool IsFogged(Pos pos) => false; }
+    internal sealed class Corpse { internal bool Destroyed => true; internal void Destroy() { } }
+    internal static class GenHostility { internal static bool HostileTo(Pawn p, Faction f) => p.HostileTo(f); }
+}
+
+// The unused tile cache tool shares the KillHostiles source file.
+namespace RimWorld.Planet
+{
+    internal sealed class Tile { }
+    internal sealed class WorldGrid { internal int TilesCount => 0; internal Tile this[int id] => null; }
 }

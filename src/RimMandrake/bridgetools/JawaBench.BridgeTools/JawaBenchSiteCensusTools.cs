@@ -150,7 +150,11 @@ namespace JawaBench.BridgeTools
                         var all = new List<GameCondition>();
                         map.gameConditionManager.GetAllGameConditionsAffectingMap(map, all);
                         foreach (var c in all)
-                            conditions.Add(new { def = c.def?.defName, forcedWeather = c is GameCondition_ForceWeather });
+                            conditions.Add(new
+                            {
+                                def = c.def?.defName,
+                                forcedWeather = JawaBenchCalm.OwnsWeather(c) || JawaBenchCalmProfile.OwnsWeather(c),
+                            });
                     }
                     catch (Exception e) { readErrors.Add("map " + map.uniqueID + " conditions: " + e.GetType().Name + " " + e.Message); }
                     maps.Add(new

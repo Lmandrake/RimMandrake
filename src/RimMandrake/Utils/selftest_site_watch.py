@@ -215,6 +215,14 @@ def t_the_fallback_reads_the_current_map_and_names_the_others_unread():
     g.quiet_read["controls"][2] = {"name": "hostiles", "status": "CALM", "things": []}
     j = SW.judge([SW.census(lambda t, p: g._call_one(t, p))])
     check("fallback on a two-map game with no hostile in sight: UNREAD, never QUIET", j["state"] == "UNREAD", j)
+    g.maps = [empty_map()]
+    j = SW.judge([SW.census(g._call_one)])
+    check("fallback: a verified zero queue on one quiet map permits PASS", SW.gate("PASS", j)[0] == "PASS", j)
+    g.quiet_read["controls"][1] = {"name": "incident_queue", "status": "COULD_NOT_READ", "detail": "no queue"}
+    j = SW.judge([SW.census(g._call_one)])
+    check("fallback: an unread incident queue blocks PASS on one quiet map",
+          j["state"] == SW.UNREAD and SW.gate("PASS", j)[0] == "UNMEASURED"
+          and any("queue" in u for u in j["unread"]), j)
     g.quiet_read = {"success": False, "message": "no game"}
     j = SW.judge([SW.census(lambda t, p: g._call_one(t, p))])
     check("fallback that reads nothing: UNREAD", j["state"] == "UNREAD", j)
