@@ -437,11 +437,26 @@ def t_each_admission_checks_the_process_list(d):
     assert r.state == "ticking" and opened == ["hb_abc.json"], (r.state, opened)
 
 
+def t_warm_process_list(d):
+    """A scene process on WSL (scene_world.RealWorld) lists the game processes through one warm PowerShell, and a warm
+    shell that fails never decides the list (boundary.md warm-process-list; selftest_game_instance_warm_list.py)."""
+    import selftest_game_instance_warm_list as WL
+    GI.warm_list(False)
+    if os.name != "nt":
+        scenes.scene_world.RealWorld()
+        assert GI._WARM["on"] is True, "RealWorld on WSL did not turn the warm list on"
+        GI.warm_list(False)
+    f, rows, _ = WL.run("ok", 3)
+    assert f.started() == 1 and f.cold == 0 and all(r and r[0]["pid"] == 4242 for r in rows), (f.started(), f.cold, rows)
+    f, rows, _ = WL.run("nolistok", 1)
+    assert f.cold == 1 and rows[0] and rows[0][0]["pid"] == 4242, (f.cold, rows)
+
+
 def main():
     passed = 0
     for check in (t_ticking, t_paused, t_frames_stopped, t_frame_exceptions, t_stuck_load, t_menu,
                   t_no_map, t_process_gone, t_never_start_on_a_broken_game, t_could_not_look,
-                  t_each_admission_checks_the_process_list):
+                  t_each_admission_checks_the_process_list, t_warm_process_list):
         with tempfile.TemporaryDirectory() as d, patch.object(GI, "procs", return_value=[PROC]), \
              patch.dict(os.environ, RM_HOST="archmagi"):
             try:
@@ -452,7 +467,7 @@ def main():
                 passed += 1
                 print("PASS %s" % check.__name__)
     print("selftest_game_watcher: %d checks passed" % passed)
-    return int(passed != 11)
+    return int(passed != 12)
 
 
 if __name__ == "__main__":
