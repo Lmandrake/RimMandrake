@@ -516,7 +516,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of home.islands. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/home_islands_range.py",
-              "sha256": "3b551a7d9fbab67116f4af704330e1515cffe8d2f6374d3fcdba841c60d00bbd",
+              "sha256": "ce4060cc340e50af2ab65e4073f6aab3bb9b83abbb635b747ef34956cc263bd5",
               "target": "read"
             },
             "regime_sources": [
@@ -581,7 +581,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of home.routes. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/home_routes_range.py",
-              "sha256": "496ed32c10a48d004c0e9ec957d6d4a302fae2263ccc4e2869699b286cbebd3c",
+              "sha256": "adeeabe16a79bd91ba90236704a423bd533c681cddf62355d2270205d0e76dbd",
               "target": "read"
             },
             "regime_sources": [],
@@ -2907,7 +2907,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.ix_conceal_hunt.bare. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -2951,7 +2951,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.ix_conceal_hunt.busy. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -2995,7 +2995,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.ix_conceal_hunt.covered_moving. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3039,7 +3039,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.ix_conceal_hunt.covered_still. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3083,7 +3083,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.ix_conceal_hunt.envelope. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run"
             },
             "regime_sources": [
@@ -3134,7 +3134,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.ix_conceal_hunt.lee. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3178,7 +3178,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.ix_conceal_hunt.no_wall. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3222,7 +3222,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.sleeper.airborne. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3266,7 +3266,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.sleeper.damage_off. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3310,7 +3310,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.sleeper.envelope. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run"
             },
             "regime_sources": [
@@ -3363,7 +3363,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.sleeper.master_off. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3407,7 +3407,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.sleeper.no_traffic. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3451,7 +3451,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.sleeper.off. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3495,7 +3495,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.sleeper.small. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3539,7 +3539,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.sleeper.wake. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3583,7 +3583,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.sleeper.zero. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3631,7 +3631,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.default. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3679,7 +3679,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.duplicate. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3727,7 +3727,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.envelope. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run"
             },
             "regime_sources": [
@@ -3789,7 +3789,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.held_due. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3837,7 +3837,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.insufficient. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3885,7 +3885,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.interrupted. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3933,7 +3933,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.invalid. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -3981,7 +3981,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.lower. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4029,7 +4029,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.master_off. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4077,7 +4077,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.off_new. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4125,7 +4125,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.overflow. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4173,7 +4173,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.retry. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4221,7 +4221,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.tuning. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4269,7 +4269,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.smother_claim.upper. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4317,7 +4317,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_predation.busy. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4365,7 +4365,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_predation.envelope. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run"
             },
             "regime_sources": [
@@ -4421,7 +4421,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_predation.hidden. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4469,7 +4469,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_predation.master_off. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4517,7 +4517,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_predation.normal. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4565,7 +4565,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_predation.off. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4613,7 +4613,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_predation.unreachable. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4661,7 +4661,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_predation.visible. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4709,7 +4709,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_wait.envelope. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run"
             },
             "regime_sources": [
@@ -4766,7 +4766,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_wait.feed. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4814,7 +4814,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_wait.flee. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4862,7 +4862,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_wait.large. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4910,7 +4910,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_wait.master_off. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -4958,7 +4958,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_wait.normal. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -5006,7 +5006,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_wait.off. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -5054,7 +5054,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_wait.recovery. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -5102,7 +5102,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of stall.stall_wait.small. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/stall_forms_producer.py",
-              "sha256": "b65d67d4f5656df20232065166aed3dfe49cba7ed7019572b246a9349e785372",
+              "sha256": "5c6559c0c7c29f7878a507e15449aae65bcbb7477558759047a74a32ea1fedc9",
               "target": "Producer.run_arm"
             },
             "regime_sources": [],
@@ -7585,7 +7585,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.audio. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "20a4d13d449abfb17284c17ab85d3aa7f6eec3bf03be087948d489f47c10d1bd",
+              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7638,7 +7638,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.calendar. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "20a4d13d449abfb17284c17ab85d3aa7f6eec3bf03be087948d489f47c10d1bd",
+              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7679,7 +7679,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.exposure. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "20a4d13d449abfb17284c17ab85d3aa7f6eec3bf03be087948d489f47c10d1bd",
+              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7727,7 +7727,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.gale. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "20a4d13d449abfb17284c17ab85d3aa7f6eec3bf03be087948d489f47c10d1bd",
+              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7783,7 +7783,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.geometry. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "20a4d13d449abfb17284c17ab85d3aa7f6eec3bf03be087948d489f47c10d1bd",
+              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7831,7 +7831,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.raid. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "20a4d13d449abfb17284c17ab85d3aa7f6eec3bf03be087948d489f47c10d1bd",
+              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
               "target": "read.collect"
             },
             "regime_sources": [
@@ -7879,7 +7879,7 @@
             "observation": "Inspect only the original before/after native states and actual retained traces of weather.scent. The named regimes are checked by the native producer; this single epoch claims no unshown regime or whole bar.",
             "producer": {
               "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
-              "sha256": "20a4d13d449abfb17284c17ab85d3aa7f6eec3bf03be087948d489f47c10d1bd",
+              "sha256": "72d3bb8e1ec62f03ce438396a9e24fcb4606017a6550ecf10ea62c4cd8434872",
               "target": "read.collect"
             },
             "regime_sources": [

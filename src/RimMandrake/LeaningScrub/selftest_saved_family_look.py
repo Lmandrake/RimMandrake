@@ -457,9 +457,27 @@ def t_an_unsteady_identity_key_refuses_before_the_slow_read():
             assert len(asked)==1,'the slow identity read ran %d more time(s) before the refusal' % (len(asked)-1)
 
 
+def t_producer_pins_match_their_source():
+    """Commit 06b60df201 (2026-12-14) changed three phase producers' command strings and left judge_look_scenes.json's
+    producer sha256 pins old; every saved-family look of weather_plain, home_routes and runway_ecology then refused
+    'committed phase producer source changed', found only live hours later (LeaningScrub walk, Steve3, 2026-12-15)."""
+    import hashlib;from pathlib import Path
+    root=Path(__file__).resolve().parents[3];doc=json.loads((root/'design/concepts/LeaningScrub/version/judge_look_scenes.json').read_text())
+    stale=set()
+    def walk(o):
+        if isinstance(o,dict):
+            p=o.get('producer')
+            if isinstance(p,dict) and p.get('file'):
+                if hashlib.sha256((root/p['file']).read_bytes()).hexdigest()!=p.get('sha256'):stale.add(p['file'])
+            for v in o.values():walk(v)
+        elif isinstance(o,list):
+            for v in o:walk(v)
+    walk(doc)
+    assert not stale,'phase producer pins are stale (re-pin judge_look_scenes.json): '+', '.join(sorted(stale))
+
 def main():
     try:
-        for test in (t_published_frame_scope,t_original_native_epoch,t_immutable_temporal_evidence,t_official_sealed_boundary,t_moved_capture_names_its_part,t_big_station_census_goes_to_a_file,t_identity_is_read_once_per_game_process,t_identity_key_ignores_the_moment_of_the_reading_and_keeps_what_was_loaded,t_an_unsteady_identity_key_refuses_before_the_slow_read):test()
+        for test in (t_producer_pins_match_their_source,t_published_frame_scope,t_original_native_epoch,t_immutable_temporal_evidence,t_official_sealed_boundary,t_moved_capture_names_its_part,t_big_station_census_goes_to_a_file,t_identity_is_read_once_per_game_process,t_identity_key_ignores_the_moment_of_the_reading_and_keeps_what_was_loaded,t_an_unsteady_identity_key_refuses_before_the_slow_read):test()
     except BaseException:
         import traceback;traceback.print_exc();print('saved family look worst=1 transport faults limit=0 cases=23');return 1
     print('saved family look worst=0 transport faults limit=0 cases=23');return 0
