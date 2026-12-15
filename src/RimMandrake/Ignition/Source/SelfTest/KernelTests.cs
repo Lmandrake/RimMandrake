@@ -813,6 +813,7 @@ namespace RimMandrake.Ignition.SelfTest
                 TestRunner.AssertNear(before.Y, at.Y, 1e-4, "steady gale: no jump in y at the step");
                 double moved = Math.Sqrt((b.X - a.X) * (b.X - a.X) + (b.Y - a.Y) * (b.Y - a.Y));
                 TestRunner.AssertTrue(moved > 0.01, "two frames inside one tick draw two points (moved " + moved + " cells)");
+                TestRunner.AssertTrue(b.Height > a.Height, $"a rising ember gains height within one tick ({a.Height} to {b.Height})");
                 // the kernel's own flight is untouched: on a step tick the drawn point is the flight's point
                 EmberPosition kp = k.PositionOf(k.Flights[1], 30);
                 TestRunner.AssertNear(kp.X, at.X, 1e-12, "on a step tick the draw is the kernel's point (x)");

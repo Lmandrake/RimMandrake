@@ -35,8 +35,6 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from selftest_fire_start_mark_visible import read_png_rgba  # noqa: E402
-
 from selftest_game_methods import method, run  # noqa: E402
 
 FAILS: list[str] = []
@@ -61,7 +59,21 @@ def pixels(mod: str, name: str):
     path = os.path.join(mod, "Textures", "Things", "Mote", name + ".png")
     if not os.path.exists(path):
         return None
-    return [p for p in read_png_rgba(path) if p[3] >= VISIBLE]
+    with Image.open(path) as image:
+        rgba = image.convert("RGBA")
+    visible = []
+    brightness = [0, 0]
+    for x in range(rgba.width):
+        for y in range(rgba.height):
+            r, g, b, a = rgba.getpixel((x, y))
+            if a < VISIBLE:
+                continue
+            visible.append((r, g, b, a))
+            brightness[int(x >= rgba.width / 2)] += a * (r + g + b)
+    if name == "RM_EmberStreak":
+        left, right = brightness
+        check(right > left, f"streamer: bright end faces the head (+x), left={left} right={right}")
+    return visible
 
 
 def strip_comments(src: str) -> str:
@@ -174,10 +186,9 @@ def check_streak(mod):
 
 
 def check_pictures(mod: str) -> None:
-    for n in PICTURES:
-        px = pixels(mod, n)
-        check(px is not None and len(px) > 100, "own art: Textures/Things/Mote/%s.png exists with visible pixels" % n)
     head, tail = (pixels(mod, n) for n in PICTURES)
+    for n, px in zip(PICTURES, (head, tail)):
+        check(px is not None and len(px) > 100, "own art: Textures/Things/Mote/%s.png exists with visible pixels" % n)
     if not (head and tail):
         return
 

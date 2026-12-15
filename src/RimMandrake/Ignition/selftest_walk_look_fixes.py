@@ -336,7 +336,12 @@ def check_ember_textures_no_border_wrap():
                 bad.append("%s:border_alpha=%d" % (fn, max_border_a))
         check("ember_textures_have_2px_transparent_border", not bad, bad)
         st_im = Image.open(os.path.join(td, "RM_EmberStreak.png")).convert("RGBA")
-        max_st_a = max((p[3] for p in getattr(st_im, "get_flattened_data", st_im.getdata)()), default=0)
+        alpha = st_im.getchannel("A")
+        # A transparent streak passes the softness limit but leaves no visible trail.
+        visible = sum(alpha.histogram()[40:])
+        check("ember_streak_has_visible_pixels", visible > 100,
+              f"{visible} pixels at alpha >= 40 (same visibility requirement as the shipped streak)")
+        max_st_a = alpha.getextrema()[1]
         check("ember_streak_is_soft_not_hard_saturated_spike",
               max_st_a <= 200,
               "RM_EmberStreak max_alpha=%d (want <= 200 to prevent hard blown-out spikes)" % max_st_a)
