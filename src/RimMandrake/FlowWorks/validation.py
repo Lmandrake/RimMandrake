@@ -1388,7 +1388,7 @@ def sprinklers(t):
 
 # DRAWBRIDGE_BUILD_MOAT_WITH_MANNERS (design/RimMandrake/flowworks_drawbridge_design_2026-10-20.md §Ruled design R1-R13 and
 # §Owner's follow-up answers). Offline: the C# SelfTest cases of phases 1-6 (Source/SelfTest/DrawbridgeChecks.cs). Live: the
-# eleven R13 rows of northstar/drawbridge_proof.py (phase 6b), read from its newest result at the current mod hash and deployed
+# R13 rows (DRAWBRIDGE_LIVE) of northstar/drawbridge_proof.py (phase 6b), read from its newest result at the current mod hash and deployed
 # DLL (driver_rows_at), else UNMEASURED naming the driver. The driver calls the C# class RM_DrawbridgeProofs (contracts:
 # drawbridge_proof.OWED_PROOFS); against a deployed FlowWorks without it, a live run writes every row UNMEASURED/HARNESS.
 DRAWBRIDGE_CASES = [
@@ -1425,6 +1425,7 @@ DRAWBRIDGE_CASES = [
     "Drawbridge_Timber_winch_never_links_a_steel_leaf", "Drawbridge_R5_winch_attack_spares_the_leaf_it_would_cross",
     "Drawbridge_OneOrder_raise_or_lower_reverses_anywhere_on_the_bridge", "Drawbridge_Hold_freezes_where_it_is_until_released",
     "Drawbridge_Dev_raise_leaf_gizmo_gone", "Drawbridge_Ends_drum_pulley_ring_every_look_facing_and_state",
+    "Drawbridge_Ends_styled_peg_rings_use_the_measured_pixels",
     "Drawbridge_Ends_every_winch_picture_has_its_drum_inside_the_picture"]
 DRAWBRIDGE_LIVE = [
     ("RAISE_PATH", None, "a colonist holding a path over a lowered steel leaf; raised: the production path no longer crosses "
