@@ -409,10 +409,30 @@ def t_identity_key_ignores_the_moment_of_the_reading_and_keeps_what_was_loaded()
             h.native.receipt=other_list;assert key()!=a,'another running list kept the key'
 
 
+def t_an_unsteady_identity_key_refuses_before_the_slow_read():
+    """loaded_colony ran its clock 1,104 s and then refused on the identity check, and four other reads refused after 3 to 12
+    minutes (Leaning Scrub sitting, 2026-12-14): the key held a part that changes by itself, so every check compared two
+    different keys, but only after the slow read (about 3 minutes) had run. Two readings of the key a moment apart show
+    that at once: the family live refuses before the slow read is asked, and names the key as the cause."""
+    with harness() as h:
+        asked=[]
+        def identity():asked.append(1);return h.native.build
+        with patch.object(F.J.LiveEvidence,'identity',side_effect=identity):
+            guard=h.make();live=guard.live;assert len(asked)==1,len(asked)
+            real=h.native.receipt
+            def drifting():
+                r=real();r['loaded']['drift']=h.native.receipts;return r   # a part of the key that moves on each reading
+            h.native.receipt=drifting
+            try:live.identity()
+            except F.LookFault as refusal:assert 'by itself' in str(refusal),refusal
+            else:raise AssertionError('an identity key that changes on every reading was not refused')
+            assert len(asked)==1,'the slow identity read ran %d more time(s) before the refusal' % (len(asked)-1)
+
+
 def main():
     try:
-        for test in (t_published_frame_scope,t_original_native_epoch,t_immutable_temporal_evidence,t_official_sealed_boundary,t_moved_capture_names_its_part,t_big_station_census_goes_to_a_file,t_identity_is_read_once_per_game_process,t_identity_key_ignores_the_moment_of_the_reading_and_keeps_what_was_loaded):test()
+        for test in (t_published_frame_scope,t_original_native_epoch,t_immutable_temporal_evidence,t_official_sealed_boundary,t_moved_capture_names_its_part,t_big_station_census_goes_to_a_file,t_identity_is_read_once_per_game_process,t_identity_key_ignores_the_moment_of_the_reading_and_keeps_what_was_loaded,t_an_unsteady_identity_key_refuses_before_the_slow_read):test()
     except BaseException:
-        import traceback;traceback.print_exc();print('saved family look worst=1 transport faults limit=0 cases=20');return 1
-    print('saved family look worst=0 transport faults limit=0 cases=20');return 0
+        import traceback;traceback.print_exc();print('saved family look worst=1 transport faults limit=0 cases=21');return 1
+    print('saved family look worst=0 transport faults limit=0 cases=21');return 0
 if __name__=='__main__':raise SystemExit(main())

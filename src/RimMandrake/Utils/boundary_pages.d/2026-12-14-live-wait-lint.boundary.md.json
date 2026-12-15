@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-14-live-wait-lint/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_live_wait_lint.py"
+}

@@ -88,6 +88,33 @@ evidence it is polish.
 4. **Two deciders of one fact** (`duplicate-decider`). Two places compute the same fact by different code (who holds a game, whether a run is live, whether a mod is on). Name both, and name the input where they give different answers, or the record where they did. The fix is that one calls the other.
 5. **A requirement that is gone** (`stale-requirement`). Code that serves a rule, pipeline, machine or format that was retired. Quote the line that retired it (a ruling, a commit, a page). The fix is to delete it. Code that converts or keeps old records "in case" is this finding when nothing reads the old shape.
 
+### Wasted time in live test code: seven shapes of wasteful work
+
+Live test code is a scene, a range runner or a mod's live checks (`LIVE_GLOBS` of `src/RimMandrake/Utils/live_wait_lint.py`).
+Its caller is every live visit, so its waste is paid on each visit, most of all while the game is paused. A long clock
+advance is a risk, not a safety margin: it lets the map's own events reach the subject (the user, 2026-12-14: it
+"actually increases the odds of something strange happening, rather than reducing it"). Name each finding with its
+file, line and a count or a measurement. Worked review: `design/RimMandrake/live_test_waste_review_2026-12-14.md`.
+
+1. **A fixed sleep or wait**, most of all one that runs while the game is paused. Poll for the condition instead, or
+   say on the line what the wait is for.
+   - Enforced by: `src/RimMandrake/Utils/live_wait_lint.py` (its row in `publish_tree_checks.json` refuses a new or changed one with no `# wait-for:` reason)
+2. **A stop-and-read loop**: the clock advanced in many short runs where one run with a recorded watch gives the same
+   readings (DirectSun's herd watch: about 690 runs of 30 ticks, each with about 18 bridge calls).
+   - Enforcement: none, each short advance of such a loop is under any tick line, so only a reader of the loop sees the sum; the run reading of wall time against paused share is not built yet
+3. **A clock advance longer than the claim needs.** Say the ticks, what the claim reads, and the shortest advance that
+   still decides it.
+   - Enforced by: `src/RimMandrake/Utils/live_wait_lint.py` (an advance over 2,500 ticks with no `# advance-for:` reason is refused at `./publish`)
+4. **A check that can refuse, placed after slow work that it could come before** (an identity check refused a read
+   after 27 minutes of work that it could have refused in the first second).
+   - Enforcement: none, which check could run first is a reading of the order of the code, which no program decides
+5. **A read repeated when its answer cannot have changed** (a paused game, a missing tool).
+   - Enforcement: none, whether two reads can differ depends on what ran between them; each scene receipt counts its calls by tool (`hands`), which is the reading a reviewer takes
+6. **A map or save built again when a standing one serves.**
+   - Enforced by: `src/RimMandrake/Utils/range_saves.py` (a standing save changes only for a reason of its closed list)
+7. **A reload, a restart or a second staging that a hold of the scene makes needless.**
+   - Enforcement: none, a needless reload shows only in a run's record; the hold that makes it needless is `judge_beside.py`
+
 - **You fix it when the fix stays in the file.** Write the test first. For `wasteful`, the test shows two things: the output is the same before and after on a real or recorded input, and the count that you measured went down (calls, reads, seconds on a fixed input). For the other four, the tests that already exist stay green and the search shows no reference left.
 - **You return it when the fix does not stay in the file.** A fix that changes how several programs read a shared store, or that needs a new index or cache, is not yours to build in a review. Return it as a Problem with `fix: null`, the measurement, the caller, and the smallest change that you see. The run that launched you starts one worker for it; no ticket follows.
 - A fix for a waste or rot finding flags the file only when it changed what the code returns. A fix that only removed dead code or a stale requirement marks the file clean.

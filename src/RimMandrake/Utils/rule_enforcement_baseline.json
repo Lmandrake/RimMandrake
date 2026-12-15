@@ -688,11 +688,6 @@
   },
   {
    "file": "src/RimMandrake/rimflow/roles/builder.md",
-   "heading": "The live pass",
-   "sha": "5edb7fcf35a3ad0d"
-  },
-  {
-   "file": "src/RimMandrake/rimflow/roles/builder.md",
    "heading": "When you are stuck",
    "sha": "94f5bf03b56ae8a7"
   },
@@ -745,11 +740,6 @@
    "file": "src/RimMandrake/rimflow/roles/code_review.md",
    "heading": "A Problem: a significant finding, for one of three reasons, with the page quoted",
    "sha": "f42a8db221f195e1"
-  },
-  {
-   "file": "src/RimMandrake/rimflow/roles/code_review.md",
-   "heading": "Waste and rot: five findings, each with a count or a measurement",
-   "sha": "63108efd0fa411ea"
   },
   {
    "file": "src/RimMandrake/rimflow/roles/code_review.md",
@@ -1015,11 +1005,6 @@
    "file": "src/RimMandrake/rimflow/roles/designer_scene_contract.md",
    "heading": "The kind of a scene, in the test table",
    "sha": "1b028446355231ba"
-  },
-  {
-   "file": "src/RimMandrake/rimflow/roles/designer_scene_contract.md",
-   "heading": "The cheapest scene that decides the bar",
-   "sha": "b05813388c9321f8"
   },
   {
    "file": "src/RimMandrake/rimflow/roles/designer_scene_contract.md",

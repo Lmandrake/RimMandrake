@@ -1699,13 +1699,33 @@ def advance_keeps_map():
     assert s.cur == 8 and s.sets == [8], "the advance left the view on map %s (set_current_map calls %s)" % (s.cur, s.sets)
 
 
+def a_stepped_walk_reads_its_map_once_per_step():
+    """walk_trace advances the clock in many short parts (a walk of up to 3,000 ticks in steps of 6), and A.advance read
+    the current map before each part although the part before had just read it back. A walk reads the home map once,
+    then once after each part (the check that the part left the view home)."""
+    class Walk:
+        def __init__(self):
+            self.tools = []
+
+        def call(self, tool, **kw):
+            self.tools.append(tool)
+            if tool == 'jawa/map_info': return {'success': True, 'mapId': 8}
+            if tool == 'jawa/safe_advance': return {'success': True, 'executed': kw['ticks'], 'state': 'done'}
+            return {'success': True, 'pawns': [{'id': 'p', 'x': 1, 'z': 1}]}
+    s = Walk()
+    M.walk_trace(s, 'p', (50, 50), drafted=None, ticks=60, step=6)
+    parts, reads = s.tools.count('jawa/safe_advance'), s.tools.count('jawa/map_info')
+    assert parts == 10, "the walk ran %d parts, not 10: %s" % (parts, s.tools)
+    assert reads == parts + 1, "the walk read the map %d times for %d parts" % (reads, parts)
+
+
 # A component that a realistic toy world shows wrong and that waits on a named item: printed, never counted green.
 KNOWN_OPEN = {}
 
 
 def main():
     bad = []
-    for check in (silent_chain_is_reported, advance_keeps_map, the_herd_watch_is_one_recorded_run, advance_goes_on_after_a_part, the_moving_shade_is_read_in_the_tick_of_its_refresh,
+    for check in (silent_chain_is_reported, advance_keeps_map, a_stepped_walk_reads_its_map_once_per_step, the_herd_watch_is_one_recorded_run, advance_goes_on_after_a_part, the_moving_shade_is_read_in_the_tick_of_its_refresh,
                   the_harrok_stands_clear_of_other_shade_when_its_lee_is_read,
                   shared_wrong_sun_offset_fails, wrong_canopy_species_fails,
                   air_heat_waits_from_the_tick_it_reads, a_resting_open_crop_is_no_comparison,

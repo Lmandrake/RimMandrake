@@ -237,6 +237,7 @@ class Session(object):
         self._declared = []                     # needs['declared']: the interferers its contract lets stand
         self.site_reading = None                # the judged quiet reading written to the run folder at the close
         self.fixture = None                     # {"name", "sha256"} of the save that _load loaded (scene_mutants.py: one fixture)
+        self._begun = None                      # the status that the last _begin read (s.run starts from it)
 
     # ---- the bridge
     def _call(self, tool, **args):
@@ -304,7 +305,8 @@ class Session(object):
                 raise Fault("SESSION_LOST", detail="the game process holds session %r, not %s: the game was restarted, or another driver ended this session" % (
                     (d["session"] or {}).get("id"), self.id))
             self.stamps = d["stamps"]
-            rec.game["tick_before"] = self._status().get("tick")
+            self._begun = self._status()        # s.run starts from this read: a second read before its start cannot differ
+            rec.game["tick_before"] = self._begun.get("tick")
         except Fault as e:
             raise self._fault_receipt(rec, e)
         return rec
@@ -960,24 +962,26 @@ class Session(object):
         tree, ticks = cond.compile_until(until)
         health_notes = self._require_game_health()
         rec = self._begin("s.run")
+        begun = self._begun
         rec.could_not_look += health_notes
         if self.hand is None:
             raise Fault("NO_HAND", detail="the game has neither %s nor %s" % (hands.RUN_UNTIL, hands.SLICE))
         if (speed == "Step" or rand is not None) and not isinstance(self.hand, hands.RunUntil):
             raise Refused("BAD_ARGS", "speed='Step' and rand= need %s in a session; this game has only %s" % (hands.RUN_UNTIL, hands.SLICE))
         try:
-            res = self._play(rec, tree, ticks, tracks, limit, speed, rand)
+            res = self._play(rec, tree, ticks, tracks, limit, speed, rand, begun)
             if self.contract is not None:       # the last run of a session is the run that the judge reads (contract.md)
                 self.W.save(os.path.join(self.run_dir, "contract.json"), json.dumps(self.contract.plan(res.request, res.tick_from), indent=1, sort_keys=True))
             return res
         except (Fault, CallFailed, ReplyLost) as e:
             raise self._fault_receipt(rec, e)
 
-    def _play(self, rec, tree, ticks, tracks, limit, speed, rand=None):
+    def _play(self, rec, tree, ticks, tracks, limit, speed, rand=None, st=None):
+        """st: the status that _begin read just before (only a read of the live run lies between), or None to read it."""
         live = self.hand.live()
         if live:
             raise Refused("RUN_ACTIVE", "run %s has not ended; read s.state.live_run, then s.cancel_run()" % live)
-        st = self._status()
+        st = st if st is not None else self._status()
         if st.get("paused") is not True:
             raise Refused("GAME_RUNNING", "the game is not paused; s.run ends paused, so something else unpaused it: read s.state")
         start = st.get("tick")

@@ -1,0 +1,1541 @@
+{
+ "_doc": "Standing unmarked cases of live_wait_lint.py: fixed waits, and clock advances over the tick line, in live test code with no `wait-for:` / `advance-for:` reason, as of 2026-12-14. Written only by `live_wait_lint.py baseline`; `check` refuses an entry or a count the base did not hold. sha = sha1 of the call's source text, whitespace collapsed. Page: design/specs/2026-12-14-live-wait-lint/boundary.md.",
+ "standing": [
+  {
+   "file": "src/RimMandrake/BiomesShell/prove_world_decals_live.py",
+   "kind": "wait",
+   "sha": "d8e6ba85d353bf9b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/BlueDesert/validation.py",
+   "kind": "advance",
+   "sha": "abac76e110a88ef3",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Cauldron/validation.py",
+   "kind": "advance",
+   "sha": "3654416c17b7584f",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Cauldron/validation.py",
+   "kind": "advance",
+   "sha": "694dc5f14096304d",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/Cauldron/validation.py",
+   "kind": "advance",
+   "sha": "eac08c1b081d8dc9",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CrackedLands/validation.py",
+   "kind": "advance",
+   "sha": "3b943109b7ce17ea",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_canopy_census.py",
+   "kind": "wait",
+   "sha": "4ed5715caa503635",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_canopy_census.py",
+   "kind": "wait",
+   "sha": "e3e45e9eaea264ab",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_crown_shadow_experiment.py",
+   "kind": "wait",
+   "sha": "4ed5715caa503635",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_crown_shadow_experiment.py",
+   "kind": "wait",
+   "sha": "9b5de1b954b3b3d7",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_crown_shadow_experiment.py",
+   "kind": "wait",
+   "sha": "bf3844f97836f8f8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
+   "kind": "advance",
+   "sha": "3d375c827862bdb1",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
+   "kind": "advance",
+   "sha": "47ffbd67beb3ecaf",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
+   "kind": "wait",
+   "sha": "4ed5715caa503635",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_angle.py",
+   "kind": "wait",
+   "sha": "e3e45e9eaea264ab",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "kind": "advance",
+   "sha": "121ea842b731046d",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "kind": "advance",
+   "sha": "1b9f2d7c9d527e13",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "kind": "advance",
+   "sha": "701473ce0e80434f",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "kind": "advance",
+   "sha": "8dee099aa21e7075",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "kind": "advance",
+   "sha": "b9111bed1ad92844",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "kind": "advance",
+   "sha": "e1d2721db5506666",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "kind": "advance",
+   "sha": "f62f937133c47b1a",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_direct_sun_scenes.py",
+   "kind": "wait",
+   "sha": "18a2a0dd03c06aa1",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/live_shade_spread.py",
+   "kind": "wait",
+   "sha": "e346125ae99e4f70",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/CreatureBehaviors/validation.py",
+   "kind": "wait",
+   "sha": "e3e45e9eaea264ab",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FeverWood/validation.py",
+   "kind": "advance",
+   "sha": "18da9b8cd24c49d7",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FeverWood/validation.py",
+   "kind": "advance",
+   "sha": "5cc306580d8e5f0b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FeverWood/validation.py",
+   "kind": "wait",
+   "sha": "4f2df44ccaecdc6b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/big_pit_scene.py",
+   "kind": "wait",
+   "sha": "4ed5715caa503635",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/big_pit_scene.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/big_pit_scene.py",
+   "kind": "wait",
+   "sha": "bf3844f97836f8f8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "kind": "advance",
+   "sha": "1cf0b3bae95de02f",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "kind": "advance",
+   "sha": "4a0160867d81e681",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "kind": "advance",
+   "sha": "80fbf80f8a189b9c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "kind": "advance",
+   "sha": "8e1eb5c40fa60719",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "kind": "advance",
+   "sha": "9529d41830987301",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "kind": "advance",
+   "sha": "a67046cd533ecc8a",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "kind": "advance",
+   "sha": "bc2d133124a1344c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "kind": "advance",
+   "sha": "cf9c770fcc919984",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/concept_scenes.py",
+   "kind": "wait",
+   "sha": "cc7c30957671a2fc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/deep_lake_proof.py",
+   "kind": "advance",
+   "sha": "a1f0036e549946ab",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
+   "kind": "advance",
+   "sha": "2da30a6cc20ae411",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/extensions.py",
+   "kind": "advance",
+   "sha": "cb984676494e3cc1",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/geyser_tub_live.py",
+   "kind": "advance",
+   "sha": "222dde29e749ed57",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/joint_check.py",
+   "kind": "wait",
+   "sha": "bf3844f97836f8f8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/joint_check.py",
+   "kind": "wait",
+   "sha": "fa6efc37786cd8b7",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/joint_check.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/ladder_wall_proof.py",
+   "kind": "wait",
+   "sha": "e3e45e9eaea264ab",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/lines_proof.py",
+   "kind": "wait",
+   "sha": "4f2df44ccaecdc6b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/live_deck_art_picks.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/live_deck_art_picks.py",
+   "kind": "wait",
+   "sha": "bf3844f97836f8f8",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/live_deck_art_picks.py",
+   "kind": "wait",
+   "sha": "c65da8614199d979",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/live_deck_art_picks.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/live_hidden_pawn_sign.py",
+   "kind": "wait",
+   "sha": "2a3483072f7730f2",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/live_hidden_pawn_sign.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/live_pit_rain_alert.py",
+   "kind": "wait",
+   "sha": "bf3844f97836f8f8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/live_rope_bridge_look.py",
+   "kind": "wait",
+   "sha": "bf3844f97836f8f8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/live_steel_railing_pawn_depth.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/live_steel_railing_pawn_depth.py",
+   "kind": "wait",
+   "sha": "bf3844f97836f8f8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/live_timber_bridge_look.py",
+   "kind": "wait",
+   "sha": "bf3844f97836f8f8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/live_walk_refusals_1211.py",
+   "kind": "wait",
+   "sha": "b9fbe3a4c5b8ba65",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/owner_review_stage.py",
+   "kind": "advance",
+   "sha": "c377028f17f49d67",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/owner_review_stage.py",
+   "kind": "wait",
+   "sha": "cc7c30957671a2fc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pawn_in_liquid_matrix.py",
+   "kind": "wait",
+   "sha": "2a3483072f7730f2",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pawn_in_liquid_matrix.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pawn_in_liquid_matrix.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pit_exposure_live.py",
+   "kind": "wait",
+   "sha": "07914efee4878e42",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pit_exposure_live.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pit_fittings_matrix.py",
+   "kind": "wait",
+   "sha": "2a3483072f7730f2",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pit_fittings_matrix.py",
+   "kind": "wait",
+   "sha": "46a48a64c95c96f0",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pit_fittings_matrix.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pit_floor_ground_live.py",
+   "kind": "wait",
+   "sha": "89e64abad433f8c9",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pit_floor_ground_live.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pit_floor_ladder_live.py",
+   "kind": "wait",
+   "sha": "89e64abad433f8c9",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pit_floor_ladder_live.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/playtest_runner.py",
+   "kind": "wait",
+   "sha": "dece60d6fada84ad",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/playtest_runner.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/preflight_flowworks.py",
+   "kind": "wait",
+   "sha": "c61847b80870c6e5",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/proof_pit_lip_cover.py",
+   "kind": "wait",
+   "sha": "046447f3ad57ed37",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/proof_tar_fire_gate.py",
+   "kind": "advance",
+   "sha": "0ed63047e9a58055",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pump_look_live.py",
+   "kind": "wait",
+   "sha": "2a3483072f7730f2",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pump_look_live.py",
+   "kind": "wait",
+   "sha": "3464d03bb3076ba9",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pump_look_live.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/pump_look_live.py",
+   "kind": "wait",
+   "sha": "c35d68354c457923",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/raid_trench_proof.py",
+   "kind": "wait",
+   "sha": "e3e45e9eaea264ab",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/railing_toggle_live.py",
+   "kind": "wait",
+   "sha": "c9a1e8899f1ea09b",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/reel_body_inlet_live.py",
+   "kind": "wait",
+   "sha": "4f2df44ccaecdc6b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/river_scenes_walk.py",
+   "kind": "wait",
+   "sha": "11efe45930504780",
+   "count": 3
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/scene_ladder_weight_stage.py",
+   "kind": "wait",
+   "sha": "cc7c30957671a2fc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/scene_water_based_damp_stage.py",
+   "kind": "wait",
+   "sha": "cc7c30957671a2fc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/sheet_overflow_proof.py",
+   "kind": "wait",
+   "sha": "4f2df44ccaecdc6b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/sitting_gaps_proof.py",
+   "kind": "wait",
+   "sha": "bf3844f97836f8f8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/stepped_pit_light_stage.py",
+   "kind": "wait",
+   "sha": "bf3844f97836f8f8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/stepped_pit_light_stage.py",
+   "kind": "wait",
+   "sha": "f6c423a3f4d65fe1",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/stepped_pit_stage.py",
+   "kind": "wait",
+   "sha": "fa6efc37786cd8b7",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/suspension_bridge_proof.py",
+   "kind": "advance",
+   "sha": "8e733c1974f1c346",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/suspension_bridge_proof.py",
+   "kind": "wait",
+   "sha": "c74f9abd80352f1d",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/tap_fill_live.py",
+   "kind": "wait",
+   "sha": "60490447e28912fc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/thirst_live.py",
+   "kind": "advance",
+   "sha": "9a83a55f99dcf359",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/validation_v2.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/walk_map.py",
+   "kind": "wait",
+   "sha": "cc7c30957671a2fc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/wall_art_scene.py",
+   "kind": "wait",
+   "sha": "579622b57bce539c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/wall_art_scene.py",
+   "kind": "wait",
+   "sha": "59271f51457fa75b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/wall_art_scene.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/wall_art_scene.py",
+   "kind": "wait",
+   "sha": "bf3844f97836f8f8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/wall_art_scene.py",
+   "kind": "wait",
+   "sha": "cba671ae9848750a",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/water_one_surface_live.py",
+   "kind": "wait",
+   "sha": "2e1cd2f77a7f0724",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/water_scenes_walk.py",
+   "kind": "wait",
+   "sha": "11efe45930504780",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/water_scenes_walk.py",
+   "kind": "wait",
+   "sha": "1f4d60d520564a3b",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/water_scenes_walk.py",
+   "kind": "wait",
+   "sha": "4f2df44ccaecdc6b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/water_scenes_walk.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/water_scenes_walk.py",
+   "kind": "wait",
+   "sha": "bf3844f97836f8f8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/northstar/water_scenes_walk.py",
+   "kind": "wait",
+   "sha": "e3e45e9eaea264ab",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/validation_hose.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/validation_hose.py",
+   "kind": "wait",
+   "sha": "cc7c30957671a2fc",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/validation_hose.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 3
+  },
+  {
+   "file": "src/RimMandrake/FlowWorks/validation_style_hose.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GelatinousSlime/northstar/titanoslime_gates.py",
+   "kind": "wait",
+   "sha": "4ed5715caa503635",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GelatinousSlime/northstar/titanoslime_gates.py",
+   "kind": "wait",
+   "sha": "9b9f163cd7ae4e01",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GelatinousSlime/northstar/titanoslime_gates.py",
+   "kind": "wait",
+   "sha": "aa276ee891beaae6",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GelatinousSlime/northstar/titanoslime_gates.py",
+   "kind": "wait",
+   "sha": "e3e45e9eaea264ab",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GelatinousSlime/northstar/titanoslime_gates.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/live_probes/cord_entry_pump_live.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/live_probes/gss_reset_all_live.py",
+   "kind": "wait",
+   "sha": "945eb391f02fd96b",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/live_probes/gss_reset_all_live.py",
+   "kind": "wait",
+   "sha": "df1fab251e7fe50b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/live_probes/gss_reset_all_live.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/live_probes/gss_slice_window_proof.py",
+   "kind": "wait",
+   "sha": "18a2a0dd03c06aa1",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/live_probes/gss_slice_window_proof.py",
+   "kind": "wait",
+   "sha": "7a0f9146f2303ccc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/live_probes/settings_kit_greying_live.py",
+   "kind": "wait",
+   "sha": "945eb391f02fd96b",
+   "count": 3
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/live_probes/settings_kit_greying_live.py",
+   "kind": "wait",
+   "sha": "c1cf686d05fa6950",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/live_probes/settings_kit_greying_live.py",
+   "kind": "wait",
+   "sha": "df1fab251e7fe50b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/live_probes/settings_kit_greying_live.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/colony_scene.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/colony_scene.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py",
+   "kind": "wait",
+   "sha": "c9a1e8899f1ea09b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/gss_playtest_runner.py",
+   "kind": "wait",
+   "sha": "2273165cac30f9e4",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/gss_playtest_runner.py",
+   "kind": "wait",
+   "sha": "290e4db0c7f839fc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/gss_playtest_runner.py",
+   "kind": "wait",
+   "sha": "957731b523b33f2f",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/gss_playtest_runner.py",
+   "kind": "wait",
+   "sha": "df43d4c10255ebca",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/live_pipe_pole_menu.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/live_stub_joins.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 3
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/save_wire_down.py",
+   "kind": "wait",
+   "sha": "411d98e62c5c4413",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar/scene_rows.py",
+   "kind": "wait",
+   "sha": "18a2a0dd03c06aa1",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar_matrix/run_live.py",
+   "kind": "wait",
+   "sha": "50dba91fad30df81",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar_matrix/run_live.py",
+   "kind": "wait",
+   "sha": "5ae8c655f60d3390",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar_matrix/run_live.py",
+   "kind": "wait",
+   "sha": "5b1d17c667469a57",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar_matrix/run_live.py",
+   "kind": "wait",
+   "sha": "644de02fb1df7208",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar_matrix/run_live.py",
+   "kind": "wait",
+   "sha": "7a0f9146f2303ccc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar_matrix/run_live.py",
+   "kind": "wait",
+   "sha": "bf4ac175db847357",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/northstar_matrix/run_live.py",
+   "kind": "wait",
+   "sha": "e1b3295189d6f537",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/validation.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 3
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/validation.py",
+   "kind": "wait",
+   "sha": "89e64abad433f8c9",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/validation.py",
+   "kind": "wait",
+   "sha": "bf3844f97836f8f8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/validation.py",
+   "kind": "wait",
+   "sha": "fa6efc37786cd8b7",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/validation.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 6
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "kind": "wait",
+   "sha": "4c73fc39fb44bd96",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "kind": "wait",
+   "sha": "945eb391f02fd96b",
+   "count": 4
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "kind": "wait",
+   "sha": "cc7c30957671a2fc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_aerial.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 5
+  },
+  {
+   "file": "src/RimMandrake/GimmeSomeSlack/validation_style.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 4
+  },
+  {
+   "file": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+   "kind": "advance",
+   "sha": "50238d26e572e1b9",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Graffiti/scenes/dn_after_the_raid.py",
+   "kind": "advance",
+   "sha": "5aa96e64557e19dc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Graffiti/scenes/dn_reload_settings.py",
+   "kind": "wait",
+   "sha": "46c5e2d74a798729",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+   "kind": "advance",
+   "sha": "687c78bcce708eef",
+   "count": 3
+  },
+  {
+   "file": "src/RimMandrake/Graffiti/scenes/dn_social_wall.py",
+   "kind": "advance",
+   "sha": "d15f50d1a13bafc0",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
+   "kind": "advance",
+   "sha": "2da30a6cc20ae411",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
+   "kind": "advance",
+   "sha": "6defc73ed00ac9f7",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Graffiti/scenes/dn_spree_corridor.py",
+   "kind": "advance",
+   "sha": "cb556ac49ee8bd69",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Graffiti/scenes/run_fresh_each.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Graffiti/validation.py",
+   "kind": "advance",
+   "sha": "2da30a6cc20ae411",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/Graffiti/validation.py",
+   "kind": "advance",
+   "sha": "c7ffe5388004e33d",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Graffiti/validation.py",
+   "kind": "wait",
+   "sha": "46c5e2d74a798729",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Graffiti/validation.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/HugeThings/northstar/juvenile_tier_live.py",
+   "kind": "wait",
+   "sha": "4f2df44ccaecdc6b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/HugeThings/northstar/titan_events_live.py",
+   "kind": "advance",
+   "sha": "056499ef389bb9cf",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Ignition/northstar/walk_dense_stage.py",
+   "kind": "wait",
+   "sha": "c9a1e8899f1ea09b",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/home_growth_range.py",
+   "kind": "advance",
+   "sha": "26a7a2b9c1cce177",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/home_growth_range.py",
+   "kind": "advance",
+   "sha": "659d07e9e0d0de9e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/home_wind_range.py",
+   "kind": "advance",
+   "sha": "15b6cd3a9f616c86",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/home_wind_range.py",
+   "kind": "advance",
+   "sha": "7163a36e44ba8acb",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/home_wind_range.py",
+   "kind": "advance",
+   "sha": "fd26787de6fa09d8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/loaded_payload_range.py",
+   "kind": "advance",
+   "sha": "37dec89823f00f72",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/loaded_payload_range.py",
+   "kind": "advance",
+   "sha": "93fd5ec651a12bc2",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/loaded_payload_range.py",
+   "kind": "advance",
+   "sha": "9a39d5d88c901b05",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/loaded_payload_range.py",
+   "kind": "advance",
+   "sha": "c42e736006d4c778",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/northstar/venomvine_islands_live.py",
+   "kind": "wait",
+   "sha": "238bdc2c704be155",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/northstar/venomvine_islands_live.py",
+   "kind": "wait",
+   "sha": "e3e45e9eaea264ab",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/ripple_range.py",
+   "kind": "advance",
+   "sha": "56bcf674ff2dfe23",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "kind": "advance",
+   "sha": "08630bfdac7a3bfc",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "kind": "advance",
+   "sha": "208410209c3640b2",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "kind": "advance",
+   "sha": "2ae350c848c32892",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "kind": "advance",
+   "sha": "2da30a6cc20ae411",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "kind": "advance",
+   "sha": "64a1f9809d0ec950",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "kind": "advance",
+   "sha": "687c78bcce708eef",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/validation.py",
+   "kind": "advance",
+   "sha": "f6e3ba6f219e2a6a",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/vine_rooms_range.py",
+   "kind": "advance",
+   "sha": "5d493be6756a9f33",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/vine_rooms_range.py",
+   "kind": "advance",
+   "sha": "72839001153b08a3",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/vine_rooms_range.py",
+   "kind": "advance",
+   "sha": "ddfe42a3bca28bae",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
+   "kind": "advance",
+   "sha": "0b5baab585595f4d",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/LeaningScrub/weather_plain_range.py",
+   "kind": "advance",
+   "sha": "3ec379562c4d531d",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/OasisMaker/validation.py",
+   "kind": "advance",
+   "sha": "5cc306580d8e5f0b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Pyrelands/validation.py",
+   "kind": "advance",
+   "sha": "856c5d2831072f72",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Pyrelands/validation.py",
+   "kind": "advance",
+   "sha": "bf77dada9308e474",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/RustCathedral/validation.py",
+   "kind": "advance",
+   "sha": "8f61e6d52c1a6f67",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/RustCathedral/validation.py",
+   "kind": "advance",
+   "sha": "9e78d4990f7ac480",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Scarlands/validation.py",
+   "kind": "wait",
+   "sha": "601675e3d17defc5",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Scarlands/validation.py",
+   "kind": "wait",
+   "sha": "7e041e55233f875e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/SleepingIce/validation.py",
+   "kind": "wait",
+   "sha": "e3e45e9eaea264ab",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Stillsand/validation.py",
+   "kind": "advance",
+   "sha": "2da30a6cc20ae411",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Stillsand/validation.py",
+   "kind": "advance",
+   "sha": "665b64fc53bfc559",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Stillsand/validation.py",
+   "kind": "wait",
+   "sha": "721bc2720e36f71d",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Stillsand/validation.py",
+   "kind": "wait",
+   "sha": "e3e45e9eaea264ab",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/TheForge/validation.py",
+   "kind": "advance",
+   "sha": "544440555077efce",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/UtilityCreatures/validation.py",
+   "kind": "advance",
+   "sha": "fb0a3fe36dd02ebd",
+   "count": 3
+  },
+  {
+   "file": "src/RimMandrake/UtilityCreatures/validation.py",
+   "kind": "wait",
+   "sha": "46c5e2d74a798729",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/UtilityCreatures/validation.py",
+   "kind": "wait",
+   "sha": "cc7c30957671a2fc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/UtilityCreatures/validation.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/art/world_beauty_live.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/Utils/art/world_beauty_live.py",
+   "kind": "wait",
+   "sha": "9cbc5f635b2a2c0b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/live_log_check.py",
+   "kind": "wait",
+   "sha": "80a6e9c726b1b7fc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/live_site.py",
+   "kind": "wait",
+   "sha": "3020e4add295384e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/live_site.py",
+   "kind": "wait",
+   "sha": "5ae8c655f60d3390",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/live_site.py",
+   "kind": "wait",
+   "sha": "ec2bd4acd046e701",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/live_world_commit_layers.py",
+   "kind": "wait",
+   "sha": "3439046bf6cd9fa4",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/live_world_commit_layers.py",
+   "kind": "wait",
+   "sha": "4ed5715caa503635",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/northstar_driver/bars.py",
+   "kind": "wait",
+   "sha": "b316ae19bb1fc16b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/northstar_driver/judge_cli.py",
+   "kind": "wait",
+   "sha": "f2bf8d3dfaa13d66",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/northstar_driver/live_session.py",
+   "kind": "wait",
+   "sha": "325dabd15b04ab50",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/northstar_driver/live_session.py",
+   "kind": "wait",
+   "sha": "4f2df44ccaecdc6b",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/northstar_driver/live_session.py",
+   "kind": "wait",
+   "sha": "68783798557264ba",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/northstar_driver/preflight.py",
+   "kind": "wait",
+   "sha": "8825ee5b7ee6dd59",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/northstar_driver/transport.py",
+   "kind": "wait",
+   "sha": "74f6e3af519a7492",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/range_live.py",
+   "kind": "wait",
+   "sha": "85d44f8b1cd508d8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/scene.py",
+   "kind": "wait",
+   "sha": "80f3864a377ede19",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/scene.py",
+   "kind": "wait",
+   "sha": "9d05d9fb23a8bda2",
+   "count": 5
+  },
+  {
+   "file": "src/RimMandrake/Utils/scene.py",
+   "kind": "wait",
+   "sha": "c8ef3e097e758e3f",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/scene_compare.py",
+   "kind": "wait",
+   "sha": "e3e45e9eaea264ab",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/scene_modcheck.py",
+   "kind": "wait",
+   "sha": "85d44f8b1cd508d8",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/scene_names.py",
+   "kind": "wait",
+   "sha": "18a2a0dd03c06aa1",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/scene_names.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/scene_sitting.py",
+   "kind": "wait",
+   "sha": "790e68c0911a122c",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/scene_sitting.py",
+   "kind": "wait",
+   "sha": "cc7c30957671a2fc",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/scene_world.py",
+   "kind": "wait",
+   "sha": "9d429f4115167f6d",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/sitting_step.py",
+   "kind": "wait",
+   "sha": "5ae8c655f60d3390",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/sitting_step.py",
+   "kind": "wait",
+   "sha": "ed83816e66e9d970",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/validation_core.py",
+   "kind": "wait",
+   "sha": "09149c66e63831b4",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/Utils/validation_core.py",
+   "kind": "wait",
+   "sha": "4c73fc39fb44bd96",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/Utils/validation_core.py",
+   "kind": "wait",
+   "sha": "d2bbb8231cbf9e3c",
+   "count": 2
+  },
+  {
+   "file": "src/RimMandrake/Utils/validation_core.py",
+   "kind": "wait",
+   "sha": "fadf8a850029168e",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/WreckedMachines/validation.py",
+   "kind": "advance",
+   "sha": "4d5cbbaa63eab4e9",
+   "count": 1
+  },
+  {
+   "file": "src/RimMandrake/WreckedMachines/validation.py",
+   "kind": "advance",
+   "sha": "bb289aadd9155cd4",
+   "count": 4
+  },
+  {
+   "file": "src/RimMandrake/WreckedMachines/validation.py",
+   "kind": "wait",
+   "sha": "c9a1e8899f1ea09b",
+   "count": 2
+  }
+ ]
+}

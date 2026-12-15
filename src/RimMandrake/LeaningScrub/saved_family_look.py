@@ -183,6 +183,9 @@ class FamilyLive(J.LiveEvidence):
         read, reads it again."""
         key=self.identity_key;now=key();cached=getattr(self,'_identity_of',None)
         if cached is not None and cached[0]==now:return copy.deepcopy(cached[1])
+        # A key that two readings a moment apart do not agree on changes by itself, and the check after the slow read would
+        # refuse anyway: refuse now, before the slow read (loaded_colony refused after 1,104 s of clock, 2026-12-14).
+        need(key()==now,'the identity key changes by itself between two readings of an idle game, so every read would be refused after its slow identity read: repair identity_key')
         value=super().identity();need(key()==now,'game process or loaded mods changed while its identity was read')
         self._identity_of=(now,copy.deepcopy(value));return value
     def census_summary(self,name):

@@ -1747,6 +1747,25 @@ def t_a_short_run_is_read_soon():
     must(waits[:4] == sorted(waits[:4]), "the waits do not grow: %s" % waits)
 
 
+def t_a_run_reads_the_paused_game_once_before_it_starts():
+    """Each s.run read the bridge status twice before its start: once in _begin (the receipt's tick_before) and again in _play
+    (paused?, the start tick), with only a read of the live run between them, so the second answer could not differ. DirectSun's
+    herd watch makes about 690 runs of 30 ticks in one rehearsal (2026-12-14), each with the game paused. The run reads the
+    status once before its start, and still refuses a game that is not paused."""
+    W, s = opened()
+    W.game.script = {"state": "hit", "ticks": 20, "tracks": {}, "polls": 1}
+    mark = len(W.game.log)
+    r = s.run(until=20, limit=200)
+    must(r.hit, "%r" % r)
+    before = []
+    for tool, a in W.game.log[mark:]:
+        if tool in (scene_hands.RUN_UNTIL, scene_hands.SLICE) and a.get("action") == "start":
+            break
+        before.append(tool)
+    n = before.count("rimbridge/get_bridge_status")
+    must(n == 1, "the run read the bridge status %d times before its start: %s" % (n, before))
+
+
 def main():
     ticket = [test_open_refuses_unknown_game, test_open_refuses_game_held, test_open_refuses_owner_hold, test_open_refuses_session_open,
               test_open_refuses_mod_not_loaded, test_open_refuses_wrong_build, test_open_refuses_canonical_save, test_open_refuses_fixture_missing,
@@ -1783,7 +1802,7 @@ def main():
             t_act_explode_sends_explosion_at, t_act_tune_writes_settings_and_extensions,
             t_act_draft_fire_excavate_vent_gas_and_counts, t_act_damage_allows_explicit_player_target,
             t_a_humanlike_cast_is_the_fixed_cast,
-            t_focus_and_screen_shot_capture_without_explored, t_a_short_run_is_read_soon]
+            t_focus_and_screen_shot_capture_without_explored, t_a_short_run_is_read_soon, t_a_run_reads_the_paused_game_once_before_it_starts]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)

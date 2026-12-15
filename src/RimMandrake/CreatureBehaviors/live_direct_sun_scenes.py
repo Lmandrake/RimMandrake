@@ -697,8 +697,9 @@ def walk_trace(s, pid, dest, drafted, ticks=1500, step=6):
     o = call(s, "jawa/order_pawn", pawnId=pid, x=dest[0], z=dest[1], draft=bool(drafted), waitTicks=1)
     need(o.get("success") is not None or o.get("pawns"), "order_pawn gave no answer: %s" % json.dumps(o)[:200])
     cells, left = [], ticks
+    home = call(s, "jawa/map_info").get("mapId")    # read once: each advance below ends with the map read back as home
     while left > 0:
-        looked(A.advance, s, step)
+        looked(A.advance, s, step, home=home)
         left -= step
         c = where(s, pid)
         if c and (not cells or cells[-1] != c):

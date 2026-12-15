@@ -129,12 +129,15 @@ def put_back_map(s, home, stop_by=None):
                                "back: %s" % (home, now, json.dumps(back)[:160]))
 
 
-def advance(s, ticks):
+def advance(s, ticks, home=None):
     """Runs exactly `ticks` ticks (in parts when a stop interrupts), or CouldNotLook naming the stop. The current map
     is put back after each part: a long advance handed the view back to an earlier test map, and the next read took
-    that map's sun (DirectSun visit 1, Steve2 2026-12-11: a 4200-tick weather settle on a fresh E 14 map, then E 35)."""
+    that map's sun (DirectSun visit 1, Steve2 2026-12-11: a 4200-tick weather settle on a fresh E 14 map, then E 35).
+    home: the current map's id, from a caller that read it and changed no map since (a loop of short advances, whose
+    each part ends with the map read back as home); None reads it here."""
     left = int(ticks)
-    home = call(s, "jawa/map_info").get("mapId")
+    if home is None:
+        home = call(s, "jawa/map_info").get("mapId")
     for _ in range(50):
         if left <= 0:
             return

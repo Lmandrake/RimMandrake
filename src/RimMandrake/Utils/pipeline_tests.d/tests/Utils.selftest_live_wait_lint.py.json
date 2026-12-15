@@ -1,0 +1,5 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_live_wait_lint.py",
+  "seconds": 2.4,
+  "_why": "the promises of design/specs/2026-12-14-live-wait-lint/boundary.md: a new fixed wait or a long clock advance in live test code lands with no reason if they break"
+}
