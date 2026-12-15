@@ -260,14 +260,21 @@ class Family(unittest.TestCase):
     def test_look_identity_is_what_was_staged_never_a_reading(self):
         """Another worker, process, tick, pixel or raw observation leaves the family look's identity unchanged (the owner's
         ruling of 2026-12-15: readings decide nothing); another staged subject role changes it."""
-        contexts=[];capture_bytes=[]
+        from PIL import Image
+        contexts = []
+        pixels = []
         for suffix in ('first_worker','second_worker'):
             with harness() as h:
                 h.session.id=suffix;h.native.process={'pid':123 if suffix=='first_worker' else 456,'start':suffix}
                 if suffix=='second_worker':h.native.capture_colors[2]=(161,20,30);h.native.tick+=60
                 guard=h.make();guard.capture('before',{'native':{'map':1,'tick':h.native.tick,'original':'OriginalA1' if suffix=='first_worker' else 'ChangedOriginal'},'commands':[{'transport':suffix}]})
-                contexts.append(guard.live.look_input_context());capture_bytes.append(guard.live.states['before']['captures'][0]['sha256'])
-        self.assertEqual(contexts[0],contexts[1]);self.assertNotEqual(capture_bytes[0],capture_bytes[1])
+                contexts.append(guard.live.look_input_context())
+                captures = guard.live.states['before']['captures']
+                station, = [cap for cap in captures if cap['name'] == 'original_b']
+                with Image.open(station['path']) as image:
+                    pixels.append(image.convert('RGB').getpixel((0, 0)))
+        self.assertNotEqual(pixels[0], pixels[1])
+        self.assertEqual(contexts[0], contexts[1])
         frame=copy.deepcopy(FRAME);frame['saved_family']['stations']['original_a']['subjects']={'victim':['ids','a']}
         with harness(frame) as h:
             guard=h.make();guard.capture('before',{'native':{'map':1,'tick':42,'original':'OriginalA1'}})

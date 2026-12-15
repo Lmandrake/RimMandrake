@@ -221,6 +221,21 @@ class Cases(unittest.TestCase):
             with patch.object(J,'scene_contract_at',return_value=contract),patch.object(J,'_commit_json',return_value={'version':'0.1.0'}),patch.object(J,'_bar_words',return_value={'bar':'other words then'}):
                 self.assertEqual(J._prior_look_passes(t,'InputFixture','live_game','0.1.0',scene_input=now),{})
             J._SCENE_INPUT_AT.clear()
+            # An unreadable old commit cannot establish that the judge saw today's contract.
+            def read_commit(root, commit, path):
+                if commit == legacy['commit']:
+                    raise J.CouldNotLook('historical commit unavailable')
+                return {'version': '0.1.0', 'scenes': {'scene-A': contract}}
+
+            with patch.object(J, '_commit_json', side_effect=read_commit), patch.object(J, '_bar_words', return_value=words):
+                prior = J._prior_look_passes(t, 'InputFixture', 'live_game', '0.1.0', scene_input=now)
+                scope = J.compute_scope(['bar'], last_passes=prior, kind='live_game',
+                                        current_build='same-build', mod_list_hash='same-list', scene_input=now)
+                self.assertEqual(scope['owed'], ['bar'])
+                self.assertIsNone(J.reusable_live_look(
+                    t, 'InputFixture', 'a'*40, scene='scene-A', bridge=Bridge(), scene_contract=contract,
+                    current_build='same-build', mod_list_hash='same-list'))
+            J._SCENE_INPUT_AT.clear()
             # the over-measurement reader agrees: a new look of the same scene after the old-stamp pass re-measured it
             self.row(Path(t),now,'after-legacy')
             with patch.object(J,'scene_contract_at',return_value=contract),patch.object(J,'_commit_json',return_value={'version':'0.1.0'}),patch.object(J,'_bar_words',return_value=words), \

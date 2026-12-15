@@ -89,6 +89,23 @@ def simulate(case, kind="live_game"):
     game_commit = sha
     game_generation = 23
     driver_events = []
+    bridge_calls = []
+    scope_start = None
+    look_inputs = JB.look_inputs
+    gather = JB.gather_live_evidence
+
+    def scoped_inputs(*args, **kwargs):
+        nonlocal scope_start
+        result = look_inputs(*args, **kwargs)
+        scope_start = len(bridge_calls)
+        return result
+
+    def gather_packet(*args, **kwargs):
+        # The packet needs its own evidence. Any additional read can reject a moving scene.
+        start = len(bridge_calls)
+        evidence = gather(*args, **kwargs)
+        del bridge_calls[start:]
+        return evidence
 
     def query_driver(game):
         driver_events.append(("query", game_generation))
@@ -107,6 +124,7 @@ def simulate(case, kind="live_game"):
     class Bridge:
         def call(self, tool, args):
             assert not closed
+            bridge_calls.append(tool)
             if tool == "jawa/artboard_capture":
                 Path(args["path"]).write_bytes(image_bytes(game_commit))
                 driver_events.append(("capture", game_generation))
@@ -197,6 +215,9 @@ def simulate(case, kind="live_game"):
             assert "wrong number" not in packet_text and "smallest_fix" not in packet_text
             assert packet["commit"] == game_commit
             if kind == "live_game":
+                if not reask:
+                    assert scope_start is not None
+                    assert not bridge_calls[scope_start:], bridge_calls[scope_start:]
                 capture, = packet["evidence"]["captures"]
                 assert (Path(cwd) / capture["path"]).read_bytes() == image_bytes(game_commit)
             judged.append((sid, packet["commit"], bool(correction)))
@@ -241,6 +262,8 @@ def simulate(case, kind="live_game"):
              side_effect=lambda sid: str(transcripts / (sid + ".jsonl"))), \
          patch.object(DH, "carry_session", return_value="fixture transcript"), \
          patch.object(GL, "query", side_effect=query_driver), \
+         patch.object(JB, "look_inputs", side_effect=scoped_inputs), \
+         patch.object(JB, "gather_live_evidence", side_effect=gather_packet), \
          patch.object(JB.LiveEvidence, "identity", identity), \
          patch.object(scene_world, "bridge", side_effect=lambda _: Bridge()), \
          patch.object(scene_world.RealWorld, "picture_path",
