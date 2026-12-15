@@ -9,55 +9,76 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common as K
 import dense
-import dn_ash_storm
-import dn_calm_air
-import dn_each_effect_once
-import dn_embers
-import dn_fire_edge
-import dn_fire_rules
-import dn_fire_weather
-import dn_red_sun
-import dn_steady_front
-import dn_steady_works
-import dn_turn_north
-import dn_turning_wind
-import sc_ash
-import sc_ash_storm
-import sc_black
-import sc_blast
-import sc_breathing
-import sc_cover
-import sc_each_effect_once
-import sc_embers
-import sc_fan
-import sc_fire_edge
-import sc_fire_orders
-import sc_fire_sense
-import sc_fire_start_mark
-import sc_fire_weather
-import sc_foam_path_through_fire
-import sc_hot_wall
-import sc_incoming_fire_upwind
-import sc_plumes
-import sc_red_sun
-import sc_settings
-import sc_shelter
-import sc_shimmer
-import sc_turning_wind
-import sc_whole_fire
 from scene_range import RangeFault
 from scene_stations import Stage
 
-SCENARIOS = {module.SCENARIO: module for module in (
-    dn_ash_storm, dn_calm_air, dn_each_effect_once, dn_embers, dn_fire_edge, dn_fire_rules,
-    dn_fire_weather, dn_red_sun, dn_steady_front, dn_steady_works, dn_turn_north, dn_turning_wind,
-)}
-MEMBERS = {module.SCENE: module for module in (
-    sc_ash, sc_ash_storm, sc_black, sc_blast, sc_breathing, sc_cover, sc_each_effect_once, sc_embers,
-    sc_fan, sc_fire_edge, sc_fire_orders, sc_fire_sense, sc_fire_start_mark, sc_fire_weather,
-    sc_foam_path_through_fire, sc_hot_wall, sc_incoming_fire_upwind, sc_plumes, sc_red_sun,
-    sc_settings, sc_shelter, sc_shimmer, sc_turning_wind, sc_whole_fire,
-)}
+# The scenarios and their members load by name at run time, never by a static import here: the range fingerprints each bay
+# by the import walk of its row's module (range_live.bay_fingerprints), and every row once named this file, so an edit to any
+# one scene restaged all 13 bays (about 75 minutes on ArchSmall, 2026-12-15). Each bay's module is now bay_<scenario>.py,
+# which imports this core and, statically, only its own scenario and members.
+SCENARIO_NAMES = ("dn_ash_storm", "dn_calm_air", "dn_each_effect_once", "dn_embers", "dn_fire_edge", "dn_fire_rules",
+                  "dn_fire_weather", "dn_red_sun", "dn_steady_front", "dn_steady_works", "dn_turn_north", "dn_turning_wind")
+MEMBER_NAMES = ("sc_ash", "sc_ash_storm", "sc_black", "sc_blast", "sc_breathing", "sc_cover", "sc_each_effect_once",
+                "sc_embers", "sc_fan", "sc_fire_edge", "sc_fire_orders", "sc_fire_sense", "sc_fire_start_mark",
+                "sc_fire_weather", "sc_foam_path_through_fire", "sc_hot_wall", "sc_incoming_fire_upwind", "sc_plumes",
+                "sc_red_sun", "sc_settings", "sc_shelter", "sc_shimmer", "sc_turning_wind", "sc_whole_fire")
+SETTINGS, BLAST = "sc_settings", "sc_blast"
+
+
+def _load(name):
+    import importlib
+    return importlib.import_module(name)
+
+
+class _ByName(dict):
+    """{key: module}, each module imported on first use by its name (see SCENARIO_NAMES)."""
+
+    def __init__(self, names, key):
+        super().__init__()
+        self._names, self._key, self._full = names, key, False
+
+    def _fill(self):
+        if not self._full:
+            for name in self._names:
+                module = _load(name)
+                dict.__setitem__(self, getattr(module, self._key), module)
+            self._full = True
+
+    def __getitem__(self, k):
+        self._fill()
+        return dict.__getitem__(self, k)
+
+    def __iter__(self):
+        self._fill()
+        return dict.__iter__(self)
+
+    def __len__(self):
+        self._fill()
+        return dict.__len__(self)
+
+    def __contains__(self, k):
+        self._fill()
+        return dict.__contains__(self, k)
+
+    def get(self, k, default=None):
+        self._fill()
+        return dict.get(self, k, default)
+
+    def keys(self):
+        self._fill()
+        return dict.keys(self)
+
+    def values(self):
+        self._fill()
+        return dict.values(self)
+
+    def items(self):
+        self._fill()
+        return dict.items(self)
+
+
+SCENARIOS = _ByName(SCENARIO_NAMES, "SCENARIO")
+MEMBERS = _ByName(MEMBER_NAMES, "SCENE")
 
 # The old dense map was 200 cells across. Preserve that station packing and give
 # the bay wall a separate margin: Ignition's wind shadow reaches eight cells.
@@ -73,8 +94,8 @@ BLAST_ROWS = {
 
 
 def members_of(name):
-    if name == sc_settings.SCENE:
-        return [sc_settings]
+    if name == SETTINGS:
+        return [MEMBERS[SETTINGS]]
     return [MEMBERS[member] for member in SCENARIOS[name].MEMBERS]
 
 
@@ -156,13 +177,27 @@ def _pin(session, pawns):
         raise RangeFault(f"range cast did not wait at the saved stations: expected {ids}, got {actual}")
 
 
+def clear_undestroyables(session):
+    """Despawn the map-generation things that clear_area cannot destroy (a SteamGeyser) before a bay is staged on them.
+    Danger it guards: a plant staged on a geyser's cell is dropped when the saved range loads, and the bay's group alias then
+    names a thing that is gone (UNKNOWN_THING: Plant_Grass64063 on SteamGeyser49171 at (39, 97), dn_steady_front and
+    dn_fire_edge, sitting of 2026-12-14). No Ignition fixture is undestroyable, so earlier bays lose nothing.
+    -> the number despawned."""
+    got = _checked(session, "jawa/static_call", type="RimMandrake.Ignition.RM_CompAirFixture",
+                   method="DespawnUndestroyablesForStage", args="current")
+    try:
+        return int(str(got.get("result", "0")).strip())
+    except ValueError:
+        raise RangeFault(f"DespawnUndestroyablesForStage returned {got.get('result')!r}")
+
+
 def stage(session, bay):
     name = bay["name"]
     x, z, w, h = bay["rect"]
     needed = bay_size(name)
     if w < needed[0] or h < needed[1]:
         raise RangeFault(f"{name}: bay {bay['rect']} cannot hold stations requiring {needed}")
-    state = {"name": name, "members": {}}
+    state = {"name": name, "members": {}, "undestroyables_cleared": clear_undestroyables(session)}
     pawns = []
     for member, (dx, dz, sw, sh) in stations(name):
         rect = (x + dx, z + dz, sw, sh)
@@ -263,7 +298,7 @@ def _settings_overlay(session, setting_aliases):
 
     end()
     try:
-        arm(json.dumps(sc_settings.overlay()))
+        arm(json.dumps(MEMBERS[SETTINGS].overlay()))
         yield
     finally:
         if session._insession:
@@ -304,7 +339,7 @@ def read(session, staged):
             observed, _ = play_members(session, members, staged["members"], advance=advance)
     except Exception as exc:
         bars = [member.BAR for member in members]
-        if sc_blast in members:
+        if any(m.SCENE == BLAST for m in members):
             bars += list(BLAST_ROWS)
         return {bar: _reading([], {}, error=f"{type(exc).__name__}: {exc}") for bar in bars}
 
@@ -313,7 +348,7 @@ def read(session, staged):
         reader, _, error = observed[member.SCENE]
         rows = member.decide(reader.r)
         readings[member.BAR] = _reading(rows, reader.r, error=error)
-        if member is sc_blast:
+        if member.SCENE == BLAST:
             for bar, ids in BLAST_ROWS.items():
                 # The live smoke shape is kept for the fresh judge. The original
                 # numeric rows decide the smoke's material and movement.

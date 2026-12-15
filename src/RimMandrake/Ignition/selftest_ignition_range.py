@@ -34,6 +34,9 @@ class FakeSession:
         return {}
 
     def _look(self, tool, **args):
+        if tool == "jawa/static_call":
+            self.static_calls = getattr(self, "static_calls", []) + [(len(self.stages), args)]
+            return {"success": True, "result": "1"}
         if tool == "jawa/pen_pin":
             return {"success": True, "pawns": [
                 {"pawn": alias, "x": cells[0][0], "z": cells[0][1], "job": "Wait"}
@@ -129,6 +132,37 @@ class RangeTests(unittest.TestCase):
                             self.assertNotEqual("hostile", data.get("faction"), alias)
                 if bay["name"] in {"dn_fire_edge", "dn_steady_front", "dn_steady_works", "dn_red_sun"}:
                     self.assertTrue(any(m["acts"] for m in state["members"].values()))
+
+    def test_every_bay_clears_undestroyables_before_its_first_station(self):
+        # a plant staged on a SteamGeyser's cell is dropped when the saved range loads (UNKNOWN_THING, 2026-12-14)
+        spec = range_live.config(ROOT, "Ignition")
+        for bay in layout(spec["scenes"]):
+            with self.subTest(bay=bay["name"]):
+                session = FakeSession()
+                state = adapter.stage(session, bay)
+                self.assertEqual([(0, dict(type="RimMandrake.Ignition.RM_CompAirFixture",
+                                           method="DespawnUndestroyablesForStage", args="current"))],
+                                 session.static_calls)
+                self.assertEqual(1, state["undestroyables_cleared"])
+
+    def test_each_bay_fingerprint_reads_only_its_own_scenes(self):
+        # one module for every bay restaged all 13 when any one scene changed (2026-12-15); a bay reads its own files only
+        import scene
+        spec = range_live.config(ROOT, "Ignition")
+        scene_files = lambda paths: {Path(p).stem for p in paths if Path(p).stem.startswith(("sc_", "dn_"))}  # noqa: E731
+        for row in spec["scenes"]:
+            with self.subTest(bay=row["name"]):
+                read, _, unread = scene.scene_imports(str(ROOT / row["module"]), str(ROOT))
+                self.assertEqual([], unread)
+                own = set(adapter.members_of(row["name"]) and [m.SCENE for m in adapter.members_of(row["name"])])
+                if row["name"] != "sc_settings":
+                    own.add(row["name"])
+                self.assertEqual(own, scene_files(read))
+                module = range_live.importlib.util.module_from_spec(
+                    range_live.importlib.util.spec_from_file_location("bay_probe_" + row["name"], ROOT / row["module"]))
+                module.__spec__.loader.exec_module(module)
+                self.assertIs(adapter.stage, module.stage)
+                self.assertIs(adapter.read, module.read)
 
     def test_ignitions_and_cover_hostility_are_acts_on_the_saved_cast(self):
         for name in (*adapter.SCENARIOS, "sc_settings"):

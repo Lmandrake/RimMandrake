@@ -159,7 +159,7 @@
         "weather"
       ],
       "reads_needs": false,
-      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+      "module": "src/RimMandrake/Ignition/scenes/bay_dn_calm_air.py"
     },
     {
       "name": "dn_steady_works",
@@ -191,7 +191,7 @@
         "weather"
       ],
       "reads_needs": false,
-      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+      "module": "src/RimMandrake/Ignition/scenes/bay_dn_steady_works.py"
     },
     {
       "name": "dn_steady_front",
@@ -215,7 +215,7 @@
         "weather"
       ],
       "reads_needs": false,
-      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+      "module": "src/RimMandrake/Ignition/scenes/bay_dn_steady_front.py"
     },
     {
       "name": "dn_fire_weather",
@@ -239,7 +239,7 @@
         "weather"
       ],
       "reads_needs": false,
-      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+      "module": "src/RimMandrake/Ignition/scenes/bay_dn_fire_weather.py"
     },
     {
       "name": "dn_turn_north",
@@ -267,7 +267,7 @@
         "weather"
       ],
       "reads_needs": false,
-      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py",
+      "module": "src/RimMandrake/Ignition/scenes/bay_dn_turn_north.py",
       "needs_mods": [
         "MovingDunes",
         "FlowWorks"
@@ -295,7 +295,7 @@
         "weather"
       ],
       "reads_needs": false,
-      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+      "module": "src/RimMandrake/Ignition/scenes/bay_dn_turning_wind.py"
     },
     {
       "name": "dn_fire_edge",
@@ -320,7 +320,7 @@
         "weather"
       ],
       "reads_needs": false,
-      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+      "module": "src/RimMandrake/Ignition/scenes/bay_dn_fire_edge.py"
     },
     {
       "name": "dn_embers",
@@ -344,7 +344,7 @@
         "weather"
       ],
       "reads_needs": false,
-      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+      "module": "src/RimMandrake/Ignition/scenes/bay_dn_embers.py"
     },
     {
       "name": "dn_red_sun",
@@ -366,7 +366,7 @@
         "weather"
       ],
       "reads_needs": false,
-      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+      "module": "src/RimMandrake/Ignition/scenes/bay_dn_red_sun.py"
     },
     {
       "name": "dn_fire_rules",
@@ -393,7 +393,7 @@
         "weather"
       ],
       "reads_needs": true,
-      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+      "module": "src/RimMandrake/Ignition/scenes/bay_dn_fire_rules.py"
     },
     {
       "name": "dn_ash_storm",
@@ -416,7 +416,7 @@
         "weather"
       ],
       "reads_needs": false,
-      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py",
+      "module": "src/RimMandrake/Ignition/scenes/bay_dn_ash_storm.py",
       "needs_mods": [
         "MovingDunes"
       ]
@@ -443,7 +443,7 @@
         "weather"
       ],
       "reads_needs": false,
-      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py",
+      "module": "src/RimMandrake/Ignition/scenes/bay_dn_each_effect_once.py",
       "needs_mods": [
         "ExplosiveKnockback",
         "Pyrelands"
@@ -471,7 +471,7 @@
         "weather"
       ],
       "reads_needs": false,
-      "module": "src/RimMandrake/Ignition/scenes/range_scenes.py"
+      "module": "src/RimMandrake/Ignition/scenes/bay_sc_settings.py"
     }
   ]
 }
