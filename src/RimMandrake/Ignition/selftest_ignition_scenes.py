@@ -489,6 +489,21 @@ class ReadingRegressions(unittest.TestCase):
                              "blind_on_open.t1.outkind.BlindSmoke": 0.0})
         self.assertEqual(verdict(dead), "FAIL")
 
+    def test_embers_hearth_pictures_read_whether_the_campfire_stands(self):
+        """Ignition range, ArchSmall 2026-12-15 (rehearse5): the calm and the gale hearth pictures showed no campfire on the
+        hearth cell (8,56), while campfires drew in the shelter pictures of the same run and the hearth rows passed. The
+        scene now reads the campfire's cell beside each hearth picture: a campfire gone or moved voids the hearth arm."""
+        import sc_embers as em
+
+        def verdict(r):
+            return next(x["verdict"] for x in em.decide(r) if x["id"] == "staged_hearth")
+
+        self.assertEqual(verdict(dict(em.GOOD)), "PASS")
+        self.assertEqual(verdict(dict(em.GOOD, **{"hearth.gale": [9, 56]})), "INVALID")
+        gone = dict(em.GOOD)
+        gone["hearth.gale"] = {"state": "unread", "v": None, "detail": "alias hearth: no thing of that id (gone)"}
+        self.assertEqual(verdict(gone), "UNMEASURED")
+
     def test_fire_sense_a_meal_still_being_eaten_is_not_read_as_no_meal(self):
         """Ignition range, ArchSmall 2026-12-15 (rehearse4): the hungry colonist was on Ingest with the home fire burning
         when the 600-tick watch closed, food 0.080 -> 0.076; nutrition lands only when the 500-tick meal ends (vanilla

@@ -16,7 +16,8 @@ linearly to the hard gale at +5400, the gale held after. Arms (each in its own b
 Samples: calm c0..c2 (+600, +1200, +1755; c2's pooled reads end at +1800); ramp r1..r6 (+2400 .. +5400, every 600) with drift reads m1..m5 halfway between; heat h0 (+5400), h1 (+5880);
 quench q0 (the first 20-tick sample with the patch out, +5900..+6500), q1 (+6600); the bank at +8400.
 Rows:
-  staged_*              calm then gale; the front is broad; flights were aloft over the quench area; the quench fire is out;
+  staged_*              calm then gale; the hearth campfire stands at both hearth pictures; the front is broad;
+                        flights were aloft over the quench area; the quench fire is out;
                         ember touch-downs happened on the wet and the inert band
   calm_sparks / calm_drifts_less / gale_longer_arcs   the calm hearth launches; its flights drift less and reach less
                         than the same hearth's in the gale
@@ -149,6 +150,7 @@ def read_trial(s, rd):
             rd.map_field("staged.calm", "windCalm")
         done += _hearth(s, rd, p, p != "c0")
     rd.shot("shot.calm", (0, 48, 24, 16), "embers_calm_hearth")
+    rd.pos("hearth.calm", "hearth")      # beside each hearth picture: does the campfire stand (rehearse5's showed none)
     for i, p in enumerate(RAMP):
         at = 2400 + 600 * i
         K.play(s, at - done)
@@ -177,6 +179,7 @@ def read_trial(s, rd):
     rd.cells("r6.wx", "cellWindX", _cells(HDRIFT))
     rd.cells("r6.wz", "cellWindZ", _cells(HDRIFT))
     rd.shot("shot.gale", (0, 48, 24, 16), "embers_gale_hearth")
+    rd.pos("hearth.gale", "hearth")
     # heat lane: matching grass, two sizes, one tick, the gale held
     rd.cells("h0.small", "emberLaunchedFrom", _cells(SMALL))
     rd.cells("h0.big", "emberLaunchedFrom", _cells(BIG))
@@ -282,6 +285,10 @@ def decide(readings):
     R.staged("staged_calm", "the weather is true calm during the calm samples", lambda c: bool(c), "staged.calm")
     R.staged("staged_gale", "the ramp ends stronger than it begins (r6 > r1 > 0)", lambda a, b: b > a > 0,
              "r1.strength", "r6.strength")
+    # The hearth arm's source: the campfire stands on its cell at the calm and the gale pictures (rehearse5 of
+    # 2026-12-15: both pictures showed no campfire there while the hearth rows passed; a gone campfire reads UNMEASURED).
+    R.staged("staged_hearth", "the hearth campfire stands on its cell at the calm and the gale pictures",
+             lambda a, b: tuple(a) == HEARTH and tuple(b) == HEARTH, "hearth.calm", "hearth.gale")
     R.staged("staged_front_broad", "the front is broad (frontCellCount >= half the 24-cell ignition line)",
              lambda f: f >= FIELD[3] // 2, "staged.front")
     R.staged("staged_quench_aloft", "flights were aloft over the quench patch's landing area when the foam was placed",
@@ -330,7 +337,8 @@ def decide(readings):
 # ---------------------------------------------------------------- offline fixtures (selftest_ignition_scenes.py)
 def _good():
     nd = len(_cells(HDRIFT))
-    g = {"staged.calm": True, "staged.front": 18, "attached.a0": 0, "attached.a1": 4}
+    g = {"staged.calm": True, "staged.front": 18, "attached.a0": 0, "attached.a1": 4,
+         "hearth.calm": list(HEARTH), "hearth.gale": list(HEARTH)}
     launched = 0
     for i, p in enumerate(CALM + RAMP):
         launched += 3 + i
