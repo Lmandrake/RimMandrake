@@ -69,7 +69,8 @@ namespace RimMandrake.GimmeSomeSlack
 
         public static void Draw(GenDraw.FillableBarRequest r, Building_Battery battery)
         {
-            BatteryGaugeExtension x = WindowOf(battery);
+            // the mod's master switch off draws vanilla's bar (selftest_gss_settings_sweep.py: every feature patch has a switch)
+            BatteryGaugeExtension x = GimmeSomeSlackSettings.enabled ? WindowOf(battery) : null;
             if (x != null)
             {
                 GaugeBar b = BatteryGauge.BarFor(battery.Rotation.AsInt, x.North, x.East);

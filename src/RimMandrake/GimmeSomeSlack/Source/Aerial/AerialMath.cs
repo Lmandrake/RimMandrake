@@ -147,6 +147,55 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public bool TipGrounded => GroundFrom >= 0;
     }
 
+    /// <summary>
+    /// A mast's body under its crossarm as the screen shows it (MastBodyTable, measured from each look's art): rows of (z above
+    /// the base point, left x, right x) in cells, from the foot up to <see cref="Top"/>, where the crossarm starts and wires tie on.
+    /// A fallen wire is never drawn over it: the look of 2026-12-15 saw the middle wire "run straight down the middle of the mast's
+    /// face like a painted stripe" and ground runs "cross sideways over the front of the pole shaft just above the base collar".
+    /// </summary>
+    public sealed class MastBody
+    {
+        public readonly double Top;
+        public readonly double[] Rows;
+        public MastBody(double top, double[] rows) { Top = top; Rows = rows ?? new double[0]; }
+
+        /// <summary>The body's extent (left, right; cells from the base point) at height <paramref name="z"/>; (0, 0) off the rows.</summary>
+        public void Extent(double z, out double left, out double right)
+        {
+            left = right = 0;
+            double best = double.MaxValue;
+            for (int i = 0; i + 2 < Rows.Length; i += 3)
+            {
+                double d = Math.Abs(Rows[i] - z);
+                if (d < best) { best = d; left = Rows[i + 1]; right = Rows[i + 2]; }
+            }
+            if (best > 0.05) left = right = 0;
+        }
+
+        /// <summary>Is a wire of half width <paramref name="hw"/> centred <paramref name="dx"/>, <paramref name="dz"/> from the base
+        /// point drawn over the body (under the crossarm, on a row with art)?</summary>
+        public bool Covers(double dx, double dz, double hw)
+        {
+            if (dz >= Top) return false;
+            Extent(dz, out double l, out double r);
+            if (l == 0 && r == 0) return false;
+            return dx > l - hw && dx < r + hw;
+        }
+
+        /// <summary>How far from the base point (cells, toward <paramref name="side"/> +1 east / -1 west) a wire of half width
+        /// <paramref name="hw"/> hangs clear of the body between heights <paramref name="z0"/> and <paramref name="z1"/>.</summary>
+        public double Clear(int side, double z0, double z1, double hw)
+        {
+            double m = 0;
+            for (int i = 0; i + 2 < Rows.Length; i += 3)
+                if (Rows[i] >= z0 && Rows[i] <= z1) m = Math.Max(m, side > 0 ? Rows[i + 2] : -Rows[i + 1]);
+            return m + hw + DrapeGap;
+        }
+
+        /// <summary>The clear gap (cells) a draped wire keeps from the body's edge: about a pixel at the close look.</summary>
+        public const double DrapeGap = 0.03;
+    }
+
     public static class AerialMath
     {
         // ------------------------------------------------------------------ hashing (deterministic, platform-stable)
@@ -292,6 +341,18 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public const double SwayPeriodMid = 2.6;
         /// <summary>Phase lag of each strand behind the last (rad): neighbours move nearly, not exactly, in step.</summary>
         public const double SwayStrandLag = 0.15;
+
+        /// <summary>The sag every wire of one span swings on (their mean): the wires swing as one, so the gap SpanStrands left between
+        /// them at rest holds while they sway. Swinging on its own sag, each wire took its own period and amplitude and drifted out
+        /// of step: two Futuristic wires 0.19 cell apart mid-span closed to 0.12, under one wire width and the 1.5 px gap, and drew
+        /// as one broken line (look of 2026-12-15, "doubled at bottom of sag"; selftest_gss_span_raster.py).</summary>
+        public static double SpanSwingSag(IList<double> sags)
+        {
+            if (sags == null || sags.Count == 0) return 0;
+            double sum = 0;
+            foreach (double v in sags) sum += v;
+            return sum / sags.Count;
+        }
 
         /// <summary>Swing amplitude (rad) for a wind speed (clamped 0..2.5) and the swayStrength setting.</summary>
         public static double SwayAngle(double wind, double strength)
@@ -916,22 +977,220 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// <summary>One strand of a span: its two end points (seated on the insulators) and its own sag multiplier.</summary>
         public struct SpanStrand { public P2 A, B; public int InsA, InsB; public double SagMul; }
 
+        // ------------------------------------------------------------------ the overhead cable's texture (look of 2026-12-15)
+        /// <summary>How far (cells) each edge of an overhead cable is softened either side of where it stood: the edge's alpha ramps over
+        /// twice this, one pixel at the close look (34.2 px per cell). A ribbon a few pixels wide drawn with a hard edge steps in pixel
+        /// staircases along a sagging span (look of 2026-12-15: "the wire's top and bottom edges step in coarse pixel staircases"); a
+        /// one-pixel ramp blends each step into its neighbour. A ramp of a quarter of the wire's width each side was tried first: the
+        /// thin Futuristic wire then peaked at 0.7 alpha at play zoom and read broken (selftest_gss_span_raster.py, dashes 20).</summary>
+        public const double CableFeatherCells = 0.015;
+
+        /// <summary>The softened rows either side, as a share of the strand art's height, for a cable of drawn core <paramref name="width"/>.</summary>
+        public static double CableFeatherShare(double width) => width > 1e-6 ? CableFeatherCells / width : 0;
+
+        /// <summary>How much wider than the cable's core width its ribbon is drawn to hold the softened rows (the core keeps its width):
+        /// the remade texture's height over the source's.</summary>
+        public static double CableDrawScaleFor(int h, int h2) => h > 0 ? h2 / (double)h : 1;
+
+        /// <summary>The Futuristic cable's pale steel at full light (RGB 0..1), from the Futuristic mast art's highlights (its mean is a
+        /// neutral 118,119,120, its 80th percentile 173): the cable read "a saturated teal, another colour from the pale steel masts".</summary>
+        public static readonly double[] PaleSteel = { 0.75, 0.765, 0.79 };
+
+        /// <summary>The share of <see cref="PaleSteel"/> the cable's darkest texel keeps: no dark outline (the old cable's black edge rows
+        /// made it read "a pale line with dark edges", as wide as the others).</summary>
+        public const double PaleSteelFloor = 0.72;
+
         /// <summary>
-        /// The strands of a span (owner review 2026-10-04 B23): ONE wire per insulator, so a span between two poles with
-        /// N insulators each carries N wires (capped by <paramref name="maxStrands"/>, the "wires per span" setting), the
-        /// same count on every span of a chain of like poles; each wire ends EXACTLY at an insulator tip on each pole
-        /// (<paramref name="baseA"/> + insA[i], tips measured from the art: x across the crossarm, z = height). Fewer
-        /// insulators at one end (a wall bracket has one) take <see cref="InsulatorIndex"/>'s spread. Seeded sag only.
+        /// The overhead cable's texels from its source strand texture (RGBA rows, <paramref name="w"/> x <paramref name="h"/>, the cable's
+        /// width across the rows): <paramref name="featherShare"/> x h transparent rows (<see cref="CableFeatherShare"/>) are added either
+        /// side, and each column's alpha is box-filtered over 2 x that many rows, so each edge ramps linearly across where it stood (the 50% line stays on the old edge,
+        /// the cable keeps its width). Colour is the nearest opaque source row's. <paramref name="steel"/> recolours by the source's
+        /// luminance into <see cref="PaleSteel"/>, never under <see cref="PaleSteelFloor"/> of it.
         /// </summary>
-        public static List<SpanStrand> SpanStrands(P2 baseA, IList<P2> insA, P2 baseB, IList<P2> insB, int seed, int maxStrands)
+        public static byte[] CableTexels(byte[] rgba, int w, int h, bool steel, double featherShare, out int h2)
         {
-            int count = StrandCount(insA.Count, insB.Count, maxStrands);
+            int r = Math.Max(1, (int)Math.Round(featherShare * h));
+            h2 = h + 2 * r;
+            var o = new byte[w * h2 * 4];
+            double lmax = 1;
+            if (steel)
+                for (int i = 0; i + 3 < rgba.Length; i += 4)
+                    if (rgba[i + 3] > 128) lmax = Math.Max(lmax, 0.299 * rgba[i] + 0.587 * rgba[i + 1] + 0.114 * rgba[i + 2]);
+            for (int x = 0; x < w; x++)
+            {
+                int first = -1, last = -1;
+                for (int y = 0; y < h; y++)
+                    if (rgba[(y * w + x) * 4 + 3] > 0) { if (first < 0) first = y; last = y; }
+                for (int y2 = 0; y2 < h2; y2++)
+                {
+                    int yo = y2 - r;
+                    double sum = 0;
+                    for (int k = yo - r; k <= yo + r; k++)
+                        if (k >= 0 && k < h) sum += rgba[(k * w + x) * 4 + 3];
+                    double a = sum / (2 * r + 1);
+                    int src = first < 0 ? Math.Max(0, Math.Min(h - 1, yo)) : Math.Max(first, Math.Min(last, yo));
+                    int si = (src * w + x) * 4, di = (y2 * w + x) * 4;
+                    if (steel)
+                    {
+                        double l = (0.299 * rgba[si] + 0.587 * rgba[si + 1] + 0.114 * rgba[si + 2]) / lmax;
+                        double k = PaleSteelFloor + (1 - PaleSteelFloor) * Math.Min(1, l);
+                        for (int c = 0; c < 3; c++) o[di + c] = (byte)Math.Round(255 * PaleSteel[c] * k);
+                    }
+                    else
+                        for (int c = 0; c < 3; c++) o[di + c] = rgba[si + c];
+                    o[di + 3] = (byte)Math.Round(a);
+                }
+            }
+            return o;
+        }
+
+        /// <summary>The strand art a look's overhead cable is made from when the look has no SpanWire of its own (path under the mod's
+        /// Textures/RimMandrake/GimmeSomeSlack/): black rubber for the Industrial and Modern lines.</summary>
+        public static string SpanCableRel(string look)
+        {
+            switch (look)
+            {
+                case "Futuristic": return "Styles/Cybertek/Strand";
+                case "Scrapper": return "Strand_Jawa";
+                default: return "Styles/StarWars/Strand_BlackRubber";
+            }
+        }
+
+        /// <summary>The look whose overhead cable is recoloured to <see cref="PaleSteel"/>.</summary>
+        public static bool CableIsSteel(string look) => look == "Futuristic";
+
+        // ------------------------------------------------------------------ the cut end's tip (look of 2026-12-15)
+        /// <summary>The live cut end's frayed-tip decal an overhead cable of <paramref name="look"/> ends in (path under the mod's
+        /// Textures/RimMandrake/GimmeSomeSlack/): the look's own cable family, never the floor cords' (Modern's black line drew the orange
+        /// extension cord's end).</summary>
+        public static string FrayTexFor(string look)
+        {
+            switch (look)
+            {
+                case "Futuristic": return "Styles/Cybertek/EndFrayed_Live";
+                case "Industrial":
+                case "Modern": return "Styles/StarWars/EndFrayed_Live";
+                default: return "EndFrayed_Live";
+            }
+        }
+
+        /// <summary>The share of the decal's height its opaque band takes inside the drawn crop (u from CordBuilder.FrayU0; every row a
+        /// column of the crop holds, alpha over 128), measured from each <see cref="FrayTexFor"/> PNG (selftest_gss_span_raster.py re-reads it).</summary>
+        public static double FrayBandFrac(string look)
+        {
+            switch (look)
+            {
+                case "Futuristic": return 0.266;
+                case "Industrial":
+                case "Modern": return 0.3125;
+                default: return 0.453;
+            }
+        }
+
+        /// <summary>The cut end's decal height (cells, across the wire) so its band is no wider than the fallen wire of
+        /// <paramref name="fallenWidth"/>: the floor cord's size (0.39) drew it "about twice as wide as the thin black wire ... a pasted-on tip".</summary>
+        public static double FrayTipHeight(double fallenWidth, string look) => fallenWidth / FrayBandFrac(look);
+
+        /// <summary>The drawn width (cells) of a span wire when the caller names none (AerialMaterials.WireWidth).</summary>
+        public const double DefaultWireWidth = 0.095;
+
+        /// <summary>The play zoom's pixels per cell (camera root size 24 shows 48 cells on a 920-pixel-high window).</summary>
+        public const double PlayZoomPxPerCell = 920 / 48.0;
+
+        /// <summary>The clear gap (cells) kept between two wires of one span, beside their own widths: 1.5 pixels at the play
+        /// zoom. Two wires under about a pixel apart rasterise into one line whose gap opens and shuts from column to column,
+        /// read as pale dashes that blink between sway frames (look of 2026-12-15, 3 of 3 judges on Scrapper, Industrial and
+        /// Futuristic spans; selftest_gss_span_raster.py reads it). 1.5 pixels leaves at least one clear pixel row
+        /// everywhere.</summary>
+        public const double MinStrandGap = 1.5 / PlayZoomPxPerCell;
+
+        /// <summary>An insulator's body as the strand layout avoids it, about its seated tie point (cells): half its width,
+        /// how far its body runs under the seat and how far its cap stands over it (the seat is 0.12 under the measured tip;
+        /// 0.02 over the tip is kept clear).</summary>
+        public const double InsulatorHalfWidth = 0.09, InsulatorBodyBelow = 0.18, InsulatorCapAbove = 0.14;
+
+        /// <summary>Does a wire of <paramref name="width"/> leaving seated insulator <paramref name="i"/> along the unit
+        /// screen direction (<paramref name="dx"/>, <paramref name="dz"/>) pass over another insulator of the same crossarm?
+        /// It is read along the straight line for 2 cells from the edge of its own insulator: a span's ends are flat
+        /// (<see cref="Droop"/> has zero slope there). A crossarm drawn along the span's line puts the other insulators in a
+        /// far insulator's path (look of 2026-12-15: "a flat bar laid along the crossarm over the other insulators").</summary>
+        public static bool CrossesFitting(IList<P2> ins, int i, double dx, double dz, double width)
+        {
+            double hw = width * 0.5;
+            P2 o = ins[i];
+            for (double t = InsulatorHalfWidth + hw; t <= 2.0; t += 0.01)
+            {
+                double x = o.X + dx * t, z = o.Z + dz * t;
+                for (int j = 0; j < ins.Count; j++)
+                {
+                    if (j == i) continue;
+                    P2 q = ins[j];
+                    if (Math.Abs(x - q.X) < InsulatorHalfWidth + hw && z > q.Z - InsulatorBodyBelow - hw && z < q.Z + InsulatorCapAbove + hw)
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>The insulators of one crossarm (seated offsets, left to right) that a span leaving along (<paramref name="dx"/>,
+        /// <paramref name="dz"/>) may tie to: those whose wire passes over no other insulator (<see cref="CrossesFitting"/>), in
+        /// order of their offset across the span (the left normal of the A-to-B direction <paramref name="nx"/>, <paramref name="nz"/>,
+        /// highest first), so the two ends of a span pair their wires without crossing. A one-insulator anchor always has its own.</summary>
+        public static List<int> ReachableInsulators(IList<P2> ins, double dx, double dz, double nx, double nz, double width)
+        {
+            var r = new List<int>();
+            for (int i = 0; i < ins.Count; i++)
+                if (ins.Count == 1 || !CrossesFitting(ins, i, dx, dz, width)) r.Add(i);
+            if (r.Count == 0 && ins.Count > 0) r.Add(InsulatorIndex(0, 1, ins.Count));
+            r.Sort((a, b) =>
+            {
+                int c = (ins[b].X * nx + ins[b].Z * nz).CompareTo(ins[a].X * nx + ins[a].Z * nz);
+                return c != 0 ? c : a.CompareTo(b);
+            });
+            return r;
+        }
+
+        /// <summary>
+        /// The strands of a span (owner review 2026-10-04 B23): one wire per insulator, each ending EXACTLY at an insulator
+        /// tip on each pole (<paramref name="baseA"/> + insA[i], seated tips measured from the art: x across the crossarm,
+        /// z = height), capped by <paramref name="maxStrands"/> (the "wires per span" setting). Since the look of 2026-12-15 a
+        /// wire ties only to an insulator it can leave without passing over another (<see cref="ReachableInsulators"/>), and
+        /// two wires closer than <see cref="MinStrandGap"/> beside their <paramref name="width"/> at either end are one: on a
+        /// span along its crossarm (east-west across the art) the far insulators' wires ran over the near fittings and the
+        /// level ones fused mid-span into a thick band with dashes (31 defects, 3 judges). A span across its crossarm keeps one
+        /// wire per insulator. Fewer insulators at one end (a wall bracket has one) take <see cref="InsulatorIndex"/>'s spread.
+        /// Seeded sag only.
+        /// </summary>
+        public static List<SpanStrand> SpanStrands(P2 baseA, IList<P2> insA, P2 baseB, IList<P2> insB, int seed, int maxStrands, double width = DefaultWireWidth)
+        {
+            double len = P2.Dist(baseA, baseB);
+            double dx = len > 1e-9 ? (baseB.X - baseA.X) / len : 1, dz = len > 1e-9 ? (baseB.Z - baseA.Z) / len : 0;
+            double nx = -dz, nz = dx;
+            List<int> ra = insA.Count > 0 ? ReachableInsulators(insA, dx, dz, nx, nz, width) : new List<int> { 0 };
+            List<int> rb = insB.Count > 0 ? ReachableInsulators(insB, -dx, -dz, nx, nz, width) : new List<int> { 0 };
+            int count = StrandCount(ra.Count, rb.Count, maxStrands);
+            Func<IList<P2>, int, P2> at = (ins, k) => ins.Count > 0 ? ins[k] : new P2(0, 0);
+            double need = width + MinStrandGap;
+            var picks = new List<(int a, int b)>();
+            for (int i = 0; i < count; i++)
+            {
+                int ia = ra[InsulatorIndex(i, count, ra.Count)], ib = rb[InsulatorIndex(i, count, rb.Count)];
+                bool clear = true;
+                foreach (var (pa, pb) in picks)
+                {
+                    double sepA = Math.Abs((at(insA, ia).X - at(insA, pa).X) * nx + (at(insA, ia).Z - at(insA, pa).Z) * nz);
+                    double sepB = Math.Abs((at(insB, ib).X - at(insB, pb).X) * nx + (at(insB, ib).Z - at(insB, pb).Z) * nz);
+                    if (sepA < need || sepB < need) { clear = false; break; }
+                }
+                if (clear) picks.Add((ia, ib));
+            }
+            count = picks.Count;
             var list = new List<SpanStrand>(count);
             var avgZ = new double[count];
             for (int i = 0; i < count; i++)
             {
-                int ia = InsulatorIndex(i, count, insA.Count), ib = InsulatorIndex(i, count, insB.Count);
-                P2 oa = insA.Count > 0 ? insA[ia] : new P2(0, 0), ob = insB.Count > 0 ? insB[ib] : new P2(0, 0);
+                int ia = picks[i].a, ib = picks[i].b;
+                P2 oa = at(insA, ia), ob = at(insB, ib);
                 avgZ[i] = 0.5 * (oa.Z + ob.Z);
                 list.Add(new SpanStrand
                 {
@@ -960,6 +1219,31 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 }
             }
             return list;
+        }
+
+        /// <summary>The drawn centre lines of a span's strands (the curves SpanMesh ribbons): each strand's droop, a
+        /// horizontal multi-wire span sharing the inner domain between the innermost insulators (<see cref="SpanStrandCurve"/>),
+        /// or the drip-loop curve when <paramref name="drips"/>.</summary>
+        public static List<List<P2>> SpanStrandCurves(List<SpanStrand> ends, P2 baseA, P2 baseB, double sagK, bool drips, double dripDepth, double dripReach)
+        {
+            double innerA = double.NegativeInfinity, innerB = double.PositiveInfinity;
+            if (ends.Count > 1)
+            {
+                bool leftToRight = baseB.X >= baseA.X;
+                foreach (SpanStrand s in ends)
+                {
+                    double lo = leftToRight ? s.A.X : s.B.X;
+                    double hi = leftToRight ? s.B.X : s.A.X;
+                    if (lo > innerA) innerA = lo;
+                    if (hi < innerB) innerB = hi;
+                }
+            }
+            var r = new List<List<P2>>(ends.Count);
+            foreach (SpanStrand s in ends)
+                r.Add(drips
+                    ? SpanCurveDrip(s.A, s.B, sagK * s.SagMul, dripDepth, dripReach)
+                    : (ends.Count > 1 ? SpanStrandCurve(s.A, s.B, sagK * s.SagMul, innerA, innerB) : SpanCurve(s.A, s.B, sagK * s.SagMul)));
+            return r;
         }
 
         /// <summary>How many wires a span between anchors with <paramref name="insA"/> and <paramref name="insB"/> insulators
@@ -1048,7 +1332,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// checked: a wall bracket's base sits on its wall face. <paramref name="side"/> picks the side it falls to (0 = by
         /// seed, and it falls closer in: the middle wire between two outer ones).
         /// </summary>
-        public static FallenLay LayFallen(P2 top, P2 basePt, P2 toward, double length, int seed, Func<int, int, bool> walkable, int side = 0)
+        public static FallenLay LayFallen(P2 top, P2 basePt, P2 toward, double length, int seed, Func<int, int, bool> walkable, int side = 0,
+                                          MastBody body = null, double width = DefaultWireWidth)
         {
             var lay = new FallenLay();
             lay.Pts.Add(top);
@@ -1058,6 +1343,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             if (dist < 1e-6 || length <= 0) return lay;
             double ax = (toward.X - basePt.X) / dist, az = (toward.Z - basePt.Z) / dist;
             double ux = ax, uz = az, nx = -uz, nz = ux;
+            double? hangX = DrapeX(top, basePt, ax, body, width);   // a hang that would run down the mast's face drapes beside it
             double cable = length >= 0.8 * dist ? dist : length;   // the cable reaches the break unless it is far too short
             int sgn = side != 0 ? Math.Sign(side) : U(seed, 9) < 0.5 ? -1 : 1;
             // the plan of the ground path over `want` cells of its line (the cable's length, or less where something stops it)
@@ -1140,7 +1426,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 // it sets off aside at slope lean and stays leanA aside
                 if (leanA > 1e-9) off += Math.Abs(k) * Math.Sign(lean) * leanA * (1 - Math.Exp(-s * Math.Abs(lean) / leanA));
                 // it starts where the bend from the hang ends (under its insulator, at the foot) and comes back to the pole's line further on
-                FallenBend bend = Bend(top, basePt.X, basePt.Z, s0, ux + nx * Math.Abs(k) * lean, uz + nz * Math.Abs(k) * lean);
+                FallenBend bend = Bend(top, basePt.X, basePt.Z, s0, ux + nx * Math.Abs(k) * lean, uz + nz * Math.Abs(k) * lean, hangX);
                 double fade = 1 - Smooth01(s / FallenIxFade);
                 return new P2(basePt.X + ux * s + nx * off + (bend.End.X - basePt.X) * fade, basePt.Z + uz * s + nz * off + (bend.End.Z - basePt.Z) * fade);
             };
@@ -1231,7 +1517,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             // the one cable, insulator -> hang -> bend -> ground -> end. The hang: straight down from the insulator to the bend's height, the
             // ground under it fixed but for a slack belly (sin^2: it leaves the insulator and enters the bend vertically) bowed the way the
             // ground path sets off. The bend: a quarter circle of radius s0 from vertical to lying along the ground path's own heading.
-            AddHang(lay.Pts, top, Bend(top, basePt.X, basePt.Z, s0, ux + nx * Math.Abs(slack) * lean, uz + nz * Math.Abs(slack) * lean), 0.08 + 0.08 * U(seed, 23));
+            AddHang(lay.Pts, top, Bend(top, basePt.X, basePt.Z, s0, ux + nx * Math.Abs(slack) * lean, uz + nz * Math.Abs(slack) * lean, hangX), 0.08 + 0.08 * U(seed, 23),
+                    hangX.HasValue && body != null ? (top.Z - (basePt.Z + body.Top)) : -1);
             lay.GroundFrom = lay.Pts.Count - 1;
             double sPos = 0;
             while (sPos < reach - 1e-9)
@@ -1295,7 +1582,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// so the turn reads round from every direction, a wire falling away up the screen included (its turn is held under 170 degrees). The hang
         /// comes down within <see cref="HangInX"/> of the pole's line <paramref name="footX"/>: a crossarm's end insulator past its own cell
         /// lets its wire drift that little way in as it falls, so it lands on the pole's foot and not on the neighbour cell's machine.</summary>
-        public static FallenBend Bend(P2 top, double footX, double footZ, double r, double gx, double gz)
+        public static FallenBend Bend(P2 top, double footX, double footZ, double r, double gx, double gz, double? hangX = null)
         {
             double h = top.Z - footZ;
             r = Math.Max(0.02, Math.Min(r, Math.Max(0.02, h)));
@@ -1304,23 +1591,27 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             if (Math.Abs(turn) > most) turn = Math.Sign(turn) * most;
             double a = Math.Abs(turn), sg = turn >= 0 ? 1 : -1;
             double zs = Math.Min(top.Z, footZ + (a >= Math.PI / 2 ? r : r * Math.Sin(a)));
-            var start = new P2(Math.Max(footX - HangInX, Math.Min(footX + HangInX, top.X)), zs);
+            var start = new P2(hangX ?? Math.Max(footX - HangInX, Math.Min(footX + HangInX, top.X)), zs);
             return new FallenBend { Start = start, Turn = turn, Radius = r, End = new P2(start.X + sg * r * (1 - Math.Cos(a)), zs - r * Math.Sin(a)) };
         }
 
         /// <summary>The hang and the bend of a fallen wire, appended after <paramref name="top"/> (already in <paramref name="pts"/>): straight down
         /// the screen from the insulator to the bend's start, bowed by a sin^2 slack belly of <paramref name="belly"/> cells to the side the bend
         /// turns to (it leaves the insulator and enters the bend vertically), then the bend's circle to its end, where the ground path starts.</summary>
-        internal static void AddHang(List<P2> pts, P2 top, FallenBend b, double belly)
+        internal static void AddHang(List<P2> pts, P2 top, FallenBend b, double belly, double drapeDrop = -1)
         {
             double drop = top.Z - b.Start.Z, sg = b.Turn >= 0 ? 1 : -1;
             if (drop > 0.02)
             {
                 int n = Math.Max(6, (int)Math.Ceiling(drop / 0.08));
+                // a draped hang (DrapeX) reaches its place beside the mast by the crossarm's underside, drapeDrop under the insulator, and
+                // hangs straight from there; any other hang drifts in evenly over its whole drop
+                double tDrape = drapeDrop > 0 ? Math.Max(0.04, Math.Min(1, drapeDrop / drop)) : 1;
                 for (int i = 1; i <= n; i++)
                 {
                     double t = i / (double)n, sn = Math.Sin(Math.PI * t);
-                    pts.Add(new P2(top.X + (b.Start.X - top.X) * t + sg * belly * sn * sn, top.Z - drop * t));
+                    double e = drapeDrop > 0 ? Smooth01(t / tDrape) : t;
+                    pts.Add(new P2(top.X + (b.Start.X - top.X) * e + (drapeDrop > 0 ? 0 : sg * belly * sn * sn), top.Z - drop * t));
                 }
             }
             double a = Math.Abs(b.Turn);
@@ -1483,7 +1774,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// on its own spot, <see cref="FallenSpread"/> from its neighbour's and short of the break by its own amount, so the wires
         /// never pinch to one point (blind judge, pass 1). Each lay is <see cref="LayFallen"/>'s one continuous cable.
         /// </summary>
-        public static List<FallenLay> LayFallenStrands(IList<P2> tips, P2 basePt, P2 toward, double length, int seed, int count, Func<int, int, bool> walkable)
+        public static List<FallenLay> LayFallenStrands(IList<P2> tips, P2 basePt, P2 toward, double length, int seed, int count, Func<int, int, bool> walkable,
+                                                       double width = DefaultWireWidth, MastBody body = null)
         {
             var r = new List<FallenLay>();
             int n = Math.Max(1, count);
@@ -1494,10 +1786,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             // the wires do not cross at the pole's foot (a break up the screen turns n against the crossarm's left-to-right order)
             double spX = tips.Count > 1 ? tips[tips.Count - 1].X - tips[0].X : 0, spZ = tips.Count > 1 ? tips[tips.Count - 1].Z - tips[0].Z : 0;
             bool flip = (-uz) * spX + ux * spZ < -0.25 * Math.Sqrt(spX * spX + spZ * spZ);   // clearly reversed, not a crossarm's slight tilt
+            // the insulators the span's wires were tied to on this anchor (SpanStrands: those a wire leaves without passing over another),
+            // left to right on the crossarm; a wire count from before that rule (more wires than such insulators) keeps the old spread
+            List<int> tied = FallenInsulators(tips, basePt, ux, uz, n, width);
             for (int i = 0; i < n; i++)
             {
                 int wseed = unchecked(seed + 7919 * i);
-                P2 top = tips.Count > 0 ? tips[InsulatorIndex(flip ? n - 1 - i : i, n, tips.Count)] : basePt;
+                P2 top = tips.Count == 0 ? basePt : tied != null ? tips[tied[flip ? n - 1 - i : i]] : tips[InsulatorIndex(flip ? n - 1 - i : i, n, tips.Count)];
                 double lat = n == 1 ? 0 : (i - (n - 1) / 2.0) * spread;
                 // one wire alone reaches the break; of several, each stops short by its own amount
                 double shortBy = n == 1 ? 0 : dist * (0.06 + 0.2 * U(wseed, 17));
@@ -1510,7 +1805,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     double aLat = lat + (attempt == 0 ? 0 : ((attempt % 2 == 0 ? 1 : -1) * 0.28 * ((attempt + 1) / 2)));
                     aShort = Math.Max(0, Math.Min(dist * 0.40, aShort));
                     var to = new P2(toward.X - ux * aShort - uz * aLat, toward.Z - uz * aShort + ux * aLat);
-                    FallenLay cand = LayFallen(top, basePt, to, length, unchecked(wseed + 131 * attempt), walkable, Math.Sign(lat));
+                    FallenLay cand = LayFallen(top, basePt, to, length, unchecked(wseed + 131 * attempt), walkable, Math.Sign(lat), body, FallenWidth((float)width));
                     double turn = MaxCurveTurn(cand.Pts, 0.25);
                     if (attempt > 0 && TouchdownTurn(cand) >= 45.0) continue;
                     double clear = MinTipClearance(cand, r);
@@ -1522,6 +1817,22 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 }
                 r.Add(best);
             }
+            return r;
+        }
+
+        /// <summary>The insulators (indices into <paramref name="tips"/>, left to right) that <paramref name="n"/> wires of a span leaving
+        /// along (<paramref name="ux"/>, <paramref name="uz"/>) were tied to (<see cref="SpanStrands"/>'s choice on this end), or null when
+        /// fewer than <paramref name="n"/> insulators can be tied to that way (a wire count recorded before the rule).</summary>
+        public static List<int> FallenInsulators(IList<P2> tips, P2 basePt, double ux, double uz, int n, double width)
+        {
+            if (tips.Count == 0) return null;
+            var off = new List<P2>(tips.Count);
+            foreach (P2 t in tips) off.Add(new P2(t.X - basePt.X, t.Z - basePt.Z));
+            List<int> ra = ReachableInsulators(off, ux, uz, -uz, ux, width);
+            if (ra.Count < n) return null;
+            var r = new List<int>(n);
+            for (int i = 0; i < n; i++) r.Add(ra[InsulatorIndex(i, n, ra.Count)]);
+            r.Sort((a, b) => tips[a].X.CompareTo(tips[b].X));
             return r;
         }
 
@@ -1865,13 +2176,40 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
 
         /// <summary>Where a fallen wire's drawn points <paramref name="pts"/> (its lay's, maybe cut short for a writhing end) go from the hanging mesh
         /// to the ground mesh: the first point at or past the touchdown that is off the pole's foot, so the hang, its bend and the stretch lying on
-        /// the foot draw over the pole. The last point when it never leaves the foot or never touches down.</summary>
-        public static int FallenHangSplit(FallenLay l, List<P2> pts, P2 basePt)
+        /// the foot draw over the pole. The last point when it never leaves the foot or never touches down. With the mast's
+        /// <paramref name="body"/> known, sooner: at the first point under the crossarm that is over the body, so the rest (a ground run behind
+        /// the shaft or its foot) draws under the mast, which hides it (look of 2026-12-15: the wires "cut through the pole").</summary>
+        public static int FallenHangSplit(FallenLay l, List<P2> pts, P2 basePt, MastBody body = null, double width = 0)
         {
-            if (l.GroundFrom < 0) return pts.Count - 1;
-            for (int i = Math.Max(1, l.GroundFrom); i < pts.Count; i++)
-                if (!OnPoleFoot(pts[i], basePt)) return i;
-            return pts.Count - 1;
+            int split = pts.Count - 1;
+            if (l.GroundFrom >= 0)
+                for (int i = Math.Max(1, l.GroundFrom); i < pts.Count; i++)
+                    if (!OnPoleFoot(pts[i], basePt)) { split = i; break; }
+            if (body != null)
+                for (int i = 1; i < split; i++)
+                    if (body.Covers(pts[i].X - basePt.X, pts[i].Z - basePt.Z, width * 0.5)) return i;
+            return split;
+        }
+
+        /// <summary>Where a fallen wire hangs beside the mast when its insulator's straight hang would run down the mast's face (the top
+        /// insulator over the pole): to the side of the break when the break lies clearly east or west, else the side that is nearer,
+        /// <see cref="MastBody.Clear"/> from the base point between the bend and the crossarm. Null when the straight hang is clear of the
+        /// body (an outer insulator) or no body is known.</summary>
+        public static double? DrapeX(P2 top, P2 basePt, double towardX, MastBody body, double width)
+        {
+            if (body == null) return null;
+            double hw = width * 0.5, ix = top.X - basePt.X;
+            double footX = Math.Max(-HangInX, Math.Min(HangInX, ix));
+            bool over = false;
+            for (double z = 0.4; z < Math.Min(body.Top, top.Z - basePt.Z) && !over; z += 0.05)
+            {
+                double t = (top.Z - basePt.Z - z) / Math.Max(1e-6, top.Z - basePt.Z);
+                over = body.Covers(ix + (footX - ix) * t, z, hw);
+            }
+            if (!over) return null;
+            double east = body.Clear(1, 0.3, body.Top, hw), west = body.Clear(-1, 0.3, body.Top, hw);
+            int side = Math.Abs(towardX) > 0.35 ? Math.Sign(towardX) : (east <= west ? 1 : -1);
+            return basePt.X + side * (side > 0 ? east : west);
         }
 
         /// <summary>FALLEN_WIRE_SHOCK_1 knockback direction (GPT pre-release C6). The preferred direction is straight away from the

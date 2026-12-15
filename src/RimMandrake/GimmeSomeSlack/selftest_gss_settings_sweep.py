@@ -32,6 +32,7 @@ sys.path.insert(0, HERE)
 BODY_GATED = {
     "Patch_Thing_Graphic_LampMasterOff": ("GimmeSomeSlackSettings", "enabled"),
     "RM_LiveWirePathCost": ("AerialSettings", "shockReach"),
+    "BatteryGaugeDraw": ("GimmeSomeSlackSettings", "enabled"),
 }
 # the save-housekeeping patches, listed by name and always on (owner by card 2026-11-14, "Exempt housekeeping"): class -> why
 INFRA_COUNT = 7

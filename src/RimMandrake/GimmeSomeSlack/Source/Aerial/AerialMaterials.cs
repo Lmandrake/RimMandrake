@@ -37,6 +37,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public static string SpanPath, BuiltKey = "", Look = "Scrapper";
         /// <summary>The default look's span width (cells), set by Build from <see cref="WidthOf"/>.</summary>
         public static float SpanWidth = WireWidth;
+        /// <summary>The default look's ribbon draw scale (LookMats.DrawScale), set by Build.</summary>
+        public static float SpanDrawScale = 1f;
 
         static AerialMaterials() { Build(); }
 
@@ -59,15 +61,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             }
         }
 
-        public static string SpanFallback(string look)
-        {
-            switch (look)
-            {
-                case "Futuristic": return CordMaterials.StyleDir + "Cybertek/Strand";
-                case "Scrapper": return Dir + "Strand_Jawa";
-                default: return CordMaterials.StyleDir + "StarWars/Strand_BlackRubber";   // black for Industrial AND modern lines
-            }
-        }
+        public static string SpanFallback(string look) => Dir + AerialMath.SpanCableRel(look);
 
         /// <summary>The look's span width (cells). Owner 2026-12-15: the lines read "chonky"; "The current width of the futuristic
         /// lines should be applied to the other styles, and the futuristic should be reduced yet further." Scrapper 0.14,
@@ -88,10 +82,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             LookMats def = For(LookOf(GimmeSomeSlackSettings.style));
             Look = def.Look;
             SpanWidth = def.Width;
+            SpanDrawScale = def.DrawScale;
             SpanPath = def.SpanPath;
             Span = def.Span;
             Fallen = Span;
-            PlannedSpan = Tiled(def.SpanPath, new Color(0.55f, 0.85f, 1f, 0.42f), overhead: true) ?? Span;
+            PlannedSpan = (def.DrawScale > 1f ? Cable(def.SpanPath, def.Look, def.Width, true, new Color(0.55f, 0.85f, 1f, 0.42f)) : Tiled(def.SpanPath, new Color(0.55f, 0.85f, 1f, 0.42f), overhead: true)) ?? Span;
             Shadow = Tiled(AerialDir + "SpanShadow", new Color(0f, 0f, 0f, 0.24f)) ?? Tiled(Dir + "StrandShadow", new Color(0f, 0f, 0f, 0.32f));
             Texture2D glow = RimMandrake.GimmeSomeSlack.SafeTex.Get(Dir + "SparkGlow", false);
             Glow = glow != null ? MaterialPool.MatFrom(new MaterialRequest(glow, ShaderDatabase.MoteGlow)) : null;
@@ -121,7 +116,86 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             public Material Span;
             /// <summary>Same cable texture at ground StrandQueue (3000) so grounded fallen wires and local drops draw under pole footplates and buildings.</summary>
             public Material GroundSpan;
+            /// <summary>The live cut end's frayed tip in this look's cable family (AerialMath.FrayTexFor), drawn the fallen wire's width.</summary>
+            public Material Fray;
+            /// <summary>The cable's core width (cells); its ribbon is drawn the cable draw scale (AerialMath.CableDrawScaleFor) times wider to hold the
+            /// softened edges of its texture.</summary>
             public float Width;
+            /// <summary>How much wider than <see cref="Width"/> the ribbon is drawn: the cable draw scale (AerialMath.CableDrawScaleFor) for a softened
+            /// cable texture, 1 for plain art.</summary>
+            public float DrawScale = 1f;
+        }
+
+        private static readonly Dictionary<string, Texture2D> cableTex = new Dictionary<string, Texture2D>();
+        private static readonly Dictionary<string, float> cableScale = new Dictionary<string, float>();
+
+        private static string CableKey(string path, string look, float width) =>
+            path + (AerialMath.CableIsSteel(look) ? "|steel" : "") + "|" + width.ToString("0.0000");
+
+        /// <summary>The draw scale of the cable <see cref="CableTex"/> made (AerialMath.CableDrawScaleFor), 1 when none was made.</summary>
+        private static float CableScale(string path, string look, float width) =>
+            cableScale.TryGetValue(CableKey(path, look, width), out float f) ? f : 1f;
+        private static int cableFailures;
+
+        /// <summary>The overhead cable texture of <paramref name="path"/> for <paramref name="look"/>: the strand art read back through a
+        /// render texture and remade by <see cref="AerialMath.CableTexels"/> (transparent edge rows ramped over about a pixel; the
+        /// Futuristic look in pale steel). Null when the art is missing; the plain strand when it cannot be read back.</summary>
+        private static Texture2D CableTex(string path, string look, float width)
+        {
+            bool steel = AerialMath.CableIsSteel(look);
+            string key = CableKey(path, look, width);
+            if (cableTex.TryGetValue(key, out Texture2D have) && have != null) return have;
+            Texture2D src = RimMandrake.GimmeSomeSlack.SafeTex.Get(path, false);
+            if (src == null || src == BaseContent.BadTex) return null;
+            int w = src.width, h = src.height;
+            Color32[] px;
+            RenderTexture prev = RenderTexture.active;
+            RenderTexture rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            Texture2D read = null;
+            try
+            {
+                Graphics.Blit(src, rt);
+                RenderTexture.active = rt;
+                read = new Texture2D(w, h, TextureFormat.ARGB32, false);
+                read.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+                read.Apply();
+                px = read.GetPixels32();
+            }
+            catch (System.Exception e)
+            {
+                if (cableFailures++ == 0) Log.Warning("[GimmeSomeSlack] could not read the overhead cable art " + path + ": " + e.Message + "; it draws unsoftened");
+                return null;
+            }
+            finally
+            {
+                RenderTexture.active = prev;
+                RenderTexture.ReleaseTemporary(rt);
+                if (read != null) UnityEngine.Object.Destroy(read);
+            }
+            var rgba = new byte[w * h * 4];
+            for (int i = 0; i < px.Length; i++) { rgba[i * 4] = px[i].r; rgba[i * 4 + 1] = px[i].g; rgba[i * 4 + 2] = px[i].b; rgba[i * 4 + 3] = px[i].a; }
+            byte[] o = AerialMath.CableTexels(rgba, w, h, steel, AerialMath.CableFeatherShare(width), out int h2);
+            var outPx = new Color32[w * h2];
+            for (int i = 0; i < outPx.Length; i++) outPx[i] = new Color32(o[i * 4], o[i * 4 + 1], o[i * 4 + 2], o[i * 4 + 3]);
+            var tex = new Texture2D(w, h2, TextureFormat.RGBA32, true) { name = src.name + (steel ? "_CableSteel" : "_Cable"), filterMode = FilterMode.Trilinear };
+            tex.wrapModeU = TextureWrapMode.Repeat;
+            tex.wrapModeV = TextureWrapMode.Clamp;
+            tex.SetPixels32(outPx);
+            tex.Apply(true, true);
+            cableTex[key] = tex;
+            cableScale[key] = (float)AerialMath.CableDrawScaleFor(h, h2);
+            return tex;
+        }
+
+        /// <summary>The look's overhead cable material (<see cref="CableTex"/>), at the overhead or the ground queue; the plain strand when
+        /// its art cannot be read back.</summary>
+        private static Material Cable(string path, string look, float width, bool overhead, Color? c = null)
+        {
+            Texture2D tex = CableTex(path, look, width);
+            if (tex == null) return null;
+            var req = new MaterialRequest(tex, ShaderDatabase.Transparent, c ?? Color.white);
+            req.renderQueue = overhead ? OverheadQueue : CordMaterials.StrandQueue;
+            return MaterialPool.MatFrom(req);
         }
 
         private static readonly Dictionary<string, LookMats> byLook = new Dictionary<string, LookMats>();
@@ -133,8 +207,18 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             m = new LookMats { Look = look, Width = WidthOf(look) };
             string own = AerialStyleDir + look + "/SpanWire";
             m.SpanPath = Exists(own) ? own : SpanFallback(look);
-            m.Span = Tiled(m.SpanPath, null, true) ?? Tiled(Dir + "Strand_Jawa", null, true);
-            m.GroundSpan = Tiled(m.SpanPath, null, false) ?? Tiled(Dir + "Strand_Jawa", null, false);
+            // the look's cable with softened edges (and the Futuristic pale steel): AerialMath.CableTexels, drawn CableDrawScaleFor wide
+            string cablePath = CableTex(m.SpanPath, look, m.Width) != null ? m.SpanPath : Dir + "Strand_Jawa";
+            m.Span = Cable(cablePath, look, m.Width, true);
+            m.GroundSpan = Cable(cablePath, look, m.Width, false);
+            if (m.Span != null && m.GroundSpan != null) m.DrawScale = CableScale(cablePath, look, m.Width);
+            else
+            {
+                // the art could not be read back: the plain strand, drawn at its own width
+                m.Span = Tiled(m.SpanPath, null, true) ?? Tiled(Dir + "Strand_Jawa", null, true);
+                m.GroundSpan = Tiled(m.SpanPath, null, false) ?? Tiled(Dir + "Strand_Jawa", null, false);
+            }
+            m.Fray = Plain(Dir + AerialMath.FrayTexFor(look), Color.white);
             byLook[look] = m;
             return m;
         }
@@ -189,6 +273,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 m.SpanPath = wire.SpanPath;   // stand-in: the look's wire, drawn at the pipe's width
                 m.Span = wire.Span;
                 m.GroundSpan = wire.GroundSpan;
+                m.DrawScale = wire.DrawScale;
             }
             pipeMats[key] = m;
             return m;
@@ -223,6 +308,14 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// <summary>Insulator TIPS on each look's crossarm, measured from the look's own art (PoleGeometryTable, generated):
         /// (x across the arm, z height) in cells from the cell centre. Spans end exactly on these (B23).</summary>
         public static readonly Dictionary<string, Vector2[]> InsulatorTable = PoleGeometryTable.Insulators();
+
+        /// <summary>Each look's mast body under its crossarm, measured from its art (MastBodyTable, generated by tools/mast_body_table.py).
+        /// Key "Look/defName".</summary>
+        public static readonly Dictionary<string, MastBody> MastBodies = MastBodyTable.Build();
+
+        /// <summary>The anchor's mast body in its look, or null (a wall bracket, a pipe pole, an unmeasured def).</summary>
+        public static MastBody MastBodyFor(CompAerialAnchor a) =>
+            a?.parent?.def != null && AerialStyles.TryLookup(MastBodies, LookOf(a), a.def.defName, out MastBody b) ? b : null;
 
         /// <summary>The anchor's insulator height in its look (the def's attachZ when the look has no measured row).</summary>
         public static float AttachZ(CompAerialAnchor a) =>

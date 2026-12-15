@@ -42,6 +42,7 @@
     <Compile Include="LiveEndCensus.cs" />
     <Compile Include="SceneDump.cs" />
     <Compile Include="FallenDump.cs" />
+    <Compile Include="LookDump.cs" />
     <Compile Include="LiveEndSweepChecks.cs" />
     <Compile Include="..\Core\SnapshotBlock.cs" />
     <Compile Include="WaterStubChecks.cs" />
@@ -126,6 +127,7 @@
     <Compile Include="ReviewRound4Checks.cs" />
     <Compile Include="UnityShim.cs" />
     <Compile Include="..\Aerial\PoleGeometryTable.cs" />
+    <Compile Include="..\Aerial\MastBodyTable.cs" />
     <Compile Include="..\Aerial\AerialStyles.cs" />
     <Compile Include="StyleStage1Checks.cs" />
     <Compile Include="..\Aerial\ConduitStyles.cs" />

@@ -164,7 +164,8 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Assert(endSlope < 0.0001 && 4 * RM_PipePoleMath.SagMax > 0.2,
                     "flat insulator tangent discriminates against the old parabola's 0.24 end slope");
                 string mesh = GssSrc("Aerial", "RM_MapComponent_Aerial.cs");
-                Assert(mesh.Contains("float sagK = AerialLineProfiles.SagFor(kind);") && mesh.Contains("AerialMath.SpanCurve(s.A, s.B, sagK * s.SagMul)")
+                Assert(mesh.Contains("float sagK = AerialLineProfiles.SagFor(kind);") && mesh.Contains("AerialMath.SpanStrandCurves(m.ends, new P2(ba.x, ba.z), new P2(bb.x, bb.z), sagK,")
+                       && math.Contains("SpanCurve(s.A, s.B, sagK * s.SagMul)")
                        && mesh.Contains("AerialKinds.StrandCap(kind, AerialSettings.maxStrands)") && mesh.Contains("AerialKinds.Drips(kind, AerialSettings.dripLoops)"),
                     "can-fail: the span mesh takes the pipe kind's sag, one strand, no drip loop");
                 Assert(Src("Machinery", "RM_PipePoles.cs").Contains("public static float Sag() => RM_PipePoleMath.ClampSag(RM_MachinerySettings.pipePoleSag);"), "the sag getter is the clamped slider");

@@ -196,27 +196,46 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
         private static void Strands()
         {
-            // B23 (owner review 2026-10-04): one wire per insulator, every wire ends AT an insulator tip, and the count is
-            // the same on every span of a chain. Three masts with the measured Industrial crossarm, a chain of two spans.
+            // B23 (owner review 2026-10-04): one wire per insulator, every wire ends AT an insulator tip. Since the look of
+            // 2026-12-15 (31 defects, 3 judges: wires laid flat over the crossarm, strands fused into dashes and a black bar) a
+            // wire ties only to an insulator it can leave without passing over another, and wires stand at least a width and
+            // MinStrandGap apart: a span across the crossarm (north-south) keeps one wire per insulator, a span along it
+            // (east-west) carries fewer. Measured Industrial crossarm; a north-south chain, an east-west span, a diagonal.
             var ins = new List<P2> { new P2(-0.735, 3.289), new P2(-0.001, 3.359), new P2(0.722, 3.266) };
-            P2[] poles = { new P2(10.5, 10.5), new P2(22.5, 10.5), new P2(34.5, 13.5) };
+            P2[] poles = { new P2(10.5, 10.5), new P2(10.5, 22.5), new P2(11.5, 34.5) };
             var spans = new List<List<AerialMath.SpanStrand>>();
-            double worst = 0;
-            for (int k = 0; k < 2; k++)
+            var pairs = new List<(P2 a, P2 b)> { (poles[0], poles[1]), (poles[1], poles[2]), (new P2(10.5, 10.5), new P2(22.5, 10.5)),
+                                                  (new P2(10.5, 10.5), new P2(18.5, 16.5)) };
+            double worst = 0, closest = 9;
+            int crossing = 0;
+            double w0 = AerialMath.DefaultWireWidth;
+            foreach (var (pa, pb) in pairs)
             {
-                List<AerialMath.SpanStrand> st = AerialMath.SpanStrands(poles[k], ins, poles[k + 1], ins, 100 + k, 3);
+                List<AerialMath.SpanStrand> st = AerialMath.SpanStrands(pa, ins, pb, ins, 100 + spans.Count, 3);
                 spans.Add(st);
+                double len = P2.Dist(pa, pb), dx = (pb.X - pa.X) / len, dz = (pb.Z - pa.Z) / len;
                 foreach (AerialMath.SpanStrand w in st)
                 {
                     List<P2> curve = AerialMath.SpanCurve(w.A, w.B, 0.06 * w.SagMul);
-                    double da = ins.Min(o => P2.Dist(curve[0], new P2(poles[k].X + o.X, poles[k].Z + o.Z)));
-                    double db = ins.Min(o => P2.Dist(curve[curve.Count - 1], new P2(poles[k + 1].X + o.X, poles[k + 1].Z + o.Z)));
+                    double da = ins.Min(o => P2.Dist(curve[0], new P2(pa.X + o.X, pa.Z + o.Z)));
+                    double db = ins.Min(o => P2.Dist(curve[curve.Count - 1], new P2(pb.X + o.X, pb.Z + o.Z)));
                     worst = Math.Max(worst, Math.Max(da, db));
+                    if (AerialMath.CrossesFitting(ins, w.InsA, dx, dz, w0) || AerialMath.CrossesFitting(ins, w.InsB, -dx, -dz, w0)) crossing++;
                 }
+                for (int x = 0; x < st.Count; x++)
+                    for (int y = x + 1; y < st.Count; y++)
+                    {
+                        double sa = Math.Abs((st[x].A.X - st[y].A.X) * -dz + (st[x].A.Z - st[y].A.Z) * dx);
+                        double sb = Math.Abs((st[x].B.X - st[y].B.X) * -dz + (st[x].B.Z - st[y].B.Z) * dx);
+                        closest = Math.Min(closest, Math.Min(sa, sb));
+                    }
             }
-            C(spans.All(st => st.Count == ins.Count) && spans.All(st => st.Select(w => w.InsA).Distinct().Count() == st.Count) && worst < 1e-9,
-              "B23 every span carries one wire per insulator (" + string.Join(",", spans.Select(st => st.Count)) + " of " + ins.Count +
-              "), each wire ending on an insulator tip (worst " + worst.ToString("0.0e0") + ")");
+            C(spans[0].Count == ins.Count && spans[1].Count == ins.Count && spans[0].Select(w => w.InsA).Distinct().Count() == ins.Count && worst < 1e-9,
+              "B23 a span across the crossarm carries one wire per insulator (" + string.Join(",", spans.Select(st => st.Count)) + " of " + ins.Count +
+              " on north-south, north-south, east-west, diagonal), each wire ending on an insulator tip (worst " + worst.ToString("0.0e0") + ")");
+            C(crossing == 0 && closest >= w0 + AerialMath.MinStrandGap - 1e-9 && spans[2].Count < ins.Count,
+              "no wire leaves its insulator over another (" + crossing + "), wires stand a width and the gap apart at both ends (closest " +
+              closest.ToString("0.000") + "), and the east-west span carries fewer (" + spans[2].Count + ")");
             List<AerialMath.SpanStrand> toBracket = AerialMath.SpanStrands(poles[0], ins, new P2(14.5, 3.5), new List<P2> { new P2(0.0, -0.23) }, 7, 3);
             C(toBracket.Count == 1 && P2.Dist(toBracket[0].B, new P2(14.5, 3.27)) < 1e-9, "a span to a one-insulator wall bracket carries one wire, ending on its insulator");
             C(AerialMath.SpanStrands(poles[0], ins, poles[1], ins, 7, 1).Count == 1 && AerialMath.SpanStrands(poles[0], ins, poles[1], ins, 7, 2).Count == 2,

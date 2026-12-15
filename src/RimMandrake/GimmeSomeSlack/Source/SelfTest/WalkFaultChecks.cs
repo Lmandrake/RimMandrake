@@ -645,29 +645,39 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Check(scrapGreen.Z > scrapWhite.Z && scrapWhite.Z > scrapRust.Z,
                   $"Scrapper seated insulator heights stay ordered green > white > rust ({scrapGreen.Z:0.000}, {scrapWhite.Z:0.000}, {scrapRust.Z:0.000})");
 
-            // 4. Station 5 horizontal 3-wire Scrapper span: SagMul ordered AND drawn curves stay strictly separated (zero crossings)
+            // 4. Station 5 horizontal Scrapper span: its wires (fewer than the insulators since the look of 2026-12-15: a wire ties
+            //    only to an insulator it leaves without passing over another) keep SagMul in [0.90, 1.15] and never cross or fuse
             var ins = new List<P2> { scrapGreen, scrapWhite, scrapRust };
-            int crossed = 0, curveCross = 0;
+            var (bad, minGap) = SpanWiresApart(ins, new P2(110.5, 68.5), new P2(118.5, 68.5), 30);
+            Check(bad == 0 && minGap >= AerialMath.DefaultWireWidth + AerialMath.MinStrandGap - 1e-9,
+                  $"Station 5 horizontal Scrapper span: wires keep SagMul in [0.90, 1.15], never cross and stand a width and the gap apart ({bad}/30 bad, minGap={minGap:0.000})");
+        }
+
+        /// <summary>Over <paramref name="seeds"/> seeds: the spans whose wires leave SagMul [0.90, 1.15], number none, or cross
+        /// (ordered by height at the inner domain's start, a lower wire rising over an upper), and the least gap (cells) between
+        /// neighbouring wires across the inner domain (MaxValue for one wire).</summary>
+        private static (int bad, double minGap) SpanWiresApart(List<P2> ins, P2 a, P2 b, int seeds)
+        {
+            int bad = 0;
             double minGap = double.MaxValue;
-            for (int seed = 1; seed <= 30; seed++)
+            for (int seed = 1; seed <= seeds; seed++)
             {
-                List<AerialMath.SpanStrand> ss = AerialMath.SpanStrands(new P2(110.5, 68.5), ins, new P2(118.5, 68.5), ins, seed * 97, 3);
-                if (ss.Count != 3 || !(ss[0].SagMul < ss[1].SagMul && ss[1].SagMul < ss[2].SagMul))
-                    crossed++;
-                if (ss.Any(s => s.SagMul < 0.90 || s.SagMul > 1.15))
-                    crossed++;
-                // Evaluate the actual rendered strand curves across the overlap interval [111.15, 117.95]
+                List<AerialMath.SpanStrand> ss = AerialMath.SpanStrands(a, ins, b, ins, seed * 97, 3);
+                if (ss.Count == 0 || ss.Any(s => s.SagMul < 0.90 || s.SagMul > 1.15)) { bad++; continue; }
+                if (ss.Count == 1) continue;
                 double innerA = ss.Max(s => s.A.X), innerB = ss.Min(s => s.B.X);
-                var curves = ss.Select(s => AerialMath.SpanStrandCurve(s.A, s.B, 0.06 * s.SagMul, innerA, innerB)).ToList();
+                var curves = ss.Select(s => AerialMath.SpanStrandCurve(s.A, s.B, 0.06 * s.SagMul, innerA, innerB))
+                               .OrderByDescending(c => SampleZAtX(c, innerA + 0.05)).ToList();
                 for (double x = innerA + 0.05; x <= innerB - 0.05; x += 0.20)
-                {
-                    double z0 = SampleZAtX(curves[0], x), z1 = SampleZAtX(curves[1], x), z2 = SampleZAtX(curves[2], x);
-                    minGap = Math.Min(minGap, Math.Min(z0 - z1, z1 - z2));
-                    if (!(z0 > z1 && z1 > z2)) { curveCross++; break; }
-                }
+                    for (int k = 0; k + 1 < curves.Count; k++)
+                    {
+                        double gap = SampleZAtX(curves[k], x) - SampleZAtX(curves[k + 1], x);
+                        minGap = Math.Min(minGap, gap);
+                        if (gap <= 0) { bad++; goto next; }
+                    }
+                next:;
             }
-            Check(crossed == 0, $"Station 5 horizontal 3-wire Scrapper spans keep SagMul cleanly ordered in [0.90, 1.15] ({crossed}/30 bad)");
-            Check(curveCross == 0, $"Station 5 horizontal 3-wire curves never cross mid-span or dip below crossarm ({curveCross}/30 crossed, minGap={minGap:0.000})");
+            return (bad, minGap);
         }
 
         private static double SampleZAtX(List<P2> pts, double x)
@@ -1255,26 +1265,14 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                       $"Station 3 in-wall north conduit eliminates lamp diffuser drops and enters both walls via StubWall (inLamp={inLampCells}, northStub={northStub}, eastStub={eastStub}, frays={bareFrays})");
             }
 
-            // 5. Station 5 diagonal 3-wire Scrapper span (dz = +3 per 8 cells): distinct separated strands (> 0.16 cell gap)
+            // 5. Station 5 diagonal Scrapper span (dz = +3 per 8 cells): distinct wires a width and the gap apart
             {
-                P2 scrapGreen = AerialMath.SeatOnInsulator(new P2(-0.535, 3.297), "Scrapper", 0);
-                P2 scrapWhite = AerialMath.SeatOnInsulator(new P2(0.158, 3.172), "Scrapper", 1);
-                P2 scrapRust = AerialMath.SeatOnInsulator(new P2(0.613, 3.148), "Scrapper", 2);
-                var ins = new List<P2> { scrapGreen, scrapWhite, scrapRust };
-                double minGap = double.MaxValue;
-                for (int seed = 1; seed <= 20; seed++)
-                {
-                    List<AerialMath.SpanStrand> ss = AerialMath.SpanStrands(new P2(110.5, 64.5), ins, new P2(118.5, 67.5), ins, seed * 97, 3);
-                    double innerA = ss.Max(s => s.A.X), innerB = ss.Min(s => s.B.X);
-                    var curves = ss.Select(s => AerialMath.SpanStrandCurve(s.A, s.B, 0.06 * s.SagMul, innerA, innerB)).ToList();
-                    for (double x = innerA + 0.05; x <= innerB - 0.05; x += 0.20)
-                    {
-                        double z0 = SampleZAtX(curves[0], x), z1 = SampleZAtX(curves[1], x), z2 = SampleZAtX(curves[2], x);
-                        minGap = Math.Min(minGap, Math.Min(z0 - z1, z1 - z2));
-                    }
-                }
-                Check(minGap >= 0.16,
-                      $"Station 5 diagonal (dz=+3) 3-wire Scrapper span keeps >=0.16 cell gap between adjacent strands (minGap={minGap:0.000})");
+                var ins = new List<P2> { AerialMath.SeatOnInsulator(new P2(-0.535, 3.297), "Scrapper", 0),
+                                         AerialMath.SeatOnInsulator(new P2(0.158, 3.172), "Scrapper", 1),
+                                         AerialMath.SeatOnInsulator(new P2(0.613, 3.148), "Scrapper", 2) };
+                var (bad, minGap) = SpanWiresApart(ins, new P2(110.5, 64.5), new P2(118.5, 67.5), 20);
+                Check(bad == 0 && minGap >= AerialMath.DefaultWireWidth + AerialMath.MinStrandGap - 1e-9,
+                      $"Station 5 diagonal (dz=+3) Scrapper span keeps its wires apart ({bad}/20 bad, minGap={minGap:0.000})");
             }
 
             // 6. Station 1 FrayOverlap & source bindings (Ribbon full width, nearest-cell DeviceHome, WireMeshes baseFootZ >= +0.48, AerialProbe clearundestroyable)
@@ -1294,9 +1292,11 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                       "RM_MapComponent_Aerial.DeviceHome anchors multi-cell adjacent buildings at nearest cell to anchor");
 
                 int wmIdx = acomp.IndexOf("public (Mesh hang, Mesh ground) WireMeshes(", StringComparison.Ordinal);
-                string wmBody = wmIdx >= 0 ? acomp.Substring(wmIdx, Math.Min(1600, acomp.Length - wmIdx)) : "";
+                // the method's whole body (to the next member), not a fixed window that a longer line pushes the call out of
+                int wmEnd = wmIdx >= 0 ? acomp.IndexOf("\n        }\n", wmIdx, StringComparison.Ordinal) : -1;
+                string wmBody = wmIdx >= 0 ? acomp.Substring(wmIdx, (wmEnd > wmIdx ? wmEnd : acomp.Length) - wmIdx) : "";
                 Check(!wmBody.Contains("BasePoint.z + 0.25") && wmBody.Contains("AerialMath.FallenHangSplit("),
-                      "RM_MapComponent_Aerial.WireMeshes splits fallen wires to GroundSpan where they leave the pole's foot (AerialMath.FallenHangSplit), so the hang and its bend draw over the iron foot");
+                      "RM_MapComponent_Aerial.WireMeshes splits fallen wires to GroundSpan (AerialMath.FallenHangSplit) where they leave the pole's foot or first lie over the mast's body (MastBodyTable), so no fallen wire draws over the mast");
 
                 string probe = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "AerialProbe.cs"));
                 Check(probe.Contains("\"clearundestroyable\"") && probe.Contains("DeSpawn(DestroyMode.Vanish)"),

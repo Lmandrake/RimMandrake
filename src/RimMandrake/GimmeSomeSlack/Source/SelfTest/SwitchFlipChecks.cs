@@ -18,8 +18,9 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         {
             // maxStrands: three insulators each side carry min(3, maxStrands) wires
             Check(AerialMath.StrandCount(3, 3, 3) == 3 && AerialMath.StrandCount(3, 3, 1) == 1, "maxStrands 3 -> 3 wires, 1 -> 1 wire");
-            var a = new P2(0, 0); var b = new P2(10, 0); var ins = new[] { new P2(0, 0.1), new P2(0, 0.2), new P2(0, 0.3) };
-            var ib = new[] { new P2(10, 0.1), new P2(10, 0.2), new P2(10, 0.3) };
+            // a north-south span across a crossarm of three insulators (a span along it carries fewer: AerialMath.SpanStrands)
+            var a = new P2(0, 0); var b = new P2(0, 10); var ins = new[] { new P2(-0.7, 3.3), new P2(0, 3.4), new P2(0.7, 3.3) };
+            var ib = ins;
             Check(AerialMath.SpanStrands(a, ins, b, ib, 7, 3).Count == 3 && AerialMath.SpanStrands(a, ins, b, ib, 7, 1).Count == 1,
                   "maxStrands flips the strands a span lays");
 

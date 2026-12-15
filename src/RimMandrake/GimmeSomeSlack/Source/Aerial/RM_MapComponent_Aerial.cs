@@ -621,7 +621,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             IntVec3 home = a.Position;
             Func<int, int, bool> walk = (x, z) => FallenGroundClear(map, new IntVec3(x, 0, z), home, pg);
             int n = f.wires > 0 ? f.wires : AerialMath.StrandCount(tips.Count, tips.Count, AerialSettings.maxStrands);
-            l = AerialMath.LayFallenStrands(tips, new P2(b.x, b.z), new P2(f.AimX, f.AimZ), f.length, f.seed, n, walk);
+            l = AerialMath.LayFallenStrands(tips, new P2(b.x, b.z), new P2(f.AimX, f.AimZ), f.length, f.seed, n, walk, AerialMaterials.AnchorMats(a).Width, AerialMaterials.MastBodyFor(a));
             lays[f] = l;
             laySig[f] = (a, WalkSig(a.Position, f.length));
             return l;
@@ -956,13 +956,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     dropUsed.Add(key);
                     Vector3 c = DeviceHome(d, a.Position);
                     int sig = Gen.HashCombineInt(Gen.HashCombineInt(c.GetHashCode(), foot.X.GetHashCode() ^ foot.Z.GetHashCode()),
-                                                 Gen.HashCombineInt(Mathf.RoundToInt(lm.Width * 1000f), d.Rotation.AsInt));
+                                                 Gen.HashCombineInt(Mathf.RoundToInt(lm.Width * lm.DrawScale * 1000f), d.Rotation.AsInt));
                     // it lies on open floor: a wall built across it re-lays it (under the wall, when nothing clears)
                     sig = Gen.HashCombineInt(sig, (int)DropGroundSig(a.Position, c));
                     if (!dropMeshes.TryGetValue(key, out var kv) || kv.Key != sig)
                     {
                         if (kv.Value != null) foreach (Mesh old in kv.Value) if (old != null) UnityEngine.Object.Destroy(old);
-                        kv = new KeyValuePair<int, Mesh[]>(sig, DropMeshes(d, a, new P2(c.x, c.z), foot, lm.Width));
+                        kv = new KeyValuePair<int, Mesh[]>(sig, DropMeshes(d, a, new P2(c.x, c.z), foot, lm.Width, lm.DrawScale));
                         dropMeshes[key] = kv;
                     }
                     Material dropMat = lm.GroundSpan ?? lm.Span;
@@ -1037,7 +1037,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
 
         /// <summary>The drop's mesh: <see cref="AerialMath.LayFootDrop"/>'s too-long cord from the anchor's foot, lying on the ground under
         /// pawns and buildings like any floor cord, so it goes in under the pole's art and the device's.</summary>
-        private static Mesh[] DropMeshes(Thing d, CompAerialAnchor a, P2 from, P2 foot, float width)
+        private static Mesh[] DropMeshes(Thing d, CompAerialAnchor a, P2 from, P2 foot, float width, float drawScale = 1f)
         {
             Func<int, int, bool> walk = (x, z) => true;
             Map map = a.parent.Map;
@@ -1063,21 +1063,21 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             }
             FallenLay lay = AerialMath.LayFootDrop(foot, from, d.thingIDNumber, walk, exitDir);
             float groundY = AltitudeLayer.Conduits.AltitudeFor() + 0.004f;   // the fallen wire's ground altitude: under pawns, like any floor cord
-            return new[] { Ribbon(lay.Pts, groundY, "RM_AerialDropGround", width) };
+            return new[] { Ribbon(lay.Pts, groundY, "RM_AerialDropGround", width, drawScale) };
         }
 
-        private static Mesh Ribbon(List<P2> pts, float y, string name, float width)
+        private static Mesh Ribbon(List<P2> pts, float y, string name, float width, float drawScale = 1f)
         {
             if (pts.Count < 2) return null;
             var verts = new List<Vector3>(); var uvs = new List<Vector2>(); var tris = new List<int>();
-            float w = width;
+            float w = width, hw = width * drawScale;   // the texture tiles by the core width; the ribbon holds the softened edges
             double u = 0;
             for (int i = 0; i < pts.Count; i++)
             {
                 P2 prev = i > 0 ? pts[i - 1] : pts[i], next = i < pts.Count - 1 ? pts[i + 1] : pts[i];
                 double tx = next.X - prev.X, tz = next.Z - prev.Z, tl = Math.Sqrt(tx * tx + tz * tz);
                 if (tl < 1e-9) { tx = 0; tz = 1; tl = 1; }
-                double nx = -tz / tl * w / 2, nz = tx / tl * w / 2;
+                double nx = -tz / tl * hw / 2, nz = tx / tl * hw / 2;
                 if (i > 0) u += P2.Dist(pts[i - 1], pts[i]) / (w * 4);
                 verts.Add(new Vector3((float)(pts[i].X + nx), y, (float)(pts[i].Z + nz)));
                 verts.Add(new Vector3((float)(pts[i].X - nx), y, (float)(pts[i].Z - nz)));
@@ -1198,7 +1198,6 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// frayed end on it. The spark and glow read TipNow (owner 2026-11-07: "the spark of the cut powerline should follow the writhing edge of the cable").</summary>
         private void DrawFallenTails(CellRect view)
         {
-            if (AerialMaterials.FrayLive == null) return;
             float now = Time.realtimeSinceStartup;
             float y = AltitudeLayer.Conduits.AltitudeFor() + 0.004f;
             bool still = SectionLayer_RM_MessyCords.FarNow;
@@ -1250,7 +1249,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                             double pz = bent[i0].Z + (bent[i1].Z - bent[i0].Z) * st.T;
                             V2 p0 = bent[Math.Max(0, i0 - 1)], p1 = bent[Math.Min(bent.Count - 1, i1 + 1)];
                             V2 d = (p1 - p0).Norm();
-                            float w = fw / 2f;
+                            float w = fw * lm.DrawScale / 2f;
                             int vIdx = tailV.Count;
                             tailV.Add(new Vector3((float)px - (float)d.Z * w, y, (float)pz + (float)d.X * w));
                             tailV.Add(new Vector3((float)px + (float)d.Z * w, y, (float)pz - (float)d.X * w));
@@ -1263,11 +1262,14 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                             }
                         }
                         float ang = (float)Math.Atan2(way.Z, way.X) * Mathf.Rad2Deg;
-                        float sx = (float)(CordBuilder.FrayScale * (1.0 - CordBuilder.FrayU0));
-                        float sz = (float)CordBuilder.FrayScale;
-                        double fwd = sx * 0.5 - CordBuilder.FrayOverlap;
+                        // the cut end's frayed tip in the look's own cable family, its band no wider than the wire (look of 2026-12-15: "an
+                        // orange blob about twice as wide as the thin black wire")
+                        float sz = (float)AerialMath.FrayTipHeight(fw, lm.Look);
+                        float sx = (float)(sz * (1.0 - CordBuilder.FrayU0));
+                        double fwd = sx * 0.5 - CordBuilder.FrayOverlap * sz / CordBuilder.FrayScale;
                         var frayPos = new Vector3((float)(tip.X + way.X * fwd), y + 0.002f, (float)(tip.Z + way.Z * fwd));
-                        Graphics.DrawMesh(FrayCropMesh(), Matrix4x4.TRS(frayPos, Quaternion.Euler(0f, -ang, 0f), new Vector3(sx, 1f, sz)), AerialMaterials.FrayLive, 0);
+                        Material fray = lm.Fray ?? AerialMaterials.FrayLive;
+                        if (fray != null) Graphics.DrawMesh(FrayCropMesh(), Matrix4x4.TRS(frayPos, Quaternion.Euler(0f, -ang, 0f), new Vector3(sx, 1f, sz)), fray, 0);
                     }
                     if (!seen || lm.Span == null) continue;
                     if (!tailMeshes.TryGetValue(f, out Mesh m) || m == null) tailMeshes[f] = m = new Mesh { name = "RM_AerialFallenTail" };
@@ -1313,7 +1315,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public (Mesh hang, Mesh ground) WireMeshes(CompAerialAnchor a, FallenCord f, float y)
         {
             float w = AerialMath.FallenWidth(AerialMaterials.AnchorMats(a).Width);   // thinner than its span (walk 2026-12-15: "too stiff and thick")
-            int sig = Gen.HashCombineInt(a.Position.GetHashCode(), Mathf.RoundToInt(w * 1000f));
+            int sig = Gen.HashCombineInt(a.Position.GetHashCode(), Mathf.RoundToInt(w * AerialMaterials.AnchorMats(a).DrawScale * 1000f));
             sig = Gen.HashCombineInt(sig, Mathf.RoundToInt(AerialMaterials.AttachZ(a) * 1000f));
             bool writhes = FallenWrithes(a);
             sig = Gen.HashCombineInt(sig, writhes ? 1 : 0);
@@ -1330,11 +1332,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 lay.TipNow = lay.Tip;
                 // the hang and its bend draw over the pole, and so does the wire while it still lies on the pole's foot: the bend onto the
                 // ground shows (walk 2026-12-15); from where it leaves the foot it draws at ground level, under buildings
-                int split = AerialMath.FallenHangSplit(lay, pts, new P2(a.BasePoint.x, a.BasePoint.z));
+                int split = AerialMath.FallenHangSplit(lay, pts, new P2(a.BasePoint.x, a.BasePoint.z), AerialMaterials.MastBodyFor(a), w);
                 if (split >= 1)
-                    AppendFallenRibbon(pts, 0, split, y, w, true, hVerts, hUvs, hTris);
+                    AppendFallenRibbon(pts, 0, split, y, w, true, hVerts, hUvs, hTris, AerialMaterials.AnchorMats(a).DrawScale);
                 if (split < pts.Count - 1)
-                    AppendFallenRibbon(pts, split, pts.Count - 1, groundY, w, false, gVerts, gUvs, gTris);
+                    AppendFallenRibbon(pts, split, pts.Count - 1, groundY, w, false, gVerts, gUvs, gTris, AerialMaterials.AnchorMats(a).DrawScale);
             }
             Mesh mh = null, mg = null;
             if (hVerts.Count > 0)
@@ -1358,7 +1360,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         }
 
         private static void AppendFallenRibbon(List<P2> pts, int from, int to, float vy, float w, bool taperStart,
-                                               List<Vector3> verts, List<Vector2> uvs, List<int> tris)
+                                               List<Vector3> verts, List<Vector2> uvs, List<int> tris, float drawScale = 1f)
         {
             int count = to - from + 1;
             if (count < 2) return;
@@ -1388,7 +1390,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 double tx = next.X - prev.X, tz = next.Z - prev.Z, tl = Math.Sqrt(tx * tx + tz * tz);
                 if (tl < 1e-9) { tx = 0; tz = -1; tl = 1; }
                 double distFromStart = arc[k0] + (arc[k1] - arc[k0]) * st.T;
-                double hw = taperStart ? AerialMath.SpanHalfWidth(w, distFromStart) : w * 0.5;
+                double hw = (taperStart ? AerialMath.SpanHalfWidth(w, distFromStart) : w * 0.5) * drawScale;
                 double nx = -tz / tl * hw, nz = tx / tl * hw;
                 int vIdx = verts.Count;
                 verts.Add(new Vector3((float)(px + nx), vy, (float)(pz + nz)));
@@ -1414,7 +1416,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             sig = Gen.HashCombineInt(sig, (int)a.Kind + (AerialSettings.dripLoops ? 16 : 0));
             // per-build style: the span's look (AerialMaterials.SpanLookOf) and BOTH poles' looks (their insulator rows)
             AerialMaterials.LookMats lm = AerialMaterials.SpanMats(a, b);
-            sig = Gen.HashCombineInt(sig, Mathf.RoundToInt(lm.Width * 1000f));
+            sig = Gen.HashCombineInt(sig, Mathf.RoundToInt(lm.Width * lm.DrawScale * 1000f));
             sig = Gen.HashCombineInt(sig, Mathf.RoundToInt((AerialMaterials.AttachZ(a) + 7f * AerialMaterials.AttachZ(b)) * 1000f));
             sig = Gen.HashCombineInt(sig, Gen.HashCombineInt(lm.Look.GetHashCode(), (AerialMaterials.LookOf(a) + "|" + AerialMaterials.LookOf(b)).GetHashCode()));
             if (meshes.TryGetValue(key, out SpanMesh m) && m.sig == sig) return m;
@@ -1456,6 +1458,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         private bool atRest = true;
         /// <summary>The span look's cable width (AerialMaterials.WidthOf; set from the look's mats when the mesh is built).</summary>
         public float Width = AerialMaterials.WireWidth;
+        /// <summary>How much wider than <see cref="Width"/> the ribbon is drawn (the look's softened cable, AerialMaterials.LookMats.DrawScale).</summary>
+        public float DrawScale = 1f;
         public int Verts => verts?.Length ?? 0;
         /// <summary>State read (AerialProbe "styles", proof row M21 dripLoops): the sampled point count of each strand as
         /// built (SpanCurve or SpanCurveDrip), in <see cref="ends"/> order.</summary>
@@ -1463,7 +1467,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
 
         public static SpanMesh Build(CompAerialAnchor a, CompAerialAnchor b, float y, int sig, AerialMaterials.LookMats lm)
         {
-            var m = new SpanMesh { sig = sig, y = y, seed = RM_MapComponent_Aerial.SpanSeed(a, b), mat = lm.Span, look = lm.Look, Width = lm.Width };
+            var m = new SpanMesh { sig = sig, y = y, seed = RM_MapComponent_Aerial.SpanSeed(a, b), mat = lm.Span, look = lm.Look, Width = lm.Width, DrawScale = lm.DrawScale };
             Vector3 ba = a.BasePoint, bb = b.BasePoint;
             double len = Math.Max(0.01, Vector3.Distance(ba, bb));
             m.dir = new P2((bb.x - ba.x) / len, (bb.z - ba.z) / len);
@@ -1472,26 +1476,12 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             // phase 4: per kind (a pipe span: one strand, its own sag, no drip loop)
             AerialLineKind kind = a.Kind;
             float sagK = AerialLineProfiles.SagFor(kind);
-            m.ends = AerialMath.SpanStrands(new P2(ba.x, ba.z), AerialMaterials.InsulatorsFor(a), new P2(bb.x, bb.z), AerialMaterials.InsulatorsFor(b), m.seed, AerialKinds.StrandCap(kind, AerialSettings.maxStrands));
-            double innerA = double.NegativeInfinity, innerB = double.PositiveInfinity;
-            if (m.ends.Count > 1)
+            m.ends = AerialMath.SpanStrands(new P2(ba.x, ba.z), AerialMaterials.InsulatorsFor(a), new P2(bb.x, bb.z), AerialMaterials.InsulatorsFor(b), m.seed, AerialKinds.StrandCap(kind, AerialSettings.maxStrands), lm.Width);
+            List<List<P2>> curves = AerialMath.SpanStrandCurves(m.ends, new P2(ba.x, ba.z), new P2(bb.x, bb.z), sagK, AerialKinds.Drips(kind, AerialSettings.dripLoops), AerialSettings.DripDepth, AerialSettings.DripReach);
+            for (int k = 0; k < m.ends.Count; k++)
             {
-                bool leftToRight = bb.x >= ba.x;
-                foreach (AerialMath.SpanStrand s in m.ends)
-                {
-                    double lo = leftToRight ? s.A.X : s.B.X;
-                    double hi = leftToRight ? s.B.X : s.A.X;
-                    if (lo > innerA) innerA = lo;
-                    if (hi < innerB) innerB = hi;
-                }
-            }
-            foreach (AerialMath.SpanStrand s in m.ends)
-            {
-                List<P2> c = AerialKinds.Drips(kind, AerialSettings.dripLoops)
-                    ? AerialMath.SpanCurveDrip(s.A, s.B, sagK * s.SagMul, AerialSettings.DripDepth, AerialSettings.DripReach)
-                    : (m.ends.Count > 1
-                        ? AerialMath.SpanStrandCurve(s.A, s.B, sagK * s.SagMul, innerA, innerB)
-                        : AerialMath.SpanCurve(s.A, s.B, sagK * s.SagMul));
+                AerialMath.SpanStrand s = m.ends[k];
+                List<P2> c = curves[k];
                 m.strands.Add(c);
                 m.strandSag.Add(Math.Max(0, sagK * s.SagMul) * P2.Dist(s.A, s.B));
                 // sway pins by the projected fraction (drip-loop samples are not uniform in t)
@@ -1578,10 +1568,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             var n = new P2(-dir.Z, dir.X);
             int v = 0;
             LastLean = 0;
+            // The wires of one span swing as one (AerialMath.SpanSwingSag): each strand swinging on its own sag drifted out of
+            // step with its neighbour, and two Futuristic wires 0.19 cell apart closed to 0.12 and merged (selftest_gss_span_raster.py).
+            double swingSag = AerialMath.SpanSwingSag(strandSag);
             for (int si = 0; si < strands.Count; si++)
             {
                 List<P2> s = strands[si];
-                double sag = si < strandSag.Count ? strandSag[si] : 0;
+                double sag = si < strandSag.Count ? swingSag : 0;
                 AerialMath.SwayStrandFrame fr = useDirectionalWind
                     ? AerialMath.IgnitionSpanFrame(ignitionWind, look, double.IsNaN(timeD) ? time : timeD, dir.X, dir.Z, strength, sag, seed, si, midX, midZ)
                     : AerialMath.SwayFrame(look, time, strength > 0 ? wind : 0, strength, sag, seed, si, midX, midZ);
@@ -1608,7 +1601,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     double tx = next.X - prev.X, tz = next.Z - prev.Z, tl = Math.Sqrt(tx * tx + tz * tz);
                     if (tl < 1e-9) { tx = dir.X; tz = dir.Z; tl = 1; }
                     double sHere = cum[i0] + (cum[i1] - cum[i0]) * st.T;
-                    double hw = AerialMath.SpanHalfWidth(Width, Math.Min(sHere, totalLen - sHere));
+                    double hw = AerialMath.SpanHalfWidth(Width, Math.Min(sHere, totalLen - sHere)) * DrawScale;
                     double nx = -tz / tl * hw, nz = tx / tl * hw;
                     verts[v] = new Vector3((float)(px + nx), y, (float)(pz + nz));
                     verts[v + 1] = new Vector3((float)(px - nx), y, (float)(pz - nz));

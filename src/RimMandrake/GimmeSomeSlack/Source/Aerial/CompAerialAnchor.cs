@@ -182,8 +182,12 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         }
 
         /// <summary>How many wires the span between these two anchors carries (the same count SpanMesh draws).</summary>
-        public static int WiresBetween(CompAerialAnchor a, CompAerialAnchor b) =>
-            AerialMath.StrandCount(AerialMaterials.InsulatorsFor(a).Count, AerialMaterials.InsulatorsFor(b).Count, AerialKinds.StrandCap(a.Kind, AerialSettings.maxStrands));
+        public static int WiresBetween(CompAerialAnchor a, CompAerialAnchor b)
+        {
+            Vector3 ba = a.BasePoint, bb = b.BasePoint;
+            return AerialMath.SpanStrands(new P2(ba.x, ba.z), AerialMaterials.InsulatorsFor(a), new P2(bb.x, bb.z), AerialMaterials.InsulatorsFor(b), 0,
+                                          AerialKinds.StrandCap(a.Kind, AerialSettings.maxStrands), AerialMaterials.SpanMats(a, b).Width).Count;
+        }
 
         public static int FactionKey(Thing t) => t.Faction == null ? -1 : t.Faction.loadID;
 
