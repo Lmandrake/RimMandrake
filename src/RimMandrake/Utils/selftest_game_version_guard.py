@@ -3,7 +3,8 @@
 
 One section per promise of the page, named as the promise. Fake installs and fake games (fake_two_games.py); no game,
 no Steam. The MSBuild probe evaluates the real props with fake installs; with no MSBuild that runs it says
-COULD NOT LOOK.
+COULD NOT LOOK. Exit 0 PASS; 1 FAIL; unmeasured_exit.UNMEASURED_RC (75) with the unmeasured phrase when no check failed
+and one or more could not look (UNMEASURED to the runner, the door and the tip check, never a pass).
 """
 import contextlib
 import glob
@@ -21,6 +22,7 @@ sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 import fake_two_games as F  # noqa: E402
 import game_instance as G  # noqa: E402
+import unmeasured_exit as UE  # noqa: E402
 
 FAILS = []
 UNREAD = []   # checks that could not take their reading: printed and counted, never a FAIL and never a silent pass
@@ -1215,9 +1217,19 @@ def main():
             w.close()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    print("%s selftest_game_version_guard: %d failed, %d could not look"
-          % ("FAIL" if FAILS else "PASS", len(FAILS), len(UNREAD)))
-    return 1 if FAILS else 0
+    word, rc = verdict(FAILS, UNREAD)
+    print("%s selftest_game_version_guard: %d failed, %d could not look%s"
+          % (word, len(FAILS), len(UNREAD), (" - " + UE.UNMEASURED_PHRASE) if word == "UNMEASURED" else ""))
+    return rc
+
+
+def verdict(fails, unread):
+    """-> (word, exit status). A FAIL wins; else a check that could not look makes the run UNMEASURED, never a pass: exit
+    0 there read green on SteveDesktop (no net10.0 SDK in the tip check's unit) where Archmagi read the CS1061 break,
+    2026-12-15 (unmeasured_exit.py)."""
+    if fails:
+        return "FAIL", 1
+    return ("UNMEASURED", UE.UNMEASURED_RC) if unread else ("PASS", 0)
 
 
 if __name__ == "__main__":

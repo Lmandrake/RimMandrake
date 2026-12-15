@@ -11,6 +11,8 @@ from unittest.mock import patch
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import nonart_sheet as NA  # noqa: E402
+sys.path.insert(0, str(HERE.parent))
+import unmeasured_exit as UE  # noqa: E402
 import serve_gated as SERVE  # noqa: E402
 
 FAILS = []
@@ -50,8 +52,9 @@ def write_sprite(path: Path) -> None:
 
 def main():
     if not TEMPLATE.is_file() or not (NA.SKILL_ASSETS / "check_sheet.py").is_file():
-        print("SKIP review-sheets skill template or check_sheet.py absent (outside this repo)")
-        return 0
+        print("COULD NOT LOOK: review-sheets skill template or check_sheet.py absent (outside this repo) - %s"
+              % UE.UNMEASURED_PHRASE)
+        return UE.UNMEASURED_RC
     base, dec = fixture()
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)

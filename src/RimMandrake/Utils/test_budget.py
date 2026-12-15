@@ -196,7 +196,9 @@ def _lines(path, rec):
 
 
 def _red(rc):
-    return rc not in (0, None)
+    """A red exit. The could-not-look status (unmeasured_exit.py) took no reading: no red, no catch."""
+    from unmeasured_exit import UNMEASURED_RC
+    return rc not in (0, None, UNMEASURED_RC)
 
 
 def read_door(path, rec):

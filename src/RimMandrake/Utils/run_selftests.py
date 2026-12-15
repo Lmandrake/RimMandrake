@@ -137,10 +137,10 @@ def per_test_timeout(path: Path) -> int:
     m = _TIMEOUT_TAG.search(head)
     return max(PER_TEST_TIMEOUT_S, int(m.group(1))) if m else PER_TEST_TIMEOUT_S
 # The phrase a child prints when it could not run at all (a toolchain this
-# machine lacks, a game that is not up) rather than when something is wrong.
-# It is a convention the children already follow verbatim — grep it before
-# changing this string.
-UNMEASURED_PHRASE = "UNMEASURED, not a pass or a fail"
+# machine lacks, a game that is not up) rather than when something is wrong,
+# and the exit status that says the same to the door and the tip check: one
+# home, unmeasured_exit.py (grep the phrase before changing it).
+from unmeasured_exit import UNMEASURED_PHRASE, could_not_look  # noqa: E402
 _FAIL_WORD = re.compile(r"(?<![A-Za-z0-9_])FAIL")
 SEQUENTIAL_ISOLATED = {"selftest_render.py"}
 # Tests that load the large def dump: each passes alone but several at once (plus the
@@ -586,7 +586,8 @@ def _run_capped(path: Path, timeout: int, cap: int = 0, est: int = 0, env=None):
 # is never a PASS — a check that could not run proved nothing (owner card 2026-10-08).
 #   PASS        exit 0, the unmeasured phrase never printed, no cap kill
 #   FAIL        the test ran to a verdict and the verdict is failure
-#   UNMEASURED  the test printed UNMEASURED_PHRASE (at ANY exit code) and no FAIL line
+#   UNMEASURED  the test printed UNMEASURED_PHRASE (at ANY exit code) and no FAIL line, or
+#               printed it and exited unmeasured_exit.UNMEASURED_RC (FAIL lines or not)
 #   CRASH       no verdict was reached: signal death, memory-cap kill, an
 #               uncaught non-assertion exception, or a harness error/refusal. The
 #               reason is the detail's first line (CRASH_REASONS).
@@ -627,6 +628,10 @@ def classify(rc: int, out: str, rep=None, cap: int = 0) -> tuple[str, str]:
     # failure, so the phrase alone decides.
     # FAIL as a word start, never inside an identifier: a path such as
     # .../NIGHTLY_REDS_FIX_REMAINING_REAL_FAILS/... once turned an UNMEASURED test into FAIL.
+    # The could-not-look exit (unmeasured_exit.py): the child itself says it ran no check to a verdict, so an "ok" line
+    # that names the word FAIL does not turn it red (selftest_game_version_guard.py, 2026-12-15).
+    if could_not_look(rc, out):
+        return "UNMEASURED", "exited with the could-not-look status and printed the unmeasured phrase"
     if UNMEASURED_PHRASE in out and (rc == 0 or not _FAIL_WORD.search(out)):
         # Exit code is NOT consulted: a test that prints the phrase and exits 0 skipped
         # the very check it exists for, so it is not a pass (selftest_deployed_biome_refs.py

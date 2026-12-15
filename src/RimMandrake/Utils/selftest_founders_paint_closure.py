@@ -16,6 +16,7 @@ import glob, json, os, re, sys, xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import game_paths  # noqa: E402
+import unmeasured_exit as UE  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 PAINT = os.path.join(REPO, "infrastructure/state/modlists/ModsConfig.PAINT.RULED_2026-10-20.xml")
@@ -70,8 +71,8 @@ def main():
     try:
         inside, outside = load()
     except (OSError, TypeError) as e:
-        print("SKIP  def dump unreadable (%s)" % e)
-        return 0
+        print("COULD NOT LOOK: def dump unreadable (%s) - %s" % (e, UE.UNMEASURED_PHRASE))
+        return UE.UNMEASURED_RC
     if "Human" not in inside or len(outside) < 1000:
         print("FAIL  instrument blind: inside=%d outside=%d" % (len(inside), len(outside)))
         return 1

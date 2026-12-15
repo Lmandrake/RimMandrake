@@ -87,6 +87,13 @@ eq(C(1, UNMEASURED_PHRASE + "\nFAILED 2")[0], "FAIL", "rc 1 + phrase + FAIL text
 eq(C(2, "/clones/NIGHTLY_REDS_FIX_REMAINING_REAL_FAILS/x.dll absent\n" + UNMEASURED_PHRASE)[0], "UNMEASURED",
    "rc 2 + phrase + FAIL only inside a path identifier is UNMEASURED")
 eq(C(0, UNMEASURED_PHRASE + "\nFAIL x")[0], "UNMEASURED", "rc 0 + phrase is UNMEASURED whatever else printed")
+# The could-not-look exit (unmeasured_exit.py): the child says it took no reading, and an "ok" line that names the word
+# FAIL does not turn it red (selftest_game_version_guard.py prints such a line). The status alone is not enough.
+import unmeasured_exit as UE
+eq(C(UE.UNMEASURED_RC, "ok   a wrong answer stays a FAIL\nCOULD NOT LOOK x: no SDK\n" + UNMEASURED_PHRASE)[0],
+   "UNMEASURED", "the could-not-look exit with the phrase is UNMEASURED, whatever else printed")
+eq(C(UE.UNMEASURED_RC, "Traceback (most recent call last):\n  File x\nAssertionError: no")[0], "FAIL",
+   "the could-not-look exit with no phrase is not laundered")
 eq(C(1, "Traceback (most recent call last):\n  File x\nAssertionError: no")[0], "FAIL", "AssertionError is FAIL")
 eq(C(1, "Traceback (most recent call last):\n  File x\nmodule.SomeError: no")[0], "CRASH", "other exception is CRASH")
 eq(C(134, UNMEASURED_PHRASE, {"rc": -6})[0], "CRASH", "a SIGABRT the wrapper reports as 134 is CRASH, never UNMEASURED")

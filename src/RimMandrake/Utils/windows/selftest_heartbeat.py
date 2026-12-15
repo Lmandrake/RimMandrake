@@ -4,10 +4,13 @@ Todoist (Invoke-RestMethod is stubbed and records every call), and the same stub
 import shutil, subprocess, sys, tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import unmeasured_exit as UE  # noqa: E402
+
 PS = shutil.which("powershell.exe")
 if not PS:
-    print("selftest_heartbeat SKIP (no powershell.exe)")
-    sys.exit(0)
+    print("selftest_heartbeat COULD NOT LOOK (no powershell.exe) - %s" % UE.UNMEASURED_PHRASE)
+    sys.exit(UE.UNMEASURED_RC)
 HB = subprocess.check_output(["wslpath", "-w", str(Path(__file__).resolve().parent / "heartbeat.ps1")], text=True).strip()
 d = Path(tempfile.mkdtemp(dir="/mnt/d/ClaudeWork"))
 dw = subprocess.check_output(["wslpath", "-w", str(d)], text=True).strip()

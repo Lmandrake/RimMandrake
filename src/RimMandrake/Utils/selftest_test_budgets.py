@@ -811,6 +811,66 @@ def t_tip_check_moves_the_pointer_on_green():
     ok(r1["moved"] and r1["ran"] == ["check_a.py"], "nothing fits: one check still runs alone: %s" % r1["ran"])
 
 
+BLIND_BODY = ("v = open('a.txt').read().strip()\n"
+              "if v == 'blind':\n"
+              "    print('ok   a wrong answer stays a FAIL')\n"
+              "    print('COULD NOT LOOK the probe: no SDK - %s')\n"
+              "    sys.exit(%d)\n")
+
+
+def t_a_check_that_could_not_look_is_unmeasured_at_the_door():
+    """tip_check_holds_the_pointer_on_a_check_that_could_not_look, the door's half: a check that prints the unmeasured
+    phrase and exits the could-not-look status reads UNMEASURED at the door and the nightly door, never a red and never
+    green; the same status without the phrase is still a red."""
+    import unmeasured_exit as UE
+    fresh_root()
+    tree = os.path.join(TMP, "blind_door")
+    os.makedirs(tree, exist_ok=True)
+    write(os.path.join(tree, "a.txt"), "blind\n")
+    blind = check_script(tree, "blind.py", BLIND_BODY % (UE.UNMEASURED_PHRASE, UE.UNMEASURED_RC))
+    bare = check_script(tree, "bare.py", "print('no phrase'); sys.exit(%d)" % UE.UNMEASURED_RC)
+    for nightly in (False, True):
+        um, refused = set(), None
+        try:
+            _, out = quiet(P._run_tree_checks, tree, {"checks": [blind]}, nightly=nightly, unmeasured=um)
+        except P.Refuse as e:
+            refused, out = e, str(e)
+        ok(refused is None and um == {"blind.py"} and "could not look" in out,
+           "a check that could not look reads UNMEASURED, not refused (nightly=%s): refused=%r unmeasured=%s %s"
+           % (nightly, refused, sorted(um), out[-300:]))
+    try:
+        quiet(P._run_tree_checks, tree, {"checks": [bare]}, unmeasured=set())
+        refused = False
+    except P.Refuse:
+        refused = True
+    ok(refused, "the could-not-look status without the unmeasured phrase is still a red")
+    ok(TB._red(1) and not TB._red(0) and not TB._red(None) and not TB._red(UE.UNMEASURED_RC),
+       "the budget record counts the could-not-look status as no red")
+
+
+def t_tip_check_holds_the_pointer_on_a_check_that_could_not_look():
+    """tip_check_holds_the_pointer_on_a_check_that_could_not_look: a check of the pass that could not look reads
+    unmeasured; the pointer stays, no alarm, no ticket; once the check looks and reads green, the pointer moves."""
+    import unmeasured_exit as UE
+    fresh_root()
+    _, clone = tip_fixture()
+    write(os.path.join(clone, "check_a.py"),
+          "import sys\n" + BLIND_BODY % (UE.UNMEASURED_PHRASE, UE.UNMEASURED_RC) + CHECK_BODY + "\n")
+    git(clone, "commit", "-qam", "a check that can say it could not look"), git(clone, "push", "-q", "origin", "main")
+    first = git(clone, "rev-parse", "HEAD")
+    VP.write(first, ROOT)
+    land(clone, "blind", "a change the check cannot look at")
+    alarms, tickets = [], []
+    r1, out = run_tip(clone, alarms, tickets)
+    ok(not r1["moved"] and VP.sha(ROOT) == first and r1["unmeasured"] == ["check_a.py"] and not r1["green"]
+       and not r1["new_reds"] and not r1["red_on_main"] and not alarms and not tickets,
+       "a check that could not look holds the pointer with no red: %s %s" % (r1, out[-400:]))
+    tip = land(clone, "good", "the check can look again")
+    r2, out = run_tip(clone, alarms, tickets)
+    ok(VP.sha(ROOT) == tip and not alarms and not tickets,
+       "once the check looks and reads green the pointer moves: %s %s" % (r2, out[-400:]))
+
+
 def t_tip_check_resumes_pinned_pass():
     fresh_root()
     _, clone = tip_fixture()
@@ -3825,7 +3885,8 @@ def main():
              t_door_keeps_its_budget_when_the_pointer_is_stale, t_door_counts_from_the_publish_start,
              t_fit_uses_the_checks_free_now, t_a_budgeted_check_starts_only_if_it_can_finish, t_tip_check_fits_its_budget,
              t_nightly_fits_on_the_check_line,
-             t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_tip_check_red_holds_the_pointer, t_tip_check_reopens_a_closed_fix_ticket, t_tip_check_does_not_reopen_for_stale_tip, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
+             t_guard_requires_current_runner_and_successful_reading, t_one_setting_restores_today, t_tip_check_moves_the_pointer_on_green, t_a_check_that_could_not_look_is_unmeasured_at_the_door,
+             t_tip_check_holds_the_pointer_on_a_check_that_could_not_look, t_tip_check_red_holds_the_pointer, t_tip_check_reopens_a_closed_fix_ticket, t_tip_check_does_not_reopen_for_stale_tip, t_tip_check_runs_under_the_door_bypass, t_tip_check_clears_its_alarm_on_green,
              t_verifiers_do_not_overlap_on_shared_lock, t_verifier_caps_its_worker_pool,
              t_tip_check_carries_green_checks_while_red_holds_pointer,
              t_tip_check_moves_the_pointer_to_the_commit_before_a_break, t_tip_check_rescues_a_held_pointer_at_once,

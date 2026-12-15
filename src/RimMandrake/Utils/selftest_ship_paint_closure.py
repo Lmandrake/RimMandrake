@@ -14,6 +14,7 @@ import json, os, sys, xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import game_paths, ship_remap  # noqa: E402
+import unmeasured_exit as UE  # noqa: E402
 
 REPO = ship_remap.REPO
 PAINT = os.path.join(REPO, "infrastructure/state/modlists/ModsConfig.PAINT.RULED_2026-10-20.xml")
@@ -47,8 +48,8 @@ def main():
     try:
         names, ids = closure()
     except (OSError, AttributeError, TypeError) as e:
-        print("SKIP  def dump unreadable (%s)" % e)
-        return 0
+        print("COULD NOT LOOK: def dump unreadable (%s) - %s" % (e, UE.UNMEASURED_PHRASE))
+        return UE.UNMEASURED_RC
     fails = []
     if "Human" not in names or "Substructure" not in names:
         print("FAIL  instrument blind: closure lacks Human/Substructure (%d defs)" % len(names))

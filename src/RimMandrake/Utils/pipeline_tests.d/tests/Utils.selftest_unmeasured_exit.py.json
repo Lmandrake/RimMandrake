@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_unmeasured_exit.py",
+  "seconds": 70,
+  "inputs": [
+    "src/RimMandrake/Utils/unmeasured_exit.py",
+    "src/RimMandrake/Utils/selftest_game_version_guard.py",
+    "src/RimMandrake/Utils/run_selftests.py"
+  ],
+  "_why": "a check that could not look reads UNMEASURED, never a pass (RIMMANDRAKE_A_SELFTEST_THAT_COULD_NOT_LOOK_READS_UNMEASURED)"
+}

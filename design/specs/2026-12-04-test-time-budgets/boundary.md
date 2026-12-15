@@ -174,6 +174,18 @@ A check holds a place inside a budget by its record: real catches per second of 
   is reopened first, `rimflow live --result broken`, because a note on a done item reaches no worker), and offers the
   revert: the commits of the range that touch the check or its inputs, as one `git revert --no-edit <sha>...` line in
   the alarm, the ticket and the reading; the alarm's text says why the red was not ejected.
+- **tip_check_holds_the_pointer_on_a_check_that_could_not_look.** A check that could not take its reading prints the
+  unmeasured phrase and exits `unmeasured_exit.UNMEASURED_RC` (75); both halves are needed, and the one decider is
+  `unmeasured_exit.could_not_look`. The door and the nightly door read it UNMEASURED, not refused; the selftest runner
+  reads it UNMEASURED; the budget record counts it as no red. In the tip check it is never done and never red: the pointer
+  stays, with no alarm and no ticket. A pass whose only open checks could not look is finished, so the next run takes the
+  newest tip, and the pointer moves only when each such check reads. Danger: exit 0 after COULD NOT LOOK read green on
+  SteveDesktop at `0cea7c3b9cb2` and `5d2167e2c818`, where Archmagi read the CS1061 break of the companion
+  (`selftest_game_version_guard.py`, `design/specs/2026-12-15-tip-check-on-stevedesktop/trial.md`). On Archmagi, in a
+  transient unit with the tip check's PATH, that check read `0 could not look` on 2026-12-15, so it holds no pointer
+  there. Tests: `selftest_test_budgets.py` (`t_a_check_that_could_not_look_is_unmeasured_at_the_door`,
+  `t_tip_check_holds_the_pointer_on_a_check_that_could_not_look`), `selftest_unmeasured_exit.py`,
+  `selftest_run_selftests.py`.
 - **tip_check_confirms_every_red_of_a_pass.** A run confirms each red of its pass alone in the same run, with no
   deadline (each confirmation is bounded by `CHECK_CAP_S`, as a check alone is), and settles each: red on main, no
   break, or a new red. Cause: a confirmation bound by the deadline declared one new red per run; three reds on one tip

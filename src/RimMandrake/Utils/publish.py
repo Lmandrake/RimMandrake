@@ -3443,7 +3443,8 @@ def nightly_door_checks(top, only=None, deadline=None, results=None, estimate=No
             DT._STACK.remove(rec)
         if results is not None:
             for c in rec["checks"]:
-                results[c["test"]] = ("PASS" if c["rc"] == 0 else "FAIL", c["s"])
+                results[c["test"]] = ("PASS" if c["rc"] == 0 else "UNMEASURED" if c["test"] in unmeasured and
+                                      c["rc"] is not None else "FAIL", c["s"])
     return 0, None
 
 
@@ -3625,14 +3626,24 @@ def _run_tree_checks(top, cfg, what="tree check", base=None, committed=False, ch
         if rec is not None:
             _door_timing().note(deferred=sorted(set(rec.get("deferred", ())) | deferred))
     slow = [(c["test"], o) for c, rc, o, _t in res if rc is None and c["test"] not in deferred]
+    # a check that said it could not look (unmeasured_exit.py) is UNMEASURED: no red, and the tip check holds its
+    # pointer on it (tip_check_holds_the_pointer_on_a_check_that_could_not_look)
+    from unmeasured_exit import could_not_look
+    blind = {c["test"]: o for c, rc, o, _t in res if could_not_look(rc, o)}
     if unmeasured is not None:
         unmeasured.update(t for t, _ in slow)
         unmeasured.update(deferred)
+        unmeasured.update(blind)
+    for t, o in sorted(blind.items()):
+        said = [ln.strip() for ln in o.splitlines() if "COULD NOT LOOK" in ln or "UNMEASURED" in ln][:2]
+        print("WARNING: %s %s could not look: UNMEASURED, not refused (%s)" % (what, t, "; ".join(said)[:300]))
     for c, _rc, o, _t in res:   # a shadow check is shown, never refused
         if c.get("shadow") and not nightly:
             print("shadow %s %s: %s" % (what, c["test"], (o.strip().splitlines() or ["(no output)"])[-1]))
     red, form_cand, form_count = [], [], 0
     for c, rc, output, _ in res:
+        if c["test"] in blind:
+            continue
         if nightly:
             if rc != 0:
                 red.append((c, output, rc))

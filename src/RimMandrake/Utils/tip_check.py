@@ -7,7 +7,7 @@ Page: design/specs/2026-12-04-test-time-budgets/boundary.md (tip_check_moves_the
 tip_check_red_holds_the_pointer, tip_check_does_not_reopen_for_stale_tip, tip_check_starts_the_pointer,
 tip_check_fits_its_budget, tip_check_drains_a_large_cut_set_in_budget,
 tip_check_moves_the_pointer_to_the_commit_before_a_break, tip_check_discards_a_fallback_without_held_reds,
-tip_check_rescues_a_held_pointer_at_once,
+tip_check_rescues_a_held_pointer_at_once, tip_check_holds_the_pointer_on_a_check_that_could_not_look,
 tip_check_confirms_every_red_of_a_pass, tip_check_holds_no_pointer_for_a_red_with_no_break,
 tip_check_reads_a_landed_fix_first, tip_check_ejects_a_break, tip_check_ejects_only_a_clean_green_revert,
 tip_check_never_reverts_its_own_revert, tip_check_ejects_a_commit_once_a_day; the ejection's parts are in tip_eject.py).
@@ -54,6 +54,7 @@ import publish as P                # noqa: E402
 import test_budget as TB           # noqa: E402
 import tip_eject as TE             # noqa: E402
 import verified_pointer as VP      # noqa: E402
+import unmeasured_exit as UE       # noqa: E402
 
 STATE_REL = "tip-check"
 TIP_LANE = P.CHECKTREE_PREFIX + "tip"
@@ -1084,6 +1085,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         first = [t for t in todo if t in set(changed or ())]
         retry = set(state.get("deadline_cut", ())) & set(todo)
         timings, pending = [], {}
+        blind = set()       # checks that said they could not look (unmeasured_exit.py): never done, never red
 
         def mark_green(t):
             done.add(t)
@@ -1113,6 +1115,7 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
             # Only checks that started and timed out at the deadline (present in door_timing with rc=None) join
             # deadline_cut; checks deferred before starting never join it (tip_check_drains_a_large_cut_set_in_budget).
             started_cut = {c["test"] for c in batch_tm if c.get("rc") is None} & unmeasured
+            blind.update({c["test"] for c in batch_tm if c.get("rc") == UE.UNMEASURED_RC} & unmeasured)
             if alone:
                 retry.difference_update(kept)
             else:
@@ -1218,8 +1221,10 @@ def _pass(top, root, state, state_path, reading, deadline, fetch, say, alarm_fn,
         reading["pointer"] = tip
         state.update(finished=True, green_at=[], base=tip)
         return
-    if all(t in done for t in rows):
-        state.update(finished=True)          # a finished pass with a new red: the next run takes the newest tip
+    if all(t in done or t in blind for t in rows):
+        # a finished pass with a new red, or with checks that could not look: the next run takes the newest tip; the
+        # pointer waits for a reading of each (tip_check_holds_the_pointer_on_a_check_that_could_not_look)
+        state.update(finished=True)
     held = sorted(t for t in (state.get("new_reds") or {})
                   if ((state.get("ejected") or {}).get(t) or {}).get("tip") != tip)     # an ejected red: its revert
     if pointer and held and (state.get("fallback") or {}).get("key") != [base, held]:      # moves the pointer next
