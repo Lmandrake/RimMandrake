@@ -680,15 +680,19 @@ def t_companion_probe_uses_a_net10_sdk(tmp):
     for path in (shared, separate):
         _write(path, "")
     runs = []
+    real_run = subprocess.run
 
     def run(args, **kwargs):
-        sdk = "10.0.404" if args[0] == separate else "8.0.428"
-        if args[1] == "--list-sdks":
+        cmd = args[0] if isinstance(args, (list, tuple)) and args else None
+        if cmd not in (shared, separate) and os.path.basename(str(cmd or "")).lower() not in ("dotnet", "dotnet.exe"):
+            return real_run(args, **kwargs)
+        sdk = "10.0.404" if cmd == separate else "8.0.428"
+        if len(args) > 1 and args[1] == "--list-sdks":
             return subprocess.CompletedProcess(args, 0, sdk + " [/sdk]\n", "")
-        if args[1] == "--version":
+        if len(args) > 1 and args[1] == "--version":
             return subprocess.CompletedProcess(args, 0, sdk + "\n", "")
-        runs.append(args[0])
-        rc = 0 if args[0] == separate else 1
+        runs.append(cmd)
+        rc = 0 if cmd == separate else 1
         return subprocess.CompletedProcess(args, rc, "", "NETSDK1045" if rc else "")
 
     with patch.dict(os.environ, RM_DOTNET10=separate), patch.object(shutil, "which", return_value=shared), \
@@ -697,6 +701,10 @@ def t_companion_probe_uses_a_net10_sdk(tmp):
         with patch.dict(t_companion_probes_report_only_measured_values.__globals__, FAILS=[], UNREAD=[]):
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 t_companion_probes_report_only_measured_values(tmp)
+        non_dotnet = subprocess.run([sys.executable, "-c", "print('ok')"], capture_output=True, text=True, timeout=10)
+        check(non_dotnet.returncode == 0 and non_dotnet.stdout.strip() == "ok",
+              "non-dotnet subprocess calls (such as rmpaths agent_storage.py) pass through the dotnet mock (rc %s: %s)" %
+              (non_dotnet.returncode, (non_dotnet.stdout + non_dotnet.stderr).strip()))
         check(runs == [separate] and "FAIL" not in out.getvalue(),
               "the net10.0 probe fixture uses RM_DOTNET10 even with SDK 8 on PATH (%r: %s)" %
               (runs, out.getvalue().strip()))
