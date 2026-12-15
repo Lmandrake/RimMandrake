@@ -161,6 +161,7 @@ def read_trial(s, rd):
                 rd.map_field("%s.material" % r, "smokeMaterial", _geo(r)["hearth"])
             for r in VENT:
                 rd.map_field("%s.vent_port" % r, "portShare", _geo(r)["vent"])
+            rd.read("E.bank_applied", "E_bank", S.comp("RM_CompAirFixture", "applied"))
             for r in BANKED + ("C",):
                 rd.map_field("%s.outside" % r, "smokeHead", _geo(r)["outside"])
             rd.map_field("I.t1.near", "smokeHead", _geo("I")["inside"])
@@ -195,8 +196,8 @@ def decide(readings):
     # denser air); I and J need their bank to stand. Repair 2026-12-15: "cleaner than each bank" was stronger than any row
     # needs, and a campfire at 0.95 per step vents 0.477 against a lone bank's 0.380 (sitting of 2026-12-14).
     R.staged("staged_outside", "the outside banks stand before E, I and J, and C's outside is cleaner than E's",
-             lambda e, i, j, c: e > 0 and i > 0 and j > 0 and c < e, "E.outside", "I.outside", "J.outside",
-             "C.outside")
+             lambda applied, e, i, j, c: applied is True and e > 0 and i > 0 and j > 0 and c < e,
+             "E.bank_applied", "E.outside", "I.outside", "J.outside", "C.outside")
     R.staged("staged_dirtier", "the tar room with its door alone is smokier than the campfire room with its door (dirtier)",
              lambda f, c: f > c, "F.t2.head", "C.t2.head")
     R.check("clean_room_clear", "the clean shut room J stays clear at head height and reads no breathing hazard at its door",
@@ -237,7 +238,7 @@ def _good():
         g["%s.roof" % r] = True
     g.update({"C.fuel": 30.0, "E.fuel": 30.0, "D.fuel": 30.0, "F.material": 1, "G.material": 1, "H.material": 1,
               "G.vent_port": 0.5, "H.vent_port": 0.4, "E.outside": 0.8, "I.outside": 0.8, "J.outside": 0.8,
-              "C.outside": 0.0, "I.t1.near": 0.5, "I.t1.far": 0.2, "I.t1.near_hazard": 0.3, "J.t2.near": 0.0,
+              "E.bank_applied": True, "C.outside": 0.0, "I.t1.near": 0.5, "I.t1.far": 0.2, "I.t1.near_hazard": 0.3, "J.t2.near": 0.0,
               "J.t2.near_hazard": 0.0})
     return g
 

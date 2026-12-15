@@ -67,11 +67,17 @@ th, _ = sc_shelter._stage()
 walls = {tuple(v["at"]) for k, v in th.items() if k.startswith("w_")}
 for r in ("F", "G", "H"):
     g = sc_shelter._geo(r)
-    cells = [tuple(g["hearth"])] + [tuple(c) for c in th.get(r + "_tar_more", {}).get("at", [])]
+    hearth = th.get(r + "_hearth", {})
+    extra = th.get(r + "_tar_more", {})
+    tar_def = "RM_IgnitionFixture_TarSmoke"
+    primary = hearth.get("thing") == tar_def and hearth.get("at") == g["hearth"]
+    cells = [hearth["at"]] if primary else []
+    if extra.get("thing") == tar_def:
+        cells.extend(extra["at"])
     inside = all(g["bx"] < x < g["bx"] + 6 and g["wz"] < z < g["wz"] + 6 for x, z in cells)
     clear = not ({tuple(g["inside"]), tuple(g["centre"]), tuple(g["vent"]), tuple(g["door"])} & set(cells)) and not (walls & set(cells))
-    say(len(set(cells)) == sc_shelter.TAR_SOURCES and inside and clear,
-        "room %s burns %d tar fixtures on free interior cells %s" % (r, len(set(cells)), cells))
+    say(primary and len(cells) == len(set(cells)) == sc_shelter.TAR_SOURCES and inside and clear,
+        "room %s burns %d tar fixtures on free interior cells %s" % (r, len(cells), cells))
 
 
 def staged_outside(readings):
@@ -82,7 +88,10 @@ def staged_outside(readings):
 good = sc_shelter._good()
 seen = dict(good, **{"E.outside": 0.882, "I.outside": 0.380, "J.outside": 0.380, "C.outside": 0.477})
 v = staged_outside(seen)
-say(v != "INVALID", "staged_outside on the reading of 2026-12-14 (E 0.882, I 0.380, J 0.380, C 0.477) stands (got %s)" % v)
+say(v == "PASS", "staged_outside on the reading of 2026-12-14 (E 0.882, I 0.380, J 0.380, C 0.477) stands (got %s)" % v)
+# E's own campfire can leave smoke outside even when the bank never registered.
+v = staged_outside(dict(seen, **{"E.outside": 0.50, "E.bank_applied": False}))
+say(v == "INVALID", "an inactive E bank with vented campfire smoke reads INVALID (got %s)" % v)
 v = staged_outside(dict(seen, **{"E.outside": 0.0}))
 say(v == "INVALID", "planted fault: no bank before E reads INVALID (got %s)" % v)
 v = staged_outside(dict(seen, **{"C.outside": 0.9}))

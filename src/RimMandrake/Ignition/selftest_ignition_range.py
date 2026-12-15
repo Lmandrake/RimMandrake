@@ -145,6 +145,18 @@ class RangeTests(unittest.TestCase):
                                  session.static_calls)
                 self.assertEqual(1, state["undestroyables_cleared"])
 
+    def test_cold_bay_loads_only_its_scenario_and_members(self):
+        # An import failure outside the bay's fingerprint must not abort its visit.
+        import importlib.util
+        from unittest.mock import patch
+
+        spec = importlib.util.spec_from_file_location("cold_adapter", adapter.__file__)
+        cold = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cold)
+        with patch.object(cold, "_load", wraps=cold._load) as load:
+            cold.bay_size("dn_ash_storm")
+        self.assertEqual({call.args[0] for call in load.call_args_list}, {"dn_ash_storm", "sc_ash_storm"})
+
     def test_each_bay_fingerprint_reads_only_its_own_scenes(self):
         # one module for every bay restaged all 13 when any one scene changed (2026-12-15); a bay reads its own files only
         import scene

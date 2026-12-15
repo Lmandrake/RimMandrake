@@ -328,6 +328,16 @@ class Record(unittest.TestCase):
         self.assertEqual((rec['state'], rec['sources']), (S.GREEN, ['src/RimMandrake/Example/live_one.py']))
         self.write(rec)
         self.assertEqual(no_run(), S.GREEN)
+        # A bridge range change can invalidate the same scene on the next visit.
+        pen = os.path.join(self.root, S.TOOL_DIR, 'JawaBenchPenTools.cs')
+        with open(pen, 'rb') as fh:
+            original = fh.read()
+        with open(pen, 'wb') as fh:
+            fh.write(original.replace(b'ticks > 600000', b'ticks > 599999'))
+        self.assertEqual(no_run(), S.STALE)
+        with open(pen, 'wb') as fh:
+            fh.write(original)
+        self.assertEqual(no_run(), S.GREEN)
         with open(self.scene, 'a') as fh:
             fh.write("    p.call('jawa/pen_pin', pawns='a', ticks=2000000)\n")
         self.assertEqual(no_run(), S.STALE)

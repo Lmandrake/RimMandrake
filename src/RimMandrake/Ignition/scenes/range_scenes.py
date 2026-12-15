@@ -1,4 +1,5 @@
 """The production Ignition scenes on the shared saved range."""
+from collections.abc import Mapping
 from contextlib import contextmanager
 import json
 from pathlib import Path
@@ -30,51 +31,26 @@ def _load(name):
     return importlib.import_module(name)
 
 
-class _ByName(dict):
-    """{key: module}, each module imported on first use by its name (see SCENARIO_NAMES)."""
+class _ByName(Mapping):
+    """Scene ids match module names. Import only the requested bay's dependencies."""
 
     def __init__(self, names, key):
-        super().__init__()
-        self._names, self._key, self._full = names, key, False
+        self._names = names
+        self._key = key
 
-    def _fill(self):
-        if not self._full:
-            for name in self._names:
-                module = _load(name)
-                dict.__setitem__(self, getattr(module, self._key), module)
-            self._full = True
-
-    def __getitem__(self, k):
-        self._fill()
-        return dict.__getitem__(self, k)
+    def __getitem__(self, name):
+        if name not in self._names:
+            raise KeyError(name)
+        module = _load(name)
+        if getattr(module, self._key) != name:
+            raise RangeFault(f"{name} declares a different {self._key}")
+        return module
 
     def __iter__(self):
-        self._fill()
-        return dict.__iter__(self)
+        return iter(self._names)
 
     def __len__(self):
-        self._fill()
-        return dict.__len__(self)
-
-    def __contains__(self, k):
-        self._fill()
-        return dict.__contains__(self, k)
-
-    def get(self, k, default=None):
-        self._fill()
-        return dict.get(self, k, default)
-
-    def keys(self):
-        self._fill()
-        return dict.keys(self)
-
-    def values(self):
-        self._fill()
-        return dict.values(self)
-
-    def items(self):
-        self._fill()
-        return dict.items(self)
+        return len(self._names)
 
 
 SCENARIOS = _ByName(SCENARIO_NAMES, "SCENARIO")

@@ -273,8 +273,11 @@ def check_provision_clears_green_room_hazards_outside_colonists():
             return "green room clear chunks overlap"
         covered |= cells
     # Every cell outside the colonists' keep box must be cleared so no Ancient Danger remains.
-    if (5, 5) not in covered or (115, 115) not in covered:
-        return "green room clear left map corners uncleared"
+    keep = {(x, z) for x in range(58, 64 + stage_map.MEAL_STACKS + 2) for z in range(58, 65)}
+    expected = {(x, z) for x in range(120) for z in range(120)} - keep
+    if covered != expected:
+        return "green room clear missed %d cells and cleared %d extra cells" % (
+            len(expected - covered), len(covered - expected))
     if not any(t == "jawa/set_fog" and a.get("action") == "unfogAll" for t, a in c.calls):
         return "provision did not unfog the green room"
     return None
