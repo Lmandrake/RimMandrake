@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-15-1054-7e97c986",
+ "record_path": "conversations/2026-11-15-1054-7e97c986.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T16:34:58-0800",
+   "seconds": 899.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "ce375a2c6cf98b733db16e3226b2cbb0b31cd4f8c5c0338061414df1f1046088",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Rewriting the two log helpers to use a sentinel line. If the mark isn't among the newest lines, because logging stopped at Verse.Log's cap or the window overflowed, the row reads UNMEASURED.\",\n      \"line\": 612\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Venom chain PASSes 3/3 with the harness fixed. Committing that fix and posting the item note.\",\n      \"line\": 396\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"My experiment colonist (bleeding from the earlier bite) went down mid-row and tripped the safety latch, so the rerun read RESTART. Clearing my test pawns and rerunning the venom chain alone.\",\n      \"line\": 382\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The canary line was seen and matched, so the window can see [measured]. Committing the harness fix, then setting up `sc_walk` on the full list.\",\n      \"line\": 549\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 90,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands in-game acceptance\",\n    \"Test harness repairs\",\n    \"Black rain fire suppression\",\n    \"Full-list save and reload\",\n    \"Evidence and defect reporting\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The only Lukas turn is explicitly a program-generated brief for a detached helper.\",\n    \"line\": 14\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Both rite rows PASS. But a zero-line window is exactly what a blind instrument would report, so here's a canary: mark, log one line containing \\\"fire rite\\\", and read the window back.\",\n      \"line\": 542\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Every one of the 39 checks has a row: 34 PASS, 1 FAIL, 4 UNMEASURED [measured from `rows.jsonl`]. Writing the SUMMARY.\",\n      \"line\": 680\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Identical image, so the game didn't overwrite same-named screenshots, and the save above went out unviewed. Re-shooting under new names to see what's actually in it.\",\n      \"line\": 646\n    }\n  ],\n  \"project_state\": \"Pyrelands 0.1.0 completed its first live acceptance visit with 34 checks passing, one black-rain defect and four unmeasured checks blocking advancement; harness fixes, findings and a labelled full-list walk save were published.\"\n}",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "accfc37b14591c6d1024ad4a5f197ffda4bb9d5e5695e6b5cb4fe3a6f2096e42",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Rewriting the two log helpers to use a sentinel line. If the mark isn't among the newest lines, because logging stopped at Verse.Log's cap or the window overflowed, the row reads UNMEASURED.",
+    "line": 612
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Venom chain PASSes 3/3 with the harness fixed. Committing that fix and posting the item note.",
+    "line": 396
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "My experiment colonist (bleeding from the earlier bite) went down mid-row and tripped the safety latch, so the rerun read RESTART. Clearing my test pawns and rerunning the venom chain alone.",
+    "line": 382
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The canary line was seen and matched, so the window can see [measured]. Committing the harness fix, then setting up `sc_walk` on the full list.",
+    "line": 549
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 90,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands in-game acceptance",
+   "Test harness repairs",
+   "Black rain fire suppression",
+   "Full-list save and reload",
+   "Evidence and defect reporting"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The only Lukas turn is explicitly a program-generated brief for a detached helper.",
+   "line": 14
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both rite rows PASS. But a zero-line window is exactly what a blind instrument would report, so here's a canary: mark, log one line containing \"fire rite\", and read the window back.",
+    "line": 542
+   },
+   {
+    "who": "agent",
+    "text": "Every one of the 39 checks has a row: 34 PASS, 1 FAIL, 4 UNMEASURED [measured from `rows.jsonl`]. Writing the SUMMARY.",
+    "line": 680
+   },
+   {
+    "who": "agent",
+    "text": "Identical image, so the game didn't overwrite same-named screenshots, and the save above went out unviewed. Re-shooting under new names to see what's actually in it.",
+    "line": 646
+   }
+  ],
+  "project_state": "Pyrelands 0.1.0 completed its first live acceptance visit with 34 checks passing, one black-rain defect and four unmeasured checks blocking advancement; harness fixes, findings and a labelled full-list walk save were published."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T16:34:58-0800",
+ "seconds": 899.8,
+ "state": "good"
+}
