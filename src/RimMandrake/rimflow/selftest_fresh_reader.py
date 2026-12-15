@@ -56,7 +56,7 @@ def t_existing_reader_checks_still_work():
     from unittest.mock import patch
     assert it["effect"].startswith("cmd:"), it["effect"]
     words = shlex.split(it["effect"][len("cmd:"):])
-    assert words[1:3] == ["src/RimMandrake/rimflow/fresh_reader.py", "holds"], words
+    assert words[:3] == ["python3", "src/RimMandrake/rimflow/fresh_reader.py", "holds"], words
     # Exercise both routes without consulting this checkout's live sealed-read store.
     for sealed in (False, True):
         seen = []
