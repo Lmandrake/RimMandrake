@@ -28,20 +28,19 @@ def world(d):
     """A 1.7 game, a Workshop of three mods (one lost 1.7, one measured working, one declaring it), and two lists."""
     ws = os.path.join(d, "steamapps", "workshop", "content", "294100")
     _write(os.path.join(d, "steamapps", "workshop", "appworkshop_294100.acf"), "x")
-    game = os.path.join(d, "game")
+    game = os.path.join(d, "steamapps", "common", "RimWorld")
     _write(os.path.join(game, "Version.txt"), "1.7.5028 rev893\n")
-    for wsid, pid, vers in (("1", "a.lost", "1.6"), ("2", "a.fine", "1.7"), ("3", "a.measured", "1.6")):
+    for wsid, pid, vers in (("1", "a.lost", "1.6"), ("2", "ray1203.simplecamerasetting", "1.7"), ("3", "a.measured", "1.6")):
         _write(os.path.join(ws, wsid, "About", "About.xml"), "<ModMetaData><packageId>%s</packageId><supportedVersions>"
                "<li>%s</li></supportedVersions></ModMetaData>" % (pid, vers))
     wide, small = os.path.join(d, "FULL.xml"), os.path.join(d, "small.xml")
-    for p, ids in ((wide, ("a.fine", "a.lost", "a.measured")), (small, ("a.fine", "a.measured"))):
+    for p, ids in ((wide, ("ray1203.simplecamerasetting", "a.lost", "a.measured")), (small, ("ray1203.simplecamerasetting", "a.measured"))):
         _write(p, "<ModsConfigData><version>1.6.4871 rev590</version><activeMods>%s</activeMods></ModsConfigData>"
                % "".join("<li>%s</li>" % i for i in ids))
     return ws, game, wide, small
 
 
-def t_the_decider(GV, d):
-    ws, game, wide, small = world(d)
+def t_the_decider(GV, ws, game, wide, small, d):
     why = GV.list_refusal(wide, "ArchBig", game, workshop=ws)
     check(bool(why) and "a.lost" in why and "a.measured" not in why and "1.7" in why and "--despite-lost" in why,
           "a list that loads a Workshop mod that lost the game's version is refused, naming the mod and the way through "
@@ -54,15 +53,12 @@ def t_the_decider(GV, d):
     check(bool(why) and "could not" in why.lower(), "a list that cannot be read is a refusal with its reason (%s)" % why)
 
 
-def t_modset_builder_restore_full(d):
+def t_modset_builder_restore_full(wide, small, d):
     import modset_builder as MB
-    import game_version as GV
-    ws, game, wide, small = world(d)
     cfg = os.path.join(d, "live", "ModsConfig.xml")
     _write(cfg, "SMALL TIER")
-    keep = (MB.FULL_BACKUP, MB.CONFIG, MB.BACKUPS, GV.list_refusal_here)
+    keep = (MB.FULL_BACKUP, MB.CONFIG, MB.BACKUPS)
     MB.FULL_BACKUP, MB.CONFIG, MB.BACKUPS = wide, cfg, os.path.join(d, "bk")
-    GV.list_refusal_here = lambda config, act="write": GV.list_refusal(config, "ArchBig", game, workshop=ws, act=act)
     try:
         try:
             MB.restore_full(despite=None)
@@ -78,19 +74,16 @@ def t_modset_builder_restore_full(d):
         MB.restore_full(despite=None)
         check(open(cfg).read() == open(small).read(), "a full list that holds the version is written as before")
     finally:
-        MB.FULL_BACKUP, MB.CONFIG, MB.BACKUPS, GV.list_refusal_here = keep
+        MB.FULL_BACKUP, MB.CONFIG, MB.BACKUPS = keep
 
 
-def t_modlist_swap_restore(d):
+def t_modlist_swap_restore(wide, d):
     import modlist_swap as MS
-    import game_version as GV
-    ws, game, wide, small = world(d)
     live = os.path.join(d, "live2", "ModsConfig.xml")
-    _write(live, "<ModsConfigData><activeMods><li>a.fine</li></activeMods></ModsConfigData>")
+    _write(live, "<ModsConfigData><activeMods><li>ray1203.simplecamerasetting</li></activeMods></ModsConfigData>")
     before = open(live).read()
-    keep = (MS.FULL, MS.LIVE, GV.list_refusal_here)
-    MS.FULL, MS.LIVE = wide, live
-    GV.list_refusal_here = lambda config, act="write": GV.list_refusal(config, "ArchBig", game, workshop=ws, act=act)
+    keep = (MS.FULL, MS.LIVE, MS.STORE)
+    MS.FULL, MS.LIVE, MS.STORE = wide, live, os.path.join(d, "store")
     try:
         try:
             MS.restore(True, despite=None)
@@ -101,7 +94,7 @@ def t_modlist_swap_restore(d):
               "modlist_swap --restore --apply refuses a full list that lost the game's version and writes nothing (%s)"
               % code)
     finally:
-        MS.FULL, MS.LIVE, GV.list_refusal_here = keep
+        MS.FULL, MS.LIVE, MS.STORE = keep
 
 
 def main():
@@ -111,10 +104,14 @@ def main():
         setting = os.path.join(d, "setting.props")
         _write(setting, "<Project><RimWorldExpectedVersion>1.7</RimWorldExpectedVersion>"
                         "<RimWorldReferenceVersion>1.6</RimWorldReferenceVersion></Project>")
-        os.environ.update(RM_GAME_VERSIONS_FILE=gvf, RM_RIMWORLD_VERSION_FILE=setting,
+        ws, game, wide, small = world(d)
+        os.environ.update(RM_HOST="archmagi", RM_GAME_INSTANCE="a", RM_STEAMAPPS=os.path.join(d, "steamapps"),
+                          RM_GAME_VERSIONS_FILE=gvf, RM_RIMWORLD_VERSION_FILE=setting,
                           RM_GAME_VERSION_CACHE=os.path.join(d, "ws_cache.json"))
         import game_version as GV
-        for fn, args in ((t_the_decider, (GV,)), (t_modset_builder_restore_full, ()), (t_modlist_swap_restore, ())):
+        for fn, args in ((t_the_decider, (GV, ws, game, wide, small)),
+                         (t_modset_builder_restore_full, (wide, small)),
+                         (t_modlist_swap_restore, (wide,))):
             print("-- " + fn.__name__)
             sub = tempfile.mkdtemp(dir=d)
             try:
