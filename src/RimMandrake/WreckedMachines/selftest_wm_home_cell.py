@@ -18,9 +18,11 @@ Cases (each also shown red on a planted fault in a copy of validation.py, below)
   outside_no_build_edge  no cell within 10 of the map's edge is asked (RimWorld builds nothing there)
   beyond_edge_and_bays  a crew home at (5, 205) beside the walled bays finds a cell out on the open ground: the strip
                     between the bays and the edge lies in the no-build edge (ArchSmall rehearsals 2026-12-14)
+  beyond_the_first_ask  a crew home at (471, 9) whose first 800 cells all lie in walled bays asks the next 800, and on,
+                    until a cell reaches the edge (rehearsal ArchBig 2026-12-15: UNMEASURED "no cell beside the crew")
   caravan_installs_on_open_ground  the arriving caravan orders installation of its carried wreck at the reachable grid cell
   caravan_retries  a refused blueprint sends the same carried loom to the next reachable cell
-  nothing_is_empty  an unanswered map_info or reach_edge gives [] and never raises
+  nothing_is_empty  an unanswered map_info or reach_edge gives [] and never raises; an unanswered reach_edge is asked once
 Run: python3 src/RimMandrake/WreckedMachines/selftest_wm_home_cell.py
 """
 import os
@@ -178,6 +180,13 @@ def checks(mod):
     got = near(t, (5, 205))
     out.append(("beyond_edge_and_bays", got == [(16, 298)], "got %s" % got[:3]))
 
+    # home at (471, 9) on the range of 2026-12-15 (ArchBig): its bays fill the south of the build area from x 10 to 482,
+    # so the first 800 cells asked all lie in walled bays; the only cell that reaches the edge is far north, beyond them
+    t = Fake(size=(492, 492), reach={(478, 238)})
+    got = near(t, (471, 9))
+    asks = len([1 for tool, _ in t.calls if tool == "jawa/reach_edge"])
+    out.append(("beyond_the_first_ask", got == [(478, 238)] and asks > 1, "got %s in %d reach_edge calls" % (got[:3], asks)))
+
     orders = caravan_install_orders(mod)
     out.append(("caravan_installs_on_open_ground", orders == [("CarriedLoom", 16, 298)], "ordered %s" % orders))
 
@@ -191,10 +200,12 @@ def checks(mod):
     try:
         ti = Fake(reach={(100 - d, 100 - d) for d in range(4, 13)}, info=False)
         a = near(ti, (100, 100))
-        b = near(Fake(reach={(100 + d, 100 + d) for d in range(4, 13)}, edge=False), (100, 100))
+        tb = Fake(reach={(100 + d, 100 + d) for d in range(4, 13)}, edge=False)
+        b = near(tb, (100, 100))
         edge_calls = [tool for tool, _ in ti.calls if tool == "jawa/reach_edge"]
-        out.append(("nothing_is_empty", a == [] and not edge_calls and b == [],
-                    "got %s (reach_edge calls %d) and %s" % (a, len(edge_calls), b)))
+        asked_b = len([tool for tool, _ in tb.calls if tool == "jawa/reach_edge"])
+        out.append(("nothing_is_empty", a == [] and not edge_calls and b == [] and asked_b == 1,
+                    "got %s (reach_edge calls %d) and %s (unanswered reach_edge asked %d times)" % (a, len(edge_calls), b, asked_b)))
     except Exception as exc:  # noqa: BLE001
         out.append(("nothing_is_empty", False, "raised %s: %s" % (type(exc).__name__, exc)))
     return out
@@ -222,8 +233,8 @@ PLANTS = [
     ("the caravan installs the wrong wreck",
      't.bridge_call("jawa/install_blueprint", thing=st["mini"], x=home_cell[0], z=home_cell[1])',
      't.bridge_call("jawa/install_blueprint", thing=st["w"], x=home_cell[0], z=home_cell[1])'),
-    ("an unanswered map_info still queries reach_edge",
-     '    if not info.get("sizeX") or not info.get("sizeZ"):\n        return []\n', ''),
+    ("an unanswered reach_edge is asked again", "            return []                       # unanswered", "            pass  # unanswered"),
+    ("only the first 800 are asked", "        if ok:\n            return [c for c in cells if c in ok]\n", "        return [c for c in cells if c in ok]\n"),
 ]
 
 

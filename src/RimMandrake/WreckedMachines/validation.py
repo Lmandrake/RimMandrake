@@ -667,7 +667,9 @@ def _home_cells_near(t, at, reach=12):
     map's edge (outside every walled bay); the cells 4 to `reach` steps (the larger axis step) from `at` first, then a coarse
     grid over the rest of the map, nearest first, and of two as near the one nearer the map's centre first. A crew home at
     (15, 9) found nothing on the diagonal toward the centre (the first walled bay), and a crew home at (5, 205) nothing in its
-    ring: the strip between the bays and the edge lies in the no-build edge (ArchSmall rehearsals 2026-12-14)."""
+    ring: the strip between the bays and the edge lies in the no-build edge (ArchSmall rehearsals 2026-12-14). The cells are
+    asked HOME_CELLS_ASKED at a time until an ask holds a reachable one: a crew home at (471, 9) on a range whose bays fill
+    the south of the build area found nothing in the first 800, all inside walled bays (ArchBig rehearsal 2026-12-15)."""
     info = t.bridge_call("jawa/map_info") or {}
     if not info.get("sizeX") or not info.get("sizeZ"):
         return []
@@ -678,12 +680,18 @@ def _home_cells_near(t, at, reach=12):
             if 4 <= max(abs(x - at[0]), abs(z - at[1]))}
     grid = {(x, z) for x in range(lo_x, hi_x, HOME_GRID_STEP) for z in range(lo_z, hi_z, HOME_GRID_STEP)
             if max(abs(x - at[0]), abs(z - at[1])) > reach}
-    cells = sorted(((x, z) for x, z in ring | grid if lo_x <= x < hi_x and lo_z <= z < hi_z),
-                   key=lambda c: (max(abs(c[0] - at[0]), abs(c[1] - at[1])), abs(c[0] - cx) + abs(c[1] - cz)))[:HOME_CELLS_ASKED]
-    r = t.bridge_call("jawa/reach_edge", cells=";".join("%d,%d" % c for c in cells)) or {}
-    ok = {(row["x"], row["z"]) for row in r.get("cells") or []
-          if row.get("canReachEdge") is True and row.get("from") == {"x": row.get("x"), "z": row.get("z")}}
-    return [c for c in cells if c in ok]
+    every = sorted(((x, z) for x, z in ring | grid if lo_x <= x < hi_x and lo_z <= z < hi_z),
+                   key=lambda c: (max(abs(c[0] - at[0]), abs(c[1] - at[1])), abs(c[0] - cx) + abs(c[1] - cz)))
+    for first in range(0, len(every), HOME_CELLS_ASKED):
+        cells = every[first:first + HOME_CELLS_ASKED]
+        r = t.bridge_call("jawa/reach_edge", cells=";".join("%d,%d" % c for c in cells)) or {}
+        if not r.get("cells"):
+            return []                       # unanswered: could not look, never "no cell"
+        ok = {(row["x"], row["z"]) for row in r.get("cells") or []
+              if row.get("canReachEdge") is True and row.get("from") == {"x": row.get("x"), "z": row.get("z")}}
+        if ok:
+            return [c for c in cells if c in ok]
+    return []
 
 
 def _loaded_maps(reply):
