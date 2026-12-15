@@ -2008,7 +2008,7 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     + RM_SunHeatMath.PinnedShadowMinLength + ", " + RM_SunHeatMath.PinnedShadowMaxLength + "]");
             });
 
-            Case("drawn_shade_covers_the_cells_the_grid_shades", () =>
+            Case("drawn_shade_lee_equals_the_grid_at_every_cell_centre", () =>
             {
                 // RIMMANDRAKE_DIRECT_SUN_THE_DRAWN_REAL_SHADE_IS_STAIR_STEPPED. A wall, a mast's lee (gear, depth 0.8, 3 cells),
                 // a 3x3 tent footprint and a roofed cell in the wall's lee, at every other E and every 15 degrees of bearing,

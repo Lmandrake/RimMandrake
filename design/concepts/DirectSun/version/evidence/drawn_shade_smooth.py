@@ -191,7 +191,7 @@ def draw_new(lee, rects, w, h):
 
 # ---- the check's two readings ----
 
-def readings(alpha, tpc, inside, depth, w, h, cells):
+def readings(alpha, tpc, inside, depth, w, h, occluded_cells):
     """-> (edge deviation in cells, |area share - 1|) of the drawn shade against the exact projected footprint. The
     drawn shape is where the layer reads at least half the caster's depth (sampled on a fine lattice by bilinear
     sampling, as the GPU does); the exact shape is the swept footprint. Edge deviation: the largest distance between a
@@ -213,12 +213,10 @@ def readings(alpha, tpc, inside, depth, w, h, cells):
     samp = top * (1 - az)[:, None] + bot * az[:, None]
     drawn = samp >= 0.5 * depth                # half the caster's darkness (the shape is read with the tip taper off)
     exact = np.zeros_like(drawn)
-    owned = set(cells)
     for j, pz in enumerate(zs):
         for i, px in enumerate(xs):
             exact[j, i] = inside(px, pz)
-    # the caster's own cells are under its sprite: they decide nothing
-    for x, z in owned:
+    for x, z in occluded_cells:
         drawn[z * S:(z + 1) * S, x * S:(x + 1) * S] = exact[z * S:(z + 1) * S, x * S:(x + 1) * S]
     area_ex = exact.sum()
     share = drawn.sum() / area_ex if area_ex else float("nan")
@@ -274,13 +272,12 @@ def picture(alpha, tpc, cells, w, h, ppc, kind):
     return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
 
 
-def main():
+def main(kinds=("wall", "rock", "mast", "tent")):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=None, help="folder for the pictures (default: no pictures)")
     args = ap.parse_args()
     if args.out:
         os.makedirs(args.out, exist_ok=True)
-    kinds = ("wall", "rock", "mast", "tent")
     elevations = (14, 35, 60)
     bearings = tuple(range(0, 360, 45)) + (20, 110)   # eight bearings and two off the 45-degree lattice
     worst = {"old": [0.0, 0.0], "new": [0.0, 0.0]}
@@ -296,14 +293,16 @@ def main():
                 global TIP
                 keep, TIP = TIP, 1.0
                 _, sold, slee, srects, _, _, _, _, _ = scene(kind, e, bearing, w, h)
-                ro = readings(draw_old(sold, w, h)[0], 3, inside, depth, w, h, cells)
-                rn = readings(draw_new(slee, srects, w, h)[0], TPC, inside, depth, w, h, cells)
+                # A tent shades its own footprint. Only lee casters hide cells under their sprites.
+                occluded = set() if kind == "tent" else set(cells)
+                ro = readings(draw_old(sold, w, h)[0], 3, inside, depth, w, h, occluded)
+                rn = readings(draw_new(slee, srects, w, h)[0], TPC, inside, depth, w, h, occluded)
                 TIP = keep
                 # agreement at cell centres (new): a centre the drawing covers is a centre the grid shades
                 disagree = 0
                 for z in range(h):
                     for x in range(w):
-                        if (x, z) in cells:
+                        if (x, z) in occluded:
                             continue
                         g = gnew[z * w + x]
                         a = an[z * TPC + TPC // 2, x * TPC + TPC // 2]
