@@ -409,6 +409,10 @@ def _sibling(rel, name):
     assert r.returncode == 0 and passed, (r.returncode, r.stdout[-1500:], r.stderr[-800:])  # cut-ok: a failing test's tail; run the file for the whole
 
 
+def t_a_scene_that_stages_a_pawn_reads_its_hunger():
+    _sibling("src/RimMandrake/Utils/selftest_scene_needs_at_close.py", "t_a_scene_that_stages_a_pawn_reads_its_hunger")
+
+
 def t_each_range_fault_prints_as_it_happens():
     _sibling("src/RimMandrake/Utils/selftest_range_fast_diagnosis.py", "t_each_range_fault_prints_as_it_happens")
 
@@ -497,6 +501,7 @@ def main(argv=None):
              t_a_missing_staged_thing_is_a_staging_fault,
              t_the_reading_tells_staging_from_mod,
              t_a_starving_or_breaking_pawn_is_a_site_fault,
+             t_a_scene_that_stages_a_pawn_reads_its_hunger,
              t_the_record_is_written_by_the_program_once_per_run,
              t_the_hook_never_raises,
              t_the_mod_list_is_read_once_per_run,

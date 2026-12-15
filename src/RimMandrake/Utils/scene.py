@@ -224,6 +224,7 @@ class Session(object):
         self._tools, self._hands, self._run, self._dir, self._loaded = {}, {}, None, None, None
         self._tick = None
         self._aliases, self._shots = {}, set()  # alias -> thing id or [ids] (s.stage); the names of this run's pictures
+        self._pawns = []                        # the ids of the cast that s.stage made or took: their needs are read at the close
         self._site = None                       # the cells s.stage put the camera on (test_camera.py); s.shot puts it back
         self._holds = {}                        # station id -> its colony hold (colony_holds.py), put back at the close
         self._stations = []                     # the ids of the stage stations that s.stage took (scene_stations.py)
@@ -815,6 +816,7 @@ class Session(object):
         rec = self._receipt(how)
         if how == "abort" and self._calmed:
             rec.could_not_look.append("the calm was left on: its own lease ends it")
+        reached = None
         try:
             live = self.hand.live() if self.hand else None
             if live:
@@ -824,7 +826,9 @@ class Session(object):
                 self._look("rimworld/pause_game", pause=True)
                 rec.did.append("paused the game")
         except (Fault, Refused, CallFailed, ReplyLost) as e:
-            rec.could_not_look.append("the last run and the pause: %s" % str(e).split("\n")[0])
+            reached = "the last run and the pause: %s" % str(e).split("\n")[0]
+            rec.could_not_look.append(reached)
+        self._read_needs(rec, reached)
         self._site_reading(rec)
         self._mark_record("scene session %s %s" % (self.id, "closed" if how == "close" else "aborted"), rec)
         lines = [ln for _ph, ln in self._put_back(how) if "the map that was there before" not in ln]
@@ -833,6 +837,29 @@ class Session(object):
         bad = [x for x in lines if x.startswith("NOT PUT BACK")]
         if bad:
             raise Fault("CLOSE_INCOMPLETE", done=[x for x in lines if x not in bad], detail="; ".join(bad))
+
+    def _read_needs(self, rec, unreached=None):
+        """Before the stations are cleaned: the food and mood of each pawn that s.stage made or took, into the open
+        scene-telemetry run (a starving pawn, or one under its minor break line, reads TEST FAULT (site); a pawn gone
+        from the game is no unread fact). unreached: why the close could not reach the game; then no read is sent (each
+        would wait the call limit) and each pawn is UNREAD with that reason. With no telemetry run open (a fake bridge
+        with no funnel) nothing would keep the reading, so nothing is sent."""
+        import scene_telemetry as ST
+        run = ST.current()
+        if not self._pawns or run is None:
+            return
+        if unreached or self.bridge is None:
+            why = "not read at the close: %s" % (unreached or "no bridge")
+            for pid in self._pawns:
+                run.take_needs(ST.NEED_TOOL, pid, {}, time.time(), why=why)
+            rec.could_not_look.append("the needs of %d staged pawn(s): %s" % (len(self._pawns), why))
+            return
+        rows = ST.check_needs(lambda tool, **a: self._call(tool, **a), self._pawns)
+        bad = ["%s %s" % (r["pawn"], w) for r in rows for w in ("starving", "breaking") if r.get(w)]
+        unread = [r["pawn"] for r in rows if "unread" in r or str(r.get("break", "")).startswith("UNREAD")]
+        line = "needs of %d staged pawn(s) read: %s%s" % (len(rows), "; ".join(bad) or "none starving or breaking",
+                                                         "; unread: %s" % ", ".join(unread) if unread else "")
+        (rec.could_not_look if unread else rec.did).append(line)
 
     def _site_reading(self, rec):
         """Before the verdict: one more quiet reading of every map, and the journal of the readings that the bridge client

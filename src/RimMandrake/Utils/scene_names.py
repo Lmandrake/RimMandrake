@@ -622,6 +622,8 @@ def stage(s, cast=None, things=None, terrain=None, station=None):
                 rec.could_not_look.append("can=%s of %s was not checked: the cast asserts are %s" % (d["can"], alias, OWED_ORDER))
         out[alias] = made if many else made[0]
         s._aliases[alias] = [m.id for m in made] if many else made[0].id
+        if what in ("pawn", "take"):    # a cast member: its food and mood are read at the close (scene_telemetry.check_needs)
+            s._pawns += [m.id for m in made if m.id and m.id not in s._pawns]
     if request is not None:
         did += stage_breaches(s)
     if bad:

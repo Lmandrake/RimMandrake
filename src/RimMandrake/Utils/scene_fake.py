@@ -70,6 +70,9 @@ class FakeGame(object):
         self.load_windows, self.windows = [], []    # the windows that a save load opens; the windows open now
         self.camera = None              # the cell rimworld/jump_camera_to_cell put the camera on (None: the save's own place)
         self.capture_restores = True    # planted False: a capture that leaves the camera on its rectangle (cameraRestored false)
+        # pawn id -> (jawa/pawn_need list reply, jawa/pawn_break_thresholds reply); a pawn not named reads fed and calm.
+        # A vanished pawn answers as FindPawn does for a pawn that is dead or gone (JawaBenchPawnTools.FindPawn)
+        self.needs_of = {}
 
     # ---- the tools
     def call(self, tool, a):
@@ -210,6 +213,17 @@ class FakeGame(object):
             return {"success": True, "changed": 1, "flipped": [1]}
         if tool == "jawa/list_pawns":
             return {"success": True, "pawns": [dict(p) for p in self.pawns_on.get(a.get("rect"), [])]}
+        if tool in ("jawa/pawn_need", "jawa/pawn_break_thresholds") and str(a.get("action") or "list") == "list":
+            pid = str(a.get("pawn") or "")
+            if pid in self.vanished:
+                return {"success": False, "message": "No pawn matching '%s'. 3 pawns are spawned, 0 are held on a map "
+                                                     "(caskets, growth vats, pods, carried), 0 are world pawns" % pid}
+            fed = ({"success": True, "action": "list", "notes": [], "memories": [], "ticksGame": self.status.get("tick"),
+                    "needs": [{"need": "Food", "level": 0.9, "pct": 0.75}, {"need": "Mood", "level": 0.6, "pct": 0.6}]},
+                   {"success": True, "curMood": 0.6, "thresholdMinor": 0.35, "thresholdMajor": 0.2,
+                    "thresholdExtreme": 0.05, "minorIsImminent": False, "majorIsImminent": False,
+                    "extremeIsImminent": False, "ticksGame": self.status.get("tick")})
+            return copy.deepcopy(self.needs_of.get(pid, fed)[0 if tool == "jawa/pawn_need" else 1])
         if tool == "jawa/pawn_force_incapacitate":
             self.vanished.append(a.get("pawn"))
             for k in self.pawns_on:

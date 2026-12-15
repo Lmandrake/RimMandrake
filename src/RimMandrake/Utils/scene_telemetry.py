@@ -55,6 +55,7 @@ FAIL_WORDS = ("timeout", "timed out", "deadline")
 # pawn_break_thresholds reply holds the mood and the pawn's own minor break line (traits move it pawn to pawn).
 NEED_TOOL, BREAK_TOOL = "jawa/pawn_need", "jawa/pawn_break_thresholds"
 NO_BREAK_LINE = ("no mental breaker", "no mood need")     # an animal or a mech: no break line, so nothing is unread
+GONE = "No pawn matching"     # JawaBenchPawnTools.FindPawn: no spawned, held or living world pawn has the id (dead or vanished)
 # budget: danger=a run that reads the needs of every colonist on a big map puts hundreds of rows in each record; ends no
 # work: past it the record keeps the count, and every starving or breaking pawn is kept as a fact
 HUNGER_ROWS = 50
@@ -242,7 +243,12 @@ class Run(object):
             elif tool == BREAK_TOOL and "break_minor" not in row:
                 row["break"] = "UNREAD: " + why
             return row
-        if tool == NEED_TOOL and isinstance(d.get("needs"), list):
+        if tool == NEED_TOOL and d.get("success") is False and str(d.get("message") or "").startswith(GONE):
+            # a pawn that died or was vanished: it can neither starve nor break, so it is no unread fact
+            row.update(gone=str(d["message"])[:120], starving=False, breaking=False)  # cut-ok: FindPawn's message; the call is in bridge_calls.jsonl
+            row.pop("unread", None)
+            row.pop("break", None)
+        elif tool == NEED_TOOL and isinstance(d.get("needs"), list):
             levels = {n.get("need"): n for n in d["needs"] if isinstance(n, dict)}
             food = levels.get("Food")
             if food is None:
@@ -655,8 +661,11 @@ def check_needs(call, pawns):
                     why = "no needs list in the reply: %s" % str(d.get("message") or d)[:200]  # cut-ok: an error line; the call is in bridge_calls.jsonl
             except Exception as exc:  # noqa: BLE001 - a read that fails is UNREAD, never a crash and never fed
                 d, why = {}, "%s: %s" % (type(exc).__name__, exc)
+            gone = tool == NEED_TOOL and isinstance(d, dict) and str(d.get("message") or "").startswith(GONE)
             if _RUN is not None:
-                _RUN.take_needs(tool, pid, d or {}, t, why=why)
+                _RUN.take_needs(tool, pid, d or {}, t, why=None if gone else why)
+            if gone:
+                break           # a pawn gone from the game has no break line to ask for
         if _RUN is not None:
             out.append(dict(_RUN.needs.get(pid) or {"pawn": pid}))
     return out

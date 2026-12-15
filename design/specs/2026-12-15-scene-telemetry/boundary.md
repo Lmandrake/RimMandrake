@@ -1,11 +1,14 @@
 # BOUNDARY: scene telemetry and the three fast-diagnosis rules, Design Version 0.1.0
 
 Line `RIMMANDRAKE_BUILD_THE_THREE_FAST_DIAGNOSIS_RULES_INTO_THE`; the hunger reading: line
-`RIMMANDRAKE_SCENE_TELEMETRY_READS_NO_HUNGER_NEED_LEVELS_OF`.
+`RIMMANDRAKE_SCENE_TELEMETRY_READS_NO_HUNGER_NEED_LEVELS_OF`; the scene library's call of it: line
+`RIMMANDRAKE_SCENES_THAT_STAGE_PAWNS_CALL_CHECK_NEEDS_HUNGER`.
 
 Code: the files of this list
 - `src/RimMandrake/Utils/scene_telemetry.py` (the record, the printed fault lines, the program's fault reading);
 - the one hook in `src/RimMandrake/Utils/rimbridge_client.py` (`RimBridge.call`);
+- the needs read at a scene's close: `Session._read_needs` and `Session.close` in `src/RimMandrake/Utils/scene.py`, and
+  the cast ids that `stage` in `src/RimMandrake/Utils/scene_names.py` keeps on the session (`_pawns`);
 - `src/RimMandrake/Utils/scene_range.py` and `src/RimMandrake/Utils/range_live.py` (rules 1 to 3 in the range rehearsal);
 - `src/RimMandrake/Utils/modcheck/suite.py` (independent rows) and `src/RimMandrake/Utils/modcheck/first_fault_census.py`
   (how many scenes stop at their first fault);
@@ -19,7 +22,8 @@ Code: the files of this list
 
 Tests: `src/RimMandrake/Utils/selftest_scene_telemetry.py`, `src/RimMandrake/Utils/selftest_range_fast_diagnosis.py`,
 `src/RimMandrake/Utils/modcheck/selftest_suite_independent_rows.py`, `src/RimMandrake/rimflow/selftest_judge_fault_source.py`,
-`src/RimMandrake/Utils/selftest_split_read.py`, `src/RimMandrake/Pyrelands/selftest_pyrelands_comp_independent.py`.
+`src/RimMandrake/Utils/selftest_split_read.py`, `src/RimMandrake/Pyrelands/selftest_pyrelands_comp_independent.py`,
+`src/RimMandrake/Utils/selftest_scene_needs_at_close.py`.
 Each promise below is one test `t_<name>` in one of them.
 
 ## Why
@@ -79,8 +83,10 @@ named by `RM_SCENE_TELEMETRY_SCENE` or by its script and arguments. Fields:
 - `hunger`: the newest food and mood reading of each pawn whose needs the run read: `check_needs(call, pawns)` reads
   each staged pawn with `jawa/pawn_need action=list` and `jawa/pawn_break_thresholds`, and every `jawa/pawn_need` or
   `jawa/pawn_break_thresholds` reply through the client's funnel is read too. Each pawn: Food (`starving` at level 0,
-  Need_Food's Starving), mood and its own minor break line (`breaking` under it); `starving[]`, `breaking[]`, `unread[]`.
-  UNREAD when no pawn's needs were read;
+  Need_Food's Starving), mood and its own minor break line (`breaking` under it), or `gone` when the game has no pawn
+  of that id (dead or vanished: `No pawn matching`); `starving[]`, `breaking[]`, `unread[]`.
+  UNREAD when no pawn's needs were read. A scene on the scene library calls `check_needs` at its close for every pawn
+  that its `s.stage` made or took; a script that drives the bridge itself calls it, or reads no hunger;
 - `log_errors`: the new error lines of Player.log in the window (count and the first ten);
 - `faults`: each fault printed during the run, in order, with class and reason; `first_fault`;
 - `reading`: the program's fault reading: `TEST FAULT` (with its kind: staging, instrument, harness, timing, site; a
@@ -109,6 +115,15 @@ Telemetry (`selftest_scene_telemetry.py`):
   line is no unread fact. A `check_needs` read that fails reads CANNOT TELL with `hunger: <pawn>` named. The newest
   reading decides, so a colonist the calm fed (`site_calm`: a list, then a set) reads fed. A run that read no pawn's
   needs keeps `hunger` UNREAD and that alone never makes CANNOT TELL: a scene with no staged pawn needs no hunger fact.
+
+Scene library (`selftest_scene_needs_at_close.py`, the real `scene.open`, `s.stage` and `s.close` on the fake game):
+- **a-scene-that-stages-a-pawn-reads-its-hunger.** `s.close()` reads the food and mood of each pawn that `s.stage` made
+  or took (one `jawa/pawn_need` list and one `jawa/pawn_break_thresholds` read a pawn) into the open telemetry run,
+  before its put-back closes the socket and cleans the stations, so a scene script calls nothing. A starving staged pawn
+  reads TEST FAULT (site), one under its minor break line too, and a fed cast no hunger fact. A pawn gone from the game
+  at the close is no unread fact and is not asked for its break line. A close that could not reach the game (the run's
+  cancel or the pause failed) sends no needs read (each would wait the call limit) and each staged pawn is UNREAD with
+  that reason, so the reading is CANNOT TELL. With no telemetry run open (a fake bridge with no funnel) no read is sent.
 - **the-mod-list-is-read-once-per-run.** One `rimworld/get_mod_configuration_status` read per run, never right after a
   load (a call during a load can wait the whole call limit), and none when the run already read it.
 - **the-record-is-written-by-the-program-once-per-run.** `end()` writes one file; a process with no call writes none.
@@ -189,6 +204,10 @@ The same under Windows python on a live game was not measured (every game was he
 - A record of SteveDesktop's game stays on SteveDesktop's data root; a look from Archmagi reads it there only through
   the same path on a shared disk. Otherwise the packet says `telemetry: none found` and the judge may answer CANNOT TELL.
 - The ticks of a step whose replies carry no tick are UNREAD, not 0.
+- The needs are read once, at the scene's close: a pawn that starved or broke and was fed or calmed again before the
+  close reads fed; a pawn that starved to death reads `gone`. A pawn that a scene spawned through `s.raw` or `s.act`,
+  not `s.stage`, is not read. The 173 scripts under `src/` that call `jawa/spawn_pawn` without the scene library
+  (counted 2026-12-15) read no hunger unless they call `check_needs` themselves.
 
 ## Offline simulation: yes or no, and why
 
