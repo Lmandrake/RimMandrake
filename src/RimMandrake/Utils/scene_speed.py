@@ -34,6 +34,9 @@ SLOW, FAST = "Normal", "Ultrafast"
 AGREE, DIFFER, UNDECIDED = "AGREE", "DIFFER", "UNDECIDED"
 MIN_RUNS = 5          # the brief's number of runs of each speed; fewer than this is UNDECIDED, never AGREE
 FILE = "scene_speeds.json"
+# Danger: a visit whose game hangs would hold the game and this run for ever. The longest scene measured (UtilityCreatures
+# sc_left_to_nature, 2026-12-14) took 254 s at speed 1; the limit is 14 times that. Never a speed bar: a visit that hits it is UNMEASURED.
+VISIT_HANG_S = 3600
 
 
 def path(root, mod):
@@ -140,7 +143,12 @@ def _visit(mod, game, scene, speed):
     """One visit of one scene at one speed, a process of its own. -> (run record, tail of stderr)."""
     cmd = [sys.executable, os.path.join(HERE, "range_live.py"), "visit", mod, "--game", game, "--scene", scene, "--speed", speed]
     t0 = time.monotonic()
-    p = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT, timeout=VISIT_HANG_S)
+    except subprocess.TimeoutExpired as e:
+        rec = read_run(None, speed, time.monotonic() - t0)
+        rec["could_not_read"] = "UNMEASURED: the visit did not end in %d s (the hang limit, not a speed bar): %s" % (VISIT_HANG_S, str(e)[:200])
+        return rec
     wall = time.monotonic() - t0
     text = p.stdout
     start = text.find("{")
