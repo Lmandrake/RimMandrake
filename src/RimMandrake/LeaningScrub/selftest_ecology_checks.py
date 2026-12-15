@@ -101,7 +101,13 @@ class Instruments(unittest.TestCase):
             put('AB')
             git=lambda *a:subprocess.run(['git','-C',str(root)]+list(a),check=True,capture_output=True)
             git('init','-q');git('add','-A');git('-c','user.name=t','-c','user.email=t@t','commit','-qm','t')
+            # A disk-first reader would silently drop B while all three A files remain.
+            for f in (mod/'Textures').rglob('*B.png'):
+                f.unlink()
+            C._plant_names.cache_clear()
+            self.assertEqual(C.variants(mod),['A','B'])
             for f in (mod/'Textures').rglob('*.png'):f.unlink()
+            C._plant_names.cache_clear()
             self.assertEqual(C.variants(mod),['A','B'])
             put('C',parts=('Tree',));git('add','-A');C._plant_names.cache_clear()
             with self.assertRaises(ValueError):C.variants(mod)
