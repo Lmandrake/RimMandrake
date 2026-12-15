@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-1605-952ec3ca",
+ "record_path": "conversations/2026-11-06-1605-952ec3ca.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T04:18:45-0800",
+   "seconds": 32.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c641af8fc97bb9c7c6e4a79230e359127495fb0f88586fd1f8b6c94caad5f7e4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Coverage check done. I found gaps, so the verdict is `not_covered`.\", \"line\": 35},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 40,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Pyrelands concept coverage audit\",\n  \"proof-scene contract compliance check\",\n  \"RimMandrake designer lock review\",\n  \"fire tick and flamefang venom\",\n  \"not_covered verdict with gaps\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Read the contract, sheet, tree and scenes; now reading record.json and exam.json.\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Coverage check done. I found gaps, so the verdict is `not_covered`.\",\n   \"line\": 35\n  }\n ],\n \"project_state\": \"The Pyrelands concept in RimMandrake was undergoing an automated designer-lock coverage audit and failed with a not_covered verdict because coverage gaps were found.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "462795273271bda3e8b9e2d2dbfff5faa0202f09fce6a661bd0bddb040c29356",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Coverage check done. I found gaps, so the verdict is `not_covered`.",
+    "line": 35
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands concept coverage audit",
+   "proof-scene contract compliance check",
+   "RimMandrake designer lock review",
+   "fire tick and flamefang venom",
+   "not_covered verdict with gaps"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/Pyrelands. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Read the contract, sheet, tree and scenes; now reading record.json and exam.json.",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "Coverage check done. I found gaps, so the verdict is `not_covered`.",
+    "line": 35
+   }
+  ],
+  "project_state": "The Pyrelands concept in RimMandrake was undergoing an automated designer-lock coverage audit and failed with a not_covered verdict because coverage gaps were found."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T04:18:45-0800",
+ "seconds": 32.3,
+ "state": "good"
+}

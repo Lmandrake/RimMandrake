@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-1509-4d4bb5a0",
+ "record_path": "conversations/2026-11-06-1509-4d4bb5a0.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T04:16:06-0800",
+   "seconds": 99.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "bdebc3f0bed90813dacc5ec4ca678093e6d6dfb127a44ae3d3e56a424dd558b3",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"- **Gave old items the exam:** filed `EXAM_SHADOW_FILL_ITEMS_OLDER_THAN_EXAMS`, expedited, so any queued, blocked or game-waiting item without an exam gets one at its next start.\",\n   \"line\": 297\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"The test-before-build check now counts correctly (fix pushed as `04b4887c84`; the item is closed). After removing duplicate runs, runs against old code, and crashes in the tests themselves, it has 22 finished runs: 12 passed, 9 failed, and 1 is unclear.\",\n   \"line\": 185\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"I'm very unhappy about that. That was an easy one to grab and handle in the new system...\",\n   \"line\": 274\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"**REAPER_SPIKE is closed**, with no Judge round spent. Once the reaper's 16:00Z run finished, the day proof read green: all 25 runs in the last 24 hours refused 11–26, under the limit of 60. The selftest also passes.\",\n   \"line\": 374\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 2,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 86,\n  \"hardware\": 3,\n  \"other\": 4\n },\n \"topics\": [\n  \"Evaluating shadow mode pipeline checks\",\n  \"Closing REAPER_SPIKE after token waste\",\n  \"Fast-testing top 8 pipeline plan\",\n  \"Wrecked machine pipe linking fix\",\n  \"Switching fleet to Lukas account\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Yes content is ok. How does the new system work so far? Or no data yet? What is the DLL thing you want to kill?\",\n  \"line\": 73\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"I'm very unhappy about that. That was an easy one to grab and handle in the new system...\",\n   \"line\": 274\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Of the 18 done items the exam failed, only 2 were real false closes. The other 16 were the exam being wrong.** None came from the test setup failing to measure. That means 89% of its failures were wrong, and turning it on would wrongly block 16 of 42 closes (38%).\",\n   \"line\": 507\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"And how are we making any progress if we're in shadow mode? How are you actually DOING the judging then?\",\n   \"line\": 541\n  }\n ],\n \"project_state\": \"The redesigned Relentless pipeline is running with content work unpaused and 891 items done under the legacy close checks, while its new shadow-mode checks remain blocked on wiring and high false-rejection bugs as the fleet pauses for a scheduled switch to the Lukas account.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b380b39e4b1997ac6f9e57c2ca9f80b95b55e216fd2f955f92a8a92fd550cf87",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "- **Gave old items the exam:** filed `EXAM_SHADOW_FILL_ITEMS_OLDER_THAN_EXAMS`, expedited, so any queued, blocked or game-waiting item without an exam gets one at its next start.",
+    "line": 297
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The test-before-build check now counts correctly (fix pushed as `04b4887c84`; the item is closed). After removing duplicate runs, runs against old code, and crashes in the tests themselves, it has 22 finished runs: 12 passed, 9 failed, and 1 is unclear.",
+    "line": 185
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "I'm very unhappy about that. That was an easy one to grab and handle in the new system...",
+    "line": 274
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "**REAPER_SPIKE is closed**, with no Judge round spent. Once the reaper's 16:00Z run finished, the day proof read green: all 25 runs in the last 24 hours refused 11–26, under the limit of 60. The selftest also passes.",
+    "line": 374
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 2,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 86,
+   "hardware": 3,
+   "other": 4
+  },
+  "topics": [
+   "Evaluating shadow mode pipeline checks",
+   "Closing REAPER_SPIKE after token waste",
+   "Fast-testing top 8 pipeline plan",
+   "Wrecked machine pipe linking fix",
+   "Switching fleet to Lukas account"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Yes content is ok. How does the new system work so far? Or no data yet? What is the DLL thing you want to kill?",
+   "line": 73
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I'm very unhappy about that. That was an easy one to grab and handle in the new system...",
+    "line": 274
+   },
+   {
+    "who": "agent",
+    "text": "**Of the 18 done items the exam failed, only 2 were real false closes. The other 16 were the exam being wrong.** None came from the test setup failing to measure. That means 89% of its failures were wrong, and turning it on would wrongly block 16 of 42 closes (38%).",
+    "line": 507
+   },
+   {
+    "who": "user",
+    "text": "And how are we making any progress if we're in shadow mode? How are you actually DOING the judging then?",
+    "line": 541
+   }
+  ],
+  "project_state": "The redesigned Relentless pipeline is running with content work unpaused and 891 items done under the legacy close checks, while its new shadow-mode checks remain blocked on wiring and high false-rejection bugs as the fleet pauses for a scheduled switch to the Lukas account."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T04:16:06-0800",
+ "seconds": 99.5,
+ "state": "good"
+}
