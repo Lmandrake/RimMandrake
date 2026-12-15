@@ -4,6 +4,7 @@ Version here must match `<modVersion>` in `About/About.xml`. Never deployed (`.m
 
 ## Unreleased
 
+- Overhead power lines draw thinner: Scrapper, Industrial and Modern spans draw at the width the Futuristic lines had (0.095 cells; Scrapper was 0.14, Industrial 0.10), and Futuristic lines draw thinner still (0.0665 cells). A fallen wire stays at 0.6 of its span's width, but never under 0.057 cells, so a fallen Futuristic wire draws as an unbroken line (his walk of 2026-12-15).
 - A wall lamp (or any wall-mounted powered device) hung on a wall that holds a power conduit of its net in the wall cell behind it draws no cord and no wall plate: it takes its power from the conduit inside its wall. A wall device on a wall with no conduit in its cell keeps its cord, into the device. A cord brought out of a wall is never brought out at another wall device's spot, so no wall plate is drawn under a lamp (his walk of 2026-12-15).
 - A cord or a pole's drop wire into a standing lamp (of any look) ends under the middle of the lamp's base, not on its stem. Where a one-cell building's base stands is read from the picture it draws (its look and facing, its draw size and offset), so a lamp of another mod with a tall stem on a plate is treated the same (his sitting of 2026-12-14).
 - A battery in one of the four looks draws its charge bar in the small gauge window of its art, in every facing, filling along the window (vanilla's large bar covered most of the pack). A battery drawn with any other art keeps vanilla's bar (his sitting of 2026-12-14).

@@ -45,7 +45,7 @@ PARTS = {
     "WallBracket":     ("wall bracket", [1.0, 1.0], "Defs/Aerial drawSize (1,1), Graphic_Multi per facing"),
     "Insulator":       ("insulator", [0.25, 0.25], "AerialMaterials insulator overlay — size NOT located in source; 0.25 cells is an estimate"),
     "PoleTopDown":     ("pole seen from above", [1.0, 1.0], "AerialMaterials pole overlay — size NOT located in source; 1 cell is an estimate"),
-    "SpanWire":        ("overhead span wire", [0.40, 0.10], "AerialMaterials.SpanWidth 0.10 cells across; tiled at width*4 along the span"),
+    "SpanWire":        ("overhead span wire", [0.38, 0.095], "AerialMaterials.WidthOf 0.095 cells across (Futuristic 0.0665); tiled at width*4 along the span"),
     "SpanShadow":      ("span wire shadow", [1.68, 0.42], "SectionLayer_RM_AerialGround.ShadowWidth 0.42 cells across, tiled at width*4"),
     "Strand":          ("ground cord", *STRAND),
     "StrandShadow":    ("ground cord shadow", [0.52, 0.13], "SectionLayer_RM_MessyCords.ShadowWidth 0.13 cells across, tiled at width*4"),

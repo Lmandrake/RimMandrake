@@ -1454,8 +1454,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         private P2 dir;
         private float y;
         private bool atRest = true;
-        /// <summary>The span look's cable width (thick black Industrial cable, thin Modern/Futuristic lines).</summary>
-        public float Width = 0.17f;
+        /// <summary>The span look's cable width (AerialMaterials.WidthOf; set from the look's mats when the mesh is built).</summary>
+        public float Width = AerialMaterials.WireWidth;
         public int Verts => verts?.Length ?? 0;
         /// <summary>State read (AerialProbe "styles", proof row M21 dripLoops): the sampled point count of each strand as
         /// built (SpanCurve or SpanCurveDrip), in <see cref="ends"/> order.</summary>

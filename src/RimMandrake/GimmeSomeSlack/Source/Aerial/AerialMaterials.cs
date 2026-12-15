@@ -35,8 +35,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         public static Material FrayLive;
         public static Material FrayDead;
         public static string SpanPath, BuiltKey = "", Look = "Scrapper";
-        /// <summary>Span ribbon width (cells) for the look: Star Wars cable is thick, modern and Cybertek lines thin. PROVISIONAL.</summary>
-        public static float SpanWidth = 0.10f;
+        /// <summary>The default look's span width (cells), set by Build from <see cref="WidthOf"/>.</summary>
+        public static float SpanWidth = WireWidth;
 
         static AerialMaterials() { Build(); }
 
@@ -69,15 +69,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             }
         }
 
-        public static float WidthOf(string look)
-        {
-            switch (look)
-            {
-                case "Industrial": return 0.10f;   // round 5 (owner: "Make the industrial black cables for the poles narrower: they are extremely thick right now"): 0.17 -> 0.10
-                case "Scrapper": return 0.14f;
-                default: return 0.095f;
-            }
-        }
+        /// <summary>The look's span width (cells). Owner 2026-12-15: the lines read "chonky"; "The current width of the futuristic
+        /// lines should be applied to the other styles, and the futuristic should be reduced yet further." Scrapper 0.14,
+        /// Industrial 0.10 and Modern 0.095 became Futuristic's 0.095; Futuristic took 0.7 of it (the Conductor's factor).</summary>
+        public const float WireWidth = 0.095f;
+        public const float FuturisticWidthFactor = 0.7f;
+
+        public static float WidthOf(string look) => look == "Futuristic" ? WireWidth * FuturisticWidthFactor : WireWidth;
 
         public static void Build()
         {

@@ -829,14 +829,14 @@
    ],
    "size": {
     "drawSize": [
-     0.4,
-     0.1
+     0.38,
+     0.095
     ],
     "footprint": [
      1,
      1
     ],
-    "source": "AerialMaterials.SpanWidth 0.10 cells across; tiled at width*4 along the span"
+    "source": "AerialMaterials.WidthOf 0.095 cells across (Futuristic 0.0665); tiled at width*4 along the span"
    },
    "former": [
     "RimMandrake/MessyConduit/Aerial/SpanWire"

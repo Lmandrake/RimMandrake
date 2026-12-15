@@ -29,7 +29,13 @@ Cases:
     5-cell rod on the ground reads FAIL on straightRun;
  3. the shipped code (SelfTest --fallen-dump, open ground: 8 directions x 4 break lengths x 2 insulator heights x 3 strands): no wire
     reads FAIL; the UNDECIDED wires are listed;
- 4. the fallen width share in AerialMath.cs reads PASS, the old share 1.0 reads FAIL.
+ 4. the fallen width share in AerialMath.cs reads PASS, the old share 1.0 reads FAIL;
+ 5. the thinnest fallen wire (the share of the thinnest look's span width, AerialMaterials.WidthOf, raised to AerialMath.FallenMinWidth)
+    in screen pixels at the normal play zoom (camera root size 24 on the owner's 920-pixel-high game window: 19.2 px per cell).
+    Works 1.09 px, fails 0.76 px: an offline raster of the sway dump's strands (no MSAA: a pixel draws when its centre is inside the
+    ribbon) left no screen column empty at 1.09 px and 22.7% of columns empty at 0.76 px, the Futuristic fallen wire at 0.6 of its
+    0.0665-cell span (2026-12-15, owner: the span lines "need to be drawn significantly thinner"). The same code without the floor
+    reads FAIL.
 Exit 0 all hold, 1 any fails, 2 could not look."""
 import json
 import math
@@ -50,6 +56,8 @@ OLD = os.path.join(REPO, "design", "concepts", "GimmeSomeSlack", "version", "evi
 LOOK = "live captures of GSS_STAND_fallen_wire_curve and a fresh judge (judge_beside.py) given the owner's 2026-12-15 words"
 LINES = {"hangOff": (0.10, 0.90), "touchFromFoot": (0.50, 1.86), "straightRun": (1.30, 5.0)}
 WIDTH = (0.6, 1.0)
+PX_PER_CELL = 920 / 48.0   # camera root size 24 (vanilla RememberedCameraPos) shows 48 cells on the owner's 920-px-high window
+FALLEN_PX = (1.09, 0.76)   # works / fails, see case 5
 
 
 def judge(pts, ground_from, base):
@@ -158,6 +166,27 @@ def main():
     print("%s 4. fallen width share %s reads %s; the old share 1.0 reads %s" % ("PASS" if ok else "FAIL", m.group(1), now, was))
     if not ok:
         fails.append("width")
+    mats = open(os.path.join(HERE, "Source", "Aerial", "AerialMaterials.cs"), encoding="utf-8").read()
+    ww = re.search(r"WireWidth = ([0-9.]+)f;", mats)
+    fac = re.search(r"FuturisticWidthFactor = ([0-9.]+)f;", mats)
+    fmin = re.search(r"FallenMinWidth = ([0-9.]+);", cs)
+    if not ww or not fac:
+        print("COULD NOT LOOK: AerialMaterials.cs holds no WireWidth / FuturisticWidthFactor")
+        return 2
+    thinnest = min(float(ww.group(1)), float(ww.group(1)) * float(fac.group(1)))
+    share = float(m.group(1))
+    floor = float(fmin.group(1)) if fmin else 0.0
+    px_now = max(thinnest * share, floor) * PX_PER_CELL
+    px_bare = thinnest * share * PX_PER_CELL
+    now, why = TR.decide(px_now, FALLEN_PX[0], FALLEN_PX[1], LOOK, "thinnest fallen wire, px at the normal play zoom")
+    bare, _ = TR.decide(px_bare, FALLEN_PX[0], FALLEN_PX[1], LOOK, "thinnest fallen wire, px at the normal play zoom")
+    ok = now == TR.PASS and (fmin is None or bare == TR.FAIL)
+    print("%s 5. thinnest fallen wire %.2f px (floor %s) reads %s; without the floor %.2f px reads %s" % (
+        "PASS" if ok else "FAIL", px_now, fmin.group(1) if fmin else "none", now, px_bare, bare))
+    if now != TR.PASS:
+        print("     " + why)
+    if not ok:
+        fails.append("fallen pixels")
     return 1 if fails else 0
 
 

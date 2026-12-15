@@ -1273,8 +1273,13 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// thick, period" at the span's width.</summary>
         public const double FallenWidthFrac = 0.6;
 
+        /// <summary>The thinnest a fallen wire draws (cells): 1.09 screen px at the normal play zoom (19.2 px per cell), the thinnest
+        /// width an offline raster of span strands drew with no empty screen column; the share of the Futuristic span (0.0399 cells,
+        /// 0.76 px) left 22.7% of columns empty, a broken dashed line (selftest_gss_fallen_hangs_down.py case 5).</summary>
+        public const double FallenMinWidth = 0.057;
+
         /// <summary>A fallen wire's drawn width (cells) for its span's <paramref name="spanWidth"/>.</summary>
-        public static float FallenWidth(float spanWidth) => (float)(spanWidth * FallenWidthFrac);
+        public static float FallenWidth(float spanWidth) => (float)Math.Max(spanWidth * FallenWidthFrac, FallenMinWidth);
 
         /// <summary>The bend of a fallen wire from hanging to lying, as drawn: the hang comes straight down the screen from its insulator to
         /// <see cref="Start"/> (height is drawn as screen +z), turns by <see cref="Turn"/> radians (counter-clockwise positive) round a circle
