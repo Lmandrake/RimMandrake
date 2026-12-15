@@ -39,6 +39,10 @@
     <Compile Include="TipSparks.cs" />
     <Compile Include="SwitchLightDraw.cs" />
     <Compile Include="Core\HoleEntry.cs" />
+    <Compile Include="Core\ArtFoot.cs" />
+    <Compile Include="ArtFootRegistry.cs" />
+    <Compile Include="Core\BatteryGauge.cs" />
+    <Compile Include="BatteryGaugeDraw.cs" />
     <Compile Include="Core\UvRun.cs" />
     <Compile Include="Core\FaceAltitude.cs" />
     <Compile Include="Core\WallLampFacing.cs" />
