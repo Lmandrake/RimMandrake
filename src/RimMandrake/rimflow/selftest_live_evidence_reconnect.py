@@ -137,7 +137,24 @@ def reconnect_case():
             rb.close()
 
 
+class Refuses(object):
+    """A bridge that answers success false with its own reason (Steve3 2026-12-15: a fire_accountability capture)."""
+
+    def call(self, tool, args):
+        return {"success": False, "message": "rect 300,40 lies outside map 1 (250x250)"}
+
+
+def refusal_case():
+    live = JB.LiveEvidence("/repo", "Mod", "b", {}, "/tmp", Refuses(), "abc")
+    try:
+        live.call("rimworld/screenshot_cell_rect", x=300, z=40, width=20, height=20)
+        case("REFUSAL keeps the tool's reason and arguments", False, "an answer came from a refusal")
+    except JB.CouldNotLook as exc:
+        case("REFUSAL keeps the tool's reason and arguments", "outside map 1" in str(exc) and "300" in str(exc), str(exc))
+
+
 def main():
+    refusal_case()
     retry_cases()
     reconnect_case()
     bad = [n for n, ok in RESULTS if not ok]

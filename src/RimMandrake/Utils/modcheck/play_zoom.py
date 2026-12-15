@@ -48,6 +48,12 @@ class Calibration(object):
         if croot and _num(vr.get("height")) and _num(vr.get("width")):
             self.tall = float(vr["height"]) / croot
             self.wide = float(vr["width"]) / croot
+            if self.tall > 2.0:
+                # the screen is 2 x rootSize cells tall; viewRect adds the partial cells at its edges, and one read in
+                # the frame of a zoom change is the old zoom's (Steve3, 1028 x 720 px, 2026-12-15, rootSize 22.5: 67-68
+                # x 47-48 read, the tool took 64 x 45 and refused 65 wide or 46 tall; selftest_play_zoom_fit.py)
+                self.wide *= 2.0 / self.tall
+                self.tall = 2.0
         return True
 
 

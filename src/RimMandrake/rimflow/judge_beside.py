@@ -5484,7 +5484,9 @@ class LiveEvidence:
             except (CallFailed, Fault) as exc:
                 raise CouldNotLook("%s: %s" % (tool, exc)) from exc
         if not isinstance(answer, dict) or answer.get("success") is False:
-            raise CouldNotLook("%s gave no usable evidence" % tool)
+            # the tool's own reason and the arguments: the reading that names the cause at the moment of the fault
+            why = (answer.get("message") or answer.get("error")) if isinstance(answer, dict) else type(answer).__name__
+            raise CouldNotLook("%s gave no usable evidence: %s (args %s)" % (tool, str(why)[:300], json.dumps(args, default=str)[:300]))
         return answer
 
     def site_census(self):
