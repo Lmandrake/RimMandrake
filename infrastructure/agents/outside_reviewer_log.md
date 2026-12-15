@@ -15028,3 +15028,11 @@ Outcome: CLEAN
 - what: Read `selftest_fresh_reader.py` whole beside `2026-11-26-fresh-reader-ticket/boundary.md`, `fresh_reader.py`, and `fresh_read_beside.py`. `boundary_check.py` covers 6 of 6 promises. All 8 tests pass in 0.33s under `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. `--mutants` catches 2 of 2 planted faults. Temp dirs clean up on exit with no live writes. Logged one polish line on `polish.md` for untested `check_stops` branches. Marked clean at `d9a380f383` (`RESULT: 0 left of 2742 matched`).
 - landed: main (1 clean record, polish.md note, and this log entry)
 - machine: nothing
+
+
+## PREFLIGHT   Tue Dec 15 00:59:24 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 2a4dc511e -> 29f7d2a88`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2650 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2742 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Re-checking `origin/main` after landing PREFLIGHT.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
