@@ -1,0 +1,19 @@
+### BEGIN stop 1797292227.034544333
+SUCCESS: Sent termination signal to the process with PID 38232.
+### END stop rc=0 1797292228.948702178
+   10  ray1203.simplecamerasetting                  SimpleCameraSetting
+
+  10 mods, down from 312.
+
+  backed up  -> deployed/config/ModsConfig.before-tier-gimmesomeslack.xml
+  wrote      -> ModsConfig.xml (10 active)
+  restore with: python src/RimMandrake/Utils/modset_builder.py --restore
+### END tier rc=0 1797292240.084990088
+### BEGIN launch 1797292240.088374538
+started ArchBig through Steam (Steam is launching it); behind his windows, guard pid 16208, log D:\ClaudeWork\scratch\launch_behind\guard_20261214T155041_1885399.jsonl; log route: Logs -> /mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a; its log opened after 0 s, pid 28704, bridge on port 5174 after 19 s; list md5 f0d1f6d1 (10 mods, mtime 2026-12-14 15:50:40 PST) = tier bridge, written by clone gss_sitting_0 at 15:50 PST
+### END launch rc=0 1797292260.581687488
+### BEGIN removal_check 1797292260.585768730
+M9_remove_mod_clean          PASS      {'running': 10, 'loadSeconds': 4, 'errorsNamingMod': [], 'playerLogLinesNamingMod': [], 'playerLogErrorLines': [], 'otherErrors': ['Exception spawning loaded thing null: System.NullReferenceException: Object reference not set to an instance of an object.\r\n[Ref A086AC3F]\n   at Verse.Map.Final', 'Could not resolve cross refs: System.NullReferenceException: Object reference not set to an instance of an object.\r\n[Ref 552303EF]\n   at Verse.Thing.ExposeData(', 'Could not resolve cross refs: System.NullReferenceException: Object reference not set to an instance of an object.\r\n[Ref 552303EF]\n   at Verse.Thing.ExposeData(', 'Could not resolve cross refs: System.NullReferenceException: Object reference not set to an instance of an object.\r\n[Ref 552303EF]\n   at Verse.Thing.ExposeData(', 'Exception registering Verse.Building Verse.Building in loaded object directory with unique thing ID -1: System.ArgumentException: An item with the same key has ', 'Exception registering Verse.Building Verse.Building in loaded object directory with unique load ID [excepted]: System.NullReferenceException: Object reference n'], 'newWarnings': 2, 'conduitStillThere': 3}
+removal-check: 1 rows, 0 not PASS -> D:\ClaudeWork\rimmandrake\scratch\gss_sitting\out\removal_check.json
+[bridge split] 5.9 s wall: load 0.0 / ticks 0.3 / reads 0.2 / other 0.0 / outside calls 5.4 s
+### END removal_check rc=0 1797292267.389349739

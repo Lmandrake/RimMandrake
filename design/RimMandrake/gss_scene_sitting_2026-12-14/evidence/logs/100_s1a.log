@@ -1,0 +1,39 @@
+### BEGIN sc_switch_off_ends 1797289536.819574151
+KEEPER {"tag": "START", "name": "GSS_SITTING_1_workshop_floor_and_looks_switch_off_ends", "rect": [12, 163, 40, 20], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_switch_off_ends.png", "keeper_wall_s": 5.2}
+SC_switch_off_cords_connected PASS      {'near': '24.5,170.5,1.5', 'stranded_tips_near': 2, 'endsOn': 0, 'endsOff': 0, 'both': 0, 'none': 0, 'bad': []}
+SC_switch_off_on_differs_only_in_power PASS      {'on': ['battery:17,170|transmitter:25,170', 'consumer:32,170|transmitter:25,170'], 'off': ['battery:17,170|transmitter:25,170', 'consumer:32,170|transmitter:25,170']}
+SCENE_sc_switch_off_ends     PASS      {'rows': {'SC_switch_off_cords_connected': ['PASS'], 'SC_switch_off_on_differs_only_in_power': ['PASS']}}
+scene_switch_off_ends: PASS, 3 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_sitting\out\sc_switch_off_ends.json
+KEEPER {"tag": "AFTER", "name": "GSS_SITTING_1_workshop_floor_and_looks_switch_off_ends_AFTER", "rect": [12, 163, 40, 20], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_switch_off_ends_AFTER.png", "keeper_wall_s": 5.1}
+STAGE_KEEPER_RC 0
+[bridge split] 12.9 s wall: load 0.6 / ticks 0.5 / reads 0.0 / other 1.0 / outside calls 10.7 s
+### END sc_switch_off_ends rc=0 1797289550.625666310
+### BEGIN sc_switch_light 1797289550.629089800
+KEEPER {"tag": "START", "name": "GSS_SITTING_1_workshop_floor_and_looks_switch_light", "rect": [12, 163, 40, 20], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_switch_light.png", "keeper_wall_s": 5.1}
+SC_switch_light_dark_unpowered PASS      {'lamp': {'pos': [24, 170], 'lamp': 'Dark', 'closed': True, 'powered': False}, 'want': 'Dark', 'setting': True, 'batteries': [{'success': True, 'cmd': 'battery', 'storedWd': 0}, {'success': True, 'cmd': 'battery', 'storedWd': 0}]}
+SC_switch_light_green_closed_powered PASS      {'lamp': {'pos': [24, 170], 'lamp': 'Green', 'closed': True, 'powered': True}, 'want': 'Green', 'setting': True, 'west': {'success': True, 'cmd': 'battery', 'storedWd': 600}}
+SC_switch_light_red_open_powered PASS      {'lamp': {'pos': [24, 170], 'lamp': 'Red', 'closed': False, 'powered': True}, 'want': 'Red', 'setting': True, 'flick': {'success': True, 'cmd': 'flick', 'on': False, 'thing': 'PowerSwitch'}}
+SC_switch_light_dark_after_power_lost PASS      {'lamp': {'pos': [24, 170], 'lamp': 'Dark', 'closed': False, 'powered': False}, 'want': 'Dark', 'setting': True, 'west': {'success': True, 'cmd': 'battery', 'storedWd': 0}}
+SC_switch_light_red_far_side PASS      {'lamp': {'pos': [24, 170], 'lamp': 'Red', 'closed': False, 'powered': True}, 'want': 'Red', 'setting': True, 'east': {'success': True, 'cmd': 'battery', 'storedWd': 600}}
+SC_switch_light_setting_off_dark PASS      {'lamp': {'pos': [24, 170], 'lamp': 'Dark', 'closed': True, 'powered': True}, 'want': 'Dark', 'setting': False, 'set': {'success': True, 'cmd': 'set:switchLight=false', 'value': 'False'}}
+SCENE_sc_switch_light        PASS      {'rows': {'SC_switch_light_dark_unpowered': ['PASS'], 'SC_switch_light_green_closed_powered': ['PASS'], 'SC_switch_light_red_open_powered': ['PASS'], 'SC_switch_light_dark_after_power_lost': ['PASS'], 'SC_switch_light_red_far_side': ['PASS'], 'SC_switch_light_setting_off_dark': ['PASS']}}
+scene_switch_light: PASS, 7 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_sitting\out\sc_switch_light.json
+KEEPER {"tag": "AFTER", "name": "GSS_SITTING_1_workshop_floor_and_looks_switch_light_AFTER", "rect": [12, 163, 40, 20], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_switch_light_AFTER.png", "keeper_wall_s": 5.0}
+STAGE_KEEPER_RC 0
+[bridge split] 12.4 s wall: load 0.3 / ticks 1.0 / reads 0.0 / other 0.9 / outside calls 10.1 s
+### END sc_switch_light rc=0 1797289563.624578518
+### BEGIN sc_restyle_whole_line 1797289563.627953431
+KEEPER {"tag": "START", "name": "GSS_SITTING_1_workshop_floor_and_looks_restyle_whole_line", "rect": [12, 163, 40, 20], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_restyle_whole_line.png", "keeper_wall_s": 5.0}
+SC_restyle_line_staged       PASS      {'notIndustrial': [], 'link': {'success': True, 'cmd': 'link:21221,21222', 'verdict': 'AlreadyLinked', '_probeSerial': 3}, 'oneRunByTheMod': True, 'lamps': 1, 'first': None}
+SC_restyle_whole_line_from_pole PASS      {'from': (36, 169), 'look': 'Futuristic', 'restyle': {'success': True, 'cmd': 'crestyle:36,169:Futuristic', 'changed': 18, 'message': 'Restyled this run (18 pieces, 18 changed) to Futuristic; lamps and batteries on it: 1 changed.', '_probeSerial': 26}, 'wrong': []}
+SC_restyle_whole_line_from_switch PASS      {'from': (23, 169), 'look': 'Modern', 'restyle': {'success': True, 'cmd': 'crestyle:23,169:Modern', 'changed': 18, 'message': 'Restyled this run (18 pieces, 18 changed) to Modern; lamps and batteries on it: 1 changed.', '_probeSerial': 29}, 'wrong': []}
+SC_restyle_whole_line_from_bracket PASS      {'from': (41, 169), 'look': 'Scrapper', 'restyle': {'success': True, 'cmd': 'crestyle:41,169:Scrapper', 'changed': 18, 'message': 'Restyled this run (18 pieces, 18 changed) to Scrapper; lamps and batteries on it: 1 changed.', '_probeSerial': 32}, 'wrong': []}
+SC_restyle_whole_line_from_cord PASS      {'from': (16, 169), 'look': 'Industrial', 'restyle': {'success': True, 'cmd': 'crestyle:16,169:Industrial', 'changed': 18, 'message': 'Restyled this run (18 pieces, 18 changed) to Industrial; lamps and batteries on it: 1 changed.', '_probeSerial': 35}, 'wrong': []}
+SC_restyle_cut_span_ends_line PASS      {'cut': {'success': True, 'cmd': 'cut:21221,21222', 'done': True, '_probeSerial': 38}, 'stillUp': [], 'restyle': {'success': True, 'cmd': 'crestyle:38,169:Modern', 'changed': 6, 'message': 'Restyled this run (6 pieces, 6 changed) to Modern.', '_probeSerial': 39}, 'wrong': []}
+SCENE_sc_restyle_whole_line  PASS      {'rows': {'SC_restyle_line_staged': ['PASS'], 'SC_restyle_whole_line_from_pole': ['PASS'], 'SC_restyle_whole_line_from_switch': ['PASS'], 'SC_restyle_whole_line_from_bracket': ['PASS'], 'SC_restyle_whole_line_from_cord': ['PASS'], 'SC_restyle_cut_span_ends_line': ['PASS']}}
+scene_restyle_whole_line: PASS, 7 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_sitting\out\sc_restyle_whole_line.json
+KEEPER {"tag": "AFTER", "name": "GSS_SITTING_1_workshop_floor_and_looks_restyle_whole_line_AFTER", "rect": [12, 163, 40, 20], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_restyle_whole_line_AFTER.png", "keeper_wall_s": 5.0}
+STAGE_KEEPER_RC 0
+[bridge split] 13.1 s wall: load 0.3 / ticks 1.1 / reads 0.0 / other 1.1 / outside calls 10.6 s
+[bridge split] WARN 84 calls of jawa/mod_settings_fields (0.8 s): batch them
+### END sc_restyle_whole_line rc=0 1797289577.339142303

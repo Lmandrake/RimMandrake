@@ -1,0 +1,62 @@
+### BEGIN sc_look_menu_icons 1797289599.612162124
+KEEPER {"tag": "START", "name": "GSS_SITTING_1_workshop_floor_and_looks_look_menu_icons", "rect": [14, 166, 30, 8], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_look_menu_icons.png", "keeper_wall_s": 5.0}
+SC_look_icons_build_menu     PASS      {'entries': 150, 'wrong': [], 'blind': []}
+SC_look_icons_restyle_menus  PASS      {'wrong': [], 'blind': []}
+SC_look_icons_same_picture   PASS      {'lookWithManyPictures': {}}
+SC_look_icons_shot           UNMEASURED {'shot': ['C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\sc_look_icon_Scrapper.png', 'C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\sc_look_icon_Industrial.png', 'C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\sc_look_icon_Modern.png', 'C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\sc_look_icon_Futuristic.png'], 'judge': "the Restyle button in each capture wears its look's own icon, the four tell apart before the label is read"}
+SCENE_sc_look_menu_icons     UNMEASURED {'rows': {'SC_look_icons_build_menu': ['PASS'], 'SC_look_icons_restyle_menus': ['PASS'], 'SC_look_icons_same_picture': ['PASS'], 'SC_look_icons_shot': ['UNMEASURED']}}
+scene_look_menu_icons: UNMEASURED, 5 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_sitting\out\sc_look_menu_icons.json
+KEEPER {"tag": "AFTER", "name": "GSS_SITTING_1_workshop_floor_and_looks_look_menu_icons_AFTER", "rect": [14, 166, 30, 8], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_look_menu_icons_AFTER.png", "keeper_wall_s": 5.0}
+STAGE_KEEPER_RC 1
+[bridge split] 12.7 s wall: load 0.2 / ticks 0.7 / reads 0.1 / other 1.4 / outside calls 10.2 s
+### END sc_look_menu_icons rc=1 1797289612.890781005
+### BEGIN sc_wall_lamp_looks_stage 1797289612.894359008
+KEEPER {"tag": "START", "name": "GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks", "rect": [15, 169, 23, 7], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks.png", "keeper_wall_s": 5.0}
+SC_wall_lamp_draws_each_look PASS      {'wrong': [], 'refusedByMod': [], 'siteErrors': [], 'lamps': 10}
+SC_wall_lamp_every_facing    PASS      {'wrong': [], 'rots': {'(39, 169)': 1, '(41, 169)': 3, '(20, 174)': 2}, 'refusedByMod': []}
+SC_wall_lamp_points_out      PASS      {'wrong': [], 'facings': 4, 'refusedByMod': []}
+SC_wall_lamp_each_look_each_facing PASS      {'wrong': [], 'pointsWrong': [], 'lamps': 16, 'refusedByMod': []}
+SCENE_sc_wall_lamp_looks_stage PASS      {'rows': {'SC_wall_lamp_draws_each_look': ['PASS'], 'SC_wall_lamp_every_facing': ['PASS'], 'SC_wall_lamp_points_out': ['PASS'], 'SC_wall_lamp_each_look_each_facing': ['PASS']}}
+scene_wall_lamp_looks: PASS, 5 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_sitting\out\sc_wall_lamp_looks_stage.json
+KEEPER {"tag": "AFTER", "name": "GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks_AFTER", "rect": [15, 169, 23, 7], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks_AFTER.png", "keeper_wall_s": 5.0}
+STAGE_KEEPER_RC 0
+[bridge split] 11.9 s wall: load 0.3 / ticks 0.3 / reads 0.0 / other 1.0 / outside calls 10.4 s
+[bridge split] WARN 62 calls of jawa/mod_settings_fields (0.6 s): batch them
+### END sc_wall_lamp_looks_stage rc=0 1797289625.340281611
+### BEGIN sc_wall_lamp_looks_finish 1797289625.343906089
+SC_wall_lamp_follows_line_restyle PASS      {'restyle': {'success': True, 'cmd': 'crestyle:21,171:Modern', 'changed': 23, 'message': 'Restyled this run (23 pieces, 23 changed) to Modern; lamps and batteries on it: 4 changed, 6 kept their own look.', '_probeSerial': 92}, 'wrong': [], 'standingLampLook': 'Modern'}
+SC_wall_lamp_master_off_vanilla PASS      {'set': {'success': True, 'cmd': 'set:enabled=False', 'value': 'False'}, 'wallLamps': 25, 'wrong': []}
+SC_wall_lamp_shot            UNMEASURED {'shot': ['\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\scratch\\UNKNOWN\\gss_sitting_0\\Transient\\messy_conduit_live_20261002\\sc_wall_lamp_looks.png', '\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\scratch\\UNKNOWN\\gss_sitting_0\\Transient\\messy_conduit_live_20261002\\sc_wall_lamp_looks_matrix.png'], 'judge': "each wall lamp reads as its look's wall lamp, hung on its wall, from north, east, west and south"}
+SCENE_sc_wall_lamp_looks_finish UNMEASURED {'rows': {'SC_wall_lamp_follows_line_restyle': ['PASS'], 'SC_wall_lamp_master_off_vanilla': ['PASS'], 'SC_wall_lamp_shot': ['UNMEASURED']}}
+scene_wall_lamp_looks: UNMEASURED, 4 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_sitting\out\sc_wall_lamp_looks_finish.json
+KEEPER {"tag": "AFTER", "name": "GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks_finish_AFTER", "rect": [15, 169, 23, 7], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_wall_lamp_looks_finish_AFTER.png", "keeper_wall_s": 5.0}
+STAGE_KEEPER_RC 1
+[bridge split] 7.0 s wall: load 0.1 / ticks 0.3 / reads 0.0 / other 1.4 / outside calls 5.2 s
+### END sc_wall_lamp_looks_finish rc=1 1797289633.001022710
+### BEGIN sc_every_switch_off 1797289633.004407536
+SC_every_off_read_back       PASS      {'switches': 32, 'notOff': {}, 'plantedKeptOn': []}
+KEEPER {"tag": "START", "name": "GSS_SITTING_1_workshop_floor_and_looks_every_switch_off", "rect": [14, 166, 40, 12], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_every_switch_off.png", "keeper_wall_s": 5.0}
+SC_every_off_lamp_powered    PASS      {'lamp': [23, 166], 'powerOn': True, 'poweredAfterTicks': 150, 'net': {'success': True, 'cmd': 'net', 'x': 23, 'z': 166, 'net': -1, 'things': [{'id': 21342, 'def': 'StandingLamp', 'faction': 'New Arrivals', 'net': 7822337, 'compNet': 7822337, 'powerOn': True, 'outputW': -30, 'wantsOn': True, 'needsPowerOverlay': False, 'connectParent': 21341}], '_probeSerial': 122}}
+SC_every_off_vanilla_art     PASS      {'invisibleApplied': False, 'spawnedConduitTexture': 'PowerConduit_Atlas', 'layerVisible': False, 'layerVerts': 0, 'texPaths': {'PowerConduit': 'Things/Building/Linked/PowerConduit_Atlas', 'WaterproofConduit': 'Things/Building/Linked/WaterproofConduit_Atlas'}, 'decals': None}
+SC_every_off_no_new_errors   PASS      {'errors': [], 'newLines': 0}
+SC_every_off_restored        PASS      {'moved': {}, 'switches': 32}
+SCENE_sc_every_switch_off    PASS      {'rows': {'SC_every_off_read_back': ['PASS'], 'SC_every_off_lamp_powered': ['PASS'], 'SC_every_off_vanilla_art': ['PASS'], 'SC_every_off_no_new_errors': ['PASS'], 'SC_every_off_restored': ['PASS']}}
+ST5_every_switch_off_vanilla_power: PASS, 6 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_sitting\out\sc_every_switch_off.json
+KEEPER {"tag": "AFTER", "name": "GSS_SITTING_1_workshop_floor_and_looks_every_switch_off_AFTER", "rect": [14, 166, 40, 12], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_every_switch_off_AFTER.png", "keeper_wall_s": 5.0}
+STAGE_KEEPER_RC 0
+[bridge split] 14.9 s wall: load 0.3 / ticks 1.0 / reads 0.0 / other 2.2 / outside calls 11.5 s
+[bridge split] WARN 96 calls of jawa/mod_settings_field (0.8 s): batch them
+[bridge split] WARN 94 calls of jawa/mod_settings_fields (1.0 s): batch them
+### END sc_every_switch_off rc=0 1797289648.528842095
+### BEGIN sc_zero_four_switches_live 1797289648.532126801
+KEEPER {"tag": "START", "name": "GSS_SITTING_1_workshop_floor_and_looks_zero_four_switches", "rect": [14, 166, 40, 12], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_zero_four_switches.png", "keeper_wall_s": 5.0}
+ST6_040_wire_jobs_switch     PASS      {'off_link': {'success': True, 'cmd': 'handlink:21343,21344', 'verdict': 'Ok', 'state': 'Up', '_probeSerial': 146}, 'off_unlink': {'success': True, 'cmd': 'handunlink:21343,21344', 'done': True, 'state': 'Removed', '_probeSerial': 147}, 'on_link': {'success': True, 'cmd': 'handlink:21343,21344', 'verdict': 'Ok', 'state': 'Planned', '_probeSerial': 149}}
+ST6_040_liquid_and_shock_switches PASS      {'staged': {'masts': [21346, 21347], 'liveMast': True, 'tips': [[155.3116, 157.0819], [156.1496, 158.2029], [155.5021, 159.6135]]}, 'on_before': {'success': True, 'cmd': 'liquid', 'count': 25, 'crackles': 0, 'enabled': True, '_probeSerial': 156}, 'off': {'success': True, 'cmd': 'liquid', 'count': 0, 'crackles': 0, 'enabled': False, '_probeSerial': 158}, 'on': {'success': True, 'cmd': 'liquid', 'count': 25, 'crackles': 0, 'enabled': True, '_probeSerial': 160}, 'shock_off': {'success': True, 'cmd': 'liquid', 'count': 0, 'crackles': 0, 'enabled': False, '_probeSerial': 162}, 'on_after': {'success': True, 'cmd': 'liquid', 'count': 25, 'crackles': 0, 'enabled': True, '_probeSerial': 164}}
+ST6_040_shock_floors_switch  PASS      {'battery': 'Battery21348', 'stored': 600.0, 'on': {'readback': 'True', 'before': 0, 'after': 1, 'spawn': {'success': True, 'message': 'Spawned 1/1 Muffalo in faction (none).', 'spawnedCount': 1, 'failedCount': 0, 'substitutedCount': 0, 'pawns': [{'ok': True, 'id': 'Muffalo21353', 'name': 'Muffalo', 'kindRequested': 'Muffalo', 'kindActual': 'Muffalo', 'kindSubstituted': False, 'hostile': False, 'x': 153, 'z': 162, 'spawned': True, 'xenotypeApplied': True}], 'readBack': {'ok': True, 'tool': 'jawa/spawn_pawn', 'faults': [], 'frameOpen': 15089, 'frameReply': 15089, 'sameFrame': True, 'rows': 1, 'rowsWrong': 0, 'wrong': [], 'made': [{'op': 'pawn', 'id': 'Muffalo21353', 'x': 153, 'z': 162, 'got': {'cell': '153,162', 'kind': 'Muffalo', 'spawned': 'True'}}], 'leftBlocking': 0, 'leftKept': 0, 'left': [], 'digest': 'f46f6525d6498b20'}, 'ticksGame': 293, 'operation': {'OperationId': 'op_e2a83a0f295a4978961aadddcad1f36e', 'Status': 'Completed', 'Success': True, 'DurationMs': 28}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 293}}}, 'off': {'readback': 'False', 'before': 1, 'after': 1, 'spawn': {'success': True, 'message': 'Spawned 1/1 Muffalo in faction (none).', 'spawnedCount': 1, 'failedCount': 0, 'substitutedCount': 0, 'pawns': [{'ok': True, 'id': 'Muffalo21354', 'name': 'Muffalo', 'kindRequested': 'Muffalo', 'kindActual': 'Muffalo', 'kindSubstituted': False, 'hostile': False, 'x': 156, 'z': 162, 'spawned': True, 'xenotypeApplied': True}], 'readBack': {'ok': True, 'tool': 'jawa/spawn_pawn', 'faults': [], 'frameOpen': 15114, 'frameReply': 15114, 'sameFrame': True, 'rows': 1, 'rowsWrong': 0, 'wrong': [], 'made': [{'op': 'pawn', 'id': 'Muffalo21354', 'x': 156, 'z': 162, 'got': {'cell': '156,162', 'kind': 'Muffalo', 'spawned': 'True'}}], 'leftBlocking': 0, 'leftKept': 0, 'left': [], 'digest': '96c044678a08cda6'}, 'ticksGame': 329, 'operation': {'OperationId': 'op_604d966c9d144193bb638e3b02c25c78', 'Status': 'Completed', 'Success': True, 'DurationMs': 9}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 329}}}, 'restored': 'True'}
+ST6_040_no_log_errors        PASS      {'errors': 0}
+ST6_zero_four_switches_live: PASS, 4 rows -> D:\ClaudeWork\rimmandrake\scratch\gss_sitting\out\sc_zero_four_switches_live.json
+KEEPER {"tag": "AFTER", "name": "GSS_SITTING_1_workshop_floor_and_looks_zero_four_switches_AFTER", "rect": [14, 166, 40, 12], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_zero_four_switches_AFTER.png", "keeper_wall_s": 5.0}
+STAGE_KEEPER_RC 0
+[bridge split] 13.8 s wall: load 0.2 / ticks 1.9 / reads 0.0 / other 1.1 / outside calls 10.4 s
+[bridge split] WARN 62 calls of jawa/mod_settings_fields (0.6 s): batch them
+### END sc_zero_four_switches_live rc=0 1797289662.896889656

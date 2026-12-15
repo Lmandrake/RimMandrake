@@ -1,0 +1,57 @@
+### BEGIN proof_all_matrix_only 1797290031.826620887
+settings files found: {'Mod_GimmeSomeSlack_AerialLinesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_FireHosesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml': '(no <style>: the shipped default)'}
+== preflight
+P1_fresh_map                       PASS       SITE     {"fresh": false, "mapMode": "save", "start": true, "programState": "Playing", "map": {"sizeX": 250, "sizeZ": 250, "mapBiome": "AridShrubland", "longit
+P2_tier_running_startup_log_clean  PASS       SITE     {"running": 12, "mod_on": true, "assembly_matches": 1, "modSettingsEntries": ["RimMandrake: Gimme Some Slack"], "modHandles": 2, "startupErrorsNamingM
+P3_probes_site_pinned_region_empty PASS       SITE     {"channels": {"cord": true, "aerial": true}, "weatherLocked": true, "local_hour_before": 6, "pinned_noon": true, "nonColonistsDestroyed": 0, "hostileB
+== matrix
+MX_D00_n1_S0                       PASS       MOD      "graph ok: 1 edges, 1 strands, 1 nets, hash d489d89b2ab46d72"
+MX_F00_T0_S0                       PASS       MOD      "graph ok: 1 edges, 1 strands, 1 nets, hash de834a2112e0d1bb"
+MX_F04_T1_S0                       PASS       MOD      "graph ok: 3 edges, 3 strands, 1 nets, hash a8de187261d34106"
+MX_F11_T2_S3                       PASS       MOD      "graph ok: 4 edges, 4 strands, 1 nets, hash b7b80e12a414b5e1"
+MX_D05_n10_S1                      PASS       MOD      "graph ok: 1 edges, 1 strands, 2 nets, hash 5d3daef8ca199146"
+MX_F13_T3_S1                       PASS       MOD      "graph ok: 6 edges, 6 strands, 1 nets, hash ff98d0e64f2bb74a"
+MX_F18_T4_S2                       PASS       MOD      "graph ok: 2 edges, 7 strands, 1 nets, hash 420093ded6c62b07"
+MX_F21_T5_S1                       PASS       MOD      "graph ok: 12 edges, 12 strands, 1 nets, hash 31692fd69ce1d9c7"
+MX_F25_T6_S1                       PASS       MOD      "graph ok: 1 edges, 1 strands, 1 nets, hash 7ede6b3ebcb3d5ca"
+MX_F30_T7_S2                       PASS       MOD      "graph ok: 7 edges, 10 strands, 3 nets, hash 9bcab05ddaafe72d"
+MX_F33_T8_S1                       PASS       MOD      "graph ok: 8 edges, 8 strands, 4 nets, hash 04f0e229710c4b03"
+MX_D15_n1000_S3                    PASS       MOD      "graph ok: 1 edges, 24 strands, 1 nets, hash 047b646a44ab097f"
+MX_F39_T9_S3                       PASS       MOD      "graph ok: 3 edges, 3 strands, 3 nets, hash 667ccaf42d6c13e6"
+MX_D10_n100_S2                     PASS       MOD      "graph ok: 2 edges, 28 strands, 1 nets, hash 2f216af18bf7843a"
+MX_F42_T10_S2                      PASS       MOD      "graph ok: 12 edges, 16 strands, 1 nets, hash 01f0315d15f1b3b4"
+MX_F47_T11_S3                      PASS       MOD      "graph ok: 1 edges, 1 strands, 1 nets, hash dcde6ea5acd3c628"
+MX_F51_T12_S3                      PASS       MOD      "graph ok: 4 edges, 6 strands, 1 nets, hash 874da510c56e6faf"
+MX_F54_T13_S2                      PASS       MOD      "graph ok: 4 edges, 6 strands, 1 nets, hash 11ea0da34d5bc361"
+MX_F56_T14_S0                      PASS       MOD      "graph ok: 4 edges, 4 strands, 1 nets, hash 6fc8165691732cff"
+MX_F60_T15_S0                      PASS       MOD      "graph ok: 2 edges, 2 strands, 1 nets, hash bd09d7b90d43c9ba"
+MX_A04_N3_R12_fallen               PASS       MOD      "graph ok: 2 edges, 2 strands, 2 nets, hash 5bba71bc73546579"
+MX_A05_N3_R19_up                   PASS       MOD      "graph ok: 2 edges, 2 strands, 1 nets, hash 942e0c1578ebfe7b"
+MX_A06_N5_R6_fallen                PASS       MOD      "graph ok: 2 edges, 2 strands, 2 nets, hash 7dc6020b12c227c9"
+MX_A07_N5_R12_up                   PASS       MOD      "graph ok: 2 edges, 2 strands, 1 nets, hash e3e908287d58ffeb"
+MX_A08_N5_R19_cut                  PASS       MOD      "graph ok: 2 edges, 2 strands, 2 nets, hash 6bda251dc1d2fb95"
+MX_A09_N2_R6_cut                   PASS       MOD      "graph ok: 2 edges, 2 strands, 2 nets, hash 4d1f7c5d3f9b59b4"
+MX_A10_N2_R12_fallen               PASS       MOD      "graph ok: 2 edges, 2 strands, 2 nets, hash b30a9d00c352a0b0"
+MX_A11_N2_R19_up                   PASS       MOD      "graph ok: 2 edges, 2 strands, 1 nets, hash 4afa60825f5329b9"
+MX_A12_N3_R6_fallen                PASS       MOD      "graph ok: 2 edges, 2 strands, 2 nets, hash 0a95b8db5291a1b7"
+MX_C00_empty                       PASS       MOD      "graph ok: 0 edges, 0 strands, 0 nets, hash 14650fb0739d0383"
+KEEPER {"tag": "AFTER_BLOCK_matrix", "name": "GSS_SITTING_1_workshop_floor_and_looks_proof_all_matrix_matrix", "rect": [12, 12, 226, 100], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_proof_all_matrix_matrix.png", "keeper_wall_s": 5.0}
+== determinism
+D1_zero_tick_rereads_same          PASS       MOD      "30/30 scenes: geometry hash + census identical on 2 re-reads after all view toggles"
+D2_fresh_builder_same              PASS       MOD      "18 boards (ring boards ['B03_ground']): a fresh CordBuilder on the same map reproduces every laid edge"
+== log_budget
+Z_log_budget                       PASS       MOD      {"errors": [], "throwers": [], "gssFrames": [], "newWarnings": 0, "siteClearErrorsExcluded": 0, "donorMapInitErrorsExcluded": 0, "controlNoiseExcluded
+settings files put back: {'at_end': {'Mod_GimmeSomeSlack_AerialLinesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_FireHosesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml': '(no <style>: the shipped default)'}, 'rewritten': [], 'after': {'Mod_GimmeSomeSlack_AerialLinesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_FireHosesMod.xml': '(no <style>: the shipped default)', 'Mod_GimmeSomeSlack_GimmeSomeSlackMod.xml': '(no <style>: the shipped default)'}}
+
+====================================================================================================
+proof_all partial  2026-12-14T15:13:52  tier gimmesomeslack  rows 36 {'PASS': 36}  wall 115.5s  shots off
+  preflight     15.1s  {'PASS': 3}
+  matrix        82.0s  {'PASS': 30}
+  determinism    0.1s  {}
+  log_budget     0.0s  {}
+  -> D:\ClaudeWork\rimmandrake\scratch\gss_sitting\out\proof_all_matrix.json
+STAGE_KEEPER_RC 0
+[bridge split] 115.6 s wall: load 0.3 / ticks 1.7 / reads 1.5 / other 16.0 / outside calls 96.0 s
+[bridge split] WARN 592 calls of jawa/mod_settings_fields (8.5 s): batch them
+[bridge split] WARN 64 calls of jawa/build_batch (0.6 s): batch them
+### END proof_all_matrix_only rc=0 1797290148.306680617

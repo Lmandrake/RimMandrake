@@ -1,0 +1,755 @@
+{
+ "sc_conduit_invisible": {
+  "gss": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 7,
+    "MISSING": 1
+   },
+   "nonpass": {
+    "O1_mod_files": "MISSING"
+   },
+   "blocks": {
+    "core": 7,
+    "?": 1
+   }
+  },
+  "fw": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 7,
+    "MISSING": 1
+   },
+   "nonpass": {
+    "O1_mod_files": "MISSING"
+   },
+   "blocks": {
+    "core": 7,
+    "?": 1
+   }
+  }
+ },
+ "sc_cords_slack": {
+  "gss": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 20,
+    "MISSING": 1
+   },
+   "nonpass": {
+    "O3_core_selftest": "MISSING"
+   },
+   "blocks": {
+    "core": 3,
+    "matrix": 16,
+    "?": 1,
+    "scenes": 1
+   }
+  },
+  "fw": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 20,
+    "MISSING": 1
+   },
+   "nonpass": {
+    "O3_core_selftest": "MISSING"
+   },
+   "blocks": {
+    "core": 3,
+    "matrix": 16,
+    "?": 1,
+    "scenes": 1
+   }
+  }
+ },
+ "sc_cords_under_items": {
+  "gss": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 4,
+    "UNMEASURED": 1
+   },
+   "nonpass": {
+    "SC_under_liquid_pit": "UNMEASURED"
+   },
+   "blocks": {
+    "scenes": 5
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 5
+   },
+   "nonpass": {},
+   "blocks": {
+    "scenes": 5
+   }
+  }
+ },
+ "sc_cut_ends": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 19
+   },
+   "nonpass": {},
+   "blocks": {
+    "core": 10,
+    "aerial": 2,
+    "matrix": 2,
+    "scenes": 5
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 19
+   },
+   "nonpass": {},
+   "blocks": {
+    "core": 10,
+    "aerial": 2,
+    "matrix": 2,
+    "scenes": 5
+   }
+  }
+ },
+ "sc_dense_tangle": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 8
+   },
+   "nonpass": {},
+   "blocks": {
+    "core": 3,
+    "matrix": 4,
+    "scenes": 1
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 8
+   },
+   "nonpass": {},
+   "blocks": {
+    "core": 3,
+    "matrix": 4,
+    "scenes": 1
+   }
+  }
+ },
+ "sc_fallen_span": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 12
+   },
+   "nonpass": {},
+   "blocks": {
+    "aerial": 6,
+    "matrix": 6
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 12
+   },
+   "nonpass": {},
+   "blocks": {
+    "aerial": 6,
+    "matrix": 6
+   }
+  }
+ },
+ "sc_floor_end_shock": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 7
+   },
+   "nonpass": {},
+   "blocks": {
+    "scenes": 7
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 7
+   },
+   "nonpass": {},
+   "blocks": {
+    "scenes": 7
+   }
+  }
+ },
+ "sc_four_looks": {
+  "gss": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 24,
+    "MISSING": 3
+   },
+   "nonpass": {
+    "O1_mod_files": "MISSING",
+    "O5_style_art_sane": "MISSING",
+    "O6_review_round1": "MISSING"
+   },
+   "blocks": {
+    "aerial": 1,
+    "?": 4,
+    "style": 18,
+    "save_load": 1,
+    "core": 3
+   }
+  },
+  "fw": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 24,
+    "MISSING": 3
+   },
+   "nonpass": {
+    "O1_mod_files": "MISSING",
+    "O5_style_art_sane": "MISSING",
+    "O6_review_round1": "MISSING"
+   },
+   "blocks": {
+    "aerial": 1,
+    "?": 4,
+    "style": 18,
+    "save_load": 1,
+    "core": 3
+   }
+  }
+ },
+ "sc_fuel_ignition": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2
+   },
+   "nonpass": {},
+   "blocks": {
+    "aerial": 1,
+    "scenes": 1
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2
+   },
+   "nonpass": {},
+   "blocks": {
+    "aerial": 1,
+    "scenes": 1
+   }
+  }
+ },
+ "sc_gravship": {
+  "gss": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 4,
+    "MISSING": 4
+   },
+   "nonpass": {
+    "GS1_keep_wires_on_gravship_off_aboard_span_taken_down": "MISSING",
+    "GS1_keep_wires_on_gravship_on_aboard_span_flies": "MISSING",
+    "GS2_prelaunch_cords_fail_on_landed_map": "MISSING",
+    "GS3_auto_link_on_keep_wires_off_span_stays_down": "MISSING"
+   },
+   "blocks": {
+    "core": 1,
+    "?": 4,
+    "aerial": 3
+   }
+  },
+  "fw": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 4,
+    "MISSING": 4
+   },
+   "nonpass": {
+    "GS1_keep_wires_on_gravship_off_aboard_span_taken_down": "MISSING",
+    "GS1_keep_wires_on_gravship_on_aboard_span_flies": "MISSING",
+    "GS2_prelaunch_cords_fail_on_landed_map": "MISSING",
+    "GS3_auto_link_on_keep_wires_off_span_stays_down": "MISSING"
+   },
+   "blocks": {
+    "core": 1,
+    "?": 4,
+    "aerial": 3
+   }
+  }
+ },
+ "sc_junction_strips": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3
+   },
+   "nonpass": {},
+   "blocks": {
+    "core": 1,
+    "scenes": 2
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3
+   },
+   "nonpass": {},
+   "blocks": {
+    "core": 1,
+    "scenes": 2
+   }
+  }
+ },
+ "sc_no_repeat": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 1
+   },
+   "nonpass": {},
+   "blocks": {
+    "scenes": 1
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 1
+   },
+   "nonpass": {},
+   "blocks": {
+    "scenes": 1
+   }
+  }
+ },
+ "sc_no_sharp_turn": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2
+   },
+   "nonpass": {},
+   "blocks": {
+    "core": 1,
+    "scenes": 1
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2
+   },
+   "nonpass": {},
+   "blocks": {
+    "core": 1,
+    "scenes": 1
+   }
+  }
+ },
+ "sc_owner_change": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3
+   },
+   "nonpass": {},
+   "blocks": {
+    "aerial": 3
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3
+   },
+   "nonpass": {},
+   "blocks": {
+    "aerial": 3
+   }
+  }
+ },
+ "sc_removal_consequence": {
+  "gss": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "MISSING": 1
+   },
+   "nonpass": {
+    "M9*": "MISSING"
+   },
+   "blocks": {
+    "?": 1
+   }
+  },
+  "fw": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "MISSING": 1
+   },
+   "nonpass": {
+    "M9*": "MISSING"
+   },
+   "blocks": {
+    "?": 1
+   }
+  }
+ },
+ "sc_restring": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 7
+   },
+   "nonpass": {},
+   "blocks": {
+    "aerial": 5,
+    "scenes": 2
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 7
+   },
+   "nonpass": {},
+   "blocks": {
+    "aerial": 5,
+    "scenes": 2
+   }
+  }
+ },
+ "sc_rewire_cost": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 7
+   },
+   "nonpass": {},
+   "blocks": {
+    "core": 5,
+    "style": 2
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 7
+   },
+   "nonpass": {},
+   "blocks": {
+    "core": 5,
+    "style": 2
+   }
+  }
+ },
+ "sc_save_reload_wire_down": {
+  "gss": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "MISSING": 1,
+    "PASS": 9
+   },
+   "nonpass": {
+    "O7_gpt_read_fixes": "MISSING"
+   },
+   "blocks": {
+    "?": 2,
+    "save_load": 7,
+    "session": 1
+   }
+  },
+  "fw": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "MISSING": 1,
+    "PASS": 9
+   },
+   "nonpass": {
+    "O7_gpt_read_fixes": "MISSING"
+   },
+   "blocks": {
+    "?": 2,
+    "save_load": 7,
+    "session": 1
+   }
+  }
+ },
+ "sc_settings": {
+  "gss": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 34,
+    "MISSING": 1
+   },
+   "nonpass": {
+    "O2_settings_defaults": "MISSING"
+   },
+   "blocks": {
+    "core": 18,
+    "aerial": 15,
+    "?": 1,
+    "style": 1
+   }
+  },
+  "fw": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 33,
+    "UNMEASURED": 1,
+    "MISSING": 1
+   },
+   "nonpass": {
+    "M20b_fallen_wire_knockback_flip": "UNMEASURED",
+    "O2_settings_defaults": "MISSING"
+   },
+   "blocks": {
+    "core": 18,
+    "aerial": 15,
+    "?": 1,
+    "style": 1
+   }
+  }
+ },
+ "sc_shock": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 5
+   },
+   "nonpass": {},
+   "blocks": {
+    "aerial": 3,
+    "scenes": 2
+   }
+  },
+  "fw": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 4,
+    "UNMEASURED": 1
+   },
+   "nonpass": {
+    "M20b_fallen_wire_knockback_flip": "UNMEASURED"
+   },
+   "blocks": {
+    "aerial": 3,
+    "scenes": 2
+   }
+  }
+ },
+ "sc_shock_reach": {
+  "gss": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "UNMEASURED": 1,
+    "PASS": 4
+   },
+   "nonpass": {
+    "SC_shock_reach_deck_cord_per_value": "UNMEASURED"
+   },
+   "blocks": {
+    "scenes": 5
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 5
+   },
+   "nonpass": {},
+   "blocks": {
+    "scenes": 5
+   }
+  }
+ },
+ "sc_shock_restring": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2
+   },
+   "nonpass": {},
+   "blocks": {
+    "scenes": 1,
+    "aerial": 1
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2
+   },
+   "nonpass": {},
+   "blocks": {
+    "scenes": 1,
+    "aerial": 1
+   }
+  }
+ },
+ "sc_spans": {
+  "gss": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 12,
+    "MISSING": 2
+   },
+   "nonpass": {
+    "O6_review_round1": "MISSING",
+    "O8_lamp_mast_vanilla_register": "MISSING"
+   },
+   "blocks": {
+    "aerial": 8,
+    "matrix": 3,
+    "?": 2,
+    "style": 1
+   }
+  },
+  "fw": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 12,
+    "MISSING": 2
+   },
+   "nonpass": {
+    "O6_review_round1": "MISSING",
+    "O8_lamp_mast_vanilla_register": "MISSING"
+   },
+   "blocks": {
+    "aerial": 8,
+    "matrix": 3,
+    "?": 2,
+    "style": 1
+   }
+  }
+ },
+ "sc_statics_new_game": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 1
+   },
+   "nonpass": {},
+   "blocks": {
+    "statics": 1
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 1
+   },
+   "nonpass": {},
+   "blocks": {
+    "statics": 1
+   }
+  }
+ },
+ "sc_tap_theft": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 6
+   },
+   "nonpass": {},
+   "blocks": {
+    "aerial": 3,
+    "tap_goodwill": 3
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 6
+   },
+   "nonpass": {},
+   "blocks": {
+    "aerial": 3,
+    "tap_goodwill": 3
+   }
+  }
+ },
+ "sc_true_to_grid": {
+  "gss": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 53,
+    "MISSING": 3,
+    "UNMEASURED": 1
+   },
+   "nonpass": {
+    "O3_core_selftest": "MISSING",
+    "O3n_selftest_can_fail": "MISSING",
+    "O4_python_oracle": "MISSING",
+    "SC_under_liquid_pit": "UNMEASURED"
+   },
+   "blocks": {
+    "core": 7,
+    "session": 2,
+    "aerial": 7,
+    "matrix": 30,
+    "?": 3,
+    "scenes": 7,
+    "save_load": 1
+   }
+  },
+  "fw": {
+   "verdict": "UNMEASURED",
+   "counts": {
+    "PASS": 54,
+    "MISSING": 3
+   },
+   "nonpass": {
+    "O3_core_selftest": "MISSING",
+    "O3n_selftest_can_fail": "MISSING",
+    "O4_python_oracle": "MISSING"
+   },
+   "blocks": {
+    "core": 7,
+    "session": 2,
+    "aerial": 7,
+    "matrix": 30,
+    "?": 3,
+    "scenes": 7,
+    "save_load": 1
+   }
+  }
+ },
+ "sc_walls": {
+  "gss": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 7
+   },
+   "nonpass": {},
+   "blocks": {
+    "core": 6,
+    "scenes": 1
+   }
+  },
+  "fw": {
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 7
+   },
+   "nonpass": {},
+   "blocks": {
+    "core": 6,
+    "scenes": 1
+   }
+  }
+ }
+}

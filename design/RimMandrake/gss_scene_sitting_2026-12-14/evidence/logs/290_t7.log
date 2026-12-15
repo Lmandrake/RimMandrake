@@ -1,0 +1,63 @@
+### BEGIN stop 1797292108.720717893
+SUCCESS: Sent termination signal to the process with PID 13952.
+### END stop rc=0 1797292110.625926231
+    8  brrainz.rimbridgeserver                      RimBridgeServer
+    9  dubwise.dubsbadhygiene.lite                  Dubs Bad Hygiene Lite
+   10  owlchemist.cherrypicker                      Cherry Picker
+   11  oskarpotocki.vanillafactionsexpanded.core    Vanilla Expanded Framework
+   12  ray1203.simplecamerasetting                  SimpleCameraSetting
+   13  toastyman.moreritualseats                    More Ritual Seats
+   14  vanillaexpanded.vchemfuele                   Vanilla Chemfuel Expanded
+   15  void.charactereditor                         Character Editor
+   16  mandrake.rm.gimmesomeslack                   RimMandrake: Gimme Some Slack
+   17  mandrake.rm.flowworks                        FlowWorks: Earth & Water
+   18  mandrake.rm.hugethings                       RimMandrake: Huge Things
+   19  mandrake.rm.ignition                         Ignition: Fire & Air
+   20  mandrake.rm.luminouspigment                  RimMandrake: Luminous Pigment
+   21  mandrake.rm.biomes                           RimMandrake: Baroque Biomes
+   22  mandrake.rm.patches                          RimMandrake Patches
+
+  22 mods, down from 312.
+
+  backed up  -> deployed/config/ModsConfig.before-tier-gimmesomeslack.xml
+  wrote      -> ModsConfig.xml (22 active)
+  restore with: python src/RimMandrake/Utils/modset_builder.py --restore
+### END tier rc=0 1797292120.840924561
+### BEGIN launch 1797292120.844550110
+started ArchBig directly (Steam answered WaitingPrevProcess while ArchSmall runs), flags none; behind his windows, guard pid 25796, log D:\ClaudeWork\scratch\launch_behind\guard_20261214T154842_1876501.jsonl; log route: Logs -> /mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a; its log opened after 1 s, pid 38232, bridge on port 5174 after 31 s; list md5 e15841b4 (22 mods, mtime 2026-12-14 15:48:40 PST) = tier joint__gimmesomeslack_walk__flowworks_list, written by clone gss_sitting_0 at 15:48 PST
+### END launch rc=0 1797292153.680282849
+### BEGIN load_calm 1797292153.683576017
+load calm: CLEAN -> D:\ClaudeWork\rimmandrake\scratch\test_site_saves\load_calm_20261214T154921.json 
+[bridge split] 7.8 s wall: load 0.0 / ticks 0.0 / reads 1.7 / other 1.0 / outside calls 5.0 s
+### END load_calm rc=0 1797292161.809049109
+### BEGIN sc_battery_takes_looks 1797292161.812942842
+PASS             st34_battery_follows_run  {"Scrapper": "Scrapper", "Industrial": "Industrial", "Modern": "Modern", "Futuristic": "Futuristic", "east": "Industrial"}
+PASS             st34_menu_counts  ["This item: this power conduit only", "All connected: 5 pieces, 1 lamp, 1 battery", "All on map: 47 pieces, 6 lamps, 7 batteries you own"]
+PASS             st35_three_in_a_row_two_spans  {"spans": [[52, 59], [59, 66]]}
+PASS             st36_no_loose_end_beside_pole_lamp  {"ends": [], "cordEdges": 3}
+PASS             st37_glow_out_with_no_power  {"drawnGlowOut": 1, "drawnGreen": 1, "drawnDark": 1, "on": null, "off": null}
+PASS             st38_span_cut_wires_down  {"anchorsWithFallen": 2}
+shot st34_battery_four_looks
+shot st35_three_poles_in_a_row
+shot st36_pole_lamp_cord_end
+shot st37_futuristic_switch_power_no_power
+shot st38_fallen_wire_no_corner
+KEEPER {"tag": "AFTER", "name": "GSS_SITTING_1_workshop_floor_and_looks_battery_takes_looks_AFTER", "rect": null, "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_1_workshop_floor_and_looks_battery_takes_looks_AFTER.png", "keeper_wall_s": 5.2}
+STAGE_KEEPER_RC 0
+[bridge split] 15.7 s wall: load 0.4 / ticks 1.4 / reads 0.1 / other 5.5 / outside calls 8.3 s
+[bridge split] WARN 60 calls of jawa/mod_settings_fields (0.9 s): batch them
+### END sc_battery_takes_looks rc=0 1797292178.309135073
+### BEGIN walk_check 1797292178.313089058
+load_game_ready: {'success': True, 'saveName': 'GSS_040_GROUPED_WALK_20261213_221724', 'path': 'C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\GSS_040_GROUPED_WALK_20261213_221724.rws', 'message': 'RimWorld map data is available.', 'compatibilityCheckIgnored': False, 'comp
+shot ground_cords_modern D:\ClaudeWork\rimmandrake\showings\gss_scene_sitting_20261214\GSS_SITTING_WALK_ground_cords_modern.png
+shot industrial_pole_wire_ends D:\ClaudeWork\rimmandrake\showings\gss_scene_sitting_20261214\GSS_SITTING_WALK_industrial_pole_wire_ends.png
+shot wall_lamps_four_looks D:\ClaudeWork\rimmandrake\showings\gss_scene_sitting_20261214\GSS_SITTING_WALK_wall_lamps_four_looks.png
+shot cord_enters_pump_at_corner D:\ClaudeWork\rimmandrake\showings\gss_scene_sitting_20261214\GSS_SITTING_WALK_cord_enters_pump_at_corner.png
+shot rejoined_cut_wire_leaves_ground D:\ClaudeWork\rimmandrake\showings\gss_scene_sitting_20261214\GSS_SITTING_WALK_rejoined_cut_wire_leaves_ground.png
+shot fallen_wire_curves_onto_ground D:\ClaudeWork\rimmandrake\showings\gss_scene_sitting_20261214\GSS_SITTING_WALK_fallen_wire_curves_onto_ground.png
+shot shock_floor_zaps_crossers D:\ClaudeWork\rimmandrake\showings\gss_scene_sitting_20261214\GSS_SITTING_WALK_shock_floor_zaps_crossers.png
+shot live_wire_electrifies_water D:\ClaudeWork\rimmandrake\showings\gss_scene_sitting_20261214\GSS_SITTING_WALK_live_wire_electrifies_water.png
+shot wire_work_is_a_colonist_job D:\ClaudeWork\rimmandrake\showings\gss_scene_sitting_20261214\GSS_SITTING_WALK_wire_work_is_a_colonist_job.png
+[bridge split] 30.1 s wall: load 1.0 / ticks 0.0 / reads 0.1 / other 1.2 / outside calls 27.8 sWALK_CHECK {"save": "GSS_040_GROUPED_WALK_20261213_221724", "load_s": 4.5, "map_info": "{'success': True, 'tile': 90322, 'tileValid': True, 'mapId': 0, 'sizeX': 250, 'sizeZ': 250, 'cellCount': 62500, 'tileInfo': {'biome': 'RM_TheRot', 'hilliness': 'Flat', 'hillinessInt': 1, 'elevation': 275.0, 'rainfall': 337.0, 'swampiness': 0.0, 'temperature': -5.0, 'pollution': 0.0, 'waterCovered': False, 'isSurfaceTile': True}, 'mapBiome': 'RM_TheRot', 'mapBiomeLabel': 'the Rot', 'outdoorTempNow'", "game_info": "{'status': 'game_loaded', 'ticksGame': 16929, 'mapCount': 1, 'selectedPawns': [], 'operation': {'OperationId': 'op_2fcfd2d3d570489090dc287571add843', 'Status': 'Completed', 'Success': True, 'DurationMs': 15}, 'state': {'programState': 'Playing', 'hasCurrentGame': True, 'paused': True, 'timeSpeed': 'Paused', 'tick': 16929}}", "shots": {"ground_cords_modern": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_WALK_ground_cords_modern.png", "industrial_pole_wire_ends": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_WALK_industrial_pole_wire_ends.png", "wall_lamps_four_looks": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_WALK_wall_lamps_four_looks.png", "cord_enters_pump_at_corner": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_WALK_cord_enters_pump_at_corner.png", "rejoined_cut_wire_leaves_ground": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_WALK_rejoined_cut_wire_leaves_ground.png", "fallen_wire_curves_onto_ground": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_WALK_fallen_wire_curves_onto_ground.png", "shock_floor_zaps_crossers": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_WALK_shock_floor_zaps_crossers.png", "live_wire_electrifies_water": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_WALK_live_wire_electrifies_water.png", "wire_work_is_a_colonist_job": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_WALK_wire_work_is_a_colonist_job.png"}, "wall_s": 30.3}
+
+### END walk_check rc=0 1797292208.847789073

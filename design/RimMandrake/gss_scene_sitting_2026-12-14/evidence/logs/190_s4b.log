@@ -1,0 +1,145 @@
+### BEGIN sc_gravship_off 1797290563.733744758
+went to main menu: True
+ok: found a roof-free, dry 20x20 site (grid scan)
+site: (30, 40)
+ok: fresh quicktest calmed (no hostile, hive or predator left)
+ok: gravship_status answers
+ok: quicktest map has no engine (fresh baseline)
+ok: substructure covers the full pad (400/400)
+ok: built GravEngine
+ok: built PilotConsole
+ok: built ChemfuelTank
+ok: built SmallThruster
+ok: thruster found on the map
+exhaust zone cleared: 40,36,1,5
+ok: tank and thruster footprints read back
+fuel model: vanilla
+no VGE_AstrofuelPipe on this list: vanilla tank feeds over substructure, no pipe laid
+tank gizmos: ['Gizmo_SetFuelLevel', 'Deconstruct', 'DEV: Set fuel to 0', 'DEV: Set fuel to 0.1', 'DEV: Fuel -20%', 'DEV: Set fuel to max', 'Build copy']
+executed gizmo: DEV: Set fuel to max -> True
+ok: tank filled via god-mode fill gizmo
+thruster inspect: (no failing gate)
+ok: thruster reports no failing gate (THRUSTER_INSTABUILD_NEVER_ACTIVE_1)
+ok: refusal path: far/invalid tile refuses with reasons: ['Not enough fuel: cost 1420 > aboard 250.', 'Beyond thruster range: distance 142 > 10.', 'Tile invalid for landing: You cannot land on this biome: Ocean']
+target tile: 89701 cost 50.0 dist 1
+ok: found a launchable neighbour tile
+ok: dryRun default true, nothing launched
+ok: state unchanged after dryRun
+colonists standing on the pad: 3
+ok: at least one colonist aboard before launch
+links Ok Ok
+ok: launched; origin map will be destroyed: True
+snap polls (s, ground anchor, ship pole) [(0.1, 0, 0), (0.1, 0, 0), (0.6, 0, 0), (1.2, 1, None)] 3
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+GOVERNOR_STOP {"utc": "2026-12-14T23:23:43Z", "message": "safe_advance {'programState': 'Playing', 'hasCurrentGame': True, 'paused': False, 'timeSpeed': 'Normal', 'tick': 3931} after None of None tick(s): No game/map loaded.", "state": {"programState": "Playing", "hasCurrentGame": true, "paused": false, "timeSpeed": "Normal", "tick": 3931}, "executed": null, "requested": null, "stopBy": null, "refused": null, "abortWhy": null, "triggers": [], "argv": ["src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py", "off", "--out", "D:\\ClaudeWork\\rimmandrake\\scratch\\gss_sitting\\out\\sc_gravship_off.json"]}
+  state: cutscene=False travelling=True landing=False
+  state: cutscene=False travelling=True landing=True
+ok: reached the landing-marker halfway state
+ok: landing confirmed at {'x': 168, 'z': 114, 'rot': 0, 'mapId': 1}
+ok: engine exists after landing
+ok: new map tile == target (89701)
+snap ["PASS", "MOD", {"fallenBefore": [0, 0], "groundAnchorAfterLaunch": 1, "shipPoleAfterLanding": 1}] {'error': None, 'fallenCords': 1}
+{"setting": "keepWiresOnGravship", "value": false, "netBefore": [["Battery18594", 17957881], ["StandingLamp18595", 17957881], ["StandingLamp18596", 17957881]], "snap": ["PASS", "MOD", {"fallenBefore": [0, 0], "groundAnchorAfterLaunch": 1, "shipPoleAfterLanding": 1}], "control": ["PASS", "HARNESS", {"prelaunchCords": 5, "failByName": [["consumer:39,55|battery:36,56", "ends outside the landed net: [(39, 55), (36, 56)]"], ["consumer:42,55|battery:36,56", "ends outside the landed net: [(42, 55), (36, 56)]"], ["junction:36,56|battery:36,56", "ends outside the landed net: [(36, 56), (36, 56)]"], ["junction:36,56|terminal:40,56", "ends outside the landed net: [(36, 56), (40, 56)]"]], "faults": 5}], "mode": "off", "before": {"spansUp": 2}, "after": {"spansUp": 0, "spansCut": 0}, "aboardSpanUp": false, "groundLinkKept": false, "cords": {"cordEdges": 5, "cordsAcrossNets": 0, "verticesInUnwalkable": 15, "conduitCells": 8, "inBracketWalls": [15, 0]}, "links": [], "ids": [18582, 18583, 18584, 18585], "netAfter": [["Battery18594", 30900308], ["StandingLamp18596", 30900308], ["StandingLamp18595", 30900308]], "cordsRead": 5, "whyNot": [], "verdict": "PASS"}
+wrote D:\ClaudeWork\rimmandrake\scratch\gss_sitting\out\sc_gravship_off.json
+KEEPER {"tag": "AFTER", "name": "GSS_SITTING_4_gravship_and_persistence_gravship_keep_off_AFTER", "rect": null, "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_4_gravship_and_persistence_gravship_keep_off_AFTER.png", "keeper_wall_s": 4.9}
+STAGE_KEEPER_RC 0
+[bridge split] 70.8 s wall: load 1.6 / ticks 2.9 / reads 1.9 / other 35.2 / outside calls 29.2 s
+[bridge split] WARN 104 calls of rimworld/get_cell_info (1.7 s): batch them
+[bridge split] WARN 94 calls of jawa/mod_settings_fields (0.9 s): batch them
+### END sc_gravship_off rc=0 1797290635.153223463
+### BEGIN sc_gravship_off_autolink 1797290635.156688725
+went to main menu: True
+ok: found a roof-free, dry 20x20 site (grid scan)
+site: (30, 40)
+ok: fresh quicktest calmed (no hostile, hive or predator left)
+ok: gravship_status answers
+ok: quicktest map has no engine (fresh baseline)
+ok: substructure covers the full pad (400/400)
+ok: built GravEngine
+ok: built PilotConsole
+ok: built ChemfuelTank
+ok: built SmallThruster
+ok: thruster found on the map
+exhaust zone cleared: 40,36,1,5
+ok: tank and thruster footprints read back
+fuel model: vanilla
+no VGE_AstrofuelPipe on this list: vanilla tank feeds over substructure, no pipe laid
+tank gizmos: ['Gizmo_SetFuelLevel', 'Deconstruct', 'DEV: Set fuel to 0', 'DEV: Set fuel to 0.1', 'DEV: Fuel -20%', 'DEV: Set fuel to max', 'Build copy']
+executed gizmo: DEV: Set fuel to max -> True
+ok: tank filled via god-mode fill gizmo
+thruster inspect: (no failing gate)
+ok: thruster reports no failing gate (THRUSTER_INSTABUILD_NEVER_ACTIVE_1)
+ok: refusal path: far/invalid tile refuses with reasons: ['Not enough fuel: cost 1240 > aboard 250.', 'Beyond thruster range: distance 124 > 10.']
+target tile: 89773 cost 50.0 dist 1
+ok: found a launchable neighbour tile
+ok: dryRun default true, nothing launched
+ok: state unchanged after dryRun
+colonists standing on the pad: 3
+ok: at least one colonist aboard before launch
+links Ok Ok
+ok: launched; origin map will be destroyed: True
+snap polls (s, ground anchor, ship pole) [(0.1, 0, 0), (0.1, 0, 0), (0.6, 0, 0), (1.2, 1, None)] 3
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+  state: cutscene=True travelling=True landing=False
+GOVERNOR_STOP {"utc": "2026-12-14T23:25:28Z", "message": "safe_advance {'programState': 'Playing', 'hasCurrentGame': True, 'paused': False, 'timeSpeed': 'Normal', 'tick': 5932} after None of None tick(s): No game/map loaded.", "state": {"programState": "Playing", "hasCurrentGame": true, "paused": false, "timeSpeed": "Normal", "tick": 5932}, "executed": null, "requested": null, "stopBy": null, "refused": null, "abortWhy": null, "triggers": [], "argv": ["src/RimMandrake/GimmeSomeSlack/northstar/gravship_scene.py", "off_autolink", "--out", "D:\\ClaudeWork\\rimmandrake\\scratch\\gss_sitting\\out\\sc_gravship_off_autolink.json"]}
+  state: cutscene=False travelling=True landing=False
+  state: cutscene=False travelling=True landing=True
+ok: reached the landing-marker halfway state
+ok: landing confirmed at {'x': 62, 'z': 80, 'rot': 0, 'mapId': 1}
+ok: engine exists after landing
+ok: new map tile == target (89773)
+snap ["PASS", "MOD", {"fallenBefore": [0, 0], "groundAnchorAfterLaunch": 1, "shipPoleAfterLanding": 1}] {'error': None, 'fallenCords': 1}
+{"setting": "keepWiresOnGravship", "value": false, "netBefore": [["Battery18673", 37322453], ["StandingLamp18674", 37322453], ["StandingLamp18675", 37322453]], "snap": ["PASS", "MOD", {"fallenBefore": [0, 0], "groundAnchorAfterLaunch": 1, "shipPoleAfterLanding": 1}], "control": ["PASS", "HARNESS", {"prelaunchCords": 5, "failByName": [["consumer:39,55|battery:36,56", "ends outside the landed net: [(39, 55), (36, 56)]"], ["consumer:42,55|battery:36,56", "ends outside the landed net: [(42, 55), (36, 56)]"], ["junction:36,56|battery:36,56", "ends outside the landed net: [(36, 56), (36, 56)]"], ["junction:36,56|terminal:40,56", "ends outside the landed net: [(36, 56), (40, 56)]"]], "faults": 5}], "mode": "off_autolink", "before": {"spansUp": 2}, "after": {"spansUp": 0, "spansCut": 0}, "aboardSpanUp": false, "groundLinkKept": false, "cords": {"cordEdges": 5, "cordsAcrossNets": 0, "verticesInUnwalkable": 15, "conduitCells": 8, "inBracketWalls": [15, 0]}, "links": [], "ids": [18661, 18662, 18663, 18664], "netAfter": [["Battery18673", 55625838], ["StandingLamp18675", 55625838], ["StandingLamp18674", 55625838]], "cordsRead": 5, "whyNot": [], "verdict": "PASS"}
+wrote D:\ClaudeWork\rimmandrake\scratch\gss_sitting\out\sc_gravship_off_autolink.json
+KEEPER {"tag": "AFTER", "name": "GSS_SITTING_4_gravship_and_persistence_gravship_off_autolink_AFTER", "rect": null, "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_4_gravship_and_persistence_gravship_off_autolink_AFTER.png", "keeper_wall_s": 4.9}
+STAGE_KEEPER_RC 0
+[bridge split] 104.0 s wall: load 1.6 / ticks 2.8 / reads 1.9 / other 68.5 / outside calls 29.2 s
+[bridge split] WARN 104 calls of rimworld/get_cell_info (1.7 s): batch them
+[bridge split] WARN 96 calls of jawa/mod_settings_fields (0.9 s): batch them
+### END sc_gravship_off_autolink rc=0 1797290739.807199188
+### BEGIN sc_launch_warning 1797290739.810367732
+went to main menu: True
+ok: found a roof-free, dry 20x20 site (grid scan)
+site: (78, 40)
+ok: fresh quicktest calmed (no hostile, hive or predator left)
+ok: gravship_status answers
+ok: quicktest map has no engine (fresh baseline)
+ok: substructure covers the full pad (400/400)
+ok: built GravEngine
+ok: built PilotConsole
+ok: built ChemfuelTank
+ok: built SmallThruster
+ok: thruster found on the map
+exhaust zone cleared: 88,36,1,5
+ok: tank and thruster footprints read back
+fuel model: vanilla
+no VGE_AstrofuelPipe on this list: vanilla tank feeds over substructure, no pipe laid
+tank gizmos: ['Gizmo_SetFuelLevel', 'Deconstruct', 'DEV: Set fuel to 0', 'DEV: Set fuel to 0.1', 'DEV: Fuel -20%', 'DEV: Set fuel to max', 'Build copy']
+executed gizmo: DEV: Set fuel to max -> True
+ok: tank filled via god-mode fill gizmo
+thruster inspect: (no failing gate)
+ok: thruster reports no failing gate (THRUSTER_INSTABUILD_NEVER_ACTIVE_1)
+ok: refusal path: far/invalid tile refuses with reasons: ['Not enough fuel: cost 950 > aboard 250.', 'Beyond thruster range: distance 95 > 10.', 'Tile invalid for landing: You cannot land on impassable mountains.']
+target tile: 74355 cost 50.0 dist 1
+ok: found a launchable neighbour tile
+ok: dryRun default true, nothing launched
+ok: state unchanged after dryRun
+staged links [(19291, 19292, 'Up'), (19291, 19294, 'Up'), (19292, 19291, 'Up'), (19293, 19295, 'Cut'), (19294, 19291, 'Up'), (19295, 19293, 'Cut')] verdicts ['Ok', 'Ok', 'Ok'] cut True
+read1_named: header True named [(79, 64)] want [(79, 64)] forbidden-hit 0 of 1 named | ok
+read2_after_unlink: header False named [] want [] forbidden-hit 0 of 0 named | ok
+read3_switch_off: header False named [] want [] forbidden-hit 0 of 0 named | ok
+log: 0 new error lines (limit 0), 0 journal entries lost
+GS5 PASS: every read as asked
+wrote D:\ClaudeWork\rimmandrake\scratch\gss_sitting\out\sc_launch_warning.json
+KEEPER {"tag": "AFTER", "name": "GSS_SITTING_4_gravship_and_persistence_launch_warning_AFTER", "rect": null, "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_4_gravship_and_persistence_launch_warning_AFTER.png", "keeper_wall_s": 4.9}
+STAGE_KEEPER_RC 0
+[bridge split] 17.9 s wall: load 1.5 / ticks 0.4 / reads 1.9 / other 1.4 / outside calls 12.7 s
+[bridge split] WARN 104 calls of rimworld/get_cell_info (1.7 s): batch them
+### END sc_launch_warning rc=0 1797290758.306865712

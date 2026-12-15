@@ -1,0 +1,36 @@
+    4  ludeon.rimworld.ideology                     Ludeon.RimWorld.Ideology
+    5  ludeon.rimworld.biotech                      Ludeon.RimWorld.Biotech
+    6  ludeon.rimworld.anomaly                      Ludeon.RimWorld.Anomaly
+    7  ludeon.rimworld.odyssey                      Ludeon.RimWorld.Odyssey
+    8  brrainz.rimbridgeserver                      RimBridgeServer
+    9  owlchemist.cherrypicker                      Cherry Picker
+   10  ray1203.simplecamerasetting                  SimpleCameraSetting
+   11  mandrake.rm.gimmesomeslack                   RimMandrake: Gimme Some Slack
+   12  mandrake.rm.patches                          RimMandrake Patches
+
+  12 mods, down from 312.
+
+  backed up  -> deployed/config/ModsConfig.before-tier-gimmesomeslack.xml
+  wrote      -> ModsConfig.xml (12 active)
+  restore with: python src/RimMandrake/Utils/modset_builder.py --restore
+started ArchBig through Steam (Steam is launching it); behind his windows, guard pid 38160, log D:\ClaudeWork\scratch\launch_behind\guard_20261214T150209_1207564.jsonl; log route: Logs -> /mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a; its log opened after 57 s, pid 9516, bridge on port 5174 after 93 s; list md5 15af52d1 (12 mods, mtime 2026-12-14 15:02:08 PST) = tier gimmesomeslack, written by clone gss_sitting_0 at 15:02 PST
+  },
+  "recentOperationCount": 1,
+  "trackedOperationCount": 1,
+  "operationJournalCapacity": 1000,
+  "retainedResultCount": 0,
+  "retainedResultCapacity": 50,
+  "recentEventCount": 1,
+  "eventJournalCapacity": 5000,
+  "recentLogCount": 2,
+  "logJournalCapacity": 2000,
+  "latestOperationEventSequence": 1,
+  "latestLogSequence": 2,
+  "operation": {
+    "OperationId": "op_1e3798ab9ed04117abc994cc92a26262",
+    "Status": "Completed",
+    "Success": true,
+    "DurationMs": 16
+  }
+}
+[bridge split] 0.3 s wall: load 0.0 / ticks 0.0 / reads 0.0 / other 0.0 / outside calls 0.2 s

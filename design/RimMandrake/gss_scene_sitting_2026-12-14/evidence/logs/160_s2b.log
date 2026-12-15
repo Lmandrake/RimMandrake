@@ -1,0 +1,15 @@
+### BEGIN load_calm_again 1797290316.784415801
+load calm: CLEAN -> D:\ClaudeWork\rimmandrake\scratch\test_site_saves\load_calm_20261214T151840.json 
+[bridge split] 3.5 s wall: load 0.0 / ticks 0.0 / reads 0.6 / other 0.2 / outside calls 2.7 s
+### END load_calm_again rc=0 1797290320.662559114
+### BEGIN sc_rejoin_clears_cut_wire_try2 1797290320.666354018
+signs {'success': True, 'action': 'place', 'placed': [{'id': 'Novel21174', 'x': 17, 'z': 49, 'moved': False}], 'refused': [], 'removed': 0, 'count': 1, 'ticksGame': 103, 'operation': {'OperationId': 'op_8d3
+labels {'success': True, 'action': 'add', 'installed': True, 'sidecarHooks': True, 'sidecarDir': 'C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\JawaBenchReviewSigns', 'l
+PASS           48_cut_staged  {"A": [[21171, "Cut"]], "C": [[21170, "Cut"]], "halfA": 1, "halfC": 1, "shockInStation": 19, "fallenLiveA": true}
+PASS           48_unjoined_cut_stays  {"A": [[21171, "Cut"], [21172, "Up"]], "C": [[21170, "Cut"]], "halfA": 1, "halfC": 1}
+PASS           48_rejoined_cut_cleared  {"A": [[21172, "Up"]], "B": [[21170, "Up"], [21171, "Up"]], "C": [[21172, "Up"]], "halfA": 0, "halfC": 0, "fallenA": 0, "fallenB": 0, "fallenC": 0, "shockInStation": [], "shockOrphans": 0, "shockCellsFresh": 0}
+PASS           48_links_up_nothing_else  {"A": [[21172, "Up"]], "B": [[21170, "Up"], [21171, "Up"]], "C": [[21172, "Up"]], "fallenB": 0}
+KEEPER {"tag": "AFTER", "name": "GSS_SITTING_2_aerial_yard_and_wire_jobs_rejoin_cut_wire_AFTER", "rect": [16, 41, 24, 11], "save_call": true, "save_written": true, "shot": "D:\\ClaudeWork\\rimmandrake\\showings\\gss_scene_sitting_20261214\\GSS_SITTING_2_aerial_yard_and_wire_jobs_rejoin_cut_wire_AFTER.png", "keeper_wall_s": 4.8}
+STAGE_KEEPER_RC 0
+[bridge split] 7.5 s wall: load 0.1 / ticks 0.8 / reads 0.0 / other 1.2 / outside calls 5.3 s
+### END sc_rejoin_clears_cut_wire_try2 rc=0 1797290328.985548717

@@ -1,0 +1,1181 @@
+[
+ {
+  "name": "sc_switch_off_ends",
+  "t0": 1797289536.819574,
+  "log": "100_s1a.log",
+  "split": [
+   12.9,
+   0.6,
+   0.5,
+   0.0,
+   1.0,
+   10.7
+  ],
+  "keepers": 2,
+  "warns": [],
+  "rc": 0,
+  "kwall": 10.3,
+  "t1": 1797289550.6256664,
+  "wall": 13.8
+ },
+ {
+  "name": "sc_switch_light",
+  "t0": 1797289550.6290898,
+  "log": "100_s1a.log",
+  "split": [
+   12.4,
+   0.3,
+   1.0,
+   0.0,
+   0.9,
+   10.1
+  ],
+  "keepers": 2,
+  "warns": [],
+  "rc": 0,
+  "kwall": 10.1,
+  "t1": 1797289563.6245785,
+  "wall": 13.0
+ },
+ {
+  "name": "sc_restyle_whole_line",
+  "t0": 1797289563.6279535,
+  "log": "100_s1a.log",
+  "split": [
+   13.1,
+   0.3,
+   1.1,
+   0.0,
+   1.1,
+   10.6
+  ],
+  "keepers": 2,
+  "warns": [
+   [
+    "jawa/mod_settings_fields",
+    84,
+    0.8
+   ]
+  ],
+  "rc": 0,
+  "kwall": 10.0,
+  "t1": 1797289577.3391423,
+  "wall": 13.7
+ },
+ {
+  "name": "sc_look_menu_icons",
+  "t0": 1797289599.612162,
+  "log": "110_s1b.log",
+  "split": [
+   12.7,
+   0.2,
+   0.7,
+   0.1,
+   1.4,
+   10.2
+  ],
+  "keepers": 2,
+  "warns": [],
+  "rc": 1,
+  "kwall": 10.0,
+  "t1": 1797289612.890781,
+  "wall": 13.3
+ },
+ {
+  "name": "sc_wall_lamp_looks_stage",
+  "t0": 1797289612.894359,
+  "log": "110_s1b.log",
+  "split": [
+   11.9,
+   0.3,
+   0.3,
+   0.0,
+   1.0,
+   10.4
+  ],
+  "keepers": 2,
+  "warns": [
+   [
+    "jawa/mod_settings_fields",
+    62,
+    0.6
+   ]
+  ],
+  "rc": 0,
+  "kwall": 10.0,
+  "t1": 1797289625.3402817,
+  "wall": 12.4
+ },
+ {
+  "name": "sc_wall_lamp_looks_finish",
+  "t0": 1797289625.3439062,
+  "log": "110_s1b.log",
+  "split": [
+   7.0,
+   0.1,
+   0.3,
+   0.0,
+   1.4,
+   5.2
+  ],
+  "keepers": 1,
+  "warns": [],
+  "rc": 1,
+  "kwall": 5.0,
+  "t1": 1797289633.0010228,
+  "wall": 7.7
+ },
+ {
+  "name": "sc_every_switch_off",
+  "t0": 1797289633.0044076,
+  "log": "110_s1b.log",
+  "split": [
+   14.9,
+   0.3,
+   1.0,
+   0.0,
+   2.2,
+   11.5
+  ],
+  "keepers": 2,
+  "warns": [
+   [
+    "jawa/mod_settings_field",
+    96,
+    0.8
+   ],
+   [
+    "jawa/mod_settings_fields",
+    94,
+    1.0
+   ]
+  ],
+  "rc": 0,
+  "kwall": 10.0,
+  "t1": 1797289648.5288422,
+  "wall": 15.5
+ },
+ {
+  "name": "sc_zero_four_switches_live",
+  "t0": 1797289648.532127,
+  "log": "110_s1b.log",
+  "split": [
+   13.8,
+   0.2,
+   1.9,
+   0.0,
+   1.1,
+   10.4
+  ],
+  "keepers": 2,
+  "warns": [
+   [
+    "jawa/mod_settings_fields",
+    62,
+    0.6
+   ]
+  ],
+  "rc": 0,
+  "kwall": 10.0,
+  "t1": 1797289662.8968897,
+  "wall": 14.4
+ },
+ {
+  "name": "sc_stub_joins",
+  "t0": 1797289677.0469837,
+  "log": "120_s1c.log",
+  "split": [
+   10.6,
+   0.7,
+   0.1,
+   0.0,
+   0.2,
+   9.5
+  ],
+  "keepers": 1,
+  "warns": [],
+  "rc": 0,
+  "kwall": 4.9,
+  "t1": 1797289688.1255164,
+  "wall": 11.1
+ },
+ {
+  "name": "proof_all_gss",
+  "t0": 1797289704.2891219,
+  "log": "130_s1d.log",
+  "split": [
+   314.1,
+   3.8,
+   37.8,
+   7.6,
+   43.4,
+   221.4
+  ],
+  "keepers": 4,
+  "warns": [
+   [
+    "jawa/mod_settings_fields",
+    2244,
+    27.6
+   ],
+   [
+    "rimbridge/list_logs",
+    399,
+    0.2
+   ],
+   [
+    "jawa/safe_advance",
+    270,
+    36.5
+   ],
+   [
+    "jawa/build_batch",
+    158,
+    1.5
+   ],
+   [
+    "jawa/list_things",
+    125,
+    2.0
+   ],
+   [
+    "jawa/destroy_batch",
+    102,
+    1.4
+   ],
+   [
+    "rimworld/frame_cell_rect",
+    78,
+    7.1
+   ],
+   [
+    "rimworld/get_ui_state",
+    75,
+    1.9
+   ],
+   [
+    "rimworld/get_game_info",
+    65,
+    1.1
+   ],
+   [
+    "jawa/list_pawns",
+    64,
+    1.0
+   ],
+   [
+    "jawa/battery_set",
+    58,
+    0.5
+   ]
+  ],
+  "rc": 1,
+  "kwall": 20.0,
+  "t1": 1797290019.306169,
+  "wall": 315.0
+ },
+ {
+  "name": "scenes_from",
+  "t0": 1797290019.3100195,
+  "log": "130_s1d.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 1,
+  "kwall": 0.0,
+  "t1": 1797290019.702047,
+  "wall": 0.4
+ },
+ {
+  "name": "proof_all_matrix_only",
+  "t0": 1797290031.8266208,
+  "log": "140_s1e.log",
+  "split": [
+   115.6,
+   0.3,
+   1.7,
+   1.5,
+   16.0,
+   96.0
+  ],
+  "keepers": 1,
+  "warns": [
+   [
+    "jawa/mod_settings_fields",
+    592,
+    8.5
+   ],
+   [
+    "jawa/build_batch",
+    64,
+    0.6
+   ]
+  ],
+  "rc": 0,
+  "kwall": 5.0,
+  "t1": 1797290148.3066807,
+  "wall": 116.5
+ },
+ {
+  "name": "sc_pole_icons_loaded",
+  "t0": 1797290180.613761,
+  "log": "150_s2a.log",
+  "split": [
+   10.8,
+   0.3,
+   0.1,
+   0.0,
+   0.4,
+   9.9
+  ],
+  "keepers": 2,
+  "warns": [],
+  "rc": 0,
+  "kwall": 10.0,
+  "t1": 1797290192.0380235,
+  "wall": 11.4
+ },
+ {
+  "name": "sc_pole_south_of_tree",
+  "t0": 1797290192.0411925,
+  "log": "150_s2a.log",
+  "split": [
+   11.3,
+   0.3,
+   0.1,
+   0.0,
+   1.0,
+   9.9
+  ],
+  "keepers": 2,
+  "warns": [],
+  "rc": 1,
+  "kwall": 10.0,
+  "t1": 1797290204.046947,
+  "wall": 12.0
+ },
+ {
+  "name": "sc_no_roof_over_pole",
+  "t0": 1797290204.050175,
+  "log": "150_s2a.log",
+  "split": [
+   11.1,
+   0.3,
+   0.4,
+   0.0,
+   0.5,
+   9.9
+  ],
+  "keepers": 2,
+  "warns": [],
+  "rc": 0,
+  "kwall": 10.0,
+  "t1": 1797290215.7701588,
+  "wall": 11.7
+ },
+ {
+  "name": "sc_fallen_wire_curve_look",
+  "t0": 1797290215.7736516,
+  "log": "150_s2a.log",
+  "split": [
+   12.3,
+   0.3,
+   0.5,
+   0.0,
+   1.6,
+   10.0
+  ],
+  "keepers": 2,
+  "warns": [],
+  "rc": 1,
+  "kwall": 10.0,
+  "t1": 1797290228.7727923,
+  "wall": 13.0
+ },
+ {
+  "name": "sc_wire_jobs_live",
+  "t0": 1797290228.7755961,
+  "log": "150_s2a.log",
+  "split": [
+   64.5,
+   0.2,
+   14.8,
+   0.0,
+   36.3,
+   13.2
+  ],
+  "keepers": 2,
+  "warns": [
+   [
+    "jawa/mod_settings_fields",
+    284,
+    2.4
+   ],
+   [
+    "jawa/safe_advance",
+    112,
+    14.8
+   ]
+  ],
+  "rc": 0,
+  "kwall": 10.0,
+  "t1": 1797290293.9536784,
+  "wall": 65.2
+ },
+ {
+  "name": "sc_rejoin_clears_cut_wire",
+  "t0": 1797290293.9572365,
+  "log": "150_s2a.log",
+  "split": [
+   6.8,
+   0.1,
+   0.7,
+   0.0,
+   0.6,
+   5.4
+  ],
+  "keepers": 1,
+  "warns": [],
+  "rc": 1,
+  "kwall": 5.0,
+  "t1": 1797290301.6387813,
+  "wall": 7.7
+ },
+ {
+  "name": "load_calm_again",
+  "t0": 1797290316.7844157,
+  "log": "160_s2b.log",
+  "split": [
+   3.5,
+   0.0,
+   0.0,
+   0.6,
+   0.2,
+   2.7
+  ],
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797290320.662559,
+  "wall": 3.9
+ },
+ {
+  "name": "sc_rejoin_clears_cut_wire_try2",
+  "t0": 1797290320.666354,
+  "log": "160_s2b.log",
+  "split": [
+   7.5,
+   0.1,
+   0.8,
+   0.0,
+   1.2,
+   5.3
+  ],
+  "keepers": 1,
+  "warns": [],
+  "rc": 0,
+  "kwall": 4.8,
+  "t1": 1797290328.9855487,
+  "wall": 8.3
+ },
+ {
+  "name": "load_calm_a",
+  "t0": 1797290340.0994074,
+  "log": "170_s3.log",
+  "split": [
+   3.5,
+   0.0,
+   0.0,
+   0.6,
+   0.2,
+   2.7
+  ],
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797290343.955193,
+  "wall": 3.9
+ },
+ {
+  "name": "sc_shock_floor_live",
+  "t0": 1797290343.9583216,
+  "log": "170_s3.log",
+  "split": [
+   37.4,
+   0.2,
+   0.8,
+   0.1,
+   25.9,
+   10.2
+  ],
+  "keepers": 2,
+  "warns": [],
+  "rc": 0,
+  "kwall": 10.0,
+  "t1": 1797290381.9521146,
+  "wall": 38.0
+ },
+ {
+  "name": "load_calm_b",
+  "t0": 1797290381.9551675,
+  "log": "170_s3.log",
+  "split": [
+   3.2,
+   0.0,
+   0.0,
+   0.3,
+   0.2,
+   2.7
+  ],
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797290385.5478675,
+  "wall": 3.6
+ },
+ {
+  "name": "sc_zap_bodies_live",
+  "t0": 1797290385.5511198,
+  "log": "170_s3.log",
+  "split": [
+   37.7,
+   0.3,
+   1.1,
+   0.1,
+   26.0,
+   10.2
+  ],
+  "keepers": 2,
+  "warns": [],
+  "rc": 0,
+  "kwall": 10.1,
+  "t1": 1797290423.8787622,
+  "wall": 38.3
+ },
+ {
+  "name": "load_calm_c",
+  "t0": 1797290423.8828545,
+  "log": "170_s3.log",
+  "split": [
+   3.4,
+   0.0,
+   0.0,
+   0.5,
+   0.2,
+   2.7
+  ],
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797290427.6179223,
+  "wall": 3.7
+ },
+ {
+  "name": "sc_electrified_liquid_live",
+  "t0": 1797290427.6211298,
+  "log": "170_s3.log",
+  "split": [
+   38.4,
+   0.3,
+   1.4,
+   0.1,
+   26.2,
+   10.5
+  ],
+  "keepers": 2,
+  "warns": [
+   [
+    "jawa/mod_settings_fields",
+    58,
+    0.7
+   ]
+  ],
+  "rc": 0,
+  "kwall": 10.0,
+  "t1": 1797290466.7230165,
+  "wall": 39.1
+ },
+ {
+  "name": "sc_gravship_on",
+  "t0": 1797290482.874818,
+  "log": "180_s4a.log",
+  "split": [
+   71.1,
+   1.8,
+   3.0,
+   1.9,
+   35.2,
+   29.3
+  ],
+  "keepers": 1,
+  "warns": [
+   [
+    "rimworld/get_cell_info",
+    104,
+    1.7
+   ],
+   [
+    "jawa/mod_settings_fields",
+    94,
+    0.9
+   ]
+  ],
+  "rc": 0,
+  "kwall": 4.9,
+  "t1": 1797290554.6152036,
+  "wall": 71.7
+ },
+ {
+  "name": "sc_gravship_off",
+  "t0": 1797290563.7337449,
+  "log": "190_s4b.log",
+  "split": [
+   70.8,
+   1.6,
+   2.9,
+   1.9,
+   35.2,
+   29.2
+  ],
+  "keepers": 1,
+  "warns": [
+   [
+    "rimworld/get_cell_info",
+    104,
+    1.7
+   ],
+   [
+    "jawa/mod_settings_fields",
+    94,
+    0.9
+   ]
+  ],
+  "rc": 0,
+  "kwall": 4.9,
+  "t1": 1797290635.1532235,
+  "wall": 71.4
+ },
+ {
+  "name": "sc_gravship_off_autolink",
+  "t0": 1797290635.1566887,
+  "log": "190_s4b.log",
+  "split": [
+   104.0,
+   1.6,
+   2.8,
+   1.9,
+   68.5,
+   29.2
+  ],
+  "keepers": 1,
+  "warns": [
+   [
+    "rimworld/get_cell_info",
+    104,
+    1.7
+   ],
+   [
+    "jawa/mod_settings_fields",
+    96,
+    0.9
+   ]
+  ],
+  "rc": 0,
+  "kwall": 4.9,
+  "t1": 1797290739.8071992,
+  "wall": 104.7
+ },
+ {
+  "name": "sc_launch_warning",
+  "t0": 1797290739.8103678,
+  "log": "190_s4b.log",
+  "split": [
+   17.9,
+   1.5,
+   0.4,
+   1.9,
+   1.4,
+   12.7
+  ],
+  "keepers": 1,
+  "warns": [
+   [
+    "rimworld/get_cell_info",
+    104,
+    1.7
+   ]
+  ],
+  "rc": 0,
+  "kwall": 4.9,
+  "t1": 1797290758.3068657,
+  "wall": 18.5
+ },
+ {
+  "name": "stop",
+  "t0": 1797290770.42696,
+  "log": "200_t5.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 1,
+  "kwall": 0.0,
+  "t1": 1797290781.2381458,
+  "wall": 10.8
+ },
+ {
+  "name": "launch",
+  "t0": 1797290781.248138,
+  "log": "200_t5.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797290781.6811955,
+  "wall": 0.4
+ },
+ {
+  "name": "stop",
+  "t0": 1797290789.775822,
+  "log": "210_t5.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797290801.6449156,
+  "wall": 11.9
+ },
+ {
+  "name": "launch",
+  "t0": 1797290801.6485035,
+  "log": "210_t5.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797290828.7594821,
+  "wall": 27.1
+ },
+ {
+  "name": "proof_all_flowworks",
+  "t0": 1797290846.9425807,
+  "log": "220_s5a.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 1,
+  "kwall": 0.0,
+  "t1": 1797291430.107144,
+  "wall": 583.2
+ },
+ {
+  "name": "scenes_from_fw",
+  "t0": 1797291430.1104095,
+  "log": "220_s5a.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 1,
+  "kwall": 0.0,
+  "t1": 1797291430.4519036,
+  "wall": 0.3
+ },
+ {
+  "name": "proof_all_flowworks",
+  "t0": 1797291459.7274857,
+  "log": "230_s5a.log",
+  "split": [
+   402.2,
+   3.6,
+   67.4,
+   9.9,
+   49.7,
+   271.6
+  ],
+  "keepers": 4,
+  "warns": [
+   [
+    "jawa/mod_settings_fields",
+    2356,
+    29.4
+   ],
+   [
+    "rimbridge/list_logs",
+    436,
+    0.2
+   ],
+   [
+    "jawa/safe_advance",
+    299,
+    40.3
+   ],
+   [
+    "jawa/list_things",
+    171,
+    2.8
+   ],
+   [
+    "jawa/build_batch",
+    165,
+    1.8
+   ],
+   [
+    "jawa/time_clock",
+    113,
+    1.7
+   ],
+   [
+    "jawa/destroy_batch",
+    111,
+    1.7
+   ],
+   [
+    "jawa/debug_settings",
+    85,
+    0.9
+   ],
+   [
+    "jawa/list_pawns",
+    82,
+    1.2
+   ],
+   [
+    "jawa/flowworks_excavation_drive",
+    82,
+    0.5
+   ],
+   [
+    "rimworld/frame_cell_rect",
+    78,
+    7.1
+   ],
+   [
+    "rimworld/step_game_ticks",
+    74,
+    27.1
+   ],
+   [
+    "jawa/static_call",
+    71,
+    0.6
+   ],
+   [
+    "jawa/battery_set",
+    63,
+    0.6
+   ],
+   [
+    "jawa/pawn_traits",
+    54,
+    0.4
+   ]
+  ],
+  "rc": 1,
+  "kwall": 20.2,
+  "t1": 1797291862.8185077,
+  "wall": 403.1
+ },
+ {
+  "name": "scenes_from_fw",
+  "t0": 1797291862.8218691,
+  "log": "230_s5a.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 1,
+  "kwall": 0.0,
+  "t1": 1797291863.1499977,
+  "wall": 0.3
+ },
+ {
+  "name": "sc_cord_entry_pump",
+  "t0": 1797291876.2720778,
+  "log": "240_s5b.log",
+  "split": [
+   12.0,
+   0.2,
+   0.3,
+   0.0,
+   0.6,
+   10.9
+  ],
+  "keepers": 2,
+  "warns": [],
+  "rc": 0,
+  "kwall": 10.0,
+  "t1": 1797291888.950616,
+  "wall": 12.7
+ },
+ {
+  "name": "sc_cord_entry_pump",
+  "t0": 1797291906.108957,
+  "log": "250_s5b.log",
+  "split": [
+   11.5,
+   0.2,
+   0.3,
+   0.0,
+   0.5,
+   10.5
+  ],
+  "keepers": 2,
+  "warns": [],
+  "rc": 0,
+  "kwall": 9.6,
+  "t1": 1797291918.3362648,
+  "wall": 12.2
+ },
+ {
+  "name": "sc_cord_entry_pump",
+  "t0": 1797291931.4656613,
+  "log": "260_s5b.log",
+  "split": [
+   11.7,
+   0.2,
+   0.3,
+   0.0,
+   0.5,
+   10.7
+  ],
+  "keepers": 2,
+  "warns": [],
+  "rc": 0,
+  "kwall": 9.6,
+  "t1": 1797291943.5745747,
+  "wall": 12.1
+ },
+ {
+  "name": "stop",
+  "t0": 1797291964.763949,
+  "log": "270_t6.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797291977.3370636,
+  "wall": 12.6
+ },
+ {
+  "name": "launch",
+  "t0": 1797291977.3403592,
+  "log": "270_t6.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797292035.8905673,
+  "wall": 58.6
+ },
+ {
+  "name": "load_calm",
+  "t0": 1797292035.8934882,
+  "log": "270_t6.log",
+  "split": [
+   6.5,
+   0.0,
+   0.0,
+   1.5,
+   0.2,
+   4.8
+  ],
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797292042.7440507,
+  "wall": 6.9
+ },
+ {
+  "name": "sc_ignition_wind_sway_live",
+  "t0": 1797292048.8392904,
+  "log": "280_s6.log",
+  "split": [
+   15.8,
+   0.7,
+   3.9,
+   0.0,
+   1.1,
+   10.0
+  ],
+  "keepers": 2,
+  "warns": [],
+  "rc": 0,
+  "kwall": 10.5,
+  "t1": 1797292065.341079,
+  "wall": 16.5
+ },
+ {
+  "name": "stop",
+  "t0": 1797292108.720718,
+  "log": "290_t7.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797292120.8409245,
+  "wall": 12.1
+ },
+ {
+  "name": "launch",
+  "t0": 1797292120.8445501,
+  "log": "290_t7.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797292153.6802828,
+  "wall": 32.8
+ },
+ {
+  "name": "load_calm",
+  "t0": 1797292153.683576,
+  "log": "290_t7.log",
+  "split": [
+   7.8,
+   0.0,
+   0.0,
+   1.7,
+   1.0,
+   5.0
+  ],
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797292161.8090491,
+  "wall": 8.1
+ },
+ {
+  "name": "sc_battery_takes_looks",
+  "t0": 1797292161.8129427,
+  "log": "290_t7.log",
+  "split": [
+   15.7,
+   0.4,
+   1.4,
+   0.1,
+   5.5,
+   8.3
+  ],
+  "keepers": 1,
+  "warns": [
+   [
+    "jawa/mod_settings_fields",
+    60,
+    0.9
+   ]
+  ],
+  "rc": 0,
+  "kwall": 5.2,
+  "t1": 1797292178.309135,
+  "wall": 16.5
+ },
+ {
+  "name": "walk_check",
+  "t0": 1797292178.3130891,
+  "log": "290_t7.log",
+  "split": [
+   30.1,
+   1.0,
+   0.0,
+   0.1,
+   1.2,
+   27.8
+  ],
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797292208.847789,
+  "wall": 30.5
+ },
+ {
+  "name": "stop",
+  "t0": 1797292227.0345442,
+  "log": "300_t8.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797292240.08499,
+  "wall": 13.1
+ },
+ {
+  "name": "launch",
+  "t0": 1797292240.0883746,
+  "log": "300_t8.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797292260.5816875,
+  "wall": 20.5
+ },
+ {
+  "name": "removal_check",
+  "t0": 1797292260.5857687,
+  "log": "300_t8.log",
+  "split": [
+   5.9,
+   0.0,
+   0.3,
+   0.2,
+   0.0,
+   5.4
+  ],
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797292267.3893497,
+  "wall": 6.8
+ },
+ {
+  "name": "stop",
+  "t0": 1797292275.4790251,
+  "log": "310_t9.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797292277.419099,
+  "wall": 1.9
+ },
+ {
+  "name": "restore",
+  "t0": 1797292277.4230857,
+  "log": "310_t9.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797292288.0384235,
+  "wall": 10.6
+ },
+ {
+  "name": "status",
+  "t0": 1797292288.0428803,
+  "log": "310_t9.log",
+  "split": null,
+  "keepers": 0,
+  "warns": [],
+  "rc": 0,
+  "kwall": 0.0,
+  "t1": 1797292288.4402275,
+  "wall": 0.4
+ }
+]

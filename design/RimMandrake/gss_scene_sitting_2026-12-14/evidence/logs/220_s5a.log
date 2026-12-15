@@ -1,0 +1,17 @@
+### BEGIN proof_all_flowworks 1797290846.942580713
+offline gate: 1 red ['validation:O7_gpt_read_fixes'], accepted [] (582.4s)
+REFUSED: offline red -- not going live
+STAGE_KEEPER_RC 1
+### END proof_all_flowworks rc=1 1797291430.107144161
+### BEGIN scenes_from_fw 1797291430.110409550
+Traceback (most recent call last):
+  File "/home/mandrake/rm/scratch/UNKNOWN/gss_sitting_0/src/RimMandrake/GimmeSomeSlack/validation.py", line 2728, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/mandrake/rm/scratch/UNKNOWN/gss_sitting_0/src/RimMandrake/GimmeSomeSlack/validation.py", line 2694, in main
+    return scenes_from(a.scenes_from)
+  File "/home/mandrake/rm/scratch/UNKNOWN/gss_sitting_0/src/RimMandrake/GimmeSomeSlack/validation.py", line 2648, in scenes_from
+    res = _json.load(open(path))
+                     ~~~~^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/ClaudeWork/rimmandrake/scratch/gss_sitting/out/proof_all_flowworks.json'
+### END scenes_from_fw rc=1 1797291430.451903613

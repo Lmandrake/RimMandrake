@@ -1,0 +1,16 @@
+### BEGIN stop 1797290770.426960084
+usage: game_instance.py stop [-h] [--force] [--instance INSTANCE]
+                             [--for PURPOSE] [--despite-hold DESPITE]
+                             [--wait-s WAIT_S]
+                             [pid]
+game_instance.py stop: error: argument pid: invalid int value: 'ArchBig'
+### END stop rc=2 1797290770.474310192
+  itself and clobbers this edit; the running game would also ignore it regardless.
+  Exit the game, then re-run.
+  (This refusal used to say 'the game rewrites ModsConfig on exit'. That is FALSE -- measured
+  2026-08-13: at a clean exit the config's mtime was OLDER than the exit. RimWorld rewrites it when
+  the list changes in-game, or on the recovery reset. The guard is still right, for the reason above.)
+### END tier rc=1 1797290781.238145871
+### BEGIN launch 1797290781.248137916
+ArchBig already running, pid 9516
+### END launch rc=0 1797290781.681195540

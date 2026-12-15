@@ -1,0 +1,32 @@
+### BEGIN stop 1797291964.763948827
+SUCCESS: Sent termination signal to the process with PID 23432.
+### END stop rc=0 1797291966.626331167
+    3  ludeon.rimworld.royalty                      Ludeon.RimWorld.Royalty
+    4  ludeon.rimworld.ideology                     Ludeon.RimWorld.Ideology
+    5  ludeon.rimworld.biotech                      Ludeon.RimWorld.Biotech
+    6  ludeon.rimworld.anomaly                      Ludeon.RimWorld.Anomaly
+    7  ludeon.rimworld.odyssey                      Ludeon.RimWorld.Odyssey
+    8  brrainz.rimbridgeserver                      RimBridgeServer
+    9  owlchemist.cherrypicker                      Cherry Picker
+   10  ray1203.simplecamerasetting                  SimpleCameraSetting
+   11  void.charactereditor                         Character Editor
+   12  mandrake.rm.gimmesomeslack                   RimMandrake: Gimme Some Slack
+   13  mandrake.rm.flowworks                        FlowWorks: Earth & Water
+   14  mandrake.rm.hugethings                       RimMandrake: Huge Things
+   15  mandrake.rm.ignition                         Ignition: Fire & Air
+   16  mandrake.rm.luminouspigment                  RimMandrake: Luminous Pigment
+   17  mandrake.rm.biomes                           RimMandrake: Baroque Biomes
+
+  17 mods, down from 312.
+
+  backed up  -> deployed/config/ModsConfig.before-tier-gimmesomeslack.xml
+  wrote      -> ModsConfig.xml (17 active)
+  restore with: python src/RimMandrake/Utils/modset_builder.py --restore
+### END tier rc=0 1797291977.337063654
+### BEGIN launch 1797291977.340359187
+started ArchBig through Steam (Steam is launching it); behind his windows, guard pid 10600, log D:\ClaudeWork\scratch\launch_behind\guard_20261214T154618_1866953.jsonl; log route: Logs -> /mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a; its log opened after 27 s, pid 13952, bridge on port 5174 after 57 s; list md5 953c3f9a (17 mods, mtime 2026-12-14 15:46:17 PST) = tier joint__gimmesomeslack_walk__mods__mandrake_rm_ignition__mandrake_rm_biomes__ray1203_simplecamerasetting__void_charactereditor, written by clone gss_sitting_0 at 15:46 PST
+### END launch rc=0 1797292035.890567219
+### BEGIN load_calm 1797292035.893488105
+load calm: CLEAN -> D:\ClaudeWork\rimmandrake\scratch\test_site_saves\load_calm_20261214T154722.json 
+[bridge split] 6.5 s wall: load 0.0 / ticks 0.0 / reads 1.5 / other 0.2 / outside calls 4.8 s
+### END load_calm rc=0 1797292042.744050783

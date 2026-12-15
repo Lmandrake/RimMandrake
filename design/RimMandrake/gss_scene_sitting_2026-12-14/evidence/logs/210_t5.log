@@ -1,0 +1,12 @@
+### BEGIN stop 1797290789.775821823
+SUCCESS: Sent termination signal to the process with PID 9516.
+### END stop rc=0 1797290791.565448275
+  13 mods, down from 312.
+
+  backed up  -> deployed/config/ModsConfig.before-tier-gimmesomeslack.xml
+  wrote      -> ModsConfig.xml (13 active)
+  restore with: python src/RimMandrake/Utils/modset_builder.py --restore
+### END tier rc=0 1797290801.644915525
+### BEGIN launch 1797290801.648503607
+started ArchBig through Steam (Steam is launching it); behind his windows, guard pid 13952, log D:\ClaudeWork\scratch\launch_behind\guard_20261214T152642_1559338.jsonl; log route: Logs -> /mnt/c/Users/Mandrake/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Logs.a; its log opened after 1 s, pid 23432, bridge on port 5174 after 26 s; list md5 ee994700 (13 mods, mtime 2026-12-14 15:26:41 PST) = tier gimmesomeslack_flowworks, written by clone gss_sitting_0 at 15:26 PST
+### END launch rc=0 1797290828.759482230

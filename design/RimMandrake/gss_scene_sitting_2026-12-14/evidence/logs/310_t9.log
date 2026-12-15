@@ -1,0 +1,10 @@
+### BEGIN stop 1797292275.479025100
+SUCCESS: Sent termination signal to the process with PID 28704.
+### END stop rc=0 1797292277.419099002
+### BEGIN restore 1797292277.423085664
+installed mods discovered: 1379
+restored ModsConfig.before-tier-gimmesomeslack.xml (md5 b68f79cb, tier gimmesomeslack) -> ModsConfig.xml, verified
+### END restore rc=0 1797292288.038423500
+### BEGIN status 1797292288.042880355
+ArchBig    stopped                 port 5174  | ArchBig: HELD by BENCH since 14:58 PST (52 min), for: GSS scene sitting 2026-12-14: stage every Gimme Some Slack live scene as a keeper [holder process pid 1191512 alive] (this process tree)
+### END status rc=0 1797292288.440227596
