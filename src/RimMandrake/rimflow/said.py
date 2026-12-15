@@ -29,6 +29,7 @@ import hashlib
 import json
 import os
 import re
+import secrets
 import socket
 import subprocess
 import sys
@@ -48,8 +49,8 @@ PASTED_RE = re.compile(r"<pasted_content\b[^>]*>(.*?)</pasted_content>", re.S)
 GIT_TIMEOUT_S = 300
 # budget: danger=a lander that loses the push race for ever never ends; 8 tries with a growing pause
 LAND_TRIES = 8
-# budget: danger=a typed message captured by the hook and again by the Stop sweep; a resend of the same words within
-# this time in one session is read as the same message (measured: the hook and the transcript differ by under 2 s)
+# budget: danger=duplicating a hook submission at Stop. Measured clocks differ by under 2 s. Allow delayed
+# queued delivery, pairing each hook submission with at most one transcript record.
 SAME_MESSAGE_S = 600
 SWEEP_TAIL = 4 << 20        # bytes of the transcript the Stop sweep reads: one turn's records fit (first_line_before_tools)
 PACIFIC = "America/Los_Angeles"
@@ -134,7 +135,7 @@ def _append(path, evs):
 
 def _parse(text):
     out = []
-    for ln in (text or "").splitlines():
+    for ln in (text or "").split("\n"):
         ln = ln.strip()
         if not ln:
             continue
@@ -274,8 +275,8 @@ def _prune(landed_eids):
         return 0
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
-        with os.fdopen(os.dup(fd), "r+", encoding="utf-8") as f:
-            lines = f.read().splitlines(True)
+        with os.fdopen(os.dup(fd), "r+", encoding="utf-8", newline="\n") as f:
+            lines = f.readlines()
             keep = []
             for ln in lines:
                 try:
@@ -398,35 +399,51 @@ def _norm(s):
     return re.sub(r"\s+", " ", s or "").strip()
 
 
-def is_known(evs, session, words, at, uuid=None):
-    """True when this message is already an entry: the same transcript record, or the same words in the same session
-    within SAME_MESSAGE_S."""
-    t, w = epoch(at), _norm(words)
-    for e in evs:
-        if e.get("ev") != "said":
+def _match_submission(pending, session, words, at):
+    """Consume one hook capture for a transcript record that has no known UUID match."""
+    t = epoch(at)
+    normalized = _norm(words)
+    for key, e in pending.items():
+        if e.get("session") != session or _norm(e.get("words")) != normalized:
             continue
-        if uuid and e.get("uuid") == uuid:
-            return True
-        if e.get("session") == session and _norm(e.get("words")) == w:
-            te = epoch(e.get("at"))
-            if t is None or te is None or abs(te - t) <= SAME_MESSAGE_S:
-                return True
-    return False
+        te = epoch(e.get("at"))
+        if t is None or te is None or abs(te - t) <= SAME_MESSAGE_S:
+            return pending.pop(key)
+    return None
 
 
-def capture(prompt, session, peers=None, at=None, source="typed", uuid=None, known=None):
-    """-> the event written, or None (with why). Writes to the spool only."""
+def _record(words, session, at, source, uuid, keys):
+    ev = entry_event(words, session, at, source, uuid)
+    # Equal submissions in the same second have the same time and words. Keep the public four-hex format.
+    key = ev["key"]
+    while key in keys:
+        key = key[:-4] + secrets.token_hex(2)
+    ev["eid"] = ev["key"] = key
+    _append(spool_path(), [ev])
+    return ev
+
+
+def capture(prompt, session, peers=None, at=None, source="typed", uuid=None):
+    """Every prompt submission is a new message. Only the transcript sweep reconciles duplicates."""
     words, why = his_words(prompt, peers)
     if words is None:
         return None, why
-    at = at or iso()
-    if known is None:
-        known = _parse(_read(spool_path()))
-    if is_known(known, session, words, at, uuid):
-        return None, "already captured"
-    ev = entry_event(words, session, at, source, uuid)
-    _append(spool_path(), [ev])
-    return ev, ""
+    # Serialize key allocation across hooks. A fast lander can empty the spool between two submissions
+    # in the same second, so keep that second's issued keys locally without waiting for git.
+    path = spool_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".keys", "a+", encoding="utf-8") as issued:
+        fcntl.flock(issued, fcntl.LOCK_EX)
+        at = at or iso()
+        issued.seek(0)
+        keys = set(issued.read().split())
+        keys.update(e["eid"] for e in _parse(_read(path)) if e.get("ev") == "said" and e.get("at") == at)
+        ev = _record(words, session, at, source, uuid, keys)
+        keys.add(ev["key"])
+        issued.seek(0)
+        issued.truncate()
+        issued.write(" ".join(k for k in keys if k[:-4] == ev["key"][:-4]))
+        return ev, ""
 
 
 def _peers():
@@ -496,7 +513,15 @@ def sweep(transcript, session, peers=()):
         return []
     if start:
         raws = raws[1:]
-    known = events()
+    known = [e for e in events() if e["ev"] == "said"]
+    keys = {e["key"] for e in known}
+    mark_path, marks = _marks(session)
+    # Remember pairings after the matched record drops out of the transcript tail.
+    matches = marks.setdefault("matches", {})
+    previous_matches = len(matches)
+    paired = set(matches.values())
+    seen = set(matches) | {e["uuid"] for e in known if e.get("uuid")}
+    pending = {e["key"]: e for e in known if not e.get("uuid") and e["key"] not in paired}
     out = []
     for raw in raws:
         if not raw.strip():
@@ -510,14 +535,27 @@ def sweep(transcript, session, peers=()):
         u = SR._queued_as_user(r) or (r if r.get("type") == "user" else None)
         if not u or not SR._is_human_input(u, peers):
             continue
-        text = SR._text(u)
+        uuid = r.get("uuid")
+        if uuid and uuid in seen:
+            continue
+        words, _ = his_words(SR._text(u), peers)
+        if words is None:
+            continue
         at = (r.get("timestamp") or "")[:19] + "Z" if r.get("timestamp") else iso()
-        ev, _ = capture(text, session or r.get("sessionId") or "", peers, at=at,
-                        source="queued" if (u.get("queued_command") or r.get("promptSource") == "queued") else "typed",
-                        uuid=r.get("uuid"), known=known)
-        if ev:
-            known.append(ev)
-            out.append(ev)
+        sid = session or r.get("sessionId") or ""
+        match = _match_submission(pending, sid, words, at)
+        if uuid:
+            seen.add(uuid)
+        if match:
+            if uuid:
+                matches[uuid] = match["key"]
+            continue
+        source = "queued" if u.get("queued_command") or r.get("promptSource") == "queued" else "typed"
+        ev = _record(words, sid, at, source, uuid, keys)
+        keys.add(ev["key"])
+        out.append(ev)
+    if len(matches) != previous_matches:
+        _save_marks(mark_path, marks)
     return out
 
 

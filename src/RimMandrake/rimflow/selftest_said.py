@@ -183,15 +183,79 @@ def t_the_hook_never_blocks_a_turn():
 
 def t_the_hook_adds_under_300_ms():
     with Box() as box:
+        hook(box, "An earlier unbound message")
+        payload = json.dumps({"session_id": "sess-1"})
+        run([sys.executable, STOP], box.window(RM_SAID_NO_LAND="1"), payload)
+        # Keep the first push busy longer than the hook budget. A synchronous hook waits for this marker.
+        gate = os.path.join(box.origin, "hooks", "pre-receive")
+        with open(gate, "w") as f:
+            f.write("#!/bin/sh\nsleep 1\ntouch push-finished\n")
+        os.chmod(gate, 0o755)
+        finished = os.path.join(box.origin, "push-finished")
         took = []
         for i in range(5):
-            t = time.time()
-            r = hook(box, "%s (%d)" % (ORDER, i))
-            took.append(time.time() - t)
-            if r.returncode:
-                return False, r.stderr
+            t = time.monotonic()
+            r = hook(box, "%s (%d)" % (ORDER, i), env=box.window())
+            took.append(time.monotonic() - t)
+            if r.returncode or "UNBOUND" not in r.stdout:
+                return False, (r.stdout, r.stderr)
+            if i == 0:
+                returned_early = not os.path.exists(finished)
         med = statistics.median(took)
-        return med < 0.3, "median %.3f s of %s" % (med, ["%.3f" % x for x in took])
+        # Wait for the background push before inspecting the origin or removing the fixture.
+        deadline = time.monotonic() + 10
+        while not os.path.exists(finished) and time.monotonic() < deadline:
+            time.sleep(0.05)
+        pushed = os.path.exists(finished)
+        S.land()
+        return med < 0.3 and returned_early and pushed, (med, took, returned_early, pushed)
+
+
+def t_unicode_separators_survive_landing():
+    with Box() as box:
+        words = "Check the walk map\u2028Show me the result"
+        hook(box, words)
+        before = [e["words"] for e in box.spool_events()]
+        result = S.land()
+        after = [e["words"] for e in box.origin_events()]
+        return before == after == [words] and S._read(box.spool) == "", (before, result, after)
+
+
+def t_repeated_submissions_stay_distinct():
+    with Box() as box:
+        replies = [hook(box, ORDER) for _ in range(2)]
+        keys = [e["key"] for e in box.spool_events()]
+        good = len(set(keys)) == 2 and all(k in r.stdout for k, r in zip(keys, replies))
+        return good, keys
+
+
+def t_same_second_repeat_after_landing():
+    with Box() as box:
+        at = S.iso()
+        first = entry(box, at=at)
+        S.land()
+        second = entry(box, at=at)
+        return len(S.events()) == 2, (first["key"], second["key"])
+
+
+def t_repeated_queued_words_match_once_each():
+    with Box() as box:
+        hook(box, ORDER)
+        at = S.iso()
+        records = [{"type": "attachment", "uuid": uid, "timestamp": at,
+                    "attachment": {"type": "queued_command", "commandMode": "prompt",
+                                   "origin": {"kind": "human"}, "prompt": ORDER}}
+                   for uid in ("first", "second", "third")]
+        path = _transcript(box, records)
+        S.sweep(path, "sess-1")
+        S.sweep(path, "sess-1")
+        # Once the first record leaves the tail its submission must stay matched.
+        path = _transcript(box, [dict(records[0], uuid="fourth")])
+        S.sweep(path, "sess-1")
+        evs = box.spool_events()
+        uuids = {e.get("uuid") for e in evs}
+        good = len({e["key"] for e in evs}) == len(evs) == 4 and uuids == {None, "second", "third", "fourth"}
+        return good, evs
 
 
 # ---------------------------------------------------------------------------------------------------------- landing
@@ -479,7 +543,9 @@ def t_the_audit_page_backfills_open_entries():
 
 
 def main():
-    tests = (t_a_typed_message_is_on_disk_before_the_model_starts, t_hook_text_and_restart_prompts_are_not_captured,
+    tests = (t_unicode_separators_survive_landing, t_repeated_submissions_stay_distinct,
+             t_same_second_repeat_after_landing, t_repeated_queued_words_match_once_each,
+             t_a_typed_message_is_on_disk_before_the_model_starts, t_hook_text_and_restart_prompts_are_not_captured,
              t_pasted_text_is_kept_apart_from_his_words, t_the_hook_never_blocks_a_turn, t_the_hook_adds_under_300_ms,
              t_a_failed_landing_loses_nothing_and_retries, t_a_queued_message_is_captured_at_the_reply_end,
              t_an_entry_bound_to_a_run_clears_only_when_its_result_reads_done,
