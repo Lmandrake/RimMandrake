@@ -88,6 +88,12 @@ def simulate(case, kind="live_game"):
     repaired_by = []
     game_commit = sha
     game_generation = 23
+    driver_events = []
+
+    def query_driver(game):
+        driver_events.append(("query", game_generation))
+        return {"mine": True, "generation": game_generation}
+
     selected_game = game_names.show("b")
     sealed_unit = "fixture-live-judge-" + case
 
@@ -104,6 +110,7 @@ def simulate(case, kind="live_game"):
             assert not closed
             if tool == "jawa/artboard_capture":
                 Path(args["path"]).write_bytes(image_bytes(game_commit))
+                driver_events.append(("capture", game_generation))
                 captured.append(game_commit)
                 return {"fileSizeBytes": len(image_bytes(game_commit)), "cameraRestored": True}
             if tool == "rimworld/get_game_info":
@@ -230,7 +237,7 @@ def simulate(case, kind="live_game"):
     with contextlib.redirect_stdout(out), patch.object(DH, "find_transcript",
              side_effect=lambda sid: str(transcripts / (sid + ".jsonl"))), \
          patch.object(DH, "carry_session", return_value="fixture transcript"), \
-         patch.object(GL, "query", side_effect=lambda _: {"mine": True, "generation": game_generation}), \
+         patch.object(GL, "query", side_effect=query_driver), \
          patch.object(JB.LiveEvidence, "identity", identity), \
          patch.object(scene_world, "bridge", side_effect=lambda _: Bridge()), \
          patch.object(scene_world.RealWorld, "picture_path",
@@ -299,6 +306,7 @@ def simulate(case, kind="live_game"):
         else:
             assert rc == 0 and [row["verdict"] for row in seals] == ["REFUSE", "PASS"]
     if kind == "live_game":
+        assert driver_events[0][0] == "query", driver_events
         assert closed and all(generation == game_generation for generation in closed)
         # Each original scene is read for scope and for the actual packet,
         # then its native inputs are rechecked before each model contract call.

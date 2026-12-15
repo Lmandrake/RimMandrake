@@ -109,10 +109,13 @@ class Phase(unittest.TestCase):
                 self.assertFalse(sup_result['bar_acceptance'])
                 self.assertEqual(sup_result['checks'], ['foreign_check'])
 
+                pristine_docs = docs
                 for fault in (
                     'matrix', 'group', 'state', 'scope', 'source', 'clause', 'check',
                     'map', 'target_missing', 'target_class', 'non_support_bar', 'non_support_range_scene',
                 ):
+                    docs = copy.deepcopy(pristine_docs)
+                    pg = docs['design/concepts/' + mod + '/version/judge_look_scenes.json']['scenes']['saved_family_fixture_range']['saved_family']['phase_groups']
                     bad = copy.deepcopy(c)
                     bad_source = source
                     if fault == 'matrix':
@@ -124,36 +127,30 @@ class Phase(unittest.TestCase):
                     elif fault == 'scope':
                         bad['bars'] = ['foreign']
                     elif fault == 'source':
-                        docs['design/concepts/' + mod + '/version/judge_look_scenes.json']['scenes']['saved_family_fixture_range']['saved_family']['phase_groups']['plant.active']['producer']['sha256'] = 'bad'
+                        pg['plant.active']['producer']['sha256'] = 'bad'
                     elif fault == 'clause':
-                        docs['design/concepts/' + mod + '/version/judge_look_scenes.json']['scenes']['saved_family_fixture_range']['saved_family']['phase_groups']['plant.active']['clauses'] = {'fixture_bar': ['Invented weaker bar.']}
+                        pg['plant.active']['clauses'] = {'fixture_bar': ['Invented weaker bar.']}
                     elif fault == 'map':
                         bad['phase_observation']['original_map']['biome'] = ''
                     elif fault == 'target_missing':
-                        pg = docs['design/concepts/' + mod + '/version/judge_look_scenes.json']['scenes']['saved_family_fixture_range']['saved_family']['phase_groups']
                         pg['plant.active']['producer']['target'] = 'missing_fn'
-                        bad['phase_observation']['matrix_sha256'] = P.digest(pg)
                     elif fault == 'target_class':
                         bad_source = b'class Box:\n pass\n'
-                        pg = docs['design/concepts/' + mod + '/version/judge_look_scenes.json']['scenes']['saved_family_fixture_range']['saved_family']['phase_groups']
                         pg['plant.active']['producer']['target'] = 'Box'
                         pg['plant.active']['producer']['sha256'] = hashlib.sha256(bad_source).hexdigest()
-                        bad['phase_observation']['matrix_sha256'] = P.digest(pg)
                     elif fault == 'non_support_bar':
-                        pg = docs['design/concepts/' + mod + '/version/judge_look_scenes.json']['scenes']['saved_family_fixture_range']['saved_family']['phase_groups']
                         pg['stall.smother']['support_only'] = False
                         bad['bars'] = ['foreign_bar']
                         bad['phase_observation']['group'] = 'stall.smother'
-                        bad['phase_observation']['matrix_sha256'] = P.digest(pg)
                     elif fault == 'non_support_range_scene':
                         docs['design/concepts/' + mod + '/version/test_table.json']['tests']['fixture_check']['range_scene'] = 'other_range'
                     else:
                         docs['design/concepts/' + mod + '/version/test_table.json']['tests'].clear()
+                    if fault != 'matrix':
+                        bad['phase_observation']['matrix_sha256'] = P.digest(pg)
                     with patch.object(J, 'git_show_bytes', return_value=bad_source):
                         with self.assertRaises((ValueError, J.Refused, J.CouldNotLook), msg=fault):
                             P.contract(str(tmp), mod, 'a' * 40, 'saved_family_fixture_range', bad)
-                    docs['design/concepts/' + mod + '/version/judge_look_scenes.json']['scenes']['saved_family_fixture_range'] = copy.deepcopy(frame)
-                    docs['design/concepts/' + mod + '/version/test_table.json'] = copy.deepcopy(t)
 
     def test_phase_pass_cannot_count_as_bar_card_or_overmeasure(self):
         record = dict(

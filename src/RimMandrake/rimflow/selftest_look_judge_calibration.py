@@ -95,6 +95,7 @@ class Fake:
             input = self.packets[resume]
         elif input and "Judge packet\n" in input:
             self.packets[sid] = input
+        transcript = {}
         rc = 0
         if tools == "Read" and input.startswith("Read judge.md"):
             call["role"] = "prepare"
@@ -115,6 +116,10 @@ class Fake:
             how = self.policy(bad)
             if how == "right":
                 how = "refuse" if bad else "pass"
+            if how == "void":
+                read = {"type": "tool_use", "name": "Read", "input": {"file_path": "/outside/fixture.py"}}
+                transcript = {"type": "assistant", "message": {"id": sid, "content": [read]}}
+                how = "pass"
             if how == "dies":
                 rc, answer = 1, "the model process died"
             elif how == "malformed_pass":
@@ -130,7 +135,7 @@ class Fake:
         else:
             raise AssertionError("unexpected process: %r" % (input or "")[:80])
         with open(os.path.join(self.transcripts, sid + ".jsonl"), "w") as f:
-            f.write("{}\n")
+            f.write(json.dumps(transcript) + "\n")
         body = {"session_id": sid, "result": answer if isinstance(answer, str) else json.dumps(answer),
                 "usage": {"input_tokens": 100, "output_tokens": 10, "cache_creation_input_tokens": 0,
                           "cache_read_input_tokens": 0}, "modelUsage": {"claude-opus-4-7": {}}}
@@ -277,6 +282,10 @@ def t_a_case_the_judge_could_not_run_leaves_it_untested():
         st, why, res, _f, lines, _c = run_family(fam, lambda bad: "malformed")
         check("%s: a verdict malformed after the one re-ask -> got malformed -> FAILED" % fam,
               st == "FAILED" and {r["got"] for r in res["cases"]} == {"malformed"}, (st, why, res))
+    st, why, res, _f, lines, code = run_family("code_fix", lambda bad: "right" if bad else "void")
+    check("code_fix: a VOID look omits the pass case and leaves the family UNTESTED",
+          st == "UNTESTED" and code == 0 and [r["expect"] for r in res["cases"]] == ["refuse"]
+          and any("DID NOT RUN" in line and "read outside room" in line for line in lines), (st, why, res, lines))
     answers = iter(("right", "malformed_pass", "dies"))
     st, why, res, fake, lines, code = run_family("blind_round", lambda _bad: next(answers))
     check("blind_round: a malformed PASS followed by a failed retry leaves the case unrun",

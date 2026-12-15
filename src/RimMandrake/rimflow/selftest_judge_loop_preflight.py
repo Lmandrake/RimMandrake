@@ -65,6 +65,18 @@ def t_a_deployed_file_that_is_not_the_judged_build_is_a_wrong_build():
             raised = None
         except JB.Refused as exc:
             raised = exc
+        # Keep directory times and ctime before the simulated start so only file mtime can trip the guard.
+        put(dep, "Defs/A.xml", "<Defs/>")
+        path = os.path.join(dep, "Defs", "A.xml")
+        started = int(time.time()) + 600
+        refused_offsets = []
+        for offset in (-1, 0, 1):
+            os.utime(path, (started + offset, started + offset))
+            try:
+                JB.deployed_commit(root, "PreMod", commit, dep, started)
+            except JB.WrongBuild:
+                refused_offsets.append(offset)
+        ok(refused_offsets == [0, 1], "identical deployed file refused at offsets from game start: %s" % refused_offsets)
     finally:
         D.load_holds = real
     kinds = {v: type(JB.build_refusal({"verdict": v, "why": ["x"]})) for v in
