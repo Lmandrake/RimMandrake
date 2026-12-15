@@ -129,6 +129,17 @@ namespace JawaBench.BridgeTools
                         if (destroyCorpses && p.Corpse != null && !p.Corpse.Destroyed) p.Corpse.Destroy();
                     }
                 }
+                int lordsRemoved = 0;
+                if (hiddenOnly && !dryRun)
+                    // A sleeping lord can keep a member it has lost (Steve3 2026-12-15: RM_CathedralRoach745059 stayed
+                    // listed after Notify_PawnLost and its vanish). A hostile lord with no spawned member goes with it.
+                    foreach (var lord in (map.lordManager?.lords ?? new List<Lord>()).ToList())
+                        if (lord?.faction != null && lord.faction.HostileTo(player) &&
+                            (lord.ownedPawns == null || lord.ownedPawns.All(m => m == null || !m.Spawned)))
+                        {
+                            map.lordManager.RemoveLord(lord);
+                            lordsRemoved++;
+                        }
                 int hostilesLeft = dryRun ? candidates.Count : (hiddenOnly ? HiddenHostiles(out survivors) : SpawnedHostiles(out survivors)).Count;
                 return new
                 {
@@ -140,6 +151,7 @@ namespace JawaBench.BridgeTools
                     killedPawns = rows,
                     survivorsNonHostile = survivors,
                     hostilesLeft,
+                    lordsRemoved,
                 };
             }, cancellationToken).ConfigureAwait(false);
         }
