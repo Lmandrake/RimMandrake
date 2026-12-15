@@ -14,6 +14,7 @@ import os
 import shutil
 import sys
 import tempfile
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -130,8 +131,9 @@ def t_a_scene_that_stages_a_pawn_reads_its_hunger():
     assert [f["key"] for f in r["facts"] if f["key"].startswith("hunger:")] == ["hunger:starving:%s" % cast.cook.id], r
     # a pawn under its minor break line reads TEST FAULT (site)
     broken, _log, _r, cast = a_scene(needs={"cook": (0.8, 0.6), "hauler": (0.7, 0.2)})
-    assert ["hunger:breaking:%s" % cast.hauler.id] == [f["key"] for f in broken["reading"]["facts"]
-                                                         if f["key"].startswith("hunger:")], broken["reading"]
+    r = broken["reading"]
+    assert r["state"] == ST.TEST_FAULT and "site" in r["kind"], r
+    assert [f["key"] for f in r["facts"] if f["key"].startswith("hunger:")] == ["hunger:breaking:%s" % cast.hauler.id], r
     # a pawn gone from the game before the close (dead or vanished) can neither starve nor break: no unread fact, and
     # its break line is not asked for
     left, log, _r, cast = a_scene(needs={"hauler": (0.7, 0.55)}, gone=("cook",))
@@ -149,11 +151,35 @@ def t_a_scene_that_stages_a_pawn_reads_its_hunger():
     assert not needs_calls(log), needs_calls(log)
 
 
+def t_live_probe_requires_the_starvation_fact_and_readable_rows():
+    import scene_needs_live_probe as probe
+
+    fed = {"pawn": "Human1", "food_pct": 0.8, "break_minor": 0.35}
+    starved = {"pawn": "Human2", "food_pct": 0.0, "break_minor": 0.35, "starving": True}
+    fact = "hunger:starving:Human2"
+
+    def check(first, second, key, expected):
+        rec = {"hunger": {"pawns": [first, second]}, "reading": {"state": ST.TEST_FAULT, "facts": [{"key": key}]}}
+        with patch.object(probe, "scene") as game, patch.object(probe, "ST") as telemetry, contextlib.redirect_stdout(io.StringIO()):
+            session = game.open.return_value.__enter__.return_value
+            cast = session.stage.return_value
+            cast.fed.id, cast.starved.id = "Human1", "Human2"
+            session.raw.return_value = {"success": True}
+            telemetry.current.return_value.last_record = rec
+            assert probe.main(["ArchSmall"]) == expected, rec
+
+    check(fed, starved, fact, 0)
+    check(fed, starved, "hunger:starving:Human1", 1)
+    check(fed, dict(starved, unread="need failed"), fact, 1)
+    check(fed, {**starved, "break": "UNREAD: missing threshold"}, fact, 1)
+    check({**fed, "break": "UNREAD: missing threshold"}, starved, fact, 1)
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     only = argv[argv.index("--only") + 1] if "--only" in argv else None
     bad = 0
-    for fn in (t_a_scene_that_stages_a_pawn_reads_its_hunger,):
+    for fn in (t_a_scene_that_stages_a_pawn_reads_its_hunger, t_live_probe_requires_the_starvation_fact_and_readable_rows):
         if only and fn.__name__ != only:
             continue
         try:

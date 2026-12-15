@@ -43,10 +43,13 @@ def main(argv):
         return 1
     print("record: %s" % path)
     print(json.dumps(rec["hunger"], indent=1, default=str))
-    print("reading: %s %s" % (rec["reading"]["state"], [f["key"] for f in rec["reading"]["facts"]]))
+    keys = [f["key"] for f in rec["reading"]["facts"]]
+    print("reading: %s %s" % (rec["reading"]["state"], keys))
     rows = {r["pawn"]: r for r in rec["hunger"].get("pawns") or []}
     fed, starved = rows.get(cast.fed.id) or {}, rows.get(cast.starved.id) or {}
-    works = ("food_pct" in fed and "break_minor" in fed and "unread" not in fed and starved.get("starving") is True)
+    works = ("food_pct" in fed and "break_minor" in fed and starved.get("starving") is True
+             and "hunger:starving:%s" % cast.starved.id in keys
+             and all("unread" not in row and not str(row.get("break")).startswith("UNREAD") for row in (fed, starved)))
     print("PARSES" if works else "DOES NOT PARSE: see the rows above")
     return 0 if works else 1
 
