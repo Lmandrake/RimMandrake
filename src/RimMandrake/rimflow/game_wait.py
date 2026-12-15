@@ -254,8 +254,9 @@ def attempt(rows, purpose, seat, flyer=False, despite=None, with_owner=None, tid
                 tried.append(a)
                 if a.get("ok"):
                     a["line"] = ("%s (on %s): %s; the lock lives there on your identity and lives on its heartbeat (45 min): "
-                                 "`claim` it again to refresh, release it with `python3 src/RimMandrake/rimflow/cli.py "
-                                 "bridge release --host %s`" % (a["game"], machine, a.get("line", "CLAIMED"), a["game"]))
+                                 "refresh it with `python3 src/RimMandrake/rimflow/game_lock.py claim %s --for \"...\"`, "
+                                 "release it with `python3 src/RimMandrake/rimflow/game_lock.py release %s` (both from here)"
+                                 % (a["game"], machine, a.get("line", "CLAIMED"), a["game"], a["game"]))
                     return a, tried
     return None, tried
 

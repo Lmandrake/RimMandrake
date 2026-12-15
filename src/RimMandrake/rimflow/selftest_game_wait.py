@@ -154,10 +154,35 @@ def t_claim_any_reaches_a_game_of_the_other_machine():
     lock = far.lock()
     check(lock and lock["identity"]["pid"] == h.pid and lock["purpose"] == "far test",
           "the far lock names the caller's identity and purpose", lock)
-    check("release" in r.stdout and "--host" in r.stdout, "the line says how to release a far game", r.stdout)
+    check("game_lock.py release Steve1" in r.stdout, "the line says how to release a far game", r.stdout)
     r2 = near.gl("claim", "--any", "--for", "second far", pid=sleeper().pid)
     check(r2.returncode == 0 and "Steve2" in r2.stdout, "the next caller gets Steve2", r2.stdout + r2.stderr)
     for p in holders + [h]:
+        kill(p)
+
+
+def t_the_holder_of_a_far_game_refreshes_and_releases_it_from_here():
+    """A far claim's holder is a process of this machine, so the far machine cannot see it in any tree: the claim and the
+    release it prints must reach the far lock with the caller's identity. (2026-12-15: a `wait --any` on SteveDesktop took
+    ArchSmall; `cli.py bridge release --host ArchSmall` refused from SteveDesktop, `game_lock.py release ArchSmall` refused
+    on both machines, and the queue behind it waited on the 45-min heartbeat.)"""
+    near, far = world()
+    holders = [hold(near, "a"), hold(near, "b")]
+    h = sleeper()
+    r = near.gl("claim", "--any", "--for", "far test", pid=h.pid)
+    check(r.returncode == 0 and "game_lock.py release Steve1" in r.stdout,
+          "the far claim's line names the release that works from here", r.stdout + r.stderr)
+    r = near.gl("claim", "Steve1", "--for", "far test", pid=h.pid)
+    check(r.returncode == 0 and "already held by this process tree" in r.stdout and far.lock()["identity"]["pid"] == h.pid,
+          "its holder refreshes the far game from here with claim <game>", r.stdout + r.stderr)
+    other = sleeper()
+    r = near.gl("release", "Steve1", pid=other.pid)
+    check(r.returncode != 0 and far.lock() is not None, "another caller's release of the far game is refused",
+          (r.stdout, r.stderr, far.lock()))
+    r = near.gl("release", "Steve1", pid=h.pid)
+    check(r.returncode == 0 and "RELEASED" in r.stdout and far.lock() is None,
+          "its holder releases the far game from here with release <game>", (r.stdout, r.stderr, far.lock()))
+    for p in holders + [h, other]:
         kill(p)
 
 
@@ -371,6 +396,7 @@ def main():
     t_claim_any_takes_the_first_free_game_and_says_which()
     t_a_full_list_caller_is_offered_only_the_full_list_game()
     t_claim_any_reaches_a_game_of_the_other_machine()
+    t_the_holder_of_a_far_game_refreshes_and_releases_it_from_here()
     t_a_far_machine_that_cannot_be_reached_is_could_not_look_never_free()
     t_wait_returns_the_moment_a_game_is_free()
     t_the_queue_is_first_come_first_served()

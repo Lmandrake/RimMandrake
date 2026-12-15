@@ -6,7 +6,8 @@ of wall time in one week, MEASURED lower bound). `game_lock.py` had no wait or q
 loop (`take_first_free.sh`, `wait_game.py`, `until` loops) and a game freed for a moment went to whichever poll woke first.
 
 Code: `src/RimMandrake/rimflow/game_wait.py` (all of it), `src/RimMandrake/rimflow/game_lock.py` (`claim`'s `ticket` and its
-queue check, the verbs `claim --any` and `wait`, the waiters line of `query`), `src/RimMandrake/rimflow/driver_lock.py`
+queue check, the verbs `claim --any` and `wait`, the waiters line of `query`, `far_verb` and the
+`--identity-json` of `claim` and `release`), `src/RimMandrake/rimflow/driver_lock.py`
 (`QUEUE_SUFFIX`), `src/RimMandrake/rimflow/report_cards.py` (the `wait` command, which no longer offers `--for game`),
 `design/specs/2026-12-14-queued-game-wait/scripts/other_machine_share.py` (the measurement of the last section). Tests: `src/RimMandrake/rimflow/selftest_game_wait.py`, each `t_` function one promise by name. The rest
 of `game_lock.py` keeps `design/specs/2026-11-21-one-game-lock/boundary.md`.
@@ -46,8 +47,9 @@ caller's own). `query` names the waiters of a held game.
 A game of the other machine is reached through that machine's own `game_lock.py` over ssh (one call reads and claims all of
 its wanted games, every `--far-poll` seconds, 20 s default; measured 0.34 s per call), so its own queue, its closure of
 the machine and its own locks decide there. A far claim holds the lock on the caller's identity, which the far machine
-cannot inspect: it lives on its heartbeat (45 min, as `rimflow bridge take --host` does); release it with
-`rimflow bridge release --host <Game>`. The far clone is `~/rm/runner` on SteveDesktop and `~/rm/bench` on Archmagi
+cannot inspect: it lives on its heartbeat (45 min, as `rimflow bridge take --host` does). Its holder refreshes it with
+`game_lock.py claim <Game> --for "..."` and releases it with `game_lock.py release <Game>`, both run where the holder
+runs: `game_lock.far_verb` runs the verb in the far clone, naming the caller's identity (`--identity-json`). The far clone is `~/rm/runner` on SteveDesktop and `~/rm/bench` on Archmagi
 (`RM_FAR_CLONE_<MACHINE>` overrides; `STEVE_WSL` / `ARCHMAGI_WSL` the ssh target).
 
 ## ACCEPTS (the only inputs this is built for)
@@ -74,6 +76,7 @@ cannot inspect: it lives on its heartbeat (45 min, as `rimflow bridge take --hos
 - **claim-any-takes-the-first-free-game-and-says-which.** (`t_claim_any_takes_the_first_free_game_and_says_which`)
 - **a-full-list-caller-is-offered-only-the-full-list-game.**
 - **claim-any-reaches-a-game-of-the-other-machine.**
+- **the-holder-of-a-far-game-refreshes-and-releases-it-from-here.** Another caller's release of it is refused.
 - **a-far-machine-that-cannot-be-reached-is-could-not-look-never-free.**
 - **wait-returns-the-moment-a-game-is-free.** It claims for the caller, leaves no ticket, has no time limit.
 - **the-queue-is-first-come-first-served.** A plain claim in the gap is refused `QUEUED`; the first waiter gets the game.

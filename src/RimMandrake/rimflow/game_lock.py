@@ -514,7 +514,9 @@ def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=No
         return _res(False, EX_BLIND, g, "COULD NOT LOOK: the lock %s is %s (look at it, then --force \"<why>\" "
                     "breaks it, recorded)" % (path, problem))
     inherited = bool(cur) and inherited_take(cur, g)   # a waitalive.py job of the holder carries its take this way
-    if cur and (inherited or in_my_tree(cur.get("identity"), cur)) and driver_lock._alive(cur)[0]:
+    # a far caller (game_wait.far_claims, far_verb) names itself: its process is in no tree of this machine
+    named = bool(cur) and identity is not None and driver_lock.same_process(identity, cur.get("identity"))
+    if cur and (inherited or named or in_my_tree(cur.get("identity"), cur)) and driver_lock._alive(cur)[0]:
         if identity is None or driver_lock.same_process(identity, cur.get("identity")):
             driver_lock.heartbeat(path, cur["identity"])
         return _res(True, EX_FREE, g, "already held by this process tree (%s pid %s, gen %s)" % (
@@ -593,9 +595,10 @@ def unreserve(g, mod=None, path=None):
     return driver_lock.unreserve(path, mod) if path else False
 
 
-def release(g, force=None, seat=None, path=None):
-    """Release game g when this process tree holds it. Another live holder's lock needs --force (recorded; his OWNER
-    hold still refuses unless his rule is measured takeable). A lock whose holder is gone is already free."""
+def release(g, force=None, seat=None, path=None, identity=None):
+    """Release game g when this process tree holds it, or when `identity` (a far caller's, far_verb) is its holder.
+    Another live holder's lock needs --force (recorded; his OWNER hold still refuses unless his rule is measured
+    takeable). A lock whose holder is gone is already free."""
     seat = (seat or default_seat()).upper()
     try:
         g = check_game(g)
@@ -609,7 +612,8 @@ def release(g, force=None, seat=None, path=None):
         return _res(False, EX_BLIND, g, "COULD NOT LOOK: the lock %s is %s; nothing released" % (path, problem))
     if cur is None and not problem:
         return _res(True, EX_FREE, g, "already FREE")
-    if cur is not None and in_my_tree(cur.get("identity"), cur):
+    if cur is not None and (in_my_tree(cur.get("identity"), cur) or
+                            (identity is not None and driver_lock.same_process(identity, cur.get("identity")))):
         r = driver_lock.release(path, cur.get("seat") or seat, cur["identity"])
         return _res(bool(r["ok"]), EX_FREE if r["ok"] else _classify(r), g,
                     "RELEASED" if r["ok"] else "NOT RELEASED: %s" % r["why"])
@@ -938,6 +942,43 @@ def _query_main(args):
     return r["code"]
 
 
+def far_verb(a):
+    """`claim <game>` or `release <game>` of a game of the other machine: run there by that machine's own game_lock.py,
+    naming this caller's identity. Danger it guards: a far take (game_wait.far_claims) has a holder that the far machine
+    sees in no process tree, so its holder could neither refresh nor release it, and the queue behind it waited on the
+    45-min heartbeat (ArchSmall, 2026-12-15). -> the far exit code; COULD NOT LOOK when ssh gives no answer."""
+    import shlex
+    mach, _letter = game_names.elsewhere(a.game)
+    args = [a.cmd, a.game, "--identity-json", json.dumps(driver_lock.my_identity())]
+    if a.seat:
+        args += ["--seat", a.seat]
+    if a.force:
+        args += ["--force", a.force]
+    if a.json:
+        args.append("--json")
+    if a.cmd == "claim":
+        args += ["--for", a.purpose]
+        if a.flyer:
+            args.append("--flyer")
+        if a.with_owner:
+            args += ["--with-owner", a.with_owner]
+        if a.despite:
+            args += ["--despite-hold", a.despite]
+    tail = "python3 src/RimMandrake/rimflow/game_lock.py " + " ".join(shlex.quote(x) for x in args)
+    W = _wait()
+    try:
+        p = subprocess.run(W._far_cmd(mach, tail), capture_output=True, text=True, timeout=W.FAR_CALL_TIMEOUT_S)
+    except (subprocess.TimeoutExpired, OSError) as e:
+        sys.stderr.write("%s (on %s): COULD NOT LOOK: %s\n" % (a.game, mach, e))
+        return EX_BLIND
+    sys.stdout.write(p.stdout)
+    sys.stderr.write(p.stderr)
+    if p.returncode == 255 or (p.returncode and not p.stdout.strip()):
+        sys.stderr.write("%s (on %s): COULD NOT LOOK: ssh exit %s\n" % (a.game, mach, p.returncode))
+        return EX_BLIND
+    return p.returncode
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["query"] and "-h" not in argv and "--help" not in argv:
@@ -979,7 +1020,7 @@ def main(argv=None):
             s.add_argument("--list", dest="list_kind", choices=("full", "tier"), default="tier",
                            help="the caller's mod list: full is ArchBig only; tier (default) any game, ArchBig last")
             s.add_argument("--machine", choices=game_names.MACHINES, default=None, help="only this machine's games")
-        if name == "claim":
+        if name in ("claim", "release"):
             s.add_argument("--identity-json", dest="identity_json", default=None, help=argparse.SUPPRESS)
         if name == "wait":
             s.add_argument("--poll", type=float, default=_wait().POLL_S, help="seconds between looks at this machine's games")
@@ -1012,6 +1053,8 @@ def main(argv=None):
                                    far_poll_s=a.far_poll)
             _emit(r, a.json)
             return r["code"]
+    if a.cmd in ("claim", "release") and game_names.elsewhere(a.game) and not a.identity_json:
+        return far_verb(a)
     try:
         check_game(a.game)
     except ValueError as e:     # an unknown name is refused by name, never read as a default game
@@ -1027,7 +1070,7 @@ def main(argv=None):
         _emit(r, a.json)
         return r["code"]
     if a.cmd == "release":
-        r = release(a.game, force=a.force, seat=a.seat)
+        r = release(a.game, force=a.force, seat=a.seat, identity=json.loads(a.identity_json) if a.identity_json else None)
         _emit(r, a.json)
         return r["code"]
     if a.cmd == "keep":
