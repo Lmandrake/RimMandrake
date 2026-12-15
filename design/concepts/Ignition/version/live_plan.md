@@ -904,7 +904,7 @@ event or the Conductor window's act; until then no scenario of the tables above 
 What it stages: on Ignition's `small_list.json`, a lit campfire on the Jawa sand with dry grass downwind, at day and at
 night, in calm and in a held wind (gust, then gale); a campfire in a closed roofed room under the same gale; a lit torch
 lamp, a lit brazier, a burning pawn, and a lit fueled stove beside them. Readings by `scene.py` reads of the map component
-(`emberShow.Touchdowns`, `emberShow.Count`, `emberLitTick`, `emberLandTick`) and captures; a fresh judge beside the game
+(`emberShow.Arcs`, `emberShow.Duds`, `emberShow.Touchdowns`, `emberLitTick`, `emberLandTick`; `emberShow.Count` is a property that the reviewed read list refuses) and captures; a fresh judge beside the game
 (`judge_beside.py`) gets the captures, his words and his reference picture.
 
 | row | PASS reading | FAIL reading |
@@ -915,3 +915,23 @@ lamp, a lit brazier, a burning pawn, and a lit fueled stove beside them. Reading
 | `indoors_no_wind` | the closed room's campfire in the gale: every drawn ember stays within 1.6 cells of the fire across the wind and none touches down | an indoor ember drawn more than 1.6 cells downwind of its fire, or an indoor touchdown |
 | `sources_by_his_rulings` | the torch lamp, the brazier and the burning pawn each show drawn embers within 2 cells of them; the fueled stove shows none | a ruled source with no embers, or embers from the stove |
 | `judge_reads_the_look` | the fresh judge, given the captures, his words and his reference picture, finds glowing orange bits with a hot core and soft glow, a short streak, pale smoke on most, readable at day and at night against lit and unlit ground, and the campfire's ring of light and its smoke shown | the judge names a fault a player would notice and mind: green, dim red or white dots, a jump, embers lost at night or on the lit ground, or no light ring or smoke at the campfire |
+
+Observed, not counted (the bar is not locked): `src/RimMandrake/Ignition/northstar/ember_look.py` on Steve1 at f8a0e9bad2,
+2026-12-15 12:11 PM PST [measured], on the Ignition small list, the build of 343984495194 (the save
+`IGNITION_EMBER_LOOK_20261215_B`). 600 ticks per phase, readings cumulative:
+
+| phase | Arcs | Duds | Touchdowns | ember-lit tuft cells | ember-lit cells round the closed room | ember-lit START tuft cells |
+|---|---|---|---|---|---|---|
+| day calm | 0 | 0 | 0 | 0 | 0 | 0 |
+| day gale | 3 | 8 | 3 | 0 | 0 | 0 |
+| night calm | 3 | 8 | 3 | 0 | 0 | 0 |
+| night gale | 7 | 17 | 7 | 0 | 0 | 0 |
+| muffalo lit (+150) | 8 | 20 | 8 | 0 | 0 | 0 |
+
+So `calm_none_land` reads PASS (no touchdown in either calm phase); `wind_some_land` reads PASS (8 touchdowns in the gale,
+each arc with 2 or 3 duds that wink out); `landing_truthful` has no ember-lit cell to read (each of the 8 landing rolls
+missed: the kernel's chance is 1 - exp(-0.95 heat^4 flammability), low for a campfire's ember), so it stays UNDECIDED.
+The captures (day and night, calm and gale): the embers rise and wink out in calm, streak downwind in the gale, rise
+straight up inside the closed room, come from the torch lamp, the brazier and the burning muffalo and not from the fueled
+stove, and the campfire's warm ring of light shows at night. The fresh judge's reading is `judge_reads_the_look`.
+
