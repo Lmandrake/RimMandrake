@@ -166,17 +166,22 @@ class FamilyLive(J.LiveEvidence):
         if name=='settings':return self.settings()
         if name in self.binding['stations']:return self.census_summary(name)
         raise LookFault('undeclared native state read: '+str(name))
+    def identity_key(self):
+        """What identifies the loaded game: its process and the receipt's `loaded` part and running list, WITHOUT `loaded.utc`.
+        `loaded.utc` is the moment of the reading, and `ticksGame`, `state` and `operation` are the live clock and the call's own
+        timing, so a key that held them differed between two readings of one unchanged game and refused every read (five Leaning
+        Scrub reads, 2026-12-14). The key holds only what a reload, another build or another process would change: the
+        game, the process and its start, the mod list and each loaded assembly's id and file state."""
+        import loaded_build as LB
+        reply=self.call('jawa/running_mods',**LB.CALL);loaded=reply.get('loaded');need(isinstance(loaded,dict),'the running-mods receipt has no loaded part')
+        return digest(dict(process=self.process(),loaded={k:v for k,v in loaded.items() if k!='utc'},packageIds=reply.get('packageIds')))
     def identity(self):
         """The loaded published identity, read once per game process (pid and start). The full read rebuilds the committed
         carrier and compares it with the deployed folder (about 3 minutes on Steve1), and one capture and seal asked it 11
         times: weather_plain's read took 4,303 s in rehearsal 54 (2026-12-14). What a process loaded cannot change while
         it runs, so a new process, a changed running-mods receipt (a live reload), or a process that changed during the
         read, reads it again."""
-        import loaded_build as LB
-        def key():
-            receipt={k:v for k,v in self.call('jawa/running_mods',**LB.CALL).items() if k!='operation'}
-            return digest(dict(process=self.process(),receipt=receipt))
-        now=key();cached=getattr(self,'_identity_of',None)
+        key=self.identity_key;now=key();cached=getattr(self,'_identity_of',None)
         if cached is not None and cached[0]==now:return copy.deepcopy(cached[1])
         value=super().identity();need(key()==now,'game process or loaded mods changed while its identity was read')
         self._identity_of=(now,copy.deepcopy(value));return value

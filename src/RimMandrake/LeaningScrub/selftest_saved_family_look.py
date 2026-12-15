@@ -28,12 +28,19 @@ class Native:
         for rows in self.rows.values():
             for row in rows:row['def']=row.pop('def_')
         self.complete=True;self.drift=False;self.build=('native-build','native-mod-list');self.process=dict(pid=123,start='offline-fixture');self.lock='owned-generation';self.judges=0
+    def receipt(self):
+        """What jawa/running_mods answers (JawaBenchReceipt.cs; scene_recorded.json): `loaded.utc` is the moment of THIS reading,
+        so it differs on every read; `ticksGame` and `state` are the live clock; `operation` is the call's own timing."""
+        self.receipts=getattr(self,'receipts',0)+1
+        loaded=dict(schema='loaded_receipt/1',utc='2026-12-14T19:05:%02d.%07dZ'%(self.receipts%60,self.receipts),gameKey='fixture.game',pid=self.process['pid'],processStartedUtc=self.process['start'],
+            listFingerprint=self.build[1],listCount=1,mods=[dict(packageId='fixture.mod',state='LOADED',assemblies=[dict(name='Fixture',mvid=self.build[0],fileHoldsLoadedCode=True,fileWrittenUtc='2026-12-14T18:00:00.0000000Z')])])
+        return dict(success=True,count=1,loaded=loaded,packageIds=['fixture.mod'],state=dict(tick=self.tick+self.receipts,paused=False),ticksGame=self.tick+self.receipts,operation={'duration':self.counter+self.receipts})
     def call(self,tool,**args):
         self.calls.append((tool,copy.deepcopy(args)))
         if tool=='rimworld/pause_game':self.paused=args['pause'];return dict(success=True)
         if tool=='rimbridge/get_bridge_status':return dict(success=True,state=dict(paused=self.paused))
         if tool=='rimworld/get_game_info':return dict(success=True,ticksGame=self.tick)
-        if tool=='jawa/running_mods':return dict(success=True,loaded=dict(pid=self.process['pid']),fixtureBuild=list(self.build),operation={'duration':self.counter})
+        if tool=='jawa/running_mods':return self.receipt()
         if tool=='rimworld/get_camera_state':return dict(success=True,fixtureCamera='raw-native-camera-reply')
         if tool=='jawa/set_current_map':
             assert args['mapId'] in (1,2);self.current=args['mapId'];return dict(success=True)
@@ -78,6 +85,7 @@ def harness(frame=None,gate='OPEN'):
             s.enter_context(patch.object(F.J.LiveEvidence,'identity',side_effect=lambda:native.build))
             s.enter_context(patch.object(F.J.LiveEvidence,'process',side_effect=lambda:copy.deepcopy(native.process)))
             s.enter_context(patch.object(F.J.LiveEvidence,'holder',side_effect=lambda g:native.lock))
+            s.enter_context(patch.object(F.J.LiveEvidence,'site_census',side_effect=lambda:F.J.SW.quiet_fixture(tick=native.tick) if hasattr(F.J,'SW') else __import__('site_watch').quiet_fixture(tick=native.tick)))   # the quiet reading of every map (site_watch, 2026-12-14): a quiet site
             s.enter_context(patch.object(F.J,'card_launch_runner',side_effect=lambda *a,**k:object()))
             s.enter_context(patch.object(F.J,'look',side_effect=look))
             def make():return F.FamilyLook(session,root,MOD,COMMIT,'FixtureGame','fixture_scene',STAGED,root/'look')
@@ -369,10 +377,41 @@ def t_identity_is_read_once_per_game_process():
             h.native.build=('reloaded-build','native-mod-list');guard.live.identity();assert len(asked)==3,len(asked)
 
 
+def t_identity_key_ignores_the_moment_of_the_reading_and_keeps_what_was_loaded():
+    """The five Leaning Scrub reads of 2026-12-14 were each refused, `game process or loaded mods changed while its identity was
+    read`: the key hashed the whole receipt, and `loaded.utc` (the time of the reading) and the game clock differ between two
+    readings of one unchanged game. Two receipts of one game 3 s apart give one key; another mod list, another build, a changed
+    loaded file or another process gives another."""
+    import time
+    with harness() as h:
+        asked=[]
+        def identity():asked.append(1);return h.native.build
+        with patch.object(F.J.LiveEvidence,'identity',side_effect=identity):
+            guard=h.make();live=guard.live;assert len(asked)==1,len(asked)   # the look's own opening read
+            first=h.native.receipt();time.sleep(0.01);second=h.native.receipt()
+            assert first['loaded']['utc']!=second['loaded']['utc'] and first['ticksGame']!=second['ticksGame'],'fixture: two receipts must differ in the moment and the clock'
+            key=live.identity_key;a=key();b=key()
+            assert a==b,'two readings of one unchanged game gave two keys'
+            live.identity();live.identity();assert len(asked)==1,len(asked)   # later reads of the unchanged game are the cached one
+            h.native.build=('native-build','other-mod-list');assert key()!=a,'another mod list kept the key'
+            h.native.build=('other-build','native-mod-list');assert key()!=a,'another build kept the key'
+            h.native.build=('native-build','native-mod-list');assert key()==a
+            h.native.process=dict(pid=124,start='offline-fixture');assert key()!=a,'another process kept the key'
+            h.native.process=dict(pid=123,start='offline-fixture');assert key()==a
+            real=h.native.receipt
+            def changed_file():
+                r=real();r['loaded']['mods'][0]['assemblies'][0]['fileHoldsLoadedCode']=False;return r
+            h.native.receipt=changed_file;assert key()!=a,'a mod file that changed after the load kept the key'
+            h.native.receipt=real
+            def other_list():
+                r=real();r['packageIds']=['fixture.mod','other.mod'];return r
+            h.native.receipt=other_list;assert key()!=a,'another running list kept the key'
+
+
 def main():
     try:
-        for test in (t_published_frame_scope,t_original_native_epoch,t_immutable_temporal_evidence,t_official_sealed_boundary,t_moved_capture_names_its_part,t_big_station_census_goes_to_a_file,t_identity_is_read_once_per_game_process):test()
+        for test in (t_published_frame_scope,t_original_native_epoch,t_immutable_temporal_evidence,t_official_sealed_boundary,t_moved_capture_names_its_part,t_big_station_census_goes_to_a_file,t_identity_is_read_once_per_game_process,t_identity_key_ignores_the_moment_of_the_reading_and_keeps_what_was_loaded):test()
     except BaseException:
-        import traceback;traceback.print_exc();print('saved family look worst=1 transport faults limit=0 cases=19');return 1
-    print('saved family look worst=0 transport faults limit=0 cases=19');return 0
+        import traceback;traceback.print_exc();print('saved family look worst=1 transport faults limit=0 cases=20');return 1
+    print('saved family look worst=0 transport faults limit=0 cases=20');return 0
 if __name__=='__main__':raise SystemExit(main())
