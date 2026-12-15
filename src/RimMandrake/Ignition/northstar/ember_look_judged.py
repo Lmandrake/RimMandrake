@@ -44,7 +44,10 @@ def wait_for_catch(s, rd):
 def main():
     import scene
     game = scene.LAUNCH.get("game") or K.GAME
-    con = K.standard_contract("Ignition ember look for the judge (a look save, no bar)", [], ticks=1)
+    from scene import cond as c
+    arcs = c.state("map", E.SHOW + "Arcs") == "ok"     # the save's ember show is read: the look's map is loaded
+    con = scene.contract(claim="Ignition ember look for the judge (a look save, no bar)", kind="A", exposure=[arcs],
+                         success=[c.played(1), arcs], forbidden=[], end=1, limit=61)
     # no calm profile at open: the standard calm clears with clear=true, which puts out every fire of the save (the catch
     # field's included; a load under it listed no Fire, 2026-12-15). The same calm is held here without the clear, and it
     # stays for the judge's quiet reading after this session (its lease ends by itself; release: jawa/quiet_site release).
