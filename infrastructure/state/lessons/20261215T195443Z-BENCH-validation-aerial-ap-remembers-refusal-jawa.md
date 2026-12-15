@@ -1,0 +1,1 @@
+validation_aerial.A.ap remembers a refusal of jawa/mod_settings_fields for the life of the client, so an ap call made while a save is still loading (companion profile not yet test) sends every later probe down the single-field path, which refuses AerialProbe writes: wait for the load with jawa/companion_handshake or jawa/map_info, then make a new VA.A() before the first ap.

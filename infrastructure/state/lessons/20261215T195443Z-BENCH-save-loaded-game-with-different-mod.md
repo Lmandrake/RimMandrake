@@ -1,0 +1,1 @@
+A save loaded on a game with a different mod list opens one 'New faction' dialog per new faction, and jawa/clear_ui closes only the dialogs open at that call: frames taken right after the load show the dialog over the subject (GSS span captures on Steve1, 2026-12-15, three of four looks covered). Loop jawa/clear_ui until closedCount is 0 before the first capture.

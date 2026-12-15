@@ -1,1 +1,3 @@
 judge_beside.py look refuses with 'OFF (mod:<Mod>, ...)' when the control store has the mod switched off, even for a live look a brief orders; only the user or the Conductor lifts that switch (./pipe on mod:<Mod>). Read ./pipe show for the mod before planning a judge look into a run (DirectSun 2026-12-15: off since the user's write_now order of 2026-12-14 11:12 AM; the look could not run).
+
+walk_look.py judge refuses the same way (it asks judge_beside.look_route), and judge_beside.py takes only locked bars, so a look at captures against a bar in a player's words that no locked bar holds has no judge door at all while the mod is OFF (GimmeSomeSlack span widths, 2026-12-15).
