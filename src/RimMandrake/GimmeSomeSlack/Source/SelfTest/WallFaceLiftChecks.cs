@@ -42,7 +42,7 @@ namespace HarmonyLib
 
 namespace Verse
 {
-    internal struct IntVec3
+    public struct IntVec3
     {
         public readonly int x, z;
 
@@ -60,10 +60,13 @@ namespace Verse
         public bool InBounds(Map map) => x >= 0 && x < map.Size.x && z >= 0 && z < map.Size.z;
     }
 
-    internal sealed class Map
+    public sealed class Map
     {
+        internal MapComponent Component;
+        internal MapComponent GetComponent(Type type) => type.IsInstanceOfType(Component) ? Component : null;
+
         public IntVec3 Size => new IntVec3(250, 0, 250);
-        public readonly EdificeGrid edificeGrid = new EdificeGrid();
+        internal readonly EdificeGrid edificeGrid = new EdificeGrid();
     }
 
     internal sealed class EdificeGrid

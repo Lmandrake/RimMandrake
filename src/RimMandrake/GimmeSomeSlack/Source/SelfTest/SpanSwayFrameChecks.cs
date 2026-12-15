@@ -186,9 +186,39 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
         private static string F(double v) => v.ToString("0.####", CultureInfo.InvariantCulture);
 
+        // Keep the same follower across the reversal. A follower that loses the sign of Z
+        // passes the gust fixture because its samples all blow toward +Z.
+        private static void CrosswindReversal()
+        {
+            var wind = new AerialMath.SpanWind();
+            double time = 0;
+            const double dt = 1.0 / 60;
+            int swingFrames = (int)Math.Round(2 * Math.PI / AerialMath.SwayOmega(Sag) / dt);
+            double MeanOffset(double rawZ)
+            {
+                // Allow the 400 ticks used by the live wind check, then average one full swing.
+                double sum = 0;
+                for (int i = -400; i < swingFrames; i++)
+                {
+                    time += dt;
+                    AerialMath.FollowIgnitionWind(ref wind, 0, rawZ, false, dt);
+                    if (i < 0) continue;
+                    var frame = AerialMath.IgnitionSpanFrame(wind, WireSwayLook.Gust, time, 1, 0,
+                        1, Sag, Seed, 0, SpanLen / 2, 0);
+                    AerialMath.SwayPose(frame, 0.5, out double lat, out _);
+                    sum += lat;
+                }
+                return sum / swingFrames;
+            }
+
+            double north = MeanOffset(4), south = MeanOffset(-4);
+            C(north > 0 && south < 0, $"mean mid-span offset over {swingFrames} frames per direction: +Z {F(north)} (want positive), -Z {F(south)} (want negative)");
+        }
+
         public static void Run(Action<bool, string> chk, string dumpDir = null)
         {
             check = chk;
+            CrosswindReversal();
             Run1 nat = Simulate(Arm.Native, 60, 30, false), bad = Simulate(Arm.Planted, 60, 30, false), prod = Simulate(Arm.Production, 60, 30, false);
             Run1 nat144 = Simulate(Arm.Native, 144, 30, false), bad144 = Simulate(Arm.Planted, 144, 30, false), prod144 = Simulate(Arm.Production, 144, 30, false);
 

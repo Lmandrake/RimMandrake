@@ -2033,6 +2033,13 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
         private static void IgnitionWindSway()
         {
+            // A pure +Z wind vanishes if the bridge reads Vx for both axes.
+            var map = new Verse.Map { Component = new RimMandrake.Ignition.RM_IgnitionMapComponent() };
+            bool read = IgnitionBridge.TryGetWindAt(map, new Verse.IntVec3(10, 0, 10),
+                out double worldX, out double worldZ, out bool calm);
+            C(read && worldX == 0 && worldZ == 4 && !calm,
+              $"Ignition bridge: Vx=0 Vy=4 gives world X=0 Z=4 (read={read}, X={worldX}, Z={worldZ}, calm={calm})");
+
             var spanDirs = new[] { (1.0, 0.0), (0.0, 1.0), (0.70710678, 0.70710678), (0.70710678, -0.70710678) };
             int cases = 0, wrong = 0;
             double worstRevErr = 0.0;
@@ -2127,5 +2134,37 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
               shock.Contains("IgnitionBridge.TrySubmitFireAttempt") && shock.Contains("FallbackIgniteAt"),
               "ignition spark binding: IgnitionBridge reflects SubmitFireAttempt and RM_FallenWireShock.IgniteAt routes through RouteLiveWireIgnition");
         }
+    }
+}
+
+// Offline fixtures for the public contract reflected by the shipped IgnitionBridge.
+namespace RimMandrake.Ignition
+{
+    internal sealed class RM_IgnitionMapComponent : Verse.MapComponent
+    {
+        public struct WindSample
+        {
+            public double Vx, Vy;
+            public bool IsCalm;
+        }
+
+        public WindSample WindAt(Verse.IntVec3 cell) => new WindSample { Vx = 0, Vy = 4, IsCalm = false };
+    }
+}
+
+namespace Verse
+{
+    internal class MapComponent { }
+    public class Thing { }
+
+    internal static class GenTypes
+    {
+        public static Type GetTypeInAnyAssembly(string name) => typeof(GenTypes).Assembly.GetType(name);
+    }
+
+    internal static class Log
+    {
+        public static void Warning(string message) => throw new InvalidOperationException(message);
+        public static void ErrorOnce(string message, int key) => throw new InvalidOperationException(message);
     }
 }
