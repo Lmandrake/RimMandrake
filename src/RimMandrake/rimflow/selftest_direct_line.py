@@ -361,6 +361,25 @@ def t_the_read_ask_reads_only_code_and_never_reads_could_not_look_as_clear():
         chk(lambda: owed == [], "a commit that only deletes a code file owes no read of it (%s)" % owed)
 
 
+def t_a_dry_run_writes_nothing():
+    """--dry-run belongs to `direct triage` alone. Measured 2026-12-14: `direct open open "<line>" --dry-run` wrote a real
+    file event and minted the id, so the real open that followed made a second line (`..._2`)."""
+    with tempfile.TemporaryDirectory(prefix="direct_dry_") as td:
+        os.makedirs(os.path.join(td, "items"))
+        with open(os.path.join(td, "events.jsonl"), "w") as f:
+            f.write(json.dumps(filed("RIMMANDRAKE_FIX_PLAIN_BUG_THE_LANE_OWNS", kind="direct")) + "\n")
+        before = len(world(td)[0])
+        for args in (("direct", "open", "open", "show him the round-two sheet", "--dry-run"),
+                     ("direct", "mark", "RIMMANDRAKE_FIX_PLAIN_BUG_THE_LANE_OWNS", "open", "--dry-run"),
+                     ("direct", "release", "RIMMANDRAKE_FIX_PLAIN_BUG_THE_LANE_OWNS", "--dry-run"),
+                     ("direct", "close", "RIMMANDRAKE_FIX_PLAIN_BUG_THE_LANE_OWNS", "done by hand", "--dry-run")):
+            rc, out, err = cli(td, *args)
+            n = len(world(td)[0])
+            chk(lambda: n == before, "%s --dry-run writes no event (%d -> %d)" % (" ".join(args[:2]), before, n))
+            chk(lambda: rc != 0 and "dry-run" in (out + err),
+                "%s --dry-run refuses by name (rc %s; %s)" % (" ".join(args[:2]), rc, (err or out).strip()[-200:]))
+
+
 def main():
     tests = (
         t_the_fold_carries_the_mark,
@@ -371,6 +390,7 @@ def main():
         t_a_direct_line_joins_no_bundle,
         t_the_cli_opens_and_closes_a_direct_line_in_one_line_each,
         t_the_read_ask_reads_only_code_and_never_reads_could_not_look_as_clear,
+        t_a_dry_run_writes_nothing,
     )   # named in main(), so boundary_check.py ties each promise of the page to its test
     for t in tests:
         try:

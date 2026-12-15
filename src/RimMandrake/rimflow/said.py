@@ -342,7 +342,12 @@ def spawn_lander():
 # ------------------------------------------------------------------ capture
 
 def is_conductor_window(env=None):
+    """The Conductor window is the interactive Claude Code of seat BENCH with no run unit. A `claude -p` session
+    (CLAUDE_CODE_ENTRYPOINT sdk-*) is never it: a fresh reader's repair resumed with `claude -p --resume` strips
+    RM_ROLE_UNIT (fresh_read_claude.MAKER_VARS), and on 2026-12-14 6:44 PM PST its repair prompt was recorded as his."""
     env = os.environ if env is None else env
+    if (env.get("CLAUDE_CODE_ENTRYPOINT") or "").strip().lower().startswith("sdk"):
+        return False
     return (env.get("AGENT_SEAT") or "").strip().upper() == SEAT and not (env.get("RM_ROLE_UNIT") or "").strip()
 
 

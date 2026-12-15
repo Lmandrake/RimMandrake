@@ -5632,6 +5632,11 @@ def cmd_direct(args, seat):
     verb = args.verb
     if verb == "triage":
         return _direct_triage(args, seat)
+    if getattr(args, "dry_run", False):
+        # --dry-run is triage's alone; open/mark/release/close used to ignore it and write (2026-12-14: a dry open
+        # minted a real line, and the real open after it made a second one).
+        die("direct %s has no --dry-run: it would write. Only `direct triage --dry-run` changes nothing. "
+            "REPAIR: run it without --dry-run when you mean it" % verb)
     if verb == "open":
         mark = "mine"
         if len(words) > 1 and words[0].lower() in model.DIRECT_MARKS:
@@ -5972,7 +5977,7 @@ def build_parser():
             "triage [--dry-run] (the open mine lines in groups; closes those a run finished DONE or a done item took)",
             cmd_direct)
     s.add_argument("verb", choices=("open", "mark", "release", "close", "triage"))
-    s.add_argument("--dry-run", dest="dry_run", action="store_true", help="triage: print the groups and close nothing")
+    s.add_argument("--dry-run", dest="dry_run", action="store_true", help="triage only: print the groups and close nothing; open, mark, release and close refuse it (they would write)")
     s.add_argument("rest", nargs="*", help="open: [mine|open] the line; mark/release/close: the id, then the rest")
     s.add_argument("--id", dest="id_", help="open: the id to file it under (default: minted from the line)")
     s.add_argument("--for", dest="for_", help="open: the seat it is for (default: this seat)")

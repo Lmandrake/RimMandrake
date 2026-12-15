@@ -66,7 +66,8 @@ words) and binds it. A direct line marked mine is the Conductor's: no pipeline l
 - **a-typed-message-is-on-disk-before-the-model-starts.** The UserPromptSubmit hook of the Conductor window (AGENT_SEAT
   BENCH, no RM_ROLE_UNIT) appends the message whole to the spool and prints its key, before it returns.
 - **hook-text-and-restart-prompts-are-not-captured.** A ring or other machine text (`seat_restart.MACHINE_MARKERS`,
-  `RING_MARK`), a relaunch prompt (`seat_restart.RESTART_PROMPT_RE`), a cross-session message from a peer seat and a
+  `RING_MARK`), a relaunch prompt (`seat_restart.RESTART_PROMPT_RE`), a cross-session message from a peer seat, a
+  message in a `claude -p` session (`CLAUDE_CODE_ENTRYPOINT` sdk-*: a fresh reader's resumed repair carries no unit) and a
   message from any other window record nothing.
 - **pasted-text-is-kept-apart-from-his-words.** A `<pasted_content>` block is replaced in the record by a marker that
   gives its size; a message that is only pasted text records nothing.
@@ -115,6 +116,6 @@ ON since the live proof of 2026-12-14 passed. OFF: remove `--hold` from that lin
 ## Proof
 
 Offline simulation: yes. Every promise runs on a throwaway spool, a throwaway git origin and a throwaway ledger
-(`selftest_said.py`); no game is needed. The live proof is a scratch `claude -p` session of the project with the
+(`selftest_said.py`); no game is needed. The live proof is a scratch interactive session of the project (a `claude -p` session records nothing) with the
 spool and the record file pointed at scratch paths (`RM_SAID_SPOOL`, `RM_SAID_REPO`): type a message, see the entry,
 bind, close, see it clear.

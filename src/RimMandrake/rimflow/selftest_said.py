@@ -33,7 +33,7 @@ ORDER = "Make the grass regrow on the Pyrelands walk map, and show me before ton
 
 def _clean_env():
     e = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "RIMFLOW_", "RM_SAID_"))
-         and k not in ("AGENT_SEAT", "RM_ROLE_UNIT", "RM_DETACHED_UNIT", "CLAUDE_SESSION_ID")}
+         and k not in ("AGENT_SEAT", "RM_ROLE_UNIT", "RM_DETACHED_UNIT", "CLAUDE_SESSION_ID", "CLAUDE_CODE_ENTRYPOINT")}
     return e
 
 
@@ -155,6 +155,9 @@ def t_hook_text_and_restart_prompts_are_not_captured():
             hook(box, m)
         hook(box, ORDER, env=box.window(RM_SAID_NO_LAND="1", RM_ROLE_UNIT="rm-detached-x"))   # a launched run
         hook(box, ORDER, env=dict(box.env, AGENT_SEAT="STEVE", RM_SAID_NO_LAND="1"))           # another seat
+        # a `claude -p` session that carries no unit: a fresh reader's repair resumed on Archmagi strips RM_ROLE_UNIT
+        # (fresh_read_claude.MAKER_VARS), and its repair prompt was recorded as his words at 6:44 PM PST 2026-12-14
+        hook(box, ORDER, env=box.window(RM_SAID_NO_LAND="1", CLAUDE_CODE_ENTRYPOINT="sdk-cli"))
         none = box.spool_events()
         hook(box, ORDER)
         one = box.spool_events()
