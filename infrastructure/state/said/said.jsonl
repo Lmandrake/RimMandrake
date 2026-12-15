@@ -249,3 +249,4 @@
 {"at": "2026-12-15T15:14:29Z", "by": "BENCH", "eid": "S20261215T151221Z-115e-b-544dbc", "ev": "bind", "key": "S20261215T151221Z-115e", "to": ["item:RIMMANDRAKE_MOVE_THE_TIP_CHECK_TO_STEVEDESKTOP_AND_MAKE"]}
 {"at": "2026-12-15T15:15:19Z", "by": "BENCH", "eid": "S20261215T151314Z-ba9d-b-c071d5", "ev": "bind", "key": "S20261215T151314Z-ba9d", "to": ["item:RIMMANDRAKE_GIMME_SOME_SLACK_WALK_FAULT_OF_2026_12_15"]}
 {"at": "2026-12-15T15:16:53Z", "eid": "S20261215T151653Z-ff0a", "ev": "said", "host": "Archmagi", "key": "S20261215T151653Z-ff0a", "session": "7e74b8d0-744a-46f6-bba6-000d1d22eb17", "source": "typed", "words": "Ok, try the tip check on SteveDesktop then."}
+{"at": "2026-12-15T15:17:18Z", "eid": "S20261215T151718Z-65ff", "ev": "said", "host": "Archmagi", "key": "S20261215T151718Z-65ff", "session": "7e74b8d0-744a-46f6-bba6-000d1d22eb17", "source": "typed", "words": "Why is it not loading the game? This is wasting my time."}
