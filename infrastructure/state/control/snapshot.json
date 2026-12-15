@@ -14,7 +14,7 @@
   "LeaningScrub"
  ],
  "all_switches": [],
- "last_act_at": 1797303689.538051,
+ "last_act_at": 1797305571.6696339,
  "mod_switches": {
   "Cauldron": {
    "act": "ct_001008",
@@ -146,10 +146,10 @@
    "store": true
   }
  },
- "rev": 1060,
+ "rev": 1061,
  "schema": 1,
- "sent_at": 1797304256.3741367,
- "sent_at_utc": "2026-12-15T03:10:56Z",
+ "sent_at": 1797306057.1539884,
+ "sent_at_utc": "2026-12-15T03:40:57Z",
  "settings": {
   "account_plan.accounts": {
    "agy": {
@@ -971,6 +971,16 @@
    "scope": "family:walk_look",
    "until": null,
    "why": "his order of 2026-12-14: no new Claude start by a program until tonight's debugging sorts live testing out; runs already live go on; on again by his word"
+  },
+  {
+   "act": "ct_001061",
+   "at_pacific": "2026-12-14 07:32:51 PM PST",
+   "date": "2026-12-15",
+   "layer": "control",
+   "said": "I'd like to start a real debug walk with you on a live game test as we planned.",
+   "scope": "game:a",
+   "until": null,
+   "why": "the user's walk: his debug sitting on Gimme Some Slack scenes, 7:35 PM PST 2026-12-14. undo: ./pipe on game:ArchBig"
   },
   {
    "act": "ct_001008",
