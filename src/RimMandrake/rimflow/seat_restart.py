@@ -4243,7 +4243,12 @@ def _compact_conductor_wake(seat, cfg, rec, args):
     reason = hard_stop_reason()
     account = "Account status: " + reason if reason else ""
     account_bytes = len((account + "\n").encode("utf-8")) if account else 0
-    reserve = sum(len((line + "\n").encode("utf-8")) for line in summary) + account_bytes + log_head_bytes
+    # Unlanded scratch work is owed work: its rows keep room, or a long list of his words hides them (publish
+    # incident publish-20261215005511, 41 open said rows).
+    clone_rows = ["Scratch clone with unlanded work: " + row for row in (_wake_clone_rows(rec) if rec else ())]
+    clone_bytes = sum(len((row + "\n").encode("utf-8")) for row in clone_rows)
+    reserve = (sum(len((line + "\n").encode("utf-8")) for line in summary) + account_bytes + log_head_bytes
+               + clone_bytes)
     if rec:
         _wake_conductor(seat, cfg, rec, gen=args.gen, me=me,
                         emit=lambda block: add(block, reserve))
@@ -4257,7 +4262,7 @@ def _compact_conductor_wake(seat, cfg, rec, args):
             for block in blocks:
                 add(block, reserve)
     words_complete = not omitted
-    rest_reserve = sum(len((line + "\n").encode("utf-8")) for line in summary) + account_bytes
+    rest_reserve = sum(len((line + "\n").encode("utf-8")) for line in summary) + account_bytes + clone_bytes
     for row in _wake_said_lines():               # his words still open, any window's (said.py)
         add(row, rest_reserve)
     log_all_printed = add(log_head, rest_reserve)
@@ -4271,11 +4276,11 @@ def _compact_conductor_wake(seat, cfg, rec, args):
     for line in _wake_direct(seat):             # outside the cap: see _wake_direct
         print(line, flush=True)
     for line in summary:
-        add(line, account_bytes)
+        add(line, account_bytes + clone_bytes)
     for row in _live_jobs():
+        add(row, account_bytes + clone_bytes)
+    for row in clone_rows:
         add(row, account_bytes)
-    for row in _wake_clone_rows(rec):
-        add("Scratch clone with unlanded work: " + row, account_bytes)
     if account:
         add(account)
     if omitted:

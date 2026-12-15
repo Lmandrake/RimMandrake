@@ -89,7 +89,11 @@ def t_live_detached_run_does_not_ring():
                 patch.object(SR, "_wake_door"), patch.object(SR, "_wake_words", return_value=None), \
                 patch.object(SR, "hard_stop_reason", return_value=None), \
                 patch.object(SR.doorbell, "claude_ancestor", return_value=None), \
-                patch.object(SR, "_compact_owed", return_value=[]), patch.object(SR, "_live_jobs", return_value=[]):
+                patch.object(SR, "_compact_owed", return_value=[]), patch.object(SR, "_live_jobs", return_value=[]), \
+                patch.object(SR, "_wake_direct", return_value=[]), \
+                patch.object(SR, "_wake_said_lines", return_value=["S%04d  OPEN  his long open words " % i + "x" * 90
+                                                                   for i in range(120)]):
+            # incident publish-20261215005511: 41 open said rows filled the wake cap and hid the clone rows
             SR.write_killed("BENCH", SR._kill_record("BENCH", action, sch, rs, 1, 100))
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
