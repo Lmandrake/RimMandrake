@@ -709,8 +709,28 @@ def dirty_beyond_origin(c: Path) -> bool:
             i += 1
         if noise_on_origin(c, e[3:]) or transcript_kept(c, e[3:]) or (e[:2] == "??" and derived_view(c, e[3:])):
             continue
+        if e[:2] in (" M", "M ", "MM") and rebuilt_from_head(c, e[3:]):
+            continue
         return True
     return False
+
+
+def rebuilt_from_head(c: Path, path: str) -> bool:
+    """A modified `.dll` or `.dll.srchash` that a build wrote again from the committed source: the stamp differs from
+    HEAD's only in its "# dll:" line, and that line names the bytes on disk. Any changed source shows dirty on its own, so
+    such a clone holds nothing a rebuild cannot make. Two certificate-rerun clones stranded on rebuilt DLLs alone on
+    2026-12-15 (work_belt-20261215191905); scratch_stranded excuses DLLs the same way. Any doubt is not covered."""
+    stamp = path + ".srchash" if path.endswith(".dll") else path
+    if not stamp.endswith(".dll.srchash"):
+        return False
+    try:
+        now = (c / stamp).read_text().splitlines()
+        head = git("show", "HEAD:" + stamp, cwd=c, timeout=60).splitlines()
+        dll = hashlib.sha256((c / stamp[:-len(".srchash")]).read_bytes()).hexdigest()
+    except (OSError, UnicodeDecodeError, subprocess.SubprocessError, RuntimeError):
+        return False
+    body = lambda ls: [ln for ln in ls if not ln.startswith("# dll:")]
+    return bool(body(now)) and body(now) == body(head) and f"# dll: {dll}" in now
 
 
 POOL_STATE = ("infrastructure/state/lessons/",)     # relentless.py POOL_STATE, the same list
