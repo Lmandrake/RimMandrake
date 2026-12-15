@@ -513,6 +513,8 @@ class Session(object):
         the mod's release build; a PROOF build is deployed beside it, never committed), absent when one was not compared;
         map_kind: the kind that the loaded save's stage file names."""
         out = {"arm": "reference" if speed == "Normal" else str(speed).lower()}
+        if out["arm"] in (getattr(self, "compared_arms", None) or ()):
+            out["compared"] = True      # set by a program that read an AGREE record of this scene (scene_speed.py), never by a scene
         dev = self._deviation if isinstance(self._deviation, dict) else {}
         if isinstance(dev.get("overlay"), str) and dev["overlay"].strip():
             out["overlay"] = dev["overlay"]

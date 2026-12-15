@@ -575,8 +575,12 @@ def guard_load_tick(session, rows):
 
 
 class _SingleMapDriver:
-    def __init__(self, session, spec, rehearsal_speed="Normal"):
+    def __init__(self, session, spec, rehearsal_speed="Normal", declared_speeds=None):
         self.s, self.spec = session, spec
+        # declared_speeds: {scene name: speed} from scene_speed.declared_speeds (an AGREE record on the scene's key now). It applies only
+        # while rehearsal_speed is Normal (an explicit --speed, Normal included, is the caller's order and wins).
+        self.declared_speeds = dict(declared_speeds or {})
+        self.run_log = []       # one row per s.run of the scene being read: speed, tick_from, tick_to (a visit reports it)
         if session is not None:
             session.range_spec = spec
         self.rehearsal_speed = rehearsal_speed
@@ -1099,9 +1103,15 @@ class _SingleMapDriver:
         hand = getattr(self.s, 'hand', None)
         hand_call = getattr(hand, 'call', None)
 
+        speed = self.rehearsal_speed if self.rehearsal_speed != 'Normal' else self.declared_speeds.get(scene.get('name'), 'Normal')
+        self.run_log = []
+
         def rehearsal_run(*args, **kwargs):
-            kwargs['speed'] = self.rehearsal_speed
-            return original(*args, **kwargs)
+            if speed != 'Normal':      # at Normal a scene's own speed argument stands
+                kwargs['speed'] = speed
+            res = original(*args, **kwargs)
+            self.run_log.append(dict(speed=kwargs.get('speed', 'Normal'), tick_from=getattr(res, 'tick_from', None), tick_to=getattr(res, 'tick', None)))
+            return res
 
         def watch(call):
             def observed_call(tool, **args):
@@ -1110,8 +1120,11 @@ class _SingleMapDriver:
                 return call(tool, **args)
             return observed_call
 
-        if self.rehearsal_speed != 'Normal':
-            self.s.run = rehearsal_run
+        compared_before = getattr(self.s, 'compared_arms', None)
+        if speed != 'Normal' and self.rehearsal_speed == 'Normal':
+            # the speed came from a scene's AGREE record (scene_speed.py): its receipts then carry compared=True
+            self.s.compared_arms = {speed.lower()}
+        self.s.run = rehearsal_run
         session_call = watch(original_call) if original_call is not None else None
         if session_call is not None:
             self.s._call = session_call
@@ -1128,6 +1141,7 @@ class _SingleMapDriver:
             return result
         finally:
             self.s.run = original
+            self.s.compared_arms = compared_before
             if session_call is not None:
                 self.s._call = original_call
             if hand_call is not None:
@@ -1188,14 +1202,16 @@ def main(argv=None):
                     help='rebuild the standing save for this reason of the closed list (with --evidence)')
     ap.add_argument('--evidence', help='what was seen that is the --rebuild reason')
     ap.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH', help='who rehearses, for the save\'s change record')
-    ap.add_argument('--speed', choices=['Normal', 'Fast', 'Superfast', 'Ultrafast', 'Step'], default='Normal',
-                    help='rehearsal clock only; alternate speeds measure readability and never a mod acceptance verdict')
+    ap.add_argument('--speed', choices=['Normal', 'Fast', 'Superfast', 'Ultrafast', 'Step'], default=None,
+                    help='the clock of the scenes (rehearse and visit): absent, each scene plays at the speed its scene_speeds.json '
+                         'record declares while that record says AGREE on the scene\'s key now, else Normal; given, every scene plays at '
+                         'it (a receipt at a speed no record agreed carries no compared mark, so it counts for no bar)')
     args = ap.parse_args(argv)
     if args.rebuild and not (args.evidence or '').strip():
         ap.error('--rebuild names its --evidence')
     verb = args.verb if args.verb in ('rehearse', 'visit', 'plant-fire') else 'rehearse'
     command = 'python3 src/RimMandrake/Utils/range_live.py %s %s --game %s' % (verb, args.mod, args.game or '<free-game>')
-    if args.speed != 'Normal':
+    if args.speed:
         command += ' --speed ' + args.speed
     selected = args.scene if args.verb == 'rehearse' else None
     if args.verb in ('visit', 'rehearse') and args.scene is not None:
@@ -1229,8 +1245,8 @@ def main(argv=None):
             return 0
         if not args.game:
             ap.error('--game names the free game')
-        if args.speed != 'Normal' and args.verb != 'rehearse':
-            ap.error('alternate --speed is for rehearsal only')
+        if args.speed and args.verb not in ('rehearse', 'visit'):
+            ap.error('--speed is for rehearsal and visits only')
         if args.verb in ('rehearse', 'visit', 'plant-fire'):
             import report_cards
             # rehearse makes the standing save, and plant-fire probes the range itself: neither is refused for its absence
@@ -1295,7 +1311,9 @@ def main(argv=None):
         # Open without a destructive calm: a pre-existing fault remains observable.
         required = range_mods(ROOT, args.mod, spec)
         with scene.open(args.game, needs={'mods': required, 'map': base}) as session:
-            driver = LibraryDriver(session, spec, rehearsal_speed=args.speed)
+            import scene_speed
+            declared = {} if args.speed else scene_speed.declared_speeds(ROOT, args.mod, fingerprints)
+            driver = LibraryDriver(session, spec, rehearsal_speed=args.speed or 'Normal', declared_speeds=declared)
             # Invalidate the old complete record before any live action.
             if args.verb != 'visit':
                 starting = dict(state='INCOMPLETE', command=command, fingerprint=current)
@@ -1324,8 +1342,8 @@ def main(argv=None):
                         R.atomic_record(standing_path, dict(out, written=time.time()))
                     out['standing'] = dict(save=out.get('save'), manifest=str(range_saves.manifest_path(ROOT, args.mod)),
                                            pending=(row or {}).get('pending'), rebuild=rebuild)
-                if args.verb == 'rehearse':
-                    out['rehearsal_speed'] = args.speed
+                if args.verb in ('rehearse', 'visit'):
+                    out['rehearsal_speed'] = args.speed or ('per scene: %s' % json.dumps(declared, sort_keys=True) if declared else 'Normal')
                     if isinstance(driver.control_renewals, int):
                         out['control_renewals'] = driver.control_renewals
                 put(write_path, out)

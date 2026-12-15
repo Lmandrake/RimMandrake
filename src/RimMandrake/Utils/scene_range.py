@@ -730,7 +730,9 @@ def visit(driver, spec, current, record, scene_name=None, *, scene_fingerprints=
             lift(driver, spec)
             started = time.monotonic()
             values = driver.read(scene, record['staged'][scene['name']])
-            out['scenes'][scene['name']] = dict(readings=values, null=null, wall_seconds=time.monotonic() - started)
+            runs = [dict(speed=r.get('speed'), ticks=(r['tick_to'] - r['tick_from']) if isinstance(r.get('tick_to'), int) and isinstance(r.get('tick_from'), int) else None)
+                    for r in getattr(driver, 'run_log', [])]
+            out['scenes'][scene['name']] = dict(readings=values, null=null, wall_seconds=time.monotonic() - started, runs=runs)
             if any(not isinstance(values.get(bar), dict) or values[bar].get('value') in (None, 'UNRUN', 'UNMEASURED', 'INVALID', 'COULD NOT LOOK')
                    or not values[bar].get('evidence') for bar in scene['bars']):
                 out['state'] = 'INCOMPLETE'

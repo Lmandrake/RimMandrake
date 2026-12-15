@@ -1635,8 +1635,8 @@ class RangeTests(unittest.TestCase):
             record = json.loads((Path(tmp)/'record.json').read_text(encoding='utf-8'))
             self.assertEqual(record.get('rehearsal_speed'), 'Ultrafast')
             with self.assertRaises(SystemExit) as exc:
-                range_live.main(['visit','Example','--game','free','--speed','Ultrafast'])
-            self.assertEqual(exc.exception.code,2)
+                range_live.main(['plant-fire','Example','--game','free','--speed','Ultrafast'])
+            self.assertEqual(exc.exception.code,2)      # --speed is for rehearse and visit only (a visit takes it since scene_speed.py)
             self.assertEqual(opened.call_count, 1)
         speeds = []
         class NullSession:
