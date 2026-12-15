@@ -179,5 +179,12 @@
       ],
       "reads_needs": false
     }
+  ],
+  "churn": [
+    {
+      "group": "Plant",
+      "maps": "all",
+      "why": "Grass and dandelions sprout on the living map's open soil during the null run and the restore (ArchSmall rehearsals 2026-12-14: Plant_Dandelion, then Plant_Grass); no UtilityCreatures reading takes a plant that it did not stage from the null run."
+    }
   ]
 }
