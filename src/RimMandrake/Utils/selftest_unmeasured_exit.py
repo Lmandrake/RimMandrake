@@ -25,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 import unmeasured_exit as UE  # noqa: E402
+import rmpaths  # noqa: E402
 import run_selftests as RS  # noqa: E402
 import selftest_game_version_guard as GG  # noqa: E402
 
@@ -81,6 +82,11 @@ def blind_env(tmp):
     env = {k: v for k, v in os.environ.items() if k not in ("RM_SELFTEST_NESTED",)}
     env.update(PATH=farm, HOME=home, RM_DOTNET10=fake, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t",
                GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+    if not env.get("RM_DATA_ROOT"):
+        try:
+            env["RM_DATA_ROOT"] = str(rmpaths.rm_data_root())
+        except rmpaths.RmDataRootUnset:
+            pass
     return env
 
 
