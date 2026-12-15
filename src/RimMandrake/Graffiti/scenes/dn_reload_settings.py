@@ -125,7 +125,8 @@ def scene_settings_each_switch(t):
                 raise ExpectationFailed("variant (before, after) changed across the reload: %s" % off)
             t._current.detail = "variant equal: %s" % {c: before[c]["variant"] for c in cells}
 
-    with t.component("switch_breachBiasEnabled_off_stops_it", toggle="breachBiasEnabled"):
+    # independent: BreachPick builds its own site and glyph, sets breachBiasEnabled (no SWITCHES field) itself and puts it back
+    with t.component("switch_breachBiasEnabled_off_stops_it", toggle="breachBiasEnabled", independent=True):
         if t._guard():
             # BreachPick reads the pick with the bias on and with it off in one call and puts the setting back; the switch's own effect
             # (BreachBiasHookMod returns at once when the setting is off) is the 'off' pick, and its control is the 'on' pick.
@@ -326,7 +327,8 @@ def scene_breach_pick_read(t):
     with t.component("site_ready_breach_pick_read"):
         _site_start(t)
 
-    with t.component("bias_on_picks_glyph_wall_off_plain"):
+    # independent: each BreachPick call builds its own site, glyph and grids and sets the bias itself; nothing of site_ready is read
+    with t.component("bias_on_picks_glyph_wall_off_plain", independent=True):
         # BREACH_READS reads on one map, each from a new grid (vanilla's path is random per grid): the bias-on pick lies beside the glyph
         # (the 3x3 where the hook looks) in every read; the bias-off pick from the same grid is the plain pick, never 'none', and lies
         # away from the glyph in at least one read (else the reads cannot tell the lure from the path).
@@ -348,7 +350,8 @@ def scene_breach_pick_read(t):
                                         % reads[0]["line"])
             t._current.detail = "%d of %d reads beside the glyph with the bias on; e.g. %s" % (len(reads), len(reads), reads[0]["line"])
 
-    with t.component("control_no_glyph_plain_pick"):
+    # independent: BreachPick noglyph rebuilds its own site, clears the glyph cell and sets the bias itself
+    with t.component("control_no_glyph_plain_pick", independent=True):
         nb = _breach_pick(t, "noglyph")
         if t._guard() and nb:
             if nb["on"] != nb["off"] or nb["on"] == "none":

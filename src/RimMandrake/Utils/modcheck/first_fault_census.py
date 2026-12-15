@@ -83,7 +83,29 @@ def chains_of(root):
     return out
 
 
-def _split_declared(root, module, scene=None):
+# A shared scene core whose readers split by themselves, declared here because its mod is switched off (the user's
+# order of 11:12 AM PST 2026-12-14): Ignition's dense.collect_all keeps one member's fault its own
+# (src/RimMandrake/Ignition/selftest_ignition_scenes.py test_p3_a_member_that_raises_is_its_own).
+KNOWN_SPLIT = {"src/RimMandrake/Ignition/scenes/range_scenes.py": "member by member (dense.collect_all)"}
+
+
+def _core_of(tree, module):
+    """-> the repo path of the module whose `read` this scene module re-exports (`read = _core.read`), or None."""
+    aliases = {a.asname or a.name: a.name for n in tree.body if isinstance(n, ast.Import) for a in n.names}
+    for n in tree.body:
+        if not isinstance(n, ast.Assign):
+            continue
+        values = n.value.elts if isinstance(n.value, ast.Tuple) else [n.value]
+        for v in values:
+            if isinstance(v, ast.Attribute) and v.attr == "read" and isinstance(v.value, ast.Name) \
+                    and v.value.id in aliases:
+                return os.path.join(os.path.dirname(module), aliases[v.value.id].replace(".", "/") + ".py")
+    return None
+
+
+def _split_declared(root, module, scene=None, _depth=0):
+    if module in KNOWN_SPLIT:
+        return True
     try:
         tree = ast.parse(open(os.path.join(root, module), encoding="utf-8").read())
     except (OSError, SyntaxError, UnicodeDecodeError, ValueError):
@@ -99,7 +121,8 @@ def _split_declared(root, module, scene=None):
                 if isinstance(n.value, ast.Dict):
                     return any(isinstance(k, ast.Constant) and k.value == scene for k in n.value.keys)
                 return not (isinstance(n.value, ast.Constant) and not str(n.value.value).strip())
-    return False
+    core = _core_of(tree, module)
+    return bool(core and _depth < 2 and _split_declared(root, core, scene, _depth + 1))
 
 
 def scenes_of(root):

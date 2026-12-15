@@ -1235,7 +1235,8 @@ def scene_no_handouts(t):
             hits = {d: out[d][:3] for d in working if d in out}
             if hits:
                 raise ExpectationFailed("generators produced working ancient machines or the component: %s" % hits)
-    with t.component("no_recipe_makes_a_component"):
+    # independent: pure read of every RecipeDef's products; reads no staging and no state an earlier row makes or changes
+    with t.component("no_recipe_makes_a_component", independent=True):
         if _live(t):
             r = t.bridge_call("jawa/get_defs", defs="RecipeDef/*", fields="products", limit=5000) or {}
             if not r.get("defs"):
@@ -2334,7 +2335,8 @@ def scene_forge_plasteel(t):
             _until(t, 60000, _appears("Plasteel", cell, before))
             if _count(t, "Plasteel", cell) <= before:
                 raise ExpectationFailed("the Refurbished forge made no plasteel in a day: %s" % _inspect(t, st["ids"]["refurbished"])[-200:])
-    with t.component("old_forge_projects_and_settings_gone"):
+    # independent: pure read of the old forge project and setting names; reads no staging and no state an earlier row changes
+    with t.component("old_forge_projects_and_settings_gone", independent=True):
         if _live(t):
             left = [p for p in OLD_FORGE_PROJECTS if (_research_row(t, p) or {}).get("success")]
             left += [s for s in OLD_FORGE_SETTINGS if _setting(t, "get", s).get("value") is not None]

@@ -1,0 +1,2 @@
+A selftest that names a live game (ArchBig) as the near game fails on every run on SteveDesktop, whose game table refuses Archmagi's games (game_instance.port raises InstanceError): selftest_judge_fault_source t_the_live_packet_carries_the_telemetry_record failed there until it picked its near game with site_watch.port_of. Choose a test's near and far game from this machine's own table.
+item: RIMMANDRAKE_LIVE_TESTS_STOP_AT_THE_FIRST_FAULT_413_OF

@@ -11,4 +11,4 @@ import range_scenes as _core  # noqa: E402
 import dn_fire_edge  # noqa: E402,F401
 import sc_fire_edge  # noqa: E402,F401
 
-stage, read, SPLIT_READ = _core.stage, _core.read, _core.SPLIT_READ
+stage, read = _core.stage, _core.read

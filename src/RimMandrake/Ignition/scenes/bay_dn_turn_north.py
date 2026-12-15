@@ -14,4 +14,4 @@ import sc_ash  # noqa: E402,F401
 import sc_whole_fire  # noqa: E402,F401
 import sc_incoming_fire_upwind  # noqa: E402,F401
 
-stage, read, SPLIT_READ = _core.stage, _core.read, _core.SPLIT_READ
+stage, read = _core.stage, _core.read

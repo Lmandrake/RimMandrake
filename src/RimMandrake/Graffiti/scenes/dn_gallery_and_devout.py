@@ -84,18 +84,21 @@ def gallery(t):
                 _verify_run(t, x0, wz, cells)
             return placed
 
-        with t.component("gallery_page_%d" % pi,
+        # independent: build() clears the area and stages this page's own runs from scratch
+        with t.component("gallery_page_%d" % pi, independent=True,
                          shows=["mark_reads_at_play_zoom", "mark_reads_as_deliberate",
                                 "mark_register_is_punk_urban", "mark_carries_no_earth_signage"]):
             build()
             t.screenshot(rect=(x0, z0 - 1, 22, 6 * len(runs)), ppc=PLAY_PPC)
 
         for ri, defs in enumerate(runs):
-            with t.component("closeup_page_%d_%d" % (pi, ri), shows=["never_real_world_english"]):
+            # independent: build() clears the area and stages this run's own marks from scratch
+            with t.component("closeup_page_%d_%d" % (pi, ri), shows=["never_real_world_english"], independent=True):
                 placed = build(runs=[defs])
                 t.screenshot(rect=(x0, z0 - 1, 22, 3), padding=0, ppc=PLAY_PPC)
 
-            with t.component("dirt_page_%d_%d" % (pi, ri), shows=["never_reads_as_dirt"]):
+            # independent: build() clears the area and stages this run and its dirt control from scratch
+            with t.component("dirt_page_%d_%d" % (pi, ri), shows=["never_reads_as_dirt"], independent=True):
                 build(runs=[defs], controls="Filth_Dirt")
                 t.screenshot(rect=(x0, z0 - 1, 22, 3), padding=0, ppc=PLAY_PPC)
 
@@ -120,7 +123,8 @@ def beauty_pair(t):
     with t.component("beauty_pair", shows=["mark_ugliness_is_visible"]):
         t.screenshot(rect=(x - 8, z - 1, 17, 4), padding=0, ppc=PLAY_PPC)
 
-    with t.component("beauty_pair_same_hand_inspects_uglier", shows=["mark_ugliness_is_visible"]):
+    # independent: RM_GraffitiStage.Pair clears and walls its own strip and paints its own pair; reads nothing site_ready made
+    with t.component("beauty_pair_same_hand_inspects_uglier", shows=["mark_ugliness_is_visible"], independent=True):
         text, _ = _static(t, STAGE, "Pair")
         if t._guard():
             head, _, body = text.partition("|")
@@ -369,7 +373,8 @@ def sc_sigil(t):
             if errors:
                 raise ExpectationFailed("placing the sigils logged %d Graffiti red error(s): %s" % (len(errors), errors[:3]))
 
-    with t.component("meme_gate_decides_the_glyph"):
+    # independent: the MemeGate probe builds its own site and reads the pool gate; the sigil rows change no meme
+    with t.component("meme_gate_decides_the_glyph", independent=True):
         line = _probe_line(t, PROOF, "MemeGate", "x", "MEMEGATE")
         if t._guard():
             if _word(line, "without") != "False" or _word(line, "with") != "True":

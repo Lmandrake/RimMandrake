@@ -276,15 +276,16 @@ def t_the_census_reads_split_declarations():
         os.makedirs(os.path.join(root, "src/RimMandrake/Mod"))
         for name, body in (("whole.py", "def read(s, st): pass\n"), ("split.py", 'SPLIT_READ = "run by run"\n'),
                            ("some.py", "SPLIT_READ = {'s_some': 'parts'}\n"), ("core.py", "a, SPLIT_READ = 1, CORE.X\n"),
-                           ("empty.py", 'SPLIT_READ = ""\n')):
+                           ("empty.py", 'SPLIT_READ = ""\n'), ("shared.py", 'SPLIT_READ = "member by member"\n'),
+                           ("reexport.py", "import shared as _core\nstage, read = _core.stage, _core.read\n")):
             Path(root, "src/RimMandrake/Mod", name).write_text(body)
         scenes = [dict(name=n, bars=["x", "y"], module="src/RimMandrake/Mod/%s.py" % m)
                   for n, m in (("s_whole", "whole"), ("s_split", "split"), ("s_some", "some"), ("s_other", "some"),
-                               ("s_core", "core"), ("s_empty", "empty"))]
+                               ("s_core", "core"), ("s_empty", "empty"), ("s_reexport", "reexport"))]
         Path(root, "design/concepts/Mod/version/range.json").write_text(__import__("json").dumps(dict(scenes=scenes)))
         out = subprocess.check_output([sys.executable, str(HERE / "modcheck/first_fault_census.py"), root], text=True)
-    check("whole, a dict that leaves the scene out, and an empty reason stay whole (3 of 6)",
-          "with 2+ bars: 6; of those one raise in read() leaves all unread: 3" in out, out)
+    check("whole, a dict that leaves the scene out, and an empty reason stay whole (3 of 7); a re-exported read of a "
+          "split core is split", "with 2+ bars: 7; of those one raise in read() leaves all unread: 3" in out, out)
 
 
 def t_a_forwarding_wrapper_counts_and_a_kept_flag_does_not():

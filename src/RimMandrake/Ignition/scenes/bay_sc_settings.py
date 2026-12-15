@@ -10,4 +10,4 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import range_scenes as _core  # noqa: E402
 import sc_settings  # noqa: E402,F401
 
-stage, read, SPLIT_READ = _core.stage, _core.read, _core.SPLIT_READ
+stage, read = _core.stage, _core.read

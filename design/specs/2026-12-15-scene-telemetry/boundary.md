@@ -17,7 +17,7 @@ Code: the files of this list
   (a range scene read in steps), and the readers that use them: `src/RimMandrake/CreatureBehaviors/direct_sun_range_scenes.py`,
   `src/RimMandrake/WreckedMachines/range_scenes.py`, `src/RimMandrake/UtilityCreatures/range_scenes.py`,
   `src/RimMandrake/LeaningScrub/saved_range.py`, `home_scene_range.py`, `weather_plain_range.py` and `sweetline_range.py`
-  of LeaningScrub, and the `SPLIT_READ` declaration of `src/RimMandrake/Ignition/scenes/range_scenes.py`;
+  of LeaningScrub;
 - the row wrapper `_comp` and `_independent` of `src/RimMandrake/Pyrelands/validation.py` (independent rows there).
 
 Tests: `src/RimMandrake/Utils/selftest_scene_telemetry.py`, `src/RimMandrake/Utils/selftest_range_fast_diagnosis.py`,
@@ -175,7 +175,9 @@ Range reads in steps (`selftest_split_read.py`). A scene module that reads in `s
   LeaningScrub reads runway_ecology part by part, home_routes_expedition part by part from its save loaded back,
   weather_plain group by group and sweetline_economy family by family.
 - **the-census-reads-split-declarations.** A scene counts as split only when its module declares `SPLIT_READ` with a
-  reason, the shared core's, or a dict that names the scene; an empty reason or a dict without the scene stays whole.
+  reason, the shared core's, or a dict that names the scene, or re-exports the `read` of a module that does (or that
+  the census's `KNOWN_SPLIT` names: Ignition's core, whose mod is switched off); an empty reason or a dict without the
+  scene stays whole.
 
 Judge (`selftest_judge_fault_source.py`):
 - **the-live-packet-carries-the-telemetry-record.** The live look's evidence holds the newest record of the scene's

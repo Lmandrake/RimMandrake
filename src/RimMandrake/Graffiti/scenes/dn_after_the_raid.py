@@ -318,7 +318,8 @@ def sc_hostile_thought(t):
         if t._guard():
             v1_clause(t, "A5")
 
-    with t.component("control_own_tag_no_hostile_thought"):
+    # independent: a fresh HostileThought call rebuilds the probe's own site (BuildSite) and places its own tags
+    with t.component("control_own_tag_no_hostile_thought", independent=True):
         line = _probe_line(t, PROOF, "HostileThought", "x", "THOUGHT")
         if t._guard():
             f = _probe_fields(line)
@@ -335,7 +336,8 @@ def sc_going_over(t):
         if t._guard():
             v1_clause(t, "A4")
 
-    with t.component("control_second_cell_tag_stays"):
+    # independent: a fresh GoingOver call rebuilds the probe's own site (BuildSite) and places its own tags
+    with t.component("control_second_cell_tag_stays", independent=True):
         line = _probe_line(t, PROOF, "GoingOver", "x", "OVER")
         if t._guard():
             if _probe_fields(line).get("controlStays") != "True":
