@@ -1142,10 +1142,15 @@ def _screen_capture(s, rect, name, path, rec):
         cx, cz = cam["mapPosition"]["x"] + 0.5, cam["mapPosition"]["z"] + 0.5
         x, z, w, h = rect
         left, top = W / 2.0 + (x - cx) * ppc, H / 2.0 - (z + h - cz) * ppc
-        os.makedirs(os.path.dirname(path), exist_ok=True)
+        # path is the game's spelling (W.picture_path: Windows on WSL); the crop is written here, at its local spelling
+        local_path = path
+        if os.name != "nt" and re.match(r"^[A-Za-z]:[\\/]", str(path)):
+            import game_paths
+            local_path = game_paths.win_to_wsl(path)
+        os.makedirs(os.path.dirname(local_path), exist_ok=True)
         crop_box = (max(0, round(left)), max(0, round(top)), min(W, round(left + w * ppc)), min(H, round(top + h * ppc)))
         cropped = im.crop(crop_box)
-        cropped.save(path)
+        cropped.save(local_path)
         size = [cropped.size[0], cropped.size[1]]
     finally:
         im.close()

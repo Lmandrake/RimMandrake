@@ -1763,6 +1763,27 @@ def t_focus_and_screen_shot_capture_without_explored():
         must(not os.path.isfile(raw_path), "raw screenshot must be removed after crop")
 
 
+def t_screen_shot_saves_its_crop_from_wsl():
+    """On WSL the picture path is the game's Windows spelling (W.picture_path runs wslpath -w). The screen capture saved its
+    crop with os.makedirs(os.path.dirname(path)), which is makedirs('') for 'D:\\...\\x.png' on Linux: Ignition's play-zoom
+    hearth pictures read unread "FileNotFoundError: [Errno 2] No such file or directory: ''" (ArchBig 2026-12-15).
+    The crop is saved at the local spelling of the same path; the Shot keeps the game's spelling, as an off-screen one does."""
+    from PIL import Image
+    import game_paths
+    W, s = opened()
+    with tempfile.TemporaryDirectory() as d:
+        raw_path = os.path.join(d, "raw_screen.png")
+        W.game.screen_path = raw_path
+        W.game.make_screen = lambda path=raw_path: Image.new("RGB", (640, 480), (12, 34, 56)).save(path)
+        local = lambda p, d=d: os.path.join(d, "pics", p.split("\\")[-1]) if p.startswith("Z:\\") else p
+        W.picture_path = lambda run_dir, name: "Z:\\run\\" + name + ".png"
+        W.file_stamp = lambda p: (os.path.getsize(local(p)), os.path.getmtime(local(p))) if os.path.isfile(local(p)) else None
+        W.save = lambda p, text, **k: None
+        with patch.object(game_paths, "win_to_wsl", local), patch.object(os, "name", "posix"):
+            sh = s.shot((26, 22, 9, 9), "pad_screen_wsl", screen=True)
+        must(sh.fresh and os.path.isfile(local(sh.path)) and sh.path.startswith("Z:\\"), "screen shot from WSL: %r" % (sh,))
+
+
 def t_a_short_run_is_read_soon():
     """A run of 30 ticks closes in about 50 ms at Superfast. The first status read of a run waited POLL_S (0.3 s), so the
     game stood paused 0.3 s for each of DirectSun's 690 herd-watch runs (208 s of 856 s, ArchBig 2026-12-14). The wait
@@ -1834,7 +1855,7 @@ def main():
             t_act_explode_sends_explosion_at, t_act_tune_writes_settings_and_extensions,
             t_act_draft_fire_excavate_vent_gas_and_counts, t_act_damage_allows_explicit_player_target,
             t_a_humanlike_cast_is_the_fixed_cast,
-            t_focus_and_screen_shot_capture_without_explored, t_a_short_run_is_read_soon, t_a_run_reads_the_paused_game_once_before_it_starts]
+            t_focus_and_screen_shot_capture_without_explored, t_screen_shot_saves_its_crop_from_wsl, t_a_short_run_is_read_soon, t_a_run_reads_the_paused_game_once_before_it_starts]
     a = run(ticket)
     print("scene library: %d of %d checks passed" % (a, len(ticket)))
     b = run(more)
