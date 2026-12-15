@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -283,21 +284,37 @@ def retry_cases() -> list[str]:
         data = td / "data"
         env = {"FAMILY_CLEAN_REPOS": "", "FAMILY_CLEAN_DATA": str(data), "FAMILY_CLEAN_SAVES": str(td / "Saves"),
                "FAMILY_CLEAN_CLAUDE": str(td / "projects"), "FAMILY_CLEAN_STATE": str(td / "state"),
-               "FAMILY_CLEAN_FAMILIES": "backups"}
+               "FAMILY_CLEAN_FAMILIES": "backups,scratch"}
         (td / "Saves").mkdir()
         for mode, want_rc, want_gone in (("once", 0, True), ("always", 2, False)):
             unit = put(data / "backups" / ("%s_retry_%s" % (TAG, mode)) / "f.txt", 20)
             age(unit.parent, 20)
+            other = put(data / "scratch" / ("%s_other_%s" % (TAG, mode)) / "f.txt", 20)
+            age(other.parent, 20)
+            attempts = td / ("attempts_" + mode)
+            attempts.touch()
             bindir = td / ("bin_" + mode)
             bindir.mkdir()
             marker = td / ("failed_once_" + mode)
             fake = bindir / "rm"
-            fake.write_text('#!/bin/sh\nfor a; do case "$a" in *_retry_%s) tgt=1;; esac; done\n'
-                            'if [ -n "$tgt" ] && { [ "%s" = always ] || [ ! -e "%s" ]; }; then\n'
-                            '  touch "%s"; echo "rm: cannot remove: Cannot allocate memory" >&2; exit 1; fi\n'
-                            'exec %s "$@"\n' % (mode, mode, marker, marker, real_rm))
+            fake.write_text("""#!/bin/sh
+for target; do :; done
+echo "$target" >> "$ATTEMPTS"
+if [ "$target" = "$BACKUP" ] && { [ "$MODE" = always ] || [ ! -e "$MARKER" ]; }; then
+    touch "$MARKER"
+    echo "rm: cannot remove: Cannot allocate memory" >&2
+    exit 1
+fi
+exec "$REAL_RM" "$@"
+""")
             fake.chmod(0o755)
-            rc, d, err = run(dict(env, PATH=str(bindir) + os.pathsep + os.environ["PATH"]), "--apply", "--family", "backups")
+            trial = dict(env, ATTEMPTS=str(attempts), BACKUP=str(unit.parent), MODE=mode, MARKER=str(marker),
+                         REAL_RM=real_rm, PATH=str(bindir) + os.pathsep + os.environ["PATH"])
+            rc, d, err = run(trial, "--apply")
+            order = attempts.read_text().splitlines()
+            if order != [str(unit.parent), str(other.parent), str(unit.parent)] or other.parent.exists():
+                fails.append("removal_retried_once_at_the_end: %s attempts %s, scratch gone=%s" %
+                             (mode, order, not other.parent.exists()))
             if d is None:
                 fails.append("removal_retried_once_at_the_end: %s run gave no JSON (rc %s): %s" % (mode, rc, err))
                 continue
@@ -359,19 +376,29 @@ def scale_cases() -> list[str]:
     import family_clean as fc
     # danger: the screenshots run's citation search hangs and check fails for good; measured 8.5 s for 29,213 real
     # names on Archmagi (2026-12-15), so 120 s is over ten times that
-    guard, fc.HANG_GIT_S = fc.HANG_GIT_S, 120
+    words = sorted(set(re.findall(r"[a-z]{3,}", TOOL.read_text(encoding="utf-8"))))
+    cited = "selftest_family_clean.py"          # named by the boundary page, a tracked .md of the corpus
+    names = ["%s_%s_%d_%s.png" % (words[i % len(words)], words[i * 7 % len(words)], i, TAG)
+             for i in range(60000)] + [cited]
+    errors: list[str] = []
+
+    def timed_out(signum, frame):
+        raise TimeoutError("citation search exceeded 120 s")
+
+    previous = signal.signal(signal.SIGALRM, timed_out)
     try:
-        words = sorted(set(re.findall(r"[a-z]{3,}", TOOL.read_text(encoding="utf-8"))))
-        cited = "selftest_family_clean.py"          # named by the boundary page, a tracked .md of the corpus
-        names = ["%s_%s_%d_%s.png" % (words[i % len(words)], words[i * 7 % len(words)], i, TAG)
-                 for i in range(60000)] + [cited]
-        errors: list[str] = []
-        t = time.time()
+        start = time.monotonic()
+        signal.alarm(120)
         hits = fc.repo_citations(names, errors)
-        took = time.time() - t
+        took = time.monotonic() - start
+    except TimeoutError as exc:
+        return ["citation_search_scales_to_names: %s" % exc]
     finally:
-        fc.HANG_GIT_S = guard
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, previous)
     fails = []
+    if took >= 120:
+        fails.append("citation_search_scales_to_names: search took %.2f s, limit 120 s" % took)
     if errors:
         fails.append("citation_search_scales_to_names: errors after %.0f s: %s" % (took, errors[:2]))
     if cited not in hits:
