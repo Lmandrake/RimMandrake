@@ -271,7 +271,9 @@ def t_the_short_wake_prints_every_open_line_beside_cut_words():
         assert "OPEN DIRECT LINES" not in W.restart_wake(), "no open line: nothing printed"
 
 
-TESTS = [t_hook_line_counts_the_mine_lines, t_the_owed_view_lists_oldest_first_with_run_state,
+def main():
+    failed = 0
+    for t in (t_hook_line_counts_the_mine_lines, t_the_owed_view_lists_oldest_first_with_run_state,
          t_unread_run_records_say_could_not_look_never_no_run,
          t_a_long_list_prints_the_oldest_and_the_last_day_and_the_rest_goes_to_a_file,
          t_live_runs_read_from_the_run_records, t_triage_closes_a_done_run_with_its_one_sha,
@@ -280,12 +282,7 @@ TESTS = [t_hook_line_counts_the_mine_lines, t_the_owed_view_lists_oldest_first_w
          t_triage_never_closes_a_live_run_a_run_not_done_or_a_line_with_no_run,
          t_triage_dry_run_closes_nothing_and_a_failed_close_stays_open,
          t_run_facts_read_status_and_shas_from_the_result, t_the_installed_launch_prompt_is_not_his_message,
-         t_the_short_wake_prints_every_open_line_beside_cut_words]
-
-
-def main():
-    failed = 0
-    for t in TESTS:
+         t_the_short_wake_prints_every_open_line_beside_cut_words):
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 t()

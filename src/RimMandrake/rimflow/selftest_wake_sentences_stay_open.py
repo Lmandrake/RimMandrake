@@ -137,15 +137,12 @@ def t_the_release_command_writes_the_carry():
     assert c["rows"] == [] and c["released"]["abcd1234"]["why"] == "no order", c
 
 
-TESTS = [t_one_recorded_sentence_does_not_hide_the_other_orders, t_a_question_and_a_fragment_need_no_record,
-         t_a_message_with_no_home_prints_at_every_wake_until_recorded,
-         t_a_released_message_leaves_the_list_and_stays_out,
-         t_a_carry_file_that_cannot_be_read_is_unmeasured_not_empty, t_the_release_command_writes_the_carry]
-
-
 def main():
     failed = 0
-    for t in TESTS:
+    for t in (t_one_recorded_sentence_does_not_hide_the_other_orders, t_a_question_and_a_fragment_need_no_record,
+         t_a_message_with_no_home_prints_at_every_wake_until_recorded,
+         t_a_released_message_leaves_the_list_and_stays_out,
+         t_a_carry_file_that_cannot_be_read_is_unmeasured_not_empty, t_the_release_command_writes_the_carry):
         try:
             t()
             print("PASS", t.__name__)

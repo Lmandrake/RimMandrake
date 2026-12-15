@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-14-list-open-direct-lines/wake_words.md",
+  "tests": "src/RimMandrake/rimflow/selftest_wake_sentences_stay_open.py"
+}

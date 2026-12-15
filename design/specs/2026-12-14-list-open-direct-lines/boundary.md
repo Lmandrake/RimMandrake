@@ -1,49 +1,40 @@
-# Boundary: every open direct line of the Conductor is listed at each wake and in the owed list, until it is closed
+# BOUNDARY: every open direct line of the Conductor is listed at each wake and in the owed list, until it is closed, Design Version 0.1.0
 
-Line: `RIMMANDRAKE_LIST_EVERY_OPEN_DIRECT_LINE_OF_THE_CONDUCTOR_AT`. Design Version: pipeline code (no mod).
-Evidence: `design/RimMandrake/rulings_audit_2026-12-14.md` §How a window restart loses work, mechanisms 1, 2, 3 and 8.
+Code: `src/RimMandrake/rimflow/owed.py` (`open_direct`, `direct_suffix`, `read_live_runs`, `direct_block`), `src/RimMandrake/rimflow/direct_triage.py`, `src/RimMandrake/rimflow/cli.py` (`queue --owed`, `direct triage`), `src/RimMandrake/rimflow/seat_restart.py` (`_wake_direct`, `RESTART_PROMPT_RE`, `LEGACY_FIRST_PROMPTS`).
+Tests: `src/RimMandrake/rimflow/selftest_open_direct_lines.py` (each promise below has a test of its name). The wake's no-home list is the second page, `wake_words.md`, in this folder.
+Item: `RIMMANDRAKE_LIST_EVERY_OPEN_DIRECT_LINE_OF_THE_CONDUCTOR_AT`, written 2026-12-14. Evidence: `design/RimMandrake/rulings_audit_2026-12-14.md`, §How a window restart loses work, mechanisms 1, 2, 3 and 8.
 
-## The harm
-The Conductor parks an unfinished promise as a direct line marked `mine`. No lane starts a `mine` line, `owed.py` left
-it out, and no wake named it. MEASURED by the audit: 7 of 10 lines that hold his orders appeared in no later wake; 104
-lines were open, and 88 of the direct lines filed since 2026-12-10 were never started. A `mine` line was therefore invisible to the next
-window, and his order was lost at the window restart.
-
-## Promises (each is one test in `selftest_open_direct_lines.py` or `selftest_wake_sentences_stay_open.py`)
-1. **count-in-hook-line**: `owed.banner` (the line the Conductor sees on every message) ends with the count of the seat's
-   open direct lines marked `mine` and the age of the oldest. The seat's lines are those of the seat and those filed
-   `--for OWNER` by the Conductor under his words. A line marked `open` or `taken` belongs to a worker and is not counted.
-   Danger guarded: a lost promise. Nothing else shows it.
-2. **list-in-owed-view**: `owed.direct_block` lists every such line, oldest first, with age and `RUN LIVE <unit>` or
-   `no run`. The run state comes from the run records (`owed.read_live_runs`): a record `launching` or `running` whose
-   unit is not dead; a run on another host is live while its record says so. A record folder that cannot be read says
-   `run state: could not look (<cause>)`, never `no run`.
-3. **wake-lists-until-closed**: `seat_restart.py wake` (short and full) prints that block at every wake. More than 30
-   lines: the 30 oldest and every line opened in the last 24 hours are printed, and the whole list goes to
-   `<dispatcher state>/open_direct_lines.<SEAT>.txt`, whose path the wake prints. A closed line leaves the list.
-   Danger guarded: the 8 KiB wake cap cutting the list (26 of 44 wakes overflowed). The block is outside the cap and
-   bounded by those two rules (each line is cut at 150 characters).
-4. **message-recorded-only-when-every-order-is**: a typed message of his has a home only when every sentence of it that is
-   not a question and has 4 words or more is on the ledger in an `--owner-said` event (the existing 5-word-run rule, applied
-   to each sentence). A message with no such sentence keeps the whole-message rule. Danger guarded: one recorded
-   sentence hid whole messages (4 measured at 1% to 49% of their words recorded).
-5. **no-home-stays-until-recorded-or-released**: a message with an unrecorded sentence is printed at every wake until
-   a later `--owner-said` event records it or `seat_restart.py release-words <key> --why "<reason>"` releases it. The
-   list is the carry file `<restart dir>/wake_unhomed.<SEAT>.json`, written when the wake stamps. Danger guarded: the 1:59 AM
-   order that printed once and was lost.
-6. **fleet-prompt-not-his**: `seat_restart.RESTART_PROMPT_RE` also matches the fleet-launch prompt text that the installed
-   Windows Terminal profiles still carry (`LEGACY_FIRST_PROMPTS`). The profiles are refreshed by
-   `python3 src/RimMandrake/Utils/install_wt_seat_profiles.py` (a profile of the old text stays matched until then).
-7. **triage**: `rimflow direct triage [--dry-run]` prints the open `mine` lines in three groups and closes the first two:
-   (a) DONE: a run record of the line ended and its RESULT says `STATUS: DONE`; the line closes with the one landed sha
-   when exactly one sha stands and it owes no fresh read, else with a one-line evidence text that names the run and the
-   shas; a sha that owes a fresh read is printed with its read command and the line stays open; (b) SUPERSEDED: a note
-   or the title of the line says `superseded by <ID>` or `replaced by <ID>` with a closed item `<ID>`, or an item filed
-   `--caused-by` the line is done; closes with the item; (c) OPEN: no run ever; never closed by the command. A line with a
-   run live, or a run that ended with no DONE, is group (c') `RUN NOT DONE`, never closed. Danger guarded: closing a line
-   with no evidence loses the promise a second time.
+Why. The Conductor parks an unfinished promise as a direct line marked `mine`. No lane starts a `mine` line, `owed.py` left it out, and no wake named it. MEASURED by the audit: 7 of 10 lines that hold his orders appeared in no later wake; 104 lines were open, and 88 of the direct lines filed since 2026-12-10 were never started. A `mine` line was invisible to the next window, and his order was lost at the window restart.
 
 Offline simulation: no. The list is a read of the ledger and the run records; the test plants lines and records.
 
-## Not here
-Capture of his typed words, `said` entries and hooks: `design/specs/2026-12-14-his-words-stay-open/`.
+## ACCEPTS
+
+- **the-replayed-ledger.** Items with `kind`, `open`, `owner`, `direct` (mark), `created_at`, `title`; the run records of the dispatcher state folder.
+
+## DOES NOT SURVIVE
+
+- **a-line-marked-open-or-taken.** It belongs to a worker and is not listed or counted.
+- **his-typed-words.** Their capture and binding are `design/specs/2026-12-14-his-words-stay-open/`.
+
+## PROMISES
+
+- **hook-line-counts-the-mine-lines.** `owed.banner` (the line the Conductor sees on every message) ends with the count of the seat's open direct lines marked `mine` and the age of the oldest. The seat's lines are its own and those filed `--for OWNER` by the Conductor under his words. A closed line, a line of another seat or kind, and a line marked `open` or `taken` are not counted. Danger guarded: a lost promise; nothing else shows it.
+- **the-owed-view-lists-oldest-first-with-run-state.** `owed.direct_block` lists every such line oldest first with its age and `RUN LIVE` or `no run`. No open line: nothing is printed.
+- **unread-run-records-say-could-not-look-never-no-run.** A run-record folder that cannot be read says `run state: could not look (<cause>)`, and each line reads `run?`, never `no run`; a view that did not read the records says `run state not read`.
+- **a-long-list-prints-the-oldest-and-the-last-day-and-the-rest-goes-to-a-file.** More than 30 lines: the 30 oldest and every line opened in the last 24 hours are printed, and the whole list goes to `<dispatcher state>/open_direct_lines.<SEAT>.txt`, whose path the last line prints; a failed write is said. 30 lines or fewer: all printed, no file.
+- **live-runs-read-from-the-run-records.** A record `launching` or `running` whose unit is not dead is live; a run on another host reads live while its record says so; a finished record or a dead unit is not live; an unreadable folder is could-not-look, never an empty map.
+- **the-short-wake-prints-every-open-line-beside-cut-words.** `seat_restart.py wake` prints the block at every wake, outside the 8 KiB cap that cuts the words (26 of 44 wakes overflowed); with no open line it prints nothing.
+- **the-installed-launch-prompt-is-not-his-message.** `RESTART_PROMPT_RE` matches the fleet-launch prompt text that the installed Windows Terminal profiles still carry (`LEGACY_FIRST_PROMPTS`) as well as the template's; a person quoting it among his words is still a human message. The profiles are refreshed by `python3 src/RimMandrake/Utils/install_wt_seat_profiles.py`.
+- **run-facts-read-status-and-shas-from-the-result.** `direct_triage.run_facts` reads the `STATUS:` word and the shas of the `LANDED:` line from a run's RESULT (its out file, else the record's text); a hex word with no digit is no sha.
+- **triage-closes-a-done-run-with-its-one-sha.** `rimflow direct triage` closes a line a run ended `STATUS: DONE` with that run's one landed sha, or with an evidence line naming the run and the shas when none or several stand.
+- **triage-never-closes-a-sha-that-owes-its-read-or-cannot-be-read.** A sha that owes a fresh read stays open and prints its read command; a sha that cannot be read stays open with the cause.
+- **triage-closes-a-superseded-line-only-on-a-done-item-named-as-its-successor.** A note or title saying `superseded by` or `replaced by` a done item, or a done item filed `--caused-by` the line, closes it with that item. A bare mention, or an item not done, closes nothing.
+- **triage-never-closes-a-live-run-a-run-not-done-or-a-line-with-no-run.** These are printed in their groups and stay open: a closed line with no evidence loses the promise a second time.
+- **triage-dry-run-closes-nothing-and-a-failed-close-stays-open.** `--dry-run` writes nothing; a close that returns non-zero leaves the line listed open.
+
+## LIFE CYCLES
+
+- **a message:** the hook prints `OWED …` → `owed.banner` → `direct_suffix`.
+- **a wake or `queue CONDUCTOR --owed`:** `direct_block(world, seat, runs=read_live_runs())`.
+- **the Conductor works the list down:** `rimflow direct triage [--dry-run]`, then `rimflow direct close <ID> <sha | evidence>` for each line he decides.
