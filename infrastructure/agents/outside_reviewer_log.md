@@ -15088,3 +15088,12 @@ Outcome: CLEAN
 - what: Read `selftest_waitalive.py` whole beside `2026-11-23-long-waits/boundary.md`, `waitalive.py`, `experiment.json`, and `mutants.py`. Found two Reason 2 test gaps under `a-stop-order-ends-the-wait`. Neither "the job keeps running and nothing is killed" nor `RM_ROLE_UNIT` overriding `RM_DETACHED_UNIT` was tested. Verified both planted faults (`kills_on_stop`, `ignores_role_unit`) passed the old selftest. Added both checks, closed the sqlite connection, checked `W.STOPPED` in exit codes, and serialized tests patching `W`. Verified both planted faults now fail and `selftest_waitalive.py` passes 20/20 (24.54s; 2 WSL interop cases UNMEASURED). `boundary_check.py` covers 19 of 19 promises. Logged one polish line on `polish.md` for `boundary.md:147-148`. Published the fix as `e257adc778cd` and marked `selftest_waitalive.py` clean (`RESULT: 0 left of 2742 matched`).
 - landed: main e257adc778cd (test-gap fix); main (1 clean record, polish.md note, and this log entry)
 - machine: `cmd.exe` not on PATH in this shell, so the 2 WSL interop tests reported UNMEASURED
+
+
+
+## PREFLIGHT   Tue Dec 15 02:58:21 PST 2026
+- files: src/RimMandrake/rimflow/fresh_reader.py (check only, not read)
+- result: SKIPPED
+- what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `IN SYNC 9b0db75ae`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2650 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=0, `RESULT: 0 left of 2742 matched`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Re-checking `origin/main` after landing PREFLIGHT.
+- landed: main (this log entry)
+- machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
