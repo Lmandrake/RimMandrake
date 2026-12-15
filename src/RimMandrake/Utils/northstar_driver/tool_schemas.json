@@ -3401,6 +3401,11 @@
     "tag"
    ]
   },
+  "jawa/site_census": {
+   "parameters": [],
+   "required": [],
+   "source": "csharp"
+  },
   "jawa/site_state": {
    "parameters": [
     "autoHome",

@@ -25,6 +25,7 @@ import os
 import posixpath
 import re
 import sys
+import time
 import uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -163,8 +164,14 @@ def open(game, contract=None, needs=None, with_owner=None):  # noqa: A001 - the 
         wanted = W.wanted(needs["mods"]) if needs.get("mods") else []
     except KeyError as e:
         raise Refused("BAD_ARGS", "needs['mods']: %s" % (e.args[0],))
+    import site_watch
+    declared = needs.get("declared") or []
+    bad = site_watch.check_declared(declared) if isinstance(declared, list) else ["needs['declared'] is a list"]
+    if bad:
+        raise Refused("BAD_ARGS", "needs['declared'] (what the scene's contract lets stand on the map): " + "; ".join(bad))
     s = Session(W, name, key, letter, contract, with_owner=with_owner)
     s._interferers = needs.get("interferers")
+    s._declared = declared
     report = PhaseReport({"phase": p, "state": "not reached", "did": [], "put_back": []} for p in PHASES)
     s.opened = report
     rec = s._receipt("scene.open")
@@ -222,6 +229,9 @@ class Session(object):
         self._map_kind = None                   # the kind its stage file names for the save that _load loaded
         self._stage_kind_error = None
         self._lost_session_open = None
+        self._site_since = time.time()          # site_watch: the journal window of this session's quiet readings
+        self._declared = []                     # needs['declared']: the interferers its contract lets stand
+        self.site_reading = None                # the judged quiet reading written to the run folder at the close
         self.fixture = None                     # {"name", "sha256"} of the save that _load loaded (scene_mutants.py: one fixture)
 
     # ---- the bridge
@@ -338,7 +348,7 @@ class Session(object):
             run = {
                 "session": self.id, "game": self.game, "mode": LAUNCH["mode"], "commit": LAUNCH["commit"], "script": LAUNCH["script"],
                 "contract": getattr(self.contract, "hash", None), "library": VERSION, "fixture": self.fixture,
-                "plant": LAUNCH.get("plant")}
+                "plant": LAUNCH.get("plant"), "site_watch": 1}   # the close writes site.json; scene_judge gates on it
             if acceptance is not None:
                 run["identity_pending"] = True
                 acceptance["folders"][os.path.realpath(self._dir)] = self.id
@@ -809,6 +819,7 @@ class Session(object):
                 rec.did.append("paused the game")
         except (Fault, Refused, CallFailed, ReplyLost) as e:
             rec.could_not_look.append("the last run and the pause: %s" % str(e).split("\n")[0])
+        self._site_reading(rec)
         self._mark_record("scene session %s %s" % (self.id, "closed" if how == "close" else "aborted"), rec)
         lines = [ln for _ph, ln in self._put_back(how) if "the map that was there before" not in ln]
         self._finish(rec, did=lines)
@@ -816,6 +827,28 @@ class Session(object):
         bad = [x for x in lines if x.startswith("NOT PUT BACK")]
         if bad:
             raise Fault("CLOSE_INCOMPLETE", done=[x for x in lines if x not in bad], detail="; ".join(bad))
+
+    def _site_reading(self, rec):
+        """Before the verdict: one more quiet reading of every map, and the journal of the readings that the bridge client
+        took since the open (site_watch), judged against needs['declared'] and kept as site.json in the run folder.
+        scene_judge reads it: a breach makes the run ENVIRONMENT, an incomplete reading makes it NO LOOK."""
+        import site_watch
+        verdict = site_watch.census(lambda tool, params: self._call(tool, **params), trigger="verdict")
+        try:
+            journal = site_watch.window(site_watch.port_of(self.game), self._site_since)
+        except Exception as e:  # noqa: BLE001  (an unknown game or an unreadable journal is an unread reading)
+            journal = []
+            verdict["unread"].append("the journal of %s: %s: %s" % (self.game, type(e).__name__, e))
+        judged = site_watch.judge(journal + [verdict], self._declared)
+        self.site_reading = dict(judged, since=self._site_since, until=time.time(), game=self.game, declared=self._declared,
+                                 verdict_reading=verdict)
+        try:
+            self.W.save(os.path.join(self.run_dir, "site.json"), json.dumps(self.site_reading, indent=1, sort_keys=True, default=str))
+        except OSError as e:
+            rec.could_not_look.append("site.json: %s" % e)
+        (rec.did if judged["state"] == site_watch.QUIET else rec.could_not_look).append(
+            "quiet reading %s: %d reading(s)%s" % (judged["state"], judged["readings"],
+                                                    "; " + "; ".join(site_watch.lines(judged["breaches"])[:5]) if judged["breaches"] else ""))
 
     def __enter__(self):
         return self

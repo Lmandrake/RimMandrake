@@ -17,6 +17,9 @@ import range_live as RL
 import report_cards as RC
 import mod_built as MB
 import maturation as M
+import site_watch
+# site_watch: the recorder reads the game's quiet readings over a PASS or FAIL row's run (a quiet fake journal here)
+M.SITE_READER = lambda game, since, until: [site_watch.quiet_fixture(at=since)]
 
 
 def specification():
@@ -102,7 +105,7 @@ class OrderedRangeTests(unittest.TestCase):
             (base/'version/test_table.json').write_text(json.dumps(
                 dict(tests=dict(check=dict(id='check',kind='live_minimal',stage='6')))))
             row = dict(test='check',verdict='PASS',outcome='SUCCESS',game='ArchBig',mod_sha='build',
-                       command='range read quiet',evidence='original-run.json',site_checked=False,held=[],
+                       command='range read quiet',evidence='original-run.json',site_checked=True,held=[],run_started=1.0,
                        mod_hash='hash',game_build='1.7',active_mods=['ludeon.rimworld'],tier='small')
             result = M.main(['--root',tmp,'live-row','Example','--item','I','--row',json.dumps(row)])
             self.assertEqual(result,0,output.getvalue())
@@ -123,7 +126,7 @@ class OrderedRangeTests(unittest.TestCase):
                 (base/M.RECORD).write_text(json.dumps(dict(stage='offline_build',moves=[])))
                 (base/'version/test_table.json').write_text(json.dumps(dict(tests=dict(check=dict(id='check',kind='live_minimal',stage='6')))))
                 row=dict(test='check',verdict=verdict,outcome=outcome,game='ArchBig',mod_sha='build',
-                    command='range read quiet',evidence='original-run.json',site_checked=False,held=[],
+                    command='range read quiet',evidence='original-run.json',site_checked=True,held=[],run_started=1.0,
                     mod_hash='hash',game_build='1.7',active_mods=['ludeon.rimworld'],tier='small')
                 self.assertEqual(M.main(['--root',tmp,'live-row','Example','--item','I','--row',json.dumps(row)]),0)
                 permission.assert_called_once();saved.assert_not_called()

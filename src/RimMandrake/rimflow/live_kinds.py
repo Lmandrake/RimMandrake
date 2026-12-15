@@ -294,7 +294,8 @@ def _kind_b(spec, pool, out):
     if outcome(d, spec)[0] == MOD_FAILURE or (not spoiled(d) and norm(d.get("class")) in WRONG
                                               and norm(d.get("verdict")) != "PASS"):
         return      # the mod failed, or the check is said wrong: the verdict and class speak
-    spent, b = sum(w not in NO_BUDGET for w in words), budget(spec)
+    # a row whose site was not quiet (site_watch: site_breach) spends no trial: the breach is not the mod's
+    spent, b = sum(w not in NO_BUDGET and not r.get("site_breach") for r, w in zip(pool, words)), budget(spec)
     xy = x_of_y(spec)
     if xy:
         valid = [w for w in words if w in (SUCCESS, RANDOM_MISS)][:xy[1]]

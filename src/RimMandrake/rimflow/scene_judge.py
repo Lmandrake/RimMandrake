@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Judge a kept scene_trace_v1 and its receipts. The game has no part in this command."""
 import argparse
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import hashlib
 import json
 import os
@@ -485,6 +485,41 @@ def classify(plan, rows, receipts, *, accepted=True, checks=None):
         return no_reading(e, receipt)
 
 
+SITE_DECIDES = (SUCCESS, MOD_FAILURE, RANDOM_MISS, UNRESOLVED)
+
+
+def site_gate(folder, run, result):
+    """The quiet reading that scene.py kept at the close (site.json, site_watch.judge over the session's journal and one
+    reading before the verdict). A run made with it (run.json `site_watch`) never passes or fails on a site that was not
+    quiet: a breach makes it ENVIRONMENT FAULT with the interferer named and placed (`site_breach`: no trial spent), and a
+    missing or incomplete reading makes it COULD NOT LOOK. An older run, made before the reading existed, stands."""
+    if not (isinstance(run, dict) and run.get("site_watch")) or result.outcome not in SITE_DECIDES:
+        return result
+    path = Path(folder) / "site.json"
+    try:
+        site = _load(path)
+        state = site["state"]
+    except FileNotFoundError:
+        site, state = None, "UNREAD"
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        site, state = {"unread": ["site.json: %s" % e]}, "UNREAD"
+    if state == "QUIET":
+        return replace(result, evidence=dict(result.evidence, site="QUIET: %d reading(s)" % site.get("readings", 0)))
+    if state == "BREACH":
+        rows = site.get("breaches") or []
+        first = rows[0] if rows else {}
+        said = ["%s: %s, map %s%s" % (b.get("kind"), b.get("what"), b.get("map"),
+                                      ", cell %s,%s" % (b["x"], b["z"]) if b.get("x") is not None else "") for b in rows]
+        return replace(result, outcome=ENVIRONMENT, row=4, counts_for_bar=False,
+                       first_failed=observation("the site was not quiet: %s" % (said[0] if said else "a breach"),
+                                                first.get("tick"), said[:20]),
+                       evidence=dict(result.evidence, site="BREACH", site_breach=True, would_have_been=result.outcome))
+    why = (site or {}).get("unread") or ["no site.json in the run folder: the session's close did not take the reading"]
+    return replace(result, outcome=NO_LOOK, row=3, counts_for_bar=False,
+                   first_failed=observation("the quiet reading is not complete: %s" % why[0], None, why[:10]),
+                   evidence=dict(result.evidence, site="UNREAD", would_have_been=result.outcome))
+
+
 def _load(path, lines=False):
     text = path.read_text(encoding="utf-8")
     if lines:
@@ -524,6 +559,8 @@ def ledger_append(run, run_receipt, record, result, rejudge, root=None):
             "build": str(run.get("commit")), "outcome": result.outcome, "mode": "accept",
             "receipt": hashlib.sha256(C.canon(run_receipt).encode("utf-8")).hexdigest(),
             "stamps": list(result.receipt.get("stamps") or [])}
+    if (result.evidence or {}).get("site_breach"):
+        line["site_breach"] = True             # site_watch: the site was not quiet; live_kinds spends no trial on it
     line.update({k: run_receipt[k] for k in MARKS if k in run_receipt})
     have, _ = SV.read(root, mod)
     if not any(x.get("rec") == "run" and x.get("run") == rid for x in have):
@@ -634,6 +671,7 @@ def _judge(run_dir, rejudge, ledger_root=None, checks=None):
     except Refused as e:
         raise NoReading("the kept checks.json: %s" % e) from e
     result = classify(plan, rows, matching + [r for r in receipts if r not in matching], accepted=accepted, checks=checks)
+    result = site_gate(folder, run, result)
     if pending or (rejudge and result.evidence.get("missing")):
         return result
     old_plan = previous["checker_plan"] if previous else plan

@@ -226,6 +226,12 @@ _T_START = time.time()
 _LOAD_TOOLS = ("rimworld/load_game", "rimworld/load_game_ready", "rimworld/start_debug_game", "rimworld/start_debug_game_ready",
                "rimworld/go_to_main_menu", "rimworld/save_game")
 _TICK_TOOLS = ("rimworld/step_game_ticks", "jawa/safe_advance")
+# the tools after which site_watch takes the quiet reading (site_watch.LOAD_TOOLS + CLOCK_TOOLS + REALTIME_TOOLS; the
+# selftest holds them equal, so the hook costs one tuple test on every other call)
+_SITE_TRIGGERS = frozenset(("rimworld/load_game", "rimworld/load_game_ready", "rimworld/start_debug_game",
+                            "rimworld/start_debug_game_ready", "rimworld/step_game_ticks", "jawa/step_game_ticks",
+                            "jawa/safe_advance", "jawa/run_until", "jawa/scene_slice", "jawa/time_set_ticks",
+                            "rimworld/pause_game", "rimworld/set_time_speed", "jawa/set_game_speed"))
 
 
 def _note_call(tool, params, ms, read_only):
@@ -954,7 +960,7 @@ RUN_TOOLS = ("jawa/run_until", "jawa/scene_slice")
 # marker and the CLI exited 3 (bridge code review 2026-12-13, read-tools-refused-as-mutations).
 # selftest_bridge_evidence.py fails when a READ ONLY companion tool is missing here or a name here is no companion tool.
 # jawa/thing_read and jawa/comp_read are left out on purpose: they run caller-chosen getters.
-READ_ONLY_TOOLS = ("jawa/companion_handshake", "jawa/running_mods", "jawa/map_info", "jawa/thing_graphic",
+READ_ONLY_TOOLS = ("jawa/companion_handshake", "jawa/site_census", "jawa/running_mods", "jawa/map_info", "jawa/thing_graphic",
                    "jawa/thing_explain", "jawa/texture_memory", "jawa/pawn_get", "jawa/flowworks_excavation_report",
                    "jawa/flowworks_excavation_rect",
                    "jawa/animal_trainable_visibility", "jawa/cell_draw_census", "jawa/colonists_every_map",
@@ -1666,7 +1672,16 @@ class RimBridge:
     def call(self, tool, params=None, check=True):
         """tools/call (see _call_one). A paused rimworld/step_game_ticks of more than tickburst_step.ONE_FRAME_MAX
         ticks is sent through tickburst_step.advance instead (many ticks per frame; RM_STEP_PATH=slow undoes it, a
-        `with tickburst_step.one_tick_per_frame():` block keeps one call literal)."""
+        `with tickburst_step.one_tick_per_frame():` block keeps one call literal).
+        After a load, a new game or a clock advance, site_watch takes the quiet reading of every map and journals it for
+        this game (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED): no route can skip it. It never raises."""
+        out = self._call_routed(tool, params, check)
+        if tool in _SITE_TRIGGERS:
+            import site_watch
+            site_watch.after_call(self, tool, params, out)
+        return out
+
+    def _call_routed(self, tool, params=None, check=True):
         if tool == "rimworld/step_game_ticks":
             import tickburst_step as TS
             p = params or {}
@@ -2005,6 +2020,10 @@ class RimBridge:
         if (tool in RUN_TOOLS or tool == "jawa/safe_advance") and action == "status":
             return True
         if tool == "jawa/session" and action == "state":
+            return True
+        # quiet_site's read and status change nothing (JawaBenchQuietSiteTools: "action=read changes nothing"); site_watch's
+        # fallback census reads through them after every advance and must not be refused as a mutation
+        if tool == "jawa/quiet_site" and action in ("read", "status"):
             return True
         # pawn_need's 'list' (its default) only reads the needs (JawaBenchPawnTools); refused as a mutation after an
         # UNKNOWN call, Pyrelands' vitals read raised out of a chain and lost a whole testq sheet (HARNESS_REPAIR_CAUSE_DE655A6A)

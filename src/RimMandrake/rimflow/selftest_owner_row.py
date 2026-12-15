@@ -16,6 +16,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import selftest_live_checks_in_builder_run as T     # noqa: E402  its Tree and good_row, and its throwaway store
 import maturation as M                              # noqa: E402
+# site_watch (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED): the recorder reads the game's quiet readings over a PASS
+# or FAIL row's run; these rows record runs on a quiet site, so the fake journal holds one quiet reading
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))
+import site_watch  # noqa: E402
+M.SITE_READER = lambda game, since, until: [site_watch.quiet_fixture(at=since)]
+
 import build_match as BM                            # noqa: E402
 
 MOD = T.MOD

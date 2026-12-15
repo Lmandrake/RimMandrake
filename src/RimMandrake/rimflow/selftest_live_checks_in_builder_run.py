@@ -22,6 +22,12 @@ for _k in ("RM_MODLEDGER_WRITER", "RM_MODLEDGER_TOKEN", "RM_ROLE_UNIT"):
     os.environ.pop(_k, None)
 import maturation as M              # noqa: E402
 import maturation_autonomy as A     # noqa: E402
+# site_watch (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED): the recorder reads the game's quiet readings over a PASS
+# or FAIL row's run; these rows record runs on a quiet site, so the fake journal holds one quiet reading
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))
+import site_watch  # noqa: E402
+M.SITE_READER = lambda game, since, until: [site_watch.quiet_fixture(at=since)]
+
 import build_match as BM            # noqa: E402
 import live_kinds as LK             # noqa: E402
 
@@ -96,7 +102,7 @@ class Tree(object):
 def good_row(check, sha, **kw):
     r = dict({"test": check, "verdict": "PASS", "outcome": "SUCCESS", "game": "ArchSmall", "mod_sha": sha,
               "command": "python3 src/RimMandrake/%s/validation.py %s" % (MOD, check), "evidence": "Transient/x.log",
-              "site_checked": True, "site": "the site read clean", "held": []}, **IDENT)
+              "site_checked": True, "site": "the site read clean", "held": [], "run_started": 1.0}, **IDENT)
     r.update(kw)
     return r
 

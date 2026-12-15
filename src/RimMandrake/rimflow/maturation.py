@@ -8172,12 +8172,31 @@ def record_early_row(root, mod, item, row, by="BENCH", tt=None):
         raise ValueError("a live row needs: %s. The identity fields are the JSON line `%s` prints after the deploy "
                          "(pass it as --identity)" % ("; ".join(bad), IDENTITY_CMD % mod))
     no_look_cause(r)
+    r = _site_gated(r)
     r.update({"item": item, "by": by, "at": iso(now_ts()), "before_visit": early_visit(root, mod)})
     p = os.path.join(mod_dir(root, mod), EARLY_FILE)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
     return r
+
+
+SITE_READER = None     # selftests: (game, since, until) -> site_watch readings, in place of this machine's journal
+
+
+def _site_gated(row):
+    """The quiet reading is the recorder's, never the row writer's word (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_
+    PASSED; design/RimMandrake/quiet_enforcement_2026-12-14.md): a PASS or FAIL row is read against the game's site_watch
+    journal over the run, and a breach or an incomplete reading records it UNMEASURED. Raises ValueError (REFUSED, writes
+    nothing) for a PASS or FAIL row with no run_started."""
+    utils = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils")
+    if utils not in sys.path:
+        sys.path.insert(0, utils)
+    import site_watch
+    row, refusal = site_watch.gate_row(row, reader=SITE_READER)
+    if refusal:
+        raise ValueError(refusal)
+    return row
 
 
 def record_visit_row(root, mod, n, row, by="BENCH"):
@@ -8199,7 +8218,7 @@ def record_visit_row(root, mod, n, row, by="BENCH"):
     bad = [k for k in ("test", "verdict") if not str(row.get(k) or "").strip()]
     if bad:
         raise ValueError("a visit row needs: %s" % ", ".join(bad))
-    r = no_look_cause(dict(row))
+    r = _site_gated(no_look_cause(dict(row)))
     if _ts(r.get("at")) is None:
         r["at"] = iso(now_ts())
     r.setdefault("by", by)

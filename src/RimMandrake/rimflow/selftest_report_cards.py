@@ -1453,6 +1453,8 @@ def t_states_with_rereads_and_live_gate_avoid_redundant_reads():
     """states_with_rereads loads stage_record once; live_gate skips fast_add table read when check is falsy and skips in_game reread."""
     import live_plan as LP
     import maturation as M
+    import site_watch
+    M.SITE_READER = lambda game, since, until: [site_watch.quiet_fixture(at=since)]   # a quiet site (site_watch)
     import mod_built as MB
     root = temp_repo()
     rec = {"stage": "blind_challenge", "version": "0.3.0", "cycles": {"total": 1}, "moves": []}
@@ -3981,7 +3983,7 @@ def t_live_builder_reloads_under_one_unit():
                 "test": "T_GAME", "verdict": "PASS", "outcome": "SUCCESS", "site_checked": True,
                 "site": {"fixture": True}, "mod_sha": sha, "game": "ArchSmall", "command": "fixture scene",
                 "evidence": "fixture", "mod_hash": "fixture-build", "game_build": "fixture game",
-                "held": [], "active_mods": ["fixture.mod"], "tier": "fixture"})
+                "held": [], "active_mods": ["fixture.mod"], "tier": "fixture", "run_started": 1.0})
             reading = M.read_ingame_exit(root, MOD, 1)
             in_game.append(reading)
             if reading["state"] == "met":

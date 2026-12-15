@@ -40,6 +40,12 @@ RC.stage_check = lambda root, mod: {"state": "GREEN", "why": "planted: the offli
 RC.rehearsal_read = lambda root, mod, plan: {"state": "OK", "why": ["planted complete rehearsal"]}
 import maturation as M               # noqa: E402
 import maturation_autonomy as AUT    # noqa: E402
+# site_watch (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED): the recorder reads the game's quiet readings over a PASS
+# or FAIL row's run; these rows record runs on a quiet site, so the fake journal holds one quiet reading
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))
+import site_watch  # noqa: E402
+M.SITE_READER = lambda game, since, until: [site_watch.quiet_fixture(at=since)]
+
 
 MOD, VER = "PlanMod", "0.1.0"
 BARS = ["fire_spreads", "smoke_rises", "pawns_flee", "settings_switch"]
@@ -263,7 +269,7 @@ def t_a_fast_add_row_waits_only_for_the_plan():
 def _live_row(root, gate, test="sc_front"):
     row = {"test": test, "verdict": "PASS", "outcome": "SUCCESS", "game": "ArchSmall", "mod_sha": "abc",
            "command": "python3 x", "evidence": "e", "site_checked": True, "held": [], "mod_hash": "h",
-           "game_build": "1.6", "active_mods": ["ludeon.rimworld"], "tier": "t"}
+           "game_build": "1.6", "active_mods": ["ludeon.rimworld"], "tier": "t", "run_started": 1.0}
     old = M.LIVE_GATE
     M.LIVE_GATE = gate
     out = io.StringIO()

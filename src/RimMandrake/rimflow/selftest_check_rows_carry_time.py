@@ -15,9 +15,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.append(os.path.join(HERE, "..", "Utils", "testq"))
 import selftest_wrong_check_fixed_in_sitting as S  # noqa: E402  its temp roots (owned, removed at exit) and rows
+# site_watch: the recorder reads the game's quiet readings over a PASS or FAIL row's run (a quiet fake journal here)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))
+import site_watch  # noqa: E402
 import visit_rows as VR  # noqa: E402
 
 M, MOD = S.M, S.MOD
+M.SITE_READER = lambda game, since, until: [site_watch.quiet_fixture(at=since)]
 IDENT = {"mod_hash": "h1", "game_build": "1.6.4871 rev590", "active_mods": ["ludeon.rimworld"], "tier": "wmod"}
 N = [0]
 

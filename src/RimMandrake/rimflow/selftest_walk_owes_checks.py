@@ -24,6 +24,12 @@ for _k in ("RM_MODLEDGER_WRITER", "RM_MODLEDGER_TOKEN", "RM_ROLE_UNIT"):
 import maturation as M              # noqa: E402
 import maturation_autonomy as A     # noqa: E402
 import maturation_dispatch as MD    # noqa: E402
+# site_watch (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED): the recorder reads the game's quiet readings over a PASS
+# or FAIL row's run; these rows record runs on a quiet site, so the fake journal holds one quiet reading
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Utils"))
+import site_watch  # noqa: E402
+M.SITE_READER = lambda game, since, until: [site_watch.quiet_fixture(at=since)]
+
 import raid_pause as RP             # noqa: E402
 
 MOD, VER = "WalkOwes", "0.1.0"
@@ -500,7 +506,7 @@ def t_builder_rows_complete_ingame():
                 "test": t, "verdict": "PASS", "outcome": "SUCCESS", "site_checked": True, "site": {"fixture": True},
                 "mod_sha": tr.c0 if t == "sc_c" and case == "stale" else tr.c2,
                 "game": "ArchBig", "command": t, "evidence": "fixture", "mod_hash": "fixture mod",
-                "game_build": "fixture game", "held": [], "active_mods": ["fixture.mod"], "tier": "t"})
+                "game_build": "fixture game", "held": [], "active_mods": ["fixture.mod"], "tier": "t", "run_started": 1.0})
         ex = M.read_ingame_exit(tr.root, MOD, 1)
         gate = M.evaluate(tr.root, MOD, "pre_human", steward="program read")
         outcomes[case] = (ex["state"], " ".join(ex["why"]), gate["ok"])
@@ -514,7 +520,7 @@ def t_unfinished_driver_keeps_the_visit_open():
     row = {"verdict": "PASS", "outcome": "SUCCESS", "site_checked": True, "site": {"fixture": True},
            "mod_sha": tr.c2, "game": "ArchBig", "command": "fixture", "evidence": "fixture",
            "mod_hash": "fixture mod", "game_build": "fixture game", "held": [], "active_mods": ["fixture.mod"],
-           "tier": "t"}
+           "tier": "t", "run_started": 1.0}
     M.record_early_row(tr.root, MOD, "FIXTURE", dict(row, test="sc_a"))
     tr.put(tr.c("version/in_game/visit_1/rows.jsonl"),
            "".join(json.dumps(dict(row, test=t)) + "\n" for t in ("sc_b", "sc_c")))
@@ -529,7 +535,7 @@ def t_builder_repaired_row_keeps_its_judge_look():
     row = {"verdict": "PASS", "outcome": "SUCCESS", "site_checked": True, "site": {"fixture": True},
            "mod_sha": tr.c2, "game": "ArchBig", "command": "fixture", "evidence": "fixture",
            "mod_hash": "fixture mod", "game_build": "fixture game", "held": [], "active_mods": ["fixture.mod"],
-           "tier": "t"}
+           "tier": "t", "run_started": 1.0}
     for t in CHECKS:
         M.record_early_row(tr.root, MOD, "FIXTURE", dict(row, test=t, builder_repaired=t == "sc_a"))
     read = lambda: M.read_ingame_exit(tr.root, MOD, 1)

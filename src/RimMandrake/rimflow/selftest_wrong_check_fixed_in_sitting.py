@@ -54,7 +54,7 @@ def lines(rows):
 
 def row(test, verdict="PASS", **kw):
     r = {"test": test, "verdict": verdict, "site_checked": True, "site": {"open_sky": True}, "game": "archmagi",
-         "mod_sha": SHA, "command": "python3 %s.py" % test}
+         "mod_sha": SHA, "command": "python3 %s.py" % test, "run_started": 1.0}
     r.update(kw)
     return r
 

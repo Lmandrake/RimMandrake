@@ -135,7 +135,16 @@ class FakeGame(object):
         if tool == "rimworld/pause_game":
             self.status["paused"] = bool(a.get("pause", True))
             return {"success": True}
+        if tool == "jawa/site_census":
+            # site_watch's quiet reading (JawaBenchSiteCensusTools): one quiet map unless a test plants interferers
+            return {"success": True, "ticksGame": self.status.get("tick"), "currentMap": 0, "storyteller": not self.calm_on,
+                    "queued": 0, "calm": self.calm_on, "readErrors": [],
+                    "maps": copy.deepcopy(getattr(self, "site_maps", None) or [
+                        {"id": 0, "index": 0, "current": True, "size": "250x250", "hostiles": [], "hostilesTotal": 0,
+                         "lords": [], "threats": [], "colonists": [], "fires": 0, "fireCells": [], "conditions": []}])}
         if tool == "jawa/quiet_site":
+            if a["action"] in ("read", "status"):
+                return copy.deepcopy(self.calm)
             if a["action"] == "calm":
                 self.calm_on = True
                 return copy.deepcopy(self.calm)
