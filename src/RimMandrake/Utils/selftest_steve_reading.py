@@ -334,7 +334,15 @@ def t_steve_one_ssh_per_probe():
     with tempfile.TemporaryDirectory() as d:
         os.makedirs(d + "/rm/runner")
         os.makedirs(d + "/dev/MandrakeWorkflows/augur")
-        for name, body in (("python3", "import json, sys\nprint(json.dumps({'observed_at': 1, 'rows': []}) if '-m' in sys.argv else json.dumps({'games': []}) if 'game_lock.py' in sys.argv[1] else 'Steve1 stopped port 5174')\n"),
+        python_fixture = """import json, sys
+if sys.argv[1] == '-m':
+    print(json.dumps({'observed_at': 1, 'rows': [], 'module': sys.argv[2]}))
+elif 'game_lock.py' in sys.argv[1]:
+    print(json.dumps({'games': []}))
+else:
+    print('Steve1 stopped port 5174')
+"""
+        for name, body in (("python3", python_fixture),
                            ("systemctl", "print('dbus.service loaded active running bus')\n")):
             with open(d + "/" + name, "w") as f:
                 f.write("#!" + sys.executable + "\n" + body)
@@ -345,6 +353,10 @@ def t_steve_one_ssh_per_probe():
         run = lambda: R.parse_probe(subprocess.run([sys.executable, "-c", body], env=dict(os.environ, PATH=d), capture_output=True, text=True).stdout)  # noqa: E731
         got = run()
         assert all("out" in json.loads(got.get(k, "{}")) for k in ("locks_json", "status_json", "services_json", "unit_jobs_json", "unit_sessions_json")), got
+        for field, module in (("unit_jobs_json", "augur.dashboard.unit_jobs"),
+                              ("unit_sessions_json", "augur.dashboard.unit_sessions")):
+            payload = json.loads(json.loads(got[field])["out"])
+            assert payload["module"] == module, (field, payload)
         os.rmdir(d + "/rm/runner")
         got = run()
         assert all("why" in json.loads(got[k]) for k in ("locks_json", "status_json")) and all("out" in json.loads(got[k]) for k in ("services_json", "unit_jobs_json")), got
