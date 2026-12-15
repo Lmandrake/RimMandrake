@@ -5,7 +5,7 @@ Closure = every def in the newest def-dump capture whose packageId is in
 infrastructure/state/modlists/ModsConfig.PAINT.RULED_2026-10-20.xml (Core/DLC ids are in that list).
 Cases: (1) the committed .paint.xml layout is inside the closure; (2) it equals ship_remap(original),
 so the table and the file cannot drift; (3) probe: the ORIGINAL layout is NOT inside it (an instrument
-that cannot see the loss proves nothing). Dump absent => SKIP, exit 0.
+that cannot see the loss proves nothing). Dump absent or unreadable => UNMEASURED, exit 75.
 
     python3 src/RimMandrake/Utils/selftest_ship_paint_closure.py
 """
@@ -31,7 +31,7 @@ def closure():
     for f in os.listdir(ddir):
         try:
             j = json.load(open(os.path.join(ddir, f)))
-        except Exception:
+        except json.JSONDecodeError:
             continue
         for d in j.get("defs", []):
             if (d.get("packageId") or "").lower() in ids:

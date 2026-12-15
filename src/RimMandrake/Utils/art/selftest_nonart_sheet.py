@@ -92,6 +92,12 @@ def main():
         with patch.object(SERVE, "serve_with_followed_guard", return_value=0) as serve:
             rc = SERVE.main(argv)
         check(rc == 0 and serve.called, "serve_gated hands a checked non-art sheet to the server")
+        invalid = json.loads(dp.read_text())
+        invalid["decisions"]["NOT_A_ROW"] = {"decision": "keep", "note": "", "prefill": "keep"}
+        dp.write_text(json.dumps(invalid))
+        with patch.object(SERVE, "serve_with_followed_guard", return_value=0) as serve:
+            rc = SERVE.main(argv)
+        check(rc == 4 and not serve.called, "serve_gated refuses an unknown decision row before serving")
         sp, dp = put("undeclared_sheet", base)
         ok, msg = NA.verify(sp, dp)
         check(not ok and "declaration" in msg, "undeclared sheet is refused by the non-art checks")

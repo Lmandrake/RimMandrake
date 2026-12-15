@@ -4,6 +4,9 @@
   "inputs": [
     "src/RimMandrake/Utils/unmeasured_exit.py",
     "src/RimMandrake/Utils/selftest_game_version_guard.py",
+    "src/RimMandrake/Utils/selftest_run_selftests.py",
+    "src/RimMandrake/Utils/selftest_ship_paint_closure.py",
+    "src/RimMandrake/Utils/selftest_founders_paint_closure.py",
     "src/RimMandrake/Utils/run_selftests.py"
   ],
   "_why": "a check that could not look reads UNMEASURED, never a pass (RIMMANDRAKE_A_SELFTEST_THAT_COULD_NOT_LOOK_READS_UNMEASURED)"

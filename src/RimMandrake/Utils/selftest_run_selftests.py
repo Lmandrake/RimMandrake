@@ -241,10 +241,6 @@ if harness:
         eq((r.returncode, "TEST RAN" in r.stdout), (rs._PLACEMENT_RC, False),
            "wrapper outside rm-harness.slice refuses and never runs the test")
     pen_note = "memory pen: cap kill reads CRASH, small test PASSes in the pen"
-else:
-    # wave 72: the bare words "UNMEASURED here" are not UNMEASURED_PHRASE, so with no pen this file read PASS while
-    # its cap-kill checks never ran -- the very laundering the phrase_but_green fixture above forbids in others
-    print(f"memory pen probe failed ({why}) — the cap-kill checks did not run: {UNMEASURED_PHRASE}")
 
 # DIRTY_CODE_REVIEW_STANDING_LOOP_1 wave 11.
 # (a) --only on a named file OUTSIDE the repo is run (main() says so), so the runner must not die on
@@ -367,5 +363,8 @@ if FAILS:
     for f in FAILS:
         print("  " + f)
     sys.exit(1)
+if not harness:
+    print(f"memory pen probe failed ({why}) — the cap-kill checks did not run: {UNMEASURED_PHRASE}")
+    sys.exit(UE.UNMEASURED_RC)
 print("ok  selftest_run_selftests.py — PASS/FAIL/UNMEASURED/CRASH classification, report N/N, "
       "and the guard that stops an unmeasured child masking a real failure; " + pen_note)

@@ -60,7 +60,7 @@ def violations(path, inside, outside):
         if not t or len(e) or e.tag in ("defName", "label"):
             continue
         if SLOTS.match(e.tag):
-            if t not in inside and t not in ENUMS and not (e.tag == "passion" and False):
+            if t not in inside and not (e.tag == "passion" and t in ENUMS):
                 bad.add((e.tag, t))
         elif t in outside:
             bad.add((e.tag, t))

@@ -11,11 +11,15 @@ Windows host is searched), a HOME with no ~/.dotnet, and RM_DOTNET10 naming a fa
 exit 0 after COULD NOT LOOK read green at 0cea7c3b9cb2 and 5d2167e2c818 on SteveDesktop, where Archmagi read the CS1061
 break (design/specs/2026-12-15-tip-check-on-stevedesktop/trial.md).
 """
+import contextlib
+import io
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -100,8 +104,37 @@ def t_the_guard_with_no_sdk_reads_unmeasured():
           "the runner reads that run UNMEASURED: %s" % (RS.classify(r.returncode, out)[0],))
 
 
+def t_missing_memory_pen():
+    child = os.path.join(HERE, "selftest_run_selftests.py")
+    r = subprocess.run([sys.executable, child], capture_output=True, text=True, timeout=120,
+                       env={**os.environ, "RM_SELFTEST_NO_HARNESS": "1", "RM_SELFTEST_NESTED": "1"})
+    check(UE.could_not_look(r.returncode, r.stdout) and "memory pen probe failed" in r.stdout,
+          "missing memory pen reports UNMEASURED (rc %s)" % r.returncode)
+
+
+def t_unreadable_ship_dump():
+    import selftest_ship_paint_closure as ship
+    output = io.StringIO()
+    with patch.object(ship.os, "listdir", return_value=["ThingDef.json"]), \
+            patch.object(ship, "open", create=True, side_effect=PermissionError("ThingDef.json")), \
+            contextlib.redirect_stdout(output):
+        rc = ship.main()
+    check(UE.could_not_look(rc, output.getvalue()) and "ThingDef.json" in output.getvalue(),
+          "unreadable ThingDef reports UNMEASURED (rc %s)" % rc)
+
+
+def t_founder_passion_enum():
+    import selftest_founders_paint_closure as founders
+    with tempfile.TemporaryDirectory() as tmp:
+        fragment = Path(tmp) / "founder.xml"
+        fragment.write_text("\n<li><def>Minor</def><passion>Minor</passion></li>")
+        bad = founders.violations(fragment, set(), set())
+    check(bad == [("def", "Minor")], "only passion accepts the enum Minor (got %r)" % bad)
+
+
 def main():
-    for fn in (t_the_pair_decides, t_the_guard_s_verdict, t_the_guard_with_no_sdk_reads_unmeasured):
+    for fn in (t_the_pair_decides, t_the_guard_s_verdict, t_the_guard_with_no_sdk_reads_unmeasured,
+               t_missing_memory_pen, t_unreadable_ship_dump, t_founder_passion_enum):
         print("-- " + fn.__name__)
         try:
             fn()

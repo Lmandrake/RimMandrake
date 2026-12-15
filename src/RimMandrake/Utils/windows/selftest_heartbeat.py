@@ -23,6 +23,11 @@ def run(*a):
 
 
 try:
+    pause = d / "paused"
+    pause.touch()
+    paused_log = run("-FakeCommitAgeMinutes", "500", "-StaleMinutes", "1", "-FakeWslFail")
+    assert "DRYRUN alert" not in paused_log and paused_log.count("paused, no alert") == 2, paused_log
+    pause.unlink()
     log = run("-FakeCommitAgeMinutes", "500", "-StaleMinutes", "1", "-FakeWslFail")
     assert "DRYRUN alert: RimMandrake HEARTBEAT: commits is red" in log and "wsl is red" in log, log
     log2 = run("-FakeCommitAgeMinutes", "500", "-StaleMinutes", "1", "-FakeWslFail")
