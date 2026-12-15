@@ -947,6 +947,20 @@
           "kind": "condition",
           "def": "RM_SmokySky",
           "why": "Ignition's own smoky-sky sign, raised by the smoke of the fires this scene stages; it is part of the look"
+        },
+        {
+          "kind": "condition",
+          "def": "RM_GreentideAirHeat",
+          "why": "the stage tile of the Steve stage saves is Greentide (the quicktest's biome): its hot fog condition is a +12 C temperature offset (GameCondition_TemperatureOffset) that draws nothing over the stations, whose weather is held Clear"
+        },
+        {
+          "kind": "condition",
+          "def": "RM_RoilLock",
+          "why": "Greentide's standing Roil stands on the green room (map 0) only; the stage map with the ember stations does not carry it (jawa/site_census, 2026-12-15) and its weather is held Clear"
+        },
+        {
+          "kind": "incident",
+          "why": "one HarbingerTreeSpawn sits in the storyteller's queue (due at tick 42225, queued before the look); the calm freezes the queue and holds the storyteller, and a paused look runs no tick, so it cannot fire"
         }
       ]
     }
