@@ -290,14 +290,19 @@ def scene_marks_survive_reload(t):
     with t.component("marks_and_record_equal_after_reload"):
         _reload(t, MARKS_RELOAD_SAVE)
         if t._guard():
-            after = _mark_rows(t)
-            _prefresh(t)
+            # Read the loaded entry first. Refresh would recreate a missing entry from the surviving tags.
             rec2 = _pread(t, faction)
+            after = _mark_rows(t)
             changed = {c: (rows[c], after.get(c)) for c in rows if after.get(c) != rows[c]}
             if changed or len(after) != len(rows):
                 raise ExpectationFailed("after the reload %d of %d marks; changed (before, after) %s" % (len(after), len(rows), changed))
             if rec2.get("pressured") != "True" or rec2.get("standing") != rec.get("standing"):
                 raise ExpectationFailed("the pressure record across the reload: before %r, after %r" % (rec, rec2))
+            # The letter counter starts at zero on load. A periodic refresh that rebuilt the entry
+            # before the first read would already have announced the claim again.
+            refreshed = _prefresh(t)
+            if refreshed.get("letters") != "0":
+                raise ExpectationFailed("pressure should resume without a new claim letter after reload: %r" % refreshed)
             t._current.detail = "%d marks equal; record %r" % (len(after), rec2)
 
     with t.component("control_stripped_save_fails_reload_check"):

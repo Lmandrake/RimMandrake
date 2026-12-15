@@ -242,10 +242,10 @@ def scene_visitors(t):
         # must be the only faction of its def, and the other of another def, or a caravan or a read could not be told apart.
         defs = [f.get("defName") for f in fs.values()]
         alone = [f for f in calm if defs.count(f.get("defName")) == 1]
-        trader = alone[0] if alone else None
+        trader = next((f for f in alone if f["goodwill"] > -100), None)
         other = next((f for f in calm if trader and f.get("defName") != trader.get("defName")), None)
         if t._guard() and not (trader and other):
-            raise ExpectationFailed("SITE: no non-hostile faction alone of its def plus another of a different def among %s"
+            raise ExpectationFailed("SITE: no non-hostile faction above minimum goodwill alone of its def plus another of a different def among %s"
                                     % sorted((f.get("name"), f.get("defName")) for f in calm))
         if t._guard():
             _order_mark(t, painter, INSULT_DEF, trader["name"], *ours_at)
@@ -294,7 +294,8 @@ def scene_visitors(t):
             g1 = (_factions(t).get(trader["name"]) or {}).get("goodwill")
             if len(on_ours) != 1 or _charge_of(on_ours[0]) != INSULT_GOODWILL:
                 raise ExpectationFailed("the insult to %s charged %s over the visit (one charge of %d wanted)" % (trader["name"], on_ours, INSULT_GOODWILL))
-            if -total > VISIT_LOSS_CAP or g0.get(trader["name"]) is None or g1 is None or g1 - g0[trader["name"]] != moved:
+            if (-total > VISIT_LOSS_CAP or g0.get(trader["name"]) is None or g1 is None
+                    or moved >= 0 or g1 - g0[trader["name"]] != moved):
                 raise ExpectationFailed("the visit charged %d (cap %d), the game applied %d; goodwill %s -> %s; lines %s"
                                         % (total, VISIT_LOSS_CAP, moved, g0.get(trader["name"]), g1, charged))
             t._current.detail = "%s; goodwill %s -> %s" % (on_ours[0], g0[trader["name"]], g1)

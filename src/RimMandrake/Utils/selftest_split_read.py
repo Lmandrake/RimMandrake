@@ -5,6 +5,7 @@ still read the bars of its other steps. No socket, no game.
 
     python3 src/RimMandrake/Utils/selftest_split_read.py [--only <test>]
 """
+import argparse
 import contextlib
 import copy
 import importlib.util
@@ -313,14 +314,23 @@ def t_each_split_reader_loses_only_the_raised_steps_bars():
         reader()
 
 
-TESTS = (t_a_step_that_raises_is_its_own, t_a_poisoning_fault_still_stops, t_an_unread_bar_carries_its_error,
+def t_only_rejects_an_unknown_test():
+    name = "t_a_step_that_raises_is_its_own_typo"
+    run = subprocess.run([sys.executable, __file__, "--only", name], capture_output=True, text=True)
+    check("an unknown test fails and names the selector", run.returncode != 0 and name in run.stderr
+          and "all passed" not in run.stdout, (run.returncode, run.stdout, run.stderr))
+
+
+TESTS = (t_only_rejects_an_unknown_test,
+         t_a_step_that_raises_is_its_own, t_a_poisoning_fault_still_stops, t_an_unread_bar_carries_its_error,
          t_a_step_error_is_a_rehearsal_fault, t_each_split_reader_loses_only_the_raised_steps_bars,
          t_the_census_reads_split_declarations, t_a_forwarding_wrapper_counts_and_a_kept_flag_does_not)
 
 
 def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
-    only = argv[argv.index("--only") + 1] if "--only" in argv else None
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", choices=[fn.__name__ for fn in TESTS])
+    only = parser.parse_args(argv).only
     for fn in TESTS:
         if only and fn.__name__ != only:
             continue
