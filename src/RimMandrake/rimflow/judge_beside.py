@@ -5796,7 +5796,8 @@ def reload_deployed_build(root, mod, commit, game, restage, why, *, runner=subpr
     staged = runner(shlex.split(restage), cwd=root, capture_output=True, text=True, timeout=time_budget.LAUNCH_S)
     if staged.returncode:
         raise CouldNotLook("the scene could not be staged again after the reload (`%s` exit %d): %s"
-                           % (restage, staged.returncode, (staged.stderr or staged.stdout or "").strip()[-300:]))
+                           % (restage, staged.returncode,
+                              (staged.stderr or staged.stdout or "").strip()[-300:]))  # cut-ok: the tail of the staging command's output, shown once in this refusal
 
 
 def live_look(root, mod, commit, model, runner, game, scene, *, take=None, despite=None, restage=None):
