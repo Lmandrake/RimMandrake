@@ -36,10 +36,13 @@ def merge(*parts):
     return out
 
 
-def complete(scene,readings,bars):
+def complete(scene,readings,bars,split=None):
+    """split: the scene's split_read.Split; a bar left unread after a read step raised names that error."""
     out=merge(readings)
     for bar in bars:
-        if bar not in out:out[bar]=dict(value='UNMEASURED',evidence=dict(why='no original native recording decides '+bar,command=COMMAND+scene,bar=bar))
+        if bar in out:continue
+        if split is not None and split.errors:out[bar]=dict(split.unread(bar),command=COMMAND+scene)
+        else:out[bar]=dict(value='UNMEASURED',evidence=dict(why='no original native recording decides '+bar,command=COMMAND+scene,bar=bar))
     return {bar:out[bar] for bar in bars}
 
 
@@ -360,20 +363,38 @@ def read(session,staged):
     return JOIN.join(hooks,rows)
 
 
+SPLIT_READ={'runway_ecology':'ecology, ripple and stall read apart; a part that raises loses only its own bars',
+            'home_routes_expedition':'each part reads from the composite save loaded back; a part that raises loses its bars',
+            'weather_plain':'each weather group reads apart; a group that raises loses only its own bars',
+            'sweetline_economy':'family by family from the baseline save (sweetline_range.read); a family that raises loses its bars'}
+def _takes_split(read):
+    """A scene reader that reads in split_read steps names a `split` parameter (home_scene_range, weather_plain_range)."""
+    import inspect
+    try:return 'split' in inspect.signature(read).parameters
+    except (TypeError,ValueError):return False
+
+
 def _read(session,staged):
-    name=staged['scene']
+    import split_read as SR
+    name=staged['scene'];split=SR.Split()
     if name=='loaded_colony':rows=_loaded(session,staged)
     elif name=='runway_ecology':
         import stall_forms_range as STALL
         import ripple_range as RIPPLE
-        ecology=_module(name).read(session,staged['parts']['ecology'])
-        ripple=RIPPLE.read(session,staged['parts']['ripple'])
-        with _on_stall(session,staged):stall=STALL.read(session,staged['parts']['stall'])
+        ecology=split.run('ecology',_module(name).read,session,staged['parts']['ecology']) or {}
+        ripple=split.run('ripple',RIPPLE.read,session,staged['parts']['ripple']) or {}
+
+        def stall_read():
+            with _on_stall(session,staged):return STALL.read(session,staged['parts']['stall'])
+        stall=split.run('stall',stall_read) or {}
         if 'ribbon_route' in ecology:ecology['ribbonwhip_wind_concealment']=ecology['ribbon_route']
         rows=merge(ecology,ripple,stall)
+        steps={**{b:'ecology' for b in ecology},**{b:'ripple' for b in ripple},**{b:'stall' for b in stall}}
+        rows=split.mark(rows,steps)
     else:
-        rows=_module(name).read(session,staged)
+        reader=_module(name).read
+        rows=reader(session,staged,split=split) if _takes_split(reader) else reader(session,staged)
         if name=='fire_accountability':rows=fire_readings(rows['fire_family'])
     bars=_scene(name)['bars'];rows=merge(rows,deferred_readings(bars))
     rows=owner_flight_readings(name,bars,rows)
-    return complete(name,rows,bars)
+    return complete(name,rows,bars,split)

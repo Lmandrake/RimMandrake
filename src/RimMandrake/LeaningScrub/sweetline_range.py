@@ -736,8 +736,14 @@ def read(session,staged):
             bad,evidence,look=functions[family](session,staged,baseline);cases=E.evidence_cases(evidence)
             evidence.update(faults=bad,worst=len(bad),limit=0,cases=cases,original_map=staged['map'])
             value='UNMEASURED' if bad and all('UNMEASURED' in b for b in bad) else 'FAIL' if bad else 'CAPTURED' if look else 'PASS'
-        except (G.Unmeasured,E.H.Unmeasured,COMMON.Unmeasured,KeyError,ValueError,TypeError) as error:
-            value='UNMEASURED';evidence=dict(why=str(error),worst=None,limit=0,cases=0,original_map=staged['map'])
+        except Exception as error:
+            # SPLIT_READ: any error of one family (a bridge error included, not only the listed kinds) loses only that
+            # family's bars; a fault that poisons the range still ends the scene
+            import split_read as SR
+            if SR.stops(error):raise
+            known=isinstance(error,(G.Unmeasured,E.H.Unmeasured,COMMON.Unmeasured,KeyError,ValueError,TypeError))
+            value='UNMEASURED';evidence=dict(why=str(error) if known else type(error).__name__+': '+str(error),worst=None,limit=0,cases=0,original_map=staged['map'])
+            if not known:evidence['read_error']=dict(step='sweetline.'+family,why=evidence['why'])
             try:evidence['unfinished_capture']=close_captures(p)
             except Exception as stopped:evidence['stop_fault']=str(stopped)
         finally:

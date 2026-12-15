@@ -13,4 +13,4 @@ import sc_foam_path_through_fire  # noqa: E402,F401
 import sc_fire_sense  # noqa: E402,F401
 import sc_fire_start_mark  # noqa: E402,F401
 
-stage, read = _core.stage, _core.read
+stage, read, SPLIT_READ = _core.stage, _core.read, _core.SPLIT_READ

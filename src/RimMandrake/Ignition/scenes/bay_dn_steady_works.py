@@ -14,4 +14,4 @@ import sc_fan  # noqa: E402,F401
 import sc_fire_orders  # noqa: E402,F401
 import sc_blast  # noqa: E402,F401
 
-stage, read = _core.stage, _core.read
+stage, read, SPLIT_READ = _core.stage, _core.read, _core.SPLIT_READ

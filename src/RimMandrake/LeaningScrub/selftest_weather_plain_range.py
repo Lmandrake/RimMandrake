@@ -266,6 +266,29 @@ class StageProtocolTests(unittest.TestCase):
         self.assertEqual('True',session.fields['galeDeafenEnabled'])
         for tool,args in session.calls[before:]:self.assertNotIn(tool,{'session.stage','jawa/set_plants','jawa/spawn_pawn','jawa/spawn_batch','jawa/world_tile_map_generate','jawa/map_drop'})
 
+    def test_a_group_that_raises_loses_only_its_own_bars(self):
+        """split_read: a raise in one weather group (gale) leaves the other groups read; a later group names the error."""
+        from unittest.mock import patch
+        session,data=self.staged()
+        session.fields={k:'True' for k in ('modEnabled','leanEnabled','leanPlantsEnabled','galeDeafenEnabled')}
+        original=session._look
+        def call(tool,**args):
+            if tool=='jawa/mod_settings_field':
+                if args['action']=='get':return dict(success=True,value=session.fields[args['field']])
+                session.fields[args['field']]=args['value'];return dict(success=True)
+            if tool=='jawa/weather_set':return dict(success=True)
+            return original(tool,**args)
+        session._look=call
+        captured=W.reading('CAPTURED',dict(actual='captured real channel in a live run'))
+        with patch.object(W,'_geometry_read',return_value=copy.deepcopy(captured)),patch.object(W,'_exposure',return_value=copy.deepcopy(captured)),patch.object(W,'_raid',return_value=copy.deepcopy(captured)),patch.object(W,'_gale',side_effect=RuntimeError('planted bridge error')),patch.object(W,'_scent',return_value=copy.deepcopy(captured)),patch('check_vaporator.characterize',return_value=dict(outcome='CHARACTERIZED',acceptance=False)):
+            result=W.read(session,data)
+        self.assertEqual(set(W.BARS),set(result))
+        for bar in ('gale_dust','gale_drawing'):
+            self.assertEqual('UNMEASURED',result[bar]['value']);self.assertEqual('weather.gale',result[bar]['evidence']['read_error']['step'])
+        self.assertEqual('CAPTURED',result['gale_exposure']['value']);self.assertNotIn('read_after_error',result['gale_exposure']['evidence'])
+        self.assertEqual('CAPTURED',result['upwind_scent']['value']);self.assertEqual(['weather.gale'],result['upwind_scent']['evidence']['read_after_error'])
+        self.assertEqual('CHARACTERIZED',result['wind_vaporator']['value'])
+
 
 class ExposureFrames:
     """Canned observation channels around real collector calls; no gameplay model."""

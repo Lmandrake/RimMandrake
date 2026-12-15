@@ -9,10 +9,17 @@ Code: the files of this list
 - `src/RimMandrake/Utils/scene_range.py` and `src/RimMandrake/Utils/range_live.py` (rules 1 to 3 in the range rehearsal);
 - `src/RimMandrake/Utils/modcheck/suite.py` (independent rows) and `src/RimMandrake/Utils/modcheck/first_fault_census.py`
   (how many scenes stop at their first fault);
-- `src/RimMandrake/rimflow/judge_beside.py` (the record in the live look's packet, and the `fault_source` field).
+- `src/RimMandrake/rimflow/judge_beside.py` (the record in the live look's packet, and the `fault_source` field);
+- `src/RimMandrake/Utils/split_read.py` and `split_runs`/`error_components` in `src/RimMandrake/Utils/scene_modcheck.py`
+  (a range scene read in steps), and the readers that use them: `src/RimMandrake/CreatureBehaviors/direct_sun_range_scenes.py`,
+  `src/RimMandrake/WreckedMachines/range_scenes.py`, `src/RimMandrake/UtilityCreatures/range_scenes.py`,
+  `src/RimMandrake/LeaningScrub/saved_range.py`, `home_scene_range.py`, `weather_plain_range.py` and `sweetline_range.py`
+  of LeaningScrub, and the `SPLIT_READ` declaration of `src/RimMandrake/Ignition/scenes/range_scenes.py`;
+- the row wrapper `_comp` and `_independent` of `src/RimMandrake/Pyrelands/validation.py` (independent rows there).
 
 Tests: `src/RimMandrake/Utils/selftest_scene_telemetry.py`, `src/RimMandrake/Utils/selftest_range_fast_diagnosis.py`,
-`src/RimMandrake/Utils/modcheck/selftest_suite_independent_rows.py`, `src/RimMandrake/rimflow/selftest_judge_fault_source.py`.
+`src/RimMandrake/Utils/modcheck/selftest_suite_independent_rows.py`, `src/RimMandrake/rimflow/selftest_judge_fault_source.py`,
+`src/RimMandrake/Utils/selftest_split_read.py`, `src/RimMandrake/Pyrelands/selftest_pyrelands_comp_independent.py`.
 Each promise below is one test `t_<name>` in one of them.
 
 ## Why
@@ -127,6 +134,33 @@ Suite (`selftest_suite_independent_rows.py`):
   FAIL after an earlier row FAILED; a row without it stays UNMEASURED with `spoiled_by` naming the failed row.
 - **an-independent-row-stays-unmeasured-after-a-harness-fault.** After a harness error, a surprise or an UNMEASURED row
   the game's state is not known, so every later row stays UNMEASURED.
+- **a-forwarding-wrapper-counts-and-a-kept-flag-does-not.** `first_fault_census.py` counts a row opened through a
+  `@contextmanager` wrapper of the same file (Pyrelands' `_comp(t, name, **kw)`), and counts its `independent=True`
+  only when the wrapper hands it to `t.component` (FeverWood's `_comp(t, name, independent=False, **kw)` keeps it, so
+  its rows still stop). Danger: the census read 413 chains where 679 stop, and 181 rows as continuing that do not.
+
+Pyrelands rows (`selftest_pyrelands_comp_independent.py`):
+- **an-independent-row-after-a-fail-gets-its-pre-row-work.** After an earlier row's valid FAIL, an independent row's
+  vitals read, food top-up, heat guard and damage check run, and its own UNMEASURED reason is kept.
+- **a-death-stops-independent-rows.** A row in which a colonist died (RESTART) latches the chain as `unknown`: no
+  independent row and no `_independent(t)` row sends a call on the dead colony.
+
+Range reads in steps (`selftest_split_read.py`). A scene module that reads in `split_read.Split` steps declares
+`SPLIT_READ` (a reason, or `{scene: reason}`), which the census reads:
+- **a-step-that-raises-is-its-own.** A step that raises returns no reading and the next step runs; a later step names
+  the error it began after, a fresh step names none.
+- **a-poisoning-fault-still-stops.** `scene_range.Poisoned`, an error whose text starts `SITE:` and a cancel still end
+  the scene: nothing on the range can be read after them.
+- **an-unread-bar-carries-its-error.** The bar of a raised step is UNMEASURED with the error as `read_error`, never FAIL;
+  a bar of a later step keeps its own value and names the error under `read_after_error`.
+- **a-step-error-is-a-rehearsal-fault.** `scene_range.rehearse` records each step's error as one read fault with its
+  cause reading, and the scene is not COMPLETE.
+- **each-split-reader-loses-only-the-raised-steps-bars.** With a raise planted in one step: DirectSun and WreckedMachines
+  read run by run (the raising run goes home too); UtilityCreatures keeps the claims recorded before the error;
+  LeaningScrub reads runway_ecology part by part, home_routes_expedition part by part from its save loaded back,
+  weather_plain group by group and sweetline_economy family by family.
+- **the-census-reads-split-declarations.** A scene counts as split only when its module declares `SPLIT_READ` with a
+  reason, the shared core's, or a dict that names the scene; an empty reason or a dict without the scene stays whole.
 
 Judge (`selftest_judge_fault_source.py`):
 - **the-live-packet-carries-the-telemetry-record.** The live look's evidence holds the newest record of the scene's

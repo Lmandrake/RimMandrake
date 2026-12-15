@@ -1,7 +1,11 @@
 """UtilityCreatures bays for the shared saved range."""
 import importlib.util
 import json
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Utils"))
+import split_read as SR  # noqa: E402
 
 # LibraryDriver loads scene files by path. Other mods also have a validation.py.
 _VALIDATION = importlib.util.spec_from_file_location("validation", Path(__file__).with_name("validation.py"))
@@ -58,6 +62,9 @@ BARS = {
         "settings": ("settings.shipped_defaults", "settings.all_off_clean_log", "settings.defaults_restored"),
     },
 }
+
+SPLIT_READ = ("claim by claim: a read that raises keeps the claims it recorded before the error; only the bars still "
+              "owed a claim read UNMEASURED, naming the error")
 
 SUPPORT_LOG = {
     "command_yard": ("given_up", "T_LOG_CLEAN.command_yard"),
@@ -176,7 +183,7 @@ def read(session, staged):
     V.STOPS_PASSED.clear()
     V.LOG_NOISE_SEEN.clear()
     V._SINCE_PROTECT[0] = V._SINCE_READY[0] = 0
-    reason = "required observation missing"
+    reason, error = "required observation missing", None
     try:
         mark = V._log_mark(scene)
         prior = V._kv(V._static(scene, "ProofSettings"))
@@ -198,6 +205,12 @@ def read(session, staged):
                 raise
     except V.CouldNotAsk as exc:
         reason = str(exc)
+    except Exception as exc:
+        if SR.stops(exc):
+            raise
+        # SPLIT_READ: the claims recorded before the error stand; the bars still owed one read UNMEASURED with it
+        error = dict(step=name, why="%s: %s" % (type(exc).__name__, exc))
+        reason = "unread: the scene's read raised %s after %d claim(s)" % (error["why"], len(scene.claims))
     finally:
         V.READY.clear()
         V.CAST_NIDS.clear()
@@ -208,4 +221,8 @@ def read(session, staged):
         readings[bar]["evidence"][check] = support["evidence"][check]
         if support["value"] == "UNMEASURED":
             readings[bar]["value"] = "UNMEASURED"
+    if error is not None:
+        for reading in readings.values():
+            if reading["value"] == "UNMEASURED":
+                reading["evidence"]["read_error"] = error
     return readings

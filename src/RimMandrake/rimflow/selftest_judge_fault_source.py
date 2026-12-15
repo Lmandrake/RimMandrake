@@ -28,7 +28,22 @@ import judge_beside as JB  # noqa: E402
 import scene_telemetry as ST  # noqa: E402
 import site_watch as SW  # noqa: E402
 
-PORT = 5174          # ArchBig on this machine (game_instance.port)
+
+
+def _games():
+    """-> (a game of this machine, a game of the other): the test passes on Archmagi and on SteveDesktop alike (it named
+    ArchBig as the near game, which SteveDesktop's game table refuses, so it failed there on every run)."""
+    def here(game):
+        try:
+            SW.port_of(game)
+            return True
+        except Exception:  # noqa: BLE001 - a game of the other machine
+            return False
+    return ("ArchBig", "Steve1") if here("ArchBig") else ("Steve1", "ArchBig")
+
+
+NEAR, FAR = _games()
+PORT = SW.port_of(NEAR)
 
 
 def planted_run(staging_fault):
@@ -89,10 +104,10 @@ def t_the_live_packet_carries_the_telemetry_record():
     ev = JB.gather_live_evidence({}, Bridge(), "buildB")
     assert ev["telemetry"]["match"] == "none", ev["telemetry"]
     # the look's own reader finds the record of its scene in the store, and a Steve game seen from here is "none"
-    live = JB.LiveEvidence(TMP, "GimmeSomeSlack", "ArchBig", {}, TMP, None, "c", scene="sc_shock_floor_live")
+    live = JB.LiveEvidence(TMP, "GimmeSomeSlack", NEAR, {}, TMP, None, "c", scene="sc_shock_floor_live")
     got = live.scene_telemetry(until=6000.0)
     assert got["match"] == "scene" and got["record"]["scene"] == "sc_shock_floor_live", got.get("match")
-    far = JB.LiveEvidence(TMP, "GimmeSomeSlack", "Steve1", {}, TMP, None, "c", scene="sc_shock_floor_live")
+    far = JB.LiveEvidence(TMP, "GimmeSomeSlack", FAR, {}, TMP, None, "c", scene="sc_shock_floor_live")
     assert far.scene_telemetry(until=6000.0)["match"] == "none"
 
 

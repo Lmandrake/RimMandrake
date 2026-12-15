@@ -737,7 +737,8 @@ def windlean_chain(t):
     _proof(t, "lean_faces_wind", "RM_PlantLeanProof", "ProofLean", "on", "plant lean (on)", "leanPlantsEnabled")
     _proof(t, "lean_toggle_off_vanilla", "RM_PlantLeanProof", "ProofLean", "off", "plant lean (off)", "leanPlantsEnabled")
     try:
-        with _comp(t, "gale_dust_overlay", toggle="galeDustOverlayEnabled"):
+        # independent: locks its own Gale and asks the overlay proof; the earlier row only reads WeatherDefs
+        with _comp(t, "gale_dust_overlay", toggle="galeDustOverlayEnabled", independent=True):
             if _live(t):
                 _lock_weather(t, "RM_Gale")
                 _wait(t, 120)      # the overlay ticks with the weather: give it a few hundred frames under the Gale
@@ -806,7 +807,8 @@ def patches_chain(t):
             if bad:
                 _fail("; ".join(bad))
 
-    with _comp(t, "thicket_smotherable"):
+    # independent: reads only the thicket ThingDef
+    with _comp(t, "thicket_smotherable", independent=True):
         if _live(t):
             r = t.bridge_call("jawa/get_def", defName="RM_VenomvineThicket", defType="ThingDef")
             _ok(r, "get_def(RM_VenomvineThicket)")
@@ -820,7 +822,8 @@ def patches_chain(t):
                 _fail("the shared thicket carries no smotherable comp -- the patch matched "
                       "nothing (and logs nothing): %r" % names)
 
-    with _comp(t, "vissler_arm_is_rotting_meat", toggle="visslerArmFoodEnabled"):
+    # independent: reads only the RM_VisslerArm ThingDef
+    with _comp(t, "vissler_arm_is_rotting_meat", toggle="visslerArmFoodEnabled", independent=True):
         # LEANINGSCRUB_VISSLER_ARM_SCAVENGERS_1: the arm is a vanilla ingestible that rots, so hungry
         # predators/scavengers/omnivores find it with the engine's own AI. Whether a given hungry animal
         # walks to it is NOT asserted here (needs a hungry wild animal; unmeasured live by design).
@@ -835,7 +838,8 @@ def patches_chain(t):
             if not any(str(n).endswith("CompProperties_Rottable") for n in names):
                 _fail("RM_VisslerArm carries no rottable comp: %r" % names)
 
-    with _comp(t, "dead_venomvine_fuels_fire"):
+    # independent: preps its own pad and spawns its own campfire, fuel and colonist
+    with _comp(t, "dead_venomvine_fuels_fire", independent=True):
         if _live(t):
             _prep(t, "fuel", 12)
             rect = _rect(t, 12)
@@ -902,7 +906,8 @@ def settings_chain(t):
     # exist, read its shipped default and be writable, restored afterwards.
     for field in ("venomvinePassabilityEnabled", "galeRaidWeightingEnabled", "leanEnabled",
                   "leanScentEnabled", "leanFireEnabled"):
-        with _comp(t, "%s_roundtrip" % field, toggle=field):
+        # independent: each field: reads its own default, flips it and restores it in _setting's finally
+        with _comp(t, "%s_roundtrip" % field, toggle=field, independent=True):
             if _live(t):
                 if not _same(_get_setting(t, field), DEFAULTS[field]):
                     _fail("%s is not at its shipped default" % field)
@@ -1600,7 +1605,8 @@ def bloom_chain(t):
                 if arms < 1:
                     _fail("no RM_VisslerArm shed by 8 visslers (shedChance 0.5 each)")
         # LEANINGSCRUB_RUNWAY_BLOOM_VISUALS_1: ribbonwhips sway in place, the surrik leaves an exit hole.
-        with _comp(t, "bloom_sway_and_exit_hole", toggle="runwayBloomEnabled"):
+        # independent: spawns its own swayer and surfacer; ProofVisuals fires its own bloom
+        with _comp(t, "bloom_sway_and_exit_hole", toggle="runwayBloomEnabled", independent=True):
             if _live(t):
                 _spawn(t, "RM_Ribbonwhip", x - 4, z - 2)
                 _spawn(t, "RM_Surrik", x - 3, z + 2)
@@ -2195,20 +2201,23 @@ def sweetline_chain(t):
             r = t.bridge_call("jawa/static_call", type="RimMandrake.LeaningScrub.RM_SweetlineFeltProof",
                               method="ProofComfortDelta", args="Armchair")
             return str((r or {}).get("result", "")) or "no result: %r" % (r,)
-        with _comp(t, "felt_comfort_toggle_off_plain", toggle="sweetlineFeltComfortEnabled"):
+        # independent: a static proof on its own armchairs; reads no tree, the earlier toggles restore in _setting's finally
+        with _comp(t, "felt_comfort_toggle_off_plain", toggle="sweetlineFeltComfortEnabled", independent=True):
             if _live(t):
                 with _setting(t, "sweetlineFeltComfortEnabled", False):
                     text = comfort_delta()
                 _note(t, "felt armchair comfort delta, setting OFF", text)
                 if text != "DELTA 0.00":
                     _fail("sweetlineFeltComfortEnabled OFF but a felt armchair still differs from cloth: %s" % text)
-        with _comp(t, "felt_furniture_comfort", toggle="sweetlineFeltComfortEnabled"):
+        # independent: the same self-contained comfort proof; the OFF arm restores its toggle in _setting's finally
+        with _comp(t, "felt_furniture_comfort", toggle="sweetlineFeltComfortEnabled", independent=True):
             if _live(t):
                 text = comfort_delta()
                 _note(t, "felt armchair comfort delta", text)
                 if text != "DELTA 0.10":
                     _fail("a felt armchair's comfort is not cloth +0.10: %s" % text)
-        with _comp(t, "map_step_chance_zero_plants_none", toggle="sweetlineStationsEnabled"):
+        # independent: the map step at chance 0 plants nothing whatever earlier rows left
+        with _comp(t, "map_step_chance_zero_plants_none", toggle="sweetlineStationsEnabled", independent=True):
             if _live(t):
                 text = map_step(0)
                 _note(t, "map step at chance 0", text)
@@ -2748,7 +2757,8 @@ def scene_bloom(t):
                 if not seen.get("under"):
                     _unmeasured(t, "no staged surrik was under the crust before the walk (sand-swim kit off?): "
                                    "the hole arm cannot be shown")
-        with _comp(t, "bloom_scene_manhunter_keeps_its_state"):
+        # independent: ProofManhunter stages its own two crustweevils and fires its own bloom, skipping the cooldown
+        with _comp(t, "bloom_scene_manhunter_keeps_its_state", independent=True):
             if _live(t):
                 r = t.bridge_call("jawa/static_call", type="RimMandrake.LeaningScrub.RM_MapComponent_RunwayBloom",
                                   method="ProofManhunter", args="manhunter@%d,%d" % (x, z + 8))
@@ -2832,7 +2842,8 @@ def scene_cuts(t):
                     _unmeasured(t, "get_defs did not return %s / RM_ScrubInjections" % TREE)
                 if "SweetlineStation" not in json.dumps(got["tree"].get("comps")):
                     _fail("the sweetline tree lost its station comp: deleting retained tree systems does not pass cuts")
-        with _comp(t, "cuts_vaporator_ground_kept"):
+        # independent: reads its own ring's terrain around its own vaporator; nothing from the manifest row
+        with _comp(t, "cuts_vaporator_ground_kept", independent=True):
             if _live(t):
                 ring = "%d,%d,9,9" % (x - 4, z - 4)
                 b = _ok(t.bridge_call("jawa/get_terrain_batch", rects=ring), "get_terrain_batch").get("ops")
@@ -2851,7 +2862,8 @@ def scene_cuts(t):
                 bad = _cut_offences(got["tree"], got["gen"], got["texts"], b, a)
                 if bad:
                     _fail("; ".join(bad)[:600])
-        with _comp(t, "cuts_checker_rejects_injections"):
+        # independent: runs the checker on literal manifests only; reads no game state
+        with _comp(t, "cuts_checker_rejects_injections", independent=True):
             if _live(t):
                 # each injection alone on a clean manifest, so the live state cannot make a control pass for it
                 tree = {"comps": ["RimMandrake.LeaningScrub.RM_CompProperties_SweetlineStation"], "thingClass": "Plant"}
@@ -3014,7 +3026,8 @@ def scene_native_cast(t):
                 bad = _cast_offences(got["roster"], got["density"], got["maps"], got.get("control"))
                 if bad:
                     _fail("; ".join(bad)[:600])
-        with _comp(t, "cast_checker_rejects_injections"):
+        # independent: runs the checker on literal censuses only; reads no game state
+        with _comp(t, "cast_checker_rejects_injections", independent=True):
             if _live(t):
                 roster = ({"RM_Fuzz": 1.0, "RM_Salvessa": 0.5, "RM_Rare": 0.01}, {"RM_Surrik": 1.0})
                 m = {"plants": {"RM_Fuzz": 40, "RM_Salvessa": 3, "RM_Rare": 0}, "animals": {"RM_Surrik": 2}}
@@ -3223,7 +3236,8 @@ def scene_acoustic_payload(t):
                 bad = _reading_offences(None, txt, quiet, targets)
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "acoustic_checker_rejects_injections"):
+        # independent: runs the checker on the shipped payload text read before the rows; no game state
+        with _comp(t, "acoustic_checker_rejects_injections", independent=True):
             if _live(t):
                 lab = targets[0]["label"]
                 good = "intro\n%s\n" % targets[0]["reading"]
@@ -3318,7 +3332,8 @@ def scene_concealment(t):
                 t.wait_ticks(70)          # past one ripple pass (CheckInterval 60), well short of arrival
                 if hid(ids["cover"]):
                     _fail("a %s moving in the Stall stays hidden" % RIPPLE_SMALL)
-        with _comp(t, "concealment_gale_extends_size"):
+        # independent: locks its own weather and spawns its own shirrel; the glide toggle restores in _setting's finally
+        with _comp(t, "concealment_gale_extends_size", independent=True):
             if _live(t):
                 _lock_weather(t, "RM_ScrubWind")
                 ids["big"] = _spawn(t, RIPPLE_GALE_ONLY, x - 3, z)
@@ -3333,7 +3348,8 @@ def scene_concealment(t):
                 if calm or not gale:
                     _fail("a %s (bigger than rippleMaxBodySize, within twice it) hidden in wind=%s, in the Gale=%s: "
                           "the Gale should be the only time it hides" % (RIPPLE_GALE_ONLY, calm, gale))
-        with _comp(t, "concealment_mental_state_not_hidden"):
+        # independent: locks its own weather and spawns its own manhunter
+        with _comp(t, "concealment_mental_state_not_hidden", independent=True):
             if _live(t):
                 _lock_weather(t, "RM_ScrubWind")
                 ids["mad"] = _spawn(t, RIPPLE_SMALL, x + 3, z)
@@ -3480,7 +3496,8 @@ def scene_cane_fuel(t):
                 bad = [b for b in _fuel_offences(arms) if "biased" in b]
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "cane_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "cane_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"cane": {"per_item": 2.0, "rate": 1.0, "rise": 6.0}, "wood": {"per_item": 1.0, "rate": 1.0, "rise": 4.0},
                         "wood2": {"per_item": 1.0}}
@@ -3596,7 +3613,8 @@ def scene_floor_runtime(t):
                 win["idle"] = _timed(t, 1200)
                 win["idle_perf"] = t.bridge_call("jawa/time_perf")
                 _note(t, "idle", {"ours": _ours(win["idle"]), "meanTickTime": (win["idle_perf"] or {}).get("meanTickTime")})
-        with _comp(t, "runtime_busy_window"):
+        # independent: stages its own busy load and times its own window
+        with _comp(t, "runtime_busy_window", independent=True):
             if _live(t):
                 t.bridge_call("jawa/set_plants", ops="RM_VenomvineThicket:%d,%d,%d,8" % (r[0], r[1], r[2]), growth=1.0)
                 t.bridge_call("jawa/set_plants", ops="RM_Fuzz:%d,%d,%d,8" % (r[0], r[1] + 9, r[2]), growth=1.0)
@@ -3614,7 +3632,8 @@ def scene_floor_runtime(t):
                 bad = _runtime_refusals(win.get("idle"), win.get("busy"))
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "runtime_checker_refuses_missing_work"):
+        # independent: runs the checker on literal windows only; reads no game state
+        with _comp(t, "runtime_checker_refuses_missing_work", independent=True):
             if _live(t):
                 ok = {"ticksElapsed": 1200, "coverage": "ok", "components": [{"packageId": OUR_PACKAGES[0], "calls": 40}]}
                 busy = dict(ok, components=[{"packageId": OUR_PACKAGES[0], "calls": 80}])
@@ -3694,7 +3713,8 @@ def scene_settings(t):
                         if not _same(live[n], _cs_value(*fields[n]))]
                 if bad:
                     _fail("; ".join(bad)[:600])
-        with _comp(t, "settings_each_toggle_off_and_on"):
+        # independent: sets and reads back each toggle itself; the census row only reads
+        with _comp(t, "settings_each_toggle_off_and_on", independent=True):
             if _live(t):
                 stuck = []
                 for n in toggles:
@@ -3705,7 +3725,8 @@ def scene_settings(t):
                     _restore(t, n)
                 if stuck:
                     _fail("toggle(s) that did not read back: %s" % stuck[:10])
-        with _comp(t, "settings_all_off_quiet"):
+        # independent: spawns its own pawns, sets every toggle off itself and restores them in finally
+        with _comp(t, "settings_all_off_quiet", independent=True):
             if _live(t):
                 ids["small"] = _spawn(t, RIPPLE_SMALL, x, z)
                 ids["cols"] = [_spawn(t, "Colonist", x - 4 + i, z - 5, faction="player") for i in range(3)]
@@ -3734,7 +3755,8 @@ def scene_settings(t):
                 if not _hidden(_rows(t, health=True).get(ids["fresh"]) or {}):
                     _fail("the saved configuration is back but the ripple did not return (a small animal on fuzz is "
                           "still seen)")
-        with _comp(t, "settings_checker_rejects_injections"):
+        # independent: runs the checker on literal censuses only; reads no game state
+        with _comp(t, "settings_checker_rejects_injections", independent=True):
             if _live(t):
                 f = {"aEnabled": ("bool", "true"), "bSize": ("float", "0.5f")}
                 if _census_offences(f, {"aEnabled", "bSize"}, {"aEnabled", "bSize"}, {"aEnabled": True, "bSize": 0.5}):
@@ -3838,7 +3860,8 @@ def scene_floor_persistence(t):
                 bad = [b for b in _persist_offences(cycles) if "grows" in b]
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "persist_checker_detects_leaks"):
+        # independent: runs the checker on literal cycles only; reads no game state
+        with _comp(t, "persist_checker_detects_leaks", independent=True):
             if _live(t):
                 c0 = {"bytes": None, "census": {"RM_Fuzz": 4}, "ids": ["a", "b"]}
                 ok = [c0] + [dict(c0, bytes=1000)] * 3
@@ -4032,7 +4055,8 @@ def scene_crown(t):
                 bad = _crown_cap_offences(got["samples"] + got["reload"], CROWN_CAP)
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "crown_scene_checker_rejects_injections"):
+        # independent: runs the checker on literal samples only; reads no game state
+        with _comp(t, "crown_scene_checker_rejects_injections", independent=True):
             if _live(t):
                 s = lambda h, tr, b=None: {"held": h, "transit": tr, "busy_at": b}
                 ok = [s([], ["a", "b"], (0, 0)), s(["a", "b"], [], goal)]
@@ -4134,7 +4158,8 @@ def scene_cruststar(t):
                 _note(t, "cruststar recovery", {"debited": after, "6000 ticks later": now})
                 if now <= after:
                     _fail("the grazed cruststar did not recover over 6000 ticks (%.2f -> %.2f)" % (after, now))
-        with _comp(t, "cruststar_scene_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "cruststar_scene_checker_rejects_injections", independent=True):
             if _live(t):
                 st = {"food": 0.05, "crust": 9.0, "alt": 9.0}
                 ok = [{"food": 0.05, "crust": 9.0, "alt": 9.0}, {"food": 0.6, "crust": 8.2, "alt": 9.0}]
@@ -4315,7 +4340,8 @@ def scene_creep(t):
                 if n1 > n0:
                     _fail("the cap was set to today's share (%d of %d) but the sweep laid %d runner(s) on the map"
                           % (vine, open_cells, n1 - n0))
-        with _comp(t, "creep_scene_explosive_growth_exempt"):
+        # independent: reads the Explosive Growth roster def only
+        with _comp(t, "creep_scene_explosive_growth_exempt", independent=True):
             if _live(t):
                 rows, _r = _get_defs(t, EG_ROSTER, "exemptPlants,bandExemptPlants")
                 row = rows.get("RM_LeaningScrub_VenomvineExempt")
@@ -4325,7 +4351,8 @@ def scene_creep(t):
                 bad = _eg_offences(as_list(row.get("exemptPlants")), as_list(row.get("bandExemptPlants")))
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "creep_scene_checker_rejects_injections"):
+        # independent: runs the checker on literal sweeps only; reads no game state
+        with _comp(t, "creep_scene_checker_rejects_injections", independent=True):
             if _live(t):
                 em, wind = [(0, 0)], (1.0, 0.0)
                 ok = {(1, 0): 0.05, (1, 1): 0.05}
@@ -4445,13 +4472,15 @@ def scene_removed_save_preservation(t):
                                              man["products"])
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "saves_scene_current_products_kept"):
+        # independent: resolves the product defs itself; the earlier rows only read defs
+        with _comp(t, "saves_scene_current_products_kept", independent=True):
             if _live(t):
                 found = sorted(_resolves(t, man["products"]))
                 bad = [b for b in _preservation_offences([], [], [], found, man["products"])]
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "saves_scene_checker_rejects_injections"):
+        # independent: runs the checker on literal manifests only; reads no game state
+        with _comp(t, "saves_scene_checker_rejects_injections", independent=True):
             if _live(t):
                 prod = ["ThingDef/RM_XEgg"]
                 if _preservation_offences([], [], [], prod, prod):
@@ -4553,7 +4582,8 @@ def scene_floor_payload(t):
                 bad = [b for b in _payload_offences(man, mods, missing) if "promises" not in b]
                 if bad:
                     _fail("; ".join(bad)[:600])
-        with _comp(t, "payload_base_effects_present"):
+        # independent: reads the biome def only; the earlier row only reads
+        with _comp(t, "payload_base_effects_present", independent=True):
             if _live(t):
                 rows, _r = _get_defs(t, "BiomeDef/RM_LeaningScrub", "modExtensions,baseWeatherCommonalities")
                 row = rows.get("RM_LeaningScrub") or {}
@@ -4561,7 +4591,8 @@ def scene_floor_payload(t):
                     _fail("RM_LeaningScrub resolves without its RM_LeanExtension: the base effect is absent")
                 if not row.get("baseWeatherCommonalities"):
                     _fail("RM_LeaningScrub resolves with no weather table")
-        with _comp(t, "payload_text_promises_nothing_cut"):
+        # independent: reads the def texts and About.xml itself; the earlier row only reads
+        with _comp(t, "payload_text_promises_nothing_cut", independent=True):
             if _live(t):
                 defs, _r = _get_defs(t, ";".join(SHIPPED), "description,label,hidden", deep=False)
                 man["texts"] = dict(("%s.description" % n, str(f.get("description") or "")) for n, f in defs.items()
@@ -4573,7 +4604,8 @@ def scene_floor_payload(t):
                        if "promises" in b]
                 if bad:
                     _fail("; ".join(bad)[:600])
-        with _comp(t, "payload_checker_rejects_injections"):
+        # independent: runs the checker on literal payloads only; reads no game state
+        with _comp(t, "payload_checker_rejects_injections", independent=True):
             if _live(t):
                 clean = {"deps": ["mandrake.rm.environmentalhazards"], "folds": ["mandrake.rm.environmentalhazards"],
                          "worldgen": [], "names": [], "namespaces": [], "texts": {"About.xml": "A wind-scoured plain."}}
@@ -4719,7 +4751,8 @@ def scene_floor_recovery(t):
                     _unmeasured(t, why)
                 if verdict == "FAIL":
                     _fail("attributable LeaningScrub error(s) in the window: %s" % [str(e)[:160] for e in why[:3]])
-        with _comp(t, "recovery_checker_rejects_injections"):
+        # independent: runs the checker on literal digests and logs only; reads no game state
+        with _comp(t, "recovery_checker_rejects_injections", independent=True):
             if _live(t):
                 b = {"tick": 5, "bystanders": ["a", "b"], "fixtures": [], "settings": {"f": "0.7"}}
                 ok = ["scene-begin", "scene-end"]
@@ -4892,7 +4925,8 @@ def scene_fire_bias(t):
                        if "did not disappear" in b or "off arm" in b]
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "fire_bias_checker_rejects_injections"):
+        # independent: runs the checker on literal arms only; reads no game state
+        with _comp(t, "fire_bias_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"on": {"down": 88, "hits": 128, "beds": 60}, "off": {"down": 48, "hits": 128, "beds": 60}}
                 if _fire_bias_offences(good, 3, 0.5):
@@ -5072,7 +5106,8 @@ def scene_ix_fire_accountability(t):
                                                            got["u"]) if "unwitnessed" in b]
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "accountability_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "accountability_checker_rejects_injections", independent=True):
             if _live(t):
                 gw = {"spread_downwind": 6, "stampers_at_blaze": 2, "maker_pursued": True, "innocent_pursued": False,
                       "pursuit_after_reload": True, "unrelated_visited": False}
@@ -5206,7 +5241,8 @@ def scene_dripping(t):
                 bad = [b for b in _drip_offences({k: v for k, v in rows.items() if k.startswith("startup")})]
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "dripping_scene_write_on_regrows", toggle="drippingRegrowEnabled"):
+        # independent: lays, harvests and judges its own stand at its own cell under its own setting
+        with _comp(t, "dripping_scene_write_on_regrows", toggle="drippingRegrowEnabled", independent=True):
             if _live(t):
                 with _setting(t, "drippingRegrowEnabled", True):
                     _apply_regrow(t)
@@ -5224,7 +5260,8 @@ def scene_dripping(t):
                 bad = _drip_offences({"write_off": rows["write_off"]})
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "dripping_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "dripping_checker_rejects_injections", independent=True):
             if _live(t):
                 on = {"enabled": True, "applied_by": "write", "job_done": True, "venom": 3, "same_stand": True,
                       "growth_after": 0.3, "second_venom": 3}
@@ -5395,7 +5432,8 @@ def scene_felt_comfort(t):
                 bad = [b for b in _felt_offences(r, FELT_OFFSET) if "toggle off" in b]
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "felt_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "felt_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"seat_delta": 0.10, "felt_explained": True, "cloth_explained": False,
                         "thoughts": {0: 0, 1: 1, 2: 1}, "off_furniture": {"seat_delta": 0.0, "thoughts_2": 1},
@@ -5630,7 +5668,8 @@ def scene_home_routes(t):
                           "blocked route")
                 if not [b for b in _route_offences(r) if "blocked" in b]:
                     _fail("the checker accepted a blocked route from its endpoints: %s" % r)
-        with _comp(t, "routes_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "routes_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"requested": 20, "deliveries": 20, "developed_invaded": [], "maintained": True,
                         "dirt_invaded": [], "wild_growth": 9, "cut_samples": 30, "busy_samples": 400,
@@ -5716,7 +5755,8 @@ def scene_ix_route_growth(t):
                 bad = [b for b in _route_growth_offences(r) if "canceled" in b]
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "ixroutes_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "ixroutes_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"unauthorized": [], "developed_invaded": [], "closed_deliveries": 0, "closed_waiting": True,
                         "reopened_deliveries": 6, "after_cancel": [], "lane_blocked_by_growth": True}
@@ -5831,7 +5871,8 @@ def scene_economy_observer(t):
         bad = _economy_offences(before, after, events) + _economy_offences(before, dict(before), [], reload=True)
         if bad:
             _fail("the observer refuses a clean stream: %s" % bad)
-    with _comp(t, "economy_observer_rejects_corruption"):
+    # independent: feeds the observer its own corrupted copies of the fixture; the earlier row only reads it
+    with _comp(t, "economy_observer_rejects_corruption", independent=True):
         def edit(i, **kw):
             a = {"tick": after["tick"], "objects": [dict(o) for o in after["objects"]]}
             a["objects"][i] = dict(a["objects"][i], **kw)
@@ -6026,7 +6067,8 @@ def scene_gale_drawing(t):
                 _note(t, "gale motion sequence for the owner (same rect, on/off/clear)", got["shots"])
                 if missing:
                     _fail("%d of %d sequence screenshots returned no path" % (len(missing), len(got["shots"])))
-        with _comp(t, "gale_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "gale_checker_rejects_injections", independent=True):
             if _live(t):
                 w = (1.0, 0.0)
                 on = [{"verdict": "PASS", "drew": True, "age": 1, "dir": w, "weather": GALE}] * GALE_SAMPLES
@@ -6213,7 +6255,8 @@ def scene_stamping(t):
                 bad = _stamp_control_offences(got["ctrl"])
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "stamping_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "stamping_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"start": 26.0, "track": [24.0, 18.0, 12.0, 8.0, 5.0, 4.0], "jump": 6.0, "peak": 9, "after": 2}
                 if _stamp_offences(good) or _stamp_control_offences({"sub-threshold": 26.0, "roofed": 25.0}):
@@ -6419,7 +6462,8 @@ def scene_fuzzviper(t):
                 bad = [o for o in _viper_offences([], got["bare"], walls) if "open-ground" in o]
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "fuzzviper_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "fuzzviper_checker_rejects_injections", independent=True):
             if _live(t):
                 w = [(0, 2)]
                 hold = [{"pos": (0, 1), "job": "Wait"}] * 4
@@ -6625,7 +6669,8 @@ def scene_floor_visual(t):
                 bad = _overhang_offences(r)
                 if bad:
                     _fail("; ".join(bad))
-        with _comp(t, "visual_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "visual_checker_rejects_injections", independent=True):
             if _live(t):
                 m = {"A": {"texPath": "Things/Plant/A"}, "B": {"texPath": "Things/Plant/B"}}
                 live = {"A": "Things/Plant/A", "B": "Things/Plant/B"}
@@ -6801,7 +6846,8 @@ def scene_gale_exposure(t):
         with _comp(t, "exposure_mech_spares", toggle="galeDeafenEnabled"):
             if _live(t):
                 _only(_exposure_offences(got), "mechanoid")
-        with _comp(t, "exposure_def_cuts_hearing_talking"):
+        # independent: reads the deafness def only; its filter sees only the caps offence
+        with _comp(t, "exposure_def_cuts_hearing_talking", independent=True):
             if _live(t):
                 defs, raw = _get_defs(t, "HediffDef/" + DEAFEN, "stages", deep=True)
                 got["caps"] = _capmods(defs.get(DEAFEN))
@@ -6844,7 +6890,8 @@ def scene_gale_exposure(t):
                     t.wait_ticks(600)
                     read("off_outdoor", ids["out"])
                 _only(_exposure_offences(got), "galeDeafenEnabled off")
-        with _comp(t, "exposure_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "exposure_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"outdoor": [DEAFEN], "indoor": [], "mech": [], "off_outdoor": [], "indoor_roofed": True,
                         "outdoor_roofed": False, "caps": {"Hearing": -0.5, "Talking": -0.35}, "recovered": True}
@@ -7019,7 +7066,8 @@ def scene_working_wind(t):
                             got["repaired"] = True
                             break
                     _only(_wind_offences(got), "FixBrokenDownBuilding")
-            with _comp(t, "wind_checker_rejects_injections"):
+            # independent: runs the checker on literal readings only; reads no game state
+            with _comp(t, "wind_checker_rejects_injections", independent=True):
                 if _live(t):
                     good = {"clear_ratio": 1.0, "gale_ratio": 1.3, "factor": 1.3, "battery_delta": 50.0,
                             "broken_power": 0.0, "mtb0_broken": False, "seeded_broken": True,
@@ -7123,7 +7171,8 @@ def scene_raid_weight(t):
                 got["scheduled"] = after != got.get("before")
                 _note(t, "incident queue count / journal rows (before, after)", [got.get("before"), after])
                 _only(_raid_offences(got), "queued or fired")
-        with _comp(t, "raid_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "raid_checker_rejects_injections", independent=True):
             if _live(t):
                 w = {}
                 for d in RAID_DEFS:
@@ -7257,7 +7306,8 @@ def scene_hollow(t):
                                    "body-size barrier only); set LSCRUB_HOLLOW_CRAWL_JOB once one ships")
                 got["crawl_seen"] = bool(got.get("crawl_seen"))
                 _only(_hollow_offences(got), "crawl job")
-        with _comp(t, "hollow_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "hollow_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"times": {"bare|Colonist": 300, "hollow|Colonist": 700, "thicket|Colonist": 2400,
                                   "bare|" + HUGE: 300, "hollow|" + HUGE: None, "thicket|" + HUGE: None},
@@ -7399,7 +7449,8 @@ def scene_hoard(t):
                     got["off_taken"] = int(held.get("HeldCount") or 0) > 0 or \
                         _stack_total(t, "Steel", "%d,%d,1,1" % (x + 9, z)) != 3
                     _only(_hoard_offences(got), "hoardEnabled off")
-            with _comp(t, "hoard_checker_rejects_injections"):
+            # independent: runs the checker on literal readings only; reads no game state
+            with _comp(t, "hoard_checker_rejects_injections", independent=True):
                 if _live(t):
                     good = {"near_held": True, "far_kept": True, "bystander_kept": True, "corpse_stays": True,
                             "gear_held": True, "reload_same": True, "off_taken": False, "fall_total": [22, 22],
@@ -7630,12 +7681,14 @@ def scene_wind_plain(t):
                 if not scrub:
                     _unmeasured(t, "RM_LeaningScrub baseWeatherCommonalities unread: %r" % rows.get("RM_LeaningScrub"))
                 _only(_wind_table_offences(scrub, control), "")
-        with _comp(t, "windplain_wind_factors"):
+        # independent: reads the weather defs only
+        with _comp(t, "windplain_wind_factors", independent=True):
             if _live(t):
                 got["factors"] = _wind_rows(t)
                 _note(t, "wind factor/offset", got["factors"])
                 _only(_wind_factor_offences(got["factors"]), "")
-        with _comp(t, "windplain_live_wind"):
+        # independent: locks its own weather and reads the hook; earlier rows only read defs
+        with _comp(t, "windplain_live_wind", independent=True):
             if _live(t):
                 speeds = {}
                 for w in ("RM_ScrubWind", "RM_Stall", "RM_Gale"):
@@ -7650,7 +7703,8 @@ def scene_wind_plain(t):
                     _fail("the settled ordinary wind is calm (%.2f)" % speeds["RM_ScrubWind"])
                 if not speeds["RM_Gale"] > speeds["RM_ScrubWind"]:
                     _fail("the settled Gale (%.2f) does not exceed the wind (%.2f)" % (speeds["RM_Gale"], speeds["RM_ScrubWind"]))
-        with _comp(t, "windplain_heading_geometry"):
+        # independent: reads headings on its own fresh maps; earlier rows change only the home weather
+        with _comp(t, "windplain_heading_geometry", independent=True):
             if _live(t):
                 if len(WIND_TILES) < 2:
                     _unmeasured(t, "name two map-free Scrub tiles on opposite east/west sides of the substellar meridian: "
@@ -7705,7 +7759,8 @@ def scene_wind_plain(t):
                     _fail("leanPlantsEnabled off but plants still face: %s" % txt[:200])
                 if after != before:
                     _fail("turning the plant lean off changed the weather factors: %s -> %s" % (before, after))
-        with _comp(t, "windplain_checker_rejects_injections"):
+        # independent: runs the checkers on literal readings only; reads no game state
+        with _comp(t, "windplain_checker_rejects_injections", independent=True):
             if _live(t):
                 sub = (0.0, 0.0)
                 good = [dict(tile=1, lat=10.0, lon=30.0, map="a"), dict(tile=2, lat=-20.0, lon=-50.0, map="a"),
@@ -7943,7 +7998,8 @@ def scene_lee_reveal(t):
                 if bad and bad[0].startswith("UNMEASURED: "):
                     _unmeasured(t, bad[0])
                 _only(bad, "")
-        with _comp(t, "lee_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "lee_checker_rejects_injections", independent=True):
             if _live(t):
                 def smp(lee, moving, hidden, n=3):
                     return [{"lee": lee, "moving": moving, "still": not moving, "hidden": hidden}] * n
@@ -8151,7 +8207,8 @@ def scene_island_land(t):
                                             size=ISLAND_MAP_SIZE)
                 _note(t, "off map census", {"open": got["off"]["open"], "vine": len(got["off"]["cells"])})
                 _only(_island_offences([], got["off"], got["cfg"]), "islands off")
-        with _comp(t, "island_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "island_checker_rejects_injections", independent=True):
             if _live(t):
                 cfg = {"share": 0.15, "clearance": 10.0, "min_cells": 4, "rooms": ["R"], "thicket": "T"}
 
@@ -8328,7 +8385,8 @@ def scene_ordered_travel(t):
                         r["blocked_in"].append(c)
                 _vanish(t, big)
                 _only(_ordered_offences(r), "strictly blocked body")
-        with _comp(t, "ordered_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "ordered_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"auto_hazard": [], "deliveries": 4, "closed_deliveries": 0, "closed_waiting": True,
                         "trip_reached": True, "trip_back": True, "after_hazard": [], "cancel_hazard": [],
@@ -8463,7 +8521,8 @@ def scene_lure(t):
                       [r["ingest"], r["eaten"], f0, f1])
                 _vanish(t, e)
                 _only(_lure_offences(r), "eating:")
-        with _comp(t, "lure_off_and_young_drop_none", toggle="lureEnabled"):
+        # independent: clears items and replants both stands itself; reads only its own off/young keys
+        with _comp(t, "lure_off_and_young_drop_none", toggle="lureEnabled", independent=True):
             if _live(t):
                 t.bridge_call("jawa/destroy_batch", rects=_rs(_rect(t, PAD_SIZE + 8)), categories="Item")
                 t.bridge_call("jawa/set_plants", ops="%s:%d,%d,1,1" % (LURE, x, z), growth=1.0)    # the mature stand stays
@@ -8477,7 +8536,8 @@ def scene_lure(t):
                 r["young_emitted"] = fruit(yx, z)
                 _note(t, "off / young fruit", [r["off_emitted"], r["young_emitted"]])
                 _only(_lure_offences(r), "off/young:")
-        with _comp(t, "lure_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "lure_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"emitted": 3, "cap": 3, "over_cap": [], "eaten": 1, "ingest": True, "food": (0.05, 0.3),
                         "fed_eaten": 0, "fed_ingest": False, "walled_eaten": 0, "off_emitted": 0, "young_emitted": 0}
@@ -8719,7 +8779,8 @@ def scene_rearing(t):
                     _vanish(t, p)
                 _note(t, "rearing controls (small, young, off reared)", r["ctl"])
                 _only(_rearing_offences(r), "control:")
-        with _comp(t, "rearing_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "rearing_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"want": 5000, "span": 4990, "reared": True, "inspect": True, "saved": (9000, 9000),
                         "settled": (False, False), "stall": (9990, 10000), "gale_reared": True, "alerts": (0, 1),
@@ -8877,7 +8938,8 @@ def scene_quench(t):
                 out(x - 8, z + 8)
                 _note(t, "quench controls (off, out of reach, young burst)", r["ctl"])
                 _only(_quench_offences(r), "control:")
-        with _comp(t, "quench_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "quench_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"burst": (True, 0, 3), "ready": (False, True), "spent": (9000, 9000, True),
                         "recover": (9000, 9000, True, True, True), "ctl": {"off": False, "reach": False, "young": False}}
@@ -9030,7 +9092,8 @@ def scene_proximity_hatch(t):
                 _note(t, "hatch timer (engine running, early eggs left, (eggs, offspring) past due)",
                       [on, r["early_left"], r["timer"]])
                 _only(_hatch_offences(r), "timer:")
-        with _comp(t, "hatch_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "hatch_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"near": (0, 1, 1), "far_left": 1, "infertile_left": 1, "early_left": 1, "timer": (0, 1)}
                 _rejects("proximity_hatch", _hatch_offences, good, {
@@ -9149,7 +9212,8 @@ def scene_pillowmoss(t):
                 _lock_weather(t, "Clear")
                 _note(t, "pillowmoss controls", r["ctl"])
                 _only(_pillow_offences(r), "control: the off", "control: the clear")
-        with _comp(t, "pillowmoss_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "pillowmoss_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"fog": (0.6, 0.0), "edge": 0.0, "dry": 0.0, "removed": (0.6, 0.0),
                         "ctl": {"off": 0.0, "clear": 0.0}}
@@ -9237,7 +9301,8 @@ def scene_ribbon_route(t):
                 r["ordinary"] = (n, bare)
                 _note(t, "ribbon ordinary (samples, bare)", r["ordinary"])
                 _only(_ribbon_offences(r), "route:")
-        with _comp(t, "ribbon_hunt_refuses_bare_gap"):
+        # independent: replants its own canopy and spawns its own hunter and hare
+        with _comp(t, "ribbon_hunt_refuses_bare_gap", independent=True):
             if _live(t):
                 top = canopy(pa, pb)
                 hare = _spawn(t, LURE_EATER, x + 4, z)
@@ -9256,7 +9321,8 @@ def scene_ribbon_route(t):
                 if "readable" not in r:
                     _unmeasured(t, "the broken-canopy hunt did not run")
                 _only(_ribbon_offences(r), "readable:")
-        with _comp(t, "ribbon_connected_hunt_on_canopy"):
+        # independent: replants its own canopy and spawns its own hunter and hare
+        with _comp(t, "ribbon_connected_hunt_on_canopy", independent=True):
             if _live(t):
                 top = canopy(pa, gap, pb)
                 hare = _spawn(t, LURE_EATER, x + 4, z)
@@ -9267,7 +9333,8 @@ def scene_ribbon_route(t):
                     _unmeasured(t, "the hungry ribbonwhip started no PredatorHunt in %d ticks" % (250 * RIBBON_POLLS))
                 r["hunt"] = (hunt, bare)
                 _only(_ribbon_offences(r), "hunt:")
-        with _comp(t, "ribbon_concealment_preserved", toggle="rippleEnabled"):
+        # independent: own canopy and own pawns; reads only their concealment
+        with _comp(t, "ribbon_concealment_preserved", toggle="rippleEnabled", independent=True):
             if _live(t):
                 canopy(pa)
                 on = _spawn(t, RIBBON, x - 8, z)
@@ -9300,7 +9367,8 @@ def scene_ribbon_route(t):
                 r["sway"] = (most, fled)
                 _vanish(t, rw, w)
                 _only(_ribbon_offences(r), "sway:")
-        with _comp(t, "ribbon_checker_rejects_injections"):
+        # independent: runs the checker on literal readings only; reads no game state
+        with _comp(t, "ribbon_checker_rejects_injections", independent=True):
             if _live(t):
                 good = {"ordinary": (16, 0), "gap": (0, False), "hunt": (True, 0), "readable": True,
                         "hidden": (True, False), "sway": (1, False)}

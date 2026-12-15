@@ -240,6 +240,10 @@ def _activate(session, members, state):
             raise RangeFault(f"cover: hostile census differs from the staged crossers: expected {hostile_ids}, got {pawns}")
 
 
+SPLIT_READ = ("member by member: dense.collect_all keeps one member's fault its own (selftest_ignition_scenes.py "
+              "test_p3_a_member_that_raises_is_its_own); only a fault of the shared clock or settings loses every bar")
+
+
 def play_members(session, members, state, advance=None):
     def collect(member, member_session, reader):
         part = state[member_session.tag]

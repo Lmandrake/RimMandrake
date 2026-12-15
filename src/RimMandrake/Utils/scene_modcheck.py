@@ -390,6 +390,23 @@ def bar_reading(runs):
     return {"value": value, "evidence": evidence}
 
 
+def split_runs(split, deciders, out):
+    """A range scene read run by run (split_read.Split): a run whose read raised gets one UNMEASURED component naming
+    the error, so only the bars it decides go unread; each such bar's evidence carries `read_error` (scene_range
+    records it as a fault) and every reading of a run after the error names it (`read_after_error`). -> out."""
+    for bar, reading in out.items():
+        for run in deciders.get(bar, ()):
+            error = split.error(run)
+            if error and isinstance(reading.get("evidence"), dict):
+                reading["evidence"].setdefault("read_error", error)
+    return split.mark(out, {bar: deciders.get(bar, ()) for bar in out})
+
+
+def error_components(error):
+    """The components of a run whose read raised: one UNMEASURED row that names the error (never a FAIL)."""
+    return [dict(name="(read error)", verdict="UNMEASURED", detail="UNMEASURED: the run's read raised %s" % error["why"])]
+
+
 def pack(sizes):
     """Square sub-bays of the given sides in rows, in order. -> ([(dx, dz, side)], (width, height))."""
     total = sum(s * s for s in sizes)

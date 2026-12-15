@@ -31,6 +31,7 @@ for _p in (str(HERE), str(ROOT / "src" / "RimMandrake" / "Utils")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import scene_modcheck as M  # noqa: E402
+import split_read as SR  # noqa: E402
 import live_direct_sun_scenes as S  # noqa: E402
 
 SCENES = {
@@ -44,6 +45,7 @@ SCENES = {
     "ds_settings_switches": ("sc_settings_each_off",),
     "ds_drawn_shade": ("sc_drawn_shade",),
 }
+SPLIT_READ = "run by run: each run makes its own map, so a run that raises loses only the bars it decides"
 BAY = 5             # the token square of a scene that stages nothing in the range
 PLANT_ENV = "DIRECTSUN_PLANT"
 
@@ -119,18 +121,24 @@ def read(session, staged):
     home = M.home_map(session)
     loaded = M.loaded_maps(session)
     keep = {m.get("mapId") for m in loaded}
-    for run in SCENES[name]:
+    split = SR.Split()
+
+    def one(run):
         row = staged["runs"][run]
         S.KEEP_TILES = {m.get("tile") for m in M.loaded_maps(session) if m.get("tile") is not None}
         try:
             with _planted(session, row["anchor"], planted.get(run, ())):
-                out = M.read_chain(S, session, row, live=True)
+                return M.read_chain(S, session, row, live=True)["components"]
         finally:
             S.KEEP_TILES = set()
-        results[run] = out["components"]
+
+    for run in SCENES[name]:
+        components = split.run(run, one, run)       # not fresh: a raised run may leave a settings row off
+        results[run] = components if components is not None else M.error_components(split.error(run))
         M.go_home(session, home, keep)
     deciders = bar_runs()
     out = {bar: M.bar_reading({r: results[r] for r in deciders[bar] if r in results}) for bar in bars(name)}
+    M.split_runs(split, deciders, out)
     for bar, reading in out.items():
         hit = {r: planted[r] for r in deciders[bar] if r in planted and r in results}
         if hit and isinstance(reading.get("evidence"), dict):

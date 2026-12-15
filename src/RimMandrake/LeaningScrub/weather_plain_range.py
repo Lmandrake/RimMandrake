@@ -407,16 +407,23 @@ def _scent(p,staged):
     return judge(bad,dict(arms=arms),len(arms))
 
 
-def read(session,staged):
+def read(session,staged,split=None):
+    """split (split_read.Split): each weather group is one step; a group that raises loses only its own bars, and each
+    later group's readings name the error (the groups share the map and its weather)."""
     import validation as V
+    import split_read as SR
     from check_vaporator import characterize
-    p=Port(session);out={}
-    def collect(group,bars,fn):
+    split=split or SR.Split()
+    p=Port(session);out={};steps={}
+    def collect(group,bars,fn,phased=True):
         from saved_phase_runtime import phase
-        try:
-            with phase(session,'weather.'+group):r=fn()
-        except Unmeasured as ex:r=reading('UNMEASURED',dict(why=str(ex),worst=None,limit=0,cases=0))
-        for bar in bars:out[bar]=r
+        def step():
+            try:
+                with phase(session,'weather.'+group) if phased else contextlib.nullcontext():return fn()
+            except Unmeasured as ex:return reading('UNMEASURED',dict(why=str(ex),worst=None,limit=0,cases=0))
+        r=split.run('weather.'+group,step)
+        for bar in bars:
+            out[bar]=r if r is not None else split.unread(bar,'weather.'+group);steps[bar]='weather.'+group
     def calendar():
         defs=_defs(p,['BiomeDef/RM_LeaningScrub','BiomeDef/'+V.WIND_CONTROL_BIOME],'baseWeatherCommonalities',True)
         scrub=V._weather_table(defs['RM_LeaningScrub']);control=V._weather_table(defs[V.WIND_CONTROL_BIOME])
@@ -436,19 +443,20 @@ def read(session,staged):
         collect('exposure',('gale_exposure',),lambda:_exposure(p,staged,V))
         collect('calendar',('weather_calendar',),calendar)
         collect('geometry',('lean_heading','plant_lean','wind_plain'),lambda:_geometry_read(p,staged,V))
-        weather_faces=out['weather_calendar']['evidence'].get('weather_face_faults',[])
+        weather_faces=out['weather_calendar']['evidence'].get('weather_face_faults') or []
         if weather_faces:
             out['wind_plain']=judge(weather_faces,dict(calendar=out['weather_calendar']['evidence'],geometry=out['wind_plain']['evidence']),len(weather_faces))
         collect('gale',('gale_dust','gale_drawing'),lambda:_gale(p,staged,V))
         collect('raid',('gale_raid_weight','raid_weight'),lambda:_raid(p,V))
         collect('scent',('upwind_scent','scent'),lambda:_scent(p,staged))
         packet=getattr(session,'weather_audio_evidence',None) or os.environ.get('LSCRUB_WIND_AUDIO_EVIDENCE')
-        from saved_phase_runtime import phase
-        with phase(session,'weather.audio'):out['wind_audio']=out['wind_sound']=audio(packet)
-        characterization=characterize(p.call)
-        out['wind_vaporator']=reading(characterization['outcome'],characterization)
+        collect('audio',('wind_audio','wind_sound'),lambda:audio(packet))
+        def vaporator():
+            characterization=characterize(p.call)
+            return reading(characterization['outcome'],characterization)
+        collect('vaporator',('wind_vaporator',),vaporator,phased=False)      # no declared phase group, as before
         for result in out.values():result['evidence']['phase_clock']=list(p.phases)
-        return out
+        return split.mark(out,steps)
     finally:
         p.call('jawa/set_current_map',mapId=staged['map'])
         p.call('jawa/weather_set',weather='Clear',lockWeather=False)

@@ -37,12 +37,16 @@ def stage(session,bay):
     return dict(name=bay['name'],rect=list(bay['rect']),map=initial['map'],parts=parts,bay_pawns=pawns,aux_rects=aux,range_maps=maps)
 
 
-def read(session,staged):
+def read(session,staged,split=None):
+    """Each part reads from the composite save loaded back (fresh), so a part that raises loses only its own bars."""
+    import split_read as SR
+    split=split or SR.Split()
     p=Port(session,staged['rect']);name='ls_home_composite_'+str(staged['map']);p.save(name);out={}
     try:
         for key,module in MODULES.items():
             p.reload(name)
-            reading=module.read(session,staged['parts'][key])
+            reading=split.run('home.'+key,module.read,session,staged['parts'][key],fresh=True)
+            if reading is None:reading={bar:split.unread(bar,'home.'+key) for bar in bars(module)}
             G.need(not(set(reading)&set(out)),'two primary readers claimed the same home bar')
             out.update(reading)
     finally:p.reload(name)

@@ -25,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "src" / "RimMandrake" / "Utils"))
 import scene_modcheck as M  # noqa: E402
+import split_read as SR  # noqa: E402
 
 # LibraryDriver loads scene files by path. Other mods also have a validation.py.
 _VALIDATION = importlib.util.spec_from_file_location("wm_validation", HERE / "validation.py")
@@ -47,6 +48,7 @@ SCENES = {
 # write against its sub-bay (test_every_staged_write_lies_in_its_sub_bay).
 RUN_SIDE = {"sc_no_handouts": 92, "sc_every_machine_onboarded": 104, "sc_cell_and_emanator": 92}
 DEFAULT_SIDE = 68
+SPLIT_READ = "run by run: a run that raises loses only the bars it decides; later runs name the error"
 NO_BAY = 5          # a run that places nothing in the range keeps a token sub-bay for its anchor
 FOREIGN_START = {"sc_whole_journey": V.WHOLE_START_SAVE, "sc_whole_second_order": V.WHOLE_START_SAVE,
                  "sc_old_save": V.OLD_SAVE_NAME}
@@ -180,27 +182,34 @@ def read(session, staged):
     results, closed = {}, {}
     home = M.home_map(session)
     keep = {m.get("mapId") for m in M.loaded_maps(session)}
-    for run in SCENES[name]:
-        row = staged["runs"][run]
-        if run in OTHER_LIST:
-            continue
+    split = SR.Split()
+
+    def one(run, row):
         for pid in row.get("cast") or ():
             session._look("jawa/stop_job", pawnId=pid, mode="stopall")
         if run in OFF_RANGE:
             M.go_away(session, home)
         with _lines_off(session, row["anchor"], run in LINES_OFF):
-            out = M.read_chain(V, session, row, live=run in LIVE_START,
-                               confine_to=None if run in LIVE_START else row.get("rect"))
-        results[run] = out["components"]
-        if out.get("windows_closed"):
+            return M.read_chain(V, session, row, live=run in LIVE_START,
+                                confine_to=None if run in LIVE_START else row.get("rect"))
+
+    for run in SCENES[name]:
+        row = staged["runs"][run]
+        if run in OTHER_LIST:
+            continue
+        out = split.run(run, one, run, row)        # not fresh: the runs share the range map
+        results[run] = out["components"] if out is not None else M.error_components(split.error(run))
+        if out is not None and out.get("windows_closed"):
             closed[run] = out["windows_closed"]
         # A foreign-start run loads its own save at its start; the scene's restore puts the range back after the scene.
-        if run not in FOREIGN_START and (out["maps_made"] or run in OFF_RANGE):
+        # A run that raised may have made a map or left the range: it goes home too.
+        if run not in FOREIGN_START and (out is None or out["maps_made"] or run in OFF_RANGE):
             M.go_home(session, home, keep)
         if row.get("rect") and run not in FOREIGN_START:
             _pin(session, row["rect"])
     deciders = bar_runs()
     out = {bar: M.bar_reading({r: results[r] for r in deciders[bar] if r in results}) for bar in bars(name)}
+    M.split_runs(split, deciders, out)
     for bar, reading in out.items():
         elsewhere = [r for r in deciders[bar] if r in OTHER_LIST and r in SCENES[name]]
         if elsewhere and isinstance(reading["evidence"], dict):

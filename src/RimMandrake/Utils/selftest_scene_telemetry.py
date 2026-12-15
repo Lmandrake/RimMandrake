@@ -400,7 +400,8 @@ def _sibling(rel, name):
     r = subprocess.run([sys.executable, os.path.join(REPO, rel), "--only", name], capture_output=True, text=True,
                        timeout=SIBLING_S)
     lines = r.stdout.splitlines()
-    if rel.endswith("/selftest_suite_independent_rows.py"):
+    if rel.endswith(("/selftest_suite_independent_rows.py", "/selftest_split_read.py",
+                     "/selftest_pyrelands_comp_independent.py")):
         # The suite prints the selected name, then one indented result per check.
         passed = any(line == name and following.startswith("  ok   ") for line, following in zip(lines, lines[1:]))
     else:
@@ -430,6 +431,42 @@ def t_an_independent_row_is_scored_after_a_failed_row():
 
 def t_an_independent_row_stays_unmeasured_after_a_harness_fault():
     _sibling("src/RimMandrake/Utils/modcheck/selftest_suite_independent_rows.py", "t_an_independent_row_stays_unmeasured_after_a_harness_fault")
+
+
+def t_a_forwarding_wrapper_counts_and_a_kept_flag_does_not():
+    _sibling("src/RimMandrake/Utils/selftest_split_read.py", "t_a_forwarding_wrapper_counts_and_a_kept_flag_does_not")
+
+
+def t_an_independent_row_after_a_fail_gets_its_pre_row_work():
+    _sibling("src/RimMandrake/Pyrelands/selftest_pyrelands_comp_independent.py", "t_an_independent_row_after_a_fail_gets_its_pre_row_work")
+
+
+def t_a_death_stops_independent_rows():
+    _sibling("src/RimMandrake/Pyrelands/selftest_pyrelands_comp_independent.py", "t_a_death_stops_independent_rows")
+
+
+def t_a_step_that_raises_is_its_own():
+    _sibling("src/RimMandrake/Utils/selftest_split_read.py", "t_a_step_that_raises_is_its_own")
+
+
+def t_a_poisoning_fault_still_stops():
+    _sibling("src/RimMandrake/Utils/selftest_split_read.py", "t_a_poisoning_fault_still_stops")
+
+
+def t_an_unread_bar_carries_its_error():
+    _sibling("src/RimMandrake/Utils/selftest_split_read.py", "t_an_unread_bar_carries_its_error")
+
+
+def t_a_step_error_is_a_rehearsal_fault():
+    _sibling("src/RimMandrake/Utils/selftest_split_read.py", "t_a_step_error_is_a_rehearsal_fault")
+
+
+def t_each_split_reader_loses_only_the_raised_steps_bars():
+    _sibling("src/RimMandrake/Utils/selftest_split_read.py", "t_each_split_reader_loses_only_the_raised_steps_bars")
+
+
+def t_the_census_reads_split_declarations():
+    _sibling("src/RimMandrake/Utils/selftest_split_read.py", "t_the_census_reads_split_declarations")
 
 
 def t_the_live_packet_carries_the_telemetry_record():
@@ -473,6 +510,15 @@ def main(argv=None):
              t_a_full_pass_after_faults_needs_a_probe,
              t_an_independent_row_is_scored_after_a_failed_row,
              t_an_independent_row_stays_unmeasured_after_a_harness_fault,
+             t_a_forwarding_wrapper_counts_and_a_kept_flag_does_not,
+             t_an_independent_row_after_a_fail_gets_its_pre_row_work,
+             t_a_death_stops_independent_rows,
+             t_a_step_that_raises_is_its_own,
+             t_a_poisoning_fault_still_stops,
+             t_an_unread_bar_carries_its_error,
+             t_a_step_error_is_a_rehearsal_fault,
+             t_each_split_reader_loses_only_the_raised_steps_bars,
+             t_the_census_reads_split_declarations,
              t_the_live_packet_carries_the_telemetry_record,
              t_a_live_refusal_names_its_fault_source,
              t_a_mod_fault_against_a_test_fault_reading_names_the_fact,

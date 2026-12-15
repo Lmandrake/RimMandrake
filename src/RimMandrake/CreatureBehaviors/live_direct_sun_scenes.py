@@ -989,7 +989,8 @@ if Suite is not None:
         with t.component("start_small_list_and_fixed_sun"):
             t._record("running packages", assert_small_list(s))
         st = None
-        with t.component("cover_high_sun"):
+        # independent: stage_cover stages its own fresh map; reads nothing the start row made
+        with t.component("cover_high_sun", independent=True):
             st = cover_one_tile(t, s, E_HIGH, "high sun")
         with t.component("foil_parasol_row_off"):
             need(st is not None, "the high-sun cover fixture was not available")
@@ -1178,7 +1179,8 @@ if Suite is not None:
             wrong = [n for n in names if str(vals.get(n)).lower() != ("false" if n in OFF_AS_SHIPPED else "true")]
             t._record("rows at start", vals)
             need(not wrong, "rows not at their shipped default at the start: %s" % wrong)
-        with t.component("off_as_shipped_decoy_and_haze"):
+        # independent: restores the decoy row and god mode before it fails; reads no earlier row's state
+        with t.component("off_as_shipped_decoy_and_haze", independent=True):
             # the decoy and the smoke haze read off as shipped (start_defaults) and the tarp is not in the build menu;
             # god mode shows every designator whatever the research, so only the row hides it (Designator_Build.Visible)
             call(s, "rimworld/set_god_mode", enabled=True)
@@ -1195,7 +1197,8 @@ if Suite is not None:
             need(row_on.get("drawn"), "the foil: with the decoy row on the tarp is not in the build menu either (god mode %s)"
                  % on.get("godMode"))
         camp = None
-        with t.component("stage_camp"):
+        # independent: stage_camp builds its own map from scratch
+        with t.component("stage_camp", independent=True):
             camp = stage_camp(s)
             before, ev = parts(s, camp)
             t._record("camp E %.1f band probe %s parts %s" % (camp["E"], camp["band"], before), ev)
@@ -1493,7 +1496,8 @@ if Suite is not None:
             # scenes.json: "a run with no dash on a hot-sun map is COULD NOT LOOK, never PASS"
             need(got["dashed"], "no dash in %d ticks under a hot sun (COULD NOT LOOK: the %s herd never left its patch: "
                  "%s)" % (WATCH_TICKS, kind, json.dumps(got.get("seen"))))
-        with t.component("forest_herd_dashes"):
+        # independent: stages its own TemperateForest map and herd
+        with t.component("forest_herd_dashes", independent=True):
             map_at(s, E_HIGH, "TemperateForest")
             looked(A.hold_sky_clear, s, "forest herd")
             assert_fixed_sun(s, E_HIGH)
@@ -1959,7 +1963,8 @@ if Suite is not None:
         with t.component("start_small_list"):
             t._record("packages", assert_small_list(s))
         for tag, band, biome in (("hot_high", E_HIGH, "Desert"), ("low", E_LOW, "Desert"), ("cold", E_MID, "IceSheet")):
-            with t.component("sun_offset_%s" % tag):
+            # independent: each height stages its own map, sets no rows, and resets the weather before it fails
+            with t.component("sun_offset_%s" % tag, independent=True):
                 # the hot map's air stays under vanilla's safe line (comfortable max 26 + 10 = 36 C), so only the sun can
                 # strike: on a 29 C tile the roofed colonist felt 36.4 C of air and took Heatstroke itself (visit 1)
                 # the cold map is an IceSheet painted on a mid-sun tile; the tile keeps its own air (29.8 C, visit 1), so
@@ -2054,7 +2059,8 @@ if Suite is not None:
         with t.component("start_small_list"):
             assert_small_list(s)
         for tag, band in (("high", E_MID), ("low", E_LOW)):
-            with t.component("lees_%s" % tag):
+            # independent: each height stages its own map and reads no earlier height's runs
+            with t.component("lees_%s" % tag, independent=True):
                 map_at(s, band, "Desert")
                 looked(A.hold_sky_clear, s, "lees_" + tag)
                 e, sdir = assert_fixed_sun(s, band)
@@ -2177,7 +2183,8 @@ if Suite is not None:
         with t.component("start_small_list"):
             assert_small_list(s)
         for tag, band in (("mid", E_MID), ("low", E_LOW)):
-            with t.component("drawn_shade_%s" % tag):
+            # independent: each height stages its own map; the foils read st, not this row
+            with t.component("drawn_shade_%s" % tag, independent=True):
                 map_at(s, band, "Desert")
                 looked(A.hold_sky_clear, s, "drawn_" + tag)
                 e, sdir = assert_fixed_sun(s, band)
@@ -2340,7 +2347,8 @@ if Suite is not None:
         with t.component("start_small_list"):
             assert_small_list(s)
         for tag, band in (("mid", E_MID), ("low", E_BAND_LOW)):
-            with t.component("mountain_bands_%s" % tag):
+            # independent: each band stages its own massif and ridge
+            with t.component("mountain_bands_%s" % tag, independent=True):
                 st = stage_massif_and_ridge(s, band)
                 m_len, m_pts, m_rows = band_run(s, st["m_edge"], st["dir"], "%s: massif" % tag)
                 r_len, _, _ = band_run(s, st["r_edge"], st["dir"], "%s: ridge" % tag)
@@ -2459,7 +2467,8 @@ if Suite is not None:
         # the low fixture stands last: each fixture's map replaces the one before, and the foil reads the low one's band
         # (staged before the pinned one, its cells were read on the pinned map: DirectSun rehearsal on Steve1 2026-12-12)
         for tag, band, biome in (("mid", E_MID, "Desert"), ("pinned", (35.0, 55.0), "RM_LongShade"), ("low", E_LOW, "Desert")):
-            with t.component("drawn_band_%s" % tag):
+            # independent: each height stages its own band; reads no earlier drawn_lens
+            with t.component("drawn_band_%s" % tag, independent=True):
                 st = stage_massif_and_ridge(s, band, biome=biome)
                 call(s, "rimworld/jump_camera_to_cell", x=st["m_edge"][0], z=st["m_edge"][1])
                 cam = call(s, "rimworld/get_camera_state")
@@ -2514,7 +2523,8 @@ if Suite is not None:
         with t.component("start_small_list"):
             assert_small_list(s)
         for tag, band in (("low", E_LOW), ("high", E_HIGH)):
-            with t.component("crops_%s" % tag):
+            # independent: each height sows its own crops; does not read last_crops
+            with t.component("crops_%s" % tag, independent=True):
                 st = stage_massif_and_ridge(s, band, min_air=GROW_AIR)
                 m_len, m_pts, _ = lee_run(s, st["m_edge"], st["dir"], limit=40, cause_substr="mountain")
                 # the mountain rises from an edge of height about one (RM_MountainShade.HeightAt), so under the high sun
@@ -2829,7 +2839,8 @@ if Suite is not None:
         with t.component("start_small_list"):
             assert_small_list(s)
         for tag, biome in (("desert", "Desert"), ("forest", "TemperateForest")):
-            with t.component("glare_%s" % tag):
+            # independent: each height stages its own sand; does not read last
+            with t.component("glare_%s" % tag, independent=True):
                 map_at(s, E_LEE, biome)
                 looked(A.hold_sky_clear, s, "glare_" + tag)
                 e, sdir = assert_fixed_sun(s, E_LEE)
@@ -3108,7 +3119,8 @@ if Suite is not None:
         with t.component("camp_upper_hot"):
             # a second tile, not the mid one's: under a high sun the massif's band is too short for the camp
             run_camp_again("upper_hot", E_UPPER, "Desert", second_order=False, herd="hot")
-        with t.component("camp_cold_tile"):
+        # independent: run_camp_once stages its own IceSheet tile; no avoid list, no set_rows
+        with t.component("camp_cold_tile", independent=True):
             run_camp_once("cold", E_MID, "IceSheet", second_order=False, herd="cold")
         with t.component("foil_second_build_order"):
             need("map" in first_low, "first run missing")

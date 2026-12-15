@@ -391,8 +391,15 @@ def _venom_clear_bystanders(t, ids):
 @contextlib.contextmanager
 def _comp(t, name, **kw):
     """t.component() plus the `_unmeasured` fix-up: the verdict stays UNMEASURED, its detail
-    names the real reason, and the chain is not poisoned for an independent next component."""
-    before = t.upstream_failed
+    names the real reason, and the chain is not poisoned for an independent next component.
+
+    independent=True after an earlier row's valid FAIL (the suite's latch_kind "fail"): the suite runs the row, so the
+    row's own pre-row work (vitals, food top-up, heat guard) and post-row checks run as for any free row, and nothing the
+    row does lowers the chain's latch (selftest_pyrelands_comp_independent.py)."""
+    lifted = bool(kw.get("independent")) and t.upstream_failed and getattr(t, "latch_kind", None) == "fail"
+    before = t.upstream_failed and not lifted
+    if lifted:
+        t.upstream_failed = False       # the pre-row reads of a free row; the suite lifts its own latch at t.component
     t._why = None
     _r6_log_calls(t)
     _on_site(t)
@@ -402,6 +409,8 @@ def _comp(t, name, **kw):
     _GEN["row"] = name
     if _heat_guarded(t):
         _heat_guard(t, "row start")
+    if lifted:
+        t.upstream_failed = True        # back on, so the suite lifts it for this row and puts it back at the row's end
     try:
         with t.component(name, **kw) as tt:
             yield tt
@@ -428,12 +437,18 @@ def _comp(t, name, **kw):
             c.detail = "UNMEASURED: RESTART (damage to the test, not a verdict): " + "; ".join(damage)
             _GEN.setdefault("restart", []).append(name)
             # a dead colonist ends the chain (reload the fixture); anything else leaves the next row free to run
-            t.upstream_failed = any("died" in d for d in damage)
+            if any("died" in d for d in damage):
+                # not a valid FAIL: no independent row (suite) and no _independent(t) may run on the dead colony
+                t.upstream_failed, t.latch_kind, t.latched_by = True, "unknown", name
+                t.upstream_reason = c.detail
+            elif not lifted:
+                t.upstream_failed = False
             restarted = True
     why = getattr(t, "_why", None)
     if why and not before and not restarted:
         t.components[-1].detail = "UNMEASURED: %s" % why
-        t.upstream_failed = False
+        if not lifted:                  # a lifted row never lowers the earlier FAIL's latch
+            t.upstream_failed = False
     t._why = None
     if t.session is not None:   # progress line (the driver prints only at the very end)
         c = t.components[-1]
@@ -1386,10 +1401,12 @@ def _wildlife_shielded(fn):
 def _independent(t):
     """Start a component that reads its own state, so an earlier component's FAIL or UNMEASURED does
     not turn it UNMEASURED. The environment still ends the chain: a surprise abort, or a map the runner
-    could not make bland (it sets upstream_failed before the chain starts)."""
+    could not make bland (it sets upstream_failed before the chain starts), and a colonist that died in a row (its
+    RESTART): the fixture must be reloaded."""
     last = t.components[-1] if t.components else None
     bland = t.watch is None or getattr(t.watch, "bland", True)
-    if last is not None and last.surprises is None and bland:
+    died = getattr(t, "latch_kind", None) == "unknown" and getattr(t, "latched_by", None) in (_GEN.get("restart") or ())
+    if last is not None and last.surprises is None and bland and not died:     # a colonist died: reload the fixture
         t.upstream_failed = False
         t.upstream_reason = "upstream failed -- this chain's state is meaningless"
 
@@ -1781,7 +1798,8 @@ def opening_front(t):
                 _unmeasured(t, why if kv else "%s: %r" % (why, r))
             if verdict == "FAIL":
                 _fail(why)
-    with _comp(t, "opening_front", shows=[]):
+    # independent: re-arms and lights its own front; the old-save row only reads the probe and changes nothing
+    with _comp(t, "opening_front", shows=[], independent=True):
         _set(t, {"fireClockEnabled": True})
         _extinguish(t)
         if t.session is not None:
@@ -3785,7 +3803,8 @@ def ullai_and_giant(t):
             _fail("art facings missing: %r" % missing)
         # no capture: an XML read has no subject on the map, and this row claims no bar a judge reads
     _independent(t)
-    with _comp(t, "giant_furnace_beast", toggle="furnaceBeastGiant"):
+    # independent: reads the fauna XML and live defs; the row before it only read XML and changed nothing
+    with _comp(t, "giant_furnace_beast", toggle="furnaceBeastGiant", independent=True):
         root = ET.parse(os.path.join(here, "Defs", "ThingDefs_Races", "RM_PyrelandsFauna.xml")).getroot()
         fb = [d for d in root.findall("ThingDef") if d.findtext("defName") == "RM_FurnaceBeast"]
         if not fb or fb[0].findtext("race/baseBodySize") != "9":
@@ -3796,7 +3815,8 @@ def ullai_and_giant(t):
         # no capture: no furnace-beast stands on the map in this row (visit 2: its frame showed none); the giant's look
         # is sc_furnace_giant's, which spawns one
     _independent(t)
-    with _comp(t, "herd_follows_two_day_old_burn"):
+    # independent: herd_follows_drive stages its own burns, history and herd; the rows before it only read defs
+    with _comp(t, "herd_follows_two_day_old_burn", independent=True):
         herd_follows_drive(t)
 
 
@@ -3871,7 +3891,8 @@ def gpt_hunt_plausible(t):
     # FireTickMayRoll), so the live row asks the DEPLOYED build those calls over the whole input range; the inputs carry no
     # biome, so a temperate forest's Soil answers as the Pyrelands' does. The no-cases (paved, water, ice; the switches off;
     # a burning pawn) are the control that the instrument can see a no. A deleted type that still answers is a stale build.
-    with _comp(t, "fire_ecology_by_ground_not_biome", beyond_toggle=True):
+    # independent: pure kernel calls over a fixed input range; reads nothing an earlier row made
+    with _comp(t, "fire_ecology_by_ground_not_biome", beyond_toggle=True, independent=True):
         rows, wrong, blind = fire_ground_cases(lambda m, a: t.bridge_call(
             "jawa/static_call", type="RimMandrake.Pyrelands.RM_FireEcoKernel", method=m, args=a))
         _note(t, "fire ecology ground cases", {"cases": len(rows), "wrong": len(wrong), "limit": 0,
@@ -3893,7 +3914,8 @@ def gpt_hunt_plausible(t):
     # canTargetLocations=false, so the sprayer's Verb_Shoot must set both (fixed 2026-10-15, the incendiary launcher's
     # shape). Read from the def; the live confirm is draft a colonist holding RM_FE_FirefoamSprayer and target a
     # free-standing fire and an empty cell.
-    with _comp(t, "firefoam_can_aim_at_fire", beyond_toggle=True):
+    # independent: reads the sprayer XML; ProofAim stages its own colonist and targets
+    with _comp(t, "firefoam_can_aim_at_fire", beyond_toggle=True, independent=True):
         import xml.etree.ElementTree as ET
         root = ET.parse(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Defs", "ThingDefs_Sprayer",
                                      "FirefoamSprayer.xml")).getroot()
@@ -3923,7 +3945,8 @@ def gpt_hunt_plausible(t):
     _independent(t)
 
     # SAND_SHOVEL_DIAGNOSE_DIGS_UNDER_WALLS: designate, build a wall on the cell, ask the work giver (ProofShovelUnderWall).
-    with _comp(t, "shovel_refuses_under_wall", toggle="sandShovelEnabled"):
+    # independent: ProofShovelUnderWall stages its own designation and wall; reads nothing an earlier row made
+    with _comp(t, "shovel_refuses_under_wall", toggle="sandShovelEnabled", independent=True):
         r = t.bridge_call("jawa/static_call", type="RimMandrake.Pyrelands.RM_TerrainDigProof", method="ProofShovelUnderWall")
         text = str((r or {}).get("result", "")) if isinstance(r, dict) else ""
         _note(t, "ProofShovelUnderWall", text or r)
@@ -3939,7 +3962,8 @@ def gpt_hunt_plausible(t):
     _independent(t)
 
     # ALLOWLIST_DIAGNOSE_BARE_MIXED_PATCHES: ProofMixedPatch stages a mixed grid on this map and reads the real candidate method and spawner.
-    with _comp(t, "allowlist_mixed_patch_keeps_grass", beyond_toggle=True):
+    # independent: ProofMixedPatch stages its own mixed grid; reads nothing an earlier row made
+    with _comp(t, "allowlist_mixed_patch_keeps_grass", beyond_toggle=True, independent=True):
         r = t.bridge_call("jawa/static_call", type="RimMandrake.Pyrelands.RM_WildPlantAllowlistProof", method="ProofMixedPatch")
         text = str((r or {}).get("result", "")) if isinstance(r, dict) else ""
         _note(t, "ProofMixedPatch", text or r)
@@ -4424,7 +4448,8 @@ def flamefang_venom(t):
                 _fail(why)
     _independent(t)
     cid2 = None
-    with _comp(t, "plain_bite_carries_no_venom"):
+    # independent: its own colonist and biter at x+6; _bite_until kills every earlier biter before an earlier row asserts
+    with _comp(t, "plain_bite_carries_no_venom", independent=True):
         cid2 = _spawn_colonist(t, x + 6, z)
         born = _hediff_defs(_pawn_row(t, cid2, health=True))
         row = _bite_until(t, cid2, PLAIN_BITER, x + 6, z, clear_wounds=True)
@@ -4512,7 +4537,8 @@ def rite_hook_alone(t):
             if rite:
                 _fail("the log holds rite-hook lines on a list without the Tribes: %r" % rite[:3])
     _independent(t)
-    with _comp(t, "rite_hook_offered_each_beat", toggle="fireClockEnabled"):
+    # independent: its own listener counts offers over its own two forced beats (a delta); row 1 changes no switch
+    with _comp(t, "rite_hook_offered_each_beat", toggle="fireClockEnabled", independent=True):
         att = t.bridge_call("jawa/static_call", type=RITE_HOOK, method="AttachTestListener")
         try:
             before = str((att or {}).get("result", ""))
@@ -4824,7 +4850,8 @@ def firefoam_sprayer(t):
                       if timeline else "no samples, last %r" % last)
         _extinguish(t)
     _independent(t)
-    with _comp(t, "without_sprayer_fire_stops_or_burns"):
+    # independent: re-clears the pad (+5 margin, fire included), stages its own burn, fruit and colonist
+    with _comp(t, "without_sprayer_fire_stops_or_burns", independent=True):
         gap = os.environ.get(PLANT_RING_GAP_ENV) == "1"
         if gap:
             _note(t, "PLANTED FAULT", "%s=1: the control's ring is open on the west, the colonist's side: that edge's fuel is cut and it is never lit"
@@ -5404,7 +5431,8 @@ def foreign_arrivals(t):
             if any(dry.values()):
                 _fail("disallowed incidents can fire on the site: %r" % sorted(k for k, v in dry.items() if v))
     _independent(t)
-    with _comp(t, "native_herds_only_roster"):
+    # independent: counts only the species its own incidents bring (pre/post delta); row 1 only dry-runs
+    with _comp(t, "native_herds_only_roster", independent=True):
         got = {}
         for inc in TEN_NATIVE:
             pre = _ten_wild_kinds(t)
@@ -5423,7 +5451,8 @@ def foreign_arrivals(t):
             if stray:
                 _fail("native incidents brought species outside ANIMAL_MANIFEST: %r" % stray)
     _independent(t)
-    with _comp(t, "vanilla_control_can_fire"):
+    # independent: dry runs on its own vanilla control map; reads nothing an earlier row made
+    with _comp(t, "vanilla_control_can_fire", independent=True):
         ctl = _ten_control_map(t, "AridShrubland")
         try:
             dry = _ten_foreign_arrivals_dry_runs(t, _ten_foreign_arrivals_disallowed())
@@ -5487,7 +5516,8 @@ def fire_sense(t):
             if on is not True:
                 _fail("PyrelandsMechanicsGate.get_On reads %r on the site" % on)
     _independent(t)
-    with _comp(t, "fire_sense_steps_away"):
+    # independent: its own colonist, fire and weather lock; the gate row before it only reads
+    with _comp(t, "fire_sense_steps_away", independent=True):
         t.bridge_call("jawa/weather_set", weather="Clear", lockWeather=True)
         plot = (x - 1, z - 1, 3, 3)
         p = _spawn_colonist(t, x + 2, z)
@@ -5532,7 +5562,8 @@ def fire_sense(t):
             if "BeatFire" in seq and seq.index("BeatFire") < seq.index("Ingest"):
                 _fail("H beat fire (BeatFire) before eating (Ingest) while urgently hungry: %r" % seq)
     _independent(t)
-    with _comp(t, "fire_sense_gate_off_control"):
+    # independent: its own colonist, fire and switch (restored in finally); the row before restores in finally too
+    with _comp(t, "fire_sense_gate_off_control", independent=True):
         # Pyrelands 0.3.0 handed fire sense to Ignition: RM_IgnitionSettings.fireSenseEnabled is the switch that stops
         # RM_IgnitionStepAwayFromFire (PyrelandsMechanicsGate no longer gates Ignition's fire sense).
         _set_ignition(t, {"fireSenseEnabled": False})
@@ -5553,7 +5584,8 @@ def fire_sense(t):
             if TEN_STEP_JOB in seq:
                 _fail("with RM_IgnitionSettings.fireSenseEnabled off P still took %s: %r" % (TEN_STEP_JOB, seq))
     _independent(t)
-    with _comp(t, "fire_sense_roster_toggle_off"):
+    # independent: its own colonist, fire and roster toggle (restored in finally); earlier switches restore in finally
+    with _comp(t, "fire_sense_roster_toggle_off", independent=True):
         # HARNESS (Pyrelands 0.2.0 visit 1, 2026-11-29): 0.2.0's bar mechanics_switch_plain_no_biome (474c9d6807) took the
         # biome out of every mechanic's gate, so the Baroque Biomes roster toggle (a biome switch) must NOT stop fire
         # sense: the row now asks for the gate still on and P still stepping away. The 0.1.0 coupling is the plant.

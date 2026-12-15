@@ -8,6 +8,7 @@ import time
 import traceback
 from pathlib import Path
 import range_maps as M
+import split_read as SR
 
 FIREBREAK = 8  # bare stone wider than vanilla's short fire-spread reach; destructive bays get two rings between them
 DISTURBS = {'fire', 'smoke', 'wind', 'weather', 'time', 'temperature', 'explosion', 'liquid', 'none'}
@@ -593,7 +594,15 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
                 driver.quiet(scene)
                 lift(driver, spec)
                 readings = driver.read(scene, staged[name])
-                if isinstance(readings,dict):row['readings']=readings
+                if isinstance(readings,dict):
+                    row['readings']=readings
+                    # a module that reads in steps (split_read.py) kept a step's error on its own bars: still a fault
+                    for error in SR.read_errors(readings):
+                        reading = cause_reading(driver)
+                        if error.get('failure_text'):
+                            reading['failure_text'] = error['failure_text']
+                        _record_fault(record, 'read', name, 'step %s: %s' % (error.get('step'), error.get('why')),
+                                      *fault_class(error.get('text', error.get('why'))), list(dirty), summary=False, reading=reading)
                 else:row['faults'].append('scene reader returned '+type(readings).__name__+' instead of bar readings')
             except Poisoned:
                 raise

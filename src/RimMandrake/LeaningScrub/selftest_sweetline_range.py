@@ -211,6 +211,25 @@ class Sweetline(unittest.TestCase):
         self._dispatch(False)
     def test_persistent_native_stop_failure_prevents_new_capture(self):
         self._dispatch(True)
+    def test_a_family_that_raises_any_error_loses_only_its_own_bars(self):
+        """split_read: a bridge error (not one of the listed Unmeasured kinds) in one family leaves the others read."""
+        import contextlib
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        session=SimpleNamespace()
+        class Port:
+            def __init__(self,*args):self.s=session
+            def save(self,*args):pass
+            def call(self,*args,**kwargs):return {}
+        def capture(*args):return [],dict(records=[dict(frames=[{}])]),True
+        with contextlib.ExitStack() as stack:
+            stack.enter_context(patch.object(self.M,'Port',Port))
+            stack.enter_context(patch.object(self.M.COMMON,'edge',return_value={}))
+            for name in self.M.FAMILIES:stack.enter_context(patch.object(self.M,'_'+name,side_effect=RuntimeError('planted bridge error') if name=='landmark' else capture))
+            result=self.M.read(session,dict(rect=[0,0,224,224],map=7,home=7))
+        self.assertEqual(result['tree_landmark']['value'],'UNMEASURED')
+        self.assertIn('planted bridge error',result['tree_landmark']['evidence']['read_error']['why'])
+        self.assertEqual(result['tree_shed']['value'],'CAPTURED')
     def _dispatch(self,stop_fails):
         import contextlib
         from types import SimpleNamespace

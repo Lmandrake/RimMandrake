@@ -239,7 +239,8 @@ def track_grid(t):
                                         % (HARMONY_ID, str(r)[:300]))
         _diag(t)   # the diag type must be loaded and readable
 
-    with _comp(t, "walker_lays_prints", beyond_toggle=True):
+    # independent: stages its own cleared area, lays and walks its own walker
+    with _comp(t, "walker_lays_prints", beyond_toggle=True, independent=True):
         _need_surface_map(t)
         t.clear_area(size=WALK + 12)
         _lay(t, "Sand", 0)
@@ -260,7 +261,8 @@ def track_grid(t):
             if _delta(b, a, "printsWritten") != 0:
                 raise ExpectationFailed("gravel took %d prints (control)" % _delta(b, a, "printsWritten"))
 
-    with _comp(t, "invisible_walker_recorded_flagged", beyond_toggle=True):
+    # independent: clears and lays its own walker; counts attributed by PrintsBy
+    with _comp(t, "invisible_walker_recorded_flagged", beyond_toggle=True, independent=True):
         _need_surface_map(t)
         t.clear_area(size=WALK + 12)
         _lay(t, "Sand", 0)
@@ -276,7 +278,8 @@ def track_grid(t):
             if _int(a, "lastPoolInvisible") < 1:
                 raise ExpectationFailed("the grid holds no flagged record after an invisible walk")
 
-    with _comp(t, "toggle_off_no_prints", toggle="tracksEnabled"):
+    # independent: sets tracksEnabled itself and restores it in a finally
+    with _comp(t, "toggle_off_no_prints", toggle="tracksEnabled", independent=True):
         _need_surface_map(t)
         t.clear_area(size=WALK + 12)
         _lay(t, "Sand", 0)
@@ -297,7 +300,8 @@ def track_grid(t):
 
     # The Stillsand's eraser (Stillsand RM_DuneTrackEraser.cs, a postfix on SandGrid.SetDepth): a print on a
     # sand cell is gone once that cell's sand moves by 0.3. Needs an RM_Stillsand map (the biome filter).
-    with _comp(t, "stillsand_moving_sand_erases_print", beyond_toggle=True):
+    # independent: self-contained static ProofErase; tracksEnabled restored by the row above's finally
+    with _comp(t, "stillsand_moving_sand_erases_print", beyond_toggle=True, independent=True):
         _need_surface_map(t)
         r = t.bridge_call("jawa/static_call", type="RimMandrake.Stillsand.RM_DuneTrackEraser",
                           method="ProofErase", args="current|0.3")
@@ -471,6 +475,7 @@ def mechanic_toggles(t):
             raise ExpectationFailed("sanity probe: an absent type did not read resolved=False: %r" % (r,))
 
     for field, types, defs in MECHANICS:
+        # not independent: the control row above proves the type_probe instrument these rows read through
         with _comp(t, field.replace("Enabled", "").replace("Behavior", "") + "_wired_and_gated", toggle=field):
             bad = []
             for ty in types:
@@ -576,7 +581,8 @@ def settings(t):
             raise ExpectationFailed("not at the shipped default (or unreachable by name): %r" % wrong)
 
     for name in BOOL_TOGGLES:
-        with _comp(t, "toggle_roundtrip_%s" % name, toggle=name):
+        # independent: each field sets its own value and restores it in a finally
+        with _comp(t, "toggle_roundtrip_%s" % name, toggle=name, independent=True):
             flipped = not SETTING_FIELDS[name][1]
             try:
                 _setting(t, "set", name, flipped)
