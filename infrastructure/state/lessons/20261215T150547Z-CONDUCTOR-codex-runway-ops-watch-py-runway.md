@@ -1,0 +1,2 @@
+codex.runway (ops_watch.py, runway(100.0 - used, ...)) measures the time until Codex is EMPTY, not until its leave line (20% in ./acct plan). On 2026-12-15 it read 0.55, but the runway to the line was about 0.42. To find when Codex stops taking work, subtract the leave line by hand. Before you redefine the point, grep its readers: slot_allocator.py, role_launch.py, account_plan.py (which reads only rate_pct_h) and ops_watch_rules.json.
+home: infrastructure/state/facts/instrument_traps.md
