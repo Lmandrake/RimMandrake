@@ -8,6 +8,7 @@ environment instead of ssh. Holders and waiters are real processes, named with R
 """
 import json
 import os
+import select
 import shutil
 import signal
 import subprocess
@@ -225,13 +226,33 @@ def t_a_waiter_whose_ticket_is_removed_writes_it_again_in_its_place():
     w1, w2, sniper = sleeper(), sleeper(), sleeper()
     p1 = spawn(bx, w1, "wait", "b", "--for", "first in line", "--poll", "1")
     until(lambda: tickets(bx.b))
-    first = tickets(bx.b)
     p2 = spawn(bx, w2, "wait", "b", "--for", "second in line", "--poll", "1")
-    until(lambda: len(tickets(bx.b)) == 2)
-    shutil.rmtree(bx.b + ".queue")       # an outside removal of the whole queue, both tickets
-    back = until(lambda: len(tickets(bx.b)) == 2, 10)
-    check(back and tickets(bx.b)[0] == first[0], "both waiters write their tickets again, the first under its own id",
-          (first, tickets(bx.b)))
+
+    def expect_ahead(count, phase):
+        progress = bytearray()
+        expected = ("; %d ahead of you;" % count).encode()
+
+        def reported():
+            if select.select([p2.stderr], [], [], 0)[0]:
+                progress.extend(os.read(p2.stderr.fileno(), 4096))
+            return expected in progress
+
+        check(until(reported, 10), "second waiter reports %d ahead %s" % (count, phase), progress)
+
+    expect_ahead(1, "before removal")
+    original = tickets(bx.b)
+    # Progress prints on a change. Let the second waiter restore alone so it sees the count fall first.
+    p1.send_signal(signal.SIGSTOP)
+    try:
+        os.waitpid(p1.pid, os.WUNTRACED)
+        shutil.rmtree(bx.b + ".queue")
+        expect_ahead(0, "while the first ticket is missing")
+    finally:
+        p1.send_signal(signal.SIGCONT)
+    expect_ahead(1, "after both tickets return")
+    restored = tickets(bx.b)
+    check(len(original) == 2 and restored == original, "both waiters restore their original ticket ids",
+          (original, restored))
     kill(holder)
     r = bx.gl("claim", "b", "--for", "sniper", pid=sniper.pid)
     check(r.returncode == 75 and "QUEUED" in r.stdout, "a plain claim is refused by the rewritten queue",
