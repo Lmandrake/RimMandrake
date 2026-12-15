@@ -47,7 +47,14 @@
       "low_site"
      ]
     }
-   }
+   },
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the scene's clear-sky lock (hold_sky_clear) holds each test map's weather Clear, so cloud never dims the fixed sun the shade is drawn by"
+    }
+   ]
   }
  }
 }
