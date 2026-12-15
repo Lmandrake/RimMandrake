@@ -1081,6 +1081,17 @@
    ],
    "required": []
   },
+  "jawa/frame_burst": {
+   "parameters": [
+    "folder",
+    "frames",
+    "h",
+    "timeoutMs",
+    "w"
+   ],
+   "required": [],
+   "source": "csharp"
+  },
   "jawa/frame_finish": {
    "parameters": [
     "thing",
