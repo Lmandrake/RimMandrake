@@ -1,0 +1,96 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-16-1532-c76d4e7c",
+ "record_path": "conversations/2026-11-16-1532-c76d4e7c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T23:34:59-0800",
+   "seconds": 899.3,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "fb48be61c52de824f4e4d1c4db3511107ac820883f30591673a40590bb13fa9e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Acceptance contract examination\",\n    \"Scenario verdict generation\",\n    \"Current versus deferred scope\",\n    \"False acceptance prevention\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is an automated examiner brief supplying documents and a strict output schema.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Evaluate what the contract promises, not current implementation status.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Only the pyre chain was deferred. Ordinary base thunderstep approach and stamping of open blazes remain current obligations.\",\n      \"line\": 199\n    }\n  ],\n  \"project_state\": \"The six-family contract was validated and a fresh 12-scenario exam was generated, while coverage certification, live acceptance and owner Lock certification remained pending.\"\n}",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9f876e204e0add63b7f3216c734b6f9342e10c634998674020892e298475a0bd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Acceptance contract examination",
+   "Scenario verdict generation",
+   "Current versus deferred scope",
+   "False acceptance prevention"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is an automated examiner brief supplying documents and a strict output schema.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Evaluate what the contract promises, not current implementation status.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Only the pyre chain was deferred. Ordinary base thunderstep approach and stamping of open blazes remain current obligations.",
+    "line": 199
+   }
+  ],
+  "project_state": "The six-family contract was validated and a fresh 12-scenario exam was generated, while coverage certification, live acceptance and owner Lock certification remained pending."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T23:34:59-0800",
+ "seconds": 899.3,
+ "state": "good"
+}

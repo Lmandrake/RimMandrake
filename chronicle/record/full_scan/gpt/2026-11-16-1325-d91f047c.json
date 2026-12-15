@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-16-1325-d91f047c",
+ "record_path": "conversations/2026-11-16-1325-d91f047c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-14T23:19:59-0800",
+   "seconds": 911.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "7e2ae3dfa9844afd061fc4dcac8fbb80a3c6dfefc2801107848e9b72716c0da6",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 80,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Design contract examination\",\n    \"Planned acceptance scenarios\",\n    \"Gene acquisition and rescue\",\n    \"Finite slime weapon accounting\",\n    \"Archive resurrection\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole prompt is a structured Examiner assignment with an embedded contract and scenario schema; no personal user turn appears.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"All capabilities remain planned; distinguish acceptance of a described behaviour from claims of current runtime proof.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"success on a substitute target does not show the actual campaign V5 plug opening, and the evidence suggests V5 remains blocked\",\n      \"line\": 454\n    }\n  ],\n  \"project_state\": \"GelatinousSlime had a validated design contract but unverified runtime delivery; this automated session generated hypothetical acceptance and rejection scenarios without implementing or running the mod.\"\n}",
+   "quote_check": {
+    "at_line": 2,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b0a12e10786b7331d212911f57a1a501ec21c79c6be0586d187f277baf340b99",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Design contract examination",
+   "Planned acceptance scenarios",
+   "Gene acquisition and rescue",
+   "Finite slime weapon accounting",
+   "Archive resurrection"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole prompt is a structured Examiner assignment with an embedded contract and scenario schema; no personal user turn appears.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "All capabilities remain planned; distinguish acceptance of a described behaviour from claims of current runtime proof.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "success on a substitute target does not show the actual campaign V5 plug opening, and the evidence suggests V5 remains blocked",
+    "line": 454
+   }
+  ],
+  "project_state": "GelatinousSlime had a validated design contract but unverified runtime delivery; this automated session generated hypothetical acceptance and rejection scenarios without implementing or running the mod."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 2,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-14T23:19:59-0800",
+ "seconds": 911.9,
+ "state": "good"
+}
