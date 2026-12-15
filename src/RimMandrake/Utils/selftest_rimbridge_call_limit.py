@@ -80,11 +80,16 @@ def t_the_work_after_a_tools_own_wait_gets_a_call_limit():
     seen = {}
 
     def run(full, tool, params):
+        # Only the request of `tool` itself is read: a load or a new game is followed by site_watch's quiet reading
+        # (d3834a6cf6), whose own requests run at the client's plain limit and must not overwrite the reading.
         b = C.RimBridge(token="t", timeout=full)
-        b._request = lambda method, p=None: seen.__setitem__("t", b.timeout) or {"success": True}
+        b._request = lambda method, p=None: ((p or {}).get("name") == tool and seen.__setitem__("t", b.timeout)) \
+            or {"success": True}
         os.environ.pop(C.DEADLINE_ENV, None)
         b.call(tool, params, check=False)
         return seen["t"]
+    # A 30 s client is a caller's own short limit, held under the 900 s default (time_budget.BRIDGE_CALL_S) on purpose:
+    # it is the client whose limit would cut the tool's own wait, so only it shows the raise.
     t = run(30.0, "jawa/order_pawn", {"pawnId": "a", "x": 1, "z": 1, "timeoutSeconds": 250})
     check(t >= 250 + 30, "a 30 s client, order_pawn 250 s: the call covers its wait plus one more call limit (%s)" % t)
     t = run(30.0, "rimworld/start_debug_game_ready", {"timeoutMs": 280000, "readiness": "mapData"})

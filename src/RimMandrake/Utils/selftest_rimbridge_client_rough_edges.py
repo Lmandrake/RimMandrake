@@ -196,6 +196,9 @@ def reviewed_transport_edges():
     else:
         good.append(case("non-object frame closes the stream", False))
 
+    # The client is held to 30 s on purpose, under the 900 s default call limit (time_budget.BRIDGE_CALL_S, which guards
+    # a frozen game that never answers): the safe_advance start wait (clockgate.START_WAIT_MS, 45 s) then passes the
+    # client's limit, so the raise of the call limit to cover that wait is exercised.
     b = C.RimBridge(token="t", timeout=30)
     calls = []
     b._param_index = {"rimworld/step_game_ticks": {"ticks", "pauseFirst", "timeoutMs"}}
@@ -221,12 +224,20 @@ def reviewed_transport_edges():
         good.append(case("large steps validate parameters before sending", False))
     result = b.call(step, {"ticks": 80, "timeoutMs": 90000, "expectMapId": 12})
     inner, wrapped = C._reply_dict(result)
-    name, args, timeout = calls[-1]
+    # The advance's start call, not calls[-1]: a status read and site_watch's quiet reading (d3834a6cf6) follow it.
+    starts = [c for c in calls if c[0] == "jawa/safe_advance" and c[1].get("action", "start") == "start"]
+    name, args, timeout = starts[-1] if starts else (None, {}, None)
+    # The start waits min(the chunk's 90 s deadline, START_WAIT_MS) and status polls follow the chunk to its own deadline
+    # (0972d44298), so the start carries START_WAIT_MS, not the 90000 the caller gave.
+    import tickburst_step
+    want_ms = min(90000, tickburst_step._clockgate().START_WAIT_MS)
     good.append(case("large steps keep the guard, server timeout and result envelope",
-                     name == "jawa/safe_advance" and args.get("expectMapId") == 12 and args.get("timeoutMs") == 90000
-                     and wrapped and inner.get("success") is False, (calls, result)))
+                     name == "jawa/safe_advance" and args.get("expectMapId") == 12
+                     and 0 < args.get("timeoutMs", 0) <= want_ms and wrapped and inner.get("success") is False,
+                     (calls, result)))
     good.append(case("safe advance gives the server time to answer and restores socket timeout",
-                     timeout > 90 and b.timeout == 30, (timeout, b.timeout)))
+                     timeout is not None and timeout >= args.get("timeoutMs", 0) / 1000 + 30 and b.timeout == 30,
+                     (timeout, b.timeout)))
     return good
 
 
