@@ -184,6 +184,8 @@ namespace RimMandrake.GimmeSomeSlack
             foreach (Map map in Find.Maps)
             {
                 map.GetComponent<RM_MapComponent_CordGraph>()?.Notify_SettingsChanged();
+                // the default look repaints every unstyled mast: its spans and fallen wires re-lay on that look's insulators
+                map.GetComponent<Aerial.RM_MapComponent_Aerial>()?.Notify_SettingsChanged();
                 map.mapDrawer.RegenerateEverythingNow();
             }
         }

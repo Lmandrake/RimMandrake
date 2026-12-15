@@ -1298,6 +1298,15 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 Check(!wmBody.Contains("BasePoint.z + 0.25") && wmBody.Contains("AerialMath.FallenHangSplit("),
                       "RM_MapComponent_Aerial.WireMeshes splits fallen wires to GroundSpan (AerialMath.FallenHangSplit) where they leave the pole's foot or first lie over the mast's body (MastBodyTable), so no fallen wire draws over the mast");
 
+                // the default look repaints every unstyled mast; its fallen wires must re-lay on the new look's insulators (fresh
+                // judge 2026-12-15, look 3: every look's fallen wire hung where the Scrapper insulator stands, beside the art's own)
+                string mod = File.ReadAllText(Path.Combine(root, "Source", "GimmeSomeSlackMod.cs"));
+                int apIdx = mod.IndexOf("public static void Apply()", StringComparison.Ordinal);
+                int apEnd = apIdx >= 0 ? mod.IndexOf("\n        }\n", apIdx, StringComparison.Ordinal) : -1;
+                string apBody = apIdx >= 0 ? mod.Substring(apIdx, (apEnd > apIdx ? apEnd : mod.Length) - apIdx) : "";
+                Check(apBody.Contains("GetComponent<Aerial.RM_MapComponent_Aerial>()?.Notify_SettingsChanged()"),
+                      "GimmeSomeSlackSettings.Apply (a default-look change) tells the aerial component, so a fallen wire re-lays on the new look's insulators instead of keeping the old look's tie point");
+
                 string probe = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "AerialProbe.cs"));
                 Check(probe.Contains("\"clearundestroyable\"") && probe.Contains("DeSpawn(DestroyMode.Vanish)"),
                       "AerialProbe supports clearundestroyable so walk_save.py removes SteamGeyser/undestroyable natural buildings on map clear");
