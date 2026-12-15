@@ -1416,7 +1416,7 @@ def act_record_alarm(name, run, reading):
         return dict(do="alarm", kind="role:%s:act_record" % name, ticket=run.get("item"), note=True,
                     conductor_log=True, why="%s run %s ended done but its act record %s" % (name, run["unit"], reading),
                     raise_first="%s run %s: its act record does not hold (%s); read its result and do what it left "
-                    "undone." % (name, run["unit"], reading[:300]))
+                    "undone." % (name, run["unit"], reading))
     return dict(do="alarm", kind="role:%s:act_record_unread" % name, ticket=run.get("item"), note=True,
                 why="%s run %s: the act record was not read: %s" % (name, run["unit"], reading))
 

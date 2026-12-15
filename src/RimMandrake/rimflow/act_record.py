@@ -200,7 +200,7 @@ def check_alarms(text, keys):
                 row.setdefault(k.strip().lower(), v.strip())
         key = _strip_worse(row.get("alarm", ""))
         if not key:
-            faults.append("an alarm line names no key: %s" % ln[:120])
+            faults.append("an alarm line names no key: %s" % ln)
             continue
         if key in got:
             faults.append("alarm %s has two lines" % key)
