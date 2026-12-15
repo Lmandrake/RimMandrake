@@ -304,6 +304,7 @@ def _exposure(p,staged,V):
     need(all(q['hearing']==1 and q['talking']==1 for q in baseline['pawns'] if not q['mechanoid']),'organic capacity baseline is not healthy; unrelated injuries cannot decide exposure')
     with p.settings(modEnabled=True,galeDeafenEnabled=True):
         p.weather('RM_Gale');p.advance(600);on=p.native(ids,staged['map']);rows={x['id']:x for x in on['pawns']}
+        for pid in ids:p.call('jawa/pawn_get',pawn=pid)  # each pawn's hediffs into the look's packet: no frame shows a deafening
         need(set(rows)==set(ids),'exposure lost original pawn')
         out,inside,mech=(rows[i] for i in ids)
         got=dict(outdoor=out['hediffs'],indoor=inside['hediffs'],mech=mech['hediffs'],outdoor_roofed=out['roofed'],indoor_roofed=inside['roofed'],

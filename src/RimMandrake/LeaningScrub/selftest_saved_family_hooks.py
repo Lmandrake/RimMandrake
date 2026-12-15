@@ -47,13 +47,15 @@ class NativeSession:
   if tool in ('rimworld/open_mod_settings','rimworld/close_window'):return dict(success=True)
   if tool=='rimworld/list_mod_settings_surfaces':return dict(success=True,surfaces=[dict(label='FixtureSettings',type='Fixture.Settings')])
   if tool in ('jawa/pen_pin','jawa/ordered_job','jawa/calm_profile'):return dict(success=True,accepted=True)
+  if tool=='jawa/pawn_get':return dict(success=True,count=1,pawns=[dict(id=args.get('pawn'),hediffs=[dict(defName='RM_GaleDeafened',severity=1.0)])])
   raise AssertionError('unrequested native fixture call: '+tool)
  def _end_hand(self,*args,**kw):self.events.append(('ended',));self._insession=False
  def _load(self,*args,**kw):self.events.append(('loaded',))
  def _arm(self,*args,**kw):self.hand=object();self._insession=True;self.events.append(('armed',))
 
+LOOKS=[]
 class FixtureLook:
- def __init__(self,s,root,mod,sha,game,scene,normalized,folder):self.s=s;self.normalized=normalized;self.folder=Path(folder);self.folder.mkdir();self.captures=[];self.fail=False
+ def __init__(self,s,root,mod,sha,game,scene,normalized,folder):LOOKS.append(self);self.s=s;self.normalized=normalized;self.folder=Path(folder);self.folder.mkdir();self.captures=[];self.fail=False
  def capture(self,state,raw,files=()):self.captures.append((state,copy.deepcopy(raw)));self.s.events.append(('capture',state,self.s.setting));return {}
  def seal(self):
   self.s.events.append(('judge',self.s.setting))
@@ -93,6 +95,17 @@ class Hooks(unittest.TestCase):
     with h:
      s._look('jawa/pen_pin',pawns='Actor1');s.run(until=5,limit=5);s._look('jawa/mod_settings_field',action='set',value=False)
     self.assertFalse(any(e[0]=='judge' for e in s.events));self.assertFalse(any(r['visual_acceptance'] for r in h.records))
+ def test_a_named_pawn_health_read_joins_the_open_phase_packet(self):
+  # weather_plain's bar is a hediff (RM_GaleDeafened) that no map frame shows: the health read goes to the judge
+  # with the phase (2026-12-15). A pawn_get poll with no named pawn, or one outside a phase, opens and dirties nothing.
+  with fixture() as (s,h):
+   with h:
+    s._look('jawa/pawn_get',pawn='Actor1');self.assertIsNone(h.phase)
+    s.run(until=5,limit=5);s._look('jawa/pawn_get',limit=200);s._look('jawa/pawn_get',pawn='Actor1')
+    s._look('jawa/mod_settings_field',typeName='Fixture.Settings',field='enabled',action='set',value=False)
+   self.assertEqual(sum(e[0]=='judge' for e in s.events),1)
+   health=[p for st,raw in LOOKS[-1].captures if st=='after' for p in raw.get('events',[]) if p.get('source')=='native_health_read']
+   self.assertEqual(len(health),1);self.assertEqual(health[0]['native']['pawns'][0]['hediffs'][0]['defName'],'RM_GaleDeafened')
  def test_reads_and_recorder_polls_do_not_judge(self):
   with fixture() as (s,h):
    with h:
@@ -251,7 +264,7 @@ class Hooks(unittest.TestCase):
 
 def t_same_hand_phase_boundary():
  t=Hooks();t.test_actual_scene_run_keeps_hand_polls_then_seals_once_before_restore();t.test_internal_reload_and_vine_restart_close_are_actual_intercepts();t.test_reads_and_recorder_polls_do_not_judge();t.test_clean_map_departure_discards_untouched_setup_without_judge()
- t.test_dirty_map_departure_seals_once_before_switch()
+ t.test_dirty_map_departure_seals_once_before_switch();t.test_a_named_pawn_health_read_joins_the_open_phase_packet()
 def t_native_original_capture():
  t=Hooks();t.test_synchronous_original_take_captures_before_call_and_seals_before_restore();t.test_ui_observation_seals_original_before_window_closes();t.test_camera_capture_retains_ui_and_world_does_not_clear_ui();t.test_normalized_originals_use_native_dimensions_and_real_manifest_paths()
 def t_stop_and_lost_evidence():

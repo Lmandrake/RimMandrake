@@ -309,8 +309,10 @@ class ExposureFrames:
                 rows.append(dict(id='Human'+str(i),roofed=i==1,mechanoid=i==2,hearing=.5 if phase=='on' and i==0 else 1.,talking=.65 if phase=='on' and i==0 else 1.,hediffs=['RM_GaleDeafened'] if phase=='on' and i==0 else []))
             if phase=='on' and changed:changed(rows)
             self.frames.append(dict(pawns=rows))
+        self.health=[]
     def native(self,ids,map_id):return self.frames.pop(0)
     def call(self,tool,**args):
+        if tool=='jawa/pawn_get':self.health.append((len(self.frames),args.get('pawn')));return dict(success=True,pawns=[])
         assert tool=='jawa/get_defs'
         return dict(success=True,defs=[dict(defName='RM_GaleDeafened',found=True,fields={'stages':[{'capMods':[dict(capacity='Hearing',offset=-.5),dict(capacity='Talking',offset=-.35)]}]})])
 
@@ -319,7 +321,10 @@ class ActualCollectors(unittest.TestCase):
     def test_exposure_collector_feeds_unchanged_decider_and_rejects_controls(self):
         import validation as V
         staged=dict(map=7,ids=dict(weather_outside='Human0',weather_inside='Human1',weather_mech='Human2'))
-        self.assertEqual('PASS',W._exposure(ExposureFrames(),staged,V)['value'])
+        frames=ExposureFrames();self.assertEqual('PASS',W._exposure(frames,staged,V)['value'])
+        # each pawn's health is read once at the Gale reading (two frames left: after, off), so the look's packet holds
+        # the hediff no map frame shows (2026-12-15)
+        self.assertEqual(frames.health,[(2,'Human0'),(2,'Human1'),(2,'Human2')])
         for corruption in (lambda rows:rows[1]['hediffs'].append('RM_GaleDeafened'),lambda rows:rows[2]['hediffs'].append('RM_GaleDeafened'),lambda rows:rows[0].update(hearing=1),lambda rows:rows[0].update(hediffs=[])):
             self.assertEqual('FAIL',W._exposure(ExposureFrames(corruption),staged,V)['value'])
     def test_exposure_missing_original_pawn_withholds_verdict(self):

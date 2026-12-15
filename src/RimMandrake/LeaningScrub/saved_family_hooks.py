@@ -247,6 +247,12 @@ class SavedFamilyHooks:
     try:L.raw_only(reply)
     except L.LookFault:pass
     else:self.phase['packets'].append(dict(source='native_ui_read',tool=tool,native={k:v for k,v in reply.items() if k!='operation'}));self.phase['dirty']=True
+   if tool=='jawa/pawn_get' and args.get('pawn') and self.phase is not None:
+    # a named pawn's health read joins the open phase's packet, so a judge reads a hediff no map frame can show
+    # (weather_plain's RM_GaleDeafened, 2026-12-15); it opens no phase and dirties none (scene_hands polls pawn_get)
+    try:L.raw_only(reply)
+    except L.LookFault:pass
+    else:self.phase['packets'].append(dict(source='native_health_read',tool=tool,native={k:v for k,v in reply.items() if k!='operation'}))
    if tool=='rimworld/close_window':self.ui_mode=False
    if tool in DIRECT:
     now=self.snapshot();self.phase['physical']|=self.phase['before']['things']!=now['things'];self.phase['dirty']|=self.phase['physical']
