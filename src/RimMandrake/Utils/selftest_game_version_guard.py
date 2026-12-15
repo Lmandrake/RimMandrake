@@ -1087,6 +1087,17 @@ def t_a_workshop_mod_that_lost_the_version_rings(tmp):
         os.environ.pop("RM_OPS_GAMEVER", None)
 
 
+def t_a_list_that_lost_the_version_is_not_written(tmp):
+    """Run in its own process (selftest_full_list_lost_refused.py): it sets its own version setting and exceptions."""
+    import subprocess
+    t = os.path.join(os.path.dirname(os.path.abspath(__file__)), "selftest_full_list_lost_refused.py")
+    env = {k: v for k, v in os.environ.items() if not k.startswith("RM_GAME_VERSION") and k != "RM_RIMWORLD_VERSION_FILE"}
+    r = subprocess.run([sys.executable, t], capture_output=True, text=True, env=env,
+                       timeout=600)  # budget: danger=a hung child holds the guard's whole selftest; evidence=temp dirs only, no game; longest=2s (2026-12-15)
+    check(r.returncode == 0, "a stored list whose Workshop mods lost the game's version is not written (%s)"
+          % (r.stdout + r.stderr).strip()[-600:])   # cut-ok: the tail of the child's report
+
+
 def t_the_msbuild_probe_takes_a_dotnet_with_an_sdk(tmp):
     """A runtime-only dotnet answers `msbuild` with "No .NET SDKs were found": that is no reading of the props (the tip
     verifier's unit PATH, 2026-12-03). The probe takes the first dotnet that lists an SDK, else it could not look."""
@@ -1160,7 +1171,7 @@ def main():
                    t_the_companion_project_uses_its_target_layout,
                    t_the_companion_scanner_accepts_waylith_types,
                    t_companion_probe_uses_a_net10_sdk, t_companion_probes_report_only_measured_values,
-                   t_a_workshop_mod_that_lost_the_version_rings,
+                   t_a_workshop_mod_that_lost_the_version_rings, t_a_list_that_lost_the_version_is_not_written,
                    t_no_copy_is_made_from_an_install_of_another_version,
                    t_a_kept_copy_takes_no_file_from_a_source_of_another_version,
                    t_a_refresh_from_a_1_7_install_makes_a_whole_1_7_copy,

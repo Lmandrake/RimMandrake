@@ -2,7 +2,7 @@
 
 Code: `src/Directory.Build.props` (the games' setting `RimWorldExpectedVersion`, the build's setting
 `RimWorldReferenceVersion`, and the choice of `RimWorldManaged`),
-`src/RimMandrake/Utils/game_version.py`, `src/RimMandrake/Utils/game_versions.json` (the games kept on another
+`src/RimMandrake/Utils/game_version.py`, `src/RimMandrake/Utils/game_versions.json`, `src/RimMandrake/Utils/modset_builder.py` (`restore_full`), `src/RimMandrake/Utils/modlist_swap.py` (`restore`) (the games kept on another
 version), `src/RimMandrake/Utils/game_paths.py` (`game_data`, `GAME_DATA`), `src/RimMandrake/Utils/stone_buildstats.py`,
 `src/RimMandrake/Utils/game_instance.py` (`launch`, `install`, `version_guard`, `a_config_dir`), `src/RimMandrake/bridgetools/build.py` (`version_refusal` and the `RimWorldDir` it passes), `infrastructure/stevedesktop/rw_game.sh` (`up` of game a, its exe and its log), `src/RimMandrake/Utils/ops_watch.py` (`rimworld_version_reading`, the key
 `disk.rimworld_version_off`) and its target in `src/RimMandrake/Utils/ops_watch_rules.json`, and since 2026-12-04
@@ -90,6 +90,15 @@ ArchSmall moved to 1.7 on 2026-12-05 (dc9276d9ae), leaving no game on 1.6, and t
   evidence that it works on that version though it does not declare it (Cherry Picker on 1.7: probe 3 of the 1.7 move),
   is returned under `known` with that evidence and is not counted.
 
+- **a-list-that-lost-the-version-is-not-written.** `game_version.list_refusal(config, game, install)` gives a refusal
+  text when a stored list, written onto a game, would load a Workshop mod that `workshop_check` counts as lost for the
+  version that game expects (a mod under `workshop_measured` is not counted); a list, Workshop or setting that cannot be
+  read is a refusal too, with its reason; else None. The two writers of `ModsConfig.FULL.LATEST.xml`,
+  `modset_builder.py --restore-full` (`restore_full`) and `modlist_swap.py --restore --apply` (`restore`), ask it for
+  the game they write (`list_refusal_here`, `RM_GAME_INSTANCE`) and write nothing on a refusal unless given
+  `--despite-lost "<why>"`. The danger: one hand `--restore-full` put the 1.6-era FULL.LATEST (79 Workshop mods with no
+  1.7) on ArchBig on 2026-12-15 06:37Z and the standing reading rang (`OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ`); the
+  owner ruled 2026-11-24 that the full list is no longer needed. Its test runs `selftest_full_list_lost_refused.py`.
 - **the-expected-version-is-one-setting.** `game_version.expected()` returns the `major.minor` of the one
   `RimWorldExpectedVersion` element of `src/Directory.Build.props` (1.7), and `game_version.reference()` that of the one
   `RimWorldReferenceVersion` element (1.6); each is read apart. A file that is absent, a props file with no such

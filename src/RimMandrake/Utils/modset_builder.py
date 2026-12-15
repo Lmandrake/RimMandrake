@@ -2299,6 +2299,23 @@ def restore_before(config, backups):
     return "restored %s (md5 %s, tier %s) -> ModsConfig.xml, verified" % (m["before"], want[:8], m["tier"])
 
 
+def restore_full(despite=None):
+    """Write FULL.LATEST onto CONFIG (the explicit --restore-full), journal it and end the swap. Raises RestoreRefused,
+    writing nothing, when FULL.LATEST loads a Workshop mod that lost the game's RimWorld version
+    (game_version.list_refusal_here) and no `despite` reason is given. The caller holds config_lock."""
+    import game_version
+    why = game_version.list_refusal_here(FULL_BACKUP, act="restore")
+    if why and not despite:
+        raise RestoreRefused(why)
+    if why:
+        print("writing FULL.LATEST despite its lost mods (--despite-lost %r): %s" % (despite, why))
+    atomic_copy(FULL_BACKUP, CONFIG)
+    journal(CONFIG, "restore-full", by="clone %s" % os.path.basename(ROOT))
+    if clear_swap_marker(BACKUPS):
+        print("cleared the active-swap marker (the swap is over)")
+    print("restored FULL.LATEST (explicit --restore-full) from %s" % os.path.relpath(FULL_BACKUP, ROOT))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -2308,6 +2325,9 @@ def main():
     ap.add_argument("--restore", action="store_true")
     ap.add_argument("--restore-full", action="store_true",
                     help="explicitly write FULL.LATEST instead of the swap's before-copy")
+    ap.add_argument("--despite-lost", metavar="WHY",
+                    help="with --restore-full: write FULL.LATEST although it loads Workshop mods that lost the game's "
+                         "RimWorld version (game_version.list_refusal); the reason is printed")
     ap.add_argument("--by", metavar="OWNER",
                     help="with --tier --apply: an owned swap, marker in agent storage (docstring, OWNED SWAPS)")
     ap.add_argument("--restore-own", metavar="OWNER",
@@ -2388,12 +2408,7 @@ def main():
                 if game_running():      # it may have started while this waited for the lock
                     raise RestoreRefused("RimWorld looks live (rechecked under the lock). Exit first.")
                 if a.restore_full:
-                    atomic_copy(FULL_BACKUP, CONFIG)
-                    journal(CONFIG, "restore-full", by="clone %s" % os.path.basename(ROOT))
-                    if clear_swap_marker(BACKUPS):
-                        print("cleared the active-swap marker (the swap is over)")
-                    print("restored FULL.LATEST (explicit --restore-full) from %s"
-                          % os.path.relpath(FULL_BACKUP, ROOT))
+                    restore_full(a.despite_lost)
                 else:
                     print(restore_before(CONFIG, BACKUPS))
         except RestoreRefused as e:

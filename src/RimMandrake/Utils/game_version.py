@@ -456,6 +456,48 @@ def workshop_check(rows, project, workshop=None, configs=None):
     return out
 
 
+def list_refusal(config, label, install_dir, workshop=None, act="write"):
+    """None when the stored list `config`, written onto game `label` (its install `install_dir`), loads no Workshop mod
+    that lost the version that game expects (workshop_check, the standing reading's own decider); else the refusal text,
+    naming the lost mods and the ways through. A list, Workshop or setting that cannot be read is a refusal too.
+    The danger: a hand --restore-full put the 1.6-era FULL.LATEST (79 such mods) on ArchBig on 2026-12-15 and the
+    version alarm rang (OPS_RIMWORLD_VERSION_OFF_RESTORE_WZOJ); the owner ruled 2026-11-24 the full list is not needed."""
+    try:
+        want = expected_for(label)
+    except CouldNotLook as e:
+        return "will not %s %s onto %s: %s" % (act, config, label, e)
+    if not os.path.isfile(config):
+        ws = {"could_not_look": "the list %s could not be read: no such file" % config}
+    else:
+        r = {"game": label, "name": label, "dir": install_dir, "expected": want, "match": True}
+        ws = workshop_check([r], want, workshop=workshop, configs={label: config})
+    way = ("To go on: leave %s on its small list (modset_builder.py --tier <tier> --apply, or modlist_swap.py --minimal "
+           "--apply); or measure each mod working on %s and name it under workshop_measured in %s; or pass "
+           '--despite-lost "<why>" to %s it anyway.' % (label, want, os.path.relpath(GAMES_FILE, REPO), act))
+    if "could_not_look" in ws:
+        return "will not %s %s onto %s: could not look at its Workshop mods (%s). %s" % (
+            act, config, label, ws["could_not_look"], way)
+    lost = ws.get("lost") or []
+    if not lost:
+        return None
+    names = [x["packageId"] for x in lost]
+    return ("will not %s %s onto %s: it loads %d Workshop mod(s) that lost RimWorld %s (%s%s), which the version alarm "
+            "counts (disk.rimworld_version_off). The owner ruled 2026-11-24 that the full list is no longer needed. %s"
+            % (act, config, label, len(names), want, ", ".join(names[:8]),
+               " and %d more" % (len(names) - 8) if len(names) > 8 else "", way))
+
+
+def list_refusal_here(config, act="write"):
+    """list_refusal for the game this process means (game_instance.current(): RM_GAME_INSTANCE, else a)."""
+    import game_instance as G
+    try:
+        name = G.current()
+        return list_refusal(config, _game_name(name), G.game_dir(name), act=act)
+    except Exception as e:  # noqa: BLE001 - a game that cannot be named or found is a refusal with its reason
+        return "will not %s %s: the game it is for could not be read (%s: %s); pass --despite-lost \"<why>\" to %s it " \
+               "anyway" % (act, config, type(e).__name__, e, act)
+
+
 def off(r):
     """True when a row reads another version or Steam will update it; None when it could not be read."""
     if "could_not_look" in r:

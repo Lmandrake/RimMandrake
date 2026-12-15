@@ -6,8 +6,10 @@ the worldmap bridge work needs many reloads. A minimal list makes a reload cheap
 ⚠️ The active count is not written here on purpose — `--status` measures it. Every doc
 that hardcoded it (583, 578, 585) was wrong within days of being written.
 
-🔴 The owner's real list is infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml.
-   --restore puts it back. Never leave the machine on the minimal list.
+The owner's stored full list is infrastructure/state/modlists/ModsConfig.FULL.LATEST.xml; --restore puts it back.
+Development runs on small lists (owner 2026-11-24: the full list is no longer needed), so a game may stay on one.
+--restore --apply refuses a FULL.LATEST that loads Workshop mods that lost the game's RimWorld version
+(game_version.list_refusal; --despite-lost "<why>" writes it anyway).
 
     modlist_swap.py --status
     modlist_swap.py --minimal          # plan only
@@ -224,6 +226,20 @@ def swap(src, apply_it):
     print("\n  archived live -> %s" % arch)
     print("  WROTE %s -> live  (%d active)" % (os.path.basename(src), n_src))
     print("  verify: md5 %s" % md5(LIVE))
+
+
+def restore(apply_it, despite=None):
+    """--restore: swap FULL.LATEST in. With --apply, refuses (exit naming the lost mods, nothing written) when FULL.LATEST
+    loads a Workshop mod that lost the game's RimWorld version (game_version.list_refusal_here) and no `despite` reason
+    is given."""
+    if apply_it:
+        import game_version
+        why = game_version.list_refusal_here(FULL, act="restore")
+        if why and not despite:
+            sys.exit("REFUSING --restore: %s" % why)
+        if why:
+            print("  writing FULL.LATEST despite its lost mods (--despite-lost %r): %s" % (despite, why))
+    swap(FULL, apply_it)
 
 
 def about(folder):
@@ -540,6 +556,9 @@ def main():
     g.add_argument("--disable", nargs="+", metavar="MOD",
                    help="take mod folders/packageIds (and the active mods needing them) off the live list")
     ap.add_argument("--apply", action="store_true", help="actually write; default is plan only")
+    ap.add_argument("--despite-lost", metavar="WHY",
+                    help="with --restore --apply: write FULL.LATEST although it loads Workshop mods that lost the "
+                         "game's RimWorld version (game_version.list_refusal); the reason is printed")
     a = ap.parse_args()
 
     # `--apply` is a modifier, not a mode. On its own it used to print the status page
@@ -564,7 +583,7 @@ def main():
         swap(MINIMAL, a.apply)
     elif a.restore:
         print("RESTORE THE OWNER'S LIST")
-        swap(FULL, a.apply)
+        restore(a.apply, a.despite_lost)
     else:
         print(describe(LIVE, "LIVE"))
         print(describe(FULL, "FULL"))
