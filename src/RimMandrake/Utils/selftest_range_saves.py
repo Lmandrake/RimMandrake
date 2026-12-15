@@ -564,8 +564,12 @@ class ScanTests(unittest.TestCase):
             keeper = saves / (name + '.rws')
             keeper.write_bytes(b'a storeroom and the fire its blast lit' * 20)
 
-            def scan_of(dirty):
+            def scan_of(dirty, expected_cast=None):
                 def fake_scan(path, bays=None):
+                    if expected_cast is not None:
+                        self.assertTrue(bays)
+                        self.assertEqual(bays[0].get('rect'), [5, 5, 15, 15])
+                        self.assertEqual(bays[0].get('cast'), expected_cast)
                     return dict(state='READ', sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(), total=1,
                                 interferers=int(dirty), counts={},
                                 findings=[dict(klass='fire', what='a fire', place='map 0', held=not dirty)])
@@ -576,10 +580,10 @@ class ScanTests(unittest.TestCase):
             self.assertEqual(old['pending']['reason'], 'interferer')
             cast = [dict(klass='fire', why="Table B: the storeroom scene's mortar shell lights it")]
             row = S.declare_cast(root, 'Example', name, keeper, [5, 5, 15, 15], cast, 'stays pending', 'BENCH',
-                                 scan=scan_of(True))
+                                 scan=scan_of(True, expected_cast=cast))
             self.assertEqual(row['pending']['reason'], 'interferer')     # a dirty scan keeps it pending
             row = S.declare_cast(root, 'Example', name, keeper, [5, 5, 15, 15], cast, 'the live census', 'BENCH',
-                                 scan=scan_of(False))
+                                 scan=scan_of(False, expected_cast=cast))
             self.assertNotIn('pending', row)
             self.assertEqual(row['bays'][0]['rect'], [5, 5, 15, 15])
             self.assertEqual(row['bays'][0]['cast'], cast)
