@@ -32,7 +32,7 @@
 - Keep the two laws of `design/RimMandrake/llm_ingame_wiring_spec.md` unchanged: text/menu authority only, and the game stays whole when the LLM is absent.
 - Claude Code installed and logged in on the user's machine is an environment prerequisite, not a Mod Setting.
 - Scope: `src/RimMandrake/Oracle/` (`OracleClient.cs`) and every mod that invokes an LLM in game.
-- Checked by: `src/RimMandrake/Oracle/Source/OracleClient.cs` and `src/RimMandrake/Oracle/validation.py`.
+- Enforced by: `src/RimMandrake/Utils/llm_transport_lint.py` (the publish door, on a change to any C# file), for the ban on an HTTP client, an LLM endpoint, an API key and a base URL. No program checks the two laws.
 - Root line: `CLAUDE.md` §In-game LLM access is the Claude Code CLI.
 
 ## A pit is a SUPERDEEP cell, not a building
@@ -114,7 +114,7 @@
 
 - Draw more-southern large pawns, buildings, and plants in front, game-wide, via `src/RimMandrake/MandrakePatches/Source/SouthDrawsFront/` (setting "Southern things draw in front").
 - Scope: large pawns, buildings, and plants game-wide.
-- Checked by: `src/RimMandrake/MandrakePatches/Source/SouthDrawsFront/`.
+- Enforced by: `src/RimMandrake/MandrakePatches/selftest_south_draws_front.py` (the publish door, on a change to the SouthDrawsFront C#).
 - Root line: `CLAUDE.md` §Draw order.
 
 ## Correctness outranks seat ownership
@@ -129,7 +129,7 @@
 - Write every entry in present tense stating what is true now; "not my file" does not excuse leaving false text.
 - Single-source a copy only when a generator enforces it; where only discipline would maintain a copy, write a pointer instead.
 - Scope: every guiding document, spec, item prose file, and doc in the repo.
-- Checked by: `src/RimMandrake/Utils/check_doc_links.py` and `docs/crystallize/2026-12-08-reconcile/check_standing_rulings.py`.
+- Enforced by: `src/RimMandrake/Utils/check_doc_links.py` (the publish door, on a change to a design document), for a live document that links a dead one.
 - Root line: `CLAUDE.md` §Correctness outranks seat ownership; wrong material is deleted.
 
 ## Git
@@ -141,7 +141,7 @@
 - The `disk.pool_breach` alarm fires on three conditions: pool over 16 clones, free space below the disk floor, or any helper clone (in the pool, in `rm/scratch`, or in a session dir, even if marked `PROTECTED`) holding unlanded work after an idle hour. The alarm excludes trailing lesson/ledger commits (bundled into the orphans store on clone return) and commits whose content `origin/main` already holds under another hash.
 - If a clone strands work or free space on `/` drops below the disk floor, revert the pool. Return to at most 4 concurrent writers.
 - Scope: all git operations and helper clone pools across all seats and workers.
-- Checked by: `src/RimMandrake/Utils/scratch_clone.py`, `src/RimMandrake/Utils/publish.py`, and pre-push hooks (`infrastructure/githooks/pre-push`).
+- Enforced by: `.claude/hooks/block_shared_tree_merge.py` (PreToolUse Bash hook), for a forced push anywhere and a merge or whole-tree discard in a shared tree.
 - Root line: `CLAUDE.md` §Git.
 
 ## Code is clean when its promises are tested
@@ -545,7 +545,7 @@
 - Simulations pay for stateful logic or multi-case physics with slow live tests; they do not pay for art, logic-free defs, or cheap single live looks.
 - This rule moves no bars of a current Design Version and opens no ticket by itself; the cleanse pass carries models (`src/RimMandrake/rimflow/roles/designer_cleanse.md` §The models).
 - Scope: new mod designs, next-version scope proposals, and stateful pipeline boundary pages.
-- Checked by: `src/RimMandrake/rimflow/roles/designer_cleanse.md` and `src/RimMandrake/Utils/boundary_check.py`.
+- Enforced by: `src/RimMandrake/Utils/offline_sim_lint.py` (the publish door, on a new or changed `plan.md` or scope proposal). No program checks a stateful boundary page for the answer.
 - Root line: `CLAUDE.md` §Each design answers "offline simulation: yes or no, and why".
 
 ## Live tests have three kinds
@@ -707,7 +707,7 @@ This section covers three cases: §No trial is spent by a system failure, §The 
 - **Manual voiding:** use `python3 src/RimMandrake/rimflow/maturation_dispatch.py void <unit>... | --item <ID> | --mod <Mod> --since <time> --why "..." [--owner-said "..."]`, `unvoid <unit> --why "..."`, and `voids`. Voiding also voids child Designer/judge runs, restores any granted coverage look (`coverage_judge.py release`), restores the prior verdict file while keeping the void verdict as evidence, and refuses unknown or already-void runs. Never refuse to void a run because a record is append-only; readers sum void and unvoid lines in order.
 - **Void spend off ceiling:** a void run's spend stays measured separately as `void_tokens` and does not count against the stage ceiling. On a system kill, only the tokens of the act in flight are credited back (earlier recorded work stays counted). A ceiling release spent by a `void_system` run is returned (logged delegated); a hand void leaves the release spent.
 - Scope: Maturation Pipeline trial/look/cycle/ceiling accounting.
-- Checked by: `src/RimMandrake/rimflow/run_void.py` and `src/RimMandrake/rimflow/maturation_dispatch.py`.
+- Enforced by: `src/RimMandrake/rimflow/run_void.py` (the maturation_dispatch tick), for no trial spent by a system failure; `src/RimMandrake/rimflow/selftest_self_fix_rule.py` (a pipeline test at the publish door), for the self-fix rule in every launched brief and role.
 - Root line: `CLAUDE.md` §Stops that the work did not cause.
 
 ### The pipeline fixes its own defects
@@ -939,7 +939,7 @@ the judge and the testing scenarios. This is a vital new functionality. Make it 
 - Legacy Todoist alarm hooks in `src/RimMandrake/Utils/ops_core/phone_push.py` and `src/RimMandrake/Utils/windows/heartbeat.ps1` remain off by default (`RM_TODOIST_ALARM_POSTS=1` / `-TodoistAlarmPosts`; nothing sets them).
 - Route CRITICAL alerts exclusively through Pushover via `src/RimMandrake/Utils/pager.py`, sent only by the Conductor or Operations (while still recording each alarm in logs, alarms files, and the ledger). Personal to-do syncs (Lodestar Burning, Hestia) are unaffected.
 - Scope: all ops monitors, hooks, units, and alerting tools.
-- Checked by: `src/RimMandrake/Utils/pager.py` and `src/RimMandrake/Utils/ops_core/phone_push.py`.
+- Enforced by: `src/RimMandrake/Utils/alarm_route_lint.py` (the publish door), for the Todoist and Pushover routes.
 - Root line: `CLAUDE.md` §Todoist is for to-do lists only.
 
 ## The root CLAUDE.md holds rule lines and pointers only
@@ -960,13 +960,26 @@ the judge and the testing scenarios. This is a vital new functionality. Make it 
 - Checked by: `src/RimMandrake/Utils/rule_prose.py` and `src/RimMandrake/Utils/section_pointers.py`.
 - Root line: `CLAUDE.md` §Where the full text lives.
 
+## A prose requirement names the program that enforces it
+
+- Every requirement in a rule file names the program that fails when the rule is broken. The rule files are the full-text files (this file, `delegation_policy.md`, `biome_rulings.md`, `CHARTER.md`, `GUIDING_PRINCIPLES.md`, `CODE_REVIEW_STANDARD.md`) and the role texts in `src/RimMandrake/rimflow/roles/`.
+- Write the name as a line `Enforced by: `<program path>` (<what runs it>)` in the requirement's `## ` section. A hook, a door check, a launch check, a gate or a timer runs the program; a program that only prints advice does not enforce.
+- A rule of taste or design that no program can decide carries `Enforcement: none, <reason>` instead.
+- A requirement with neither line is an unenforced fault. Repair it: write the checker test first with a planted fault, or show that no program can decide the rule and give the reason.
+- A `Checked by:` line is a claim that nobody has proved. When you change its section, replace it with `Enforced by:` (after you read the refusing code) or with `Enforcement: none, <reason>`.
+- `rule_enforcement.py check` runs at `./publish` when a rule file changes. The check refuses a new or changed `## ` section with neither line, and an `Enforced by:` line that names a path that does not exist. The unmarked sections from before this rule are counted in `src/RimMandrake/Utils/rule_enforcement_baseline.json`; that count can fall and never rise. The check pins no wording, heading or size.
+- Census, ranked faults and what is left: `design/RimMandrake/rule_enforcement_census_2026-12-14.md`. Page: `design/specs/2026-12-14-rule-enforcement/boundary.md`.
+- Scope: every rule file named above.
+- Enforced by: `src/RimMandrake/Utils/rule_enforcement.py` (the publish door, a row of `src/RimMandrake/Utils/publish_tree_checks.json`).
+- Root line: `CLAUDE.md` §A prose requirement names the program that enforces it.
+
 ## There is no worldgen feature, in any version
 
 - Permanently ban automated or programmatic worldgen and any player-facing worldgen, seed sweep, variant generator, or setting that could roll an alternative planet. Close such requests as dropped, never deferred to v2.
 - Ship one fixed, hand-authored world as a savegame: any faction, ideoligion, or setting absent when the world freezes is absent from every player's game.
 - Author the one map by realism first and inspect it visually via `worldview.py` (`design/Jawa/worldbuilding/the_one_map.md`).
 - Scope: all worldbuilding, scenario, and mod design work.
-- Checked by: `src/RimMandrake/Utils/worldgen_slider_check.py`.
+- Enforced by: `src/RimMandrake/Utils/worldgen_slider_check.py` (the publish door, on a change to any C# file), for a biome-rarity slider.
 - Root line: `CLAUDE.md` §There is no worldgen feature, in any version.
 
 ## The pipelines before the Maturation Pipeline are retired
@@ -988,7 +1001,7 @@ the judge and the testing scenarios. This is a vital new functionality. Make it 
 - **Engine & tool traps:** `Plant` ticks only `TickLong()` (a plant comp overrides `CompTickLong()`). `MayRequire` on a top-level `<Operation>` has no effect (guard with `PatchOperationFindMod`/`PatchOperationConditional`, and verify patch matches with `skills/rimworld-modding/scripts/validate_patch.py --defs <Defs root>` because unmatched conditionals log nothing). A member mod composed into `mandrake.rm.biomes` has no runtime packageId of its own. `modcheck run <Mod>` rewrites live `ModsConfig.xml`. Read the FIRST exception in `Player.log` when a new game fails to start. For full trap lists, read `infrastructure/state/facts/instrument_traps.md`, `infrastructure/state/facts/tool_traps.md`, `skills/rimworld-modding/references/project-engine-facts.md`, `infrastructure/agents/Agent_Policy.md`, and `skills/using-rimflow/references/traps.md`.
 - **Dumps and harvests decay:** trust a dump or harvest only when its fingerprint matches the live mod set; design against the frozen `official` dump only (`infrastructure/GAME_STATE_WORKFLOW.md`).
 - Scope: all sessions, helpers, and scripts touching RimWorld defs, logs, or live games.
-- Checked by: `src/RimMandrake/Utils/lint_def_existence.py` and `.claude/hooks/block_blind_scan.py`.
+- Enforced by: `.claude/hooks/block_blind_scan.py` (PreToolUse Bash hook), for a blind scan of the def dump, a savegame, a DLL, `Player.log` or `ModsConfig.xml`.
 - Root line: `CLAUDE.md` §Facts you cannot guess.
 
 ## The weekly Crystallize pass improves the agents and carries the skill proposals

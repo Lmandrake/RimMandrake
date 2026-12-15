@@ -38,8 +38,11 @@ import re
 import subprocess
 import sys
 
-ROOT = os.environ.get("CLAUDE_PROJECT_DIR") or os.path.dirname(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# The tree this file lives in, first: the publish door runs it in throwaway trees (the base and HEAD re-runs), where
+# CLAUDE_PROJECT_DIR still names the publisher's clone, so reading that variable first compared the clone with itself
+# and read a new red as pre-existing (found 2026-12-14 by the rule-enforcement census, row claude-46).
+_TREE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = _TREE if os.path.isfile(os.path.join(_TREE, "CLAUDE.md")) else (os.environ.get("CLAUDE_PROJECT_DIR") or _TREE)
 
 DOCS = ["CLAUDE.md", "infrastructure/agents/CHARTER.md", "infrastructure/agents/CONDUCTOR.md"]
 

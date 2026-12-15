@@ -1,0 +1,1330 @@
+{
+ "_doc": "Standing UNENFORCED FAULTs: rule-file sections that carry neither `Enforced by:` nor `Enforcement: none, <reason>`, as of the census of 2026-12-14. Written only by `rule_enforcement.py baseline`; `check` refuses an entry the base did not hold. sha = sha1 of the section text, whitespace collapsed. Page: design/specs/2026-12-14-rule-enforcement/boundary.md.",
+ "standing": [
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The Conductor speaks with the owner's authority",
+   "sha": "557d0a8434613633"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Only six acts stay his; the Conductor may do the rest, mindfully",
+   "sha": "06a730a9a8961f7d"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "North-star validation state",
+   "sha": "0125d4f8d8e6b34f"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A pit is a SUPERDEEP cell, not a building",
+   "sha": "cb186aa7aaf72fea"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Shipping names are three-tier",
+   "sha": "f3e1e404b8bffa92"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Every mod ships superb Mod Settings",
+   "sha": "2b52d9501e83f2c6"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Biome mechanics work by their conditions",
+   "sha": "cd7b932d420fc99d"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Direct Sun \u2014 one model, a pure function of geometry",
+   "sha": "a2f9b30cd4e61960"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Every DLC is assumed",
+   "sha": "7480eb50c3c0fffe"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Art runs on its own schedule",
+   "sha": "86a015324e91a110"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Any slot may be queued for a redraw",
+   "sha": "9bf84b67c929d570"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Correctness outranks seat ownership",
+   "sha": "e9a33116f92d2a01"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Code is clean when its promises are tested",
+   "sha": "00f26a648aa3029e"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Touching code has a cost; if you see it, do it",
+   "sha": "687a2b57a9efd336"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Old work is filtered before any process takes it",
+   "sha": "d2cad810e3e3e9c4"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "What is where",
+   "sha": "8b51dfba181bf912"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Nothing reaches the owner unread",
+   "sha": "58546d678997d87f"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Options he must LOOK at ship as a savegame",
+   "sha": "60f2d8803ce75fab"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Check for existing regenerated art before queuing more",
+   "sha": "60773f11635b2d8f"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Canon stands beside every creature picture he judges",
+   "sha": "9165901e737ebee1"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Spare capacity: finish, then strengthen, then explore \u2014 and a conditional pass is a pass",
+   "sha": "611eb424fc7ec905"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Account and capacity budget",
+   "sha": "aea32d5cd1f17d41"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Nobody plays during development; only the canonical world saves are protected",
+   "sha": "0dcd0b4614b73d24"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "There are several live games; a busy game is not a reason to wait",
+   "sha": "983dcc2d49b20baf"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A saved test map stands until a reason changes it",
+   "sha": "4ce0298e8904281b"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The bridge is passed through one file",
+   "sha": "3864c4c2f29953f3"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The Conductor has no closed sources",
+   "sha": "306cc71012fb3151"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Retest only after a code change",
+   "sha": "bcbad0183dc44a38"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "No limit without the danger it guards; parallel work is the default",
+   "sha": "0d214b14f6cf75d1"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Wrap-up is a script, never a request",
+   "sha": "ec8fb1c54a0bb689"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A passing bar is an experience, never a tuning number",
+   "sha": "6979e8b26315a66a"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Aim at a playable version, and build on what already exists",
+   "sha": "52f76ee80bb88641"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The judge refuses flaws, not polish",
+   "sha": "c32109e079636399"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A judge says NO only for the bar's words or a fault a player minds",
+   "sha": "90a556ff68b3e3fe"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The pipeline proposes a Fable Rescue; it never launches one",
+   "sha": "6f77c8b8c2b11a48"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Every mod builder builds the offline model from the first build",
+   "sha": "fb00f98d8600f047"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Broken tests are expected; an inability to measure is reported up, never read as broken work",
+   "sha": "aa708e34651703bd"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "One Codex door, one sign-in",
+   "sha": "7d6af18f37805a88"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Codex leave line",
+   "sha": "711ae37400752249"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The test is built with the item; the live tests come last",
+   "sha": "a03ccd6a5f8d1152"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Live tests have three kinds",
+   "sha": "cde925aa6c0be5cc"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The cheapest test that decides the bar",
+   "sha": "a19e042a4e0d356e"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Season-long play is play testing, not acceptance and not his walk",
+   "sha": "e7c9f2f326889531"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Mod development runs on small lists",
+   "sha": "7dbb32cd0efa462c"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "One walk may cover several mods",
+   "sha": "d9b13722a1e4e1c6"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A need that crosses two mods: the acting mod owns the contract, the item's mod declares",
+   "sha": "293e62081d8bf5e6"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "What Python cannot reach goes into the bridge's C#; tests stay in Python",
+   "sha": "c0fbda81c34bf566"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A cleansed design passes all three checks",
+   "sha": "77156e9b86da5a9b"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Mod Design Versions use Semantic Versioning",
+   "sha": "af21e23da1bb0470"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A limit from before the Maturation Pipeline is suspect: act, or ask him first",
+   "sha": "cb04087953ac6ae2"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A fault of form is repaired where it is found; it never stops the work",
+   "sha": "90812f4282aa292f"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "After a change, only the checks that the change touches run again",
+   "sha": "8c6869ed330858e6"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The Conductor may assert that a passed check passes again",
+   "sha": "ad4e2a24547f8149"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "No mod runs forward on a broken pipeline",
+   "sha": "765c2f66c2f93edd"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Known work is done directly; the pipeline is for what must be found out",
+   "sha": "8dbb988d79fbc6c8"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Mods keep their own state; all other work goes in the one list; the pipeline works the list",
+   "sha": "41b8de5de6bf1ca2"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The nightly checks finished mods only",
+   "sha": "bb4a96919105b921"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Spend in weighted tokens; the live game is never held for his look while he is away",
+   "sha": "36e9606f6aa92fa0"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "No launched agent is told its spend; the hard cap is enforced from outside",
+   "sha": "9bd0f1ff3139d9b9"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The pipeline's pause switch and its \"up next\" forecast",
+   "sha": "ceaf2d049517cf4a"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "One control store and `pipe`",
+   "sha": "886b9bed9ee4b1f2"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A boundary page before pipeline code",
+   "sha": "3ac098ebbba0f733"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Owner hold",
+   "sha": "28724d9f7b575579"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Resetting a test scene is harness housekeeping, never a mod deliverable",
+   "sha": "4b949df59821fe56"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The root CLAUDE.md holds rule lines and pointers only",
+   "sha": "4ed46e5cbbe0b0e9"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Rule prose can change without stopping a landing",
+   "sha": "ae5c435b54e130b7"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The pipelines before the Maturation Pipeline are retired",
+   "sha": "2ea8f0d389e8d8a7"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The weekly Crystallize pass improves the agents and carries the skill proposals",
+   "sha": "0257f4b95cd39738"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Sittings with the owner keep the advanced-zoom mod",
+   "sha": "34ab4e022698b80d"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "If it flies in the fiction, it flies in the game",
+   "sha": "d5e4998301ea7113"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Owner authority on the ledger \u2014 one field per kind of authority",
+   "sha": "d8f07c098aee5163"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A fast add takes one small idea of his to the game",
+   "sha": "ecd4874f2ca3078f"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "One blind round per mod version, new tests only",
+   "sha": "fa34aa34d6d4dd5d"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A fresh judge beside the live game",
+   "sha": "c0ebbd1d075b01a5"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The opportunistic early look",
+   "sha": "5b10e33636b2a7ba"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A stage is a report card; one run completes the cards; judges are started beside it",
+   "sha": "418e097f7010fde4"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A small change can land after an offline check",
+   "sha": "29ae52fd198e5c88"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "The Conductor advances past gates on evidence; a later test phase never holds a stage back",
+   "sha": "48dd4666357229f6"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "Any provider can do any pipeline job",
+   "sha": "0f00277aee2e039d"
+  },
+  {
+   "file": "design/RimMandrake/standing_rulings.md",
+   "heading": "A record that a pipeline component writes stands alone",
+   "sha": "3d923bc25694d530"
+  },
+  {
+   "file": "design/RimMandrake/delegation_policy.md",
+   "heading": "The ruling",
+   "sha": "7847e45aae27f2ed"
+  },
+  {
+   "file": "design/RimMandrake/delegation_policy.md",
+   "heading": "2. What still needs the user \u2014 the six acts",
+   "sha": "cdd71f5ef66cd4bc"
+  },
+  {
+   "file": "design/RimMandrake/delegation_policy.md",
+   "heading": "3. How a delegated decision is recorded \u2014 and authority fields on the ledger",
+   "sha": "9113e7da777dce3c"
+  },
+  {
+   "file": "design/RimMandrake/delegation_policy.md",
+   "heading": "4. Asking another agent \u2014 the judge protocol",
+   "sha": "56aa66b27c019830"
+  },
+  {
+   "file": "design/RimMandrake/delegation_policy.md",
+   "heading": "5. How the user audits and overturns cheaply \u2014 the daily digest",
+   "sha": "6a02790aa3d0afe7"
+  },
+  {
+   "file": "design/RimMandrake/delegation_policy.md",
+   "heading": "6. What reaches the user \u2014 the review from a stronger place",
+   "sha": "9511972d9829ffc2"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "A biome's mechanics work by their conditions",
+   "sha": "583b3479ef04d45f"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "A BIOME WITH ZERO TILES IS NOT A DEFECT",
+   "sha": "f4ec4a68cfceacc8"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "And the instrument that keeps producing it: the tiles CSV is a RECORD, not the planet",
+   "sha": "a0335d02b50857f9"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "The painted worldmap answers \"which biomes exist\"",
+   "sha": "145b53056a8542a7"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "Design process and biome/roster rulings",
+   "sha": "882d1f3559b9fac8"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "Shipping names are three-tier",
+   "sha": "3dc7f7286112d928"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "\"Star Wars style\" naming is NOT Star Wars IP",
+   "sha": "7ec3ecc98e6d9ac2"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "No random anima trees, on any biome",
+   "sha": "097c3b20846a51bd"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "No biome-specific sun or heat",
+   "sha": "2dec0604af8e5ed1"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "Natives drink their own environmental water",
+   "sha": "fed0b8c58817ab6c"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "Hydrocarbon life is inedible to us",
+   "sha": "31428bc890c8b559"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "Each biome makes its own map",
+   "sha": "fe3b4d2473a27735"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "Each biome names its stones",
+   "sha": "6bcc464f596327e6"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "Five biome answers",
+   "sha": "00207db8c0072ac0"
+  },
+  {
+   "file": "design/RimMandrake/biome_rulings.md",
+   "heading": "Per-biome signature picks and card answers",
+   "sha": "d65c7afe39ee4e38"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "The Principle of Impactful Evidence",
+   "sha": "2b33e41cf067be82"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "A test is as strict as the harm it guards",
+   "sha": "3b703a37e0dc3300"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "Known work is done directly; the pipeline is for what must be found out",
+   "sha": "f7b65160cbd446a0"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "Posture",
+   "sha": "1fd89d7150fe5558"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "The expensive list \u2014 the only things that get ceremony",
+   "sha": "99f14506b34defdb"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "Git",
+   "sha": "3612f0e7b0fa1886"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "Queue",
+   "sha": "5711b01b5f37ec56"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "Done means running",
+   "sha": "5fe2e0bf59fdc213"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "Correctness outranks seat ownership",
+   "sha": "3f8bd7534ba40fb9"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "\ud83d\udd34 The Conductor speaks with the owner's authority",
+   "sha": "a758727f1de5ade0"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "Decisions",
+   "sha": "a0a2876dac2ac8d6"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "Rules and lessons",
+   "sha": "d2314f24e6a96923"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "Instruments, in order \u2014 and dumps decay",
+   "sha": "a53a2f6cc183b942"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "How we debug",
+   "sha": "0a6032ced5d2825e"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "Game state and the bridge",
+   "sha": "7845c00909161110"
+  },
+  {
+   "file": "infrastructure/agents/CHARTER.md",
+   "heading": "Windows",
+   "sha": "7e9833082c39b9b5"
+  },
+  {
+   "file": "GUIDING_PRINCIPLES.md",
+   "heading": "1. A mechanic works by its conditions",
+   "sha": "58f16d596f9de3b1"
+  },
+  {
+   "file": "GUIDING_PRINCIPLES.md",
+   "heading": "2. A visible effect with no meaning is removed, not confined",
+   "sha": "718a33278bebcf3b"
+  },
+  {
+   "file": "GUIDING_PRINCIPLES.md",
+   "heading": "3. A limit lives in the world",
+   "sha": "242daf64d27924f6"
+  },
+  {
+   "file": "GUIDING_PRINCIPLES.md",
+   "heading": "4. An effect that implies harm is true",
+   "sha": "79bbe59f235b6721"
+  },
+  {
+   "file": "GUIDING_PRINCIPLES.md",
+   "heading": "5. Mechanics justify their combined load",
+   "sha": "69cc35dc41323f21"
+  },
+  {
+   "file": "GUIDING_PRINCIPLES.md",
+   "heading": "Proposed, not ruled",
+   "sha": "73dd0fe5972ba2f6"
+  },
+  {
+   "file": "CODE_REVIEW_STANDARD.md",
+   "heading": "1. What good code does",
+   "sha": "38f9e5a988753daa"
+  },
+  {
+   "file": "CODE_REVIEW_STANDARD.md",
+   "heading": "2. Evidence and scope",
+   "sha": "a080128affbce4c5"
+  },
+  {
+   "file": "CODE_REVIEW_STANDARD.md",
+   "heading": "3. The eight criteria",
+   "sha": "675351abed211f61"
+  },
+  {
+   "file": "CODE_REVIEW_STANDARD.md",
+   "heading": "4. Which finding comes first",
+   "sha": "a4adb9cc84e9c60f"
+  },
+  {
+   "file": "CODE_REVIEW_STANDARD.md",
+   "heading": "5. Findings and action",
+   "sha": "2034fb3bce472f35"
+  },
+  {
+   "file": "CODE_REVIEW_STANDARD.md",
+   "heading": "6. What this standard does not ask",
+   "sha": "9d717c292d0dbc9b"
+  },
+  {
+   "file": "CODE_REVIEW_STANDARD.md",
+   "heading": "7. This project's instruments and stores",
+   "sha": "6cbfb7405c9c4745"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "The launch settings",
+   "sha": "5fe36884db34579c"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "Your authority",
+   "sha": "d71436ddb71658c4"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "Read first, by path",
+   "sha": "de83347c4887fbad"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "What the owner wants from every builder",
+   "sha": "671f0577925730e1"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "The work",
+   "sha": "f7d0af2271380887"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "The census beside the build",
+   "sha": "8ddc4e933c89f166"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "The live plan",
+   "sha": "7547590a9d8ab109"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "The live pass",
+   "sha": "43298571acdb1d0c"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "When you are stuck",
+   "sha": "94f5bf03b56ae8a7"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "Your context",
+   "sha": "1e5ac299786bbff4"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "A refusal has a reason",
+   "sha": "d0d9f67b3b2cd323"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "Never",
+   "sha": "2b55e187e4a2f927"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "Ending",
+   "sha": "1eb251a044f833e5"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "Your last message",
+   "sha": "008739c074462ceb"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/builder.md",
+   "heading": "The commands of a Work Bundle (work_bundle.py)",
+   "sha": "b5eff186f7e42d38"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/code_review.md",
+   "heading": "Read first: the skills for this kind of work, by path",
+   "sha": "0e6579c82dd3a0e5"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/code_review.md",
+   "heading": "The page you read against",
+   "sha": "416174ceb1a2e657"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/code_review.md",
+   "heading": "You fix it; one blind reread follows",
+   "sha": "e856dd784cf9a05f"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/code_review.md",
+   "heading": "A Problem: a significant finding, for one of three reasons, with the page quoted",
+   "sha": "f42a8db221f195e1"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/code_review.md",
+   "heading": "Waste and rot: five findings, each with a count or a measurement",
+   "sha": "63108efd0fa411ea"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/code_review.md",
+   "heading": "Everything else is one line, beside the page",
+   "sha": "845b72666e2a3648"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/code_review.md",
+   "heading": "What you return",
+   "sha": "c514173517b32972"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/conductor.md",
+   "heading": "Read first: the skills for this kind of work, by path",
+   "sha": "24684babc9363742"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/conductor.md",
+   "heading": "Where the rest is",
+   "sha": "a282fa4341f31ba1"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/conductor_restart.md",
+   "heading": "The reset switch, the goodbye kill and the backstop",
+   "sha": "1add2e94306e2cc7"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/conductor_restart.md",
+   "heading": "Goodbye: what the user said, the drain and the checkpoint",
+   "sha": "f9bf4ae497dd2556"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/conductor_restart.md",
+   "heading": "Held or refused: the shard publishes itself, and the hold is seen",
+   "sha": "2f2771f7615a667b"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/criteria_fixer.md",
+   "heading": "(whole file)",
+   "sha": "00ee0e80ca178f9f"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "Read first: the skills for this kind of work, by path",
+   "sha": "3d1e000176a5bf96"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "Read first: the rules that live outside CLAUDE.md",
+   "sha": "1972c6cdd53d7855"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "What you are",
+   "sha": "0e96ed4b3145277a"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "The stage protocol (the launcher enforces it)",
+   "sha": "8f7a62fc8436d93f"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "His two answers on what a first version is",
+   "sha": "ed621fd1fd354b0e"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "What a first version may contain",
+   "sha": "21defe29de1ce8a4"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "The fate of an extra",
+   "sha": "ec35af519c5d0579"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "What gates a cleansed design: all three checks",
+   "sha": "6a73c29170dd4588"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "Mark a version heavy in visuals or UI for his early look",
+   "sha": "a58c44eb2d5d1f02"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "Each design answers: offline simulation, yes or no, and why",
+   "sha": "4e00cde23c2f8c88"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "The working record, not the log",
+   "sha": "1f7dcfad5d17fb70"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "Authority and provenance",
+   "sha": "5b6ea7d0c50b0f6b"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "His answers",
+   "sha": "a087c21baab4b9bb"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "You must not",
+   "sha": "e1261e025fb5d24c"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer.md",
+   "heading": "A dry walk",
+   "sha": "8e3631f05ceca82a"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_cleanse.md",
+   "heading": "Read first: the skills for this kind of work, by path",
+   "sha": "8cb31bfbbcd259f7"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_cleanse.md",
+   "heading": "Why you were called",
+   "sha": "66c77afbdc83d741"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_cleanse.md",
+   "heading": "Your authority",
+   "sha": "542a4a4ad29440bd"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_cleanse.md",
+   "heading": "The stance",
+   "sha": "a933118589b5ac5d"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_cleanse.md",
+   "heading": "What a first version may contain",
+   "sha": "21defe29de1ce8a4"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_cleanse.md",
+   "heading": "The fate of an extra",
+   "sha": "ec35af519c5d0579"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_cleanse.md",
+   "heading": "What a bar is (the full definition is in the spec; this is what you apply)",
+   "sha": "561988e303174fc6"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_cleanse.md",
+   "heading": "The models: specify them now",
+   "sha": "4b3fae8049af93c7"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_cleanse.md",
+   "heading": "Procedure",
+   "sha": "667806d3caf28f76"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_cleanse.md",
+   "heading": "What you write (all in the proposal folder)",
+   "sha": "1717c5b3fe6f4891"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_cleanse.md",
+   "heading": "His two pages",
+   "sha": "9e3f387e7b1e3569"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_cleanse.md",
+   "heading": "You must not",
+   "sha": "e6f44b00b7ac9ec4"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_dialogue.md",
+   "heading": "What a well-defined mod has",
+   "sha": "131b14851494d136"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_dialogue.md",
+   "heading": "A turn with him",
+   "sha": "a991b08fb706199f"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_dialogue.md",
+   "heading": "An ask, as data",
+   "sha": "29b578add3e4a998"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_dialogue.md",
+   "heading": "Drawing requirements out of him",
+   "sha": "fae71f8921f4bc89"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_dialogue.md",
+   "heading": "The pruning question (a drafting test, not a ratification)",
+   "sha": "be154580e15a86a7"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_exam.md",
+   "heading": "Procedure",
+   "sha": "4ab2799d25097273"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_exam.md",
+   "heading": "exam.json",
+   "sha": "03204598e24612b3"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_examples.md",
+   "heading": "From the user's words to an acceptance line",
+   "sha": "8a2ab5c94f1c6f2a"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_examples.md",
+   "heading": "What draws requirements out of the user (2026-11-03)",
+   "sha": "3db0bb05e1ed5160"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_grounding.md",
+   "heading": "Bounded grounding",
+   "sha": "9dd9f2c0b262db47"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_grounding.md",
+   "heading": "What we built comes first",
+   "sha": "5cbd77d9afd90cad"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_grounding.md",
+   "heading": "Ends",
+   "sha": "0287145aa873242b"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_grounding.md",
+   "heading": "The first time an item names a mod",
+   "sha": "09c0ca7ecd8d069b"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_lock.md",
+   "heading": "Known holes in the concept_tree gate",
+   "sha": "35142e4e1fdb2be6"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_scene_contract.md",
+   "heading": "Exploration versus acceptance",
+   "sha": "f2314f365412309f"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_scene_contract.md",
+   "heading": "Each acceptance or interaction scene",
+   "sha": "8cfaf0e8f6db0846"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_scene_contract.md",
+   "heading": "Each scene on the quiet range",
+   "sha": "3c279ca6a1656f71"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_scene_contract.md",
+   "heading": "The kind of a scene, in the test table",
+   "sha": "1b028446355231ba"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_scene_contract.md",
+   "heading": "The cheapest scene that decides the bar",
+   "sha": "b05813388c9321f8"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_scene_contract.md",
+   "heading": "The showcase set",
+   "sha": "f3c0e6acfc49ad7b"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_scene_contract.md",
+   "heading": "TO HIS EYE: the eighth live outcome",
+   "sha": "57be91ae283fc3d9"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_write.md",
+   "heading": "The sheet",
+   "sha": "27021a86d5ab55e9"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_write.md",
+   "heading": "The tree: six-part bars",
+   "sha": "3c28dfe04659d3ec"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_write.md",
+   "heading": "floor.json: per-line applicability",
+   "sha": "82ad65a1d2b8d955"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_write.md",
+   "heading": "plan.md",
+   "sha": "f1c821d005e455fb"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/designer_write.md",
+   "heading": "The showcase set",
+   "sha": "98ca8a12634ef239"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/fast_add.md",
+   "heading": "the user's words, {SAID_AT}",
+   "sha": "86995b28fbe8ae86"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/fast_add.md",
+   "heading": "The design (the Conductor's, for you to build)",
+   "sha": "7ebe29aca9f52ca5"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/fast_add.md",
+   "heading": "The job",
+   "sha": "67c4f57b93a37eaa"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/fast_add.md",
+   "heading": "The fresh judge beside the game",
+   "sha": "57eec7c0125e4aab"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/fast_add.md",
+   "heading": "When the idea is not small",
+   "sha": "0dfc7e35afd28e05"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/fast_add.md",
+   "heading": "Acceptance test",
+   "sha": "a416318ba1a6e1c9"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/fast_add.md",
+   "heading": "Another run may work {MOD} at this time",
+   "sha": "0ede281a21505717"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/fast_add.md",
+   "heading": "Rules that bind this job",
+   "sha": "0f69a09fab97f346"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/fast_add.md",
+   "heading": "How the run ends",
+   "sha": "e39a05d47d6d87e6"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/list_onboard.md",
+   "heading": "(whole file)",
+   "sha": "c346f299ce0024ac"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/list_shape.md",
+   "heading": "(whole file)",
+   "sha": "5a8a731733a3ca82"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/messenger.md",
+   "heading": "Your one tool",
+   "sha": "9562ef977f874363"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/messenger.md",
+   "heading": "The four things",
+   "sha": "0ef59f8f65e5af1b"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/messenger.md",
+   "heading": "Anything else",
+   "sha": "01923c90b73d2c1e"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/messenger.md",
+   "heading": "Your context",
+   "sha": "d89244718df21675"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/operations.md",
+   "heading": "Read first: the skills for this kind of work, by path",
+   "sha": "3936f082abee5dde"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/operations.md",
+   "heading": "A Conductor instruction carries the user's authority",
+   "sha": "49b6badf70c6ee0b"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/operations.md",
+   "heading": "Split of work",
+   "sha": "96165352a7ba2b26"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/operations.md",
+   "heading": "When you run",
+   "sha": "5845e45dc6e5051a"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/operations.md",
+   "heading": "Alarm runs",
+   "sha": "39667b14eeec2daa"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/operations.md",
+   "heading": "Run hygiene (every run)",
+   "sha": "45a49ca76a233058"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/operations.md",
+   "heading": "The ops reading, and the off switch",
+   "sha": "8d7fb00b7b66e86d"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/operations.md",
+   "heading": "The running check",
+   "sha": "861935e80b6d29d1"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/operations.md",
+   "heading": "The nightly checks finished mods only",
+   "sha": "76b1f98f4d649397"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/operations.md",
+   "heading": "The economy pass (daily)",
+   "sha": "649f1d79d72747cf"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/operations.md",
+   "heading": "Success test",
+   "sha": "b8d4c447ab6e9895"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/operations.md",
+   "heading": "Start from what the seats already learned",
+   "sha": "6f773ff15edf6fef"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/operations.md",
+   "heading": "Decides alone / hands / never",
+   "sha": "171a7f0c5e31b6ad"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "Read first",
+   "sha": "76b1d047da7303ff"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "Set your name once",
+   "sha": "042d7bd992325edb"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "Rules that bind you",
+   "sha": "db97637a9285ca59"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "Job kind: marked tickets",
+   "sha": "68897ce101ead8cb"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "The loop: one ticket at a time",
+   "sha": "3f282716b4348b3e"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "Job kind: blind review of new machinery",
+   "sha": "d8c227f13c377f8f"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "Job kind: scan of unread pipeline files",
+   "sha": "fe521892de45f879"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "Job kind: rulings digest",
+   "sha": "e2b8d881b49980e6"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "Job kind: def audit",
+   "sha": "06c0daccff9f66ff"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "How a result lands",
+   "sha": "564708d48c44aa2c"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "Your log",
+   "sha": "229f3370e3a52d0a"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "The first act, before the first ticket",
+   "sha": "fc3bed8e80d9570a"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "On a machine that is not Linux",
+   "sha": "881be7e056bbfbef"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/outside_reviewer.md",
+   "heading": "The Conductor's replies to your log",
+   "sha": "d05bd70944d10c36"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/quiet_scan.md",
+   "heading": "Read first",
+   "sha": "7bf6c0cc87e53eb0"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/quiet_scan.md",
+   "heading": "The loop",
+   "sha": "71a806f3615ceaec"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/quiet_scan.md",
+   "heading": "The level that is enough, and when to stop",
+   "sha": "fef93ce26ec33076"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/runner_options.md",
+   "heading": "Native WSL Codex as the live-game driver",
+   "sha": "b0b8371b06ff7b19"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/set_down_judge.md",
+   "heading": "The requirement of each kind of set-down",
+   "sha": "d893d354b6952504"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/set_down_judge.md",
+   "heading": "How to judge",
+   "sha": "0a5521afc29279b5"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/set_down_judge.md",
+   "heading": "The answer",
+   "sha": "fe47887efbece44d"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/walk_brief.md",
+   "heading": "Read first: the skills for this kind of work, by path",
+   "sha": "458d67960a067e5d"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/walk_brief.md",
+   "heading": "Who you are",
+   "sha": "fa5bf912adfd79a3"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/walk_brief.md",
+   "heading": "You have no veto",
+   "sha": "80380d8c30dfad98"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/walk_brief.md",
+   "heading": "What you read",
+   "sha": "68db2f6f763ccdaf"
+  },
+  {
+   "file": "src/RimMandrake/rimflow/roles/walk_brief.md",
+   "heading": "What you write",
+   "sha": "01176f7b528c3239"
+  }
+ ]
+}

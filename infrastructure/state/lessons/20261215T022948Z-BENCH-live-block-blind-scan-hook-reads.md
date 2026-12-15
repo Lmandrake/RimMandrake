@@ -1,0 +1,1 @@
+The live block_blind_scan hook reads heredoc bodies as commands, so a heredoc commit message that quotes a scan of a savegame or ModsConfig.xml is refused; write such text with the Write tool and pass it with -F.

@@ -412,6 +412,10 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 - Make required wrap-up steps scripted checks rather than instructions to an agent. Full text: `design/RimMandrake/standing_rulings.md` §Wrap-up is a script, never a request.
 
+### A prose requirement names the program that enforces it
+
+- Give each requirement in a rule file or role text a line `Enforced by: <program>` or `Enforcement: none, <reason>`. A requirement with neither is an unenforced fault, and you repair it. `rule_enforcement.py check` refuses a new or changed one at `./publish`. Full text: `design/RimMandrake/standing_rulings.md` §A prose requirement names the program that enforces it.
+
 ### Rule prose can change without stopping a landing
 
 - Drop tests that pin wording, headings, sections, or file sizes in `CLAUDE.md`, lessons, or skills while keeping checks for named harms. Full text: `design/RimMandrake/standing_rulings.md` §Rule prose can change without stopping a landing.

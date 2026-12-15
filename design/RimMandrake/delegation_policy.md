@@ -33,7 +33,7 @@
 - Write a quotation of the user's words only from the user's words.
 - In code and defaults: `maturation_autonomy.version_evidence` and `autolock_and_land` lock the first Design Versionᴸ of a new mod at 0.1.0 without asking (pausing with evidence when `VERSION.json` holds another version, a non-open state, a prior stage record, or a `version_objection`); `designer_stage` accepts a concept's `root` (`record.json`) or flagship pick (the choice of showcase scene 1) approved via `delegated: "evidence-for-ask"` (`CONDUCTOR:<tsn>`), while an ask whose `evidence_against` is filled still waits; a passed version rests (`rested`, no user card, no pause alarm) until the Conductor opens the next version (`maturation.py next-version`); intake after a walk picks the next most mature biome mod without asking; goal order with no user order follows the listed order logged delegated; new-skill proposals stay a discussion with the user.
 - Scope: every agent, seat and pipeline role that can pause for the user or take a call outside §2.
-- Checked by: `.claude/hooks/block_delegated_cards.py` and `maturation_autonomy.version_evidence`.
+- Enforced by: `.claude/hooks/block_delegated_cards.py` (PreToolUse AskUserQuestion hook) and its replay `.claude/hooks/selftest_block_delegated_cards.py` (a check that `./publish` runs when the hook's prompt changes).
 - Root line: `CLAUDE.md` §Only six acts stay with the user; the Conductor may do the rest, mindfully and §Stops that the work did not cause.
 
 ## 2. What still needs the user — the six acts

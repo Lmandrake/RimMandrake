@@ -1,0 +1,9 @@
+{
+  "test": ".claude/hooks/selftest_block_blind_scan.py",
+  "seconds": 2,
+  "inputs": [
+    ".claude/hooks/block_blind_scan.py"
+  ],
+  "any_change": true,
+  "_why": "the hook stops refusing a blind scan of ModsConfig.xml, a savegame or the def dump (census sr4-37, builder-147)"
+}

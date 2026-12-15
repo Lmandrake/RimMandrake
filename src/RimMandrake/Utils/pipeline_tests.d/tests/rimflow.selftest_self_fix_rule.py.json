@@ -1,0 +1,11 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_self_fix_rule.py",
+  "seconds": 1.1,
+  "inputs": [
+    "design/RimMandrake/standing_rulings.md",
+    "src/RimMandrake/rimflow/roles/*.md"
+  ],
+  "any_change": true,
+  "_why": "the self-fix ruling stops reaching launched briefs and roles with no red (census sr3-33)",
+  "whole_why": "every pipeline role must point at the self-fix section, so a change to any role text can break it"
+}

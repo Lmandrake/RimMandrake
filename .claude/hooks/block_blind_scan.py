@@ -254,6 +254,39 @@ def segments(cmd):
     return out
 
 
+#: Artifacts classified HERE, beside the skill's registry (which lives outside this repo). Each is an
+#: `artifacts.Artifact` built once the skill has loaded. ModsConfig.xml: the rule that it is parsed with ET and never
+#: grepped (standing_rulings.md §Facts you cannot guess; census rows sr4-37 and builder-147) had no check.
+LOCAL_ARTIFACTS = (
+    dict(kind="ModsConfig.xml mod list", patterns=("*ModsConfig*.xml",),
+         encoding="the file holds two lists: <activeMods> (the next load, not the running game) and <knownExpansions>, "
+                  "which repeats the DLC ids, so a grep hit or an <li> count mixes the two",
+         instrument="parse it with xml.etree.ElementTree and read <activeMods> only (or `modcheck`/`modlist_swap.py`, "
+                    "which do); ask the running game, not this file, what is loaded",
+         literal_scan_ok=True, ours=False, notes="",
+         incident="a bare <li> count read 580 against a true 575 (skills/rimworld-deploy/SKILL.md, the knownExpansions "
+                  "overcount)"),
+)
+_local = None
+
+
+def local_classify(path):
+    """The LOCAL_ARTIFACTS entry `path` is, or None (matched like the skill's classify: forward slashes, any case)."""
+    global _local
+    if _local is None:
+        try:
+            _local = [artifacts.Artifact(**spec) for spec in LOCAL_ARTIFACTS]
+        except Exception:                           # fail open, always
+            _local = []
+    p = (path or "").replace("\\", "/").lower()
+    import fnmatch
+    for art in _local:
+        if any(fnmatch.fnmatch(p, pat.lower()) or fnmatch.fnmatch(os.path.basename(p), pat.lower())
+               for pat in art.patterns):
+            return art
+    return None
+
+
 def _tool_and_args(tok):
     """Strip env assignments and wrappers; return (tool, remaining args)."""
     i = 0
@@ -289,7 +322,11 @@ def _paths_in(args, tool, cwd):
             skip_pattern = False
             j += 1
             continue
-        if t.startswith("-") or REDIR.match(t):
+        # A pattern such as `<li>` (quotes gone after shlex) is not an input redirect: while the pattern is still owed,
+        # a `<`-led token longer than `<` is the pattern. Before this, the next token, the file, was skipped as the
+        # pattern, so `grep -c '<li>' x.rws` passed (found 2026-12-14 planting the ModsConfig.xml case).
+        is_pattern = skip_pattern and t.startswith("<") and not t.startswith("<<") and len(t) > 1
+        if t.startswith("-") or (REDIR.match(t) and not is_pattern):
             j += 1
             continue
         if skip_pattern:
@@ -306,9 +343,11 @@ def _paths_in(args, tool, cwd):
             # through (BLIND_SCAN_RELATIVE_PATHS_1).
             cand = os.path.join(cwd, cand)
         if artifacts.looks_like_path(cand) or artifacts.looks_like_path(t):
-            art = artifacts.classify(cand) or artifacts.classify(t)
+            art = artifacts.classify(cand) or artifacts.classify(t) or local_classify(cand) or local_classify(t)
             if art is not None:
                 hits.append((art, cand))
+        elif local_classify(t) is not None:         # a bare `ModsConfig.xml`: its name alone says what it is
+            hits.append((local_classify(t), cand))
         j += 1
     return hits
 

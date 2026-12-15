@@ -130,6 +130,18 @@ def main():
         (ALLOW, "git worktree add --detach %s/wt3 origin/main" % tmp, S),
         (ALLOW, "git worktree list", D),
         (ALLOW, "git log --oneline", E4),
+        # --- a forced push, anywhere (it overwrites landed commits of other seats on origin) ---
+        (DENY,  "git push --force origin main", E4),
+        (DENY,  "git push -f", P),
+        (DENY,  "git push --force-with-lease origin HEAD:main", tmp),
+        (DENY,  "git push origin +HEAD:main", E4),
+        (DENY,  "cd %s && git push -uf origin x" % P, E4),
+        (DENY,  "git -C %s push --force-if-includes --force-with-lease" % P, E4),
+        (ALLOW, "git push origin HEAD:main", E4),
+        (ALLOW, "git push", P),
+        (ALLOW, "git push --dry-run origin main", E4),
+        (ALLOW, "git push origin --delete scratch-branch", E4),
+        (ALLOW, "echo 'never git push --force'", E4),
     ]
     bad = 0
     for want, cmd, cwd in cases:

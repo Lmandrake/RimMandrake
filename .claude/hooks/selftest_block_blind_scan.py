@@ -84,6 +84,18 @@ def t_grep_on_the_def_dump_is_refused():
     assert "measure count" in why, why
 
 
+def t_a_scan_of_the_mod_list_file_is_refused():
+    # ModsConfig.xml holds two lists; a bare <li> count read 580 against a true 575 (rimworld-deploy skill).
+    cfg = "/mnt/c/Users/x/AppData/LocalLow/Ludeon Studios/RimWorld by Ludeon Studios/Config/ModsConfig.xml"
+    for cmd in ("grep -c '<li>' '%s'" % cfg, "grep -q ludeon.rimworld.ideology ModsConfig.xml",
+                "cat '%s' | wc -l" % cfg, "awk '/<li>/' ModsConfig_small.xml"):
+        why = denied(cmd)
+        assert "knownExpansions" in why and "Use instead:" in why, (cmd, why)
+    denied("grep -c '<li>' '/x/Saves/Ash.rws'")      # a `<`-led pattern is not a redirect
+    allowed("python3 -c 'import xml.etree.ElementTree as ET' ModsConfig.xml")
+    allowed("grep -c ModsConfig notes.md")
+
+
 def t_a_refusal_always_names_the_instrument_to_use_instead():
     for cmd in ("grep x '/a/b.rws'",
                 "wc -l world/ASHKARR_WORLDMAP_tiles.csv",
@@ -380,6 +392,7 @@ def main():
         t_a_pattern_is_never_mistaken_for_a_path,
         t_a_quoted_separator_is_not_a_command_of_its_own,
         t_a_refusal_always_names_the_instrument_to_use_instead,
+        t_a_scan_of_the_mod_list_file_is_refused,
         t_a_relative_path_is_resolved_against_the_shell_cwd,
         t_a_scanner_behind_a_quoted_separator_imports_the_skill,
         t_a_scanner_or_reader_in_any_position_imports_the_skill,

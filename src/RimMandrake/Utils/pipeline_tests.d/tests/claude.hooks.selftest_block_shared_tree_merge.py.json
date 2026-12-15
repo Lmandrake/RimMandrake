@@ -1,0 +1,9 @@
+{
+  "test": ".claude/hooks/selftest_block_shared_tree_merge.py",
+  "seconds": 3,
+  "inputs": [
+    ".claude/hooks/block_shared_tree_merge.py"
+  ],
+  "any_change": true,
+  "_why": "the hook stops refusing a forced push or a whole-tree discard in a shared tree (census review-45, deleg-38)"
+}

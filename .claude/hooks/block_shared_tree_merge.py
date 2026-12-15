@@ -38,6 +38,9 @@ WHAT IS BLOCKED (only in the main worktree — linked worktrees are free)
   git restore . (worktree), git stash with no pathspec, git clean -f,
   git checkout-index -a          whole-tree discards
   git pull --rebase=false/no     still a merge
+  git push --force / -f / --force-with-lease / --force-if-includes / +refspec
+                                 EVERYWHERE, not only in a shared tree (a forced push
+                                 overwrites commits other seats landed on origin)
 
 ADDED 2026-10-02 (git_workflow_plan_2026-10-01.md Phase 1) -- the D:\\ tree is guarded by PATH,
 not only by "main worktree": when the command's target tree (cwd, `cd X &&`, `git -C X`)
@@ -202,6 +205,23 @@ def offence(tok):
     return None
 
 
+def forced_push(tok):
+    """Reason when `tok` is a `git push` that forces (a flag, a short-flag cluster with f, or a `+refspec`), else None.
+    Refused in every tree: it overwrites commits other seats already landed on origin (CHARTER §Git; the review role's
+    "never git push --force", census row review-45)."""
+    sub, args = sub_and_args(tok)
+    if sub != "push":
+        return None
+    for a in args:
+        if a in ("--force", "--force-with-lease", "--force-if-includes") or a.startswith("--force-with-lease="):
+            return "`git push %s` rewrites origin's history" % a
+        if re.fullmatch(r"-[a-zA-Z]*f[a-zA-Z]*", a):
+            return "`git push %s` forces" % a
+        if a.startswith("+") and len(a) > 1:
+            return "`git push %s` (a + refspec) forces" % a
+    return None
+
+
 def git_dir_arg(tok):
     """The -C directory on a git command, if any. Skips the value of every global
     option that takes one (`git -c k=v -C dir ...` used to stop at `k=v`)."""
@@ -235,6 +255,10 @@ def main():
             continue
         if tok[0] != "git":
             continue
+        forced = forced_push(tok)
+        if forced:
+            print(deny_force(forced))
+            return 0
         where = git_dir_arg(tok)
         where = os.path.join(cwd, where) if where else cwd
         wt = worktree_add_target(tok, where)
@@ -273,6 +297,17 @@ def deny(why):
             "Discard only YOUR paths here (`git checkout -- <file>`, "
             "`git stash push -- <file>`).\n\n"
             "NOTHING IN THAT COMMAND RAN — a compound command is refused whole." % why),
+    }})
+
+
+def deny_force(why):
+    return json.dumps({"hookSpecificOutput": {
+        "hookEventName": "PreToolUse",
+        "permissionDecision": "deny",
+        "permissionDecisionReason": (
+            "Blocked by project house rule: %s. A forced push overwrites commits that other seats already landed on "
+            "origin, and every agent (the Conductor included) is barred from it. Land with `./publish`; when a push "
+            "is rejected, `git pull --rebase` and push again. NOTHING IN THAT COMMAND RAN." % why),
     }})
 
 
