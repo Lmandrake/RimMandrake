@@ -187,19 +187,17 @@ def t_baseline_keeps_only_the_unmarked(repo):
           "the baseline holds exactly the unmarked cases with their counts", (rc, rows))
 
 
-TESTS = (t_an_unmarked_fixed_wait_not_in_the_baseline_is_refused, t_an_unmarked_advance_over_the_line_not_in_the_baseline_is_refused,
-         t_an_advance_at_or_under_the_line_needs_no_marker, t_a_marker_with_a_reason_clears_the_case,
-         t_a_standing_case_is_counted_not_refused, t_the_baseline_may_not_gain, t_the_baseline_growth_could_not_look_without_a_base,
-         t_a_file_that_does_not_parse_could_not_look, t_selftests_are_not_live_code, t_baseline_keeps_only_the_unmarked)
-
-
 def main():
-    for t in TESTS:
+    tests = (t_an_unmarked_fixed_wait_not_in_the_baseline_is_refused, t_an_unmarked_advance_over_the_line_not_in_the_baseline_is_refused,
+             t_an_advance_at_or_under_the_line_needs_no_marker, t_a_marker_with_a_reason_clears_the_case,
+             t_a_standing_case_is_counted_not_refused, t_the_baseline_may_not_gain, t_the_baseline_growth_could_not_look_without_a_base,
+             t_a_file_that_does_not_parse_could_not_look, t_selftests_are_not_live_code, t_baseline_keeps_only_the_unmarked)
+    for t in tests:
         try:
             t()
         except Exception as e:  # noqa: BLE001 - a crash of one test is its FAIL, the others still run
             check(False, "%s raised %s: %s" % (t.__name__, type(e).__name__, e))
-    print("FAIL selftest_live_wait_lint: %d" % len(FAILS) if FAILS else "PASS selftest_live_wait_lint (%d tests)" % len(TESTS))
+    print("FAIL selftest_live_wait_lint: %d" % len(FAILS) if FAILS else "PASS selftest_live_wait_lint (%d tests)" % len(tests))
     return 1 if FAILS else 0
 
 
