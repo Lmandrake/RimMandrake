@@ -100,6 +100,20 @@ def is_asserted(row):
     return isinstance(a, dict) and a.get("by") == BY
 
 
+def is_owner_row(row):
+    """True when an in-game row is the user's own verdict on a run (`maturation.py owner-row`): by OWNER, with his words
+    (`owner_said`) or a card (`by_card`), and the row it overrules (`overrules`)."""
+    return isinstance(row, dict) and str(row.get("by") or "").upper() == "OWNER" and bool(row.get("overrules")) and bool(
+        str(row.get("owner_said") or row.get("by_card") or "").strip())
+
+
+def overrules_reading(row):
+    """True when a row stands over the judge and the scenes' readings until a change touches what its check reads: the
+    Conductor's assertion or the user's own verdict row. Every reader that lets a standing row stop the kind reading, the
+    earlier-FAIL count and the scene verdict ledger asks this, never is_asserted alone."""
+    return is_asserted(row) or is_owner_row(row)
+
+
 def pac(t):
     """An ISO time in the Pacific words a person reads ("2026-12-10 11:52 PM PST"), or the text as it is."""
     try:
@@ -114,6 +128,9 @@ def pac(t):
 
 def words(a):
     """The words every reader prints for an assertion (a record row, or an in-game row's `asserted` field)."""
+    if is_owner_row(a):
+        return "ruled %s by the user on %s, not run again (run of %s)" % (
+            str(a.get("verdict") or "").upper(), pac(a.get("at")), str(a.get("overrules")).split(" ")[0])
     a = a.get("asserted") if is_asserted(a) else a
     cf = (a or {}).get("carried_from") or {}
     return "asserted by the Conductor on %s, not run again (passed on %s at %s)" % (

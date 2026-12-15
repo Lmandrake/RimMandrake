@@ -16,6 +16,10 @@ a builder on the maturation pipeline even as we develop its components together 
     python3 src/RimMandrake/rimflow/maturation.py next-version MOD --by SEAT --why "..."   the record of VERSION.json's new version
     python3 src/RimMandrake/rimflow/maturation.py spend MOD --stage STAGE --tokens N [--usd X] [--wall-s S] --source RUN
             [--estimate]
+    python3 src/RimMandrake/rimflow/maturation.py owner-row MOD --test CHECK --verdict PASS|FAIL --owner-said "<his words>"
+            [--by-card C] [--visit N] [--dry-run]   the user's own verdict on a check: one new row after its newest, by OWNER, the
+                                                                      run's facts kept, `overrules` naming the old row; no gate holds it
+                                                                      (design/specs/2026-12-14-owner-row/boundary.md)
         --root DIR   read and write design/concepts under DIR instead of this repo (the selftest's temp tree)
 
 Stages are words, the spec's numbers beside them: intake, designer (Stage 1), preflight (2), offline_build (3),
@@ -6712,7 +6716,7 @@ def _early_after_prev_visit(root, mod, n, early):
     if not prev_ts:
         return list(early)
     prev_max = max(prev_ts)
-    return [r for r in early if CA.is_asserted(r) or BM._at(r) is None or BM._at(r) >= prev_max]
+    return [r for r in early if CA.overrules_reading(r) or BM._at(r) is None or BM._at(r) >= prev_max]
 
 
 def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
@@ -6735,7 +6739,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
             early_after = [dict(r, _early=True) for r in _all_early if r["before_visit"] > n]
         elif n >= max(visit_numbers(root, mod) + [0]):
             # the Conductor's assertion speaks for the mod now: it counts at the newest visit, open or closed
-            early_after = [dict(r, _early=True) for r in _all_early if r["before_visit"] > n and CA.is_asserted(r)]
+            early_after = [dict(r, _early=True) for r in _all_early if r["before_visit"] > n and CA.overrules_reading(r)]
     except ValueError as e:
         early_problem = str(e)
     visit_exists = os.path.isdir(d)
@@ -6826,7 +6830,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
     kinds = {t: LK.reading(x, runs.get(t)) for t, x in checks}
     # a check whose deciding row is the Conductor's assertion counts as a pass: no kind reading, earlier FAIL or scene
     # verdict ledger holds it (conductor_assert.py; the user, 2026-12-10: "overruling the judge and the testing scenarios")
-    asserted = {t for t, _ in checks if CA.is_asserted(last.get(t))}
+    asserted = {t for t, _ in checks if CA.overrules_reading(last.get(t))}
     for t in asserted:
         kinds[t] = None
         earlier.pop(t, None)
@@ -7236,7 +7240,7 @@ def read_ingame_exit(root, mod, n, tt=None, *, deploy_stamp=False):
 def _asserted_said(ex):
     """-> the met exit's line naming the checks the Conductor asserted, or [] (conductor_assert.py)."""
     a = ex.get("asserted") or {}
-    return ["%d of them asserted by the Conductor, not run again: %s" % (len(a), "; ".join(
+    return ["%d of them stand on a ruling (the Conductor's assertion or the user's own verdict), not run again: %s" % (len(a), "; ".join(
         "%s (%s)" % kv for kv in sorted(a.items())[:8]) + (" and %d more" % (len(a) - 8) if len(a) > 8 else ""))] if a else []
 
 
@@ -8217,6 +8221,90 @@ def record_visit_row(root, mod, n, row, by="BENCH"):
     return r
 
 
+OWNER_ROW_DROPS = ("asserted", "void_system", "repair", "unrepaired", "mod_fix", "mod_fixes", "to_his_eye", "classed",
+                   "spoiled_by", "_early", "_visit", "_version")
+
+
+def owner_row_base(root, mod, check, visit=None):
+    """-> (visit k, the check's standing row, where it is): the row every reader takes as the check's newest (the order of
+    build_match._visit_rows), of visit `visit` when given. where: "early" (early_rows.jsonl) or "visit" (visit_<k>/rows.jsonl).
+    Raises ValueError, naming the repair, when the check has no row of this version or its newest row is an earlier
+    version's (a row of this version's file is the one a ruling can follow)."""
+    got = [(k, r) for k, r in BM._visit_rows(root, mod, None, strict=False)
+           if (r.get("test") or r.get("id")) == check and (visit is None or k == visit)]
+    if not got:
+        raise ValueError("%s has no row for the check %s%s: a ruling follows a run. REPAIR: record the run first "
+                         "(`maturation.py visit-row`/`live-row`), or name the right check (--test) and visit (--visit)" % (
+                             mod, check, "" if visit is None else " in visit %d" % visit))
+    k, r = got[-1]
+    if k == 0:
+        raise ValueError("the newest row of %s is of an earlier Design Version: REPAIR: run the check on this version, "
+                         "then record the ruling" % check)
+    return k, r, ("early" if r.get("_early") else "visit")
+
+
+def owner_row(root, mod, check, verdict, owner_said=None, by_card=None, visit=None, tt=None, now=None):
+    """-> the row of the user's own verdict on a check. It is the check's newest row, with its run's facts (build, game,
+    evidence, command, mod_hash), `verdict` and the outcome and class that go with it, by OWNER, his words (`owner_said`)
+    or his card (`by_card`), and `overrules` (the old row's time and verdict). It reads no scene and builds no map, so no
+    live gate and no acceptance gate holds it (the user, 2026-12-14: recording a verdict reads no scene). The old row is
+    never touched. Raises ValueError, with a REPAIR line, for no words, a verdict that is not PASS or FAIL, or a check with
+    no row. Nothing is written (see record_owner_row)."""
+    verdict = str(verdict or "").strip().upper()
+    if verdict not in ("PASS", "FAIL"):
+        raise ValueError("--verdict is PASS or FAIL, not %r. REPAIR: pass --verdict PASS or --verdict FAIL" % verdict)
+    said, card = str(owner_said or "").strip(), str(by_card or "").strip()
+    if not said and not card:
+        raise ValueError("an owner row records the user's verdict and needs his words. REPAIR: re-run with --owner-said "
+                         "\"<his words>\" (or --by-card <card> when a card of his holds it)")
+    if tt is None:
+        tt, terr = read_json(root, mod, "version/test_table.json")
+        if tt is None:
+            raise ValueError("version/test_table.json cannot be read (%s): no check can be named. REPAIR: seed the "
+                             "mod's record" % terr)
+    if check not in dict(ingame_tests(tt)):
+        raise ValueError("%r is no stage-6 in-game check of the test table. REPAIR: name one of: %s" % (
+            check, ", ".join(t for t, _ in ingame_tests(tt))))
+    k, old, where = owner_row_base(root, mod, check, visit)
+    r = {x: y for x, y in old.items() if x not in OWNER_ROW_DROPS}
+    was = "%s %s" % (old.get("at") or "an unrecorded time", str(old.get("verdict") or "").upper())
+    r.update(verdict=verdict, outcome=LK.SUCCESS if verdict == "PASS" else LK.MOD_FAILURE,
+             **{"class": None if verdict == "PASS" else "MOD"})
+    r.update(by="OWNER", at=iso(now_ts() if now is None else now), overrules=was)
+    r.pop("owner_said", None)
+    r.pop("by_card", None)
+    if said:
+        r["owner_said"] = said
+    if card:
+        r["by_card"] = card
+    first = "THE USER RULED %s on the run of %s (it read %s). This row is his ruling on that run, not a new run; the row " \
+            "of that run stays above it." % (verdict, old.get("at") or "an unrecorded time", str(old.get("verdict") or "").upper())
+    r["note"] = first + (" Earlier note: %s" % old["note"] if str(old.get("note") or "").strip() else "")
+    if where == "early":
+        r["before_visit"] = old.get("before_visit", k)
+    return k, where, r
+
+
+def record_owner_row(root, mod, check, verdict, owner_said=None, by_card=None, visit=None, dry_run=False, now=None):
+    """Appends owner_row's row to the file that holds the check's newest row (version/in_game/visit_<k>/rows.jsonl, or
+    early_rows.jsonl), under the file's lock, after every row there. -> (the row, its file path relative to the mod
+    folder). dry_run writes nothing. Raises ValueError as owner_row does."""
+    import fcntl
+    k, where, r = owner_row(root, mod, check, verdict, owner_said, by_card, visit, now=now)
+    rel_ = EARLY_FILE if where == "early" else "%s/visit_%d/rows.jsonl" % (INGAME_DIR, k)
+    if dry_run:
+        return r, rel_
+    p = os.path.join(mod_dir(root, mod), rel_)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "a+", encoding="utf-8") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        fh.seek(0)
+        text = fh.read()
+        fh.write(("\n" if text and not text.endswith("\n") else "") + json.dumps(r, ensure_ascii=False, sort_keys=True)
+                 + "\n")
+    return r, rel_
+
+
 def read_unrun(root, mod):
     """-> the UNRUN rows of version/in_game/unrun.jsonl (record_unrun), oldest first; [] when there is none."""
     rows = _jsonl(os.path.join(mod_dir(root, mod), UNRUN_FILE)) or []
@@ -8488,7 +8576,7 @@ def walk_owed(root, mod, rec=None, *, deploy_stamp=False):
             return out
         # an asserted check whose row the change since its commit leaves untouched is owed by no reading below
         # (conductor_assert.py: no reader holds the walk for an asserted check on the build it names)
-        stands = {t for t, r in last.items() if t and CA.is_asserted(r)
+        stands = {t for t, r in last.items() if t and CA.overrules_reading(r)
                   and ((rel_.get("rows") or {}).get(t) or {}).get("state") == "untouched"}
         n = max(1, len(ingame_openings(rec)))
         ex = read_ingame_exit(root, mod, n, tt, deploy_stamp=deploy_stamp)
@@ -8847,7 +8935,7 @@ def ingame_to_run(root, mod, n, tt, list_why=None, reasons=None):
     for k, spec in checks:
         r = last.get(k)
         st = (rel["rows"].get(k) or {}).get("state")
-        x = LK.reading(spec, runs.get(k)) if r and not CA.is_asserted(r) else None
+        x = LK.reading(spec, runs.get(k)) if r and not CA.overrules_reading(r) else None
         if x is not None:       # the kind and the outcomes say whether the scene passes on its runs
             r = dict(x["use"], verdict="PASS" if x["passes"] else "FAIL")
         eff[k] = (r, st)
@@ -8856,7 +8944,7 @@ def ingame_to_run(root, mod, n, tt, list_why=None, reasons=None):
             cand[k] = "pass"
     # a check whose scene verdict ledger refuses its pass (scene_verdicts.py; Bridge v2 decision 12) does not keep its
     # PASS into the next visit unless the Conductor asserted it, matching read_ingame_exit so the brief and exit agree
-    veto_checks = [(k, spec) for k, spec in checks if k in cand and not CA.is_asserted(last.get(k))]
+    veto_checks = [(k, spec) for k, spec in checks if k in cand and not CA.overrules_reading(last.get(k))]
     veto = SV.exit_veto(root, mod, veto_checks, {k: "pass" for k, _ in veto_checks},
                         builds={k: ledger_build(eff[k][0]) for k, _ in veto_checks},
                         relation=_ledger_relation(root, mod, dict(checks)))[0] if veto_checks else {}
@@ -9272,6 +9360,15 @@ def build_parser():
     vr.add_argument("--identity", default="", help="the JSON line `build_match.py identity --mod M --tier T` prints "
                     "after the deploy (merged into the row)")
     vr.add_argument("--by", default="BENCH")
+    ow = sub.add_parser("owner-row", help="record the user's own verdict on a check: a new row after the check's newest, "
+                        "with that run's facts, by OWNER, his words and the row it overrules; no live gate holds it")
+    ow.add_argument("mod")
+    ow.add_argument("--test", required=True, help="the test table's stage-6 check id")
+    ow.add_argument("--verdict", required=True, help="PASS or FAIL")
+    ow.add_argument("--owner-said", default="", help="the user's words, whole")
+    ow.add_argument("--by-card", default="", help="a card of his that holds the verdict, in place of his words")
+    ow.add_argument("--visit", type=int, default=None, help="the visit whose row he judged (default: the newest row)")
+    ow.add_argument("--dry-run", action="store_true", help="print the row and the file it would join; write nothing")
     u = sub.add_parser("unrun", help="record a road-back item's in-game check UNRUN for Stage 6 (it closed offline and "
                        "no free game could take it)")
     u.add_argument("mod")
@@ -9574,9 +9671,12 @@ def main(argv=None):
                 # design/specs/2026-12-03-live-plan-before-live-card/boundary.md). Authorized failed rehearsals
                 # must remain recordable while their range is incomplete; only PASS claims saved-range acceptance.
                 import report_cards as RCG
-                g = (LIVE_GATE or RCG.live_gate)(root, o.mod, check=row.get("test"))
+                # A row records a run that already happened: the standing-save reason (a live scene read would build a
+                # fresh map) belongs where a scene read starts (range_live.py), so it never refuses the row.
+                g = (LIVE_GATE or RCG.live_gate)(root, o.mod, check=row.get("test"), **({} if LIVE_GATE else {
+                    "records_run": True}))
                 if g["state"] == RCG.GATE_OPEN and str(row.get("verdict") or "").upper() == "PASS" and LIVE_GATE is None:
-                    g = RCG.acceptance_gate(root, o.mod, check=row.get("test"))
+                    g = RCG.acceptance_gate(root, o.mod, check=row.get("test"), records_run=True)
                 if g["state"] != RCG.GATE_OPEN:
                     print("REFUSED: the live card of %s is %s: %s\npath to pass: %s" % (
                         o.mod, "not open" if g["state"] == RCG.GATE_REFUSED else "unreadable (COULD NOT LOOK)",
@@ -9592,6 +9692,18 @@ def main(argv=None):
             return 0
         print("LIVE ROW %s %s: %s (%s) on %s at %s; a row of visit %d in %s" % (
             o.mod, r["test"], r["verdict"], r["outcome"], r["game"], r["mod_sha"], r["before_visit"], EARLY_FILE))
+        return 0
+    if o.cmd == "owner-row":
+        try:
+            r, rel_ = record_owner_row(root, o.mod, o.test, o.verdict, o.owner_said, o.by_card, o.visit, o.dry_run)
+        except ValueError as e:
+            print("REFUSED: %s" % e)
+            return 2
+        if o.dry_run:
+            print("DRY RUN: this row would join %s (nothing written)\n%s" % (rel_, json.dumps(r, ensure_ascii=False, sort_keys=True)))
+            return 0
+        print("OWNER ROW %s %s: %s by the user's ruling, over the run of %s; joins %s; the run's own row stays above it" % (
+            o.mod, o.test, r["verdict"], r["overrules"], rel_))
         return 0
     if o.cmd == "unrun":
         try:

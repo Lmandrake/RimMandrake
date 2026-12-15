@@ -764,7 +764,7 @@ def readers(root, mod, tt, tests, new, ledger_cutoffs=None):
         for u in M.unrun_owed(root, mod, tt, carried=passed):
             if u.get("check") in passed:
                 why.setdefault(u["check"], "an UNRUN row: %s" % u.get("owed_why", ""))
-        veto_checks = [(t, tests[t]) for t in passed if not CA.is_asserted(passed.get(t))]
+        veto_checks = [(t, tests[t]) for t in passed if not CA.overrules_reading(passed.get(t))]
         if veto_checks:
             for t, w in _ledger_veto(root, mod, veto_checks, passed, tests, ledger_cutoffs=ledger_cutoffs).items():
                 why.setdefault(t, w)

@@ -383,14 +383,16 @@ def rehearsal_read(root, mod, plan, check=None):
 
 
 def live_gate(root, mod, fast_add=None, check=None, fx_states=None, fx_plan=None, fx_built=None, fx_stage=None,
-              makes_save=False):
+              makes_save=False, records_run=False):
     """The gate read on the clone now (impure; fx_* are a test's planted readers). fast_add None: read from the check's
     test-table row. A mod that does not read BUILT (mod_built.py) refuses the gate before the cards, except a fast
     add's row, which waits for neither. A mod under development with no standing save refuses a live scene read, which
     would build a fresh map; makes_save: the caller makes that save (range_live.py rehearse), so it is not refused for
-    it (design/specs/2026-12-10-quiet-range/boundary.md, Standing saves)."""
+    it (design/specs/2026-12-10-quiet-range/boundary.md, Standing saves). records_run: the caller writes the row of a run
+    that already happened (maturation.py live-row), reads no scene and builds no map, so the standing-save reason does
+    not apply; the cards and the landed plan still do (design/specs/2026-12-14-owner-row/boundary.md)."""
     g = _live_gate(root, mod, fast_add, check, fx_states, fx_plan, fx_built, fx_stage)
-    if makes_save or g["state"] == GATE_REFUSED:
+    if makes_save or records_run or g["state"] == GATE_REFUSED:
         return g
     try:
         sys.path.insert(0, os.path.join(HERE, "..", "Utils"))

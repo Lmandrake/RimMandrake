@@ -378,7 +378,7 @@ def t_live_gate_cli_exits_by_state():
                     ("refused", {"state": RC.GATE_REFUSED, "why": ["x"], "path": "do y"}),
                     ("blind", {"state": RC.CNL, "why": ["x"], "path": "z"})):
         real = RC.live_gate
-        RC.live_gate = lambda root, mod, check=None, _g=g: _g
+        RC.live_gate = lambda root, mod, check=None, _g=g, **_kw: _g
         out = io.StringIO()
         try:
             with contextlib.redirect_stdout(out):
