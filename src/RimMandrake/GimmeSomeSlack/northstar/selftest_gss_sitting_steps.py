@@ -16,6 +16,7 @@ import json
 import os
 import sys
 import traceback
+from unittest.mock import patch, Mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -88,17 +89,45 @@ def t_test_the_file_is_what_the_code_makes():
 
 
 def t_test_proof_all_takes_rows_of():
-    src = open(os.path.join(HERE, "proof_all.py"), encoding="utf-8").read()
-    check('"--rows-of"' in src and "rows_of_report(" in src, "proof_all.py has --rows-of")
     import proof_all
-    res = {"rows": [r("M1_conduit_transparent", "PASS")], "aborted": "planted"}
-    import io
     import contextlib
+    import io
+    sid = "sc_conduit_invisible"
+    argv = commands()["proof_all_core"][sid].split()[3:]
+    for status, expected in (("PASS", 0), ("FAIL", 1), ("UNMEASURED", 2)):
+        fake = Mock()
+        fake.res = {"rows": [r("A1", status)], "blocks": {}}
+        buf = io.StringIO()
+        with patch.object(proof_all, "Proof", return_value=fake), patch.object(proof_all, "summary"), \
+                patch.object(proof_all, "install_no_shots"), patch.object(V, "SHARED", False), \
+                patch.object(V, "scene_rows_for", return_value=["A1"]), contextlib.redirect_stdout(buf):
+            rc = proof_all.main(argv)
+        lines = [line.split()[:3] for line in buf.getvalue().splitlines() if line.startswith("ROWS_OF ")]
+        check(rc == expected and lines == [["ROWS_OF", sid, status]], "CLI verdict: %s %s" % (rc, lines))
+    res = {"rows": [r("M1_conduit_transparent", "PASS")], "aborted": "planted"}
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         rc = proof_all.rows_of_report("sc_conduit_invisible", "core", res)
     check(rc == 2 and "ROWS_OF sc_conduit_invisible UNMEASURED" in buf.getvalue(),
           "an aborted run reads UNMEASURED, never PASS: %s %s" % (rc, buf.getvalue()))
+
+
+def t_test_missing_receipt_row():
+    with patch.object(SS, "observed_rows", return_value=[r("X9", "PASS")]):
+        status, detail = SS.block_verdict("sc_planted", "core", [r("A1", "PASS")], DECL, ["A1", "X9"], V.scene_verdict)
+        check(status == "UNMEASURED" and detail["rows"]["X9"] == ["MISSING"], "receipt row omitted: %s" % detail)
+
+
+def t_test_interrupted_block():
+    import contextlib
+    import io
+    import proof_all
+    for status, expected in (("PASS", 2), ("FAIL", 1)):
+        res = {"rows": [r("A1", status)], "blocks": {"core": {"raised": "late exception"}}}
+        buf = io.StringIO()
+        with patch.object(V, "scene_rows_for", return_value=["A1"]), contextlib.redirect_stdout(buf):
+            rc = proof_all.rows_of_report("sc_planted", "core", res)
+        check(rc == expected and "late exception" in buf.getvalue(), "interrupted block: %s" % buf.getvalue())
 
 
 def t_test_rows_of_goes_on_past_a_log_error_that_is_not_startup():
@@ -133,7 +162,7 @@ def t_test_the_rows_of_line_never_carries_a_status_word_of_another_row():
 
 
 def main():
-    tests = [t_test_block_verdict_reads_only_that_blocks_rows, t_test_every_command_names_one_block_and_one_scene_it_reads,
+    tests = [t_test_missing_receipt_row, t_test_interrupted_block, t_test_block_verdict_reads_only_that_blocks_rows, t_test_every_command_names_one_block_and_one_scene_it_reads,
              t_test_the_file_is_what_the_code_makes, t_test_proof_all_takes_rows_of,
              t_test_rows_of_goes_on_past_a_log_error_that_is_not_startup,
              t_test_the_rows_of_line_never_carries_a_status_word_of_another_row]

@@ -164,7 +164,7 @@ def pick_checks(part, runs, tests):
     return list(runs), "the scene part %r names no check: every check of the scenario" % part
 
 
-def normalize_command(text, game, entry=None, root=REPO, out_base=None):
+def normalize_command(text, game, entry=None, root=REPO, out_base=None, out_dir=None):
     """-> (argv or None, note): the pipeline's command as the test table writes it, made runnable: a trailing note in
     brackets dropped, `<free game>` made the game, an output placeholder (`<json>`, `<out.json>`, `<out dir>`, `<stamp>`)
     made a path under `out_base`, backslashes made slashes, and a bare
@@ -182,7 +182,7 @@ def normalize_command(text, game, entry=None, root=REPO, out_base=None):
     t = PLACEHOLDER_RE.sub(game, t).replace("\\", "/")
     if out_base:
         base = out_base.replace("\\", "/")
-        t = re.sub(r"<out dir>", base + "_out", t)
+        t = t.replace("<out dir>", (out_dir or base + "_out").replace("\\", "/"))
         t = re.sub(r"<(?:json|out\.json|out)>", base + ".json", t)
         t = re.sub(r"<captures\.json>", base + "_captures.json", t)
         t = t.replace("<stamp>", time.strftime("%Y%m%dT%H%M%S"))
@@ -236,7 +236,7 @@ def command_groups(checks, tests, game, root=REPO, out_base=None, range_visit=No
         t = tests.get(c) or {}
         text = str(t.get("command") or "").strip()
         argv, note = normalize_command(text, game, t.get("entry") if isinstance(t.get("entry"), str) else None, root,
-                                       "%s_%s" % (out_base, c) if out_base else None)
+                                       "%s_%s" % (out_base, c) if out_base else None, out_dir=out_base)
         if argv is None and range_visit:
             note = "the stepper runs the range visit of scenario %s: %s" % (range_visit[1], note)
             text = "python3 src/RimMandrake/Utils/range_live.py visit %s --game %s --scene %s" % (range_visit[0], game,

@@ -65,7 +65,8 @@ def block_verdict(sid, block, rows, declared, want, scene_verdict):
     each read from the run's rows tagged with that block. An entry the block makes and the run did not write is MISSING
     (so UNMEASURED), as in validation.scene_verdict; a scene with no entry in the block is UNMEASURED, never PASS."""
     brows = [r for r in rows if r.get("block") == block]
-    mine = wanted_in_block(want, block, declared, brows)
+    # Receipts establish membership even when this run omitted a row. Only brows supplies verdicts.
+    mine = wanted_in_block(want, block, declared, observed_rows() + brows)
     if not mine:
         return "UNMEASURED", {"rows": {}, "why": "no row of scene %s comes from block %s" % (sid, block)}
     return scene_verdict(sid, brows, want=mine)

@@ -31,7 +31,11 @@ def sh(args, game):
 
 def one(save, game):
     row = {"save": save, "load_s": None, "steps": [], "failure": None}
-    rc, out, wall = sh(["load", MOD, save], game)
+    try:
+        rc, out, wall = sh(["load", MOD, save], game)
+    except subprocess.TimeoutExpired as exc:
+        row["failure"] = "load timed out after %s s" % exc.timeout
+        return row
     m = re.search(r"SECONDS: .*total ([\d.]+) s", out)
     row["load_wall_s"] = wall
     if m:
@@ -44,7 +48,11 @@ def one(save, game):
             return row
     verb = ["run", MOD, save, "--step"]
     for _ in range(40):
-        rc, out, wall = sh(verb, game)
+        try:
+            rc, out, wall = sh(verb, game)
+        except subprocess.TimeoutExpired as exc:
+            row["failure"] = "%s timed out after %s s" % (verb[0], exc.timeout)
+            break
         found = re.findall(r"RESULT (.+?): (PASS|FAIL|UNMEASURED|CANNOT LOOK) in ([\d.]+) s", out)
         for name, v, secs in found:
             row["steps"].append({"name": name, "verdict": v, "seconds": float(secs)})

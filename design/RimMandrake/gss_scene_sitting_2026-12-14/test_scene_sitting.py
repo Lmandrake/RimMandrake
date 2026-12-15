@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import runpy
 import sys
+import subprocess
+import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
@@ -87,7 +89,39 @@ class SceneSittingTests(unittest.TestCase):
         events = self._drive(["--trace", probe], [(probe, {"cmd": "link:1,2"}), (probe, {"cmd": "cut:1,2"})])
         self.assertNotIn("START", events)
         self.assertNotIn("AFTER", events)
-        self.assertIn("TRACE 2 ", self.output.getvalue())
+        traces = [line for line in self.output.getvalue().splitlines() if line.startswith("TRACE ")]
+        self.assertEqual(len(traces), 2)
+        self.assertRegex(traces[0], r"^TRACE 1 .*link:1,2")
+        self.assertRegex(traces[1], r"^TRACE 2 .*cut:1,2")
+
+    def test_timeout_records_the_verb_and_continues_with_next_save(self):
+        import sweep_saves as sweep
+        loaded = (0, "SECONDS: load 1 total 1 s", 1)
+        paused = (0, "RESULT first: PASS in 1 s\nSTOPPED PAUSED after step 1 of 2", 1)
+        done = (0, "RESULT last: PASS in 1 s\nALL STEPS DONE", 1)
+        for verb, before in (("load", []), ("run", [loaded]), ("next", [loaded, paused])):
+            with self.subTest(verb=verb), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "rows"
+                replies = before + [subprocess.TimeoutExpired([verb], 7200), loaded, done]
+                with patch.object(sweep, "sh", side_effect=replies):
+                    sweep.main(["--game", "fake", "--out", str(path), "slow", "good"])
+                slow, good = map(json.loads, path.read_text().splitlines())
+                self.assertIn(verb, slow["failure"])
+                self.assertIn("7200", slow["failure"])
+                self.assertEqual(len(slow["steps"]), int(verb == "next"))
+                self.assertEqual(good["save"], "good")
+                self.assertIsNone(good["failure"])
+
+    def test_census_requires_a_thing_in_either_station_rect(self):
+        import walk_rect_census as census
+        with tempfile.TemporaryDirectory() as tmp, patch.object(census, "VER", tmp), \
+                patch.object(census, "brief_key", return_value={"bay": (20, 20, 1, 1)}):
+            station = {"name": "bay", "rect": [10, 10, 1, 1]}
+            (Path(tmp) / "walk_stage.json").write_text(json.dumps({"stations": [station]}))
+            save = Path(tmp) / "map.rws"
+            for cell, expected in ((30, 2), (10, 0), (20, 0)):
+                save.write_text(f"<def>Rock</def><id>1</id><map>0</map><pos>({cell}, 0, {cell})</pos>")
+                self.assertEqual(census.main([save]), expected)
 
     def test_failed_load_stops_before_reading_previous_map(self):
         bridge = Mock()

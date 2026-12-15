@@ -1226,12 +1226,13 @@ def preflight_aborts(rows, rows_of=None):
 
 def rows_of_report(sid, block, res):
     """--rows-of: ONE line naming the scene with its verdict over the rows of `block` only (the stepper reads the line),
-    exit 0 PASS, 1 FAIL, 2 UNMEASURED. An aborted or raised run reads UNMEASURED, whatever rows it wrote."""
+    exit 0 PASS, 1 FAIL, 2 UNMEASURED. An interruption preserves a measured FAIL and otherwise reads UNMEASURED."""
     import sitting_steps as SS
     status, detail = SS.block_verdict(sid, block, res["rows"], DECLARED_ROWS, V.scene_rows_for(sid), V.scene_verdict)
-    if res.get("aborted") or res.get("run_raised"):
+    ended = res.get("aborted") or res.get("run_raised") or res.get("blocks", {}).get(block, {}).get("raised")
+    if ended:
         status = "FAIL" if status == "FAIL" else "UNMEASURED"
-        detail = dict(detail, run_ended=res.get("aborted") or res.get("run_raised"))
+        print("Incomplete run of %s: %s" % (block, ended), flush=True)
     p2 = [r for r in res["rows"] if r["id"] == "P2_tier_running_startup_log_clean" and r["status"] != "PASS"]
     print("ROWS_OF %s %s over block %s only (the offline rows and the other blocks' rows are not read%s): %s" % (
         sid, status, block, "; the preflight log row was red (not read as this scene's reading): %s" % json.dumps(p2[0]["detail"].get("startupErrorsNamingMod"))[:160] if p2 else "", ", ".join("%s=%s" % (k, "/".join(v)) for k, v in (detail.get("rows") or {}).items())

@@ -40,6 +40,10 @@ def main(argv):
     if not things or not key:
         print("CANNOT LOOK: %d things read from the save, %d rects in the brief's grid key" % (len(things), len(key)))
         return 2
+    rects = [r for s in stations for r in (s["rect"], key.get(s["name"])) if r]
+    if not any(inside(r, x, z) for r in rects for _, x, z in things):
+        print("CANNOT LOOK: no things inside any station rect in the stage or brief")
+        return 2
     print("%d things in the save; the station's things = what lies in its rect" % len(things))
     print("| station | json rect | things there (own `RM_` things) | brief rect | things there (own `RM_` things) |\n|---|---|---|---|---|")
     for s in stations:

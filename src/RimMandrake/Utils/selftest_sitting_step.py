@@ -489,7 +489,7 @@ def t_test_a_bracket_note_with_a_clause_after_it_is_no_argument(w):
 
 
 def t_test_an_output_folder_does_not_carry_the_save_name(w):
-    """A command's `<out dir>` is made under Transient/sitting/<Mod>/o_<check>_out. It must not repeat the save name: on a clone under
+    """A command's `<out dir>` is made under Transient/sitting/<Mod>/o. It must not repeat the save name: on a clone under
     \\\\wsl.localhost\\... a driver's file in it passed the Windows path limit and the driver died with FileNotFoundError (found
     2026-12-14 on sc_rejoin_clears_cut_wire: the folder name held the save name and the check id, 86 characters)."""
     v = os.path.join(w.root, "design", "concepts", MOD, "version")
@@ -498,8 +498,8 @@ def t_test_an_output_folder_does_not_carry_the_save_name(w):
     json.dump(tbl, open(os.path.join(v, "test_table.json"), "w"))
     w.main("list", MOD)
     line = [l for l in w.out if "x.py" in l and l.strip().startswith("step")][0]
-    path = [t for t in line.split("`")[1].split() if t.endswith("_out")][0]
-    check("SITTING_" not in path and "Transient/sitting/%s/" % MOD in path and len(path) < 80, "a short folder without the save name: %s" % path)
+    path = line.split("`")[1].split()[2].replace("\\", "/")
+    check(path == "Transient/sitting/%s/o" % MOD, "the fixed short output directory: %s" % path)
 
 
 def main():
