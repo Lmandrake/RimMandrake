@@ -73,7 +73,8 @@ Code: `src/RimMandrake/rimflow/fresh_read_beside.py`, `src/RimMandrake/rimflow/f
   family:role: the order that the reading run's launch carries (`detached_helper.py launch --ordered-fix`, or, for the
   Conductor window's hand launch with no flag, its launch order, which never passes an off with his words: control
   page promise a-conductor-launch-is-its-own-order), read from that run's admitted spec in the control store, or the
-  Conductor window's `fresh_reader.py read --ordered "<why>"`.
+  Conductor window's `fresh_reader.py read --ordered "<why>"`. An order whose spec and brief name no mod covers the
+  mods of the files this read reads (`gate_order(own_fix=True)`; ./tweak never gets this).
   The same order passes the check before the reader's repair. Each pass writes one control act of kind `ordered_fix`
   that names who ordered it, why and the offs it passed. A run with no order is refused as before; his owner hold and a
   narrow off (an item, a unit, a role) still refuse; a launched run's own `--ordered` is refused with its path to pass.

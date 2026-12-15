@@ -527,7 +527,10 @@ def authority(mod, env=None, order_fn=None):
         except Exception as e:  # noqa: BLE001  could not look: no order is known, so none is assumed
             raise Refused("whether the Conductor ordered this run's assertion could not be read (%s: %s)" % (
                 type(e).__name__, e))
-    if isinstance(order, dict) and order.get("by") in ("conductor", "owner"):
+    # a launch order (`auto`: a plain hand launch, detached_helper.launch_order) passes the run's own ./tweak and fresh
+    # read only; an assertion needs the order given with --ordered-fix (line
+    # RIMMANDRAKE_THE_CONDUCTOR_S_LAUNCH_ORDER_OF_5A1EF942F55E)
+    if isinstance(order, dict) and order.get("by") in ("conductor", "owner") and not order.get("auto"):
         return order["by"]
     raise Refused("an assertion is the Conductor's act: run it from the Conductor window, or launch the run with the "
                   "order (detached_helper.py launch --ordered-fix \"<why>\" naming %s); %s carries none" % (

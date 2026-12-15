@@ -69,7 +69,13 @@ def in_bench(cmd):
 
 
 def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH", next_act_owner=None, env=(), effort=None,
-         by_program=None, despite_load=None, despite_park=None, despite_off=None, ordered_fix=None, why_chosen=None):
+         by_program=None, despite_load=None, despite_park=None, despite_off=None, ordered_fix=None, why_chosen=None,
+         role_unit=None):
+    """`role_unit`: the caller's RM_ROLE_UNIT (a launched run), set on the host's launcher. An ssh login carries none of
+    this machine's environment, so without it the host's launcher read `--seat BENCH` as the Conductor window and gave
+    a launched run's launch the Conductor's launch order (detached_helper.launch_order; line
+    RIMMANDRAKE_THE_CONDUCTOR_S_LAUNCH_ORDER_OF_5A1EF942F55E). With it the host decides who launched as this machine
+    does (principal.who)."""
     h = _norm(host)
     if h in LOCAL_NAMES:
         return {"verdict": "LOCAL", "why": "this machine", "argv": []}
@@ -115,7 +121,8 @@ def plan(host, item, brief_path, facts, model="sonnet", budget=None, seat="BENCH
     for kv in env or ():
         launch += ["--env", kv]
     # ~ stays unquoted so the host's shell expands it; every other word is quoted
-    cmd = "mkdir -p %s && cat > %s && %s" % (BRIEFS, brief, in_bench(" ".join(
+    caller = "RM_ROLE_UNIT=%s " % q(role_unit) if (role_unit or "").strip() else ""
+    cmd = "mkdir -p %s && cat > %s && %s" % (BRIEFS, brief, in_bench(caller + " ".join(
         w if w.startswith("~/") else q(w) for w in launch)))
     return {"verdict": "REMOTE", "why": "launch on %s in %s" % (host, facts["clone"]), "argv": _ssh(HOSTS[h], cmd),
             "stdin_path": brief_path}

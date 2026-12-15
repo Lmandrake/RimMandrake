@@ -125,6 +125,23 @@ def t_launch_argv():
     assert R.parse_unit("REFUSED: no") is None
 
 
+def t_a_remote_launch_carries_its_caller():
+    """Line RIMMANDRAKE_THE_CONDUCTOR_S_LAUNCH_ORDER_OF_5A1EF942F55E: an ssh login carries none of this machine's
+    environment, so the host's launcher read every `--seat BENCH` launch as the Conductor window's and gave a launched
+    run's launch the Conductor's launch order. A launched run's RM_ROLE_UNIT is set on the host's launcher; the
+    Conductor window's launch sets none. Red on the parent: plan() takes no role_unit."""
+    pl = P(seat="BENCH", role_unit="rm-detached-bench-caller-1")
+    cmd = pl["argv"][-1]
+    launcher = cmd.rsplit(" && ", 1)[-1]
+    assert launcher.startswith("RM_ROLE_UNIT=rm-detached-bench-caller-1 python3 "), launcher
+    assert "./sync" not in launcher, launcher
+    cmd = P(seat="BENCH")["argv"][-1]
+    assert "RM_ROLE_UNIT" not in cmd, cmd
+    assert "RM_ROLE_UNIT" not in P(seat="BENCH", role_unit="  ")["argv"][-1]
+    odd = P(seat="BENCH", role_unit="x; rm -rf ~")["argv"][-1]
+    assert "RM_ROLE_UNIT='x; rm -rf ~' python3" in odd, odd
+
+
 def t_record_names_host_unit_item():
     rec = R.record("SteveDesktop", "X", "rm-u", "opus", 12, 100.0)
     assert rec["host"] == "SteveDesktop" and rec["unit"] == "rm-u" and rec["item"] == "X" and rec["status"] == "running"
@@ -921,7 +938,7 @@ def t_a_failed_host_clone_ends_launch_failed():
 
 def main():
     tests = (t_refused_by_name, t_could_not_look_named, t_no_spend_stated, t_wsl_door, t_login_path, t_every_fact_reads,
-             t_launchers_bind_the_picked_account_and_stamp_the_run, t_a_lost_ssh_reply_is_reconciled_by_attempt, t_account_from_the_machine, t_launch_argv, t_record_names_host_unit_item, t_live_until_the_host_says_ended,
+             t_launchers_bind_the_picked_account_and_stamp_the_run, t_a_lost_ssh_reply_is_reconciled_by_attempt, t_account_from_the_machine, t_launch_argv, t_a_remote_launch_carries_its_caller, t_record_names_host_unit_item, t_live_until_the_host_says_ended,
              t_stop_runs_the_hosts_pipe, t_pipe_stop_routes_a_remote_unit, t_host_room_for_the_lane, t_host_room_reads_the_hosts_own_account_gate,
              t_status_reads_a_remote_run_from_its_host, t_host_live_counts_every_claude_run_there,
              t_remote_launch_runs_origin_main, t_a_failed_sync_is_could_not_launch,

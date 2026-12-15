@@ -889,13 +889,16 @@ def own_unit(env=None):
     return (u[:-len(".service")] if u.endswith(".service") else u) or None
 
 
-def gate_order(c, mods, hand=None, env=None):
+def gate_order(c, mods, hand=None, env=None, own_fix=False):
     """-> the ordered fix that lets a gate (./tweak, the fresh reader) pass a control off of `mods`, or None.
     A launched run's order is read from its own admitted spec in the store (a run never gives itself one): it covers
     the mods that spec names. A spec with no ordered_fix but a `launch_order` (the Conductor window's or the owner's hand
     launch, detached_helper.launch_order) gives the same order marked `auto`: it never passes a stop with his words
     (ordered_fix_passes). A principal's (the Conductor window's, the owner's) `hand` WHY covers `mods`. Raises
-    Refused when a launched run or another seat gives `hand`, with the path to pass."""
+    Refused when a launched run or another seat gives `hand`, with the path to pass. `own_fix`: the gate reads the
+    run's own landed fix (the fresh reader, never ./tweak): an order whose spec and brief name no mod covers `mods`,
+    so a direct line whose brief names no repo path gets its fix read (line
+    RIMMANDRAKE_THE_CONDUCTOR_S_LAUNCH_ORDER_OF_5A1EF942F55E)."""
     import principal
     env = os.environ if env is None else env
     mods = [key(m) for m in mods or [] if m]
@@ -906,6 +909,8 @@ def gate_order(c, mods, hand=None, env=None):
                           "travels with the launch: %s" % (own_unit(env) or "this seat", HAND_ORDER))
         return {"why": str(hand).strip(), "by": by, "mods": mods, "unit": None}
     unit, order, covered = _own_order(c, env, mods)
+    if own_fix and order and not covered:
+        covered = list(mods)
     if not valid_order(order) or not mods or any(m not in covered for m in mods):
         return None
     return dict(order, mods=covered, unit=unit)

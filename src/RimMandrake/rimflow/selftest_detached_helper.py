@@ -2841,6 +2841,136 @@ def t_a_conductor_launch_carries_its_own_order_for_its_gates():
         os.environ.update(env_before)
 
 
+def t_a_launch_on_another_host_carries_the_order_of_its_caller():
+    """RIMMANDRAKE_THE_CONDUCTOR_S_LAUNCH_ORDER_OF_5A1EF942F55E: the router places many Conductor launches on
+    SteveDesktop, where the host's own launcher decides the launch order (launch_order) from what the ssh command
+    carries. That command named `--seat BENCH` and no caller, so the host read every launch as the Conductor window's,
+    a launched run's included. The remote command now carries the caller's RM_ROLE_UNIT: the host's launcher decides
+    the order as this machine would. Here: _launch_on_host's real remote command, run through the host's launcher (this
+    file's code, a stand-in for the run's start), then the run's fresh read on the host. Red on the parent: the
+    launched run's remote launch carries a launch order and its run's fresh read passes the off."""
+    import contextlib
+    import io
+    import shlex
+    import control as C
+    import fresh_read_beside as FRB
+    import run_host as RH
+    seen, sent = [], []
+
+    def stand_in(seat, item, brief, mdl, max_s, budget, **kw):
+        seen.append({"item": item, "extra": dict(kw.get("extra") or {})})
+        return 0, "launched (stand-in)"
+
+    def ssh(argv, **kw):        # the host refuses (rc 2): nothing is recorded here; the command is what is read
+        sent.append(argv)
+        return types_ns(returncode=2, stdout="REFUSED: stand-in host", stderr="")
+    facts = {"reachable": True, "claude": True, "account": "acct", "picked_account": "acct", "push": True,
+             "launcher": True, "clone": "~/rm/runs/clones/SOME_ITEM_TO_FIX.det", "free_gb": 50}
+    real, real_reader, env_before = DH.launch, DH.PARK_READER, dict(os.environ)
+    DH.launch, DH.PARK_READER = stand_in, (lambda: {})
+    db = os.path.join(TMP, "remote_order_control.db")
+    holds = os.path.join(TMP, "remote_order_holds.json")
+    with open(holds, "w") as fh:
+        fh.write('{"holds": []}')
+    if os.path.exists(db):
+        os.remove(db)
+    os.environ.update(RM_CONTROL_DB=db, RM_CONTROL_UNSEEDED="1", AGENT_SEAT="BENCH", RIMFLOW_SEAT="BENCH",
+                      RM_CONTROL_MODS="Pyrelands,Graffiti", RM_OWNER_HOLD_FILE=holds,
+                      RM_DISPATCHER_STATE=tempfile.mkdtemp(prefix="remote_order_", dir=TMP))
+    for k in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_CONTROL_SNAPSHOT", "RM_CONTROL_ITEM"):
+        os.environ.pop(k, None)
+    brief = "Fix src/RimMandrake/Pyrelands/Source/Heat.cs now."
+    brief_file = os.path.join(TMP, "remote_order_brief.md")
+    with open(brief_file, "w") as fh:
+        fh.write(brief)
+    path = ["src/RimMandrake/Pyrelands/Source/Heat.cs"]
+    args = types_ns(host="SteveDesktop", item="SOME_ITEM_TO_FIX", model="sonnet", budget_usd=1.0, seat="BENCH",
+                    next_act_owner=None, effort=None, by_program=None, despite_load=None, despite_park=None,
+                    despite_off=None, ordered_fix=None, why_chosen=None)
+
+    def host_launch(caller_env):
+        """-> the run record's extra fields the host's launcher writes for a remote launch from `caller_env`."""
+        keep = dict(os.environ)
+        os.environ.update(caller_env)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                DH._launch_on_host(args, brief, {"RM_ROUTER_DECIDED": "1"}, ssh, lambda *a: dict(facts))
+        finally:
+            os.environ.clear()
+            os.environ.update(keep)
+        last = sent[-1][-1].rsplit(" && ", 1)[-1]     # the host's launcher command, after `./sync`
+        words = shlex.split(last)
+        host_env = {}
+        while words and re.match(r"^[A-Z_][A-Z0-9_]*=", words[0]):
+            k, _, v = words.pop(0).partition("=")
+            host_env[k] = v
+        words = words[2:]       # python3 <launcher>
+        words[words.index("--brief-file") + 1] = brief_file
+        keep = dict(os.environ)
+        for k in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT"):  # an ssh login carries none of this machine's environment
+            os.environ.pop(k, None)
+        os.environ.update(host_env)
+        n = len(seen)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                rc = DH.main(words)
+        except SystemExit as e:
+            rc = e.code
+        finally:
+            os.environ.clear()
+            os.environ.update(keep)
+        return rc, (seen[-1]["extra"] if len(seen) > n else None)
+
+    def read_in(unit):
+        keep = dict(os.environ)
+        os.environ.update(RM_ROLE_UNIT=unit, RIMFLOW_SEAT="", AGENT_SEAT="")
+        try:
+            got = FRB.check_stops(path)
+            return "PASSED %s" % ((got or {}).get("order") or {}).get("why")
+        except FRB.CouldNotLook as e:
+            return "REFUSED %s" % e
+        finally:
+            os.environ.clear()
+            os.environ.update(keep)
+    try:
+        C.init(db)
+        import control_settings as S
+        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
+        C.switch("mod:Pyrelands", True, "pipe off Pyrelands", p=db)
+        rc, extra = host_launch({})
+        lo = (extra or {}).get("launch_order")
+        check(rc == 0 and lo and lo.get("by") == "conductor" and lo.get("mods") == ["Pyrelands"],
+              "remote: the Conductor window's launch placed on SteveDesktop carries its launch order there (rc %r: %r)"
+              % (rc, extra))
+        check(not any("RM_ROLE_UNIT=" in w for w in sent[-1]), "remote: the Conductor's command names no launched run")
+        unit = "rm-detached-bench-remote-order-1"
+        C.admit(DH.control_spec(dict(extra or {}, env={}), unit, "SOME_ITEM_TO_FIX", "sonnet", "BENCH"), p=db)
+        got = read_in(unit)
+        check(got.startswith("PASSED") and "Conductor launch" in got,
+              "remote: the run's fresh read on the host passes the pipe off by its launch order (%s)" % got)
+        # planted: a launched run's launch placed on the host carries no order there, and its run's read is refused
+        rc, extra = host_launch({"RM_ROLE_UNIT": "rm-detached-bench-caller-1"})
+        check("RM_ROLE_UNIT=rm-detached-bench-caller-1" in sent[-1][-1],
+              "remote: a launched run's command carries its RM_ROLE_UNIT (%s)" % sent[-1][-1][-200:])
+        check(extra is not None and not extra.get("launch_order"),
+              "remote: a launched run's launch carries no launch order on the host (rc %r: %r)" % (rc, extra))
+        unit2 = "rm-detached-bench-remote-order-2"
+        C.admit(DH.control_spec(dict(extra or {}, env={}), unit2, "SOME_ITEM_TO_FIX", "sonnet", "BENCH"), p=db)
+        got = read_in(unit2)
+        check(got.startswith("REFUSED") and "OFF by pipe" in got,
+              "remote: that run's fresh read on the host is refused (%s)" % got)
+        # planted: a program's launch placed on the host carries none
+        args.by_program = "list_dispatch"
+        rc, extra = host_launch({})
+        check(extra is not None and not extra.get("launch_order"),
+              "remote: a program's launch carries no launch order on the host (rc %r: %r)" % (rc, extra))
+    finally:
+        args.by_program = None
+        DH.launch, DH.PARK_READER = real, real_reader
+        os.environ.clear()
+        os.environ.update(env_before)
+
+
 def types_ns(**kw):
     import types
     return types.SimpleNamespace(**kw)
@@ -2976,6 +3106,7 @@ def main():
         return 1 if FAILS else 0
     if sys.argv[1:] == ["--launch-order-only"]:
         t_a_conductor_launch_carries_its_own_order_for_its_gates()
+        t_a_launch_on_another_host_carries_the_order_of_its_caller()
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
         return 1 if FAILS else 0
     if sys.argv[1:] == ["--ordered-remote-only"]:
@@ -2992,6 +3123,7 @@ def main():
     t_a_brief_naming_an_off_mod_is_said_at_launch()
     t_a_conductor_launch_carries_its_own_order_for_its_gates()
     t_an_ordered_fix_covers_the_mod_its_brief_names_and_rides_the_remote_record()
+    t_a_launch_on_another_host_carries_the_order_of_its_caller()
     test_clone_shape()
     test_refuse()
     t_a_launch_on_a_missing_clone_takes_a_pool_clone_instead()

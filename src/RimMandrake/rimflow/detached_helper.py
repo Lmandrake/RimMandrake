@@ -4536,7 +4536,7 @@ def _launch_on_host(args, brief, env, runner, reader, extra=None):
                            despite_park=getattr(args, "despite_park", None),
                            despite_off=getattr(args, "despite_off", None),
                            ordered_fix=getattr(args, "ordered_fix", None),
-                           why_chosen=why_chosen)
+                           why_chosen=why_chosen, role_unit=os.environ.get("RM_ROLE_UNIT"))
         print("%s: %s" % (pl["verdict"], pl["why"]))
         if pl["verdict"] != "REMOTE":
             return 2 if pl["verdict"] == "REFUSED" else 5

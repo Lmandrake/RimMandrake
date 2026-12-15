@@ -180,11 +180,19 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   An auto order never passes an off that carries his words (`pipe off --owner-said`, `ordered_fix_passes`); his owner
   hold, every narrow off, a launch from another seat or a launched run, and a program's launch get no pass. Why: two
   runs that the Conductor window launched on 2026-12-15 (Pyrelands, LeaningScrub) ended `FRESH READ: NOT RUN` for want
-  of the flag, and the Conductor ordered each read by hand. A launch on another host carries no launch order (that
-  host's launcher is not the Conductor window); the Conductor passes `--ordered-fix` there. Item
-  RIMMANDRAKE_A_WORKER_THE_CONDUCTOR_WINDOW_LAUNCHES_ON_A_PIPE. The launcher's half is
-  `t_a_conductor_launch_carries_its_own_order_for_its_gates` in `src/RimMandrake/rimflow/selftest_detached_helper.py`.
-  Tested by `t_a_conductor_launch_is_its_own_order`.
+  of the flag, and the Conductor ordered each read by hand (both offs carry his words, so only `--ordered-fix` passes
+  them, measured on Archmagi's copy rev 1139). A launch that the router places on another host gets its launch order
+  from that host's launcher, by the same rule: the remote command carries the caller's `RM_ROLE_UNIT`
+  (`run_host.plan(role_unit=)`), so a launched run's launch gets none there, as here (an ssh login carries no
+  environment, and before this the host read every `--seat BENCH` launch as the Conductor window's). A launch order
+  whose spec and brief name no mod (a direct line whose brief names no repo path) covers the mods of the files that
+  the run's fresh reader reads (`gate_order(own_fix=True)`; the fresh reader only, never ./tweak). A launch order is
+  no order to assert (`conductor_assert.authority`: only `--ordered-fix`). Items
+  RIMMANDRAKE_A_WORKER_THE_CONDUCTOR_WINDOW_LAUNCHES_ON_A_PIPE, RIMMANDRAKE_THE_CONDUCTOR_S_LAUNCH_ORDER_OF_5A1EF942F55E.
+  The launcher's half is `t_a_conductor_launch_carries_its_own_order_for_its_gates` and
+  `t_a_launch_on_another_host_carries_the_order_of_its_caller` in `src/RimMandrake/rimflow/selftest_detached_helper.py`;
+  the assertion's half is `t_only_the_conductor_or_its_order_asserts` in
+  `src/RimMandrake/rimflow/selftest_conductor_assert.py`. Tested by `t_a_conductor_launch_is_its_own_order`.
 - **every-gate-reads-the-run-order-and-says-what-it-covers.** A look of `judge_beside.py` inside a run whose order
   (an ordered fix or a launch order) covers the look's mod passes that mod's control off by the order, and the pass is
   one `ordered_fix` act (`blocked_with_order`, gate `judge_beside`). A gate (./tweak, the fresh reader, the look)

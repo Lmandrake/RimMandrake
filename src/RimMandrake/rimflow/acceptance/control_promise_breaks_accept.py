@@ -221,6 +221,9 @@ brk("every-gate-reads-the-run-order-and-says-what-it-covers", "blocked_with_orde
     ("        order = gate_order(c, mods, env=env) if mods else None", "        order = None"))
 brk("every-gate-reads-the-run-order-and-says-what-it-covers", "order_gap() never says what the order covers",
     ("    if not order or not missing:\n        return \"\"", "    if True:\n        return \"\""))
+brk("a-conductor-launch-is-its-own-order", "a pathless launch order never covers the read of its own fix",
+    ('    if own_fix and order and not covered:\n        covered = list(mods)',
+     '    if False:\n        covered = list(mods)'))
 brk("gates-on-stevedesktop-read-archmagis-copy", "use_snapshot() is never true: SteveDesktop's gates read their own store",
     ("control_snapshot.py",
      '    if os.environ.get("RM_CONTROL_SNAPSHOT"):\n        return True\n    return is_stevedesktop() and not C.test_process()',

@@ -30,6 +30,14 @@ Code: `src/RimMandrake/rimflow/run_host.py`
 - **account-from-the-machine.** The account is `live` of the host's `claude-account --json status`; the pick defaults to it.
   The code names no account.
 - **launch-argv.** The brief goes over stdin to `~/rm/list_briefs/<ITEM>.md`; the launch carries the call's model and cap.
+- **a-remote-launch-carries-its-caller.** A launched run's remote launch sets its `RM_ROLE_UNIT` on the host's launcher
+  (`plan(role_unit=)`, given by `detached_helper._launch_on_host`); the Conductor window's sets none. An ssh login
+  carries none of this machine's environment, so the host read every `--seat BENCH` launch as the Conductor window's
+  and gave a launched run's launch the Conductor's launch order (`detached_helper.launch_order`). With it the host
+  decides who launched as this machine does (`principal.who`). Line
+  RIMMANDRAKE_THE_CONDUCTOR_S_LAUNCH_ORDER_OF_5A1EF942F55E. Test: `t_a_remote_launch_carries_its_caller`; the whole
+  path through the host's launcher and the run's fresh read: `t_a_launch_on_another_host_carries_the_order_of_its_caller`
+  in `src/RimMandrake/rimflow/selftest_detached_helper.py`.
 - **remote-launch-runs-origin-main.** A remote launch runs the launcher of origin/main, or does not run: the remote
   command is `cd ~/rm/bench && ./sync` and then the launcher (`in_bench`, the one text that `work_bundle.remote_argv`
   also uses). A failed sync runs no launcher, prints `COULD NOT LAUNCH: the host's seat clone could not sync`, exits 75,

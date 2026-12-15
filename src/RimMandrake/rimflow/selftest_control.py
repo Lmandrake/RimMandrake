@@ -3421,6 +3421,24 @@ def t_a_conductor_launch_is_its_own_order():
     check(not C.ordered_fix_passes(his, dict(sp, ordered_fix=dict(lo, auto=True))),
           "planted: an auto order never passes an off with his words")
     check(C.ordered_fix_passes(his, dict(sp, ordered_fix=lo)), "an explicit order is unchanged")
+    # line RIMMANDRAKE_THE_CONDUCTOR_S_LAUNCH_ORDER_OF_5A1EF942F55E: an order that names no mod (a direct line whose
+    # brief names no repo path) covers the mods of the files that the fresh reader reads (own_fix), never ./tweak's
+    bare = {"why": "Conductor launch: shorten every heat call", "by": "conductor"}
+    with _as(None):
+        C.admit(spec("rm-detached-bench-pathless-1", family="detached", launch_order=bare))
+    c = C.read()
+    try:
+        env1 = {"RM_ROLE_UNIT": "rm-detached-bench-pathless-1"}
+        g = C.gate_order(c, ["Pyrelands"], env=env1, own_fix=True)
+        check(g and g.get("auto") and g["mods"] == ["Pyrelands"],
+              "the fresh read of its own fix is covered by a launch order that names no mod", g)
+        check(C.gate_order(c, ["Pyrelands"], env=env1) is None, "planted: ./tweak (no own_fix) stays uncovered")
+        check(C.gate_order(c, ["Graffiti"], env={"RM_ROLE_UNIT": "rm-detached-bench-launch-order-1"}, own_fix=True)
+              is None, "planted: an order that names a mod covers only that mod, own fix or not")
+        check(C.gate_order(c, ["Pyrelands"], env={"RM_ROLE_UNIT": "rm-detached-bench-none-9"}, own_fix=True) is None,
+              "planted: a run with no order gets none")
+    finally:
+        c.close()
 
 
 def t_every_gate_reads_the_run_order_and_says_what_it_covers():

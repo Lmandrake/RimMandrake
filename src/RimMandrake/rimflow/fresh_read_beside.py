@@ -526,7 +526,7 @@ def check_stops(paths, hand=None):
         conn = control.read()
         try:
             try:
-                order = control.gate_order(conn, sorted(mods), hand=hand) if mods or hand else None
+                order = control.gate_order(conn, sorted(mods), hand=hand, own_fix=True) if mods or hand else None
             except control.Refused as error:
                 raise Stopped(str(error)) from error
             spec = {"family": "role", "role": "fresh_reader", "mods": sorted(mods), "ordered_fix": order,

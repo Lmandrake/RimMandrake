@@ -234,6 +234,12 @@ def t_only_the_conductor_or_its_order_asserts():
         not os.path.exists(CA.record_path(tr.root, MOD))
     out["another seat"] = tr.assert_(checks=["sc_a"], env={"AGENT_SEAT": "FOUNDRY"})[0] == 2 and \
         not os.path.exists(CA.record_path(tr.root, MOD))
+    # a plain Conductor launch carries a launch order (auto) for its own ./tweak and fresh read only: it is no order to
+    # assert (line RIMMANDRAKE_THE_CONDUCTOR_S_LAUNCH_ORDER_OF_5A1EF942F55E; red on the parent: rc 0, written)
+    out["launched with only its launch order"] = tr.assert_(
+        checks=["sc_a"], env=run, order_fn=lambda m, e: {"why": "Conductor launch: x", "by": "conductor",
+                                                         "auto": True})[0] == 2 and \
+        not os.path.exists(CA.record_path(tr.root, MOD))
     out["launched with the Conductor's order"] = tr.assert_(
         checks=["sc_a"], env=run, order_fn=lambda m, e: {"why": "assert FlowWorks", "by": "conductor"})[0] == 0
     out["the Conductor window"] = tr.assert_(checks=["sc_b"], env=CONDUCTOR,
