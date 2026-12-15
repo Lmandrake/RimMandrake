@@ -19,6 +19,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import time_budget  # noqa: E402
+
 TOP = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 PLAN = "design/concepts/*/plan.md"
 SCOPE = "design/concepts/*/version/next_version/scope_proposal_*.md"
@@ -27,7 +30,7 @@ ANSWER = re.compile(r"\b(yes|no)\b", re.I)
 
 def plan_answers(text):
     m = re.search(r"^##\s+offline simulation\s*$(.*?)(?=^##\s|\Z)", text, re.I | re.M | re.S)
-    return bool(m and ANSWER.search(m.group(1)[:600]))
+    return bool(m and ANSWER.search(m.group(1)))
 
 
 def scope_answers(text):
@@ -39,7 +42,10 @@ def scope_answers(text):
 
 def changed(root, base):
     def git(*args):
-        return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+        try:
+            return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True, timeout=time_budget.CALL_S)
+        except subprocess.TimeoutExpired:
+            return subprocess.CompletedProcess(args, 124, "", "git timed out after %s s" % time_budget.CALL_S)
     if base is None:
         r = git("merge-base", "HEAD", "origin/main")
         if r.returncode:

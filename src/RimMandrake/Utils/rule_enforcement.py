@@ -25,6 +25,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import time_budget  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOP = os.environ.get("RM_RULE_ENFORCEMENT_ROOT") or os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 BASELINE = "src/RimMandrake/Utils/rule_enforcement_baseline.json"
@@ -158,7 +161,10 @@ def survey(root):
 def base_baseline(root, base):
     """-> (entries or None, note). None when the base cannot be read; FIRST when the base held no baseline file."""
     def git(*args):
-        return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+        try:
+            return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True, timeout=time_budget.CALL_S)
+        except subprocess.TimeoutExpired:
+            return subprocess.CompletedProcess(args, 124, "", "git timed out after %s s" % time_budget.CALL_S)
     if base is None:
         r = git("merge-base", "HEAD", "origin/main")
         if r.returncode:
