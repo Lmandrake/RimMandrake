@@ -74,12 +74,12 @@ def keep(B, tag, name, rect):
     print("KEEPER " + json.dumps(rec, default=str), flush=True)
 
 
-def _hook_ticks():
+def _hook_ticks(*, start_on_tick):
     orig = VC._BridgeBase.ticks
 
     def ticks(self, n):
         STATE["bridge"] = self
-        if not STATE["started"]:
+        if start_on_tick and not STATE["started"]:
             STATE["started"] = True
             keep(self, "START", STATE["name"], STATE["rect"])
         return orig(self, n)
@@ -117,7 +117,7 @@ def main():
     STATE["name"] = a.name
     STATE["rect"] = [int(v) for v in a.rect.split(",")] if a.rect else None
     STATE["started"] = a.no_start or a.proof_blocks
-    _hook_ticks()
+    _hook_ticks(start_on_tick=not a.start_before)
     if a.start_before:
         tool, n = a.start_before.rsplit(":", 1)
         STATE["started"] = False

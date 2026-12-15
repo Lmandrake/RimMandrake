@@ -24,6 +24,8 @@ def main():
     B = VC.Bridge()
     r = B.call("rimworld/load_game_ready", saveName=name)
     print("load_game_ready:", str(r)[:300], flush=True)
+    if r.get("success") is not True:
+        raise SystemExit("Failed to load walk save %s" % name)
     t_load = round(time.time() - t0, 1)
     mi = B.call("jawa/map_info")
     gi = B.call("rimworld/get_game_info")

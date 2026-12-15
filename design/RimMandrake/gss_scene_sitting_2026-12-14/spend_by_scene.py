@@ -29,5 +29,5 @@ for x in rows:
     groups[key(x)].add((x['visit'], x.get('job') or x.get('unit') or x['at'])); verdicts[key(x)][x['verdict']] += 1
 out = dict(total_tokens_weighted_v2=int(total), assigned=int(assigned), unassigned_runs=unassigned,
     scenes={k: dict(run_groups=len(groups[k]), rows=sum(verdicts[k].values()), verdicts=dict(verdicts[k]),
-                    attributed_tokens=int(attr.get(k, 0))) for k in sorted(groups)})
+                    attributed_tokens=attr.get(k, 0)) for k in sorted(groups)})
 json.dump(out, sys.stdout, indent=1)
