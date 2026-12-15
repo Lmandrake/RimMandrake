@@ -2613,6 +2613,104 @@ def t_an_ordered_fix_launch_passes_its_mod_off():
         os.environ.update(env_before)
 
 
+def t_a_brief_naming_an_off_mod_is_said_at_launch():
+    """RIMMANDRAKE_MAKE_DETACHED_HELPER_PY_LAUNCH_FROM_THE_CONDUCTOR: three workers on 2026-12-14 landed a fix on a
+    switched-off mod (GimmeSomeSlack, LeaningScrub) and could not run their own fresh read; the Conductor read each by
+    hand (acts ct_001064 to ct_001074). A Conductor hand launch whose brief names files of a mod that `pipe off` holds,
+    with no --ordered-fix, says so at launch and names the flag; his hold is said too (no order passes it); a program's
+    launch and a launched run get no note; a store that cannot be read is said, never "no off". With --ordered-fix the
+    order carries the brief's mods, so a gate inside a run whose spec names no mod (a direct line) passes the off
+    (control.gate_order). Red on the parent: brief_off_note does not exist, and the order covers no mod."""
+    import contextlib
+    import io
+    import types
+    import control as C
+    check(DH.brief_mods("fix src/RimMandrake/Pyrelands/Source/Heat.cs and "
+                        "/home/mandrake/rm/bench/src/RimMandrake/GimmeSomeSlack/Patches/x.xml. Also read "
+                        "design/concepts/Stillsand/version/live_plan.md and src/RimMandrake/rimflow/control.py")
+          == ["GimmeSomeSlack", "Pyrelands", "Stillsand"], "the brief's mods are read from its paths, pipeline files "
+          "name none (%r)" % DH.brief_mods("src/RimMandrake/Pyrelands/a.cs"))
+    off = {"Pyrelands": {"mod": "Pyrelands", "control": True, "act": "ct_9", "at_pacific": "now", "said": "off"}}
+    mine = types.SimpleNamespace(seat="BENCH", by_program=None, ordered_fix=None)
+    brief = "Fix src/RimMandrake/Pyrelands/Source/Heat.cs now."
+    note, mods = DH.brief_off_note(mine, brief, env={}, holds=lambda: off)
+    check(note and note.startswith("WARNING") and "Pyrelands" in note and "--ordered-fix" in note
+          and "fresh_reader.py read --ordered" in note and mods == ["Pyrelands"],
+          "no order: the launch says the off and the flag (%r)" % note)
+    ordered = types.SimpleNamespace(seat="BENCH", by_program=None, ordered_fix="the owner ordered it")
+    check(DH.brief_off_note(ordered, brief, env={}, holds=lambda: off) == (None, ["Pyrelands"]),
+          "with --ordered-fix nothing is said, and the mods go to the order")
+    check(DH.brief_off_note(mine, "Fix src/RimMandrake/rimflow/control.py", env={}, holds=lambda: off) == (None, []),
+          "planted: a brief of pipeline files says nothing")
+    check(DH.brief_off_note(mine, brief, env={}, holds=lambda: {})[0] is None, "planted: no off, no note")
+    prog = types.SimpleNamespace(seat="BENCH", by_program="list_dispatch", ordered_fix=None)
+    check(DH.brief_off_note(prog, brief, env={}, holds=lambda: off)[0] is None, "a program's launch gets no note")
+    check(DH.brief_off_note(mine, brief, env={"RM_ROLE_UNIT": "rm-detached-bench-x-1"}, holds=lambda: off)[0] is None,
+          "a launched run's launch gets no note")
+    his = {"Pyrelands": {"mod": "Pyrelands", "date": "2026-11-16", "said": "Pyrelands waits"}}
+    n2 = DH.brief_off_note(ordered, brief, env={}, holds=lambda: his)[0]
+    check(n2 and "HELD BY OWNER" in n2 and "No order passes" in n2, "his hold is said even with an order (%r)" % n2)
+    import mod_owner_hold as MOH
+
+    def unreadable():
+        raise MOH.Unreadable("planted")
+    n3 = DH.brief_off_note(mine, brief, env={}, holds=unreadable)[0]
+    check(n3 and "could not be read" in n3 and "planted" in n3, "an unreadable store is said (%r)" % n3)
+    # end to end: the Conductor's launch of a direct-line-shaped run (no RM_CONTROL_MOD) on a real control store
+    seen = []
+
+    def stand_in(seat, item, brief, mdl, max_s, budget, **kw):
+        seen.append({"item": item, "extra": dict(kw.get("extra") or {})})
+        return 0, "launched (stand-in)"
+    real, real_reader, env_before = DH.launch, DH.PARK_READER, dict(os.environ)
+    DH.launch, DH.PARK_READER = stand_in, (lambda: {})
+    db = os.path.join(TMP, "brief_off_control.db")
+    os.environ.update(RM_CONTROL_DB=db, RM_CONTROL_UNSEEDED="1", AGENT_SEAT="BENCH", RIMFLOW_SEAT="BENCH",
+                      RM_CONTROL_MODS="Pyrelands,Graffiti")
+    for k in ("RM_ROLE_UNIT", "RM_DETACHED_UNIT", "RM_OWNER_HOLD_FILE", "RM_CONTROL_SNAPSHOT"):
+        os.environ.pop(k, None)
+    argv = ["launch", "--seat", "BENCH", "--item", "SOME_ITEM_TO_FIX", "--brief", brief, "--model", "sonnet",
+            "--budget-usd", "1"]
+
+    def main_out(args):
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                rc = DH.main(args)
+        except SystemExit as e:
+            rc = e.code
+        return rc, buf.getvalue()
+    try:
+        C.init(db)
+        import control_settings as S
+        S.seed_fixture_store(db, steps={"mod-pipeline-steering"})
+        C.switch("mod:Pyrelands", True, "pipe off Pyrelands", p=db)
+        rc, out = main_out(argv)
+        check(rc == 0 and len(seen) == 1 and "WARNING: the brief names files of Pyrelands" in out,
+              "the launch with no order goes on and says the off (rc %r: %s)" % (rc, out[-400:]))
+        rc, out = main_out(argv + ["--ordered-fix", "the owner ordered it"])
+        order = seen[-1]["extra"].get("ordered_fix") if len(seen) == 2 else None
+        check(rc == 0 and order and order.get("mods") == ["Pyrelands"] and "WARNING" not in out,
+              "with --ordered-fix the order carries the brief's mods (rc %r: %r; %s)" % (rc, order, out[-300:]))
+        unit = "rm-detached-bench-brief-off-probe-1"
+        sp = DH.control_spec(dict(seen[-1]["extra"], env={}), unit, "SOME_ITEM_TO_FIX", "sonnet", "BENCH")
+        check(not sp.get("mod") and not sp.get("mods"), "the spec names no mod, as a direct line's (%r)" % sp)
+        a = C.admit(sp, p=db)
+        check(a["ok"], "control admits it (%r)" % a)
+        c = C.read(db)
+        try:
+            g = C.gate_order(c, ["Pyrelands"], env={"RM_ROLE_UNIT": unit})
+            check(g and g["why"] == "the owner ordered it", "a gate inside that run passes the brief's off mod (%r)" % g)
+            check(C.gate_order(c, ["Graffiti"], env={"RM_ROLE_UNIT": unit}) is None,
+                  "planted: a mod the brief does not name stays uncovered")
+        finally:
+            c.close()
+    finally:
+        DH.launch, DH.PARK_READER = real, real_reader
+        os.environ.clear()
+        os.environ.update(env_before)
+
+
 def t_a_return_unit_is_not_ended_by_the_clock_while_it_works():
     """2026-12-07: 3 of 1251 return units in the journal (2026-11-26, 12-03, 12-06) were ended by RuntimeMaxSec=3600 while they
     worked (51 min to 2 h 50 min of CPU); the longest uncut was 1174 s. The bound is DH.RETURN_MAX_S (10 times the 3,602 s
@@ -2645,6 +2743,10 @@ def main():
         t_an_ordered_fix_launch_passes_its_mod_off()
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
         return 1 if FAILS else 0
+    if sys.argv[1:] == ["--brief-off-only"]:
+        t_a_brief_naming_an_off_mod_is_said_at_launch()
+        print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
+        return 1 if FAILS else 0
     if sys.argv[1:] == ["--host-flags-only"]:
         t_remote_host_launch_refuses_local_only_or_invalid_flags()
         print("%s: %d failure(s)" % ("FAIL" if FAILS else "PASS", len(FAILS)))
@@ -2652,6 +2754,7 @@ def main():
     t_live_builder_reloads_under_one_unit()
     t_a_conductor_hand_launch_passes_all_off_and_a_helper_is_refused()
     t_an_ordered_fix_launch_passes_its_mod_off()
+    t_a_brief_naming_an_off_mod_is_said_at_launch()
     test_clone_shape()
     test_refuse()
     t_a_launch_on_a_missing_clone_takes_a_pool_clone_instead()

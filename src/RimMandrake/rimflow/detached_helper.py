@@ -4623,6 +4623,62 @@ def hand_order_pass(args, env=None):
     return None, {"ordered_fix": {"why": why, "by": by}}
 
 
+# A repo path of a mod's files in a brief: src/<Tier>/<Mod>/... or design/concepts/<Mod>/..., bare or inside a clone's
+# absolute path (/home/mandrake/rm/bench/src/...). fresh_read_beside._mod_of_rel decides the mod, as the fresh reader does.
+BRIEF_PATH = re.compile(r"(?<![\w.-])(?:src|design/concepts)/[\w.-]+/[\w./-]*[\w-]")
+
+
+def brief_mods(brief):
+    """-> the mods whose files `brief` names, sorted: each repo path in it, read by the fresh reader's own reading
+    (fresh_read_beside._mod_of_rel), so the launch and the run's gates name the same mods. Pure but for disk reads."""
+    import fresh_read_beside as FRB
+    mods = set()
+    for m in BRIEF_PATH.finditer(brief or ""):
+        mod = FRB._mod_of_rel(m.group(0))
+        if mod:
+            mods.add(mod)
+    return sorted(mods)
+
+
+def brief_off_note(args, brief, env=None, holds=None):
+    """-> (note or None, the brief's mods). A hand launch from the Conductor window (or the owner's) whose brief names
+    files of a mod that `pipe off <Mod>` holds, with no --ordered-fix, is told at launch: the run's ./tweak and its
+    fresh read will be refused, and a launched run never orders itself (three workers on 2026-12-14 landed a fix and
+    could not run their own fresh read; the lesson 20261205T183554Z did not prevent it). A mod he holds is named too:
+    no order passes his hold. The launch goes on either way. A hold store that cannot be read is said, never read as
+    "no off". A program's launch and a launched run get no note. `holds`: a test's stand-in for mod_owner_hold.load.
+    With --ordered-fix, main() writes the returned mods on the order, so the run's gates cover them
+    (control.gate_order). Item RIMMANDRAKE_MAKE_DETACHED_HELPER_PY_LAUNCH_FROM_THE_CONDUCTOR."""
+    import principal
+    if getattr(args, "by_program", None) or principal.who(env=env, seat=getattr(args, "seat", None)) is None:
+        return None, []
+    mods = brief_mods(brief)
+    if not mods:
+        return None, mods
+    import mod_owner_hold as MOH
+    try:
+        loaded = (holds or MOH.load)()
+    except MOH.Unreadable as e:
+        return ("NOTE: the brief names files of %s; whether a pipe off holds them could not be read (%s). If one does, "
+                "the run's ./tweak and fresh read will be refused without --ordered-fix \"<why>\"" % (
+                    ", ".join(mods), e)), mods
+    held = [(m, loaded.get(MOH.key(m))) for m in mods]
+    offs = [(m, h) for m, h in held if h and h.get("control")]
+    his = [(m, h) for m, h in held if h and not h.get("control")]
+    lines = []
+    if offs and not (getattr(args, "ordered_fix", None) or "").strip():
+        lines.append(
+            "WARNING: the brief names files of %s, switched off: %s. This run carries no order, so its ./tweak and its "
+            "fresh read of those files will be refused, and a launched run never orders itself. Launch it with "
+            "--ordered-fix \"<why>\"; for a run already started, read its fix from the Conductor window: "
+            "fresh_reader.py read --ordered \"<why>\" --fix <sha> <paths>" % (
+                ", ".join(m for m, _ in offs), "; ".join("%s %s" % (m, MOH.status(h)) for m, h in offs)))
+    for m, h in his:
+        lines.append("WARNING: the brief names files of %s: %s. No order passes his hold: the run cannot land or read "
+                     "them" % (m, MOH.status(h)))
+    return ("\n".join(lines) or None), mods
+
+
 PARK_READER = None      # a test's stand-in for start_check.read_items (-> the ledger's items, or raises)
 
 
@@ -5087,6 +5143,11 @@ def _main(argv=None):
         if order_refused:
             print(order_refused)
             return 2
+        brief_note, b_mods = brief_off_note(args, brief)
+        if brief_note:
+            print(brief_note)
+        if order_extra.get("ordered_fix") and b_mods:     # the order covers the brief's mods in the run's gates
+            order_extra["ordered_fix"]["mods"] = b_mods
         off_extra = dict(off_extra, **order_extra)
         mods_held, mods_extra = hand_game_mods(args, env, reader=once)
         if mods_held:

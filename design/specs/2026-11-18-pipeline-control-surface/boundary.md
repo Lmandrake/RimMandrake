@@ -155,6 +155,19 @@ boundary page before pipeline code, Decision 4: a rare failure is listed here, n
   from a launched run, another seat or a program's launch before any start, and `control_spec` carries the order; a
   launch on another host carries the flag (`run_host.plan`) (`t_an_ordered_fix_launch_passes_its_mod_off` in
   `src/RimMandrake/rimflow/selftest_detached_helper.py`). Tested by `t_an_ordered_fix_passes_its_mod_off_by_its_own_act`.
+- **a-launch-says-the-off-mods-its-brief-names.** A hand launch from the Conductor window (or the owner's) whose brief
+  names files of a mod that `pipe off <Mod>` holds (a repo path `src/<Tier>/<Mod>/...` or `design/concepts/<Mod>/...`,
+  read by the fresh reader's own `_mod_of_rel`), with no `--ordered-fix`, prints a WARNING at launch that names the
+  mod, its off, the flag and the Conductor window's hand read (`fresh_reader.py read --ordered`); a mod he holds is
+  named too, with or without an order. The launch goes on either way. A hold store that cannot be read is said, never
+  read as no off; a program's launch and a launched run get no note (`brief_off_note`). With `--ordered-fix` the
+  order carries the brief's mods (`ordered_fix.mods`), and `gate_order` covers them besides the mods the spec names, so
+  the gates inside a run whose spec names no mod (a direct line) pass the off. Why: three workers on 2026-12-14 landed
+  a fix on a switched-off mod (GimmeSomeSlack, LeaningScrub) and could not run their own fresh read, and the
+  Conductor read each by hand (acts ct_001064 to ct_001074); the lesson of 2026-12-05 did not prevent it, and the one
+  ordered direct line of that night carried an order that covered no mod. Item
+  RIMMANDRAKE_MAKE_DETACHED_HELPER_PY_LAUNCH_FROM_THE_CONDUCTOR. Tested by `t_a_brief_naming_an_off_mod_is_said_at_launch`
+  in `src/RimMandrake/rimflow/selftest_detached_helper.py`.
 - **a-refusal-names-the-ordered-fix-path.** A refusal that an ordered fix would pass names that path. Admission adds
   `ORDER_PATH` (the launch flag `--ordered-fix "<why>"`, and the hand flags of ./tweak and the fresh reader) to the
   refusal of a run with no order, when the refusing row is a control off of `all`, of the run's family or of one of

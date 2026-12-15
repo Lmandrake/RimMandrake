@@ -901,7 +901,12 @@ def gate_order(c, mods, hand=None, env=None):
     except (TypeError, ValueError) as e:     # could not look: the gate stops and says so, never "no order"
         raise Unreadable("the admitted spec of run %s cannot be read (%s)" % (unit, e)) from e
     order = spec.get("ordered_fix")
+    # the mods the spec names, and the mods whose files the launch's brief names (the order's own `mods`, written by
+    # detached_helper.brief_off_note): a direct line names no mod in its spec, so its order covered nothing and its
+    # fresh read was refused (rm-detached-bench-rimmandrake-repair-shorten-and-check-eve-1797319071, 2026-12-14)
     covered = spec_mods(spec)
+    if valid_order(order):
+        covered += [k for k in (key(m) for m in order.get("mods") or [] if m) if k and k not in covered]
     if not valid_order(order) or not mods or any(m not in covered for m in mods):
         return None
     return dict(order, mods=covered, unit=unit)
