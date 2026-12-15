@@ -1904,11 +1904,11 @@
    "runs_today": {
     "ran": true,
     "rc": 0,
-    "seconds": 145.47,
+    "seconds": 183.41,
     "last": "--only Beneath*,DeckCollapse*,FallRail*,LidWalker*,PitCover*,PitCoverLook*,PitDeck*,SpikePierce*,Spikes*,SuperdeepTrap*: 43 case(s) and 0 hose suite(s) ran, 1640 filtered out",
-    "at": "2026-12-15T22:34:48Z",
+    "at": "2026-12-15T23:03:29Z",
     "result": "PASS",
-    "build": "464b24b04ae9de81a21d",
+    "build": "8132c7716053c6198363",
     "command": "python3 src/RimMandrake/FlowWorks/selftest_flowworks_stock.py --only Beneath*,DeckCollapse*,FallRail*,LidWalker*,PitCover*,PitCoverLook*,PitDeck*,SpikePierce*,Spikes*,SuperdeepTrap*",
     "margins": []
    }
