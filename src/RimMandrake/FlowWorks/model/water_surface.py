@@ -8,7 +8,9 @@ drowned walls drawn as plain rectangles in a paler light than the dry pit's.
 
 The rule this model fixes, and Source/Superdeep/RM_ExcavationWalls.cs + RM_PitReliefMath.SheetPieces implement:
   * A square under a clear liquid is drawn as the DRY pit (the plan at level 0: faces, floor, shade, lip bands, cast shadow).
-  * Over it lies ONE sheet: one colour and one alpha per square, the same for every square of one body (one level). Its extent is
+  * Over it lies ONE sheet: one colour, the same for every square of one body (one level), at its level's alpha on the floor.
+    The game grades that alpha paler toward the rim on drowned wall pieces (RM_ExcavationWalls.WallSheetColors, 9e1f95e899,
+    passed by his look 2026-12-15); this model draws the level's alpha only. Its extent is
     the dry pit cut by the waterline on every face: the whole floor, the part of the north face below the line y = W.T (W the
     plan at the liquid's level), the part of each side face beyond W.L / W.R from its edge, the part of each corner piece beyond
     W.CnwW / W.CneW. The pieces never overlap and, with the dry parts above the line, tile the square.
@@ -250,7 +252,7 @@ def reprints_floor(dug, holds_liquid, any_neighbour_liquid_terrain):
 
 
 def sheet_alpha(clarity, level_m, wet_alpha):
-    """The square's one alpha: the liquid's own (1 - Seen at the level) composed with the wet-ground darkening, as one overlay."""
+    """The sheet's alpha at the level: the liquid's own (1 - Seen at the level) composed with the wet-ground darkening, as one overlay."""
     seen = 1.0 if clarity <= 0 else clarity ** level_m   # a stand-in for RM_UnderLiquid.Seen: monotone in level, same per level
     sa = 1.0 - seen
     return 1.0 - (1.0 - wet_alpha) * (1.0 - sa)

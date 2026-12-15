@@ -58,7 +58,7 @@ How to read the table:
 | sc_geyser_tub | PASS | - | PASS | 1 | 17 | UNMEASURED | calm site (RM_TestSite_calm_v3), staged each run | no (state reads; S.shot captures unread) |
 | sc_coating_wash | PASS | 41.5 | PASS | 1 | 42 | 0.42 | calm site (RM_TestSite_calm_v3), staged each run | no (state reads; S.shot captures unread) |
 | PIT_LOOK_1114_LIVE | PASS | - | PASS 19/19 x2 | 2 | 7 | UNMEASURED | SITTING_20261114_PIT_FIXES via --save | no (readout text) |
-| WATER_ONE_SURFACE_LIVE | PASS (to 2026-12-11) | - | FAIL 5/5 (ONE_SHEET: alpha taper of 9e1f95e899) - his eye | 5 | 6 | UNMEASURED | FLOWWORKS_OWNER_REVIEW_VISIT13_SMALL_20261125_0957 via --save | partly: reads the drawn mesh colours (cell_draw_census), not pixels |
+| WATER_ONE_SURFACE_LIVE | PASS (to 2026-12-11) | - | FAIL 5/5 (ONE_SHEET read the alpha taper of 9e1f95e899 as a fault; he passed the taper at the live sitting of 2026-12-15 and the rule now reads it PASS) | 5 | 6 | UNMEASURED | FLOWWORKS_OWNER_REVIEW_VISIT13_SMALL_20261125_0957 via --save | partly: reads the drawn mesh colours (cell_draw_census), not pixels |
 | LCB_LIT_CHEMFUEL_BLAST_THROWS | PASS | - | UNRUN: needs explosiveknockback_visit tier | 0 | - | - | - | no |
 | sc_ladder_weight | PASS | - | no verdict: would_have_been SUCCESS x3; OVERLAY_NOT_CLEAN fixed, then quiet-reading refusals | 2 | 36 | 0.87 | FLOWWORKS_LADDER_WEIGHT_FIXTURE | no |
 | sc_tank_port_first_hose | PASS | - | COULD NOT LOOK (git via wsl.exe timeout, 4/4) | 2 | 32 | 1.00 | its fixture | no |
@@ -142,9 +142,10 @@ closes 7 stacked VEF faction dialogs). 19/19 PASS twice, 7 s with the load.
 speed became 240 ticks of `safe_advance`, the same 240 ticks; the verdicts were the same twice. ONE_SHEET_PER_WET_SQUARE
 reads **FAIL 5/5**, deterministic: mixed-colour triangles on station 6 (0.08–0.19 of a square) and station 22's corner
 (0.74). The other three rules PASS. Cause: 9e1f95e899 (2026-12-14, the walk-look fix for St 26/28) made drowned wall
-pieces taper the sheet's alpha by depth. The check's "one surface, one alpha" clause and that look fix disagree. The
-capture shows one blue sheet with a lighter band on the north face and no stacked layer. The check is unchanged: the
-owner's eye decides.
+pieces taper the sheet's alpha by depth. The capture shows one blue sheet with a lighter band on the north face and no
+stacked layer. He looked at stations 6 and 22 at the live sitting of 2026-12-15 and said "Looks right.", so the check was
+wrong and the taper is right: ONE_SHEET_PER_WET_SQUARE now passes one sheet whose alpha grades by depth and still fails a
+second sheet draw, a second flat tone, a graded part of another colour and a sheet stacked over the square.
 
 **LIVE_SLUICE_LIFT_DRAINS_THE_FULL_SIDE.** It ran on whatever map was current, here the walk save, among its stations.
 It now uses `--site-save calm`: PASS 3/3, 8–9 s. The planted `nolift` reads FAIL.
@@ -204,4 +205,4 @@ second run on the same save is owed.
 Only WATER_ONE_SURFACE_LIVE reads anything drawn: it reads mesh colours through `cell_draw_census`, not pixels. The
 river walk and the concept scenes take captures, but no row reads them. Every other check passes whatever the screen
 shows. No fresh judge looked beside the game during this walk: the sitting ended with every game held by other walks.
-The open picture question is WATER_ONE_SURFACE above.
+His look of 2026-12-15 closed the picture question of WATER_ONE_SURFACE above.

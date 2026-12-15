@@ -1,6 +1,6 @@
 {
  "_view": {
-  "body_sha256": "8a5c4b235ff1950bf871d9162e150ab643f8fb798648e6ee193c21aa49463cc7",
+  "body_sha256": "f1c917605f7134b5471a4a554e95aaa69fa6200c2c7e9adfa8f363e966f39264",
   "reducer": 1,
   "shards": {
    "BACKFILL": 905894,
@@ -71,11 +71,32 @@
    "JUDGE.judge-1795794888": 4312,
    "JUDGE.judge-1796584913": 49662,
    "JUDGE.judge-1796608921": 3079,
+   "OWNER": 1684,
    "STEWARD": 2597
   }
  },
  "state": {
   "answers": {
+   "decision:bar:fill_level_legible": {
+    "answer": "Looks right.",
+    "authority": {
+     "owner_said": "Looks right.",
+     "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+     "why": "Conductor: his verdict of 2026-12-15 at the live sitting, the water fade looks right"
+    },
+    "question": null,
+    "ts": "2026-12-15T15:01:51Z"
+   },
+   "decision:bar:pit_reads_as_hole": {
+    "answer": "Looks right.",
+    "authority": {
+     "owner_said": "Looks right.",
+     "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+     "why": "Conductor: his verdict of 2026-12-15 at the live sitting, the water fade looks right"
+    },
+    "question": null,
+    "ts": "2026-12-15T15:01:56Z"
+   },
    "decision:finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
     "answer": "Flat dead-end channel fills far end first — the look you want? → No: wet front moves out from the mouth",
     "authority": {
@@ -1480,6 +1501,26 @@
    "ts": "2026-12-14T19:24:57Z"
   },
   "decisions": {
+   "bar:fill_level_legible": {
+    "authority": {
+     "owner_said": "Looks right.",
+     "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+     "why": "Conductor: his verdict of 2026-12-15 at the live sitting, the water fade looks right"
+    },
+    "by": "OWNER",
+    "text": "Looks right.",
+    "ts": "2026-12-15T15:01:51Z"
+   },
+   "bar:pit_reads_as_hole": {
+    "authority": {
+     "owner_said": "Looks right.",
+     "per_ruling": "CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM",
+     "why": "Conductor: his verdict of 2026-12-15 at the live sitting, the water fade looks right"
+    },
+    "by": "OWNER",
+    "text": "Looks right.",
+    "ts": "2026-12-15T15:01:56Z"
+   },
    "finding:CANAL_FRONT_FIX_WRONG_END_WETS_FIRST": {
     "authority": {
      "by_card": "Flat dead-end channel fills far end first — the look you want? → No: wet front moves out from the mouth"
@@ -1929,7 +1970,7 @@
     "ts": "2026-11-16T07:16:23Z"
    }
   },
-  "events": 2334,
+  "events": 2336,
   "exit_claims": [],
   "fenced": [],
   "findings": {
@@ -8326,6 +8367,7 @@
    "JUDGE.judge-1795794888",
    "JUDGE.judge-1796584913",
    "JUDGE.judge-1796608921",
+   "OWNER",
    "STEWARD"
   ],
   "spend_tokens": 45401435,

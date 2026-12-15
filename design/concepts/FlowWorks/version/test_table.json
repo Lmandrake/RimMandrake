@@ -5293,7 +5293,7 @@
    "kind": "live_minimal",
    "stage": "6",
    "file": "src/RimMandrake/FlowWorks/northstar/water_one_surface_live.py",
-   "observes": "the walk save's stations 6, 22 and the sluices 7 to 10, one side of each drained by the dev act: every wet dug square draws ONE sheet colour, no second water layer on a dug square, a drained square draws dry, a shut sluice's sheet on its wet half (jawa/cell_draw_census)",
+   "observes": "the walk save's stations 6, 22 and the sluices 7 to 10, one side of each drained by the dev act: every wet dug square draws ONE sheet in one colour, its alpha graded smoothly by depth on the drowned walls (PASS), never a second sheet, a second flat tone or a graded part of another colour (FAIL), no second water layer on a dug square, a drained square draws dry, a shut sluice's sheet on its wet half (jawa/cell_draw_census)",
    "reads": [
     "src/RimMandrake/FlowWorks/northstar/water_one_surface_live.py",
     "src/RimMandrake/FlowWorks/Source/Superdeep/RM_ExcavationWalls.cs",

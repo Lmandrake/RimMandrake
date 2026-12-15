@@ -1,5 +1,6 @@
 """Offline checks of water_one_surface_live.py's verdicts against planted census readings (no bridge; WSL python3)."""
 import copy
+import json
 import os
 import sys
 import types
@@ -58,8 +59,72 @@ v = world()
 check("clean: every rule PASS", all(s == "PASS" for s, _ in v.values()))
 v = world(wet_read=census(draw(W.WALLS, 2449, [((24, 52, 96, 136), 0.5), ((24, 52, 96, 100), 0.25)])))
 check("can-fail: two sheet alphas on a wet square -> ONE_SHEET FAIL", v["ONE_SHEET_PER_WET_SQUARE"][0] == "FAIL")
-v = world(wet_read=census(draw(W.WALLS, 2449, [(SHEET, 0.8)], mixed=0.2)))
-check("can-fail: a graded (mixed-colour) sheet -> ONE_SHEET FAIL", v["ONE_SHEET_PER_WET_SQUARE"][0] == "FAIL")
+
+
+def tri_draw(flat, graded, layer=None, q=2449):
+    """A census draw built the way jawa/cell_draw_census builds one (JawaBenchDrawCensusTools.Clip): `flat` is
+    [(rgba, area)] of one-colour triangles, `graded` is [((rgba, rgba, rgba), area)] of triangles whose vertices differ.
+    colours[] groups the flat ones, mixedArea sums the graded ones, aMin/aMax/aMean/rgbMean read every vertex of both."""
+    verts = [c for c, _ in flat for _ in range(3)] + [v for vs, _ in graded for v in vs]
+    groups = {}
+    for c, a in flat:
+        groups[tuple(c)] = groups.get(tuple(c), 0.0) + a
+    n = len(verts)
+    return {"layer": layer or W.WALLS, "renderQueue": q, "drawn": True, "shader": "Custom/Vertex Color", "material": "x",
+            "colours": [{"rgba": list(c), "area": a} for c, a in groups.items()], "mixedArea": sum(a for _, a in graded),
+            "area": sum(a for _, a in flat) + sum(a for _, a in graded), "aMin": min(v[3] for v in verts),
+            "aMax": max(v[3] for v in verts), "aMean": sum(v[3] for v in verts) / n,
+            "rgbMean": [sum(v[i] for v in verts) / n for i in range(3)]}
+
+
+def taper(deep, k, a):
+    """A vertex of the depth taper (RM_ExcavationWalls.WallSheetColors): the liquid's one colour scaled by the sheet's body
+    share at that depth, byte-rounded, with the paler alpha of that depth."""
+    return (int(deep[0] * k + 0.5), int(deep[1] * k + 0.5), int(deep[2] * k + 0.5), a)
+
+
+OUT = tuple(W.OUTLINE)
+DEEP6, DEEP22 = (19, 41, 76, 172), (16, 35, 65, 237)
+# station 6 of 2026-12-15 (after 9e1f95e899): the deep sheet at full depth, 0.19 of the square on the drowned wall graded
+# toward the rim, the rim outline's black on 0.08
+taper6 = census(tri_draw([(DEEP6, 0.73), (OUT, 0.08)],
+                         [((DEEP6, taper(DEEP6, 0.55, 120), taper(DEEP6, 0.55, 120)), 0.1),
+                          ((taper(DEEP6, 0.55, 120), taper(DEEP6, 0.12, 52), taper(DEEP6, 0.12, 52)), 0.09)]))
+# station 22's corner (55,136): 0.73 of the square graded, from the 5 m sheet to the rim
+taper22 = census(tri_draw([(DEEP22, 0.27), (OUT, 0.06)],
+                          [((DEEP22, taper(DEEP22, 0.6, 190), taper(DEEP22, 0.3, 140)), 0.4),
+                           ((taper(DEEP22, 0.3, 140), taper(DEEP22, 0.08, 70), taper(DEEP22, 0.6, 190)), 0.33)]))
+
+
+def wet_world(read6, read22):
+    def put(r, w):
+        for sq in W.WET[:6]:
+            r[sq] = copy.deepcopy(read6)
+        for sq in W.WET[6:]:
+            r[sq] = copy.deepcopy(read22)
+    return world(extra=put)
+
+
+v = wet_world(taper6, taper22)
+check("the depth taper he passed (2026-12-15): one sheet, alpha graded by depth on the drowned walls -> ONE_SHEET PASS",
+      v["ONE_SHEET_PER_WET_SQUARE"][0] == "PASS")
+check("the depth taper: the other three rules PASS", all(v[r][0] == "PASS" for r in ("NO_SECOND_WATER_LAYER", "DRAINED_SQUARE_DRAWS_DRY",
+                                                                                         "SLUICE_SHEET_ON_WET_HALF")))
+BAND = (48, 34, 24, 191)
+v = wet_world(census(tri_draw([(DEEP6, 0.73), (OUT, 0.08)], [((DEEP6, BAND, BAND), 0.19)])), taper22)
+check("can-fail: a second colour inside the graded part (the wet band's brown) -> ONE_SHEET FAIL", v["ONE_SHEET_PER_WET_SQUARE"][0] == "FAIL")
+v = wet_world(census(tri_draw([(DEEP6, 0.81), (OUT, 0.08)], []), tri_draw([((24, 52, 96, 136), 1.0)], [], q=2449)), taper22)
+check("can-fail: a second sheet draw on the square (another sheet mesh) -> ONE_SHEET FAIL", v["ONE_SHEET_PER_WET_SQUARE"][0] == "FAIL")
+v = wet_world(census(tri_draw([(DEEP6, 1.0), (DEEP6, 1.0), (OUT, 0.08)], [])), taper22)
+check("can-fail: the same sheet stacked twice over the square (cover 2.0) -> ONE_SHEET FAIL", v["ONE_SHEET_PER_WET_SQUARE"][0] == "FAIL")
+v = wet_world(census(tri_draw([(DEEP6, 0.5), ((19, 41, 76, 90), 0.31), (OUT, 0.08)], [])), taper22)
+check("can-fail: a hard step of alpha (two flat tones of the one colour meeting) -> ONE_SHEET FAIL", v["ONE_SHEET_PER_WET_SQUARE"][0] == "FAIL")
+v = wet_world(census(tri_draw([(DEEP6, 0.4), ((19, 41, 76, 90), 0.21), (OUT, 0.08)],
+                              [((DEEP6, taper(DEEP6, 0.55, 120), taper(DEEP6, 0.55, 120)), 0.2)])), taper22)
+check("can-fail: a hard step beside the taper (a second flat tone) -> ONE_SHEET FAIL", v["ONE_SHEET_PER_WET_SQUARE"][0] == "FAIL")
+v = wet_world(census(tri_draw([(DEEP6, 1.0), (DEEP6, 0.5)], [])), taper22)
+check("a second sheet over half the square (cover 1.5): neither side -> ONE_SHEET UNDECIDED, a look decides",
+      v["ONE_SHEET_PER_WET_SQUARE"][0] == "UNDECIDED" and "look" in json.dumps(v["ONE_SHEET_PER_WET_SQUARE"][1]))
 v = world(wet_read=census(draw(W.WALLS, 2449, [(SHEET, 1.0)]), draw("SectionLayer_RMDeepWaterTint", 2441, [((21, 30, 49, 144), 1.0)])))
 check("can-fail: the deep tint on a dug square -> NO_SECOND FAIL", v["NO_SECOND_WATER_LAYER"][0] == "FAIL")
 v = world(wet_read=census(draw(W.WALLS, 2449, [(SHEET, 1.0)]), draw("SectionLayer_RMWetWallBand", 2441, [((48, 34, 24, 191), 0.3)])))

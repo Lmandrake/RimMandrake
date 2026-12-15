@@ -3,10 +3,28 @@
 Owner, walk 2026-11-25: "Station 6 still shows odd pit walls under water", the drained side of a sluice "That cannot stand",
 and of station 22 "I suspect you're applying multiple layers over each other instead of calculating a single one". This reads
 the walk save's stations through jawa/cell_draw_census (every section-layer draw on one square, its colours and their areas)
-and decides by count, not by eye:
+and decides by counts and the census's colour readings; a colour reading between its PASS and FAIL readings goes
+to a look:
 
-  ONE_SHEET_PER_WET_SQUARE   every dug square holding liquid draws exactly ONE sheet colour (queue 2449, the rim outline's
-                             opaque black excluded) and no triangle of mixed colours: one surface, one alpha.
+  ONE_SHEET_PER_WET_SQUARE   every dug square holding liquid draws ONE sheet (the walls layer's queue-2449 draw, the rim
+                             outline's opaque black excluded) in the liquid's one colour. Its alpha may grade by depth:
+                             since 9e1f95e899 (2026-12-14) the drowned wall pieces taper the sheet paler toward the rim, so
+                             the paler walls show faintly at the rim and fade smoothly to the solid sheet toward the middle;
+                             the owner passed that look at the live sitting of 2026-12-15 ("Looks right."). What a player
+                             sees, and the reading of each, square by square:
+                               PASS  one body of water: one sheet draw; at most one flat tone (the sheet at full depth); a
+                                     graded part whose vertex colours all lie on that one colour (rgbMean's hue within a
+                                     third of the way from 0 degrees to the hue a second colour on a fifth of the
+                                     vertices gives, SECOND_COLOUR_SHARE); cover (flat + graded area)
+                                     within a third of the way from 1.0 (one sheet) to 2.0 (a second sheet over the square).
+                               FAIL  stacked or second water, as he reported on 2026-11-25 ("multiple layers over each
+                                     other"): a second sheet draw; two flat tones on one square (a second sheet colour, or a
+                                     hard step of alpha between two flat parts); a graded part of another colour (hue past
+                                     two thirds of the way to that second-colour hue); cover past 1.667.
+                               UNDECIDED  a hue or cover reading between the two (two_readings.py): the look decides it,
+                                     a capture of the square beside the sheet's PASS look and a fresh judge.
+                             Not read: a seam inside the graded part (two vertex colours meeting at one point); the census
+                             reports no vertex positions, so his look holds that case.
   NO_SECOND_WATER_LAYER      no dug square draws SectionLayer_RMDeepWaterTint or SectionLayer_RMWetWallBand.
   DRAINED_SQUARE_DRAWS_DRY   a dug square holding no liquid draws no sheet, and where vanilla's terrain layer fades a liquid
                              over it, the walls layer prints the square's floor opaque over the whole square.
@@ -19,9 +37,10 @@ Run on the walk save (FLOWWORKS_OWNER_REVIEW_VISIT13_SMALL_20261125_0957 or a co
 
 --drain first drains, by the dev "Drain liquid... drain ALL" act a player uses (RM_GodLiquid.DrainAll), the east side of
 station 7, the west side of station 8, the north side of station 9 and the south side of station 10.
-Exit 0 every rule PASS; 1 a FAIL; 2 a rule UNMEASURED.
+Exit 0 every rule PASS; 1 a FAIL; 2 a rule UNMEASURED; 3 a rule UNDECIDED (and none FAIL or UNMEASURED).
 """
 import json
+import math
 import os
 import sys
 import time
@@ -29,6 +48,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "Utils"))
 from rimbridge_client import RimBridge, resolve_endpoint  # noqa: E402
+import two_readings  # noqa: E402
 
 # the walk save's stations (signs read from the save 2026-11-25): 6 wet spikes pit, 22 the 5 m pit, sluices 7 to 10
 WET = [(33, 110), (34, 110), (35, 110), (33, 109), (34, 109), (35, 108),       # station 6 (3x3, 2 m deep)
@@ -57,6 +77,96 @@ def sheet_colours(census):
     return cols, mixed
 
 
+# The hue reading's FAIL end: the graded part's vertex mean when a fifth of the square's sheet vertices carry a second
+# colour, the brown of SectionLayer_RMWetWallBand that he saw over the drowned walls before 2026-11-25's fix (6 to 7
+# degrees off the water's blue). Danger it guards: a second-coloured patch on the drowned wall passing as the taper.
+# Evidence: the taper's own vertices all lie on the sheet colour's line (WallSheetColors: rgb = body x share), so it reads
+# under 1 degree with byte rounding (the taper fixture of selftest_water_one_surface_live.py: 0.3); the census gives the
+# mean of every vertex on the square, never a vertex by itself, so a smaller patch is diluted toward the sheet colour.
+WET_BAND_RGB = (48, 34, 24)
+SECOND_COLOUR_SHARE = 0.2
+LOOK = ("a capture of the square at the walk save's station beside the PASS look of 2026-12-15, and a fresh judge "
+        "(judge_beside.py)")
+
+
+def hue_deg(a, b):
+    """The angle in degrees between two rgb colours as directions: 0 when one is the other scaled (one colour, any share)."""
+    na, nb = math.sqrt(sum(x * x for x in a)), math.sqrt(sum(x * x for x in b))
+    if na <= 0 or nb <= 0:
+        return None
+    return math.degrees(math.acos(max(-1.0, min(1.0, sum(x * y for x, y in zip(a, b)) / (na * nb)))))
+
+
+def sheet_reading(census):
+    """One wet square's sheet: the walls layer's drawn queue-2449 draws that carry sheet area (the rim outline excluded),
+    their flat tones {rgba: area}, the graded area (triangles whose vertex colours differ), cover (flat + graded: 1.0 is
+    one sheet over the whole square, 2.0 a second sheet stacked over it) and the graded draw's rgbMean."""
+    tones, graded, draws, rgb = {}, 0.0, 0, None
+    for d in census.get("draws", []):
+        if d.get("layer") != WALLS or d.get("renderQueue") != SHEET_QUEUE or not d.get("drawn"):
+            continue
+        mixed = d.get("mixedArea") or 0.0
+        flat = {tuple(c["rgba"]): c["area"] for c in d.get("colours") or [] if c["rgba"] != OUTLINE}
+        if mixed <= 1e-4 and not flat:
+            continue
+        draws += 1
+        graded += mixed
+        for k, a in flat.items():
+            tones[k] = tones.get(k, 0.0) + a
+        if mixed > 1e-4:
+            rgb = d.get("rgbMean")
+    return {"draws": draws, "tones": tones, "graded": graded, "cover": sum(tones.values()) + graded, "rgbMean": rgb}
+
+
+def one_sheet(readings):
+    """readings: [(square, sheet_reading)] of the wet squares. -> (status, detail) by the PASS / FAIL / UNDECIDED readings of
+    the module text; the hue of a square with no flat tone is judged against the largest flat tone of all the wet squares."""
+    if not readings:
+        return "UNMEASURED", {"squares": 0}
+    every = {}
+    for _, r in readings:
+        for k, a in r["tones"].items():
+            every[k] = every.get(k, 0.0) + a
+    body = max(every, key=every.get) if every else None
+    fails, undecided, blind = [], [], []
+    for sq, r in readings:
+        why = []
+        if r["draws"] != 1:
+            why.append("%d sheet draws" % r["draws"])
+        if len(r["tones"]) > 1:
+            why.append("%d flat tones %s" % (len(r["tones"]), [list(k) for k in r["tones"]]))
+        st, at = two_readings.decide(r["cover"], 1.0, 2.0, LOOK, "cover")
+        if st is None:
+            blind.append([list(sq), at])
+        elif st == "FAIL":
+            why.append(at)
+        elif st == "UNDECIDED":
+            undecided.append([list(sq), at])
+        if r["graded"] > 1e-4:
+            own = max(r["tones"], key=r["tones"].get) if r["tones"] else body
+            hue = hue_deg(r["rgbMean"] or (), own[:3]) if own and r["rgbMean"] else None
+            far = hue_deg([(1 - SECOND_COLOUR_SHARE) * o + SECOND_COLOUR_SHARE * b for o, b in zip(own[:3], WET_BAND_RGB)],
+                          own[:3]) if own else None
+            st, at = two_readings.decide(hue, 0.0, far, LOOK, "graded part's hue (degrees off the sheet colour)")
+            if st is None:
+                blind.append([list(sq), at])
+            elif st == "FAIL":
+                why.append(at)
+            elif st == "UNDECIDED":
+                undecided.append([list(sq), at])
+        if why:
+            fails.append([list(sq), why])
+    detail = {"squares": len(readings), "graded_squares": sum(1 for _, r in readings if r["graded"] > 1e-4),
+              "bad": fails, "undecided": undecided, "unread": blind}
+    if fails:
+        return "FAIL", detail
+    if blind:
+        return "UNMEASURED", detail
+    if undecided:
+        return "UNDECIDED", detail
+    return "PASS", detail
+
+
 def verdicts(reads, wet_of):
     """reads: (x, z) -> census; wet_of: (x, z) -> True holds liquid / False dry / None unread. -> {rule: (status, detail)}."""
     out = {}
@@ -72,7 +182,7 @@ def verdicts(reads, wet_of):
         cols, mixed = sheet_colours(c)
         wet = wet_of.get(sq)
         if wet:
-            one.append((sq, len(cols), round(mixed, 4), [list(k) for k in cols]))
+            one.append((sq, sheet_reading(c)))
         if wet is False and sq not in gate_squares:
             fade = [d for d in c["draws"] if d["layer"] == "SectionLayer_Terrain" and d["drawn"] and "water" in (d["material"] or "").lower()]
             cover = [d for d in c["draws"] if d["layer"] == WALLS and d["drawn"] and d["renderQueue"] >= 2440 and d["renderQueue"] < SHEET_QUEUE
@@ -83,9 +193,7 @@ def verdicts(reads, wet_of):
         for r in ("ONE_SHEET_PER_WET_SQUARE", "NO_SECOND_WATER_LAYER", "DRAINED_SQUARE_DRAWS_DRY", "SLUICE_SHEET_ON_WET_HALF"):
             out[r] = ("UNMEASURED", {"blind": [list(b) for b in blind]})
         return out
-    bad = [o for o in one if o[1] != 1 or o[2] > 1e-4]
-    out["ONE_SHEET_PER_WET_SQUARE"] = ("UNMEASURED" if not one else ("FAIL" if bad else "PASS"),
-                                       {"squares": len(one), "bad": [[list(o[0]), o[1], o[2], o[3]] for o in bad]})
+    out["ONE_SHEET_PER_WET_SQUARE"] = one_sheet(one)
     out["NO_SECOND_WATER_LAYER"] = ("FAIL" if second else "PASS", {"found": [[list(s[0]), s[1]] for s in second]})
     badd = [d for d in drained if d[1] != 0 or (d[2] > 0 and d[3] == 0)]
     out["DRAINED_SQUARE_DRAWS_DRY"] = ("UNMEASURED" if not drained else ("FAIL" if badd else "PASS"),
@@ -143,7 +251,7 @@ def main(argv):
     for k, (s, d) in v.items():
         print("%-26s %-10s %s" % (k, s, json.dumps(d)[:300]))
     sts = [s for s, _ in v.values()]
-    return 1 if "FAIL" in sts else (2 if "UNMEASURED" in sts else 0)
+    return 1 if "FAIL" in sts else (2 if "UNMEASURED" in sts else (3 if "UNDECIDED" in sts else 0))
 
 
 if __name__ == "__main__":
