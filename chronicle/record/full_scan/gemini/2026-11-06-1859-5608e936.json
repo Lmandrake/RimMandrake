@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-1859-5608e936",
+ "record_path": "conversations/2026-11-06-1859-5608e936.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T04:24:00-0800",
+   "seconds": 42.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d45d9d1d47bf6544c11127d1bc3caec815c7507273b1f0b6f04888a808c4dd75",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Why I didn't start it by hand:** it has spent 9.3M tokens against a 4M budget, and the account is in the RED band (8% runway left).\", \"line\": 54},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Designer stall cause found: Pyrelands sits at stage 5, held by the 8-a-day chain cap. Its coverage gaps fell from 9 to 6, so it is converging rather than looping. Acking now.\", \"line\": 40}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Designer queue stall incident\",\n  \"Pyrelands daily chain cap\",\n  \"RED band token budget throttle\",\n  \"Headless RimFlow Conductor triage\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793991545]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Designer stall cause found: Pyrelands sits at stage 5, held by the 8-a-day chain cap. Its coverage gaps fell from 9 to 6, so it is converging rather than looping. Acking now.\",\n   \"line\": 40\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Cause:** one design is stuck. Pyrelands, a new mod, has been waiting at its last check (coverage, stage 5) since 16:57Z. It used up its 8 automatic runs for today, so it can't start another until the limit resets at midnight UTC.\",\n   \"line\": 52\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Why I didn't start it by hand:** it has spent 9.3M tokens against a 4M budget, and the account is in the RED band (8% runway left).\",\n   \"line\": 54\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline is operating in the RED token-throttle band (8% runway left, daily cap exceeded), with a new mod design (Pyrelands) paused at stage 5 coverage checks after exhausting its 8-a-day run limit and 4M token budget while steadily closing gaps.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1f6e10fc236da4c7c877836f8ebaee3d62cd54ee000086646becf409eaf65504",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Why I didn't start it by hand:** it has spent 9.3M tokens against a 4M budget, and the account is in the RED band (8% runway left).",
+    "line": 54
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Designer stall cause found: Pyrelands sits at stage 5, held by the 8-a-day chain cap. Its coverage gaps fell from 9 to 6, so it is converging rather than looping. Acking now.",
+    "line": 40
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Designer queue stall incident",
+   "Pyrelands daily chain cap",
+   "RED band token budget throttle",
+   "Headless RimFlow Conductor triage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1793991545]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Designer stall cause found: Pyrelands sits at stage 5, held by the 8-a-day chain cap. Its coverage gaps fell from 9 to 6, so it is converging rather than looping. Acking now.",
+    "line": 40
+   },
+   {
+    "who": "agent",
+    "text": "- **Cause:** one design is stuck. Pyrelands, a new mod, has been waiting at its last check (coverage, stage 5) since 16:57Z. It used up its 8 automatic runs for today, so it can't start another until the limit resets at midnight UTC.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "- **Why I didn't start it by hand:** it has spent 9.3M tokens against a 4M budget, and the account is in the RED band (8% runway left).",
+    "line": 54
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is operating in the RED token-throttle band (8% runway left, daily cap exceeded), with a new mod design (Pyrelands) paused at stage 5 coverage checks after exhausting its 8-a-day run limit and 4M token budget while steadily closing gaps."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T04:24:00-0800",
+ "seconds": 42.3,
+ "state": "good"
+}

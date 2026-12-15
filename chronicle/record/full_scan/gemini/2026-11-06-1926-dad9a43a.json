@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-1926-dad9a43a",
+ "record_path": "conversations/2026-11-06-1926-dad9a43a.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T04:25:19-0800",
+   "seconds": 43.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "209dad7b635ea7faeb40af27bebda4088e35f030948672314fe7b3e2b4f1df5c",
+   "reask": false,
+   "raw": "```json\n{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"- **Shadow mode isn't ready to end:** the exam's failures are 89% wrong, and the evidence check rejects every close it sees. Both fixes are filed; the old checks keep judging until they land and a fresh 30-run sample reads clean.\",\n   \"line\": 85\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 1,\n   \"quote\": \"Mandrake, the account switch worked: Archmagi is on the Lukas login and the fleet relaunched (6 windows running). This is the Conductor, ready at 11:27 PST.\",\n   \"line\": 65\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 85,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Conductor wake and status report\",\n  \"Account switch and fleet relaunch\",\n  \"Relentless queue and shadow mode\",\n  \"Open incidents and budget overruns\",\n  \"GimmeSomeSlack sparking floor cord decision\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"wake. Fresh CONDUCTOR window, session name CONDUCTOR, seat key BENCH, from a fleet launch, boot or account switch: nobody typed this.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the account switch worked: Archmagi is on the Lukas login and the fleet relaunched (6 windows running). This is the Conductor, ready at 11:27 PST.\",\n   \"line\": 65\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Shadow mode isn't ready to end:** the exam's failures are 89% wrong, and the evidence check rejects every close it sees. Both fixes are filed; the old checks keep judging until they land and a fresh 30-run sample reads clean.\",\n   \"line\": 85\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Your decision, about 1 minute:** when a conduit cell is destroyed, should the sparking cord end left on the floor shock a colonist who crosses it?\",\n   \"line\": 96\n  }\n ],\n \"project_state\": \"The automated agent fleet has just relaunched cleanly after an account switch with 980 items done and Relentless temporarily idled pending restart, while carrying red nightly tests, faulty shadow-mode checks, ten open incidents, token-budget overruns, and one pending GimmeSomeSlack design decision.\"\n}\n```\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8d7caaf72b4646182eda3cadd2c2533777db0bd3020e7eee25fd9fe36e57aaca",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Shadow mode isn't ready to end:** the exam's failures are 89% wrong, and the evidence check rejects every close it sees. Both fixes are filed; the old checks keep judging until they land and a fresh 30-run sample reads clean.",
+    "line": 85
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the account switch worked: Archmagi is on the Lukas login and the fleet relaunched (6 windows running). This is the Conductor, ready at 11:27 PST.",
+    "line": 65
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Conductor wake and status report",
+   "Account switch and fleet relaunch",
+   "Relentless queue and shadow mode",
+   "Open incidents and budget overruns",
+   "GimmeSomeSlack sparking floor cord decision"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "wake. Fresh CONDUCTOR window, session name CONDUCTOR, seat key BENCH, from a fleet launch, boot or account switch: nobody typed this.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the account switch worked: Archmagi is on the Lukas login and the fleet relaunched (6 windows running). This is the Conductor, ready at 11:27 PST.",
+    "line": 65
+   },
+   {
+    "who": "agent",
+    "text": "- **Shadow mode isn't ready to end:** the exam's failures are 89% wrong, and the evidence check rejects every close it sees. Both fixes are filed; the old checks keep judging until they land and a fresh 30-run sample reads clean.",
+    "line": 85
+   },
+   {
+    "who": "agent",
+    "text": "**Your decision, about 1 minute:** when a conduit cell is destroyed, should the sparking cord end left on the floor shock a colonist who crosses it?",
+    "line": 96
+   }
+  ],
+  "project_state": "The automated agent fleet has just relaunched cleanly after an account switch with 980 items done and Relentless temporarily idled pending restart, while carrying red nightly tests, faulty shadow-mode checks, ten open incidents, token-budget overruns, and one pending GimmeSomeSlack design decision."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T04:25:19-0800",
+ "seconds": 43.3,
+ "state": "good"
+}

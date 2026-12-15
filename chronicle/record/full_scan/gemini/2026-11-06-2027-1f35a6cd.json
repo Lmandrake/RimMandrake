@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-06-2027-1f35a6cd",
+ "record_path": "conversations/2026-11-06-2027-1f35a6cd.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T04:27:25-0800",
+   "seconds": 77.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ef195eae6443330dfba25fa63ca0b2187b538db6cfc70e83cecb9c9c999c2d68",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"3. **Daily release with rollback.** Core fixes reach the running pipeline once a day, not with every push, and an emergency can still go out early.\", \"line\": 607},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Done, Mandrake: the silt traps, the Porg frames and the two corpses are now in the game's mod folders. That's 31 files, with hashes checked against the repo. You'll see them at the next game load.\", \"line\": 781},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Ok, so we need an urgent decision on how to fix relentless, etc. I feel out of control. Help!\", \"line\": 420},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, the switch to Lukas held this time, and I've restarted Relentless on that account. Nothing needs you urgently.\", \"line\": 55}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 5,\n  \"pipeline\": 70,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Relentless design review and subtract plan\",\n  \"Silt trap, corpse, and Porg art\",\n  \"Owner decision queue triage\",\n  \"Removing non-build work from Relentless\",\n  \"Account switch and live proof yield\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"Please show me the art examples phone-friendly, then ask me the card\",\n  \"line\": 362\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Ok, so we need an urgent decision on how to fix relentless, etc. I feel out of control. Help!\",\n   \"line\": 420\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Nobody can read the rules it runs by.** 80 places set an item's status directly, and no list says which moves are legal. So no one can answer \\\"can an item close without a pass?\\\" I think this is what's behind your feeling of no control, and that feeling is accurate.\",\n   \"line\": 435\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I think you might be putting things in Relentless that don't belong. It's a builder/test-builder/judge pipeline, not an everything pipeline....\",\n   \"line\": 765\n  }\n ],\n \"project_state\": \"The RimWorld mod project has many mods and approved art assets landing in the game, but its autonomous Relentless pipeline has ballooned to 29,096 lines with heavy self-churn, low live-proof yield, and 37 nightly test failures, prompting a 3-day subtraction and scope-narrowing plan.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "60957d83d011781588bd93e5cc55c974a5f7497b1c926f2038d65d0f9bd0a61a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "3. **Daily release with rollback.** Core fixes reach the running pipeline once a day, not with every push, and an emergency can still go out early.",
+    "line": 607
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Done, Mandrake: the silt traps, the Porg frames and the two corpses are now in the game's mod folders. That's 31 files, with hashes checked against the repo. You'll see them at the next game load.",
+    "line": 781
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Ok, so we need an urgent decision on how to fix relentless, etc. I feel out of control. Help!",
+    "line": 420
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the switch to Lukas held this time, and I've restarted Relentless on that account. Nothing needs you urgently.",
+    "line": 55
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 5,
+   "pipeline": 70,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Relentless design review and subtract plan",
+   "Silt trap, corpse, and Porg art",
+   "Owner decision queue triage",
+   "Removing non-build work from Relentless",
+   "Account switch and live proof yield"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Please show me the art examples phone-friendly, then ask me the card",
+   "line": 362
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Ok, so we need an urgent decision on how to fix relentless, etc. I feel out of control. Help!",
+    "line": 420
+   },
+   {
+    "who": "agent",
+    "text": "- **Nobody can read the rules it runs by.** 80 places set an item's status directly, and no list says which moves are legal. So no one can answer \"can an item close without a pass?\" I think this is what's behind your feeling of no control, and that feeling is accurate.",
+    "line": 435
+   },
+   {
+    "who": "user",
+    "text": "I think you might be putting things in Relentless that don't belong. It's a builder/test-builder/judge pipeline, not an everything pipeline....",
+    "line": 765
+   }
+  ],
+  "project_state": "The RimWorld mod project has many mods and approved art assets landing in the game, but its autonomous Relentless pipeline has ballooned to 29,096 lines with heavy self-churn, low live-proof yield, and 37 nightly test failures, prompting a 3-day subtraction and scope-narrowing plan."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T04:27:25-0800",
+ "seconds": 77.9,
+ "state": "good"
+}
