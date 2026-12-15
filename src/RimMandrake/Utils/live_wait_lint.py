@@ -278,7 +278,7 @@ def file_cases(rel, text):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             first = last = getattr(anchor, "lineno", first)
         src = "\n".join(lines[first - 1:last])
-        out.append({"file": rel, "kind": kind, "line": first, "ticks": ticks, "text": _norm(src)[:400],
+        out.append({"file": rel, "kind": kind, "line": first, "ticks": ticks, "text": _norm(src),
                     "sha": hashlib.sha1(_norm(src).encode()).hexdigest()[:16],
                     "marked": _marked(comments, kind, first, last)})
     out.sort(key=lambda c: (c["line"], c["kind"]))
@@ -359,7 +359,7 @@ def cmd_check(root, base):
             continue
         what = "WAIT" if c["kind"] == "wait" else "ADVANCE"
         extra = "" if c["ticks"] is None else " %s ticks (line %d)" % (c["ticks"], TICK_LINE)
-        print("FAIL: UNMARKED %s %s:%d%s: %s" % (what, c["file"], c["line"], extra, c["text"][:160]))
+        print("FAIL: UNMARKED %s %s:%d%s: %s" % (what, c["file"], c["line"], extra, c["text"][:160]))  # cut-ok: one line a person reads; the file and line name the whole call
         print("  " + REPAIR[c["kind"]])
         bad += 1
     before, note = base_baseline(root, base)
@@ -388,7 +388,7 @@ def cmd_list(root):
         if not c["marked"]:
             n += 1
             extra = "" if c["ticks"] is None else " %s ticks" % c["ticks"]
-            print("UNMARKED %s %s:%d%s: %s" % (c["kind"].upper(), c["file"], c["line"], extra, c["text"][:160]))
+            print("UNMARKED %s %s:%d%s: %s" % (c["kind"].upper(), c["file"], c["line"], extra, c["text"][:160]))  # cut-ok: one line a person reads; the file and line name the whole call
     print("%d unmarked case(s) of %d" % (n, len(cases)))
     return 0
 
