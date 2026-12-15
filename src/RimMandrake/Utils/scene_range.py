@@ -143,7 +143,29 @@ def null_reading(before, after):
     churn = dict(new=sorted(new & tolerated), removed=sorted(removed & tolerated))
     identities = (new | removed | {i for snap in (before, after) for key in ('fires','hostiles','downed') for i in snap.get(key, [])})
     positions = {i: pos for snap in (before, after) for i, pos in snap.get('positions', {}).items() if i in identities}
-    return dict(state='SITE' if found else 'PASS', interferers=found, before=before, after=after, churn=churn, positions=positions)
+    return dict(state='SITE' if found else 'PASS', interferers=found, before=_kept(before), after=_kept(after), churn=churn,
+                positions=positions)
+
+
+# The long lists of a snapshot: a null keeps a count and a digest of each, never the list (danger: memory; measured
+# Steve3 2026-12-15, a LeaningScrub rehearsal of 25 maps killed at 6.2 GB resident: 11 nulls kept 42 MB of JSON each).
+LONG = ('things', 'positions', 'churn_ids')
+
+
+def _kept(snap):
+    """-> the snapshot as a null keeps it: every field, with each long list (also per map) as {count, sha256}."""
+    if not isinstance(snap, dict):
+        return snap
+    out = {}
+    for key, value in snap.items():
+        if key in LONG and isinstance(value, (list, dict)):
+            body = json.dumps(sorted(map(str, value)) if isinstance(value, list) else value, sort_keys=True, default=str)
+            out[key] = dict(count=len(value), sha256=hashlib.sha256(body.encode()).hexdigest())
+        elif key == 'maps' and isinstance(value, dict):
+            out[key] = {name: _kept(row) for name, row in value.items()}
+        else:
+            out[key] = value
+    return out
 
 
 def hold(driver, spec):

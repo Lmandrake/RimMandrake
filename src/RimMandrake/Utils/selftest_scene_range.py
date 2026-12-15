@@ -224,6 +224,26 @@ class RangeTests(unittest.TestCase):
         self.assertNotEqual(reading['state'], 'PASS')
         self.assertNotEqual(R.null_reading({}, {})['state'], 'PASS')
 
+    def test_null_keeps_its_verdict_not_whole_map_snapshots(self):
+        """Steve3, 2026-12-15 01:09: a LeaningScrub rehearsal was killed by the memory limit (6.2 GB resident, 6964 s
+        lost): each of its 11 nulls kept both whole snapshots (things, positions, churn ids of all 25 maps; 42 MB of
+        JSON per null). A null keeps its verdict, its named interferers and churn, and a count and digest of each long
+        list, never the lists."""
+        import json
+        ids = ['Thing%d' % i for i in range(20000)]
+        snap = dict(census(), things=ids, churn_ids=ids[:5000], positions={i: [1, 2] for i in ids},
+                    maps={'m1': dict(census(), things=ids[:3000], positions={i: [1, 2] for i in ids[:3000]}, churn_ids=[])})
+        after = dict(snap, things=ids + ['corpse1'])
+        reading = R.null_reading(snap, after)
+        self.assertEqual(reading['state'], 'SITE')
+        self.assertIn('new thing: corpse1', reading['interferers'])
+        self.assertLess(len(json.dumps(reading)), 4000)
+        self.assertEqual(reading['after']['things']['count'], 20001)
+        self.assertEqual(reading['before']['maps']['m1']['things']['count'], 3000)
+        self.assertNotEqual(reading['before']['things']['sha256'], reading['after']['things']['sha256'])
+        self.assertEqual(reading['before']['weather'], 'Clear')
+        self.assertEqual(R.null_reading(census(), census())['state'], 'PASS')
+
     def test_declared_churn_is_recorded_never_an_interferer(self):
         before = dict(census(), things=['wall1', 'blood1'], churn_ids=['blood1'])
         after = dict(census(), things=['wall1', 'blood2', 'sapling'], churn_ids=['blood2', 'sapling'])
