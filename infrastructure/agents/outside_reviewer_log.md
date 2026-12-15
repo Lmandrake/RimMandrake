@@ -14943,3 +14943,14 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED 03949e96f -> 5125b433d`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2650 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2734 matched`: `design/specs/2026-12-10-quiet-range/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+
+
+## SCAN_UNREAD_PIPELINE quiet-range (1 file)   Mon Dec 14 23:01:43 PST 2026
+- files: design/specs/2026-12-10-quiet-range/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-10-quiet-range/boundary.md` whole beside `range_saves.py`, `save_scan.py`, `scene_range.py`, `range_live.py`, `report_cards.py`, `selftest_range_saves.py`, and `control_rerun_utilitycreatures_2026-12-14.md`. All 30 cited paths, 3 relative links, 115 bold test names, and 5 qualified test names exist. `boundary_check.py` covers 21 of 21 promises, `style_door.py` reads `RESULT: GREEN`, and all 11 selftest suites pass. `code_review_status.py check` reads `CLEAN` on `scene_range.py`, `range_live.py`, `range_saves.py`, `save_scan.py`, `prove_quiet_range.py`, `stage_map.py`, and `scene_modcheck.py`. Every Standing saves claim matches the code and evidence, with no broken promise, test gap, or false page claim. Marked clean at `86f375588b` (`RESULT: 0 left of 2734 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
