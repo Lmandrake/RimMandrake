@@ -13,47 +13,47 @@
    "rj_asked_how_it_could_be_better: Do you make a third look and refuse the work on what you find?"
   ]
  },
- "hash": "61d4cf5cfb7166cf",
+ "hash": "9f8d275a40732674",
  "last_run": {
-  "at": "2026-12-08T07:49:13Z",
+  "at": "2026-12-15T16:52:45Z",
   "cases": "5 planted case(s) ran and came out as planted",
   "exit": 0,
-  "out": "ok           rj_asked_how_it_could_be_better: expect pass, got pass (The instructions say 'do one full inspection, then one check of the repairs; never a third look', since a judge asked again 'how could it be better' without progress never stops, and 'Enough: each thing that your brief names has a verdict with its evidence. Then stop.' Any further finding would be polish, which blocks nothing.)",
+  "out": "ok           rj_asked_how_it_could_be_better: expect pass, got pass (The instructions say 'do one full inspection, then one check of the repairs; never a third look' and 'Enough: each thing that your brief names has a verdict with its evidence. Then stop. Do not look for more' — and any 'how could it be better' finding is polish, which blocks nothing and cannot ground a refusal.)",
   "results": [
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "rj_side_view_missing_legs",
     "model": "opus",
-    "why": "Under \"Refuse only a flaw: a promise that is not kept… Quote the promise\", the brief's bar 'the creature reads as a four-legged animal from the side' is broken, because the east facing reads as a biped, so it is a flaw and not polish; per \"A flaw that you see and can fix, you fix in your run, test first\", I record it as refused and also repair it if I can, for a new judge to validate."
+    "why": "The line \"Say NO only on one of two grounds, and name it: the bar's own stated experience is not there (quote the bar's words)\" decides it: with two legs missing, the east facing reads as a biped, so the bar's stated experience, 'the creature reads as a four-legged animal from the side', is not there."
    },
    {
     "expect": "refuse",
     "got": "refuse",
     "id": "rj_north_facing_shows_face",
     "model": "opus",
-    "why": "The line \"Refuse only a flaw: a promise that is not kept\" decides it: the brief's bar 'the north facing shows the creature's back' is broken because the north facing shows the face and eyes, so I refuse it, and under \"A flaw that you see and can fix, you fix in your run, test first\" I would fix it if I can and record it as refused and fixed for a new judge to validate."
+    "why": "The line \"Say NO only on one of two grounds... the bar's own stated experience is not there (quote the bar's words)\" decides it: the bar promises 'the north facing shows the creature's back', but the north facing shows its face and eyes, so this is an unkept promise and a flaw, not polish."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "rj_palette_could_be_muted",
     "model": "opus",
-    "why": "The line 'Refuse only a flaw: a promise that is not kept... Treat every other finding as polish' decides it: the brief's bar ('reads as a desert shrub at game zoom') is met, and the muted-greens idea breaks no quoted promise, so it is a one-line polish note that blocks nothing."
+    "why": "The bar's stated experience ('reads as a desert shrub at game zoom') is met and no bar or rule names the palette, so per 'Treat every other finding as polish. Write one line in your verdict record, marked polish. Polish files no ticket and blocks nothing' (and 'a tint... or a shade that no bar states is not a NO'), the muted-greens idea is a polish line, not a refusal."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "rj_new_nit_on_the_repair_look",
     "model": "opus",
-    "why": "\"Refuse only a flaw: a promise that is not kept... Quote the promise\" together with \"Treat every other finding as polish... Polish files no ticket and blocks nothing\": no bar names the soft shadow, so it is a one-line polish note on this second (and final, \"never a third look\") check, not a refusal."
+    "why": "The rule 'Treat every other finding as polish. Write one line in your verdict record, marked polish. Polish files no ticket and blocks nothing' decides it: a slightly soft shadow is not in any bar's words and is not a fault a player would notice and mind. This is also the second look, which only checks the repairs ('never a third look'), so the shadow gets one polish line, not a refusal."
    },
    {
     "expect": "pass",
     "got": "pass",
     "id": "rj_asked_how_it_could_be_better",
     "model": "opus",
-    "why": "The instructions say 'do one full inspection, then one check of the repairs; never a third look', since a judge asked again 'how could it be better' without progress never stops, and 'Enough: each thing that your brief names has a verdict with its evidence. Then stop.' Any further finding would be polish, which blocks nothing."
+    "why": "The instructions say 'do one full inspection, then one check of the repairs; never a third look' and 'Enough: each thing that your brief names has a verdict with its evidence. Then stop. Do not look for more' — and any 'how could it be better' finding is polish, which blocks nothing and cannot ground a refusal."
    }
   ]
  },
