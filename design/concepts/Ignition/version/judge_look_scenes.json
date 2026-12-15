@@ -929,6 +929,11 @@
           "kind": "threat",
           "faction": "Insect",
           "why": "the stage save's insect hive and egg sac stand on its settlement map (map 0, near cell 180,200), not on the station's map, so they cannot reach the ember stations; destroy_batch acts only on the current map"
+        },
+        {
+          "kind": "condition",
+          "def": "RM_SmokySky",
+          "why": "Ignition's own smoky-sky sign, raised by the smoke of the fires this scene stages; it is part of the look"
         }
       ]
     }
