@@ -107,22 +107,38 @@ def t_a_live_row_of_a_run_that_happened_is_not_refused_for_the_standing_save():
         seen.append(kw)
         return {"state": RC.GATE_OPEN, "why": [], "path": ""}
     tr, _ = failed_tree()
+    tr.put(tr.c("version/live_plan.md"), "# live plan\n")
+    fx = dict(fx_states=lambda _m: {"offline_build": (RC.COMPLETE, ""), "blind_challenge": (RC.COMPLETE, "")},
+              fx_plan=lambda _m: {"state": "OK", "why": [], "runs": {"sc_a": "s1"}},
+              fx_built=lambda _m: {"state": "BUILT", "why": []})
+    no_rec = RC.live_gate(tr.root, MOD, check="sc_a", records_run=False, **fx)
+    with_rec = RC.live_gate(tr.root, MOD, check="sc_a", records_run=True, **fx)
     RC.live_gate = spy
     try:
         row = T.good_row("sc_a", tr.c0, verdict="FAIL", outcome="MOD FAILURE", **{"class": "MOD"})
         rc, out = cli(tr, "live-row", MOD, "--item", T.ITEM, "--row", json.dumps(row))
     finally:
         RC.live_gate = real
-    return rc == 0 and seen and all(k.get("records_run") is True for k in seen), (rc, out, seen)
+    real_ok = (no_rec["state"] == RC.GATE_REFUSED and "no standing save" in " ".join(no_rec["why"])
+               and with_rec["state"] == RC.GATE_OPEN)
+    return rc == 0 and seen and all(k.get("records_run") is True for k in seen) and real_ok, (
+        rc, out, seen, no_rec, with_rec)
 
 
 def t_a_change_the_check_reads_owes_it_again():
+    import overmeasure as OM
+    import scene_verdicts as SV
     tr, _ = failed_tree()
     cli(tr, "owner-row", MOD, "--test", "sc_a", "--verdict", "PASS", "--owner-said", SAID)
+    owner_row = [r for r in rows_of(tr) if r.get("test") == "sc_a"][-1]
+    tr.put(tr.c(SV.FILE), "{not json\n")
+    _, owed = OM.readers(tr.root, MOD, {"tests": tr.tests}, tr.tests, tr.c0)
+    plain = T.good_row("sc_a", tr.c0)
+    om_ok = owed({"sc_a": owner_row}) == {} and "sc_a" in owed({"sc_a": plain})
     tr.put("src/RimMandrake/%s/Source/A.cs" % MOD, "class A { int v = 7; }\n")
     tr.commit("touch what the check reads")
     run, counted = M.ingame_to_run(tr.root, MOD, 2, {"tests": tr.tests})
-    return "sc_a" in run and "sc_a" not in counted, (run, counted)
+    return om_ok and "sc_a" in run and "sc_a" not in counted, (om_ok, run, counted)
 
 
 def t_an_owner_fail_holds_the_check():
