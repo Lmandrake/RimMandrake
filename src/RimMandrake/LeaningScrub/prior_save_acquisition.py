@@ -198,7 +198,8 @@ def _gate():
     import sys
     root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root/'src/RimMandrake/rimflow'))
     import report_cards
-    gate=report_cards.live_gate(str(root),'LeaningScrub');need(gate['state']=='OPEN','live gate closed before prior-save preparation: '+str(gate.get('why')))
+    # makes_save: this preparation is a step of the rehearsal that makes the standing save (range_live.py passes the same)
+    gate=report_cards.live_gate(str(root),'LeaningScrub',makes_save=True);need(gate['state']=='OPEN','live gate closed before prior-save preparation: '+str(gate.get('why')))
     return gate
 
 

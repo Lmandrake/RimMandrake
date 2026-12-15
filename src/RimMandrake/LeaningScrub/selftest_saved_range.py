@@ -6,6 +6,22 @@ from unittest.mock import patch
 import saved_range as R
 
 class SavedRange(unittest.TestCase):
+    def test_prior_save_preparation_asks_the_save_makers_gate(self):
+        """Steve3, 2026-12-14 19:53 and 20:26: every rehearse of LeaningScrub stopped at prior-save preparation on
+        'LeaningScrub is under development and has no standing save', the refusal that range_live.py rehearse itself
+        lifts (makes_save=True) because rehearse makes that save. The preparation is a step of making the save, so it
+        asks the same gate; a closed gate for any other reason still stops it."""
+        import sys as _sys
+        _sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'rimflow'))
+        import prior_save_acquisition as A,report_cards
+        seen=[]
+        def gate(root,mod,**kw):
+            seen.append(kw);return dict(state='OPEN' if kw.get('makes_save') else 'REFUSED',why=['no standing save'])
+        with patch.object(report_cards,'live_gate',side_effect=gate):A._gate()
+        self.assertTrue(seen[0].get('makes_save'))
+        with patch.object(report_cards,'live_gate',return_value=dict(state='REFUSED',why=['offline card open'])):
+            with self.assertRaises(Exception):A._gate()
+
     def test_stage_hands_the_scene_library_cells_as_tuples(self):
         """Steve1, 2026-12-13: the library refuses a list cell ('at is a cell (x, z) ... not [20, 24]') and a list rect;
         the scene modules build cells as lists. Every scene's staging goes through one tuple conversion."""
