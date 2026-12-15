@@ -79,6 +79,26 @@ class RangeTests(unittest.TestCase):
         self.assertIn('save was not confirmed', out['stopped']['why'])
         self.assertEqual(R.record_reading(out, specification, 'same')['state'], 'REFUSED')
 
+    def test_unconfirmed_final_save_stops_before_reload(self):
+        class UnconfirmedFinalSave(Game):
+            def save(self, save):
+                receipt = super().save(save)
+                if sum(action == 'save' for action, _ in self.calls) == 2:
+                    receipt['confirmed'] = False
+                return receipt
+
+        game = UnconfirmedFinalSave()
+        specification = spec()
+        out = R.rehearse(game, specification, 'same')
+        actions = [action for action, _ in game.calls if action in ('save', 'load')]
+        self.assertEqual(actions.count('save'), 2)
+        self.assertEqual(actions[-1], 'save')
+        self.assertEqual(out['state'], 'SITE')
+        self.assertEqual(out['stopped']['phase'], 'final save')
+        self.assertTrue(out['stopped']['poisoned'])
+        self.assertIn('save was not confirmed', out['stopped']['why'])
+        self.assertEqual(R.record_reading(out, specification, 'same')['state'], 'REFUSED')
+
     def test_rehearsal_stops_only_on_a_fault_that_poisons(self):
         """A restore whose load fails poisons every later read: the rehearsal stops and says so. A read that raises SITE
         is recorded and the next scene is read from a fresh load of the saved range."""

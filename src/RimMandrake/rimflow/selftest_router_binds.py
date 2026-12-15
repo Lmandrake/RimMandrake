@@ -421,10 +421,18 @@ def t_a_work_bundle_is_asked_once_not_member_by_member():
                              _row("C", "Claude", "room")]})
     _fresh()
     fx = t.fx(sys_items)
+    requests = []
+
+    def plan(bundles):
+        requests.append([sorted(bundle["members"]) for bundle in bundles])
+        return t.plan
+
+    fx["router_plan"] = plan
     base = fx["facts"]
     fx["facts"] = lambda st: dict(base(st), systems={"A": "pipeline:tools", "B": "pipeline:tools",
                                                      "C": "pipeline:tools"}, bundles_live={})
     rd = LD.tick(_cfg(), True, fx=fx, now=NOW)
+    assert requests == [[["A", "B", "C"]]], requests
     assert len(t.claude) == 1, t.claude      # one Claude bundle run for all three members
     assert t.packets == [] and t.remote == [], (t.packets, t.remote)
     assert _decision(rd, "A")[0] == "launched", rd["items"]["A"]

@@ -148,18 +148,29 @@ def segmenter(src):
     return seg
 
 
+def _parser_nodes(node, scope=None):
+    """Keep parser names local to the helper or class that configures them."""
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)):
+        scope = node
+    if isinstance(node, (ast.Assign, ast.Call)):
+        yield scope, node
+    for child in ast.iter_child_nodes(node):
+        yield from _parser_nodes(child, scope)
+
+
 def parser_gaps(src, tree=None):
     """Parsers in `src` taking his words with no --per-ruling. A name rebound to a new parser is a new parser."""
     tree = tree or ast.parse(src)
     gen, groups = {}, {}
-    nodes = sorted((n for n in ast.walk(tree) if hasattr(n, "lineno")), key=lambda n: (n.lineno, n.col_offset))
-    for n in nodes:
+    nodes = sorted(_parser_nodes(tree), key=lambda pair: (pair[1].lineno, pair[1].col_offset))
+    for scope, n in nodes:
         if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name):
-            gen[n.targets[0].id] = gen.get(n.targets[0].id, 0) + 1
+            key = (n.targets[0].id, scope)
+            gen[key] = gen.get(key, 0) + 1
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "add_argument" \
                 and isinstance(n.func.value, ast.Name):
-            v = n.func.value.id
-            g = groups.setdefault((v, gen.get(v, 0)), {"line": n.lineno, "takes": False, "route": False})
+            key = (n.func.value.id, scope)
+            g = groups.setdefault((*key, gen.get(key, 0)), {"line": n.lineno, "takes": False, "route": False})
             fl = _flags(n)
             g["takes"] |= any(f in ("--owner-said", "--said") for f in fl) or _kw(n, "metavar") == "HIS_WORDS"
             g["route"] |= "--per-ruling" in fl
@@ -185,6 +196,9 @@ check(all(_seg(n) == ast.get_source_segment(_me, n) for n in ast.walk(ast.parse(
       "the segmenter slices every node of this file as ast.get_source_segment does")
 check(parser_gaps('p = s.add_parser("a")\np.add_argument("--owner-said")\np = s.add_parser("b")\np.add_argument("--per-ruling")\n')
       == ["line 2 (p)"], "the census catches a parser with his words and no route")
+check(parser_gaps('def configure_a(p):\n    p.add_argument("--owner-said")\n'
+                  'def configure_b(p):\n    p.add_argument("--per-ruling")\n')
+      == ["line 2 (p)"], "a different helper's parser parameter cannot supply the missing route")
 check(not parser_gaps('p.add_argument("--owner-said")\np.add_argument("--per-ruling")\n'), "the census passes a parser with the route")
 check(parser_gaps('p.add_argument("--x", metavar="HIS_WORDS")\n') == ["line 1 (p)"], "the census sees a HIS_WORDS metavar")
 check(refusal_gaps('raise Refused("this needs his words")\n') == ["line 1"], "the census catches a bare refusal")
