@@ -452,7 +452,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         internal static string F(float f) => float.IsNaN(f) || float.IsInfinity(f) ? "null" : f.ToString("0.####", CultureInfo.InvariantCulture);
 
         /// <summary>fallenpts: every fallen wire as it is drawn (bar fallen_wire_curves_onto_ground, 0.3.0): its anchor, whether it is live, the index of
-        /// its touchdown and its points; and the ground cells AerialMath.GroundCells gives the shock contacts. The scene measures kinks and the cells
+        /// its touchdown and its points, its pole's foot (base) and its drawn width; and the ground cells AerialMath.GroundCells gives the shock contacts. The scene measures kinks and the cells
         /// under the drawn wire from these points in Python.</summary>
         private static string FallenPts(Map map, RM_MapComponent_Aerial comp)
         {
@@ -460,7 +460,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             foreach (CompAerialAnchor a in comp.Anchors.OrderBy(x => x.thingIDNumber))
                 foreach (FallenCord f in a.fallen)
                     foreach (FallenLay lay in comp.Lays(a, f))
-                        o.Add("{\"anchor\":" + a.parent.thingIDNumber + ",\"at\":[" + a.parent.Position.x + "," + a.parent.Position.z + "],\"live\":" +
+                        o.Add("{\"anchor\":" + a.parent.thingIDNumber + ",\"at\":[" + a.parent.Position.x + "," + a.parent.Position.z + "],\"base\":[" + F(a.BasePoint.x) + "," + F(a.BasePoint.z) +
+                              "],\"width\":" + F(AerialMath.FallenWidth(AerialMaterials.AnchorMats(a).Width)) + ",\"live\":" +
                               B(comp.FallenLiveCached(a) ?? false) + ",\"blocked\":" + B(lay.Blocked) + ",\"groundFrom\":" + lay.GroundFrom + ",\"pts\":[" +
                               string.Join(",", lay.Pts.Select(p => "[" + F((float)p.X) + "," + F((float)p.Z) + "]")) + "],\"groundCells\":[" +
                               string.Join(",", AerialMath.GroundCells(lay).Select(c => "[" + c.x + "," + c.z + "]")) + "]}");

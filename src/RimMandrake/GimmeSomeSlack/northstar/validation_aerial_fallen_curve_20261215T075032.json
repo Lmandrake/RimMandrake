@@ -1,0 +1,163 @@
+{
+ "mod": "GimmeSomeSlack",
+ "mode": "fallen_curve",
+ "script": "validation_aerial.py --fallen-curve",
+ "rows": [
+  {
+   "id": "FW_staged",
+   "status": "PASS",
+   "class": "HARNESS",
+   "detail": {
+    "wiresAtM1": 3,
+    "wiresAtM3": 3,
+    "read": null
+   }
+  },
+  {
+   "id": "FW_open_ground_no_kink",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "wires": 3,
+    "worstTurnDeg": 16.3,
+    "limitDeg": 50.0,
+    "kinkWindows": 0,
+    "unkinkHooked": true
+   }
+  },
+  {
+   "id": "FW_wall_kinks_forced_only",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "wires": 3,
+    "blocked": [
+     false,
+     false,
+     false
+    ],
+    "worstTurnDeg": 14.5,
+    "forcedWindows": 0,
+    "unforced": []
+   }
+  },
+  {
+   "id": "FW_touchdown_curves",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "worstTurnDeg": 32.4,
+    "passAtMost": 45.0,
+    "failAtLeast": 60.0,
+    "arcCell": 0.25,
+    "wires": [
+     [
+      16.7,
+      [
+       92.08,
+       185.63
+      ],
+      false
+     ],
+     [
+      29.3,
+      [
+       92.86,
+       185.24
+      ],
+      false
+     ],
+     [
+      32.4,
+      [
+       92.93,
+       185.87
+      ],
+      false
+     ],
+     [
+      32.4,
+      [
+       115.43,
+       185.53
+      ],
+      false
+     ],
+     [
+      28.1,
+      [
+       116.62,
+       185.72
+      ],
+      false
+     ],
+     [
+      30.0,
+      [
+       116.86,
+       185.62
+      ],
+      false
+     ]
+    ]
+   }
+  },
+  {
+   "id": "FW_live_end_sparks_dead_does_not",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "m1Live": true,
+    "m3Live": false,
+    "glowDraws": 3
+   }
+  },
+  {
+   "id": "FW_shock_cells_under_drawn_wire",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "shockCells": 38,
+    "drawnCells": 38,
+    "offWire": [],
+    "uncovered": [],
+    "orphans": 0
+   }
+  },
+  {
+   "id": "FW_no_new_errors",
+   "status": "PASS",
+   "class": "MOD",
+   "detail": {
+    "errors": []
+   }
+  },
+  {
+   "id": "FW_look_judged",
+   "status": "UNMEASURED",
+   "class": "LOOK",
+   "detail": {
+    "shots": {
+     "open": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_GIMME_SOME_SLACK_WALK_FAULT_OF_2026_12_15.det\\Transient\\messy_conduit_live_20261002\\fw_open_ground_wire.png",
+     "wall": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_GIMME_SOME_SLACK_WALK_FAULT_OF_2026_12_15.det\\Transient\\messy_conduit_live_20261002\\fw_wall_wire.png",
+     "log": [
+      {
+       "shot": "fw_open_ground_wire",
+       "src": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\fw_open_ground_wire_1797349830939__cell_rect.png",
+       "dst": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_GIMME_SOME_SLACK_WALK_FAULT_OF_2026_12_15.det\\Transient\\messy_conduit_live_20261002\\fw_open_ground_wire.png",
+       "ok": true
+      },
+      {
+       "shot": "fw_wall_wire",
+       "src": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Screenshots\\fw_wall_wire_1797349831517__cell_rect.png",
+       "dst": "\\\\wsl.localhost\\Ubuntu\\home\\mandrake\\rm\\runs\\clones\\RIMMANDRAKE_GIMME_SOME_SLACK_WALK_FAULT_OF_2026_12_15.det\\Transient\\messy_conduit_live_20261002\\fw_wall_wire.png",
+       "ok": true
+      }
+     ]
+    },
+    "judge": "a judge who did not make the change: the open-ground wire reads as a loose cable with no bent-rod corner; the walled wire turns only at the wall"
+   }
+  }
+ ],
+ "started": "2026-12-15T07:50:02"
+}

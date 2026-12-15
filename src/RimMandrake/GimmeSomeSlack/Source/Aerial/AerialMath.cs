@@ -967,14 +967,17 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         // ------------------------------------------------------------------ a fallen / cut wire (design 2.6, owner review B11/B21)
         /// <summary>
         /// A cut or orphaned wire as ONE continuous cable (owner review 2026-10-04 B21: never a hanging drop joined to a
-        /// separate floor cord): it leaves the insulator at <paramref name="top"/> (screen z fakes height), hangs down and out
-        /// to its own side to a touchdown point and lies on the ground the rest of the way, so the polyline's LAST point (Tip)
+        /// separate floor cord): it leaves the insulator at <paramref name="top"/> (screen z fakes height), hangs nearly straight
+        /// down the pole with a little slack belly, bends round onto the ground at the pole's foot (a quarter circle of
+        /// <see cref="FallenBendRadius"/>, owner's walk 2026-12-15: "They should hang nearly straight down and then curve onto the
+        /// ground, where they then meander towards the lost connection") and lies on the ground the rest of the way, setting off
+        /// leaned to its own side so the bend shows from every direction, so the polyline's LAST point (Tip)
         /// is the end, near <paramref name="toward"/> but not on its line. On the ground it is a loose cut cord (blind judge,
         /// pass 1: "a downed wire must read as a loose cut cord lying there"): uneven seeded bends at uneven places, a small
         /// wander so no stretch runs straight, a hook at the end, and on anything over 3 cells an uneven coil or two. Slack that
         /// would cross an unwalkable cell is halved and halved again before giving up; then the first unwalkable cell on the
-        /// bare line stops it (Blocked; the rest "is over the wall"). Height above the ground path is h (1 - s/s0)^2 up to the
-        /// touchdown s0, then 0; the insulator's sideways offset on the crossarm fades out by s0. <paramref name="length"/>
+        /// bare line stops it (Blocked; the rest "is over the wall"). The ground path starts under the insulator (its sideways
+        /// place on the crossarm fades out over <see cref="FallenIxFade"/>). <paramref name="length"/>
         /// (cable length, span x 1.05) caps the reach only when it is under 0.8 x the distance. The first 0.75 cell is never
         /// checked: a wall bracket's base sits on its wall face. <paramref name="side"/> picks the side it falls to (0 = by
         /// seed, and it falls closer in: the middle wire between two outer ones).
@@ -992,7 +995,11 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             double cable = length >= 0.8 * dist ? dist : length;   // the cable reaches the break unless it is far too short
             int sgn = side != 0 ? Math.Sign(side) : U(seed, 9) < 0.5 ? -1 : 1;
             // the plan of the ground path over `want` cells of its line (the cable's length, or less where something stops it)
-            double want = 0, fit = 0, s0 = 0, fanIn = 0, fan = 0, wanderA = 0, wanderL = 0, wanderP = 0, hookL = 0, hookA = 0;
+            double want = 0, fit = 0, s0 = 0, fanIn = 0, fan = 0, wanderA = 0, wanderL = 0, wanderP = 0, hookL = 0, hookA = 0, lean = 0, leanA = 0;
+            // the side (of n, the break's line turned left) the wire sets off to from its foot: the screen side the break lies on, else the
+            // insulator's own side of the crossarm, else its own side; n.x = -az, so a break up the screen turns it over
+            double wantX = Math.Abs(ax) > 0.35 ? Math.Sign(ax) : Math.Abs(ix) > 0.05 ? Math.Sign(ix) : 0;
+            int leanSgn = wantX != 0 && Math.Abs(az) > 0.2 ? (int)Math.Sign(-az * wantX) : sgn;
             int bends = 0;
             var bendAt = new double[4]; var bendW = new double[4]; var bendA = new double[4];
             Action<double> plan = w =>
@@ -1008,32 +1015,41 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     bendAt[b] = want * (b == bends - 1 ? 0.62 + 0.26 * U(seed, 40 + b) : 0.14 + 0.5 * (b + U(seed, 40 + b)) / bends);
                     if (outerLong)
                     {
-                        bendW[b] = Math.Max(0.9, Math.Min(2.8, want * (0.16 + 0.12 * U(seed, 50 + b))));
+                        bendW[b] = Math.Max(1.1, Math.Min(2.8, want * (0.16 + 0.12 * U(seed, 50 + b))));
                         bendA[b] = sign * Math.Min(0.75, 0.16 + 0.16 * want) * (0.45 + 0.55 * U(seed, 60 + b));
                         sign = (b == 0 || U(seed, 70 + b) >= 0.30) ? sgn : -sgn;
                     }
                     else
                     {
-                        bendW[b] = Math.Max(0.8, Math.Min(2.6, want * (0.13 + 0.1 * U(seed, 50 + b))));
+                        // no narrower than 1.1 cells: on a short wire a narrower bend lay as a corner once the drop no longer lifted it (walk 2026-12-15)
+                        bendW[b] = Math.Max(1.1, Math.Min(2.6, want * (0.13 + 0.1 * U(seed, 50 + b))));
                         bendA[b] = sign * Math.Min(1.8, 0.25 + 0.32 * want) * (0.5 + 0.5 * U(seed, 60 + b));
                         sign = U(seed, 70 + b) < 0.8 ? -sign : sign;
                     }
                 }
-                wanderA = (outerLong ? 0.06 + 0.08 * U(seed, 10) : 0.07 + 0.09 * U(seed, 10)) * fit;
-                wanderL = outerLong ? 0.65 + 0.45 * U(seed, 11) : 0.55 + 0.4 * U(seed, 11);
+                // the wander: two waves of unrelated length, so no stretch of a long wire runs straight (walk 2026-12-15: "too stiff")
+                wanderA = (0.13 + 0.08 * U(seed, 10)) * fit;
+                wanderL = 0.45 + 0.25 * U(seed, 11);
                 wanderP = 6.283 * U(seed, 12);
                 hookL = Math.Min(1.7, 0.35 * want);
                 hookA = (U(seed, 13) < 0.5 ? -1 : 1) * Math.Min(outerLong ? 0.72 : 0.95, (outerLong ? 0.16 : 0.24) * want) * (0.6 + 0.4 * U(seed, 14));
-                fan = sgn * (outerLong ? 1.25 + 0.35 * U(seed, 15) : (side != 0 ? 0.75 + 0.45 * U(seed, 15) : 0.3 + 0.25 * U(seed, 15))) * fit;
+                // the fan, scaled to the wire: a short wire's fan once hid inside its drop; on the ground at full width it dove aside in an S
+                fan = sgn * (outerLong ? 1.25 + 0.35 * U(seed, 15) : (side != 0 ? 0.75 + 0.45 * U(seed, 15) : 0.3 + 0.25 * U(seed, 15))) * Math.Min(1, want / 6);
+                // it sets off aside (lean, the slope) and stays leanA aside: on the screen side its break lies, else its insulator's side, so the
+                // bend at the foot opens into a hook away from its own hang; a wire falling away up the screen sets off further aside
+                lean = leanSgn * Math.Tan((20 + 15 * U(seed, 21) + 40 * Math.Max(0, az)) * Math.PI / 180);
+                leanA = (0.3 + 0.25 * U(seed, 22)) * (1 + 0.6 * Math.Max(0, az)) * fit;   // wider up the screen: a round U, not a kink, at the foot
             };
-            // which way it lies: the break's own line turned by t (radians); a wire falling away up the screen doubles back past its
-            // own drop, and the wider the touchdown, the rounder that turn
+            // which way it lies: the break's own line turned by t (radians). s0 is the touchdown's bend radius: the drop hangs straight
+            // down the pole and lies down at its foot, whichever way the ground path runs (walk 2026-12-15)
             Action<double> aim = t =>
             {
                 double c = Math.Cos(t), sn = Math.Sin(t);
                 ux = ax * c - az * sn; uz = ax * sn + az * c; nx = -uz; nz = ux;
-                s0 = Math.Min(want * 0.6, Math.Max(0.7, Math.Abs(h) * (0.45 + 0.5 * Math.Max(0, uz))));
-                fanIn = s0 * (1.3 + 0.7 * Math.Max(0, uz));
+                s0 = Math.Min(want * 0.5, FallenBendRadius(h));
+                // the ground path's bends and fan come in over fanIn, as they did when the drop itself spread over that ground (0.3.0): a wire
+                // falling away up the screen lies straighter for longer, so it does not fold back over its own drop
+                fanIn = Math.Max(Math.Min(2.0, want * 0.6), Math.Min(want * 0.6, Math.Max(0.7, Math.Abs(h) * (0.45 + 0.5 * Math.Max(0, uz)))) * (1.3 + 0.7 * Math.Max(0, uz)));
             };
             Func<double, double, P2> ground = (s, k) =>
             {
@@ -1044,7 +1060,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     double q = (s - bendAt[b]) / bendW[b];
                     off += bendA[b] * Math.Exp(-q * q);
                 }
-                off = on * (off + wanderA * Math.Sin(s / wanderL + wanderP)) + fan * Smooth01(s / Math.Max(0.5, fanIn)) * (1 - Smooth01((s - fanIn) / Math.Max(0.5, want - fanIn)));
+                off = on * off + fan * Smooth01(s / Math.Max(0.5, fanIn)) * (1 - Smooth01((s - fanIn) / Math.Max(0.5, want - fanIn)));
                 if (s > want - hookL)
                 {
                     double q = (s - (want - hookL)) / Math.Max(1e-6, hookL);
@@ -1052,7 +1068,15 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     off += hookA * hookScale * (q * q * (3.0 - 2.0 * q));
                 }
                 off = Geo2Clamp(k * off, Math.Min(2.6, 0.4 * want + 0.3));
-                return new P2(basePt.X + ux * s + nx * off, basePt.Z + uz * s + nz * off);
+                // the small wander and the set-off aside ride outside the clamp: inside it, a wire whose bends and fan reach the clamp's flat lay
+                // as a straight rod for cells on end (walk 2026-12-15, "too stiff"); the wander keeps every stretch of it limp
+                off += k * Smooth01(s / 1.2) * wanderA * (Math.Sin(s / wanderL + wanderP) + 0.7 * Math.Sin(s / (2.3 * wanderL) + 1.7 * wanderP));
+                // it sets off aside at slope lean and stays leanA aside
+                if (leanA > 1e-9) off += Math.Abs(k) * Math.Sign(lean) * leanA * (1 - Math.Exp(-s * Math.Abs(lean) / leanA));
+                // it starts where the bend from the hang ends (under its insulator, at the foot) and comes back to the pole's line further on
+                FallenBend bend = Bend(top, basePt.X, basePt.Z, s0, ux + nx * Math.Abs(k) * lean, uz + nz * Math.Abs(k) * lean);
+                double fade = 1 - Smooth01(s / FallenIxFade);
+                return new P2(basePt.X + ux * s + nx * off + (bend.End.X - basePt.X) * fade, basePt.Z + uz * s + nz * off + (bend.End.Z - basePt.Z) * fade);
             };
             double wallMargin = FallenWallMargin;
             Func<P2, bool> open = g => PointClearOfWalls(g, walkable, wallMargin);
@@ -1138,17 +1162,19 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             }
             bool piling = lay.Blocked && spare > 1;
             int coilIdx = 0;
-            // the one cable, insulator -> touchdown -> end
+            // the one cable, insulator -> hang -> bend -> ground -> end. The hang: straight down from the insulator to the bend's height, the
+            // ground under it fixed but for a slack belly (sin^2: it leaves the insulator and enters the bend vertically) bowed the way the
+            // ground path sets off. The bend: a quarter circle of radius s0 from vertical to lying along the ground path's own heading.
+            AddHang(lay.Pts, top, Bend(top, basePt.X, basePt.Z, s0, ux + nx * Math.Abs(slack) * lean, uz + nz * Math.Abs(slack) * lean), 0.08 + 0.08 * U(seed, 23));
+            lay.GroundFrom = lay.Pts.Count - 1;
             double sPos = 0;
-            while (true)
+            while (sPos < reach - 1e-9)
             {
-                sPos = Math.Min(reach, sPos + (sPos < s0 ? 0.06 : 0.1));
-                double k = sPos < s0 ? 1 - sPos / s0 : 0;
+                sPos = Math.Min(reach, sPos + 0.1);
                 P2 g = ground(sPos, slack);
-                lay.Pts.Add(new P2(g.X + ix * k, g.Z + h * k * k));
-                if (k == 0 && lay.GroundFrom < 0) lay.GroundFrom = lay.Pts.Count - 1;
+                lay.Pts.Add(g);
                 // a coil lies clear of the touchdown (CoilClear cells on): one at the foot of the drop reads as a knot there
-                while (k == 0 && coilIdx < coilsAt.Count && sPos >= Math.Max(coilsAt[coilIdx], s0 + CoilClear))
+                while (coilIdx < coilsAt.Count && sPos >= Math.Max(coilsAt[coilIdx], s0 + CoilClear))
                 {
                     if (sPos <= reach - 1.8 && (slack != 0 || piling))
                     {
@@ -1158,19 +1184,8 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                     }
                     coilIdx++;
                 }
-                if (sPos >= reach - 1e-9) break;
             }
-            var prePts = new List<P2>(lay.Pts);
-            int preGround = lay.GroundFrom;
-            RoundTouchdown(lay, walkable, basePt, preferOutward: true, wallMargin: wallMargin);
             FallenPolish?.Invoke(lay, walkable);
-            if (TouchdownTurn(lay) >= 55.0)
-            {
-                lay.Pts = prePts;
-                lay.GroundFrom = preGround;
-                RoundTouchdown(lay, walkable, basePt, preferOutward: false, wallMargin: wallMargin);
-                FallenPolish?.Invoke(lay, walkable);
-            }
             lay.Tip = lay.Pts[lay.Pts.Count - 1];
             lay.TipNow = lay.Tip;
             return lay;
@@ -1179,6 +1194,73 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// <summary>Ribbon clearance (cells) kept between grounded fallen wires and blocked wall faces/corners so a 0.14-wide
         /// cable ribbon never overlaps a wall's black border.</summary>
         public const double FallenWallMargin = 0.14;
+
+        /// <summary>The radius (cells, as drawn) of a fallen wire's bend from hanging to lying, by its insulator's height: a lamp mast's 1.9
+        /// bends at 0.4, a pole's 3.22 at 0.5. The bar fallen_wire_curves_onto_ground reads a turn of 45 degrees in a quarter cell (a radius
+        /// of 0.32) as a curve (the offline sweep tools/fallen_hang_sweep.py, walk 2026-12-15).</summary>
+        public static double FallenBendRadius(double h) => Math.Min(0.5, Math.Max(0.4, 0.155 * Math.Abs(h)));
+
+        /// <summary>Over how many cells of its ground path a fallen wire comes from the end of its bend back to the pole's line (a shorter fade bent the ground path sharply just past the bend).</summary>
+        public const double FallenIxFade = 2.0;
+
+        /// <summary>The drawn width of a fallen wire as a share of its span's: the walk of 2026-12-15 found the fallen wires "too stiff and
+        /// thick, period" at the span's width.</summary>
+        public const double FallenWidthFrac = 0.6;
+
+        /// <summary>A fallen wire's drawn width (cells) for its span's <paramref name="spanWidth"/>.</summary>
+        public static float FallenWidth(float spanWidth) => (float)(spanWidth * FallenWidthFrac);
+
+        /// <summary>The bend of a fallen wire from hanging to lying, as drawn: the hang comes straight down the screen from its insulator to
+        /// <see cref="Start"/> (height is drawn as screen +z), turns by <see cref="Turn"/> radians (counter-clockwise positive) round a circle
+        /// of radius <see cref="Radius"/> and leaves at <see cref="End"/> along the ground path's own heading. The circle's lowest point
+        /// is the pole's foot line; a turn under a right angle ends there.</summary>
+        public struct FallenBend { public P2 Start, End; public double Turn, Radius; }
+
+        /// <summary>How far (cells) from the pole's line a fallen wire's hang may come down: inside the pole's own cell by 0.08.</summary>
+        public const double HangInX = 0.42;
+
+        /// <summary>The bend of a wire hanging from <paramref name="top"/> into a ground path heading (<paramref name="gx"/>, <paramref name="gz"/>),
+        /// the foot at screen z <paramref name="footZ"/>: a drawn circle of radius <paramref name="r"/> (never more than the insulator's height),
+        /// so the turn reads round from every direction, a wire falling away up the screen included (its turn is held under 170 degrees). The hang
+        /// comes down within <see cref="HangInX"/> of the pole's line <paramref name="footX"/>: a crossarm's end insulator past its own cell
+        /// lets its wire drift that little way in as it falls, so it lands on the pole's foot and not on the neighbour cell's machine.</summary>
+        public static FallenBend Bend(P2 top, double footX, double footZ, double r, double gx, double gz)
+        {
+            double h = top.Z - footZ;
+            r = Math.Max(0.02, Math.Min(r, Math.Max(0.02, h)));
+            double turn = Math.Atan2(gx, -gz);   // from straight down the screen (0, -1) to the heading, counter-clockwise positive
+            const double most = 170 * Math.PI / 180;
+            if (Math.Abs(turn) > most) turn = Math.Sign(turn) * most;
+            double a = Math.Abs(turn), sg = turn >= 0 ? 1 : -1;
+            double zs = Math.Min(top.Z, footZ + (a >= Math.PI / 2 ? r : r * Math.Sin(a)));
+            var start = new P2(Math.Max(footX - HangInX, Math.Min(footX + HangInX, top.X)), zs);
+            return new FallenBend { Start = start, Turn = turn, Radius = r, End = new P2(start.X + sg * r * (1 - Math.Cos(a)), zs - r * Math.Sin(a)) };
+        }
+
+        /// <summary>The hang and the bend of a fallen wire, appended after <paramref name="top"/> (already in <paramref name="pts"/>): straight down
+        /// the screen from the insulator to the bend's start, bowed by a sin^2 slack belly of <paramref name="belly"/> cells to the side the bend
+        /// turns to (it leaves the insulator and enters the bend vertically), then the bend's circle to its end, where the ground path starts.</summary>
+        internal static void AddHang(List<P2> pts, P2 top, FallenBend b, double belly)
+        {
+            double drop = top.Z - b.Start.Z, sg = b.Turn >= 0 ? 1 : -1;
+            if (drop > 0.02)
+            {
+                int n = Math.Max(6, (int)Math.Ceiling(drop / 0.08));
+                for (int i = 1; i <= n; i++)
+                {
+                    double t = i / (double)n, sn = Math.Sin(Math.PI * t);
+                    pts.Add(new P2(top.X + (b.Start.X - top.X) * t + sg * belly * sn * sn, top.Z - drop * t));
+                }
+            }
+            double a = Math.Abs(b.Turn);
+            int m = Math.Max(2, (int)Math.Ceiling(a * b.Radius / 0.05));
+            for (int j = 1; j <= m; j++)
+            {
+                double phi = a * j / m;
+                pts.Add(new P2(b.Start.X + sg * b.Radius * (1 - Math.Cos(phi)), b.Start.Z - b.Radius * Math.Sin(phi)));
+            }
+            pts[pts.Count - 1] = b.End;
+        }
 
         /// <summary>True when point <paramref name="g"/> and a square of half-size <paramref name="margin"/> around it all
         /// stand on walkable cells.</summary>
@@ -1195,296 +1277,10 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// <summary>Maximum signed turn (degrees) summed over an arc window of length <paramref name="arc"/> along <paramref name="pts"/>.</summary>
         public static double MaxCurveTurn(List<P2> pts, double arc) => WorstTurn(pts, arc);
 
-        /// <summary>The hanging part, drawn again as one smooth drop. The lay above adds a height that falls off by the square to the
-        /// ground path, and where that path sets off up the screen the two made a tight V at the foot of the drop: the wire "falls
-        /// straight, turns by about 90 degrees on the ground, and runs straight again" (walk brief 2026-11-24). Here the wire leaves
-        /// its insulator straight down, as a hanging wire does, and comes into the touchdown along the ground path's own heading: one
-        /// cubic curve between the two, its ends the same two points, so the ground part and the tip are untouched.</summary>
-        private static void RoundTouchdown(FallenLay lay, Func<int, int, bool> walkable, P2 basePt, bool preferOutward = true, double wallMargin = 0)
-        {
-            List<P2> p = lay.Pts;
-            int g = lay.GroundFrom;
-            if (g < 2 || g > p.Count - 2) return;
-            // the ground path's first 0.6 cell eased first (it sets off with its sharpest bend), each point to the mean of the line
-            // 0.3 cell either side of it, less toward the far edge; the touchdown point itself and everything past stay put
-            {
-                int m = p.Count;
-                var arc = new double[m];
-                for (int i = 1; i < m; i++) arc[i] = arc[i - 1] + P2.Dist(p[i - 1], p[i]);
-                var src = p.ToArray();
-                for (int i = g + 1; i < m - 1 && arc[i] - arc[g] < 0.6; i++)
-                {
-                    double w = Math.Min(Math.Min(0.3, arc[i] - arc[g]), 0.3 * (1 - (arc[i] - arc[g]) / 0.6));
-                    if (w < 1e-6) continue;
-                    double sx = 0, sz = 0, sw = 0;
-                    for (int k = g; k < m && arc[k] <= arc[i] + w; k++)
-                    {
-                        if (arc[k] < arc[i] - w) continue;
-                        double q = 1 - Math.Abs(arc[k] - arc[i]) / w + 1e-3; sx += q * src[k].X; sz += q * src[k].Z; sw += q;
-                    }
-                    p[i] = new P2(sx / sw, sz / sw);
-                }
-            }
-            int ahead = g + 1;
-            while (ahead < p.Count - 1 && P2.Dist(p[g], p[ahead]) < 0.3) ahead++;
-            P2 a = p[0], d = p[g], next = p[ahead];
-            double tx = next.X - d.X, tz = next.Z - d.Z, tl = Math.Sqrt(tx * tx + tz * tz), span = P2.Dist(a, d);
-            if (tl < 1e-9 || span < 1e-6) return;
-            // a touchdown right beside the insulator (the ground path came up the screen to it): no drop to draw, the wire runs on, when it
-            // runs on round; else the search below may lay a drop to a later ground point
-            List<P2> runOn = null; double runOnTurn = double.MaxValue;
-            if (span < 0.35)
-            {
-                runOn = new List<P2>(p);
-                runOn.RemoveRange(1, g - 1);
-                // the ground points still within 0.15 cell of the insulator go too: one 0.02 cell behind it made the wire leave its insulator
-                // and turn back at once (a 172-degree kink at the insulator, T_FALLEN_CURVE_OFFLINE 2026-11-30)
-                while (runOn.Count > 3 && P2.Dist(runOn[0], runOn[1]) < 0.15) runOn.RemoveAt(1);
-                double r0 = 0; var seenR = new List<P2> { runOn[0] };
-                for (int i = 1; i < runOn.Count && r0 <= TouchAfter; i++) { r0 += P2.Dist(runOn[i - 1], runOn[i]); seenR.Add(runOn[i]); }
-                runOnTurn = TouchScore(seenR);
-                if (runOnTurn <= 1)
-                {
-                    p.Clear(); p.AddRange(runOn);
-                    lay.GroundFrom = 1;
-                    return;
-                }
-            }
-            // the drop and its touchdown: one cubic from the insulator (leaving down, leaning toward the touchdown or swung aside) to a ground
-            // point (arriving along the ground path's own heading). A cubic to the first ground point with fixed handles put the whole turn into its last fifth where the
-            // ground path sets off up the screen: a V at the foot of the drop (LOOK-GimmeSomeSlack-live_game-1-27fa3a, Steve2 2026-12-12:
-            // 94 degrees in 0.42 cell). So the touchdown may move on along the ground path, up to TouchSlide cell (never through a coil),
-            // and the handles may lengthen, until the drop and the ground run after it turn no more than TouchTurnDeg in TouchTurnArc.
-            // The first touchdown that does wins (the least wire lifted off the ground); with none, the roundest of all. A drop is drawn over
-            // no blocked cell that the wire as laid did not already cross up to its touchdown (as FallenUnkink's blends).
-            double[] arcG = new double[p.Count];
-            for (int i = 1; i < p.Count; i++) arcG[i] = arcG[i - 1] + P2.Dist(p[i - 1], p[i]);
-            double maxSlideArc = Math.Min(arcG[g] + TouchSlide, Math.Max(arcG[g], arcG[p.Count - 1] - 0.65));
-            double fallDir = p[p.Count - 1].X - a.X;
-            double insOffX = a.X - basePt.X;
-            int homeX = (int)Math.Floor(basePt.X), homeZ = (int)Math.Floor(basePt.Z);
-            int outerCellX = homeX + (insOffX < 0 ? -1 : 1);
-            bool outerSideOpen = walkable(outerCellX, homeZ) && walkable(outerCellX, homeZ + 1);
-            bool isFarSide = Math.Abs(insOffX) > 0.25 && insOffX * fallDir < 0;
-            bool swingOuter = isFarSide && outerSideOpen;
-            bool fallNorth = (p[p.Count - 1].Z - basePt.Z) > Math.Abs(p[p.Count - 1].X - basePt.X) * 0.4;
-            var crossed = new HashSet<long>();
-            List<P2> bestHang = null; int bestAt = g; double bestTurn = double.MaxValue;
-            // two passes: when preferOutward is true, drop leaves leaning outward with local tangent (zero S-notch);
-            // when false (tight short north-falling fallback), use original chord tangent + straight-down lean.
-            for (int pass = 0; pass < 2 && bestTurn > 1; pass++)
-            {
-                bool avoidFootplate = preferOutward && !fallNorth;
-                double wound = 0;
-                for (int at = g; at < p.Count && arcG[at] <= maxSlideArc + 1e-9; at++)
-                {
-                    if (at > g && at + 1 < p.Count)
-                    {
-                        // the ground path's turn up to here: a coil (most of a turn, 1.4 pi) is never cut through
-                        P2 u0 = p[at - 1], u1 = p[at], u2 = p[at + 1];
-                        double ax0 = u1.X - u0.X, az0 = u1.Z - u0.Z, ax1 = u2.X - u1.X, az1 = u2.Z - u1.Z;
-                        wound += Math.Atan2(ax0 * az1 - az0 * ax1, ax0 * ax1 + az0 * az1);
-                        if (Math.Abs(wound) > 1.4 * Math.PI) break;
-                        // nor does the touchdown move up to a coil: one just past the foot of the drop reads as a knot there (CoilClear)
-                        double onAhead = 0, windAhead = 0;
-                        for (int i = at + 1; i + 1 < p.Count && onAhead < CoilClear; i++)
-                        {
-                            onAhead += P2.Dist(p[i - 1], p[i]);
-                            double bx0 = p[i].X - p[i - 1].X, bz0 = p[i].Z - p[i - 1].Z, bx1 = p[i + 1].X - p[i].X, bz1 = p[i + 1].Z - p[i].Z;
-                            windAhead += Math.Atan2(bx0 * bz1 - bz0 * bx1, bx0 * bx1 + bz0 * bz1);
-                        }
-                        if (Math.Abs(windAhead) > Math.PI) break;
-                    }
-                    crossed.Add(Key((int)Math.Floor(p[at].X), (int)Math.Floor(p[at].Z)));
-                    if (at == g) for (int i = 0; i < g; i++) crossed.Add(Key((int)Math.Floor(p[i].X), (int)Math.Floor(p[i].Z)));
-                    P2 dd = p[at];
-                    // Never pick a touchdown point sitting inside the pole's own base footplate box (except steep north-falling drops)
-                    if (avoidFootplate && InPoleFootCore(dd, basePt)) continue;
-                    double hx, hz;
-                    if (at + 1 < p.Count)
-                    {
-                        if (!preferOutward)
-                        {
-                            int ah = at + 1;
-                            while (ah < p.Count - 1 && P2.Dist(dd, p[ah]) < 0.3) ah++;
-                            hx = p[ah].X - dd.X; hz = p[ah].Z - dd.Z;
-                        }
-                        else
-                        {
-                            // Local tangent at p[at] (blending at+1 and at+2 when nearby) so the cubic meets the ground
-                            // curve C1-smoothly instead of overshooting onto a 0.3-cell chord (prevents touchdown S-notches).
-                            P2 n1 = p[at + 1];
-                            double dx1 = n1.X - dd.X, dz1 = n1.Z - dd.Z, l1 = Math.Sqrt(dx1 * dx1 + dz1 * dz1);
-                            if (at + 2 < p.Count && l1 > 1e-9)
-                            {
-                                P2 n2 = p[at + 2];
-                                double dx2 = n2.X - n1.X, dz2 = n2.Z - n1.Z, l2 = Math.Sqrt(dx2 * dx2 + dz2 * dz2);
-                                if (l2 > 1e-9)
-                                {
-                                    hx = 0.7 * (dx1 / l1) + 0.3 * (dx2 / l2);
-                                    hz = 0.7 * (dz1 / l1) + 0.3 * (dz2 / l2);
-                                }
-                                else { hx = dx1; hz = dz1; }
-                            }
-                            else { hx = dx1; hz = dz1; }
-                        }
-                    }
-                    else
-                    {
-                        // the tip itself: a wire that only just reaches the ground arrives along its last stretch
-                        int bh = at - 1;
-                        while (bh > g && P2.Dist(dd, p[bh]) < 0.3) bh--;
-                        hx = dd.X - p[bh].X; hz = dd.Z - p[bh].Z;
-                    }
-                    double hl = Math.Sqrt(hx * hx + hz * hz), sp = P2.Dist(a, dd);
-                    if (hl < 1e-9 || sp < 0.35) continue;
-                    hx /= hl; hz /= hl;
-                    double dropSign = Math.Sign(a.Z - dd.Z) == 0 ? 1 : Math.Sign(a.Z - dd.Z);     // the insulator is drawn above its touchdown
-                    double chx = (dd.X - a.X) / sp, chz = (dd.Z - a.Z) / sp;
-                    double[] ways = pass == 0 ? (preferOutward ? TouchLeans : TouchLeansFallback) : TouchSides;
-                    double[] handles = pass == 0 ? (preferOutward ? TouchHandles : TouchHandlesFallback) : TouchHandlesWide;
-                    foreach (double w in ways)
-                    {
-                        double sx, sz;
-                        if (pass == 0)
-                        {
-                            if (swingOuter && preferOutward)
-                            {
-                                // Far-side outer insulator hangs down on its own open side beside the pole shaft instead of
-                                // cutting diagonally across the front of the shaft (only when that outer side holds no building).
-                                double outSgn = Math.Sign(insOffX);
-                                sx = outSgn * (0.12 + 0.22 * w);
-                                sz = -dropSign * (0.95 - 0.15 * w);
-                            }
-                            else if (isFarSide && !outerSideOpen && preferOutward)
-                            {
-                                // Outer side holds an adjacent battery or switch: sweep forward toward the fall side
-                                // instead of dropping across the battery face or under the switch box.
-                                double dirSgn = Math.Abs(fallDir) > 1e-6 ? Math.Sign(fallDir) : 1;
-                                sx = dirSgn * (0.55 + 0.35 * w);
-                                sz = -dropSign * (0.80 - 0.25 * w);
-                            }
-                            else if (preferOutward && Math.Abs(chx) < 0.38)
-                            {
-                                double dirSgn = Math.Abs(fallDir) > 1e-6 ? Math.Sign(fallDir) : 1;
-                                sx = dirSgn * (0.45 + 0.35 * w);
-                                sz = -dropSign * (0.85 - 0.25 * w);
-                            }
-                            else { sx = chx * w; sz = -dropSign * (1 - w) + chz * w; }
-                        }
-                        else { sx = Math.Sin(w); sz = -dropSign * Math.Cos(w); }
-                        double sl = Math.Sqrt(sx * sx + sz * sz);
-                        if (sl < 1e-6) continue;
-                        sx /= sl; sz /= sl;
-                        foreach (double kb in handles)
-                            foreach (double kc in handles)
-                            {
-                                List<P2> hang = Cubic(a, new P2(a.X + sx * kb * sp, a.Z + sz * kb * sp), new P2(dd.X - hx * kc * sp, dd.Z - hz * kc * sp), dd, sp);
-                                if (!hang.TrueForAll(v =>
-                                    {
-                                        int cx = (int)Math.Floor(v.X), cz = (int)Math.Floor(v.Z);
-                                        if (walkable(cx, cz)) return true;
-                                        // Allow hanging above the pole's own shaft column only (never across adjacent batteries/switches)
-                                        return cx == homeX && cz >= homeZ + 1;
-                                    }))
-                                    continue;
-                                bool hitsCore = avoidFootplate && hang.Exists(v => InPoleFootCore(v, basePt));
-                                bool hitsFoot = !hitsCore && avoidFootplate && hang.Exists(v => InPoleFootplate(v, basePt));
-                                bool hitsShaft = swingOuter && hang.Exists(v => v.Z >= basePt.Z + 0.35 && v.Z <= basePt.Z + 2.5 && Math.Abs(v.X - basePt.X) < 0.20);
-                                // read the drop, its touchdown and the ground run just after it, as drawn
-                                var seen = new List<P2>(hang.Count + 24) { a };
-                                seen.AddRange(hang);
-                                for (int i = at; i < p.Count && arcG[i] - arcG[at] <= TouchAfter; i++) seen.Add(p[i]);
-                                // the round of the drop and the kink audit's own window both count (CordShapeAudit.Kinks, 50 in 0.12)
-                                double turn = TouchScore(seen) + (hitsCore ? 25.0 : hitsFoot ? 8.0 : 0.0) + (hitsShaft ? 10.0 : 0.0);
-                                if (turn < bestTurn - 1e-9) { bestTurn = turn; bestHang = hang; bestAt = at; }
-                            }
-                    }
-                    if (bestTurn <= 1) break;
-                }
-            }
-            if (runOn != null && runOnTurn <= bestTurn)
-            {
-                p.Clear(); p.AddRange(runOn);
-                lay.GroundFrom = 1;
-                return;
-            }
-            if (bestHang == null)
-            {
-                // no ground point a drop can reach (each lies within 0.35 cell of the insulator): the drop of old, to the first one
-                tx /= tl; tz /= tl;
-                double drop = Math.Sign(a.Z - d.Z) == 0 ? 1 : Math.Sign(a.Z - d.Z);
-                bestHang = Cubic(a, new P2(a.X, a.Z - drop * 0.45 * span), new P2(d.X - tx * 0.45 * span, d.Z - tz * 0.45 * span), d, span);
-                bestAt = g;
-            }
-            p.RemoveRange(1, bestAt - 1);
-            p.InsertRange(1, bestHang);
-            lay.GroundFrom = 1 + bestHang.Count;
-            // Smooth the seam around GroundFrom so the cubic drop transitions into the ground curve with no S-notch;
-            // keep the smoothed window only when it does not sharpen the touchdown turn.
-            int seamLo = Math.Max(2, lay.GroundFrom - 5);
-            int seamHi = Math.Min(p.Count - 3, lay.GroundFrom + 5);
-            if (preferOutward && seamLo <= seamHi)
-            {
-                var beforeWin = p.GetRange(seamLo - 2, seamHi - seamLo + 5);
-                double beforeTurn = WorstTurn(beforeWin, TouchTurnArc);
-                var cand = new List<P2>(p);
-                for (int iter = 0; iter < 4; iter++)
-                {
-                    var snap = new P2[seamHi - seamLo + 1];
-                    for (int i = seamLo; i <= seamHi; i++)
-                    {
-                        var sm = new P2(0.25 * cand[i - 1].X + 0.5 * cand[i].X + 0.25 * cand[i + 1].X,
-                                        0.25 * cand[i - 1].Z + 0.5 * cand[i].Z + 0.25 * cand[i + 1].Z);
-                        int cx = (int)Math.Floor(sm.X), cz = (int)Math.Floor(sm.Z);
-                        bool allowed = (i < lay.GroundFrom ? (walkable(cx, cz) || crossed.Contains(Key(cx, cz))) : PointClearOfWalls(sm, walkable, wallMargin))
-                            && (!(preferOutward && !fallNorth) || !InPoleFootplate(sm, basePt));
-                        snap[i - seamLo] = allowed ? sm : cand[i];
-                    }
-                    for (int i = seamLo; i <= seamHi; i++) cand[i] = snap[i - seamLo];
-                }
-                double afterTurn = WorstTurn(cand.GetRange(seamLo - 2, seamHi - seamLo + 5), TouchTurnArc);
-                if (afterTurn <= beforeTurn)
-                    for (int i = seamLo; i <= seamHi; i++) p[i] = cand[i];
-            }
-        }
-
-        private static bool InPoleFootCore(P2 v, P2 basePt) =>
-            Math.Abs(v.X - basePt.X) < 0.45 && v.Z >= basePt.Z - 0.36 && v.Z <= basePt.Z + 0.42;
-
-        private static bool InPoleFootplate(P2 v, P2 basePt) =>
-            Math.Abs(v.X - basePt.X) < 0.56 && v.Z >= basePt.Z - 0.44 && v.Z <= basePt.Z + 0.48;
-
         /// <summary>How far past the touchdown (cells of the ground path) a coil may start: one at the foot of the drop reads as a knot there.</summary>
         private const double CoilClear = 1.6;
-        /// <summary>How far along its ground path a fallen wire's touchdown may move to round the drop into it (cells), how much ground run after it
-        /// is read with the drop, the turn they may make at most in TouchTurnArc (and in the kink audit's 0.12 cell), the handle lengths tried
-        /// (fractions of the drop's chord), how far the drop may lean toward its touchdown, and how far (radians) it may swing aside. TouchTurnDeg
-        /// is under the test's PASS line (AerialSelfTest.TouchPassDeg, 45 in a quarter cell) by a margin for the unkink after.</summary>
-        private const double TouchSlide = 3.0, TouchAfter = 0.85, TouchTurnArc = 0.25, TouchTurnDeg = 40, TouchKinkDeg = 42;
-        private static readonly double[] TouchHandles = { 0.45, 0.65, 0.85 };
-        private static readonly double[] TouchLeans = { 0.70, 0.90, 1.0 };
-        private static readonly double[] TouchHandlesFallback = { 0.45, 0.65, 0.85, 0.3 };
-        private static readonly double[] TouchLeansFallback = { 0, 0.4, 0.75, 1 };
-        private static readonly double[] TouchSides = { 0.6, -0.6, 1.2, -1.2, 1.8, -1.8 };
-        private static readonly double[] TouchHandlesWide = { 0.45, 0.85, 1.25, 1.7 };
-
-        /// <summary>How sharply a drawn drop and the ground run after it turn, as a share of what is allowed: 1 or less is round.</summary>
-        private static double TouchScore(List<P2> seen) => Math.Max(WorstTurn(seen, TouchTurnArc) / TouchTurnDeg, WorstTurn(seen, 0.12) / TouchKinkDeg);
-
-        /// <summary>The points of a cubic from a to d (control points b, c), both ends left out: the caller keeps a and d in its own line.</summary>
-        private static List<P2> Cubic(P2 a, P2 b, P2 c, P2 d, double span)
-        {
-            int n = Math.Max(8, (int)Math.Ceiling(1.6 * span / 0.07));
-            var hang = new List<P2>(n);
-            for (int i = 1; i < n; i++)
-            {
-                double t = (double)i / n, u = 1 - t;
-                hang.Add(new P2(u * u * u * a.X + 3 * u * u * t * b.X + 3 * u * t * t * c.X + t * t * t * d.X,
-                                u * u * u * a.Z + 3 * u * u * t * b.Z + 3 * u * t * t * c.Z + t * t * t * d.Z));
-            }
-            return hang;
-        }
+        /// <summary>The window (cells) of the touchdown turn LayFallenStrands reads to refuse a retry that bends sharply where it lies down.</summary>
+        private const double TouchTurnArc = 0.25;
 
         /// <summary>The largest turn of a line in degrees, summed with its sign over <paramref name="arc"/> of it, the line resampled every 0.02 cell.</summary>
         private static double WorstTurn(List<P2> pts, double arc)
@@ -1623,10 +1419,14 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             double dist = P2.Dist(basePt, toward);
             double ux = dist > 1e-6 ? (toward.X - basePt.X) / dist : 1, uz = dist > 1e-6 ? (toward.Z - basePt.Z) / dist : 0;
             double spread = FallenSpread * Math.Min(1, dist / 4);
+            // wire i lies to its side +n (n = the break's line turned left); it hangs from the insulator on that side of the crossarm, so
+            // the wires do not cross at the pole's foot (a break up the screen turns n against the crossarm's left-to-right order)
+            double spX = tips.Count > 1 ? tips[tips.Count - 1].X - tips[0].X : 0, spZ = tips.Count > 1 ? tips[tips.Count - 1].Z - tips[0].Z : 0;
+            bool flip = (-uz) * spX + ux * spZ < -0.25 * Math.Sqrt(spX * spX + spZ * spZ);   // clearly reversed, not a crossarm's slight tilt
             for (int i = 0; i < n; i++)
             {
                 int wseed = unchecked(seed + 7919 * i);
-                P2 top = tips.Count > 0 ? tips[InsulatorIndex(i, n, tips.Count)] : basePt;
+                P2 top = tips.Count > 0 ? tips[InsulatorIndex(flip ? n - 1 - i : i, n, tips.Count)] : basePt;
                 double lat = n == 1 ? 0 : (i - (n - 1) / 2.0) * spread;
                 // one wire alone reaches the break; of several, each stops short by its own amount
                 double shortBy = n == 1 ? 0 : dist * (0.06 + 0.2 * U(wseed, 17));
@@ -1987,6 +1787,21 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// <summary>Is point <paramref name="i"/> of the fallen cable lying on the ground (drawn under pawns) rather than
         /// hanging from the insulator (drawn at the span altitude)? GPT pre-release C4.</summary>
         public static bool FallenPointOnGround(FallenLay l, int i) => l.GroundFrom >= 0 && i >= l.GroundFrom;
+
+        /// <summary>Is <paramref name="p"/> on the pole's foot (its footplate and flanges, the widest look's: 0.64 cells either side, 0.42 below
+        /// and 0.46 above the base point)?</summary>
+        public static bool OnPoleFoot(P2 p, P2 basePt) => Math.Abs(p.X - basePt.X) < 0.64 && p.Z >= basePt.Z - 0.42 && p.Z <= basePt.Z + 0.46;
+
+        /// <summary>Where a fallen wire's drawn points <paramref name="pts"/> (its lay's, maybe cut short for a writhing end) go from the hanging mesh
+        /// to the ground mesh: the first point at or past the touchdown that is off the pole's foot, so the hang, its bend and the stretch lying on
+        /// the foot draw over the pole. The last point when it never leaves the foot or never touches down.</summary>
+        public static int FallenHangSplit(FallenLay l, List<P2> pts, P2 basePt)
+        {
+            if (l.GroundFrom < 0) return pts.Count - 1;
+            for (int i = Math.Max(1, l.GroundFrom); i < pts.Count; i++)
+                if (!OnPoleFoot(pts[i], basePt)) return i;
+            return pts.Count - 1;
+        }
 
         /// <summary>FALLEN_WIRE_SHOCK_1 knockback direction (GPT pre-release C6). The preferred direction is straight away from the
         /// live end (<paramref name="awayX"/>, <paramref name="awayZ"/>, any length; zero = none); on a pawn mid-strand that runs

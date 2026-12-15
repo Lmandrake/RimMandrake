@@ -1200,6 +1200,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
             {
                 if (a.fallen.Count == 0 || !FallenWrithes(a)) continue;
                 AerialMaterials.LookMats lm = AerialMaterials.AnchorMats(a);
+                float fw = AerialMath.FallenWidth(lm.Width);   // the fallen wire's width, the same as WireMeshes draws its laid part
                 foreach (FallenCord f in a.fallen)
                 {
                     tailV.Clear(); tailU.Clear(); tailT.Clear();
@@ -1229,7 +1230,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                         double uAcc = 0;
                         for (int i = 0; i < bent.Count; i++)
                         {
-                            if (i > 0) uAcc += V2.Dist(bent[i - 1], bent[i]) / (lm.Width * 4.0);
+                            if (i > 0) uAcc += V2.Dist(bent[i - 1], bent[i]) / (fw * 4.0);
                             uList.Add(uAcc);
                         }
                         var stations = new List<UvRun.Station>(bent.Count + 4);
@@ -1242,7 +1243,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                             double pz = bent[i0].Z + (bent[i1].Z - bent[i0].Z) * st.T;
                             V2 p0 = bent[Math.Max(0, i0 - 1)], p1 = bent[Math.Min(bent.Count - 1, i1 + 1)];
                             V2 d = (p1 - p0).Norm();
-                            float w = lm.Width / 2f;
+                            float w = fw / 2f;
                             int vIdx = tailV.Count;
                             tailV.Add(new Vector3((float)px - (float)d.Z * w, y, (float)pz + (float)d.X * w));
                             tailV.Add(new Vector3((float)px + (float)d.Z * w, y, (float)pz - (float)d.X * w));
@@ -1304,7 +1305,7 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
         /// buildings like any floor cord).</summary>
         public (Mesh hang, Mesh ground) WireMeshes(CompAerialAnchor a, FallenCord f, float y)
         {
-            float w = AerialMaterials.AnchorMats(a).Width;
+            float w = AerialMath.FallenWidth(AerialMaterials.AnchorMats(a).Width);   // thinner than its span (walk 2026-12-15: "too stiff and thick")
             int sig = Gen.HashCombineInt(a.Position.GetHashCode(), Mathf.RoundToInt(w * 1000f));
             sig = Gen.HashCombineInt(sig, Mathf.RoundToInt(AerialMaterials.AttachZ(a) * 1000f));
             bool writhes = FallenWrithes(a);
@@ -1320,10 +1321,9 @@ namespace RimMandrake.GimmeSomeSlack.Aerial
                 int tail = writhes ? AerialMath.WireTailCount(lay, CordMotion.WireWhipLen) : 0;
                 if (tail > 0) pts = pts.GetRange(0, pts.Count - tail + 1);
                 lay.TipNow = lay.Tip;
-                int split = pts.Count - 1;
-                double baseFootZ = a.BasePoint.z + 0.50;
-                for (int i = 0; i < pts.Count; i++)
-                    if (AerialMath.FallenPointOnGround(lay, i) || pts[i].Z <= baseFootZ) { split = i; break; }
+                // the hang and its bend draw over the pole, and so does the wire while it still lies on the pole's foot: the bend onto the
+                // ground shows (walk 2026-12-15); from where it leaves the foot it draws at ground level, under buildings
+                int split = AerialMath.FallenHangSplit(lay, pts, new P2(a.BasePoint.x, a.BasePoint.z));
                 if (split >= 1)
                     AppendFallenRibbon(pts, 0, split, y, w, true, hVerts, hUvs, hTris);
                 if (split < pts.Count - 1)

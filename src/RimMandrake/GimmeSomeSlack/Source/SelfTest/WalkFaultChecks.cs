@@ -371,8 +371,10 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         }
 
         /// <summary>Stations 6, 8, 9: fallen wire splits hanging (OverheadQueue, SpanAltitude) from ground (StrandQueue, groundY),
-        /// leans outward from the pole instead of running straight down the shaft, has no touchdown S-notch, keeps sibling tips
-        /// separated, and uses true final tangent + UvRun on writhing tails.</summary>
+        /// hangs nearly straight down the pole with a little slack belly (owner's GSS walk words of 2026-12-15: "They should
+        /// hand nearly straight down and then curve onto the ground"; this replaces the older agent walk-look that wanted the
+        /// drop to lean outward), has no touchdown S-notch, keeps sibling tips separated, and uses true final tangent + UvRun
+        /// on writhing tails.</summary>
         private static void CheckFallenWireSplitAndCurves()
         {
             string root = ModRoot();
@@ -380,7 +382,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             var tips = new List<P2> { new P2(229.465, 42.177), new P2(230.158, 42.052), new P2(230.613, 42.028) };
             var basePt = new P2(230.5, 39.5);
             var toward = new P2(214.5, 39.5);
-            int stiffVertical = 0, sNotches = 0, fusedTips = 0;
+            int leansOut = 0, rodStraight = 0, sNotches = 0, fusedTips = 0;
+            double worstHangOff = 0;
             double worstNotch = 0, minSiblingTip = double.MaxValue;
             for (int seed = 1; seed <= 20; seed++)
             {
@@ -389,17 +392,20 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 {
                     FallenLay lay = lays[li];
                     if (lay.GroundFrom < 2 || lay.Pts.Count < 8) continue;
-                    // Check outward lean: over the first 1.2 cells below the insulator, the drop curves outward (not a stiff vertical rod down the pole shaft)
+                    // Hang: while still above the pole's foot (z >= base + 1.0) the wire stays near the insulator's vertical
+                    // (owner: "hand nearly straight down"), and it is not a dead-straight rod (a small slack belly shows).
                     P2 top = lay.Pts[0];
                     double maxDx = 0;
                     int checkedDrop = 0;
                     for (int i = 1; i <= Math.Min(lay.GroundFrom, lay.Pts.Count - 1); i++)
                     {
-                        double dz = top.Z - lay.Pts[i].Z;
-                        if (dz > 1.25) break;
-                        if (dz >= 0.3) { checkedDrop++; maxDx = Math.Max(maxDx, Math.Abs(lay.Pts[i].X - top.X)); }
+                        if (lay.Pts[i].Z < basePt.Z + 1.0) break;
+                        checkedDrop++;
+                        maxDx = Math.Max(maxDx, Math.Abs(lay.Pts[i].X - top.X));
                     }
-                    if (checkedDrop > 0 && maxDx < 0.08) stiffVertical++;
+                    worstHangOff = Math.Max(worstHangOff, maxDx);
+                    if (checkedDrop > 0 && maxDx > 0.5) leansOut++;
+                    if (checkedDrop > 0 && maxDx < 0.03) rodStraight++;
                     // Check for touchdown S-notch: large opposite-sign turn pair within 0.45 cells of GroundFrom
                     int g = lay.GroundFrom;
                     int lo = Math.Max(1, g - 5), hi = Math.Min(lay.Pts.Count - 2, g + 5);
@@ -439,7 +445,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                         if (dmin < 0.25) { fusedTips++; break; }
                     }
             }
-            Check(stiffVertical == 0, $"fallen wires lean outward instead of stiff vertical drop down pole shaft ({stiffVertical} vertical of 60)");
+            Check(leansOut == 0, $"fallen wires hang nearly straight down the pole, not shooting outward ({leansOut} of 60 off the insulator's vertical by > 0.5 cell, worst={worstHangOff:0.00})");
+            Check(rodStraight == 0, $"fallen wire hang shows a slack belly, not a stiff rod ({rodStraight} of 60 within 0.03 cell of a straight line)");
             Check(sNotches == 0, $"fallen wires have no touchdown S-notch ({sNotches} notched of 60, worst={worstNotch:0.1} deg)");
             Check(fusedTips == 0, $"fallen sibling tips stay clear of sibling cords ({fusedTips} fused of 60, minDist={minSiblingTip:0.00})");
 
@@ -810,9 +817,10 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             Check(cardDrop.Pts.Count >= 2 && maxOffZ < 0.04,
                   $"DrawLocalDrops from PowerSwitch exits straight along east stub axis (maxOffZ={maxOffZ:0.000}, want < 0.04)");
 
-            // 3. Short 3.5-cell cut spans (Station 8 pond/sea west & east poles): no angular corner (>38 deg in 0.25 cell)
+            // 3. Short 3.5-cell cut spans (Station 8 pond/sea west & east poles): no angular corner, read against the bar
+            //    fallen_wire_curves_onto_ground (works <= 45 deg in 0.25 cell, fails >= 60; between is listed for the picture look)
             //    and far-side insulator drop stays off the pole shaft while hanging.
-            int kinked = 0, crossedShaft = 0;
+            int kinked = 0, between = 0, crossedShaft = 0;
             double worstDeg = 0;
             foreach (bool goEast in new[] { true, false })
             {
@@ -830,10 +838,10 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     for (int li = 0; li < lays.Count; li++)
                     {
                         FallenLay lay = lays[li];
-                        // Check entire ground + touchdown region for angular corners (> 38 deg in 0.25 cell)
                         double deg = AerialMath.MaxCurveTurn(lay.Pts, 0.25);
                         if (deg > worstDeg) worstDeg = deg;
-                        if (deg > 38.0) kinked++;
+                        if (deg >= 60.0) kinked++;
+                        else if (deg > 45.0) between++;
 
                         // Far-side outer insulator (li==0 when falling east, li==2 when falling west):
                         // while hanging beside the pole shaft (z between basePt.Z + 0.4 and basePt.Z + 2.5),
@@ -851,7 +859,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 }
             }
             Check(kinked == 0,
-                  $"Station 8 short cut wires have no sharp V-kinks or angular corners ({kinked}/120 > 38 deg in 0.25 cell, worst={worstDeg:0.1} deg)");
+                  $"Station 8 short cut wires have no sharp V-kinks or angular corners ({kinked}/120 >= 60 deg in 0.25 cell, {between} between 45 and 60 for the look, worst={worstDeg:0.0} deg)");
             Check(crossedShaft == 0,
                   $"Station 8 far-side insulator hanging drops stay beside pole shaft instead of crossing over its front ({crossedShaft}/40 crossed shaft)");
 
@@ -983,11 +991,15 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                         {
                             checkedStrands++;
                             bool badDev = false, badFoot = false;
-                            foreach (P2 q in lay.Pts)
+                            int split = AerialMath.FallenHangSplit(lay, lay.Pts, tc.basePt);
+                            for (int qi = 0; qi < lay.Pts.Count; qi++)
                             {
+                                P2 q = lay.Pts[qi];
                                 var cell = ((int)Math.Floor(q.X), (int)Math.Floor(q.Z));
                                 if (tc.devCells.Contains(cell)) badDev = true;
-                                if (Math.Abs(q.X - tc.basePt.X) < 0.42 && q.Z >= tc.basePt.Z - 0.34 && q.Z <= tc.basePt.Z + 0.38)
+                                // Owner 2026-12-15: the wire hangs down the pole and curves onto the ground at its foot, so the
+                                // hang and its bend may lie over the foot; the ground run after it never comes back onto it.
+                                if (qi > split && Math.Abs(q.X - tc.basePt.X) < 0.42 && q.Z >= tc.basePt.Z - 0.34 && q.Z <= tc.basePt.Z + 0.38)
                                     badFoot = true;
                             }
                             if (badDev) hitBatteryOrSwitch++;
@@ -998,7 +1010,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 Check(checkedStrands >= 180 && hitBatteryOrSwitch == 0,
                       $"Station 6 & 8 fallen wires never cross over adjacent Battery or PowerSwitch cells ({hitBatteryOrSwitch}/{checkedStrands} crossed)");
                 Check(checkedStrands >= 180 && hitFootplate == 0,
-                      $"Station 6 & 8 fallen wires stay clear of their own pole base footplate ({hitFootplate}/{checkedStrands} entered footplate)");
+                      $"Station 6 & 8 fallen ground runs never come back onto their own pole base footplate after the touchdown bend ({hitFootplate}/{checkedStrands} re-entered footplate)");
             }
 
             // 4. Station 6 dead open-ground fallen wires: organic non-braided fall (sibling ground paths cross <= 1 time per pair on average)
@@ -1088,8 +1100,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         /// <summary>Walk arrival 2 run 5 faults (Stations 1, 3, 5, 6, 8, 9):
         ///   - Stations 5, 6, 9: adjacent Battery-to-pole ground drop bows visibly south on open soil (never hidden behind
         ///     base or climbing behind pole shaft), renders at full wire width (no 0.85x shrink), and anchors to nearest cell.
-        ///   - Stations 6, 8, 9: fallen wires stay outside the widened Scrapper iron footplate flange box and split to
-        ///     GroundSpan strictly above the footplate top (baseFootZ >= BasePoint.z + 0.48).
+        ///   - Stations 6, 8, 9: after the touchdown bend at the pole's foot, fallen ground runs never come back onto the widened
+        ///     Scrapper iron footplate flange box; the mesh splits to GroundSpan where the wire leaves the foot (FallenHangSplit).
         ///   - Station 3: CordSlacken never falls back to bare tangent closed O-rings; in-wall north conduit eliminates
         ///     lamp diffuser drop cords while placing clean StubWall entries on both walls.
         ///   - Station 5: diagonal 3-wire Scrapper span (dz = +3 per 8 cells) keeps >= 0.16 cell vertical gap (> 0.14 ribbon
@@ -1143,7 +1155,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                         {
                             checkedWires++;
                             bool hit = false;
-                            for (int i = 0; i < lay.Pts.Count; i++)
+                            int split = AerialMath.FallenHangSplit(lay, lay.Pts, tc.basePt);
+                            for (int i = split + 1; i < lay.Pts.Count; i++)
                             {
                                 P2 q = lay.Pts[i];
                                 if (Math.Abs(q.X - tc.basePt.X) < 0.54 && q.Z >= tc.basePt.Z - 0.42 && q.Z <= tc.basePt.Z + 0.46)
@@ -1154,7 +1167,7 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     }
                 }
                 Check(checkedWires >= 135 && hitFlange == 0,
-                      $"Stations 6 & 9 fallen ground wires clear widened Scrapper iron foot flanges ({hitFlange}/{checkedWires} clipped flange)");
+                      $"Stations 6 & 9 fallen ground runs never come back onto the widened Scrapper iron foot flanges after the touchdown bend ({hitFlange}/{checkedWires} re-entered flange)");
             }
 
             // 3. Station 3: CordSlacken never produces bare tangent closed O-rings on 2-cell or 4-cell junction spans
@@ -1280,8 +1293,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
 
                 int wmIdx = acomp.IndexOf("public (Mesh hang, Mesh ground) WireMeshes(", StringComparison.Ordinal);
                 string wmBody = wmIdx >= 0 ? acomp.Substring(wmIdx, Math.Min(1600, acomp.Length - wmIdx)) : "";
-                Check(!wmBody.Contains("BasePoint.z + 0.25") && wmBody.Contains("BasePoint.z + 0.50"),
-                      "RM_MapComponent_Aerial.WireMeshes splits descending fallen wires to GroundSpan at BasePoint.z + 0.50 (above iron foot flanges)");
+                Check(!wmBody.Contains("BasePoint.z + 0.25") && wmBody.Contains("AerialMath.FallenHangSplit("),
+                      "RM_MapComponent_Aerial.WireMeshes splits fallen wires to GroundSpan where they leave the pole's foot (AerialMath.FallenHangSplit), so the hang and its bend draw over the iron foot");
 
                 string probe = File.ReadAllText(Path.Combine(root, "Source", "Aerial", "AerialProbe.cs"));
                 Check(probe.Contains("\"clearundestroyable\"") && probe.Contains("DeSpawn(DestroyMode.Vanish)"),

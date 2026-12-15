@@ -61,6 +61,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
             // RIMMANDRAKE_SETTLE_SLACK_CUT_CENSUS_DEAD_END_POLL_LATE: --probe-read-old runs the read as before the fix (it never settles), which must go red
             if (args.Contains("--probe-read-only") || args.Contains("--probe-read-old")) { if (args.Contains("--probe-read-old")) ProbeReadChecks.Run((e, p, s) => false); else ProbeReadChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (probe read only)"); return fails == 0 ? 0 : 1; }
             if (args.Contains("--perdig-only")) { RebuildPerDigChecks.Run(); SliceGateChecks.Run(); RebuildTailChecks.Run(); SnapshotPoolChecks.Run(); Console.WriteLine($"{checks - fails}/{checks} checks passed (rebuild-per-dig only)"); return fails == 0 ? 0 : 1; }
+            int fdump = Array.IndexOf(args, "--fallen-dump");   // FallenDump.cs: every fallen wire of a sweep as JSON (tools/fallen_hang_sweep.py)
+            if (fdump >= 0) return FallenDump.Run(args[fdump + 1]);
             int sd = Array.IndexOf(args, "--scene-dump");
             if (sd >= 0) return SceneDump.Run(args[sd + 1], args[sd + 2]);
             int slc = Array.IndexOf(args, "--slope-census");

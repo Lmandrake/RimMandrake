@@ -39,6 +39,7 @@ LEARNED (each line is a check below):
     Reads: /mnt/d/ClaudeWork/rimmandrake/testpilot_gss_48_lone/PROGRESS.md and fix_{a,b,c,d}_census.txt beside it.
     O3 covers AerialSelfTest.LonePoleBrokenWires. The scripted `--wire-clicks lone` scene is UNRUN.
 """
+import collections
 import json
 import math
 import os
@@ -648,6 +649,67 @@ def touchdown_turn(pts, ground_from):
             worst, at = d, tuple(q[i + (k - 1) // 2])
         i += 1
     return worst, at
+
+
+STRAIGHT_DEG, STRAIGHT_STEP = 8.0, 0.1
+
+
+def straight_run(pts, tol=STRAIGHT_DEG, step=STRAIGHT_STEP):
+    """The longest stretch (cells) of a line whose heading stays within `tol` degrees, the line resampled every `step` cell: a straight
+    rod reads its whole length, a meandering cable reads short. 0.0 for a line under two steps."""
+    q = resample(pts, step)
+    if len(q) < 3:
+        return 0.0
+    seg = sum(math.dist(a, b) for a, b in zip(q, q[1:])) / (len(q) - 1)
+    hd, prev = [], None
+    for a, b in zip(q, q[1:]):
+        h = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        if prev is not None:
+            h += 360.0 * round((prev - h) / 360.0)
+        hd.append(h)
+        prev = h
+    best, lo, mx, mn = 0, 0, collections.deque(), collections.deque()
+    for i, h in enumerate(hd):
+        while mx and hd[mx[-1]] <= h:
+            mx.pop()
+        mx.append(i)
+        while mn and hd[mn[-1]] >= h:
+            mn.pop()
+        mn.append(i)
+        while hd[mx[0]] - hd[mn[0]] > tol:
+            lo += 1
+            if mx[0] < lo:
+                mx.popleft()
+            if mn[0] < lo:
+                mn.popleft()
+        best = max(best, i - lo + 1)
+    return best * seg
+
+
+def fallen_hang_readings(pts, ground_from, base, top=None):
+    """The fallen wire as the owner's walk of 2026-12-15 asks it to read (said S20261215T150347Z-e750: "They should hand nearly straight
+    down and then curve onto the ground, where they then meander towards the lost connection"). Height is drawn as screen +z, so the
+    pole's drawn vertical through the insulator is the screen line x = top.x from the top down to the pole's foot (base.z). ->
+    {"hangOff": the largest sideways step off that line (cells) while the wire is still in the upper half of its height, a step above
+    the insulator counted in full; "touchFromFoot": cells from the touchdown to the foot under the insulator (top.x, base.z);
+    "straightRun": the longest stretch (cells) of the ground part that runs straight, its heading within STRAIGHT_DEG (a rod lying
+    there; a meandering cable keeps it short)}. Pure: points in, readings out (tools/fallen_hang_sweep.py draws the same points)."""
+    pts = [tuple(p) for p in pts]
+    if len(pts) < 2:
+        return None
+    top = tuple(top) if top else pts[0]
+    h = top[1] - base[1]
+    half = base[1] + 0.5 * h
+    off = 0.0
+    for p in pts:
+        if p[1] < half:
+            break
+        off = max(off, abs(p[0] - top[0]), p[1] - top[1])
+    g = ground_from if ground_from is not None and 0 <= ground_from < len(pts) else len(pts) - 1
+    td = pts[g]
+    touch = math.hypot(td[0] - top[0], td[1] - base[1])
+    run = straight_run(pts[g:])
+    return {"hangOff": round(off, 3), "touchFromFoot": round(touch, 3), "straightRun": round(run, 2)}
 
 
 def grid_walk(a, b):
