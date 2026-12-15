@@ -197,7 +197,8 @@ Ledger item: {item}. Seat: {seat}. {bound_text}.
   `Transient/RESULT.md` and as your final message. Before you end, check it with
   `python3 src/RimMandrake/rimflow/job_result.py check Transient/RESULT.md` and repair any missing or malformed line.
   When your run ends, the launcher runs the same check on that file or on your last message. The launcher writes
-  the `RESULT FORM:` line of that check on your run record and on the Conductor's line.
+  the `RESULT FORM:` line of that check on your run record and on the Conductor's line. A RESULT faulty in form
+  resumes your session once, for the form only; a second faulty form goes to the Conductor's line, not resumed.
 - Nobody reads your stdout until you end; the note is what the Conductor sees. End with a 5-line summary.
 """
 # the fixer statement and its test-2 list: one constant (fixer_rule.py), so this copy cannot drift from the others
@@ -225,13 +226,15 @@ in your own systemd unit in the clone {clone} (your cwd). Line: {item}. Seat: {s
   `python3 src/RimMandrake/rimflow/cli.py direct close {item} <sha | "<evidence>"> --seat {seat} --publish`.
   A sha that changes code asks for its one fresh read first; the close prints the read command, and the line closes
   after it.
-- When you cannot finish, end with one line that says what is left and why. The Conductor reads it; nothing relaunches.
+- When you cannot finish, end with one line that says what is left and why. The Conductor reads it; nothing relaunches
+  for the work (only a RESULT faulty in form resumes once, for the form).
 - {fixer}
 - Write your final result in the form of `design/specs/2026-12-07-one-decider/result_template.md` as
   `Transient/RESULT.md` and as your final message. Before you end, check it with
   `python3 src/RimMandrake/rimflow/job_result.py check Transient/RESULT.md` and repair any missing or malformed line.
   When your run ends, the launcher runs the same check on that file or on your last message. The launcher writes
-  the `RESULT FORM:` line of that check on your run record and on the Conductor's line.
+  the `RESULT FORM:` line of that check on your run record and on the Conductor's line. A RESULT faulty in form
+  resumes your session once, for the form only; a second faulty form goes to the Conductor's line, not resumed.
 - Run helpers and long commands in the foreground: this run ends when your turn ends. End with a 5-line summary.
 """
 DIRECT_FOOTER = DIRECT_FOOTER.replace("{fixer}", fixer_rule.text()) + RULE_HOMES
@@ -4178,11 +4181,21 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     except Exception as e:  # noqa: BLE001  the end is never stopped by its own check
         rec["result_form"] = "RESULT FORM: NOT READ: the check did not load (%s)" % type(e).__name__
     steps.append(rec["result_form"])
+    # A faulty form of a run that ended by itself resumes its own session once, for the form only; a second faulty form
+    # is logged and not resumed (result_form_repair.py: the Conductor's decision on census gap 6).
+    form_fix = form_repair_plan(rec, st, res_file, rep_full, capped, restart)
+    if form_fix:
+        rec["form_repair"] = form_fix
+    continues = bool(form_fix) and not rec.get("direct") and not rec.get("form_repair_of") and isinstance(got, dict)
+    form_said = form_repair_line(form_fix, continues)
+    if form_said:
+        steps.append(form_said)
     # The census matches a kept log line by its record's text. Build that text once before the record is written;
     # end_raw's structured exit facts stay in evidence and still decide the kind and receiver.
     conductor_text = ("%s on %s (%s seat): %s, %d s, %s weighted tokens%s. %s. Output %s. %s. READ: rimflow show %s.%s"
                       % (unit, item, seat, st, took, unmeasured if tokens is None else "{:,}".format(tokens), resumed,
-                         fulltext.clip(tail, 200, rec["out"]) or "-", rec["out"], rec["result_form"], item,
+                         fulltext.clip(tail, 200, rec["out"]) or "-", rec["out"],
+                         rec["result_form"] + ("; " + form_said if form_said else ""), item,
                          (" OWED: " + owed + "." if owed else "") + "".join(" " + x + "." for x in refused) + carry))
     raw = end_raw(rec, st, got, refused, left_open, capped, restart,
                 unlanded_work(clone, runner) if os.path.isdir(clone) else "COULD NOT LOOK (the clone is gone)",
@@ -4221,22 +4234,97 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
     write_record(rec)
     _journal_detached_end(rec, unit, st, got, refused, left_open, capped, restart, owed, tokens, ended,
                           res_file=res_file, rep_full=rep_full)
-    if rec.get("direct"):       # one worker holds a direct line from its start to its end: no new run is started
-        steps.append(DIRECT_NO_CONTINUE)
+    if (form_fix or {}).get("second"):     # the second faulty form: logged on its own line, never hushed, not resumed
+        try:
+            conductor_line("%s on %s: %s. %s" % (unit, item, form_said, rec["result_form"]), now, log_path,
+                           head="FORM REPAIR")
+        except Exception as e:  # noqa: BLE001
+            steps.append("FORM REPAIR conductor log FAILED: %s" % e)
+    if rec.get("form_repair_of"):     # a form repair does the form only: no continuation, no second repair
+        steps.append("continue: none, a form repair run (of %s) does the form only" % rec["form_repair_of"])
+        rec["steps"] = steps
+        write_record(rec)
+    elif rec.get("direct"):       # one worker holds a direct line from its start to its end: no new run is started
+        steps.append(form_repair_start(unit, form_fix) or DIRECT_NO_CONTINUE)
+        rec = read_record(unit) or rec
         rec["steps"] = steps
         write_record(rec)
     elif isinstance(got, dict):   # work left: ONE continuation, its own unit (RIMMANDRAKE_CONTINUE_LEFT_OPEN_RUNS_WITHOUT_A_HAND_RELAUNCH)
         try:
             import left_open_continue as LOC
-            _, line = LOC.at_finish(read_record(unit) or rec, got, clone, now, runner, continuer, states_reader,
+            p, line = LOC.at_finish(read_record(unit) or rec, got, clone, now, runner, continuer, states_reader,
                                     gates=plan_gates)
         except Exception as e:  # noqa: BLE001  the run is finished; a continuation that cannot be planned is said
-            line = "continue FAILED: %s: %s" % (type(e).__name__, e)
+            p, line = {}, "continue FAILED: %s: %s" % (type(e).__name__, e)
         steps.append(line)
+        if (form_fix or {}).get("act") == "resume" and (p or {}).get("act") == "continue":
+            form_repair_carried(unit)       # the continuation writes the RESULT again; its own end is checked
+        else:
+            started = form_repair_start(unit, form_fix)
+            if started:
+                steps.append(started)
         rec = read_record(unit) or rec      # fresh: the continuation step may already have written to it
         rec["steps"] = steps
         write_record(rec)
+    else:
+        started = form_repair_start(unit, form_fix)
+        if started:
+            steps.append(started)
+            rec = read_record(unit) or rec
+            rec["steps"] = steps
+            write_record(rec)
     return 0, "FINISHED %s: %s" % (unit, "; ".join(steps))
+
+
+def form_repair_plan(rec, st, res_file, rep_full, capped, restart):
+    """-> result_form_repair.decide's plan for this end, or None. Never raises: a plan that cannot be made is a plan
+    whose act is none, with its cause."""
+    try:
+        import job_result as _JR
+        import result_form_repair as _RFR
+        return _RFR.decide(rec, st, rec.get("result_form"),
+                           _JR.end_faults(result_path=res_file, result_text=rep_full), capped, restart)
+    except Exception as e:  # noqa: BLE001  the end is never stopped by its form repair
+        return {"act": "none", "why": "the form repair could not decide (%s: %s)" % (type(e).__name__, e),
+                "form": rec.get("result_form")}
+
+
+def form_repair_line(plan, continues=False):
+    """-> the plan's one line, or "" (none planned). continues: a left-open continuation may still take its place."""
+    if not plan:
+        return ""
+    try:
+        import result_form_repair as _RFR
+        said = _RFR.line(plan)
+    except Exception as e:  # noqa: BLE001
+        return "FORM REPAIR: line not made (%s: %s)" % (type(e).__name__, e)
+    return said + (" when no continuation carries the work on" if continues and plan.get("act") == "resume" else "")
+
+
+def form_repair_start(unit, plan):
+    """Start the form repair's step unit when the plan resumes (the plan is already on the record). -> its line, or ""."""
+    if (plan or {}).get("act") != "resume":
+        return ""
+    try:
+        import result_form_repair as _RFR
+        r = read_record(unit)
+        said = _RFR.kick(r if r and r.get("form_repair") else dict(r or {}, unit=unit, form_repair=plan))
+    except Exception as e:  # noqa: BLE001  the run is finished; a step that cannot start is said
+        said = "FORM REPAIR: step NOT started: %s: %s" % (type(e).__name__, e)
+    r = read_record(unit)
+    if r and r.get("form_repair"):
+        r["form_repair"]["kick"] = said
+        write_record(r)
+    return said
+
+
+def form_repair_carried(unit):
+    """A continuation carries the run on: its form is not repaired here (the plan on the record says so)."""
+    r = read_record(unit)
+    if r and (r.get("form_repair") or {}).get("act") == "resume":
+        r["form_repair"].update(act="none", why="a left-open continuation carries the work on: it writes the RESULT "
+                                                "again, and its own end is checked")
+        write_record(r)
 
 
 def _class_end(rec, st, got, owed, refused, left, restart, delivered):

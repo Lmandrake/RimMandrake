@@ -1,0 +1,15 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_result_form_repair.py",
+  "seconds": 120,
+  "inputs": [
+    "src/RimMandrake/rimflow/result_form_repair.py",
+    "src/RimMandrake/rimflow/detached_helper.py",
+    "src/RimMandrake/rimflow/job_result.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/left_open_continue.py",
+    "src/RimMandrake/rimflow/selftest_detached_end_record.py",
+    "src/RimMandrake/rimflow/selftest_detached_helper.py",
+    "src/RimMandrake/rimflow/selftest_joint_checks_red.py"
+  ],
+  "_why": "a run whose RESULT is faulty in form is resumed once, for the form only (census gap 6)"
+}

@@ -477,6 +477,17 @@ def end_reading(result_path=None, job_dir=None, result_text=None):
         END_FORM, len(errors), "" if len(errors) == 1 else "s", where, shown, more, target)
 
 
+def end_faults(result_path=None, job_dir=None, result_text=None):
+    """-> the whole list of faults that end_reading counts, read from the same source; [] when the form is OK or was not
+    read (no template line, or the check broke). Never raises. The form repair's brief carries this list
+    (result_form_repair.py)."""
+    try:
+        _, raw = _end_source(result_path, job_dir, result_text)
+        return list(check_text(raw)) if raw is not None else []
+    except Exception:  # noqa: BLE001  the end is never stopped by its own check
+        return []
+
+
 def format_evidence(fields):
     """Format parsed result fields as a single evidence segment without literal semicolons."""
     clean = {key: (fields.get(key, COULD_NOT_LOOK) if isinstance(fields, dict) else COULD_NOT_LOOK) for key in KEYS}

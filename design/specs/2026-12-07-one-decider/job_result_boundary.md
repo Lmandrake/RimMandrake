@@ -61,6 +61,18 @@ spend limit or size limit is added here.
   The detached finish puts the line on the record, the steps and the Conductor line, and still writes the end record
   (`selftest_job_result.py::t_end_step_checks_the_result_form`,
   `selftest_detached_end_record.py::t_the_end_step_checks_the_result_form_and_says_it`).
+- **a_faulty_result_form_resumes_the_run_once_for_form_only.** The Conductor's decision on census gap 6
+  (`design/RimMandrake/pipeline_joint_checks_census_2026-12-15.md`). When the detached finish reads `RESULT FORM: <n>
+  fault(s)` for a run that ended by itself (`success (...)`, not a spend stop, not a machine restart), it writes the
+  plan (`form_repair`, with the whole fault list from `end_faults`) on the record and starts the step unit
+  `<unit>-form` (family `result_form_repair`, so `pipe off family:result_form_repair` stops it). The step
+  (`result_form_repair.py run`) resumes the run's own session once with the fault list, the REPAIR command and the
+  rule "form only", and a second step changes nothing. The resumed run (`form_repair_of` on its record) starts no
+  continuation; when its form is faulty again, one `FORM REPAIR` line on the Conductor's log says so and nothing is
+  resumed. An OK form, a form NOT READ, a failed, killed or spend-stopped run and a run that a left-open continuation
+  carries on are not resumed. A step that finds no transcript resumes nothing and says why on the record and the
+  Conductor's line (`selftest_result_form_repair.py`, all cases; red on the code before the change: 19 failures).
+  Enforced by: `selftest_result_form_repair.py` (`pipeline_tests.d`).
 - **repeated_key_reads_as_a_list.** A template key that appears on multiple lines (such as `UNIT`, `CHANGED`,
   `IF IT BREAKS`, `NEXT`) reads as a list of strings in order of appearance, while a key appearing once reads as a
   string.

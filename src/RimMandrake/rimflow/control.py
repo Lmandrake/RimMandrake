@@ -116,6 +116,7 @@ FAMILIES = {                        # the launch families of the re-measure (02m
     "visit_read_queue": "visit_fix_reads.launch_helper: records visit read jobs beside the live visit, zero tokens",
     "stop_resume": "stop_resume.py sweep unit",
     "left_open_continue": "left_open_continue.py run unit (<run>-continue): a run that ended with work left",
+    "result_form_repair": "result_form_repair.py run unit (<run>-form): a run whose RESULT was faulty in form, resumed once for the form",
     "testq": "testq/steward.py wake unit",
     "probe": "selftest probes (rm-probe-*)",
     "list_effect": "list_effect.py tick (rm-list-effect): runs list items' outcome checks, closes what holds; launches nothing",

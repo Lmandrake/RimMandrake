@@ -107,6 +107,14 @@ the program refused a look whose site was not quiet. The same form fits the othe
   `selftest_joint_checks_red.py` and 4 checks of `selftest_look_judge_calibration.py` FAIL on the unchanged code; all
   PASS after. Of 78 sealed PASS or POLISH looks under `design/concepts/*/version/judge_looks/verdicts.jsonl`, none was
   bare and none had a passed entry with no evidence (measured 2026-12-15), so no sealed card changes.
+- **A faulty RESULT form is resumed once, for the form only** (gap 6, the Conductor's decision; the direct line
+  `RIMMANDRAKE_BUILD_THE_CONDUCTOR_S_DECISION_ON_CENSUS_GAP_6`). `detached_helper.finish` asks
+  `result_form_repair.decide`; a run that ended by itself with `RESULT FORM: <n> fault(s)` has its own session resumed
+  once by the step unit `<unit>-form` with the fault list and the REPAIR command, and a second faulty form is logged
+  on the Conductor's line and not resumed. Red first: `selftest_result_form_repair.py` 19 FAIL on the unchanged code,
+  ALL PASS after. Promise `a_faulty_result_form_resumes_the_run_once_for_form_only` on
+  `design/specs/2026-12-07-one-decider/job_result_boundary.md`. Codex and Gemini whole jobs (`whole_jobs.record_end`)
+  still only read the form.
 - **A test of this table at `./publish`:** `selftest_joint_checks_red.py`, registered in `pipeline_tests.d` with inputs on every checker file that it calls.
 
 ## Gaps left, ranked by harm
@@ -115,7 +123,6 @@ the program refused a look whose site was not quiet. The same form fits the othe
 |---|---|---|---|---|
 | 3 | The Conductor's scheduled check (row 18): nothing reads its log lines | a scheduled check that reports nothing, or reports from stale input, reads as done | `role_launch` reads `conductor/log.md` at the end of a `done` scheduled run and writes `REPORT: OK` or `REPORT: NONE IN WINDOW` on the run record; the card names the check | M |
 | 4 | Operations runs (row 19): nothing reads what an alarm run wrote against the alarm it was given | an alarm run that does nothing reads as handled | the alarm run writes one record per alarm (`key`, act, item id or `NONE`); `role_launch` checks one record per alarm in its message | M |
-| 6 | The RESULT check runs at the end but does not repair: a run whose RESULT FORM has faults has ended | a malformed RESULT reaches the Conductor and is read by hand | the form-fault route (`form_fault.py`): a direct line's end with faults continues the same session once to repair `Transient/RESULT.md`. The direct-line rule says "nothing relaunches", so the Conductor decides this | M, the Conductor's call |
 | 7 | `gemini_worker.py`'s own prompt (line 2766) tells the worker to run `job_result.py check` on DONE.md but does not say the launcher runs it too | a Gemini worker does not know the check runs downstream | one sentence in that prompt | S |
 | 8 | The outside reviewer (row 17) has no planted-fault case for the lander's path class | a code branch could land as records-only unseen | a `selftest_outside_review_lander.py` case: a branch that touches `src/` waits | S |
 
