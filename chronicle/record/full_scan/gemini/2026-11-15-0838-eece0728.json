@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0838-eece0728",
+ "record_path": "conversations/2026-11-15-0838-eece0728.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T11:11:44-0800",
+   "seconds": 63.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e47fcb3284bef5fbf3f8b5b123792cd3f178f4768572e168a7e8a5286264ece6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 1, \"quote\": \"When a fault window is open, `fault_monitor.periodic_reboot` now drains and reboots Steve after 20 minutes of uptime, capped at 12 a day, instead of waiting the full 12 hours.\", \"line\": 108},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"3. **Fix landed (`03bd4d241f`).** When a fault window is open, `fault_monitor.periodic_reboot` now drains and reboots Steve after 20 minutes of uptime, capped at 12 a day, instead of waiting the full 12 hours.\", \"line\": 108},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"6. **Proof job not run.** The owner's 2026-11-14 ruling (18c) limits Steve to pipeline tests, and no mod is past `blind_challenge`. `testq submit` refused Abyss and Cuisine, and the brake-release canary lists every mod as refused. I did not bypass it. The early reboot is untested live.\", \"line\": 115},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"4. **Classifier fix (`03bd4d241f`, `14aea304f9`).** `invalid_class` now names the HAR error, `Fatal Python error` and corrupt-bridge-frame signatures as host faults. UNKNOWN drops from 4 to 2.\", \"line\": 109}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 60,\n  \"hardware\": 30,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop world-start failure diagnosis\",\n  \"SteveDesktop CPU fault mitigation\",\n  \"HAR and Harmony DLL verification\",\n  \"invalid_class host fault classification\",\n  \"fault_monitor early periodic reboot\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"# Brief: fix the SteveDesktop world-start failures (night order, owner AFK; Conductor authority)\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The named cause is wrong: the HAR and Harmony files on SteveDesktop are identical to Archmagi's, so no sync step let them drift. I couldn't run the proof job.\",\n   \"line\": 104\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"2. **Real cause is the known SteveDesktop CPU fault.** HAR's static constructor dies on the main thread in Harmony's `MethodBodyReader`, with different garbage each time: offset 12313832, token 0x55, token 0x0. All 10 kept logs (11-10 to 11-15) fall inside fault-monitor windows [measured].\",\n   \"line\": 107\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"6. **Proof job not run.** The owner's 2026-11-14 ruling (18c) limits Steve to pipeline tests, and no mod is past `blind_challenge`. `testq submit` refused Abyss and Cuisine, and the brake-release canary lists every mod as refused. I did not bypass it. The early reboot is untested live.\",\n   \"line\": 115\n  }\n ],\n \"project_state\": \"The project is running an autonomous overnight test pipeline on a second host (SteveDesktop) suffering from a known CPU fault causing frequent INVALID jobs, while Steve is restricted to pipeline tests because no mod has cleared blind_challenge yet.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5562bc93dacffd29e1ac232cf09e8d425d008b80e4946419eed037f452063816",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "When a fault window is open, `fault_monitor.periodic_reboot` now drains and reboots Steve after 20 minutes of uptime, capped at 12 a day, instead of waiting the full 12 hours.",
+    "line": 108
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "3. **Fix landed (`03bd4d241f`).** When a fault window is open, `fault_monitor.periodic_reboot` now drains and reboots Steve after 20 minutes of uptime, capped at 12 a day, instead of waiting the full 12 hours.",
+    "line": 108
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "6. **Proof job not run.** The owner's 2026-11-14 ruling (18c) limits Steve to pipeline tests, and no mod is past `blind_challenge`. `testq submit` refused Abyss and Cuisine, and the brake-release canary lists every mod as refused. I did not bypass it. The early reboot is untested live.",
+    "line": 115
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "4. **Classifier fix (`03bd4d241f`, `14aea304f9`).** `invalid_class` now names the HAR error, `Fatal Python error` and corrupt-bridge-frame signatures as host faults. UNKNOWN drops from 4 to 2.",
+    "line": 109
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 60,
+   "hardware": 30,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop world-start failure diagnosis",
+   "SteveDesktop CPU fault mitigation",
+   "HAR and Harmony DLL verification",
+   "invalid_class host fault classification",
+   "fault_monitor early periodic reboot"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "# Brief: fix the SteveDesktop world-start failures (night order, owner AFK; Conductor authority)",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The named cause is wrong: the HAR and Harmony files on SteveDesktop are identical to Archmagi's, so no sync step let them drift. I couldn't run the proof job.",
+    "line": 104
+   },
+   {
+    "who": "agent",
+    "text": "2. **Real cause is the known SteveDesktop CPU fault.** HAR's static constructor dies on the main thread in Harmony's `MethodBodyReader`, with different garbage each time: offset 12313832, token 0x55, token 0x0. All 10 kept logs (11-10 to 11-15) fall inside fault-monitor windows [measured].",
+    "line": 107
+   },
+   {
+    "who": "agent",
+    "text": "6. **Proof job not run.** The owner's 2026-11-14 ruling (18c) limits Steve to pipeline tests, and no mod is past `blind_challenge`. `testq submit` refused Abyss and Cuisine, and the brake-release canary lists every mod as refused. I did not bypass it. The early reboot is untested live.",
+    "line": 115
+   }
+  ],
+  "project_state": "The project is running an autonomous overnight test pipeline on a second host (SteveDesktop) suffering from a known CPU fault causing frequent INVALID jobs, while Steve is restricted to pipeline tests because no mod has cleared blind_challenge yet."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T11:11:44-0800",
+ "seconds": 63.3,
+ "state": "good"
+}

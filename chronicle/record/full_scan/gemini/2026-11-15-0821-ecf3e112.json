@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0821-ecf3e112",
+ "record_path": "conversations/2026-11-15-0821-ecf3e112.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T11:09:37-0800",
+   "seconds": 55.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "55524d62dfcf514332d19fa9a489176149b8579551f1c90567870bbe01bfdc8d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 51},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 20,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Graffiti concept coverage judging\",\n    \"proof-scene contract compliance\",\n    \"acceptance scene gap audit\",\n    \"refusal record validation retry\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Reading is done: about 23 gaps found, all fixable in stage 3. Writing up the verdict now.\",\n      \"line\": 41\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Your verdict's refusal records do not meet the refusal contract:\",\n      \"line\": 51\n    }\n  ],\n  \"project_state\": \"The RimMandrake project is running round 1 of an automated rimflow coverage-judge audit on its Graffiti concept, which turned up dozens of stage-3-fixable coverage gaps and required a retry to satisfy the pipeline's refusal-record contract.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dc1c7335c31d541726eec073244212f84ad5c9c716b78c6905dac1120ecc81a3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 51
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti concept coverage judging",
+   "proof-scene contract compliance",
+   "acceptance scene gap audit",
+   "refusal record validation retry"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/Graffiti. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Reading is done: about 23 gaps found, all fixable in stage 3. Writing up the verdict now.",
+    "line": 41
+   },
+   {
+    "who": "user",
+    "text": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 51
+   }
+  ],
+  "project_state": "The RimMandrake project is running round 1 of an automated rimflow coverage-judge audit on its Graffiti concept, which turned up dozens of stage-3-fixable coverage gaps and required a retry to satisfy the pipeline's refusal-record contract."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T11:09:37-0800",
+ "seconds": 55.6,
+ "state": "good"
+}

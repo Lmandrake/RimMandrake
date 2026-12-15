@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-20-2346-65618bb3",
+ "record_path": "conversations/2026-11-20-2346-65618bb3.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T12:19:56-0800",
+   "seconds": 903.8,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "d1e2f904d144c9a58e976741a07d835e38445a3fcf675b13c13616fda7043531",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Code for parts 1–3 is in. Writing the selftest now, then I'll run it against a clean copy of the base commit to watch it fail.\", \"line\": 220},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The copy lacked other source folders, so those catches were false. Rebuilding: full base export plus my changed files, and mutating in place with restore.\", \"line\": 257},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the second game now takes the runs while you walk the first. The item is closed at `204e615de3`; the ledger close is `4a42cf2e25`.\", \"line\": 656}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Per-game owner holds\",\n    \"Separate second-game install\",\n    \"Deployment isolation\",\n    \"Mutation testing\",\n    \"Concurrent game live proof\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a program-written brief launching a detached helper in its own systemd unit.\",\n    \"line\": 46\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Every mutant \\\"caught\\\", but the reasons look the same — the copied tree may be failing on its own. Running the test in an unmutated copy to check.\", \"line\": 250},\n    {\"who\": \"agent\", \"text\": \"Game a is unchanged: 17,256 files before and after, 0 differ by size or mtime, 0 of 1,282 hashed files differ [measured]. Checking a's ModsConfig and that a still answers, then stopping b by pid.\", \"line\": 536},\n    {\"who\": \"agent\", \"text\": \"Published `a52d503268`, 104 pipeline checks green [measured]. Confirming both commits reached origin.\", \"line\": 630}\n  ],\n  \"project_state\": \"The two-game pipeline changes were published and the item closed after live isolation checks, while a pipeline-launched visit on game b and its SteveDesktop installation remained untested.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "211e3fbadc7227ecad289258538db69abe89d94f26c894b5377cca8b70f6fb3a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Code for parts 1–3 is in. Writing the selftest now, then I'll run it against a clean copy of the base commit to watch it fail.",
+    "line": 220
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The copy lacked other source folders, so those catches were false. Rebuilding: full base export plus my changed files, and mutating in place with restore.",
+    "line": 257
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the second game now takes the runs while you walk the first. The item is closed at `204e615de3`; the ledger close is `4a42cf2e25`.",
+    "line": 656
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Per-game owner holds",
+   "Separate second-game install",
+   "Deployment isolation",
+   "Mutation testing",
+   "Concurrent game live proof"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a program-written brief launching a detached helper in its own systemd unit.",
+   "line": 46
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Every mutant \"caught\", but the reasons look the same — the copied tree may be failing on its own. Running the test in an unmutated copy to check.",
+    "line": 250
+   },
+   {
+    "who": "agent",
+    "text": "Game a is unchanged: 17,256 files before and after, 0 differ by size or mtime, 0 of 1,282 hashed files differ [measured]. Checking a's ModsConfig and that a still answers, then stopping b by pid.",
+    "line": 536
+   },
+   {
+    "who": "agent",
+    "text": "Published `a52d503268`, 104 pipeline checks green [measured]. Confirming both commits reached origin.",
+    "line": 630
+   }
+  ],
+  "project_state": "The two-game pipeline changes were published and the item closed after live isolation checks, while a pipeline-launched visit on game b and its SteveDesktop installation remained untested."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T12:19:56-0800",
+ "seconds": 903.8,
+ "state": "good"
+}

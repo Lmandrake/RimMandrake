@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0812-2aa4b35a",
+ "record_path": "conversations/2026-11-15-0812-2aa4b35a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T11:09:15-0800",
+   "seconds": 99.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fb7bce1094c21cec06039dbf54cf72af88b615545a03d3f9c212598b64f966af",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The first control showed that the trader rule partly overlaps the \\\"reacts once\\\" rule. I filed that as a lesson on how to choose a control rule (`infrastructure/state/lessons/20261115T081632Z-CONDUCTOR-designer-exam-control-removed-leaf-whose.md`).\", \"line\": 447},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Control:** my first try didn't work. I removed the \\\"trader reads an insult once per visit\\\" rule, and the control Reader still rejected the trader case under the \\\"reacts once\\\" rule, reading faction goodwill as opinion.\", \"line\": 445},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Graffiti's stage-4 design exam passed (22 of 22) and is published as `87e00f0d4e`; the stage check accepts the result.\", \"line\": 441}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 40,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Graffiti stage-4 Cold Reader exam\",\n  \"blind scenario and reader evaluation\",\n  \"discriminating control leaf selection\",\n  \"trader insult and rereads rule overlap\",\n  \"RimFlow Designer budget and lesson filing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1794730323]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Running Graffiti's stage-4 exam: launching a fresh Examiner and a blind Challenger to write scenarios, then two Readers and a control.\",\n   \"line\": 301\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Graffiti's stage-4 design exam passed (22 of 22) and is published as `87e00f0d4e`; the stage check accepts the result.\",\n   \"line\": 441\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The first control showed that the trader rule partly overlaps the \\\"reacts once\\\" rule. I filed that as a lesson on how to choose a control rule (`infrastructure/state/lessons/20261115T081632Z-CONDUCTOR-designer-exam-control-removed-leaf-whose.md`).\",\n   \"line\": 447\n  }\n ],\n \"project_state\": \"The Graffiti mod is already built and advancing through the automated RimFlow Designer Maturation Pipeline, having just passed its stage-4 Cold Reader design exam (22/22) and published the validated result to main with 3,347,481 of its 4,000,000 token budget spent.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "91aa48c535c0e68c8bf4a460a5b501599e28afc2fd0822d7a14602e90d183c71",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The first control showed that the trader rule partly overlaps the \"reacts once\" rule. I filed that as a lesson on how to choose a control rule (`infrastructure/state/lessons/20261115T081632Z-CONDUCTOR-designer-exam-control-removed-leaf-whose.md`).",
+    "line": 447
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Control:** my first try didn't work. I removed the \"trader reads an insult once per visit\" rule, and the control Reader still rejected the trader case under the \"reacts once\" rule, reading faction goodwill as opinion.",
+    "line": 445
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Graffiti's stage-4 design exam passed (22 of 22) and is published as `87e00f0d4e`; the stage check accepts the result.",
+    "line": 441
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 40,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Graffiti stage-4 Cold Reader exam",
+   "blind scenario and reader evaluation",
+   "discriminating control leaf selection",
+   "trader insult and rereads rule overlap",
+   "RimFlow Designer budget and lesson filing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-designer-1794730323]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Running Graffiti's stage-4 exam: launching a fresh Examiner and a blind Challenger to write scenarios, then two Readers and a control.",
+    "line": 301
+   },
+   {
+    "who": "agent",
+    "text": "Graffiti's stage-4 design exam passed (22 of 22) and is published as `87e00f0d4e`; the stage check accepts the result.",
+    "line": 441
+   },
+   {
+    "who": "agent",
+    "text": "The first control showed that the trader rule partly overlaps the \"reacts once\" rule. I filed that as a lesson on how to choose a control rule (`infrastructure/state/lessons/20261115T081632Z-CONDUCTOR-designer-exam-control-removed-leaf-whose.md`).",
+    "line": 447
+   }
+  ],
+  "project_state": "The Graffiti mod is already built and advancing through the automated RimFlow Designer Maturation Pipeline, having just passed its stage-4 Cold Reader design exam (22/22) and published the validated result to main with 3,347,481 of its 4,000,000 token budget spent."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T11:09:15-0800",
+ "seconds": 99.3,
+ "state": "good"
+}

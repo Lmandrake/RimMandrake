@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-20-0910-f7c4bb49",
+ "record_path": "conversations/2026-11-20-0910-f7c4bb49.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T11:19:53-0800",
+   "seconds": 895.6,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "d451289317c2b96a91bfc739e34695c9dc07949a71a407de0fad9016e3126eaa",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Publishing the table fix and the four item changes.\", \"line\": 199},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Reading the visit 2 record: three FAIL rows (M8 and sc_cut_ends, sc_walk). The visit helper already filed items for them, so I am checking how the tick finds fixers before I file anything.\", \"line\": 114},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Green: 195 count, 2 to re-run. Now the two replacement items for the real misses; reading their test-table commands.\", \"line\": 178}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 15,\n    \"pipeline\": 85,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Acceptance failure triage\",\n    \"Test table tier correction\",\n    \"Game-only repair routing\",\n    \"Ledger and publication\",\n    \"GimmeSomeSlack third visit\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 79\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Still reading: checking how the visit-1 steward handled items the visit had already filed, so I don't file duplicates.\", \"line\": 125},\n    {\"who\": \"agent\", \"text\": \"Red confirmed. Applying the one-key fix in the generator and the table.\", \"line\": 172},\n    {\"who\": \"agent\", \"text\": \"The tick holds the next visit while the road-back items are open, and launches fixers on them first. Publishing the stage move.\", \"line\": 221}\n  ],\n  \"project_state\": \"GimmeSomeSlack still had two game-only acceptance failures; the steward published test-tier corrections and routed repairs ahead of a third in-game visit.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5dbb824eb2e8731a48ca02c14707bff499c722b2aa3cd9679ceacf00ea778317",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Publishing the table fix and the four item changes.",
+    "line": 199
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Reading the visit 2 record: three FAIL rows (M8 and sc_cut_ends, sc_walk). The visit helper already filed items for them, so I am checking how the tick finds fixers before I file anything.",
+    "line": 114
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Green: 195 count, 2 to re-run. Now the two replacement items for the real misses; reading their test-table commands.",
+    "line": 178
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 85,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Acceptance failure triage",
+   "Test table tier correction",
+   "Game-only repair routing",
+   "Ledger and publication",
+   "GimmeSomeSlack third visit"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 79
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Still reading: checking how the visit-1 steward handled items the visit had already filed, so I don't file duplicates.",
+    "line": 125
+   },
+   {
+    "who": "agent",
+    "text": "Red confirmed. Applying the one-key fix in the generator and the table.",
+    "line": 172
+   },
+   {
+    "who": "agent",
+    "text": "The tick holds the next visit while the road-back items are open, and launches fixers on them first. Publishing the stage move.",
+    "line": 221
+   }
+  ],
+  "project_state": "GimmeSomeSlack still had two game-only acceptance failures; the steward published test-tier corrections and routed repairs ahead of a third in-game visit."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T11:19:53-0800",
+ "seconds": 895.6,
+ "state": "good"
+}
