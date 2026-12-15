@@ -167,15 +167,13 @@ and the verdict ledger counts it for no bar. The first scenes are built and comp
   in this pass: the state is not in the save). Arms, in order of trust: PLAY speed 1 (the reference), PLAY speed 3,
   PLAY Ultrafast, STEP. Five runs each; traces compared tick by tick; ticks per second of each arm on the 13-mod list
   and, riding a load that is already scheduled, on the full list. The receipt field `mode`, and the rule "an arm that
-  was not compared with the reference counts for no bar". A comparison holds for one key (plan hash, loaded hashes of
-  the mods the scene touches, companion hash, mod list, arm) and is owed again when the key changes. Replaces the stuck measuring tool of
+  was not compared with the reference counts for no bar". Replaces the stuck measuring tool of
   `TICKBURST_PROVE_MANY_TICKS_ONE_FRAME`.
 - **Needs:** the run-plan ticket.
 - **Offline test:** `SELF src/RimMandrake/Utils/selftest_scene_compare.py`, 8 checks: two equal traces compare equal;
   a difference in a track names the tick and the value; a difference only in wall time is no difference; a missing
   tick range is "could not compare", not "equal"; a replay is never counted as a sample; two runs that did not start
-  from one save are refused; a run whose random state was not written back is refused; a comparison under another key
-  is not used.
+  from one save are refused; a run whose random state was not written back is refused.
 - **Wrong code that must go red:** a comparison that ignores taps; "could not compare" reported as equal.
 - **Live test (UNRUN):** `python.exe src\RimMandrake\Utils\scene.py compare --plan <spared carrier> --arms play1,play3,ultra,step --n 5`:
   a table of 20 runs and, for each arm, "no divergence observed in 5 runs" or the first diverging tick and value.

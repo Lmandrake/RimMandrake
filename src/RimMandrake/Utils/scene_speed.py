@@ -8,16 +8,25 @@ scene's readings agree with speed 1 (src/RimMandrake/Utils/scene_contracts/run.m
 (a poll that misses a short event, a job that needs real seconds).
 
 Two files per mod, both under design/concepts/<Mod>/version/:
-  scene_speeds.json   the comparison record and the declaration in one: per scene {verdict, speed, key, claims, seconds, runs}.
-                      `speed` is the scene's default speed; it is read only while `verdict` is AGREE and `key` equals the scene's
-                      fingerprint now (range_live.scene_fingerprints). Any change of an input of the scene changes the key, and the
-                      scene is back at speed 1 until the comparison is made again.
+  scene_speeds.json   the comparison record and the declaration in one: per scene {verdict, speed, key, at, game, claims, seconds,
+                      runs, set_aside}. `speed` is the scene's default speed while `verdict` is AGREE and the row has no `set_aside`.
+                      A valid measurement stands until evidence says it does not apply (design/RimMandrake/standing_rulings.md
+                      §A valid measurement stands until evidence says it does not apply). `key` (the scene's fingerprint when it was
+                      measured, range_live.scene_fingerprints) and `at` are provenance only: they decide nothing.
+                      Only two things set a record aside, and each writes `set_aside` {evidence, at, by}: the `set-aside` command with
+                      the evidence in words (a contrary reading, or a named change and why it alters what was measured), and a
+                      COMPLETE visit that played the scene at its declared speed and read a measured claim otherwise than speed 1
+                      read it (after_visit). A new `compare` of the scene writes a new row.
+                      A claim that the scene has now and the record never measured is UNMEASURED for that claim only: the scene
+                      still plays at the declared speed (the measured claims stand), `show` and the visit name the claim, and
+                      `compare --scene <scene>` measures it.
   (range.json is NOT touched: its bytes are inside every fingerprint, so a field there would stale every saved range.)
 
     python3 src/RimMandrake/Utils/scene_speed.py compare <Mod> --game <Game> [--n 5] [--scene <name> ...] [--fast Ultrafast]
     python3 src/RimMandrake/Utils/scene_speed.py show <Mod>
+    python3 src/RimMandrake/Utils/scene_speed.py set-aside <Mod> <scene> --evidence "<the contrary reading, or the named change and why>"
 
-The core (decide, record, declared_speeds) is pure: no game, no clock. `compare` runs `range_live.py visit` per scene, speed and run,
+The core (decide, scene_row, declared_speeds, unmeasured) is pure: no game, no clock. `compare` runs `range_live.py visit` per scene, speed and run,
 each a process of its own (its bridge split row is then one row), and then writes the record. Wall time is never compared for
 agreement. Tests: src/RimMandrake/Utils/selftest_scene_speed.py.
 """
@@ -109,20 +118,87 @@ def scene_row(runs, key, slow=SLOW, fast=FAST):
                 seconds={"slow": s_slow, "fast": s_fast, "saved_per_visit": saved}, runs=runs)
 
 
-def declared_speeds(root, mod, keys):
-    """-> {scene: speed} for each scene of the mod whose record says AGREE on the key it has now (`keys`: {scene: fingerprint now}).
-    A scene with no record, a verdict other than AGREE or an old key is not in the answer: it plays at speed 1."""
+class Refused(Exception):
+    """A set-aside that cannot be written: no evidence in words, or no record of the scene."""
+
+
+def _load(root, mod):
+    """-> the record, or None when there is none or it cannot be read."""
     try:
         with open(path(root, mod), encoding="utf-8") as f:
             rec = json.load(f)
     except (OSError, ValueError):
-        return {}
-    out = {}
-    for name, row in ((rec or {}).get("scenes") or {}).items():
-        if (isinstance(row, dict) and row.get("verdict") == AGREE and row.get("speed") not in (None, SLOW)
-                and row.get("key") and row.get("key") == (keys or {}).get(name)):
-            out[name] = row["speed"]
+        return None
+    return rec if isinstance(rec, dict) else None
+
+
+def _rows(rec):
+    scenes = (rec or {}).get("scenes")
+    return {k: v for k, v in scenes.items() if isinstance(v, dict)} if isinstance(scenes, dict) else {}
+
+
+def declared_speeds(root, mod):
+    """-> {scene: speed} for each scene of the mod whose record says AGREE and was not set aside. The record's key decides nothing.
+    A scene with no record, a verdict other than AGREE or a record set aside is not in the answer: it plays at speed 1."""
+    return {name: row["speed"] for name, row in _rows(_load(root, mod)).items()
+            if row.get("verdict") == AGREE and row.get("speed") not in (None, SLOW) and not row.get("set_aside")}
+
+
+def unmeasured(root, mod, spec):
+    """-> {scene: [claim, ...]} for each scene that has a record and a claim now (`spec`: range.json, its scenes' `bars`) that the
+    record never measured. Only that claim is unmeasured; the record's measured claims stand."""
+    rows, out = _rows(_load(root, mod)), {}
+    for sc in (spec or {}).get("scenes") or []:
+        row = rows.get(sc.get("name"))
+        if row is None:
+            continue
+        new = [sc["name"] + "." + b for b in sc.get("bars") or [] if sc["name"] + "." + b not in (row.get("claims") or {})]
+        if new:
+            out[sc["name"]] = new
     return out
+
+
+def _put_aside(root, mod, scene, evidence, by, now):
+    rec = _load(root, mod)
+    if scene not in _rows(rec):
+        raise Refused("no speed record of scene %s in %s" % (scene, path(root, mod)))
+    rec["scenes"][scene]["set_aside"] = dict(evidence=evidence, at=now(), by=by)
+    _write_at(path(root, mod), rec)
+
+
+def set_aside(root, mod, scene, evidence, now=time.time):
+    """Set a scene's record aside on evidence in words: a later reading that contradicts it, or a named change and why it alters what
+    was measured. The burden is on the one who sets it aside; the scene then plays at speed 1 until a new `compare`."""
+    if not isinstance(evidence, str) or not evidence.strip():
+        raise Refused("a record is set aside only on evidence: --evidence \"<the contrary reading, or the named change and why it "
+                      "alters the reading>\"")
+    _put_aside(root, mod, scene, evidence.strip(), "set-aside", now)
+
+
+def after_visit(root, mod, out, declared, now=time.time):
+    """After a range visit: for each scene that played at its declared speed (`declared`: {scene: speed}) in a COMPLETE visit (`out`,
+    the JSON of range_live.py visit), compare each claim it read with the record's speed-1 readings. A claim read (a value other than
+    UNREAD) otherwise than every speed-1 run read it sets the record aside, that reading its evidence. A claim the record never
+    measured is named UNMEASURED and sets nothing aside. -> lines to print."""
+    if (out or {}).get("state") != "COMPLETE" or not declared:
+        return []
+    notes, rows = [], _rows(_load(root, mod))
+    for name, speed in sorted(declared.items()):
+        row = rows.get(name)
+        if row is None or row.get("set_aside"):
+            continue
+        got = read_run(dict(scenes={name: ((out.get("scenes") or {}).get(name) or {})}), speed, 0)["claims"]
+        differ = []
+        for claim, value in sorted(got.items()):
+            known = ((row.get("claims") or {}).get(claim) or {}).get("slow")
+            if not known:
+                notes.append("%s UNMEASURED at %s: the record never measured it; compare --scene %s measures it" % (claim, speed, name))
+            elif value != "UNREAD" and value not in known:
+                differ.append("%s read %s at %s; speed 1 read %s" % (claim, value, speed, " and ".join(known)))
+        if differ:
+            _put_aside(root, mod, name, "a COMPLETE visit at the declared speed: " + "; ".join(differ), "a fast visit", now)
+            notes.append("%s SET ASIDE: %s (the scene plays at speed 1 until compare)" % (name, "; ".join(differ)))
+    return notes
 
 
 def read_run(out, speed, wall_s):
@@ -179,13 +255,13 @@ def compare(mod, game, scenes, n, fast=FAST, visit=_visit, now=time.time):
                 r = visit(mod, game, name, speed)
                 r["run"] = i + 1
                 runs.append(r)
-        rec["scenes"][name] = scene_row(runs, keys[name], SLOW, fast)
-        _write(mod, rec)
+        rec["scenes"][name] = dict(scene_row(runs, keys[name], SLOW, fast), at=now(), game=game)
+        on_disk = _load(ROOT, mod) or {}          # the other scenes' records stand: a compare of one scene writes only its row
+        _write_at(path(ROOT, mod), dict(rec, scenes=dict(_rows(on_disk), **rec["scenes"])))
     return rec
 
 
-def _write(mod, rec):
-    p = path(ROOT, mod)
+def _write_at(p, rec):
     tmp = p + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(rec, f, indent=1, sort_keys=True)
@@ -196,22 +272,44 @@ def _write(mod, rec):
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("compare", "show"))
+    ap.add_argument("verb", choices=("compare", "show", "set-aside"))
     ap.add_argument("mod")
+    ap.add_argument("scene_name", nargs="?", help="set-aside: the scene")
+    ap.add_argument("--evidence", help="set-aside: the contrary reading, or the named change and why it alters the reading")
     ap.add_argument("--game")
     ap.add_argument("--n", type=int, default=MIN_RUNS)
     ap.add_argument("--scene", action="append")
     ap.add_argument("--fast", default=FAST)
     a = ap.parse_args(argv)
-    if a.verb == "show":
+    if a.verb == "set-aside":
+        if not a.scene_name:
+            ap.error("set-aside names the scene")
         try:
-            rec = json.load(open(path(ROOT, a.mod), encoding="utf-8"))
-        except (OSError, ValueError) as e:
-            print("COULD NOT LOOK: %s: %s" % (type(e).__name__, e))
+            set_aside(ROOT, a.mod, a.scene_name, a.evidence)
+        except Refused as e:
+            print("REFUSED: %s" % e)
             return 2
-        for name, row in sorted(rec.get("scenes", {}).items()):
-            print("%-22s %-9s %-10s slow %s s, fast %s s, saved %s s  %s" % (
-                name, row["verdict"], row["speed"], row["seconds"]["slow"], row["seconds"]["fast"], row["seconds"]["saved_per_visit"], row["why"]))
+        print("%s %s SET ASIDE: plays at speed 1 until compare. Evidence: %s" % (a.mod, a.scene_name, a.evidence.strip()))
+        return 0
+    if a.verb == "show":
+        if not os.path.isfile(path(ROOT, a.mod)):
+            print("NO RECORD: %s has no %s; every scene plays at speed 1" % (a.mod, path(ROOT, a.mod)))
+            return 0
+        rec = _load(ROOT, a.mod)
+        if rec is None:
+            print("COULD NOT LOOK: %s does not read as a JSON object" % path(ROOT, a.mod))
+            return 2
+        import range_live
+        declared = declared_speeds(ROOT, a.mod)
+        new = unmeasured(ROOT, a.mod, range_live.config(ROOT, a.mod))
+        for name, row in sorted(_rows(rec).items()):
+            sec = row.get("seconds") or {}
+            print("%-22s %-9s plays at %-10s slow %s s, fast %s s, saved %s s  %s" % (
+                name, row.get("verdict"), declared.get(name, SLOW), sec.get("slow"), sec.get("fast"), sec.get("saved_per_visit"), row.get("why")))
+            if row.get("set_aside"):
+                print("    SET ASIDE by %s: %s" % (row["set_aside"].get("by"), row["set_aside"].get("evidence")))
+            for claim in new.get(name, []):
+                print("    %s UNMEASURED at speed: the record never measured it (compare --scene %s)" % (claim, name))
         return 0
     if not a.game:
         ap.error("--game names the free game this run holds")

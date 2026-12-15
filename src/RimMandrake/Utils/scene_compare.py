@@ -218,7 +218,7 @@ def judge_arms(samples, origin, n):
 
 # ------------------------------------------------------------------------------------------------- the key and the store
 def key(plan_sha, mods, companion, mod_list, arm):
-    """The identity a comparison holds for. A change of any part makes the comparison owed again. Pure."""
+    """The identity a comparison was made on: provenance of the record, never a reason to set it aside. Pure."""
     k = {"plan": plan_sha, "mods": mods, "companion": companion, "mod_list": mod_list, "arm": arm}
     return {"key": k, "id": hashlib.sha256(_canon(k).encode()).hexdigest()[:16]}
 
@@ -227,15 +227,6 @@ def record(store, k, summary):
     """Write one arm's comparison into the store (a dict). Pure."""
     store[k["id"]] = {"key": k["key"], "counts": bool(summary["counts"]), "line": summary["line"]}
     return store
-
-
-def counts_for_bar(store, k):
-    """True only for an arm whose comparison under exactly this key agreed with the reference. Another key's comparison is not used;
-    the reference counts by being the reference. Pure."""
-    if k["key"]["arm"] == REFERENCE:
-        return True
-    rec = store.get(k["id"])
-    return bool(rec and rec.get("key") == k["key"] and rec.get("counts"))
 
 
 # ------------------------------------------------------------------------------------------------- the result page

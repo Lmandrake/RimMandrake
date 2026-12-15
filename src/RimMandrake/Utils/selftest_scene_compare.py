@@ -4,7 +4,6 @@ scene_trace_v1 (design/specs/2026-11-23-bridge-v2/boundary.md §THE TRACE). No g
 
 Planted faults that must turn this red (seen 2026-11-24, recorded on the item): a comparison that ignores taps
 (t_track_or_tap_difference_names_tick_and_value); "could not compare" reported as equal (t_missing_tick_range_is_could_not_compare)."""
-import copy
 import os
 import sys
 
@@ -126,25 +125,11 @@ def t_run_whose_rand_was_not_written_back_is_refused():
     assert SC.refuse(sample(), dict(ORIGIN, rand=None))[0] == "RAND_NOT_WRITTEN"
 
 
-def t_comparison_under_another_key_is_not_used():
-    k1 = SC.key("plan1", {"Mod.dll": "aa"}, "comp1", "list1", "step")
-    k2 = SC.key("plan1", {"Mod.dll": "aa"}, "comp2", "list1", "step")
-    k3 = SC.key("plan1", {"Mod.dll": "ab"}, "comp1", "list1", "step")
-    store = SC.record({}, k1, {"counts": True, "line": "no divergence observed in 5 runs"})
-    assert SC.counts_for_bar(store, k1) is True
-    assert SC.counts_for_bar(store, k2) is False and SC.counts_for_bar(store, k3) is False
-    assert SC.counts_for_bar(store, SC.key("plan1", {"Mod.dll": "aa"}, "comp1", "list1", "ultra")) is False
-    forged = copy.deepcopy(store)
-    forged[k1["id"]]["key"] = k2["key"]
-    assert SC.counts_for_bar(forged, k1) is False
-    assert SC.counts_for_bar({}, SC.key("plan1", {}, "c", "l", SC.REFERENCE)) is True
-
-
 def main():
     checks = (t_equal_traces_compare_equal, t_track_or_tap_difference_names_tick_and_value, t_wall_time_only_is_no_difference,
               t_missing_tick_range_is_could_not_compare, t_render_handles_missing_ticks_and_zero_n_never_counts,
               t_replay_is_never_a_sample, t_runs_not_from_one_save_are_refused,
-              t_run_whose_rand_was_not_written_back_is_refused, t_comparison_under_another_key_is_not_used)
+              t_run_whose_rand_was_not_written_back_is_refused)
     passed = 0
     for check in checks:
         try:

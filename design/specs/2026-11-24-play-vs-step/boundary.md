@@ -34,8 +34,10 @@ leave no value in a track (an overlay, an animation). Ticks per second include u
 - **replay-is-never-a-sample**.
 - **runs-not-from-one-save-are-refused**: the save's name and sha256 and the start tick.
 - **run-whose-rand-was-not-written-back-is-refused**.
-- **comparison-under-another-key-is-not-used**: the key is the plan hash, our mods' loaded hashes, the companion's source hash,
-  the mod list fingerprint and the arm.
+
+Each comparison's record keeps its key (the plan hash, our mods' loaded hashes, the companion's source hash, the mod list
+fingerprint and the arm) as provenance only. A valid comparison stands until evidence says it does not apply
+(`src/RimMandrake/Utils/scene_contracts/run.md` §Which speed counts for a bar).
 
 
 ## LIMITS

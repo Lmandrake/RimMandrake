@@ -3,9 +3,13 @@
 
 Promises: (1) a scene AGREEs only when every claim reads the same at both speeds in at least five runs of each; (2) a claim the two
 speeds read differently is named, with both readings, and DIFFERs the scene; (3) a claim that reads both ways at one speed, or
-too few runs, is UNDECIDED, never AGREE; (4) a scene plays at the fastest speed only while its record says AGREE on the key it has
-now; (5) only a speed that came from such a record sets the receipt's `compared` mark, so an explicit --speed run counts for no bar.
-Item RIMMANDRAKE_COMPARE_LIVE_SCENES_AT_SPEED_1_AND_AT_THE."""
+too few runs, is UNDECIDED, never AGREE; (4) a scene plays at the fastest speed while its record says AGREE, whatever the record's
+key (the key is provenance only), until the record is set aside by recorded evidence; (5) only a speed that came from such a record
+sets the receipt's `compared` mark, so an explicit --speed run counts for no bar; (6) `set-aside` needs its evidence in words, and a
+later COMPLETE fast visit of a declared scene that reads a measured claim otherwise than speed 1 read it sets the record aside by
+itself, with that reading as its evidence; (7) a claim the record never measured is named UNMEASURED for that claim only: the scene
+still plays at the fast speed; (8) `compare` of one scene keeps the other scenes' records.
+Items RIMMANDRAKE_COMPARE_LIVE_SCENES_AT_SPEED_1_AND_AT_THE, RIMMANDRAKE_A_SCENE_SPEED_COMPARISON_STANDS_UNTIL_CONCRETE."""
 import json
 import os
 import sys
@@ -124,19 +128,108 @@ class Declared(unittest.TestCase):
         with open(SS.path(self.root, "M"), "w") as f:
             json.dump(dict(scenes=scenes), f)
 
-    def test_only_an_agree_record_on_the_key_of_now_declares_a_speed(self):
+    def read(self):
+        with open(SS.path(self.root, "M")) as f:
+            return json.load(f)
+
+    def test_an_agree_record_declares_its_speed_whatever_its_key(self):
+        # His ruling of 2026-12-15: a valid measurement stands; "something changed somewhere" (a new key) does not set it aside.
         self.write(dict(a=dict(verdict="AGREE", speed="Ultrafast", key="k1"), b=dict(verdict="AGREE", speed="Ultrafast", key="old"),
                         c=dict(verdict="DIFFER", speed="Normal", key="k3"), d=dict(verdict="UNDECIDED", speed="Ultrafast", key="k4"),
-                        e=dict(verdict="AGREE", speed="Normal", key="k5")))
-        got = SS.declared_speeds(self.root, "M", dict(a="k1", b="new", c="k3", d="k4", e="k5"))
-        self.assertEqual(got, dict(a="Ultrafast"))
+                        e=dict(verdict="AGREE", speed="Normal", key="k5"), f=dict(verdict="AGREE", speed="Ultrafast")))
+        self.assertEqual(SS.declared_speeds(self.root, "M"), dict(a="Ultrafast", b="Ultrafast", f="Ultrafast"))
+
+    def test_a_record_set_aside_declares_nothing(self):
+        self.write(dict(a=dict(verdict="AGREE", speed="Ultrafast", key="k1", set_aside=dict(evidence="x", at=1)),
+                        b=dict(verdict="AGREE", speed="Ultrafast", key="k2")))
+        self.assertEqual(SS.declared_speeds(self.root, "M"), dict(b="Ultrafast"))
+
+    def test_set_aside_needs_evidence_in_words_and_a_recorded_scene(self):
+        self.write(dict(a=dict(verdict="AGREE", speed="Ultrafast", key="k1")))
+        for empty in ("", "   ", None):
+            with self.assertRaises(SS.Refused):
+                SS.set_aside(self.root, "M", "a", empty)
+        with self.assertRaises(SS.Refused):
+            SS.set_aside(self.root, "M", "nope", "a later speed-1 visit read a FAIL")
+        self.assertEqual(SS.declared_speeds(self.root, "M"), dict(a="Ultrafast"))
+        SS.set_aside(self.root, "M", "a", "a later speed-1 visit read a FAIL", now=lambda: 5.0)
+        self.assertEqual(self.read()["scenes"]["a"]["set_aside"], dict(evidence="a later speed-1 visit read a FAIL", at=5.0, by="set-aside"))
+        self.assertEqual(SS.declared_speeds(self.root, "M"), {})
+
+    def agree_row(self):
+        return dict(verdict="AGREE", speed="Ultrafast", key="k1",
+                    claims={"a.x": dict(verdict="AGREE", slow=["PASS"], fast=["PASS"]),
+                            "a.y": dict(verdict="AGREE", slow=["FAIL"], fast=["FAIL"])})
+
+    def visit(self, x="PASS", y="FAIL", state="COMPLETE", **more):
+        readings = dict(x=dict(value=x), y=dict(value=y))
+        readings.update({k: dict(value=v) for k, v in more.items()})
+        return dict(state=state, scenes=dict(a=dict(readings=readings)))
+
+    def test_a_fast_visit_that_reads_a_claim_otherwise_sets_the_record_aside(self):
+        self.write(dict(a=self.agree_row()))
+        notes = SS.after_visit(self.root, "M", self.visit(x="FAIL"), dict(a="Ultrafast"), now=lambda: 7.0)
+        aside = self.read()["scenes"]["a"]["set_aside"]
+        self.assertEqual(aside["by"], "a fast visit")
+        self.assertIn("a.x", aside["evidence"])
+        self.assertIn("FAIL", aside["evidence"])
+        self.assertTrue(any("SET ASIDE" in n for n in notes))
+        self.assertEqual(SS.declared_speeds(self.root, "M"), {})
+
+    def test_a_fast_visit_that_unreads_a_measured_claim_sets_the_record_aside(self):
+        self.write(dict(a=self.agree_row()))
+        SS.after_visit(self.root, "M", self.visit(x="UNMEASURED"), dict(a="Ultrafast"))
+        self.assertEqual(SS.declared_speeds(self.root, "M"), {})
+
+    def test_a_fast_visit_that_agrees_or_is_no_real_run_leaves_the_record_standing(self):
+        self.write(dict(a=self.agree_row()))
+        SS.after_visit(self.root, "M", self.visit(), dict(a="Ultrafast"))                      # same readings
+        SS.after_visit(self.root, "M", self.visit(x="FAIL", state="SITE"), dict(a="Ultrafast"))  # not a COMPLETE visit
+        SS.after_visit(self.root, "M", self.visit(x="FAIL"), {})                               # the scene was not played fast
+        rd = self.visit()
+        rd["scenes"]["a"]["readings"]["x"] = dict(note="no value")                            # no reading is no evidence
+        SS.after_visit(self.root, "M", rd, dict(a="Ultrafast"))
+        self.assertEqual(SS.declared_speeds(self.root, "M"), dict(a="Ultrafast"))
+        self.assertNotIn("set_aside", self.read()["scenes"]["a"])
+
+    def test_a_claim_the_record_never_measured_is_unmeasured_for_that_claim_only(self):
+        # Decision: the scene still plays at the fast speed; only the new claim is named UNMEASURED (compare --scene measures it).
+        self.write(dict(a=self.agree_row()))
+        self.assertEqual(SS.unmeasured(self.root, "M", dict(scenes=[dict(name="a", bars=["x", "y", "z"]), dict(name="q", bars=["w"])])),
+                         dict(a=["a.z"]))
+        notes = SS.after_visit(self.root, "M", self.visit(z="FAIL"), dict(a="Ultrafast"))
+        self.assertEqual(SS.declared_speeds(self.root, "M"), dict(a="Ultrafast"))
+        self.assertTrue(any("a.z" in n and "UNMEASURED" in n for n in notes))
 
     def test_no_record_no_speed(self):
-        self.assertEqual(SS.declared_speeds(self.root, "M", dict(a="k")), {})
-        self.assertEqual(SS.declared_speeds(self.root, "Nope", {}), {})
+        self.assertEqual(SS.declared_speeds(self.root, "M"), {})
+        self.assertEqual(SS.declared_speeds(self.root, "Nope"), {})
         with open(SS.path(self.root, "M"), "w") as f:
             f.write("{not json")
-        self.assertEqual(SS.declared_speeds(self.root, "M", dict(a="k")), {})
+        self.assertEqual(SS.declared_speeds(self.root, "M"), {})
+
+
+class Compare(unittest.TestCase):
+    def test_compare_of_one_scene_keeps_the_other_scenes_records(self):
+        import range_live
+        root = tempfile.mkdtemp()
+        os.makedirs(os.path.join(root, "design", "concepts", "M", "version"))
+        with open(SS.path(root, "M"), "w") as f:
+            json.dump(dict(scenes=dict(other=dict(verdict="AGREE", speed="Ultrafast", key="k0"))), f)
+        old = (SS.ROOT, range_live.config, range_live.scene_fingerprints)
+        try:
+            SS.ROOT = root
+            range_live.config = lambda r, m: dict(scenes=[dict(name="a"), dict(name="other")])
+            range_live.scene_fingerprints = lambda r, m, spec: dict(a="ka", other="kb")
+            visit = lambda mod, game, name, speed: dict(speed=speed, claims={"a.x": "PASS"}, wall_s=1.0, state="COMPLETE")
+            SS.compare("M", "G", ["a"], 5, visit=visit, now=lambda: 9.0)
+        finally:
+            SS.ROOT, range_live.config, range_live.scene_fingerprints = old
+        with open(SS.path(root, "M")) as f:
+            rec = json.load(f)
+        self.assertEqual(rec["scenes"]["other"], dict(verdict="AGREE", speed="Ultrafast", key="k0"))
+        self.assertEqual((rec["scenes"]["a"]["verdict"], rec["scenes"]["a"]["at"], rec["scenes"]["a"]["game"]), ("AGREE", 9.0, "G"))
+        self.assertEqual(SS.declared_speeds(root, "M"), dict(a="Ultrafast", other="Ultrafast"))
 
 
 class Driver(unittest.TestCase):

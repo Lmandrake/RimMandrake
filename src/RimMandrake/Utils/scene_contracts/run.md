@@ -25,9 +25,16 @@ later is not in the group.
 PLAY at speed 1 (`"Normal"`) is the reference, and **an arm that was not compared with the reference counts for no bar**. An
 arm is a speed (`"Superfast"`, `"Ultrafast"`, `"Step"`, ...). A comparison is `scene.py compare`: one plan, one fixture save
 loaded fresh for every run, the random state written back before every run, five runs of each arm, traces compared tick
-by tick (`scene_compare.py`). The comparison holds for one key: the plan's hash, the loaded hashes of our mods, the
-companion's hash, the mod list and the arm. When any part of the key changes, the comparison is owed again, and until it
-is made again the arm counts for no bar. The latest result: `design/specs/2026-11-23-bridge-v2/experiments/play_vs_step_result.md`.
+by tick (`scene_compare.py`). The latest result: `design/specs/2026-11-23-bridge-v2/experiments/play_vs_step_result.md`. A
+range scene's comparison is `scene_speed.py compare` (each claim's reading at speed 1 and at the fast speed, five runs of
+each); a scene whose record says AGREE plays at the fast speed, and its receipts carry `compared`.
+
+**A valid comparison stands until evidence says it does not apply** (`design/RimMandrake/standing_rulings.md` §A valid
+measurement stands until evidence says it does not apply). The key that it was made on is provenance only; a change
+somewhere in the code is no reason to set it aside. Only two things set it aside: `scene_speed.py set-aside <Mod> <scene>
+--evidence "<the contrary reading, or the named change and why it alters the reading>"`, and a COMPLETE visit at the
+declared speed that reads a measured claim otherwise than speed 1 read it. A claim that the record never measured is
+UNMEASURED for that claim only; the scene still plays at the fast speed.
 
 ## Returns
 

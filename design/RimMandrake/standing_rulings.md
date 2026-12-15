@@ -498,6 +498,17 @@
 - Checked by: `src/RimMandrake/rimflow/failure_class.py` and `src/RimMandrake/Utils/could_not_look_lint.py`.
 - Root line: `CLAUDE.md` §Broken tests are expected.
 
+## A valid measurement stands until evidence says it does not apply
+
+- A measurement that was valid when it was made stands. Record it as valid and move on. The codebase moves under every test, so "something changed somewhere" is no reason to say that a measurement no longer applies.
+- To set a measurement aside, show concrete evidence that it does not apply: a later reading that contradicts it, or a named change with the reason why that change alters what was measured. The burden is on the one who sets it aside, never on the measurement.
+- Never answer a moved codebase with a narrower hash, a per-file hash table, a fingerprint of states or a comparison of pixels. A key or hash kept with a measurement is provenance only (when and on what it was measured); it decides nothing.
+- A measurement that never covered a new part (a claim added later) is unmeasured for that part only; the parts it measured stand.
+- First home: scene speed records (`src/RimMandrake/Utils/scene_speed.py`). An AGREE record plays its scene at the fast speed whatever its key. It is set aside only by `scene_speed.py set-aside <Mod> <scene> --evidence "<the contrary reading, or the named change and why>"`, or by a COMPLETE visit at the declared speed that reads a measured claim otherwise than speed 1 read it.
+- Scope: every recorded measurement, comparison and PASS that a program or agent reads later.
+- Enforced by: `src/RimMandrake/Utils/selftest_scene_speed.py` (`test_an_agree_record_declares_its_speed_whatever_its_key`, `test_set_aside_needs_evidence_in_words_and_a_recorded_scene`), for scene speed records. Enforcement for other measurements: none yet; each tool that expires a record on a key change is a fault to repair when found.
+- Root line: `CLAUDE.md` §A valid measurement stands until evidence says it does not apply.
+
 ## One Codex door, one sign-in
 
 - Route all Codex work (`ask`, `image`, `agent`) through Dispatch's single door (`~/dev/Dispatch/providers/chatgpt/bin/gpt_door.py`; boundary `~/dev/Dispatch/design/specs/2026-11-23-one-codex-door/boundary.md`).

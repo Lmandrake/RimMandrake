@@ -337,9 +337,9 @@ The kernel has three time modes. Each receipt names the one used.
   at the level of play (`infrastructure/agents/CHARTER.md` §A test is as strict as the harm it guards): the scene's
   outcome and the state that its claim reads match. Identical random draws, and identical steps of a pawn that the claim
   does not name, are not asked: three STEP runs from one save and one written-back random state already part on a
-  colonist's wander step (`../2026-11-27-comparison-strictness/one_page.md`, the tick-53 reading). A
-  comparison is valid for one key: the plan's hash, the loaded hashes of the mods that the scene touches, the
-  companion's hash, the mod list and the arm. When any part of the key changes, the comparison is owed again. The
+  colonist's wander step (`../2026-11-27-comparison-strictness/one_page.md`, the tick-53 reading). A valid
+  comparison stands until evidence says it does not apply (`src/RimMandrake/Utils/scene_contracts/run.md` §Which speed
+  counts for a bar). The
   measurement ticket compares speed 1, speed 3, Ultrafast and STEP, in that order of trust.
 - **The camera.** In a test game the camera is the kernel's. At arm it is placed so that every station of the run is in
   view. The view rectangle and the zoom are a track for the whole run, so a camera that moved is a breach on the
@@ -773,7 +773,6 @@ GPT judged five of the twelve round-1 repairs sufficient and seven partial. What
   bar's list is reviewed by another agent and holds at least two.
 - **A fresh load is not a full reset.** A NOT UNDONE entry names its reach (station, save, process); a held queue
   entry has every absolute tick moved, not only the fire tick; a hold on needs is two entries.
-- **A comparison of arms had no expiry.** It now has a key and is owed again when the key changes.
 - **"Only A and B allow the judge outside" was still false.** Corrected, and a compiled fixture now has a stated life
   cycle with no verdict of its own.
 - **Transfer from the stage to a colony.** The colony scene must reach the same exposure, or the bar says that its

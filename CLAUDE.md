@@ -388,6 +388,10 @@ python3 src/RimMandrake/Utils/system_click.py <x> <y>          OS-level click fo
 
 - Suspect the instrument alongside the code, attribute before rework, and repair instrument faults without penalizing the item. Full text: `design/RimMandrake/standing_rulings.md` §Broken tests are expected.
 
+### A valid measurement stands until evidence says it does not apply
+
+- Keep a valid measurement valid when the code changes. Set it aside only with concrete evidence that it does not apply: a contrary reading, or a named change and why that change alters the reading. A hash or key kept with a measurement is provenance only. Full text: `design/RimMandrake/standing_rulings.md` §A valid measurement stands until evidence says it does not apply.
+
 ## When you write or review code
 
 ### After a change, only the checks that the change touches run again

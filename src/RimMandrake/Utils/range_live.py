@@ -577,7 +577,7 @@ def guard_load_tick(session, rows):
 class _SingleMapDriver:
     def __init__(self, session, spec, rehearsal_speed="Normal", declared_speeds=None):
         self.s, self.spec = session, spec
-        # declared_speeds: {scene name: speed} from scene_speed.declared_speeds (an AGREE record on the scene's key now). It applies only
+        # declared_speeds: {scene name: speed} from scene_speed.declared_speeds (an AGREE record not set aside). It applies only
         # while rehearsal_speed is Normal (an explicit --speed, Normal included, is the caller's order and wins).
         self.declared_speeds = dict(declared_speeds or {})
         self.run_log = []       # one row per s.run of the scene being read: speed, tick_from, tick_to (a visit reports it)
@@ -1224,7 +1224,7 @@ def main(argv=None):
     ap.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH', help='who rehearses, for the save\'s change record')
     ap.add_argument('--speed', choices=['Normal', 'Fast', 'Superfast', 'Ultrafast', 'Step'], default=None,
                     help='the clock of the scenes (rehearse and visit): absent, each scene plays at the speed its scene_speeds.json '
-                         'record declares while that record says AGREE on the scene\'s key now, else Normal; given, every scene plays at '
+                         'record declares while that record says AGREE and was not set aside, else Normal; given, every scene plays at '
                          'it (a receipt at a speed no record agreed carries no compared mark, so it counts for no bar)')
     args = ap.parse_args(argv)
     if args.rebuild and not (args.evidence or '').strip():
@@ -1332,7 +1332,7 @@ def main(argv=None):
         required = range_mods(ROOT, args.mod, spec)
         with scene.open(args.game, needs={'mods': required, 'map': base}) as session:
             import scene_speed
-            declared = {} if args.speed else scene_speed.declared_speeds(ROOT, args.mod, fingerprints)
+            declared = {} if args.speed else scene_speed.declared_speeds(ROOT, args.mod)
             driver = LibraryDriver(session, spec, rehearsal_speed=args.speed or 'Normal', declared_speeds=declared)
             # Invalidate the old complete record before any live action.
             if args.verb != 'visit':
@@ -1344,6 +1344,10 @@ def main(argv=None):
                 if args.verb == 'visit':
                     driver.loaded_defs = previous['saved'].get('defs')
                     out = R.visit(driver, spec, current, previous, args.scene, scene_fingerprints=fingerprints if previous.get('scene_fingerprints') else None)
+                    # a fast visit that reads a measured claim otherwise than speed 1 sets the scene's speed record aside (scene_speed.py)
+                    speed_notes = scene_speed.after_visit(ROOT, args.mod, out, {k: v for k, v in declared.items() if k in (out.get('scenes') or {})})
+                    if speed_notes:
+                        out['speed_record'] = speed_notes
                 elif args.verb == 'plant-fire':
                     R.prepare(driver, spec, None, current)
                     bay = M.layout(spec)[0]['rect']
