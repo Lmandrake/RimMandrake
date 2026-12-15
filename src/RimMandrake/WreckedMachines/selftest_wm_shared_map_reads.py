@@ -356,21 +356,23 @@ def checks(mod):
                         "exception": "System.TimeoutException: The operation did not finish within 60000 ms."}
             return {"success": True, "rows": [{"def": "Steel", "runsWith": args["runs"], "things": 1, "count": 10}]}
 
-    t = SlowTrader(most=7)
-    try:
-        rows, err = mod._sample(t, "trader", "Orbital_Exotic", runs=60), None
-    except Exception as exc:  # noqa: BLE001
-        rows, err = {}, exc
-    asked = [a["runs"] for tool, a in t.calls]
-    out.append(("sample_halves_on_timeout", err is None and rows.get("Steel", {}).get("runsWith") == 60
-                and max(asked[-3:]) <= 7, "error %r, calls %s, rows %s" % (err, asked, rows)))
+    for most in (7, 1):
+        t = SlowTrader(most=most)
+        try:
+            rows, err = mod._sample(t, "trader", "Orbital_Exotic", runs=60), None
+        except Exception as exc:  # noqa: BLE001
+            rows, err = {}, exc
+        asked = [a["runs"] for tool, a in t.calls]
+        out.append(("sample_halves_on_timeout", err is None and rows.get("Steel", {}).get("runsWith") == 60
+                    and max(asked[-3:]) <= most, "most %d, error %r, calls %s, rows %s" % (most, err, asked, rows)))
     t = SlowTrader(most=0)
     try:
         mod._sample(t, "trader", "Orbital_Exotic", runs=60)
         msg = "returned"
     except Exception as exc:  # noqa: BLE001
         msg = str(exc)
-    out.append(("sample_halves_on_timeout", msg.startswith("UNMEASURED") and len(t.calls) <= 6,
+    out.append(("sample_halves_on_timeout", msg.startswith("UNMEASURED") and 0 < len(t.calls) <= 6
+                and t.calls[-1][1]["runs"] == 1,
                 "a trader too slow for one run: %r after %d calls" % (msg[:160], len(t.calls))))
     return out
 
@@ -401,6 +403,8 @@ PLANTS = [
     ("one call asks every run", "        n = min(batch, left)", "        n = left"),
     ("a call past the window is not asked again in halves", '            if "did not finish within" in str(r) and n > 1:',
      "            if False:"),
+    ("a timeout gives up before trying one run", '            if "did not finish within" in str(r) and n > 1:',
+     '            if "did not finish within" in str(r) and n > 3:'),
     ("the calls' rows are not summed", "                have[k] += int(row.get(k) or 0)", "                have[k] = int(row.get(k) or 0)"),
 ]
 
