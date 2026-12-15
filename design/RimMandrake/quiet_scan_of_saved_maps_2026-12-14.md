@@ -130,9 +130,12 @@ humans of the FlowWorks pit and prison scenes) [guess ~65%].
   - DirectSun: `design/concepts/DirectSun/version/range_saves.json`, 1 range save, 0 interferers.
   - GimmeSomeSlack: `design/concepts/GimmeSomeSlack/version/range_saves.json`, 25 saves. The 4 saves with
     interferers are marked pending with the reason `interferer`; the next staging rebuilds them.
-- The sitting saves of ExplosiveKnockback, FlowWorks, Pyrelands, DirectSun and LeaningScrub are adopted
-  (`range_saves.py adopt`) when the staging run that wrote them lands its page
-  (`design/RimMandrake/*scene_sitting*_2026-12-14.md`), which lists each save with its scene. Until then those mods have no manifest entry, and `range_saves.py saves` lists them as NONE.
+  - ExplosiveKnockback: `design/concepts/ExplosiveKnockback/version/range_saves.json`, 44 sitting saves adopted at
+    5:11 PM PST with `range_saves.py adopt-sitting`. The 9 first-round saves are clean and stand. The 35
+    second-round saves are marked pending with the reason `interferer` (the dormant mechanoid cluster).
+- The sitting saves of FlowWorks, Pyrelands, DirectSun, LeaningScrub and Ignition are adopted with
+  `python3 src/RimMandrake/Utils/range_saves.py adopt-sitting <Mod> --game <Game> --why "<the staging run>"` when
+  the staging run that writes them has finished. At 5:10 PM PST those runs were still writing saves. Until then those mods have no manifest entry, and `range_saves.py saves` lists them as NONE.
 - Ignition's and LeaningScrub's range saves are not adopted, because no record shows that they passed a null run
   [measured 4:35 PM PST]: Ignition's rehearsal record on Archmagi
   (`D:\ClaudeWork\rimmandrake\scratch\scene_ranges\Ignition\rehearsal.json`, written 12-12 11:02 PM) reads UNRUN,
