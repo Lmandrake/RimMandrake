@@ -2132,10 +2132,16 @@ if Suite is not None:
     # game's clock shadows on DirectSun worlds", and "the game's shadows MUST obey the fixed sun too".
     # PASS reads: on each tile the game's shadow vector (_CastVect) lies within DRAWN_OFF_DEG of the grid's shadow
     # direction; every lee cell of the wall, the rock, the mast and the awning and every footprint cell of the tent is
-    # drawn (alpha > DRAWN_MIN) at the grid's shade (|alpha - shade| <= DRAWN_TOL); the cell up-sun of each caster and
-    # the cell where the clock put its stub are drawn as nothing; the parasol wearer's shade is drawn (parasolsDrawn > 0).
+    # drawn (alpha > DRAWN_MIN) and never darker than the grid's shade (alpha <= shade + DRAWN_TOL); the cell up-sun of
+    # each caster and the cell where the clock put its stub lie outside the drawn outline (alpha < DRAWN_OUTSIDE); the
+    # parasol wearer's shade is drawn (parasolsDrawn > 0).
     # FAIL reads: a vector off the grid's direction by more than DRAWN_OFF_DEG, a lee or tent cell drawn as nothing or
-    # at another shade than the grid's, a lit cell drawn dark, or no parasol shade drawn.
+    # darker than the grid's, a lit cell inside the outline, or no parasol shade drawn.
+    # RIMMANDRAKE_DIRECT_SUN_THE_DRAWN_REAL_SHADE_IS_STAIR_STEPPED: the drawing is each caster's swept footprint with a
+    # soft edge, so a cell whose centre lies near the outline draws lighter than the grid's shade there; that the inside
+    # of a shade equals the grid within DRAWN_TOL, and that the outline is straight, is decided offline (Program.cs
+    # drawn_shade_covers_the_cells_the_grid_shades, drawn_shade_edges_are_straight_and_cover_the_footprint), and the
+    # picture by the captures and a fresh judge.
     # Foils: "Draw the real shade" off gives the base game's clock vector back and draws no lee while the grid still
     # shades; "Shadows fall one way" off (the grid casts along no sun, the state of a world whose sun turns) draws no
     # real shade and leaves the clock vector alone.
@@ -2143,8 +2149,9 @@ if Suite is not None:
     DRAWN_OFF_DEG = 1.0     # the vector is the grid's own direction (offline: drawn_shade_vector_points_where_the_grid_casts
                             # reads it within 0.01 deg); 1 deg is far below any angle a player could see
     DRAWN_MIN = 0.05        # the band scene's own drawn threshold (scene_mountain_band_drawn)
-    DRAWN_TOL = 0.05        # the drawn layer stamps the grid's value at each cell centre (offline: exact); 0.05 covers a
-                            # moving-shade or parasol cell that the grid holds and the solids' layer does not
+    LOOK_GROUND = 30        # cells of one ground round the site: wider than the capture's half (40 cells at 28 px a cell)
+    DRAWN_TOL = 0.05        # the inside of a drawn shade reads the grid's value within 0.05 (offline); a soft edge is lighter
+    DRAWN_OUTSIDE = 0.5     # half the darkest caster's shade: where the soft edge crosses the outline (offline)
 
     def vector_report(s):
         """RM_ShadeOverlay.ShadowVectorReport(current) -> dict."""
@@ -2189,7 +2196,13 @@ if Suite is not None:
                 looked(A.hold_sky_clear, s, "drawn_" + tag)
                 e, sdir = assert_fixed_sun(s, band)
                 mi = call(s, "jawa/map_info")
-                cx, cz = site(s, (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE))
+                size = (mi.get("sizeX") or MAP_SIZE, mi.get("sizeZ") or MAP_SIZE)
+                cx, cz = site(s, size)
+                # one ground under the whole capture: find_site lays a square of soil on the desert's sand, and its edge
+                # stood in the picture as a large dark square round the casters (his look of 2026-12-15)
+                gx0, gz0 = max(0, cx - LOOK_GROUND), max(0, cz - LOOK_GROUND)
+                call(s, "jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % (
+                    gx0, gz0, min(size[0], cx + LOOK_GROUND + 1) - gx0, min(size[1], cz + LOOK_GROUND + 1) - gz0))
                 side = (0, 1) if abs(sdir[0]) >= abs(sdir[1]) else (1, 0)
                 pos = {"wall": (cx - 6 * side[0], cz - 6 * side[1]), "rock": (cx - 2 * side[0], cz - 2 * side[1]),
                        "mast": (cx + 2 * side[0], cz + 2 * side[1]), "awning": (cx + 6 * side[0], cz + 6 * side[1])}
@@ -2231,9 +2244,9 @@ if Suite is not None:
                 dc = drawn_cells(s, [p for p, _ in want] + up_cells + stub_cells)
                 crep = crown_report(s)
                 bad = [(p, round(v, 3), round(dc.get(p, 0.0), 3)) for p, v in want
-                       if v > 0 and (dc.get(p, 0.0) <= DRAWN_MIN or abs(dc.get(p, 0.0) - v) > DRAWN_TOL)]
+                       if v > 0 and (dc.get(p, 0.0) <= DRAWN_MIN or dc.get(p, 0.0) > v + DRAWN_TOL)]
                 lit_drawn = [(p, round(dc.get(p, 0.0), 3)) for p in up_cells + stub_cells
-                             if not ((trows.get(p) or {}).get("shade") or 0) and dc.get(p, 0.0) > DRAWN_MIN]
+                             if not ((trows.get(p) or {}).get("shade") or 0) and dc.get(p, 0.0) >= DRAWN_OUTSIDE]
                 parasols = int(float(crep.get("parasolsDrawn", "0")))
                 t._record("%s E %.1f vector off %.2f deg (clock off %.0f deg) realShade %s; lees %s; tent %d cells; "
                           "unmatched %s; lit drawn %s; parasols %d; report %s" % (

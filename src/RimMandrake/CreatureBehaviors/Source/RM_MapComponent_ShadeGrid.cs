@@ -111,9 +111,14 @@ namespace RimMandrake.CreatureBehaviors
 		private float[] mountainHeights;
 		private bool[] mountainMass;
 		private float[] castNoCrowns;
-		// RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR: the solids' cast alone (walls, rock, buildings, trunk
-		// strips), before the mountain band and the crowns join it; the drawn layer shows it (RM_ShadeOverlayDrawers).
-		private float[] solidLee;
+		// RIMMANDRAKE_DIRECT_SUN_THE_DRAWN_REAL_SHADE_IS_STAIR_STEPPED: every cast of the last recompute as its caster
+		// (the cell, the cast's length and depth), so the drawn layer draws each caster's own swept footprint
+		// (RM_SunHeatMath.StampSweptShade) where the grid sampled the same shape at cell centres (CastInto). Solids:
+		// walls, rock, buildings, trunk strips; gear: a standing lee's cells, and each tent's footprint.
+		private readonly List<RM_DrawnCaster> drawnSolids = new List<RM_DrawnCaster>();
+		private readonly List<RM_DrawnCaster> workDrawnSolids = new List<RM_DrawnCaster>();
+		private readonly List<RM_DrawnCaster> drawnGearLee = new List<RM_DrawnCaster>();
+		private readonly List<RM_DrawnRect> drawnGearRects = new List<RM_DrawnRect>();
 		private readonly List<RM_ParasolWearer> parasolWearers = new List<RM_ParasolWearer>();
 		private bool mountainRoofChanged = true;
 		private int mountainBandCells;
@@ -549,11 +554,15 @@ namespace RimMandrake.CreatureBehaviors
 		/// no sun direction.</summary>
 		public float SunLengthPerHeight => directional ? sunLengthPerHeight : 0f;
 
-		/// <summary>The solids' cast alone (no band, no crowns), the gear cover (tents, standing lees) and the roof
-		/// layer, from the last recompute; null before the first. Read by the drawn layer only.</summary>
-		public float[] SolidLee => solidLee;
-		public float[] GearShadeLayer => gearShade;
+		/// <summary>The casts of the last recompute as casters, read by the drawn layer only: the solids (walls, rock,
+		/// buildings, trunk strips), the standing lees' cells, the tents' footprints; and the roof layer (a roofed
+		/// cell draws no shade), null before the first recompute. The drawn layer draws along SunShadowDirection with
+		/// the tip CastTipShade.</summary>
+		public List<RM_DrawnCaster> DrawnSolids => drawnSolids;
+		public List<RM_DrawnCaster> DrawnGearLee => drawnGearLee;
+		public List<RM_DrawnRect> DrawnGearRects => drawnGearRects;
 		public float[] RoofShadeLayer => roofShade;
+		public float CastTipShade => ShadowTipShade;
 
 		/// <summary>The parasol wearers of the last parasol refresh (every ParasolRefreshTicks), with their cover and
 		/// the position and adjacent factor used to stamp the neighbouring cell.</summary>
@@ -1021,6 +1030,7 @@ namespace RimMandrake.CreatureBehaviors
 			}
 			workCanopyTrees.Clear();
 			workRenderedCrowns.Clear();
+			workDrawnSolids.Clear();
 			ResolveSun();
 			lastHazeFactor = RM_ShadeHaze.ShadowLengthFactor(map);
 			if (directional)
@@ -1050,6 +1060,7 @@ namespace RimMandrake.CreatureBehaviors
 						float len = RM_SunHeatMath.ShadowLength(h, sunLengthPerHeight, MaxCastCells);
 						RM_SunHeatMath.CastInto(workCastShade, width, height, cell.x, cell.z,
 							sunShadowDir.x, sunShadowDir.y, len, ShadowTipShade);
+						workDrawnSolids.Add(new RM_DrawnCaster(cell.x, cell.z, len, 1f));
 					}
 				}
 				else if (roof == null)
@@ -1088,6 +1099,9 @@ namespace RimMandrake.CreatureBehaviors
 			renderedCrowns.Clear();
 			renderedCrowns.AddRange(workRenderedCrowns);
 			workRenderedCrowns.Clear();
+			drawnSolids.Clear();
+			drawnSolids.AddRange(workDrawnSolids);
+			workDrawnSolids.Clear();
 			// A slice may have scanned a tree before it despawned. Keep the pending request's deadline.
 			if (!plantRecomputeRequested)
 			{
@@ -1122,6 +1136,7 @@ namespace RimMandrake.CreatureBehaviors
 			}
 			canopyTrees.Clear();
 			renderedCrowns.Clear();
+			drawnSolids.Clear();
 			ResolveSun();
 			lastHazeFactor = RM_ShadeHaze.ShadowLengthFactor(map);
 			if (directional)
@@ -1143,6 +1158,7 @@ namespace RimMandrake.CreatureBehaviors
 						float len = RM_SunHeatMath.ShadowLength(h, sunLengthPerHeight, MaxCastCells);
 						RM_SunHeatMath.CastInto(castShade, width, height, cell.x, cell.z,
 							sunShadowDir.x, sunShadowDir.y, len, ShadowTipShade);
+						drawnSolids.Add(new RM_DrawnCaster(cell.x, cell.z, len, 1f));
 					}
 				}
 				else if (roof == null)
@@ -1161,11 +1177,6 @@ namespace RimMandrake.CreatureBehaviors
 		{
 			// The mountain's band joins the cast layer by max (R_mountain_layer), before the crowns, so castNoCrowns holds
 			// every cast shade but the crowns'.
-			if (solidLee == null || solidLee.Length != n)
-			{
-				solidLee = new float[n];
-			}
-			System.Array.Copy(castShade, solidLee, n);
 			RebuildMountainBand(width, height);
 			if (castNoCrowns == null || castNoCrowns.Length != n)
 			{
@@ -1292,6 +1303,8 @@ namespace RimMandrake.CreatureBehaviors
 		private void BuildGearLayer()
 		{
 			System.Array.Clear(gearShade, 0, gearShade.Length);
+			drawnGearLee.Clear();
+			drawnGearRects.Clear();
 			if (gearLeeShade == null || gearLeeShade.Length != gearShade.Length)
 			{
 				gearLeeShade = new float[gearShade.Length];
@@ -1324,6 +1337,7 @@ namespace RimMandrake.CreatureBehaviors
 				if (p.mode == RM_ShadeGearMode.footprint)
 				{
 					RM_SunHeatMath.FillRect(gearShade, width, height, r.minX, r.minZ, r.maxX, r.maxZ, depth);
+					drawnGearRects.Add(new RM_DrawnRect(r.minX, r.minZ, r.maxX, r.maxZ, depth));
 					continue;
 				}
 				// lee: along the sun when there is one, else away from the
@@ -1348,6 +1362,7 @@ namespace RimMandrake.CreatureBehaviors
 				foreach (IntVec3 c in r)
 				{
 					RM_SunHeatMath.CastInto(gearLeeShade, width, height, c.x, c.z, dx, dz, len, ShadowTipShade, depth);
+					drawnGearLee.Add(new RM_DrawnCaster(c.x, c.z, len, depth));
 				}
 			}
 			for (int i = 0; i < gearShade.Length; i++)

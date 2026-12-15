@@ -151,12 +151,13 @@ namespace RimMandrake.CreatureBehaviors
 
         /// <summary>
         /// Casts one caster's shadow into a row-major grid (index = z * width
-        /// + x, the same layout as CellIndices), marching from the caster
-        /// along (dirX, dirZ) — the way shadows fall, away from the sun — for
-        /// `length` cells. Full shade (1) along the body of the shadow, easing
-        /// to tipShade at the far end. Keeps the max of what is already
-        /// there, so overlapping shadows never lighten each other. The caster
-        /// cell itself is not written (a rock is not standing room).
+        /// + x, the same layout as CellIndices): the caster cell's square
+        /// swept along (dirX, dirZ) — the way shadows fall, away from the sun —
+        /// for `length` cells (SweptEntry). Full shade (1) along the body of
+        /// the shadow, easing to tipShade at the far end (CastTaper). Keeps the
+        /// max of what is already there, so overlapping shadows never lighten
+        /// each other. The caster cell itself is not written (a rock is not
+        /// standing room). The drawn shade is the same shape (StampSweptShade).
         /// </summary>
         public static void CastInto(float[] grid, int width, int height, int cx, int cz,
             float dirX, float dirZ, float length, float tipShade)
@@ -269,37 +270,211 @@ namespace RimMandrake.CreatureBehaviors
             dirX /= norm;
             dirZ /= norm;
             float d = Clamp01(depth);
-            int steps = (int)Math.Ceiling(length * 2f);
-            int lastIdx = -1;
-            for (int s = 1; s <= steps; s++)
+            // RIMMANDRAKE_DIRECT_SUN_THE_DRAWN_REAL_SHADE_IS_STAIR_STEPPED: the cells whose centre lies in the swept square,
+            // row by row. The half-step ray this replaces kept one whole cell per step, a staircase the drawer then drew;
+            // a cell lies in the swept square exactly when that ray, taken continuously, crosses the cell's open square
+            // before `length` (on an axis the two agree cell for cell). Each row's span comes from the z test alone.
+            int zLo = (int)Math.Floor(Math.Min(0f, dirZ * length) - 0.5f);
+            int zHi = (int)Math.Ceiling(Math.Max(0f, dirZ * length) + 0.5f);
+            for (int kz = zLo; kz <= zHi; kz++)
             {
-                float t = Math.Min(s * 0.5f, length);
-                // Round the OFFSET from the caster, halves away from zero: the lee is the same at every column and
-                // row and in every direction. Rounding the absolute cell (Math.Round, halves to even) made the first
-                // half step fall back on an even caster's own cell, so a wall at an even column threw a shorter lee,
-                // and none at all from E 54 to E 70 (blind look LOOK-DirectSun-blind_round-1).
-                int x = cx + (int)Math.Round(dirX * t, MidpointRounding.AwayFromZero);
-                int z = cz + (int)Math.Round(dirZ * t, MidpointRounding.AwayFromZero);
-                if (x < 0 || z < 0 || x >= width || z >= height)
-                {
-                    return;
-                }
-                if (x == cx && z == cz)
+                int z = cz + kz;
+                if (z < 0 || z >= height)
                 {
                     continue;
                 }
-                int idx = z * width + x;
-                if (idx == lastIdx)
+                float tA = 0f, tB = length;
+                if (Math.Abs(dirZ) >= 1e-6f)
+                {
+                    float a = (kz - 0.5f) / dirZ, b = (kz + 0.5f) / dirZ;
+                    if (a > b) { float s = a; a = b; b = s; }
+                    tA = Math.Max(tA, a);
+                    tB = Math.Min(tB, b);
+                    if (tA > tB)
+                    {
+                        continue;
+                    }
+                }
+                else if (kz != 0)
                 {
                     continue;
                 }
-                lastIdx = idx;
-                float frac = t / length;
-                float v = frac <= 0.75f ? 1f : 1f - (1f - tipShade) * ((frac - 0.75f) / 0.25f);
-                v = Clamp01(v) * d;
-                if (v > grid[idx])
+                int xLo = (int)Math.Floor(Math.Min(tA * dirX, tB * dirX) - 0.5f);
+                int xHi = (int)Math.Ceiling(Math.Max(tA * dirX, tB * dirX) + 0.5f);
+                for (int kx = xLo; kx <= xHi; kx++)
                 {
-                    grid[idx] = v;
+                    int x = cx + kx;
+                    if (x < 0 || x >= width || (kx == 0 && kz == 0))
+                    {
+                        continue;
+                    }
+                    if (!SweptEntry(kx, kz, dirX, dirZ, length, out float t))
+                    {
+                        continue;
+                    }
+                    float v = CastTaper(t / length, tipShade) * d;
+                    int idx = z * width + x;
+                    if (v > grid[idx])
+                    {
+                        grid[idx] = v;
+                    }
+                }
+            }
+        }
+
+        /// <summary>The shade along a cast at `frac` (0 at the caster, 1 at the tip) of its length: full to 0.75, then
+        /// easing to tipShade at the tip.</summary>
+        public static float CastTaper(float frac, float tipShade)
+        {
+            return Clamp01(frac <= 0.75f ? 1f : 1f - (1f - tipShade) * ((frac - 0.75f) / 0.25f));
+        }
+
+        /// <summary>RIMMANDRAKE_DIRECT_SUN_THE_DRAWN_REAL_SHADE_IS_STAIR_STEPPED: the one geometry of a cast shadow. A
+        /// caster's unit square swept along unit (dirX, dirZ) for `length` covers the point (qx, qz) (in cells from the
+        /// caster's centre) when the ray t·dir, t >= 0, crosses the point's own unit square, open, and enters it by
+        /// `length`. t: the entry, which sets the shade (CastTaper of t / length). The grid samples it at cell centres
+        /// (CastInto), the drawer at every texel (StampSweptShade).</summary>
+        public static bool SweptEntry(float qx, float qz, float dirX, float dirZ, float length, out float t)
+        {
+            float lo = 0f, hi = float.PositiveInfinity;
+            if (!SlabOf(qx, dirX, ref lo, ref hi) || !SlabOf(qz, dirZ, ref lo, ref hi))
+            {
+                t = 0f;
+                return false;
+            }
+            t = lo;
+            return hi - lo > 1e-5f && lo <= length + 1e-5f;
+        }
+
+        private static bool SlabOf(float q, float d, ref float lo, ref float hi)
+        {
+            if (Math.Abs(d) < 1e-6f)
+            {
+                return Math.Abs(q) < 0.5f;
+            }
+            float a = (q - 0.5f) / d, b = (q + 0.5f) / d;
+            if (a > b) { float s = a; a = b; b = s; }
+            if (a > lo) { lo = a; }
+            if (b < hi) { hi = b; }
+            return true;
+        }
+
+        /// <summary>Texels a cell in the drawn shade layer (RM_ShadeOverlayDrawers). Odd, so a cell's centre texel is
+        /// centred on the cell's centre. At 3 the outline of a slanted shade stood 0.36 cells off the true edge at
+        /// worst, near a staircase's 0.6 (design/concepts/DirectSun/version/evidence/drawn_shade_smooth.py); at 5,
+        /// 0.22.</summary>
+        public const int DrawnTexelsPerCell = 5;
+
+        /// <summary>One caster cell's drawn shade: the swept square of SweptEntry evaluated at the centre of every texel
+        /// it reaches, at the cast's shade × depth, kept by max into `hard` (texW × texH, row-major, tpc texels a cell).
+        /// The caster's own square is drawn too (it lies under the caster). -> texels written.</summary>
+        public static int StampSweptShade(float[] hard, int texW, int texH, int tpc, int cx, int cz,
+            float dirX, float dirZ, float length, float tipShade, float depth)
+        {
+            if (hard == null || tpc <= 0 || depth <= 0f || length <= 0f)
+            {
+                return 0;
+            }
+            float norm = (float)Math.Sqrt(dirX * dirX + dirZ * dirZ);
+            if (norm < 1e-4f)
+            {
+                return 0;
+            }
+            dirX /= norm;
+            dirZ /= norm;
+            float d = Clamp01(depth);
+            float ox = cx + 0.5f, oz = cz + 0.5f;
+            int tx0 = Math.Max(0, (int)Math.Floor((ox + Math.Min(0f, length * dirX) - 0.5f) * tpc));
+            int tx1 = Math.Min(texW - 1, (int)Math.Ceiling((ox + Math.Max(0f, length * dirX) + 0.5f) * tpc));
+            int tz0 = Math.Max(0, (int)Math.Floor((oz + Math.Min(0f, length * dirZ) - 0.5f) * tpc));
+            int tz1 = Math.Min(texH - 1, (int)Math.Ceiling((oz + Math.Max(0f, length * dirZ) + 0.5f) * tpc));
+            float inv = 1f / tpc;
+            int n = 0;
+            for (int tz = tz0; tz <= tz1; tz++)
+            {
+                float qz = (tz + 0.5f) * inv - oz;
+                int row = tz * texW;
+                for (int tx = tx0; tx <= tx1; tx++)
+                {
+                    float qx = (tx + 0.5f) * inv - ox;
+                    if (!SweptEntry(qx, qz, dirX, dirZ, length, out float t))
+                    {
+                        continue;
+                    }
+                    float v = CastTaper(t / length, tipShade) * d;
+                    if (v > hard[row + tx])
+                    {
+                        hard[row + tx] = v;
+                    }
+                    n++;
+                }
+            }
+            return n;
+        }
+
+        /// <summary>A footprint's drawn shade (a tent): every texel of cells minX..maxX × minZ..maxZ at depth, by max.</summary>
+        public static void StampRectShade(float[] hard, int texW, int texH, int tpc, int minX, int minZ, int maxX, int maxZ,
+            float depth)
+        {
+            if (hard == null || tpc <= 0 || depth <= 0f)
+            {
+                return;
+            }
+            float d = Clamp01(depth);
+            int tz1 = Math.Min(texH - 1, (maxZ + 1) * tpc - 1), tx1 = Math.Min(texW - 1, (maxX + 1) * tpc - 1);
+            for (int tz = Math.Max(0, minZ * tpc); tz <= tz1; tz++)
+            {
+                int row = tz * texW;
+                for (int tx = Math.Max(0, minX * tpc); tx <= tx1; tx++)
+                {
+                    if (d > hard[row + tx])
+                    {
+                        hard[row + tx] = d;
+                    }
+                }
+            }
+        }
+
+        /// <summary>The soft edge of the drawn shade: `passes` passes of a [1, 2, 1] / 4 blur along rows, then columns,
+        /// in place, over texels tx0..tx1 × tz0..tz1 (clamped; edge texels repeat). Two passes at 5 texels a cell soften
+        /// an edge over about 0.4 of a cell, as the game's own shadows are soft; a shade's inside keeps its value.</summary>
+        public static void SoftenShade(float[] a, int texW, int texH, int tx0, int tz0, int tx1, int tz1, int passes)
+        {
+            if (a == null)
+            {
+                return;
+            }
+            tx0 = Math.Max(0, tx0); tz0 = Math.Max(0, tz0);
+            tx1 = Math.Min(texW - 1, tx1); tz1 = Math.Min(texH - 1, tz1);
+            if (tx0 > tx1 || tz0 > tz1)
+            {
+                return;
+            }
+            for (int p = 0; p < passes; p++)
+            {
+                for (int tz = tz0; tz <= tz1; tz++)
+                {
+                    int row = tz * texW;
+                    float prev = a[row + tx0];
+                    for (int tx = tx0; tx <= tx1; tx++)
+                    {
+                        float cur = a[row + tx];
+                        float next = tx < tx1 ? a[row + tx + 1] : cur;
+                        a[row + tx] = (prev + 2f * cur + next) * 0.25f;
+                        prev = cur;
+                    }
+                }
+                for (int tx = tx0; tx <= tx1; tx++)
+                {
+                    float prev = a[tz0 * texW + tx];
+                    for (int tz = tz0; tz <= tz1; tz++)
+                    {
+                        int i = tz * texW + tx;
+                        float cur = a[i];
+                        float next = tz < tz1 ? a[i + texW] : cur;
+                        a[i] = (prev + 2f * cur + next) * 0.25f;
+                        prev = cur;
+                    }
                 }
             }
         }
@@ -663,31 +838,135 @@ namespace RimMandrake.CreatureBehaviors
             return true;
         }
 
-        /// <summary>The per-cell shade the drawn layer shows for solids and shade gear: the larger of the solids' lee
-        /// (`solidLee`, the cast of walls, rock, buildings and trunks) and the gear cover (`gear`, tent footprints and
-        /// standing lees), written into `into`. A roofed cell (`roof` &gt; 0) is drawn as nothing: under a roof the
-        /// whole cell is shade by the roof, and a lee drawn on a room's floor would be a shadow of a sun that does not
-        /// reach it. Returns the cells with shade drawn. Any null array: 0, and `into` untouched.</summary>
-        public static int DrawnLeeCells(float[] solidLee, float[] gear, float[] roof, float[] into)
+        /// <summary>Blur passes of the drawn shade's soft edge (SoftenShade).</summary>
+        public const int DrawnSoftenPasses = 2;
+
+        /// <summary>RIMMANDRAKE_DIRECT_SUN_THE_DRAWN_REAL_SHADE_IS_STAIR_STEPPED: the drawn real shade of solids and shade
+        /// gear into `hard` (texW × texH, tpc texels a cell, cleared first): each caster's own footprint swept along
+        /// (dirX, dirZ) (StampSweptShade, the shape CastInto samples at cell centres), each tent's footprint
+        /// (StampRectShade), merged by max (one even darkness where two shades overlap), softened (SoftenShade) and
+        /// cleared on roofed cells (`roof` &gt; 0: under a roof the whole cell is shade by the roof, and a lee drawn on a
+        /// room's floor would be a shadow of a sun that does not reach it). A solid whose eight neighbours are solids of
+        /// the same cast length is not stamped: its shadow off the block is inside its neighbours' (a mountain's rock
+        /// draws only its edge). `lengths`: scratch of width × height. -> casters stamped; the texel box written in
+        /// tx0..tz1 (tx0 &gt; tx1 when none).</summary>
+        public static int StampDrawnShade(float[] hard, int texW, int texH, int tpc, int width, int height,
+            RM_DrawnCaster[] solids, RM_DrawnCaster[] gearLee, RM_DrawnRect[] rects, float dirX, float dirZ, float tipShade, float[] roof,
+            float[] lengths, out int tx0, out int tz0, out int tx1, out int tz1)
         {
-            if (solidLee == null || gear == null || roof == null || into == null)
+            tx0 = tz0 = int.MaxValue;
+            tx1 = tz1 = int.MinValue;
+            if (hard == null || lengths == null || tpc <= 0 || width <= 0 || height <= 0
+                || texW < width * tpc || texH < height * tpc || lengths.Length < width * height)
             {
                 return 0;
             }
-            int n = Math.Min(Math.Min(solidLee.Length, gear.Length), Math.Min(roof.Length, into.Length));
-            int cells = 0;
-            for (int i = 0; i < n; i++)
+            Array.Clear(hard, 0, hard.Length);
+            Array.Clear(lengths, 0, width * height);
+            int drawn = 0;
+            if (solids != null)
             {
-                float v = solidLee[i] > gear[i] ? solidLee[i] : gear[i];
-                if (roof[i] > 0f || v <= 0f)
+                for (int k = 0; k < solids.Length; k++)
                 {
-                    into[i] = 0f;
-                    continue;
+                    RM_DrawnCaster c = solids[k];
+                    if (c.x >= 0 && c.z >= 0 && c.x < width && c.z < height && c.length > lengths[c.z * width + c.x])
+                    {
+                        lengths[c.z * width + c.x] = c.length;
+                    }
                 }
-                into[i] = Clamp01(v);
-                cells++;
+                for (int k = 0; k < solids.Length; k++)
+                {
+                    RM_DrawnCaster c = solids[k];
+                    if (InsideBlock(lengths, width, height, c.x, c.z, c.length))
+                    {
+                        continue;
+                    }
+                    if (StampSweptShade(hard, texW, texH, tpc, c.x, c.z, dirX, dirZ, c.length, tipShade, c.depth) > 0)
+                    {
+                        Grow(c, dirX, dirZ, tpc, ref tx0, ref tz0, ref tx1, ref tz1);
+                        drawn++;
+                    }
+                }
             }
-            return cells;
+            if (gearLee != null)
+            {
+                for (int k = 0; k < gearLee.Length; k++)
+                {
+                    RM_DrawnCaster c = gearLee[k];
+                    if (StampSweptShade(hard, texW, texH, tpc, c.x, c.z, dirX, dirZ, c.length, tipShade, c.depth) > 0)
+                    {
+                        Grow(c, dirX, dirZ, tpc, ref tx0, ref tz0, ref tx1, ref tz1);
+                        drawn++;
+                    }
+                }
+            }
+            if (rects != null)
+            {
+                for (int k = 0; k < rects.Length; k++)
+                {
+                    RM_DrawnRect r = rects[k];
+                    if (r.depth <= 0f)
+                    {
+                        continue;
+                    }
+                    StampRectShade(hard, texW, texH, tpc, r.minX, r.minZ, r.maxX, r.maxZ, r.depth);
+                    tx0 = Math.Min(tx0, r.minX * tpc); tz0 = Math.Min(tz0, r.minZ * tpc);
+                    tx1 = Math.Max(tx1, (r.maxX + 1) * tpc - 1); tz1 = Math.Max(tz1, (r.maxZ + 1) * tpc - 1);
+                    drawn++;
+                }
+            }
+            if (drawn == 0)
+            {
+                return 0;
+            }
+            // The blur spreads one texel a pass each way.
+            tx0 = Math.Max(0, tx0 - DrawnSoftenPasses); tz0 = Math.Max(0, tz0 - DrawnSoftenPasses);
+            tx1 = Math.Min(texW - 1, tx1 + DrawnSoftenPasses); tz1 = Math.Min(texH - 1, tz1 + DrawnSoftenPasses);
+            SoftenShade(hard, texW, texH, tx0, tz0, tx1, tz1, DrawnSoftenPasses);
+            if (roof != null && roof.Length >= width * height)
+            {
+                for (int z = tz0 / tpc; z <= tz1 / tpc && z < height; z++)
+                {
+                    for (int x = tx0 / tpc; x <= tx1 / tpc && x < width; x++)
+                    {
+                        if (roof[z * width + x] <= 0f)
+                        {
+                            continue;
+                        }
+                        for (int tz = z * tpc; tz < (z + 1) * tpc; tz++)
+                        {
+                            Array.Clear(hard, tz * texW + x * tpc, tpc);
+                        }
+                    }
+                }
+            }
+            return drawn;
+        }
+
+        private static bool InsideBlock(float[] lengths, int width, int height, int x, int z, float length)
+        {
+            for (int dz = -1; dz <= 1; dz++)
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    int nx = x + dx, nz = z + dz;
+                    if (nx < 0 || nz < 0 || nx >= width || nz >= height || lengths[nz * width + nx] != length)
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+        private static void Grow(RM_DrawnCaster c, float dirX, float dirZ, int tpc, ref int tx0, ref int tz0, ref int tx1, ref int tz1)
+        {
+            float norm = (float)Math.Sqrt(dirX * dirX + dirZ * dirZ);
+            float ex = dirX / norm * c.length, ez = dirZ / norm * c.length;
+            tx0 = Math.Min(tx0, (int)Math.Floor((c.x + Math.Min(0f, ex)) * tpc) - 1);
+            tz0 = Math.Min(tz0, (int)Math.Floor((c.z + Math.Min(0f, ez)) * tpc) - 1);
+            tx1 = Math.Max(tx1, (int)Math.Ceiling((c.x + 1f + Math.Max(0f, ex)) * tpc) + 1);
+            tz1 = Math.Max(tz1, (int)Math.Ceiling((c.z + 1f + Math.Max(0f, ez)) * tpc) + 1);
         }
 
         /// <summary>The two soft discs a parasol's shade is drawn as, in cells from the wearer's drawn position: the
@@ -739,6 +1018,43 @@ namespace RimMandrake.CreatureBehaviors
         public static float Height(float drawnSize, float heightFactor)
         {
             return heightFactor * drawnSize;
+        }
+    }
+
+    /// <summary>One caster cell of a cast (RM_MapComponent_ShadeGrid, read by the drawn layer): the cell, the cast's
+    /// length in cells, and its depth (1 for a solid, the gear's depth for a standing lee).</summary>
+    public struct RM_DrawnCaster
+    {
+        public readonly int x;
+        public readonly int z;
+        public readonly float length;
+        public readonly float depth;
+
+        public RM_DrawnCaster(int x, int z, float length, float depth)
+        {
+            this.x = x;
+            this.z = z;
+            this.length = length;
+            this.depth = depth;
+        }
+    }
+
+    /// <summary>One shade footprint (a tent): cells minX..maxX × minZ..maxZ at depth.</summary>
+    public struct RM_DrawnRect
+    {
+        public readonly int minX;
+        public readonly int minZ;
+        public readonly int maxX;
+        public readonly int maxZ;
+        public readonly float depth;
+
+        public RM_DrawnRect(int minX, int minZ, int maxX, int maxZ, float depth)
+        {
+            this.minX = minX;
+            this.minZ = minZ;
+            this.maxX = maxX;
+            this.maxZ = maxZ;
+            this.depth = depth;
         }
     }
 }

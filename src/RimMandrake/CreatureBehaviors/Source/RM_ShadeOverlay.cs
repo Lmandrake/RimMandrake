@@ -155,7 +155,8 @@ namespace RimMandrake.CreatureBehaviors
         // as one quad, rebuilt on GridVersion like the tint. The first try drew one alpha-blended quad per crown; in a
         // forest the overlaps stacked to near black (2026-11-27, ArchSmall, 138 greatboles).
         private const float CrownShadowAlpha = 0.42f;
-        private const int TexelsPerCell = 3;
+        // Five texels a cell (RM_SunHeatMath.DrawnTexelsPerCell): the drawn real shade's slanted edges stay straight.
+        private const int TexelsPerCell = RM_SunHeatMath.DrawnTexelsPerCell;
         private Texture2D shadowLayer;
         private float[] shadowAlpha;
         private Color32[] shadowPixels;
@@ -168,7 +169,10 @@ namespace RimMandrake.CreatureBehaviors
         private int bandCellsDrawnLastFrame;
         // RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR: the solids' lee and the gear cover join the same
         // layer by max (one kind of shadow), and each parasol wearer's shade is drawn at the wearer every frame.
-        private float[] leeCells;
+        // RIMMANDRAKE_DIRECT_SUN_THE_DRAWN_REAL_SHADE_IS_STAIR_STEPPED: drawn from each caster's swept footprint into
+        // leeLayer (texels), never from the grid's cells; leeLengths is the per-cell scratch of StampDrawnShade.
+        private float[] leeLayer;
+        private float[] leeLengths;
         private int leeCellsBuilt;
         private int leeCellsDrawnLastFrame;
         private int parasolsDrawnLastFrame;
@@ -384,21 +388,37 @@ namespace RimMandrake.CreatureBehaviors
                 bandCells = RM_MountainShade.StampBandShadow(shadowAlpha, tw, th, TexelsPerCell,
                     grid.MountainBand, map.Size.x, map.Size.z);
             }
-            // RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR: the lee of every solid and the cover of every
-            // tent and standing lee, cell by cell from the grid (RM_SunHeatMath.DrawnLeeCells), by the same bilinear
-            // stamp as the band: at each cell's centre the drawing equals the grid's shade there.
+            // RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR: the lee of every solid and standing lee and the
+            // cover of every tent. RIMMANDRAKE_DIRECT_SUN_THE_DRAWN_REAL_SHADE_IS_STAIR_STEPPED: each caster's own
+            // footprint swept along the sun (RM_SunHeatMath.StampDrawnShade), the shape the grid samples at cell centres
+            // (CastInto); stamping the grid's cells drew a staircase of whole cells (his look of 2026-12-15).
             int leeCellCount = 0;
             if (realOn)
             {
                 int n = map.Size.x * map.Size.z;
-                if (leeCells == null || leeCells.Length != n)
+                if (leeLayer == null || leeLayer.Length != shadowAlpha.Length)
                 {
-                    leeCells = new float[n];
+                    leeLayer = new float[shadowAlpha.Length];
                 }
-                leeCellCount = RM_SunHeatMath.DrawnLeeCells(grid.SolidLee, grid.GearShadeLayer, grid.RoofShadeLayer, leeCells);
-                if (leeCellCount > 0)
+                if (leeLengths == null || leeLengths.Length != n)
                 {
-                    RM_MountainShade.StampBandShadow(shadowAlpha, tw, th, TexelsPerCell, leeCells, map.Size.x, map.Size.z);
+                    leeLengths = new float[n];
+                }
+                Vector2 dir = grid.SunShadowDirection;
+                leeCellCount = RM_SunHeatMath.StampDrawnShade(leeLayer, tw, th, TexelsPerCell, map.Size.x, map.Size.z,
+                    grid.DrawnSolids.ToArray(), grid.DrawnGearLee.ToArray(), grid.DrawnGearRects.ToArray(), dir.x, dir.y, grid.CastTipShade,
+                    grid.RoofShadeLayer, leeLengths, out int lx0, out int lz0, out int lx1, out int lz1);
+                for (int tz = lz0; tz <= lz1; tz++)
+                {
+                    int row = tz * tw;
+                    for (int tx = lx0; tx <= lx1; tx++)
+                    {
+                        float v = leeLayer[row + tx];
+                        if (v > shadowAlpha[row + tx])
+                        {
+                            shadowAlpha[row + tx] = v;
+                        }
+                    }
                 }
             }
             // An empty layer is uploaded too, so a forest or mountain band that is gone leaves no stale shadow.

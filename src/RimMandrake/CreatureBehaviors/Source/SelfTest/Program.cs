@@ -2008,13 +2008,20 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     + RM_SunHeatMath.PinnedShadowMinLength + ", " + RM_SunHeatMath.PinnedShadowMaxLength + "]");
             });
 
-            Case("drawn_shade_lee_equals_the_grid_at_every_cell_centre", () =>
+            Case("drawn_shade_covers_the_cells_the_grid_shades", () =>
             {
-                // A wall, a mast's lee (gear, depth 0.8), a 3x3 tent footprint and a roofed cell in a wall's lee, at every
-                // E and every 15 degrees of bearing: the drawn alpha at each cell's centre equals the grid's shade there
-                // (the larger of the solids' lee and the gear), roofed cells and lit cells draw 0.
-                const int W = 26, H = 26, tpc = 3;
-                int suns = 0, shadedCells = 0;
+                // RIMMANDRAKE_DIRECT_SUN_THE_DRAWN_REAL_SHADE_IS_STAIR_STEPPED. A wall, a mast's lee (gear, depth 0.8, 3 cells),
+                // a 3x3 tent footprint and a roofed cell in the wall's lee, at every other E and every 15 degrees of bearing,
+                // drawn by the shipped StampDrawnShade (each caster's swept footprint) and cast by the shipped CastInto and
+                // FillRect (the same shape at cell centres). PASS reads: a shaded cell whose eight neighbours are shaded
+                // draws within 0.05 of the grid's shade at its centre; every shaded cell draws visibly (above 0.05); a lit
+                // cell beside a shade draws under half the caster's darkness (it is outside the drawn outline), a lit cell
+                // with no shaded neighbour draws nothing; a roofed cell draws nothing. FAIL reads: a shade drawn where the
+                // grid has none, or none where it has one.
+                const int W = 30, H = 30, tpc = RM_SunHeatMath.DrawnTexelsPerCell, TW = W * tpc, TH = H * tpc;
+                int suns = 0, shadedCells = 0, interiorCells = 0;
+                var lengths = new float[W * H];
+                var hard = new float[TW * TH];
                 for (int e = 1; e <= 89; e += 2)
                 {
                     for (int b = 0; b < 360; b += 15)
@@ -2022,34 +2029,153 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                         double rad = b * Math.PI / 180.0;
                         float dx = (float)-Math.Sin(rad), dz = (float)-Math.Cos(rad);
                         float lph = RM_SunHeatMath.ShadowLengthPerHeight(e);
+                        float wl = RM_SunHeatMath.ShadowLength(1f, lph, 16f), ml = Math.Max(1f, RM_SunHeatMath.ShadowLength(3.5f, lph, 16f));
                         var solid = new float[W * H];
                         var gear = new float[W * H];
                         var roof = new float[W * H];
-                        RM_SunHeatMath.CastInto(solid, W, H, 8, 13, dx, dz, RM_SunHeatMath.ShadowLength(1f, lph, 16f), 0.6f);
-                        RM_SunHeatMath.CastInto(gear, W, H, 17, 13, dx, dz, Math.Max(1f, RM_SunHeatMath.ShadowLength(3.5f, lph, 16f)), 0.6f, 0.8f);
-                        RM_SunHeatMath.FillRect(gear, W, H, 12, 3, 14, 5, 0.8f);
-                        int rx = 8 + (int)Math.Round(dx, MidpointRounding.AwayFromZero), rz = 13 + (int)Math.Round(dz, MidpointRounding.AwayFromZero);
+                        var caster = new bool[W * H];
+                        var solids = new List<RM_DrawnCaster>();
+                        var lee = new List<RM_DrawnCaster>();
+                        var rects = new List<RM_DrawnRect>();
+                        RM_SunHeatMath.CastInto(solid, W, H, 9, 15, dx, dz, wl, 0.6f);
+                        solids.Add(new RM_DrawnCaster(9, 15, wl, 1f));
+                        caster[15 * W + 9] = true;
+                        for (int k = 0; k < 3; k++)
+                        {
+                            RM_SunHeatMath.CastInto(gear, W, H, 18 + k, 15, dx, dz, ml, 0.6f, 0.8f);
+                            lee.Add(new RM_DrawnCaster(18 + k, 15, ml, 0.8f));
+                            caster[15 * W + 18 + k] = true;
+                        }
+                        RM_SunHeatMath.FillRect(gear, W, H, 13, 3, 15, 5, 0.8f);
+                        rects.Add(new RM_DrawnRect(13, 3, 15, 5, 0.8f));
+                        int rx = 9 + (int)Math.Round(dx, MidpointRounding.AwayFromZero), rz = 15 + (int)Math.Round(dz, MidpointRounding.AwayFromZero);
                         roof[rz * W + rx] = 1f;
-                        var cells = new float[W * H];
-                        int drawn = RM_SunHeatMath.DrawnLeeCells(solid, gear, roof, cells);
-                        var alpha = new float[W * tpc * H * tpc];
-                        RM_MountainShade.StampBandShadow(alpha, W * tpc, H * tpc, tpc, cells, W, H);
-                        int counted = 0;
-                        for (int z = 0; z < H; z++) for (int x = 0; x < W; x++)
+                        int drawn = RM_SunHeatMath.StampDrawnShade(hard, TW, TH, tpc, W, H, solids.ToArray(), lee.ToArray(), rects.ToArray(), dx, dz, 0.6f, roof, lengths,
+                            out _, out _, out _, out _);
+                        Assert(drawn == 5, "E " + e + " b " + b + ": " + drawn + " casters drawn, want 5");
+                        Func<int, int, float> g = (x, z) => Math.Max(solid[z * W + x], gear[z * W + x]);
+                        for (int z = 1; z < H - 1; z++) for (int x = 1; x < W - 1; x++)
                         {
                             int i = z * W + x;
-                            float g = roof[i] > 0f ? 0f : Math.Max(solid[i], gear[i]);
-                            float a = alpha[(z * tpc + tpc / 2) * (W * tpc) + x * tpc + tpc / 2];
-                            Assert(Math.Abs(a - g) < 1e-5f, "E " + e + " b " + b + " cell (" + x + "," + z + "): drawn " + a + ", grid " + g);
-                            if (g > 0f) counted++;
+                            if (caster[i]) continue;
+                            float a = hard[(z * tpc + tpc / 2) * TW + x * tpc + tpc / 2];
+                            string at = "E " + e + " b " + b + " cell (" + x + "," + z + "): drawn " + a + ", grid " + g(x, z);
+                            if (roof[i] > 0f)
+                            {
+                                Assert(a == 0f, at + ": a roofed cell is drawn");
+                                continue;
+                            }
+                            bool inner = true, beside = false;
+                            for (int nz = -1; nz <= 1; nz++) for (int nx = -1; nx <= 1; nx++)
+                            {
+                                int j = (z + nz) * W + x + nx;
+                                bool shaded = g(x + nx, z + nz) > 0f;
+                                if (!(shaded && roof[j] <= 0f) && !caster[j]) inner = false;
+                                if (shaded || caster[j]) beside = true;
+                            }
+                            if (g(x, z) > 0f)
+                            {
+                                shadedCells++;
+                                Assert(a > 0.05f, at + ": a shaded cell is not drawn");
+                                if (inner)
+                                {
+                                    interiorCells++;
+                                    Assert(Math.Abs(a - g(x, z)) <= 0.05f, at + ": the inside of a shade is drawn at another darkness");
+                                }
+                            }
+                            else if (beside)
+                            {
+                                Assert(a < 0.5f, at + ": a lit cell is drawn inside the outline");
+                            }
+                            else
+                            {
+                                Assert(a <= 1e-6f, at + ": a lit cell far from any shade is drawn");
+                            }
                         }
-                        Assert(drawn == counted, "DrawnLeeCells counted " + drawn + ", the grid holds " + counted);
-                        shadedCells += counted;
                         suns++;
                     }
                 }
-                Assert(RM_SunHeatMath.DrawnLeeCells(null, new float[1], new float[1], new float[1]) == 0, "a null layer drew cells");
-                Console.WriteLine("  drawn shade READ: " + suns + " suns, " + shadedCells + " shaded cells, each drawn at its centre as the grid reads it; roofed and lit cells draw nothing");
+                Assert(RM_SunHeatMath.StampDrawnShade(null, 1, 1, 5, 1, 1, null, null, null, 1f, 0f, 0.6f, null, new float[1], out _, out _, out _, out _) == 0,
+                    "a null layer drew casters");
+                Console.WriteLine("  drawn shade READ: " + suns + " suns, " + shadedCells + " shaded cells all drawn, " + interiorCells
+                    + " inside cells drawn at the grid's shade; roofed and lit cells draw outside the outline");
+            });
+
+            Case("drawn_shade_edges_are_straight_and_cover_the_footprint", () =>
+            {
+                // His look of 2026-12-15 at the drawn shade: "the bizarre stair-step shade". A wall, a 3-cell mast (lee
+                // height 4.5, depth 0.9) and a 3x3 tent, at E 14, 35 and 60 and ten bearings (eight and two off the
+                // 45-degree lattice), drawn by the shipped StampDrawnShade with the tip taper off (the outline, not the
+                // darkness). Two readings (src/RimMandrake/Utils/two_readings.py; decide by the same third):
+                //   edge: the farthest a point of the drawn outline (where the layer reads half the caster's darkness,
+                //   sampled bilinearly as the GPU does) stands from the caster's projected footprint's outline, away from
+                //   its corners (a soft edge rounds a corner; a step does not stand at a corner). Works: what an outline
+                //   on the cell grid reads (the tent, in the same run: cells and outline coincide). Fails: half a cell,
+                //   where a step of a cell's size stands off a slanted edge.
+                //   area: |drawn area / projected footprint area - 1|. Works 0; fails a quarter of the footprint.
+                // The control: the old cell route (the half-step ray's cells, bilinear between cell centres, 3 texels a
+                // cell) read in the same run must read FAIL on both, or the check cannot see a staircase.
+                float edgeNew = 0f, areaNew = 0f, edgeOld = 0f, areaOld = 0f, edgeGrid = 0f;
+                string worstAt = "";
+                foreach (string kind in new[] { "tent", "wall", "mast" })
+                {
+                    foreach (int e in new[] { 14, 35, 60 })
+                    {
+                        foreach (int b in new[] { 0, 45, 90, 135, 180, 225, 270, 315, 20, 110 })
+                        {
+                            double rad = b * Math.PI / 180.0;
+                            float dx = (float)-Math.Sin(rad), dz = (float)-Math.Cos(rad);
+                            float lph = RM_SunHeatMath.ShadowLengthPerHeight(e);
+                            float len = kind == "tent" ? 0f : kind == "wall" ? RM_SunHeatMath.ShadowLength(1f, lph, 16f)
+                                : Math.Max(1f, RM_SunHeatMath.ShadowLength(4.5f, lph, 16f));
+                            float depth = kind == "wall" ? 1f : 0.9f;
+                            int W = kind == "mast" && e == 14 ? 40 : 26, H = W;
+                            int cx = W / 2 - (int)Math.Round(len * dx / 2f), cz = H / 2 - (int)Math.Round(len * dz / 2f);
+                            var cells = new List<int[]>();
+                            if (kind == "wall") cells.Add(new[] { cx, cz });
+                            if (kind == "mast") for (int k = -1; k <= 1; k++) cells.Add(new[] { cx + k, cz });
+                            if (kind == "tent") for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) cells.Add(new[] { cx + i, cz + j });
+                            // new: the shipped drawer
+                            int tpc = RM_SunHeatMath.DrawnTexelsPerCell;
+                            var hard = new float[W * tpc * H * tpc];
+                            var solids = new List<RM_DrawnCaster>();
+                            var lee = new List<RM_DrawnCaster>();
+                            var rects = new List<RM_DrawnRect>();
+                            if (kind == "wall") solids.Add(new RM_DrawnCaster(cx, cz, len, 1f));
+                            if (kind == "mast") foreach (int[] c in cells) lee.Add(new RM_DrawnCaster(c[0], c[1], len, depth));
+                            if (kind == "tent") rects.Add(new RM_DrawnRect(cx - 1, cz - 1, cx + 1, cz + 1, depth));
+                            RM_SunHeatMath.StampDrawnShade(hard, W * tpc, H * tpc, tpc, W, H, solids.ToArray(), lee.ToArray(), rects.ToArray(), dx, dz, 1f, null,
+                                new float[W * H], out _, out _, out _, out _);
+                            // old: the cell route this replaces
+                            var oldCells = new float[W * H];
+                            if (kind == "tent") foreach (int[] c in cells) oldCells[c[1] * W + c[0]] = depth;
+                            else foreach (int[] c in cells) OldRayCast(oldCells, W, H, c[0], c[1], dx, dz, len, 1f, depth);
+                            var oldAlpha = new float[W * 3 * H * 3];
+                            RM_MountainShade.StampBandShadow(oldAlpha, W * 3, H * 3, 3, oldCells, W, H);
+                            double[] rn = OutlineReadings(hard, tpc, W, H, cells, dx, dz, len, depth, kind == "tent");
+                            double[] ro = OutlineReadings(oldAlpha, 3, W, H, cells, dx, dz, len, depth, kind == "tent");
+                            if (kind == "tent")
+                            {
+                                edgeGrid = Math.Max(edgeGrid, (float)rn[0]);
+                                continue;
+                            }
+                            if (rn[0] > edgeNew) { edgeNew = (float)rn[0]; worstAt = kind + " E " + e + " b " + b; }
+                            areaNew = Math.Max(areaNew, (float)rn[1]);
+                            edgeOld = Math.Max(edgeOld, (float)ro[0]);
+                            areaOld = Math.Max(areaOld, (float)ro[1]);
+                        }
+                    }
+                }
+                const float EdgeFails = 0.5f, AreaWorks = 0f, AreaFails = 0.25f;
+                string eNew = ThirdRule(edgeNew, edgeGrid, EdgeFails), aNew = ThirdRule(areaNew, AreaWorks, AreaFails);
+                string eOld = ThirdRule(edgeOld, edgeGrid, EdgeFails), aOld = ThirdRule(areaOld, AreaWorks, AreaFails);
+                Console.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture,
+                    "  drawn shade READ: edge {0:0.00} cells ({1}, worst {2}), area off {3:0.0%} ({4}); works: an outline on the grid reads {5:0.00}; "
+                    + "control, the old cell drawing: edge {6:0.00} cells ({7}), area off {8:0.0%} ({9})",
+                    edgeNew, eNew, worstAt, areaNew, aNew, edgeGrid, edgeOld, eOld, areaOld, aOld));
+                Assert(eOld == "FAIL" && aOld == "FAIL", "the check cannot see the old staircase: edge " + eOld + ", area " + aOld);
+                Assert(eNew == "PASS", "the drawn shade's outline is not straight: " + eNew + " at " + edgeNew + " cells (" + worstAt + ")");
+                Assert(aNew == "PASS", "the drawn shade does not cover the projected footprint: " + aNew + " at " + areaNew);
             });
 
             Case("drawn_shade_parasol_falls_where_the_grid_shades", () =>
@@ -2096,8 +2222,14 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                     MaskCode(patches).Contains("harmony.Patch(visible, postfix: new HarmonyMethod(typeof(RM_PinnedSunPatches), nameof(Postfix_SunShadowsVisible)));"),
                     "SectionLayer_SunShadows.Visible has no registered hide postfix");
                 string drawer = ReadShipped("CreatureBehaviors", "Source", "RM_ShadeOverlay.cs");
-                Assert(drawer.Contains("RM_SunHeatMath.DrawnLeeCells(grid.SolidLee, grid.GearShadeLayer, grid.RoofShadeLayer"),
-                    "the drawer does not stamp the solids' lee and the gear");
+                Assert(drawer.Contains("RM_SunHeatMath.StampDrawnShade(leeLayer, tw, th, TexelsPerCell, map.Size.x, map.Size.z,")
+                    && drawer.Contains("grid.DrawnSolids.ToArray(), grid.DrawnGearLee.ToArray(), grid.DrawnGearRects.ToArray(), dir.x, dir.y, grid.CastTipShade,"),
+                    "the drawer does not draw the solids' and the gear's own footprints");
+                string gridSrc = MaskCode(ReadShipped("CreatureBehaviors", "Source", "RM_MapComponent_ShadeGrid.cs"));
+                Assert(System.Text.RegularExpressions.Regex.Matches(gridSrc, @"[dD]rawnSolids\.Add\(new RM_DrawnCaster\(cell\.x, cell\.z, len, 1f\)\)").Count == 2
+                    && gridSrc.Contains("drawnGearLee.Add(new RM_DrawnCaster(c.x, c.z, len, depth));")
+                    && gridSrc.Contains("drawnGearRects.Add(new RM_DrawnRect(r.minX, r.minZ, r.maxX, r.maxZ, depth));"),
+                    "the grid does not hand every cast it makes to the drawn layer");
             });
 
             foreach (string p in Pass) Console.WriteLine("PASS " + p);
@@ -2274,6 +2406,146 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
             }
             return run;
         }
+
+        // ── RIMMANDRAKE_DIRECT_SUN_THE_DRAWN_REAL_SHADE_IS_STAIR_STEPPED helpers ──
+
+        /// <summary>The cast this line replaced (CastInto before 2026-12-15): a half-step ray keeping one whole cell a
+        /// step. The control of drawn_shade_edges_are_straight_and_cover_the_footprint.</summary>
+        private static void OldRayCast(float[] grid, int width, int height, int cx, int cz, float dirX, float dirZ,
+            float length, float tipShade, float depth)
+        {
+            float norm = (float)Math.Sqrt(dirX * dirX + dirZ * dirZ);
+            if (depth <= 0f || length <= 0f || norm < 1e-4f) return;
+            dirX /= norm; dirZ /= norm;
+            int steps = (int)Math.Ceiling(length * 2f), last = -1;
+            for (int s = 1; s <= steps; s++)
+            {
+                float t = Math.Min(s * 0.5f, length);
+                int x = cx + (int)Math.Round(dirX * t, MidpointRounding.AwayFromZero);
+                int z = cz + (int)Math.Round(dirZ * t, MidpointRounding.AwayFromZero);
+                if (x < 0 || z < 0 || x >= width || z >= height) return;
+                if (x == cx && z == cz) continue;
+                int idx = z * width + x;
+                if (idx == last) continue;
+                last = idx;
+                float v = RM_SunHeatMath.CastTaper(t / length, tipShade) * depth;
+                if (v > grid[idx]) grid[idx] = v;
+            }
+        }
+
+        /// <summary>PASS, FAIL or UNDECIDED by the third rule of src/RimMandrake/Utils/two_readings.py: PASS within the
+        /// third of the way from `works` to `fails` nearest `works`, FAIL within the third nearest `fails`.</summary>
+        private static string ThirdRule(double reading, double works, double fails)
+        {
+            double p = (reading - works) / (fails - works);
+            return p <= 1.0 / 3 ? "PASS" : p >= 2.0 / 3 ? "FAIL" : "UNDECIDED";
+        }
+
+        /// <summary>-> { edge, area } of a drawn layer (tpc texels a cell, W × H cells) against the projected footprint
+        /// of `cells` swept along (dx, dz) for len (a rectangle when rect): the drawn shape is where the layer, sampled
+        /// bilinearly ten times a cell, reads at least half of depth; the caster's own cells count as the exact shape
+        /// (they lie under the caster). edge: the farthest point of the drawn outline from the footprint's outline,
+        /// leaving out points within 0.75 of a cell of its corners; area: |drawn / exact - 1|.</summary>
+        private static double[] OutlineReadings(float[] layer, int tpc, int W, int H, List<int[]> cells, float dx, float dz,
+            float len, float depth, bool rect)
+        {
+            const int S = 10;
+            int SW = W * S, SH = H * S, TW = W * tpc, TH = H * tpc;
+            float norm = (float)Math.Sqrt(dx * dx + dz * dz);
+            float ux = dx / norm, uz = dz / norm;
+            var drawn = new bool[SW * SH];
+            var exact = new bool[SW * SH];
+            var own = new HashSet<int>();
+            foreach (int[] c in cells) own.Add(c[1] * W + c[0]);
+            for (int j = 0; j < SH; j++)
+            {
+                double pz = (j + 0.5) / S;
+                double fz = pz * tpc - 0.5;
+                int iz = Math.Max(0, Math.Min(TH - 2, (int)Math.Floor(fz)));
+                double az = Math.Max(0, Math.Min(1, fz - iz));
+                for (int i = 0; i < SW; i++)
+                {
+                    double px = (i + 0.5) / S;
+                    bool ex = false;
+                    foreach (int[] c in cells)
+                    {
+                        if (rect ? (px >= c[0] && px < c[0] + 1 && pz >= c[1] && pz < c[1] + 1)
+                                 : RM_SunHeatMath.SweptEntry((float)(px - c[0] - 0.5), (float)(pz - c[1] - 0.5), ux, uz, len, out _))
+                        {
+                            ex = true;
+                            break;
+                        }
+                    }
+                    exact[j * SW + i] = ex;
+                    if (own.Contains((int)pz * W + (int)px))
+                    {
+                        drawn[j * SW + i] = ex;
+                        continue;
+                    }
+                    double fx = px * tpc - 0.5;
+                    int ix = Math.Max(0, Math.Min(TW - 2, (int)Math.Floor(fx)));
+                    double ax = Math.Max(0, Math.Min(1, fx - ix));
+                    double top = layer[iz * TW + ix] * (1 - ax) + layer[iz * TW + ix + 1] * ax;
+                    double bot = layer[(iz + 1) * TW + ix] * (1 - ax) + layer[(iz + 1) * TW + ix + 1] * ax;
+                    drawn[j * SW + i] = top * (1 - az) + bot * az >= 0.5 * depth;
+                }
+            }
+            // the footprint's outline: the hull of the caster cells' corners at 0 and at len along the sun
+            var pts = new List<double[]>();
+            int minX = int.MaxValue, minZ = int.MaxValue, maxX = int.MinValue, maxZ = int.MinValue;
+            foreach (int[] c in cells) { minX = Math.Min(minX, c[0]); minZ = Math.Min(minZ, c[1]); maxX = Math.Max(maxX, c[0] + 1); maxZ = Math.Max(maxZ, c[1] + 1); }
+            foreach (double sh in rect ? new[] { 0.0 } : new[] { 0.0, (double)len })
+                foreach (int[] k in new[] { new[] { minX, minZ }, new[] { maxX, minZ }, new[] { maxX, maxZ }, new[] { minX, maxZ } })
+                    pts.Add(new[] { Math.Round(k[0] + sh * ux, 6), Math.Round(k[1] + sh * uz, 6) });
+            List<double[]> hull = Hull(pts);
+            int nd = 0, ne = 0;
+            double edge = 0;
+            for (int j = 0; j < SH; j++) for (int i = 0; i < SW; i++)
+            {
+                if (exact[j * SW + i]) ne++;
+                if (!drawn[j * SW + i]) continue;
+                nd++;
+                bool rim = i == 0 || j == 0 || i == SW - 1 || j == SH - 1 || !drawn[j * SW + i - 1] || !drawn[j * SW + i + 1]
+                    || !drawn[(j - 1) * SW + i] || !drawn[(j + 1) * SW + i];
+                if (!rim) continue;
+                double px = (i + 0.5) / S, pz = (j + 0.5) / S, corner = double.MaxValue, side = double.MaxValue;
+                for (int k = 0; k < hull.Count; k++)
+                {
+                    double[] a = hull[k], b = hull[(k + 1) % hull.Count];
+                    corner = Math.Min(corner, Math.Sqrt((px - a[0]) * (px - a[0]) + (pz - a[1]) * (pz - a[1])));
+                    double ex = b[0] - a[0], ez = b[1] - a[1], l2 = ex * ex + ez * ez;
+                    double t = l2 == 0 ? 0 : Math.Max(0, Math.Min(1, ((px - a[0]) * ex + (pz - a[1]) * ez) / l2));
+                    double qx = px - a[0] - t * ex, qz = pz - a[1] - t * ez;
+                    side = Math.Min(side, Math.Sqrt(qx * qx + qz * qz));
+                }
+                if (corner >= 0.75) edge = Math.Max(edge, side);
+            }
+            return new[] { edge, ne == 0 ? double.NaN : Math.Abs((double)nd / ne - 1) };
+        }
+
+        private static List<double[]> Hull(List<double[]> pts)
+        {
+            pts.Sort((a, b) => a[0] != b[0] ? a[0].CompareTo(b[0]) : a[1].CompareTo(b[1]));
+            Func<double[], double[], double[], double> cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+            var lo = new List<double[]>();
+            var up = new List<double[]>();
+            foreach (double[] p in pts)
+            {
+                while (lo.Count >= 2 && cross(lo[lo.Count - 2], lo[lo.Count - 1], p) <= 1e-9) lo.RemoveAt(lo.Count - 1);
+                lo.Add(p);
+            }
+            for (int k = pts.Count - 1; k >= 0; k--)
+            {
+                double[] p = pts[k];
+                while (up.Count >= 2 && cross(up[up.Count - 2], up[up.Count - 1], p) <= 1e-9) up.RemoveAt(up.Count - 1);
+                up.Add(p);
+            }
+            lo.RemoveAt(lo.Count - 1);
+            up.RemoveAt(up.Count - 1);
+            lo.AddRange(up);
+            return lo;
+        }
+
 
         /// <summary>C# source with every comment and the inside of every string and char literal blanked to spaces, so a
         /// call or a write is read only from code. Handles "...", verbatim @"...", interpolated $"..." and '...'.</summary>
