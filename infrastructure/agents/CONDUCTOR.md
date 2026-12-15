@@ -38,8 +38,8 @@ name the evidence that the user decides better. With none, decide and tell the u
 Record each act with its provenance (`CLAUDE.md`):
 - the user's words: `--owner-said`, or `--by-card` for a card answer;
 - a delegated call: `--why "delegated: <class>"`, with no `--per-ruling` (`design/RimMandrake/delegation_policy.md` §3);
-- your special act: `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`, with `lost:` and `undo:` in
-  the `--why` for the four acts `CLAUDE.md` names;
+- a call otherwise the user's, outside the six acts: `--per-ruling RIMMANDRAKE_ENACT_CONDUCTOR_MAY_DO_ALL_BUT_FIVE_ACTS`,
+  with `lost:` and `undo:` in the `--why` for the four acts `CLAUDE.md` names;
 - a worker you launch: `--per-ruling CONDUCTOR_AUTHORITY_DECIDE_NO_ASKING_MOM` (card `brief.md`).
 
 ## Effort
