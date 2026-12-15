@@ -65,6 +65,8 @@
   "_local_generation_doc": "Test fixture: parked, the shipped value of mod_pipeline.local_generation (owner 2026-09-05 and 2026-12-07).",
   "auto_max_live": true,
   "_auto_max_live_doc": "Test fixture: true, the shipped value of mod_pipeline.auto_max_live (RIMMANDRAKE_SET_LIVE_RUN_COUNT_FROM_SUPPLY_AND_DEMAND).",
+  "mods_at_once": 12,
+  "_mods_at_once_doc": "Test fixture: 12, the first row of mod_pipeline.mods_at_once (every advancing mod worked).",
   "auto_max_live_ceiling": 4,
   "_auto_max_live_ceiling_doc": "Test fixture: 4, the shipped ceiling of mod_pipeline.auto_max_live_ceiling.",
   "_steward_provider_doc": "Test fixture: null (unset = today's Claude steward/repair/fixer runs), so existing dispatch tests keep today's behaviour unless they set mod_pipeline.steward_provider.",

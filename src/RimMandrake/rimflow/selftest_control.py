@@ -563,7 +563,7 @@ def t_clones():
         d = os.path.join(TMP, "clone-" + n, "src", "RimMandrake", "rimflow")
         os.makedirs(d)
         shutil.copy(TOOL, d)
-        for sib in ("probe_result.py", "mod_next.py", "settings_source.py", "test_process.py"):     # a clone holds control.py's siblings
+        for sib in ("probe_result.py", "mod_next.py", "settings_source.py", "test_process.py", "temporary_stop.py"):     # a clone holds control.py's siblings
             shutil.copy(os.path.join(os.path.dirname(TOOL), sib), d)
         r = subprocess.run([PY, os.path.join(d, "control.py"), "show"], capture_output=True, text=True, timeout=30)
         outs.append((r.returncode, r.stdout))
@@ -3093,7 +3093,7 @@ def t_an_unseeded_mod_can_be_switched_off():
     fresh()
     env = {"RM_CONTROL_MOD_FOLDERS": "Wrecked,Other"}
     rc, out, _ = pipe("off", "Wrecked", "--why", "admitted, not seeded: no pass until he says go", env=env)
-    check(rc == 0 and "mod:Wrecked ON -> OFF" in out, "`pipe off` takes a mod with a shipping folder, not seeded", out)
+    check(rc == 0 and "mod:Wrecked ON -> TEMPORARY STOP" in out, "`pipe off` takes a mod with a shipping folder, not seeded", out)
     check("OFF" in (C.blocked(spec("w1", mod="Wrecked")) or ""), "its OFF row refuses a launch naming the mod")
     import mod_owner_hold as OH
     check((OH.held("design/concepts/Wrecked") or {}).get("control") is True,
@@ -3560,7 +3560,7 @@ def t_show_on_stevedesktop_reads_archmagis_copy():
     try:
         out = "\n".join(C.show())
         line = next((x for x in out.splitlines() if x.startswith("Cauldron ")), "")
-        check("OFF: waits for its readiness list" in line, "show on SteveDesktop prints a mod off in Archmagi's copy",
+        check("waits for its readiness list" in line, "show on SteveDesktop prints a mod off in Archmagi's copy",
               out)
         check("rev 658" in out and "Archmagi's copy" in out, "show names the copy and its revision", out)
         js = json.loads(C.show(as_json=True)[0])

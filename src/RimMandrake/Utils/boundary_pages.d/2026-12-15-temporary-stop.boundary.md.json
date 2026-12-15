@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-15-temporary-stop/boundary.md",
+  "tests": "src/RimMandrake/rimflow/selftest_temporary_stop.py"
+}

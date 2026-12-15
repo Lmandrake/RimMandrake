@@ -284,13 +284,15 @@ def short_pipe(text, games=()):
     left out; every other line whole."""
     kept, off = [], {}
     for line in text.splitlines():
-        m = re.match(r"(item|family):\S+ OFF\b", line)
+        # an item or family switch: the old `scope OFF: why` line, or an entry of the two lists of `pipe show`
+        # (temporary_stop.lists: `  scope[ DUE]: WHAT: ...` or `  scope: RULE: ...`)
+        m = re.match(r"(item|family):\S+ OFF\b", line) or re.match(r"\s+(item|family):\S+?( DUE)?: (WHAT|RULE): ", line)
         if m:
             off[m.group(1)] = off.get(m.group(1), 0) + 1
         elif not any(line.startswith(g + ": ") for g in games):
             kept.append(line)
     if off:
-        kept.append("switched OFF: %s (./pipe show lists each with its reason)" % ", ".join(
+        kept.append("stopped or held: %s (./pipe show lists each with its four parts or its rule)" % ", ".join(
             "%d %s" % (n, k) for k, n in sorted(off.items())))
     return "\n".join(kept)
 

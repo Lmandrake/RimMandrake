@@ -857,7 +857,7 @@ def t_readiness_row_reads_whole_job_stop():
 
         # Parked mods surface the standing stop in both held_rows (`pipe off`) and paused_rows (mod paused alone)
         base, world, fx, run_tick = make_harness(root, sd, clog, mods=("FlowWorks",), autonomy=False)
-        C.switch("mod:FlowWorks", True, "parked for test", p=db, now=CLOCK)
+        C.switch("mod:FlowWorks", True, "parked for test", p=db, now=CLOCK, until=CLOCK + 3650 * 86400)  # no age-out in the test's clocks
         rd_held = run_tick(apply=False, at=10)
         held_row = rd_held["mods"]["FlowWorks"]
         ok(held_row.get("decision") == "owner_hold" and isinstance(held_row.get("stopped"), dict)

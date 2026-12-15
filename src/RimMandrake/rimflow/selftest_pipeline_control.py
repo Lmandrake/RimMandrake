@@ -347,7 +347,7 @@ def test_switches(root):
         os.environ["RM_OWNER_HOLD_FILE"] = hold
         check("Gx" not in OH.load(), "base: Gx is not held")
         rc, out, _ = run("off", "Gx", "--why", "stop it now")
-        check(rc == 0 and out[0] == "mod:Gx ON -> OFF" and len(out) == 3, "off Gx prints ON -> OFF", out)
+        check(rc == 0 and out[0] == "mod:Gx ON -> TEMPORARY STOP" and len(out) == 3, "off Gx prints ON -> TEMPORARY STOP", out)
         h = OH.load().get("Gx")
         check(bool(h) and h.get("control") and "OFF by pipe" in OH.status(h) and "stop it now" in OH.status(h),
               "mod_owner_hold.load() reads pipe's off as a hold, status OFF by pipe with its why", h)

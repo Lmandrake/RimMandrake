@@ -1,0 +1,10 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_switch_writers_classify.py",
+  "seconds": 2,
+  "inputs": [
+    "src/RimMandrake/rimflow/*.py",
+    "src/RimMandrake/Utils/*.py"
+  ],
+  "_why": "refuses a new code site that writes an unclassed switch row (his ruling of 2026-12-15 on the Temporary Stop)",
+  "whole_why": "a new writer of the switches table can be any Python file of rimflow or Utils; the scan reads each once (about 1 s)"
+}

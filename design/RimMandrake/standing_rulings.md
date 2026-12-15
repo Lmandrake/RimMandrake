@@ -912,6 +912,47 @@ the judge and the testing scenarios. This is a vital new functionality. Make it 
 - Checked by: `src/RimMandrake/rimflow/selftest_control.py` and `src/RimMandrake/Utils/selftest_tests_read_no_live_settings.py`.
 - Root line: `CLAUDE.md` §Tools (`./pipe`).
 
+## A ban he states is a Temporary Stop; the count of mods at once is never a stop
+
+The user, 8:27 AM PST 2026-12-15 (carried whole in the said record S20261215T162700Z-82c0): when the user
+states a ban or a limitation, the record is a Temporary Stop with four parts: what it bans, why (the intention), when it
+is expected to end (an event or a date), and when it ages out no matter what. The default age-out is 1 day from the
+start of the stop, unless he states another. The name is Temporary Stop, an official object; a temporary pause is never
+mixed with a long-standing rule. The user, 8:28 AM PST 2026-12-15, word for word: "I don't want to use the words
+"switched off" when we are controlling the number of concurrent mods. That is a normal pipeline control parameter that
+must be modulated based on machine load and availability, the health of the pipeline, the difficulty of the current
+mods being handled, and other game needs. It's not a ban, stop, or pause when we set it to 1, 2, 3, etc. It's just a
+control parameter. Ok?"
+
+- **The record:** `./pipe off <target...> --why "<intention>" [--what "..."] [--until "<expected end>"]
+  [--ages-out <Nd|Nh|date>] [--owner-said "<his words>"]` writes one Temporary Stop over every target; `./pipe on
+  <target> --why "..."` ends it. A missing part is filled (what: new starts on the targets; expected end: not stated;
+  age-out: 1 day) and marked `MISSING: ask him once` in the printed template; nothing is refused for it. Every other
+  writer of a control switch (`pipe stop` on a scope, `pipeline_control.py pause`) writes a Temporary Stop the same
+  way.
+- **The age-out:** at its age-out the stop stops binding at once (the row's `until`), and the next Maturation tick
+  lifts it as one control act whose why carries the four parts, with one `TEMPORARY STOP AGED OUT` line in the
+  Conductor log; the daily digest reads the act from the store. A stop whose expected end is a past date reads DUE in
+  `./pipe show` and `./now`.
+- **A standing hold** stands on a long-standing rule and never ages out: `./pipe off <target> --why "..." --standing
+  "<the rule>"`, and his own hold (`mod_owner_hold.py hold`, the owner layer). `./pipe show` prints the two lists apart:
+  TEMPORARY STOPS (each with its four parts and the time left) and STANDING HOLDS (each with its rule). A row that is
+  neither prints as UNCLASSED.
+- **The count of mods at once** (`mod_pipeline.mods_at_once`, `./pipe set mod_pipeline.mods_at_once N --why
+  "<evidence>"`): the tick works the first N mods of the advancing order (`./pipe queue`) that are neither stopped nor
+  held. A mod after them reads WAITING with its place in line, never OFF, stopped, paused or switched off. The Conductor
+  sets the count on evidence (machine load and availability, pipeline health, the difficulty of the mods in hand,
+  other game needs) and writes the evidence in `--why` at each change.
+- **Stop orders on ended runs** stay in the store as the record of each order (who, why, when); they bind nothing.
+  `./pipe show` counts them in one line and `./pipe show --all` prints each. A pending order whose run no longer
+  exists is withdrawn with `control.withdraw_orders` and a why that names the missing run.
+- Scope: every control switch of the one control store and every program text that states a mod's state.
+- Page: `design/specs/2026-12-15-temporary-stop/boundary.md`.
+- Enforced by: `src/RimMandrake/rimflow/temporary_stop.py` (the class at every write, the age-out sweep in the tick)
+  and `src/RimMandrake/rimflow/selftest_switch_writers_classify.py` (the publish door refuses a new writer of an
+  unclassed switch row).
+- Root line: `CLAUDE.md` §A ban he states is a Temporary Stop.
+
 ## A boundary page before pipeline code
 
 "Pipeline machinery" below means any file matched by `pipeline_files` in `src/RimMandrake/Utils/pipeline_tests.d/`.

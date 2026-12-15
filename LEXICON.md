@@ -92,6 +92,9 @@ These words are for the files that agents read, not for talk with Mandrake. Each
 | **Companion** | The JawaBench DLL that adds tools to the bridge (`skills/rimbridge-companion/SKILL.md`). |
 | **Calibrated brief** | A judge brief whose planted cases ran on its present text and came out as planted (`infrastructure/state/judge_calibration/`, one file per family). |
 | **Design Version** | The numbered version of a mod's design that the mod is built towards (`CLAUDE.md` §Each mod has its own Design Version). |
+| **Temporary Stop** | The record of a ban or a limitation that the user (or the Conductor) states, with four parts: what it bans, why (the intention), the expected end (an event or a date), and when it ages out no matter what (default: 1 day from its start). A program lifts it at its age-out (`CLAUDE.md` §A ban he states is a Temporary Stop; `src/RimMandrake/rimflow/temporary_stop.py`). |
+| **Standing hold** | A hold under a long-standing rule (biome mods held, faction work held, his own hold): it never ages out, and `./pipe show` prints it apart from the Temporary Stops, with its rule. |
+| **Count of mods at once** | The control parameter `mod_pipeline.mods_at_once`: the number of mods of the advancing order that the pipeline works at once. A mod after the count is WAITING, never OFF or stopped. |
 | **Operational item** | An item whose result must stay running: a hook, unit, timer or alarm. Its close names its live promise (`CLAUDE.md` §An operational item is done only when it is running). |
 | **Live promise** | The `--live` text of a close: what must stay alive and its last reading (`src/RimMandrake/rimflow/live_line.py`). |
 | **Boundary page** | The page of promises of a piece of pipeline code, `design/specs/<component>/boundary.md`. |

@@ -24,6 +24,16 @@ One store holds the controls. Each launch reads it when it starts, so an act bin
   its readiness list to read READY.
 - What starts next: `python3 src/RimMandrake/rimflow/maturation_dispatch.py next --within 30m`.
 
+## A ban he states
+When the user states a ban or a limitation, record it as a Temporary Stop in the same turn: `./pipe off <target...>
+--why "<his intention>" --what "<what it bans>" --until "<the event or date he expects it to end>" [--ages-out <Nd|Nh|
+date> when he says how long] --owner-said "<his words>"`. The template prints with each part you did not give marked
+`MISSING: ask him once`; ask him once for those parts, then write `./pipe off` again with them (it replaces the stop).
+A hold under a long-standing rule is `--standing "<the rule>"`, never a Temporary Stop. Fewer mods at once is never a
+stop: `./pipe set mod_pipeline.mods_at_once N --why "<load, health, difficulty, game needs>"`. Each age-out lift is one
+`TEMPORARY STOP AGED OUT` line in your log: read it and ask him whether the ban still stands.
+Enforced by: `src/RimMandrake/rimflow/temporary_stop.py`
+
 ## Hand acts
 A run that you launch by hand is outside the gates. Before the launch, read `report_cards.py show <Mod>` and
 `report_cards.py live-gate <Mod>`, and put each refusal in the brief. Each hand act on the pipeline (a ceiling

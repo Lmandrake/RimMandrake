@@ -153,8 +153,8 @@ def build(p=None, *, now=None):
                        if r["until"] is None or r["until"] > ts]
             # every live switch of every scope, with its `until`, so a reader on another machine can drop a timed
             # switch by its own clock (control_copy.py)
-            switches = [dict(r) for r in conn.execute("SELECT scope, layer, why, said, date, until, act, at_pacific "
-                                                      "FROM switches ORDER BY scope, layer")
+            switches = [dict(r) for r in conn.execute("SELECT scope, layer, why, said, date, until, act, at_pacific, "
+                                                      "extra FROM switches ORDER BY scope, layer")
                         if r["until"] is None or r["until"] > ts]
             top = conn.execute("SELECT ts FROM acts ORDER BY rev DESC LIMIT 1").fetchone()
     except (S.SettingUnreadable, S.SettingMissing):

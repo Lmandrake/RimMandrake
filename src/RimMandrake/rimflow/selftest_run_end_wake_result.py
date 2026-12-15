@@ -194,6 +194,11 @@ def t_the_pipe_answer_stays_short():
     check(all(x in got.splitlines() for x in text.splitlines() if x.startswith(("control", "Pyre", "stop", "runs", "item:E"))),
           "the-pipe-answer-stays-short: every other line is whole")
     check(RW.short_pipe("runs in flight: []") == "runs in flight: []", "the-pipe-answer-stays-short: none off, no count line")
+    lists = "\n".join(["TEMPORARY STOPS (2):", "  family:look_cal: WHAT: x | WHY: y", "  item:A_B DUE: WHAT: x | WHY: y",
+                       "  mod:Graffiti: WHAT: x | WHY: y", "STANDING HOLDS (0):"])
+    got = RW.short_pipe(lists)
+    check("look_cal" not in got and "A_B" not in got and "mod:Graffiti" in got and "1 family, 1 item (./pipe show" in got,
+          "the-pipe-answer-stays-short: the item and family entries of the two lists are counted")
 
 
 def arm_and_post(r, me=99):

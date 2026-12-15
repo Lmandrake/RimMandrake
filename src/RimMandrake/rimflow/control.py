@@ -954,7 +954,11 @@ def describe(r):
     sc = game_names.show_scope(r["scope"])
     if r["layer"] == "owner":
         return "HELD BY OWNER (%s, %s): %s" % (sc, r["date"] or "?", r["said"] or r["why"])
-    until = " until %s" % pac(r["until"]) if r["until"] else ""
+    if r["until"] and _extra(r).get("temporary_stop"):     # a Temporary Stop: its age-out, read with no tz database
+        left = float(r["until"]) - time.time()             # (game_lock's query imports no zoneinfo: its line budget)
+        until = " TEMPORARY STOP, ages out in %s" % ("%d h" % (left // 3600) if left >= 3600 else "%d min" % (left // 60))
+    else:
+        until = " until %s" % pac(r["until"]) if r["until"] else ""
     ok = "; its Designer runs (design text only)" if _extra(r).get("design_ok") else ""
     return "OFF (%s, act %s at %s%s%s): %s" % (sc, r["act"], r["at_pacific"], until, ok, r["why"])
 
@@ -1077,7 +1081,11 @@ def _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p
             return {"act": None, "changed_since_read": True}
         before = "OFF" if old and _live(old, now) else "ON"
         cancelled = []
+        missing = []
         if off:
+            if layer == "control":      # a Temporary Stop or a standing hold, never unclassed (temporary_stop.py)
+                import temporary_stop as TS
+                until, extra, missing = TS.repair(scope, why, said or owner_said, until, extra, now)
             # the act carries every field of the row it writes, so a restore from the acts file rebuilds the row
             row_said, row_date, row_extra = said or owner_said, date or utc(now)[:10], json.dumps(extra) if extra else None
             a = _act(c, "off" if layer == "control" else "hold", scope, dict(old) if old else None,
@@ -1111,7 +1119,8 @@ def _switch(scope, off, why, layer, until, said, owner_said, per_ruling, idem, p
             c.execute("DELETE FROM switches WHERE scope=? AND layer=?", (scope, layer))
         still = [describe(r) for r in blocking(c, [scope], now)]
         return {"act": a, "before": before, "cancelled": cancelled, "still": still, "replayed": False,
-                "had": bool(old), "replaced": dict(old) if off and old and _live(old, now) else None}
+                "had": bool(old), "replaced": dict(old) if off and old and _live(old, now) else None,
+                "missing": missing, "temporary_stop": (extra or {}).get("temporary_stop") if off else None}
 
 
 def switches(p=None, now=None):
@@ -3404,12 +3413,17 @@ def stop(target, mode, why, deadline_s=None, owner_said=None, per_ruling=None, p
         act = None
         if not unit_target:
             old = c.execute("SELECT * FROM switches WHERE scope=? AND layer='control'", (scope,)).fetchone()
-            act = _act(c, "stop", scope, dict(old) if old else None, plan_after, why, owner_said, per_ruling, idem,
-                       now=now)
-            c.execute("INSERT OR REPLACE INTO switches (scope, layer, why, said, date, until, act, at_pacific, who)"
-                      " VALUES (?,?,?,?,?,?,?,?,?)", (scope, "control", "stopped (%s): %s" % (mode, why.strip()),
-                                                      owner_said, utc(now)[:10], None, act["id"],
-                                                      act["at_pacific"], act["who"]))
+            import temporary_stop as TS     # a stop's switch is a Temporary Stop (his ruling of 2026-12-15)
+            row_why = "stopped (%s): %s" % (mode, why.strip())
+            ts_until, ts_extra, _ = TS.repair(scope, row_why, owner_said, None, None, now)
+            # the act carries the row's class, so a restore from the acts file rebuilds the row (control_settings)
+            act = _act(c, "stop", scope, dict(old) if old else None,
+                       dict(plan_after, switch_until=ts_until, switch_extra=json.dumps(ts_extra)), why, owner_said,
+                       per_ruling, idem, now=now)
+            c.execute("INSERT OR REPLACE INTO switches (scope, layer, why, said, date, until, act, at_pacific, who, "
+                      "extra) VALUES (?,?,?,?,?,?,?,?,?,?)", (scope, "control", row_why, owner_said, utc(now)[:10],
+                                                              ts_until, act["id"], act["at_pacific"], act["who"],
+                                                              json.dumps(ts_extra)))
         # a unit target fences its admitted, unstarted run too: its start check refuses it
         cancelled = _cancel_in_scope(c, scope, "stopped: " + why, now)
         runs = _live_runs(c, scope)
@@ -4021,11 +4035,17 @@ def _switches_of_copy(now):
         sc = str(r["scope"] or "")
         if sc.startswith(MACHINE_ONLY_SCOPES):
             continue
-        r["extra"] = None
+        cls = {}
+        try:        # the class of the row (temporary_stop.py): a Temporary Stop or a standing hold
+            raw = json.loads(s.get("extra") or "{}") if not isinstance(s.get("extra"), dict) else s["extra"]
+            cls = {k: raw[k] for k in ("temporary_stop", "standing") if isinstance(raw, dict) and raw.get(k)}
+        except (ValueError, TypeError):
+            pass
+        r["extra"] = json.dumps(cls) if cls else None
         if sc.startswith("mod:") and r["layer"] == "owner" and sc[4:] in allowed:
-            r["extra"] = json.dumps({"design_allowed": allowed[sc[4:]]})
+            r["extra"] = json.dumps(dict(cls, design_allowed=allowed[sc[4:]]))
         elif sc.startswith("mod:") and r["layer"] != "owner" and sc[4:] in design:
-            r["extra"] = json.dumps({"design_ok": True})
+            r["extra"] = json.dumps(dict(cls, design_ok=True))
         rows.append(r)
     return rows, doc["rev"], None
 
@@ -4129,15 +4149,27 @@ def show(mod=None, p=None, now=None, as_json=False, all_stops=False):
     out += closed_machine_lines(p)
     if not said_sw["on"]:
         out.append(said_binding_line(said_sw) + "  (this machine's store; `rimflow said switch on --why ...`)")
-    for s in sw:
-        if not s["scope"].startswith("mod:") and s["scope"] != "all":
-            out.append("%s %s" % (s["scope"], label(s)[:150]))  # cut-ok: terminal display
+    # the two lists of his ruling of 2026-12-15 (temporary_stop.py): Temporary Stops with their four parts and time
+    # left, standing holds with their rule, and UNCLASSED for a row that is neither
+    import temporary_stop as TS
+    if not copy_why:
+        out += TS.lists([s for s in sw if s["scope"] != "all" or TS.kind(s) != "unclassed"], now)
+    # the count of mods at once (a control parameter, never a stop): a mod it does not admit reads WAITING
+    count, count_why = TS.read_count(p)
+    stopped = {s["scope"][4:] for s in sw if s["scope"].startswith("mod:")}
+    order = TS.count_order(known_mods(advancing_only=True), stopped, count)
+    out.append("COUNT OF MODS AT ONCE: %s (%s); worked: %s; waiting: %s" % (
+        count if count is not None else UNM, "./pipe set %s N --why \"<evidence>\"" % TS.COUNT_SETTING
+        if count is not None else count_why,
+        ", ".join(m for m, st in order.items() if st[0] == "worked") or "none",
+        ", ".join(m for m, st in order.items() if st[0] == "waiting") or "none"))
     for m in mods:
         ms = [s for s in sw if s["scope"] == "mod:" + m]
-        state = "UNMEASURED (no readable copy)" if copy_why else "; ".join(label(s) for s in ms) or "ON"
+        state = ("UNMEASURED (no readable copy)" if copy_why else TS.mod_label(ms, now) if ms else
+                 TS.count_label(order[m], count) if m in order else "ON (not in the advancing order)")
         tr = tickmods.get(m) or {}
         look = [a for (am, _w), a in accts.items() if am == m]
-        line = "%-18s %-15s %-40s tick: %s" % (m, str(tr.get("stage") or "-")[:15], state[:40],
+        line = "%-18s %-15s %-44s tick: %s" % (m, str(tr.get("stage") or "-")[:15], state[:44],
                                                 str(tr.get("decision") or "-") if rd else "UNMEASURED (%s)" % rd_why)
         if look:
             line += "  look %d left" % look[-1]["available"]
@@ -4497,11 +4529,16 @@ def _who_line(a):
     return "act %s rev %s at %s" % (a["id"], a["rev"], a.get("at_pacific"))
 
 
-def cmd_switch(o, off):
-    scope = scope_of(o.target, unseeded=True)
-    import game_names
-    shown = game_names.show_scope(scope)     # game:a is the store's key; people read game:ArchBig
-    extra = None
+def cmd_switch(o, off, p=None, now=None):
+    """`pipe off <target...>` writes one Temporary Stop over every target (or, with --standing, a standing hold);
+    `pipe on <target>` ends it. A part not given is filled and marked in the printed template (temporary_stop.py)."""
+    import temporary_stop as TS
+    targets = o.target if isinstance(o.target, (list, tuple)) else [o.target]
+    if not off and len(targets) > 1:
+        raise Refused("pipe on takes one target")
+    now = time.time() if now is None else now
+    scopes = [scope_of(t, unseeded=True) for t in targets]
+    extra, rec, missing = None, None, []
     if off and getattr(o, "end", None):     # its end condition: the Maturation tick lifts the off when it reads true
         import pipe_off_end as POE
         try:
@@ -4509,11 +4546,40 @@ def cmd_switch(o, off):
         except POE.Refused as e:
             raise Refused(str(e))
     if off and getattr(o, "design_ok", False):
-        if not scope.startswith("mod:"):
+        if not all(sc.startswith("mod:") for sc in scopes):
             raise Refused("--design-ok is for one mod (pipe off <Mod> --design-ok): %s has no Designer of its own; "
-                          "switch the mod off with it instead" % shown)
+                          "switch the mod off with it instead" % ", ".join(scopes))
         extra = dict(extra or {}, design_ok={"why": o.why.strip()})
-    r = switch(scope, off, o.why, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=o.idem, extra=extra)
+    if off and getattr(o, "standing", None):
+        extra = dict(extra or {}, standing={"rule": o.standing.strip()})
+    elif off:
+        end = (extra or {}).get("end")
+        rec, missing = TS.record(scopes, what=getattr(o, "what", None), why=o.why,
+                                 expected_end=getattr(o, "until", None) or (
+                                     "its end condition reads true (%s)" % TS.end_text(end) if end else None),
+                                 ages_out=getattr(o, "ages_out", None), owner_words=o.owner_said, now=now,
+                                 stated_by="user" if o.owner_said else "conductor")
+        extra = dict(extra or {}, temporary_stop=rec)
+    # a `pipe` act prints at most 3 lines per target: the template rides on the first line, the defaults on the last
+    head = (TS.one_line(rec, missing) if rec is not None else "RULE: %s (it never ages out)" % extra["standing"]["rule"]
+            if off and extra and extra.get("standing") else None)
+    tail = ("; filled by default, ask him once: %s" % ", ".join(missing)) if missing else ""
+    out = []
+    for i, (t, scope) in enumerate(zip(targets, scopes)):
+        lines = _switch_one(o, off, t, scope, extra, p, now)
+        if i == 0 and head and len(lines) >= 1:
+            lines[0] += ": " + head
+        if i == len(targets) - 1 and tail and lines:
+            lines[-1] += tail
+        out += lines
+    return out
+
+
+def _switch_one(o, off, target, scope, extra, p, now):
+    import game_names
+    shown = game_names.show_scope(scope)     # game:a is the store's key; people read game:ArchBig
+    r = switch(scope, off, o.why, owner_said=o.owner_said, per_ruling=o.per_ruling, idem=o.idem, extra=extra, p=p,
+               now=now)
     if r["replayed"]:
         return ["%s: already applied as %s (idempotency key %s): nothing changed" % (shown, r["act"]["id"], o.idem)]
     glines = [r["guard"]] if r.get("guard") else []      # the launch guard's own line (game scopes, `pipe on`/`off`)
@@ -4525,7 +4591,8 @@ def cmd_switch(o, off):
         lines0 = ["%s: stop order(s) withdrawn: %s" % (shown, ", ".join(x["unit"] for x in r["withdrawn"]))]
     else:
         lines0 = []
-    after = "OFF" if off else ("still " + r["still"][0][:120] if r["still"] else "ON")  # cut-ok: terminal display
+    after = ("STANDING HOLD" if (extra or {}).get("standing") else "TEMPORARY STOP") if off else (
+        "still " + r["still"][0][:120] if r["still"] else "ON")  # cut-ok: terminal display
     if off and (extra or {}).get("design_ok"):
         after += " (design text allowed: its Designer runs; every build, test, deploy and in-game run stays off)"
     lines = ["%s %s -> %s%s" % (shown, r["before"], after,
@@ -4535,22 +4602,23 @@ def cmd_switch(o, off):
     if rep:     # the old switch's reason is gone from the store now: a later `pipe on` lifts both (2026-11-23)
         lines.append("REPLACES %s (%s, %s): %s -- a later `pipe on %s` lifts that switch too; to keep it, put it back "
                      "with its own --why" % (rep.get("act") or "-", rep.get("who") or "-", rep.get("at_pacific") or "-",
-                                            str(rep.get("why") or "")[:300], o.target))  # cut-ok: terminal display
+                                            str(rep.get("why") or "")[:300], target))  # cut-ok: terminal display
     if off:
         try:
-            live = [x for x in _q("SELECT * FROM runs WHERE state='started'") if _in_scope(x, scope)]
+            live = [x for x in _q("SELECT * FROM runs WHERE state='started'", p=p) if _in_scope(x, scope)]
         except Unreadable as e:     # could not look is never "none live" (round-four claim 12)
             live = None
-            tail = "; live runs in it UNVERIFIED (%s): pipe show, then pipe stop %s if one is" % (e, o.target)
+            tail = "; live runs in it UNVERIFIED (%s): pipe show, then pipe stop %s if one is" % (e, target)
         if live is not None:
             tail = ("; %d run(s) live in it, untouched: stop with pipe stop %s --write-now | --at-easy-spot | --kill"
-                    % (len(live), o.target)) if live else "; new starts only (no run is live in it)"
+                    % (len(live), target)) if live else "; new starts only (no run is live in it)"
         lines.append(_who_line(r["act"]) + tail)
     else:
-        t = tick_now()
+        t = tick_now() if p is None else None
         lines.append(_who_line(r["act"]) + ("; " + t if t else ""))
-    page_now()
-    lines.append("undo: pipe %s %s --why \"...\"" % ("on" if off else "off", o.target))
+    if p is None:
+        page_now()
+    lines.append("undo: pipe %s %s --why \"...\"" % ("on" if off else "off", target))
     return lines0 + lines
 
 
@@ -4886,9 +4954,18 @@ def main(argv=None):
         p.add_argument("--idem", help="idempotency key: a retried command with the same key changes nothing")
         return p
     for v in ("on", "off"):
-        p = w(sub.add_parser(v))
-        p.add_argument("target")
+        p = w(sub.add_parser(v, help="a Temporary Stop over each target: it ages out in 1 day unless --ages-out "
+                                     "says otherwise; --standing for a hold under a long-standing rule" if v == "off"
+                                else "end a Temporary Stop or a standing hold on the target"))
+        p.add_argument("target", nargs="+" if v == "off" else None)
         if v == "off":
+            p.add_argument("--what", help="what it bans (default: new starts on the targets)")
+            p.add_argument("--until", help="the expected end: an event, or a date (YYYY-MM-DD HH:MM Pacific) that "
+                                           "reads DUE when it passes")
+            p.add_argument("--ages-out", help="when it lifts no matter what: Nd|Nh|Nm or a Pacific date "
+                                              "(default: 1 day from now)")
+            p.add_argument("--standing", metavar="RULE", help="a standing hold under this long-standing rule, never "
+                                                             "a Temporary Stop; it never ages out")
             p.add_argument("--end", help="the end condition the Maturation tick reads (pipe_off_end.py): "
                                          "closed:<ITEM> | ready:<Mod> | cmd:<command>")
             p.add_argument("--design-ok", action="store_true", help="one mod only: its Designer (design text) still "

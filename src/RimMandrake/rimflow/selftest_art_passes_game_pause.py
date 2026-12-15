@@ -198,7 +198,7 @@ class ArtPassesGamePause(unittest.TestCase):
 
     def t_a_mod_pipe_off_still_holds_its_art(self):
         with hand_reading():
-            control.switch("mod:LeaningScrub", True, "Stop the mod by pipe", now=NOW)
+            control.switch("mod:LeaningScrub", True, "Stop the mod by pipe", now=NOW, until=NOW + 3650 * 86400)
             control.switch("mod:LeaningScrub", True, "Hold this mod", layer="owner", said="Hold this mod", now=NOW)
             facts = CL.hand_facts(SWEETLINE, NOW)
             reason = WJ.refusal(facts, SWEETLINE, "codex", NOW)

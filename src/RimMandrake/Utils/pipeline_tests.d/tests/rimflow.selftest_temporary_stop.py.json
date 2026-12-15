@@ -1,0 +1,13 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_temporary_stop.py",
+  "seconds": 30,
+  "inputs": [
+    "design/specs/2026-12-15-temporary-stop/boundary.md",
+    "src/RimMandrake/rimflow/temporary_stop.py",
+    "src/RimMandrake/rimflow/control.py",
+    "src/RimMandrake/rimflow/control_settings.py",
+    "src/RimMandrake/rimflow/control_snapshot.py",
+    "src/RimMandrake/rimflow/maturation_dispatch.py"
+  ],
+  "_why": "the Temporary Stop's promises, and the publish scan that refuses a new writer of an unclassed switch row"
+}

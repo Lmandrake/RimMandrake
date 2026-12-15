@@ -2653,7 +2653,24 @@ def offs_md(d):
         return []
     import pipe_off_end as POE
     rs = d["offs"]
-    return ["## Switched off (%s)" % ("could not look" if rs is None or isinstance(rs, dict) else len(rs)), ""] + POE.page_lines(rs) + [""]
+    return (["## Switched off (%s)" % ("could not look" if rs is None or isinstance(rs, dict) else len(rs)), ""]
+            + POE.page_lines(rs) + [count_line()] + [""])
+
+
+def count_line():
+    """The count of mods at once (a control parameter, never a stop): the mods it works and the mods WAITING in line."""
+    try:
+        import control as C
+        import temporary_stop as TS
+        n, why = TS.read_count()
+        stopped = {s["scope"][4:] for s in C.switches() if s["scope"].startswith("mod:")}
+        order = TS.count_order(C.known_mods(advancing_only=True), stopped, n)
+    except Exception as e:  # noqa: BLE001 - could not look: the line says so
+        return "- Count of mods at once: could not look (%s: %s)" % (type(e).__name__, e)
+    return "- Count of mods at once: %s%s; worked: %s; WAITING: %s" % (
+        n if n is not None else "UNMEASURED", "" if n is not None else " (%s)" % why,
+        ", ".join(m for m, st in order.items() if st[0] == "worked") or "none",
+        ", ".join("%s (place %d)" % (m, st[1]) for m, st in order.items() if st[0] == "waiting") or "none")
 
 
 def bundle_page(now):

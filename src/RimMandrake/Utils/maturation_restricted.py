@@ -184,11 +184,9 @@ def _scope_row(scope, items):
 
 def _end_text(row):
     import pipe_off_end as POE
-    if row["until"] is not None:
-        return float(row["until"])
-    end = POE._end_of(row)
+    end = POE._end_of(row)      # an end condition first: a Temporary Stop's until is only its age-out
     if not isinstance(end, dict):
-        return UNTIL_LIFT
+        return float(row["until"]) if row["until"] is not None else UNTIL_LIFT
     k = end.get("kind")
     if k == "closed":
         return "until ticket %s closes" % end.get("item")

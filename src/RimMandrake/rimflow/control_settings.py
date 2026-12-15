@@ -58,6 +58,7 @@ STEPS = {
     "router-reservations": 2,
     "machine-closed": 2,
     "mod-auto-max-live": 2,
+    "mods-at-once": 2,
     "seat-window-models": 2,
     "role-models": 2,
     "role-model-fresh-reader-claude": 2,
@@ -1105,6 +1106,16 @@ DECLARATIONS = registry((
                 "Historical max_live ceiling of 4 across 2026-11-15 to 2026-12-07; 10 runs at load 50 on 14 cores "
                 "caused false timing reds on 2026-11-23.",
                 "mod-auto-max-live", _MOD_PIPE, ("auto_max_live_ceiling",)),
+    # The count of mods at once (design/specs/2026-12-15-temporary-stop/boundary.md): a control parameter, never a stop
+    # (his words of 8:28 AM PST 2026-12-15); the tick works the first N advancing mods that are neither stopped nor
+    # held, and a mod after them reads WAITING. Its first row works every advancing mod (12), today's behaviour.
+    Declaration("mod_pipeline.mods_at_once", ValueType("int", bounds=(1, 50)), 2,
+                "Too many mods worked at once crowd the machines and the accounts, and a count kept with `pipe off` "
+                "switches reads as a ban: his words of 8:28 AM PST 2026-12-15 \"It's not a ban, stop, or pause when "
+                "we set it to 1, 2, 3, etc. It's just a control parameter.\"",
+                "On 2026-12-13 the Conductor switched five biome mods off again on his words \"before we just admit "
+                "more into the pipeline\" (acts ct_001008 to ct_001012): the count at work, written as switch-offs.",
+                "mods-at-once", _MOD_PIPE, ("mods_at_once",)),
     Declaration("red_dispatch.max_live", ValueType("int", bounds=(0, 12)), 2,
                 "Too many concurrent nightly red-fix runs crowd out primary pipeline slots and load.",
                 "Capped at 2 live detached runs on red-fix items at once.",
@@ -2314,6 +2325,8 @@ _OPTIONAL_SOURCE_DEFAULTS = {
     # The same for Claude for mod builds (item RIMMANDRAKE_ROUTE_LIST_TICKETS_TO_GEMINI_CLAUDE_KEEPS_MOD_BUILDS): on
     # from its landing; `./pipe set ticket_lane.claude_for_mod_builds_only false --why "..."` turns it off.
     (_LANE, ("claude_for_mod_builds_only",)): True,
+    # The count of mods at once (step mods-at-once): its first row works every advancing mod, as before the count.
+    (_MOD_PIPE, ("mods_at_once",)): 12,
     # A Claude start pause that was never turned on from off carries no `since` (list_dispatch.set_pause stamps it).
     (_LANE, ("claude_pause", "since")): "",
     # The router binds the ticket lanes (step 1 of the one decider): ships off; `./pipe set router.binds true --why "..."`
@@ -3267,9 +3280,15 @@ def _replay_switch(conn, act, legacy):
         # control.stop() on a scope; an order_runs stop (its after names "units") writes no switch
         _check_read(conn, act, scope, "control", before, legacy)
         _put_switch(conn, {"scope": scope, "layer": "control", "why": "stopped (%s): %s" % (after["mode"], act["why"]),
-                           "said": act["owner_said"], "date": act["at"][:10], "until": None, "act": act["id"],
-                           "at_pacific": act["at_pacific"], "who": act["who"], "extra": None})
+                           "said": act["owner_said"], "date": act["at"][:10], "until": after.get("switch_until"),
+                           "act": act["id"], "at_pacific": act["at_pacific"], "who": act["who"],
+                           "extra": after.get("switch_extra")})
         legacy.discard((scope, "control"))
+    elif kind == "classify" and isinstance(after, dict):
+        # temporary_stop.migrate: the class of a row written before the Temporary Stop (only extra and until change)
+        _check_read(conn, act, scope, "control", before, legacy)
+        conn.execute("UPDATE switches SET extra=?, until=? WHERE scope=? AND layer='control'",
+                     (json.dumps(after["extra"]), after["until"], scope))
     elif kind == "undo" and act["undoes"]:
         target = conn.execute("SELECT kind, before FROM acts WHERE id=?", (act["undoes"],)).fetchone()
         if target is None:

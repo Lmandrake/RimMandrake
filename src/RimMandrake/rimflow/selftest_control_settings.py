@@ -688,7 +688,8 @@ def t_the_restore_rebuilds_the_switches(tmp):
         got = {(r["scope"], r["layer"]): r for r in switch_rows(old)}
         for want in switches:
             row = got.pop((want["scope"], want["layer"]))
-            if want["scope"] == "mod:Cauldron":
+            # the two plain rows named above: no later act carried their extra (the control row's class rode on it)
+            if (want["scope"], want["layer"]) in (("mod:Cauldron", "owner"), ("item:SOME_ITEM", "control")):
                 assert row == dict(want, extra=None), row
             else:
                 assert row == want, (row, want)
@@ -1118,7 +1119,7 @@ def t_archmagi_sends_one_whole_copy(tmp):
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider", "mod-blind-provider", "mod-in-game-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "machine-closed", "router-waiting-starts",
-                     "mod-auto-max-live", "seat-window-models", "role-models", "role-model-fresh-reader-claude", "lane-flags", "role-caps",
+                     "mod-auto-max-live", "mods-at-once", "seat-window-models", "role-models", "role-model-fresh-reader-claude", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds", "steering-walk-look"):
             S.migrate(step, root=stage, p=db)
@@ -1284,7 +1285,7 @@ def t_a_stale_copy_stops_new_work_on_stevedesktop(tmp):
                      "caps-and-limits", "slot-allocator", "role-schedule", "account-plan", "gemini-first",
                      "claude-for-mod-builds", "mod-build-provider", "mod-steward-provider", "mod-blind-provider", "mod-in-game-provider",
                      "local-generation-park", "router-binds", "router-route-marks", "router-reservations", "machine-closed", "router-waiting-starts",
-                     "mod-auto-max-live", "seat-window-models", "role-models", "role-model-fresh-reader-claude", "lane-flags", "role-caps",
+                     "mod-auto-max-live", "mods-at-once", "seat-window-models", "role-models", "role-model-fresh-reader-claude", "lane-flags", "role-caps",
                      "steering-judges", "steering-context", "steering-rest", "steering-testing",
                      "steering-bundles", "steering-restart", "steering-version-rounds", "steering-walk-look"):
             S.migrate(step, root=stage, p=db)

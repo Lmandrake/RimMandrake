@@ -95,6 +95,8 @@ design/RimMandrake/pipeline_interventions_census_2026-11-15.md; selftest_maturat
                 run, booked in fixers as ITEM|pilot|<tsn> (maturation_autonomy._pilot_step;
                 RIMMANDRAKE_ROUTE_SPENT_LIVE_FIXER_PILOT_BY_HAND: both Explosive Knockback sittings were launched by hand)
   slots_full    max_live live runs on advancing mods already (the Conductor's included)
+  waiting       the mod is after the count of mods at once (mod_pipeline.mods_at_once; count_gate): WAITING with its
+                place in line, a control parameter and never a stop (design/specs/2026-12-15-temporary-stop/boundary.md)
   account_hold  the Dispatcher's account pick holds role launches (its rule's `hold` list): nothing
   launch        spawn a ledger item under this one (seat RUNNER, as ops_watch files), publish the shard, `maturation.py launch` it (opus, the cap)
 At the blind challenge (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED), per advancing mod, one of:
@@ -10448,6 +10450,22 @@ def ingame_testq(root, facts, holds, st=None, locks=None):
     return out
 
 
+def count_gate(cfg, rows, launches, holds):
+    """The count of mods at once (`mod_pipeline.mods_at_once`, a control parameter and never a stop: his words of 8:28
+    AM PST 2026-12-15): the first N advancing mods that are neither stopped nor held are worked; every launch of a mod
+    after them is withheld, its row reads WAITING with its place in line. A count not yet set works every mod.
+    -> the launches left (page design/specs/2026-12-15-temporary-stop/boundary.md)."""
+    import temporary_stop as TS
+    n = cfg.get("mods_at_once")
+    order = TS.count_order([OH.key(m) for m in cfg.get("advancing") or []], set(holds or {}), n)
+    waiting = {m for m, st in order.items() if st[0] == "waiting"}
+    for r in rows:
+        if r["mod"] in waiting and r["mod"] in launches:
+            r.update(decision="waiting", klass="planned", why="%s; it would have launched: %s" % (
+                TS.count_label(order[r["mod"]], n), r.get("why") or "-"))
+    return [m for m in launches if m not in waiting]
+
+
 def one_mod_gate(shipped, rows, launches):
     """-> `launches` less every mod that is not on the advancing list (the store's mod_pipeline.advancing, in `pipe
     queue` order and membership): his ruling of 9:28 AM PST 2026-12-02, only one mod advances at first. widen() adds each
@@ -10976,6 +10994,15 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
     # a `pipe off` whose end condition reads true is lifted first, as a program act (pipe_off_end.py, his card of
     # 2026-11-26 "Program lifts it"); a condition it cannot read lifts nothing. A caller with fixtures sweeps only when
     # it stands one in.
+    # a Temporary Stop at its age-out is lifted, as a program act with one Conductor log line (temporary_stop.py, his
+    # ruling of 8:27 AM PST 2026-12-15); admission already stopped reading it at its `until`
+    if apply and (not fx or "temporary_stop" in fx):
+        import temporary_stop as TS
+        aged, aged_cause = fx["temporary_stop"](now) if "temporary_stop" in fx else TS.safe_sweep(True, now)
+        for r in aged or []:
+            print("temporary stop on %s aged out and lifted (act %s)" % (r["scope"], r["act"]), flush=True)
+        if aged_cause:
+            print("temporary_stop: %s; no stop was lifted" % aged_cause, flush=True)
     if apply and (not fx or "pipe_off_end" in fx):
         import pipe_off_end as POE
         swept, swept_cause = (fx["pipe_off_end"](now) if "pipe_off_end" in fx else POE.safe_sweep(True, now))
@@ -10997,6 +11024,10 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
         # (control.py: an unreadable store admits nothing; "could not look" is never "no holds")
         holds = {OH.key(m): {"mod": OH.key(m), "date": "", "said": str(e), "unreadable": True}
                  for m in cfg.get("advancing") or []}
+    if "mods_at_once" not in cfg:   # the count of mods at once; not yet set (before its migration) works every mod
+        import temporary_stop as TS
+        cfg = dict(cfg, mods_at_once=fx["mods_at_once"] if "mods_at_once" in fx else
+                   (None if fx else TS.read_count()[0]))
     import control as C     # `pipe queue` (slice 3): the store's order and membership of the advancing list
     try:
         cfg = dict(cfg, advancing=C.queue_apply(cfg.get("advancing") or []))
@@ -11146,6 +11177,7 @@ def _tick(root, cfg, apply, fx=None, now=None, page=False):
                 r.update(decision="control_off", klass="held", why=why, status=why)
                 launches = [m for m in launches if m != r["mod"]]
     launches = one_mod_gate(shipped, rows, launches)
+    launches = count_gate(cfg, rows, launches, holds)   # the count of mods at once: a mod after it WAITS (never OFF)
     launches = system_fault_stop(cfg, st, rows, launches)
     # the account drain (drain_gate); a caller that stands in for the account gate (a selftest) stands in for this too
     launches = drain_gate(rows, launches, fx["drain"](now) if "drain" in fx else

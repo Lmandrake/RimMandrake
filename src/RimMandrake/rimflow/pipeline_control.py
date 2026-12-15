@@ -839,7 +839,7 @@ def do_switch(ctx, on, t, why, owner_said=None):
         return ["%s is already ON (nothing switched; %s)" % (k, "the store holds no switch for it" if not r["still"]
                                                               else "still " + r["still"][0])]
     a = r["act"]
-    return ["%s %s -> %s" % (k, r["before"], "ON" if on else "OFF"), "act %s rev %s at %s" % (a["id"], a["rev"],
+    return ["%s %s -> %s" % (k, r["before"], "ON" if on else "TEMPORARY STOP"), "act %s rev %s at %s" % (a["id"], a["rev"],
                                                                                          a["at_pacific"]),
             "undo: pipe %s %s --why \"...\"" % ("off" if on else "on", t)]
 

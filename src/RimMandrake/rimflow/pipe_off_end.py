@@ -235,8 +235,14 @@ def rows(now=None, root=CONCEPTS, items=None, runner=None):
             reading = "none set: the Conductor sets one"
         else:
             reading = check(end, root, items, runner)[1]
+        import temporary_stop as TS     # its class: a Temporary Stop (four parts) or a standing hold (its rule)
+        k = TS.kind(s)
         out.append({"scope": s["scope"], "layer": s["layer"], "why": s["why"], "age": _age(a["ts"] if a else None, now),
-                    "end": end, "end_text": text_of(end), "reading": reading, "his": his})
+                    "end": end, "end_text": text_of(end), "reading": reading, "his": his, "kind": k,
+                    "class": ("TEMPORARY STOP%s: %s" % (" DUE" if TS.due(s, now) else "",
+                                                        TS.four_parts(TS._extra(s)["temporary_stop"])))
+                    if k == "temporary" else ("STANDING HOLD: RULE: %s" % TS.rule_of(s)) if k == "standing"
+                    else "UNCLASSED"})
     return out
 
 
@@ -292,8 +298,9 @@ def page_lines(rs):
         return ["- Switched off: could not look (%s)" % ((rs or {}).get("could_not_look") or "the control store could not be read")]
     if not rs:
         return ["- Nothing is switched off."]
-    return ["- `%s` off %s: %s · ends on: %s (%s)" % (r["scope"], r["age"], " ".join(str(r["why"]).split())[:140],  # cut-ok: page line
-                                                     r["end_text"], r["reading"]) for r in rs]
+    return ["- `%s` off %s: %s · ends on: %s (%s)%s" % (r["scope"], r["age"], " ".join(str(r["why"]).split())[:140],  # cut-ok: page line
+                                                       r["end_text"], r["reading"],
+                                                       " · %s" % r["class"] if r.get("class") else "") for r in rs]
 
 
 def main(argv=None):

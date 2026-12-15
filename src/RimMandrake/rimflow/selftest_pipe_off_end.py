@@ -88,9 +88,11 @@ def t_an_end_is_parsed_or_refused():
 
 def t_a_true_end_lifts_the_off():
     C, _ = fresh()
-    C.switch("mod:GSS", True, "its readiness list is not READY", extra={"end": {"kind": "ready", "mod": "GSS"}})
-    C.switch("item:B_ITEM", True, "until A closes", extra={"end": {"kind": "closed", "item": "A_ITEM"}})
-    C.switch("stage:6", True, "no end given")
+    # written just before NOW: a switch-off is a Temporary Stop that ages out in 1 day (temporary_stop.py)
+    C.switch("mod:GSS", True, "its readiness list is not READY", extra={"end": {"kind": "ready", "mod": "GSS"}},
+             now=NOW - 60)
+    C.switch("item:B_ITEM", True, "until A closes", extra={"end": {"kind": "closed", "item": "A_ITEM"}}, now=NOW - 60)
+    C.switch("stage:6", True, "no end given", now=NOW - 60)
     root = concepts("GSS", "READY. No BLOCKS ticket is open on this path.")
     out = E().sweep(apply=True, now=NOW, root=root, items=items(A_ITEM="done"))
     lifted = sorted(r["scope"] for r in out if r.get("lifted"))
@@ -106,17 +108,17 @@ def t_a_true_end_lifts_the_off():
 
 def t_an_unread_end_lifts_nothing():
     C, _ = fresh()
-    C.switch("mod:GSS", True, "x", extra={"end": {"kind": "ready", "mod": "GSS"}})
-    C.switch("item:B", True, "x", extra={"end": {"kind": "closed", "item": "NOT_FILED"}})
-    C.switch("item:C", True, "x", extra={"end": {"kind": "cmd", "cmd": "exit 2"}})
-    C.switch("item:D", True, "x", extra={"end": {"kind": "closed", "item": "A"}})
+    C.switch("mod:GSS", True, "x", extra={"end": {"kind": "ready", "mod": "GSS"}}, now=NOW - 60)
+    C.switch("item:B", True, "x", extra={"end": {"kind": "closed", "item": "NOT_FILED"}}, now=NOW - 60)
+    C.switch("item:C", True, "x", extra={"end": {"kind": "cmd", "cmd": "exit 2"}}, now=NOW - 60)
+    C.switch("item:D", True, "x", extra={"end": {"kind": "closed", "item": "A"}}, now=NOW - 60)
     out = E().sweep(apply=True, now=NOW, root=tempfile.mkdtemp(dir=TMP), items=items(A="doing"))
     by = {r["scope"]: r for r in out}
     assert len(C.switches()) == 4, "an unread condition lifted an off"
     for s in ("mod:GSS", "item:B", "item:C"):
         assert by[s]["reading"].startswith("could not look"), by[s]
     assert by["item:D"]["reading"].startswith("false"), by["item:D"]
-    C.switch("item:F", True, "x", extra=None)
+    C.switch("item:F", True, "x", extra=None, now=NOW - 60)
     assert len(C._q("SELECT scope FROM switches")) == 5, "the store stays readable with extra=None"
     bad = E().check(E()._end_of({"extra": "{not json"}))
     assert bad[0] is None and bad[1].startswith("could not look"), bad
@@ -197,8 +199,10 @@ def t_his_holds_are_never_touched():
 
 def t_every_off_shows_its_reason_age_and_end():
     C, _ = fresh()
-    C.switch("mod:GSS", True, "readiness is not READY", now=NOW - 50 * 3600, extra={"end": {"kind": "ready", "mod": "GSS"}})
-    C.switch("stage:6", True, "a broken stage", now=NOW - 3 * 3600)
+    # each states an age-out past NOW (a Temporary Stop with none ages out 1 day after its start)
+    C.switch("mod:GSS", True, "readiness is not READY", now=NOW - 50 * 3600, extra={"end": {"kind": "ready", "mod": "GSS"}},
+             until=NOW + 86400)
+    C.switch("stage:6", True, "a broken stage", now=NOW - 3 * 3600, until=NOW + 86400)
     rows = E().rows(now=NOW, root=tempfile.mkdtemp(dir=TMP), items={})
     by = {r["scope"]: r for r in rows}
     assert by["mod:GSS"]["age"] == "2d" and by["mod:GSS"]["why"] == "readiness is not READY", by
