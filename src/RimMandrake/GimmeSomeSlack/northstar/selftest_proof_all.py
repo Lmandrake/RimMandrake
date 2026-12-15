@@ -538,5 +538,18 @@ check("14 SL3 red: a fray (a dead end shown) gained by the load differs", floor_
 node = cord_census(nodeTypes={"battery": 0, "lamp": 1})
 check("14 SL3 red: a grid node lost by the load differs", floor_cords_differ(base, node) != [])
 
+# 15. save litter (2026-12-15): earlier runs' own saves go at the start of a live run; every other save stays
+with tempfile.TemporaryDirectory() as sd:
+    own = ["RM_gss_proof_20261209203455.rws", "RM_gss_proof_20261209203455_uncut.rws", "RM_gss_proof_20261209203455_d4.rws",
+           "RM_gss_control_20261209203455.rws"]
+    keep = ["RM_gss_proof_mine.rws", "GSS_STAND_switch_light.rws", "RM_gss_proof_20261209203455.rws.bak", "JawaBenchCalm.rws",
+            "RM_gss_control_2026120920345.rws"]
+    for n in own + keep:
+        open(os.path.join(sd, n), "w").close()
+    gone = PA.prune_own_saves(sd)
+    check("15 save litter red: every save an earlier run wrote (proof, _uncut, _d4, control) is removed", sorted(gone) == sorted(own), gone)
+    check("15 save litter green: a --save-name save, a standing map, a backup, a site save and a near-miss name stay",
+          sorted(os.listdir(sd)) == sorted(keep), sorted(os.listdir(sd)))
+
 print("\n%s" % ("ALL PASS" if not FAILS else "FAILED: %s" % FAILS))
 sys.exit(1 if FAILS else 0)

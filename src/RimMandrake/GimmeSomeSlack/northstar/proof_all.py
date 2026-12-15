@@ -361,6 +361,25 @@ def install_no_shots():
     VA.A.shot = a_shot
 
 
+OWN_SAVE = re.compile(r"^RM_gss_(proof|control)_\d{14}(_uncut|_d4)?\.rws$")
+
+
+def prune_own_saves(saves_dir):
+    """HARNESS (save litter, measured 2026-12-15 on ArchBig: 120 RM_gss_* saves, 853 MB, never deleted). Each live run writes
+    RM_gss_proof_<ts>(_uncut|_d4) and RM_gss_control_<ts> with a new timestamp, so nothing ever overwrote or removed them. At the
+    start of a run, the saves of earlier runs are removed; the last run's saves stay until the next run, for a look after a
+    failure. Only names of that exact form go: a --save-name save and every other save are kept. Returns the names removed."""
+    gone = []
+    for n in sorted(os.listdir(saves_dir)):
+        if OWN_SAVE.match(n):
+            try:
+                os.remove(os.path.join(saves_dir, n))
+                gone.append(n)
+            except OSError:
+                pass
+    return gone
+
+
 def install_draft_hold():
     """HARNESS (the "downed (health 1)" stops, 2026-11-06/07: RM_FallenWireShock on a colonist who had walked onto the M20 site). P3 drafts every
     colonist, but vanilla's AutoUndrafter frees a drafted pawn idle for 6,000 ticks, so a run past that length had colonists wandering across
@@ -1094,6 +1113,8 @@ class Proof(object):
                 import reduced as RD
                 sp = RD.reduce_spec(sp)
             boards = RL.make_boards(_no_hose(sp["scenes"]))
+        if getattr(a, "live", False):
+            self.res["pruned_saves"] = len(prune_own_saves(V.SAVES))
         install_draft_hold()
         self.block("preflight", lambda: (self.p1_fresh_map(), self.p2_tier_and_startup_log(), self.p2c_control_noise(),
                                           self.p3_probes_and_site(boards)))
