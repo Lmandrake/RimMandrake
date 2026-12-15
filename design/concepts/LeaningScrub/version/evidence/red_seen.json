@@ -481,20 +481,20 @@
   "test_blob": "1a950222cc592471d7807bf28ba79ada7319933b"
  },
  "sc_economy_observer": {
-  "at": "2026-12-14T19:30:27Z",
+  "at": "2026-12-15T19:43:07Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_economy_observer",
   "file": "src/RimMandrake/LeaningScrub/validation.py",
-  "last": "scene_economy_observer.economy_observer_rejects_corruption UNMEASURED upstream failed -- this chain's state is meaningless",
+  "last": "scene_economy_observer.economy_observer_rejects_corruption PASS",
   "patch": "--- a/src/RimMandrake/LeaningScrub/economy_fixture.py\n+++ b/src/RimMandrake/LeaningScrub/economy_fixture.py\n@@ -16,7 +16,7 @@\n     after = {\"tick\": 126000, \"objects\": [dict(o) for o in before[\"objects\"]]}\n     after[\"objects\"][0] = dict(after[\"objects\"][0], owner=\"Colony2\")\n     after[\"objects\"][1] = dict(after[\"objects\"][1], fraction=0.0)\n-    after[\"objects\"][2] = dict(after[\"objects\"][2], count=2)\n+    after[\"objects\"][2] = dict(after[\"objects\"][2], count=3)\n     after[\"objects\"][3] = dict(after[\"objects\"][3], fraction=3.0)\n     after[\"objects\"].append({\"id\": \"W1\", \"def\": \"RM_SweetlineWool\", \"count\": 1, \"owner\": None, \"due\": None,\n                              \"fraction\": None, \"fields\": [\"stackCount\"]})\n",
   "patch_files": [
    "src/RimMandrake/LeaningScrub/economy_fixture.py"
   ],
   "patch_sha": "86f32a569400a4f2",
   "rc": 1,
-  "test_blob": "4dc79c4e92bce8caf7a3e9e039974e5a44d02484"
+  "test_blob": "f52c18ce5a28a87cfdb054261ffcbf0104100a6e"
  },
  "sc_route_observer": {
-  "at": "2026-12-14T19:30:28Z",
+  "at": "2026-12-15T19:43:08Z",
   "command": "python3 src/RimMandrake/LeaningScrub/validation.py scene_route_observer",
   "file": "src/RimMandrake/LeaningScrub/validation.py",
   "last": "scene_route_observer.route_observer_reconstructs_and_rejects_corruption FAIL AssertionError: []",
@@ -504,7 +504,7 @@
   ],
   "patch_sha": "b9aeca49939e444a",
   "rc": 1,
-  "test_blob": "4dc79c4e92bce8caf7a3e9e039974e5a44d02484"
+  "test_blob": "f52c18ce5a28a87cfdb054261ffcbf0104100a6e"
  },
  "sc_witness_observer": {
   "at": "2026-12-13T07:25:49Z",
