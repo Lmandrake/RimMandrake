@@ -315,6 +315,7 @@ class Family(unittest.TestCase):
 
 def t_published_frame_scope():
     t=Family();t.test_requires_published_original_station_frame();t.test_actual_check_ids_and_retained_range_entry_are_required();t.test_closed_gate_refuses_before_any_native_or_judge();t.test_existing_composed_identity_or_scope_refusal_is_not_bypassed()
+    t.test_read_inside_the_rehearse_that_makes_the_standing_save_is_not_refused_for_its_absence()
 
 def t_original_native_epoch():
     t=Family();t.test_exact_native_maps_original_rects_and_subjects_captured_without_clock();t.test_no_reload_rearm_restart_or_changed_original_even_when_ticks_identical();t.test_truncated_swapped_moved_native_original_or_clock_never_supplies_capture();t.test_capture_cancel_restores_map_or_preserves_visible_restore_failure();t.test_complete_flag_without_native_pose_and_identity_fields_refuses()
@@ -449,6 +450,6 @@ def main():
     try:
         for test in (t_published_frame_scope,t_original_native_epoch,t_immutable_temporal_evidence,t_official_sealed_boundary,t_moved_capture_names_its_part,t_big_station_census_goes_to_a_file,t_identity_is_read_once_per_game_process,t_identity_key_ignores_the_moment_of_the_reading_and_keeps_what_was_loaded,t_an_unsteady_identity_key_refuses_before_the_slow_read):test()
     except BaseException:
-        import traceback;traceback.print_exc();print('saved family look worst=1 transport faults limit=0 cases=21');return 1
-    print('saved family look worst=0 transport faults limit=0 cases=21');return 0
+        import traceback;traceback.print_exc();print('saved family look worst=1 transport faults limit=0 cases=23');return 1
+    print('saved family look worst=0 transport faults limit=0 cases=23');return 0
 if __name__=='__main__':raise SystemExit(main())

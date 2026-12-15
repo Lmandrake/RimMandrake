@@ -86,6 +86,8 @@ def restart(session,name,path,ops=None):
  session.range_quiet_down=name
  session._end_hand('close',session.id);session._insession=False;session.hand=None
  session.bridge.close();session.bridge=None
+ # Closing the hand can wait for a judge while a STOP arrives.
+ stop_order()
  rc,stopped=ops.stop(name=session.game,pid_=processes[0]['pid'],expected_start=processes[0]['start'],purpose='Dripping same-build startup contract',force=False,wait_s=ops.STOP_WAIT_S)
  need(rc==0 and not ops.alive([processes[0]['pid']]),'native process did not stop cleanly: '+str(stopped))
  stop_order()

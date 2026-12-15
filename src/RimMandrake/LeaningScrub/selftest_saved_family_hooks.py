@@ -159,6 +159,17 @@ class Hooks(unittest.TestCase):
    with h:
     s._look('rimworld/open_mod_settings',modName='Fixture');s._look('rimworld/list_mod_settings_surfaces');s._look('rimworld/close_window')
    judge=next(i for i,e in enumerate(s.events) if e[0]=='judge');close=next(i for i,e in enumerate(s.events) if e[0]=='native' and e[1]=='rimworld/close_window');self.assertLess(judge,close)
+ def test_dirty_map_departure_seals_once_before_switch(self):
+  with fixture() as (s,h):
+   with h:
+    s.run(until=5,limit=5)
+    s._look('jawa/set_current_map',mapId=2)
+   switch_index=s.events.index(('native','jawa/set_current_map',{'mapId':2}))
+   judges=[i for i,event in enumerate(s.events) if event[0]=='judge']
+   self.assertEqual(len(judges),1)
+   self.assertLess(judges[0],switch_index)
+   self.assertEqual(h.records[0]['original_map']['mapId'],1)
+   self.assertEqual(s.current,2)
  def test_clean_map_departure_discards_untouched_setup_without_judge(self):
   with fixture() as (s,h):
    with h:
@@ -231,6 +242,7 @@ class Hooks(unittest.TestCase):
 
 def t_same_hand_phase_boundary():
  t=Hooks();t.test_actual_scene_run_keeps_hand_polls_then_seals_once_before_restore();t.test_internal_reload_and_vine_restart_close_are_actual_intercepts();t.test_reads_and_recorder_polls_do_not_judge();t.test_clean_map_departure_discards_untouched_setup_without_judge()
+ t.test_dirty_map_departure_seals_once_before_switch()
 def t_native_original_capture():
  t=Hooks();t.test_synchronous_original_take_captures_before_call_and_seals_before_restore();t.test_ui_observation_seals_original_before_window_closes();t.test_camera_capture_retains_ui_and_world_does_not_clear_ui();t.test_normalized_originals_use_native_dimensions_and_real_manifest_paths()
 def t_stop_and_lost_evidence():
@@ -245,6 +257,6 @@ def main():
  try:
   for test in (t_same_hand_phase_boundary,t_native_original_capture,t_stop_and_lost_evidence,t_honest_scope_and_reuse,t_census_rows_without_null_fields):test()
  except BaseException:
-  import traceback;traceback.print_exc();print('family hooks worst=1 limit=0 cases=19');return 1
- print('family hooks worst=0 limit=0 cases=19');return 0
+  import traceback;traceback.print_exc();print('family hooks worst=1 limit=0 cases=20');return 1
+ print('family hooks worst=0 limit=0 cases=20');return 0
 if __name__=='__main__':raise SystemExit(main())

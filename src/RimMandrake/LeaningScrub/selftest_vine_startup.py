@@ -29,7 +29,7 @@ class Startup(unittest.TestCase):
    bad=copy.deepcopy(stamp);mutate(bad);self.assertTrue(S.startup_faults(bad,True,44,'native'))
 
  def test_restart_uses_exact_original_process_and_save_without_deploy_or_cast(self):
-  for fault in (None,'pid','pid_reused','bridge_pid','after_start_missing','after_extra','after_changed','build','save','stop','launch','foreign','restore_absent'):
+  for fault in (None,'gate_closed','order_during_close','pid','pid_reused','bridge_pid','after_start_missing','after_extra','after_changed','build','save','stop','launch','foreign','restore_absent'):
    with self.subTest(fault=fault),tempfile.TemporaryDirectory() as tmp:
     save=Path(tmp)/'original.rws';save.write_bytes(b'original native save')
     calls=[];marks=[];build=dict(pid=44,list='same',dlls={'LeaningScrub':{'mvid':'native'}},version='1.7',mods=10,companion={'mvid':'bridge'})
@@ -56,11 +56,28 @@ class Startup(unittest.TestCase):
      def launch(self,**a):calls.append(('launch',a));return (1 if fault=='launch' else 0,'native launch')
     session=Session()
     if fault=='restore_absent':session.range_restore_scene=None
-    with patch.object(S,'gate',return_value={'state':'OPEN'}),patch.object(S,'stop_order'),patch.object(S,'local_host',side_effect=ValueError('foreign') if fault=='foreign' else None),patch.object(S,'bind_aliases',side_effect=lambda s:calls.append('bind')):
-     if fault not in (None,'pid_reused'):
-      with self.assertRaises(ValueError):S.restart(session,'original',save,ops=Ops())
+    ops=Ops()
+    def check_order():
+     if fault=='order_during_close' and 'close' in calls:
+      raise ValueError('STOP during hand close')
+    with (
+     patch.object(S,'gate',return_value={'state':'OPEN'},side_effect=ValueError('gate closed') if fault=='gate_closed' else None),
+     patch.object(S,'stop_order',side_effect=check_order),
+     patch.object(S,'local_host',side_effect=ValueError('foreign') if fault=='foreign' else None),
+     patch.object(S,'bind_aliases',side_effect=lambda s:calls.append('bind')),
+    ):
+     if fault=='gate_closed':
+      with self.assertRaisesRegex(ValueError,'gate closed'):S.restart(session,'original',save,ops=ops)
+      self.assertEqual(calls,[])
+      self.assertEqual(ops.reads,0)
+     elif fault=='order_during_close':
+      with self.assertRaisesRegex(ValueError,'STOP during hand close'):S.restart(session,'original',save,ops=ops)
+      self.assertIn('close',calls)
+      self.assertEqual(calls,['close','bridge.close'])
+     elif fault not in (None,'pid_reused'):
+      with self.assertRaises(ValueError):S.restart(session,'original',save,ops=ops)
      else:
-      proof=S.restart(session,'original',save,ops=Ops());self.assertEqual(proof['before']['pid'],44);self.assertEqual(proof['after']['pid'],44 if fault=='pid_reused' else 45)
+      proof=S.restart(session,'original',save,ops=ops);self.assertEqual(proof['before']['pid'],44);self.assertEqual(proof['after']['pid'],44 if fault=='pid_reused' else 45)
       self.assertEqual(proof['process_identity_after'],dict(pid=44 if fault=='pid_reused' else 45,start='new.start'))
       stop=next(c[1] for c in calls if isinstance(c,tuple) and c[0]=='stop')
       self.assertEqual(stop,dict(name='ArchSmall',pid_=44,expected_start='native.start',purpose='Dripping same-build startup contract',force=False,wait_s=120))
@@ -69,7 +86,7 @@ class Startup(unittest.TestCase):
       # a renewal due inside the restart and load read the dropped pins as expired (Steve1 rehearsal 49, 2026-12-13)
       self.assertEqual(marks,['original','original']);self.assertIsNone(session.range_quiet_down)
   result=self._outcome.result;worst=len(result.failures)+len(result.errors)
-  print('native startup transport worst='+str(worst)+' false restart/stamp accepts; limit=0; cases=22')
+  print('native startup transport worst='+str(worst)+' false restart/stamp accepts; limit=0; cases=24')
 
 
 if __name__=='__main__':unittest.main()
