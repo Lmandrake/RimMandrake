@@ -1,0 +1,97 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-17-1446-a84fbb72",
+ "record_path": "conversations/2026-11-17-1446-a84fbb72.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T02:49:59-0800",
+   "seconds": 896.9,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "405393e227e14c678647d4164062becad83274f855f58ef7320632ad3cc6b5be",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"A reviewer refused the records below.\", \"line\": 15},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"\\\"regressions\\\":[]\", \"line\": 1050}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 80,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 20,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Wastes design review\",\n    \"Native contamination initialization\",\n    \"Buried salvage deferral\",\n    \"Disposable regime test sites\",\n    \"Acceptance criteria clarification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The sole Lukas turn is a structured verification brief containing review records, supplied changes and a required JSON response.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Checking the four fixes against the files now; one more read on B8 and the counts.\",\n      \"line\": 1029\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Verdicts look settled; checking that the arc numbers the fix cites really are in wastes.md §0.\",\n      \"line\": 1043\n    }\n  ],\n  \"project_state\": \"The revised Wastes proposal passed all four design-fix checks without identified regressions, while implementation and whole-map viability remained pending.\"\n}",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a4bf6441f945f8223f08170e3e456267efa3df8eadd02d71ec7d38c1b9835cf4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "A reviewer refused the records below.",
+    "line": 15
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "\"regressions\":[]",
+    "line": 1050
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 80,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Wastes design review",
+   "Native contamination initialization",
+   "Buried salvage deferral",
+   "Disposable regime test sites",
+   "Acceptance criteria clarification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a structured verification brief containing review records, supplied changes and a required JSON response.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking the four fixes against the files now; one more read on B8 and the counts.",
+    "line": 1029
+   },
+   {
+    "who": "agent",
+    "text": "Verdicts look settled; checking that the arc numbers the fix cites really are in wastes.md §0.",
+    "line": 1043
+   }
+  ],
+  "project_state": "The revised Wastes proposal passed all four design-fix checks without identified regressions, while implementation and whole-map viability remained pending."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T02:49:59-0800",
+ "seconds": 896.9,
+ "state": "good"
+}
