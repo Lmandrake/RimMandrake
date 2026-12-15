@@ -1,10 +1,10 @@
 {
   "ticket": "RIMMANDRAKE_RENDER_CHRONICLE_PASS_ONE_REST_HE_LIKED_THE_EXAMPLE",
-  "measured_at": "2026-12-15T02:40:40.260204-08:00",
+  "measured_at": "2026-12-15T02:50:07.058387-08:00",
   "red_ref": "0f2399afcc43a30a9f08ea308c632685aece1b97",
-  "green_ref": "6bfad17d603c785e64ff4bccf5c3925bfebc13be",
+  "green_ref": "d63a8658aaa5293cd484d3d59d77a570d8e7e996",
   "acceptance_command": "for n in 01 02 03 04 05; do git ls-tree -r --name-only origin/main chronicle/art/pass1/$n; done",
-  "decode_method": "Read frame.png bytes using git show <green_ref>:<path>; Image.open(BytesIO(bytes)).verify(); reopen and .load(). No picture was displayed.",
+  "decode_method": "Read published PNG bytes with git show; Pillow verify, reopen and load. No picture displayed.",
   "images": [
     {
       "span": "01",
@@ -199,7 +199,7 @@
     "rendered": false,
     "action": "Leave span 07 unrendered while ratings are incomplete, as the ticket directs."
   },
-  "scope": "Verification of published art and commit provenance only; no picture displayed or taste judgement; span 07 remains unrendered and pass 2 absent.",
+  "scope": "Published delivery and provenance verification only; artistic quality and owner approval are untested.",
   "separate_session_commit_records": [
     "Made-in-session: 01a27536-32ca-7ff0-b13c-c0ee53c26de6",
     "Made-in-session: 01a27536-a8c4-73b2-ba6c-d5b69edc6c68",
@@ -209,5 +209,5 @@
   ],
   "span06_unchanged": true,
   "historical_red": "PASS: all five required span folders absent",
-  "verified_by_job": "9a6a40c9fc7240eca754540c4b947105"
+  "verified_by_job": "585882f1b09b4c82ab853e49871a2c9d"
 }
