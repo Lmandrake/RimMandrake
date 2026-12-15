@@ -5862,7 +5862,7 @@ def visit_cited_items(root, mod, n):
     """-> [item ids] that the failed lines (verdict not PASS) of visit n's rows.jsonl name in `owner` or `filed` (a name
     or a list of names; only rimflow item names count), in order, once each; None when rows.jsonl cannot be read. A
     row that names its old item only as `owner` is cited too (RIMMANDRAKE_FIX_VISIT_CITE_SKIPS_OWNER_GRASS_FOIL_MISSED:
-    Pyrelands visit 5, sc_grass_regreens on RIMMANDRAKE_BUILD_PYRE_GRASS_FOIL_SAME_SEED_DENSITY_ONE). A driver may
+    Pyrelands visit 5, sc_grass_regrows on RIMMANDRAKE_BUILD_PYRE_GRASS_FOIL_SAME_SEED_DENSITY_ONE). A driver may
     put a failed line on an item filed long before the visit, so caused_by does not find it; the road back waits on
     these too (RIMMANDRAKE_FIX_VISIT_WAIT_MISSES_FAILURE_CITED_ON_OLD_ITEM: FlowWorks visit 5, sc_hung_bridge on
     GRATE_FIRE_FIX_SOLID_DECK_BURNS_TOO)."""
@@ -8220,7 +8220,12 @@ def record_visit_row(root, mod, n, row, by="BENCH"):
 def read_unrun(root, mod):
     """-> the UNRUN rows of version/in_game/unrun.jsonl (record_unrun), oldest first; [] when there is none."""
     rows = _jsonl(os.path.join(mod_dir(root, mod), UNRUN_FILE)) or []
-    return [r for r in rows if isinstance(r, dict) and "_bad" not in r]
+    rows = [r for r in rows if isinstance(r, dict) and "_bad" not in r]
+    try:
+        al = BM.check_aliases(root, mod)
+    except ValueError:      # the rows readers raise on an unreadable alias file; here the rows read as recorded
+        al = {}
+    return [dict(r, check=al[r["check"]], _alias_of=r["check"]) if r.get("check") in al else r for r in rows]
 
 
 def unrun_owed(root, mod, tt=None, carried=None, git=None):

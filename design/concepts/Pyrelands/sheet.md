@@ -17,7 +17,7 @@
 - [leaf:ash_ground_and_blowing_ash] The ground is almost all deep ash, and a lot of ash blows across it like snow; ash fall dims the map and banks drifts, and a fire on deep ash leaves loose ash behind it OWNER:1791817028468666199
 - [leaf:ash_fertile_when_watered] Ordinary crops find deep ash sowable dry, and a strip beside a watered channel grows clearly faster than the same crop on dry ash (his card 2026-11-17 made this an experience; his 70% dry and 140% watered stay the shipped tuning, OWNER:1794926128945577969); on watered ash its roots grow as if cooler, so the heat does not slow it. OWNER:1791815330395605033 OWNER:1794594151279833849
 - [leaf:fresh_burn_compounds_with_black_rain] A fresh burn grows crops faster for a few days, and black rain adds to it instead of washing it away: a wet fresh scar out-grows a dry fresh scar and wet old ash while the black rain lasts. OWNER:1793898829233582581, owed
-- [leaf:grass_carpets_and_regreens] The biome's grasses grow swiftly even on seemingly dry ash (very deep roots, underground storage), faster still and with the gentle burst where watered; ember grass carpets the ground, burns black and is largely green again within about a week, and withers under a roof within about a day. OWNER:1794594151279833849
+- [leaf:grass_carpets_and_regrows] The biome's grasses grow swiftly even on seemingly dry ash (very deep roots, underground storage), faster still and with the gentle burst where watered; ember grass carpets the ground and regrows after a burn, largely grown back within about a week, and withers under a roof within about a day. OWNER:1794594151279833849 (Reworded by him 2026-12-14: the bar reads "grass carpets and regrows"; the ledger holds his words.)
 - [leaf:scorchfruit_born_of_fire] Scorch-fruit comes up rapidly in the fresh scar right behind the front, never on unburned ground, feeds a colonist, and rots fast
 - [leaf:populations_are_the_biomes_own] Only the biome's own plants and fire cast live there, small grazers outnumber big predators, a fresh map holds at least two fire-hawks and eight ashwallows, the cast has a slow thirst so herds come to the rare water one at a time, and the map generates clean
 - [leaf:ruins_stand_blackened] Ruins stand blackened and fire-scarred
@@ -63,7 +63,7 @@
 - ash_ground_and_blowing_ash: his words OWNER:1791815330395605033 and OWNER:1791817028468666199
 - ash_fertile_when_watered: his words, the ash should be QUITE fertile with water added, OWNER:1791815330395605033; ordinary crops treat it as very fertile ground, OWNER:1794594151279833849
 - fresh_burn_compounds_with_black_rain: his card OWNER:1793898829233582581, black rain compounds the bonus
-- grass_carpets_and_regreens: north star pyre_embergrass_regrows; his thresholds OWNER:1792093476867252720; swift on dry ash, OWNER:1794594151279833849
+- grass_carpets_and_regrows: north star pyre_embergrass_regrows; his thresholds OWNER:1792093476867252720; swift on dry ash, OWNER:1794594151279833849
 - scorchfruit_born_of_fire: his root, scorch-fruit grows only from freshly burned ground and must be picked before it rots
 - populations_are_the_biomes_own: his 2026-09-17 bars, correct animal and plant distributions
 - ruins_stand_blackened: his root, ruins stand blackened

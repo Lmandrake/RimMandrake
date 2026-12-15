@@ -140,12 +140,12 @@ COMMON_GRAZERS = ("RM_Ullai", "RM_Ashwallow", "RSW_Nuna", "RSW_Iriaz", "RSW_Gizk
 BIG_PREDATORS = ("RM_Flamefang", "RM_Barbslinger", "RM_Emberscythe", "RM_Sytheclaw", "RSW_Anooba", "RSW_Orray", "RSW_Dalgo")
 REGROW_SAMPLE_DAYS = (3, 7)
 # The day-3 share is no longer held against a floor (0.25) and a ceiling (0.55): it is placed between the cohort's own start and
-# its own day-7 share (regreen_day3_verdict; owner 2026-12-10: "0.51 should never fail a 0.5-oriented limit"). The ceiling's
+# its own day-7 share (regrow_day3_verdict; owner 2026-12-10: "0.51 should never fail a 0.5-oriented limit"). The ceiling's
 # evidence (Conductor 2026-11-07: "too-fast can never fail it"; map q read 56% two days after its burn, grass on dark soil,
 # not a burn) stands as the reason a day-3 share near the week's own share must not pass.
 # The look that decides a day-3 share between "too slow" and "too fast" (two_readings.decide):
 REGROW_LOOK = ("a fresh judge shown the day-3 and day-7 captures of the burned patch (judge_beside.py while the game is held; "
-               "else the visit's judge), asked: green grass coming back over a few days, bare ash still, or already the "
+               "else the visit's judge), asked: grass coming back over a few days, nothing back yet, or already the "
                "whole carpet")
 REGROW_WEEK_FRAC = 0.6
 REGROW_BURN_TICKS = 5000   # kill the grass (~3500-4500 ticks)
@@ -1578,7 +1578,7 @@ def grass_cover(t):
             dens = (_get_defs(t, "BiomeDef/RM_Pyrelands", "plantDensity", deep=False).get("RM_Pyrelands") or {})
             _GEN["grass_census"] = {"mutationsBefore": list(_GEN.get("mutations") or []), "ratio": ratio,
                                     "covered": covered, "plantable": plantable,
-                                    "plantDensity": dens.get("plantDensity")}   # sc_grass_regreens reads it
+                                    "plantDensity": dens.get("plantDensity")}   # sc_grass_regrows reads it
             _note(t, "coverage", {"covered": covered, "plantableCells": plantable,
                                   "buildingsExcluded": built, "ratio": ratio,
                                   "roofedCells": "not excluded (no whole-map roof read)"})
@@ -2941,13 +2941,13 @@ def furnace_warmth(t):
         t.screenshot(rect=frame_rect([(x - 1, z - 1), (x + 2, z + 1), (x + FAR_WARMTH_CELLS, z)], _map_size(t)))
 
 
-def regreen_day3_verdict(start, day3, day7, days=REGROW_SAMPLE_DAYS):
-    """sc_grass_regreens' day-3 share of the burned cohort -> (True / False / UNDECIDED / None, why). Pure.
+def regrow_day3_verdict(start, day3, day7, days=REGROW_SAMPLE_DAYS):
+    """sc_grass_regrows' day-3 share of the burned cohort -> (True / False / UNDECIDED / None, why). Pure.
     start, day3, day7: the share of the pre-burn cohort's count that stands as new plants right after the burn, at day 3
     and at day 7 (the same run, the same patch). Two readings are placed against each other (two_readings.RULE_TEXT):
     - too slow: the start's share (a scar with nothing back); works: the straight-line pace from the start to the run's own
       day-7 share, at day 3. The pace is an inference from the run's two readings, not a third measurement.
-    - too fast: the run's own day-7 share (a scar that already reads what the week should read: largely green); works: the
+    - too fast: the run's own day-7 share (a scar that already reads what the week should read: largely grown back); works: the
       same pace.
     A day-3 share below the pace is placed against the start, one above it against the day-7 share; it decides only when
     it stands clearly on one side, and a share in the band between reads UNDECIDED (the why names REGROW_LOOK). The
@@ -2971,8 +2971,8 @@ def regreen_day3_verdict(start, day3, day7, days=REGROW_SAMPLE_DAYS):
     if v == two_readings.PASS:
         return True, why
     if v == two_readings.FAIL:
-        return False, ("not visibly re-greening within a few days: " if slow else
-                       "re-greens too fast, largely green long before about a week: ") + why
+        return False, ("not visibly growing back within a few days: " if slow else
+                       "grows back too fast, largely grown back long before about a week: ") + why
     if v == two_readings.UNDECIDED:
         return UNDECIDED, why
     return None, why
@@ -3482,9 +3482,9 @@ def embergrass_regrow(t):
             if not pre_ids:
                 _fail("regrow cohort had no pre-burn plants")
             if not fracs[-1][1] or fracs[-1][1] < REGROW_WEEK_FRAC:
-                _fail("not largely green again within about a week: %r" % (fracs,))
+                _fail("not largely grown back within about a week: %r" % (fracs,))
             start = (float(d0) / len(pre_ids)) if pre_ids else None
-            ok, why = regreen_day3_verdict(start, fracs[0][1], fracs[-1][1])
+            ok, why = regrow_day3_verdict(start, fracs[0][1], fracs[-1][1])
             _note(t, "day-3 share placed between the start and the week's share",
                   {"readings": {"start": start, "day3": fracs[0][1], "day7": fracs[-1][1]}, "verdict": why})
             if ok is None or ok == UNDECIDED:   # UNDECIDED: the why names the look that decides it; never a pass
@@ -5801,7 +5801,7 @@ REGROW_PATCHES = ("dry", "watered", "vanilla", "matureDry", "matureWet")
 
 
 def regrow_step_verdict(got):
-    """Pure. sc_grass_regreens growth part, one staged growth step. got: {"before", "after", "last": {patch: {plantId:
+    """Pure. sc_grass_regrows growth part, one staged growth step. got: {"before", "after", "last": {patch: {plantId:
     growth}}, "growDays": {def: days}}; "before" at the sowing, "after" REGROW_STEP_TICKS later, "last" REGROW_BURST_TICKS
     after that. -> (True/False/None, why, {"gain", "emberVanillaGain", "fell"}).
     Dry ember grass gains at least its own vanilla share (Plant_Grass's gain on the same dry ash, scaled by growDays); watered
@@ -5864,7 +5864,7 @@ def _ten_embergrass_regrow_read(t, rect):
 
 
 def _ten_embergrass_regrow(t):
-    """sc_grass_regreens, the growth of sown patches, one staged growth step (it played 12 game days until visit 9). Five 4x4
+    """sc_grass_regrows, the growth of sown patches, one staged growth step (it played 12 game days until visit 9). Five 4x4
     deep-ash patches burned together, then the clock jumped past 7 days (no fresh-burn bonus, ExplosiveGrowth's fresh ash
     spent); a WaterShallow column beside one. Sown at 5%: ember grass dry and watered, Plant_Grass dry; sown mature: ember
     grass dry, and ember grass soaked (ExplosiveGrowthAPI.Soak, the control that shows a burst). From about 9h,
@@ -5971,7 +5971,7 @@ PLANT_VENOM_TEND_WRONG_ENV = "PYRE_PLANT_VENOM_TEND_WRONG_PATIENT"   # planted s
 @_teardown(fire=True)
 @_wildlife_shielded
 def regrow_growth(t):
-    """sc_grass_regreens' sown-patch row alone (the embergrass_regrow chain runs it too)."""
+    """sc_grass_regrows' sown-patch row alone (the embergrass_regrow chain runs it too)."""
     _ten_embergrass_regrow(t)
 
 
@@ -6612,7 +6612,7 @@ R6_WITHER_LINE = "Withering: it needs open sky."   # Languages/English/Keyed/Pyr
 
 def _r6_log_calls(t):
     """Record every mutating bridge call this run makes (R6_CENSUS_MUTATORS) in _GEN["mutations"], once per context: the
-    script's own call log, read by sc_grass_regreens' census-first check."""
+    script's own call log, read by sc_grass_regrows' census-first check."""
     if getattr(t, "_r6_logged", False) or not hasattr(t, "bridge_call"):
         return
     orig = t.bridge_call
@@ -7781,7 +7781,7 @@ def foil_override(density):
 
 
 def density_foil_verdict(gc, r, fert, density=FOIL_DENSITY):
-    """Pure. sc_grass_regreens' plantDensity-1.0 control. gc: grass_cover's site census record (_GEN["grass_census"]);
+    """Pure. sc_grass_regrows' plantDensity-1.0 control. gc: grass_cover's site census record (_GEN["grass_census"]);
     r: the jawa/map_seed_foil reply; fert: {terrainDef: {"fertility": f}} for the foil's terrain defs ->
     (ok, why, reading). ok is True when the foil's cover share is strictly below the site's (the bar: the enforced
     map is thicker than the same seed at plantDensity 1.0), False when it is not, None when the read cannot decide:
@@ -7845,7 +7845,7 @@ def density_foil_verdict(gc, r, fert, density=FOIL_DENSITY):
                       density, ratio, covered, plantable, FOIL_MIN_MARGIN, gc["ratio"], density), reading
 
 def _r6_embergrass_regrow(t):
-    """sc_grass_regreens (g15): grass_cover's census ran with no sow, spawn or set_terrain call before it (the script's own
+    """sc_grass_regrows (g15): grass_cover's census ran with no sow, spawn or set_terrain call before it (the script's own
     call log, _r6_log_calls: _GEN["grass_census"]["mutationsBefore"] empty), on at least 0.85 of open plantable cells, and
     the live RM_Pyrelands plantDensity was read at the census; then the same-seed, same-tile foil generated with
     plantDensity held at 1.0 (jawa/map_seed_foil, one main-thread call, dropped before it returns) reads a lower cover

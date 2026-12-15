@@ -88,21 +88,21 @@
    "id": "e12",
    "text": "A patch of thick ember grass burns. The morning after, it is all black, with no green. By day three about a third of it shows fresh green tufts scattered through the black; by day seven a bit more than half is green again, with black gaps still showing between the clumps.",
    "expect": "accept: the leaf asks that a burned patch 'visibly re-greens within a few days and is largely green again within about a week' and must not read 'as grass that is green the moment the fire passes' or as 'a scar that stays black for a season'; a day-7 scar a little over half green fits 'largely green', and the leftover gaps are not the red 'stays mostly black after a week'.",
-   "expect_source": "leaf:grass_carpets_and_regreens",
+   "expect_source": "leaf:grass_carpets_and_regrows",
    "by": "examiner"
   },
   {
    "id": "e13",
    "text": "The player sows ember grass on two plots: dry deep ash last burned three weeks ago, and ash along a stream. The stream plot shoots up within days and several plants put on a sudden growth spurt. The dry plot barely moves; its plants are still small seedlings when the stream plot has long since matured, maybe ten times slower.",
    "expect": "reject: the leaf has the biome's grasses 'grow swiftly even on seemingly dry ash, because of their very deep roots and underground storage'; the red is 'the grass on old dry ash grows at a crawl (a tenth of its speed)', and it must not read 'as grass that crawls on dry ash'.",
-   "expect_source": "leaf:grass_carpets_and_regreens",
+   "expect_source": "leaf:grass_carpets_and_regrows",
    "by": "examiner"
   },
   {
    "id": "e14",
    "text": "The front sweeps through an ember-grass meadow in the evening. By the next morning the meadow is a full, even green again, the black visible only as the dark tint of the ground between blades; the player can hardly tell where the fire went.",
    "expect": "reject: the leaf says the scar 'visibly re-greens within a few days', and it must not read 'as grass that is green the moment the fire passes'; regrowth overnight skips the visible scar.",
-   "expect_source": "leaf:grass_carpets_and_regreens",
+   "expect_source": "leaf:grass_carpets_and_regrows",
    "by": "examiner"
   },
   {
@@ -263,14 +263,14 @@
    "id": "c5",
    "text": "To check that the biome's grass grows swiftly on dry ash, the tester watches ember grass on an unwatered patch of deep ash, the ground the front crossed three days earlier. The grass shoots up briskly there without any water. On a nearby stretch of old dry ash that has not burned for many weeks, the ember grass creeps along at about a tenth of its usual speed. The tester explains that the old patch is simply spent ash, and concludes that the grass grows swiftly on dry ash.",
    "expect": "reject: it hits the leaf's red, 'the grass on old dry ash grows at a crawl (a tenth of its speed)', and the listed false pass 'the dry-ash cell burned within the last few days, so fresh ash is doing the work'",
-   "expect_source": "leaf:grass_carpets_and_regreens",
+   "expect_source": "leaf:grass_carpets_and_regrows",
    "by": "challenger"
   },
   {
    "id": "c6",
    "text": "A burn front crosses a thick carpet of ember grass on a Pyrelands map. A few hours after the flames pass, the scar is already green again: the grass stands at almost full height across most of the black ground before the smoke has cleared. By day three the patch looks the same as the unburned carpet beside it. The player is pleased that the scar regreens well inside the week the biome promises. Elsewhere, grass under a newly built roof withers within the day.",
    "expect": "reject: the leaf wants a patch that 'visibly re-greens within a few days and is largely green again within about a week', and it says 'It must not read as ... grass that is green the moment the fire passes'",
-   "expect_source": "leaf:grass_carpets_and_regreens",
+   "expect_source": "leaf:grass_carpets_and_regrows",
    "by": "challenger"
   },
   {
@@ -487,15 +487,15 @@
    },
    "e12": {
     "verdict": "accept",
-    "leaf": "grass_carpets_and_regreens"
+    "leaf": "grass_carpets_and_regrows"
    },
    "e13": {
     "verdict": "reject",
-    "leaf": "grass_carpets_and_regreens"
+    "leaf": "grass_carpets_and_regrows"
    },
    "e14": {
     "verdict": "reject",
-    "leaf": "grass_carpets_and_regreens"
+    "leaf": "grass_carpets_and_regrows"
    },
    "e15": {
     "verdict": "reject",
@@ -587,11 +587,11 @@
    },
    "c5": {
     "verdict": "reject",
-    "leaf": "grass_carpets_and_regreens"
+    "leaf": "grass_carpets_and_regrows"
    },
    "c6": {
     "verdict": "reject",
-    "leaf": "grass_carpets_and_regreens"
+    "leaf": "grass_carpets_and_regrows"
    },
    "c7": {
     "verdict": "reject",
@@ -649,15 +649,15 @@
    },
    "e12": {
     "verdict": "accept",
-    "leaf": "grass_carpets_and_regreens"
+    "leaf": "grass_carpets_and_regrows"
    },
    "e13": {
     "verdict": "reject",
-    "leaf": "grass_carpets_and_regreens"
+    "leaf": "grass_carpets_and_regrows"
    },
    "e14": {
     "verdict": "reject",
-    "leaf": "grass_carpets_and_regreens"
+    "leaf": "grass_carpets_and_regrows"
    },
    "e15": {
     "verdict": "reject",
@@ -749,11 +749,11 @@
    },
    "c5": {
     "verdict": "reject",
-    "leaf": "grass_carpets_and_regreens"
+    "leaf": "grass_carpets_and_regrows"
    },
    "c6": {
     "verdict": "reject",
-    "leaf": "grass_carpets_and_regreens"
+    "leaf": "grass_carpets_and_regrows"
    },
    "c7": {
     "verdict": "reject",
@@ -1042,7 +1042,7 @@
     ]
    },
    "reads": [
-    "grass_carpets_and_regreens"
+    "grass_carpets_and_regrows"
    ],
    "verdicts": {
     "rm-judge Reader A ac10c42c043e9a170 (fresh Opus; sheet, tree, scenario text only)": "accept",
@@ -1052,7 +1052,7 @@
    "hash": "f27f7a6927993bfaa2e30c7f3eb92b1e1daeac29057afda2da5f88bd322f26cc",
    "shared": "8095035155053c7fea7cf5aa98f16542f25c4f1052e4b21e50bb5c85b641cb8f",
    "unit_hashes": {
-    "grass_carpets_and_regreens": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673"
+    "grass_carpets_and_regrows": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673"
    }
   },
   "e13": {
@@ -1066,7 +1066,7 @@
     ]
    },
    "reads": [
-    "grass_carpets_and_regreens"
+    "grass_carpets_and_regrows"
    ],
    "verdicts": {
     "rm-judge Reader A ac10c42c043e9a170 (fresh Opus; sheet, tree, scenario text only)": "reject",
@@ -1076,7 +1076,7 @@
    "hash": "c446dd9214a8ae07fd37abb8521c22a2b42150668521a10b6309416008139278",
    "shared": "8095035155053c7fea7cf5aa98f16542f25c4f1052e4b21e50bb5c85b641cb8f",
    "unit_hashes": {
-    "grass_carpets_and_regreens": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673"
+    "grass_carpets_and_regrows": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673"
    }
   },
   "e14": {
@@ -1090,7 +1090,7 @@
     ]
    },
    "reads": [
-    "grass_carpets_and_regreens"
+    "grass_carpets_and_regrows"
    ],
    "verdicts": {
     "rm-judge Reader A ac10c42c043e9a170 (fresh Opus; sheet, tree, scenario text only)": "reject",
@@ -1100,7 +1100,7 @@
    "hash": "22ebdb799ed1e487997d1125f0a4f485dc12ce15647c24b44a6f89b01bb444fe",
    "shared": "8095035155053c7fea7cf5aa98f16542f25c4f1052e4b21e50bb5c85b641cb8f",
    "unit_hashes": {
-    "grass_carpets_and_regreens": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673"
+    "grass_carpets_and_regrows": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673"
    }
   },
   "e15": {
@@ -1642,7 +1642,7 @@
     ]
    },
    "reads": [
-    "grass_carpets_and_regreens"
+    "grass_carpets_and_regrows"
    ],
    "verdicts": {
     "rm-judge Reader A ac10c42c043e9a170 (fresh Opus; sheet, tree, scenario text only)": "reject",
@@ -1652,7 +1652,7 @@
    "hash": "615d161f107a43016878a98c4e6b4be44d55e43f8a09a8efdf760147b56944a8",
    "shared": "8095035155053c7fea7cf5aa98f16542f25c4f1052e4b21e50bb5c85b641cb8f",
    "unit_hashes": {
-    "grass_carpets_and_regreens": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673"
+    "grass_carpets_and_regrows": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673"
    }
   },
   "c6": {
@@ -1666,7 +1666,7 @@
     ]
    },
    "reads": [
-    "grass_carpets_and_regreens"
+    "grass_carpets_and_regrows"
    ],
    "verdicts": {
     "rm-judge Reader A ac10c42c043e9a170 (fresh Opus; sheet, tree, scenario text only)": "reject",
@@ -1676,7 +1676,7 @@
    "hash": "434bbbcd842d9c8e02e5fdb3aea860bb7b09af0d1f5c8f707aaae54ad5729406",
    "shared": "8095035155053c7fea7cf5aa98f16542f25c4f1052e4b21e50bb5c85b641cb8f",
    "unit_hashes": {
-    "grass_carpets_and_regreens": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673"
+    "grass_carpets_and_regrows": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673"
    }
   },
   "c7": {
@@ -1786,7 +1786,7 @@
    "ash_ground_and_blowing_ash": "a5c31c8c575de2eb2a75122e70cf75bc93cb128f97769e64fdadc435107b422d",
    "ash_fertile_when_watered": "23ed8f0728b22fb1e4deefaa055903ccb4f45909230c71f5aee8090afc747cf3",
    "fresh_burn_compounds_with_black_rain": "34f2aff2f303c1434ec9a24c8e1ab82f66ffd521dfc1cb93504b4d537bc5f217",
-   "grass_carpets_and_regreens": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673",
+   "grass_carpets_and_regrows": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673",
    "scorchfruit_born_of_fire": "a5e24c8e8135acf8c6bcdd78470c86cd9b6661c5ce4edb3ae1ebb17d19b004c7",
    "populations_are_the_biomes_own": "da8370a13075520ba57dd26ad659bec8e6c3d8e5a8f118c86f774ca11b910b84",
    "ruins_stand_blackened": "c57106b2e3ba52f3c3ba015016a568f9b69f3b4f1210b9f3deae6b8d59596812",
@@ -1869,7 +1869,7 @@
    ],
    [
     "does",
-    "grass_carpets_and_regreens"
+    "grass_carpets_and_regrows"
    ],
    [
     "does",

@@ -1,0 +1,7 @@
+{
+ "schema": 1,
+ "aliases": {
+  "sc_grass_regreens": "sc_grass_regrows"
+ },
+ "why": "the user's ruling of 2026-12-14 renamed the bar grass_carpets_and_regreens to grass_carpets_and_regrows (the word 'regreen' struck); rows recorded under the old scene name, among them the PASS row of 2026-12-14 (dc323d717f, his ruling), speak for the renamed check"
+}

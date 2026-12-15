@@ -61,7 +61,7 @@ SCENES = (
     ("sc_burn_compounds", "fresh_burn_bonus", False,
      ("_r6_guard(", "_r6_incidents(", "RM_FE_BlackRain", "freshBurnBonusEnabled", "R6_COMPOUND_DAYS", "_probe(",
       "RoofConstructed")),
-    ("sc_grass_regreens", "embergrass_regrow", False,
+    ("sc_grass_regrows", "embergrass_regrow", False,
      ("grass_census", "mutationsBefore", "plantDensity", "R6_CENSUS_MUTATORS", "_unmeasured(")),
 )
 REWARD_PARTS = (

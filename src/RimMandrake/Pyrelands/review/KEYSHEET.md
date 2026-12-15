@@ -123,7 +123,7 @@ Navigate: `--goto N` (station), `--goto F`, `--goto N0`, `--goto R`, `--goto 0`.
 **Poke it:**
 
 - Hover a burned cell: fertility shows the fresh-burn bonus (+50%, fading over 6 days).
-- Unpause at 3x: ember grass re-greens within a few days, largely green in about a week.
+- Unpause at 3x: ember grass regrows within a few days, largely grown back in about a week.
 
 **If you unpause:** Regrowth over days; any scorch-fruit pod ripens and withers within ~a day.
 

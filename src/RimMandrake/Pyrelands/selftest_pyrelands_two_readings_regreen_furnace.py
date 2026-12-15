@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""selftest_pyrelands_two_readings_regreen_furnace: sc_grass_regreens (the day-3 share, validation.regreen_day3_verdict) and
+"""selftest_pyrelands_two_readings_regreen_furnace: sc_grass_regrows (the day-3 share, validation.regrow_day3_verdict) and
 P_furnace_room (validation.room_heat_verdict) decide by two readings (src/RimMandrake/Utils/two_readings.py), not by one bare
 number. Owner 2026-12-10: "0.51 should never fail a 0.5-oriented limit, because the impact is roughly the same."
 
@@ -85,36 +85,36 @@ def test_callers_record_undecided():
 
 
 def main():
-    # ---- sc_grass_regreens: the day-3 share of the burned cohort, between its start and its own day-7 share
-    rg = V.regreen_day3_verdict
+    # ---- sc_grass_regrows: the day-3 share of the burned cohort, between its start and its own day-7 share
+    rg = V.regrow_day3_verdict
     start, d3, d7 = 3 / 256.0, 0.4921875, 0.81640625      # run_regrow_1.log: afterBurn 3 of 256, day 3, day 7
     v = rg(start, d3, d7)
-    check("regreen: the newest reading (day 3 at 0.492, start 0.012, day 7 0.816) is a PASS", v[0] is True, v)
-    check("regreen: a clear PASS names where the reading stands", "of the way" in v[1], v)
+    check("regrow: the newest reading (day 3 at 0.492, start 0.012, day 7 0.816) is a PASS", v[0] is True, v)
+    check("regrow: a clear PASS names where the reading stands", "of the way" in v[1], v)
     v = rg(0.01, 0.78, 0.85)
-    check("regreen: a scar already at its week's share on day 3 is a FAIL (too fast)", v[0] is False and "too fast" in v[1], v)
+    check("regrow: a scar already at its week's share on day 3 is a FAIL (too fast)", v[0] is False and "too fast" in v[1], v)
     v = rg(0.01, 0.02, 0.80)
-    check("regreen: a scar with nothing back on day 3 is a FAIL (not visibly re-greening)",
+    check("regrow: a scar with nothing back on day 3 is a FAIL (not visibly growing back)",
           v[0] is False and "not visibly" in v[1], v)
     v = rg(0.01, 0.0, 0.80)
-    check("regreen: no plant back at all on day 3 is a FAIL", v[0] is False, v)
+    check("regrow: no plant back at all on day 3 is a FAIL", v[0] is False, v)
     # the owner's words: a reading just past an old limit is neither pass nor fail
     v = rg(start, 0.56, d7)    # the old ceiling REGROW_FIRST_DAYS_MAX 0.55 failed 0.56 (map q: 56% two days after a burn)
-    check("regreen: 0.56 on day 3 (the old ceiling's 0.55 failed it) is UNDECIDED, not a FAIL",
+    check("regrow: 0.56 on day 3 (the old ceiling's 0.55 failed it) is UNDECIDED, not a FAIL",
           v[0] == V.UNDECIDED and v[1].startswith("UNDECIDED") and "judge" in v[1], v)
     v = rg(start, 0.51, d7)
-    check("regreen: 0.51 on day 3 is UNDECIDED, never a FAIL by itself", v[0] == V.UNDECIDED, v)
+    check("regrow: 0.51 on day 3 is UNDECIDED, never a FAIL by itself", v[0] == V.UNDECIDED, v)
     v = rg(start, 0.24, d7)
-    check("regreen: 0.24 on day 3 (the old floor's 0.25 failed it) is UNDECIDED, not a FAIL", v[0] == V.UNDECIDED, v)
+    check("regrow: 0.24 on day 3 (the old floor's 0.25 failed it) is UNDECIDED, not a FAIL", v[0] == V.UNDECIDED, v)
     v = rg(start, 0.20, d7)
-    check("regreen: 0.20 on day 3 is UNDECIDED, not a FAIL and not a PASS by itself", v[0] == V.UNDECIDED, v)
-    check("regreen: an UNDECIDED reading names the look that decides it (day-3 and day-7 captures to a fresh judge)",
+    check("regrow: 0.20 on day 3 is UNDECIDED, not a FAIL and not a PASS by itself", v[0] == V.UNDECIDED, v)
+    check("regrow: an UNDECIDED reading names the look that decides it (day-3 and day-7 captures to a fresh judge)",
           "captures" in v[1] and "fresh judge" in v[1], v)
-    check("regreen: a day-7 share that is unread is not judged", rg(start, d3, None)[0] is None)
-    check("regreen: a day-3 share that is unread is not judged", rg(start, None, d7)[0] is None)
-    check("regreen: a week share no higher than the start is not judged (no regrowth to tell the day from)",
+    check("regrow: a day-7 share that is unread is not judged", rg(start, d3, None)[0] is None)
+    check("regrow: a day-3 share that is unread is not judged", rg(start, None, d7)[0] is None)
+    check("regrow: a week share no higher than the start is not judged (no regrowth to tell the day from)",
           rg(0.2, 0.2, 0.2)[0] is None and rg(0.2, 0.3, 0.1)[0] is None)
-    check("regreen: the old bare-number constants are gone",
+    check("regrow: the old bare-number constants are gone",
           not hasattr(V, "REGROW_FIRST_DAYS_FRAC") and not hasattr(V, "REGROW_FIRST_DAYS_MAX"))
 
     # ---- P_furnace_room: the beast room's heat over its matched control (the control reads 0 over itself)

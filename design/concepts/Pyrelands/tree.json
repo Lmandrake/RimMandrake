@@ -165,11 +165,11 @@
    "bundle": null,
    "scenario_informed_by": [],
    "needs_instrument": null,
-   "oracle_proposed": "a cover census on a fresh map before any test action shows open plantable ground carpeted in ember grass and quick grass, thicker than the same seed at plantDensity 1.0; burnt open ground is largely green again within about a week, and the captures show green grass standing, not grey ash over grass the census counts unseen; ember grass on old dry ash grows at least at its own vanilla rate, faster on watered ash, with gentle bursts only on watered cells; roofed ember grass is gone within about a day while the unroofed patch beside it stays (sc_roof_withers)",
+   "oracle_proposed": "a cover census on a fresh map before any test action shows open plantable ground carpeted in ember grass and quick grass, thicker than the same seed at plantDensity 1.0; burnt open ground has largely grown back within about a week, and the captures show grass standing on the burned patch; ember grass on old dry ash grows at least at its own vanilla rate, faster on watered ash, with gentle bursts only on watered cells; roofed ember grass is gone within about a day while the unroofed patch beside it stays (sc_roof_withers)",
    "tier_reason": "a running Pyrelands map with the biome's clocks, which a dev quicktest colony on the minimal list plus mandrake.rm.biomes gives in ~90 s",
    "cannot_show": null,
    "wall_expect_h": null,
-   "id": "grass_carpets_and_regreens",
+   "id": "grass_carpets_and_regrows",
    "by": "concept",
    "root": [
     "pyre_grass_chokes_ground",
@@ -177,14 +177,14 @@
    ],
    "leaf_kind": "experience",
    "clause_kind": "change",
-   "experience": "The player sees the biome's own grasses grow swiftly even on seemingly dry ash, because of their very deep roots and underground storage, and faster still where the ash is watered, where they also do the gentle burst; open ground is carpeted thick in ember grass with no bare-dirt expanses, and a burned patch of it visibly re-greens within a few days and is largely green again within about a week at the biome's own heat. Grass withers under a roof within about a day, so a room raised on the carpet is not floored with tinder. It must not read as grass that crawls on dry ash, as a scar that stays black for a season, or as grass that is green the moment the fire passes.",
-   "scenario": "Fresh map: grass cover census on open cells; burn a patch of ember grass on deep ash; capture and count green cells on days 1, 3 and 7. Sow ember grass on dry ash last burned more than a week ago and on watered ash; read growth daily and count bursts.",
+   "experience": "The player sees the biome's own grasses grow swiftly even on seemingly dry ash, because of their very deep roots and underground storage, and faster still where the ash is watered, where they also do the gentle burst; open ground is carpeted thick in ember grass with no bare-dirt expanses, and a burned patch of it visibly regrows within a few days and has largely grown back within about a week at the biome's own heat. Grass withers under a roof within about a day, so a room raised on the carpet is not floored with tinder. It must not read as grass that crawls on dry ash, as a scar that stays bare for a season, or as grass that is back the moment the fire passes.",
+   "scenario": "Fresh map: grass cover census on open cells; burn a patch of ember grass on deep ash; capture and count the regrown plants on days 1, 3 and 7. Sow ember grass on dry ash last burned more than a week ago and on watered ash; read growth daily and count bursts.",
    "false_pass": [
     "the regrowth is read on a patch the test replanted",
     "the cover census counts grass on cells the density enforcer just filled for the test",
     "the dry-ash cell burned within the last few days, so fresh ash is doing the work"
    ],
-   "red": "a burned patch stays mostly black after a week, open ground shows wide bare dirt, or the grass on old dry ash grows at a crawl (a tenth of its speed)",
+   "red": "a burned patch has mostly not grown back after a week, open ground shows wide bare dirt, or the grass on old dry ash grows at a crawl (a tenth of its speed)",
    "tier_proposed": "quicktest",
    "owner_part": "no"
   },

@@ -679,13 +679,13 @@
     "by": "testq_blocks.py"
    }
   },
-  "sc_grass_regreens": {
-   "id": "sc_grass_regreens",
+  "sc_grass_regrows": {
+   "id": "sc_grass_regrows",
    "kind": "live_minimal",
    "stage": "6",
    "file": "src/RimMandrake/Pyrelands/validation.py",
    "entry": "embergrass_regrow",
-   "observes": "the burned patch is largely green again by day 7; the day 3 share stands clearly nearer the pace a patch regrowing over a week keeps (a straight line from its start share to its own day 7 share) than the nothing-back start or the day 7 share itself (two readings from the same run, validation.py regreen_day3_verdict: a share in the band between reads UNDECIDED and goes to a fresh judge on the day 3 and day 7 captures, never a pass or fail by one number); the day 3 and day 7 captures show green grass standing, not grey ash over grass the census counts unseen; the census reads open plantable ground carpeted (validation.py grass_cover, bar pyre_grass_chokes_ground), ember grass and quick grass only; in one staged growth step ember grass on dry ash grows at least at its own vanilla rate, the watered patch grows faster than the dry one, and bursts land on watered cells only",
+   "observes": "the burned patch has largely grown back by day 7; the day 3 share stands clearly nearer the pace a patch regrowing over a week keeps (a straight line from its start share to its own day 7 share) than the nothing-back start or the day 7 share itself (two readings from the same run, validation.py regrow_day3_verdict: a share in the band between reads UNDECIDED and goes to a fresh judge on the day 3 and day 7 captures, never a pass or fail by one number); the day 3 and day 7 captures show grass standing on the burned patch; the census reads open plantable ground carpeted (validation.py grass_cover, bar pyre_grass_chokes_ground), ember grass and quick grass only; in one staged growth step ember grass on dry ash grows at least at its own vanilla rate, the watered patch grows faster than the dry one, and bursts land on watered cells only",
    "reads": [
     "src/RimMandrake/Pyrelands/validation.py",
     "design/concepts/Pyrelands/scenes.json"
@@ -696,7 +696,7 @@
    "entry_exists": true,
    "item": "PYRELANDS_SCENES_BUILD_EVERY_FIRE_A_FOIL",
    "command_note": "minimal list + mandrake.rm.biomes",
-   "cheaper_why": "only the burned patch's re-greening plays its seven days: the bar is that a scar is largely green within about a week by the plants' own spread, and a patch staged green would show nothing. The sown patches (dry, watered, vanilla, bursts) are one staged growth step of about 16,000 ticks (chain regrow_growth, in embergrass_regrow too).",
+   "cheaper_why": "only the burned patch's regrowth plays its seven days: the bar is that a scar has largely grown back within about a week by the plants' own spread, and a patch staged already regrown would show nothing. The sown patches (dry, watered, vanilla, bursts) are one staged growth step of about 16,000 ticks (chain regrow_growth, in embergrass_regrow too).",
    "runs_today": {
     "ran": false,
     "why": "live: this run is offline only; entry exists in validation.py"
@@ -2385,12 +2385,12 @@
    "covered_by_leaves": []
   },
   {
-   "id": "grass_carpets_and_regreens",
+   "id": "grass_carpets_and_regrows",
    "source": "tree.json",
    "kind": "experience",
    "proves_at": "6",
    "decides": [
-    "sc_grass_regreens"
+    "sc_grass_regrows"
    ],
    "supports": [
     "T_LINT",
@@ -2780,7 +2780,7 @@
    "kind": "inventory",
    "proves_at": "6",
    "decides": [
-    "sc_grass_regreens"
+    "sc_grass_regrows"
    ],
    "supports": [
     "T_LINT"

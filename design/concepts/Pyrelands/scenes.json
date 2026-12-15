@@ -135,24 +135,24 @@
    "live_command": "modcheck run Pyrelands --chains fresh_burn_bonus"
   },
   {
-   "id": "sc_grass_regreens",
+   "id": "sc_grass_regrows",
    "kind": "acceptance",
    "requirement": [
-    "grass_carpets_and_regreens"
+    "grass_carpets_and_regrows"
    ],
    "staged_by": "script",
    "entry_point": "src/RimMandrake/Pyrelands/validation.py::embergrass_regrow",
    "start": [
     "a fresh Pyrelands map read before any test action: the grass cover census of open plantable cells runs first, with no sow, spawn or set_terrain call before it (asserted from the script's own call log); the live RM_Pyrelands plantDensity read at the census (the density enforcer's 16)",
-    "a burned ember-grass patch on deep ash at the biome's heat (asserted: share green near 0 after the burn)",
+    "a burned ember-grass patch on deep ash at the biome's heat (asserted: regrown share near 0 after the burn)",
     "two sown ember-grass patches of the same size and tick: one on dry deep ash last burned more than 7 days ago (asserted by burn history and the ash fertility probe: not watered, no fresh-burn bonus), one on watered deep ash (asserted: watered read); a vanilla grass patch sown on the same dry ash",
     "vitals and incident guard before and after each wait"
    ],
-   "action": "count green cells and capture on days 1, 3 and 7; census grass cover on open ground; read the growth of the sown dry, watered and vanilla patches over one growth step (their clock jumped past 7 days) and the growth bursts on mature dry and soaked patches",
-   "expect": "the burned patch is largely green again by day 7, and the day 3 and day 7 captures show green grass standing, not grey ash over grass the census counts unseen; the census reads open plantable ground carpeted (validation.py grass_cover, bar pyre_grass_chokes_ground), ember grass and quick grass only; in one staged growth step ember grass on dry ash grows at least at its own vanilla rate, the watered patch grows faster than the dry one, and bursts land on watered cells only",
+   "action": "count the regrown plants and capture on days 1, 3 and 7; census grass cover on open ground; read the growth of the sown dry, watered and vanilla patches over one growth step (their clock jumped past 7 days) and the growth bursts on mature dry and soaked patches",
+   "expect": "the burned patch has largely grown back by day 7, and the day 3 and day 7 captures show grass standing on the burned patch; the census reads open plantable ground carpeted (validation.py grass_cover, bar pyre_grass_chokes_ground), ember grass and quick grass only; in one staged growth step ember grass on dry ash grows at least at its own vanilla rate, the watered patch grows faster than the dry one, and bursts land on watered cells only",
    "control": {
     "case": "the same burned patch with ember-grass regrow switched off; the vanilla grass on the same dry ash; a same-seed, same-tile fresh map generated with the live RM_Pyrelands plantDensity set to 1.0 before generation (the value Map Designer caps it to before the density enforcer re-asserts 16), read by the same census",
-    "expect": "the burned patch stays black through day 7; the vanilla grass on dry ash grows below the ember grass beside it and shows no burst; the plantDensity-1.0 map reads a lower open-cell plant share than the fresh enforced map",
+    "expect": "the burned patch stays bare through day 7; the vanilla grass on dry ash grows below the ember grass beside it and shows no burst; the plantDensity-1.0 map reads a lower open-cell plant share than the fresh enforced map",
     "rules_out": "the test or the density enforcer re-sowing the patch, and ordinary ash fertility doing the ember grass's dry-ash work, and a census that counts any ground as grass or reads cells the test filled"
    },
    "restore": "put back the pad terrain, plants, filth and things from the snapshot taken at scene-begin, extinguish every fire the scene lit (the patch), restore the regrow switch; restore the live plantDensity (the density enforcer re-asserts it within 250 ticks)",
@@ -169,7 +169,7 @@
    "id": "sc_roof_withers",
    "kind": "acceptance",
    "requirement": [
-    "grass_carpets_and_regreens"
+    "grass_carpets_and_regrows"
    ],
    "staged_by": "script",
    "entry_point": "src/RimMandrake/Pyrelands/validation.py::roof_withers",
@@ -801,7 +801,7 @@
    "id": "burn_line",
    "scenes": [
     "sc_burn_line_walks",
-    "sc_grass_regreens",
+    "sc_grass_regrows",
     "sc_scorchfruit",
     "sc_ash_ground",
     "sc_populations"

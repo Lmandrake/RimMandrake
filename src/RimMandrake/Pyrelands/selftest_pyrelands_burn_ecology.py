@@ -7,7 +7,7 @@ a site built with the fire mechanics off and the sky locked clear, so nothing ev
 EXPERIENCES the bars state:
 
   burn_line_walks              it is never a flood; it is never out for long (sections 3 and 4)
-  grass_carpets_and_regreens   the carpet stays; a fresh scar does not carry fire again at once
+  grass_carpets_and_regrows   the carpet stays; a fresh scar does not carry fire again at once
   three_skies                  black rain puts fires out
 
 Sections 1 to 3 run pyre_burn_sim.py (vanilla Fire, the retired Pyrelands carry, regrowth), checked against the visit-1 walk
@@ -125,7 +125,7 @@ def main(argv):
         "cumulative burned share, same map, same 20 opening fires")
     flood_game = float(game_cum[3])
     flood_sim = float(sim_cum[3])
-    # Bar grass_carpets_and_regreens: "largely green again within about a week". A fire that takes more than a seventh of
+    # Bar grass_carpets_and_regrows: "largely grown back within about a week". A fire that takes more than a seventh of
     # the open ground in a day outruns that regrowth: that is what "a flood" means here.
     row("RED CONTROL the game's even spread is a flood", flood_game > 0.5 and flood_sim > 0.5,
         "game %.2f model %.2f" % (flood_game, flood_sim), "> 0.50 of the map in 4 days (both)", "visit-1 walk, sky locked clear")
@@ -236,7 +236,7 @@ def main(argv):
             print("     " + why)
     # Bar burn_line_walks, red: "by day three the map holds no fire".
     row("never out for long (burn_line_walks)", gap < 3.0, "%.2f days with no fire" % gap, "< 3 days (the bar's red)", what)
-    row("the carpet stays (grass_carpets_and_regreens)", cost < 0.5, "%.2f of the rain-off flood's cover loss" % cost,
+    row("the carpet stays (grass_carpets_and_regrows)", cost < 0.5, "%.2f of the rain-off flood's cover loss" % cost,
         "under half what the flood costs the carpet", what + "; against the same maps with no fire")
 
     # ---- 5. black rain still puts a fire out (three_skies), wind or no wind ------------------------------------------

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""selftest_pyrelands_regrow_rates: validation.regrow_step_verdict (sc_grass_regreens, row regrow_dry_watered_vanilla) decides
-the growth part of bar grass_carpets_and_regreens truly over the range of one staged growth step.
+"""selftest_pyrelands_regrow_rates: validation.regrow_step_verdict (sc_grass_regrows, row regrow_dry_watered_vanilla) decides
+the growth part of bar grass_carpets_and_regrows truly over the range of one staged growth step.
 
 The range (what the live scene can vary): dry ember gain 0.0005 to 0.25 in the step (fireDryMultiplier x growDays x the hour's
 light and heat), watered over dry x0.8 to x1.6, vanilla grass gain 0.001 to 0.06, a burst on no patch or on any one, the soaked

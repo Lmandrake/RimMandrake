@@ -13,7 +13,7 @@
   "ash_ground_and_blowing_ash": "a5c31c8c575de2eb2a75122e70cf75bc93cb128f97769e64fdadc435107b422d",
   "ash_fertile_when_watered": "23ed8f0728b22fb1e4deefaa055903ccb4f45909230c71f5aee8090afc747cf3",
   "fresh_burn_compounds_with_black_rain": "34f2aff2f303c1434ec9a24c8e1ab82f66ffd521dfc1cb93504b4d537bc5f217",
-  "grass_carpets_and_regreens": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673",
+  "grass_carpets_and_regrows": "b8665e5477c7e813129a81aa1003576a924e3ef5f071c2cfaab354c2caf2c673",
   "scorchfruit_born_of_fire": "a5e24c8e8135acf8c6bcdd78470c86cd9b6661c5ce4edb3ae1ebb17d19b004c7",
   "populations_are_the_biomes_own": "da8370a13075520ba57dd26ad659bec8e6c3d8e5a8f118c86f774ca11b910b84",
   "ruins_stand_blackened": "c57106b2e3ba52f3c3ba015016a568f9b69f3b4f1210b9f3deae6b8d59596812",
@@ -97,7 +97,7 @@
   ],
   [
    "does",
-   "grass_carpets_and_regreens"
+   "grass_carpets_and_regrows"
   ],
   [
    "does",
@@ -540,7 +540,7 @@
   "e12": {
    "hash": "f27f7a6927993bfaa2e30c7f3eb92b1e1daeac29057afda2da5f88bd322f26cc",
    "reads": [
-    "grass_carpets_and_regreens"
+    "grass_carpets_and_regrows"
    ],
    "verdicts": {
     "rm-judge Reader A ac10c42c043e9a170 (fresh Opus; sheet, tree, scenario text only)": "accept",
@@ -560,7 +560,7 @@
   "e13": {
    "hash": "c446dd9214a8ae07fd37abb8521c22a2b42150668521a10b6309416008139278",
    "reads": [
-    "grass_carpets_and_regreens"
+    "grass_carpets_and_regrows"
    ],
    "verdicts": {
     "rm-judge Reader A ac10c42c043e9a170 (fresh Opus; sheet, tree, scenario text only)": "reject",
@@ -580,7 +580,7 @@
   "e14": {
    "hash": "22ebdb799ed1e487997d1125f0a4f485dc12ce15647c24b44a6f89b01bb444fe",
    "reads": [
-    "grass_carpets_and_regreens"
+    "grass_carpets_and_regrows"
    ],
    "verdicts": {
     "rm-judge Reader A ac10c42c043e9a170 (fresh Opus; sheet, tree, scenario text only)": "reject",
@@ -1040,7 +1040,7 @@
   "c5": {
    "hash": "615d161f107a43016878a98c4e6b4be44d55e43f8a09a8efdf760147b56944a8",
    "reads": [
-    "grass_carpets_and_regreens"
+    "grass_carpets_and_regrows"
    ],
    "verdicts": {
     "rm-judge Reader A ac10c42c043e9a170 (fresh Opus; sheet, tree, scenario text only)": "reject",
@@ -1060,7 +1060,7 @@
   "c6": {
    "hash": "434bbbcd842d9c8e02e5fdb3aea860bb7b09af0d1f5c8f707aaae54ad5729406",
    "reads": [
-    "grass_carpets_and_regreens"
+    "grass_carpets_and_regrows"
    ],
    "verdicts": {
     "rm-judge Reader A ac10c42c043e9a170 (fresh Opus; sheet, tree, scenario text only)": "reject",

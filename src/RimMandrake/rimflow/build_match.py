@@ -1563,6 +1563,44 @@ def earlier_version_rows(root, mod, strict=False, *, early_split=None):
     return out
 
 
+ALIASES_FILE = "version/check_aliases.json"
+
+
+def check_aliases(root, mod):
+    """-> {old check name: current check name} from design/concepts/<mod>/version/check_aliases.json ({"aliases": {old: new}});
+    {} when the mod has no such file. A row recorded under an old name is read as a row of the renamed check (the user's
+    reword of a bar renames its check; rows of past visits keep the name they were recorded under). A file that is there
+    and cannot be read raises ValueError, as an unreadable rows.jsonl does: no alias is not the same as an alias not read."""
+    import maturation as M
+    p = os.path.join(M.mod_dir(root, mod), ALIASES_FILE)
+    if not os.path.exists(p):
+        return {}
+    try:
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        al = d["aliases"]
+        if not isinstance(al, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in al.items()):
+            raise ValueError("aliases is not a map of names to names")
+    except (OSError, ValueError, KeyError) as e:
+        raise ValueError("%s is there and cannot be read (%s)" % (ALIASES_FILE, e))
+    return al
+
+
+def apply_aliases(aliases, rows):
+    """-> rows with each old check name (`test` or `id`) replaced by its current name; the row keeps `_alias_of` (the name it
+    was recorded under). Rows of other checks, and rows naming no check, pass unchanged."""
+    if not aliases:
+        return rows
+    out = []
+    for r in rows:
+        for key in ("test", "id"):
+            if isinstance(r, dict) and r.get(key) in aliases:
+                r = dict(r, **{key: aliases[r[key]], "_alias_of": r[key]})
+                break
+        out.append(r)
+    return out
+
+
 def _visit_rows(root, mod, n, *, strict, have=None):
     """-> [(visit, row)] in the order they were made: first the rows of the mod's earlier Design Versions as visit 0
     (earlier_version_rows), then for each visit k up to n (n None: every visit on disk and every early row), the early
@@ -1592,7 +1630,16 @@ def _visit_rows(root, mod, n, *, strict, have=None):
         if rows is None and strict:
             raise ValueError("visit_%d/rows.jsonl is there and cannot be read" % k)
         out += [(k, r) for r in rows or []]
-    return _early_in_time_order(out)
+    ordered = _early_in_time_order(out)
+    try:
+        aliases = check_aliases(root, mod)
+    except ValueError:
+        if strict:
+            raise
+        return ordered
+    if not aliases:
+        return ordered
+    return [(k, r) for (k, _), r in zip(ordered, apply_aliases(aliases, [r for _, r in ordered]))]
 
 
 def _at(r):

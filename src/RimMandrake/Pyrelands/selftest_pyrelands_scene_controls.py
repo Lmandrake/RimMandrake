@@ -390,15 +390,15 @@ class FoilGame(Game):
 
 def foil_checks(V, tools):
     v = getattr(V, "density_foil_verdict", None)
-    check("sc_grass_regreens: density_foil_verdict and cover_ratio exist", v is not None and hasattr(V, "cover_ratio"))
+    check("sc_grass_regrows: density_foil_verdict and cover_ratio exist", v is not None and hasattr(V, "cover_ratio"))
     if v is None:
         return
     # the census function itself: roster plants over fertile cells less buildings, None on no plantable cell
     c = V.cover_ratio({"RM_FE_Plant_EmberGrass": 3, "Plant_TreeOak": 9}, {"A": 4, "B": 6}, {"A": {"fertility": 1.0},
                                                                                            "B": {"fertility": 0}}, 1)
-    check("sc_grass_regreens cover_ratio: roster plants only, infertile cells and buildings out -> (3, 3, 1.0)",
+    check("sc_grass_regrows cover_ratio: roster plants only, infertile cells and buildings out -> (3, 3, 1.0)",
           c == (3, 3, 1.0), c)
-    check("sc_grass_regreens cover_ratio: no plantable cell -> ratio None", V.cover_ratio({}, {}, {}, 0)[2] is None)
+    check("sc_grass_regrows cover_ratio: no plantable cell -> ratio None", V.cover_ratio({}, {}, {}, 0)[2] is None)
 
     def part(reply, tl=tools, census=SITE_CENSUS):
         V._GEN.clear()
@@ -438,18 +438,18 @@ def foil_checks(V, tools):
     )
     for what, reply, tl, want in cases:
         got, g = part(reply, tl if tl is not None else tools)
-        check("sc_grass_regreens foil: %s -> %s" % (what, want), got == want, got)
+        check("sc_grass_regrows foil: %s -> %s" % (what, want), got == want, got)
     got, _ = part(foil_reply(), census=None)
-    check("sc_grass_regreens foil: no site census earlier in the run -> UNMEASURED", got == "UNMEASURED", got)
+    check("sc_grass_regrows foil: no site census earlier in the run -> UNMEASURED", got == "UNMEASURED", got)
     got, g = part(foil_reply())
-    check("sc_grass_regreens foil: the call holds BiomeDef/RM_Pyrelands.plantDensity at 1.0",
+    check("sc_grass_regrows foil: the call holds BiomeDef/RM_Pyrelands.plantDensity at 1.0",
           (g.sent or {}).get("overrides") == "BiomeDef/RM_Pyrelands.plantDensity=1.0", g.sent)
     os.environ[V.PLANT_FOIL_AT_SITE_ENV] = "1"
     try:   # the planted state: the foil at the site's own density regenerates the site (54545 of 54686) -> FAIL
         got, g = part(foil_reply(covered=54545, held=16.0, terrain={"RM_PyreAshDeep": 54686, "Granite_Rough": 7814}))
     finally:
         del os.environ[V.PLANT_FOIL_AT_SITE_ENV]
-    check("sc_grass_regreens foil planted %s=1: the foil sent at the site's 16 and, equal to the site, read FAIL"
+    check("sc_grass_regrows foil planted %s=1: the foil sent at the site's 16 and, equal to the site, read FAIL"
           % V.PLANT_FOIL_AT_SITE_ENV, got == "FAIL" and (g.sent or {}).get("overrides")
           == "BiomeDef/RM_Pyrelands.plantDensity=16.0", (got, g.sent))
     ok, why, reading = v(SITE_CENSUS, foil_reply(), dict((k, {"fertility": f}) for k, f in FOIL_FERT.items()))

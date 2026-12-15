@@ -285,7 +285,7 @@
       "src/RimMandrake/Pyrelands/Source/Kernel/RM_FurnaceKernel.cs::~",
       "src/RimMandrake/Pyrelands/Source/PyrelandsMechanicsGate.cs"
     ],
-    "sc_grass_regreens": [
+    "sc_grass_regrows": [
       "src/RimMandrake/Pyrelands/Source/PyrelandsAshField.cs",
       "src/RimMandrake/Pyrelands/Source/FireEcologyHook.cs::Patch_FireTick_AshAndScorchFruit",
       "src/RimMandrake/_Shared/FlowWorksIrrigation/FlowWorksIrrigationKernel.cs",
@@ -449,7 +449,7 @@
       "src/RimMandrake/Pyrelands/Source/CompFurnaceBedIgnition.cs": "lights the bed of a sleeping beast; the scene reads its warmth and its charge",
       "src/RimMandrake/Pyrelands/Source/RM_PyrelandsGiants.cs": "the beast's body size and wildness; the scene reads its warmth and its charge"
     },
-    "sc_grass_regreens": {
+    "sc_grass_regrows": {
       "src/RimMandrake/Pyrelands/Source/PyrelandsFireFront.cs::PyrelandsYesterdayFire": "lays yesterday's fire at map generation; the scene burns its own pad",
       "src/RimMandrake/Pyrelands/Source/PyrelandsAshDust.cs": "draws ash on a plant; the scene counts and measures growth"
     },

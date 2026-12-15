@@ -262,7 +262,7 @@
     },
     {
      "ok": true,
-     "scene": "sc_grass_regreens",
+     "scene": "sc_grass_regrows",
      "what": "density carpet against the plantDensity 1.0 control (the 0.85 pin became 'carpeted', thicker than the 1.0 control; the experience is kept)"
     }
    ]
@@ -276,7 +276,7 @@
    "parts": [
     {
      "ok": true,
-     "scene": "sc_grass_regreens",
+     "scene": "sc_grass_regrows",
      "what": "burned patch largely green again by day 7, captures show green grass standing; regrow-off control stays black (the 25%/60% pins became experience wording; the control is kept)"
     }
    ]
@@ -636,21 +636,21 @@
     "scenes.json",
     "sheet.md:20"
    ],
-   "id": "grass_carpets_and_regreens",
+   "id": "grass_carpets_and_regrows",
    "parts": [
     {
      "ok": true,
-     "scene": "sc_grass_regreens",
+     "scene": "sc_grass_regrows",
      "what": "carpet thicker than the plantDensity 1.0 control; census first"
     },
     {
      "ok": true,
-     "scene": "sc_grass_regreens",
+     "scene": "sc_grass_regrows",
      "what": "largely green within about a week, captures show green standing; regrow-off control"
     },
     {
      "ok": true,
-     "scene": "sc_grass_regreens",
+     "scene": "sc_grass_regrows",
      "what": "swift on dry ash, faster and bursting watered; vanilla-grass control"
     },
     {
@@ -1016,7 +1016,7 @@
   "leaf:flamefang_bite_carries_venom": "bb56e15f4dd92168",
   "leaf:fresh_burn_compounds_with_black_rain": "ecf6ee923297f118",
   "leaf:furnacebeast_warms": "7494618a789f93e9",
-  "leaf:grass_carpets_and_regreens": "8df652ab3bf4e98f",
+  "leaf:grass_carpets_and_regrows": "8df652ab3bf4e98f",
   "leaf:no_ordinary_rain": "fa6b3895f8ff9d79",
   "leaf:populations_are_the_biomes_own": "a0cdf7105d146454",
   "leaf:ruins_stand_blackened": "b596cc54e506fb2c",
@@ -1048,7 +1048,7 @@
   "scene:sc_furnace_bed": "5dab5ea5fe55b43a",
   "scene:sc_furnace_giant": "a4f5d7e7ffa562eb",
   "scene:sc_furnace_hide_bank": "8882ca22518a3d1e",
-  "scene:sc_grass_regreens": "c90866d4801f080b",
+  "scene:sc_grass_regrows": "c90866d4801f080b",
   "scene:sc_heat_dome": "ce8915fb9933752b",
   "scene:sc_herd_thirst": "d19daad85422d292",
   "scene:sc_no_rain": "b0872f343a17f5a1",

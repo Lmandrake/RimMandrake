@@ -37,7 +37,7 @@ SCENES = (
     ("sc_three_skies", "cinderfall", False,
      ("skies_noon", "_load_site_save(", "_ten_noon_hour(", "ASHFALL", "CINDERFALL", "BLACKRAIN", '"Rain"',
       "wash_verdict(", "screenshot")),
-    ("sc_grass_regreens", "embergrass_regrow", False,
+    ("sc_grass_regrows", "embergrass_regrow", False,
      ("RM_FE_Plant_EmberGrass", "Plant_Grass", "WaterShallow", "burnTick", "watered", "jawa/thing_read", "burst")),
     ("sc_flamefang_venom", "flamefang_venom", False,
      ("TendPatient", "VENOM", "hediff_severity(", "immunity", "_unmeasured(")),

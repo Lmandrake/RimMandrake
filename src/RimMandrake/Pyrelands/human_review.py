@@ -167,7 +167,7 @@ def station_defs():
         "The same pad burned for ~1.5 h: soil -> deep ash in one step, ash lying on it, and maybe a "
         "scorch-fruit pod (1 in 20 burned cells). Weak spot: leafless (burnt) grass art; a pod that never appears.",
         ["Hover a burned cell: fertility shows the fresh-burn bonus (+50%, fading over 6 days).",
-         "Unpause at 3x: ember grass re-greens within a few days, largely green in about a week."],
+         "Unpause at 3x: ember grass regrows within a few days, largely grown back in about a week."],
         "Regrowth over days; any scorch-fruit pod ripens and withers within ~a day.",
         terrain=[("RM_FE_Ground_Soil", 2, 2, 8, 8)], plants=[(EMBER, 2, 2, 8, 8, 1.0, 0.75, 21), (QUICK, 2, 2, 8, 8, 1.0, 0.25, 22)],
         burn=("after", (2, 2, 8, 8)), probes=[("fert", 6, 6, "burned")], expect_terrain={ASH: 30}, **ring)

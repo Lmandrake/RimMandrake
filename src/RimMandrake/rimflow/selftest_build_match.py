@@ -1152,6 +1152,37 @@ def t_visit_rows_read_early_once():
                 check(False, "strict rows still reject an unreadable early file")
 
 
+def t_renamed_check_reads_its_old_rows():
+    """The user renames a bar, so its check: rows recorded under the old name speak for the new name (check_aliases.json);
+    a row under any other name is untouched; an alias file that is there and unreadable raises, never reads as no alias."""
+    import maturation as M
+    import conductor_assert as CA
+    with tempfile.TemporaryDirectory() as root:
+        mod = "Rows"
+        base = M.mod_dir(root, mod)
+        write(os.path.join(base, M.RECORD), json.dumps({"seeded": {"by": "maturation.py next-version",
+              "at": "2026-11-30T00:00:00+00:00", "from_version": "0.1.0"}}))
+        write(os.path.join(base, M.INGAME_DIR, "visit_1", "rows.jsonl"),
+              json.dumps({"test": "sc_old_name", "verdict": "PASS"}) + "\n" + json.dumps({"test": "sc_other", "verdict": "FAIL"}) + "\n")
+        with patch.object(CA, "feed_rows", return_value=[]):
+            plain = B.carried_rows(root, mod)
+            check(set(plain) == {"sc_old_name", "sc_other"} and "_alias_of" not in plain["sc_old_name"],
+                  "with no alias file the rows read under the names they were recorded under")
+            write(os.path.join(base, B.ALIASES_FILE), json.dumps({"aliases": {"sc_old_name": "sc_new_name"}}))
+            got = B.carried_rows(root, mod)
+            check(set(got) == {"sc_new_name", "sc_other"} and got["sc_new_name"]["verdict"] == "PASS"
+                  and got["sc_new_name"]["_alias_of"] == "sc_old_name" and got["sc_other"]["verdict"] == "FAIL",
+                  "a row under the old name is the renamed check's row; another check's row is unchanged")
+            check(set(B.check_runs(root, mod)) == {"sc_new_name", "sc_other"}, "check_runs reads the alias too")
+            write(os.path.join(base, B.ALIASES_FILE), "{not json")
+            try:
+                B.check_runs(root, mod)
+            except ValueError:
+                check(True, "an unreadable alias file refuses a strict read")
+            else:
+                check(False, "an unreadable alias file refuses a strict read")
+
+
 def t_list_mate_relation_is_lazy():
     with tempfile.TemporaryDirectory() as root:
         for mod in ("Main", "Other"):
@@ -1383,6 +1414,7 @@ def main():
         t_check_visit_skips_unused_source_sha()
         t_mod_list_failure_read_once()
         t_visit_rows_read_early_once()
+        t_renamed_check_reads_its_old_rows()
         t_list_mate_relation_is_lazy()
         t_planned_list_uses_other_install()
         t_nested_walk_does_not_stamp()

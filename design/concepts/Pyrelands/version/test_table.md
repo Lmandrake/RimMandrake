@@ -20,7 +20,7 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 | `ash_ground_and_blowing_ash` | tree | 6 | sc_fire_dusts_ash | T_LINT, T_FUZZ, T_TRACKS, P_ambient_ash_drift | all |
 | `ash_fertile_when_watered` | tree | 6 | sc_ash_watered | T_FUZZ | all |
 | `fresh_burn_compounds_with_black_rain` | tree | 6 | sc_burn_compounds | T_FUZZ, T_ASH_PROBE_OFFLINE | all |
-| `grass_carpets_and_regreens` | tree | 6 | sc_grass_regreens | T_LINT, T_BURN_ECOLOGY, P_grass_cover, LOOK_STAGE8 | all |
+| `grass_carpets_and_regrows` | tree | 6 | sc_grass_regrows | T_LINT, T_BURN_ECOLOGY, P_grass_cover, LOOK_STAGE8 | all |
 | `scorchfruit_born_of_fire` | tree | 6 | sc_scorchfruit | T_SETTINGS_SWEEP_OFFLINE, T_FRUIT_CLEAR, T_BURN_COST, P_scorchfruit_produces, P_scorchfruit_spoils, LOOK_STAGE8 | all |
 | `populations_are_the_biomes_own` | tree | 6 | sc_populations, T_ALLOWLIST | T_LINT, T_SITE, P_animal_census, P_mapgen_log | all |
 | `ruins_stand_blackened` | tree | 6 | sc_ruins | - | all |
@@ -38,7 +38,7 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 | `flamefang_bite_carries_venom` | tree | 6 | sc_flamefang_venom | T_DEFS_OFFLINE, T_VENOM_STAGING, T_VENOM_DOSE | all |
 | `inv_biome_self_contained` | record | 6 | T_LINT, sc_populations | T_SITE, P_startup_and_def_wiring, P_mapgen_log, T_SELF_CONTAINED_OFFLINE | all |
 | `inv_plant_roster` | record | 6 | sc_populations, T_ALLOWLIST, T_LINT | P_grass_cover | all |
-| `inv_embergrass_regrow` | record | 6 | sc_grass_regreens | T_LINT | all |
+| `inv_embergrass_regrow` | record | 6 | sc_grass_regrows | T_LINT | all |
 | `inv_animal_roster` | record | 6 | sc_populations | P_animal_census, sc_flamefang_venom, T_DEFS_OFFLINE | all |
 | `inv_ash_field` | record | 6 | sc_ash_watered, sc_burn_compounds | T_FUZZ, T_LINT, T_TRACKS, sc_fire_dusts_ash, P_ambient_ash_drift | all |
 | `inv_burn_line_fire_clock` | record | 6 | sc_burn_line_walks, T_FUZZ | T_BURN_ECOLOGY, sc_fire_dusts_ash, T_BURN_COST | all |
@@ -95,7 +95,7 @@ Generated 2026-11-27T09:35:31-08:00 from `test_table.json` (the record; this is 
 | `sc_burn_line_walks` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: burn_line, burn_rain_ends (once a version) | live: this run is offline only; entry exists in validation.py |
 | `sc_ash_watered` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: ash_fertility_watered | live: this run is offline only; entry exists in validation.py |
 | `sc_burn_compounds` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: fresh_burn_bonus | live: this run is offline only; entry exists in validation.py |
-| `sc_grass_regreens` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: embergrass_regrow | live: this run is offline only; entry exists in validation.py |
+| `sc_grass_regrows` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: embergrass_regrow | live: this run is offline only; entry exists in validation.py |
 | `sc_scorchfruit` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: scorchfruit_fire_born | live: this run is offline only; entry exists in validation.py |
 | `sc_populations` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: plant_census | live: this run is offline only; entry exists in validation.py |
 | `sc_ruins` | live_minimal | 6 | `src/RimMandrake/Pyrelands/validation.py` :: ruins | live: this run is offline only; entry exists in validation.py |

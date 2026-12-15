@@ -1104,7 +1104,7 @@
       ],
       "speaker": "owner",
       "quote": "The fire barely catches, to be honest. I had expected faster spread. [...] Yes, slow fire is a pass for this version, next version puts more aggressive fire.",
-      "note": "In 0.2.0 by his card of 11:50 AM PST 2026-11-26 (OWNER:1795722774284846701, his words: \"Certainly all of these and likely more too\"). 0.2.0 MINOR, Divergent. His walk of 0.1.0, 2026-11-24 6:59 PM and 7:03 PM PST. What 'more aggressive' is as an experience (his card of 2026-11-26 took it into 0.2.0): the spark takes, a front forms the same day, and the head outruns 0.1.0's, so that his 2026-11-13 picture holds ('Fire is always coming, you never should \"wait for a calm stretch\" ... the Pyrelands WANT to burn'). It does not undo 0.1.0's line: burn_line_walks, fire_walks_with_wind and grass_carpets_and_regreens stay, so faster never means a flood. Mod Settings: a 'Fire pace' slider (a number that is the experience), default the shipped faster pace, its low end 0.1.0's pace. In-world brakes (GUIDING_PRINCIPLES 3): spent fuel in the fresh scar, black rain, bare ash, sand and paved firebreaks, firefoam. Load on every map (entry 5): none added; the same carry rule, with a faster clock. A plain sentence about what the player sees, never a tuning number: the check holds the numbers.",
+      "note": "In 0.2.0 by his card of 11:50 AM PST 2026-11-26 (OWNER:1795722774284846701, his words: \"Certainly all of these and likely more too\"). 0.2.0 MINOR, Divergent. His walk of 0.1.0, 2026-11-24 6:59 PM and 7:03 PM PST. What 'more aggressive' is as an experience (his card of 2026-11-26 took it into 0.2.0): the spark takes, a front forms the same day, and the head outruns 0.1.0's, so that his 2026-11-13 picture holds ('Fire is always coming, you never should \"wait for a calm stretch\" ... the Pyrelands WANT to burn'). It does not undo 0.1.0's line: burn_line_walks, fire_walks_with_wind and grass_carpets_and_regrows stay, so faster never means a flood. Mod Settings: a 'Fire pace' slider (a number that is the experience), default the shipped faster pace, its low end 0.1.0's pace. In-world brakes (GUIDING_PRINCIPLES 3): spent fuel in the fresh scar, black rain, bare ash, sand and paved firebreaks, firefoam. Load on every map (entry 5): none added; the same carry rule, with a faster clock. A plain sentence about what the player sees, never a tuning number: the check holds the numbers.",
       "proof_note": "offline: T_FIRE_PACE_MODEL_OFFLINE (Stage 3 builds it, red first on the 0.1.0 constants): pyre_burn_sim.py, tied to the kernel by the fuzz's checksums, from one lit cell in standing ember grass; live: sc_fire_catches_and_runs (Stage 6), one spark in open grass on a quicktest Pyrelands map with the weather held clear",
       "what_0_2_0": "A grass fire on the Pyrelands catches and runs. A spark that lands in standing grass (a lightning strike, a fire-hawk's twig, a furnace-beast's bed, a colonist's torch) takes hold and grows instead of guttering out, and on the same day it was lit a single burning spot has become a front that the player must answer. The head of a front walks downwind visibly faster than the fire of 0.1.0, so a front seen far upwind reaches a downwind colony before the player can wait it out. It is still a walking line with a scorched trail behind it and grass greening behind that, and it never floods the map: most of the open ground is never burning or black at the same time.",
       "changed_in": "0.3.0 by OWNER:1796542563365057517 and CONDUCTOR:1796544649018083242: Ignition's edge is the one fire spread; the 0.1.0 pace comparison and the retired never-a-flood clause leave, and the Fire pace slider moves to Ignition."
@@ -1442,12 +1442,12 @@
     {
       "id": "oer_1794066070183328517",
       "source": "OWNER:1794066070183328517",
-      "not_design_input": "Taken in: gentle burst, anima trees blocked and pods standing until they rot are built behaviour carried by leaves grass_carpets_and_regreens and scorchfruit_born_of_fire and inventory inv_plant_roster, inv_scorchfruit."
+      "not_design_input": "Taken in: gentle burst, anima trees blocked and pods standing until they rot are built behaviour carried by leaves grass_carpets_and_regrows and scorchfruit_born_of_fire and inventory inv_plant_roster, inv_scorchfruit."
     },
     {
       "id": "oer_1794081941781479385",
       "source": "OWNER:1794081941781479385",
-      "not_design_input": "Taken in: burst only when wet is in leaf grass_carpets_and_regreens; mostly grass-watered with a very slow thirst is inventory inv_animal_roster (RM_Pyrelands_NativesSlowThirst, PyrelandsHerdThirst); dry ash sowable is leaf ash_fertile_when_watered. The 70% is a tuning number, so no bar pins it."
+      "not_design_input": "Taken in: burst only when wet is in leaf grass_carpets_and_regrows; mostly grass-watered with a very slow thirst is inventory inv_animal_roster (RM_Pyrelands_NativesSlowThirst, PyrelandsHerdThirst); dry ash sowable is leaf ash_fertile_when_watered. The 70% is a tuning number, so no bar pins it."
     },
     {
       "id": "oer_1794082573782049429",
@@ -1507,7 +1507,7 @@
     {
       "id": "oer_1794156862831833808",
       "source": "OWNER:1794156862831833808",
-      "not_design_input": "Taken in: 2-3 day regrowth after black rain accepted as built; leaf grass_carpets_and_regreens and fresh_burn_compounds_with_black_rain hold the experience without the number."
+      "not_design_input": "Taken in: 2-3 day regrowth after black rain accepted as built; leaf grass_carpets_and_regrows and fresh_burn_compounds_with_black_rain hold the experience without the number."
     },
     {
       "id": "oer_1794158714857793648",
@@ -1577,12 +1577,12 @@
     {
       "id": "oer_1794594151279833849",
       "source": "OWNER:1794594151279833849",
-      "not_design_input": "Taken in: the grasses' swift growth on seemingly dry ash, faster and bursting when watered, and crops treating ash as very fertile ground are leaves grass_carpets_and_regreens and ash_fertile_when_watered. The card's world switch is d_worldswitch_off_by_card; the firebreak leaf deletion is d_firebreak_cut; the banks-heat fold is in leaf furnacebeast_warms."
+      "not_design_input": "Taken in: the grasses' swift growth on seemingly dry ash, faster and bursting when watered, and crops treating ash as very fertile ground are leaves grass_carpets_and_regrows and ash_fertile_when_watered. The card's world switch is d_worldswitch_off_by_card; the firebreak leaf deletion is d_firebreak_cut; the banks-heat fold is in leaf furnacebeast_warms."
     },
     {
       "id": "oer_1794594731584189037",
       "source": "OWNER:1794594731584189037",
-      "not_design_input": "Taken in: same words as OWNER:1794594151279833849, on the grass-crawl fix item; leaf grass_carpets_and_regreens ('It must not read as grass that crawls on dry ash')."
+      "not_design_input": "Taken in: same words as OWNER:1794594151279833849, on the grass-crawl fix item; leaf grass_carpets_and_regrows ('It must not read as grass that crawls on dry ash')."
     },
     {
       "id": "oer_1794595111004078583",
@@ -1592,7 +1592,7 @@
     {
       "id": "oer_1794595450335992387",
       "source": "OWNER:1794595450335992387",
-      "not_design_input": "Taken in across the tree: grass so swift bare ash shows only after a fire (grass_carpets_and_regreens); fire always coming (burn_line_walks, never out for long); beasts start fires (firehawk_lights_ahead, furnacebeast_warms); scorch-fruit abundance (scorchfruit_born_of_fire); black rain plenty (fresh_burn_compounds_with_black_rain). The Deep Tribes are their own mod, later (OWNER:1794634377273529965); smoke weather is next version (OWNER:1794926660294558917); filling moats and water tanks is FlowWorks; ash on paths is built ash banking on the sand grid (inv_ash_field)."
+      "not_design_input": "Taken in across the tree: grass so swift bare ash shows only after a fire (grass_carpets_and_regrows); fire always coming (burn_line_walks, never out for long); beasts start fires (firehawk_lights_ahead, furnacebeast_warms); scorch-fruit abundance (scorchfruit_born_of_fire); black rain plenty (fresh_burn_compounds_with_black_rain). The Deep Tribes are their own mod, later (OWNER:1794634377273529965); smoke weather is next version (OWNER:1794926660294558917); filling moats and water tanks is FlowWorks; ash on paths is built ash banking on the sand grid (inv_ash_field)."
     },
     {
       "id": "oer_1794596217832546098",
