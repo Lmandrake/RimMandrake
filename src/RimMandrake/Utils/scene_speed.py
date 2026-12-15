@@ -147,7 +147,7 @@ def _visit(mod, game, scene, speed):
         p = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT, timeout=VISIT_HANG_S)
     except subprocess.TimeoutExpired as e:
         rec = read_run(None, speed, time.monotonic() - t0)
-        rec["could_not_read"] = "UNMEASURED: the visit did not end in %d s (the hang limit, not a speed bar): %s" % (VISIT_HANG_S, str(e)[:200])
+        rec["could_not_read"] = "UNMEASURED: the visit did not end in %d s (the hang limit, not a speed bar): %s" % (VISIT_HANG_S, str(e)[:200])  # cut-ok: the command line of a hung visit, a display of the cause
         return rec
     wall = time.monotonic() - t0
     text = p.stdout
@@ -160,7 +160,7 @@ def _visit(mod, game, scene, speed):
     rec = read_run(out, speed, wall)
     rec["rc"] = p.returncode
     if out is None:
-        rec["could_not_read"] = (p.stdout + p.stderr)[-400:]
+        rec["could_not_read"] = (p.stdout + p.stderr)[-400:]  # cut-ok: the tail of an unreadable visit output, a display of the cause
     return rec
 
 
