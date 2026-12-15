@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-12-1110-5b13ad3c",
+ "record_path": "conversations/2026-11-12-1110-5b13ad3c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:10:04-0800",
+   "seconds": 32.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4ed68e725b979ba3558a0b418797b2a1ba345c733cc01e3c5b7f10063251456b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback coverage audit\",\n  \"Proof-scene contract verification\",\n  \"Previous verdict gap review\",\n  \"Closed-container storage mod defs\",\n  \"RimMandrake automated judging pass\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Reading the ExplosiveKnockback tree, scenes and record before I write the coverage checklist.\",\n   \"line\": 26\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking the owner's mod list for the fridge, locker and deep-storage providers the closed-container scene relies on.\",\n   \"line\": 50\n  }\n ],\n \"project_state\": \"The RimMandrake project is running a follow-up automated coverage audit of its ExplosiveKnockback concept, checking its design sheet, capability inventory, proof scenes, and storage-mod dependencies against the proof-scene contract and a previous judge's verdict.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "352cfd1615165ff354bf519dc0c6c4143c1c878c0706cbedaa63391681a57514",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback coverage audit",
+   "Proof-scene contract verification",
+   "Previous verdict gap review",
+   "Closed-container storage mod defs",
+   "RimMandrake automated judging pass"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Reading the ExplosiveKnockback tree, scenes and record before I write the coverage checklist.",
+    "line": 26
+   },
+   {
+    "who": "agent",
+    "text": "Checking the owner's mod list for the fridge, locker and deep-storage providers the closed-container scene relies on.",
+    "line": 50
+   }
+  ],
+  "project_state": "The RimMandrake project is running a follow-up automated coverage audit of its ExplosiveKnockback concept, checking its design sheet, capability inventory, proof scenes, and storage-mod dependencies against the proof-scene contract and a previous judge's verdict."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:10:04-0800",
+ "seconds": 32.7,
+ "state": "good"
+}

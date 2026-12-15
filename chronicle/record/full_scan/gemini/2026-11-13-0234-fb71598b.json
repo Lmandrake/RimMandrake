@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-0234-fb71598b",
+ "record_path": "conversations/2026-11-13-0234-fb71598b.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:19:32-0800",
+   "seconds": 55.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "66259ef26958dce158cce9870146c86f839781df87fa8b9d51dc5eead7224c63",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"Pawn/corpse cover will use vanilla's Silhouette shader (flat liquid colour masked by the pawn's own sprite) sliced at the waterline. Now checking the label overlay path.\",\n   \"line\": 115\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Walls file reviewed: nothing further. Rebuilding with the deck fix, then re-running the dotnet SelfTest in the background while I write the checklist and file findings.\",\n   \"line\": 273\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"looks_round fails on a tar-tint assert in XML I did not touch (pre-existing since 441c321a20). Running the Harmony-target lint and the other patch-reading selftests.\",\n   \"line\": 217\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"3. **Tests:** the new parity selftest failed on the base (24 failures) and passes now. It also fails when I plant faults in the model or the C#. The dotnet SelfTest passed 1310/1310, twice. A sweep of 1,680 cases broke no rule.\",\n   \"line\": 397\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 5,\n  \"coding_and_implementation\": 55,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Submerged buildings, pawns, and shadows\",\n  \"Water clarity and pit darkness\",\n  \"Python and C# parity testing\",\n  \"Submerged label overlay fading\",\n  \"FlowWorks mod settings and review\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Launch brief for a DETACHED helper; the remaining three Lukas turns are automated <task-notification> messages.\",\n  \"line\": 47\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Pawn/corpse cover will use vanilla's Silhouette shader (flat liquid colour masked by the pawn's own sprite) sliced at the waterline. Now checking the label overlay path.\",\n   \"line\": 115\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Landed (the publish tool rebuilt the DLL with the God-mode helper's source included). Recording the offline verify and the final notes on both items.\",\n   \"line\": 381\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Water:** at 4 m it now hides about half the view instead of 0.97. It is darker, and the wet floor stays dark. The pit went light because the code drew the drowned floor in the light ground the pit was dug from, not the dark floor of the dry pit.\",\n   \"line\": 395\n  }\n ],\n \"project_state\": \"The FlowWorks mod's under-liquid rendering fixes (covering buildings, pawns, corpses, shadows, labels, and darker, clearer water over dark wet pit floors) are implemented, verified offline via Python/C# parity and 1310/1310 dotnet self-tests, and landed on main, but remain unverified in-game pending a bridge helper deploy and visual check.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5ab72acbd3c7fabf4e33a756479b098b38eb7a09867819d4dbd1b8705a0d6761",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Pawn/corpse cover will use vanilla's Silhouette shader (flat liquid colour masked by the pawn's own sprite) sliced at the waterline. Now checking the label overlay path.",
+    "line": 115
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Walls file reviewed: nothing further. Rebuilding with the deck fix, then re-running the dotnet SelfTest in the background while I write the checklist and file findings.",
+    "line": 273
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "looks_round fails on a tar-tint assert in XML I did not touch (pre-existing since 441c321a20). Running the Harmony-target lint and the other patch-reading selftests.",
+    "line": 217
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "3. **Tests:** the new parity selftest failed on the base (24 failures) and passes now. It also fails when I plant faults in the model or the C#. The dotnet SelfTest passed 1310/1310, twice. A sweep of 1,680 cases broke no rule.",
+    "line": 397
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 55,
+   "testing_and_debugging": 30,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Submerged buildings, pawns, and shadows",
+   "Water clarity and pit darkness",
+   "Python and C# parity testing",
+   "Submerged label overlay fading",
+   "FlowWorks mod settings and review"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Launch brief for a DETACHED helper; the remaining three Lukas turns are automated <task-notification> messages.",
+   "line": 47
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Pawn/corpse cover will use vanilla's Silhouette shader (flat liquid colour masked by the pawn's own sprite) sliced at the waterline. Now checking the label overlay path.",
+    "line": 115
+   },
+   {
+    "who": "agent",
+    "text": "Landed (the publish tool rebuilt the DLL with the God-mode helper's source included). Recording the offline verify and the final notes on both items.",
+    "line": 381
+   },
+   {
+    "who": "agent",
+    "text": "- **Water:** at 4 m it now hides about half the view instead of 0.97. It is darker, and the wet floor stays dark. The pit went light because the code drew the drowned floor in the light ground the pit was dug from, not the dark floor of the dry pit.",
+    "line": 395
+   }
+  ],
+  "project_state": "The FlowWorks mod's under-liquid rendering fixes (covering buildings, pawns, corpses, shadows, labels, and darker, clearer water over dark wet pit floors) are implemented, verified offline via Python/C# parity and 1310/1310 dotnet self-tests, and landed on main, but remain unverified in-game pending a bridge helper deploy and visual check."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:19:32-0800",
+ "seconds": 55.8,
+ "state": "good"
+}

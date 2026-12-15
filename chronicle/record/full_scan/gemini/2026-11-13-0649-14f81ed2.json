@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-0649-14f81ed2",
+ "record_path": "conversations/2026-11-13-0649-14f81ed2.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:30:09-0800",
+   "seconds": 99.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "369b3656ad108575d858dc41a1cca5bf814c226a7cd169a7ee76a75106f131f6",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"The Furnace Beast. The Firehawk. Even the Lightning itself: the Pyrelands WANT to burn. The scorchfruit makes it worthwhile: rich abundance from the ashes, and your freezer stuffed if you're prepared with room. But then the Deep Tribes come: learning to watch rather than confront.\",\n   \"line\": 705\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **Fill-N:** your choice to delete fill N landed on main as `4ffef4c98f`, not deployed. The FlowWorks C# suite passes, 1,335 of 1,335. Of the Python tests, 180 of 192 pass; 11 of the 12 reds were already on the known-failure list, and the last fails on main too.\",\n   \"line\": 445\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"The system stopped saying it needed to log in again. What happened? We've been managing that need for quite awhile now. This stopped everything 1:46am. Not good.\",\n   \"line\": 416\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"The C# timing of local-inertial (our chosen water solver) is finished. It passes your bar: **0.163 ms per tick** on a 325 river map [measured], against the 0.5 ms limit.\",\n   \"line\": 385\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 25,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Water solver benchmark and fixes\",\n  \"Exact water and Fill-N deletion\",\n  \"Mod design and proof cards\",\n  \"Live underwater pit save review\",\n  \"Conductor pipeline and stall rescue\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"I fixed one phone typo, \\\"fight\\\" to \\\"right\\\" after a fire.\",\n  \"line\": 713\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"The system stopped saying it needed to log in again. What happened? We've been managing that need for quite awhile now. This stopped everything 1:46am. Not good.\",\n   \"line\": 416\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, your login never actually expired. At 1:48:59 AM a Cloudflare security check briefly blocked this window's connection and returned a \\\"403 Attention Required\\\" page. Claude Code reports every 403 as \\\"authentication failed, please run /login\\\" [measured, in this window's transcript].\",\n   \"line\": 432\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"The Furnace Beast. The Firehawk. Even the Lightning itself: the Pyrelands WANT to burn. The scorchfruit makes it worthwhile: rich abundance from the ashes, and your freezer stuffed if you're prepared with room. But then the Deep Tribes come: learning to watch rather than confront.\",\n   \"line\": 705\n  }\n ],\n \"project_state\": \"The multi-mod RimWorld project is in active parallel development and live-save QA across FlowWorks, Explosive Knockback, HugeThings, Pyrelands, and Gimme Some Slack, with exact-water refactoring and a passing C# local-inertial water solver landed on main while the agent pipeline is tightened with hard spend caps, preflight rules, and stall recovery ahead of a bundled deploy.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fd012d2ddb02d6c1b34e48ec33401bfd6ae001eed3e2019c7754aae7d438f972",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "The Furnace Beast. The Firehawk. Even the Lightning itself: the Pyrelands WANT to burn. The scorchfruit makes it worthwhile: rich abundance from the ashes, and your freezer stuffed if you're prepared with room. But then the Deep Tribes come: learning to watch rather than confront.",
+    "line": 705
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **Fill-N:** your choice to delete fill N landed on main as `4ffef4c98f`, not deployed. The FlowWorks C# suite passes, 1,335 of 1,335. Of the Python tests, 180 of 192 pass; 11 of the 12 reds were already on the known-failure list, and the last fails on main too.",
+    "line": 445
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "The system stopped saying it needed to log in again. What happened? We've been managing that need for quite awhile now. This stopped everything 1:46am. Not good.",
+    "line": 416
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The C# timing of local-inertial (our chosen water solver) is finished. It passes your bar: **0.163 ms per tick** on a 325 river map [measured], against the 0.5 ms limit.",
+    "line": 385
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 25,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 25,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Water solver benchmark and fixes",
+   "Exact water and Fill-N deletion",
+   "Mod design and proof cards",
+   "Live underwater pit save review",
+   "Conductor pipeline and stall rescue"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "I fixed one phone typo, \"fight\" to \"right\" after a fire.",
+   "line": 713
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "The system stopped saying it needed to log in again. What happened? We've been managing that need for quite awhile now. This stopped everything 1:46am. Not good.",
+    "line": 416
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, your login never actually expired. At 1:48:59 AM a Cloudflare security check briefly blocked this window's connection and returned a \"403 Attention Required\" page. Claude Code reports every 403 as \"authentication failed, please run /login\" [measured, in this window's transcript].",
+    "line": 432
+   },
+   {
+    "who": "user",
+    "text": "The Furnace Beast. The Firehawk. Even the Lightning itself: the Pyrelands WANT to burn. The scorchfruit makes it worthwhile: rich abundance from the ashes, and your freezer stuffed if you're prepared with room. But then the Deep Tribes come: learning to watch rather than confront.",
+    "line": 705
+   }
+  ],
+  "project_state": "The multi-mod RimWorld project is in active parallel development and live-save QA across FlowWorks, Explosive Knockback, HugeThings, Pyrelands, and Gimme Some Slack, with exact-water refactoring and a passing C# local-inertial water solver landed on main while the agent pipeline is tightened with hard spend caps, preflight rules, and stall recovery ahead of a bundled deploy."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:30:09-0800",
+ "seconds": 99.4,
+ "state": "good"
+}

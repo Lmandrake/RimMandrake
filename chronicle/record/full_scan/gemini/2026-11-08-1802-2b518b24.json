@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-08-1802-2b518b24",
+ "record_path": "conversations/2026-11-08-1802-2b518b24.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T06:52:58-0800",
+   "seconds": 58.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "26d23306ae64b8ad9de493190b1c81b7614732d96f0125c1ef7c5ab3510f8346",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Kernel and pawn hook written; now the Harmony wiring (pawn DrawPos route + print-time ordering for buildings and plants).\", \"line\": 70},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"\\\"Animals need some drawlayer help: big animals should has southern ones over northern ones. Dalgo mare currently violating this. Can we somehow fix this once and for all, for ALL large pawns and objects in the game? I have had to say this many times in the past.\\\"\", \"line\": 15},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"**READY TO DEPLOY.** Published as `608a2a7bff0d`. Nothing was deployed, and I did not touch the game or the bridge.\", \"line\": 131}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 55,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 10,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"South-in-front draw order fix\",\n  \"MandrakePatches Harmony patches\",\n  \"BiomesShell plant fix migration\",\n  \"Offline and scenario draw-order tests\",\n  \"Standing ruling and ledger filing\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Launch brief written by the Conductor: \\\"You are a DETACHED helper: you run in your own systemd unit, outside any window\\\"\",\n  \"line\": 37\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"\\\"Animals need some drawlayer help: big animals should has southern ones over northern ones. Dalgo mare currently violating this. Can we somehow fix this once and for all, for ALL large pawns and objects in the game? I have had to say this many times in the past.\\\"\",\n   \"line\": 15\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Plan settled: pawns get a south-ordered altitude replacing vanilla's random per-pawn seed; buildings and plants get a print-time south-ordered depth within their layer. Writing the code now.\",\n   \"line\": 59\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Why the Dalgo mares overlap wrongly:** the game picks which of two overlapping pawns is in front with a random number tied to each pawn's ID (`Verse/Pawn_DrawTracker.cs:43` and `:60` in the decompile, `SeededYOffset`). So between any two pawns it is a coin flip, fixed for good.\",\n   \"line\": 133\n  }\n ],\n \"project_state\": \"RimMandrake was in active live playtesting on RimWorld 1.6 while a detached builder implemented, tested, and published a game-wide south-draws-in-front rendering fix in MandrakePatches (migrating BiomesShell's plant fix), leaving it ready to deploy at the next planned game restart.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "03cc6ee7c2e82e852774aa1b14cbdac888f3e588d2fbc2cde647e3508175e45a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Kernel and pawn hook written; now the Harmony wiring (pawn DrawPos route + print-time ordering for buildings and plants).",
+    "line": 70
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "\"Animals need some drawlayer help: big animals should has southern ones over northern ones. Dalgo mare currently violating this. Can we somehow fix this once and for all, for ALL large pawns and objects in the game? I have had to say this many times in the past.\"",
+    "line": 15
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "**READY TO DEPLOY.** Published as `608a2a7bff0d`. Nothing was deployed, and I did not touch the game or the bridge.",
+    "line": 131
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 55,
+   "testing_and_debugging": 35,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "South-in-front draw order fix",
+   "MandrakePatches Harmony patches",
+   "BiomesShell plant fix migration",
+   "Offline and scenario draw-order tests",
+   "Standing ruling and ledger filing"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Launch brief written by the Conductor: \"You are a DETACHED helper: you run in your own systemd unit, outside any window\"",
+   "line": 37
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "\"Animals need some drawlayer help: big animals should has southern ones over northern ones. Dalgo mare currently violating this. Can we somehow fix this once and for all, for ALL large pawns and objects in the game? I have had to say this many times in the past.\"",
+    "line": 15
+   },
+   {
+    "who": "agent",
+    "text": "Plan settled: pawns get a south-ordered altitude replacing vanilla's random per-pawn seed; buildings and plants get a print-time south-ordered depth within their layer. Writing the code now.",
+    "line": 59
+   },
+   {
+    "who": "agent",
+    "text": "**Why the Dalgo mares overlap wrongly:** the game picks which of two overlapping pawns is in front with a random number tied to each pawn's ID (`Verse/Pawn_DrawTracker.cs:43` and `:60` in the decompile, `SeededYOffset`). So between any two pawns it is a coin flip, fixed for good.",
+    "line": 133
+   }
+  ],
+  "project_state": "RimMandrake was in active live playtesting on RimWorld 1.6 while a detached builder implemented, tested, and published a game-wide south-draws-in-front rendering fix in MandrakePatches (migrating BiomesShell's plant fix), leaving it ready to deploy at the next planned game restart."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T06:52:58-0800",
+ "seconds": 58.3,
+ "state": "good"
+}

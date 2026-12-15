@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-09-1559-fdea8d13",
+ "record_path": "conversations/2026-11-09-1559-fdea8d13.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:00:28-0800",
+   "seconds": 174.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0446378387bda6ceabb51074d3192d9759948901c66c0f04e2afb90c28f2a907",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"Perhaps we could actually install some kind of language or domain specific language that would allow us to \\\"program\\\" in a waveform in a programmatic language GPT/Opus would find much more pallatable... Ask it for a deep review of this concept, there HAS to be something.\", \"line\": 928},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"All four fixes are in, but they broke the lamp cord again, so the helper is fixing that now. I've opened three of the new close-ups on your screen.\", \"line\": 275},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"See if you can use machinist to access the missing pages. I don't think CODEX was very good at using the browser\", \"line\": 1686},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Those three closeups look fantastic! Approve!\", \"line\": 362}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 40,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"GimmeSomeSlack cord fixes and landing\",\n  \"Switching agent workflows to Codex\",\n  \"Audio pipeline and canon droid sounds\",\n  \"Log alarm split and spam audit\",\n  \"HugeThings review and Codex Designer batch\"\n ],\n \"presence\": {\n  \"value\": \"user_by_phone\",\n  \"evidence\": \"Open them on phone please.\",\n  \"line\": 343\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"Those three closeups look fantastic! Approve!\", \"line\": 362},\n  {\"who\": \"user\", \"text\": \"Lately I was introduced to the concept of \\\"map a difficult problem into codespace. Once in codespace, Frontier models are exceptional... it's all about how you map your problem into code space so they can reason about it.\\\"\", \"line\": 865},\n  {\"who\": \"agent\", \"text\": \"The four agent roles can now run on Codex. Codex built it, it's landed in both repos, and Claude stays the default:\", \"line\": 1940}\n ],\n \"project_state\": \"GimmeSomeSlack's approved power cords are landed on main and deployed with follow-up items queued, Claude's weekly quota is nearly exhausted so four core agent roles now support Codex with full machine access, the local audio toolchain and 1,681 canon droid clips are ready for pipeline experiments, and 23 rewritten biome/AtmosphericBase plus HugeThings Designer question sets are ready for Lukas's review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "8c5b1bc25819c9e9333a89a22d9ee27da580c16e0a14f7180009d8b6aecdf2e7",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Perhaps we could actually install some kind of language or domain specific language that would allow us to \"program\" in a waveform in a programmatic language GPT/Opus would find much more pallatable... Ask it for a deep review of this concept, there HAS to be something.",
+    "line": 928
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "All four fixes are in, but they broke the lamp cord again, so the helper is fixing that now. I've opened three of the new close-ups on your screen.",
+    "line": 275
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "See if you can use machinist to access the missing pages. I don't think CODEX was very good at using the browser",
+    "line": 1686
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Those three closeups look fantastic! Approve!",
+    "line": 362
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 20,
+   "pipeline": 40,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack cord fixes and landing",
+   "Switching agent workflows to Codex",
+   "Audio pipeline and canon droid sounds",
+   "Log alarm split and spam audit",
+   "HugeThings review and Codex Designer batch"
+  ],
+  "presence": {
+   "value": "user_by_phone",
+   "evidence": "Open them on phone please.",
+   "line": 343
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Those three closeups look fantastic! Approve!",
+    "line": 362
+   },
+   {
+    "who": "user",
+    "text": "Lately I was introduced to the concept of \"map a difficult problem into codespace. Once in codespace, Frontier models are exceptional... it's all about how you map your problem into code space so they can reason about it.\"",
+    "line": 865
+   },
+   {
+    "who": "agent",
+    "text": "The four agent roles can now run on Codex. Codex built it, it's landed in both repos, and Claude stays the default:",
+    "line": 1940
+   }
+  ],
+  "project_state": "GimmeSomeSlack's approved power cords are landed on main and deployed with follow-up items queued, Claude's weekly quota is nearly exhausted so four core agent roles now support Codex with full machine access, the local audio toolchain and 1,681 canon droid clips are ready for pipeline experiments, and 23 rewritten biome/AtmosphericBase plus HugeThings Designer question sets are ready for Lukas's review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:00:28-0800",
+ "seconds": 174.9,
+ "state": "good"
+}

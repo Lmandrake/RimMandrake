@@ -1,0 +1,100 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-11-0807-6bf50c4e",
+ "record_path": "conversations/2026-11-11-0807-6bf50c4e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:02:26-0800",
+   "seconds": 26.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "aa0311a82b39c0d20dd87ab6de0fcb8172a2b1b0c66d1dce49a52dd8b23a8216",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Nothing launched. `launch_fleet.ps1 -Seats BENCH` printed `kept live CONDUCTOR`, so a Conductor window is already open and it won't start a second one.\", \"line\": 32},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"launching a new Conductor window\",\n    \"fleet launcher script options\",\n    \"live Conductor seat conflict\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"Launch a new conductor window please.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\"who\": \"user\", \"text\": \"Launch a new conductor window please.\", \"line\": 12},\n    {\"who\": \"agent\", \"text\": \"Nothing launched. `launch_fleet.ps1 -Seats BENCH` printed `kept live CONDUCTOR`, so a Conductor window is already open and it won't start a second one.\", \"line\": 32},\n    {\"who\": \"agent\", \"text\": \"Do you want that, with the old window closed? If you want two Conductor windows open at once, the launcher has no option for it, so I'd open the second tab by hand.\", \"line\": 36}\n  ],\n  \"project_state\": \"The project was on main with an active agent fleet setup where a Conductor window was already open and launch_fleet.ps1 could not start a second one without closing the existing window.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a245ed5cd61cc2137df5b3b5e840fc501ecaec7c2f78b001628d6731bf5c7110",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Nothing launched. `launch_fleet.ps1 -Seats BENCH` printed `kept live CONDUCTOR`, so a Conductor window is already open and it won't start a second one.",
+    "line": 32
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "launching a new Conductor window",
+   "fleet launcher script options",
+   "live Conductor seat conflict"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Launch a new conductor window please.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Launch a new conductor window please.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Nothing launched. `launch_fleet.ps1 -Seats BENCH` printed `kept live CONDUCTOR`, so a Conductor window is already open and it won't start a second one.",
+    "line": 32
+   },
+   {
+    "who": "agent",
+    "text": "Do you want that, with the old window closed? If you want two Conductor windows open at once, the launcher has no option for it, so I'd open the second tab by hand.",
+    "line": 36
+   }
+  ],
+  "project_state": "The project was on main with an active agent fleet setup where a Conductor window was already open and launch_fleet.ps1 could not start a second one without closing the existing window."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:02:26-0800",
+ "seconds": 26.2,
+ "state": "good"
+}

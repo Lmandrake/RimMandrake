@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-12-0052-98ef7b42",
+ "record_path": "conversations/2026-11-12-0052-98ef7b42.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:05:32-0800",
+   "seconds": 108.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9f935f766135db596cd5ab97837736c87ce5092b9fbdd391791b7ca99e488356",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"\\\"The flagship scene is the one every Explosive Knockback build is shown on first, and judged hardest on. Which scene is the mod's face?\\\"=\\\"Just put a bomb into a storeroom with people in it beside a pit. Shows some items falling into the pit and some people as well.\\\"\",\n   \"line\": 1423\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Mandrake, the setup helper has finished. Three corrections are landed: the picker fix and the disk check (`81075cfc0d`), and the hand-back of one wrongly picked ticket (`33c73cc56a`). SteveDesktop is still mostly idle for now, so I've started fixing that.\",\n   \"line\": 382\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"Oh dear. I'm not seeing a whole lot of closing... WTF you're using a huge amount of tokens!!!\",\n   \"line\": 923\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, SteveDesktop's disk stays on its D: hard disk, as you chose. All 11 agents are now on the new loop, and the first FlowWorks win is in.\",\n   \"line\": 901\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 22,\n  \"coding_and_implementation\": 2,\n  \"testing_and_debugging\": 8,\n  \"pipeline\": 60,\n  \"hardware\": 8,\n  \"other\": 0\n },\n \"topics\": [\n  \"Launching Claude Whittle agent fleet\",\n  \"Building the WHITTLE_NOW status page\",\n  \"Controlling agent token spend\",\n  \"Moving SteveDesktop WSL disk\",\n  \"Explosive Knockback mod design pass\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"Returned to keyboard, good morning. Where do we stand?\",\n  \"line\": 1746\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Oh dear. I'm not seeing a whole lot of closing... WTF you're using a huge amount of tokens!!!\",\n   \"line\": 923\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, my read: **the offline agents failed, and that was my setup's fault, not Whittle's. The two live FlowWorks agents are doing about as well as Artisan per piece of work, but there are too few results yet to judge.** Numbers since 19:48 PST:\",\n   \"line\": 1123\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Can we finish the Designer pass on Explosive Knockback together now so it's fully fleshed out and ready to build?\",\n   \"line\": 1150\n  }\n ],\n \"project_state\": \"The project has shifted FlowWorks ticket work onto Claude Whittle loops with a new WHITTLE_NOW dashboard and deterministic prechecks (after halting wasteful offline agents and moving SteveDesktop's WSL disk to an HDD), has Explosive Knockback's design spec approved on its 16 north-star bars but paused four gaps short of gate lock after a 90M-token rework runaway, and is handing off to a new Fable 5.2 Conductor.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "98c120859c80381ca3d5cbe0d64348e88df09a7b79ae17ea602ffa9b9c8f422e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "\"The flagship scene is the one every Explosive Knockback build is shown on first, and judged hardest on. Which scene is the mod's face?\"=\"Just put a bomb into a storeroom with people in it beside a pit. Shows some items falling into the pit and some people as well.\"",
+    "line": 1423
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Mandrake, the setup helper has finished. Three corrections are landed: the picker fix and the disk check (`81075cfc0d`), and the hand-back of one wrongly picked ticket (`33c73cc56a`). SteveDesktop is still mostly idle for now, so I've started fixing that.",
+    "line": 382
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Oh dear. I'm not seeing a whole lot of closing... WTF you're using a huge amount of tokens!!!",
+    "line": 923
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, SteveDesktop's disk stays on its D: hard disk, as you chose. All 11 agents are now on the new loop, and the first FlowWorks win is in.",
+    "line": 901
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 22,
+   "coding_and_implementation": 2,
+   "testing_and_debugging": 8,
+   "pipeline": 60,
+   "hardware": 8,
+   "other": 0
+  },
+  "topics": [
+   "Launching Claude Whittle agent fleet",
+   "Building the WHITTLE_NOW status page",
+   "Controlling agent token spend",
+   "Moving SteveDesktop WSL disk",
+   "Explosive Knockback mod design pass"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "Returned to keyboard, good morning. Where do we stand?",
+   "line": 1746
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Oh dear. I'm not seeing a whole lot of closing... WTF you're using a huge amount of tokens!!!",
+    "line": 923
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, my read: **the offline agents failed, and that was my setup's fault, not Whittle's. The two live FlowWorks agents are doing about as well as Artisan per piece of work, but there are too few results yet to judge.** Numbers since 19:48 PST:",
+    "line": 1123
+   },
+   {
+    "who": "user",
+    "text": "Can we finish the Designer pass on Explosive Knockback together now so it's fully fleshed out and ready to build?",
+    "line": 1150
+   }
+  ],
+  "project_state": "The project has shifted FlowWorks ticket work onto Claude Whittle loops with a new WHITTLE_NOW dashboard and deterministic prechecks (after halting wasteful offline agents and moving SteveDesktop's WSL disk to an HDD), has Explosive Knockback's design spec approved on its 16 north-star bars but paused four gaps short of gate lock after a 90M-token rework runaway, and is handing off to a new Fable 5.2 Conductor."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:05:32-0800",
+ "seconds": 108.8,
+ "state": "good"
+}

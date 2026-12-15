@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-0453-6cb63fc1",
+ "record_path": "conversations/2026-11-13-0453-6cb63fc1.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:23:42-0800",
+   "seconds": 75.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "73c6c9b219936bd6c332417abbf5bdef4911f3019993c73d0dfcfda4a83dfcfb",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\":  {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Status: C# port drafted (law, sheet, shadow queue, per-liquid colour, the new depth setting). Now the SelfTest parity checks and the Python parity selftest.\", \"line\": 161},\n  \"despair_and_frustration\":   {\"level\": 1, \"quote\": \"Status: my working clone was deleted out from under me mid-run (likely the pool reclaiming it after the earlier timed-out run); checking whether it comes back before deciding how to proceed.\", \"line\": 60},\n  \"triumph_and_overcoming\":    {\"level\": 2, \"quote\": \"4. **Proof:** the new parity selftest failed on the old code (19 failures) and passes now. Every deliberately broken version I tried fails it. The full dotnet SelfTest passed 1330/1330. Not done: the surface ripple cue the judge suggested, which is the owner's call.\", \"line\": 300}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"pit water blue tint curve\",\n  \"fixing mist patches rendering bug\",\n  \"offline Python model and C# port\",\n  \"parity and dotnet selftest verification\",\n  \"detached clone deletion recovery\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_TINT_PIT_WATER_READS_AS_WATER_NOT_MUD.det (your cwd).\",\n  \"line\": 28\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Verbatim: \\\"The water still does not read as water well even at 4m, looks more like faint blue mist patches. I think I asked you for too little opacity.\\\"\",\n   \"line\": 24\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Status: my working clone was deleted out from under me mid-run (likely the pool reclaiming it after the earlier timed-out run); checking whether it comes back before deciding how to proceed.\",\n   \"line\": 60\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I've landed the new pit-water look (`9a5bbf7a66cc`, plus `c02d7c7f761b` for the rebuilt DLL, review marks and ledger note), but none of it has been seen in the game yet.\",\n   \"line\": 291\n  }\n ],\n \"project_state\": \"FlowWorks's pit-water depth tint curve, mod settings, and mist-patch fixes have been modeled offline, ported to C#, verified by parity and 1330/1330 dotnet SelfTests, and landed with a rebuilt DLL, awaiting live in-game visual verification alongside parallel under-liquid helper work.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "46b9dc51de575de63f020c74a8a686dd805085df5a59c3624fdc64822bdf8392",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Status: C# port drafted (law, sheet, shadow queue, per-liquid colour, the new depth setting). Now the SelfTest parity checks and the Python parity selftest.",
+    "line": 161
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Status: my working clone was deleted out from under me mid-run (likely the pool reclaiming it after the earlier timed-out run); checking whether it comes back before deciding how to proceed.",
+    "line": 60
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "4. **Proof:** the new parity selftest failed on the old code (19 failures) and passes now. Every deliberately broken version I tried fails it. The full dotnet SelfTest passed 1330/1330. Not done: the surface ripple cue the judge suggested, which is the owner's call.",
+    "line": 300
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 35,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "pit water blue tint curve",
+   "fixing mist patches rendering bug",
+   "offline Python model and C# port",
+   "parity and dotnet selftest verification",
+   "detached clone deletion recovery"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_TINT_PIT_WATER_READS_AS_WATER_NOT_MUD.det (your cwd).",
+   "line": 28
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Verbatim: \"The water still does not read as water well even at 4m, looks more like faint blue mist patches. I think I asked you for too little opacity.\"",
+    "line": 24
+   },
+   {
+    "who": "agent",
+    "text": "Status: my working clone was deleted out from under me mid-run (likely the pool reclaiming it after the earlier timed-out run); checking whether it comes back before deciding how to proceed.",
+    "line": 60
+   },
+   {
+    "who": "agent",
+    "text": "I've landed the new pit-water look (`9a5bbf7a66cc`, plus `c02d7c7f761b` for the rebuilt DLL, review marks and ledger note), but none of it has been seen in the game yet.",
+    "line": 291
+   }
+  ],
+  "project_state": "FlowWorks's pit-water depth tint curve, mod settings, and mist-patch fixes have been modeled offline, ported to C#, verified by parity and 1330/1330 dotnet SelfTests, and landed with a rebuilt DLL, awaiting live in-game visual verification alongside parallel under-liquid helper work."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:23:42-0800",
+ "seconds": 75.1,
+ "state": "good"
+}

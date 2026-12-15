@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-12-0926-164ac26e",
+ "record_path": "conversations/2026-11-12-0926-164ac26e.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:07:09-0800",
+   "seconds": 64.2,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "e43a4d6405745bc18b995be416b6f181d7ab19e57684f5b484655817aa796506",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback coverage audit\",\n  \"proof scene contract verification\",\n  \"rechecking 11 prior verdict gaps\",\n  \"checking skip reasons and blast radius\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Reading the concept's tree leaves now, then scenes and record, to judge coverage.\",\n   \"line\": 26\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Previous judge's 11 gaps all look fixed in the scenes; now reading the record's decisions and script audit to hunt for new gaps.\",\n   \"line\": 37\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking two possible new gaps against the code: built mass-limit and too-weak skips that the \\\"every good moves\\\" leaf doesn't mention, and whether one mortar can reach 40+ stacks at all.\",\n   \"line\": 48\n  }\n ],\n \"project_state\": \"The ExplosiveKnockback concept in RimMandrake has had 11 prior coverage-judge gaps addressed in its proof scenes and is undergoing an automated coverage re-audit against its spec sheet and code, with two potential new gaps under review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "65ad8001150f790892d3397ed176e6411010ef89a450740a7752604c5d6bef22",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback coverage audit",
+   "proof scene contract verification",
+   "rechecking 11 prior verdict gaps",
+   "checking skip reasons and blast radius"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reading the concept's tree leaves now, then scenes and record, to judge coverage.",
+    "line": 26
+   },
+   {
+    "who": "agent",
+    "text": "Previous judge's 11 gaps all look fixed in the scenes; now reading the record's decisions and script audit to hunt for new gaps.",
+    "line": 37
+   },
+   {
+    "who": "agent",
+    "text": "Checking two possible new gaps against the code: built mass-limit and too-weak skips that the \"every good moves\" leaf doesn't mention, and whether one mortar can reach 40+ stacks at all.",
+    "line": 48
+   }
+  ],
+  "project_state": "The ExplosiveKnockback concept in RimMandrake has had 11 prior coverage-judge gaps addressed in its proof scenes and is undergoing an automated coverage re-audit against its spec sheet and code, with two potential new gaps under review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:07:09-0800",
+ "seconds": 64.2,
+ "state": "good"
+}

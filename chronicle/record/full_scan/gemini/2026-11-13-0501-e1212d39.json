@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-0501-e1212d39",
+ "record_path": "conversations/2026-11-13-0501-e1212d39.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:25:08-0800",
+   "seconds": 85.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "49004773a4b00d1030c3635ea879b42c5411ed01a03130411c95d829e6a9aec8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\":  {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"The new in-game script is `src/RimMandrake/FlowWorks/northstar/owner_look_regressions.py`; it reads state on the keeper big-pit save, and with `--acts` it also tests that a pour never answers \\\"No Room\\\".\", \"line\": 146},\n  \"despair_and_frustration\":   {\"level\": 1, \"quote\": \"Owner, 2026-11-12 ~9:20 PM PST: \\\"So are we recording each of these defects for future testing to keep them fixed? I believe these sessions were supposed to generate test cases in the future, especially if they can be made offline or very fast ingame validations, yes?\\\"\", \"line\": 16},\n  \"triumph_and_overcoming\":    {\"level\": 1, \"quote\": \"Both pass through the runner. Landing with ./publish.\", \"line\": 128}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"owner defect regression test census\",\n  \"FlowWorks big-pit regression script\",\n  \"offline screenshot mode selftest\",\n  \"missing overlay proof hook\",\n  \"defect closure process rule\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 27\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"So are we recording each of these defects for future testing to keep them fixed? I believe these sessions were supposed to generate test cases in the future, especially if they can be made offline or very fast ingame validations, yes?\",\n   \"line\": 16\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The script's verdict logic was tested offline against a fake game: each planted defect, including the build you saw, turns its row red [measured]. The script itself has never run against the game; the run command is in the table.\",\n   \"line\": 146\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **The overlay rows are blocked, not faked.** The connector over the battery, wires, battery bar, cooler arrow, torch flame and the corpse cover's angle have no state any test can read.\",\n   \"line\": 148\n  }\n ],\n \"project_state\": \"FlowWorks under-liquid fixes are landing across multiple concurrent agent sessions after an evening owner review, with all 48 owner-reported defects now catalogued into a regression table, six test gaps filled offline, a standing closure rule documented, and live in-game verification plus overlay proof hooks still pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "336323b5bbe34615d5dd94a10ac6bd35b100747824a26ef5958ad56ca2f269bc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The new in-game script is `src/RimMandrake/FlowWorks/northstar/owner_look_regressions.py`; it reads state on the keeper big-pit save, and with `--acts` it also tests that a pour never answers \"No Room\".",
+    "line": 146
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Owner, 2026-11-12 ~9:20 PM PST: \"So are we recording each of these defects for future testing to keep them fixed? I believe these sessions were supposed to generate test cases in the future, especially if they can be made offline or very fast ingame validations, yes?\"",
+    "line": 16
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both pass through the runner. Landing with ./publish.",
+    "line": 128
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "owner defect regression test census",
+   "FlowWorks big-pit regression script",
+   "offline screenshot mode selftest",
+   "missing overlay proof hook",
+   "defect closure process rule"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 27
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "So are we recording each of these defects for future testing to keep them fixed? I believe these sessions were supposed to generate test cases in the future, especially if they can be made offline or very fast ingame validations, yes?",
+    "line": 16
+   },
+   {
+    "who": "agent",
+    "text": "The script's verdict logic was tested offline against a fake game: each planted defect, including the build you saw, turns its row red [measured]. The script itself has never run against the game; the run command is in the table.",
+    "line": 146
+   },
+   {
+    "who": "agent",
+    "text": "- **The overlay rows are blocked, not faked.** The connector over the battery, wires, battery bar, cooler arrow, torch flame and the corpse cover's angle have no state any test can read.",
+    "line": 148
+   }
+  ],
+  "project_state": "FlowWorks under-liquid fixes are landing across multiple concurrent agent sessions after an evening owner review, with all 48 owner-reported defects now catalogued into a regression table, six test gaps filled offline, a standing closure rule documented, and live in-game verification plus overlay proof hooks still pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:25:08-0800",
+ "seconds": 85.6,
+ "state": "good"
+}

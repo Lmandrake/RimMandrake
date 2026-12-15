@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-12-0907-f5ac7148",
+ "record_path": "conversations/2026-11-12-0907-f5ac7148.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:06:05-0800",
+   "seconds": 31.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2db5643064225a1e5ee6d718d0c91ab153df8c842943ad3437c238808d68d63d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 80,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback coverage audit\",\n  \"proof-scene contract verification\",\n  \"knockback skip and stop reasons\",\n  \"missing build item references\",\n  \"coverage verdict gap check\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Checking the knockback code's skip reasons and the full list of proof scenes against the scenes.\",\n   \"line\": 38\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Verifying the three build items the scenes name but that have no item file.\",\n   \"line\": 49\n  }\n ],\n \"project_state\": \"The RimMandrake ExplosiveKnockback concept is undergoing an automated re-audit of its design artifacts, proof scenes, and knockback code to check prior coverage gaps and emit a structured coverage verdict.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d7d4d0a3400743b737e08e128197cb679e90074d55169065e3004424f97ed4d3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 80,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback coverage audit",
+   "proof-scene contract verification",
+   "knockback skip and stop reasons",
+   "missing build item references",
+   "coverage verdict gap check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "Checking the knockback code's skip reasons and the full list of proof scenes against the scenes.",
+    "line": 38
+   },
+   {
+    "who": "agent",
+    "text": "Verifying the three build items the scenes name but that have no item file.",
+    "line": 49
+   }
+  ],
+  "project_state": "The RimMandrake ExplosiveKnockback concept is undergoing an automated re-audit of its design artifacts, proof scenes, and knockback code to check prior coverage gaps and emit a structured coverage verdict."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:06:05-0800",
+ "seconds": 31.7,
+ "state": "good"
+}

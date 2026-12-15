@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-08-1614-b3adbfe1",
+ "record_path": "conversations/2026-11-08-1614-b3adbfe1.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T06:51:48-0800",
+   "seconds": 68.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "89fd4f66af9ce97bb192a837e3ff72cc387d69c3923e472ac5a5d8878192de7d",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 2,\n      \"quote\": \"Before we lose this context, I want you to deeply consider how we can make our Artisan loops more like this. Do you see how we zoomed in on issues and resolved them, rather than just chased \\\"evidence loops\\\" based on \\\"frozen expectations?\\\"\",\n      \"line\": 1724\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Both builds are finished, offline tests pass, and the reboot has started (10:46 AM). The game will close, so leave it alone for a few minutes.\",\n      \"line\": 1385\n    },\n    \"despair_and_frustration\": {\n      \"level\": 2,\n      \"quote\": \"So a raid happened and I was trying to pause it to remove the raid guy, but you kept unpausing so he took a colonist. Your testing scripts really should auto-detect raids incoming when they're undesired and just remove them...\",\n      \"line\": 494\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 3,\n      \"quote\": \"(1) and we keep it closed! This is amazing, Mod Closed = 1! Celebration!\",\n      \"line\": 1551\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 30,\n    \"testing_and_debugging\": 35,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands live sitting and closure\",\n    \"Ash rebuilt on vanilla sand\",\n    \"Non-flammable metal and draw order\",\n    \"Scenario tests and live bug mining\",\n    \"Redesigning Artisan loops for judgment\"\n  ],\n  \"presence\": {\n    \"value\": \"user_at_keyboard\",\n    \"evidence\": \"I am at the keyboard on Archmagi.\",\n    \"line\": 16\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"So let's close out the loops where they are, and insert me into a live debug/fix with Conductor and I working together. We can start precisely where Artisan left and aggressively work the issue, and I will be a live judge watching and helping.\",\n      \"line\": 216\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Good catch: the art and definitions are fine, and my graphic-type guess was wrong. Wild Nuna Hens turn correctly, so the fault is in how our helper spawned the penned animals.\",\n      \"line\": 1046\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"(1) and we keep it closed! This is amazing, Mod Closed = 1! Celebration!\",\n      \"line\": 1551\n    }\n  ],\n  \"project_state\": \"With weekly Claude tokens down to 13–14%, Lukas halted the autonomous Artisan loops to finish mods through live interactive sittings—closing Pyrelands alongside Graffiti (pending its main-branch merge and final proof suite), staging Gimme Some Slack and FlowWorks next, adopting failure-led scenario tests backed by live-bug mining, and filing a redesign to bring human-style judgment to Artisan.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b5d7c5188ffe305fa36c86ae75f17f55cdd6975eaa236b70b3a090aed5d08523",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Before we lose this context, I want you to deeply consider how we can make our Artisan loops more like this. Do you see how we zoomed in on issues and resolved them, rather than just chased \"evidence loops\" based on \"frozen expectations?\"",
+    "line": 1724
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Both builds are finished, offline tests pass, and the reboot has started (10:46 AM). The game will close, so leave it alone for a few minutes.",
+    "line": 1385
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "So a raid happened and I was trying to pause it to remove the raid guy, but you kept unpausing so he took a colonist. Your testing scripts really should auto-detect raids incoming when they're undesired and just remove them...",
+    "line": 494
+   },
+   "triumph_and_overcoming": {
+    "level": 3,
+    "quote": "(1) and we keep it closed! This is amazing, Mod Closed = 1! Celebration!",
+    "line": 1551
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 35,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands live sitting and closure",
+   "Ash rebuilt on vanilla sand",
+   "Non-flammable metal and draw order",
+   "Scenario tests and live bug mining",
+   "Redesigning Artisan loops for judgment"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am at the keyboard on Archmagi.",
+   "line": 16
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "So let's close out the loops where they are, and insert me into a live debug/fix with Conductor and I working together. We can start precisely where Artisan left and aggressively work the issue, and I will be a live judge watching and helping.",
+    "line": 216
+   },
+   {
+    "who": "agent",
+    "text": "Good catch: the art and definitions are fine, and my graphic-type guess was wrong. Wild Nuna Hens turn correctly, so the fault is in how our helper spawned the penned animals.",
+    "line": 1046
+   },
+   {
+    "who": "user",
+    "text": "(1) and we keep it closed! This is amazing, Mod Closed = 1! Celebration!",
+    "line": 1551
+   }
+  ],
+  "project_state": "With weekly Claude tokens down to 13–14%, Lukas halted the autonomous Artisan loops to finish mods through live interactive sittings—closing Pyrelands alongside Graffiti (pending its main-branch merge and final proof suite), staging Gimme Some Slack and FlowWorks next, adopting failure-led scenario tests backed by live-bug mining, and filing a redesign to bring human-style judgment to Artisan."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T06:51:48-0800",
+ "seconds": 68.3,
+ "state": "good"
+}

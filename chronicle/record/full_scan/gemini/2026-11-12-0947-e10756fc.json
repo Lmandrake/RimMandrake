@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-12-0947-e10756fc",
+ "record_path": "conversations/2026-11-12-0947-e10756fc.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:07:55-0800",
+   "seconds": 68.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a901a9e22ea39134b0371088b2ac0b96e6dc04fe68104552727a0390b72e992e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Shipped proof \\\"grenades\\\" are scripted radius-2.9, damage-1 blasts, while the scenes say \\\"grenade\\\"/\\\"frag grenade\\\". Checking exam.json, then writing the verdict.\", \"line\": 59},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 100,\n    \"pipeline\": 0,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback coverage audit\",\n    \"proof scene contract review\",\n    \"throw kernel distance formula\",\n    \"frag grenade radius mismatch\",\n    \"scripted blast scene discrepancy\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Previous judge's six gaps: checking each against the current scenes. Now reading the throw kernel to test whether the grenade scenes' \\\"3 cells out\\\" expects can hold.\",\n      \"line\": 38\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Kernel read: throw = 4 × force × (1 − d/r) × √(70/mass). A frag grenade's radius matters a lot here, so I'm checking it in the def dump.\",\n      \"line\": 45\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Shipped proof \\\"grenades\\\" are scripted radius-2.9, damage-1 blasts, while the scenes say \\\"grenade\\\"/\\\"frag grenade\\\". Checking exam.json, then writing the verdict.\",\n      \"line\": 59\n    }\n  ],\n  \"project_state\": \"The ExplosiveKnockback concept for RimMandrake was undergoing an automated follow-up coverage audit after six earlier gaps, where the judge found that its proof scenes labeled as frag grenades actually used scripted radius-2.9, damage-1 blasts rather than RimWorld's radius-1.9 frag grenades.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "099fda8b364cae7f9fbe976883fc49a446a74ce1d46800013d2d596ace8b71dc",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Shipped proof \"grenades\" are scripted radius-2.9, damage-1 blasts, while the scenes say \"grenade\"/\"frag grenade\". Checking exam.json, then writing the verdict.",
+    "line": 59
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback coverage audit",
+   "proof scene contract review",
+   "throw kernel distance formula",
+   "frag grenade radius mismatch",
+   "scripted blast scene discrepancy"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Previous judge's six gaps: checking each against the current scenes. Now reading the throw kernel to test whether the grenade scenes' \"3 cells out\" expects can hold.",
+    "line": 38
+   },
+   {
+    "who": "agent",
+    "text": "Kernel read: throw = 4 × force × (1 − d/r) × √(70/mass). A frag grenade's radius matters a lot here, so I'm checking it in the def dump.",
+    "line": 45
+   },
+   {
+    "who": "agent",
+    "text": "Shipped proof \"grenades\" are scripted radius-2.9, damage-1 blasts, while the scenes say \"grenade\"/\"frag grenade\". Checking exam.json, then writing the verdict.",
+    "line": 59
+   }
+  ],
+  "project_state": "The ExplosiveKnockback concept for RimMandrake was undergoing an automated follow-up coverage audit after six earlier gaps, where the judge found that its proof scenes labeled as frag grenades actually used scripted radius-2.9, damage-1 blasts rather than RimWorld's radius-1.9 frag grenades."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:07:55-0800",
+ "seconds": 68.6,
+ "state": "good"
+}

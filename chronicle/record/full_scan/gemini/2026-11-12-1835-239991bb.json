@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-12-1835-239991bb",
+ "record_path": "conversations/2026-11-12-1835-239991bb.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:12:58-0800",
+   "seconds": 50.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "4d42f8a773d9092580f0b2b3309ca2c2f1d3152aab0ddbcd884ff4fe197bcf22",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"- **Fix:** I removed `fill.stop`. The filler queued `J20261112T183712Z-caa4c9` at 10:37 PST and the dispatcher admitted it at 10:38 PST.\",\n      \"line\": 95\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The lane has been in a fault for 31 min with no seat on it.\",\n      \"line\": 15\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"The SteveDesktop lane is RUNNING again `[measured]`: the steward read RUNNING with no fault at 10:38:50 PST, and `STEVE_LANE_UNSTICK_PAUSED_UNOWNED_0196` is closed and published (`f23641682d`).\",\n      \"line\": 91\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"SteveDesktop testq lane recovery\",\n    \"stale fill.stop file removal\",\n    \"unattended steward escalation session\",\n    \"Whittle FWLIVE yield cleanup\",\n    \"INVALID DEPLOY companion DLL check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The SteveDesktop lane is RUNNING again `[measured]`: the steward read RUNNING with no fault at 10:38:50 PST, and `STEVE_LANE_UNSTICK_PAUSED_UNOWNED_0196` is closed and published (`f23641682d`).\",\n      \"line\": 91\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Fix:** I removed `fill.stop`. The filler queued `J20261112T183712Z-caa4c9` at 10:37 PST and the dispatcher admitted it at 10:38 PST.\",\n      \"line\": 95\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **`archmagi.stop` still in place:** `D:\\\\ClaudeWork\\\\rimmandrake\\\\testq\\\\archmagi.stop` is from the same yield and blocks the Archmagi game lane. I did not remove it because that game is in use; it is the Conductor's call.\",\n      \"line\": 101\n    }\n  ],\n  \"project_state\": \"The project's automated test-queue pipeline is operating autonomously with steward-triggered recovery sessions; the SteveDesktop lane was restored to RUNNING after removing a leftover fill.stop file, while earlier backlog jobs had failed with stale-companion INVALID DEPLOY errors and the Archmagi lane remained stopped for active gameplay.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "2335fff9d5f98782bc0b488add108c4a37a3b2607e60b248c749230923861ab1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **Fix:** I removed `fill.stop`. The filler queued `J20261112T183712Z-caa4c9` at 10:37 PST and the dispatcher admitted it at 10:38 PST.",
+    "line": 95
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The lane has been in a fault for 31 min with no seat on it.",
+    "line": 15
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "The SteveDesktop lane is RUNNING again `[measured]`: the steward read RUNNING with no fault at 10:38:50 PST, and `STEVE_LANE_UNSTICK_PAUSED_UNOWNED_0196` is closed and published (`f23641682d`).",
+    "line": 91
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop testq lane recovery",
+   "stale fill.stop file removal",
+   "unattended steward escalation session",
+   "Whittle FWLIVE yield cleanup",
+   "INVALID DEPLOY companion DLL check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The SteveDesktop lane is RUNNING again `[measured]`: the steward read RUNNING with no fault at 10:38:50 PST, and `STEVE_LANE_UNSTICK_PAUSED_UNOWNED_0196` is closed and published (`f23641682d`).",
+    "line": 91
+   },
+   {
+    "who": "agent",
+    "text": "- **Fix:** I removed `fill.stop`. The filler queued `J20261112T183712Z-caa4c9` at 10:37 PST and the dispatcher admitted it at 10:38 PST.",
+    "line": 95
+   },
+   {
+    "who": "agent",
+    "text": "- **`archmagi.stop` still in place:** `D:\\ClaudeWork\\rimmandrake\\testq\\archmagi.stop` is from the same yield and blocks the Archmagi game lane. I did not remove it because that game is in use; it is the Conductor's call.",
+    "line": 101
+   }
+  ],
+  "project_state": "The project's automated test-queue pipeline is operating autonomously with steward-triggered recovery sessions; the SteveDesktop lane was restored to RUNNING after removing a leftover fill.stop file, while earlier backlog jobs had failed with stale-companion INVALID DEPLOY errors and the Archmagi lane remained stopped for active gameplay."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:12:58-0800",
+ "seconds": 50.8,
+ "state": "good"
+}

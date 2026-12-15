@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-0552-71dc02e4",
+ "record_path": "conversations/2026-11-13-0552-71dc02e4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:28:51-0800",
+   "seconds": 74.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "59778b624b5e6f930be7f538b8793178679fc7280c644be1eb41781ab7b0599a",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Reader selftest is green now and red on base (13 rows). Checking the earlier dotnet run, then rebuilding with all three items.\",\n      \"line\": 192\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The final run hit my 15-minute timeout (exit 124). Checking whether it was waiting on the shared lock.\",\n      \"line\": 297\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, I landed four fixes in `676c5cd131`; none of it has been seen in game yet. The full FlowWorks test suite passes on what landed: 1335 checks, none failing. Nothing is deployed, and I never touched the game or the bridge.\",\n      \"line\": 352\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 5,\n    \"coding_and_implementation\": 45,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks pit floor furniture affordances\",\n    \"Feathered floor shadows under liquids\",\n    \"Pit label and overlay proof hooks\",\n    \"FlowWorks SelfTest debugging and fixes\",\n    \"Unattended overnight detached helper run\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"# Brief: build missing FlowWorks pieces offline while the owner is away\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"A dry pit floor under a timber deck would now carry Medium, which bypasses the deck's load tier. Adding a guard so a decked square keeps the deck's rule.\",\n      \"line\": 240\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I landed four fixes in `676c5cd131`; none of it has been seen in game yet. The full FlowWorks test suite passes on what landed: 1335 checks, none failing. Nothing is deployed, and I never touched the game or the bridge.\",\n      \"line\": 352\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The second one only half-meets its ticket. It reports what the liquid rule decides for each part, not what was actually drawn last frame. So the regression check it was meant to unblock still reads \\\"blocked\\\", and so does the depth-label one: neither is connected to the new readers yet.\",\n      \"line\": 358\n    }\n  ],\n  \"project_state\": \"While Lukas was away for the night, a detached helper landed four tested FlowWorks fixes (feathered shadows, pit-floor furniture affordances, two state readers, and swim-set reset) passing all 1,335 automated checks, ready for a live helper to deploy and verify in-game.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "67c22d2e250220a4c0fb554008e3a166394adcca4bfb5f2fb85625229e2823c9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Reader selftest is green now and red on base (13 rows). Checking the earlier dotnet run, then rebuilding with all three items.",
+    "line": 192
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The final run hit my 15-minute timeout (exit 124). Checking whether it was waiting on the shared lock.",
+    "line": 297
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, I landed four fixes in `676c5cd131`; none of it has been seen in game yet. The full FlowWorks test suite passes on what landed: 1335 checks, none failing. Nothing is deployed, and I never touched the game or the bridge.",
+    "line": 352
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 5,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 40,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks pit floor furniture affordances",
+   "Feathered floor shadows under liquids",
+   "Pit label and overlay proof hooks",
+   "FlowWorks SelfTest debugging and fixes",
+   "Unattended overnight detached helper run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "# Brief: build missing FlowWorks pieces offline while the owner is away",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "A dry pit floor under a timber deck would now carry Medium, which bypasses the deck's load tier. Adding a guard so a decked square keeps the deck's rule.",
+    "line": 240
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I landed four fixes in `676c5cd131`; none of it has been seen in game yet. The full FlowWorks test suite passes on what landed: 1335 checks, none failing. Nothing is deployed, and I never touched the game or the bridge.",
+    "line": 352
+   },
+   {
+    "who": "agent",
+    "text": "The second one only half-meets its ticket. It reports what the liquid rule decides for each part, not what was actually drawn last frame. So the regression check it was meant to unblock still reads \"blocked\", and so does the depth-label one: neither is connected to the new readers yet.",
+    "line": 358
+   }
+  ],
+  "project_state": "While Lukas was away for the night, a detached helper landed four tested FlowWorks fixes (feathered shadows, pit-floor furniture affordances, two state readers, and swim-set reset) passing all 1,335 automated checks, ready for a live helper to deploy and verify in-game."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:28:51-0800",
+ "seconds": 74.9,
+ "state": "good"
+}

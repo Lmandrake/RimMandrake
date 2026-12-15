@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-10-1640-9db7871d",
+ "record_path": "conversations/2026-11-10-1640-9db7871d.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:01:11-0800",
+   "seconds": 42.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f8a63b4c56d7a064bc2e954581ec55f2ed67583d8d79bfcb5a0c3b687acc29aa",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"bedless pit prison test cases\",\n  \"FlowWorks drained moat mechanics\",\n  \"prisoner recovery and escape probes\",\n  \"pit refill and breach handling\",\n  \"mid-sentence save and reload\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a test broadener for a RimWorld mod, text-only. Suggest the one or two most revealing overlooked player cases; prioritize within this one small feature. No implementation edits. Frozen statement:\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are a test broadener for a RimWorld mod, text-only. Suggest the one or two most revealing overlooked player cases; prioritize within this one small feature. No implementation edits. Frozen statement:\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- With a downed prisoner held, let liquid flow back in. Assert a readable outcome: they get moved, a warning fires, or they show a drowning or wet effect. Fail if they silently die or despawn.\",\n   \"line\": 55\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"If you only add one, add the first: it decides whether this is a prison or just a place to keep downed raiders.\",\n   \"line\": 64\n  }\n ],\n \"project_state\": \"The bedless pit prison feature for FlowWorks was implemented with a clean C# build, passing targeted math checks, and an authored but not-yet-run acceptance scene, and was undergoing delegated review to identify overlooked player edge cases and additional test probes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "5989f8b64697447ffd13d3e6cc34ea5ea7dde660d7f9fb175e5c9d24b49e6983",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "bedless pit prison test cases",
+   "FlowWorks drained moat mechanics",
+   "prisoner recovery and escape probes",
+   "pit refill and breach handling",
+   "mid-sentence save and reload"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a test broadener for a RimWorld mod, text-only. Suggest the one or two most revealing overlooked player cases; prioritize within this one small feature. No implementation edits. Frozen statement:",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a test broadener for a RimWorld mod, text-only. Suggest the one or two most revealing overlooked player cases; prioritize within this one small feature. No implementation edits. Frozen statement:",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "- With a downed prisoner held, let liquid flow back in. Assert a readable outcome: they get moved, a warning fires, or they show a drowning or wet effect. Fail if they silently die or despawn.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "If you only add one, add the first: it decides whether this is a prison or just a place to keep downed raiders.",
+    "line": 64
+   }
+  ],
+  "project_state": "The bedless pit prison feature for FlowWorks was implemented with a clean C# build, passing targeted math checks, and an authored but not-yet-run acceptance scene, and was undergoing delegated review to identify overlooked player edge cases and additional test probes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:01:11-0800",
+ "seconds": 42.9,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-12-2150-a0f60432",
+ "record_path": "conversations/2026-11-12-2150-a0f60432.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:17:31-0800",
+   "seconds": 154.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0581a130de823075c7abb67ea8e56f0e9b35fd1279504bd442c86b251962dd77",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Like a VERY slow way to fish out a lake. Could even be a great way to introduce some terrible beasts that were living in there and are none too happy that they are now suffocating to death thanks to your pumping.\",\n   \"line\": 565\n  },\n  \"repair_and_implementation\": {\n   \"level\": 3,\n   \"quote\": \"Running now: the truncation removal (resumed), the pit draw-rule fix, the Explosive Knockback gap rulings with the explosion-mod write-up, the Designer fixes, and MandrakeModels.\",\n   \"line\": 1372\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"How shall we fix Designer? That's extremely discouraging... when I said I was going to bed, I had assumed it would need to ask me something and then wait for me, not burn 90M tokens overnight by itself. What are our options to improve it from this experience?\",\n   \"line\": 1049\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"I completed the requested assessment of the explosion knockback grid. It looks AWESOME. Some containers were destroyed and correctly barfed out their contents ont hte ground. Others were moved. Shelves lost their goods. It passed by what I knew to look for.\",\n   \"line\": 85\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 45,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Designer loop and judge refusal fixes\",\n  \"Pit liquid draw rules and testing\",\n  \"MandrakeModels fluid solver Python bakeoff\",\n  \"Pipeline validation, truncations, and Augur dashboard\",\n  \"Natural water, elevation, and explosion mods\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I completed the requested assessment of the explosion knockback grid. It looks AWESOME.\",\n  \"line\": 85\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"How shall we fix Designer? That's extremely discouraging... when I said I was going to bed, I had assumed it would need to ask me something and then wait for me, not burn 90M tokens overnight by itself. What are our options to improve it from this experience?\",\n   \"line\": 1049\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"You're right to call that out, Mandrake: I had not read them. My fifteen recommendations came from the inventory's one-line status table, not from the scheme descriptions. I have now read the rows, and both of your keeps (10 and 15) are recorded.\",\n   \"line\": 717\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"I took a screenshot. There appears to be a dinosaur in the pit, that's surprising. Do we really have that segnosaurus in our game? Also, the items appear to be hanging out the pit to the east and west and north, adjustments are needed.\",\n   \"line\": 2244\n  }\n ],\n \"project_state\": \"The project is actively overhauling its sprawling agent validation and judging pipeline after an overnight 90-million-token Designer loop, while simultaneously building a standalone Python fluid-solver bakeoff (MandrakeModels), settling natural-water and elevation rulings, and iterating through live in-game matrix testing on Explosive Knockback and FlowWorks pit-submersion rendering.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fab3cb52c68e98f3b8bc42780ff0f94fbf67f5a01370fed91b51e77d4446b2c8",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Like a VERY slow way to fish out a lake. Could even be a great way to introduce some terrible beasts that were living in there and are none too happy that they are now suffocating to death thanks to your pumping.",
+    "line": 565
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Running now: the truncation removal (resumed), the pit draw-rule fix, the Explosive Knockback gap rulings with the explosion-mod write-up, the Designer fixes, and MandrakeModels.",
+    "line": 1372
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "How shall we fix Designer? That's extremely discouraging... when I said I was going to bed, I had assumed it would need to ask me something and then wait for me, not burn 90M tokens overnight by itself. What are our options to improve it from this experience?",
+    "line": 1049
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I completed the requested assessment of the explosion knockback grid. It looks AWESOME. Some containers were destroyed and correctly barfed out their contents ont hte ground. Others were moved. Shelves lost their goods. It passed by what I knew to look for.",
+    "line": 85
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 25,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Designer loop and judge refusal fixes",
+   "Pit liquid draw rules and testing",
+   "MandrakeModels fluid solver Python bakeoff",
+   "Pipeline validation, truncations, and Augur dashboard",
+   "Natural water, elevation, and explosion mods"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I completed the requested assessment of the explosion knockback grid. It looks AWESOME.",
+   "line": 85
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "How shall we fix Designer? That's extremely discouraging... when I said I was going to bed, I had assumed it would need to ask me something and then wait for me, not burn 90M tokens overnight by itself. What are our options to improve it from this experience?",
+    "line": 1049
+   },
+   {
+    "who": "agent",
+    "text": "You're right to call that out, Mandrake: I had not read them. My fifteen recommendations came from the inventory's one-line status table, not from the scheme descriptions. I have now read the rows, and both of your keeps (10 and 15) are recorded.",
+    "line": 717
+   },
+   {
+    "who": "user",
+    "text": "I took a screenshot. There appears to be a dinosaur in the pit, that's surprising. Do we really have that segnosaurus in our game? Also, the items appear to be hanging out the pit to the east and west and north, adjustments are needed.",
+    "line": 2244
+   }
+  ],
+  "project_state": "The project is actively overhauling its sprawling agent validation and judging pipeline after an overnight 90-million-token Designer loop, while simultaneously building a standalone Python fluid-solver bakeoff (MandrakeModels), settling natural-water and elevation rulings, and iterating through live in-game matrix testing on Explosive Knockback and FlowWorks pit-submersion rendering."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:17:31-0800",
+ "seconds": 154.9,
+ "state": "good"
+}

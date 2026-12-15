@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-12-0956-ad220ef4",
+ "record_path": "conversations/2026-11-12-0956-ad220ef4.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:07:58-0800",
+   "seconds": 49.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "dc3cc93546c7699b6f6b40cf2ee90bffbadbf7482e2bc89a74e43508df6dcb7d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 100,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback coverage audit\",\n  \"proof-scene contract verification\",\n  \"acceptance scene gap analysis\",\n  \"automated coverage judge run\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"This one pass must list EVERY gap: each round of gaps costs a full rewrite, exam and judge, so a gap held back for later is the failure this checklist exists to stop. Do not stop at the first few.\",\n   \"line\": 14\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Now record.json.\",\n   \"line\": 28\n  }\n ],\n \"project_state\": \"The RimMandrake ExplosiveKnockback concept has design artifacts, proof scenes, and source code undergoing an automated rimflow coverage judge audit against its scene contract and checklist.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7010f6bccbf5e9dbc9035db0a698a4cfabbb0ab9590c2bd34f19599061d3e804",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 100,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback coverage audit",
+   "proof-scene contract verification",
+   "acceptance scene gap analysis",
+   "automated coverage judge run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "This one pass must list EVERY gap: each round of gaps costs a full rewrite, exam and judge, so a gap held back for later is the failure this checklist exists to stop. Do not stop at the first few.",
+    "line": 14
+   },
+   {
+    "who": "agent",
+    "text": "Now record.json.",
+    "line": 28
+   }
+  ],
+  "project_state": "The RimMandrake ExplosiveKnockback concept has design artifacts, proof scenes, and source code undergoing an automated rimflow coverage judge audit against its scene contract and checklist."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:07:58-0800",
+ "seconds": 49.4,
+ "state": "good"
+}

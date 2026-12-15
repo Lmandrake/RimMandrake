@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-10-1638-26725a33",
+ "record_path": "conversations/2026-11-10-1638-26725a33.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:02:00-0800",
+   "seconds": 91.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "6115f82136d46d5bcf170910df06b70842e466669374f08e0b992b7a6409bf80",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Nothing has changed since the last time this hook fired, so I'm stopping here.\", \"line\": 71},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 75,\n    \"pipeline\": 25,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"bedless pit prison test broadening\",\n    \"right-click capture with remote beds\",\n    \"standing prisoner care and escape\",\n    \"whittle stop hook blocking exit\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"The single ## Lukas turn is a delegated FlowWorks trial launch brief (\\\"You are a test broadener for a RimWorld mod, text-only.\\\").\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm basing this on the frozen statement alone. I didn't read the source, so where I say \\\"the scene may bypass X\\\", that's a guess to check, not something I found.\",\n      \"line\": 27\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"If you can only add one, take Case 1. It's the player's real path, and your remote-bed claim can't pass without it.\",\n      \"line\": 58\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I'm stopping: this session has no tool that can write either file. The proposed `BLOCKED.md` text is in my earlier reply. Someone with file tools needs to write it to `/home/mandrake/rm/scratch/BENCH/whittle-trial/whittle/BLOCKED.md`.\",\n      \"line\": 78\n    }\n  ],\n  \"project_state\": \"The bedless pit prison feature is implemented with a clean C# build, passing targeted math checks, and an authored acceptance scene awaiting a live game run, while a delegated FlowWorks trial broadens test cases and hits a whittle stop-hook mismatch on a tool-less session.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b9d66a8f3092f7a1840ca451609b8e5924c89e5c344330b6db2510470706a396",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Nothing has changed since the last time this hook fired, so I'm stopping here.",
+    "line": 71
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "bedless pit prison test broadening",
+   "right-click capture with remote beds",
+   "standing prisoner care and escape",
+   "whittle stop hook blocking exit"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The single ## Lukas turn is a delegated FlowWorks trial launch brief (\"You are a test broadener for a RimWorld mod, text-only.\").",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I'm basing this on the frozen statement alone. I didn't read the source, so where I say \"the scene may bypass X\", that's a guess to check, not something I found.",
+    "line": 27
+   },
+   {
+    "who": "agent",
+    "text": "If you can only add one, take Case 1. It's the player's real path, and your remote-bed claim can't pass without it.",
+    "line": 58
+   },
+   {
+    "who": "agent",
+    "text": "I'm stopping: this session has no tool that can write either file. The proposed `BLOCKED.md` text is in my earlier reply. Someone with file tools needs to write it to `/home/mandrake/rm/scratch/BENCH/whittle-trial/whittle/BLOCKED.md`.",
+    "line": 78
+   }
+  ],
+  "project_state": "The bedless pit prison feature is implemented with a clean C# build, passing targeted math checks, and an authored acceptance scene awaiting a live game run, while a delegated FlowWorks trial broadens test cases and hits a whittle stop-hook mismatch on a tool-less session."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:02:00-0800",
+ "seconds": 91.0,
+ "state": "good"
+}

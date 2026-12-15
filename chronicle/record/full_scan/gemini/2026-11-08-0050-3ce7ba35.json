@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-08-0050-3ce7ba35",
+ "record_path": "conversations/2026-11-08-0050-3ce7ba35.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T06:50:30-0800",
+   "seconds": 53.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "339840e04dc4e342b054d3603b32eeeb0920c8e9f60e9d924ce880f5ace45dc1",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"1. **Switch:** I added an `ARTEVAL_AUTOJUDGE_CARD` env value to `auto_judge.gate_ok` in `src/RimMandrake/Utils/art_eval/auto_judge.py`. It skips the allocator's N=0 and running-helper limits for art judging only.\", \"line\": 140},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Ashwallow passed but can't install. The install tool reads `/home/mandrake/rm/foundry`, which no longer exists, so I filed `RIMMASTER_FIX_AUTOJUDGE_INSTALL_READS_RETIRED_FOUNDRY_CLONE`.\", \"line\": 145},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Tarruq and Mirrik dessicated, plus 4 plants (Iashiphus, SugarFamewort, PoisonShrub A and B), passed and are installed.\", \"line\": 143}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 80,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"auto-judge art pipeline\",\n  \"allocator pause rule bypass\",\n  \"installing accepted game renders\",\n  \"round-cap art redraw triage\",\n  \"missing hourly install timer\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/ARTEVAL_FINISHED_RENDERS_WIRE_AUTO_JUDGE.det (your cwd).\",\n  \"line\": 50\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Only part of the card is done: 6 renders are installed, none is deployed, and 51 of the 61 install candidates have no verdict. Everything is published (last commit `80713d92ed45`).\",\n   \"line\": 138\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Ashwallow passed but can't install. The install tool reads `/home/mandrake/rm/foundry`, which no longer exists, so I filed `RIMMASTER_FIX_AUTOJUDGE_INSTALL_READS_RETIRED_FOUNDRY_CLONE`.\",\n   \"line\": 145\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"5. **Deploys:** none done. The `compose:biomes` and SWBestiary deploys are held because they would also ship other people's unlanded files, such as the Pyrelands DLL. The 6 installed renders are committed but not live in the game.\",\n   \"line\": 154\n  }\n ],\n \"project_state\": \"The project's main pipeline was paused by the owner while a backlog of 61 finished art renders sat uninstalled due to a missing hourly timer, a broken install-tool path, missing art-eval templates, and held deploys containing unlanded files, allowing only 6 newly judged renders to be committed without deploying.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "163e866b8ca22da4e43c685e342688a4ecf2dede8107f97b720941fa552bb06b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "1. **Switch:** I added an `ARTEVAL_AUTOJUDGE_CARD` env value to `auto_judge.gate_ok` in `src/RimMandrake/Utils/art_eval/auto_judge.py`. It skips the allocator's N=0 and running-helper limits for art judging only.",
+    "line": 140
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Ashwallow passed but can't install. The install tool reads `/home/mandrake/rm/foundry`, which no longer exists, so I filed `RIMMASTER_FIX_AUTOJUDGE_INSTALL_READS_RETIRED_FOUNDRY_CLONE`.",
+    "line": 145
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Tarruq and Mirrik dessicated, plus 4 plants (Iashiphus, SugarFamewort, PoisonShrub A and B), passed and are installed.",
+    "line": 143
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "auto-judge art pipeline",
+   "allocator pause rule bypass",
+   "installing accepted game renders",
+   "round-cap art redraw triage",
+   "missing hourly install timer"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/ARTEVAL_FINISHED_RENDERS_WIRE_AUTO_JUDGE.det (your cwd).",
+   "line": 50
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Only part of the card is done: 6 renders are installed, none is deployed, and 51 of the 61 install candidates have no verdict. Everything is published (last commit `80713d92ed45`).",
+    "line": 138
+   },
+   {
+    "who": "agent",
+    "text": "Ashwallow passed but can't install. The install tool reads `/home/mandrake/rm/foundry`, which no longer exists, so I filed `RIMMASTER_FIX_AUTOJUDGE_INSTALL_READS_RETIRED_FOUNDRY_CLONE`.",
+    "line": 145
+   },
+   {
+    "who": "agent",
+    "text": "5. **Deploys:** none done. The `compose:biomes` and SWBestiary deploys are held because they would also ship other people's unlanded files, such as the Pyrelands DLL. The 6 installed renders are committed but not live in the game.",
+    "line": 154
+   }
+  ],
+  "project_state": "The project's main pipeline was paused by the owner while a backlog of 61 finished art renders sat uninstalled due to a missing hourly timer, a broken install-tool path, missing art-eval templates, and held deploys containing unlanded files, allowing only 6 newly judged renders to be committed without deploying."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T06:50:30-0800",
+ "seconds": 53.0,
+ "state": "good"
+}

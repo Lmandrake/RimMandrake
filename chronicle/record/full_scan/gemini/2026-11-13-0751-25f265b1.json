@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-0751-25f265b1",
+ "record_path": "conversations/2026-11-13-0751-25f265b1.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:29:43-0800",
+   "seconds": 52.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "98e6157c1178f7bfecdd1f5cae6f859a08cee1a93cdfe4d581c5dbf99bb1cb29",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"the exam (examiner, challenger and two readers) was run on the tree and sheet as they were before the gap fixes, so all three of its hashes are stale [measured]. The judge only runs on a passing exam. Rerunning the exam is a Designer run, which your card did not grant, so I stopped.\", \"line\": 76},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Explosive Knockback coverage judge\",\n  \"Over-cap park override\",\n  \"Stale exam hashes blocker\",\n  \"Ledger provenance and re-parking\",\n  \"Design certification gate\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 26\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the judge did not run, so there is no verdict.\",\n   \"line\": 73\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"the exam (examiner, challenger and two readers) was run on the tree and sheet as they were before the gap fixes, so all three of its hashes are stale [measured]. The judge only runs on a passing exam. Rerunning the exam is a Designer run, which your card did not grant, so I stopped.\",\n   \"line\": 76\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"4. **Question for a card:** rerun the exam and then one judge run (recommended), waive the exam in your words and do the judge run only (about 0.75M), or leave it parked. The answer must name `RIMMANDRAKE_DESIGN_KNOCKBACK_FIRST_TOUCH`.\",\n   \"line\": 78\n  }\n ],\n \"project_state\": \"The Explosive Knockback concept remained parked at 88.7M tokens against an 8M ceiling with its certification gate still blocked for lack of a coverage signature, because stale exam hashes prevented the authorized coverage-judge run from starting without an owner decision to rerun or waive the exam.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "92f75e49caa9969d51a4a107df96ffe3ff4f42054ff159132e49021454d6066b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "the exam (examiner, challenger and two readers) was run on the tree and sheet as they were before the gap fixes, so all three of its hashes are stale [measured]. The judge only runs on a passing exam. Rerunning the exam is a Designer run, which your card did not grant, so I stopped.",
+    "line": 76
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback coverage judge",
+   "Over-cap park override",
+   "Stale exam hashes blocker",
+   "Ledger provenance and re-parking",
+   "Design certification gate"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 26
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the judge did not run, so there is no verdict.",
+    "line": 73
+   },
+   {
+    "who": "agent",
+    "text": "the exam (examiner, challenger and two readers) was run on the tree and sheet as they were before the gap fixes, so all three of its hashes are stale [measured]. The judge only runs on a passing exam. Rerunning the exam is a Designer run, which your card did not grant, so I stopped.",
+    "line": 76
+   },
+   {
+    "who": "agent",
+    "text": "4. **Question for a card:** rerun the exam and then one judge run (recommended), waive the exam in your words and do the judge run only (about 0.75M), or leave it parked. The answer must name `RIMMANDRAKE_DESIGN_KNOCKBACK_FIRST_TOUCH`.",
+    "line": 78
+   }
+  ],
+  "project_state": "The Explosive Knockback concept remained parked at 88.7M tokens against an 8M ceiling with its certification gate still blocked for lack of a coverage signature, because stale exam hashes prevented the authorized coverage-judge run from starting without an owner decision to rerun or waive the exam."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:29:43-0800",
+ "seconds": 52.8,
+ "state": "good"
+}

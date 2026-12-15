@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-08-1930-cb7e102a",
+ "record_path": "conversations/2026-11-08-1930-cb7e102a.md",
+ "span": 7,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T06:54:46-0800",
+   "seconds": 100.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "67bf291e098a2a8db5b3a5d9053042f11b1eb714354be839d3b1390320824efa",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"Alternative: We can specify a v1 minimal level for a bar, and a polish level for a bar that's higher, and an out of scope value/behavior. All three can be specified for a bar, or just one or two as needed. Don't think of a judge retiring a bar.\",\n   \"line\": 822\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"The cable fixes are built and pushed, Mandrake. They worked the way you said: an offline Python sweep of every plug exit and of the pole tops first, then a single port to C#.\",\n   \"line\": 660\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"I'm beginning to wonder if power strips are too hard for you. Look at all the places connectors enter things like power strips and how poorly the wires line up. I REALLY need you to pay attention and fix this stuff.\",\n   \"line\": 778\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"**Pyrelands landed on main** at 11:55 AM (`8fb9f7f2b695`), which I also hadn't told you. The Pyrelands self-tests pass except one failure that was already on main.\",\n   \"line\": 888\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 25,\n  \"pipeline\": 45,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"GimmeSomeSlack cord and strip art fixes\",\n  \"Artisan workflow redesign and decision cards\",\n  \"Offline Python cabling geometry review\",\n  \"Pyrelands branch landing and PNG reconciliation\",\n  \"Phone alert design and session handoff\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I need a different key combo, I don't see printscreen button. I know there's another one possible too...\",\n  \"line\": 312\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"I'm beginning to wonder if power strips are too hard for you. Look at all the places connectors enter things like power strips and how poorly the wires line up. I REALLY need you to pay attention and fix this stuff.\",\n   \"line\": 778\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, first your question, *\\\"Did you look at this game before you showed it to me?\\\"*: not properly. I looked at one zoomed-out screenshot of the whole desktop, about half scale, and called the scene ready. I didn't zoom in on a single strip, outlet or panel.\",\n   \"line\": 849\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Don't honor every quote as sacred, help rephrase things such that an agent can understand and will perform better, ok? Be smart, because you are! Do that in the background of course as a subagent when you do.\",\n   \"line\": 836\n  }\n ],\n \"project_state\": \"Pyrelands has landed on main and the art ledger is clean, while GimmeSomeSlack is mid-sitting undergoing a third round of cord, power-strip, and solar-connection fixes alongside an active Artisan workflow redesign and a newly completed phone-alert design.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ff2a2b2166fd980153105515e9bae71eae513f5a3b7c30e1bc494acc3b812272",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "Alternative: We can specify a v1 minimal level for a bar, and a polish level for a bar that's higher, and an out of scope value/behavior. All three can be specified for a bar, or just one or two as needed. Don't think of a judge retiring a bar.",
+    "line": 822
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The cable fixes are built and pushed, Mandrake. They worked the way you said: an offline Python sweep of every plug exit and of the pole tops first, then a single port to C#.",
+    "line": 660
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "I'm beginning to wonder if power strips are too hard for you. Look at all the places connectors enter things like power strips and how poorly the wires line up. I REALLY need you to pay attention and fix this stuff.",
+    "line": 778
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "**Pyrelands landed on main** at 11:55 AM (`8fb9f7f2b695`), which I also hadn't told you. The Pyrelands self-tests pass except one failure that was already on main.",
+    "line": 888
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 25,
+   "pipeline": 45,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack cord and strip art fixes",
+   "Artisan workflow redesign and decision cards",
+   "Offline Python cabling geometry review",
+   "Pyrelands branch landing and PNG reconciliation",
+   "Phone alert design and session handoff"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I need a different key combo, I don't see printscreen button. I know there's another one possible too...",
+   "line": 312
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "I'm beginning to wonder if power strips are too hard for you. Look at all the places connectors enter things like power strips and how poorly the wires line up. I REALLY need you to pay attention and fix this stuff.",
+    "line": 778
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, first your question, *\"Did you look at this game before you showed it to me?\"*: not properly. I looked at one zoomed-out screenshot of the whole desktop, about half scale, and called the scene ready. I didn't zoom in on a single strip, outlet or panel.",
+    "line": 849
+   },
+   {
+    "who": "user",
+    "text": "Don't honor every quote as sacred, help rephrase things such that an agent can understand and will perform better, ok? Be smart, because you are! Do that in the background of course as a subagent when you do.",
+    "line": 836
+   }
+  ],
+  "project_state": "Pyrelands has landed on main and the art ledger is clean, while GimmeSomeSlack is mid-sitting undergoing a third round of cord, power-strip, and solar-connection fixes alongside an active Artisan workflow redesign and a newly completed phone-alert design."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T06:54:46-0800",
+ "seconds": 100.8,
+ "state": "good"
+}

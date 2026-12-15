@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-13-0834-75f553fa",
+ "record_path": "conversations/2026-11-13-0834-75f553fa.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T07:34:23-0800",
+   "seconds": 76.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "16bcd32b4a90eef3f9570ad13889d219edb07450af9000ec1562834f17ad4405",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Your verdict's refusal records do not meet the refusal contract:\", \"line\": 104},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 10,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 70,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback proof-scene coverage audit\",\n    \"Modded def and modlist verification\",\n    \"RimMandrake automated coverage judge\",\n    \"Refusal contract evidence validation failure\",\n    \"Closed containers and flammable gas gaps\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Verified LWM and Outer Rim defs exist as the scenes claim. Now checking whether the Cauldron mod (the only flammable gas source) is actually on the minimal list the gas scenes run on.\",\n      \"line\": 84\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've finished the checks. The previous verdict's four gaps are all fixed; I found six new ones, all fixable by the Designer at stage 3. Writing the verdict.\",\n      \"line\": 94\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"Your verdict's refusal records do not meet the refusal contract:\",\n      \"line\": 104\n    }\n  ],\n  \"project_state\": \"The RimMandrake ExplosiveKnockback concept is on automated coverage-judge round 10, where four prior gaps were fixed but six new proof-scene and modlist coverage gaps remain before it can pass.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "19359d3cc58283af8a56f09984b2d9fb68692026df140dc4884842dab4220cbe",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 104
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback proof-scene coverage audit",
+   "Modded def and modlist verification",
+   "RimMandrake automated coverage judge",
+   "Refusal contract evidence validation failure",
+   "Closed containers and flammable gas gaps"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are the coverage judge for the RimMandrake concept at design/concepts/ExplosiveKnockback. You did not write it and you sign nothing yourself: you return a verdict and a program signs on it.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Verified LWM and Outer Rim defs exist as the scenes claim. Now checking whether the Cauldron mod (the only flammable gas source) is actually on the minimal list the gas scenes run on.",
+    "line": 84
+   },
+   {
+    "who": "agent",
+    "text": "I've finished the checks. The previous verdict's four gaps are all fixed; I found six new ones, all fixable by the Designer at stage 3. Writing the verdict.",
+    "line": 94
+   },
+   {
+    "who": "user",
+    "text": "Your verdict's refusal records do not meet the refusal contract:",
+    "line": 104
+   }
+  ],
+  "project_state": "The RimMandrake ExplosiveKnockback concept is on automated coverage-judge round 10, where four prior gaps were fixed but six new proof-scene and modlist coverage gaps remain before it can pass."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T07:34:23-0800",
+ "seconds": 76.1,
+ "state": "good"
+}
