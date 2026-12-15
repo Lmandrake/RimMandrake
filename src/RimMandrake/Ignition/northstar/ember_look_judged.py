@@ -63,8 +63,12 @@ LIT_BEFORE_SHOT = 150                 # ticks a lit muffalo burns before its cap
 
 
 def light_muffalo(s, rd):
-    """Set the AFTER muffalo alight (RM_IgnitionFixture_AttachFire two cells north of it, as ember_look.py does)."""
-    s.act.place("RM_IgnitionFixture_AttachFire", rd.at((E.BEAST_AFTER[0], E.BEAST_AFTER[1] + 2)))
+    """Set the AFTER muffalo alight (RM_IgnitionFixture_AttachFire two cells north of it, as ember_look.py does). The
+    fixture attaches its fire once, and the save keeps the staging run's spent fixture on that cell, so the cell is
+    cleared first (as ember_look._wind clears the wind fixture's): a placement beside the spent one lit nothing."""
+    x, z = rd.at((E.BEAST_AFTER[0], E.BEAST_AFTER[1] + 2))
+    s.raw("jawa/destroy_batch", rects="%d,%d,1,1" % (x, z), categories="All")
+    s.act.place("RM_IgnitionFixture_AttachFire", (x, z))
 
 
 def attached(rd, tag):
