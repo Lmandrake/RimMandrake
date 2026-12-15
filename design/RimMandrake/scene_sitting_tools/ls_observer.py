@@ -7,7 +7,7 @@ watches it. It changes no mod, scene, test or pipeline file; it wraps three call
                         per scene: wall time and split (load / clock / reads / other / outside)
 
 Usage (WSL python3 from the clone root):
-  python3 Transient/ls_observer.py <outdir> [--game Steve3] [--speed Superfast] [--no-keep]
+  python3 Transient/ls_observer.py <outdir> [--game Steve3] [--speed Superfast] [--no-keep] [--scene <scene>] [--read-only <scene>] [--rebuild <reason> --evidence <text>]
 """
 import json
 import shutil
@@ -25,8 +25,11 @@ args = sys.argv[2:]
 game = args[args.index("--game") + 1] if "--game" in args else "Steve3"
 speed = args[args.index("--speed") + 1] if "--speed" in args else "Normal"
 keep = "--no-keep" not in args
+only_scene = args[args.index("--scene") + 1] if "--scene" in args else None
+read_only = args[args.index("--read-only") + 1] if "--read-only" in args else None
+rebuild = (args[args.index("--rebuild") + 1], args[args.index("--evidence") + 1]) if "--rebuild" in args else None
 outdir.mkdir(parents=True, exist_ok=True)
-LOG = outdir / "observer_leaningscrub.jsonl"
+LOG = outdir / ("observer_leaningscrub_%s.jsonl" % only_scene if only_scene else ("observer_leaningscrub_read_only_%s.jsonl" % read_only if read_only else "observer_leaningscrub.jsonl"))
 ORDER = ["weather_plain", "home_routes_expedition", "vine_rooms", "runway_ecology", "sweetline_economy",
          "fire_accountability", "loaded_colony"]
 
@@ -180,6 +183,9 @@ def read(self, scene, staged):
         self.s._obs_timed = True
     READ_N[0] += 1
     name = scene["name"]
+    if read_only and name != read_only:
+        note({"ev": "read_skipped", "scene": name, "why": "this run stages every scene and reads only %s" % read_only})
+        return {}
     index = ORDER.index(name) + 1 if name in ORDER else 90 + READ_N[0]
     t0 = time.time()
     snapshot(self, scene, index)
@@ -210,6 +216,6 @@ RL._SingleMapDriver.save = save
 
 t_all = time.time()
 note({"ev": "start", "game": game, "speed": speed, "keep": keep})
-rc = RL.main(["rehearse", "LeaningScrub", "--game", game] + (["--speed", speed] if speed != "Normal" else []))
+rc = RL.main(["rehearse", "LeaningScrub", "--game", game] + (["--speed", speed] if speed != "Normal" else []) + (["--scene", only_scene] if only_scene else []) + (["--rebuild", rebuild[0], "--evidence", rebuild[1]] if rebuild else []))
 note({"ev": "end", "rc": rc, "wall_s": round(time.time() - t_all, 1)})
 sys.exit(rc)

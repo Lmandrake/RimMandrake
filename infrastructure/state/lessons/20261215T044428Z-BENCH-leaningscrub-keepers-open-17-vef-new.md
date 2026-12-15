@@ -1,0 +1,1 @@
+LeaningScrub keepers open 17 VEF 'New faction' dialogs on load (answer Do nothing, via get_ui_layout + click_ui_target); DirectSun keepers open none. jawa/running_mods carries loaded.utc, which changes on every call, so any hash of the whole receipt differs between two calls (saved_family_look.identity() strips only 'operation').
