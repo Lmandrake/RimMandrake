@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "mod": "WreckedMachines",
+  "saves": [
+    {
+      "save": "RM_Range_WreckedMachines",
+      "path": "C:\\Users\\Mandrake\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves/RM_Range_WreckedMachines.rws",
+      "sha256": "02df7ccffbede64320a7af22b96c1156b871065e18fa451e3417429a5597ab1c",
+      "game": "ArchBig",
+      "machine": "archmagi",
+      "build": "5f6e840071c0",
+      "revision": 1,
+      "bays": [
+        {
+          "name": "ancient_factory_floor",
+          "place": "bay ancient_factory_floor: the range map, cells x 10-249, z 10-273",
+          "landmark": "a granite-block wall ring 240x264 in the south-west part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            10,
+            10,
+            240,
+            264
+          ],
+          "map": null,
+          "map_id": null,
+          "revision": 1
+        },
+        {
+          "name": "smelter_comes_home",
+          "place": "bay smelter_comes_home: the range map, cells x 254-481, z 10-237",
+          "landmark": "a granite-block wall ring 228x228 in the south-east part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            254,
+            10,
+            228,
+            228
+          ],
+          "map": null,
+          "map_id": null,
+          "revision": 1
+        },
+        {
+          "name": "switches_off",
+          "place": "bay switches_off: the range map, cells x 254-389, z 242-377",
+          "landmark": "a granite-block wall ring 136x136 in the centre part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            254,
+            242,
+            136,
+            136
+          ],
+          "map": null,
+          "map_id": null,
+          "revision": 1
+        },
+        {
+          "name": "wrecks_in_the_world",
+          "place": "bay wrecks_in_the_world: the range map, cells x 394-471, z 242-309",
+          "landmark": "a granite-block wall ring 78x68 in the east part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            394,
+            242,
+            78,
+            68
+          ],
+          "map": null,
+          "map_id": null,
+          "revision": 1
+        },
+        {
+          "name": "from_saves_of_play",
+          "place": "bay from_saves_of_play: the range map, cells x 10-19, z 278-287",
+          "landmark": "a granite-block wall ring 10x10 in the west part of the map, with a 2-cell bare-stone firebreak",
+          "rect": [
+            10,
+            278,
+            10,
+            10
+          ],
+          "map": null,
+          "map_id": null,
+          "revision": 1
+        }
+      ],
+      "made": "2026-12-15T06:19:16-08:00",
+      "updated": "2026-12-15T06:19:16-08:00",
+      "last_null": {
+        "state": "PASS",
+        "interferers": [],
+        "at": "2026-12-15T06:19:16-08:00"
+      },
+      "kind": "range",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "first_make",
+          "evidence": "no standing save of this mod",
+          "what": "the map was built and every bay staged",
+          "who": "RIMMANDRAKE_REPAIR_SHORTEN_AND_CHECK_EVERY_LIVE_TEST_OF_4",
+          "at": "2026-12-15T06:19:16-08:00"
+        }
+      ]
+    }
+  ]
+}
