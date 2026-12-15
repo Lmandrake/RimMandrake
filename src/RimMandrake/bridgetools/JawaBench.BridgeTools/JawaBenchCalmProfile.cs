@@ -233,9 +233,14 @@ namespace JawaBench.BridgeTools
             if (want == null) return P.Applied.Fail("no WeatherDef '" + weather + "'");
             var def = DefDatabase<GameConditionDef>.GetNamedSilentFail("WeatherController");
             if (def == null) return P.Applied.Fail("no GameConditionDef WeatherController");
-            // the re-arm after a load adopts the calm's own saved condition instead of making a second one
-            var cond = map.gameConditionManager.ActiveConditions.OfType<GameCondition_ForceWeather>()
-                .FirstOrDefault(c => WeatherLockIds.Contains(c.uniqueID) && c.weather == want);
+            // an arm after a load adopts the calm's own saved condition instead of making a second one, and ends any
+            // other condition the calm made on this map (a reload of an earlier save brings back conditions that a later
+            // leave had ended: Steve3 2026-12-15, home_routes maps 4-6 held two unowned beside the re-armed one)
+            var mine = map.gameConditionManager.ActiveConditions.OfType<GameCondition_ForceWeather>()
+                .Where(c => WeatherLockIds.Contains(c.uniqueID)).ToList();
+            var cond = mine.FirstOrDefault(c => c.weather == want);
+            foreach (var extra in mine)
+                if (extra != cond) { extra.suppressEndMessage = true; extra.End(); }
             if (cond == null)
             {
                 cond = GameConditionMaker.MakeConditionPermanent(def) as GameCondition_ForceWeather;
@@ -255,9 +260,9 @@ namespace JawaBench.BridgeTools
             r.Add(P.Weather, P.PutBack, "no forced weather of ours", () =>
                   {
                       WeatherLocks.Remove(cond);
-                      // the re-arm after a load puts back the old game's object first: its id stays, so the re-arm
-                      // adopts the saved condition; only a put-back that ends a live condition forgets its id
-                      if (Live()) { WeatherLockIds.Remove(cond.uniqueID); cond.suppressEndMessage = true; cond.End(); }
+                      // the id is never forgotten in this process: a save made while armed holds the condition, and a
+                      // later load brings it back; the next arm adopts or ends it (bounded by the number of arms)
+                      if (Live()) { cond.suppressEndMessage = true; cond.End(); }
                       return null;
                   },
                   () => Live() ? "forced to " + want.defName + " by ours" : "no forced weather of ours");
