@@ -2067,6 +2067,21 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 Assert(!RM_SunHeatMath.ParasolDiscs(0f, 0f, 0.75f, 0.4f, out _, out _, out _, out _), "a parasol with no sun drew a disc");
             });
 
+            Case("drawn_shade_parasol_tracks_the_cells_that_receive_cover", () =>
+            {
+                // Walking east from (40,40) to (41,40) before the next refresh moves worn cover to
+                // (41,40). The grid still protects (41,40) beside the old position, not (42,40).
+                string grid = MaskCode(ReadShipped("CreatureBehaviors", "Source", "RM_MapComponent_ShadeGrid.cs"));
+                string drawer = MaskCode(ReadShipped("CreatureBehaviors", "Source", "RM_ShadeOverlay.cs"));
+                Assert(drawer.Contains("DrawDisc(w.pawn.Position.ToVector3ShiftedWithAltitude(y), ParasolDiscSize, wearerAlpha)"),
+                    "the wearer disc must stay centred on the cell ExposureFor reads during interpolation");
+                Assert(grid.Contains("positionAtRefresh = pawn.Position;") &&
+                    drawer.Contains("IntVec3 adjacent = w.positionAtRefresh + new IntVec3(sx, 0, sz);") &&
+                    System.Text.RegularExpressions.Regex.IsMatch(drawer,
+                        @"if\s*\(adjacent\.InBounds\(map\)\)\s*\{\s*DrawDisc\(adjacent\.ToVector3ShiftedWithAltitude\(y\), ParasolDiscSize, adjacentAlpha\)"),
+                    "the adjacent disc must stay on the last in-bounds cell stamped by RefreshParasolLayer");
+            });
+
             Case("drawn_shade_wiring_in_the_shipped_files", () =>
             {
                 // The map-side wiring that only a live game runs: the pin goes live on a shadow-only map, the base game's
@@ -2077,6 +2092,9 @@ namespace RimMandrake.CreatureBehaviors.SelfTest
                 string patches = ReadShipped("CreatureBehaviors", "Source", "RM_PinnedSunPatches.cs");
                 Assert(patches.Contains("\"Verse.SectionLayer_SunShadows\"") && patches.Contains("grid.DrawsRealShade"),
                     "the base game's building shadows are not hidden where the real shade is drawn");
+                Assert(patches.Contains("AccessTools.PropertyGetter(layer, \"Visible\")") &&
+                    MaskCode(patches).Contains("harmony.Patch(visible, postfix: new HarmonyMethod(typeof(RM_PinnedSunPatches), nameof(Postfix_SunShadowsVisible)));"),
+                    "SectionLayer_SunShadows.Visible has no registered hide postfix");
                 string drawer = ReadShipped("CreatureBehaviors", "Source", "RM_ShadeOverlay.cs");
                 Assert(drawer.Contains("RM_SunHeatMath.DrawnLeeCells(grid.SolidLee, grid.GearShadeLayer, grid.RoofShadeLayer"),
                     "the drawer does not stamp the solids' lee and the gear");

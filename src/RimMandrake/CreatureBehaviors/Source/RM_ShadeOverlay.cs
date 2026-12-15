@@ -415,9 +415,8 @@ namespace RimMandrake.CreatureBehaviors
             shadowRebuildMs = w.Elapsed.TotalMilliseconds;
         }
 
-        /// <summary>Each parasol wearer's shade at the wearer's drawn position, every frame: a soft disc over the
-        /// wearer (alpha by the wearer's cover) and one over the cell the grid shades beside the wearer (alpha by cover ×
-        /// adjacentFactor), the same cells RM_MapComponent_ShadeGrid.RefreshParasolLayer and ExposureFor read.</summary>
+        /// <summary>ExposureFor follows the wearer's current cell. The adjacent cover stays where
+        /// RefreshParasolLayer stamped it until the next refresh, even if the wearer moves.</summary>
         private void DrawParasolShade()
         {
             List<RM_ParasolWearer> wearers = grid.ParasolWearers;
@@ -439,9 +438,12 @@ namespace RimMandrake.CreatureBehaviors
                 {
                     continue;
                 }
-                Vector3 at = w.pawn.DrawPos;
-                DrawDisc(new Vector3(at.x, y, at.z), ParasolDiscSize, wearerAlpha);
-                DrawDisc(new Vector3(at.x + sx, y, at.z + sz), ParasolDiscSize, adjacentAlpha);
+                DrawDisc(w.pawn.Position.ToVector3ShiftedWithAltitude(y), ParasolDiscSize, wearerAlpha);
+                IntVec3 adjacent = w.positionAtRefresh + new IntVec3(sx, 0, sz);
+                if (adjacent.InBounds(map))
+                {
+                    DrawDisc(adjacent.ToVector3ShiftedWithAltitude(y), ParasolDiscSize, adjacentAlpha);
+                }
                 parasolsDrawnLastFrame++;
             }
         }

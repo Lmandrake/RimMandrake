@@ -556,7 +556,7 @@ namespace RimMandrake.CreatureBehaviors
 		public float[] RoofShadeLayer => roofShade;
 
 		/// <summary>The parasol wearers of the last parasol refresh (every ParasolRefreshTicks), with their cover and
-		/// their parasol's adjacent factor: the drawer draws their shade at each wearer's drawn position every frame.</summary>
+		/// the position and adjacent factor used to stamp the neighbouring cell.</summary>
 		public List<RM_ParasolWearer> ParasolWearers => parasolWearers;
 
 		/// <summary>Every frame: the shade overlay and the canopy ground tint (RM_ShadeOverlay.cs), current map only.
@@ -1695,12 +1695,14 @@ namespace RimMandrake.CreatureBehaviors
 	public struct RM_ParasolWearer
 	{
 		public readonly Pawn pawn;
+		public readonly IntVec3 positionAtRefresh;
 		public readonly float cover;
 		public readonly float adjacentFactor;
 
 		public RM_ParasolWearer(Pawn pawn, float cover, float adjacentFactor)
 		{
 			this.pawn = pawn;
+			positionAtRefresh = pawn.Position;
 			this.cover = cover;
 			this.adjacentFactor = adjacentFactor;
 		}
