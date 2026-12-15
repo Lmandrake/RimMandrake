@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0815-e846338a",
+ "record_path": "conversations/2026-11-16-0815-e846338a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:30:14-0800",
+   "seconds": 69.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d4e6c7c91e6e6eb14071c4eac6844fe5458d738d3015771770ed8bfa8647658c",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the walk-scene additions: a swimmer in the water at the mid-way save, and the chemfuel-first second order.\", \"line\": 707},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The game is running, so the companion can't deploy. Writing the walk note and reaffirming the other four:\", \"line\": 753},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All nine of FlowWorks's road-back items now have their offline half landed, but none is closed: every acceptance test needs a live game. Each item carries a `LEFT OPEN:` note naming its live command and the sha to close on. Ledger shards and the checkpoint are published in `a060ce6489`.\", \"line\": 767}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 25,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks road-back scene rebuilds\",\n  \"Walk scene swimmer and second order\",\n  \"OL shadow judge repair\",\n  \"Shared swim helper bug fix\",\n  \"Ledger checkpoints and live-game block\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FINISH_FLOWWORKS_WALK_SCENE_HALF_THE_BAR_UNASKED.det (your cwd).\",\n  \"line\": 612\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"The allocator now allows no helpers (N=0), so I'll record the ledger state first and then do the walk gap myself.\",\n   \"line\": 669\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"That crash comes from an existing bug in the shared `_ph_swim` helper: it formats a tuple cell with `%`, so it dies whenever a pawn is outside its pool, live as well. Fixing it:\",\n   \"line\": 721\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All nine of FlowWorks's road-back items now have their offline half landed, but none is closed: every acceptance test needs a live game. Each item carries a `LEFT OPEN:` note naming its live command and the sha to close on. Ledger shards and the checkpoint are published in `a060ce6489`.\",\n   \"line\": 767\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in its locked offline_build stage with all nine road-back proof items now having their offline scene, judge, and selftest fixes landed, though none can be closed yet because the running game blocks deploying the Int64 bridge companion and running the live acceptance tests.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a507d3e8afc068ffb4a7795c5c89149e7db42a1bed68fdfecad0fda868095955",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the walk-scene additions: a swimmer in the water at the mid-way save, and the chemfuel-first second order.",
+    "line": 707
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The game is running, so the companion can't deploy. Writing the walk note and reaffirming the other four:",
+    "line": 753
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All nine of FlowWorks's road-back items now have their offline half landed, but none is closed: every acceptance test needs a live game. Each item carries a `LEFT OPEN:` note naming its live command and the sha to close on. Ledger shards and the checkpoint are published in `a060ce6489`.",
+    "line": 767
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 75,
+   "pipeline": 25,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks road-back scene rebuilds",
+   "Walk scene swimmer and second order",
+   "OL shadow judge repair",
+   "Shared swim helper bug fix",
+   "Ledger checkpoints and live-game block"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FINISH_FLOWWORKS_WALK_SCENE_HALF_THE_BAR_UNASKED.det (your cwd).",
+   "line": 612
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The allocator now allows no helpers (N=0), so I'll record the ledger state first and then do the walk gap myself.",
+    "line": 669
+   },
+   {
+    "who": "agent",
+    "text": "That crash comes from an existing bug in the shared `_ph_swim` helper: it formats a tuple cell with `%`, so it dies whenever a pawn is outside its pool, live as well. Fixing it:",
+    "line": 721
+   },
+   {
+    "who": "agent",
+    "text": "All nine of FlowWorks's road-back items now have their offline half landed, but none is closed: every acceptance test needs a live game. Each item carries a `LEFT OPEN:` note naming its live command and the sha to close on. Ledger shards and the checkpoint are published in `a060ce6489`.",
+    "line": 767
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in its locked offline_build stage with all nine road-back proof items now having their offline scene, judge, and selftest fixes landed, though none can be closed yet because the running game blocks deploying the Int64 bridge companion and running the live acceptance tests."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:30:14-0800",
+ "seconds": 69.9,
+ "state": "good"
+}

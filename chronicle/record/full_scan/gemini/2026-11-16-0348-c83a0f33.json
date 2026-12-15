@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0348-c83a0f33",
+ "record_path": "conversations/2026-11-16-0348-c83a0f33.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:12:48-0800",
+   "seconds": 55.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d12e222d0a996e8a5a2b6efcc5bdf32df842c5c62162b2288b31172c5e38d5ef",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Every new case fails against a mutant that disables the guard, and passes with it [measured]. Registering the new module and acceptance test with the publish-time pipeline checks.\",\n      \"line\": 141\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The 590 s cap killed the Gimme Some Slack run before it wrote anything, so every stamp from it was lost. Fixing that in the pipeline's own code: `run_offline` now writes the table after each test.\",\n      \"line\": 191\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"Mandrake, the pre-judgement certificate is built and running live, and the item is closed (ledger at `c71f376f19`, 8:44 PM PST). From now on no blind judge or in-game visit goes in on a mod while a program can see one of its bars red.\",\n      \"line\": 257\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"pre-judgement certificate guard\",\n    \"maturation dispatch pipeline gating\",\n    \"offline mod test certification\",\n    \"backtesting past red test slips\",\n    \"FlowWorks red test triage\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_CERTIFY_BARS_BEFORE_JUDGE_RED_TEST_WENT_IN.det (your cwd).\",\n    \"line\": 22\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Every new case fails against a mutant that disables the guard, and passes with it [measured]. Registering the new module and acceptance test with the publish-time pipeline checks.\",\n      \"line\": 141\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The 590 s cap killed the Gimme Some Slack run before it wrote anything, so every stamp from it was lost. Fixing that in the pipeline's own code: `run_offline` now writes the table after each test.\",\n      \"line\": 191\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Its first real catch is FlowWorks.** Before this it would have read \\\"ready to advance\\\" with three deciding tests recorded red [measured].\",\n      \"line\": 270\n    }\n  ],\n  \"project_state\": \"The RimMandrake multi-mod project is actively advancing several mods (ExplosiveKnockback, Pyrelands, Graffiti, GimmeSomeSlack, FlowWorks, Contagion) through an automated maturation pipeline, where a detached agent just deployed a live pre-judgement test certificate that certified four mods and blocked FlowWorks on a genuinely failing test.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d790010d9a0f3e31adc2af9ab8582d660493a02624efc596a3adef27942ffd9a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Every new case fails against a mutant that disables the guard, and passes with it [measured]. Registering the new module and acceptance test with the publish-time pipeline checks.",
+    "line": 141
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The 590 s cap killed the Gimme Some Slack run before it wrote anything, so every stamp from it was lost. Fixing that in the pipeline's own code: `run_offline` now writes the table after each test.",
+    "line": 191
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the pre-judgement certificate is built and running live, and the item is closed (ledger at `c71f376f19`, 8:44 PM PST). From now on no blind judge or in-game visit goes in on a mod while a program can see one of its bars red.",
+    "line": 257
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "pre-judgement certificate guard",
+   "maturation dispatch pipeline gating",
+   "offline mod test certification",
+   "backtesting past red test slips",
+   "FlowWorks red test triage"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_CERTIFY_BARS_BEFORE_JUDGE_RED_TEST_WENT_IN.det (your cwd).",
+   "line": 22
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Every new case fails against a mutant that disables the guard, and passes with it [measured]. Registering the new module and acceptance test with the publish-time pipeline checks.",
+    "line": 141
+   },
+   {
+    "who": "agent",
+    "text": "The 590 s cap killed the Gimme Some Slack run before it wrote anything, so every stamp from it was lost. Fixing that in the pipeline's own code: `run_offline` now writes the table after each test.",
+    "line": 191
+   },
+   {
+    "who": "agent",
+    "text": "**Its first real catch is FlowWorks.** Before this it would have read \"ready to advance\" with three deciding tests recorded red [measured].",
+    "line": 270
+   }
+  ],
+  "project_state": "The RimMandrake multi-mod project is actively advancing several mods (ExplosiveKnockback, Pyrelands, Graffiti, GimmeSomeSlack, FlowWorks, Contagion) through an automated maturation pipeline, where a detached agent just deployed a live pre-judgement test certificate that certified four mods and blocked FlowWorks on a genuinely failing test."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:12:48-0800",
+ "seconds": 55.3,
+ "state": "good"
+}

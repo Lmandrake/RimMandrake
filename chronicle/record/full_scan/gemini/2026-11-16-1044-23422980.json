@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1044-23422980",
+ "record_path": "conversations/2026-11-16-1044-23422980.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:41:06-0800",
+   "seconds": 68.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "fb14dc4ebbf2709ad02ffa71ee09fc4c10598775238908e497bd0da8e74390ad",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"I launched a builder (Opus, USD 35 cap) to land the clone, fix the cause, and clear both pauses so the dispatcher launches the next steps itself.\", \"line\": 155},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"4:45 AM PST: FlowWorks reached the blind challenge, but the dispatcher is stuck and two pilots are stalled behind it.\", \"line\": 152},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"3:36 AM PST: Gimme Some Slack is now at Stage 6 (in-game acceptance), advanced by the pipeline's own steward at 3:27 AM; I launched nothing.\", \"line\": 101}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 15,\n  \"pipeline\": 80,\n  \"hardware\": 5,\n  \"other\": 0\n },\n \"topics\": [\n  \"Overnight Conductor seat restart\",\n  \"Pilot runs and stage advancements\",\n  \"Ticket reader miner and judge\",\n  \"Stuck dispatcher clone publish defect\",\n  \"Explosive Knockback frame-bar pause\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow seat restart] You are a FRESH Conductor window (session CONDUCTOR, seat key BENCH): the last one closed out (hard context limit: 235648 tokens >= 200000) and the Dispatcher restarted it; nobody typed this.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, it is 2:50 AM PST and this is a fresh window after the context-limit restart. You sent nothing to the old window after your goodbye, and your overnight order of 10:37 PM still stands, so I re-armed the 20-minute check (next run 2:54 AM).\",\n   \"line\": 42\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"3:36 AM PST: Gimme Some Slack is now at Stage 6 (in-game acceptance), advanced by the pipeline's own steward at 3:27 AM; I launched nothing.\",\n   \"line\": 101\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"4:45 AM PST: FlowWorks reached the blind challenge, but the dispatcher is stuck and two pilots are stalled behind it.\",\n   \"line\": 152\n  }\n ],\n \"project_state\": \"The RimFlow agent pipeline is running autonomously overnight across multiple RimWorld mod pilots—advancing Gimme Some Slack to Stage 6 in-game acceptance and FlowWorks to the Stages 4–5 blind challenge—while Explosive Knockback is paused awaiting a morning design and frame-bar decision, the ticket reader's round-4 judge is still running, the two-game trial is blocked by low memory headroom, and a builder has been dispatched to unstick a stale dispatcher clone that cannot publish.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "cb648d173276b3e7dad5faf0816eab8e1c75cf0eed0bbadda7c2da7a22442839",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I launched a builder (Opus, USD 35 cap) to land the clone, fix the cause, and clear both pauses so the dispatcher launches the next steps itself.",
+    "line": 155
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "4:45 AM PST: FlowWorks reached the blind challenge, but the dispatcher is stuck and two pilots are stalled behind it.",
+    "line": 152
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "3:36 AM PST: Gimme Some Slack is now at Stage 6 (in-game acceptance), advanced by the pipeline's own steward at 3:27 AM; I launched nothing.",
+    "line": 101
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 15,
+   "pipeline": 80,
+   "hardware": 5,
+   "other": 0
+  },
+  "topics": [
+   "Overnight Conductor seat restart",
+   "Pilot runs and stage advancements",
+   "Ticket reader miner and judge",
+   "Stuck dispatcher clone publish defect",
+   "Explosive Knockback frame-bar pause"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow seat restart] You are a FRESH Conductor window (session CONDUCTOR, seat key BENCH): the last one closed out (hard context limit: 235648 tokens >= 200000) and the Dispatcher restarted it; nobody typed this.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, it is 2:50 AM PST and this is a fresh window after the context-limit restart. You sent nothing to the old window after your goodbye, and your overnight order of 10:37 PM still stands, so I re-armed the 20-minute check (next run 2:54 AM).",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "3:36 AM PST: Gimme Some Slack is now at Stage 6 (in-game acceptance), advanced by the pipeline's own steward at 3:27 AM; I launched nothing.",
+    "line": 101
+   },
+   {
+    "who": "agent",
+    "text": "4:45 AM PST: FlowWorks reached the blind challenge, but the dispatcher is stuck and two pilots are stalled behind it.",
+    "line": 152
+   }
+  ],
+  "project_state": "The RimFlow agent pipeline is running autonomously overnight across multiple RimWorld mod pilots—advancing Gimme Some Slack to Stage 6 in-game acceptance and FlowWorks to the Stages 4–5 blind challenge—while Explosive Knockback is paused awaiting a morning design and frame-bar decision, the ticket reader's round-4 judge is still running, the two-game trial is blocked by low memory headroom, and a builder has been dispatched to unstick a stale dispatcher clone that cannot publish."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:41:06-0800",
+ "seconds": 68.9,
+ "state": "good"
+}

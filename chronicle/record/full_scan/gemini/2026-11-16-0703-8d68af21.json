@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0703-8d68af21",
+ "record_path": "conversations/2026-11-16-0703-8d68af21.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:21:29-0800",
+   "seconds": 52.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c0b718f83b48c61ff81fa1a456e8e7fa0ebd1d06b3f905f9fa16ffe790c7f08e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\":  {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"7 of 8 pass now (`resume_plan` built); wiring the launch path next: `detached_helper --resume`, then `maturation.launch_mod`, then the dispatcher.\", \"line\": 68},\n  \"despair_and_frustration\":   {\"level\": 1, \"quote\": \"That left Explosive Knockback's `closed_0.1.0.md` stale on origin/main, and every `./publish` was refused until it was fixed.\", \"line\": 209},\n  \"triumph_and_overcoming\":    {\"level\": 2, \"quote\": \"Mandrake, the item is built, tested offline and closed at `304c84002d`. The live half (killing a real resumed holder run) is still UNRUN: no pilot mod had a recorded holder session yet.\", \"line\": 191}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"holder session resume and rotation\",\n  \"per-stage holder spend cap\",\n  \"offline kill-and-resume selftest\",\n  \"sibling rebase conflict resolution\",\n  \"stale closed ledger view fix\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 19\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"OWNER ORDER tonight (10:37 PM PST 2026-11-15): \\\"please oversee that these mods DO start in this new process tonight ... KEEP THIS GOING.\\\" Speed matters: do the item, no side quests.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All green: holder_resume 18/18, pilot_stage_runs 12/12, acceptance 8/8. Finishing the rebase and publishing.\",\n   \"line\": 145\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Fixed on the way:** the dispatcher was landing only three of each ledger's views. That left Explosive Knockback's `closed_0.1.0.md` stale on origin/main, and every `./publish` was refused until it was fixed.\",\n   \"line\": 209\n  }\n ],\n \"project_state\": \"The RimMandrake agent pipeline is actively rolling out a new holder-pipeline fusion across parallel detached builds, with session resume, 400k rotation, and per-stage spend caps now built and offline-tested while awaiting the first completed pilot holder session to run live kill-and-resume.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "e61f941dde53f60b82d690640226203928a1261a0e4cae7ae82eb512762e88d0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "7 of 8 pass now (`resume_plan` built); wiring the launch path next: `detached_helper --resume`, then `maturation.launch_mod`, then the dispatcher.",
+    "line": 68
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "That left Explosive Knockback's `closed_0.1.0.md` stale on origin/main, and every `./publish` was refused until it was fixed.",
+    "line": 209
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the item is built, tested offline and closed at `304c84002d`. The live half (killing a real resumed holder run) is still UNRUN: no pilot mod had a recorded holder session yet.",
+    "line": 191
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "holder session resume and rotation",
+   "per-stage holder spend cap",
+   "offline kill-and-resume selftest",
+   "sibling rebase conflict resolution",
+   "stale closed ledger view fix"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 19
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "OWNER ORDER tonight (10:37 PM PST 2026-11-15): \"please oversee that these mods DO start in this new process tonight ... KEEP THIS GOING.\" Speed matters: do the item, no side quests.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "All green: holder_resume 18/18, pilot_stage_runs 12/12, acceptance 8/8. Finishing the rebase and publishing.",
+    "line": 145
+   },
+   {
+    "who": "agent",
+    "text": "**Fixed on the way:** the dispatcher was landing only three of each ledger's views. That left Explosive Knockback's `closed_0.1.0.md` stale on origin/main, and every `./publish` was refused until it was fixed.",
+    "line": 209
+   }
+  ],
+  "project_state": "The RimMandrake agent pipeline is actively rolling out a new holder-pipeline fusion across parallel detached builds, with session resume, 400k rotation, and per-stage spend caps now built and offline-tested while awaiting the first completed pilot holder session to run live kill-and-resume."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:21:29-0800",
+ "seconds": 52.5,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0426-c95419cf",
+ "record_path": "conversations/2026-11-16-0426-c95419cf.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:15:15-0800",
+   "seconds": 67.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8cab6010e301ac8090557250f3b51e499856012f7d45a83d655cf0b000559a73",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Writing the tests first: the owner's words on a repair item caused by the mod's refusal-record item must certify; words on unrelated, upstream-only or cyclic chains must not.\", \"line\": 73},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The held patch itself fails Gate A lint (constraint shape). Checking the rule's exact form:\", \"line\": 111},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, his \\\"1 agree.\\\" on the barrage bar now certifies ExplosiveKnockback's tree, and no card was sent. The item is closed at `0534f6c404`. The ledger is published at `ed3ef269d4`.\", \"line\": 215}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"concept tree certification rule fix\",\n  \"ExplosiveKnockback barrage wording recertification\",\n  \"Gate A lint constraint shape\",\n  \"re-pinning stages and bars\",\n  \"Cold Reader exam staleness follow-up\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RECERTIFY_KNOCKBACK_TREE_BARRAGE_P99_HELD_AGAIN.det (your cwd).\",\n  \"line\": 22\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Writing the tests first: the owner's words on a repair item caused by the mod's refusal-record item must certify; words on unrelated, upstream-only or cyclic chains must not.\",\n   \"line\": 73\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Filing the lesson (the held patch failed lint and its test's regex fought lint), then landing.\",\n   \"line\": 186\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, his \\\"1 agree.\\\" on the barrage bar now certifies ExplosiveKnockback's tree, and no card was sent. The item is closed at `0534f6c404`. The ledger is published at `ed3ef269d4`.\",\n   \"line\": 215\n  }\n ],\n \"project_state\": \"The automated RimMandrake pipeline is running detached workers with strict certification, lint, and stage-pinning gates; ExplosiveKnockback's design tree is now recertified and re-pinned with the agreed barrage wording, while a stale Cold Reader exam retake, an unrelated pre-existing selftest failure, and the live barrage performance run remain pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f8ccac7fd22883c54b664f3272c444ea14404cd64b4b1b0716dceb902d9825dd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Writing the tests first: the owner's words on a repair item caused by the mod's refusal-record item must certify; words on unrelated, upstream-only or cyclic chains must not.",
+    "line": 73
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The held patch itself fails Gate A lint (constraint shape). Checking the rule's exact form:",
+    "line": 111
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, his \"1 agree.\" on the barrage bar now certifies ExplosiveKnockback's tree, and no card was sent. The item is closed at `0534f6c404`. The ledger is published at `ed3ef269d4`.",
+    "line": 215
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "concept tree certification rule fix",
+   "ExplosiveKnockback barrage wording recertification",
+   "Gate A lint constraint shape",
+   "re-pinning stages and bars",
+   "Cold Reader exam staleness follow-up"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_RECERTIFY_KNOCKBACK_TREE_BARRAGE_P99_HELD_AGAIN.det (your cwd).",
+   "line": 22
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the tests first: the owner's words on a repair item caused by the mod's refusal-record item must certify; words on unrelated, upstream-only or cyclic chains must not.",
+    "line": 73
+   },
+   {
+    "who": "agent",
+    "text": "Filing the lesson (the held patch failed lint and its test's regex fought lint), then landing.",
+    "line": 186
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, his \"1 agree.\" on the barrage bar now certifies ExplosiveKnockback's tree, and no card was sent. The item is closed at `0534f6c404`. The ledger is published at `ed3ef269d4`.",
+    "line": 215
+   }
+  ],
+  "project_state": "The automated RimMandrake pipeline is running detached workers with strict certification, lint, and stage-pinning gates; ExplosiveKnockback's design tree is now recertified and re-pinned with the agreed barrage wording, while a stale Cold Reader exam retake, an unrelated pre-existing selftest failure, and the live barrage performance run remain pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:15:15-0800",
+ "seconds": 67.3,
+ "state": "good"
+}

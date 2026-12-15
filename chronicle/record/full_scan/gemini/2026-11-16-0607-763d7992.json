@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0607-763d7992",
+ "record_path": "conversations/2026-11-16-0607-763d7992.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:17:35-0800",
+   "seconds": 58.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "9a36d8fc08634ec57d565c9e99f996047c16f2cf4144ffd99f32b840401e955b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 2, \"quote\": \"4. **Fixed vocabulary:** kinds, subjects (`bar:`, `finding:<NAME>`, `cause:`, `trap:`, `q:`) and eight fixed tags. A new subject that looks like a live one is refused unless the writer says why it differs.\", \"line\": 154},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"The entry standard is written and published (first at `d1f625a0c89f`, amended at `9e4c335c7eda`), and the item is closed.\", \"line\": 148},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Run, it exits 0: none of the ten real entries is refused, and all five deliberately bad ones are.\", \"line\": 148}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"mod ledger entry standard\",\n  \"outside documentation and event standards\",\n  \"ticket mining worked example\",\n  \"controlled vocabulary and search index\",\n  \"delete-on-sight policy addendum\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DESIGN_MOD_LEDGER_ENTRY_STANDARD_SMALL_SEARCHABLE.det (your cwd).\",\n  \"line\": 68\n },\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"We should also think of a way to structure this ledger per mod so it is not arbitrary in size and pedantic detail.\", \"line\": 19},\n  {\"who\": \"agent\", \"text\": \"1. **The test for every entry:** would a holder picking this mod up in a month act differently because of it? If not, don't write it.\", \"line\": 151},\n  {\"who\": \"agent\", \"text\": \"The mechanical checks catch shape, not plain-sounding narration. A judge sampling the backfill still has to do that `[guess ~70%]`. I mined the examples by hand, so a miner working through all 413 tickets will be sloppier `[guess ~75%]`.\", \"line\": 172}\n ],\n \"project_state\": \"The project is actively building its per-mod ledger pipeline (modledger) ahead of backfilling hundreds of tickets across three pilot mods, with the entry standard spec just published and amended and 14 follow-up changes queued for the builder.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "576a328f3e6e26502bea6ff6fee00ae5f514a4bf1cf25d9da9a3155b79c735f3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "4. **Fixed vocabulary:** kinds, subjects (`bar:`, `finding:<NAME>`, `cause:`, `trap:`, `q:`) and eight fixed tags. A new subject that looks like a live one is refused unless the writer says why it differs.",
+    "line": 154
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "The entry standard is written and published (first at `d1f625a0c89f`, amended at `9e4c335c7eda`), and the item is closed.",
+    "line": 148
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Run, it exits 0: none of the ten real entries is refused, and all five deliberately bad ones are.",
+    "line": 148
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "mod ledger entry standard",
+   "outside documentation and event standards",
+   "ticket mining worked example",
+   "controlled vocabulary and search index",
+   "delete-on-sight policy addendum"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DESIGN_MOD_LEDGER_ENTRY_STANDARD_SMALL_SEARCHABLE.det (your cwd).",
+   "line": 68
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "We should also think of a way to structure this ledger per mod so it is not arbitrary in size and pedantic detail.",
+    "line": 19
+   },
+   {
+    "who": "agent",
+    "text": "1. **The test for every entry:** would a holder picking this mod up in a month act differently because of it? If not, don't write it.",
+    "line": 151
+   },
+   {
+    "who": "agent",
+    "text": "The mechanical checks catch shape, not plain-sounding narration. A judge sampling the backfill still has to do that `[guess ~70%]`. I mined the examples by hand, so a miner working through all 413 tickets will be sloppier `[guess ~75%]`.",
+    "line": 172
+   }
+  ],
+  "project_state": "The project is actively building its per-mod ledger pipeline (modledger) ahead of backfilling hundreds of tickets across three pilot mods, with the entry standard spec just published and amended and 14 follow-up changes queued for the builder."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:17:35-0800",
+ "seconds": 58.6,
+ "state": "good"
+}

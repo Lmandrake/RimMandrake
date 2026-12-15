@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1215-a6a4e2e0",
+ "record_path": "conversations/2026-11-16-1215-a6a4e2e0.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:48:36-0800",
+   "seconds": 52.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "851fa3700f9d24624dd0e4c34e38966bc1180c2204ee59c60b91c843ddb9bfca",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"1. I didn't launch the second game (game B), so the trial is UNRUN. Between 04:17 and 04:21 AM PST commit headroom was 4.1–4.7 GB (94.6–95.2 of 99.3 GB used) [measured], under the 12 GB floor. The 23.9 GB of headroom read at filing (12:59 AM) no longer held.\",\n      \"line\": 63\n    },\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 70,\n    \"hardware\": 30,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"two-instance RimWorld trial\",\n    \"commit memory headroom check\",\n    \"Archmagi machine memory breakdown\",\n    \"game_instance launcher pre-flight inspection\",\n    \"aborted trial ledger bookkeeping\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_TRIAL_SECOND_GAME_ON_ARCHMAGI_STEAM_LINK_UNTESTED.det (your cwd).\",\n    \"line\": 25\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"1. I didn't launch the second game (game B), so the trial is UNRUN. Between 04:17 and 04:21 AM PST commit headroom was 4.1–4.7 GB (94.6–95.2 of 99.3 GB used) [measured], under the 12 GB floor. The 23.9 GB of headroom read at filing (12:59 AM) no longer held.\",\n      \"line\": 63\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Before anyone reruns it: the launcher refuses until `294100` is written to `C:\\\\Program Files (x86)\\\\Steam\\\\steamapps\\\\common\\\\RimWorld\\\\steam_appid.txt`. Game A runs with `-disable-compute-shaders` and the launcher doesn't pass it to B.\",\n      \"line\": 65\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"5. NEXT: rerun the trial when headroom is at least 12 GB at launch time, for example while game A runs a tier list instead of 316 mods.\",\n      \"line\": 67\n    }\n  ],\n  \"project_state\": \"The project was running an automated detached-agent pipeline and ledger system on Archmagi with one live 316-mod RimWorld instance while trying to validate a second concurrent instance, a trial left unrun because commit memory headroom had fallen below the 12 GB safety floor.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "919b9cefb1d9f8539701267c3b15a4a6a380d633b9bd0ff0d90241ae52d8f517",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "1. I didn't launch the second game (game B), so the trial is UNRUN. Between 04:17 and 04:21 AM PST commit headroom was 4.1–4.7 GB (94.6–95.2 of 99.3 GB used) [measured], under the 12 GB floor. The 23.9 GB of headroom read at filing (12:59 AM) no longer held.",
+    "line": 63
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 70,
+   "hardware": 30,
+   "other": 0
+  },
+  "topics": [
+   "two-instance RimWorld trial",
+   "commit memory headroom check",
+   "Archmagi machine memory breakdown",
+   "game_instance launcher pre-flight inspection",
+   "aborted trial ledger bookkeeping"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_TRIAL_SECOND_GAME_ON_ARCHMAGI_STEAM_LINK_UNTESTED.det (your cwd).",
+   "line": 25
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "1. I didn't launch the second game (game B), so the trial is UNRUN. Between 04:17 and 04:21 AM PST commit headroom was 4.1–4.7 GB (94.6–95.2 of 99.3 GB used) [measured], under the 12 GB floor. The 23.9 GB of headroom read at filing (12:59 AM) no longer held.",
+    "line": 63
+   },
+   {
+    "who": "agent",
+    "text": "Before anyone reruns it: the launcher refuses until `294100` is written to `C:\\Program Files (x86)\\Steam\\steamapps\\common\\RimWorld\\steam_appid.txt`. Game A runs with `-disable-compute-shaders` and the launcher doesn't pass it to B.",
+    "line": 65
+   },
+   {
+    "who": "agent",
+    "text": "5. NEXT: rerun the trial when headroom is at least 12 GB at launch time, for example while game A runs a tier list instead of 316 mods.",
+    "line": 67
+   }
+  ],
+  "project_state": "The project was running an automated detached-agent pipeline and ledger system on Archmagi with one live 316-mod RimWorld instance while trying to validate a second concurrent instance, a trial left unrun because commit memory headroom had fallen below the 12 GB safety floor."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:48:36-0800",
+ "seconds": 52.6,
+ "state": "good"
+}

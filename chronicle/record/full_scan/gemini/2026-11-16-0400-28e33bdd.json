@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0400-28e33bdd",
+ "record_path": "conversations/2026-11-16-0400-28e33bdd.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:13:12-0800",
+   "seconds": 60.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "0f77d04d8f14735f6f8960f707e6b8577c4563e5321a7f1e9ea1132b032fdbff",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"I wrote a test that failed on the old code, fixed the detector so a push that waits and then succeeds no longer raises it, and closed it as `RIMMANDRAKE_QUIET_LOCK_ALARM_ON_A_PUSH_THAT_WAITED` (`239be52bf9`).\",\n      \"line\": 137\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- **Your decision:** the lukas account is on course to run out around Mon 4:50 PM, two days before its Wed reset. Operations asks you to slow launches to about a third or restore the old throttle levels.\",\n      \"line\": 141\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"Both selftests green. Filing the item with its prose and acceptance test, then landing.\",\n      \"line\": 50\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"headless Conductor scheduled quick check\",\n    \"dispatcher index.lock false alarm fix\",\n    \"bench clone dirty files investigation\",\n    \"incident acknowledgment and ledger publishing\",\n    \"queue, canon, and account runway check\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794801600]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Running the 20:00 headless quick check: start-of-turn reads done, now the scheduled-check steps (enacts, canon findings, OWNER gate, digest), then the log report.\",\n      \"line\": 29\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"My probe was the blind one (`queue OWNER` isn't a valid view). Reading new `--for OWNER` filings straight from the ledger instead.\",\n      \"line\": 88\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **Your decision:** the lukas account is on course to run out around Mon 4:50 PM, two days before its Wed reset. Operations asks you to slow launches to about a third or restore the old throttle levels.\",\n      \"line\": 141\n    }\n  ],\n  \"project_state\": \"The automated RimFlow agent pipeline is running scheduled checks and maintenance under a RED account-runway throttle (projected to run out two days before reset), with canon sweeps clean, a false-alarm publish lock detector fixed, and SteveDesktop HAR/Harmony world-start failures still waiting for a helper to be launched.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b89cdc37b59426efa670276f7e3431febb3104737f97250e041fe4cbfba3b3c3",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "I wrote a test that failed on the old code, fixed the detector so a push that waits and then succeeds no longer raises it, and closed it as `RIMMANDRAKE_QUIET_LOCK_ALARM_ON_A_PUSH_THAT_WAITED` (`239be52bf9`).",
+    "line": 137
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Your decision:** the lukas account is on course to run out around Mon 4:50 PM, two days before its Wed reset. Operations asks you to slow launches to about a third or restore the old throttle levels.",
+    "line": 141
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Both selftests green. Filing the item with its prose and acceptance test, then landing.",
+    "line": 50
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "headless Conductor scheduled quick check",
+   "dispatcher index.lock false alarm fix",
+   "bench clone dirty files investigation",
+   "incident acknowledgment and ledger publishing",
+   "queue, canon, and account runway check"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794801600]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Running the 20:00 headless quick check: start-of-turn reads done, now the scheduled-check steps (enacts, canon findings, OWNER gate, digest), then the log report.",
+    "line": 29
+   },
+   {
+    "who": "agent",
+    "text": "My probe was the blind one (`queue OWNER` isn't a valid view). Reading new `--for OWNER` filings straight from the ledger instead.",
+    "line": 88
+   },
+   {
+    "who": "agent",
+    "text": "- **Your decision:** the lukas account is on course to run out around Mon 4:50 PM, two days before its Wed reset. Operations asks you to slow launches to about a third or restore the old throttle levels.",
+    "line": 141
+   }
+  ],
+  "project_state": "The automated RimFlow agent pipeline is running scheduled checks and maintenance under a RED account-runway throttle (projected to run out two days before reset), with canon sweeps clean, a false-alarm publish lock detector fixed, and SteveDesktop HAR/Harmony world-start failures still waiting for a helper to be launched."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:13:12-0800",
+ "seconds": 60.8,
+ "state": "good"
+}

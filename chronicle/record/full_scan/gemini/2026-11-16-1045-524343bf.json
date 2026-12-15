@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1045-524343bf",
+ "record_path": "conversations/2026-11-16-1045-524343bf.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:42:47-0800",
+   "seconds": 49.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2667f2fdb654e2e4d6483fd50059f94bb5ef6375da8acef5bbb4c156c026d58b",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 30,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FeverWood contract exam\",\n  \"play scenario verdict evaluation\",\n  \"FeverWood biome mechanics specification\",\n  \"automated headless agent run\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Single prompt launched programmatically via claude_bounded.sh from a generated exam_runs prompt file with no human typing.\",\n  \"line\": 806\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Apply the supplied FeverWood contract to each concrete play situation. For each, decide whether the described behavior or scoped proof is acceptable under the contract, and cite the leaf or leaves on which you rely.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"p=Path('design/concepts/FeverWood/exam_runs/rm-role-designercodex-1794825692')\",\n   \"line\": 805\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The heavy base is built on untreated marsh and ordinary jobs finish without using branch routes. This matches branch_home's stated failure exactly.\",\n   \"line\": 823\n  }\n ],\n \"project_state\": \"The FeverWood mod's core concept contract and proposed verification leaves are complete with no open intent questions, and the contract is undergoing an automated scenario exam while delivery, live testing, and owner certification remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0550c481e0f61ee6d6dff1d119d5f887670600ffb0c0ab5de743aea352673749",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FeverWood contract exam",
+   "play scenario verdict evaluation",
+   "FeverWood biome mechanics specification",
+   "automated headless agent run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single prompt launched programmatically via claude_bounded.sh from a generated exam_runs prompt file with no human typing.",
+   "line": 806
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Apply the supplied FeverWood contract to each concrete play situation. For each, decide whether the described behavior or scoped proof is acceptable under the contract, and cite the leaf or leaves on which you rely.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "p=Path('design/concepts/FeverWood/exam_runs/rm-role-designercodex-1794825692')",
+    "line": 805
+   },
+   {
+    "who": "agent",
+    "text": "The heavy base is built on untreated marsh and ordinary jobs finish without using branch routes. This matches branch_home's stated failure exactly.",
+    "line": 823
+   }
+  ],
+  "project_state": "The FeverWood mod's core concept contract and proposed verification leaves are complete with no open intent questions, and the contract is undergoing an automated scenario exam while delivery, live testing, and owner certification remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:42:47-0800",
+ "seconds": 49.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1045-1268f476",
+ "record_path": "conversations/2026-11-16-1045-1268f476.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:41:33-0800",
+   "seconds": 48.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "b454023dc166e3237119d5238d1dabc2d738b52dab11ce4a371c8665156a4ba4",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 30,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FeverWood biome contract exam\",\n    \"Play scenario acceptance verdicts\",\n    \"Water hazard and pool memory\",\n    \"Branch routes and hive mechanics\",\n    \"Automated headless exam run\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Single automated exam prompt launched via claude_bounded.sh -p reading role+'.prompt.txt' from exam_runs; no human-typed turns.\",\n    \"line\": 806\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"Apply the supplied FeverWood contract to each concrete play situation. For each, decide whether the described behavior or scoped proof is acceptable under the contract, and cite the leaf or leaves on which you rely.\",\n      \"line\": 12\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"p=Path('design/concepts/FeverWood/exam_runs/rm-role-designercodex-1794825692')\",\n      \"line\": 805\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"\\\"reason\\\": \\\"The heavy base is built on untreated marsh and ordinary jobs finish without the branch routes. This is the stated red failure.\\\"\",\n      \"line\": 823\n    }\n  ],\n  \"project_state\": \"FeverWood's biome design contract has its core intent settled and is undergoing an automated scenario-based exam, while delivery, Setter binding, live proof, and owner first-touch certification remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "68c82f4a649e8c8da565d860eb503650e7259e971f55047ed77790cead141dc5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FeverWood biome contract exam",
+   "Play scenario acceptance verdicts",
+   "Water hazard and pool memory",
+   "Branch routes and hive mechanics",
+   "Automated headless exam run"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single automated exam prompt launched via claude_bounded.sh -p reading role+'.prompt.txt' from exam_runs; no human-typed turns.",
+   "line": 806
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Apply the supplied FeverWood contract to each concrete play situation. For each, decide whether the described behavior or scoped proof is acceptable under the contract, and cite the leaf or leaves on which you rely.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "p=Path('design/concepts/FeverWood/exam_runs/rm-role-designercodex-1794825692')",
+    "line": 805
+   },
+   {
+    "who": "agent",
+    "text": "\"reason\": \"The heavy base is built on untreated marsh and ordinary jobs finish without the branch routes. This is the stated red failure.\"",
+    "line": 823
+   }
+  ],
+  "project_state": "FeverWood's biome design contract has its core intent settled and is undergoing an automated scenario-based exam, while delivery, Setter binding, live proof, and owner first-touch certification remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:41:33-0800",
+ "seconds": 48.3,
+ "state": "good"
+}

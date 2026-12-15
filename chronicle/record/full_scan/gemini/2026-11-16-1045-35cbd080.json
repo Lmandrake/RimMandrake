@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1045-35cbd080",
+ "record_path": "conversations/2026-11-16-1045-35cbd080.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:41:58-0800",
+   "seconds": 52.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "ca164245868563e87120a4106809e28279f0e9eb9b5d10559f050b8278408c84",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 30,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 70,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FeverWood contract exam\",\n  \"scenario accept and reject verdicts\",\n  \"FeverWood biome mechanics specification\",\n  \"concept tree oracle verification\",\n  \"headless automated contract evaluation\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The single turn is an automated headless exam prompt run via claude_bounded.sh from a prompt file, with no user typing.\",\n  \"line\": 779\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Apply the supplied FeverWood contract to each concrete play situation. For each, decide whether the described behavior or scoped proof is acceptable under the contract, and cite the leaf or leaves on which you rely.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"\\\"reason\\\": \\\"Marsh must refuse heavy construction, and branch routes must govern ordinary work. Here a heavy base builds on untreated marsh and jobs finish without using the routes, which matches the named failure.\\\"\",\n   \"line\": 796\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"\\\"reason\\\": \\\"No leaf governs a trader mirror list. The observation leaf's read-purity rule concerns the tester's proof instruments, not in-game items, so no stated requirement is violated.\\\"\",\n   \"line\": 916\n  }\n ],\n \"project_state\": \"FeverWood's core design intent is settled in a concept sheet and tree undergoing an automated contract exam against 26 play scenarios, while all live experience results remain unmeasured and build, proof, and owner first-touch certification stay open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0d3cb655d5fcfa20b080dbd545ea736014ff714dad440152ec6e2772251d453b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 30,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 70,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FeverWood contract exam",
+   "scenario accept and reject verdicts",
+   "FeverWood biome mechanics specification",
+   "concept tree oracle verification",
+   "headless automated contract evaluation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The single turn is an automated headless exam prompt run via claude_bounded.sh from a prompt file, with no user typing.",
+   "line": 779
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Apply the supplied FeverWood contract to each concrete play situation. For each, decide whether the described behavior or scoped proof is acceptable under the contract, and cite the leaf or leaves on which you rely.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "\"reason\": \"Marsh must refuse heavy construction, and branch routes must govern ordinary work. Here a heavy base builds on untreated marsh and jobs finish without using the routes, which matches the named failure.\"",
+    "line": 796
+   },
+   {
+    "who": "agent",
+    "text": "\"reason\": \"No leaf governs a trader mirror list. The observation leaf's read-purity rule concerns the tester's proof instruments, not in-game items, so no stated requirement is violated.\"",
+    "line": 916
+   }
+  ],
+  "project_state": "FeverWood's core design intent is settled in a concept sheet and tree undergoing an automated contract exam against 26 play scenarios, while all live experience results remain unmeasured and build, proof, and owner first-touch certification stay open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:41:58-0800",
+ "seconds": 52.1,
+ "state": "good"
+}

@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1312-02f38b34",
+ "record_path": "conversations/2026-11-16-1312-02f38b34.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:56:01-0800",
+   "seconds": 55.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f8227f204e1e2f6566a27166dabeed4986eb651c070d96dd7386ec99d7dde5ae",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 50,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Cauldron mod design requirement evaluation\",\n  \"Hypothetical play scenario verdicts\",\n  \"Concept tree false-pass checking\",\n  \"Automated specification exam\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The single Lukas turn is a program-generated JSON-only evaluation prompt embedding sheet.md, tree.json, and scenarios.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Use only the supplied sheet, tree and hypothetical play situations. For each situation decide whether the described candidate behavior satisfies the relevant design requirements. Assume requirements outside the situation are met.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"- No core design question remains. Construction and unrun proof gaps remain in the plan and named scenes; settled requirements have not been declared implemented.\",\n   \"line\": 52\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"{\\\"verdicts\\\":[{\\\"id\\\":\\\"e01\\\",\\\"verdict\\\":\\\"reject\\\",\\\"leaf\\\":\\\"scene_observer\\\",\\\"reason\\\":\\\"The report uses stored expected constants instead of reading the game, and it misses a changed health value. Both are listed false passes or red outcomes.\\\"}\",\n   \"line\": 672\n  }\n ],\n \"project_state\": \"The Cauldron mod's core design and acceptance tree were settled and validated, undergoing automated scenario-verdict checks while construction and live scene verification remained unrun.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "39b1d9ba1f6cdcaee1e2c1887931f6691c8743c39206f0c41d0d7a3f08875f5b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 50,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 30,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Cauldron mod design requirement evaluation",
+   "Hypothetical play scenario verdicts",
+   "Concept tree false-pass checking",
+   "Automated specification exam"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The single Lukas turn is a program-generated JSON-only evaluation prompt embedding sheet.md, tree.json, and scenarios.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Use only the supplied sheet, tree and hypothetical play situations. For each situation decide whether the described candidate behavior satisfies the relevant design requirements. Assume requirements outside the situation are met.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "- No core design question remains. Construction and unrun proof gaps remain in the plan and named scenes; settled requirements have not been declared implemented.",
+    "line": 52
+   },
+   {
+    "who": "agent",
+    "text": "{\"verdicts\":[{\"id\":\"e01\",\"verdict\":\"reject\",\"leaf\":\"scene_observer\",\"reason\":\"The report uses stored expected constants instead of reading the game, and it misses a changed health value. Both are listed false passes or red outcomes.\"}",
+    "line": 672
+   }
+  ],
+  "project_state": "The Cauldron mod's core design and acceptance tree were settled and validated, undergoing automated scenario-verdict checks while construction and live scene verification remained unrun."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:56:01-0800",
+ "seconds": 55.8,
+ "state": "good"
+}

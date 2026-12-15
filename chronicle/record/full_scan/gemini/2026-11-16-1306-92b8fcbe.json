@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1306-92b8fcbe",
+ "record_path": "conversations/2026-11-16-1306-92b8fcbe.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:53:22-0800",
+   "seconds": 62.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "50ed6e0017a539df5780e5c4537beb008d1902e4f1e0e13c48534c5396fdc507",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 80,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 20,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Cauldron mod design clarity exam\",\n  \"Adversarial play scenario generation\",\n  \"Cauldron concept sheet and tree\",\n  \"Unanswered automated challenger prompt\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Single turn is a programmatic cold-reader exam brief with an appended launcher script and no human typing.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are an independent cold-reader design examination helper. Use only the supplied sheet and tree.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"Create exactly 8 distinct adversarial concrete play situations most likely to make a cold reader accept a behavior that a core leaf rejects. All 8 should be rejection cases grounded in explicit leaf requirements.\",\n   \"line\": 13\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"- No core design question remains. Construction and unrun proof gaps remain in the plan and named scenes; settled requirements have not been declared implemented.\",\n   \"line\": 52\n  }\n ],\n \"project_state\": \"The Cauldron mod's core design and acceptance tree are validated and being checked by an automated cold-reader design-clarity exam (unanswered in this session), while construction and live scene proofs remain unrun and uncertified.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ba6f7999b8e1411ed92c7a7dd03b3f41d5237faa95763f4bddec1a7bc10ede20",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 80,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Cauldron mod design clarity exam",
+   "Adversarial play scenario generation",
+   "Cauldron concept sheet and tree",
+   "Unanswered automated challenger prompt"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single turn is a programmatic cold-reader exam brief with an appended launcher script and no human typing.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are an independent cold-reader design examination helper. Use only the supplied sheet and tree.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "Create exactly 8 distinct adversarial concrete play situations most likely to make a cold reader accept a behavior that a core leaf rejects. All 8 should be rejection cases grounded in explicit leaf requirements.",
+    "line": 13
+   },
+   {
+    "who": "user",
+    "text": "- No core design question remains. Construction and unrun proof gaps remain in the plan and named scenes; settled requirements have not been declared implemented.",
+    "line": 52
+   }
+  ],
+  "project_state": "The Cauldron mod's core design and acceptance tree are validated and being checked by an automated cold-reader design-clarity exam (unanswered in this session), while construction and live scene proofs remain unrun and uncertified."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:53:22-0800",
+ "seconds": 62.9,
+ "state": "good"
+}

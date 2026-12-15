@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1211-ce80bb6c",
+ "record_path": "conversations/2026-11-16-1211-ce80bb6c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:46:47-0800",
+   "seconds": 31.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "55468e7386188da5d0ecbb1c59d049d1563a2c2321c2520f6f8065f72eaeae42",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Cause:** the unclaimed incident is the SteveDesktop CPU fault, and the lane has been paused by hand.\", \"line\": 39},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 80,\n  \"hardware\": 20,\n  \"other\": 0\n },\n \"topics\": [\n  \"headless operations alarm triage\",\n  \"unclaimed steward incident check\",\n  \"SteveDesktop CPU fault pause\",\n  \"pending BIOS voltage adjustment\",\n  \"RED throttle band status\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794831081]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Unchanged state; add one note and stop.\", \"line\": 29},\n  {\"who\": \"agent\", \"text\": \"The alarm is unchanged and needs no fix from Operations.\", \"line\": 36},\n  {\"who\": \"agent\", \"text\": \"- **Waiting on the owner:** the one BIOS visit he chose on 2026-11-15, raising core voltage by +0.050 V. The steps are in `D:\\\\ClaudeWork\\\\rimmandrake\\\\steve_diag\\\\hw_20261115\\\\vcore_20261115\\\\BIOS_VISIT_STEPS.md`.\", \"line\": 40}\n ],\n \"project_state\": \"The project's automated RimFlow pipeline is in a RED throttle band with its SteveDesktop lane manually paused over a CPU fault, awaiting the owner's planned BIOS core voltage increase before resuming.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fe86fe84f6095a957d78820eadf1638ba4086d21a01f204ffbaec77ab1fda7d9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Cause:** the unclaimed incident is the SteveDesktop CPU fault, and the lane has been paused by hand.",
+    "line": 39
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 80,
+   "hardware": 20,
+   "other": 0
+  },
+  "topics": [
+   "headless operations alarm triage",
+   "unclaimed steward incident check",
+   "SteveDesktop CPU fault pause",
+   "pending BIOS voltage adjustment",
+   "RED throttle band status"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794831081]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Unchanged state; add one note and stop.",
+    "line": 29
+   },
+   {
+    "who": "agent",
+    "text": "The alarm is unchanged and needs no fix from Operations.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "- **Waiting on the owner:** the one BIOS visit he chose on 2026-11-15, raising core voltage by +0.050 V. The steps are in `D:\\ClaudeWork\\rimmandrake\\steve_diag\\hw_20261115\\vcore_20261115\\BIOS_VISIT_STEPS.md`.",
+    "line": 40
+   }
+  ],
+  "project_state": "The project's automated RimFlow pipeline is in a RED throttle band with its SteveDesktop lane manually paused over a CPU fault, awaiting the owner's planned BIOS core voltage increase before resuming."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:46:47-0800",
+ "seconds": 31.4,
+ "state": "good"
+}

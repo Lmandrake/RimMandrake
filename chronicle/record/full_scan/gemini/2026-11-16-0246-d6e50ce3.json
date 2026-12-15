@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0246-d6e50ce3",
+ "record_path": "conversations/2026-11-16-0246-d6e50ce3.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:10:01-0800",
+   "seconds": 76.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "1ff8e429aab3eb4f313f9cb0b7ea3d5f4401154923aaa5896d05363a33e66f76",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Fixing the detector: 12 of the 13 \\\"stranded\\\" files match main byte-for-byte, and the 13th is a selftest's own output.\", \"line\": 50},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The 18:10 run didn't take this on. Writing the owner-only proposal: at today's pace Claude work stops Monday afternoon and can't resume until Wednesday afternoon.\", \"line\": 110},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"I fixed the checker so it no longer counts files main already has. The new test fails on the old code and passes on the new. Published as `b7916ccd00`, filed as `RIMMANDRAKE_EXCUSE_STRANDED_FILES_MAIN_HOLDS_BYTE_FOR_BYTE`. The pool now reads clean (8 of 16 clones, 37.7 of 70 GB) [measured].\", \"line\": 144}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 90,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations incident triage\",\n  \"Scratch clone detector bug fix\",\n  \"Helper clone disk cap check\",\n  \"Account runway burn rate forecast\",\n  \"Owner throttle proposal and replan\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794797212]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Fixing the detector: 12 of the 13 \\\"stranded\\\" files match main byte-for-byte, and the 13th is a selftest's own output.\",\n   \"line\": 50\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The 18:10 run didn't take this on. Writing the owner-only proposal: at today's pace Claude work stops Monday afternoon and can't resume until Wednesday afternoon.\",\n   \"line\": 110\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Your decision:** the proposal asks you to cut build launches to about a third of today's pace until Wednesday, or to turn the runway bands back on. Nothing changes unless you say yes. It's in `D:\\\\ClaudeWork\\\\rimmandrake\\\\ops_watch\\\\owner\\\\OP-20261116T0253Z.md`.\",\n   \"line\": 140\n  }\n ],\n \"project_state\": \"The RimFlow agent pipeline is running at an unusually high build pace (233 closes in 24 hours vs. ~49 usual) with a healthy clone pool and disk after a false-alarm detector fix, while the main lukas account is in RED throttle band and projected to run dry about two days before its Wednesday reset unless the owner slows launches or re-enables runway bands.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b0f7f426e437ec080c5e2d2f9e93e5de372d8da08b64aacaf6cce607bdee40f4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Fixing the detector: 12 of the 13 \"stranded\" files match main byte-for-byte, and the 13th is a selftest's own output.",
+    "line": 50
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The 18:10 run didn't take this on. Writing the owner-only proposal: at today's pace Claude work stops Monday afternoon and can't resume until Wednesday afternoon.",
+    "line": 110
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I fixed the checker so it no longer counts files main already has. The new test fails on the old code and passes on the new. Published as `b7916ccd00`, filed as `RIMMANDRAKE_EXCUSE_STRANDED_FILES_MAIN_HOLDS_BYTE_FOR_BYTE`. The pool now reads clean (8 of 16 clones, 37.7 of 70 GB) [measured].",
+    "line": 144
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations incident triage",
+   "Scratch clone detector bug fix",
+   "Helper clone disk cap check",
+   "Account runway burn rate forecast",
+   "Owner throttle proposal and replan"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794797212]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Fixing the detector: 12 of the 13 \"stranded\" files match main byte-for-byte, and the 13th is a selftest's own output.",
+    "line": 50
+   },
+   {
+    "who": "agent",
+    "text": "The 18:10 run didn't take this on. Writing the owner-only proposal: at today's pace Claude work stops Monday afternoon and can't resume until Wednesday afternoon.",
+    "line": 110
+   },
+   {
+    "who": "agent",
+    "text": "- **Your decision:** the proposal asks you to cut build launches to about a third of today's pace until Wednesday, or to turn the runway bands back on. Nothing changes unless you say yes. It's in `D:\\ClaudeWork\\rimmandrake\\ops_watch\\owner\\OP-20261116T0253Z.md`.",
+    "line": 140
+   }
+  ],
+  "project_state": "The RimFlow agent pipeline is running at an unusually high build pace (233 closes in 24 hours vs. ~49 usual) with a healthy clone pool and disk after a false-alarm detector fix, while the main lukas account is in RED throttle band and projected to run dry about two days before its Wednesday reset unless the owner slows launches or re-enables runway bands."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:10:01-0800",
+ "seconds": 76.0,
+ "state": "good"
+}

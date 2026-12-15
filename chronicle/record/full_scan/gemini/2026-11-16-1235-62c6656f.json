@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1235-62c6656f",
+ "record_path": "conversations/2026-11-16-1235-62c6656f.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:48:54-0800",
+   "seconds": 47.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "980c2808d9da6feab9db7f7b4bdcfacaebf1385386a2c308e3f2dd1a1ec4b6b4",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"`c567c7bcfb`: mod ledgers merge as union and their views can't block a branch move; a clone that is only behind gets levelled; nothing gets linted when there's nothing to push; a failed launch no longer leaves a ghost record; \\\"clone held by a dead run\\\" is no longer treated as transient.\", \"line\": 464},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"FlowWorks is moving (blind-cycle unit `…1794833834` live). GSS failed differently: \\\"no free item name\\\". Investigating.\", \"line\": 282},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the dispatch clone is unstuck and the item is closed at `6165b28d4a` (5:19 AM PST). The clone is level with origin and now keeps itself level. FlowWorks is moving again, and Gimme Some Slack is only waiting for the bridge.\", \"line\": 459}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Unsticking dispatch clone publish loop\",\n  \"Mod ledger merge and sync\",\n  \"Long launch brief stdin fix\",\n  \"Item naming and run filtering\",\n  \"Bridge lock heartbeat defect\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_UNSTICK_DISPATCH_CLONE_PUBLISH_LINT_REFUSES_HEAD.det (your cwd).\",\n  \"line\": 29\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"FlowWorks is moving (blind-cycle unit `…1794833834` live). GSS failed differently: \\\"no free item name\\\". Investigating.\", \"line\": 282},\n  {\"who\": \"agent\", \"text\": \"The driver lock names **my clone** as holder (pid 2336212). I didn't take the bridge, so something I ran may have. Identifying that process.\", \"line\": 415},\n  {\"who\": \"agent\", \"text\": \"Mandrake, the dispatch clone is unstuck and the item is closed at `6165b28d4a` (5:19 AM PST). The clone is level with origin and now keeps itself level. FlowWorks is moving again, and Gimme Some Slack is only waiting for the bridge.\", \"line\": 459}\n ],\n \"project_state\": \"The autonomous RimMandrake dispatch pipeline was stalled on a stale clone and cascading launch bugs, which a detached helper fixed and published so FlowWorks resumed its blind challenge while Gimme Some Slack waited cleanly for the game bridge.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bc777d05b2e93dc84aa4a280c477d7c174026f42248fad0f491d1d4a28053209",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "`c567c7bcfb`: mod ledgers merge as union and their views can't block a branch move; a clone that is only behind gets levelled; nothing gets linted when there's nothing to push; a failed launch no longer leaves a ghost record; \"clone held by a dead run\" is no longer treated as transient.",
+    "line": 464
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "FlowWorks is moving (blind-cycle unit `…1794833834` live). GSS failed differently: \"no free item name\". Investigating.",
+    "line": 282
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the dispatch clone is unstuck and the item is closed at `6165b28d4a` (5:19 AM PST). The clone is level with origin and now keeps itself level. FlowWorks is moving again, and Gimme Some Slack is only waiting for the bridge.",
+    "line": 459
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Unsticking dispatch clone publish loop",
+   "Mod ledger merge and sync",
+   "Long launch brief stdin fix",
+   "Item naming and run filtering",
+   "Bridge lock heartbeat defect"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_UNSTICK_DISPATCH_CLONE_PUBLISH_LINT_REFUSES_HEAD.det (your cwd).",
+   "line": 29
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "FlowWorks is moving (blind-cycle unit `…1794833834` live). GSS failed differently: \"no free item name\". Investigating.",
+    "line": 282
+   },
+   {
+    "who": "agent",
+    "text": "The driver lock names **my clone** as holder (pid 2336212). I didn't take the bridge, so something I ran may have. Identifying that process.",
+    "line": 415
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the dispatch clone is unstuck and the item is closed at `6165b28d4a` (5:19 AM PST). The clone is level with origin and now keeps itself level. FlowWorks is moving again, and Gimme Some Slack is only waiting for the bridge.",
+    "line": 459
+   }
+  ],
+  "project_state": "The autonomous RimMandrake dispatch pipeline was stalled on a stale clone and cascading launch bugs, which a detached helper fixed and published so FlowWorks resumed its blind challenge while Gimme Some Slack waited cleanly for the game bridge."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:48:54-0800",
+ "seconds": 47.5,
+ "state": "good"
+}

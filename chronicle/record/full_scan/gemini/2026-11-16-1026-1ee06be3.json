@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1026-1ee06be3",
+ "record_path": "conversations/2026-11-16-1026-1ee06be3.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:39:57-0800",
+   "seconds": 61.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f696329a715d1278a065bb85be9cfdc0070c2b06926287ca3822ce6ac130d013",
+   "reask": false,
+   "raw": "```json\n{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- `f8e7b36899`, `d4c22644c7`, `f04232e629`: three faults in the walk's own measuring. Its tick-cost row had read 0.0 ms and scored PASS in all 9 runs on record, because the clock was paused. Its frame window had measured an already-emptied room. Its unpause was being undone by the reload.\",\n      \"line\": 1237\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Pipeline defect: the brief's renew command is identical each time, and modledger dedups the second as ALREADY, so following the brief lets the lease lapse. Looking at the dedup.\",\n      \"line\": 969\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- `6ab864cf7e`: pit_fetch failed only because earlier scenes' corpses and steel crowded its stockpiles. It failed 2 of 2 on that map before the fix and passes 2 of 2 on the same map after.\",\n      \"line\": 1235\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 15,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"ExplosiveKnockback Stage 6 acceptance visit 3\",\n    \"Exposing frame probe to bridge\",\n    \"Diagnosing pit_fetch and walk metrics\",\n    \"Fixing modledger lease renewal deduplication\",\n    \"Building full-list labelled walk save\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Written by `maturation.py brief ExplosiveKnockback` at 2026-11-16 2:26 AM PST\",\n    \"line\": 334\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Pipeline defect: the brief's renew command is identical each time, and modledger dedups the second as ALREADY, so following the brief lets the lease lapse. Looking at the dedup.\",\n      \"line\": 969\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"CARRIER_TICK_COST has read 0.0/0.0 in all 9 walk runs on record. It's a blind instrument scored PASS: `jawa/time_perf` is read while paused. Probing whether it reads real numbers unpaused.\",\n      \"line\": 1136\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"56 checks: 54 PASS, 1 FAIL (storeroom_bomb_pit cover, the open MOD finding), 1 UNMEASURED (walk FRAME_BUDGET) [measured; last row per check]. Writing SUMMARY with the Exit block.\",\n      \"line\": 1187\n    }\n  ],\n  \"project_state\": \"ExplosiveKnockback 0.1.0 completed Stage 6 in-game acceptance visit 3 with 54 of 56 checks passing, a labelled 316-mod walk save built, and several harness and pipeline defects fixed, leaving the exit unmet due to the open pit-cover-under-thrown-stack failure and an unmeasurable walk frame budget whose mod-off baseline already exceeds 50 ms.\"\n}\n```\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "90df0e8f35cebaec916d604820da97007ff8f465f951a85dcf29aa4c596eefad",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- `f8e7b36899`, `d4c22644c7`, `f04232e629`: three faults in the walk's own measuring. Its tick-cost row had read 0.0 ms and scored PASS in all 9 runs on record, because the clock was paused. Its frame window had measured an already-emptied room. Its unpause was being undone by the reload.",
+    "line": 1237
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Pipeline defect: the brief's renew command is identical each time, and modledger dedups the second as ALREADY, so following the brief lets the lease lapse. Looking at the dedup.",
+    "line": 969
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- `6ab864cf7e`: pit_fetch failed only because earlier scenes' corpses and steel crowded its stockpiles. It failed 2 of 2 on that map before the fix and passes 2 of 2 on the same map after.",
+    "line": 1235
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 65,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback Stage 6 acceptance visit 3",
+   "Exposing frame probe to bridge",
+   "Diagnosing pit_fetch and walk metrics",
+   "Fixing modledger lease renewal deduplication",
+   "Building full-list labelled walk save"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief ExplosiveKnockback` at 2026-11-16 2:26 AM PST",
+   "line": 334
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Pipeline defect: the brief's renew command is identical each time, and modledger dedups the second as ALREADY, so following the brief lets the lease lapse. Looking at the dedup.",
+    "line": 969
+   },
+   {
+    "who": "agent",
+    "text": "CARRIER_TICK_COST has read 0.0/0.0 in all 9 walk runs on record. It's a blind instrument scored PASS: `jawa/time_perf` is read while paused. Probing whether it reads real numbers unpaused.",
+    "line": 1136
+   },
+   {
+    "who": "agent",
+    "text": "56 checks: 54 PASS, 1 FAIL (storeroom_bomb_pit cover, the open MOD finding), 1 UNMEASURED (walk FRAME_BUDGET) [measured; last row per check]. Writing SUMMARY with the Exit block.",
+    "line": 1187
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.1.0 completed Stage 6 in-game acceptance visit 3 with 54 of 56 checks passing, a labelled 316-mod walk save built, and several harness and pipeline defects fixed, leaving the exit unmet due to the open pit-cover-under-thrown-stack failure and an unmeasurable walk frame budget whose mod-off baseline already exceeds 50 ms."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:39:57-0800",
+ "seconds": 61.1,
+ "state": "good"
+}

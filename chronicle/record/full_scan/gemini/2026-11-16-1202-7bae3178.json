@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1202-7bae3178",
+ "record_path": "conversations/2026-11-16-1202-7bae3178.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:47:17-0800",
+   "seconds": 61.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "26e4cc0a3b45dff3b859e4ed532687742866cf5563f18cdaa211bc9693d1d304",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Filing the frame-clause question as its own ledger finding (the ledger's format checks keep refusing small things); then I'll write the LEFT OPEN note.\", \"line\": 401},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 35,\n  \"pipeline\": 65,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"ExplosiveKnockback walk raid acceptance triage\",\n  \"FRAME_BUDGET 50 ms bar blocker\",\n  \"mod ledger format checks\",\n  \"Conductor question on frame budget\",\n  \"holder checkpoint and LEFT OPEN note\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_WALK_RAID_SIX_FAILED_ROWS_AFTER_CRASHES.det (your cwd).\",\n  \"line\": 371\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Filing the frame-clause question as its own ledger finding (the ledger's format checks keep refusing small things); then I'll write the LEFT OPEN note.\",\n   \"line\": 401\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I didn't close RIMMANDRAKE_FIX_WALK_RAID_SIX_FAILED_ROWS_AFTER_CRASHES: its acceptance command still can't exit 0, so it carries a LEFT OPEN note instead. The note is published at `fa045999a4`.\",\n   \"line\": 420\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"2. **What still blocks a pass is the frame-time row, FRAME_BUDGET.** The harness judges it against the 50 ms barrage bar. On the walk colony the game runs at 80.2 ms per frame (p99) even with the mod off, and 83.1 ms with it on. So the row can only read UNMEASURED.\",\n   \"line\": 423\n  }\n ],\n \"project_state\": \"ExplosiveKnockback 0.1.0 is in in-game acceptance testing (visit 3 at 54 of 56 checks passing), with the six failed walk-raid rows already fixed and the walk item left open pending a Conductor ruling on the unmeasured FRAME_BUDGET bar whose 50 ms threshold is exceeded even with the mod off (80.2 ms p99).\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "da585284b763211dd2db2636cd1fe19286dd75faf33466f424bd720901f0f54a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Filing the frame-clause question as its own ledger finding (the ledger's format checks keep refusing small things); then I'll write the LEFT OPEN note.",
+    "line": 401
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 35,
+   "pipeline": 65,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "ExplosiveKnockback walk raid acceptance triage",
+   "FRAME_BUDGET 50 ms bar blocker",
+   "mod ledger format checks",
+   "Conductor question on frame budget",
+   "holder checkpoint and LEFT OPEN note"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_WALK_RAID_SIX_FAILED_ROWS_AFTER_CRASHES.det (your cwd).",
+   "line": 371
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Filing the frame-clause question as its own ledger finding (the ledger's format checks keep refusing small things); then I'll write the LEFT OPEN note.",
+    "line": 401
+   },
+   {
+    "who": "agent",
+    "text": "I didn't close RIMMANDRAKE_FIX_WALK_RAID_SIX_FAILED_ROWS_AFTER_CRASHES: its acceptance command still can't exit 0, so it carries a LEFT OPEN note instead. The note is published at `fa045999a4`.",
+    "line": 420
+   },
+   {
+    "who": "agent",
+    "text": "2. **What still blocks a pass is the frame-time row, FRAME_BUDGET.** The harness judges it against the 50 ms barrage bar. On the walk colony the game runs at 80.2 ms per frame (p99) even with the mod off, and 83.1 ms with it on. So the row can only read UNMEASURED.",
+    "line": 423
+   }
+  ],
+  "project_state": "ExplosiveKnockback 0.1.0 is in in-game acceptance testing (visit 3 at 54 of 56 checks passing), with the six failed walk-raid rows already fixed and the walk item left open pending a Conductor ruling on the unmeasured FRAME_BUDGET bar whose 50 ms threshold is exceeded even with the mod off (80.2 ms p99)."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:47:17-0800",
+ "seconds": 61.5,
+ "state": "good"
+}

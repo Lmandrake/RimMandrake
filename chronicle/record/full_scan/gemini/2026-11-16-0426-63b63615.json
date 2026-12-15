@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0426-63b63615",
+ "record_path": "conversations/2026-11-16-0426-63b63615.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:14:07-0800",
+   "seconds": 55.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a69402178fa7d2ecba991a186f42a8a3443db53253fc2b3fb8d4e34d49e7da57",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Found it: the CLI loads `rimflow.model` while the preflight imported a second, unbound `model`, so in a sandbox it read the real items folder. Fixing by resolving the already-loaded module.\",\n      \"line\": 118\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, the preflight now runs in shadow at all four doors and the backtest is written. I've left the item open, because two filed acceptance tests contradict each other and no honest build can pass both.\",\n      \"line\": 277\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"- **The instrument can see:** 12 of 12 planted bad tickets were caught, and each one's good twin passed.\",\n      \"line\": 287\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"shadow preflight door wiring\",\n    \"historical ticket preflight backtest\",\n    \"preflight tier name defect fix\",\n    \"sandbox ledger and timing fixes\",\n    \"contradictory acceptance test clauses\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BACKTEST_PREFLIGHT_OVER_REAL_PAST_TICKETS.det (your cwd).\",\n    \"line\": 22\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Found it: the CLI loads `rimflow.model` while the preflight imported a second, unbound `model`, so in a sandbox it read the real items folder. Fixing by resolving the already-loaded module.\",\n      \"line\": 118\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **It would have caught almost nothing in the past.** It reads only declared `## refs` lines, and 5 of the 1,240 past tickets with prose had any. The 238 items of the measured Relentless week, about 209M tokens, set off no refusing check.\",\n      \"line\": 285\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, the preflight now runs in shadow at all four doors and the backtest is written. I've left the item open, because two filed acceptance tests contradict each other and no honest build can pass both.\",\n      \"line\": 277\n    }\n  ],\n  \"project_state\": \"The RimMandrake autonomous agent pipeline has shadow ticket-preflight checks wired and published at all four doors and backtested against over a thousand past tickets, with several pipeline defects fixed along the way, while the main ticket remains open pending resolution of contradictory acceptance-test clauses.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "b8799eb99f41a89cdee59a9e1e265a75c01420cd996e401198f5bcc113fede0d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Found it: the CLI loads `rimflow.model` while the preflight imported a second, unbound `model`, so in a sandbox it read the real items folder. Fixing by resolving the already-loaded module.",
+    "line": 118
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, the preflight now runs in shadow at all four doors and the backtest is written. I've left the item open, because two filed acceptance tests contradict each other and no honest build can pass both.",
+    "line": 277
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **The instrument can see:** 12 of 12 planted bad tickets were caught, and each one's good twin passed.",
+    "line": 287
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "shadow preflight door wiring",
+   "historical ticket preflight backtest",
+   "preflight tier name defect fix",
+   "sandbox ledger and timing fixes",
+   "contradictory acceptance test clauses"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_BACKTEST_PREFLIGHT_OVER_REAL_PAST_TICKETS.det (your cwd).",
+   "line": 22
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Found it: the CLI loads `rimflow.model` while the preflight imported a second, unbound `model`, so in a sandbox it read the real items folder. Fixing by resolving the already-loaded module.",
+    "line": 118
+   },
+   {
+    "who": "agent",
+    "text": "- **It would have caught almost nothing in the past.** It reads only declared `## refs` lines, and 5 of the 1,240 past tickets with prose had any. The 238 items of the measured Relentless week, about 209M tokens, set off no refusing check.",
+    "line": 285
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the preflight now runs in shadow at all four doors and the backtest is written. I've left the item open, because two filed acceptance tests contradict each other and no honest build can pass both.",
+    "line": 277
+   }
+  ],
+  "project_state": "The RimMandrake autonomous agent pipeline has shadow ticket-preflight checks wired and published at all four doors and backtested against over a thousand past tickets, with several pipeline defects fixed along the way, while the main ticket remains open pending resolution of contradictory acceptance-test clauses."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:14:07-0800",
+ "seconds": 55.1,
+ "state": "good"
+}

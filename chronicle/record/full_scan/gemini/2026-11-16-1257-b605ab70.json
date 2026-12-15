@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1257-b605ab70",
+ "record_path": "conversations/2026-11-16-1257-b605ab70.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:52:15-0800",
+   "seconds": 70.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c814b618b20de7b427d19356fab290e17388facf4a19bd1621c00c9b6b0279b9",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"All reds recorded. Now writing the tests first: new cases in the sheet, drill and thirst C# checks and new coating laws.\", \"line\": 516},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The earlier `file` calls didn't land (I only saw their preflight line). Checking one in full:\", \"line\": 723},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"- **Problems:** 5, all fixed and tested failing on the parent `a395d97a12` and passing at `4b33b22f00`, each the same command both ways:\", \"line\": 762}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 75,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks blind challenge cycle 2\",\n  \"Offline kernel and caller testing\",\n  \"Planted fault mutation testing\",\n  \"Crop-drown timer bug fix\",\n  \"Holder fix verification and ledger rulings\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Written by `maturation.py brief FlowWorks` at 2026-11-16 4:57 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED; spec §4 Stages 4 and 5).\",\n  \"line\": 36\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Confirmed: soak, evaporation and boil are converted per day, but the crop timer is a raw pulse count, so the flow-pulse slider (60–2500 ticks) stretches \\\"a week\\\" from 1.7 to 70 days. Filing it now.\",\n   \"line\": 394\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"3 h 20 m in; spend is the binding bound ($16 of $62). Extending the matcher: a claim with no named test is mapped to the C# case or Python selftest that carries its finding id.\",\n   \"line\": 637\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I judged FlowWorks 0.1.0, cycle 2. The offline bars are green and no Problem is left open, but the exit is not met: I fixed five Problems in this cycle, so a new blind judge (cycle 3) is owed.\",\n   \"line\": 757\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in blind challenge cycle 2 of the maturation pipeline with all five offline bars passing, 74 of 118 holder-claimed fixes verified offline, and five newly discovered problems fixed in place, leaving a fresh cycle-3 blind judge and Stage 6 live checks still owed.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "6706aa86a2896ce0156dc32556ea5f860f3d5349da0f6cd044c1016df0bb880a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "All reds recorded. Now writing the tests first: new cases in the sheet, drill and thirst C# checks and new coating laws.",
+    "line": 516
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The earlier `file` calls didn't land (I only saw their preflight line). Checking one in full:",
+    "line": 723
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- **Problems:** 5, all fixed and tested failing on the parent `a395d97a12` and passing at `4b33b22f00`, each the same command both ways:",
+    "line": 762
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 75,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks blind challenge cycle 2",
+   "Offline kernel and caller testing",
+   "Planted fault mutation testing",
+   "Crop-drown timer bug fix",
+   "Holder fix verification and ledger rulings"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Written by `maturation.py brief FlowWorks` at 2026-11-16 4:57 AM PST: the mechanical half, from the mod's own files (item RIMMANDRAKE_BUILD_BLIND_CHALLENGE_LAUNCHER_FOUR_MODS_PARKED; spec §4 Stages 4 and 5).",
+   "line": 36
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Confirmed: soak, evaporation and boil are converted per day, but the crop timer is a raw pulse count, so the flow-pulse slider (60–2500 ticks) stretches \"a week\" from 1.7 to 70 days. Filing it now.",
+    "line": 394
+   },
+   {
+    "who": "agent",
+    "text": "3 h 20 m in; spend is the binding bound ($16 of $62). Extending the matcher: a claim with no named test is mapped to the C# case or Python selftest that carries its finding id.",
+    "line": 637
+   },
+   {
+    "who": "agent",
+    "text": "I judged FlowWorks 0.1.0, cycle 2. The offline bars are green and no Problem is left open, but the exit is not met: I fixed five Problems in this cycle, so a new blind judge (cycle 3) is owed.",
+    "line": 757
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in blind challenge cycle 2 of the maturation pipeline with all five offline bars passing, 74 of 118 holder-claimed fixes verified offline, and five newly discovered problems fixed in place, leaving a fresh cycle-3 blind judge and Stage 6 live checks still owed."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:52:15-0800",
+ "seconds": 70.9,
+ "state": "good"
+}

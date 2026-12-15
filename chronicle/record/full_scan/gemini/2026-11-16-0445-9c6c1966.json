@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0445-9c6c1966",
+ "record_path": "conversations/2026-11-16-0445-9c6c1966.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:15:47-0800",
+   "seconds": 99.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2b15fdc2aa68cb75ed5e3fd7e78d87618f93f2290ca36ccaeae76662d2587704",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 3, \"quote\": \"I think a mod holder should be handing off to its next version with context of what has happened before. Even into judging phases. I think this might be very important. Almost like a conductor custom following along. I think we're on to something.\", \"line\": 213},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"- **The tool:** append, show, packet, views and lint, on the ticket system's existing storage code. Its 77-check test runs at every publish; the builder watched it fail before building.\", \"line\": 481},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **You are right about the stores.** Gimme Some Slack's state lives in about 17 places, and no store has a single writer. About 126 separate agent runs touched it, each starting cold. Reading everything would take about 297k tokens.\", \"line\": 148},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, the ledger tool is built and the next step is running. This window is about to restart on its context limit; everything is carried on the ledger and in a wake note, so the next window picks up where this one stops.\", \"line\": 478}\n },\n \"work_kind\": {\"design_and_inspiration\": 0, \"coding_and_implementation\": 0, \"testing_and_debugging\": 0, \"pipeline\": 100, \"hardware\": 0, \"other\": 0},\n \"topics\": [\"holder and pipeline fusion design\", \"per-mod ledger tool implementation\", \"resumed agent context window ceilings\", \"mod ledger entry standard\", \"ticket mining and delete-on-sight policy\"],\n \"presence\": {\"value\": \"user_at_keyboard\", \"evidence\": \"The pipeline was never intended to replace a total mod ownership. Each step in the pipeline could even be done with an owning builder that keeps picking up the item as it goes.\", \"line\": 68},\n \"quotes\": [\n  {\"who\": \"user\", \"text\": \"A fusion. The pipeline is a checklist for the long term holder to follow not a handoff between constant context losses. Please take this idea and do a deep design pass on it now.\", \"line\": 68},\n  {\"who\": \"agent\", \"text\": \"- **You are right about the stores.** Gimme Some Slack's state lives in about 17 places, and no store has a single writer. About 126 separate agent runs touched it, each starting cold. Reading everything would take about 297k tokens.\", \"line\": 148},\n  {\"who\": \"user\", \"text\": \"I think a mod holder should be handing off to its next version with context of what has happened before. Even into judging phases. I think this might be very important. Almost like a conductor custom following along. I think we're on to something.\", \"line\": 213}\n ],\n \"project_state\": \"Mod work is temporarily frozen while the team redesigns its agent pipeline around resumed long-term mod holders and a single per-mod ledger, having completed the fusion and entry-standard specs, built and shadow-tested the ledger tool on Explosive Knockback, and launched an adoption build before starting parallel ticket mining and three-mod pilot runs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9a10ad1a0fd720c6bc38fae15ca7d56301989686d1a0137af7232fd19634274d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 3,
+    "quote": "I think a mod holder should be handing off to its next version with context of what has happened before. Even into judging phases. I think this might be very important. Almost like a conductor custom following along. I think we're on to something.",
+    "line": 213
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **The tool:** append, show, packet, views and lint, on the ticket system's existing storage code. Its 77-check test runs at every publish; the builder watched it fail before building.",
+    "line": 481
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **You are right about the stores.** Gimme Some Slack's state lives in about 17 places, and no store has a single writer. About 126 separate agent runs touched it, each starting cold. Reading everything would take about 297k tokens.",
+    "line": 148
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, the ledger tool is built and the next step is running. This window is about to restart on its context limit; everything is carried on the ledger and in a wake note, so the next window picks up where this one stops.",
+    "line": 478
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "holder and pipeline fusion design",
+   "per-mod ledger tool implementation",
+   "resumed agent context window ceilings",
+   "mod ledger entry standard",
+   "ticket mining and delete-on-sight policy"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "The pipeline was never intended to replace a total mod ownership. Each step in the pipeline could even be done with an owning builder that keeps picking up the item as it goes.",
+   "line": 68
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "A fusion. The pipeline is a checklist for the long term holder to follow not a handoff between constant context losses. Please take this idea and do a deep design pass on it now.",
+    "line": 68
+   },
+   {
+    "who": "agent",
+    "text": "- **You are right about the stores.** Gimme Some Slack's state lives in about 17 places, and no store has a single writer. About 126 separate agent runs touched it, each starting cold. Reading everything would take about 297k tokens.",
+    "line": 148
+   },
+   {
+    "who": "user",
+    "text": "I think a mod holder should be handing off to its next version with context of what has happened before. Even into judging phases. I think this might be very important. Almost like a conductor custom following along. I think we're on to something.",
+    "line": 213
+   }
+  ],
+  "project_state": "Mod work is temporarily frozen while the team redesigns its agent pipeline around resumed long-term mod holders and a single per-mod ledger, having completed the fusion and entry-standard specs, built and shadow-tested the ledger tool on Explosive Knockback, and launched an adoption build before starting parallel ticket mining and three-mod pilot runs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:15:47-0800",
+ "seconds": 99.0,
+ "state": "good"
+}

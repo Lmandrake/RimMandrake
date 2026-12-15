@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-21-1531-e2e12962",
+ "record_path": "conversations/2026-11-21-1531-e2e12962.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:34:58-0800",
+   "seconds": 899.4,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "77b4d402c4713f412ca71e6d40692964b415ec2bf99bcd82fb9c93acbfc68514",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Fixing the walk header outside the hashed section: dropping the Tribes mod from `deps:` and `list:`. Then running walklint on the file. Also correcting `human_review.py`'s text.\", \"line\": 252},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"One regression: the `src_drift` planted-fault case now reads PASS. Likely the fake planted its drift on the Tribes DLL I removed. Checking.\", \"line\": 268},\n    \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"The item is closed at `23cd86d724d8`: the stop lost nothing, and the resume only added the Conductor's note and one filing (`3fc5797eba30`). It closed on its offline test; the live burn_line run has not happened.\", \"line\": 443}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 40,\n    \"pipeline\": 60,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Fire-hawk revenge diagnosis\",\n    \"Tribes fire instigator\",\n    \"Test tier contamination\",\n    \"Offline regression tests\",\n    \"Deferred live verification\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Both Lukas turns are program-written detached-helper briefs, including an automated stop-and-resume instruction.\",\n    \"line\": 402\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"The governor's \\\"turned hostile\\\" line names the pawn and its mental state but not why the state started. Reading what vanilla stores when it starts Manhunter, so the monitor can report the cause.\", \"line\": 108},\n    {\"who\": \"agent\", \"text\": \"Site selftest green: 383 checks, 0 failures (red copy kept: 6 failures on the old code). Running every other selftest that names these tiers or the Tribes mod.\", \"line\": 280},\n    {\"who\": \"agent\", \"text\": \"The item is closed at `23cd86d724d8`: the stop lost nothing, and the resume only added the Conductor's note and one filing (`3fc5797eba30`). It closed on its offline test; the live burn_line run has not happened.\", \"line\": 443}\n  ],\n  \"project_state\": \"Pyrelands' fire-hawk failure was traced to an out-of-scope Tribes mod in the test setup and fixed with passing offline tests; live verification remained UNRUN and the underlying Tribes revenge defect was filed separately.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a8a13bbf9d223d35ceabb96cb3b236a0a2e28cd8b2675cb5fe62f5d675982e94",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Fixing the walk header outside the hashed section: dropping the Tribes mod from `deps:` and `list:`. Then running walklint on the file. Also correcting `human_review.py`'s text.",
+    "line": 252
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "One regression: the `src_drift` planted-fault case now reads PASS. Likely the fake planted its drift on the Tribes DLL I removed. Checking.",
+    "line": 268
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The item is closed at `23cd86d724d8`: the stop lost nothing, and the resume only added the Conductor's note and one filing (`3fc5797eba30`). It closed on its offline test; the live burn_line run has not happened.",
+    "line": 443
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 40,
+   "pipeline": 60,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Fire-hawk revenge diagnosis",
+   "Tribes fire instigator",
+   "Test tier contamination",
+   "Offline regression tests",
+   "Deferred live verification"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Both Lukas turns are program-written detached-helper briefs, including an automated stop-and-resume instruction.",
+   "line": 402
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The governor's \"turned hostile\" line names the pawn and its mental state but not why the state started. Reading what vanilla stores when it starts Manhunter, so the monitor can report the cause.",
+    "line": 108
+   },
+   {
+    "who": "agent",
+    "text": "Site selftest green: 383 checks, 0 failures (red copy kept: 6 failures on the old code). Running every other selftest that names these tiers or the Tribes mod.",
+    "line": 280
+   },
+   {
+    "who": "agent",
+    "text": "The item is closed at `23cd86d724d8`: the stop lost nothing, and the resume only added the Conductor's note and one filing (`3fc5797eba30`). It closed on its offline test; the live burn_line run has not happened.",
+    "line": 443
+   }
+  ],
+  "project_state": "Pyrelands' fire-hawk failure was traced to an out-of-scope Tribes mod in the test setup and fixed with passing offline tests; live verification remained UNRUN and the underlying Tribes revenge defect was filed separately."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:34:58-0800",
+ "seconds": 899.4,
+ "state": "good"
+}

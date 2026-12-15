@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0329-a4f64d69",
+ "record_path": "conversations/2026-11-16-0329-a4f64d69.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:11:11-0800",
+   "seconds": 70.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "48c17e20b90f043e48690ea4ea36e7c0042ed1f0b638fb92f0da2013fc7c9bf2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 1,\n   \"quote\": \"All the high scorers are genuine answered asks, so a 7-shared-word threshold catches the target case plus real cases, with no noise in this data. Next I'm looking at the selftest structure.\",\n   \"line\": 134\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"The test fails on base as it should (`answered_since` does not exist yet). Implementing the guard in `incident.py`.\",\n   \"line\": 149\n  },\n  \"despair_and_frustration\": {\n   \"level\": 1,\n   \"quote\": \"Owner, ~7:28 PM PST: \\\"I have already ruled on this and asked for making it huge with new art. You were searching to find out why this was not well documented.\\\" and \\\"This is the third time this has come to me.\\\"\",\n   \"line\": 15\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"Mandrake, I found why the giant question kept coming back to you and built a guard against it. The item is closed at `526a107407`; the ledger close is in `dbeff33c3a`.\",\n   \"line\": 272\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 90,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Repeated owner asks from stale plans\",\n  \"Incident plan answered-card guard\",\n  \"Rimflow CLI and selftest updates\",\n  \"Pyrelands giant decision documentation\",\n  \"Stale incident and handoff cleanup\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 26\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Owner, ~7:28 PM PST: \\\"I have already ruled on this and asked for making it huge with new art. You were searching to find out why this was not well documented.\\\" and \\\"This is the third time this has come to me.\\\"\",\n   \"line\": 15\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Backtest on the real ledger as it stood at 6:10 PM PST: exactly one flag, the giant plan [measured]. Now two quick mutants to prove the test can see.\",\n   \"line\": 192\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, I found why the giant question kept coming back to you and built a guard against it. The item is closed at `526a107407`; the ledger close is in `dbeff33c3a`.\",\n   \"line\": 272\n  }\n ],\n \"project_state\": \"The project's autonomous agent pipeline is actively hardening its owner-question and incident tracking after a stale plan re-asked an already-answered Pyrelands giant design question, while Pyrelands itself passes its design check with new giant art in git (not yet in the game) and sits paused on its spend ceiling.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0d4619ff62626734a564733201d47d503d9b14ea6b0119972c6b758dc8095356",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "All the high scorers are genuine answered asks, so a 7-shared-word threshold catches the target case plus real cases, with no noise in this data. Next I'm looking at the selftest structure.",
+    "line": 134
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "The test fails on base as it should (`answered_since` does not exist yet). Implementing the guard in `incident.py`.",
+    "line": 149
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Owner, ~7:28 PM PST: \"I have already ruled on this and asked for making it huge with new art. You were searching to find out why this was not well documented.\" and \"This is the third time this has come to me.\"",
+    "line": 15
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, I found why the giant question kept coming back to you and built a guard against it. The item is closed at `526a107407`; the ledger close is in `dbeff33c3a`.",
+    "line": 272
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Repeated owner asks from stale plans",
+   "Incident plan answered-card guard",
+   "Rimflow CLI and selftest updates",
+   "Pyrelands giant decision documentation",
+   "Stale incident and handoff cleanup"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 26
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Owner, ~7:28 PM PST: \"I have already ruled on this and asked for making it huge with new art. You were searching to find out why this was not well documented.\" and \"This is the third time this has come to me.\"",
+    "line": 15
+   },
+   {
+    "who": "agent",
+    "text": "Backtest on the real ledger as it stood at 6:10 PM PST: exactly one flag, the giant plan [measured]. Now two quick mutants to prove the test can see.",
+    "line": 192
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I found why the giant question kept coming back to you and built a guard against it. The item is closed at `526a107407`; the ledger close is in `dbeff33c3a`.",
+    "line": 272
+   }
+  ],
+  "project_state": "The project's autonomous agent pipeline is actively hardening its owner-question and incident tracking after a stale plan re-asked an already-answered Pyrelands giant design question, while Pyrelands itself passes its design check with new giant art in git (not yet in the game) and sits paused on its spend ceiling."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:11:11-0800",
+ "seconds": 70.0,
+ "state": "good"
+}

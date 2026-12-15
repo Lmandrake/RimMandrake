@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1123-18a0c1e9",
+ "record_path": "conversations/2026-11-16-1123-18a0c1e9.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:46:15-0800",
+   "seconds": 150.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a2fcbf5cd4c60dc01d2a5b0c909a02882c7a66c17c4f59d11f3e4cbb7b465612",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Both red runs recorded [measured]: 5978/5980 and 5964/5980 under their faults. Rebuilding the DLL and rerunning the fallen-wire scene on ArchSmall, to confirm the hook resolves in the game.\", \"line\": 2690},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The remake ran, but 3 of the 33 older offline tests now read FAIL [measured]. A test that passed before and fails now is a stop, so finding which ones and why.\", \"line\": 2659},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"I advanced GimmeSomeSlack from the blind challenge to Stage 6 (in-game acceptance) and published it as `7d7572ac23`. The item is closed and the ledger close is on origin as `7388de1c0d`.\", \"line\": 496}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 20,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"GimmeSomeSlack blind challenge steward advance\",\n  \"Stage 6 in-game acceptance testing\",\n  \"Fallen wire kink fix and tests\",\n  \"Stage 3 missing bar checks\",\n  \"Test-table maker and publish pipeline fixes\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"All three ## Lukas turns are automated mod-ledger packets and detached-helper briefs, e.g. 'You are a DETACHED helper: you run in your own systemd unit, outside any window'.\",\n  \"line\": 450\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"I advanced GimmeSomeSlack from the blind challenge to Stage 6 (in-game acceptance) and published it as `7d7572ac23`. The item is closed and the ledger close is on origin as `7388de1c0d`.\",\n   \"line\": 496\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The remake ran, but 3 of the 33 older offline tests now read FAIL [measured]. A test that passed before and fails now is a stop, so finding which ones and why.\",\n   \"line\": 2659\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Published `fda2ed183e`, with 251 pipeline checks green [measured]. Filing the fresh readers for the gate fixes and the publish fix, and the machinery review for the new pipeline test.\",\n   \"line\": 2777\n  }\n ],\n \"project_state\": \"GimmeSomeSlack advanced from version 0.1.0 blind challenge into Stage 6 in-game acceptance and later reached version 0.3.0 Stage 3 offline build with 64 of 66 locked bars now having runnable checks (2 remaining for the next batch) after fixing fallen-wire kinks, adding launch-warning and switch-off checks, and repairing pipeline tooling.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9cffb4c0cbeff5087ebb82414cead6dffe5df1272236650117813f76ebcbea00",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Both red runs recorded [measured]: 5978/5980 and 5964/5980 under their faults. Rebuilding the DLL and rerunning the fallen-wire scene on ArchSmall, to confirm the hook resolves in the game.",
+    "line": 2690
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The remake ran, but 3 of the 33 older offline tests now read FAIL [measured]. A test that passed before and fails now is a stop, so finding which ones and why.",
+    "line": 2659
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I advanced GimmeSomeSlack from the blind challenge to Stage 6 (in-game acceptance) and published it as `7d7572ac23`. The item is closed and the ledger close is on origin as `7388de1c0d`.",
+    "line": 496
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 20,
+   "testing_and_debugging": 45,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "GimmeSomeSlack blind challenge steward advance",
+   "Stage 6 in-game acceptance testing",
+   "Fallen wire kink fix and tests",
+   "Stage 3 missing bar checks",
+   "Test-table maker and publish pipeline fixes"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "All three ## Lukas turns are automated mod-ledger packets and detached-helper briefs, e.g. 'You are a DETACHED helper: you run in your own systemd unit, outside any window'.",
+   "line": 450
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I advanced GimmeSomeSlack from the blind challenge to Stage 6 (in-game acceptance) and published it as `7d7572ac23`. The item is closed and the ledger close is on origin as `7388de1c0d`.",
+    "line": 496
+   },
+   {
+    "who": "agent",
+    "text": "The remake ran, but 3 of the 33 older offline tests now read FAIL [measured]. A test that passed before and fails now is a stop, so finding which ones and why.",
+    "line": 2659
+   },
+   {
+    "who": "agent",
+    "text": "Published `fda2ed183e`, with 251 pipeline checks green [measured]. Filing the fresh readers for the gate fixes and the publish fix, and the machinery review for the new pipeline test.",
+    "line": 2777
+   }
+  ],
+  "project_state": "GimmeSomeSlack advanced from version 0.1.0 blind challenge into Stage 6 in-game acceptance and later reached version 0.3.0 Stage 3 offline build with 64 of 66 locked bars now having runnable checks (2 remaining for the next batch) after fixing fallen-wire kinks, adding launch-warning and switch-off checks, and repairing pipeline tooling."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:46:15-0800",
+ "seconds": 150.1,
+ "state": "good"
+}

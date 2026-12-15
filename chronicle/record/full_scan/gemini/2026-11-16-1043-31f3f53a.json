@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1043-31f3f53a",
+ "record_path": "conversations/2026-11-16-1043-31f3f53a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:39:45-0800",
+   "seconds": 49.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "2ddd9ab5782868f4a6fdb5d6fe55076dbde9ed033b239740d4492367112a5b34",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 10,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FeverWood cold-reader contract exam\",\n  \"Examiner play scenario generation\",\n  \"FeverWood biome mechanics specification\",\n  \"Automated contract verification prompt\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The sole Lukas turn is a programmatic Examiner prompt with an embedded sheet.md and claude_bounded.sh runner script.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are the independent Examiner for a cold-reader contract exam. Your entire evidence is the supplied sheet. Write exactly 18 varied concrete play situations testing whether a stranger can apply this contract.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"- No core intent question remains. Delivery and live acceptance stay open as filed build and proof work.\",\n   \"line\": 64\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"\\\"expect\\\": \\\"reject: Branch routes must govern ordinary work. Marsh must refuse heavy building unless stilts are used. Here the colony ignores the routes and builds heavily on untreated marsh.\\\"\",\n   \"line\": 125\n  }\n ],\n \"project_state\": \"The FeverWood biome mod has its core intent settled in a detailed contract sheet referencing existing source and definition files, and is undergoing an automated cold-reader contract exam while delivery and live acceptance remain open.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "f8d0a899b72431e1434bbe4a8fc28cc48c7bd23932110fe27d015b3b6dae1ccb",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 10,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FeverWood cold-reader contract exam",
+   "Examiner play scenario generation",
+   "FeverWood biome mechanics specification",
+   "Automated contract verification prompt"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The sole Lukas turn is a programmatic Examiner prompt with an embedded sheet.md and claude_bounded.sh runner script.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are the independent Examiner for a cold-reader contract exam. Your entire evidence is the supplied sheet. Write exactly 18 varied concrete play situations testing whether a stranger can apply this contract.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "- No core intent question remains. Delivery and live acceptance stay open as filed build and proof work.",
+    "line": 64
+   },
+   {
+    "who": "agent",
+    "text": "\"expect\": \"reject: Branch routes must govern ordinary work. Marsh must refuse heavy building unless stilts are used. Here the colony ignores the routes and builds heavily on untreated marsh.\"",
+    "line": 125
+   }
+  ],
+  "project_state": "The FeverWood biome mod has its core intent settled in a detailed contract sheet referencing existing source and definition files, and is undergoing an automated cold-reader contract exam while delivery and live acceptance remain open."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:39:45-0800",
+ "seconds": 49.5,
+ "state": "good"
+}

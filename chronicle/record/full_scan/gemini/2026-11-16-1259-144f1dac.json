@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1259-144f1dac",
+ "record_path": "conversations/2026-11-16-1259-144f1dac.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:52:19-0800",
+   "seconds": 72.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "5fe81ca0ffd6bdf08534e42801c3748647d762920b96309d3beb6a956d486f0b",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"Not a fair comparison: the mod-off side suddenly ran at about 140 fps, and extra fast frames pull the p99 down. The harness now refuses such a pair (UNMEASURED).\",\n      \"line\": 284\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"- **Harness:** the walk's frame row now passes only if mod-on p99 is within 10% of mod-off in the same run. It reads UNMEASURED if either arm is missing or mod-off reads 0 or less. The offline selftest covers each case, failed first on the old harness and passes now.\",\n      \"line\": 279\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Mandrake, I put your \\\"Compare to mod-off\\\" card into effect, but Explosive Knockback still doesn't pass the walk, so it stays paused and the item stays open.\",\n      \"line\": 276\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Recorded:** your card is on the ledger and answers the mod-ledger question. The tree and scene text now carry your rule, and the tree is re-certified on your card. The north-star section was not touched, so it needed no re-validation.\",\n      \"line\": 278\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 35,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Explosive Knockback walk frame budget\",\n    \"Owner card ruling and re-certification\",\n    \"Relative mod-off p99 harness checks\",\n    \"Live walk runs and stall analysis\",\n    \"Unexplained 140 fps measurement jumps\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_WALK_RAID_SIX_FAILED_ROWS_AFTER_CRASHES.det (your cwd).\",\n    \"line\": 29\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"17 rows PASS; FRAME_BUDGET now FAILs: on 91.3 ms vs off 37.1 ms, where visit 3 read 83.1/80.2. That swing smells like noise or arm order; looking at the evidence before calling it the mod.\",\n      \"line\": 200\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Mandrake, I put your \\\"Compare to mod-off\\\" card into effect, but Explosive Knockback still doesn't pass the walk, so it stays paused and the item stays open.\",\n      \"line\": 276\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"But the mod-on runs have one to three extra freezes of 50–97 ms in the seconds after things are thrown. I'd put it at about 60% that this is a real cost of the mod and 40% random noise that visit 3's +3.6% happened to miss.\",\n      \"line\": 289\n    }\n  ],\n  \"project_state\": \"Explosive Knockback (v0.1.0) remains paused with its walk-raid ledger item open: the owner's relative 10% mod-off frame-budget rule and improved repeated-pair harness are landed, but live runs on the 316-mod list still fail or read unmeasured due to extra post-throw freezes and unexplained 140 fps jumps.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "d6c6b2d4768087979c7d358955730f0b7062430fdbabe973c9048827fd2c9a39",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "Not a fair comparison: the mod-off side suddenly ran at about 140 fps, and extra fast frames pull the p99 down. The harness now refuses such a pair (UNMEASURED).",
+    "line": 284
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "- **Harness:** the walk's frame row now passes only if mod-on p99 is within 10% of mod-off in the same run. It reads UNMEASURED if either arm is missing or mod-off reads 0 or less. The offline selftest covers each case, failed first on the old harness and passes now.",
+    "line": 279
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, I put your \"Compare to mod-off\" card into effect, but Explosive Knockback still doesn't pass the walk, so it stays paused and the item stays open.",
+    "line": 276
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Recorded:** your card is on the ledger and answers the mod-ledger question. The tree and scene text now carry your rule, and the tree is re-certified on your card. The north-star section was not touched, so it needed no re-validation.",
+    "line": 278
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 65,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback walk frame budget",
+   "Owner card ruling and re-certification",
+   "Relative mod-off p99 harness checks",
+   "Live walk runs and stall analysis",
+   "Unexplained 140 fps measurement jumps"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_FIX_WALK_RAID_SIX_FAILED_ROWS_AFTER_CRASHES.det (your cwd).",
+   "line": 29
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "17 rows PASS; FRAME_BUDGET now FAILs: on 91.3 ms vs off 37.1 ms, where visit 3 read 83.1/80.2. That swing smells like noise or arm order; looking at the evidence before calling it the mod.",
+    "line": 200
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I put your \"Compare to mod-off\" card into effect, but Explosive Knockback still doesn't pass the walk, so it stays paused and the item stays open.",
+    "line": 276
+   },
+   {
+    "who": "agent",
+    "text": "But the mod-on runs have one to three extra freezes of 50–97 ms in the seconds after things are thrown. I'd put it at about 60% that this is a real cost of the mod and 40% random noise that visit 3's +3.6% happened to miss.",
+    "line": 289
+   }
+  ],
+  "project_state": "Explosive Knockback (v0.1.0) remains paused with its walk-raid ledger item open: the owner's relative 10% mod-off frame-budget rule and improved repeated-pair harness are landed, but live runs on the 316-mod list still fail or read unmeasured due to extra post-throw freezes and unexplained 140 fps jumps."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:52:19-0800",
+ "seconds": 72.4,
+ "state": "good"
+}

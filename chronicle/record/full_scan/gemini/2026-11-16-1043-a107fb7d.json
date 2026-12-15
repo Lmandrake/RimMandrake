@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-1043-a107fb7d",
+ "record_path": "conversations/2026-11-16-1043-a107fb7d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:40:45-0800",
+   "seconds": 59.5,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c3e979a5439658bc3fb99946947899cfa573eabeed757ad473b61be6afb3cc0d",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 50,\n  \"pipeline\": 30,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FeverWood contract exam\",\n  \"adversarial Challenger play scenarios\",\n  \"FeverWood biome contract leaves\",\n  \"shore rescue and pool memory\",\n  \"reload and suppression edge cases\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"The single Lukas turn is a program-generated Challenger exam prompt with embedded sheet.md, tree.json, and a Python launcher snippet.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"You are a fresh independent Challenger for a cold-reader contract exam. Your entire evidence is the supplied sheet and tree. Write exactly 8 distinct adversarial concrete play situations most likely to make a Reader accept a behavior a core leaf rejects.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"user\",\n   \"text\": \"All experience results are UNMEASURED. These are proposed oracles/tiers only; Setter binding, exam, coverage signature and owner first-touch certification remain later gates.\",\n   \"line\": 125\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"\\\"expect\\\":\\\"reject: reload must keep the active rescue deadline rather than forgive it; here the reload cancelled the deadline\\\",\\\"expect_source\\\":\\\"leaf:ordinary_walk\\\",\\\"by\\\":\\\"challenger\\\"\",\n   \"line\": 706\n  }\n ],\n \"project_state\": \"The FeverWood mod's 22-leaf concept contract has no remaining core intent questions and is undergoing its automated cold-reader contract exam, while Setter binding, delivery, measurement, and owner first-touch certification remain later gates.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "dcfadb027867c421804eea00002f79f5628ebabd31d074314bee7627d78f44a5",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 50,
+   "pipeline": 30,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FeverWood contract exam",
+   "adversarial Challenger play scenarios",
+   "FeverWood biome contract leaves",
+   "shore rescue and pool memory",
+   "reload and suppression edge cases"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "The single Lukas turn is a program-generated Challenger exam prompt with embedded sheet.md, tree.json, and a Python launcher snippet.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a fresh independent Challenger for a cold-reader contract exam. Your entire evidence is the supplied sheet and tree. Write exactly 8 distinct adversarial concrete play situations most likely to make a Reader accept a behavior a core leaf rejects.",
+    "line": 12
+   },
+   {
+    "who": "user",
+    "text": "All experience results are UNMEASURED. These are proposed oracles/tiers only; Setter binding, exam, coverage signature and owner first-touch certification remain later gates.",
+    "line": 125
+   },
+   {
+    "who": "agent",
+    "text": "\"expect\":\"reject: reload must keep the active rescue deadline rather than forgive it; here the reload cancelled the deadline\",\"expect_source\":\"leaf:ordinary_walk\",\"by\":\"challenger\"",
+    "line": 706
+   }
+  ],
+  "project_state": "The FeverWood mod's 22-leaf concept contract has no remaining core intent questions and is undergoing its automated cold-reader contract exam, while Setter binding, delivery, measurement, and owner first-touch certification remain later gates."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:40:45-0800",
+ "seconds": 59.5,
+ "state": "good"
+}

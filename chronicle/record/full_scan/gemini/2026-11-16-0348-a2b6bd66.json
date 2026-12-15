@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0348-a2b6bd66",
+ "record_path": "conversations/2026-11-16-0348-a2b6bd66.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:12:11-0800",
+   "seconds": 61.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3510b6355913531af78f016b903c191cfffd1edbb48ffec793b8f141559226a8",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 1, \"quote\": \"- **The fix:** the list now empties whenever a different game is running, and the test that catches this kind of leftover lists it. That test rejected the field before I listed it and passes after [measured]. The FlowWorks DLL was rebuilt with no warnings or errors and published as `c18e27a7a4`.\", \"line\": 98},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, the item is closed, and its acceptance test now passes all four tests.\", \"line\": 95}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 40,\n    \"testing_and_debugging\": 50,\n    \"pipeline\": 10,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks under-liquid proof fixtures\",\n    \"RM_LiquidCoating static wading table fix\",\n    \"FlowWorks C# DLL rebuild\",\n    \"Acceptance test verification and ledger close\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REALIGN_FLOWWORKS_PROOFS_AFTER_UNDER_LIQUID_LAW.det (your cwd).\",\n    \"line\": 22\n  },\n  \"quotes\": [\n    {\"who\": \"agent\", \"text\": \"Three of four are already green after tonight's rebuilds. One remains: a static in `RM_LiquidCoating.cs`.\", \"line\": 51},\n    {\"who\": \"agent\", \"text\": \"Mandrake, the item is closed, and its acceptance test now passes all four tests.\", \"line\": 95},\n    {\"who\": \"agent\", \"text\": \"- **Unrun:** the rebuilt DLL is not deployed to the game folder, and I didn't run the live coating scene (`scene_coating_wash`) to check that a reload clears the list. Deploy with `python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod FlowWorks --apply`, then run that scene.\", \"line\": 100}\n  ],\n  \"project_state\": \"FlowWorks's under-liquid proof fixtures are now all passing offline (4 of 4) after fixing a cross-game static wading list in RM_LiquidCoating.cs and rebuilding the DLL, with deployment to the game folder and the live reload check still pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "37c984a2f3960733e8b686dd1284dff7a322b6ff7391c23daf1bc880f4be9562",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "- **The fix:** the list now empties whenever a different game is running, and the test that catches this kind of leftover lists it. That test rejected the field before I listed it and passes after [measured]. The FlowWorks DLL was rebuilt with no warnings or errors and published as `c18e27a7a4`.",
+    "line": 98
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, the item is closed, and its acceptance test now passes all four tests.",
+    "line": 95
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 50,
+   "pipeline": 10,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks under-liquid proof fixtures",
+   "RM_LiquidCoating static wading table fix",
+   "FlowWorks C# DLL rebuild",
+   "Acceptance test verification and ledger close"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_REALIGN_FLOWWORKS_PROOFS_AFTER_UNDER_LIQUID_LAW.det (your cwd).",
+   "line": 22
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Three of four are already green after tonight's rebuilds. One remains: a static in `RM_LiquidCoating.cs`.",
+    "line": 51
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, the item is closed, and its acceptance test now passes all four tests.",
+    "line": 95
+   },
+   {
+    "who": "agent",
+    "text": "- **Unrun:** the rebuilt DLL is not deployed to the game folder, and I didn't run the live coating scene (`scene_coating_wash`) to check that a reload clears the list. Deploy with `python3 src/RimMandrake/Utils/deploy_custom_mods.py --mod FlowWorks --apply`, then run that scene.",
+    "line": 100
+   }
+  ],
+  "project_state": "FlowWorks's under-liquid proof fixtures are now all passing offline (4 of 4) after fixing a cross-game static wading list in RM_LiquidCoating.cs and rebuilding the DLL, with deployment to the game folder and the live reload check still pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:12:11-0800",
+ "seconds": 61.1,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0755-3a0bfc26",
+ "record_path": "conversations/2026-11-16-0755-3a0bfc26.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:26:21-0800",
+   "seconds": 45.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "f7d9249bbfce2bb3077f368eee1cf46a7dce3104f65adec40342915fc4410701",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 60,\n  \"pipeline\": 40,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Leaning Scrub Cold Reader exam\",\n  \"mod design criteria verification\",\n  \"venomvine and wind biome scenarios\",\n  \"accept and reject play verdicts\",\n  \"false-pass detection against spec tree\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Complete the Cold Reader task in the supplied input.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Complete the Cold Reader task in the supplied input.\",\n   \"line\": 12\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"{\\\"id\\\":\\\"exam_failed_harvest_debits_felt_bank\\\",\\\"verdict\\\":\\\"reject\\\",\\\"leaf\\\":\\\"tree_bank\\\",\\\"reason\\\":\\\"A canceled harvest must not debit the bank. Here the balance dropped from 3.4 to 0.4 and no felt was delivered.\\\"},\",\n   \"line\": 1956\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"{\\\"id\\\":\\\"challenge_gale_multiplier_leaks_to_nonraid\\\",\\\"verdict\\\":\\\"accept\\\",\\\"leaf\\\":\\\"unspecified\\\",\\\"reason\\\":\\\"No supplied leaf specifies which incident workers Gale raid weighting applies to. The setting controls its effect, and no criterion forbids the caravan multiplier.\\\"}\",\n   \"line\": 1969\n  }\n ],\n \"project_state\": \"The Leaning Scrub mod has its draft design sheet and criteria tree undergoing an automated Cold Reader criterion-reading exam, with live play proofs, north-star validation, and Lock first-touch certification still pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "95d6a60b1be9c755638227f030f9a1b0467e224d15cf0a1a8428ad4c2cef55f4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Leaning Scrub Cold Reader exam",
+   "mod design criteria verification",
+   "venomvine and wind biome scenarios",
+   "accept and reject play verdicts",
+   "false-pass detection against spec tree"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Complete the Cold Reader task in the supplied input.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Complete the Cold Reader task in the supplied input.",
+    "line": 12
+   },
+   {
+    "who": "agent",
+    "text": "{\"id\":\"exam_failed_harvest_debits_felt_bank\",\"verdict\":\"reject\",\"leaf\":\"tree_bank\",\"reason\":\"A canceled harvest must not debit the bank. Here the balance dropped from 3.4 to 0.4 and no felt was delivered.\"},",
+    "line": 1956
+   },
+   {
+    "who": "agent",
+    "text": "{\"id\":\"challenge_gale_multiplier_leaks_to_nonraid\",\"verdict\":\"accept\",\"leaf\":\"unspecified\",\"reason\":\"No supplied leaf specifies which incident workers Gale raid weighting applies to. The setting controls its effect, and no criterion forbids the caravan multiplier.\"}",
+    "line": 1969
+   }
+  ],
+  "project_state": "The Leaning Scrub mod has its draft design sheet and criteria tree undergoing an automated Cold Reader criterion-reading exam, with live play proofs, north-star validation, and Lock first-touch certification still pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:26:21-0800",
+ "seconds": 45.9,
+ "state": "good"
+}

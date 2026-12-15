@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-16-0755-b4e12050",
+ "record_path": "conversations/2026-11-16-0755-b4e12050.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T15:27:09-0800",
+   "seconds": 47.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d24db40131d873758cf8c7b697e79e5d3a8d8e04c77e6b1ab08e2b8e7f5eabdc",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 60,\n    \"pipeline\": 40,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Cold Reader criterion-reading exam\",\n    \"Leaning Scrub acceptance criteria\",\n    \"Play-result scenario verdicts\",\n    \"Venomvine and biome mechanics\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"Single turn is a program-generated prompt: \\\"Complete the Cold Reader task in the supplied input.\\\"\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"You are a fresh independent Cold Reader. Read only the supplied SHEET, TREE and SCENARIOS. Use the stated design criteria to decide whether each submitted concrete play result meets its claimed promise.\",\n      \"line\": 13\n    },\n    {\n      \"who\": \"user\",\n      \"text\": \"- Exam, north-star validation, coverage judgment and Lock first-touch certification pending.\",\n      \"line\": 109\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"{\\\"verdicts\\\":[{\\\"id\\\":\\\"exam_raid_weight_multiplied_with_gale_raid_setting_disabled\\\",\\\"verdict\\\":\\\"reject\\\",\\\"leaf\\\":\\\"raid_weight\\\",\\\"reason\\\":\\\"The weight must be multiplied by galeRaidWeightFactor only in enabled Gale. Here the multiplier applies even though the Gale raid setting is switched off.\\\"}\",\n      \"line\": 1977\n    }\n  ],\n  \"project_state\": \"The Leaning Scrub mod has its core scope drafted in a concept sheet and validation tree and is undergoing an automated Cold Reader criterion-reading exam while implementation, live play proofs, north-star validation, and Lock certification remain pending.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "3523297d867850b682c87815811feb0608de2214e41c86c5395fa5f66c8ebe6b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 60,
+   "pipeline": 40,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Cold Reader criterion-reading exam",
+   "Leaning Scrub acceptance criteria",
+   "Play-result scenario verdicts",
+   "Venomvine and biome mechanics"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Single turn is a program-generated prompt: \"Complete the Cold Reader task in the supplied input.\"",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "You are a fresh independent Cold Reader. Read only the supplied SHEET, TREE and SCENARIOS. Use the stated design criteria to decide whether each submitted concrete play result meets its claimed promise.",
+    "line": 13
+   },
+   {
+    "who": "user",
+    "text": "- Exam, north-star validation, coverage judgment and Lock first-touch certification pending.",
+    "line": 109
+   },
+   {
+    "who": "agent",
+    "text": "{\"verdicts\":[{\"id\":\"exam_raid_weight_multiplied_with_gale_raid_setting_disabled\",\"verdict\":\"reject\",\"leaf\":\"raid_weight\",\"reason\":\"The weight must be multiplied by galeRaidWeightFactor only in enabled Gale. Here the multiplier applies even though the Gale raid setting is switched off.\"}",
+    "line": 1977
+   }
+  ],
+  "project_state": "The Leaning Scrub mod has its core scope drafted in a concept sheet and validation tree and is undergoing an automated Cold Reader criterion-reading exam while implementation, live play proofs, north-star validation, and Lock certification remain pending."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T15:27:09-0800",
+ "seconds": 47.4,
+ "state": "good"
+}
