@@ -1563,6 +1563,31 @@ def t_json_relates_by_entry():
         tr.close()
 
 
+def t_renamed_scene_is_no_change_to_its_showcase():
+    """The user's reword renames a check (check_aliases.json): a showcase entry that lists the scene under its new name is
+    not a change to the other scenes that the entry lists. Without the alias file the same edit reruns them."""
+    for aliased in (False, True):
+        tr = Tree()
+        try:
+            s = json.loads(tr.read("design/concepts/Planted/scenes.json"))
+            s["showcases"] = [{"id": "scene_a", "scenes": ["sc_a", "sc_b"]}]  # a showcase is found by its id: the check's entry
+            tr.write("design/concepts/Planted/scenes.json", json.dumps(s, indent=1))
+            c1 = tr.commit("a showcase lists sc_a and sc_b")
+            s["scenes"][1]["id"] = "sc_b2"
+            s["showcases"][0]["scenes"] = ["sc_a", "sc_b2"]
+            tr.write("design/concepts/Planted/scenes.json", json.dumps(s, indent=1))
+            if aliased:
+                tr.write("design/concepts/Planted/version/check_aliases.json",
+                         json.dumps({"aliases": {"sc_b": "sc_b2"}}))
+            tr.commit("sc_b renamed sc_b2")
+            res = relate(tr, all_rows(c1))
+            want = "untouched" if aliased else "touched"
+            ok("renamed-scene-showcase: sc_a, whose entry is the showcase, reads %s %s the alias file" % (
+                want, "with" if aliased else "without"), res["rows"]["sc_a"]["state"] == want, res["rows"]["sc_a"])
+        finally:
+            tr.close()
+
+
 def t_spec_change_reruns():
     tr = Tree()
     try:
@@ -3272,6 +3297,7 @@ def main():
     t_csharp_unknown_scope_is_local()
     t_certificate_red_seen_follows_the_entry()
     t_json_relates_by_entry()
+    t_renamed_scene_is_no_change_to_its_showcase()
     t_spec_change_reruns()
     t_rows_from_several_builds()
     t_walk_not_the_source_is_one_deploy()

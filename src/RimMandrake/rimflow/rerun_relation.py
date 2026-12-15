@@ -2621,7 +2621,7 @@ class Relation:
                     why.append("%s: %s" % (f, how))
                 continue
             if f.endswith(".json"):
-                t = json_touches(self.git.show(o, f), self.git.show(self.new, f), {s for s in seeds if s})
+                t = json_touches(self._renamed(self.git.show(o, f)), self.git.show(self.new, f), {s for s in seeds if s})
                 if t is False:
                     continue
                 hits.append(f)
@@ -2634,6 +2634,24 @@ class Relation:
         if unreadable:
             return "unreadable", "; ".join(dict.fromkeys(msg for _, msg in unreadable)), sorted({f for f, _ in unreadable})
         return "untouched", "declared file(s) changed only in parts it does not reach (%s)" % ", ".join(mine), []
+
+    def _renamed(self, text):
+        """-> text (a JSON file at the old commit) with each check name that design/concepts/<mod>/version/check_aliases.json
+        renames (at the new commit) written as its new name: a renamed check is not a change to the entries that list it (the
+        user's reword of Pyrelands' grass bar renamed sc_grass_regreens, and the showcase entry of sc_burn_line_walks that lists
+        it read as changed). No alias file, or one that cannot be read: the text unchanged."""
+        if text is None:
+            return text
+        raw = self.git.show(self.new, "design/concepts/%s/version/check_aliases.json" % self.mod) if self.new else None
+        try:
+            al = (json.loads(raw) or {}).get("aliases") if raw else None
+        except ValueError:
+            return text
+        if not isinstance(al, dict):
+            return text
+        for old_name, new_name in al.items():
+            text = re.sub(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(old_name), new_name, text)
+        return text
 
     def undeclared(self, old):
         """Changed files under the mod's source that no check declares (derived files left out), for declaring; of a C# file
