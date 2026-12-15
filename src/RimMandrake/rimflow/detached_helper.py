@@ -196,6 +196,8 @@ Ledger item: {item}. Seat: {seat}. {bound_text}.
 - Write your final result in the form of `design/specs/2026-12-07-one-decider/result_template.md` as
   `Transient/RESULT.md` and as your final message. Before you end, check it with
   `python3 src/RimMandrake/rimflow/job_result.py check Transient/RESULT.md` and repair any missing or malformed line.
+  When your run ends, the launcher runs the same check on that file or on your last message. The launcher writes
+  the `RESULT FORM:` line of that check on your run record and on the Conductor's line.
 - Nobody reads your stdout until you end; the note is what the Conductor sees. End with a 5-line summary.
 """
 # the fixer statement and its test-2 list: one constant (fixer_rule.py), so this copy cannot drift from the others
@@ -228,6 +230,8 @@ in your own systemd unit in the clone {clone} (your cwd). Line: {item}. Seat: {s
 - Write your final result in the form of `design/specs/2026-12-07-one-decider/result_template.md` as
   `Transient/RESULT.md` and as your final message. Before you end, check it with
   `python3 src/RimMandrake/rimflow/job_result.py check Transient/RESULT.md` and repair any missing or malformed line.
+  When your run ends, the launcher runs the same check on that file or on your last message. The launcher writes
+  the `RESULT FORM:` line of that check on your run record and on the Conductor's line.
 - Run helpers and long commands in the foreground: this run ends when your turn ends. End with a 5-line summary.
 """
 DIRECT_FOOTER = DIRECT_FOOTER.replace("{fixer}", fixer_rule.text()) + RULE_HOMES
@@ -4166,11 +4170,19 @@ def finish(unit, now=None, env=None, runner=subprocess.run, log_path=None, item_
             if os.path.isfile(cand):
                 res_file = cand
                 break
+    # The launcher checks the run's result against the template at the joint, the same check the brief tells the run
+    # to run (job_result.end_reading; it refuses nothing): its one line goes on the record, the steps and the log line.
+    try:
+        import job_result as _JR
+        rec["result_form"] = _JR.end_reading(result_path=res_file, result_text=rep_full)
+    except Exception as e:  # noqa: BLE001  the end is never stopped by its own check
+        rec["result_form"] = "RESULT FORM: NOT READ: the check did not load (%s)" % type(e).__name__
+    steps.append(rec["result_form"])
     # The census matches a kept log line by its record's text. Build that text once before the record is written;
     # end_raw's structured exit facts stay in evidence and still decide the kind and receiver.
-    conductor_text = ("%s on %s (%s seat): %s, %d s, %s weighted tokens%s. %s. Output %s. READ: rimflow show %s.%s"
+    conductor_text = ("%s on %s (%s seat): %s, %d s, %s weighted tokens%s. %s. Output %s. %s. READ: rimflow show %s.%s"
                       % (unit, item, seat, st, took, unmeasured if tokens is None else "{:,}".format(tokens), resumed,
-                         fulltext.clip(tail, 200, rec["out"]) or "-", rec["out"], item,
+                         fulltext.clip(tail, 200, rec["out"]) or "-", rec["out"], rec["result_form"], item,
                          (" OWED: " + owed + "." if owed else "") + "".join(" " + x + "." for x in refused) + carry))
     raw = end_raw(rec, st, got, refused, left_open, capped, restart,
                 unlanded_work(clone, runner) if os.path.isdir(clone) else "COULD NOT LOOK (the clone is gone)",

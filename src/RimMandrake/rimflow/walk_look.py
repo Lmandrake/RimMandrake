@@ -308,6 +308,9 @@ Answer with only one JSON object and nothing else:
 shows>", "checked": ["<part>: <what it looks like> -> ok" or "-> wrong"], "faults": [{"tile": "<the picture file name
 that shows it best>", "what": "<one sentence: what is wrong and where in the picture>"}]}]}
 FAULT names at least one fault, each with one of this station's pictures. CLEAN has an empty faults list.
+The program checks your answer before it counts it (walk_look.read_answer): your station answered once, CLEAN or
+FAULT, a non-empty checked list, and each fault naming one of this station's pictures. An answer that breaks this form
+is asked again in the same session; a second answer that breaks it stops this judge and tells the Conductor.
 """
 
 

@@ -46,7 +46,9 @@
    "next_act": "<when REFUSED: the one act that would make the set-down valid, or the work itself>"}
   ```
 
-- The examples below only make the rule clear. They add no rules.
+- The program `set_down_judge.parse` reads your answer. An answer with no JSON object, a verdict other than PASS or REFUSED, or a REFUSED with no `missing` or no `next_act` is no verdict: the program records "could not judge", and the set-down then passes.
+  Enforced by: `src/RimMandrake/rimflow/set_down_judge.py::parse` (test: `selftest_joint_checks_red.py`).
+- The examples below only make the rule clear. The examples add no rules.
 
 Examples, for clarification only:
 - The set-down is "fix-unknown: seen in pictures only; whether it is ours is not known". The digest shows no command that looked for the cause. Answer REFUSED, with missing "no theory of the cause was tested" and next_act "grep the mod's source for the effect's def and spawn it alone on a test map".

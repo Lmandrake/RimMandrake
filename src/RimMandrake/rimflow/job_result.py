@@ -401,8 +401,10 @@ def _dir_candidates(folder):
     return [os.path.join(folder, name) for name in ("RESULT.md", "DONE.md", "result.json")]
 
 
-def read_for_end(result_path=None, job_dir=None, result_text=None):
-    """Read template fields for an end step from result_path, job_dir and/or result_text. Never raises."""
+def _end_source(result_path=None, job_dir=None, result_text=None):
+    """-> (where, raw) of the first result that holds a template field: a file (its path, its bytes) from result_path or
+    job_dir, else the run's last message ("the run's last message", the text); (None, None) when none holds one. Never
+    raises. The one finder of a job's result for the end step: read_for_end and end_reading both read through it."""
     candidates = []
     try:
         if isinstance(result_path, (str, os.PathLike)):
@@ -428,18 +430,50 @@ def read_for_end(result_path=None, job_dir=None, result_text=None):
         try:
             if not os.path.isfile(cand):
                 continue
-        except OSError:
+            with open(cand, "rb") as fh:
+                data = fh.read()
+        except Exception:  # noqa: BLE001  read never fails on missing/dir/unreadable path
             continue
-        fields = read_file(cand)
-        if _has_any_field(fields):
-            return fields
+        if _has_any_field(read_text(data)):
+            return cand, data
 
-    if result_text is not None:
-        fields = read_text(result_text)
-        if _has_any_field(fields):
-            return fields
+    if result_text is not None and _has_any_field(read_text(result_text)):
+        return "the run's last message", result_text
+    return None, None
 
-    return _empty_result()
+
+def read_for_end(result_path=None, job_dir=None, result_text=None):
+    """Read template fields for an end step from result_path, job_dir and/or result_text. Never raises."""
+    _, raw = _end_source(result_path, job_dir, result_text)
+    return read_text(raw) if raw is not None else _empty_result()
+
+
+END_FORM = "RESULT FORM"
+END_FORM_FAULTS_SHOWN = 3      # a representation bound of the one line: the rest are counted, and the command lists all
+
+
+def end_reading(result_path=None, job_dir=None, result_text=None):
+    """The end step's check of a job's result against the template: the same `check_text` that the job is told to run,
+    run by the launcher at the joint (design/specs/2026-12-07-one-decider/job_result_boundary.md,
+    end_step_checks_the_result_form). -> one line that refuses nothing:
+      `RESULT FORM: OK (<where>)`
+      `RESULT FORM: <n> faults (<where>): <the heads of the first faults>; repair: python3 src/RimMandrake/rimflow/job_result.py check <file>`
+      `RESULT FORM: NOT READ: <plain cause>`  (no result file and no last message holds a template line, or the check broke)
+    The LANDED fetch is not run here: it is the writer's check, and a hung fetch must not hold a run's end."""
+    try:
+        where, raw = _end_source(result_path, job_dir, result_text)
+        if raw is None:
+            return "%s: NOT READ: no result file and no last message holds a template line" % END_FORM
+        errors = check_text(raw)
+    except Exception as exc:  # noqa: BLE001  the end is never stopped by its own check
+        return "%s: NOT READ: the check broke (%s: %s)" % (END_FORM, type(exc).__name__, plain_cause(str(exc)))
+    if not errors:
+        return "%s: OK (%s)" % (END_FORM, where)
+    shown = ", ".join(" ".join(e.split(":", 1)[0].split()) for e in errors[:END_FORM_FAULTS_SHOWN])
+    more = " and %d more" % (len(errors) - END_FORM_FAULTS_SHOWN) if len(errors) > END_FORM_FAULTS_SHOWN else ""
+    target = where if where != "the run's last message" else "Transient/RESULT.md"
+    return "%s: %d fault%s (%s): %s%s; repair: python3 src/RimMandrake/rimflow/job_result.py check %s" % (
+        END_FORM, len(errors), "" if len(errors) == 1 else "s", where, shown, more, target)
 
 
 def format_evidence(fields):

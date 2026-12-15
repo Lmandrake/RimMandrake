@@ -1,0 +1,18 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_joint_checks_red.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/job_result.py",
+    "src/RimMandrake/rimflow/judge_beside.py",
+    "src/RimMandrake/rimflow/launch_checks.py",
+    "src/RimMandrake/Utils/guiding_prose.py",
+    "src/RimMandrake/rimflow/set_down_judge.py",
+    "src/RimMandrake/rimflow/fresh_read_beside.py",
+    "src/RimMandrake/rimflow/walk_look.py",
+    "src/RimMandrake/rimflow/coverage_judge.py",
+    "src/RimMandrake/rimflow/refusal_contract.py",
+    "src/RimMandrake/rimflow/report_cards.py",
+    "design/RimMandrake/pipeline_joint_checks_census_2026-12-15.md"
+  ],
+  "_why": "each Python check at a pipeline joint goes red on a planted fault and green on a good input (census 2026-12-15)"
+}

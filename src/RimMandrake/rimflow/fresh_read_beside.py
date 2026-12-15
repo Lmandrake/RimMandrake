@@ -40,7 +40,9 @@ Your next prompt supplies a blind packet, not a patch. Return a JSON object keye
 value has decision PASS, FIX, or TEST GAP. For FIX and TEST GAP include case (the concrete wrong result or
 uncovered failure) and repair (the smallest attainable repair). If unable to inspect an input, report that rather
 than returning PASS; a supporting file listed under `omitted` was left out only for size, and its absence alone is
-no reason to refuse. After the program seals your decision, it may ask you to repair it, test first. A significant
+no reason to refuse. The program checks your answer before it seals it (`fresh_read_beside.normalize_verdict`): a
+requested path with no decision, or a FIX or TEST GAP with no case or no repair, seals nothing, and the read reads COULD
+NOT LOOK. After the program seals your decision, it may ask you to repair it, test first. A significant
 second fix flags its file. A test gap alone never flags it. There is no third read.
 """
 SHA = re.compile(r"[0-9a-f]{7,40}\Z")

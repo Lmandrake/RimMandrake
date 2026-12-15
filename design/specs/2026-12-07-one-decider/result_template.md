@@ -14,7 +14,9 @@ template gives each answer one fixed line, so a person finds the answer in secon
 - The writer is strict. The job checks its own result before it ends, with
   `python3 src/RimMandrake/rimflow/job_result.py check <file>`. The check prints each missing or malformed line
   with its repair. The job repairs the file and checks again, in the same run.
-- No reader refuses. The end step of the launcher, the lanes and the Conductor read what is there. A line that
+- No reader refuses. The end step of the launcher runs the same check and writes its one `RESULT FORM:` line on
+  the run record and the Conductor's line (`job_result.end_reading`). The end step of the launcher, the lanes and the
+  Conductor read what is there. A line that
   is absent reads `COULD NOT LOOK`. The work still moves, and the gap is one note on the ticket.
 - A fault in the template is a fault of form. A fault of form never voids a run, never spends a trial and never
   sends work back (`CLAUDE.md` §A fault of form is repaired where it is found).

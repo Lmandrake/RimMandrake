@@ -66,6 +66,16 @@ def main():
     new = dict(OLD, throw_range=OLD["throw_range"] + "; at least 2 trials")
     check("a new clause or added bound is tighten",
           classes(RC.diffguard(OLD, dict(new, extra="the steel stack keeps its count")))["extra"] == "tighten")
+    sway = {"sway": "the wire sways in wind of 5 m/s or more, seen in two captures"}
+    g = RC.diffguard(sway, {"sway": "the wire sways, seen in two captures"})
+    check("a trailing bound dropped ('5 m/s or more') is loosen, refused without a card or second read",
+          not g["ok"] and classes(g) == {"sway": "loosen"}, g)
+    g = RC.diffguard(sway, {"sway": sway["sway"].replace("5 m/s", "3 m/s")})
+    check("a trailing lower bound lowered is loosen", classes(g) == {"sway": "loosen"} and not g["ok"], g)
+    g = RC.diffguard({"r": "steel lands under 4 cells out"}, {"r": "steel lands under 6 cells out"})
+    check("a comparative upper bound ('under 4') raised is loosen", classes(g) == {"r": "loosen"}, g)
+    g = RC.diffguard({"z": "the cable ends read clean at zoom 1"}, {"z": "the cable ends read clean at zoom 3"})
+    check("a number with no bound word changed is loosen (its direction is not read)", classes(g) == {"z": "loosen"}, g)
     g = RC.diffguard(OLD, dict(OLD, wall_stop=OLD["wall_stop"] + " at zoom 1"), owner_bars=BARS, bad_passes=True)
     check("a repair after which the known-bad case passes is refused", not g["ok"]
           and "known-bad" in " ".join(g["errors"]), g)

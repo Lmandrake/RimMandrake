@@ -1054,19 +1054,43 @@ def calibrate(path=None, root=None, run_free=True, now=None, model=()):
 
 FIXER_BRIEF = os.path.join(HERE, "roles", "criteria_fixer.md")
 REPAIR_CLASSES = ("tighten", "clarify", "replace", "fixture", "loosen")
-LOWER = ("at least", "no fewer than", "minimum", ">=")
-UPPER = ("at most", "no more than", "maximum", "within", "<=")
-BOUND_RE = re.compile(r"(at least|no fewer than|minimum|at most|no more than|maximum|within|>=|<=)\s*(\d+(?:\.\d+)?)",
-                      re.I)
+LOWER = ("at least", "no fewer than", "minimum", ">=", "more than", "greater than", "over", "above", ">")
+UPPER = ("at most", "no more than", "maximum", "within", "<=", "fewer than", "less than", "under", "below", "<")
+BOUND_RE = re.compile(r"(at least|no fewer than|minimum|at most|no more than|maximum|within|more than|greater than|"
+                      r"fewer than|less than|over|above|under|below|>=|<=|>|<)\s*(\d+(?:\.\d+)?)", re.I)
+# the trailing form, "5 m/s or more", "3 trials or fewer": up to two unit words between the number and its bound
+TRAIL_LOWER = ("or more", "or above", "or higher", "or greater", "and up", "and above")
+TRAIL_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:[^\d\s,;.]+\s+){0,2}?(or more|or above|or higher|or greater|and up|"
+                      r"and above|or fewer|or less|or below|or lower)\b", re.I)
+NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
 CONTROL_WORDS = ("control", "assert", "must", "never", "each", "every", "only")
 # budget: danger=a fixer call that never returns holds the repair of the criterion; longest=17s (1 CRITERIA FIXER session, agent
 # budget: transcripts, 14 days to 2026-11-24)
 FIXER_TIMEOUT_S = 1200
 
 
+def _bound_matches(text):
+    """-> [(kind, value, span)] of every bound the text states, leading ("at least 3") or trailing ("3 or more"), in
+    text order."""
+    text = str(text or "")
+    out = [("lower" if m.group(1).lower() in LOWER else "upper", float(m.group(2)), m.span())
+           for m in BOUND_RE.finditer(text)]
+    taken = [sp for _, _, sp in out]
+    for m in TRAIL_RE.finditer(text):
+        if not any(a <= m.start(1) < b for a, b in taken):
+            out.append(("lower" if m.group(2).lower() in TRAIL_LOWER else "upper", float(m.group(1)), m.span()))
+    return sorted(out, key=lambda r: r[2][0])
+
+
 def _bounds(text):
-    return [("lower" if m.group(1).lower() in LOWER else "upper", float(m.group(2)))
-            for m in BOUND_RE.finditer(str(text or ""))]
+    return [(k, v) for k, v, _ in _bound_matches(text)]
+
+
+def _free_numbers(text):
+    """-> the numbers of the text that no bound states (a count, a speed, a zoom), as strings."""
+    text = str(text or "")
+    spans = [sp for _, _, sp in _bound_matches(text)]
+    return [m.group(0) for m in NUMBER_RE.finditer(text) if not any(a <= m.start() < b for a, b in spans)]
 
 
 def _controls(text):
@@ -1090,6 +1114,10 @@ def classify(old, new):
         for a, b in zip(o, n):
             if (k == "lower" and b < a) or (k == "upper" and b > a):
                 return "loosen", "a %s bound moved from %g to %g" % (k, a, b)
+    left = list(_free_numbers(new))
+    gone = [x for x in _free_numbers(old) if not (x in left and not left.remove(x))]
+    if gone:    # a number with no bound word: its direction is not read, so the guard reads the worst case
+        return "loosen", "a number was removed or changed (%s); with no bound word its direction is not read" % ", ".join(gone)
     oc, nc = _controls(old), _controls(new)
     dropped = [c for c in CONTROL_WORDS if nc[c] < oc[c]]
     if dropped:

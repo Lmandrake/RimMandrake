@@ -22,6 +22,12 @@ Tests: `src/RimMandrake/rimflow/selftest_job_result.py` (unit promises), `src/Ri
 - `whole_jobs.record_end` and `detached_helper.write_end_record` read the job's result with `job_result` and append the
   parsed fields to the hand-off record's `evidence` (`result_fields: <json>`). Neither end step ever refuses a hand-off
   record for missing or malformed template fields.
+- `job_result.end_reading` is the launcher's check of the result form at the joint: `detached_helper.finish` and
+  `whole_jobs.record_end` run the same `check_text` on the result file (else the run's last message) and write one
+  line, `RESULT FORM: OK (<where>)`, `RESULT FORM: <n> faults (<where>): <fault heads>; repair: <command>` or
+  `RESULT FORM: NOT READ: <plain cause>`, on the run record (`result_form`), the finish steps and the run's end line in
+  the Conductor log (`D:\ClaudeWork\rimmandrake\conductor\log.md`, written when the end reaches the Conductor). `end_reading` refuses nothing and runs no `LANDED` fetch. The footers tell each run that this check runs at its end
+  (`design/RimMandrake/pipeline_joint_checks_census_2026-12-15.md`).
 
 ## Switch
 
@@ -49,6 +55,12 @@ spend limit or size limit is added here.
 - **end_step_never_refuses_on_template.** Both `whole_jobs.record_end` and `detached_helper.write_end_record` write the
   hand-off record with the parsed `result_fields` in `evidence` even when the result is plain prose, malformed or
   missing, and route to the same receiver as before.
+- **end_step_checks_the_result_form.** At a run's end the launcher reads the result form with `end_reading`: a
+  complete result reads `RESULT FORM: OK`, a planted coined `STATUS` reads one fault with the repair command, a run with
+  no template line anywhere reads `RESULT FORM: NOT READ`, never OK, and a broken check reads NOT READ and never raises.
+  The detached finish puts the line on the record, the steps and the Conductor line, and still writes the end record
+  (`selftest_job_result.py::t_end_step_checks_the_result_form`,
+  `selftest_detached_end_record.py::t_the_end_step_checks_the_result_form_and_says_it`).
 - **repeated_key_reads_as_a_list.** A template key that appears on multiple lines (such as `UNIT`, `CHANGED`,
   `IF IT BREAKS`, `NEXT`) reads as a list of strings in order of appearance, while a key appearing once reads as a
   string.

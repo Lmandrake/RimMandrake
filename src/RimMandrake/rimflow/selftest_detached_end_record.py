@@ -248,6 +248,23 @@ def t_a_run_end_is_written_once():
     check(events == ["record"], "once: exactly one end record and no repeat (%r)" % events)
 
 
+
+def t_the_end_step_checks_the_result_form_and_says_it():
+    """job_result_boundary.md end_step_checks_the_result_form: the launcher runs the template check at the joint. A run
+    whose last message breaks the template has a RESULT FORM fault line on its record, its steps and the Conductor line;
+    a run with no template line reads NOT READ; the end is never refused."""
+    r, log, wakes, unit, steps = end("formfault", state="done", direct=True,
+                                     report="RESULT: RIMMANDRAKE_X\nSTATUS: FINISHED\nSUMMARY: The page lists the modules.")
+    form = DH.read_record(unit).get("result_form") or ""
+    check(form.startswith("RESULT FORM: ") and "fault" in form and "MALFORMED STATUS" in form,
+          "form fault: the record carries the fault line (%r)" % form)
+    check(form in (steps or []) and form in log, "form fault: the steps and the Conductor line carry it (%r)" % log[-300:])
+    check(r is not None, "form fault: the end record is still written (%s)" % r)
+    _, _, _, unit2, _ = end("formnone", state="done", direct=True, report="Fixed it. PUBLISHED abc.")
+    form2 = DH.read_record(unit2).get("result_form") or ""
+    check(form2.startswith("RESULT FORM: NOT READ: "), "no template: NOT READ, never OK (%r)" % form2)
+
+
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("t_") and callable(v)]
 
 

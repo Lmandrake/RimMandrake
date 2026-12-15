@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_criteria_fixer.py",
+  "seconds": 5,
+  "inputs": [
+    "src/RimMandrake/rimflow/refusal_contract.py",
+    "src/RimMandrake/rimflow/roles/criteria_fixer.md"
+  ],
+  "_why": "the criteria fixer guard (refusal_contract.diffguard) classes a loosen it was not told of; it had no door row"
+}

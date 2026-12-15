@@ -528,6 +528,29 @@ def t_failed_fetch_reads_could_not_look():
         check(rc == 0, f"`LANDED: none` reads no origin and stays green: rc={rc} {out!r}")
 
 
+def t_end_step_checks_the_result_form():
+    """end_step_checks_the_result_form: the launcher's end step runs the same check_text the job is told to run, and
+    says the reading in one line that refuses nothing (a planted fault reads red, a complete result reads OK)."""
+    import job_result as JR
+    good_text = "\n".join(BASE_LINES) + "\n"
+    ok = JR.end_reading(result_text=good_text)
+    check(ok.startswith("RESULT FORM: OK ("), f"a complete result reads OK at the end step ({ok})")
+    bad = JR.end_reading(result_text=good_text.replace("STATUS: DONE", "STATUS: FINISHED"))
+    check(bad.startswith("RESULT FORM: 1 fault (") and "MALFORMED STATUS" in bad and "job_result.py check" in bad,
+          f"a planted coined STATUS reads one fault with its repair command ({bad})")
+    with tempfile.TemporaryDirectory(prefix="unit_job_result_endform_") as tmp:
+        f = Path(tmp) / "RESULT.md"
+        f.write_text(good_text.replace("NEXT: none\n", ""), encoding="utf-8")
+        got = JR.end_reading(result_path=str(f), result_text=good_text)
+        check("MISSING NEXT" in got and str(f) in got,
+              f"the result file is read before the last message, and its path is named ({got})")
+    none = JR.end_reading(result_text="I fixed it.")
+    check(none.startswith("RESULT FORM: NOT READ: "), f"no template line anywhere reads NOT READ, never OK ({none})")
+    with patch.object(JR, "check_text", side_effect=RuntimeError("boom")):
+        broke = JR.end_reading(result_text=good_text)
+    check(broke.startswith("RESULT FORM: NOT READ: the check broke"), f"a broken check reads NOT READ, never raises ({broke})")
+
+
 def main():
     for fn in (
         t_check_names_every_missing_key,
@@ -536,6 +559,7 @@ def main():
         t_read_never_raises_on_bad_input,
         t_read_marks_absent_field_could_not_look,
         t_end_step_never_refuses_on_template,
+        t_end_step_checks_the_result_form,
         t_repeated_key_reads_as_a_list,
         t_check_rejects_coined_fixed_list_values,
         t_check_runs_guiding_prose_on_free_text,

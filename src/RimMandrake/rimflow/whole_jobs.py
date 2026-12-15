@@ -568,9 +568,13 @@ def record_end(iid, rec, result, end, now, path=None, check=None):
     result_fields = JR.read_for_end(result_path=(result or {}).get("result_path"),
                                     job_dir=rec.get("job") if isinstance(rec, dict) else None)
     evidence = f"{evidence}; {JR.format_evidence(result_fields)}"
-    handoff = {"evidence": evidence, "about": f"run:{unit}", "ticket": iid, "result_fields": result_fields}
+    # the launcher's check of the result form at the joint (job_result.end_reading): one line, refuses nothing
+    result_form = JR.end_reading(result_path=(result or {}).get("result_path"),
+                                 job_dir=rec.get("job") if isinstance(rec, dict) else None)
+    handoff = {"evidence": evidence, "about": f"run:{unit}", "ticket": iid, "result_fields": result_fields,
+               "result_form": result_form}
     text = (f"NEEDS CONDUCTOR {tag} {iid} on {host}: {status}. "
-            f"Result on {host}: {LD._one(location, 300)}.{copy_note}")
+            f"Result on {host}: {LD._one(location, 300)}.{copy_note} {result_form}.")
     job_rec = rec if isinstance(rec, dict) else {}
     ticket_state_for_journal = None
     with open(path, "a+", encoding="utf-8") as log:
@@ -707,7 +711,8 @@ def job_prompt(packet, desktop=False):
               "`{job}/RESULT.md` (and copy it into `{job}/DONE.md` for Gemini) and as your final message. Before you "
               "end, check it with `python3 src/RimMandrake/rimflow/job_result.py check {job}/RESULT.md` "
               "(and `python3 src/RimMandrake/rimflow/job_result.py check {job}/DONE.md` for Gemini) and repair "
-              "any missing, malformed, or binding-language fault.\n")
+              "any missing, malformed, or binding-language fault. When the job ends, the launcher runs the same "
+              "check on that file and writes its `RESULT FORM:` line on the Conductor's line.\n")
     if desktop:
         prompt += ("\nFollow the Work Desktop worker's rules. The worker writes the job's progress and DONE.md "
                    "into its inbox folder. Leave ledger writes and closure to Archmagi.\n")
