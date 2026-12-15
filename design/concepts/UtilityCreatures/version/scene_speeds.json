@@ -1,0 +1,415 @@
+{
+ "at": 1797309120.5403929,
+ "fast": "Ultrafast",
+ "game": "ArchSmall",
+ "mod": "UtilityCreatures",
+ "n": 5,
+ "scenes": {
+  "command_yard": {
+   "claims": {
+    "command_yard.clear_trees": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "command_yard.dig_pit": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "command_yard.given_up": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "command_yard.inv_cutter_ordered_cut": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "command_yard.inv_digger_ordered_pit": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "command_yard.inv_drag_command_one_area": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "command_yard.inv_exceptional_at_task": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "command_yard.inv_interrupted_dropped": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "command_yard.inv_refuse_at_click": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "command_yard.inv_training_directs": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "command_yard.inv_two_new_species": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "command_yard.refused_at_drag": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "command_yard.trained_command": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    },
+    "command_yard.two_beasts": {
+     "fast": [
+      "PASS"
+     ],
+     "slow": [
+      "PASS"
+     ],
+     "verdict": "AGREE",
+     "why": "every run of both speeds read PASS"
+    }
+   },
+   "key": "55177d350512cdc314f75c89d3ba66a472f85ed03d51b9a6b99886cc02dc02ed",
+   "runs": [
+    {
+     "claims": {
+      "command_yard.clear_trees": "PASS",
+      "command_yard.dig_pit": "PASS",
+      "command_yard.given_up": "PASS",
+      "command_yard.inv_cutter_ordered_cut": "PASS",
+      "command_yard.inv_digger_ordered_pit": "PASS",
+      "command_yard.inv_drag_command_one_area": "PASS",
+      "command_yard.inv_exceptional_at_task": "PASS",
+      "command_yard.inv_interrupted_dropped": "PASS",
+      "command_yard.inv_refuse_at_click": "PASS",
+      "command_yard.inv_training_directs": "PASS",
+      "command_yard.inv_two_new_species": "PASS",
+      "command_yard.refused_at_drag": "PASS",
+      "command_yard.trained_command": "PASS",
+      "command_yard.two_beasts": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 1269.0,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 36566,
+     "wall_s": 1296.8
+    },
+    {
+     "claims": {
+      "command_yard.clear_trees": "PASS",
+      "command_yard.dig_pit": "PASS",
+      "command_yard.given_up": "PASS",
+      "command_yard.inv_cutter_ordered_cut": "PASS",
+      "command_yard.inv_digger_ordered_pit": "PASS",
+      "command_yard.inv_drag_command_one_area": "PASS",
+      "command_yard.inv_exceptional_at_task": "PASS",
+      "command_yard.inv_interrupted_dropped": "PASS",
+      "command_yard.inv_refuse_at_click": "PASS",
+      "command_yard.inv_training_directs": "PASS",
+      "command_yard.inv_two_new_species": "PASS",
+      "command_yard.refused_at_drag": "PASS",
+      "command_yard.trained_command": "PASS",
+      "command_yard.two_beasts": "PASS"
+     },
+     "rc": 0,
+     "run": 1,
+     "scene_wall_s": 987.2,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 36841,
+     "wall_s": 1017.1
+    },
+    {
+     "claims": {
+      "command_yard.clear_trees": "PASS",
+      "command_yard.dig_pit": "PASS",
+      "command_yard.given_up": "PASS",
+      "command_yard.inv_cutter_ordered_cut": "PASS",
+      "command_yard.inv_digger_ordered_pit": "PASS",
+      "command_yard.inv_drag_command_one_area": "PASS",
+      "command_yard.inv_exceptional_at_task": "PASS",
+      "command_yard.inv_interrupted_dropped": "PASS",
+      "command_yard.inv_refuse_at_click": "PASS",
+      "command_yard.inv_training_directs": "PASS",
+      "command_yard.inv_two_new_species": "PASS",
+      "command_yard.refused_at_drag": "PASS",
+      "command_yard.trained_command": "PASS",
+      "command_yard.two_beasts": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 1342.5,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 36721,
+     "wall_s": 1371.3
+    },
+    {
+     "claims": {
+      "command_yard.clear_trees": "PASS",
+      "command_yard.dig_pit": "PASS",
+      "command_yard.given_up": "PASS",
+      "command_yard.inv_cutter_ordered_cut": "PASS",
+      "command_yard.inv_digger_ordered_pit": "PASS",
+      "command_yard.inv_drag_command_one_area": "PASS",
+      "command_yard.inv_exceptional_at_task": "PASS",
+      "command_yard.inv_interrupted_dropped": "PASS",
+      "command_yard.inv_refuse_at_click": "PASS",
+      "command_yard.inv_training_directs": "PASS",
+      "command_yard.inv_two_new_species": "PASS",
+      "command_yard.refused_at_drag": "PASS",
+      "command_yard.trained_command": "PASS",
+      "command_yard.two_beasts": "PASS"
+     },
+     "rc": 0,
+     "run": 2,
+     "scene_wall_s": 815.5,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 36406,
+     "wall_s": 873.0
+    },
+    {
+     "claims": {
+      "command_yard.clear_trees": "PASS",
+      "command_yard.dig_pit": "PASS",
+      "command_yard.given_up": "PASS",
+      "command_yard.inv_cutter_ordered_cut": "PASS",
+      "command_yard.inv_digger_ordered_pit": "PASS",
+      "command_yard.inv_drag_command_one_area": "PASS",
+      "command_yard.inv_exceptional_at_task": "PASS",
+      "command_yard.inv_interrupted_dropped": "PASS",
+      "command_yard.inv_refuse_at_click": "PASS",
+      "command_yard.inv_training_directs": "PASS",
+      "command_yard.inv_two_new_species": "PASS",
+      "command_yard.refused_at_drag": "PASS",
+      "command_yard.trained_command": "PASS",
+      "command_yard.two_beasts": "PASS"
+     },
+     "rc": 0,
+     "run": 3,
+     "scene_wall_s": 1281.1,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 36481,
+     "wall_s": 1310.6
+    },
+    {
+     "claims": {
+      "command_yard.clear_trees": "PASS",
+      "command_yard.dig_pit": "PASS",
+      "command_yard.given_up": "PASS",
+      "command_yard.inv_cutter_ordered_cut": "PASS",
+      "command_yard.inv_digger_ordered_pit": "PASS",
+      "command_yard.inv_drag_command_one_area": "PASS",
+      "command_yard.inv_exceptional_at_task": "PASS",
+      "command_yard.inv_interrupted_dropped": "PASS",
+      "command_yard.inv_refuse_at_click": "PASS",
+      "command_yard.inv_training_directs": "PASS",
+      "command_yard.inv_two_new_species": "PASS",
+      "command_yard.refused_at_drag": "PASS",
+      "command_yard.trained_command": "PASS",
+      "command_yard.two_beasts": "PASS"
+     },
+     "rc": 0,
+     "run": 3,
+     "scene_wall_s": 775.6,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 36676,
+     "wall_s": 804.5
+    },
+    {
+     "claims": {
+      "command_yard.clear_trees": "PASS",
+      "command_yard.dig_pit": "PASS",
+      "command_yard.given_up": "PASS",
+      "command_yard.inv_cutter_ordered_cut": "PASS",
+      "command_yard.inv_digger_ordered_pit": "PASS",
+      "command_yard.inv_drag_command_one_area": "PASS",
+      "command_yard.inv_exceptional_at_task": "PASS",
+      "command_yard.inv_interrupted_dropped": "PASS",
+      "command_yard.inv_refuse_at_click": "PASS",
+      "command_yard.inv_training_directs": "PASS",
+      "command_yard.inv_two_new_species": "PASS",
+      "command_yard.refused_at_drag": "PASS",
+      "command_yard.trained_command": "PASS",
+      "command_yard.two_beasts": "PASS"
+     },
+     "rc": 0,
+     "run": 4,
+     "scene_wall_s": 1265.9,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 36536,
+     "wall_s": 1297.5
+    },
+    {
+     "claims": {
+      "command_yard.clear_trees": "PASS",
+      "command_yard.dig_pit": "PASS",
+      "command_yard.given_up": "PASS",
+      "command_yard.inv_cutter_ordered_cut": "PASS",
+      "command_yard.inv_digger_ordered_pit": "PASS",
+      "command_yard.inv_drag_command_one_area": "PASS",
+      "command_yard.inv_exceptional_at_task": "PASS",
+      "command_yard.inv_interrupted_dropped": "PASS",
+      "command_yard.inv_refuse_at_click": "PASS",
+      "command_yard.inv_training_directs": "PASS",
+      "command_yard.inv_two_new_species": "PASS",
+      "command_yard.refused_at_drag": "PASS",
+      "command_yard.trained_command": "PASS",
+      "command_yard.two_beasts": "PASS"
+     },
+     "rc": 0,
+     "run": 4,
+     "scene_wall_s": 683.4,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 37761,
+     "wall_s": 714.2
+    },
+    {
+     "claims": {
+      "command_yard.clear_trees": "PASS",
+      "command_yard.dig_pit": "PASS",
+      "command_yard.given_up": "PASS",
+      "command_yard.inv_cutter_ordered_cut": "PASS",
+      "command_yard.inv_digger_ordered_pit": "PASS",
+      "command_yard.inv_drag_command_one_area": "PASS",
+      "command_yard.inv_exceptional_at_task": "PASS",
+      "command_yard.inv_interrupted_dropped": "PASS",
+      "command_yard.inv_refuse_at_click": "PASS",
+      "command_yard.inv_training_directs": "PASS",
+      "command_yard.inv_two_new_species": "PASS",
+      "command_yard.refused_at_drag": "PASS",
+      "command_yard.trained_command": "PASS",
+      "command_yard.two_beasts": "PASS"
+     },
+     "rc": 0,
+     "run": 5,
+     "scene_wall_s": 1707.6,
+     "speed": "Normal",
+     "state": "COMPLETE",
+     "ticks": 36596,
+     "wall_s": 1737.7
+    },
+    {
+     "claims": {
+      "command_yard.clear_trees": "PASS",
+      "command_yard.dig_pit": "PASS",
+      "command_yard.given_up": "PASS",
+      "command_yard.inv_cutter_ordered_cut": "PASS",
+      "command_yard.inv_digger_ordered_pit": "PASS",
+      "command_yard.inv_drag_command_one_area": "PASS",
+      "command_yard.inv_exceptional_at_task": "PASS",
+      "command_yard.inv_interrupted_dropped": "PASS",
+      "command_yard.inv_refuse_at_click": "PASS",
+      "command_yard.inv_training_directs": "PASS",
+      "command_yard.inv_two_new_species": "PASS",
+      "command_yard.refused_at_drag": "PASS",
+      "command_yard.trained_command": "PASS",
+      "command_yard.two_beasts": "PASS"
+     },
+     "rc": 0,
+     "run": 5,
+     "scene_wall_s": 1233.3,
+     "speed": "Ultrafast",
+     "state": "COMPLETE",
+     "ticks": 37081,
+     "wall_s": 1264.6
+    }
+   ],
+   "seconds": {
+    "fast": 873.0,
+    "saved_per_visit": 437.6,
+    "slow": 1310.6
+   },
+   "speed": "Ultrafast",
+   "verdict": "AGREE",
+   "why": "all 14 claims read the same at both speeds in all 10 runs"
+  }
+ },
+ "schema": 1
+}
