@@ -1,0 +1,2 @@
+A fresh judge's packet for a live check holds every picture the scene takes for the bar (the late one too) and the offline record of any clause the scene leaves to an offline case; without them the judge refuses a check that works. Ignition 2026-12-15: fire_start_mark was refused on S1 alone (the marks show only on S2, the burned-out picture), and black was refused for a worker clause decided offline (black/smoke_retreat_never_ends_on_unsafe_black, 10/10 PASS). Both read PASS once the packet held them.
+home: src/RimMandrake/rimflow/roles/builder.md

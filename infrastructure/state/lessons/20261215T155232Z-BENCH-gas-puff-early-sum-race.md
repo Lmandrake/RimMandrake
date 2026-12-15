@@ -1,0 +1,2 @@
+A gas puff's grid sum at +60 ticks is a race that varies by run (Ignition sc_fan sealed BlindSmoke: 3.83, 1.33 and 0.47 at +60 on one build, about 2.5 at +600 every time), so a decay row that compares a late read with +60 fails a gas that decays. Read decay from the larger of the early reads (the peak). The old row read FAIL 5 of 5 runs, the peak row PASS 5 of 5 on the same observations.
+home: skills/live-debugging-proof-harness

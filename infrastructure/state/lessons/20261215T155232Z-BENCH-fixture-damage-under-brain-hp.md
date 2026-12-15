@@ -1,0 +1,2 @@
+A dev fixture that must hurt a pawn and leave it alive deals less damage than the smallest vital part's hit points: a vanilla Brain has 10 HP (Data/Core/Defs/Bodies/BodyParts_General.xml; Eye 10, Heart 15, Neck/Head 25). Ignition's RM_IgnitionFixture_VanillaBomb dealt 12 and killed its colonist in 1 of 10 runs (UNMEASURED: every hediff read 'gone (dead)'); 6 keeps every soot reading.
+home: skills/rimworld-modding
