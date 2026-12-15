@@ -552,9 +552,10 @@ def shared_wrong_sun_offset_fails():
 
 def wrong_canopy_species_fails():
     class Grove:
-        def __init__(self, cause):
+        def __init__(self, cause, leafless=False):
             self.cause = cause
             self.planted = False
+            self.leafless = leafless
 
         def call(self, tool, **kw):
             if tool == "jawa/get_defs":
@@ -567,6 +568,8 @@ def wrong_canopy_species_fails():
                 return {"success": True, "planted": int(self.planted)}
             if tool == "jawa/safe_advance":
                 return {"executed": kw["ticks"]}
+            if tool == "jawa/thing_read":
+                return {"success": True, "rows": [{"values": {"LeaflessNow": str(self.leafless)}}] if self.planted else []}
             if tool == "jawa/shadegrid_read":
                 cells = []
                 for coord in filter(None, kw["cells"].split(";")):
@@ -577,9 +580,12 @@ def wrong_canopy_species_fails():
                 return {"present": True, "shadeGrid": {"isDirectional": False, "shadowDirX": 0}, "cells": cells}
             raise AssertionError(tool)
 
-    for cause, expected in (("snagroot tree canopy", 0), ("oak canopy", 1)):
+    # a tree the game made leafless gives the claim no crown in leaf: COULD NOT LOOK (2), never a FAIL of the mod (the
+    # 2026-12-14 ArchBig FAIL read canopy 0.3, the leafless factor, in every disc cell)
+    for cause, leafless, expected in (("snagroot tree canopy", False, 0), ("oak canopy", False, 1),
+                                      ("snagroot tree canopy", True, 2)):
         output = io.StringIO()
-        with patch("northstar_driver.session.FastSession", return_value=contextlib.nullcontext(Grove(cause))), patch.object(
+        with patch("northstar_driver.session.FastSession", return_value=contextlib.nullcontext(Grove(cause, leafless))), patch.object(
             sys, "argv", ["live_tree_crowns.py", "--cell", "60,60"]
         ), contextlib.redirect_stdout(output):
             rc = C.main()
@@ -1400,6 +1406,9 @@ def a_scene_run_by_its_entry_point_loads_its_standing_map():
             if tool == 'rimworld/load_game_ready':
                 s.tile, s.biome, s.weather = s.saves[kw['saveName']]; s.loads.append(kw['saveName'])
                 s.walls.clear(); s.roof.clear(); return {'success': True}
+            if tool == 'rimworld/get_game_info':     # the loaded game plays only after a MapInitializing read
+                s.reads = getattr(s, 'reads', 0) + 1
+                return {'success': True, 'state': {'programState': 'Playing' if s.reads % 2 == 0 else 'MapInitializing'}}
             if tool == 'jawa/world_tile_map_generate':
                 s.gen += 1
             return Fake.call(s, tool, **kw)

@@ -562,9 +562,18 @@ def map_at(s, band, biome, hilliness="Flat", avoid=(), max_air=None, min_air=Non
         name = have[-1]
         r = call(s, "rimworld/load_game_ready", saveName=name, timeoutMs=280000, readiness="mapData", pauseIfNeeded=True)
         need(r.get("success"), "the standing map %s did not load: %s" % (name, json.dumps(r)[:200]))
+        # load_game_ready(mapData) answers while the game is still MapInitializing, its saved map not yet current
+        # (map_info read tile -1, and a clock advance was refused: Steve2 2026-12-14)
+        want, mi, state = name[len(stem):], {}, None
+        for _ in range(240):
+            state = (call(s, "rimworld/get_game_info").get("state") or {}).get("programState")
+            mi = call(s, "jawa/map_info") if state == "Playing" else {}
+            if str(mi.get("tile")) == want:
+                break
+            time.sleep(0.25)    # wait-for: the loaded game to play with its saved map current (a poll, ended by both)
+        need(str(mi.get("tile")) == want, "the standing map %s loaded with tile %s current (program %s)" % (
+            name, mi.get("tile"), state))
         name_settlements(s)
-        mi = call(s, "jawa/map_info")
-        need(str(mi.get("tile")) == name[len(stem):], "the standing map %s loaded with tile %s current" % (name, mi.get("tile")))
         print("STANDING MAP loaded %s" % name, flush=True)
         return mi
     mi = fresh_map_at(s, band, biome, hilliness, avoid, max_air, min_air, hottest)
@@ -2964,6 +2973,25 @@ else:
     suite = None
 
 
+def count_ticks(s):
+    """Counts the ticks the scene ran (each jawa/safe_advance's `executed`) on the session: -> the tally dict, read by
+    main after each scene for its TICKS line (the walk's telemetry split: ticks advanced beside the wall time)."""
+    tally = {"ticks": 0, "advances": 0, "t0": time.time()}
+    inner = s.call
+
+    def counted(tool, *a, **kw):
+        r = inner(tool, *a, **kw)
+        if tool == "jawa/safe_advance" and isinstance(r, dict):
+            try:
+                tally["ticks"] += int(r.get("executed") or 0)
+                tally["advances"] += 1
+            except (TypeError, ValueError):
+                pass
+        return r
+    s.call = counted
+    return tally
+
+
 def main(argv=None):
     names = list(sys.argv[1:] if argv is None else argv)
     if suite is None:
@@ -2980,6 +3008,7 @@ def main(argv=None):
     from northstar_driver.session import FastSession
     rc, failed = 0, False
     with FastSession(strict=False, focus=False) as s:
+        tally = count_ticks(s)
         STANDING["on"] = os.environ.get("DIRECTSUN_FRESH_MAPS") != "1"   # 1: the old fresh random map, for a comparison
         for n in names:
             STANDING.update(scene=None, n=0)
@@ -2993,7 +3022,10 @@ def main(argv=None):
                 continue
             t = TestContext(s)
             base = log_base(s) if hasattr(A, "log_seq") else None
+            tally.update(ticks=0, advances=0, t0=time.time())
             chains[n](t)
+            print("TICKS %s: %d ticks in %d clock advances, %.0f s wall" % (n, tally["ticks"], tally["advances"],
+                                                                            time.time() - tally["t0"]), flush=True)
             for c in t.components:
                 print("%s %s %s" % (c.verdict, n + "/" + c.name, str(c.detail or "")[:300]), flush=True)
             if base is not None:

@@ -55,6 +55,17 @@ def read(s, cells):
     return r, {(c["x"], c["z"]): c for c in r.get("cells") or []}
 
 
+def leaf_state(s, tree, cx, cz):
+    """-> the planted tree's leaf state, read from the game (jawa/thing_read: LeaflessNow, madeLeaflessTick,
+    AmbientTemperature), or None when no row came back (an older companion, or no tree on the cell)."""
+    r = s.call("jawa/thing_read", members="LeaflessNow,madeLeaflessTick,AmbientTemperature", defName=tree,
+               rect="%d,%d,1,1" % (cx, cz)) or {}
+    rows = r.get("rows") or []
+    if not rows:
+        return None
+    return dict(rows[0].get("values") or {}, ticksGame=r.get("ticksGame"))
+
+
 def _cnl(say, why):
     say("COULD NOT LOOK: " + why)
     return {"verdict": "COULD NOT LOOK", "why": why, "fails": []}
@@ -97,6 +108,16 @@ def crowns(s, cells, tree="Plant_TreeSnagroot", drawn=3.0, rf=0.8, hf=0.5, keep_
         return _cnl(say, "no tried cell took the tree in an unshaded square (%s)" % cells)
     cx, cz = site
     s.call("jawa/safe_advance", action="start", ticks=RECOMPUTE_WAIT)
+    leaf = leaf_state(s, tree, cx, cz)
+    say("tree leaf state: %s" % (leaf or "UNREAD (jawa/thing_read gave no row)"), flush=True)
+    if leaf and leaf.get("LeaflessNow") == "True":
+        # The claim is about a crown in leaf ("a leafless one a thin shadow" is another bar's reading): a tree the game
+        # made leafless (vanilla Plant.MakeLeafless: cold, poison, fire) gives the claim no opportunity. The 2026-12-14
+        # FAIL on ArchBig read canopy 0.3 = RM_SunHeatMath.LeaflessFactor x 1 in every disc cell; it did not come again
+        # in 11 runs on Steve2 (6 on the standing map, 5 fresh), so its cause is read here whenever it comes.
+        return _cnl(say, "the planted %s is leafless (madeLeaflessTick %s, ambient %s C, tick %s): no crown in leaf "
+                         "to read" % (tree, leaf.get("madeLeaflessTick"), leaf.get("AmbientTemperature"),
+                                      leaf.get("ticksGame")))
     g, _ = read(s, [])
     sg = g.get("shadeGrid") or {}
     if sg.get("shadowDirX") is None:
