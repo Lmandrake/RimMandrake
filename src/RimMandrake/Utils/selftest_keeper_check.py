@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """keeper_check: does a keeper or standing save hold its scene? Offline, against planted save files and a fake game.
 Page: design/specs/2026-12-14-keeper-check/boundary.md."""
+import io
 import json
+import runpy
 import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -202,6 +205,32 @@ class KeeperCheck(unittest.TestCase):
             with self.assertRaises(K.ContractFault):
                 K.check_contract(bad)
 
+    def test_around_cast_pad_must_be_whole_nonnegative_cells(self):
+        K.check_contract(dict(CONTRACT, rect='around_cast', pad=0))
+        for pad in ('wide', -1, 1.5, True):
+            with self.subTest(pad=pad), self.assertRaises(K.ContractFault):
+                K.check_contract(dict(CONTRACT, rect='around_cast', pad=pad))
+
+    def test_unread_folder_sets_exit_even_when_a_keeper_holds(self):
+        import game_lock
+        import sitting_step
+        name = 'SITTING_Fake_1_yard_lamp'
+        path = self.put(name, save([GREEN_ROOM, a_map(1, 120, (50, 50), SCENE_MAP)]))
+        driver = Mock()
+        driver.claim.return_value = (True, '')
+        driver.saves_dir.return_value = self.dir
+        driver.call.return_value = {'packageIds': ['ludeon.rimworld']}
+        for mode in (['--remote'], ['--live', '--game', 'Fake1']):
+            with self.subTest(mode=mode), patch.object(K, 'keepers', return_value=(
+                    [(name, 'Fake1', path)], ['remote listing failed'])), patch.object(
+                    K, 'read_contracts', return_value={'scenes': {'lamp': CONTRACT}}), patch.object(
+                    sitting_step, 'RealDriver', return_value=driver), patch.object(game_lock, 'release'), patch.object(
+                    K, 'read_live', return_value=K.read_save(path)), patch('sys.stdout', new_callable=io.StringIO) as out:
+                status = K.main(['check', 'Fake'] + mode)
+                self.assertIn('HOLDS 1', out.getvalue())
+                self.assertEqual(status, 2)
+                self.assertIn('remote listing failed', out.getvalue())
+
     def test_contract_of_a_save_takes_the_longest_scene_key_it_ends_with(self):
         doc = {'schema': 1, 'scenes': {'lamp': {'rect': [1, 1, 1, 1]}, 'yard_lamp': {'rect': [2, 2, 2, 2]}}}
         self.assertEqual(K.contract_of(doc, 'SITTING_Fake_1_yard_lamp')[0], 'yard_lamp')
@@ -219,6 +248,13 @@ class KeeperCheck(unittest.TestCase):
         self.assertFalse(os.path.exists(bad))
         self.assertTrue(os.path.basename(v['path']).startswith('REFUSED_EMPTY_SITTING_Fake_2'), v['path'])
         self.assertTrue(os.path.exists(v['path']))
+        bugs = pawn('Megascarab', INSECT, 90, 90, 'M1')
+        dirty = Path(self.put('SITTING_Fake_3_yard_lamp', save([GREEN_ROOM, a_map(1, 120, (50, 50), SCENE_MAP + bugs)])))
+        refused = dirty.with_name('REFUSED_DIRTY_' + dirty.name)
+        v = K.name_or_refuse(dirty, CONTRACT, 'lamp')
+        self.assertEqual((v['answer'], v['path']), (K.DIRTY, str(refused)))
+        self.assertFalse(dirty.exists())
+        self.assertTrue(refused.is_file())
 
     def test_name_or_refuse_names_an_undeclared_scene_and_says_so(self):
         p = self.put('SITTING_Fake_3_yard_lamp', save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)]))
@@ -276,7 +312,36 @@ class KeeperCheck(unittest.TestCase):
         self.assertEqual(v['answer'], K.COULD_NOT_LOOK)
 
     # ------------------------------------------------------------------------------------- the live reading
-    def test_live_reading_is_judged_by_the_same_decider(self):
+    def test_observer_guards_successful_save_even_if_post_save_clock_fails(self):
+        observer = K.ROOT / 'design/RimMandrake/scene_sitting_tools/ls_observer.py'
+        live = Mock()
+        live._SingleMapDriver = Mock()
+        modules = {'range_live': live, 'range_saves': Mock(), 'shotsettle': Mock(), 'rimbridge_client': Mock()}
+        modules['range_saves'].game_saves_dir.return_value = self.dir
+        modules['shotsettle'].settled_shot.return_value = {}
+        saved = []
+
+        def look(tool, **kw):
+            if tool == 'rimworld/save_game':
+                bugs = pawn('Megascarab', INSECT, 90, 90, 'M1')
+                saved.append(Path(self.put(kw['saveName'], save([GREEN_ROOM, a_map(1, 120, (50, 50), SCENE_MAP + bugs)]))))
+                return {'success': True}
+            if tool == 'jawa/time_clock' and saved:
+                raise RuntimeError('clock failed after save')
+            return {}
+
+        driver = Mock(bays={})
+        driver.s._look = look
+        with patch.dict(sys.modules, modules), patch.object(sys, 'argv', [str(observer), self.dir]), \
+                patch.object(sys, 'path', sys.path[:]), patch.object(sys, 'exit'), patch('sys.stdout', io.StringIO()), \
+                patch.object(K, 'contract_for', return_value=('lamp', CONTRACT)):
+            runpy.run_path(str(observer))['snapshot'](driver, {'name': 'lamp'}, 1)
+        record = json.loads((Path(self.dir) / 'observer_leaningscrub.jsonl').read_text().splitlines()[-1])
+        self.assertIn('clock failed after save', record['fault'])
+        self.assertFalse(saved[0].exists())
+        self.assertTrue(saved[0].with_name('REFUSED_DIRTY_' + saved[0].name).is_file())
+
+    def live_driver(self):
         class Drv(object):
             def __init__(self):
                 self.calls = []
@@ -295,21 +360,31 @@ class KeeperCheck(unittest.TestCase):
                     'jawa/site_census': {'success': True, 'ticksGame': 5, 'storyteller': False, 'queued': 0,
                                          'maps': [{'id': 1, 'hostiles': []}]},
                 }.get(tool, {'success': True})
-        drv = Drv()
+        return Drv()
+
+    def test_live_reading_is_judged_by_the_same_decider(self):
+        drv = self.live_driver()
         v = K.decide(K.read_live(drv, 'SITTING_Fake_1_yard_lamp', CONTRACT), CONTRACT, 'lamp')
         self.assertEqual(v['answer'], K.HOLDS, v)
         self.assertNotIn('rimworld/step_game_ticks', drv.calls)        # a check never runs the clock
         self.assertNotIn('jawa/safe_advance', drv.calls)
 
     def test_live_reading_with_an_unread_census_could_not_look(self):
-        class Drv(object):
-            def call(self, tool, **kw):
-                if tool in ('jawa/site_census', 'jawa/quiet_site'):
-                    raise K.CallError('no such tool')
-                return {'rimworld/load_game_ready': {'success': True},
-                        'jawa/map_info': {'mapId': 1, 'sizeX': 120, 'sizeZ': 120}}.get(tool, {})
-        v = K.decide(K.read_live(Drv(), 'S', CONTRACT), CONTRACT, 'lamp')
+        drv = self.live_driver()
+        call = drv.call
+
+        def unread(tool, **kw):
+            if tool in ('jawa/site_census', 'jawa/quiet_site'):
+                drv.calls.append(tool)
+                raise K.CallError('no such tool')
+            return call(tool, **kw)
+
+        drv.call = unread
+        v = K.decide(K.read_live(drv, 'S', CONTRACT), CONTRACT, 'lamp')
+        self.assertIn('jawa/site_census', drv.calls)
         self.assertEqual(v['answer'], K.COULD_NOT_LOOK, v)
+        self.assertTrue(v['quiet']['unread'])
+        self.assertIn('quiet reading', v['why'])
 
     def test_line_has_one_line_per_save(self):
         v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)]))

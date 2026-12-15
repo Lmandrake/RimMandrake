@@ -114,6 +114,9 @@ def check_contract(c):
             isinstance(rect, list) and len(rect) == 4 and all(isinstance(v, int) for v in rect) and rect[2] > 0
             and rect[3] > 0):
         raise ContractFault('rect is [x, z, w, h] (w, h > 0) or "around_cast": %r' % (rect,))
+    pad = c.get('pad', PAD)
+    if type(pad) is not int or pad < 0:
+        raise ContractFault('pad must be a nonnegative whole number of cells: %r' % (pad,))
     bad = site_watch.check_declared(c.get('declared') or [])
     if bad:
         raise ContractFault('; '.join(bad))
@@ -559,11 +562,19 @@ def fetch_bytes(path):
     return r.stdout
 
 
-def check_offline(mod, saves, root=ROOT, remote=False, say=print):
-    doc = read_contracts(root, mod)
+def _discover(mod, remote, say, folder_errors):
+    """Keep folder failures separate from the per-save rows and counts."""
     found, blind = keepers(mod, remote)
     for b in blind:
         say('COULD NOT LOOK at a folder: %s' % b)
+    if folder_errors is not None:
+        folder_errors.extend(blind)
+    return found
+
+
+def check_offline(mod, saves, root=ROOT, remote=False, say=print, folder_errors=None):
+    doc = read_contracts(root, mod)
+    found = _discover(mod, remote, say, folder_errors)
     rows = []
     for save, where, path in found:
         if saves and save not in saves:
@@ -593,12 +604,12 @@ def lacking_mods(drv, save_path):
     return [m for m in want if sitting_step.norm_pid(m) not in have]
 
 
-def check_live(mod, saves, game, root=ROOT, say=print):
+def check_live(mod, saves, game, root=ROOT, say=print, folder_errors=None):
     """Load each named keeper on `game` (claimed through game_lock; the game must run the mod's small list) and read it."""
     import game_lock
     import sitting_step
     doc = read_contracts(root, mod)
-    found, _blind_dirs = keepers(mod, remote=True)
+    found = _discover(mod, True, say, folder_errors)
     if game == 'any':
         import game_names
         import game_wait
@@ -689,14 +700,15 @@ def main(argv=None):
             v = decide(read_save(a.rws), contract, key or stem)
             print(line(stem, v))
             return EXIT[v['answer']]
+        folder_errors = []
         if a.live:
             if not (a.game or a.any):
                 ap.error('--live names --game <Game> or --any')
-            rows = check_live(a.mod, set(a.save), 'any' if a.any else a.game)
+            rows = check_live(a.mod, set(a.save), 'any' if a.any else a.game, folder_errors=folder_errors)
             if rows is None:
                 return 3
         else:
-            rows = check_offline(a.mod, set(a.save), remote=a.remote)
+            rows = check_offline(a.mod, set(a.save), remote=a.remote, folder_errors=folder_errors)
     except ContractFault as e:
         print('REFUSED: %s' % e)
         return 3
@@ -707,7 +719,7 @@ def main(argv=None):
         Path(a.out).write_text(json.dumps(rows, indent=1, default=str) + '\n', encoding='utf-8')
     if a.json:
         print(json.dumps(rows, indent=1, default=str))
-    if not rows:
+    if folder_errors or not rows:
         return 2
     return max(EXIT[v['answer']] for v in rows)
 
