@@ -366,6 +366,46 @@ def record_path(mod):
     return R.record_dir(mod) / 'rehearsal.json'
 
 
+def probes_path(record):
+    return Path(record).with_name('probes.jsonl')
+
+
+def log_probe(record, scene, out):
+    """Append one `--scene` rehearsal (a probe of one scene on the game) to the probe log beside the main record."""
+    row = dict(scene=scene, at=out.get('at'), state=out.get('state'), faults=list(out.get('faults') or []),
+               game=out.get('game'))
+    with open(probes_path(record), 'a', encoding='utf-8') as f:
+        f.write(json.dumps(row, sort_keys=True) + '\n')
+
+
+def read_probes(record):
+    try:
+        with open(probes_path(record), encoding='utf-8') as f:
+            return [json.loads(line) for line in f if line.strip()]
+    except (OSError, ValueError):
+        return []
+
+
+def unprobed(last, probes):
+    """Rule 3 of fast diagnosis (design/specs/2026-12-15-scene-telemetry/boundary.md): a fix is proven on the game by a
+    probe of its scene before the next full pass. -> one line per scene of the last full record's fault list that has
+    no clean `--scene` probe since that record (empty: the full pass may run). Danger: a fix proven only by the next
+    full pass took 185 to 440 minutes on LeaningScrub (2026-12-13/14), against about 10 for a probe."""
+    at = (last or {}).get('at')
+    out = []
+    for scene in sorted({row.get('scene') for row in (last or {}).get('fault_list') or [] if row.get('scene')}):
+        mine = [p for p in probes if p.get('scene') == scene and isinstance(p.get('at'), (int, float))
+                and isinstance(at, (int, float)) and p['at'] > at]
+        if not mine:
+            out.append('%s: no probe of the scene since the pass that faulted it' % scene)
+            continue
+        newest = max(mine, key=lambda p: p['at'])
+        if newest.get('state') != 'PARTIAL' or newest.get('faults'):
+            out.append('%s: its newest probe still faults (%s): %s' % (scene, newest.get('state'),
+                                                                      '; '.join(newest.get('faults') or [])[:300]))
+    return out
+
+
 def summary_path(root, mod):
     return Path(root) / 'design' / 'concepts' / mod / 'version' / 'range_rehearsal.json'
 
@@ -1222,6 +1262,9 @@ def main(argv=None):
                     help='rebuild the standing save for this reason of the closed list (with --evidence)')
     ap.add_argument('--evidence', help='what was seen that is the --rebuild reason')
     ap.add_argument('--who', default=os.environ.get('RM_SEAT') or 'BENCH', help='who rehearses, for the save\'s change record')
+    ap.add_argument('--unprobed-ok', metavar='WHY',
+                    help='run a full rehearsal although a scene that faulted in the last full pass has no clean probe '
+                         '(--scene) since; the why is recorded')
     ap.add_argument('--speed', choices=['Normal', 'Fast', 'Superfast', 'Ultrafast', 'Step'], default=None,
                     help='the clock of the scenes (rehearse and visit): absent, each scene plays at the speed its scene_speeds.json '
                          'record declares while that record says AGREE and was not set aside, else Normal; given, every scene plays at '
@@ -1247,6 +1290,22 @@ def main(argv=None):
             write_record(ROOT, args.mod, target, record)
         else:
             R.atomic_record(target, record)
+    if args.verb == 'rehearse' and selected is None and path.exists():
+        try:
+            last = json.loads(path.read_text())
+        except ValueError:
+            last = None
+        owed = unprobed(last, read_probes(path))
+        if owed and not (args.unprobed_ok or '').strip():
+            # refused before any game call, and the record that names the faults is left as it is
+            print(json.dumps(dict(state='REFUSED', command=command, why='PROBE FIRST: ' + '; '.join(owed),
+                                  path_to_pass=['python3 src/RimMandrake/Utils/range_live.py rehearse %s --game %s --scene %s'
+                                                % (args.mod, args.game or '<free-game>', line.split(':', 1)[0]) for line in owed]
+                                  + ['or --unprobed-ok "<why the full pass is the probe>"']), indent=2))
+            return 3
+        if owed:
+            say_owed = 'unprobed faults passed by --unprobed-ok: %s (%s)' % ('; '.join(owed), args.unprobed_ok)
+            R.say(say_owed)
     try:
         if args.verb == 'check':
             out = read_gate(ROOT, args.mod)
@@ -1358,6 +1417,10 @@ def main(argv=None):
                 else:
                     out = R.rehearse(driver, spec, current, previous, bay_fingerprints=bay_fps, sizes=sizes)
                 out.update(game=args.game, command=command, loaded_mods=loaded, scene_fingerprints=fingerprints)
+                if args.unprobed_ok:
+                    out['unprobed_ok'] = args.unprobed_ok
+                if selected is not None and args.verb == 'rehearse':
+                    log_probe(path, selected, out)
                 if production:
                     import range_saves
                     row = range_saves.record_rehearsal(ROOT, args.mod, out, who=args.who, rebuild=rebuild,

@@ -183,11 +183,13 @@ and a change to it would make that visit's current rehearsal out of date.
   the delegation policy, for the Conductor to decide.
 - **No program brings a run's question to you.** A `QUESTION FOR HIM:` note reaches you only if the Conductor reads it.
   Known fix: the Conductor's status view lists open `QUESTION FOR HIM:` notes.
-- **A pass prints almost nothing until its record at the end.** Each fault's reason comes with the record, up to 2.5 hours
-  after the start. Known fix: the range code prints each step and each fault with its reason as it happens.
-- **A refusal does not carry the reading that names its cause.** A downed pawn's refusal names no hediffs; a refusal
-  drops the scene's own failure text; nothing logs which event put a held setting back. Known fix: each refusal
-  carries its reading, and the bridge logs every settings revert with its cause.
+- **A pass printed almost nothing until its record at the end** (to 2026-12-15). Built: the range code prints each step
+  and each fault with its reason as it happens, and the bridge client prints each failed call and writes one telemetry
+  record per scene run (`design/specs/2026-12-15-scene-telemetry/boundary.md`).
+- **A refusal does not carry the whole reading that names its cause.** Built on 2026-12-15: each range fault carries the
+  census at the fault and the scene's own failure text (`scene_range.cause_reading`). Still open: the census names a
+  downed pawn but not its hediffs, and nothing logs which event put a held setting back. Known fix: the bridge logs
+  every settings revert with its cause.
 - **The one-scene setup and the saved colonists have never run in a game.** They landed this morning. They are the
   fast repair tools of part 3, step 6. Known fix: run them once on LeaningScrub, and time the one-scene setup.
 - **Nothing stops a run from writing records from the copy of the code that its test depends on.** The LeaningScrub

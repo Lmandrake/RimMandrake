@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""selftest_scene_telemetry.py - the promises of design/specs/2026-12-15-scene-telemetry/boundary.md §Telemetry.
+
+Each t_<name> is one promise. No game: calls, replies, times, the site journal and Player.log are fed by hand.
+    python3 src/RimMandrake/Utils/selftest_scene_telemetry.py
+"""
+import contextlib
+import io
+import json
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+TMP = tempfile.mkdtemp(prefix="scene_telemetry_test_")
+os.environ["RM_SITE_WATCH_DIR"] = os.path.join(TMP, "site")
+os.environ["RM_SCENE_TELEMETRY_DIR"] = os.path.join(TMP, "store")
+import scene_telemetry as ST  # noqa: E402
+
+CLOCK = [1000.0]
+ST._now = lambda: CLOCK[0]
+LOG = os.path.join(TMP, "Player.log")
+with open(LOG, "w") as f:
+    f.write("old line\nException in old: before the run\n")
+ST.PLAYER_LOG = LOG
+PORT = 5999
+
+
+def journal(rows):
+    os.makedirs(os.environ["RM_SITE_WATCH_DIR"], exist_ok=True)
+    with open(os.path.join(os.environ["RM_SITE_WATCH_DIR"], "port_%d.jsonl" % PORT), "w") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+
+
+QUIET = {"source": "site_census", "maps": [{"id": 0, "hostiles": [], "lords": [], "threats": [], "fires": 0,
+                                           "colonists": [], "conditions": []}], "storyteller": False, "queued": 0}
+
+
+class Client(object):
+    port = PORT
+
+
+def feed(run_calls):
+    """run_calls: [(tool, params, read_only, t0, t1, out, exc)] through the funnel's hook."""
+    for tool, params, ro, t0, t1, out, exc in run_calls:
+        ST.note(tool, params, ro, t0, t1, out=out, exc=exc, client=Client())
+
+
+def mods_reply():
+    return {"success": True, "loadedSessionHash": "h1", "activeMods": [
+        {"packageId": "Ludeon.RimWorld", "activeLoadOrder": 0}, {"packageId": "RM.GimmeSomeSlack", "activeLoadOrder": 1}]}
+
+
+def a_run(staged_found=True, mod_fail=False, quiet=True):
+    """One scene: a load, a mod-list read, a stage, a clock advance, two reads (one paused, one after unpausing), a
+    capture. -> the record."""
+    CLOCK[0] = 1000.0
+    journal([dict(QUIET, at=1001.0, tick=100)] if quiet else [])
+    ST.begin("sc_test", mod="GimmeSomeSlack", port=PORT)
+    feed([
+        ("rimworld/load_game", {"name": "S"}, False, 1000.0, 1004.0, {"success": True}, None),
+        ("rimworld/get_mod_configuration_status", {}, True, 1004.0, 1004.1, mods_reply(), None),
+        ("jawa/spawn_thing", {"def": "RM_ShockFloor"}, False, 1004.1, 1004.5, {"success": True}, None),
+        ("rimworld/pause_game", {}, False, 1004.5, 1004.6, {"success": True}, None),
+        ("jawa/safe_advance", {"ticks": 250}, False, 1004.6, 1006.6, {"success": True, "tickFrom": 100, "tickTo": 350}, None),
+        ("jawa/list_things", {"rect": "1,1,1,1"}, True, 1008.6, 1008.7, {"success": True, "things": []}, None),
+        ("rimworld/set_time_speed", {"speed": "Normal"}, False, 1008.7, 1008.8, {"success": True}, None),
+        ("rimbridge/get_bridge_status", {}, True, 1010.8, 1010.9, {"state": {"tick": 470, "paused": False}}, None),
+        ("rimworld/take_screenshot", {}, False, 1010.9, 1011.4, {"success": True}, None),
+    ])
+    with open(LOG, "a") as f:
+        f.write("Exception in RM_Thing.Tick: boom\n  at Verse.X()\nordinary line\n")
+    things = [{"def": "RM_ShockFloor", "position": {"x": 5, "y": 0, "z": 6}}] if staged_found else []
+    ST.check_staged(lambda tool, **a: {"success": True, "things": things},
+                    [{"name": "floor", "def": "RM_ShockFloor", "cell": [5, 6]}])
+    if mod_fail:
+        ST.fault("SF1_live_floor_sparks: live 0 of 4", "MOD", reading={"live": 0, "total": 4})
+    CLOCK[0] = 1012.0
+    path = ST.end("FAIL" if mod_fail else "PASS")
+    with open(path) as f:
+        return json.load(f)
+
+
+def t_each_call_lands_in_its_step():
+    rec = a_run()
+    s = rec["steps"]
+    assert s["load"]["calls"] == 1 and abs(s["load"]["wall_s"] - 4.0) < 1e-6, s["load"]
+    assert s["stage"]["calls"] == 1, s["stage"]
+    assert s["wait"]["calls"] == 3 and s["wait"]["ticks"] == 250, s["wait"]
+    assert s["capture"]["calls"] == 1, s["capture"]
+    assert s["read"]["calls"] == 3, s["read"]      # the mod list and two reads (check_staged's fake call is not the funnel)
+    assert rec["ticks"]["first"] == 350 and rec["ticks"]["last"] == 470, rec["ticks"]
+    assert [x[1] for x in rec["speeds"]] == ["Paused", "stepped", "Normal"], rec["speeds"]
+    assert rec["mods"]["packages"] == ["ludeon.rimworld", "rm.gimmesomeslack"], rec["mods"]
+
+
+def t_paused_polling_time_is_measured():
+    rec = a_run()
+    # paused from the pause_game reply (1004.6) to the speed call's end (1008.8), less the 2 s inside safe_advance:
+    # 1006.6 -> 1008.6 gap 2.0 + list_things 0.1 + set_time_speed 0.1 = 2.2 s
+    assert abs(rec["paused_polling_s"] - 2.2) < 1e-6, rec["paused_polling_s"]
+    assert rec["running_s"] > 2.0, rec["running_s"]
+
+
+def t_reads_carry_their_pause_state():
+    rec = a_run()
+    assert rec["reads_by_pause"]["paused"] == 1 and rec["reads_by_pause"]["running"] == 1, rec["reads_by_pause"]
+
+
+def t_a_failed_call_is_printed_at_once_and_recorded():
+    CLOCK[0] = 2000.0
+    ST.begin("sc_fail", port=PORT)
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        feed([("jawa/thing_read", {}, True, 2000.0, 2060.0, None, TimeoutError("timed out after 60 s"))])
+        first = err.getvalue()
+        feed([("jawa/spawn_thing", {}, False, 2060.0, 2060.1, {"success": False, "message": "cell blocked"}, None),
+              ("jawa/x", {}, True, 2060.1, 2060.2, None, ConnectionResetError("reset"))])
+    assert "CALL TIMEOUT jawa/thing_read" in first, first      # printed before the next call was fed
+    CLOCK[0] = 2061.0
+    with contextlib.redirect_stderr(io.StringIO()):
+        rec = json.load(open(ST.end()))
+    outs = [(c["tool"], c["outcome"]) for c in rec["calls_failed"]]
+    assert outs == [("jawa/thing_read", "timeout"), ("jawa/spawn_thing", "refused"), ("jawa/x", "error")], outs
+    assert rec["reading"]["state"] == ST.TEST_FAULT and "timing" in rec["reading"]["kind"], rec["reading"]
+
+
+def t_a_fault_is_printed_at_once_with_its_reason():
+    CLOCK[0] = 3000.0
+    ST.begin("sc_f", port=PORT)
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        ST.fault("pawn b walked off during pawn a's order", "SCENE", reading={"pawn": "b", "job": "Wander"})
+        ST.fault("second", "MOD")
+    assert "FAULT sc_f | SCENE" in err.getvalue() and "walked off" in err.getvalue() and '"job": "Wander"' in err.getvalue()
+    feed([("jawa/x", {}, True, 3000.0, 3000.1, {"success": True}, None)])
+    with contextlib.redirect_stderr(io.StringIO()):
+        rec = json.load(open(ST.end()))
+    assert rec["first_fault"]["class"] == "SCENE" and len(rec["faults"]) == 2, rec["faults"]
+
+
+def t_a_missing_staged_thing_is_a_staging_fault():
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        rec = a_run(staged_found=False)
+    assert "FAULT sc_test | STAGING" in err.getvalue(), err.getvalue()
+    assert rec["staged"][0]["found"] is False
+    assert rec["reading"]["state"] == ST.TEST_FAULT and rec["reading"]["kind"] == "staging", rec["reading"]
+    assert rec["reading"]["facts"][0]["key"] == "staged_missing:floor"
+
+
+def t_the_reading_tells_staging_from_mod():
+    with contextlib.redirect_stderr(io.StringIO()):
+        staging = a_run(staged_found=False, mod_fail=True)
+        mod = a_run(staged_found=True, mod_fail=True)
+        blind = a_run(staged_found=True, mod_fail=True, quiet=False)
+    assert staging["reading"]["state"] == ST.TEST_FAULT and staging["reading"]["kind"] == "staging"
+    assert mod["reading"]["state"] == ST.NO_TEST_FAULT, mod["reading"]
+    assert mod["log_errors"]["count"] == 1 and "RM_Thing.Tick" in mod["log_errors"]["first"][0], mod["log_errors"]
+    assert blind["reading"]["state"] == ST.CANNOT_TELL and any(u.startswith("site:") for u in blind["reading"]["unread"])
+    assert mod["first_fault"]["class"] == "MOD"
+
+
+def t_the_record_is_written_by_the_program_once_per_run():
+    folder = os.path.join(os.environ["RM_SCENE_TELEMETRY_DIR"], "port_%d" % PORT)
+    before = len(os.listdir(folder)) if os.path.isdir(folder) else 0
+    with contextlib.redirect_stderr(io.StringIO()):
+        a_run()
+        ST.begin("sc_no_call", port=PORT)
+        assert ST.end() is None             # a run with no call and no fault writes nothing
+    assert len(os.listdir(folder)) == before + 1
+
+
+def t_the_hook_never_raises():
+    class Bad(object):
+        @property
+        def port(self):
+            raise RuntimeError("no")
+    ST.note("jawa/x", object(), True, "not a time", None, out=object(), client=Bad())   # must not raise
+    with contextlib.redirect_stderr(io.StringIO()):
+        ST.end()
+
+
+def t_the_mod_list_is_read_once_per_run():
+    CLOCK[0] = 4000.0
+    asked = []
+
+    class Live(Client):
+        def call(self, tool, params):
+            asked.append(tool)
+            out = mods_reply()
+            ST.note(tool, params, True, 4000.2, 4000.3, out=out, client=self)    # the funnel notes the read itself
+            return out
+    with contextlib.redirect_stderr(io.StringIO()):
+        ST.begin("sc_mods", port=PORT)
+        ST.note("rimworld/load_game", {}, False, 4000.0, 4000.1, out={"success": True}, client=Live())
+        assert asked == [], "no read right after a load"
+        for _ in range(3):
+            ST.note("jawa/list_things", {}, True, 4000.1, 4000.2, out={"success": True}, client=Live())
+        rec = json.load(open(ST.end()))
+    assert asked == ["rimworld/get_mod_configuration_status"], asked
+    assert rec["mods"]["state"] == "READ" and rec["mods"]["session_hash"] == "h1", rec["mods"]
+
+
+def t_the_store_is_bounded():
+    old = ST.KEEP_RECORDS
+    ST.KEEP_RECORDS = 3
+    try:
+        with contextlib.redirect_stderr(io.StringIO()):
+            for _ in range(5):
+                a_run()
+        folder = os.path.join(os.environ["RM_SCENE_TELEMETRY_DIR"], "port_%d" % PORT)
+        assert len([n for n in os.listdir(folder) if n.endswith(".json")]) == 3
+    finally:
+        ST.KEEP_RECORDS = old
+
+
+def t_a_selftest_writes_no_record_to_the_default_store():
+    saved = os.environ.pop("RM_SCENE_TELEMETRY_DIR")
+    try:
+        assert ST._out_dir() == "", ST._out_dir()     # this process's script is selftest_*
+    finally:
+        os.environ["RM_SCENE_TELEMETRY_DIR"] = saved
+
+
+def t_the_look_finds_the_scene_record():
+    with contextlib.redirect_stderr(io.StringIO()):
+        a_run()
+    got = ST.for_look(PORT, "sc_test", 5000.0)
+    assert got["match"] == "scene" and got["record"]["scene"] == "sc_test", got.get("match")
+    other = ST.for_look(PORT, "sc_never_run", 5000.0)
+    assert other["match"] == "last run on this game", other["match"]
+    assert ST.for_look(4242, "sc_test", 5000.0)["match"] == "none"
+
+
+def main():
+    names = sorted(n for n in globals() if n.startswith("t_"))
+    bad = 0
+    for n in names:
+        try:
+            globals()[n]()
+            print("ok   " + n)
+        except Exception as exc:  # noqa: BLE001
+            bad += 1
+            print("FAIL %s: %s: %s" % (n, type(exc).__name__, exc))
+    print("%d of %d failed" % (bad, len(names)) if bad else "all %d passed" % len(names))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -138,6 +138,9 @@ class Component(object):
         self.suspected_cause = None
         self.cause_confidence = None
         self.lead = None
+        # rule 4 of a live scene (lean-live-visits design.md): the row whose fault left this row unread, never a FAIL
+        self.spoiled_by = None
+        self.independent = False
 
     def as_dict(self):
         verdict = self.verdict
@@ -153,6 +156,7 @@ class Component(object):
             "surprises": self.surprises,
             "freshness": self.freshness, "validity": self.validity, "suspected_cause": self.suspected_cause,
             "cause_confidence": self.cause_confidence, "lead": self.lead,
+            "spoiled_by": self.spoiled_by, "independent": self.independent,
         }
 
 
@@ -232,6 +236,11 @@ class TestContext(object):
         self.fixture_ids = set()  # pawns this chain spawned, declared to the safe_advance stop rule (see _declare_fixture)
         self.upstream_failed = False
         self.upstream_reason = "upstream failed -- this chain's state is meaningless"
+        # what set the latch: "fail" (a valid FAIL: the game answered, only the claim was wrong, so a row declared
+        # independent still runs) or "unknown" (a harness error, a surprise, an UNMEASURED row: the state is not known);
+        # and the row that set it (each later unread row names it as spoiled_by)
+        self.latch_kind = None
+        self.latched_by = None
         # TARGETED PREFIX (option A): the row ids still to record before the chain stops (StopAfter). None = run the
         # whole chain, the old behaviour.
         self.stop_after = None
@@ -305,8 +314,11 @@ class TestContext(object):
         return not self.upstream_failed
 
     # --------------------------------------------------------- component
-    def component(self, name, toggle=None, beyond_toggle=False, shows=None):
-        return _ComponentCtx(self, name, toggle, beyond_toggle, shows)
+    def component(self, name, toggle=None, beyond_toggle=False, shows=None, independent=False):
+        """independent=True: this row's claim does not depend on an earlier row's result. After an earlier row FAILED
+        (a valid measurement), it still runs and is scored; after a harness fault, a surprise or an UNMEASURED row it is
+        UNMEASURED like every other row, because the game's state is not known (selftest_suite_independent_rows)."""
+        return _ComponentCtx(self, name, toggle, beyond_toggle, shows, independent=independent)
 
     # ------------------------------------------------------------ setup
     def clear_area(self, size=40):
@@ -1007,11 +1019,18 @@ class TestContext(object):
 
 
 class _ComponentCtx(object):
-    def __init__(self, ctx, name, toggle, beyond_toggle, shows=None):
+    def __init__(self, ctx, name, toggle, beyond_toggle, shows=None, independent=False):
         self.ctx = ctx
         self.component = Component(name, toggle, beyond_toggle, shows)
+        self.component.independent = bool(independent)
+        self._lifted = None
 
     def __enter__(self):
+        # an independent row after a valid FAIL: the latch is lifted for this row only, and put back at its end
+        if (self.component.independent and getattr(self.ctx, "upstream_failed", False)
+                and getattr(self.ctx, "latch_kind", None) == "fail"):
+            self._lifted = (self.ctx.upstream_reason, self.ctx.latch_kind, self.ctx.latched_by)
+            self.ctx.upstream_failed = False
         # nested components: remember the enclosing row so evidence after the inner row still lands on it
         self._prev = self.ctx._current
         self.ctx._current = self.component
@@ -1046,11 +1065,27 @@ class _ComponentCtx(object):
         return None
 
     def __exit__(self, exc_type, exc, tb):
+        was_latched = getattr(self.ctx, "upstream_failed", False)
         try:
             return self._exit(exc_type, exc, tb)
         finally:
             if self._scope is not None:
                 self._scope.__exit__(None, None, None)
+            ctx = self.ctx
+            if getattr(ctx, "upstream_failed", False) and not was_latched and getattr(ctx, "latched_by", None) is None:
+                # this row set the latch: what kind, and its name for the rows it spoils
+                ctx.latched_by = self.component.name
+                ctx.latch_kind = "fail" if self.component.verdict == FAIL else "unknown"
+            if self._lifted is not None:
+                reason, kind, by = self._lifted
+                if not ctx.upstream_failed:
+                    ctx.upstream_failed = True         # the independent row passed: the chain stays latched as before
+                    ctx.upstream_reason, ctx.latch_kind, ctx.latched_by = reason, kind, by
+                elif self.component.verdict != FAIL:
+                    ctx.latch_kind = "unknown"         # the independent row met a harness fault: nothing more runs
+                    ctx.latched_by = ctx.latched_by or by
+                else:
+                    ctx.upstream_reason, ctx.latch_kind, ctx.latched_by = reason, kind, by
 
     def _exit(self, exc_type, exc, tb):
         c = self.component
@@ -1066,6 +1101,7 @@ class _ComponentCtx(object):
         if self.ctx.upstream_failed:
             c.verdict = UNMEASURED
             c.detail = self.ctx.upstream_reason
+            c.spoiled_by = getattr(self.ctx, "latched_by", None)
             if RAID_PAUSED in str(c.detail or ""):
                 c.verdict, c.execution = NOT_RUN, "not_run"
         elif exc is not None and getattr(exc, "is_surprise_abort", False):

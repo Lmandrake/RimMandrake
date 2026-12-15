@@ -247,6 +247,28 @@ def _note_call(tool, params, ms, read_only):
             _LONG_STEPS.append(n)
 
 
+_TELEMETRY = [None]      # the scene_telemetry module, imported at the first call; False when it cannot be imported
+
+
+def _telemetry(tool, params, client, t0, out, exc):
+    """Hand one call to the scene's telemetry record. Never raises: telemetry never breaks a bridge call."""
+    try:
+        if _TELEMETRY[0] is None:
+            try:
+                import scene_telemetry
+                _TELEMETRY[0] = scene_telemetry
+            except Exception:  # noqa: BLE001
+                _TELEMETRY[0] = False
+        if _TELEMETRY[0]:
+            try:
+                read_only = client.looks_read_only(tool, params)
+            except Exception:  # noqa: BLE001
+                read_only = False
+            _TELEMETRY[0].note(tool, params, read_only, t0, time.time(), out=out, exc=exc, client=client)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def _split_cats():
     """-> ({load, ticks, reads, other: ms}, wall seconds of this process so far)."""
     cat = {"load": 0, "ticks": 0, "reads": 0, "other": 0}
@@ -1007,6 +1029,7 @@ SERVER_WAITS = {
     "jawa/ordered_job": ("timeoutSeconds", 15, 1.0, 300),
     "jawa/do_bill_now": ("timeoutSeconds", 15, 1.0, 300),
     "jawa/artboard_capture": ("timeoutMs", 15000, 0.001, 120000),   # clamped 1000..120000 server-side
+    "jawa/artboard_variants": ("timeoutMs", 30000, 0.001, 120000),  # clamped 1000..120000 server-side
     "jawa/run_scenes": ("timeoutMs", 600000, 0.001, None),
 }
 
@@ -1674,8 +1697,16 @@ class RimBridge:
         ticks is sent through tickburst_step.advance instead (many ticks per frame; RM_STEP_PATH=slow undoes it, a
         `with tickburst_step.one_tick_per_frame():` block keeps one call literal).
         After a load, a new game or a clock advance, site_watch takes the quiet reading of every map and journals it for
-        this game (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED): no route can skip it. It never raises."""
-        out = self._call_routed(tool, params, check)
+        this game (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED): no route can skip it. It never raises.
+        Every call, its time, its reply's tick and pause, and its failure go to the scene's telemetry record
+        (scene_telemetry.note; design/specs/2026-12-15-scene-telemetry/boundary.md); a failure prints at once."""
+        t0 = time.time()
+        try:
+            out = self._call_routed(tool, params, check)
+        except BaseException as exc:
+            _telemetry(tool, params, self, t0, None, exc)
+            raise
+        _telemetry(tool, params, self, t0, out, None)
         if tool in _SITE_TRIGGERS:
             import site_watch
             site_watch.after_call(self, tool, params, out)

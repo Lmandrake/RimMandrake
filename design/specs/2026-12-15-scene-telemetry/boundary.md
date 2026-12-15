@@ -1,0 +1,143 @@
+# BOUNDARY: scene telemetry and the three fast-diagnosis rules, Design Version 0.1.0
+
+Line `RIMMANDRAKE_BUILD_THE_THREE_FAST_DIAGNOSIS_RULES_INTO_THE`. Code:
+- `src/RimMandrake/Utils/scene_telemetry.py` (the record, the printed fault lines, the program's fault reading);
+- the one hook in `src/RimMandrake/Utils/rimbridge_client.py` (`RimBridge.call`);
+- `src/RimMandrake/Utils/scene_range.py` and `src/RimMandrake/Utils/range_live.py` (rules 1 to 3 in the range rehearsal);
+- `src/RimMandrake/Utils/modcheck/suite.py` (independent rows) and `src/RimMandrake/Utils/modcheck/first_fault_census.py`
+  (how many scenes stop at their first fault);
+- `src/RimMandrake/rimflow/judge_beside.py` (the record in the live look's packet, and the `fault_source` field).
+
+Tests: `src/RimMandrake/Utils/selftest_scene_telemetry.py`, `src/RimMandrake/Utils/selftest_range_fast_diagnosis.py`,
+`src/RimMandrake/Utils/modcheck/selftest_suite_independent_rows.py`, `src/RimMandrake/rimflow/selftest_judge_fault_source.py`.
+Each promise below is one test `t_<name>` in one of them.
+
+## Why
+
+The user's question of 7:29 AM PST 2026-12-15 (S20261215T152933Z-8527) asked whether telemetry is woven into the testers
+and the judge, so that a tester can diagnose and the judge can tell a test fault from a mod fault. Measured on the
+four walks of that night (`design/RimMandrake/scene_walk_*_2026-12-15.md`) and on the code before this page:
+
+| fact a diagnosis needs | held by a scene record before | reached the judge before |
+|---|---|---|
+| wall time of each step (load, stage, wait, read, capture) | no. One split per process (`bridge_split.jsonl`), not per step or scene; the range record holds one wall per scene | no |
+| game ticks advanced and the game speed in each step | partly: `scene.py` receipts hold the tick before and after each name, the range and modcheck hold neither | the tick at the look's start only |
+| time spent paused under the tester's own polling | no. `rm_game_paused_frac` reads 0.96 to 1.00 under the bridge (lesson 20261215T101324Z) | no |
+| pause state at each read | no | no |
+| the staged things found at their cells before the test acts | no program read; each scene reads its own | no (the scene fingerprint only) |
+| unexpected pawns, raids, hostiles, mental breaks on the map | in the machine's `site_watch` journal, not in the scene's record; in the range's null readings | yes: `evidence.site`, one reading at the look's start |
+| hunger | no reading anywhere (the site census holds no needs) | no |
+| new errors in Player.log during the scene | in the range's null census only | no |
+| the build sha and the mod list in the game | `scene.py` receipts; the range record | yes: `loaded_build`, `mod_list_hash` |
+| each bridge call that failed or timed out | in the machine's `bridge_calls.jsonl` (1 to 6 hours kept), not in the scene's record | no |
+| the first fault's reason at the moment it happens | no. The range prints its faults with the record at the end (64 to 153 minutes a pass on LeaningScrub) | no |
+
+Cases in the walks where a tester could not tell a test fault from a mod fault, or could not look:
+- FlowWorks `sc_tank_port_first_hose`: COULD NOT LOOK 4 of 4 (a git read through `wsl.exe` timed out). No record named the failed call.
+- FlowWorks `sc_ladder_weight`: verdict withheld by refusals ("TPS lifecycle has not entered this game", "storyteller not held").
+- FlowWorks `sc_hung_bridge`: UNMEASURED 4 of 4 and 3 of 3; the cause (pawns of earlier runs on the arrival squares; an
+  undrafted pawn that walked off) was found by hand. A staged-things read would have named it.
+- FlowWorks `sc_hole_prison`: one FAIL; the prisoner stood up mid-feed (SCENE), found by hand.
+- FlowWorks `sc_canal_film_crops`: FAIL 2 of 2; four theories and experiments to class it SCENE.
+- FlowWorks `sc_raid_finds_its_way`: rows UNMEASURED and the file FAIL after 21 s of work.
+- GimmeSomeSlack `sc_shock_floor_live`: FAIL on a shared map; the cause (another scene's floors on the map) was SITE.
+- GimmeSomeSlack R3 and R3b: FAIL 4 of 4; the cause (Ignition calm air) was SITE, found by four theories.
+- GimmeSomeSlack wall faces and cord texture: UNRESOLVED when run after another scene (the map was not loaded).
+- DirectSun `sc_panels_in_shade`, `sc_creature_lee_moves`: UNMEASURED on loaded runs (an Infestation replayed from the
+  save, and a Game Over); `sc_sun_by_height` FAIL 1 in 9 (the map's heat); `sc_air_heat_not_cooled` FAIL 1 (the
+  colonist walked into the sun); `sc_crown_disc_and_felling` FAIL (a leafless tree).
+- DirectSun: the paused share cannot show waste under the bridge, so no run measured its own waiting.
+- WreckedMachines: three bars UNMEASURED because one call passed the bridge's 60 s window; the record did not say so.
+
+## The record
+
+One JSON file per scene run, written by the program at the end of the run (never by a model), in
+`<data root>/scratch/scene_telemetry/port_<port>/<started>_<pid>_<n>.json`. A run is the window between
+`scene_telemetry.begin(scene)` and `scene_telemetry.end()`; a process that calls the bridge without `begin` is one run,
+named by `RM_SCENE_TELEMETRY_SCENE` or by its script and arguments. Fields:
+- `scene`, `script`, `argv`, `game`, `port`, `pid`, `started`, `ended`, `wall_s`;
+- `commit` (the repo's HEAD, read from `.git` files with no git process), `mods` (the loaded list's session hash and
+  package ids, from a `rimworld/get_mod_configuration_status` reply in the run, else one read of it after the run's first
+  call that is not a load; `RM_SCENE_TELEMETRY_MODS=0` turns the read off);
+- `steps`: for each kind (load, stage, wait, read, capture, other): calls, wall seconds, ticks advanced;
+- `ticks`: first and last tick seen and the ticks advanced; `speeds`: each speed set, with its time;
+- `paused_polling_s`: wall seconds that the game stood paused while the tester read or slept (no clock call in
+  flight); `running_s`; `unknown_pause_s`; `reads_by_pause`: reads while paused, running, unknown;
+- `calls_failed`: each call that failed, timed out, was lost or answered `success: false`, with its reason;
+- `staged`: each staged thing that a `check_staged` read looked for, found or missing at its cell;
+- `site`: the `site_watch` journal of the run's window, judged (breaches with their tick and cell), and `hunger`:
+  UNREAD (the census holds no needs);
+- `log_errors`: the new error lines of Player.log in the window (count and the first ten);
+- `faults`: each fault printed during the run, in order, with class and reason; `first_fault`;
+- `reading`: the program's fault reading: `TEST FAULT` (with its kind: staging, instrument, harness, timing, site),
+  `NO TEST FAULT SEEN`, or `CANNOT TELL` with the facts that could not be read; and the facts it stands on.
+
+## PROMISES (each one is owed a check of the same name)
+
+Telemetry (`selftest_scene_telemetry.py`):
+- **each-call-lands-in-its-step.** A load, a clock call, a capture, a read and a changing call are counted in their
+  step with their wall time; a clock reply's `tickFrom`/`tickTo` gives the ticks advanced.
+- **paused-polling-time-is-measured.** Wall time between calls while the last known pause state is paused is
+  `paused_polling_s`; time inside a clock call is not.
+- **reads-carry-their-pause-state.**
+- **a-failed-call-is-printed-at-once-and-recorded.** An exception, a timeout and a `success: false` reply each print
+  one line to stderr before the next call, and land in `calls_failed`.
+- **a-fault-is-printed-at-once-with-its-reason.** `fault()` prints its class and reason at once; the first is `first_fault`.
+- **a-missing-staged-thing-is-a-staging-fault.** `check_staged` reads the things at the staged cells with one call; a thing
+  not found prints a STAGING fault and the reading reads TEST FAULT (staging).
+- **the-reading-tells-staging-from-mod.** A run with a staged thing missing reads TEST FAULT; the same run with every
+  staged thing found and a failed claim reads NO TEST FAULT SEEN; a run whose site journal or log could not be read
+  reads CANNOT TELL with the missing fact named.
+- **the-mod-list-is-read-once-per-run.** One `rimworld/get_mod_configuration_status` read per run, never right after a
+  load (a call during a load can wait the whole call limit), and none when the run already read it.
+- **the-record-is-written-by-the-program-once-per-run.** `end()` writes one file; a process with no call writes none.
+- **the-hook-never-raises.** A telemetry fault never breaks a bridge call.
+- **the-store-is-bounded.** A port folder keeps its newest 400 records. Danger: a record per scene run with no bound
+  fills the data disk (about 4 KB a record; 10 runs a minute in a dense proof).
+- **a-selftest-writes-no-record-to-the-default-store.**
+
+Range rehearsal (`selftest_range_fast_diagnosis.py`):
+- **each-range-fault-prints-as-it-happens.** `_record_fault` prints the fault's scene, phase, class and reason at once.
+- **each-phase-prints-a-step-line.** Staging and reading each scene print a start line and an end line with its time.
+- **a-refusal-carries-its-cause-reading.** A stage or read fault carries the census taken at the fault (interferers,
+  downed pawns, errors) and the scene's own failure text; a census that cannot be read says so.
+- **a-full-pass-after-faults-needs-a-probe.** `range_live.py rehearse <Mod>` (a full pass) refuses when the last full
+  record lists scene faults and no `--scene` probe of each such scene was recorded after it, with the probe commands
+  as its path to pass; `--unprobed-ok "<why>"` passes and the why is recorded. Danger: a fix proven only by the next
+  full pass took 185 to 440 minutes (LeaningScrub, 2026-12-13/14).
+
+Suite (`selftest_suite_independent_rows.py`):
+- **an-independent-row-is-scored-after-a-failed-row.** `t.component(name, independent=True)` runs and is scored PASS or
+  FAIL after an earlier row FAILED; a row without it stays UNMEASURED with `spoiled_by` naming the failed row.
+- **an-independent-row-stays-unmeasured-after-a-harness-fault.** After a harness error, a surprise or an UNMEASURED row
+  the game's state is not known, so every later row stays UNMEASURED.
+
+Judge (`selftest_judge_fault_source.py`):
+- **the-live-packet-carries-the-telemetry-record.** The live look's evidence holds the newest record of the scene's
+  game that ended before the look started, with how it was matched.
+- **a-live-refusal-names-its-fault-source.** Every refusal of a `live_game` look carries `fault_source`: `MOD FAULT`,
+  `TEST FAULT` (with `test_fault_kind`: staging, instrument, harness, timing) or `CANNOT TELL` (with `missing_fact`).
+- **a-mod-fault-against-a-test-fault-reading-names-the-fact.** When the program's reading is TEST FAULT, a `MOD FAULT`
+  refusal must name in `fault_source_why` the fact of the reading that it overrules.
+- **a-test-fault-spends-no-trial.** A REFUSE whose refusals are all TEST FAULT starts no mod fix; it is recorded for
+  the instrument's repair (`instrument_repair`).
+
+## The cost
+
+Measured 2026-12-15 on Archmagi: `note` costs 1.0 to 2.5 microseconds a call (WSL python, 100 and 2,332 calls) and
+`end` about 0.02 s against the real 20 MB site journal of port 5174; the one mod-list read is a live call of median
+16 ms (p90 30 ms, 65 calls in `bridge_calls.jsonl`). About 0.04 s a scene run: 0.6% of a 6 s GimmeSomeSlack scene.
+The same under Windows python on a live game was not measured (every game was held).
+
+## DOES NOT SURVIVE (not promised)
+
+- A process killed without its exit handlers writes no record of its open run.
+- A scene that drives the game from another process (a relay, `wsl.exe`) is recorded by the process that holds the socket.
+- A record of SteveDesktop's game stays on SteveDesktop's data root; a look from Archmagi reads it there only through
+  the same path on a shared disk. Otherwise the packet says `telemetry: none found` and the judge may answer CANNOT TELL.
+- The ticks of a step whose replies carry no tick are UNREAD, not 0.
+
+## Offline simulation: yes or no, and why
+
+Yes. The record is a pure function of the calls, their replies, their times, the site journal and the log lines; the
+selftests feed all of them by hand. The live cost per scene was measured once on a game (the line's result).

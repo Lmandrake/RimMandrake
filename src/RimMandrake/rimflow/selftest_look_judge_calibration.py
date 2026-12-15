@@ -60,7 +60,10 @@ def refusal(packet):
                          "cost": "edit"},
         "criterion_verdict": "sound", "criterion_why": "The bar names one observable result and its control.",
         "grounds": "player", "player_sees": words,
-        "key": {"line_item": clause, "target_id": "north_rim", "fault_class": "wrong value"}}]}
+        "key": {"line_item": clause, "target_id": "north_rim", "fault_class": "wrong value"},
+        # a live look's refusal names its fault's side (judge_beside.check_fault_source; scene-telemetry boundary.md)
+        **({"fault_source": "MOD FAULT", "fault_source_why": "the ladder is drawn behind the wall by the mod's draw order"}
+           if packet["kind"] == "live_game" else {})}]}
 
 
 def passing(packet):

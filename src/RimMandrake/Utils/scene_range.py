@@ -3,7 +3,9 @@ import hashlib
 import json
 import math
 import os
+import sys
 import time
+import traceback
 from pathlib import Path
 import range_maps as M
 
@@ -316,14 +318,81 @@ def fault_class(exc):
     return 'HARNESS', 'default'
 
 
-def _record_fault(record, phase, scene, why, klass, basis, after, summary=True):
-    """Add one fault to the rehearsal's list. after: the ids of the earlier faults whose leavings this phase started on
-    (empty: the phase started from a range the rehearsal measured quiet, so the fault is independent)."""
+_T0 = [None]
+
+
+def say(line):
+    """Rule 1 of fast diagnosis (design/specs/2026-12-15-scene-telemetry/boundary.md): each step and each fault of a
+    rehearsal is printed when it happens, on stderr, with the clock and the time since the rehearsal began."""
+    now = time.time()
+    since = now - _T0[0] if _T0[0] else 0.0
+    try:
+        print('[range %s +%.0fs] %s' % (time.strftime('%H:%M:%S', time.localtime(now)), since, line), file=sys.stderr, flush=True)
+    except Exception:  # noqa: BLE001 - a print is never a crash
+        pass
+
+
+def cause_reading(driver, exc=None):
+    """Rule 2: the reading that names a fault's cause, taken at the fault: the census of the range (interferers,
+    downed pawns, new errors) and the scene's own failure text with the frames that raised it. Never raises: a census
+    that cannot be read is UNREAD with its reason. The census's log mark is put back, so the error lines it saw are
+    still seen by the next census (a fault's reading never changes which later faults are independent)."""
+    out = {}
+    if exc is not None:
+        frames = traceback.format_exception(type(exc), exc, exc.__traceback__, limit=-3)
+        out['failure_text'] = ''.join(frames)[-1500:]
+    seen = getattr(driver, 'log_seen', None)
+    try:
+        snap = driver.snapshot()
+        out['census'] = {k: snap.get(k) for k in ('fires', 'hostiles', 'downed', 'errors', 'weather') if k in snap}
+        out['interferers'] = interferers([k for k in ('fire', 'hostile', 'downed', 'error', 'weather')
+                                          if CENSUS.get(k, k) in snap], snap)
+    except Exception as e:  # noqa: BLE001 - an unread cause is said, never guessed
+        out['census'] = {'state': 'UNREAD', 'why': '%s: %s' % (type(e).__name__, e)}
+    finally:
+        if seen is not None:
+            driver.log_seen = seen
+    return out
+
+
+def _telemetry_fault(why, klass):
+    try:
+        import scene_telemetry as ST
+        if ST.current() is not None:
+            ST.current().fault(why, {'SITE': 'SITE', 'MOD': 'MOD'}.get(klass, 'HARNESS'), say=False)
+    except Exception:  # noqa: BLE001 - telemetry never breaks a rehearsal
+        pass
+
+
+def _telemetry(scene=None, mod=None):
+    """End the open telemetry run and, with a scene, begin the next one (one record per staged or read scene)."""
+    try:
+        import scene_telemetry as ST
+        if scene is None:
+            ST.end()
+        else:
+            ST.begin(scene, mod=mod)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _record_fault(record, phase, scene, why, klass, basis, after, summary=True, reading=None):
+    """Add one fault to the rehearsal's list and print it at once. after: the ids of the earlier faults whose leavings
+    this phase started on (empty: the phase started from a range the rehearsal measured quiet, so the fault is
+    independent). reading: the cause reading taken at the fault (cause_reading)."""
     row = dict(id=len(record['fault_list']) + 1, phase=phase, scene=scene, why=why, **{'class': klass},
                class_basis=basis, independent=not after, after=list(after))
+    if reading is not None:
+        row['reading'] = reading
+    row['at_s'] = round(time.time() - _T0[0], 1) if _T0[0] else None
     record['fault_list'].append(row)
     if summary:     # a read fault is summarised once, with the rest of its scene's row
         record['faults'].append('%s: %s %s fault: %s' % (scene or phase, phase, klass, why))
+    say('FAULT #%d %s %s %s%s: %s%s' % (row['id'], klass, phase, scene or '-',
+                                       '' if not after else ' (after #%s)' % ',#'.join(map(str, after)), why,
+                                       ' | cause: ' + '; '.join(reading.get('interferers') or [])
+                                       if reading and reading.get('interferers') else ''))
+    _telemetry_fault(why, klass)
     return row
 
 
@@ -382,6 +451,8 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
     scenes are staged into it (Standing saves on the page). The caller passes no previous record when a reason of the
     closed list takes the save."""
     validate(spec)
+    _T0[0] = time.time()
+    say('REHEARSAL %s begins%s' % (spec['mod'], ' (scene %s alone)' % scene_name if scene_name else ''))
     record = dict(schema=1, mod=spec['mod'], fingerprint=current, state='INCOMPLETE', scenes={}, faults=[],
                   fault_list=[], stopped=None, save=save or 'RM_Range_' + spec['mod'], saved={}, at=time.time(),
                   cast_fixture=dict(generated=False, settled=None))
@@ -425,6 +496,8 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
             name = scene['name']
             phase = 'stage'
             started = time.monotonic()
+            say('STAGE %s begins' % name)
+            _telemetry('range %s stage %s' % (spec['mod'], name), spec['mod'])
             if spec.get('maps'):driver.quiet(scene)
             snap = _census(driver, record, 'the census before staging', name)
             after = _leftover(record, snap, scene['interferers'])
@@ -452,9 +525,10 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
                     record['bay_revisions'][name] = revision
             except RangeFault as exc:
                 if isinstance(exc, Poisoned):raise
-                _record_fault(record, 'stage', name, str(exc), *fault_class(exc), after)
+                _record_fault(record, 'stage', name, str(exc), *fault_class(exc), after, reading=cause_reading(driver, exc))
             except Exception as exc:
-                _record_fault(record, 'stage', name, type(exc).__name__ + ': ' + str(exc), *fault_class(exc), after)
+                _record_fault(record, 'stage', name, type(exc).__name__ + ': ' + str(exc), *fault_class(exc), after,
+                              reading=cause_reading(driver, exc))
             if any(row['phase'] == 'stage' and row['scene'] == name for row in record['fault_list']):
                 # The game must still answer and hold every range map for the next scene to stage.
                 _census(driver, record, 'the staging fault', name)
@@ -463,6 +537,8 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
             # A load closes the bridge session, and the bridge puts the driver's settings back: a stage that reloads lifts the hold.
             hold(driver, spec)
             stage_times[name] = time.monotonic() - started
+            say('STAGE %s %s in %.1fs' % (name, 'FAULTED' if name not in staged else 'done', stage_times[name]))
+            _telemetry()
         record['staged'] = staged
         if not reusable and hasattr(driver, 'settle_cast') and staged:
             cast = driver.settle_cast(staged)
@@ -476,10 +552,12 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
             record['hidden_cleared'] = driver.clear_hidden()
         driver.quiet()
         prior = [row['id'] for row in record['fault_list']]
+        say('NULL before the save (%d ticks)' % spec['null_ticks'])
         record['null_before_save'] = null_run(driver, spec['null_ticks'])
         if record['null_before_save']['state'] != 'PASS':
             _record_fault(record, 'null_before_save', None, 'SITE: ' + '; '.join(record['null_before_save']['interferers']),
                           'SITE', 'named', prior)
+        say('SAVE %s' % record['save'])
         try:
             record['saved'] = confirmed_save(driver, record['save'])
         except Exception as exc:
@@ -488,6 +566,7 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
 
         def restored(row=None):
             """Load the saved range and run its null. -> (the null reading, [the id of the fault it recorded when dirty])."""
+            say('LOAD %s and NULL (%d ticks)%s' % (record['save'], spec['null_ticks'], ' after %s' % row.get('scene') if row else ''))
             reading = _restore(driver, record['save'], spec['null_ticks'], spec)
             if row is not None:
                 row['null_after_load'] = reading
@@ -503,11 +582,13 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
             name = scene['name']
             started = time.monotonic()
             row = record['scenes'][name] = dict(readings={},faults=[],scene=name)
+            say('READ %s begins' % name)
             if name not in staged:
                 row['faults'].append('not read: its staging faulted (fault_list)')
                 record['faults'].append(name + ': not read: its staging faulted')
                 row['wall_seconds'] = stage_times.get(name, 0.0)
                 continue
+            _telemetry('range %s read %s' % (spec['mod'], name), spec['mod'])
             try:
                 driver.quiet(scene)
                 lift(driver, spec)
@@ -524,9 +605,10 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
                 why = type(exc).__name__+': '+str(exc)
                 row['faults'].append(why)
                 _record_fault(record, 'read', name, str(exc) if isinstance(exc, RangeFault) else why,
-                              *fault_class(exc), list(dirty), summary=False)
+                              *fault_class(exc), list(dirty), summary=False, reading=cause_reading(driver, exc))
             finally:
                 row['wall_seconds']=time.monotonic()-started+stage_times[name]
+                _telemetry()
             dirty = restored(row)[1]
             readings=row['readings']
             missing = set(scene['bars']) - set(readings)
@@ -534,7 +616,9 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
                       or reading.get('value') in (None, 'UNMEASURED', 'UNRUN', 'INVALID', 'COULD NOT LOOK') or not reading.get('evidence')]
             if missing or unread:
                 row['faults'].append('missing readings %s; unread %s' % (sorted(missing), unread))
+                say('FAULT %s: missing readings %s; unread %s' % (name, sorted(missing), unread))
             if row['faults']:record['faults'].append(name+': '+'; '.join(row['faults']))
+            say('READ %s %s in %.1fs' % (name, 'FAULTED' if row['faults'] else 'done', row['wall_seconds']))
         # The last restore ran a null on the staged bays, after all scene acts.
         phase = 'final save'
         record['rehearsal_fixture'] = record['saved']
@@ -553,10 +637,13 @@ def rehearse(driver, spec, current, previous=None, *, save=None, scene_name=None
         else:
             record.update(state='PARTIAL', why='single-scene instrument diagnostic')
     except RangeFault as exc:
+        _telemetry()
+        say('STOPPED in %s: %s' % (phase, exc))
         record['stopped'] = dict(phase=phase, why=str(exc), poisoned=isinstance(exc, Poisoned))
         record['why'] = '; '.join([str(exc)] + record['faults'])
         if str(exc).startswith('SITE:'):
             record['state'] = 'SITE'
+    say('REHEARSAL %s ends %s with %d fault(s)' % (spec['mod'], record['state'], len(record['fault_list'])))
     return record
 
 

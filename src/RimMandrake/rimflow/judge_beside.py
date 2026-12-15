@@ -86,6 +86,11 @@ FAULT_CLASSES = (
     "wrong after save and load",
     "other",
 )
+# The side of a live refusal's fault (design/specs/2026-12-15-scene-telemetry/boundary.md; the user's question of
+# 2026-12-15 7:29 AM PST: "the judge can properly assign a testing fault vs mod fault"). A TEST FAULT spends no trial of
+# the mod and goes to the instrument's repair (CLAUDE.md §Broken tests are expected).
+FAULT_SOURCES = ("MOD FAULT", "TEST FAULT", "CANNOT TELL")
+TEST_FAULT_KINDS = ("staging", "instrument", "harness", "timing")
 TEST_TABLE_ROOM_FIELDS = ("id", "bar", "command", "reads", "file", "kind", "stage")
 REQUEST_ALLOWED_FIELDS = frozenset({
     "mod", "kind", "sha", "game", "scene", "card", "paths", "repaired_check", "readings",
@@ -1810,10 +1815,64 @@ def validate_verdict(verdict, given):
         for i, rec in enumerate(refs):
             for e in check_fault_key(rec):
                 errs.append("refusal %d: %s" % (i, e))
+            if isinstance(given, dict) and given.get("live"):
+                for e in check_fault_source(rec, given.get("telemetry_reading")):
+                    errs.append("refusal %d: %s" % (i, e))
             if isinstance(rec, dict) and isinstance(rec.get("key"), dict):
                 if rec["key"].get("line_item") != rec.get("clause"):
                     errs.append("refusal %d: fault key must name its clause" % i)
     return errs
+
+
+def _fault_source_word(raw):
+    word = re.sub(r"[\s_-]+", " ", str(raw or "")).strip().upper()
+    return word if word in FAULT_SOURCES else None
+
+
+def check_fault_source(rec, reading=None):
+    """One live refusal's fault_source. -> list of errors (empty = well formed). reading: the program's fault reading
+    of the scene's telemetry record (scene_telemetry.reading), or None. The word is put in its canonical form."""
+    if not isinstance(rec, dict):
+        return []
+    word = _fault_source_word(rec.get("fault_source"))
+    if word is None:
+        return ["a live refusal names fault_source: MOD FAULT, TEST FAULT (with test_fault_kind) or CANNOT TELL (with "
+                "missing_fact), got %r" % (rec.get("fault_source"),)]
+    rec["fault_source"] = word
+    errs = []
+    if word == "TEST FAULT" and str(rec.get("test_fault_kind") or "").strip().lower() not in TEST_FAULT_KINDS:
+        errs.append("a TEST FAULT names test_fault_kind: %s" % ", ".join(TEST_FAULT_KINDS))
+    if word == "CANNOT TELL" and not str(rec.get("missing_fact") or "").strip():
+        errs.append("a CANNOT TELL names missing_fact: the fact that would decide it")
+    if word == "MOD FAULT" and isinstance(reading, dict) and reading.get("state") == "TEST FAULT":
+        keys = [f.get("key") for f in reading.get("facts") or [] if f.get("key")]
+        why = str(rec.get("fault_source_why") or "")
+        if keys and not any(k in why for k in keys):
+            errs.append("the telemetry reads TEST FAULT (%s): a MOD FAULT names in fault_source_why the fact it "
+                        "overrules and why (%s)" % (reading.get("kind"), ", ".join(keys[:6])))
+    return errs
+
+
+def fault_source_effect(refusals, is_live):
+    """-> what the refusals' fault sources do to a live look's record: {} for a look that is not live; else
+    fault_source (MOD FAULT when any refusal is the mod's, else CANNOT TELL when any cannot tell, else TEST FAULT),
+    all_test_fault (every refusal is a TEST FAULT: no mod fix starts and no trial of the mod is spent) and
+    instrument_repair (the clauses whose check or staging is repaired)."""
+    if not is_live:
+        return {}
+    words = [_fault_source_word((r or {}).get("fault_source")) for r in refusals or []]
+    test = [str((r or {}).get("clause")) for r, w in zip(refusals or [], words) if w == "TEST FAULT"]
+    summary = ("MOD FAULT" if "MOD FAULT" in words else "CANNOT TELL" if "CANNOT TELL" in words or None in words
+               else "TEST FAULT" if words else None)
+    return {"fault_source": summary, "all_test_fault": bool(words) and all(w == "TEST FAULT" for w in words),
+            "instrument_repair": test}
+
+
+def live_given(given, is_live, live_ev):
+    """A live look's verdict is checked with its fault sources and the telemetry's reading (check_fault_source)."""
+    if not is_live:
+        return given
+    return dict(given, live=True, telemetry_reading=(((live_ev or {}).get("telemetry") or {}).get("record") or {}).get("reading"))
 
 
 # ------------------------------------------------------------------ live game evidence & lock
@@ -1846,6 +1905,7 @@ def gather_live_evidence(scene_contract, bridge, loaded_build, builder_captures=
     if fp_start is None:
         raise CouldNotLook("could not read scene fingerprint at start of look")
     site = site_reading(bridge, scene_contract)
+    telemetry = scene_telemetry_evidence(bridge)
     # Validate any builder-supplied captures offered alongside
     for bc in builder_captures or ():
         if not isinstance(bc, dict):
@@ -1888,9 +1948,34 @@ def gather_live_evidence(scene_contract, bridge, loaded_build, builder_captures=
         "tick_start": tick_start,
         "scene_fp_start": fp_start,
         "site": site,
+        "telemetry": telemetry,
         "captures": captures,
         "state_reads": state_reads,
     }
+
+
+TELEMETRY_KEEP = ("scene", "game", "started", "ended", "wall_s", "commit", "mods", "steps", "ticks", "speeds",
+                  "paused_polling_s", "running_s", "unknown_pause_s", "reads_by_pause", "calls", "calls_failed",
+                  "calls_failed_total", "staged", "site", "hunger", "log_errors", "faults", "first_fault", "outcome",
+                  "reading")
+
+
+def scene_telemetry_evidence(bridge):
+    """The telemetry record of the scene run that left the scene standing (scene_telemetry.for_look), for the judge to
+    tell a test fault from a mod fault. Never raises: a record that cannot be found is {"match": "none", "why"}."""
+    take = getattr(bridge, "scene_telemetry", None)
+    if not callable(take):
+        return {"match": "none", "why": "this look's bridge reads no scene telemetry"}
+    try:
+        got = take() or {"match": "none", "why": "no record"}
+    except Exception as exc:  # noqa: BLE001 - a missing record is said, and the judge may answer CANNOT TELL
+        return {"match": "none", "why": "%s: %s" % (type(exc).__name__, exc)}
+    rec = got.get("record")
+    if isinstance(rec, dict):
+        rec = {k: rec[k] for k in TELEMETRY_KEEP if k in rec}
+        rec["calls_failed"] = (rec.get("calls_failed") or [])[:20]
+        got = dict(got, record=rec)
+    return got
 
 
 def site_reading(bridge, scene_contract):
@@ -2410,7 +2495,7 @@ def run_look(
                     return True, _our_fault_stop(look_id, why2, spend_tokens + extra_tok)
                 return False, None
 
-            given = given_builder(packet) if given_builder else look_given(commit, computed_scope, bars, manifest, room, is_live)
+            given = live_given(given_builder(packet) if given_builder else look_given(commit, computed_scope, bars, manifest, room, is_live), is_live, live_ev)
             verdict_obj, reclassified, evidence_repaired, errs = _prepare_and_check(res.get("verdict_obj"), given)
             reasked = False
             set_aside = []
@@ -2450,7 +2535,7 @@ def run_look(
                 packet = build_packet(req, computed_scope, role_file, bars, evidence_payload, manifest, look_id, room=room)
                 if phase_observation is not None:
                     packet.update(phase_only=True, bar_acceptance=False, phase_observation=phase_observation)
-                given = given_builder(packet) if given_builder else look_given(commit, computed_scope, bars, manifest, room, is_live)
+                given = live_given(given_builder(packet) if given_builder else look_given(commit, computed_scope, bars, manifest, room, is_live), is_live, live_ev)
                 res_rep = judge_runner(packet=packet, launch=launch, attempt=attempt, retry_errors=None)
                 sp_rep = fork_spend(res_rep, model=(launch_model or (prep_rec or {}).get("model") or _judge_role_model()))
                 if not _is_blind(sp_rep):
@@ -2492,6 +2577,9 @@ def run_look(
             has_refusals = bool(verdict_obj.get("refusals"))
             starts_fix = (verdict_word == "REFUSE" and has_refusals and calibrated)
             holds_card = (verdict_word == "REFUSE" and has_refusals and calibrated)
+            source = fault_source_effect(verdict_obj.get("refusals") or [], is_live) if verdict_word == "REFUSE" else {}
+            if source.get("all_test_fault"):
+                starts_fix = False          # a TEST FAULT spends no trial of the mod: the instrument is repaired instead
             polish_items = normalize_polish_items(verdict_obj.get("polish") or [])
             polish_lines_written = record_polish_lines(root, mod, look_id, commit, polish_items) if polish_items else []
 
@@ -2528,6 +2616,7 @@ def run_look(
                 "calibration_status": calibration_status,
                 "starts_fix": starts_fix,
                 "holds_card": holds_card,
+                **source,
                 "spend_tokens": last_spend,
                 "attempts": attempt,
                 "void": False,
@@ -2543,6 +2632,7 @@ def run_look(
                     "tick_start": live_ev["tick_start"],
                     "tick_end": tick_end,
                     "scene_fp": live_ev["scene_fp_start"],
+                    "telemetry_match": {k: (live_ev.get("telemetry") or {}).get(k) for k in ("match", "path", "why")},
                     **({"scene_input":scene_input} if scene_input is not None else {}),
                 })
                 if phase_observation is not None:
@@ -3177,7 +3267,8 @@ def run_judge_loop(
             raise Refused("unexpected verdict word in judge loop: %r" % verdict)
         if res.get("starts_fix") is False:
             for li in scope_now:
-                stopped[li] = "the judge brief is not calibrated"
+                stopped[li] = ("the judge classed every refusal TEST FAULT: the instrument is repaired, no trial of the mod"
+                               if res.get("all_test_fault") else "the judge brief is not calibrated")
             break
 
         refusals = list(res.get("refusals") or ())
@@ -3482,6 +3573,15 @@ Give no verdict when the evidence cannot be read.
 The quiet reading of the game's site is the packet's evidence.site (state, breaches, excused, unread): the program
 refuses a look whose site was not quiet before you are started, so an interferer you see that it does not list is a
 finding of the reading; name it in could_not_look.
+In a live_game look every refusal also gives fault_source, one of MOD FAULT, TEST FAULT or CANNOT TELL, and
+fault_source_why (one sentence). TEST FAULT means the staging, the instrument, the harness or the timing made the
+result, not the mod: give test_fault_kind (staging, instrument, harness or timing). CANNOT TELL gives missing_fact
+(the fact that would decide it). The packet's evidence.telemetry is the program's record of the scene run that staged
+what you see: each step's wall time and ticks, the time the game stood paused, each failed bridge call, the staged
+things found or missing at their cells, the site's breaches, new Player.log errors and the first fault, and its
+reading (TEST FAULT with its facts, NO TEST FAULT SEEN, or CANNOT TELL with what was unread). A MOD FAULT against a
+TEST FAULT reading names in fault_source_why the fact's key that it overrules and why. A TEST FAULT spends no trial of
+the mod: the check or its staging is repaired.
 """ + RG.RULE_TEXT + """
 A blind_round look comes before the live pass. It judges the checks of each bar, not the finished game. The packet's
 round_checks names, for each bar, the checks judged in this look (they run offline) and the checks of a later card
@@ -5516,6 +5616,16 @@ class LiveEvidence:
             why = (answer.get("message") or answer.get("error")) if isinstance(answer, dict) else type(answer).__name__
             raise CouldNotLook("%s gave no usable evidence: %s (args %s)" % (tool, str(why)[:300], json.dumps(args, default=str)[:300]))  # cut-ok: a display cut of the refusal reason and its arguments, read once
         return answer
+
+    def scene_telemetry(self, until=None):
+        """The telemetry record of this scene's run on this game (scene_telemetry.for_look), read from this machine's store."""
+        import scene_telemetry as ST
+        import site_watch as SW
+        try:
+            port = SW.port_of(self.game)
+        except Exception as exc:  # noqa: BLE001 - a game of another machine has no record here
+            return {"match": "none", "why": "no record of %s on this machine: %s" % (self.game, exc)}
+        return ST.for_look(port, self.scene, time.time() if until is None else until)
 
     def site_census(self):
         """One quiet reading of every map through this look's bridge (site_watch.census; judged by site_reading)."""
