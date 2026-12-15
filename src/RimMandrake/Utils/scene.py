@@ -546,7 +546,7 @@ class Session(object):
         """A save made before a mod's factions existed opens VEF's Dialog_NewFactionSpawning, one per missing faction (live on
         ArchBig 2026-11-25: the storeroom-pit fixture under the Knockback small list; the calm then refused NOT_CALM
         force_pause_windows). VEF opens them a few frames after the load returns, so this runs at the end of the settle. Each
-        window of quiet_site.MODAL_HANDLERS gets its one approved answer ('Do nothing': the save's world stays as it is). Any
+        window of quiet_site.MODAL_HANDLERS gets its one approved answer ("Don't ask for this faction again": the save's world stays as it is and the save keeps the answer). Any
         other window stays open, for the calm to refuse by name."""
         md = os.path.join(HERE, "modcheck")
         if md not in sys.path:

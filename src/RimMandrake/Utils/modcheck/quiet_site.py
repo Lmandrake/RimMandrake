@@ -82,7 +82,7 @@ CONTROLS = {
     "modal_broker": {
         "what": "explicit window handlers only (MODAL_HANDLERS); an unknown force-pause window is CAPTURED and blocks "
                 "the row, never closed blindly; the same window still open after its handler escalates",
-        "hides": "the handled dialog's other choices (VEF new-faction: 'Do nothing' means the faction is not spawned)",
+        "hides": "the handled dialog's other choices (VEF new-faction: \"Don't ask for this faction again\" means the faction is not spawned, and the save keeps that answer)",
         "items": ["TESTENV_FACTION_DIALOG_HARDEN_FIVE_KNOCKS"]},
     "support_guard": {
         "what": "OPT-IN: support colonists' NEW injuries/heatstroke reversed at every drain (baseline delta), each "
@@ -114,8 +114,11 @@ DRAIN_DEFS = ("StrangerInBlackJoin", "SeasonalFlooding")
 # Known windows and their ONE approved handler. Value: ("click", label) clicks that button via the UI layout.
 MODAL_HANDLERS = {
     # VEF on loading a save that lacks a mod's factions (RimUtinni Patches on NS_FlowWorks_TrialSite_v1: five knocks,
-    # 2026-10-13). 'Do nothing' keeps the save's world as it is.
-    "Dialog_NewFactionSpawning": ("click", "Do nothing"),
+    # 2026-10-13). "Don't ask for this faction again" (VEF Ignore) keeps the save's world as it is AND records the answer
+    # in the world (VEF NewFactionSpawningState.ignoredFactions), so a save made after it opens with no dialog. 'Do
+    # nothing' (VEF Skip) recorded nothing: every LeaningScrub keeper built on a 10-mod prior-save world opened 17
+    # dialogs at each load (Steve3, 2026-12-14).
+    "Dialog_NewFactionSpawning": ("click", "Don't ask for this faction again"),
 }
 MODAL_MAX_ROUNDS = 64       # distinct windows answered per call (RimUtinni adds many factions)
 

@@ -1210,29 +1210,29 @@ def run(tests):
     return good
 
 
-FACTION_DIALOG = {"type": "VEF.Factions.Dialog_NewFactionSpawning", "forcePause": True, "buttons": ["Spawn", "Do nothing"]}
+FACTION_DIALOG = {"type": "VEF.Factions.Dialog_NewFactionSpawning", "forcePause": True, "buttons": ["Spawn", "Do nothing", "Don't ask for this faction again"]}
 
 
 def test_load_answers_the_known_load_windows_only():
     """A save made before a mod's factions existed opens VEF's Dialog_NewFactionSpawning once per missing faction (live on ArchBig
     2026-11-25: the storeroom-pit fixture under the Knockback small list; the calm then refused NOT_CALM force_pause_windows). The load
-    gives each one its approved answer, 'Do nothing', and says so; a window with no approved answer stays open for the calm to refuse.
+    gives each one its approved answer, "Don't ask for this faction again" (the answer the save keeps), and says so; a window with no approved answer stays open for the calm to refuse.
     The windows open a few frames after the load returns (live: the first answer, made at the load's return, found none)."""
     W = world()
     W.game.saves.append("RM_TestSite_river")
     W.game.load_windows = [dict(FACTION_DIALOG, ID=7), dict(FACTION_DIALOG, ID=8)]
     with scene.open("ArchSmall", needs={"map": "RM_TestSite_river"}) as s:
         did = s.opened[3]["did"]
-    must(W.game.windows == [] and getattr(W.game, "clicked", []) == ["Do nothing", "Do nothing"], "windows %s clicked %s" % (
+    must(W.game.windows == [] and getattr(W.game, "clicked", []) == ["Don't ask for this faction again"] * 2, "windows %s clicked %s" % (
         W.game.windows, getattr(W.game, "clicked", None)))
-    must(any("answered 2 load window" in x and "Do nothing" in x for x in did), "the settle does not say what it answered: %s" % did)
+    must(any("answered 2 load window" in x and "Don't ask for this faction again" in x for x in did), "the settle does not say what it answered: %s" % did)
     W = world()                                     # VEF's own order: the next window opens only as one is answered
     W.game.saves.append("RM_TestSite_river")
     W.game.load_windows = [dict(FACTION_DIALOG, ID=7), dict(FACTION_DIALOG, ID=8), dict(FACTION_DIALOG, ID=11)]
     W.game.load_windows_one_at_a_time = True
     with scene.open("ArchSmall", needs={"map": "RM_TestSite_river"}) as s:
         did = s.opened[3]["did"]
-    must(W.game.windows == [] and getattr(W.game, "clicked", []) == ["Do nothing"] * 3, "one at a time: windows %s clicked %s" % (
+    must(W.game.windows == [] and getattr(W.game, "clicked", []) == ["Don't ask for this faction again"] * 3, "one at a time: windows %s clicked %s" % (
         W.game.windows, getattr(W.game, "clicked", None)))
     must(any("answered 3 load window" in x for x in did), "one at a time: the settle says %s" % did)
     W = world()

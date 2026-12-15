@@ -1045,7 +1045,7 @@ def scribe_round_trip(t):
         if not ok:
             _unmeasured(t, "HARNESS: load_game %s never reached Playing (%r; reply %r)" % (SCRIBE_SAVE, st, ld))
         # live 2026-11-02: every load of this save raises VEF's Dialog_NewFactionSpawning, one per missing faction; left
-        # open it blocks the next chain's preflight (no_modal). The shared broker answers 'Do nothing' (world unchanged).
+        # open it blocks the next chain's preflight (no_modal). The shared broker answers "Don't ask for this faction again" (world unchanged).
         import quiet_site as QS   # noqa: E402 - modcheck dir is on sys.path wherever suite is importable
         qs = QS.QuietSite(t.session, controls=["modal_broker"])
         modals = qs.modals()

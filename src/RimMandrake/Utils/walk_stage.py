@@ -29,7 +29,7 @@ The steps, each timed and printed as one `step` line:
             stops the staging at decide, naming the save.
   hostiles  jawa/kill_hostiles (corpses too), then a read: 0 hostile pawns.
   pause     paused, and the tick does not move over 2 s.
-  windows   each load window answered by quiet_site's modal broker (VEF's new-faction dialog: 'Do nothing'); a window
+  windows   each load window answered by quiet_site's modal broker (VEF's new-faction dialog: "Don't ask for this faction again"); a window
             still open over the map is NOT READY, since it would cover every capture.
   labels    one jawa/review_label label per station, tag walk_station: STATION <n>: <NAME>, then LOOK (`look`), TEST NOW
             (`test_now`) and OPEN (each deciding test-table row that is not PASS, and `open`); the save READY names gets
@@ -1521,8 +1521,8 @@ class _Done(Exception):
 
 
 def answer_load_windows(call):
-    """-> (answered, left): each known load window (quiet_site.MODAL_HANDLERS: VEF's Dialog_NewFactionSpawning -> 'Do
-    nothing', the save's world stays as it is) answered, and what still covers the map (an unknown force-pause window, or
+    """-> (answered, left): each known load window (quiet_site.MODAL_HANDLERS: VEF's Dialog_NewFactionSpawning -> "Don't
+    ask for this faction again", the save's world stays as it is) answered, and what still covers the map (an unknown force-pause window, or
     a handler that failed). The same broker as scene.py's load settle."""
     md = os.path.join(HERE, "modcheck")
     if md not in sys.path:

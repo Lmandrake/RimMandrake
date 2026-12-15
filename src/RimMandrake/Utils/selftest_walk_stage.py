@@ -927,7 +927,7 @@ def t_despite_hold_stages_under_a_pipe_hold():
 
 def t_a_load_window_is_answered_before_the_captures():
     """ArchSmall 2026-12-11: VEF's "New faction" dialog covered all 34 captures and the stage still said READY. A known
-    load window is answered ('Do nothing') before the labels and captures; an unknown force-pause window is NOT READY."""
+    load window is answered ("Don't ask for this faction again", the answer the save keeps) before the labels and captures; an unknown force-pause window is NOT READY."""
     def game(windows):
         inner = _fake_label_game([], [], [], stop_at="jawa/clear_ui")
         clicks = []
@@ -938,7 +938,8 @@ def t_a_load_window_is_answered_before_the_captures():
             if tool == "rimworld/get_ui_layout":
                 return {"success": True, "surfaces": [{"type": w["type"], "children": [
                     {"label": "Spawn", "targetId": "spawn-%s" % w["ID"]},
-                    {"label": "Do nothing", "targetId": "nothing-%s" % w["ID"]}]} for w in windows[:1]]}
+                    {"label": "Do nothing", "targetId": "skip-%s" % w["ID"]},
+                    {"label": "Don't ask for this faction again", "targetId": "nothing-%s" % w["ID"]}]} for w in windows[:1]]}
             if tool == "rimworld/click_ui_target":
                 clicks.append(kw.get("targetId"))
                 if kw.get("targetId", "").startswith("nothing-"):
@@ -952,7 +953,7 @@ def t_a_load_window_is_answered_before_the_captures():
     call, clicks = game(wins)
     res = _run_stage(job, call)
     check("a_faction_dialog_is_answered_do_nothing_before_the_captures",
-          res.get("step") is None and res.get("load_windows") == ["Dialog_NewFactionSpawning -> Do nothing"]
+          res.get("step") is None and res.get("load_windows") == ["Dialog_NewFactionSpawning -> Don't ask for this faction again"]
           and clicks == ["nothing-7"] and not wins, "res=%s clicks=%s" % (res, clicks))
     stuck = [{"type": "SomeMod.Dialog_Unknown", "ID": 9, "forcePause": True, "optionalTitle": "?"}]
     call2, clicks2 = game(stuck)

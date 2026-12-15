@@ -90,7 +90,10 @@ class SiteFake(ToxFake, FakeWorld):
         if not self.wins:
             return {"success": True, "surfaces": []}
         return {"success": True, "surfaces": [{"type": self.wins[0], "elements": [
-            {"label": "Spawn faction", "targetId": "btn-spawn"}, {"label": "Do nothing", "targetId": "btn-nothing"}]}]}
+            {"label": "Spawn faction", "targetId": "btn-spawn"}, {"label": "Do nothing", "targetId": "btn-skip"},
+            # VEF's Ignore: the only answer the save keeps (NewFactionSpawningState); 'Do nothing' (Skip) keeps nothing,
+            # so every later load of the save asks again (LeaningScrub keepers, Steve3 2026-12-14: 17 dialogs each)
+            {"label": "Don't ask for this faction again", "targetId": "btn-nothing"}]}]}
 
     def _t_rimworld_click_ui_target(self, targetId=None, **_):
         if targetId == "btn-nothing" and self.wins and not getattr(self, "stuck", False):
@@ -153,11 +156,13 @@ def main():
     q2.drain()
     check("negative: no queue_drain control leaves the stranger", len(w2.queue) == 1)
 
-    # 4. modal broker: five VEF knocks answered 'Do nothing'; an unknown force-pause window blocks
+    # 4. modal broker: five VEF knocks answered 'Don't ask for this faction again'; an unknown force-pause window blocks
     w.wins = ["VEF.Factions.Dialog_NewFactionSpawning"] * 5
     qs.sleep = lambda t: None
     m = qs.modals()
     check("five faction dialogs answered", len(m["handled"]) == 5 and not w.wins, str(m))
+    check("each faction dialog is answered with the one answer the save keeps",
+          all(h["handler"] == "click Don't ask for this faction again" for h in m["handled"]), str(m))
     lag = world()
     lq = Q.QuietSite(lag, suite="isolated", controls=["modal_broker"])
     lq.sleep = lambda t: None

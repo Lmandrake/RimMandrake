@@ -1208,7 +1208,7 @@ def settle_load(s, w):
     11 mods, staged on the 22-mod flowworks_list) opens VEF's Dialog_NewFactionSpawning, one per missing faction, the next as
     the last is answered, and while one is open no map click selects anything: visit 1 of 0.2.0 (ArchBig 2026-12-07) staged
     three walk saves whose open sluice and four pipe looks never took ("selected []"), and one clear_ui closes only the first.
-    quiet_site's modal broker gives each its one approved answer ("Do nothing": the site's world stays as it is)."""
+    quiet_site's modal broker gives each its one approved answer ("Don't ask for this faction again": the site's world stays as it is)."""
     md = os.path.join(HERE, "..", "..", "Utils", "modcheck")
     if md not in sys.path:
         sys.path.append(md)

@@ -136,7 +136,7 @@ check("the dry west half's colonists still stand from the start", not any(l.star
       sorted(_deferred))
 # settle_load: a save made before a mod's factions existed (the calm site, 11 mods, on the 22-mod list) opens VEF's
 # Dialog_NewFactionSpawning, one per missing faction, and while one is open no map click selects anything: visit 1 of 0.2.0
-# (ArchBig 2026-12-07) staged three walk saves whose open sluice and four pipe looks never took. Each is answered "Do nothing".
+# (ArchBig 2026-12-07) staged three walk saves whose open sluice and four pipe looks never took. Each is answered "Don't ask for this faction again".
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "..", "Utils", "modcheck"))
 import quiet_site as _QS  # noqa: E402
 
@@ -161,7 +161,7 @@ def _settle(problems, handled):
     return seen, st.notes
 
 
-_seen, _notes = _settle([], [{"type": "VEF.Factions.Dialog_NewFactionSpawning", "handler": "click Do nothing"}] * 3)
+_seen, _notes = _settle([], [{"type": "VEF.Factions.Dialog_NewFactionSpawning", "handler": "click Don't ask for this faction again"}] * 3)
 check("a loaded site's faction dialogs are answered through the modal broker", _seen == [("modal_broker",)] and not _notes,
       (_seen, _notes))
 _seen, _notes = _settle(["modal VEF.Factions.Dialog_NewFactionSpawning (window 7) still open after its handler ran"], [])
@@ -255,7 +255,7 @@ def loaded_walk(shots_only):
         elif tool == "jawa/window_list_close":
             return {"windows": [{"type": modal_type, "ID": n} for n in windows[:1]]}
         elif tool == "rimworld/get_ui_layout":
-            return {"surfaces": [{"type": modal_type, "label": "Do nothing", "targetId": windows[0]}]}
+            return {"surfaces": [{"type": modal_type, "label": "Don't ask for this faction again", "targetId": windows[0]}]}
         elif tool == "rimworld/click_ui_target":
             events.append(("answered", windows.pop(0)))
         elif tool == "jawa/clear_ui" and windows:
