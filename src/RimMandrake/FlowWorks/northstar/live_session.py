@@ -2754,7 +2754,9 @@ def main(argv=None):
     import fw_walk_common as FC
     walk_args = argparse.Namespace(mock=a.mock, no_shots=True, mock_fail=None)
     s.w = FC.make_walk(walk_args, os.path.join(out_dir, "walk"))
-    if a.site and not a.mock:
+    # A resumed chunk needs the live map staged by earlier units. A failed initial
+    # site verification saves state before the first chunk, so retry that load.
+    if a.site and not a.mock and not (st and st.get("chunks")):
         # a saved, quiet test site instead of whatever map is loaded (the scene walk of 2026-12-15: a fresh quicktest map
         # holds sleeping mechanoids and gives a verdict partly of the map's luck)
         md = os.path.join(REPO, "src", "RimMandrake", "Utils", "modcheck")

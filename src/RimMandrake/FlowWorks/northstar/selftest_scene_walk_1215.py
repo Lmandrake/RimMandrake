@@ -15,8 +15,8 @@ Cases:
                              the film's reach line (RM_FilmMath.MaxDryWallDl, read from the C# source). Red on the old
                              fill of 1.5 m, which started exactly on the line.
   b4_access_alone            live_session --b4 access runs only B4's access generator (sc_ways_out); no flag runs all seven
-                             with the dehydration ride; an unknown name refuses. Red on the live_session.py of before
-                             2026-12-15 (no b4_wanted).
+                             with the dehydration ride; an unknown name refuses. Red if the scheduler gets extra generators.
+  site_loaded_once           B7 resumes on the map staged by B4. Reloading the original site erases the staged pits.
   v2_phases_alone            validation_v2 --phases X runs the preflight, the site paint and phase X only (sc_canal_fire's
                              claim X10), in suite order; no flag runs every phase; an unknown phase refuses. Red on the
                              CLI dispatching the full suite despite --phases X.
@@ -195,14 +195,52 @@ def case_film_canal_inside_reach():
 
 def case_b4_access_alone():
     import live_session as LS
-    one, every = LS.b4_wanted('access'), LS.b4_wanted('')
+    def scheduled(selection):
+        session = Mock(mock=True, timing={}, env={}, site_bad={})
+        session.args.b4 = selection
+        with patch.object(LS, 'clear_zone'), patch.object(LS, 'run_shared_with_stop', return_value=({}, 0)) as run:
+            LS.b4_shared(session)
+        return set(run.call_args.args[1])
+
+    one, every = scheduled('access'), scheduled('')
     try:
-        LS.b4_wanted('acess')
+        scheduled('acess')
         refused = False
     except SystemExit:
         refused = True
-    ok = one == {'access'} and every is None and refused and {n for n, _ in LS.SHARED_GENS} >= {'access'}
-    return ok, 'access->%s, none->%s, unknown refused=%s' % (one, every, refused)
+    ok = one == {'access'} and every == {'covers', 'access', 'digdepth', 'reservoir', 'grenade', 'raillip', 'ride'} and refused
+    return ok, f'access scheduled {sorted(one)}, default {sorted(every)}, unknown refused={refused}'
+
+
+def case_site_loaded_once():
+    import live_session as LS
+    game = {}
+    sites = Mock()
+
+    def load_site(call, name):
+        game.clear()
+        return dict(save=name, verified=True)
+
+    def stage(session):
+        game['pit'] = True
+        session.pawns['rescue'] = 42
+
+    sites.load_site.side_effect = load_site
+    with TemporaryDirectory() as folder, redirect_stdout(StringIO()), ExitStack() as stack:
+        args = ['--site', 'calm', '--state', str(Path(folder) / 'state.json'), '--chunk-s', '1', '--only', 'B4,B7']
+        walk = Mock()
+        walk.make_walk.return_value.call.return_value = {'ticksGame': 100}
+        stack.enter_context(patch.dict(sys.modules, runner=Mock(), fw_walk_common=walk, test_site_saves=sites))
+        stack.enter_context(patch.object(LS, 'b4_shared', stage))
+        reload_map = stack.enter_context(patch.object(LS, 'b7_reload'))
+        stack.enter_context(patch.object(LS, 'write_driver_result'))
+        first = LS.main(args)
+        second = LS.main(args)
+        resumed = reload_map.call_args.args[0]
+    loads = sites.load_site.call_count
+    ok = ((first, second) == (3, 0) and loads == 1 and game.get('pit') is True
+          and resumed.pawns.get('rescue') == 42 and resumed.env['site']['save'] == 'calm')
+    return ok, f'chunk exits {first}, {second}, site loads {loads}, pit preserved {bool(game)}'
 
 
 TABLE = HERE.parents[3] / 'design/concepts/FlowWorks/version/test_table.json'
@@ -290,7 +328,8 @@ def case_hung_bridge_b_drafted():
 
 
 CASES = [case_table_commands_run, case_checks_load_their_map, case_walk_save_closes_dialogs, case_hung_bridge_b_drafted,
-         case_works_approved_one_source, case_b4_access_alone, case_film_canal_inside_reach, case_raid_scene_stops_on_pause, case_v2_phases_alone]
+         case_works_approved_one_source, case_b4_access_alone, case_site_loaded_once, case_film_canal_inside_reach,
+         case_raid_scene_stops_on_pause, case_v2_phases_alone]
 
 
 def main():
