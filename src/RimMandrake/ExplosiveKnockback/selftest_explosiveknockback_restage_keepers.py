@@ -9,7 +9,7 @@ Promises (RIMMANDRAKE_RESTAGE_ROUND_2_OF_THE_EXPLOSIVEKNOCKBACK_SITTING):
   R5 a storyteller that is on after staging is foreign (it has no id)
   R6 a declaration of the scene's own enemy names its id: a second enemy on the map still breaches after the verdict
   R7 every keeper of the round has one scene row, and the suffixes are the 35 pending keepers' names
-  R8 a fire the Stage call lit inside the scene's rect (none before, the clock paused, every cell read) is the scene's own;
+  R8 a fire the Stage call lit inside the scene's rect on its map (none before, paused, every cell read) is the scene's own;
      a fire with one cell outside the rect, a cell unread, a fire there before, or the clock moved, is foreign
   R9 the colony keeper is staged on a loaded map its rect fits; with none, no map is picked (the live run of 2026-12-15
      staged on the stage save's 100x100 current map and 190 of the rect's 342 cells were off-map)
@@ -21,6 +21,7 @@ Offline: fake census readings in site_watch's own shape; no game.
 """
 import os
 import sys
+from unittest.mock import Mock, call, patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "proof"), os.path.join(HERE, "..", "Utils")]
@@ -48,6 +49,25 @@ MECHS = [{"id": "Mech_Cyclops2803", "def": "Mech_Cyclops", "faction": "Mechanoid
 MECH_LORD = [{"faction": "Mechanoid", "job": "LordJob_SleepThenAssaultColony", "pawns": 3}]
 ENEMY = {"id": "Human16500", "def": "Human", "faction": "Pirate", "x": 14, "z": 14}
 ENEMY_LORD = {"faction": "Pirate", "job": "LordJob_AssaultColony", "pawns": 1}
+
+
+def run_probe(after):
+    import knockback_runner as KR
+
+    before = reading(4504)
+    before["maps"].append(dict(reading(4504)["maps"][0], id=1))
+    game = Mock()
+    game.b = Mock()
+    game.census.side_effect = [before, after, reading(4800)]
+    game.call.return_value = {"mapId": 0}
+    game.proof.side_effect = lambda method, arg: {
+        "Origins": "12,12", "Stage": "STAGED", "Verdict": "PASS frame_probe_selfcheck ok"
+    }.get(method, "")
+    game.save.return_value = (True, "fake.rws", {})
+    with patch.object(KR, "snapshot_settings", return_value={}), patch.object(KR, "restore_settings"), \
+            patch.object(RK.time, "sleep", game.sleep_for_probe):
+        result = RK.run_one(game, "7_frame_budget_and_probe__frame_probe_check", "frame_probe_selfcheck", 0)
+    return result, game
 
 
 def main():
@@ -93,7 +113,7 @@ def main():
     # R8 (the live run of 2026-12-15: 10 keepers refused for fires of their own blasts, all within 7 cells of 12,12)
     rect = RK.scene_rect(12, 12)
     lit = ["13,12", "18,7", "7,7"]
-    own, foreign = RK.scene_own(clean, reading(4504, fires=lit), 4504, 4504, SW.SAMPLE_TICKS, rect)
+    own, foreign = RK.scene_own(clean, reading(4504, fires=lit), 4504, 4504, SW.SAMPLE_TICKS, rect, stage_map_id=0)
     check("R8", [r["kind"] for r in own] == ["fire"] and not foreign and RK.keeper_verdict("QUIET", own, foreign, True)
           == "KEPT", "fires at %s inside %s: own %s, foreign %s" % (lit, rect, SW.lines(own), SW.lines(foreign)))
     for tag, b4, aft, t1, why in (
@@ -101,10 +121,17 @@ def main():
             ("R8c", clean, reading(4504, fires=lit, fire_count=25), 4504, "25 fires, 3 cells read"),
             ("R8d", reading(4504, fires=["13,12"]), reading(4504, fires=lit), 4504, "a fire there before staging"),
             ("R8e", clean, reading(4504 + SW.SAMPLE_TICKS, fires=lit), 4504 + SW.SAMPLE_TICKS, "the clock moved")):
-        own, foreign = RK.scene_own(b4, aft, 4504, t1, SW.SAMPLE_TICKS, rect)
+        own, foreign = RK.scene_own(b4, aft, 4504, t1, SW.SAMPLE_TICKS, rect, stage_map_id=0)
         check(tag, not own and [r["kind"] for r in foreign] == ["fire"], "%s: own %s" % (why, SW.lines(own)))
-    own, foreign = RK.scene_own(clean, reading(4504, fires=lit), 4504, 4504, SW.SAMPLE_TICKS)
+    own, foreign = RK.scene_own(clean, reading(4504, fires=lit), 4504, 4504, SW.SAMPLE_TICKS, stage_map_id=0)
     check("R8f", not own and foreign, "no scene rect given: the fire stays foreign")
+    for fire_map, expected in ((0, "KEPT"), (1, "REFUSED_SITE")):
+        after = reading(4505, fires=["13,12"] if fire_map == 0 else [])
+        other = reading(4505, fires=["13,12"] if fire_map == 1 else [])
+        after["maps"].append(dict(other["maps"][0], id=1))
+        result, game = run_probe(after)
+        check("R8g-%d" % fire_map, result["result"] == expected and game.save.called == (fire_map == 0),
+              "scene on map 0, fire on map %d: %s" % (fire_map, result["result"]))
     # R9
     maps = [{"mapId": 1, "sizeX": 100, "sizeZ": 100}, {"mapId": 0, "sizeX": 250, "sizeZ": 250}]
     got, none = RK.map_that_fits(maps, (92, 31, 18, 19)), RK.map_that_fits(maps[:1], (92, 31, 18, 19))
@@ -115,6 +142,14 @@ def main():
     check("R10", frame["frame_probe_selfcheck"] > 0 and frame["barrage_perf_off"] > 0 and frame["barrage_perf"] > 0
           and all(v == 0 for k, v in frame.items() if k not in RK.REAL_SECONDS) and set(RK.REAL_SECONDS) <= set(frame),
           "real seconds %s" % {k: v for k, v in frame.items() if v})
+    result, game = run_probe(reading(4505))
+    events = [event for event in game.mock_calls if event[0] == "sleep_for_probe"
+              or (event[0] == "call" and event.args[0] == "rimworld/pause_game")
+              or (event[0] == "proof" and event.args[0] == "Verdict")]
+    check("R10b", events[-4:] == [call.call("rimworld/pause_game", pause=False), call.sleep_for_probe(8.0),
+                                  call.call("rimworld/pause_game", pause=True),
+                                  call.proof("Verdict", "frame_probe_selfcheck")],
+          "frame probe sequence %s" % events)
     # R11
     exc = {w.strip() for w in str(RK.CALM_SPEC.get("except", "")).split(",")}
     check("R11", "weather" in exc and "weather" not in RK.CALM_SPEC, "calm spec %s" % RK.CALM_SPEC)

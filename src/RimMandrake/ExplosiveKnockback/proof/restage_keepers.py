@@ -113,10 +113,10 @@ def _inside(cell, rect):
     return rect[0] <= cx < rect[0] + rect[2] and rect[1] <= cz < rect[1] + rect[3]
 
 
-def _own_fire(r, before_rows, rect):
-    """A fire row is the scene's own when its map read no fire before staging, every fire's cell was read, and each cell
+def _own_fire(r, before_rows, rect, stage_map_id):
+    """A fire row is the scene's own when it is on the staged map, that map was clear, every fire's cell was read, and each cell
     lies in the scene's rect: the blast of a staged shell lights it; a fire anywhere else is foreign."""
-    if r["kind"] != "fire" or rect is None:
+    if r["kind"] != "fire" or rect is None or stage_map_id is None or r.get("map") != stage_map_id:
         return False
     if any(b["kind"] == "fire" and b.get("map") == r.get("map") for b in before_rows):
         return False
@@ -124,12 +124,12 @@ def _own_fire(r, before_rows, rect):
     return bool(cells) and len(cells) == r.get("count") and all(_inside(c, rect) for c in cells)
 
 
-def scene_own(before, after, tick_before, tick_after, sample_ticks, rect=None):
+def scene_own(before, after, tick_before, tick_after, sample_ticks, rect=None, stage_map_id=None):
     """-> (own, foreign): split the census-after findings. A finding is the scene's own only when it carries an id that no
     finding of the census-before carried and the clock moved less than sample_ticks between the two readings; a finding
     with no id (the storyteller, a queued incident, a condition, a hostile lord) or one that was already there is
     foreign. A lord counts as the scene's own only beside an own hostile pawn of the same faction; a fire (it has no id)
-    only by _own_fire inside `rect`, the scene's site."""
+    only by _own_fire inside `rect` on `stage_map_id`."""
     import site_watch as SW
     before_rows = SW.findings(before)
     seen = {r.get("id") for r in before_rows if r.get("id")}
@@ -138,7 +138,7 @@ def scene_own(before, after, tick_before, tick_after, sample_ticks, rect=None):
     paused = moved is not None and 0 <= moved < sample_ticks
     own, foreign = [], []
     for r in rows:
-        if paused and ((r.get("id") and r["id"] not in seen) or _own_fire(r, before_rows, rect)):
+        if paused and ((r.get("id") and r["id"] not in seen) or _own_fire(r, before_rows, rect, stage_map_id)):
             own.append(r)
     own_factions = {r.get("faction") for r in own if r["kind"] in SW.HOSTILE_KINDS}
     for r in rows:
@@ -293,6 +293,7 @@ def run_one(g, suffix, scene, ticks, verdict=True):
             g.proof("Settings", "reset")
             g.proof("Clear", "x")
             org = g.proof("Origins", "1").split(";")[0]
+            rec["map"] = g.call("jawa/map_info").get("mapId")
             staged = g.proof("Stage", "%s,%s" % (scene, org))
             rec["origin"], rec["staged"] = org, staged[:300]
             if not staged.startswith("STAGED"):
@@ -315,7 +316,7 @@ def run_one(g, suffix, scene, ticks, verdict=True):
             x, z = COLONY_PLACE
         after = g.census("restage: after staging %s" % name)
         own, foreign = scene_own(before, after, before.get("tick"), after.get("tick"), SW.SAMPLE_TICKS,
-                                 scene_rect(x, z) if scene else COLONY_RECT)
+                                 scene_rect(x, z) if scene else COLONY_RECT, rec["map"])
         rec["after"] = {"tick": after.get("tick"), "own": SW.lines(own), "foreign": SW.lines(foreign),
                         "unread": after.get("unread") or []}
         if after.get("unread"):
