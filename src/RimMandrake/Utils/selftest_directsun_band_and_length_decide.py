@@ -205,11 +205,12 @@ def main(argv=None):
             else:
                 why = [l for l in out.splitlines() if l.startswith("FAIL " + PROBE_NAME)]
                 fails.append("massif: " + (why[0][len("FAIL "):][:600] if why else "the probe did not PASS (rc %d)" % rc))
-        bad = [l for l in out.splitlines() if l.startswith("FAIL ") and PROBE_NAME not in l]
-        if rc != 0 and bad:
-            fails.append("the clean copy is not green: " + " | ".join(bad[:4]))
-        elif not bad:
-            print("PASS clean copy: every shipped case PASS")
+        bad = [line for line in out.splitlines() if line.startswith("FAIL ")]
+        if rc != 0 or bad or fails:
+            detail = " | ".join(bad[:4] or fails) or out.strip()[-600:]
+            print("FAIL clean copy (rc %d): %s" % (rc, detail[:600]))
+            return 1
+        print("PASS clean copy: every shipped case PASS")
         plants = (MASSIF_PLANTS if a.only in (None, "massif") else []) + \
                  (LENGTH_PLANTS if a.only in (None, "length") else [])
         for pid, case, rel, regex, repl in plants:

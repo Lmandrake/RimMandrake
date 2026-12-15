@@ -3,7 +3,8 @@
 RIMMANDRAKE_DIRECTSUN_THIS_VERSION_DRAW_THE_REAL_SHADE_FOR, step 3: "Solve the geometry offline in Python first, over the
 whole range of sun elevation and direction, then write the C#").
 
-Three questions, each over E = 1..89 degrees and every bearing in 5-degree steps:
+Sweep the pin and drawn lee over E = 1..89 degrees and every bearing in 5-degree steps.
+Compare the clock and tidal-lock alternatives on a separate 10-degree tile lattice.
   Q1. Does the game's own shadow vector point where DirectSun's shade grid casts? Read three sources of that vector:
       the base game by the clock (GenCelestial.GetLightSourceInfo, RimWorld 1.7 decompile), the tidal-lock mod
       (AlienWorlds.TidallyLocked 1.7, LightSourceInfoPatch.DayPercentPatched, decompiled with ilspycmd 2026-12-15), and
@@ -127,10 +128,23 @@ def cot(e):
 MIN_RENDER, MAX_RENDER = 0.25, 15.0      # RM_SunHeatMath.PinnedShadowMinLength / MaxLength (the fix)
 
 
+def pinned_sweep():
+    """Read direction error and length from the modeled RM_SunHeatMath.PinnedShadowVector."""
+    readings = {}
+    for e in range(1, 90):
+        length = min(MAX_RENDER, max(MIN_RENDER, cot(e)))
+        for bearing in range(0, 360, 5):
+            direction = shadow_dir(bearing)
+            scale = length / math.hypot(*direction)
+            vector = (direction[0] * scale, direction[1] * scale)
+            readings[e, bearing] = angle_between(vector, direction), math.hypot(*vector)
+    return readings
+
+
 def main():
     print("# Drawn shade geometry, DirectSun (offline study)\n")
     # Q1 ------------------------------------------------------------------------------------------------------
-    worst_clock, worst_tidal, worst_fix, n = 0.0, 0.0, 0.0, 0
+    worst_clock, worst_tidal, n = 0.0, 0.0, 0
     tidal_rows = []
     for lat in range(-80, 81, 10):
         for lon in range(-170, 181, 10):
@@ -146,15 +160,16 @@ def main():
             worst_tidal = max(worst_tidal, dt)
             if (lat, lon) in ((40, 0), (-40, 0), (0, 40), (0, -40), (60, 60), (-30, 120)):
                 tidal_rows.append((lat, lon, e, want, tv, dt))
-            fix = want      # the pinned vector IS the grid direction times a length
-            worst_fix = max(worst_fix, angle_between(fix, want))
-    print("Q1. The game's drawn shadow direction against the shade grid's, over %d sunlit tiles:" % n)
+    print("Q1. The game's drawn shadow direction against the shade grid's, over %d sunlit tiles on a 10-degree lattice:" % n)
     print("  base game by the clock: worst disagreement %.0f degrees in daylight hours (it swings with the hour)" % worst_clock)
     print("  tidal-lock mod (fixed per tile, its own formula): worst disagreement %.0f degrees" % worst_tidal)
     for lat, lon, e, want, tv, dt in tidal_rows:
         print("    tile lat %+d lon %+d (E %.0f): grid casts toward (%.2f, %.2f), tidal mod draws (%.2f, %.2f): off by %.0f deg"
               % (lat, lon, e, want[0], want[1], tv[0] / math.hypot(*tv), tv[1] / math.hypot(*tv), dt))
-    print("  the fix (grid direction pinned): worst disagreement %.0f degrees\n" % worst_fix)
+    readings = pinned_sweep()
+    worst_fix = max(error for error, length in readings.values())
+    print("  pinned vector over %d suns (E 1..89, bearing every 5 deg): worst disagreement %.6f degrees\n"
+          % (len(readings), worst_fix))
 
     # Q2 ------------------------------------------------------------------------------------------------------
     w = h = 24
@@ -191,8 +206,9 @@ def main():
 
     # Q3 ------------------------------------------------------------------------------------------------------
     print("Q3. The pinned vector's length (the shader's _CastVect), cot E clamped to [%.2f, %.0f]:" % (MIN_RENDER, MAX_RENDER))
-    for e in (2, 5, 10, 20, 30, 45, 60, 75, 85, 89):
-        L = min(MAX_RENDER, max(MIN_RENDER, cot(e)))
+    print("  Sample of all 89 elevations at bearing 0 degrees:")
+    for e in (2, 5, 10, 14, 20, 30, 45, 60, 75, 85, 89):
+        L = readings[e, 0][1]
         print("  E %2d: cot %.2f -> drawn vector %.2f (a pawn's blob shadow leans %.2f cells down-sun per unit height)"
               % (e, cot(e), L, L))
     print("\nResult: pin the game's vector to the grid's direction times the clamped cot E; stamp the grid's solid lee"

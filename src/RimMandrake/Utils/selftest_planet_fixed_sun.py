@@ -8,7 +8,7 @@ Offline, source-level (the reader is reflection against RimWorld's def database,
      (AccessTools.Field(geo, "x")) is a field the def declares: a rename on either side would read silently as "no def".
   4. RM_PlanetSunGeometry.cs and the sky-light files (RM_TidalSunGlowMath, RM_TidalSunGlowPatch,
      RM_SunFlareOcclusionPatch, RM_WorldSunPatch) are compiled: each has its own entry in RM_CreatureBehaviors.csproj,
-     outside comments (EnableDefaultCompileItems is false, and CreatureBehaviors still builds without the patch classes).
+     active in the Release Compile items (EnableDefaultCompileItems is false, and CreatureBehaviors still builds without the patch classes).
   5. Every sun resolver takes E and the bearing through RM_PlanetSunGeometry: ShadeGrid.ResolveSun and
      PinnedSun.ResolveGeometry call TrySunAt and no longer hand a biome extension's substellar point to SunGeometry;
      the world-view sun reads RM_PlanetSunGeometry and does no reflection of its own. Each resolver also USES the outputs:
@@ -49,11 +49,15 @@ and selftest_planet_fixed_sun_glow_point.py replays the glow-point and flare-nam
     python3 src/RimMandrake/Utils/selftest_planet_fixed_sun.py
 """
 import glob
+import json
 import math
 import os
 import re
+import shutil
 import struct
+import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -162,13 +166,21 @@ def check(files):
             fails.append(f"3 reader: reflects on field {f!r}, which PlanetGeometryDef does not declare")
 
     csproj = re.sub(r"<!--.*?-->", "", files["csproj"], flags=re.S)
-    if '<Compile Include="RM_PlanetSunGeometry.cs" />' not in csproj:
+    original, compiled = files["release_compile"]
+    if files["csproj"] != original:
+        # A project plant needs its own MSBuild evaluation. All other plants reuse the real one.
+        with tempfile.TemporaryDirectory() as tmp:
+            project = os.path.join(tmp, os.path.basename(CSPROJ))
+            with open(project, "w", encoding="utf-8") as f:
+                f.write(files["csproj"])
+            compiled = release_compile(project)
+    if "RM_PlanetSunGeometry.cs" not in compiled or '<Compile Include="RM_PlanetSunGeometry.cs" />' not in csproj:
         fails.append("4 csproj: RM_PlanetSunGeometry.cs is not compiled into CreatureBehaviors")
     # The sky-light files: without an entry the patch class is never built, and CreatureBehaviors still builds without
     # it, so the borrowed glow stays, the flare shows through the planet, or the world sun is not pinned (blind look
     # LOOK-DirectSun-blind_round-1-386152).
     for name in SKY_LIGHT_COMPILED:
-        if not re.search(r'<Compile\s+Include="' + re.escape(name) + r'"\s*/>', csproj):
+        if name not in compiled or not re.search(r'<Compile\s+Include="' + re.escape(name) + r'"\s*/>', csproj):
             fails.append("4 csproj: sky-light file " + name + " is not compiled into CreatureBehaviors")
 
     for key, meth in (("shade", "ResolveSun"), ("pinned", "ResolveGeometry")):
@@ -698,10 +710,23 @@ def reader_use_fails(rd):
     return fails
 
 
+def release_compile(project):
+    """Evaluate the on-disk project once, including ItemGroup conditions and Compile removals."""
+    dotnet = shutil.which("dotnet") or os.path.expanduser("~/.dotnet/dotnet")
+    result = subprocess.run(
+        [dotnet, "msbuild", project, "-nologo", "-p:Configuration=Release", "-getItem:Compile"],
+        env={**os.environ, "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"},
+        capture_output=True, text=True, check=True)
+    items = json.loads(result.stdout)["Items"]["Compile"]
+    return {os.path.relpath(item["FullPath"], os.path.dirname(project)) for item in items}
+
+
 def load():
     geo = [read(p) for p in sorted(glob.glob(os.path.join(GEO_DIR, "**", "*.xml"), recursive=True))
            if "PlanetGeometryDef" in read(p)]
-    return {"ws": read(WS), "geo": geo, "reader": read(READER), "csproj": read(CSPROJ),
+    project = read(CSPROJ)
+    return {"ws": read(WS), "geo": geo, "reader": read(READER), "csproj": project,
+            "release_compile": (project, release_compile(CSPROJ)),
             "shade": read(SHADE), "pinned": read(PINNED), "world": read(WORLD), "glow_math": read(GLOW_MATH),
             "glow_patch": read(GLOW_PATCH), "flare": read(FLARE), "pinned_patches": read(PINNED_PATCHES), "settings": read(SETTINGS)}
 
@@ -864,6 +889,9 @@ PLANTS = [
      'Scribe_Values.Look(ref sunFlareHiddenBehindPlanet, "sunFlareHiddenBehindPlanet", false);', "7 settings: sunFlareHiddenBehindPlanet"),
     # Blind look LOOK-DirectSun-blind_round-1-386152 (inv_sky_light): compile entries, the lock lookup, the patch targets,
     # the arc's value and the dusk-band default were unread. selftest_planet_fixed_sun_wiring.py replays these.
+    ("glow patch group disabled", "csproj", '<Compile Include="RM_TidalSunGlowPatch.cs" />',
+     '''</ItemGroup><ItemGroup Condition="'1' == '0'"><Compile Include="RM_TidalSunGlowPatch.cs" /></ItemGroup><ItemGroup>''',
+     "4 csproj: sky-light file RM_TidalSunGlowPatch.cs"),
     ("glow patch not compiled", "csproj", '<Compile Include="RM_TidalSunGlowPatch.cs" />', "", "4 csproj: sky-light file RM_TidalSunGlowPatch.cs"),
     ("glow kernel compile entry commented out", "csproj", '<Compile Include="RM_TidalSunGlowMath.cs" />',
      '<!-- <Compile Include="RM_TidalSunGlowMath.cs" /> -->', "4 csproj: sky-light file RM_TidalSunGlowMath.cs"),
