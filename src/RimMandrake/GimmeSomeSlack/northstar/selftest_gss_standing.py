@@ -107,6 +107,7 @@ def main():
     for f in ("scene_rows.py", os.path.join("..", "validation_aerial.py")):
         called |= set(re.findall(r'stand\(B, V, rows, "([a-z_]+)"', open(os.path.join(HERE, f), encoding="utf-8").read()))
     called |= set(re.findall(r'^STAND = "GSS_STAND_([a-z_]+)"', open(os.path.join(HERE, "gravship_scene.py"), encoding="utf-8").read(), re.M))
+    called |= set(re.findall(r'standing\.stand\(B, V, srows, "([a-z_]+)"', open(os.path.join(HERE, "..", "live_probes", "cord_entry_pump_live.py"), encoding="utf-8").read()))
     import json
     declared = set(json.load(open(standing.CONTRACTS, encoding="utf-8"))["scenes"])
     check("every_standing_scene_has_a_contract_and_back", called and called == declared,

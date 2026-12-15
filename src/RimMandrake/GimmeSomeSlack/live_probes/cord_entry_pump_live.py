@@ -132,7 +132,13 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--origin", default="150,150")
     ap.add_argument("--fresh-map", action="store_true", help="start a quicktest map first (the game at its main menu)")
+    ap.add_argument("--standing", action="store_true", help="load GSS_STAND_cord_entry_pump (the stage built once on the calm "
+                    "site) instead of building it (northstar/standing.py); the default origin only")
+    ap.add_argument("--make-standing", action="store_true", help="build the stage on the map in hand (the calm site) and save it "
+                    "as GSS_STAND_cord_entry_pump")
     a = ap.parse_args(argv)
+    if a.standing or a.make_standing:
+        os.environ["GSS_STANDING"] = "use" if a.standing else "make"
     X0, Z0 = (int(v) for v in a.origin.split(","))
     B = V.Bridge()
     rec = {"item": "RIMMANDRAKE_DECLARE_CORD_ENTRY_SLACK_NAMES_NO_FLOWWORKS_DEVICE", "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -162,24 +168,37 @@ def main(argv=None):
     seq0 = max([x.get("Sequence", 0) for x in lg0.get("logs") or []] or [0])
     sc = B.call("jawa/static_call", type=REGISTRY, method="CornerDefs", args="")
     rec["cornerDefs"] = sc
+    sys.path.insert(0, os.path.join(MOD, "northstar"))
+    import standing
+    if standing.mode() and (X0, Z0) != (150, 150):
+        rec["outcome"] = "COULD NOT LOOK"
+        rec["why"] = "the standing save holds the stage at the default origin 150,150 only"
+        return finish(rec, a.out, 3)
     try:
-        B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
-        B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
-        B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
-        B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
-        built = {}
-        built["battery"] = B.call("jawa/build_batch", ops="Battery:%d,%d,0" % bat, faction="player")
-        built["conduit"] = B.call("jawa/build_batch", ops=V.ops("PowerConduit", run + branch), faction="player", wipeExisting=False)
-        built["pump_u"] = B.call("jawa/build_batch", ops="RM_LiquidPump:%d,%d" % pump_u, faction="player", wipeExisting=False)
-        built["pump_b"] = B.call("jawa/build_batch", ops="RM_LiquidPump:%d,%d" % pump_b, faction="player", wipeExisting=False)
-        built["heater"] = B.call("jawa/build_batch", ops="Heater:%d,%d" % heater, faction="player", wipeExisting=False)
-        rec["built"] = {k: {"survived": v.get("survived"), "failed": v.get("failed")} for k, v in built.items()}
-        lt = B.call("jawa/list_things", defName="Battery", limit=20)
-        for t in lt.get("things") or []:
-            pos = t.get("position") or t.get("pos") or {}
-            if (pos.get("x"), pos.get("z")) == bat or len(lt.get("things") or []) == 1:
-                B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
-        B.call("jawa/map_commit")
+        def stage():
+            B.call("jawa/destroy_batch", rects="%d,%d,%d,%d" % site, categories="All")
+            B.call("jawa/set_terrain_batch", ops="Soil:%d,%d,%d,%d" % site)
+            B.call("jawa/set_fog", action="unfog", rect="%d,%d,%d,%d" % site)
+            B.call("jawa/set_roof_batch", ops="None:%d,%d,%d,%d" % site)
+            built = {}
+            built["battery"] = B.call("jawa/build_batch", ops="Battery:%d,%d,0" % bat, faction="player")
+            built["conduit"] = B.call("jawa/build_batch", ops=V.ops("PowerConduit", run + branch), faction="player", wipeExisting=False)
+            built["pump_u"] = B.call("jawa/build_batch", ops="RM_LiquidPump:%d,%d" % pump_u, faction="player", wipeExisting=False)
+            built["pump_b"] = B.call("jawa/build_batch", ops="RM_LiquidPump:%d,%d" % pump_b, faction="player", wipeExisting=False)
+            built["heater"] = B.call("jawa/build_batch", ops="Heater:%d,%d" % heater, faction="player", wipeExisting=False)
+            rec["built"] = {k: {"survived": v.get("survived"), "failed": v.get("failed")} for k, v in built.items()}
+            lt = B.call("jawa/list_things", defName="Battery", limit=20)
+            for t in lt.get("things") or []:
+                pos = t.get("position") or t.get("pos") or {}
+                if (pos.get("x"), pos.get("z")) == bat or len(lt.get("things") or []) == 1:
+                    B.call("jawa/battery_set", thing=t.get("id") or t.get("thingId"), mode="setPct", value=1.0)
+            B.call("jawa/map_commit")
+        srows = []
+        rec["standing"] = standing.stand(B, V, srows, "cord_entry_pump", stage)
+        if not rec["standing"]:
+            rec["outcome"] = "COULD NOT LOOK"
+            rec["why"] = "the standing save cannot stand in for the build: %s" % srows
+            return finish(rec, a.out, 3)
         B.call("rimworld/jump_camera_to_cell", x=X0 + 8, z=Z0 + 3)
         B.ticks(2)
         B.probe("rebuild")

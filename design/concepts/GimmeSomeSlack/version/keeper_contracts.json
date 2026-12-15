@@ -536,6 +536,47 @@
     }
    ],
    "note": "gravship_scene.py on|off|off_autolink pre-launch: the ship authored by prove_gravship on the calm site, colonists aboard, both spans strung; pad corner and target tile in the sidecar scratch/gss_standing/GSS_STAND_gravship.json"
+  },
+  "cord_entry_pump": {
+   "cast": [
+    {
+     "def": "Human",
+     "faction": "player",
+     "count": 1
+    }
+   ],
+   "stages": [
+    {
+     "def": "Battery",
+     "count": 1
+    },
+    {
+     "def": "PowerConduit",
+     "count": 17
+    },
+    {
+     "def": "RM_LiquidPump",
+     "count": 2
+    },
+    {
+     "def": "Heater",
+     "count": 1
+    }
+   ],
+   "rect": [
+    148,
+    148,
+    24,
+    10
+   ],
+   "declared": [
+    {
+     "kind": "condition",
+     "def": "WeatherController",
+     "why": "the calm site's own Clear-weather lock (test_site_saves calm profile, JawaBenchCalm)"
+    }
+   ],
+   "note": "live_probes/cord_entry_pump_live.py stage at the default origin 150,150 (FlowWorks list)"
   }
  }
 }
