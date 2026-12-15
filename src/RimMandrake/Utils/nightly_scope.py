@@ -30,6 +30,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -40,6 +41,10 @@ HELD_TIMERS = ("rm-selftests-nightly.timer", "rm-selftests-nightly-catchup.timer
                "rm-red-dispatch.timer")
 UNTIL = "finished-mod"
 DEFAULT_CLONE = "/home/mandrake/rm/nightly"
+# An index.lock older than this has no live git behind it: the sweep's own fetch, checkout and clean take seconds, and only
+# the nightly and the weekly remainder write this clone. Danger guarded: a lock left at 02:35 PST 2026-12-15 failed the
+# 03:00 sweep before any test ran. A younger lock is left alone, since a live git may still own it.
+STALE_LOCK_S = 3600
 
 
 def _stage(path):
@@ -118,6 +123,13 @@ def refresh_clone(clone, origin):
                            stdin=subprocess.DEVNULL)
         if r.returncode:
             return "git clone: %s" % r.stderr.strip()
+    lock = os.path.join(clone, ".git", "index.lock")
+    try:
+        if time.time() - os.path.getmtime(lock) > STALE_LOCK_S:
+            os.remove(lock)
+            print("nightly clone: removed a stale %s (older than %d s)" % (lock, STALE_LOCK_S), file=sys.stderr)
+    except FileNotFoundError:
+        pass
     for a in (("fetch", "-q", "origin", "main"), ("checkout", "-q", "-f", "-B", "main", "origin/main"),
               ("clean", "-q", "-fdx")):
         r = _git(clone, *a)

@@ -22,6 +22,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import types
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -306,6 +307,14 @@ check("7 a refresh lands on origin/main exactly: local edits and strays gone",
       and not os.path.exists(os.path.join(CL, "stray.txt")))
 check("7 refresh removes ignored generated modules before the next sweep",
       not os.path.exists(os.path.join(CL, "generated.py")))
+LOCK = os.path.join(CL, ".git", "index.lock")
+open(LOCK, "w").close()
+check("7 a fresh index.lock (a live git may own it) is left alone and the refresh says why",
+      "index.lock" in (NS.refresh_clone(CL, O) or "") and os.path.exists(LOCK))
+old = time.time() - NS.STALE_LOCK_S - 60
+os.utime(LOCK, (old, old))
+check("7 an index.lock older than any git step of the sweep is cleared and the refresh goes on (2026-12-15: a lock "
+      "left at 02:35 PST failed the 03:00 sweep)", NS.refresh_clone(CL, O) is None and not os.path.exists(LOCK))
 seen = {}
 rc = NS.run(C, clone=CL, origin=O, out=buf,
             runner=lambda argv, **kw: (seen.update(argv=argv, **kw), subprocess.CompletedProcess(argv, 0))[1])

@@ -16,7 +16,7 @@ file every consumer reads) holds a section with a RESULT line that began at or a
   quiet     the next scheduled fire is close, and it will do the same job
   gave_up   selftest.nightly_catchup_attempts tries for this night have gone. A sweep that keeps dying must not be
             restarted for ever; ops_watch's testing.nightly_gave_up raises one alarm instead, and the next night starts over
-A section with no RESULT is a killed sweep, and a start that left no section at all still counts, through the `started`
+A section with no RESULT is a killed sweep, and so is one whose RESULT says the clean clone could not be made (it ran no test). A start that left no section at all still counts, through the `started`
 number kept in the reading. Every pass writes ops_watch/nightly_catchup.json whatever it finds; deadman_check holds its age.
 What it cannot read (systemd, the log) it does not act on: that is state `blind`, exit 1.
 
@@ -58,6 +58,9 @@ def night_start(now, hour):
             dt.datetime.combine(day + dt.timedelta(days=1), dt.time(hour)).timestamp())
 
 
+NO_CLONE = "could not be made"   # nightly_scope.run's RESULT when the clean clone failed (2026-12-15)
+
+
 def sections(text):
     """The log -> every sweep section, oldest first: {t, finished}. Same section line as known_reds; a killed sweep leaves
     the line and nothing under it."""
@@ -66,8 +69,8 @@ def sections(text):
         m = KR.SECTION.match(ln)
         if m:
             out.append({"t": KR.epoch(m.group(1)), "finished": False})
-        elif out and ln.startswith("RESULT:"):
-            out[-1]["finished"] = True
+        elif out and ln.startswith("RESULT:") and NO_CLONE not in ln:
+            out[-1]["finished"] = True     # a sweep that never made its clean clone ran no test: not a finish
     return out
 
 

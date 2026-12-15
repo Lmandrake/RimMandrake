@@ -82,6 +82,14 @@ check("two killed sections still try", decide("2026-11-02T17:05:00Z", "\n=== 202
 check("starts that left no section count to the cap", decide("2026-11-02T17:05:00Z", "", started=3)[:2] == (False, "gave_up"))
 check("the next night starts over", decide("2026-11-03T12:00:00Z", many)[0] is True)
 check("a finish after two kills is done, not gave_up", decide("2026-11-02T18:00:00Z", many + RERUN_NOV2)[1] == "done")
+NOCLONE_NOV2 = ("\n=== 2026-11-02T11:00:00Z nightly\nthe nightly clone could not be refreshed: nightly_scope.py of the seat clone"
+                " runs\nRESULT: RED (green = FAIL 0 and CRASH 0): the clean clone /x/nightly could not be made: git checkout:"
+                " fatal: Unable to create '/x/nightly/.git/index.lock': File exists.\n")
+check("a sweep that never made its clean clone ran no test, so it is not a finish (2026-12-15: 03:00 sweep, stale "
+      "index.lock, no catch-up all day)", decide("2026-11-02T17:05:00Z", FINISHED_NOV1 + NOCLONE_NOV2)[:2] == (True, "start"),
+      decide("2026-11-02T17:05:00Z", FINISHED_NOV1 + NOCLONE_NOV2))
+check("a sweep after the no-clone one that finished clears the night",
+      decide("2026-11-02T18:00:00Z", FINISHED_NOV1 + NOCLONE_NOV2 + RERUN_NOV2)[1] == "done")
 
 # ---- the DST night: 2026-11-01 02:00 PDT falls back, so that day is 25 hours long
 s, n = NC.night_start(AT("2026-11-01T11:00:00Z"), HOUR)
