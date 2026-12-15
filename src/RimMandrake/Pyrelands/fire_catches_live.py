@@ -599,12 +599,20 @@ def register(suite, V):
             if shoot and (hour in CAPTURE_HOURS or done):
                 rect = shot_rect(r["burned"] | set((f[0], f[1]) for f in r["fires"]), p["size"])
                 if rect:
-                    shots.append({"hour": hour, "rect": rect,
-                                  # padding=0: shot_rect already pads and keeps inside the map; the suite's own
-                                  # padding cell (play_zoom.shoot pads unclamped) asked for x = -1 at the map's west
-                                  # edge and stopped both continuation-2 runs at hour 6 (fcr_c2, fcr_c3)
-                                  "path": t.screenshot(name="fcr_h%02d" % hour, rect=tuple(rect), ppc=shot_ppc(rect),
-                                                       padding=0)})
+                    # padding=0: shot_rect already pads and keeps inside the map; the suite's own padding cell
+                    # (play_zoom.shoot pads unclamped) asked for x = -1 at the map's west edge and stopped both
+                    # continuation-2 runs at hour 6 (fcr_c2, fcr_c3)
+                    shot = {"hour": hour, "rect": rect, "path": None}
+                    try:
+                        shot["path"] = t.screenshot(name="fcr_h%02d" % hour, rect=tuple(rect), ppc=shot_ppc(rect),
+                                                    padding=0)
+                    except Exception as e:   # a picture is for the eye, no verdict row reads it: a refused capture
+                        # is kept in the manifest and the burn reads on (live 2026-12-15: the hour-8 play-zoom band
+                        # 73x77 was refused by the viewport and ended the burn with no verdict)
+                        shot["error"] = str(e)[:300]
+                        print("[fcr-check] hour %d: capture refused, the burn reads on: %s" % (hour, shot["error"]),
+                              flush=True)
+                    shots.append(shot)
             if done:
                 p["ended"] = hour
                 break

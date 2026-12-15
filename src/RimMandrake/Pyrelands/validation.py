@@ -2130,11 +2130,12 @@ def ashfall_drifts(t):
         t.bridge_call("jawa/weather_set", weather="RM_FE_Weather_AshFall", lockWeather=True)
         _wait(t, 4000)
         series, cells = [], []
-        for _ in range(4):
+        for i in range(4):
+            if i:
+                _wait(t, 2500)   # between reads only: a wait after the last read fed nothing (2500 ticks a run)
             a = _ash(t)
             series.append(a.get("depthSum", 0.0))
             cells.append(a.get("ashed", 0))
-            _wait(t, 2500)
         _note(t, "whole-map ash depth sum / ashed cells at t=0/2500/5000/7500 after settle", {"depthSum": series, "ashed": cells})
         if _live(t):
             if any(b < a for a, b in zip(series, series[1:])) or cells[-1] < 20:
@@ -2514,8 +2515,10 @@ def cinderfall(t):
     with _comp(t, "cinderfall_distinct", shows=["pyre_cinderfall_distinct"]):
         _weather_pair(t, "RM_FE_Weather_Cinderfall", "RM_FE_Weather_AshFall",
                       ("overlayClasses", "skyColorsDay", "skyColorsNightMid", "windSpeedFactor"))
-    _sky_lightning(t)
+    # the 10h-14h captures first, while the site's clock is in their window: run after the lightning's ~8 game hours
+    # they waited ~13 h for the next noon (Steve1 2026-12-15: 1381 s, 60,489 ticks; selftest_pyrelands_no_trailing_wait)
     _ten_cinderfall(t)
+    _sky_lightning(t)
 
 
 @suite.chain("blackrain")
@@ -6161,7 +6164,9 @@ def _ten_ash_fertility_watered(t):
         crop = _get_defs(t, "ThingDef/%s" % TEN_CROP, "plant").get(TEN_CROP) or {}
         top = (crop.get("plant") or {}).get("maxOptimalGrowthTemperature")
         reads = []
-        for _ in range(5):
+        for i in range(5):
+            if i:
+                _wait(t, TEN_WET_STEP)   # between reads only: a wait after the fifth read fed nothing (10,000 ticks a run)
             tr = t.bridge_call("jawa/cell_temperature", cell="%d,%d" % (wet[0], wet[1])) or {}
             temp = tr.get("temperature", tr.get("temp"))
             lines = {}
@@ -6176,7 +6181,6 @@ def _ten_ash_fertility_watered(t):
             reads.append({"temp": temp, "wetLine": lines["wet"], "dryLine": lines["dry"], "wetFactor": fac["wet"],
                           "dryFactor": fac["dry"], "dryTemp": dry_temp, "vanillaDry": _ten_num(van)})
             _GEN["wet_roots_reads"] = {"reads": reads, "top": top}
-            _wait(t, TEN_WET_STEP)
         if _live(t):
             _note(t, "each read: cell temperature vs %s maxOptimalGrowthTemperature %r, the wet-roots line" % (TEN_CROP, top),
                   reads)

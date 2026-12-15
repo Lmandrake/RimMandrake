@@ -388,6 +388,7 @@ class Game(object):
         self.ruins0 = []        # the site's ruin cells (BuildingArtificial): back at every reload, gone when destroyed
         self.ruins = []
         self.shelters = 0       # validation._r6_shelter calls (the site's colonists walled in off the band)
+        self.shot_fail_at = None  # planted: the capture of this hour is refused (live fcr 2026-12-15: hour 8 band refused)
 
     def new_sim(self, pace):
         return M.Sim(self.plant, self.plantable, self.seed, weather=False, clock=False, keepalive=False, wind=90.0,
@@ -551,6 +552,9 @@ def run(game, env=None):
         def screenshot(self, name=None, rect=None, ppc=None, padding=1):
             # the suite pads `rect` by `padding` cells unclamped (play_zoom.shoot): off the map is refused there
             x, z, w, h = rect
+            if game.shot_fail_at and name == "fcr_h%02d" % game.shot_fail_at:
+                raise Stop("UNMEASURED", "UNMEASURED: play-zoom band %s: Requested cell rectangle does not fit in the viewport "
+                                         "at the selected camera root size" % name)
             if x - padding < 0 or z - padding < 0 or x + w + padding > 250 or z + h + padding > 250:
                 raise Stop("UNMEASURED", "UNMEASURED: play-zoom shot %s returned no image: requested rect (%d, %d, %d, %d) "
                                          "is out of bounds" % (name, x - padding, z - padding, w + 2 * padding, h + 2 * padding))
@@ -691,6 +695,15 @@ y = run(gm)
 check("planted a burn cut short at hour 3: the verdict is UNMEASURED (no verdict on a partial burn)",
       y["verdicts"].get("fire_catches_burn") == "UNMEASURED" and y["verdicts"].get("fire_catches_verdict") == "UNMEASURED"
       and "before its end" in y["why"].get("fire_catches_verdict", ""), (y["verdicts"], y["why"]))
+gm = Game()
+gm.shot_fail_at = 2
+y = run(gm)
+_fs = [s for s in (y["manifest"] or {}).get("shots", []) if s.get("hour") == 2]
+check("planted a refused capture at hour 2: the burn reads on to its end and the verdict stands; the manifest keeps the "
+      "refusal (live 2026-12-15: an hour-8 band refused ended the burn, no verdict)",
+      y["verdicts"].get("fire_catches_burn") == "PASS" and y["verdicts"].get("fire_catches_verdict") == "PASS"
+      and len(_fs) == 1 and _fs[0].get("path") is None and "does not fit" in (_fs[0].get("error") or "")
+      and (y["manifest"] or {}).get("hours", 0) > 2, (y["verdicts"], y["why"], _fs))
 gm = Game(cover=0.40)
 y = run(gm)
 check("thin grass on every row: the stage grows the corridor and the opportunity is valid", y["manifest"] and
