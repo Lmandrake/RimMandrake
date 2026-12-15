@@ -2230,7 +2230,7 @@ def test_sky_clauses_2026_11_15():
     # three_skies_from_noon and blackrain_wash_vs_clear_patch: the sc_three_skies clauses (each sky from a reload of
     # skies_noon; the clear-sky second patch) RIMMANDRAKE_BUILD_PYRELANDS_GAP_SCENE_PARTS_TEN_SCENES_OWED added.
     # the noon captures run before the lightning windows (selftest_pyrelands_no_trailing_wait ORDER)
-    rows = {"cinderfall": ["cinderfall_distinct", "three_skies_from_noon", "blackrain_wash_vs_clear_patch",
+    rows = {"cinderfall": ["three_skies_from_noon", "blackrain_wash_vs_clear_patch", "cinderfall_distinct",
                            "cinderfall_lightning"],
             "blackrain": ["blackrain_reads", "blackrain_washes_ash", "blackrain_fires_out"]}
     for name, fn in v.suite.chains:

@@ -403,7 +403,7 @@ def test_ten_cinderfall_clears_before_noon_and_guards_missing_save():
     # Case C: the save call is reached, but the bridge refuses it.
     t3 = _FakeRunner(lambda tool, kw: {"success": True}, start_hour=10.5, refuse_save="skies_noon")
     load_calls.clear()
-    patched2["_ten_noon_hour"] = lambda r: None
+    patched2["_ten_noon_hour"] = lambda r, *a: None
     try:
         for k, fn in patched2.items():
             setattr(v2, k, fn)

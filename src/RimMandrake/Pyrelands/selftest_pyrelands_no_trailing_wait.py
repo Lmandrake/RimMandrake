@@ -40,6 +40,10 @@ KEEP = {
 ORDER = [
     ("cinderfall", "_ten_cinderfall", "_sky_lightning",
      "the 10h-14h capture window is open when the site loads; the lightning windows do not read the hour"),
+    # the after-run of 2026-12-15: cinderfall_distinct (two weathers blended in) spent ~2 h from the quiet save's 10.9h,
+    # skies_noon was saved at ~12.9h, and the AshFall capture after its 1.8 h sky settle read 14.70h: a FAIL by the clock
+    ("cinderfall", "_ten_cinderfall", "_weather_pair",
+     "the distinct check blends two weathers in (~2 game hours) and does not read the hour"),
 ]
 
 
@@ -114,6 +118,20 @@ def main():
             ok = False
         else:
             print("ok %s: %s before %s (%s)" % (fn, first, then, why))
+    # skies_noon is saved only while each sky's capture, SKY_SETTLE_TICKS later, still falls inside 10h-14h
+    sys.path.insert(0, HERE)
+    sys.path.insert(0, os.path.join(HERE, "..", "Utils"))
+    import validation as V
+    hi = getattr(V, "SKY_SAVE_HI", None)
+    src = open(os.path.join(HERE, "validation.py"), encoding="utf-8").read()
+    body = src[src.index("def _ten_cinderfall("):src.index("def plant_growth_of_lines(")]
+    room = hi is not None and hi + V.SKY_SETTLE_TICKS / float(V.TEN_HOUR) <= 14 - 0.25
+    if not (room and "_ten_noon_hour(t, 10, SKY_SAVE_HI)" in body.split('save_game", saveName="skies_noon"')[0]):
+        print("FAIL _ten_cinderfall saves skies_noon without room for the %d-tick sky settle inside 10h-14h (SKY_SAVE_HI %r)"
+              % (V.SKY_SETTLE_TICKS, hi))
+        ok = False
+    else:
+        print("ok skies_noon is saved before %.2fh: each sky's capture lands by %.2fh" % (hi, hi + V.SKY_SETTLE_TICKS / 2500.0))
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 

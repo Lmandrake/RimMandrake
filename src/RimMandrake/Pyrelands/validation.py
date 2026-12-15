@@ -2181,6 +2181,10 @@ CINDERFALL, ASHFALL, BLACKRAIN = "RM_FE_Weather_Cinderfall", "RM_FE_Weather_AshF
 STRIKE_EVENT = "WeatherEvent_LightningStrike"   # GenExplosion Flame at the strike cell: the storm's only fire-starter
 DOUSE_FIELDS = ("blackRainDousingEnabled", "blackRainDousing")   # Patch_FireTick_BlackRainDouses: vanilla rain alone loses to grass
 SKY_SETTLE_TICKS = 4500     # a locked weather blended in (visit 1: the first reads after a switch carried the last sky)
+# skies_noon is saved only before this hour, so each sky's capture SKY_SETTLE_TICKS (1.8 h) after its reload still falls in
+# 10h-14h with a half-hour margin; later, _ten_noon_hour runs the clock to 10.5h the next day (live 2026-12-15: saved at
+# ~12.9h, the AshFall capture read 14.70h and FAILed the row)
+SKY_SAVE_HI = 11.5
 SKY_WINDOWS, SKY_WINDOW_TICKS = 10, 1000
 # cinderfall_lightning counts STRIKES, not fires (RIMMANDRAKE_TRACE_PYRE_ASHFALL_FIRE_IN_FIRST_LIGHTNING_WINDOW). A fire count
 # is wrong both ways: a strike on a fogged cell or bare sand lights nothing, and one strike's fire spreads to 31 in a window
@@ -2529,12 +2533,14 @@ def _sky_fires_out(t):
 @_teardown(fire=True, weather=True)
 def cinderfall(t):
     _pad(t, PAD_PROBE)
+    # the 10h-14h captures first, while the standing save's clock (10.9h) is in their window: after the lightning's
+    # ~8 game hours they waited ~13 h for the next noon (Steve1 2026-12-15: 1381 s, 60,489 ticks), and after the
+    # distinct check's ~2 h the AshFall capture read 14.70h (selftest_pyrelands_no_trailing_wait ORDER)
+    _ten_cinderfall(t)
+    _independent(t)
     with _comp(t, "cinderfall_distinct", shows=["pyre_cinderfall_distinct"]):
         _weather_pair(t, "RM_FE_Weather_Cinderfall", "RM_FE_Weather_AshFall",
                       ("overlayClasses", "skyColorsDay", "skyColorsNightMid", "windSpeedFactor"))
-    # the 10h-14h captures first, while the site's clock is in their window: run after the lightning's ~8 game hours
-    # they waited ~13 h for the next noon (Steve1 2026-12-15: 1381 s, 60,489 ticks; selftest_pyrelands_no_trailing_wait)
-    _ten_cinderfall(t)
     _sky_lightning(t)
 
 
@@ -5758,7 +5764,7 @@ def _ten_cinderfall(t):
         # before waiting up to 24h to noon (HARNESS_REPAIR_CAUSE_F6CADE57_3).
         t.bridge_call("jawa/weather_set", weather="Clear", lockWeather=True)
         _extinguish(t)
-        _ten_noon_hour(t)
+        _ten_noon_hour(t, 10, SKY_SAVE_HI)
         save_r = t.bridge_call("rimworld/save_game", saveName="skies_noon")
         if _live(t):
             if isinstance(save_r, dict) and save_r.get("success") is False:
