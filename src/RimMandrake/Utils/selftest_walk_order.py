@@ -48,8 +48,8 @@ class WalkOrder(unittest.TestCase):
         cfg = W.load_config("GimmeSomeSlack")
         post = O.signpost("GimmeSomeSlack", cfg)
         for group in cfg["groups"]:
-            self.assertIn(group["topic"], post["sub"])
-            self.assertIn("%d-%d" % (group["first"], group["last"]), post["sub"])
+            entry = "%s %d-%d" % (group["topic"], group["first"], group["last"])
+            self.assertIn(entry, post["sub"])
         job = W.stage_job(cfg, "rebuild", None, "GimmeSomeSlack")
         self.assertEqual(job["signposts"], [post])
         calls = []
