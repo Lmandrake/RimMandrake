@@ -179,6 +179,17 @@ c4 = Ctl(starts=False)
 r = NC.one_pass(BOOT, True, ctl=c4, log=LOG, out=OUT2)
 check("a start that did not take reads start_failed and still counts", r["state"] == "start_failed" and r["started"] == 1, r)
 
+mixed_out = TMP / "mixed" / "nightly_catchup.json"
+failed_ctl = Ctl(starts=False)
+failed_passes = [NC.one_pass(BOOT + offset, True, ctl=failed_ctl, log=LOG, out=mixed_out)
+                 for offset in (0, 3600)]
+last_ctl = Ctl()
+last = NC.one_pass(BOOT + 7200, True, ctl=last_ctl, log=LOG, out=mixed_out)
+check("one killed scheduled sweep and two starts without sections exhaust three tries",
+      all(p["state"] == "start_failed" for p in failed_passes)
+      and last["started"] == 2 and last["state"] == "gave_up"
+      and not any(call[0] == "start" for call in last_ctl.calls), (failed_passes, last, last_ctl.calls))
+
 for label, ctl, log in (("systemd silent", Ctl(state=None), LOG), ("is-enabled silent", Ctl(on=None), LOG),
                         ("the clone missing", Ctl(), TMP / "gone" / "Transient" / "selftests_nightly.log")):
     r = NC.one_pass(BOOT, True, ctl=ctl, log=log, out=TMP / "ops3" / "nightly_catchup.json")

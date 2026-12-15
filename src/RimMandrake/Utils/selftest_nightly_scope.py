@@ -24,6 +24,8 @@ import sys
 import tempfile
 import time
 import types
+from pathlib import Path
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -198,8 +200,19 @@ check("4 nothing resumes while it waits", TG.resume_due(runner=fake) == [] and n
 import ops_watch as OW   # noqa: E402
 import red_dispatch as RD   # noqa: E402
 import nightly_catchup as NC   # noqa: E402
+import testing_policy as TP   # noqa: E402
 check("5 the gates read the hold: ops_watch, red_dispatch and the catch-up all held",
       OW.nightly_held() and RD.nightly_held() and NC.nightly_held())
+held_log = Path(TMP) / "unfinished.log"
+held_now = time.mktime((2026, 11, 2, 12, 0, 0, 0, 0, -1))
+held_log.write_text("=== %s nightly\n" % NC.KR.stamp(held_now - 3600), encoding="utf-8")
+held_ctl = mock.Mock(side_effect=["inactive", "enabled", None, "activating"])
+with mock.patch.object(TP, "param", side_effect={"selftest.nightly_full_hour_local": 3,
+                                                 "selftest.nightly_catchup_attempts": 3}.__getitem__):
+    held_pass = NC.one_pass(held_now, True, ctl=held_ctl, log=held_log, out=Path(TMP) / "held.json")
+check("5 an eligible catch-up stays held and never starts the sweep",
+      held_pass["state"] == "held" and not any(c.args[0] == "start" for c in held_ctl.call_args_list),
+      (held_pass, held_ctl.call_args_list))
 keys = ("testing.nightly_news", "testing.nightly_known_reds", "testing.nightly_unparked_reds",
         "testing.nightly_reds_overdue")
 r = OW.nightly_news(0, {})
@@ -331,7 +344,6 @@ check("7 remainder=True runs run_selftests --nightly --remainder IN the clean cl
 
 # RIMMANDRAKE_FIX_NIGHTLY_DOOR_ALARM_REFUSED_AS_A_TEST_PROCESS: run_selftests and all it starts are test processes and
 # may write nothing live, so the sweep hands its door reading up and nightly_scope files it
-from unittest import mock   # noqa: E402
 import run_selftests as RS   # noqa: E402
 handed = os.path.join(TMP, "handed.json")
 with mock.patch.object(P, "nightly_red_alarm") as filed_in_test:

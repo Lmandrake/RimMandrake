@@ -16,8 +16,9 @@ file every consumer reads) holds a section with a RESULT line that began at or a
   quiet     the next scheduled fire is close, and it will do the same job
   gave_up   selftest.nightly_catchup_attempts tries for this night have gone. A sweep that keeps dying must not be
             restarted for ever; ops_watch's testing.nightly_gave_up raises one alarm instead, and the next night starts over
-A section with no RESULT is a killed sweep, and so is one whose RESULT says the clean clone could not be made (it ran no test). A start that left no section at all still counts, through the `started`
-number kept in the reading. Every pass writes ops_watch/nightly_catchup.json whatever it finds; deadman_check holds its age.
+A section with no RESULT is a killed sweep, and so is one whose RESULT says the clean clone could not be made (it ran no test).
+The reading counts catch-up starts in `started` and all tries, including starts that left no section, in `attempts`.
+Every pass writes ops_watch/nightly_catchup.json whatever it finds; deadman_check holds its age.
 What it cannot read (systemd, the log) it does not act on: that is state `blind`, exit 1.
 
     python3 src/RimMandrake/Utils/nightly_catchup.py run       one pass
@@ -82,11 +83,16 @@ def nightly_held():
     return timers_guard.hold_waits("finished-mod")
 
 
-def decide(now, log_text, state, enabled, started, hour, cap, quiet_s=QUIET_S):
-    """(start?, state, why). Pure: `state` is the service's ActiveState, `enabled` whether the nightly timer is on, `started`
-    how many starts this tool has made for this night."""
+def tonight_sections(log_text, since):
+    return [s for s in sections(log_text) if s["t"] >= since]
+
+
+def decide(now, log_text, state, enabled, started, hour, cap, quiet_s=QUIET_S, *, tonight=None):
+    """(start?, state, why). `started` is the minimum number of tries already accounted for.
+    A pass that records the count can supply tonight's parsed sections to avoid parsing the log twice."""
     since, nxt = night_start(now, hour)
-    tonight = [s for s in sections(log_text) if s["t"] >= since]
+    if tonight is None:
+        tonight = tonight_sections(log_text, since)
     if not enabled:
         return False, "disabled", TIMER + " is not enabled"
     if state in UP:
@@ -116,13 +122,20 @@ def reading_path():
     return Path(os.environ.get("RM_OPS_WATCH_DIR", "/mnt/d/ClaudeWork/rimmandrake/ops_watch")) / "nightly_catchup.json"
 
 
-def read_started(path, night):
-    """Starts made for this night. A reading that cannot be read costs the count, and the log's sections still bound it."""
+def read_counts(path, night):
+    """Catch-up starts and total tries. Older readings recorded only catch-up starts."""
     try:
         r = json.loads(path.read_text(encoding="utf-8"))
-        return int(r.get("started", 0)) if r.get("night") == night else 0
+        if r.get("night") == night:
+            started = int(r.get("started", 0))
+            return started, max(started, int(r.get("attempts", started)))
     except (OSError, ValueError, AttributeError, TypeError):
-        return 0
+        pass
+    return 0, 0
+
+
+def read_started(path, night):
+    return read_counts(path, night)[0]
 
 
 def read_log(path):
@@ -148,19 +161,24 @@ def one_pass(now, act, ctl=systemctl, log=None, out=None):
     import testing_policy as TP
     hour, cap = int(TP.param("selftest.nightly_full_hour_local")), int(TP.param("selftest.nightly_catchup_attempts"))
     log, out = log or KR.log_path(), out or reading_path()
-    night = KR.stamp(night_start(now, hour)[0])
-    started = read_started(out, night)
+    since = night_start(now, hour)[0]
+    night = KR.stamp(since)
+    started, attempts = read_counts(out, night)
     state, on = ctl("is-active", SERVICE), ctl("is-enabled", TIMER)
     text = read_log(log)     # after the state: a sweep that ended between the two reads has its RESULT in this text
-    r = {"at": KR.stamp(now), "night": night, "started": started, "log": str(log)}
+    r = {"at": KR.stamp(now), "night": night, "started": started, "attempts": attempts, "log": str(log)}
     if text is None or state not in UP | DOWN or on not in ON | OFF:
         r.update(state="blind", why="log readable=%s, is-active=%s, is-enabled=%s" % (text is not None, state, on))
     else:
-        go, st, why = decide(now, text, state, on in ON, started, hour, cap)
+        tonight = tonight_sections(text, since)
+        # A catch-up can leave a section of its own. Count it only once.
+        r["attempts"] = max(len(tonight), attempts)
+        go, st, why = decide(now, text, state, on in ON, attempts, hour, cap, tonight=tonight)
         if go and nightly_held():
             go, st, why = False, "held", "no mod has a passed Design Version: the nightly waits (nightly_scope.py)"
         r.update(state=st, why=why)
         if go and act:
+            r["attempts"] += 1
             r["started"] = started + 1     # counted even if the start fails: a start that cannot work stops at the cap
             ctl("start", "--no-block", SERVICE)
             for _ in range(SETTLE_TRIES):     # --no-block returns on the queued job, before the unit changes state
