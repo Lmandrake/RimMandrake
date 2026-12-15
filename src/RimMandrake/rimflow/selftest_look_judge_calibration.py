@@ -157,7 +157,7 @@ def run_family(family, policy, pins=None):
         lines = []
         with patch.object(DH, "find_transcript", side_effect=lambda sid: os.path.join(transcripts, sid + ".jsonl")), \
                 patch.object(DH, "carry_session", return_value="fixture transcript"), \
-                patch.dict(os.environ, {RC.RESULTS_ENV: res_path}):
+                patch.dict(os.environ, {RC.RESULTS_ENV: res_path, "RM_CONDUCTOR_LOG": os.path.join(tmp, "conductor.md")}):
             code = LJ.run(family, runner=fake, out=lines.append, pins=pins)
         with open(res_path, encoding="utf-8") as f:
             res = json.load(f)
@@ -525,6 +525,17 @@ def t_the_judge_brief_says_a_program_checks_its_form_and_a_second_malformed_answ
           "A second malformed answer stops every look of this judge kind" in text and "the Conductor" in text)
     check("the brief says a PASS names each bar of the scope in passed, each with its evidence paths",
           "A PASS or POLISH names every bar of the scope it passes in passed, each with its evidence paths" in text)
+    given = {"criteria": {"b1": "x"}, "inputs": {"a.py": "x"}, "optional": [], "sha": "c"}
+    bare = JB.validate_verdict({"verdict": "PASS", "passed": [], "refusals": []}, given)
+    check("validate_verdict refuses a bare PASS", any("names no bar" in e for e in bare), bare)
+    no_ev = JB.validate_verdict({"verdict": "PASS", "passed": [{"clause": "b1", "evidence": []}], "refusals": []}, given)
+    check("validate_verdict refuses a passed entry with no evidence path",
+          any("names no evidence path" in e for e in no_ev), no_ev)
+    str_ev = JB.validate_verdict({"verdict": "PASS", "passed": ["b1"], "refusals": []}, given)
+    check("validate_verdict refuses a bare string passed entry with no evidence path",
+          any("names no evidence path" in e for e in str_ev), str_ev)
+    good = JB.validate_verdict({"verdict": "PASS", "passed": [{"clause": "b1", "evidence": ["a.py"]}], "refusals": []}, given)
+    check("validate_verdict accepts a PASS naming each bar with its evidence path", good == [], good)
 
 
 def main():

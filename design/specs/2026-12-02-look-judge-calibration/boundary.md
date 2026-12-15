@@ -55,11 +55,10 @@ program runs both readings on the fixture, so they are true.
 ## PROMISES
 
 - **the-look-rows-are-model-rows-on-the-launch-brief.** The four rows are `model_check` rows. Each `brief` lists
-  `src/RimMandrake/rimflow/judge_beside.py::prepare,look` (the code that the calibration runs: the judge's
-  instructions, the look prompt, the lane-1 and lane-2 prompts, the room, the launch spec and the seal, and every
-  function or constant they reach by name; `brief_text.reached_lines`) and `src/RimMandrake/rimflow/look_judge_calibration.py` (the cases).
-  Each `model_check` runs the program for its own family. Each row's `planted` equals the program's cases for that
-  family, and the cases go both ways.
+  `src/RimMandrake/rimflow/judge_beside.py::JUDGE_INSTRUCTIONS,LANE2_PREFIX,LANE2_SUFFIX,judge_launch_spec` (the judge's
+  words only, not `prepare,look` and not `src/RimMandrake/rimflow/look_judge_calibration.py`:
+  `design/specs/2026-12-07-keep-judge-authority/boundary.md`). Each `model_check` runs the program for its own family.
+  Each row's `planted` equals the program's cases for that family, and the cases go both ways.
 - **a-case-goes-through-the-production-look.** Each case commits a fixture mod repo, then calls `judge_beside.prepare`
   (a Read-only session that reads `judge.md`, the judge's instructions) and `judge_beside.look`, which forks that
   session, builds the room with `build_room`, launches by `judge_launch_spec` on the model `opus` and its effort, and
@@ -110,10 +109,12 @@ program runs both readings on the fixture, so they are true.
   (`judge_malformed_stop.py`), and that a PASS or POLISH names every bar of the scope it passes in `passed`, each with
   its evidence paths. `validate_verdict` refuses a bare PASS and a passed entry with no evidence path. Census of
   2026-12-15 (`design/RimMandrake/pipeline_joint_checks_census_2026-12-15.md`, gap 5): the brief named neither.
-- **a-brief-edit-resets-the-row.** An edit of the judge's instructions, of a prompt string or of code that `prepare` or
-  `look` reaches in `judge_beside.py`, or of a case in the program, makes a CALIBRATED row read UNTESTED. An edit of a
-  comment or a docstring does not (`brief_text.py`), and neither does an edit of code that the look never runs, such as
-  the fixer's prompt in `run_card_remediation` (commit 5f4fe4ae20 reset the four rows on 2026-12-03 with such an edit).
+- **a-brief-edit-resets-the-row.** An edit of the judge's instructions or lane-2 prompt strings keeps a CALIBRATED row
+  CALIBRATED and makes it stale (`stale` reads True; a calibration is due:
+  `design/specs/2026-12-07-keep-judge-authority/boundary.md`). An edit of a comment or a docstring (`brief_text.py`), of
+  code around the judge's words (such as `_json_answer` or the fixer's prompt in `run_card_remediation`; commit
+  5f4fe4ae20 reset the four rows on 2026-12-03 before narrowing), or of a case in `look_judge_calibration.py` leaves
+  every row fresh and CALIBRATED.
 
 ## LIMITS
 
