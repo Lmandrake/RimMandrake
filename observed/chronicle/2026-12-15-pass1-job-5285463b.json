@@ -1,0 +1,118 @@
+{
+  "ticket": "RIMMANDRAKE_RENDER_CHRONICLE_PASS_ONE_REST_HE_LIKED_THE_EXAMPLE",
+  "job": "5285463baab149c1bc0b2d5f316b97e2",
+  "measured_at": "2026-12-15T07:46:13.737963-08:00",
+  "ref": "f529a1240da50d3079163a5f085d8210bb085943",
+  "acceptance_command": "for n in 01 02 03 04 05; do git ls-tree -r --name-only origin/main chronicle/art/pass1/$n; done",
+  "red_ref": "0f2399afcc43a30a9f08ea308c632685aece1b97",
+  "historical_red": "PASS: spans 01 through 05 absent",
+  "acceptance_listing": [
+    "chronicle/art/pass1/01/frame.png",
+    "chronicle/art/pass1/01/prompt.md",
+    "chronicle/art/pass1/01/reading.md",
+    "chronicle/art/pass1/02/frame.png",
+    "chronicle/art/pass1/02/prompt.md",
+    "chronicle/art/pass1/02/reading.md",
+    "chronicle/art/pass1/03/frame.png",
+    "chronicle/art/pass1/03/prompt.md",
+    "chronicle/art/pass1/03/reading.md",
+    "chronicle/art/pass1/04/frame.png",
+    "chronicle/art/pass1/04/prompt.md",
+    "chronicle/art/pass1/04/reading.md",
+    "chronicle/art/pass1/05/frame.png",
+    "chronicle/art/pass1/05/prompt.md",
+    "chronicle/art/pass1/05/reading.md"
+  ],
+  "images": [
+    {
+      "span": "01",
+      "size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "verify": "PASS",
+      "full_decode": "PASS",
+      "original_three_files": "PASS",
+      "landed": "4af4c242986e3e82d4f4d4a743a190bc1a055a32"
+    },
+    {
+      "span": "02",
+      "size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "verify": "PASS",
+      "full_decode": "PASS",
+      "original_three_files": "PASS",
+      "landed": "bac5ad069f61a75eb47e9fc297a10830312427e4"
+    },
+    {
+      "span": "03",
+      "size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "verify": "PASS",
+      "full_decode": "PASS",
+      "original_three_files": "PASS",
+      "landed": "b29607272cb01774ad6918823cb6c2dca09d0bf2"
+    },
+    {
+      "span": "04",
+      "size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "verify": "PASS",
+      "full_decode": "PASS",
+      "original_three_files": "PASS",
+      "landed": "d7875187a0c5bb3f5f4a1ecee1cdd3218f3b7961"
+    },
+    {
+      "span": "05",
+      "size": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "verify": "PASS",
+      "full_decode": "PASS",
+      "original_three_files": "PASS",
+      "landed": "b39208d3d51a9be046e3960bfd4c10c50c59e0a8"
+    }
+  ],
+  "delivery_acceptance": "PASS",
+  "span07": {
+    "pool": 456,
+    "rated": 456,
+    "missing": 0,
+    "missing_ids": [],
+    "local_matches_origin": true,
+    "eligible": true,
+    "rendered": true,
+    "size": [
+      1536,
+      1024
+    ],
+    "verify": "PASS",
+    "full_decode": "PASS",
+    "files": [
+      "chronicle/art/pass1/07/frame.png",
+      "chronicle/art/pass1/07/prompt.md",
+      "chronicle/art/pass1/07/reading.md"
+    ],
+    "red_ref": "1b523b3931583dedd6b245c095703cdfdd84ebfd",
+    "historical_red": "PASS: span 07 deliverables absent before this job",
+    "maker_job": "5285463baab149c1bc0b2d5f316b97e2",
+    "generator": "built-in imagegen",
+    "original_generated_bytes": "PASS"
+  },
+  "scope": "Published deliverables for spans 01 through 05 and 07, PNG verification and full decoding, preservation of earlier art, and complete span 07 ratings. User approval remains outside this check.",
+  "all_ticket_deliverables": "PASS",
+  "span06_unchanged": true,
+  "pass2_absent": true
+}
