@@ -14975,3 +14975,23 @@ Outcome: CLEAN
 - what: Read all six unread `live-wait-lint` files whole beside `selftest_live_wait_lint.py` and `publish_tree_checks.json`. Found a Reason 1 broken promise in `live_wait_lint.py`. During `./publish`, `publish_tree_checks.json` runs `live_wait_lint.py check` on live test edits. `_marked()` read inline comments on line `first - 1`, so a trailing `# wait-for:` or `# advance-for:` cleared an unmarked call on the next line. That broke `an-unmarked-fixed-wait-not-in-the-baseline-is-refused` and `an-unmarked-advance-over-the-line-not-in-the-baseline-is-refused`. Also removed dead `is_live()` and unused `fnmatch` (zero callers repo-wide). Closed five Reason 2 test gaps in `selftest_live_wait_lint.py`, including selftest fixtures outside `LIVE_GLOBS` and baseline count gains. Saw the new tests fail before the fix, pass after (10 of 10), and catch 7 of 7 planted faults. Verified `live_wait_lint_baseline.json` matches all 322 standing cases and `selftest_shared_lists.py` passes. Published the fix as `40b973f48e44`, flagged `live_wait_lint.py`, and marked the other six files clean (`RESULT: 5 left of 2742 matched`).
 - landed: main 40b973f48e44 (fix and test gaps); main (1 flag, 6 clean records, and this log entry)
 - machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE keeper-check (2 files)   Mon Dec 14 23:43:05 PST 2026
+- files: design/specs/2026-12-14-keeper-check/boundary.md, src/RimMandrake/Utils/boundary_pages.d/2026-12-14-keeper-check.boundary.md.json, src/RimMandrake/Utils/selftest_keeper_check.py
+- result: TEST GAP
+- what: Read `2026-12-14-keeper-check/boundary.md` and its `boundary_pages.d` row whole beside `keeper_check.py` and `selftest_keeper_check.py`. `boundary_check.py` covers 6 of 6 promises, `style_door.py` reads GREEN, and all 12 cited paths exist. All four sibling test suites (`test_scene_sitting.py`, `selftest_ds_observer.py`, `selftest_sitting_step.py`, `selftest_range_saves.py`) passed. Found four Reason 2 test gaps in `selftest_keeper_check.py`. `lacking_mods`, hostile spawner/dormant/causer building flags, and world `activeConditions` were untested. Added those cases and `tearDown` temp cleanup to `selftest_keeper_check.py`. Verified all 5 planted faults fail and all 7 groups pass on real code. Published the test-gap fix as `08c17558d80a`. Marked `selftest_keeper_check.py`, `boundary.md`, and the `boundary_pages.d` JSON clean; `keeper_check.py` stays flagged (`BENCH`).
+- landed: main 08c17558d80a (test-gap fix); main (3 clean records and this log entry)
+- machine: nothing
+
+
+
+
+## SCAN_UNREAD_PIPELINE scene-conversion, control-surface, rule-enforcement-baseline (3 files)   Mon Dec 14 23:43:05 PST 2026
+- files: src/RimMandrake/Utils/selftest_scene_conversion.py, design/specs/2026-11-18-pipeline-control-surface/boundary.md, src/RimMandrake/Utils/rule_enforcement_baseline.json
+- result: CLEAN
+- what: Read all three files whole beside `scene_fake.py`, `rule_enforcement.py`, `selftest_control.py`, and `selftest_detached_helper.py`. `selftest_scene_conversion.py` passed 22 of 22 checks and caught 4 of 4 planted mutants; `TMP` and `RM_SITE_WATCH_DIR` stay isolated. `2026-11-18-pipeline-control-surface/boundary.md` covers 48 of 48 promises, all 10 cited paths exist, and both new brief-off checks pass. `rule_enforcement.py check` and `selftest_rule_enforcement.py` passed with 0 new faults and 0 baseline growth across 262 entries. `style_door.py` reads GREEN. No broken promise, test gap, or wrong line found. Marked all three files clean at `08c17558d8` (`RESULT: 0 left of 2742 matched`).
+- landed: main (3 clean records and this log entry)
+- machine: nothing
