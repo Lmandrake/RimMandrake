@@ -53,6 +53,15 @@ namespace RimMandrake.FlowWorks.Pits
 		/// the edge it is turned to (measured 0.397..0.440 cells; selftest_flowworks_railing_on_deck.py holds the pictures to it).</summary>
 		public const float EdgeRailLine = 0.40f;
 
+		/// <summary>The foot of the rail band in every railing edge picture: its lowest opaque row, in cells from the 1-cell
+		/// plane's centre toward the edge it is turned to (measured 0.320..0.328; Futuristic's thinner band 0.379).</summary>
+		public const float RailFootLine = 0.32f;
+
+		/// <summary>The railing pictures' posts: one every PostPitch of the picture's length, each PostWidth wide, the first at
+		/// 0 and the last ending at 1 (measured on the four looks: 0.000-0.055, 0.242-0.29, .., 0.945-1.0).</summary>
+		public const float PostPitch = 0.2365f;
+		public const float PostWidth = 0.055f;
+
 		/// <summary>How far the railing plane of one edge moves from the square's centre, toward that edge (negative: inward),
 		/// so the picture's rail lands on the deck edge (deckWidth / 2), for every edge (0 N, 1 E, 2 S, 3 W). The walk of
 		/// 2026-12-12 (station 61, 58) saw the 0.2.0 draw (plane moved out by half the deck's margin past a rail already
@@ -66,6 +75,56 @@ namespace RimMandrake.FlowWorks.Pits
 		public static float DrawnRailLine(float deckWidth)
 		{
 			return RailPlaneShift(deckWidth) + EdgeRailLine;
+		}
+
+		/// <summary>One railing edge piece as Building_SuspensionRailing.Print draws it, in cells from its square's centre.</summary>
+		public struct RailPiece
+		{
+			public float cx, cz, length, angle, u1;
+		}
+
+		/// <summary>The piece edge <paramref name="edge"/> (0 N, 1 E, 2 S, 3 W) of a railed square draws. hx, hz: the deck's half
+		/// extent in the square along x and z (a deck fills its square along its run, deckWidth across it); dN..dW: which edges
+		/// of the square draw a piece. His live sitting of 2026-12-15: a north or south piece stands upright, its posts rising
+		/// north from a foot on its own edge (station 61: the south piece was the north one turned 180 degrees, so it pointed
+		/// outward), and at a corner each piece ends on the other's line instead of running a full square past it (station 59:
+		/// a jetty tip's end piece ran a cell across a 0.65 deck and the side pieces ran past it).</summary>
+		public static RailPiece Piece(int edge, float hx, float hz, bool dN, bool dE, bool dS, bool dW)
+		{
+			float inset = EdgeRailLine - RailFootLine;   // the foot stands this far in from the edge (the north piece's foot)
+			var p = new RailPiece();
+			float lo, hi;
+			if (edge == 0 || edge == 2)
+			{
+				p.angle = 0f;
+				p.cz = edge == 0 ? hz - EdgeRailLine : -hz + inset - RailFootLine;
+				lo = dW ? -hx : -0.5f;
+				hi = dE ? hx : 0.5f;
+				p.cx = (lo + hi) * 0.5f;
+			}
+			else
+			{
+				p.angle = edge * 90f;
+				p.cx = edge == 1 ? hx - EdgeRailLine : EdgeRailLine - hx;
+				lo = dS ? -hz + inset : -0.5f;
+				hi = dN ? hz - inset : 0.5f;
+				p.cz = (lo + hi) * 0.5f;
+			}
+			p.length = hi - lo;
+			p.u1 = PictureSpan(p.length);
+			return p;
+		}
+
+		/// <summary>How much of the picture (0..1 along it) a piece <paramref name="length"/> cells long shows: whole bays ending
+		/// on a post, so a short piece keeps its posts' width instead of squeezing all five posts in.</summary>
+		public static float PictureSpan(float length)
+		{
+			if (length >= 1f - 1e-4f)
+			{
+				return 1f;
+			}
+			int bays = Math.Max(1, (int)Math.Round((length - PostWidth) / PostPitch));
+			return Math.Min(1f, bays * PostPitch + PostWidth);
 		}
 
 		/// <summary>Vertical (Z) draw offset applied to a pawn crossing a steel bridge deck so feet remain planted on the deck surface

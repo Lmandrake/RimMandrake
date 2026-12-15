@@ -525,22 +525,31 @@ namespace RimMandrake.FlowWorks.Pits
 			SuspensionBridgeRecord rec = map.GetComponent<RM_MapComponent_SuspensionBridges>()?.RecordAt(Position);
 			Building_SuspensionDeck deck = Position.GetFirstThing<Building_SuspensionDeck>(map);
 			float deckWidth = RM_DeckArt.For(rec, deck?.StyleDef)?.deckWidth ?? 0.8f;
+			// The deck fills its square along the run (every strip piece is a full cell long) and deckWidth across it.
+			float half = Mathf.Clamp(deckWidth, 0.2f, 1f) * 0.5f;
+			bool eastWest = rec == null || rec.dir.FacingCell.x != 0;
+			float hx = eastWest ? 0.5f : half, hz = eastWest ? half : 0.5f;
+			bool[] drawn = new bool[4];
+			for (int i = 0; i < 4; i++)
+			{
+				drawn[i] = !RM_MapComponent_SuspensionBridges.HoldsBridgeEnd(map, Position + new Rot4(i).FacingCell);
+			}
 			Vector3 baseCenter = Position.ToVector3Shifted();
 			for (int i = 0; i < 4; i++)
 			{
-				Rot4 edge = new Rot4(i);
-				IntVec3 n = Position + edge.FacingCell;
-				if (RM_MapComponent_SuspensionBridges.HoldsBridgeEnd(map, n))
+				if (!drawn[i])
 				{
 					continue;
 				}
 				// steel_bridge_pawn_planted (FlowWorks 0.2.0): split near (south) and far railing layers so near draws over crossing pawns
 				// with its foot resting on the deck edge, and far draws behind crossing pawns.
-				// RIMMANDRAKE_FIX_STEEL_BRIDGE_RAILS_TOWERS_CABLES_AND_JETTY_LOAD: the picture already draws its rail EdgeRailLine
-				// out from the plane's centre; the plane moves only by RailPlaneShift, so the one rail lands on the deck edge.
-				Vector3 center = baseCenter + edge.FacingCell.ToVector3() * RM_RailingLayerMath.RailPlaneShift(deckWidth);
+				// His live sitting of 2026-12-15 (stations 59 and 61): the north and south pieces stand upright, posts rising north,
+				// and every piece ends on the line of the piece it meets at a corner (RM_RailingLayerMath.Piece).
+				RM_RailingLayerMath.RailPiece p = RM_RailingLayerMath.Piece(i, hx, hz, drawn[0], drawn[1], drawn[2], drawn[3]);
+				Vector3 center = baseCenter + new Vector3(p.cx, 0f, p.cz);
 				center.y = EdgeAltitude(i);
-				Printer_Plane.PrintPlane(layer, center, Vector2.one, mat, edge.AsAngle);
+				Vector2[] uvs = { new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(p.u1, 1f), new Vector2(p.u1, 0f) };
+				Printer_Plane.PrintPlane(layer, center, new Vector2(p.length, 1f), mat, p.angle, false, uvs);
 			}
 		}
 	}

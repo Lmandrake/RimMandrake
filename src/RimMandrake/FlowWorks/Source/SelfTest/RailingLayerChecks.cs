@@ -9,6 +9,7 @@
 //   - Steel looks: Scrapper (base 0.114), Industrial (base 0.1013), Modern (base 0.036), Futuristic (base 0.042).
 // LEFT OUT, and why: rendered pixel alignment of pawn boots and cable art at play zoom (live scene scene_steel_span_pawn).
 using System;
+using System.Collections.Generic;
 using System.IO;
 using RimMandrake.FlowWorks.Pits;
 
@@ -97,6 +98,108 @@ namespace RimMandrake.FlowWorks.SelfTest
                 Report("railing rail on the deck edge", bad, 0, n, first);
             });
 
+            // His live sitting of 2026-12-15 (said.py S20261215T144424Z-ceb2): "Steel Jetty graphic has railings "extending off"
+            // at the corners" (station 59), and (station 61, east-west steel bridge) "Bottom railing points "outward" instead of
+            // standing to the north as all buildings like it do". Reads the drawn rail band of every piece Building_SuspensionRailing
+            // .Print draws (RM_RailingLayerMath.Piece) on every square of bridges and jetties in every deck width a style carries,
+            // both axes, every facing, 1..8 squares long, 1..2 lanes:
+            //   corners: no piece's run ends beyond the deck by more than a post width, and where two pieces meet, each ends on
+            //            the other's line (the one along the run at the end piece's rail, the end piece at the side piece's foot);
+            //   upright: every north or south piece is drawn upright (its posts rise north) with its foot on its own edge.
+            // Red on the Print of 9e1f95e899 (every edge a 1-cell picture turned by its edge's angle, rail at deckWidth / 2).
+            Case("RailingLayer_pieces_close_corners_and_stand_north", () =>
+            {
+                const float pw = RM_RailingLayerMath.PostWidth;
+                int badCorner = 0, badUpright = 0, n = 0;
+                string firstCorner = null, firstUpright = null;
+                float[] widths = { 0.6953f, 0.76f, 0.78f, 0.8f, 0.84f, 0.64f, 0.65f, 0.7f, 0.71f, 0.74f };
+                int[][] dirs = { new[] { 1, 0 }, new[] { -1, 0 }, new[] { 0, 1 }, new[] { 0, -1 } };
+                // world direction of a piece's picture x (its run) and picture y (its top), by its turn (Printer_Plane: clockwise)
+                (float ux, float uz, float tx, float tz) Axes(float angle)
+                {
+                    int a = ((int)Math.Round(angle / 90f) % 4 + 4) % 4;
+                    return a == 0 ? (1f, 0f, 0f, 1f) : a == 1 ? (0f, -1f, 1f, 0f) : a == 2 ? (-1f, 0f, 0f, -1f) : (0f, 1f, -1f, 0f);
+                }
+                foreach (float w in widths)
+                foreach (int[] d in dirs)
+                foreach (bool jetty in new[] { true, false })
+                for (int len = 1; len <= 8; len++)
+                for (int lanes = 1; lanes <= 2; lanes++)
+                {
+                    bool ew = d[0] != 0;
+                    int sx = ew ? 0 : 1, sz = ew ? 1 : 0;   // lane step
+                    var parts = new HashSet<(int, int)>();
+                    var decks = new List<(int, int)>();
+                    for (int lane = 0; lane < lanes; lane++)
+                    {
+                        parts.Add((-d[0] + lane * sx, -d[1] + lane * sz));   // root anchor
+                        if (!jetty) parts.Add((len * d[0] + lane * sx, len * d[1] + lane * sz));
+                        for (int k = 0; k < len; k++)
+                        {
+                            var c = (k * d[0] + lane * sx, k * d[1] + lane * sz);
+                            parts.Add(c);
+                            decks.Add(c);
+                        }
+                    }
+                    float half = Math.Max(0.2f, Math.Min(1.0f, w)) * 0.5f;
+                    float hx = ew ? 0.5f : half, hz = ew ? half : 0.5f;
+                    foreach (var c in decks)
+                    {
+                        bool[] drawn = new bool[4];
+                        int[][] f = { new[] { 0, 1 }, new[] { 1, 0 }, new[] { 0, -1 }, new[] { -1, 0 } };
+                        for (int e = 0; e < 4; e++) drawn[e] = !parts.Contains((c.Item1 + f[e][0], c.Item2 + f[e][1]));
+                        var pcs = new RM_RailingLayerMath.RailPiece?[4];
+                        for (int e = 0; e < 4; e++)
+                            if (drawn[e]) pcs[e] = RM_RailingLayerMath.Piece(e, hx, hz, drawn[0], drawn[1], drawn[2], drawn[3]);
+                        string where = $"w={w} dir=({d[0]},{d[1]}) {(jetty ? "jetty" : "bridge")} len={len} lanes={lanes} square=({c.Item1},{c.Item2})";
+                        // run ends, foot line and band centre line of each drawn piece, in the square's frame
+                        var endsAlong = new (float lo, float hi)[4];
+                        var foot = new float[4];
+                        var rail = new float[4];
+                        for (int e = 0; e < 4; e++)
+                        {
+                            if (pcs[e] == null) continue;
+                            var p = pcs[e].Value;
+                            var (ux, uz, tx, tz) = Axes(p.angle);
+                            float runC = ux != 0 ? p.cx : p.cz;
+                            endsAlong[e] = (runC - p.length * 0.5f, runC + p.length * 0.5f);
+                            float footOff = RM_RailingLayerMath.RailFootLine, railOff = RM_RailingLayerMath.EdgeRailLine;
+                            foot[e] = tx != 0 ? p.cx + tx * footOff : p.cz + tz * footOff;
+                            rail[e] = tx != 0 ? p.cx + tx * railOff : p.cz + tz * railOff;
+                            n++;
+                            // the deck's end on each side of the run: its own edge, or the square's border where the next deck
+                            // square (the next lane of a wide deck) carries the railing on
+                            float extLo = ux != 0 ? (drawn[3] ? hx : 0.5f) : (drawn[2] ? hz : 0.5f);
+                            float extHi = ux != 0 ? (drawn[1] ? hx : 0.5f) : (drawn[0] ? hz : 0.5f);
+                            if (endsAlong[e].lo < -extLo - pw || endsAlong[e].hi > extHi + pw)
+                            { badCorner++; firstCorner ??= $"{where} edge {e}: runs [{endsAlong[e].lo:0.000},{endsAlong[e].hi:0.000}], deck [{-extLo:0.000},{extHi:0.000}]"; }
+                            if (e == 0 || e == 2)
+                            {
+                                n++;
+                                float edgeLine = e == 0 ? hz : -hz, inward = e == 0 ? -1f : 1f;
+                                float inDeck = (foot[e] - edgeLine) * inward;   // how far the foot stands inside the deck from its edge
+                                if (tz != 1f || inDeck < -pw || inDeck > RM_RailingLayerMath.EdgeRailLine - RM_RailingLayerMath.RailFootLine + pw)
+                                { badUpright++; firstUpright ??= $"{where} edge {e}: top toward ({tx},{tz}), foot {foot[e]:0.000}, its edge {edgeLine:0.000} (must rise north, foot on its edge)"; }
+                            }
+                        }
+                        // corners: an upright piece (N/S, runs along x) meets a side piece (E/W, runs along z)
+                        foreach (int a in new[] { 0, 2 })
+                        foreach (int b in new[] { 1, 3 })
+                        {
+                            if (pcs[a] == null || pcs[b] == null) continue;
+                            n++;
+                            float aEnd = b == 1 ? endsAlong[a].hi : endsAlong[a].lo;
+                            float bEnd = a == 0 ? endsAlong[b].hi : endsAlong[b].lo;
+                            if (Math.Abs(aEnd - rail[b]) > pw || Math.Abs(bEnd - foot[a]) > pw)
+                            { badCorner++; firstCorner ??= $"{where} corner {a}/{b}: edge {a} ends at x={aEnd:0.000} (edge {b}'s rail x={rail[b]:0.000}); edge {b} ends at z={bEnd:0.000} (edge {a}'s foot z={foot[a]:0.000})"; }
+                        }
+                    }
+                }
+                Console.WriteLine("        north and south railing pieces stand upright on their own edge: worst " + badUpright + ", limit 0, cases " + n + (firstUpright == null ? "" : "; first: " + firstUpright));
+                Report("railing pieces end at the deck's corners, each on the other's line", badCorner, 0, n, firstCorner);
+                Report("north and south railing pieces stand upright on their own edge", badUpright, 0, n, firstUpright);
+            });
+
             Case("RailingLayer_runtime_wiring", () =>
             {
                 int bad = 0, n = 0;
@@ -105,8 +208,8 @@ namespace RimMandrake.FlowWorks.SelfTest
 
                 string deck = Src("Pits", "Suspension", "Building_SuspensionDeck.cs");
                 Need(deck.Contains("RM_RailingLayerMath.AltitudeForEdge"), "Building_SuspensionRailing does not split near/far railing altitude");
-                Need(deck.Contains("Vector3 center = baseCenter + edge.FacingCell.ToVector3() * RM_RailingLayerMath.RailPlaneShift(deckWidth);")
-                    && deck.Contains("Printer_Plane.PrintPlane(layer, center, Vector2.one, mat, edge.AsAngle);"), "Building_SuspensionRailing does not seat its rail on the deck edge (RailPlaneShift)");
+                Need(deck.Contains("RM_RailingLayerMath.Piece(i, hx, hz, drawn[0], drawn[1], drawn[2], drawn[3])")
+                    && deck.Contains("Printer_Plane.PrintPlane(layer, center, new Vector2(p.length, 1f), mat, p.angle, false, uvs);"), "Building_SuspensionRailing does not draw the pieces RM_RailingLayerMath.Piece places");
 
                 string art = Src("Pits", "Suspension", "RM_DeckArt.cs");
                 Need(art.Contains("RM_RailingLayerMath.CableThicknessForLook"), "RM_DeckArt does not apply per-look steel cable thickness");
