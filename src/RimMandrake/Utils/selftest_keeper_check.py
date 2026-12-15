@@ -3,8 +3,9 @@
 Page: design/specs/2026-12-14-keeper-check/boundary.md."""
 import io
 import json
-import runpy
 import os
+import runpy
+import shutil
 import sys
 import tempfile
 import unittest
@@ -40,17 +41,18 @@ def a_map(uid, size, cam, things='', lords='', conditions=''):
                                                                 things))
 
 
-def save(maps, current=1, queued=0):
+def save(maps, current=1, queued=0, world_conditions=''):
     facs = ''.join('<li><def>%s</def><loadID>%s</loadID><relations>%s</relations></li>' % (
         d, fid.split('_')[1], rel) for d, fid, rel in (
         ('PlayerColony', PLAYER, ''),
         ('Insect', INSECT, '<li><other>%s</other><kind>Hostile</kind></li>' % PLAYER),
         ('TribeRough', TRIBE, '<li><other>%s</other><kind>Hostile</kind></li>' % PLAYER)))
     inc = ''.join('<li><firingInc><def>RaidEnemy</def></firingInc><fireTick>9</fireTick></li>' for _ in range(queued))
+    wcond = '<gameConditionManager><activeConditions>%s</activeConditions></gameConditionManager>' % world_conditions if world_conditions else ''
     return ('<?xml version="1.0"?><savegame><meta><modIds><li>ludeon.rimworld</li></modIds></meta><game>'
             '<currentMapIndex>%d</currentMapIndex><storyteller><def>Cassandra</def><incidentQueue><queuedIncidents>%s'
             '</queuedIncidents></incidentQueue></storyteller><world><factionManager><allFactions>%s</allFactions>'
-            '</factionManager></world><maps>%s</maps></game></savegame>' % (current, inc, facs, ''.join(maps)))
+            '</factionManager>%s</world><maps>%s</maps></game></savegame>' % (current, inc, facs, wcond, ''.join(maps)))
 
 
 GREEN_ROOM = a_map(0, 250, (120.5, 139.5), pawn('Human', PLAYER, 125, 125, 'Human1'))
@@ -63,6 +65,9 @@ SCENE_MAP = pawn('Human', PLAYER, 45, 45, 'Human2') + pawn('Human', PLAYER, 50, 
 class KeeperCheck(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.dir, ignore_errors=True)
 
     def put(self, name, text):
         p = os.path.join(self.dir, name + '.rws')
@@ -120,8 +125,14 @@ class KeeperCheck(unittest.TestCase):
         self.assertEqual(v['answer'], K.HOLDS, v)
         turret = '<thing Class="Building_TurretGun"><def>Turret_MiniTurret</def><id>T1</id><pos>(9, 0, 9)</pos>' \
                  '<faction>%s</faction></thing>' % TRIBE
+        spawner = '<thing Class="Building"><def>MechAssembler</def><id>SP1</id><pos>(9, 0, 10)</pos>' \
+                  '<faction>%s</faction><nextPawnSpawnTick>50</nextPawnSpawnTick></thing>' % TRIBE
+        dormant = '<thing Class="Building"><def>MechNode</def><id>D1</id><pos>(9, 0, 11)</pos>' \
+                  '<faction>%s</faction><wakeUpOnTick>100</wakeUpOnTick></thing>' % TRIBE
+        causer = '<thing Class="Building"><def>SunBlocker</def><id>C1</id><pos>(9, 0, 12)</pos>' \
+                 '<faction>%s</faction><causedConditions/></thing>' % TRIBE
         hive = thing('Hive', 8, 8, INSECT, 'Hive1')
-        for extra in (turret, hive):
+        for extra in (turret, spawner, dormant, causer, hive):
             v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP + extra)]))
             self.assertEqual(v['answer'], K.DIRTY, (extra, v))
 
@@ -146,6 +157,10 @@ class KeeperCheck(unittest.TestCase):
         v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP, conditions=cond)]))
         self.assertEqual(v['answer'], K.DIRTY, v)
         self.assertIn('WeatherController', ' '.join(v['interferers']))
+        wcond = '<li Class="GameCondition_ToxicFallout"><def>ToxicFallout</def></li>'
+        v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)], world_conditions=wcond))
+        self.assertEqual(v['answer'], K.DIRTY, v)
+        self.assertIn('ToxicFallout', ' '.join(v['interferers']))
 
     def test_the_storyteller_switch_is_the_sessions_not_the_saves(self):
         reading = K.read_save(self.put('S', save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)])))
@@ -386,6 +401,23 @@ class KeeperCheck(unittest.TestCase):
         self.assertTrue(v['quiet']['unread'])
         self.assertIn('quiet reading', v['why'])
 
+    def test_lacking_mods_lists_missing_and_raises_when_unread(self):
+        p = self.put('SITTING_Fake_mods', save([GREEN_ROOM]).replace(
+            '<li>ludeon.rimworld</li>', '<li>ludeon.rimworld</li><li>mandrake.rm.fake_steam</li>'))
+
+        class Drv(object):
+            def __init__(self, pkgs):
+                self.pkgs = pkgs
+
+            def call(self, tool, **kw):
+                return {'packageIds': self.pkgs}
+        self.assertEqual(K.lacking_mods(Drv(['ludeon.rimworld']), p), ['mandrake.rm.fake'])
+        self.assertEqual(K.lacking_mods(Drv(['ludeon.rimworld', 'mandrake.rm.fake_steam']), p), [])
+        with self.assertRaises(K.CallError):
+            K.lacking_mods(Drv([]), p)
+        with self.assertRaises(K.CallError):
+            K.lacking_mods(Drv(['ludeon.rimworld']), os.path.join(self.dir, 'missing.rws'))
+
     def test_line_has_one_line_per_save(self):
         v = self.check(save([GREEN_ROOM, a_map(1, 120, (50.5, 50.5), SCENE_MAP)]))
         self.assertNotIn('\n', K.line('SITTING_Fake_1_yard_lamp', v))
@@ -418,7 +450,8 @@ GROUPS = {
               'test_a_fire_a_downed_colonist_and_a_queued_incident_are_dirty', 'test_a_saved_game_condition_is_dirty',
               'test_a_declared_hostile_is_no_interferer', 'test_the_storyteller_switch_is_the_sessions_not_the_saves',
               'test_empty_and_dirty_together_answer_empty_and_name_both'),
-    'live': ('test_live_reading_is_judged_by_the_same_decider', 'test_live_reading_with_an_unread_census_could_not_look'),
+    'live': ('test_live_reading_is_judged_by_the_same_decider', 'test_live_reading_with_an_unread_census_could_not_look',
+             'test_lacking_mods_lists_missing_and_raises_when_unread'),
     'form': ('test_a_malformed_contract_refuses', 'test_committed_contracts_are_well_formed',
              'test_contract_of_a_save_takes_the_longest_scene_key_it_ends_with', 'test_line_has_one_line_per_save'),
 }
