@@ -87,6 +87,19 @@ def main() -> int:
     by_part: dict[str, list[dict]] = {}
     for r in rows:
         by_part.setdefault(r["part"], []).append(r)
+    # One shared PNG draws at two scales. Keep the key used for earlier review decisions.
+    mats = AERIAL.with_name("AerialMaterials.cs").read_text(encoding="utf-8")
+    width = const(mats, "WireWidth")
+    spans = {r["look"]: r for r in by_part.get("SpanWire", [])}
+    shared = spans["shared"]
+    check(shared["key"] == "GSS_08_SpanWire_8shared" and close(shared["size"]["drawSize"], [4 * width, width]),
+          "SpanWire keeps the shared key and default tile size")
+    future_width = width * const(mats, "FuturisticWidthFactor")
+    future = spans.get("Futuristic")
+    check(future is not None and future["resources"] == shared["resources"]
+          and close(future["size"]["drawSize"], [4 * future_width, future_width]),
+          f"Futuristic SpanWire uses the shared picture at {4 * future_width:g} x {future_width:g} cells")
+
     # sanity probe: the instrument can see each of the four pieces (a zero here is a classifier miss, not a pass)
     for part in ("AerialMastTop", "AerialLampMastTop", "Binding", "Mouth"):
         check(len(by_part.get(part, [])) >= 1, f"{part}: manifest has {len(by_part.get(part, []))} row(s) (>= 1)")

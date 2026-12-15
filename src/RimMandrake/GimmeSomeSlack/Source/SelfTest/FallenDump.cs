@@ -18,7 +18,14 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
         /// ground and with a wall across the fall half way out.</summary>
         internal static int Run(string path)
         {
-            var sb = new StringBuilder("{\"cases\":[");
+            // The offline build omits Unity materials. The Python check verifies these inputs against WidthOf.
+            var sb = new StringBuilder("{\"widths\":[");
+            foreach (float span in new[] { 0.095f, 0.0665f })
+            {
+                sb.Append('[').Append(F(span)).Append(',').Append(F(AerialMath.FallenWidth(span))).Append("],");
+            }
+            sb.Length--;
+            sb.Append("],\"cases\":[");
             bool first = true;
             double[] lengths = { 2.5, 4.0, 8.0, 14.0 };
             double[] heights = { 1.9, 3.22 };

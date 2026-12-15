@@ -29,7 +29,8 @@ Cases:
     5-cell rod on the ground reads FAIL on straightRun;
  3. the shipped code (SelfTest --fallen-dump, open ground: 8 directions x 4 break lengths x 2 insulator heights x 3 strands): no wire
     reads FAIL; the UNDECIDED wires are listed;
- 4. the fallen width share in AerialMath.cs reads PASS, the old share 1.0 reads FAIL;
+ 4. both WireMeshes ribbons use FallenWidth on the anchor width. Run that function in the dump on both span sizes,
+    checking the share and floor together so bypassing the function or returning the live width fails;
  5. the thinnest fallen wire (the share of the thinnest look's span width, AerialMaterials.WidthOf, raised to AerialMath.FallenMinWidth)
     in screen pixels at the normal play zoom (camera root size 24 on the owner's 920-pixel-high game window: 19.2 px per cell).
     Works 1.09 px, fails 0.76 px: an offline raster of the sway dump's strands (no MSAA: a pixel draws when its centre is inside the
@@ -100,6 +101,20 @@ def planted(rod):
     return pts, gf
 
 
+def ribbons_use_fallen_width(renderer):
+    """Bind the offline FallenWidth samples to both Unity draw calls in WireMeshes."""
+    code = re.sub(r"//[^\n]*|/\*.*?\*/", "", renderer, flags=re.S)
+    method = re.search(r"\bWireMeshes\s*\(CompAerialAnchor\b(.*?)\n        \}", code, re.S)
+    if not method:
+        return False
+    assignments = re.findall(r"\bw\s*[-+*/]?=(?!=)", method.group(1))
+    body = re.sub(r"\s+", "", method.group(1))
+    return (len(assignments) == 1
+            and "floatw=AerialMath.FallenWidth(AerialMaterials.AnchorMats(a).Width);" in body
+            and "AppendFallenRibbon(pts,0,split,y,w,true," in body
+            and "AppendFallenRibbon(pts,split,pts.Count-1,groundY,w,false," in body)
+
+
 def main():
     fails = []
     if not os.path.exists(OLD):
@@ -134,7 +149,8 @@ def main():
         if not os.path.exists(dump):
             print("COULD NOT LOOK: SelfTest --fallen-dump wrote nothing (rc %d)\n%s" % (r.returncode, (r.stdout + r.stderr)[-2000:]))
             return 2
-        cases = [c for c in json.load(open(dump))["cases"] if not c["wall"] and not c.get("station")]
+        data = json.load(open(dump))
+        cases = [c for c in data["cases"] if not c["wall"] and not c.get("station")]
     expected = {(direction, length, height) for direction in range(8)
                 for length in (2.5, 4, 8, 14) for height in (1.9, 3.22)}
     for case in cases:
@@ -176,7 +192,23 @@ def main():
     thinnest = min(float(ww.group(1)), float(ww.group(1)) * float(fac.group(1)))
     share = float(m.group(1))
     floor = float(fmin.group(1)) if fmin else 0.0
-    px_now = max(thinnest * share, floor) * PX_PER_CELL
+    with open(os.path.join(HERE, "Source", "Aerial", "RM_MapComponent_Aerial.cs"), encoding="utf-8") as source:
+        if not ribbons_use_fallen_width(source.read()):
+            print("FAIL 4. hanging and grounded ribbons must both use FallenWidth of the anchor span")
+            return 1
+    default = float(ww.group(1))
+    widths = data["widths"]
+    if [span for span, fallen in widths] != [default, round(default * float(fac.group(1)), 7)]:
+        print("FAIL 4. FallenDump span inputs disagree with AerialMaterials", widths)
+        return 1
+    for span, fallen in widths:
+        expected_width = max(span * share, floor)
+        # FallenDump prints seven decimal places from C# floats.
+        if not math.isclose(fallen, expected_width, abs_tol=1e-7) or fallen >= span:
+            print("FAIL 4. span %g drew fallen width %g, expected %g and thinner than live" % (span, fallen, expected_width))
+            return 1
+        print("PASS 4. both ribbons use FallenWidth(%g) = %g" % (span, fallen))
+    px_now = min(fallen for span, fallen in widths) * PX_PER_CELL
     px_bare = thinnest * share * PX_PER_CELL
     now, why = TR.decide(px_now, FALLEN_PX[0], FALLEN_PX[1], LOOK, "thinnest fallen wire, px at the normal play zoom")
     bare, _ = TR.decide(px_bare, FALLEN_PX[0], FALLEN_PX[1], LOOK, "thinnest fallen wire, px at the normal play zoom")

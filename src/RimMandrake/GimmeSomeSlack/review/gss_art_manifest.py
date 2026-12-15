@@ -45,7 +45,7 @@ PARTS = {
     "WallBracket":     ("wall bracket", [1.0, 1.0], "Defs/Aerial drawSize (1,1), Graphic_Multi per facing"),
     "Insulator":       ("insulator", [0.25, 0.25], "AerialMaterials insulator overlay — size NOT located in source; 0.25 cells is an estimate"),
     "PoleTopDown":     ("pole seen from above", [1.0, 1.0], "AerialMaterials pole overlay — size NOT located in source; 1 cell is an estimate"),
-    "SpanWire":        ("overhead span wire", [0.38, 0.095], "AerialMaterials.WidthOf 0.095 cells across (Futuristic 0.0665); tiled at width*4 along the span"),
+    "SpanWire":        ("overhead span wire", [0.38, 0.095], "AerialMaterials.WidthOf 0.095 cells across; tiled at width*4 along the span"),
     "SpanShadow":      ("span wire shadow", [1.68, 0.42], "SectionLayer_RM_AerialGround.ShadowWidth 0.42 cells across, tiled at width*4"),
     "Strand":          ("ground cord", *STRAND),
     "StrandShadow":    ("ground cord shadow", [0.52, 0.13], "SectionLayer_RM_MessyCords.ShadowWidth 0.13 cells across, tiled at width*4"),
@@ -176,6 +176,12 @@ def row(part, look, variant, res_list, table, section, rk):
             raise SystemExit(f"{part} {look}: its pictures differ in width {sorted(widths)}; one row cannot hold one size")
         ds = [widths.pop() / 128, 1.0]
     lk = look if look in LOOKS else ("all looks" if look == "shared" else "base def art (when no look is set)")
+    if section == "GSS" and part == "SpanWire":
+        if look == "Futuristic":
+            ds = [0.266, 0.0665]
+            src = "AerialMaterials.WidthOf: WireWidth 0.095 x FuturisticWidthFactor 0.7, tiled at width*4"
+        elif look == "shared":
+            lk = "Scrapper, Industrial, Modern"
     li = LOOK_ORDER.get(look, 9 if look == "base" else 8)
     key = f"{section}_{rk:02d}_{part}_{li}{look}" + (f"_{variant}" if variant else "")
     return {"key": key, "part": part, "look": look, "variant": variant, "section": section,
@@ -199,6 +205,10 @@ def main():
             continue
         k = ("GSS", part, look, variant)
         rows.setdefault(k, set()).add(res)
+    # Futuristic falls back to the shared picture but draws a narrower ribbon.
+    shared_span = ("GSS", "SpanWire", "shared", "")
+    if shared_span in rows:
+        rows.setdefault(("GSS", "SpanWire", "Futuristic", ""), rows[shared_span])
     hose_rank = {p: i for i, p in enumerate(HOSE)}
     for f in sorted((FW_TEX / "RimMandrake/FlowWorks/Hose").rglob("*.png")):
         rel = f.relative_to(FW_TEX).as_posix()
