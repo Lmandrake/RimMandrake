@@ -1147,6 +1147,17 @@ def t_a_session_manager_holder_is_in_no_ones_tree():
               "a session manager holder (systemd --user) is in no caller's tree")
         check(game_lock.in_my_tree(dict(base, pid=400, start=400.0)), "control: the claude ancestor holder is in the tree")
         check(game_lock.in_my_tree(dict(base, pid=500, start=500.0)), "control: the caller itself is in its tree")
+        # the run that took such a hold must still release it: its unit names it (the lock's role_unit), a stranger's does not
+        held = {"identity": dict(base, pid=292, start=292.0), "role_unit": "rm-detached-bench-the-taker-1"}
+        unit = os.environ.get("RM_ROLE_UNIT")
+        os.environ["RM_ROLE_UNIT"] = "rm-detached-bench-the-taker-1"
+        check(game_lock.in_my_tree(held["identity"], held), "the run that took a session-manager hold still owns it (its role_unit)")
+        os.environ["RM_ROLE_UNIT"] = "rm-detached-bench-a-stranger-2"
+        check(not game_lock.in_my_tree(held["identity"], held), "a stranger run does not own a session-manager hold")
+        if unit is None:
+            os.environ.pop("RM_ROLE_UNIT", None)
+        else:
+            os.environ["RM_ROLE_UNIT"] = unit
     finally:
         os.getpid, driver_lock._ppid, driver_lock._proc_start, driver_lock._comm = saved[:4]
         if saved[4] is not None:

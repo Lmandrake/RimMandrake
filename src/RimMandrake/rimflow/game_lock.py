@@ -203,14 +203,19 @@ def _tree():
     return out
 
 
-def in_my_tree(ident):
+def in_my_tree(ident, cur=None):
     """The holder is this process, one of its ancestors (same pid, same start, same boot), or the process this one takes
-    for (driver_lock.my_identity: the nearest claude/codex ancestor, or RM_DRIVER_PID)."""
+    for (driver_lock.my_identity: the nearest claude/codex ancestor, or RM_DRIVER_PID). A hold whose holder is a session
+    manager (systemd --user: an orphaned caller's parent) is in no tree; the run that took it still owns it by its unit
+    (lock `cur`'s role_unit == this run's RM_ROLE_UNIT), so it can release what it took."""
     if not ident:
         return False
     same_owner = driver_lock.same_process(ident, driver_lock.my_identity())
     if same_owner or os.name == "nt":
         return same_owner
+    if isinstance(ident.get("pid"), int) and driver_lock._comm(ident["pid"]) in SESSION_MANAGERS:
+        unit = os.environ.get("RM_ROLE_UNIT")
+        return bool(unit) and bool(cur) and cur.get("role_unit") == unit
     if (ident.get("host") or "").lower() not in ("", driver_lock._local_host()) or ident.get("platform") != "wsl":
         return False
     if ident.get("boot_id") and ident["boot_id"] != driver_lock.current_boot_id():
@@ -331,7 +336,7 @@ def query(g, pipe=True, path=None):
         since, age = _local(cur.get("acquired"))
         r.update(seat=cur.get("seat"), purpose=cur.get("purpose"), since=cur.get("acquired"), since_local=since,
                  held_s=age, heartbeat=cur.get("heartbeat"), generation=cur.get("generation"),
-                 holder=cur.get("identity"), how=how, alive=alive, mine=bool(alive) and (in_my_tree(cur.get("identity")) or inherited_take(cur, g)),
+                 holder=cur.get("identity"), how=how, alive=alive, mine=bool(alive) and (in_my_tree(cur.get("identity"), cur) or inherited_take(cur, g)),
                  clone=cur.get("clone"), role_unit=cur.get("role_unit"))
         if cur.get("seat") == "OWNER":
             # his rule is 45 min after his last INTERACTION, which a lock cannot see: his lock, live or not, is never
@@ -509,7 +514,7 @@ def claim(g, purpose, seat=None, force=None, flyer=False, identity=None, path=No
         return _res(False, EX_BLIND, g, "COULD NOT LOOK: the lock %s is %s (look at it, then --force \"<why>\" "
                     "breaks it, recorded)" % (path, problem))
     inherited = bool(cur) and inherited_take(cur, g)   # a waitalive.py job of the holder carries its take this way
-    if cur and (inherited or in_my_tree(cur.get("identity"))) and driver_lock._alive(cur)[0]:
+    if cur and (inherited or in_my_tree(cur.get("identity"), cur)) and driver_lock._alive(cur)[0]:
         if identity is None or driver_lock.same_process(identity, cur.get("identity")):
             driver_lock.heartbeat(path, cur["identity"])
         return _res(True, EX_FREE, g, "already held by this process tree (%s pid %s, gen %s)" % (
@@ -604,7 +609,7 @@ def release(g, force=None, seat=None, path=None):
         return _res(False, EX_BLIND, g, "COULD NOT LOOK: the lock %s is %s; nothing released" % (path, problem))
     if cur is None and not problem:
         return _res(True, EX_FREE, g, "already FREE")
-    if cur is not None and in_my_tree(cur.get("identity")):
+    if cur is not None and in_my_tree(cur.get("identity"), cur):
         r = driver_lock.release(path, cur.get("seat") or seat, cur["identity"])
         return _res(bool(r["ok"]), EX_FREE if r["ok"] else _classify(r), g,
                     "RELEASED" if r["ok"] else "NOT RELEASED: %s" % r["why"])
@@ -653,7 +658,7 @@ def give_back(g, mod=None, why=None, path=None):
         return _res(False, EX_BLIND, g, "COULD NOT LOOK: the lock %s is %s; nothing changed" % (path, problem))
     if cur is None:
         return _res(True, EX_FREE, g, "already FREE: no hold to give back; nothing reserved")
-    if not in_my_tree(cur.get("identity")):
+    if not in_my_tree(cur.get("identity"), cur):
         alive, how = driver_lock._alive(cur)
         if not alive and cur.get("seat") != "OWNER":
             return _res(True, EX_FREE, g, "already FREE (its last holder, %s, is gone): nothing reserved" % how)
@@ -724,7 +729,7 @@ def mine(g, path=None):
     alive, how = driver_lock._alive(cur)
     if not alive:
         return 1, "%s: FREE: its last holder (%s) is gone" % (name, how)
-    if inherited_take(cur, g) or in_my_tree(cur.get("identity")):
+    if inherited_take(cur, g) or in_my_tree(cur.get("identity"), cur):
         return EX_FREE, "%s: MINE: held by this process for %r (gen %s)" % (name, cur.get("purpose"), cur.get("generation"))
     return 1, "%s: HELD by %s for %r: not this process's" % (name, cur.get("seat"), cur.get("purpose"))
 
