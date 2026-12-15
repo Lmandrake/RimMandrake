@@ -1532,7 +1532,14 @@
         "numerical_only": false,
         "originals": "native census plus retained manifest paths",
         "schema": 1
-      }
+      },
+      "declared": [
+        {
+          "kind": "condition",
+          "def": "WeatherController",
+          "why": "the scene locks its own weather on its maps through jawa/weather_set lockWeather (home_growth_range.py _phase, home_wind_range.py Clear then RM_Gale, home_workload_range.py), which registers the vanilla WeatherController condition"
+        }
+      ]
     },
     "saved_family_loaded_colony": {
       "bars": [
@@ -5169,7 +5176,14 @@
         "numerical_only": false,
         "originals": "native census plus retained manifest paths",
         "schema": 1
-      }
+      },
+      "declared": [
+        {
+          "kind": "condition",
+          "def": "WeatherController",
+          "why": "the scene locks its own weather on its maps through jawa/weather_set lockWeather (RM_Gale, RM_ScrubWindFog, RM_Stall: ecology_range.py _ribbon and the moss arm, stall_forms_producer.py weather), which registers the vanilla WeatherController condition"
+        }
+      ]
     },
     "saved_family_sweetline_economy": {
       "bars": [
@@ -7524,7 +7538,14 @@
         "numerical_only": false,
         "originals": "native census plus retained manifest paths",
         "schema": 1
-      }
+      },
+      "declared": [
+        {
+          "kind": "condition",
+          "def": "WeatherController",
+          "why": "the scene locks its own weather on its map through jawa/weather_set lockWeather (vine_rooms_range.py: Clear, and RM_Gale for shedding), which registers the vanilla WeatherController condition"
+        }
+      ]
     },
     "saved_family_weather_plain": {
       "bars": [
