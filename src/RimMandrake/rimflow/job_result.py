@@ -470,7 +470,8 @@ def end_reading(result_path=None, job_dir=None, result_text=None):
     if not errors:
         return "%s: OK (%s)" % (END_FORM, where)
     shown = ", ".join(" ".join(e.split(":", 1)[0].split()) for e in errors[:END_FORM_FAULTS_SHOWN])
-    more = " and %d more" % (len(errors) - END_FORM_FAULTS_SHOWN) if len(errors) > END_FORM_FAULTS_SHOWN else ""
+    rest = errors[END_FORM_FAULTS_SHOWN:]      # the faults the one line does not show by name
+    more = " and %d more" % len(rest) if rest else ""
     target = where if where != "the run's last message" else "Transient/RESULT.md"
     return "%s: %d fault%s (%s): %s%s; repair: python3 src/RimMandrake/rimflow/job_result.py check %s" % (
         END_FORM, len(errors), "" if len(errors) == 1 else "s", where, shown, more, target)

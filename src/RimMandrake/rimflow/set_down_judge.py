@@ -38,6 +38,8 @@ SWITCH_ENV = "RM_SET_DOWN_JUDGE"
 CLAUDE = shutil.which("claude") or os.path.expanduser("~/.local/bin/claude")   # systemd's PATH lacks ~/.local/bin
 # A hang guard. Danger: a call that never returns holds the helper's `rimflow file` for good. Measured need: the
 # longest of the 25 calibration calls (judge_agreement.md beside the page).
+# budget: danger=a judge call that never returns holds the helper's rimflow file for good; evidence=the calibration run of
+# budget: design/specs/2026-11-24-filing-gate/judge_agreement.md; longest=21s (26 calibration calls, median 15 s)
 JUDGE_TIMEOUT_S = 900
 # Danger: a prompt past the model's context window (about 200,000 tokens, about 800,000 characters) fails the call, and
 # the set-down then passes unjudged. 80,000 is a tenth of that window.
