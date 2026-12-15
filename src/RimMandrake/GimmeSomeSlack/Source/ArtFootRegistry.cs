@@ -83,11 +83,21 @@ namespace RimMandrake.GimmeSomeSlack
             }
             // Unity's rows run bottom first; ArtFoot counts from the top. A picture drawn flipped (west drawn as east) keeps its rows.
             Vector2 size = g.drawSize;
+            Vector3 quad = default;
+            try
+            {
+                Mesh mesh = g.MeshAt(rot);
+                if (mesh != null) quad = mesh.bounds.size;
+            }
+            catch (Exception)
+            {
+                // A graphic can support Print alone. MeasureFacing falls back to Print's dimensions.
+            }
             float offZ = 0f;
             try { if (g.data != null) offZ = g.data.DrawOffsetForRot(rot).z; } catch { offZ = 0f; }
             Color32[] p = px;
             return ArtFoot.MeasureFacing((x, y) => p[(h - 1 - y) * w + x].a >= 128,
-                                         w, h, size.x, size.y, offZ, rot.AsInt, g.ShouldDrawRotated);
+                                         w, h, size.x, size.y, offZ, rot.AsInt, g.ShouldDrawRotated, quad.x, quad.z);
         }
 
         /// <summary>State read (bridge static_call): every one-cell powered floor building and each of its looks, with where

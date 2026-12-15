@@ -42,8 +42,13 @@ namespace RimMandrake.GimmeSomeSlack.Core
 
         /// <summary>Measure using the local quad dimensions selected by Graphic.MeshAt and Graphic.Print.</summary>
         public static ArtBase MeasureFacing(Func<int, int, bool> opaque, int texW, int texH, double drawW, double drawH,
-                                            double offsetZ, int rotation, bool shouldDrawRotated)
+                                            double offsetZ, int rotation, bool shouldDrawRotated,
+                                            double meshW = 0, double meshH = 0)
         {
+            // MeshAt overrides can retain the north dimensions even on an east or west graphic.
+            // Without usable bounds, follow the standard Graphic.MeshAt / Print rule.
+            if (meshW > 0 && meshH > 0)
+                return Measure(opaque, texW, texH, meshW, meshH, offsetZ);
             if ((rotation & 1) != 0 && !shouldDrawRotated)
                 return Measure(opaque, texW, texH, drawH, drawW, offsetZ);
             return Measure(opaque, texW, texH, drawW, drawH, offsetZ);

@@ -59,6 +59,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 double wantDz = rot == 1 || rot == 3 ? -0.5 : -0.25;
                 ArtBase facing = ArtFoot.MeasureFacing(Plate, 64, 64, 2, 1, 0, rot, false);
                 Check(ArtFoot.EndDz(facing) == wantDz, $"directional plate rot {rot} ends at {wantDz}");
+                ArtBase fixedQuad = ArtFoot.MeasureFacing(Plate, 64, 64, 2, 1, 0, rot, false, 2, 1);
+                Check(ArtFoot.EndDz(fixedQuad) == -0.25, $"fixed 2x1 mesh rot {rot} retains its height");
                 ArtBase turned = ArtFoot.MeasureFacing(Plate, 64, 64, 2, 1, 0, rot, true);
                 Check(ArtFoot.EndDz(turned) == -0.25, $"rotated mesh rot {rot} retains its local dimensions");
             }
@@ -110,10 +112,13 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 var m = new MachineInfo { Id = "lamp", DefName = "StandingLamp", Kind = MachineKind.Consumer, X0 = 10, Z0 = 10, W = 1, H = 1 };
                 m.BaseDz = ArtFoot.FloorEndDz(b, m.DefName);
                 double floorEnd = CordBuilder.ArtTarget(m).Z - (m.Z0 + 0.5);
-                double dropEnd = liveDrop.HasValue && name == "StandingLamp_Scrapper"
-                    ? liveDrop.Value : ArtFoot.DropEndDz(b);
                 double fails = Math.Abs(b.CentreDz);
-                foreach ((string path, double end) in new[] { ("floor cord", floorEnd), ("pole drop wire", dropEnd) })
+                CheckEnd("floor cord", floorEnd);
+                CheckEnd("pole drop wire", ArtFoot.DropEndDz(b));
+                if (liveDrop.HasValue && name == "StandingLamp_Scrapper")
+                    CheckEnd("pole drop wire (DeviceHome)", liveDrop.Value);
+
+                void CheckEnd(string path, double end)
                 {
                     double reading = Math.Abs(end - b.CentreDz);
                     string v = Decide(reading, 0, fails);

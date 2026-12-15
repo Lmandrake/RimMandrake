@@ -129,13 +129,18 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                     GaugeRect win = found.Value;
                     if (rot == 3) win = new GaugeRect(-win.Dx, win.Dz, win.W, win.H);
                     double px = dw / pic.W;
-                    GaugeBar bar = liveNorth.HasValue && name == "Battery_Scrapper" && rot == 0
-                        ? liveNorth.Value : BatteryGauge.BarFor(rot, north, east);
-                    double reading = OutsideShare(bar.Outer, win, px);
-                    double fails = OutsideShare(BatteryGauge.Vanilla(rot).Outer, win, px);
-                    string v = ArtFootChecks.Decide(reading, 0, fails);
-                    Check(v == "PASS", $"{name} {label}: {reading:P0} of the bar frame {bar.Outer} lies outside the art's window {win} (works at 0%, fails at {fails:P0}, vanilla's bar): {v}");
-                    Check(bar.Vertical == (win.H > win.W), $"{name} {label}: the bar fills along the window's long side ({(bar.Vertical ? "upright" : "lying")}, window {win.W:0.00} x {win.H:0.00})");
+                    CheckBar(label, BatteryGauge.BarFor(rot, north, east));
+                    if (liveNorth.HasValue && name == "Battery_Scrapper" && rot == 0)
+                        CheckBar("north (GenDraw)", liveNorth.Value);
+
+                    void CheckBar(string facing, GaugeBar bar)
+                    {
+                        double reading = OutsideShare(bar.Outer, win, px);
+                        double fails = OutsideShare(BatteryGauge.Vanilla(rot).Outer, win, px);
+                        string v = ArtFootChecks.Decide(reading, 0, fails);
+                        Check(v == "PASS", $"{name} {facing}: {reading:P0} of the bar frame {bar.Outer} lies outside the art's window {win} (works at 0%, fails at {fails:P0}, vanilla's bar): {v}");
+                        Check(bar.Vertical == (win.H > win.W), $"{name} {facing}: the bar fills along the window's long side ({(bar.Vertical ? "upright" : "lying")}, window {win.W:0.00} x {win.H:0.00})");
+                    }
                 }
             }
         }
