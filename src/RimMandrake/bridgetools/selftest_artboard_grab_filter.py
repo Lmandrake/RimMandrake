@@ -30,10 +30,22 @@ SOURCE = os.path.join(HERE, "JawaBench.BridgeTools", "JawaFrameOrderRender.cs")
 UNMEASURED = "UNMEASURED, not a pass or a fail"
 # hang guard: one build plus run of the harness took about 20 s on Archmagi (2026-12-15); 600 s is far past a real run
 TIMEOUT_S = 600
-FILTER = re.compile(r"var cmds = LeaveOutGrab\(pending, keepGrab, out LastGrabSkipped\);")
+# Follow the filtered list through Render. Reading pending again can put the heat block back.
+FILTER_STEP = "var cmds = LeaveOutGrab(pending, keepGrab, out LastGrabSkipped);"
+RENDER_STEPS = (
+    "MeshDrawSubmission.CopyPendingCommands(pending, c.cullingMask);",
+    FILTER_STEP,
+    "var idx = new int[cmds.Count];",
+    "int q = QueueOf(cmds[i]);",
+    "Array.Sort(keys, idx);",
+    "foreach (int i in idx) sorted.Add(cmds[i]);",
+    "renderer.Render(c.targetTexture, sorted, view, c.rect, clear);",
+)
 # (planted fault: old -> new in JawaFrameOrderRender.cs, the unit that must go red)
 PLANTS = [
-    ("var cmds = LeaveOutGrab(pending, keepGrab, out LastGrabSkipped);",
+    ("sorted.Add(cmds[i]);", "sorted.Add(pending[i]);", "render_filters_grab_draws"),
+    ("return cmds;", "if (keepGrab) cmds.Reverse(); return cmds;", "keepgrab_keeps_every_draw"),
+    (FILTER_STEP,
      "var cmds = pending; LastGrabSkipped = new List<string>();", "render_filters_grab_draws"),
     ("string grab = keepGrab ? null : GrabOf(cmd);", "string grab = GrabOf(cmd);", "keepgrab_keeps_every_draw"),
     ("return c.Material?.Shader?.SceneGrab?.Name;", "return null;", "grab_draw_left_out"),
@@ -63,7 +75,17 @@ def game_folder():
 def source_units(src):
     """The units read in the source -> list of (ok, unit, line)."""
     code = re.sub(r'@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/', " ", src, flags=re.S)
-    return [(bool(FILTER.search(code)), "render_filters_grab_draws",
+    render = code.partition("internal static int Render(")[2].partition("return sorted.Count;")[0]
+    filtered = True
+    for step in RENDER_STEPS:
+        _, found, render = render.partition(step)
+        if not found:
+            filtered = False
+            break
+        if step == FILTER_STEP and re.search(r"\bpending\b", render):
+            filtered = False
+            break
+    return [(filtered, "render_filters_grab_draws",
              "Render passes the pending draws through LeaveOutGrab and sorts and renders only what it keeps")]
 
 

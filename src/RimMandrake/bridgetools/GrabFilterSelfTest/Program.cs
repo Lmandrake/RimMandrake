@@ -93,9 +93,10 @@ internal static class Program
         Check(skipped.Count == 1 && skipped[0] == "MoteHeatDistortion_HeatDistortion (shader MoteHeatDistortion, grab Distortion) x2",
             "skipped_named_and_counted", "skipped [" + string.Join("; ", skipped) + "]");
 
+        var expected = pending.ToArray();
         var all = JawaFrameOrderRender.LeaveOutGrab(pending, true, out List<string> none);
-        Check(all.Count == pending.Count && none.Count == 0, "keepgrab_keeps_every_draw",
-            "keepGrab kept " + all.Count + " of " + pending.Count + ", skipped " + none.Count);
+        Check(all.SequenceEqual(expected) && none.Count == 0, "keepgrab_keeps_every_draw",
+            "keepGrab kept " + string.Join(",", all.Select(d => d.Material?.DebugName)) + ", skipped " + none.Count);
 
         var empty = JawaFrameOrderRender.LeaveOutGrab(new List<MeshDrawCommand>(), false, out List<string> e2);
         Check(empty.Count == 0 && e2.Count == 0, "no_draws_no_skips", "an empty frame gives nothing");
