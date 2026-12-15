@@ -236,7 +236,8 @@ class FamilyLive(J.LiveEvidence):
 class FamilyLook:
     def __init__(self,session,root,mod,commit,game,scene,staged,folder,*,phase_group=None):
         self.root=str(Path(root).resolve());self.mod=mod;self.scene=scene;self.session=session;self.phase_group=phase_group
-        gate=RC.live_gate(self.root,mod);need(gate.get('state')==RC.GATE_OPEN,'fresh family look requires OPEN live gate: '+str(gate.get('why')))
+        # makes_save: a family read is a step of range_live's run, whose door already applied the standing-save reason; a read builds no map
+        gate=RC.live_gate(self.root,mod,makes_save=True);need(gate.get('state')==RC.GATE_OPEN,'fresh family look requires OPEN live gate: '+str(gate.get('why')))
         self.commit=J.published_commit(self.root,commit)
         path='design/concepts/'+mod+'/version/judge_look_scenes.json'
         data=J._commit_json(self.root,self.commit,path);entry=(data.get('scenes') or {}).get(scene)

@@ -9,6 +9,19 @@ import vine_startup as S
 
 
 class Startup(unittest.TestCase):
+ def test_restart_inside_the_rehearse_that_makes_the_standing_save_is_not_refused_for_its_absence(self):
+  """Steve3, 2026-12-14: the Dripping restart runs inside rehearse LeaningScrub, which passed range_live's door with
+  makes_save=True; asking again without it refused 'has no standing save' before the rehearse could make that save.
+  The restart loads the saved original and builds no map. A gate closed for another reason still stops it."""
+  import report_cards
+  seen=[]
+  def gate(root,mod,**kw):
+   seen.append(kw);return dict(state='OPEN' if kw.get('makes_save') else 'REFUSED',why=['no standing save'])
+  with patch.object(report_cards,'live_gate',side_effect=gate):S.gate()
+  self.assertTrue(seen[0].get('makes_save'))
+  with patch.object(report_cards,'live_gate',return_value=dict(state='REFUSED',why=['offline card open'])):
+   with self.assertRaises(Exception):S.gate()
+
  def test_native_constructor_stamp_refuses_write_alias_wrong_mode_and_build(self):
   stamp=dict(schema=1,source='native_dripping_startup',complete=True,failure=None,current_writes=0,startup=dict(process=44,engine_startup=True,writes_before=0,master=True,regrow=True,assembly_mvid='native',defs=[dict(id='RM_DrippingVenomvine',after=.3,requested=.3)]))
   self.assertEqual(S.startup_faults(stamp,True,44,'native'),[])

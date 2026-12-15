@@ -114,6 +114,16 @@ class Family(unittest.TestCase):
         with harness(gate='REFUSED') as h:
             with self.assertRaises(F.LookFault):h.make()
             self.assertEqual(h.native.calls,[]);self.assertEqual(h.native.judges,0)
+    def test_read_inside_the_rehearse_that_makes_the_standing_save_is_not_refused_for_its_absence(self):
+        """Steve3, 2026-12-14: rehearse LeaningScrub with no standing save (or after --rebuild, a pending one) passes
+        range_live's door (makes_save=True), but each family read asked the gate again without makes_save and would
+        refuse 'has no standing save' before the save the rehearse is making exists. A read builds no map."""
+        seen=[]
+        def gate(root,mod,**kw):
+            seen.append(kw);return dict(state='OPEN' if kw.get('makes_save') else 'REFUSED',why=['no standing save'])
+        with harness() as h,patch.object(F.RC,'live_gate',side_effect=gate):
+            h.make()
+        self.assertTrue(seen and seen[0].get('makes_save'))
     def test_exact_native_maps_original_rects_and_subjects_captured_without_clock(self):
         with harness() as h:
             guard=h.make();row=guard.capture('before',{'native':{'original_actual_count':2}})

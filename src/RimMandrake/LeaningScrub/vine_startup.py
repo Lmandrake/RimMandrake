@@ -28,7 +28,8 @@ def digest(path):
 
 def gate():
  import report_cards
- value=report_cards.live_gate(str(ROOT),'LeaningScrub')
+ # makes_save: the restart is a step of range_live's run, whose door already applied the standing-save reason; it builds no map
+ value=report_cards.live_gate(str(ROOT),'LeaningScrub',makes_save=True)
  need(value['state']=='OPEN','live gate closed before actual Dripping restart')
  return value
 

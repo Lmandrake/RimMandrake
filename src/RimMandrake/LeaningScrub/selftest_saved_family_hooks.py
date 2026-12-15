@@ -22,8 +22,9 @@ class NativeSession:
   self.rows={1:[dict(id='Actor1',**{'def':'FixtureActor'},x=12,z=12,spawned=True,rot=0,stackCount=1,hitPoints=100,faction=None,stuff=None,quality=None)],2:[dict(id='AuxActor2',**{'def':'FixtureActor'},x=20,z=20,spawned=True,rot=0,stackCount=1,hitPoints=100,faction=None,stuff=None,quality=None)]}
  def _require_own_driver(self,*a):pass
  def _require_game_health(self):return []
+ _begun=None   # scene.Session.run reads the status that _begin read (d78fb555d3); the fixture reads none
  def _begin(self,*a):return SimpleNamespace(could_not_look=[])
- def _play(self,rec,tree,ticks,tracks,limit,speed,rand):
+ def _play(self,rec,tree,ticks,tracks,limit,speed,rand,st=None):
   start=self.tick;self.tick+=ticks
   if self.move:self.rows[self.current][0]['x']+=1
   self.counter+=1;p=self.folder/('native_'+str(self.counter)+'.jsonl')
