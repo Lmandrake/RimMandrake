@@ -24,6 +24,7 @@ class Native:
     """Exact setup/read/capture replies; it simulates no mod decision."""
     def __init__(self,folder):
         self.folder=folder;self.current=1;self.tick=42;self.paused=False;self.calls=[];self.counter=0;self.setting=True
+        self.capture_colors = {1: (80, 20, 30), 2: (160, 20, 30)}
         self.rows={1:[dict(id='OriginalA1',def_='FixtureA',x=15,z=16,stackCount=1,hitPoints=100,spawned=True,rot=0)],2:[dict(id='OriginalB1',def_='FixtureB',x=51,z=62,stackCount=1,hitPoints=100,spawned=True,rot=0)]}  # the companion omits a null field (Steve1 2026-12-13)
         for rows in self.rows.values():
             for row in rows:row['def']=row.pop('def_')
@@ -57,7 +58,7 @@ class Native:
             self.counter+=1;p=self.folder/('offline_native_transport_capture_'+str(self.counter)+'.png')
             from PIL import Image,PngImagePlugin
             metadata=PngImagePlugin.PngInfo();metadata.add_text('OFFLINE_TRANSPORT_FIXTURE',str(self.counter)+'/'+self.process['start'])
-            Image.new('RGB',(1,1),(self.current*80,20,30)).save(p,pnginfo=metadata)
+            Image.new('RGB', (1, 1), self.capture_colors[self.current]).save(p, pnginfo=metadata)
             if self.drift:self.tick+=1
             return dict(success=True,path=str(p))
         raise AssertionError('unrequested native operation: '+tool)
@@ -256,6 +257,11 @@ class Family(unittest.TestCase):
             guard=h.make();guard.capture('before',{'native':{'map':1,'tick':42,'original':'OriginalA1'}})
             before=guard.live.look_input_context();h.native.tick+=60
             with self.assertRaises(F.LookFault):guard.live.look_input_context()
+        with harness() as h:
+            h.native.capture_colors[2] = (161, 20, 30)
+            guard = h.make()
+            guard.capture('before', {'native': {'map': 1, 'tick': 42, 'original': 'OriginalA1'}})
+            self.assertNotEqual(before, guard.live.look_input_context(), 'changed station pixels reused the same scene identity')
         with harness() as h:
             guard=h.make();guard.capture('before',{'native':{'map':1,'tick':42,'original':'ChangedOriginal'}})
             self.assertNotEqual(before,guard.live.look_input_context())
