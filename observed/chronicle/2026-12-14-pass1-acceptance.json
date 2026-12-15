@@ -1,8 +1,8 @@
 {
   "ticket": "RIMMANDRAKE_RENDER_CHRONICLE_PASS_ONE_REST_HE_LIKED_THE_EXAMPLE",
-  "measured_at": "2026-12-15T04:19:59.341560-08:00",
+  "measured_at": "2026-12-15T04:30:13.632689-08:00",
   "red_ref": "0f2399afcc43a30a9f08ea308c632685aece1b97",
-  "green_ref": "8c7ef2fd15c7620b912186bbf46af5c6058ef3de",
+  "green_ref": "1982890dbe5b727b72fe84bb4e0380abcbb2b0a2",
   "images": [
     {
       "span": "01",
@@ -96,23 +96,9 @@
   "pass2_absent": true,
   "span07": {
     "pool": 456,
-    "rated": 365,
-    "missing": 91,
+    "rated": 379,
+    "missing": 77,
     "missing_ids": [
-      "2026-11-06-1318-fd22a2c7",
-      "2026-11-06-1339-05853916",
-      "2026-11-06-1420-b16c3766",
-      "2026-11-06-1452-4f485bc3",
-      "2026-11-06-1509-4d4bb5a0",
-      "2026-11-06-1513-ca77799b",
-      "2026-11-06-1516-cb7728c1",
-      "2026-11-06-1520-74a11cf0",
-      "2026-11-06-1525-ffd481b6",
-      "2026-11-06-1536-3b0068e8",
-      "2026-11-06-1605-952ec3ca",
-      "2026-11-06-1605-acb097df",
-      "2026-11-06-1607-31a700ad",
-      "2026-11-06-1618-3a17b0cf",
       "2026-11-06-1629-90761ea1",
       "2026-11-06-1636-4584cc3a",
       "2026-11-06-1636-81a7721c",
@@ -194,10 +180,10 @@
     "local_matches_origin": true,
     "eligible": false,
     "rendered": false,
-    "scan_clone_rated": 378,
-    "scan_clone_missing": 78
+    "scan_clone_rated": 397,
+    "scan_clone_missing": 59
   },
   "historical_red": "PASS: all five required span folders absent",
-  "verified_by_job": "a50473dee1d6499c9982ed00bc67d265",
+  "verified_by_job": "2ac7069e6c814753924a5536e2786ae2",
   "scope": "Delivery, image integrity and separate-session provenance; artistic quality and owner approval are untested."
 }
