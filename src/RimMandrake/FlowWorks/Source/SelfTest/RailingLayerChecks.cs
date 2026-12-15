@@ -230,6 +230,12 @@ namespace RimMandrake.FlowWorks.SelfTest
                 string patches = Src("Pits", "Suspension", "RM_SuspensionPatches.cs");
                 Need(patches.Contains("RM_RailingLayerMath.PawnDeckOffsetZ"), "RM_SuspensionPatches does not apply PawnDeckOffsetZ on steel deck");
                 Need(patches.Contains("ProofSteelSpanPawn"), "RM_SuspensionPatches missing ProofSteelSpanPawn");
+                // His bridge and jetty grid of 2026-12-15: vanilla's ground shadow of a pawn on a deck lay under the deck and
+                // showed past its south edge as a dark column on the water. A pawn on a deck casts no ground shadow.
+                int shadow = patches.IndexOf("[HarmonyPatch(typeof(PawnRenderer), \"DrawShadowInternal\")]");
+                string shadowPatch = shadow < 0 ? "" : patches.Substring(shadow, Math.Min(1500, patches.Length - shadow));
+                Need(shadowPatch.Contains("RM_SuspensionUnderpass.OnDeck(pawn)") && shadowPatch.Contains("public static bool Prefix("),
+                    "no DrawShadowInternal prefix skips the ground shadow of a pawn on a deck");
 
                 string csproj = Src("RimMandrake_FlowWorks.csproj");
                 Need(csproj.Contains("Pits\\Suspension\\RM_RailingLayerMath.cs"), "RM_RailingLayerMath.cs missing from mod csproj");

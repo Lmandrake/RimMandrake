@@ -1,0 +1,1 @@
+A rebuilt standing save on a fresh debug map lands on a random biome: clear geysers (JawaBenchStageUndestroyables), plants of a wide band (a giant fungus draws 3 squares past its own), wild animals, lords and game conditions before the save, and read range_saves scan for 0 interferers.

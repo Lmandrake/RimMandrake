@@ -1,0 +1,1 @@
+Vanilla draws a standing pawn's ground shadow (PawnRenderer.DrawShadowInternal) on the shadow layer under a FlowWorks deck, so it showed as a dark column on the water past the deck's edge; RM_Patch_DeckHidesGroundShadow skips it for a pawn on a deck.

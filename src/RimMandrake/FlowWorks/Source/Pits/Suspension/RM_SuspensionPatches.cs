@@ -1258,4 +1258,23 @@ namespace RimMandrake.FlowWorks.Pits
 				+ " cable=" + cable.ToString("0.0000", inv) + " cableBase=" + cableBase.ToString("0.0000", inv);
 		}
 	}
+
+	/// <summary>The bridge and jetty grid of 2026-12-15 (his order: "check the railings on all other bridges"): vanilla draws a
+	/// standing pawn's ground shadow (PawnRenderer.DrawShadowInternal) on the shadow layer, under the deck, and it reaches south
+	/// past the deck's edge, so every colonist on a bridge or jetty hung a dark column on the water below. A pawn on a deck
+	/// casts no ground shadow (vanilla skips it for a swimmer the same way); a flier keeps vanilla's flight shadow.</summary>
+	[HarmonyPatch(typeof(PawnRenderer), "DrawShadowInternal")]
+	[RimMandrake.Shared.PatchFeature("No ground shadow under a pawn on a deck")]
+	public static class RM_Patch_DeckHidesGroundShadow
+	{
+		private static readonly AccessTools.FieldRef<PawnRenderer, Pawn> PawnOf =
+			AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
+
+		[HarmonyPrefix]
+		public static bool Prefix(PawnRenderer __instance)
+		{
+			Pawn pawn = PawnOf(__instance);
+			return pawn == null || pawn.Flying || !RM_SuspensionUnderpass.OnDeck(pawn);
+		}
+	}
 }

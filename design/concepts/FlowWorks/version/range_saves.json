@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "mod": "FlowWorks",
+  "saves": [
+    {
+      "save": "FLOWWORKS_BRIDGE_GRID",
+      "path": "C:\\Users\\sjlewis\\AppData\\LocalLow\\Ludeon Studios\\RimWorld by Ludeon Studios\\Saves\\FLOWWORKS_BRIDGE_GRID.rws",
+      "sha256": "c3aa297964678808d15f13c1a7494345d84e541df4395d13f1838aa0467931c0",
+      "bytes": 5858313,
+      "game": "Steve1",
+      "machine": "stevedesktop",
+      "build": "0aea7bfb347d",
+      "revision": 1,
+      "made": "2026-12-15T11:31:09-08:00",
+      "updated": "2026-12-15T11:31:09-08:00",
+      "kind": "sitting",
+      "last_null": {
+        "state": "UNRUN",
+        "interferers": [],
+        "at": null,
+        "command": "python3 src/RimMandrake/Utils/range_saves.py scan FlowWorks --save FLOWWORKS_BRIDGE_GRID --record"
+      },
+      "bays": [
+        {
+          "name": "bridge_grid",
+          "place": "the scene bridge_grid, staged on this save's map",
+          "landmark": "the camera position the save keeps",
+          "revision": 1
+        }
+      ],
+      "durable": "design/concepts/FlowWorks/version/range_saves/FLOWWORKS_BRIDGE_GRID.rws.gz",
+      "durable_note": "committed gzip, 1.5 MB",
+      "changes": [
+        {
+          "revision": 1,
+          "reason": "adopted",
+          "evidence": "his order 2026-12-15: bridge and jetty grid, every bridge and jetty in every look (built by bridge_grid.py)",
+          "what": "the save FLOWWORKS_BRIDGE_GRID (5858313 bytes) is adopted as standing",
+          "who": "BENCH",
+          "at": "2026-12-15T11:31:09-08:00"
+        }
+      ],
+      "last_scan": {
+        "state": "READ",
+        "total": 24,
+        "interferers": 0,
+        "counts": {
+          "hostile": 0,
+          "raid": 0,
+          "manhunter": 0,
+          "predator": 0,
+          "wild_animal": 0,
+          "fire": 0,
+          "downed": 0,
+          "needs": 23,
+          "mood": 0,
+          "weather": 0,
+          "condition": 0,
+          "offstage_condition": 0,
+          "incident_pending": 0,
+          "storyteller": 1,
+          "pinned_cast": 0
+        },
+        "at": "2026-12-15T11:31:09-08:00",
+        "sha256": "c3aa297964678808d15f13c1a7494345d84e541df4395d13f1838aa0467931c0"
+      }
+    }
+  ]
+}
