@@ -1,0 +1,5 @@
+A saved test map replays its save's storyteller random state, so a threat that fired once fires again on every load: a standing DirectSun save of scene_panels_in_shade lost its three solar panels to an Infestation under the staged massif's thick roof on each loaded run (Steve2 2026-12-15; site_census read Megaspider and Spelopede under LordJob_DefendAndExpandHive, incident journal empty after the load). Before saving a test map, hold jawa/quiet_site calm with clear on every map and require site_census to read no hostile; after each load, reassert the calm. Cost of skipping: every loaded run fails or reads UNMEASURED for a cause that is not the mod.
+
+jawa/quiet_site reports a control it holds (storyteller, incident gate) as HELD, not CALM (JawaBenchCalmCore.Held): accept HELD or CALM per control, and do not require the overall verdict when a hostile already on a loaded map reads NOT_CALM.
+item: RIMMANDRAKE_REPAIR_SHORTEN_AND_CHECK_EVERY_LIVE_TEST_OF_3
+home: skills/live-debugging-proof-harness

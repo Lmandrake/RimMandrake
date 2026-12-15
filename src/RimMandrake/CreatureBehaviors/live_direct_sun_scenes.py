@@ -3161,18 +3161,20 @@ def look_capture(s, t, scene, component):
             sys.path.insert(0, os.path.join(UTILS, "modcheck"))
         import play_zoom
         cal = LOOK.setdefault("cal", play_zoom.Calibration())
+        ppc = LOOK["ppc"]
         try:
-            shot = play_zoom.shoot(s, cal, tuple(rect), 0, LOOK["ppc"], "ds_look_" + scene, fail)
+            shot = play_zoom.shoot(s, cal, tuple(rect), 0, ppc, "ds_look_" + scene, fail)
         except Exception as e:  # noqa: BLE001  a band that did not fit the viewport: once more at a smaller zoom
             print("LOOK %s: at %d px a cell: %s; again at %d" % (scene, LOOK["ppc"], str(e)[:160], LOOK["ppc"] - 6), flush=True)
-            shot = play_zoom.shoot(s, play_zoom.Calibration(), tuple(rect), 0, LOOK["ppc"] - 6, "ds_look_" + scene, fail)
+            ppc = LOOK["ppc"] - 6
+            shot = play_zoom.shoot(s, play_zoom.Calibration(), tuple(rect), 0, ppc, "ds_look_" + scene, fail)
         shot = play_zoom.local_path(shot)
         os.makedirs(LOOK["dir"], exist_ok=True)
         png = os.path.join(LOOK["dir"], scene + ".png")
         shutil.copyfile(shot, png)
         rows = {"%d,%d" % c: r for c, r in LOOK["cells"].items() if rect[0] <= c[0] < rect[0] + rect[2]
                 and rect[1] <= c[1] < rect[1] + rect[3]}
-        side = {"scene": scene, "after": component, "rect": rect, "ppc": LOOK["ppc"], "map": mi,
+        side = {"scene": scene, "after": component, "rect": rect, "ppc": ppc, "map": mi,
                 "records": [str(e.get("call"))[:300] for c in t.components for e in c.evidence][-12:], "rows_read": rows,
                 "placed_by": {k: sorted(v)[:40] for k, v in (LOOK.get("by") or {}).items()}}
         with open(os.path.join(LOOK["dir"], scene + ".json"), "w") as fh:
