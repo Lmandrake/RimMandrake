@@ -224,8 +224,51 @@ def s7_live_replay():
           % (cal.tall * cal.k / 64), cal.tall * cal.k / 64 < 26)
 
 
+class OverCamera(Camera):
+    """The live refusal (Steve1 2026-12-15, sc_fire_catches_and_runs hour 8): the probe's viewRect claims more cells than a
+    shot at that root holds, and the tool REFUSES a rect that does not fit ('Requested cell rectangle does not fit in the
+    viewport at the selected camera root size'), success false, no image."""
+    SCREEN = (1600, 900)
+    K = 472.8
+    refused = 0
+
+    def call(self, tool, **kw):
+        r = Camera.call(self, tool, **kw)
+        if tool != "rimworld/screenshot_cell_rect":
+            return r
+        if not r["fullyVisible"]:
+            self.refused = getattr(self, "refused", 0) + 1
+            return {"success": False, "message": "Requested cell rectangle does not fit in the viewport at the selected "
+                    "camera root size.", "fullyVisible": False, "appliedRootSize": r["appliedRootSize"]}
+        cam = r["cameraDuringCapture"]["viewRect"]
+        cam["width"], cam["height"] = int(cam["width"] * 2), int(cam["height"] * 2)   # the over-wide view the probe reports
+        return r
+
+
+def s8_refused_band_is_split():
+    import play_zoom as PZ
+    with tempfile.TemporaryDirectory() as d:
+        cam = OverCamera(d)
+        try:
+            p = PZ.shoot(cam, PZ.Calibration(), (0, 0, 150, 154), 0, 10, "fcr_h08", Unmeasured)
+        except Unmeasured as ex:
+            check("S8 a band the viewport refuses is split smaller and shot, not the end of the picture", False, ex)
+            return
+        from PIL import Image
+        im = Image.open(p)
+        shots = [c for c in cam.calls if "rootSize" in c]
+        last = [c for c in shots if c["fileName"].startswith("fcr_h08_b")]
+        check("S8 ONE stitched image of 150x154 cells at 10 px a cell (%dx%d)" % im.size,
+              abs(im.size[0] - 1500) <= 75 and abs(im.size[1] - 1540) <= 77, im.size)
+        check("S8 the viewport refused at least one band first (the case is the live refusal)",
+              any(not c.get("_ok", True) for c in cam.calls) or cam.refused > 0, cam.refused)
+        check("S8 the retry stays bounded (%d shot calls)" % len(shots), len(shots) <= 40, len(shots))
+        check("S8 the bands of the kept picture each fit one screen", last and all(
+            c["width"] * PZ.measured_ppc({"clipRect": {"width": 10}, "paddedRect": {"width": 1}}) <= 1600 for c in last), last[:2])
+
+
 def main():
-    for fn in (s1_validation, s2_s3_s4_s5, s6_suite, s7_live_replay):
+    for fn in (s1_validation, s2_s3_s4_s5, s6_suite, s7_live_replay, s8_refused_band_is_split):
         try:
             fn()
         except Exception as ex:           # noqa: BLE001 - a crash is a red row, not a pass

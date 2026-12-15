@@ -28,6 +28,12 @@ import os
 
 TOL = 0.05              # 640 +/- 32 px per 10 cells (Graffiti_trial_plan.md 3.9)
 MARGIN_CELLS = 1        # cells kept off the screen edge per band
+# A band the game refuses as not fitting the viewport is split smaller and shot again, at most FIT_RETRIES times, each
+# shrinking the learned screen by FIT_SHRINK. Danger guarded: a probe whose viewRect overstates the screen sized bands the
+# game refused, and the refusal ended a live check with no verdict (Steve1 2026-12-15, sc_fire_catches_and_runs hour 8).
+REFUSED_FIT = "does not fit in the viewport"
+FIT_RETRIES = 3
+FIT_SHRINK = 0.7
 
 
 class Calibration(object):
@@ -174,17 +180,29 @@ def shoot(session, cal, rect, padding, ppc, fname, fail, one_shot=False):
     p = int(padding or 0)
     x, z, w, h = rect[0] - p, rect[1] - p, rect[2] + 2 * p, rect[3] + 2 * p
     calibrate(session, cal, (x, z, w, h), fname, fail)
-    max_w, max_h = fit(cal, ppc)
-    parts, cols = bands(z, h, max_h or h), bands(x, w, max_w or w)
-    if len(parts) == 1 and len(cols) == 1:
-        return _one(session, cal, (x, z, w, h), ppc, fname, fail)["path"]
-    if one_shot:
-        raise fail("UNMEASURED: play-zoom shot %s: %d x %d cells do not fit one shot of %s x %s cells at %d px a cell "
-                   "(a stitched picture has seams)" % (fname, w, h, max_w, max_h, ppc))
-    rows = []
-    for i, (bz, bh) in enumerate(parts):
-        rows.append([_one(session, cal, (bx, bz, bw, bh), ppc, "%s_b%d%s" % (fname, i, "c%d" % j if len(cols) > 1 else ""),
-                          fail)["path"] for j, (bx, bw) in enumerate(cols)])
+    for attempt in range(FIT_RETRIES + 1):
+        max_w, max_h = fit(cal, ppc)
+        parts, cols = bands(z, h, max_h or h), bands(x, w, max_w or w)
+        try:
+            if len(parts) == 1 and len(cols) == 1:
+                return _one(session, cal, (x, z, w, h), ppc, fname, fail)["path"]
+            if one_shot:
+                raise fail("UNMEASURED: play-zoom shot %s: %d x %d cells do not fit one shot of %s x %s cells at %d px a "
+                           "cell (a stitched picture has seams)" % (fname, w, h, max_w, max_h, ppc))
+            rows = []
+            for i, (bz, bh) in enumerate(parts):
+                rows.append([_one(session, cal, (bx, bz, bw, bh), ppc,
+                                  "%s_b%d%s" % (fname, i, "c%d" % j if len(cols) > 1 else ""), fail)["path"]
+                             for j, (bx, bw) in enumerate(cols)])
+            break
+        except fail as ex:
+            if REFUSED_FIT not in str(ex) or attempt == FIT_RETRIES:
+                raise
+            # the screen holds fewer cells than the probe's viewRect said (live 2026-12-15, Steve1: a 73x77 band at
+            # root 30 refused, the same band at root 40 taken): learn the smaller screen and split again
+            root = cal.k / ppc
+            cal.tall = FIT_SHRINK * (cal.tall or float(max(parts, key=lambda p: p[1])[1]) / root)
+            cal.wide = FIT_SHRINK * (cal.wide or float(max(cols, key=lambda c: c[1])[1]) / root)
     rows.reverse()                        # screen-up is +z: the highest band goes on top
     first = rows[0][0]
     sep = "\\" if "\\" in first else "/"
