@@ -835,6 +835,8 @@ namespace RimMandrake.GimmeSomeSlack.SelfTest
                 for (int seed = 1; seed <= 20; seed++)
                 {
                     List<FallenLay> lays = AerialMath.LayFallenStrands(tips, basePt, toward, 3.68, seed * 61, 3, (x, z) => true);
+                    Check(lays.Count == 3,
+                          $"Station 8 {(goEast ? "east" : "west")} seed {seed * 61}: got {lays.Count} strands (want 3)");
                     for (int li = 0; li < lays.Count; li++)
                     {
                         FallenLay lay = lays[li];

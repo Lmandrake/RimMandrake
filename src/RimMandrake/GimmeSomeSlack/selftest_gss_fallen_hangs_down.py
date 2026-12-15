@@ -127,9 +127,17 @@ def main():
             print("COULD NOT LOOK: SelfTest --fallen-dump wrote nothing (rc %d)\n%s" % (r.returncode, (r.stdout + r.stderr)[-2000:]))
             return 2
         cases = [c for c in json.load(open(dump))["cases"] if not c["wall"] and not c.get("station")]
-    if not cases:
-        print("COULD NOT LOOK: the fallen dump holds no open-ground case")
-        return 2
+    expected = {(direction, length, height) for direction in range(8)
+                for length in (2.5, 4, 8, 14) for height in (1.9, 3.22)}
+    for case in cases:
+        key = (case["dir"], case["len"], case["ht"])
+        if key not in expected or len(case["lays"]) != 3:
+            print("FAIL 3. unexpected, repeated or incomplete open-ground case", key, "strands", len(case["lays"]))
+            return 1
+        expected.remove(key)
+    if expected:
+        print("FAIL 3. missing open-ground cases", sorted(expected))
+        return 1
     n, f, u = sweep(cases)
     ok = not f
     print("%s 3. shipped code, open ground (%d wires): %d FAIL, %d UNDECIDED" % ("PASS" if ok else "FAIL", n, len(f), len(u)))

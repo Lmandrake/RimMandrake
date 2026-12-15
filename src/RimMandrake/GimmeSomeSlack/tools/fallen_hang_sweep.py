@@ -53,14 +53,14 @@ def draw_case(ax, c, width):
     for lay in c["lays"]:
         pts = [tuple(p) for p in lay["pts"]]
         g = lay["groundFrom"]
-        if g is None or g < 0:
-            g = len(pts) - 1
-        hang, ground = pts[:g + 1], pts[g:]
+        grounded = g is not None and 0 <= g < len(pts)
+        hang, ground = (pts[:g + 1], pts[g:]) if grounded else (pts, [])
         if len(ground) >= 2:
             ax.add_patch(Polygon(ribbon(ground, width), closed=True, color="#202020", zorder=2))
         if len(hang) >= 2:
             ax.add_patch(Polygon(ribbon(hang, width), closed=True, color="#101010", zorder=4))
-        ax.plot([pts[g][0]], [pts[g][1]], marker=".", ms=3, color="#40c040", zorder=7)
+        if grounded:
+            ax.plot([pts[g][0]], [pts[g][1]], marker=".", ms=3, color="#40c040", zorder=7)
 
 
 def main(argv):

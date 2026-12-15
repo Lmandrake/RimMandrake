@@ -42,8 +42,14 @@ def main(out):
     B.ap("poll")
     B.ticks(8)
     fp = B.ap("fallenpts")
-    wires = [w for w in fp.get("wires") or [] if tuple(w.get("at") or ()) in (vert[0], vert[2], diag[0], diag[2])]
-    json.dump({"wires": wires}, open(os.path.join(out, "fallenpts_more_dirs.json"), "w"))
+    survivors = {vert[0], vert[2], diag[0], diag[2]}
+    wires = [w for w in fp.get("wires") or [] if tuple(w.get("at") or ()) in survivors]
+    missing = survivors - {tuple(w["at"]) for w in wires if len(w.get("pts") or []) >= 2}
+    if missing:
+        print("COULD NOT STAGE: missing fallen wires at", sorted(missing))
+        return 2
+    with open(os.path.join(out, "fallenpts_more_dirs.json"), "w") as output:
+        json.dump({"wires": wires}, output)
     print("fallen wires staged:", len(wires))
     log = []
     shots = {
@@ -54,8 +60,10 @@ def main(out):
     }
     for name, rect in shots.items():
         dst = V.shot(B, name, rect, log, root=9)
-        if dst and os.path.exists(dst):
-            shutil.copyfile(dst, os.path.join(out, name + ".png"))
+        if not dst or not os.path.isfile(dst):
+            print("COULD NOT CAPTURE:", name, log)
+            return 2
+        shutil.copyfile(dst, os.path.join(out, name + ".png"))
         print(name, dst)
     return 0
 
