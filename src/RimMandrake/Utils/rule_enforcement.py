@@ -16,7 +16,6 @@ The check pins no wording, heading or size: a marked section passes whatever it 
 RM_RULE_ENFORCEMENT_ROOT points the program at another tree (the selftest's throwaway repos).
 """
 import argparse
-import fnmatch
 import glob
 import hashlib
 import json
@@ -66,10 +65,6 @@ def rule_paths(root):
     return out
 
 
-def is_rule_file(rel):
-    return any(fnmatch.fnmatchcase(rel, g) for g in RULE_FILES)
-
-
 def sections(text):
     """-> [(heading, body)] for each `## ` section; one WHOLE section when the file has none."""
     out, head, body, fence = [], None, [], False
@@ -93,11 +88,20 @@ def text_sha(body):
     return hashlib.sha1(" ".join(body.split()).encode()).hexdigest()[:16]
 
 
-def program_path(token):
+def program_path(token, root=None):
     p = token.strip().split("::")[0].split("§")[0].strip()
     p = p.split()[0] if p.split() else ""
-    p = p[2:] if p.startswith("./") else p
-    return p if ("/" in p or p.endswith((".py", ".sh", ".json"))) else None
+    had_dot_slash = p.startswith("./")
+    p = p[2:] if had_dot_slash else p
+    if not p:
+        return None
+    if had_dot_slash or "/" in p or p.endswith((".py", ".sh", ".json")):
+        return p
+    if root is not None:
+        cand = os.path.join(root, p)
+        if os.path.isfile(cand) and os.access(cand, os.X_OK):
+            return p
+    return None
 
 
 def program_exists(root, p):
@@ -112,7 +116,7 @@ def marker(body, root):
     for line in body.splitlines():
         m = ENFORCED_RX.match(line)
         if m:
-            paths = [p for p in (program_path(t) for t in TICK_RX.findall(m.group(1))) if p]
+            paths = [p for p in (program_path(t, root) for t in TICK_RX.findall(m.group(1))) if p]
             if not paths:
                 faults.append("an `Enforced by:` line names no program in backticks")
                 continue
@@ -136,7 +140,7 @@ def read_baseline_text(text, where):
 
 def read_baseline(root):
     try:
-        with open(os.path.join(root, BASELINE)) as fh:
+        with open(os.path.join(root, BASELINE), encoding="utf-8") as fh:
             return read_baseline_text(fh.read(), BASELINE)
     except OSError as e:
         raise CouldNotLook("the baseline %s cannot be read (%s)" % (BASELINE, e.strerror or e))
@@ -243,7 +247,7 @@ def cmd_baseline(root):
     }
     path = os.path.join(root, BASELINE)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as fh:
+    with open(path, "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=1)
         fh.write("\n")
     print("baseline: %d unmarked section(s) of %d written to %s" % (len(standing), len(rows), BASELINE))

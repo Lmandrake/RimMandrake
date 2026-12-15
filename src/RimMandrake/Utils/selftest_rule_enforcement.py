@@ -104,7 +104,12 @@ def t_a_named_program_must_exist():
         r.commit("gone")
         rc, out = r.run("check")
         check(rc == 1 and "tools/gone.py" in out, "a named path that does not exist: exit 1, the path named", (rc, out))
-        r.write(ROLE, r.read(ROLE).replace("`tools/gone.py::main` (the publish door)", "a careful reviewer"))
+        r.write(ROLE, "# Sample role\n\n## Pair\n\n- Rule.\n- Enforced by: `tools/checker.py` and `tools/missing.py`.\n")
+        r.commit("pair")
+        rc, out = r.run("check")
+        check(rc == 1 and "tools/missing.py" in out, "one existing and one missing program: exit 1, missing named",
+              (rc, out))
+        r.write(ROLE, "# Sample role\n\n## NoProg\n\n- Rule.\n- Enforced by: a careful reviewer.\n")
         r.commit("noprog")
         rc, out = r.run("check")
         check(rc == 1 and "names no program" in out, "an Enforced by line with no program: exit 1", (rc, out))
@@ -126,6 +131,18 @@ def t_a_marker_is_a_line_of_its_own():
         r.commit("bare")
         rc, out = r.run("check")
         check(rc == 0, "a bare program name is found in the program folders; a bold label is a marker", (rc, out))
+        r.write("publish", "#!/bin/sh\nexit 0\n")
+        os.chmod(os.path.join(r.root, "publish"), 0o755)
+        r.write(ROLE, "# Sample role\n\n## RootDot\n\n- Rule.\n- Enforced by: `./publish` (the door).\n"
+                      "\n## RootBare\n\n- Rule.\n- Enforced by: `publish` (the door).\n")
+        r.commit("rootprog")
+        rc, out = r.run("check")
+        check(rc == 0, "a root wrapper named `./publish` or `publish` is found at the repo root", (rc, out))
+        r.write(ROLE, "# Sample role\n\n## RootGone\n\n- Rule.\n- Enforced by: `./gone` (missing).\n")
+        r.commit("rootgone")
+        rc, out = r.run("check")
+        check(rc == 1 and "`gone`" in out and "does not exist" in out,
+              "a missing `./gone` root wrapper exits 1 naming the missing path", (rc, out))
     finally:
         r.close()
 
@@ -152,9 +169,17 @@ def t_the_baseline_may_not_gain():
         rc, out = r.run("check")
         check(rc == 1 and "baseline" in out and "New rule" in out, "a baseline that gains an entry: exit 1", (rc, out))
         # the same tree with no readable base: the growth part could not look, and says so
+        base_sha = git(r.root, "rev-parse", "refs/remotes/origin/main").stdout.strip()
+        rc, out = r.run("check", "--base", base_sha)
+        check(rc == 1 and "gained" in out, "--base REV checks baseline growth against that commit", (rc, out))
         git(r.root, "update-ref", "-d", "refs/remotes/origin/main")
         rc, out = r.run("check")
         check(rc == 0 and "COULD NOT LOOK" in out, "no base: the growth part reads COULD NOT LOOK", (rc, out))
+        r.write(ROLE, r.read(ROLE) + "\n## Unbaselined\n\n- No marker.\n")
+        rc, out = r.run("check")
+        check(rc == 1 and "COULD NOT LOOK" in out and "Unbaselined" in out,
+              "no base with a real fault: growth reads COULD NOT LOOK and the rest still decides exit 1", (rc, out))
+        r.write(ROLE, r.read(ROLE).replace("\n## Unbaselined\n\n- No marker.\n", ""))
         # a baseline that loses an entry passes
         git(r.root, "update-ref", "refs/remotes/origin/main", "HEAD")
         r.write(ROLE, r.read(ROLE).replace("- Checked by: no check.", "- Enforced by: `tools/checker.py`"))
