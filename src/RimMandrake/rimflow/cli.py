@@ -480,6 +480,9 @@ def cmd_queue(args, seat):
         holds = _owed().read_holds()        # the store's holds: a wait or block naming one it lacks reads STALE HOLD
         print("\n".join(_owed().view(w, which, show_all=args.all, stops=_cs.load(), asks=_cs.asks(evs, w), holds=holds,
                                       mods=_owed().known_mods(None, holds[0]))))
+        if _owed().open_direct(w, which):       # the Conductor's own promises (mine lines): listed until each is closed
+            print("\n".join(_owed().direct_block(w, which, runs=_owed().read_live_runs(),
+                                                  full_path=_owed().direct_full_path(which))))
         return 0
     try:
         from . import render as _render
@@ -5582,6 +5585,39 @@ def _filing_flags(s):
                    help="files NOTHING: the finding is not worth the touch (CLAUDE.md test 1). Resolves a recorded refusal")
 
 
+def _direct_triage(args, seat):
+    """`rimflow direct triage [--dry-run]`: the open mine lines in groups; a line a run finished DONE or a done item took
+    over is closed with that evidence, every other line stays (direct_triage.py)."""
+    import contextlib
+    import io
+    import direct_line as DL
+    import direct_triage as DT
+    import detached_helper as DH
+    evs, w = load()
+    owed = _owed()
+    records, cause = [], None
+    try:
+        records = list(DH.all_records(create=False))
+    except OSError as e:
+        cause = "%s: %s" % (type(e).__name__, e)
+    if cause:
+        print("COULD NOT LOOK at the run records (%s): nothing is closed, because 'no run' cannot be told from an unread folder." % cause)
+        return 2
+
+    def closer(iid, said):
+        a = build_parser().parse_args(["direct", "close", iid, said])
+        a.publish = False
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cmd_direct(a, seat) or 0
+        if rc:
+            print(buf.getvalue().strip())
+        return rc
+    DT.run(w, evs, model.canonical(seat), DT.run_facts(records), closer, DL.read_owed,
+           os.environ.get("RIMFLOW_GIT_CWD") or model.ROOT, dry_run=getattr(args, "dry_run", False))
+    return 0
+
+
 def cmd_direct(args, seat):
     """`rimflow direct open|mark|release|close` -- the direct line (design/specs/2026-12-05-direct-line/boundary.md).
 
@@ -5594,6 +5630,8 @@ def cmd_direct(args, seat):
     import direct_line as DL
     words = [w for w in (args.rest or []) if w is not None]
     verb = args.verb
+    if verb == "triage":
+        return _direct_triage(args, seat)
     if verb == "open":
         mark = "mine"
         if len(words) > 1 and words[0].lower() in model.DIRECT_MARKS:
@@ -5930,9 +5968,11 @@ def build_parser():
     s.add_argument("--test", required=True, help="repo-relative selftest*.py the nightly sweep runs; it must fail now, not crash")
     s.add_argument("--instance", metavar="\"<args>\"", help="arguments that replay the instance, when the fix is already in")
     s = add("direct", "a known job in one line each way (design/specs/2026-12-05-direct-line): open [mine|open] "
-            "\"<the job>\" | mark <ID> [mine|open] [why] | release <ID> [why] | close <ID> <sha | \"<evidence>\">",
+            "\"<the job>\" | mark <ID> [mine|open] [why] | release <ID> [why] | close <ID> <sha | \"<evidence>\"> | "
+            "triage [--dry-run] (the open mine lines in groups; closes those a run finished DONE or a done item took)",
             cmd_direct)
-    s.add_argument("verb", choices=("open", "mark", "release", "close"))
+    s.add_argument("verb", choices=("open", "mark", "release", "close", "triage"))
+    s.add_argument("--dry-run", dest="dry_run", action="store_true", help="triage: print the groups and close nothing")
     s.add_argument("rest", nargs="*", help="open: [mine|open] the line; mark/release/close: the id, then the rest")
     s.add_argument("--id", dest="id_", help="open: the id to file it under (default: minted from the line)")
     s.add_argument("--for", dest="for_", help="open: the seat it is for (default: this seat)")

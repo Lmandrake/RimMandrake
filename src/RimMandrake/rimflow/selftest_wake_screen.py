@@ -152,7 +152,7 @@ def t_compact_wake_carries_the_newest_records():
     def wake():
         with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": cfg},
                             hard_stop_reason=lambda: None, _wake_words=lambda *args: ww, _wake_door=lambda *a: None,
-                            _read_json=lambda path: {}, _compact_owed=lambda seat: ["OWED 1"],
+                            _read_json=lambda path: {}, _wake_direct=lambda seat: [], _compact_owed=lambda seat: ["OWED 1"],
                             _live_jobs=lambda: ["UNIT_ONE"]), contextlib.redirect_stdout(io.StringIO()) as out:
             SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))
         return out.getvalue()

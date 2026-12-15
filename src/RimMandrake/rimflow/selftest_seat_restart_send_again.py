@@ -107,6 +107,7 @@ def test_compact_wake_orders_whole_words_owed_and_jobs_under_8_kib():
                         hard_stop_reason=lambda: None, _wake_words=lambda *args: ww,
                         _read_json=lambda path: {}, _wake_owed=lambda: print("OWED " + "x" * 6000)), \
             patch.object(SR, "_compact_owed", return_value=["OWED 8", "OLDEST_ITEM"], create=True), \
+            patch.object(SR, "_wake_direct", return_value=[], create=True), \
             patch.object(SR, "_live_jobs", return_value=["UNIT_ONE", "UNIT_TWO"], create=True), \
             contextlib.redirect_stdout(io.StringIO()) as out:
         SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))
@@ -129,7 +130,7 @@ def test_wake_does_not_mark_words_shown_if_output_fails():
 
     with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": CFG},
                         hard_stop_reason=lambda: None, _wake_words=lambda *args: ww,
-                        _read_json=lambda path: {}, _compact_owed=lambda seat: [], _live_jobs=lambda: []), \
+                        _read_json=lambda path: {}, _wake_direct=lambda seat: [], _compact_owed=lambda seat: [], _live_jobs=lambda: []), \
             contextlib.redirect_stdout(BrokenOutput()):
         try:
             SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))
@@ -144,7 +145,7 @@ def test_owner_words_cannot_be_displaced_by_live_jobs():
     jobs = ["LIVE_UNIT_%03d " % n + "x" * 100 for n in range(100)]
     with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": CFG},
                         hard_stop_reason=lambda: None, _wake_words=lambda *args: ww,
-                        _read_json=lambda path: {}, _compact_owed=lambda seat: ["OWED 1"],
+                        _read_json=lambda path: {}, _wake_direct=lambda seat: [], _compact_owed=lambda seat: ["OWED 1"],
                         _live_jobs=lambda: jobs), contextlib.redirect_stdout(io.StringIO()) as out:
         SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))
     printed = out.getvalue()
@@ -162,7 +163,7 @@ def test_compact_goodbye_keeps_send_again():
     try:
         with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": CFG},
                             hard_stop_reason=lambda: None, _wake_words=lambda *args: ww,
-                            _compact_owed=lambda seat: ["OWED 1"], _live_jobs=lambda: []), \
+                            _wake_direct=lambda seat: [], _compact_owed=lambda seat: ["OWED 1"], _live_jobs=lambda: []), \
                 contextlib.redirect_stdout(io.StringIO()) as out:
             SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen="g1", again=False, full=False))
         check(LINE in out.getvalue() and len(out.getvalue().encode("utf-8")) <= 8192,

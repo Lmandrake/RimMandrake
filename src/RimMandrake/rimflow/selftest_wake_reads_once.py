@@ -66,6 +66,7 @@ def window(session):
     put(SR, "last_assistant_text", lambda *a, **k: LAST)
     put(SR, "hard_stop_reason", lambda: None)
     put(SR, "_compact_owed", lambda seat: [OWED])
+    put(SR, "_wake_direct", lambda seat: [])     # the open direct lines read the live ledger: selftest_open_direct_lines.py
     put(SR, "_live_jobs", lambda: ["LIVE_JOB_MARK"])
     put(handoff, "_seat_restart", lambda: SR)
     put(handoff, "seat", lambda: "BENCH")

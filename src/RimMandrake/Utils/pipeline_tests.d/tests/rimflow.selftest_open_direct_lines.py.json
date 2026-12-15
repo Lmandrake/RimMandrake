@@ -1,0 +1,7 @@
+{
+  "test": "src/RimMandrake/rimflow/selftest_open_direct_lines.py",
+  "seconds": 3,
+  "inputs": [
+    "design/specs/2026-12-14-list-open-direct-lines/boundary.md"
+  ]
+}

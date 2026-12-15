@@ -18,6 +18,11 @@ per-prompt notice, .claude/hooks/conductor_goodbye.py), `evidence_ok()` the disc
   … <k> more: rimflow queue CONDUCTOR --owed --all        at most 40 lines in all
 
 An item's age is from its `file`, never from a later event: nothing resets it. Closing its parent discharges nothing.
+
+The open direct lines the Conductor keeps (kind direct, marked mine) are a second list beside the owed items: the banner
+ends with their count and the oldest age, `direct_block` lists each with its age and whether a run is live on it, and
+`rimflow direct triage` works them down (RIMMANDRAKE_LIST_EVERY_OPEN_DIRECT_LINE_OF_THE_CONDUCTOR_AT; boundary
+design/specs/2026-12-14-list-open-direct-lines/boundary.md).
 """
 import os
 import re
@@ -263,7 +268,8 @@ def named_waits(world, seat="BENCH", now=None):
 def banner(world, seat="BENCH", now=None):
     """-> the view's first line: `OWED n (actionable a, waiting w), oldest <age> <ID>[ · k waits name you]`."""
     k = len(named_waits(world, seat, now))
-    return _banner(world, seat, now) + ("" if not k else " · 1 wait names you" if k == 1 else " · %d waits name you" % k)
+    return (_banner(world, seat, now) + ("" if not k else " · 1 wait names you" if k == 1 else " · %d waits name you" % k)
+            + direct_suffix(world, seat, now))
 
 
 def _banner(world, seat, now):
@@ -275,6 +281,127 @@ def _banner(world, seat, now):
     old = min(act + wait, key=lambda i: (i.created_at or "", i.id))
     return "OWED %d (actionable %d, waiting %d), oldest %s %s" % (n, len(act), len(wait), _age(old.created_at, now)[1],
                                                                   old.id)
+
+
+# ---- the open direct lines of the Conductor (RIMMANDRAKE_LIST_EVERY_OPEN_DIRECT_LINE_OF_THE_CONDUCTOR_AT) -------------
+# The Conductor parks an unfinished promise as a direct line marked mine: no lane starts it, and the owed view left it
+# out, so the next window never saw it (design/RimMandrake/rulings_audit_2026-12-14.md, mechanism 1: 7 of 10 checked lines
+# were named in no later wake). Boundary: design/specs/2026-12-14-list-open-direct-lines/boundary.md.
+DIRECT_FULL_AT = 30          # a view longer than this prints the oldest DIRECT_FULL_AT and the newest day, the rest to a file
+DIRECT_RECENT_S = 86400      # every line opened within this is printed whatever the count
+DIRECT_ROW_MAX = 150         # one row's width: the row's id is whole, the title is cut (the ledger holds the whole)
+DIRECT_HEAD = "OPEN DIRECT LINES"
+TRIAGE_CMD = "python3 src/RimMandrake/rimflow/cli.py direct triage"
+
+
+def open_direct(world, seat="BENCH"):
+    """-> [item]: the seat's open direct lines marked `mine`, oldest first. The seat's are those it filed and those the
+    Conductor filed `--for OWNER` under his words (the event then carries the OWNER seat). A line marked open or taken is a
+    worker's and is not listed. Pure."""
+    seats = {model.canonical(seat), "OWNER"}
+    return sorted((i for i in world.items.values()
+                   if getattr(i, "kind", None) == model.DIRECT_KIND and i.open and i.owner in seats
+                   and getattr(i, "direct", None) and i.direct[2] == "mine"),
+                  key=lambda i: (i.created_at or "", i.id))
+
+
+def direct_suffix(world, seat="BENCH", now=None):
+    """-> the banner's tail: ` · <n> open direct line(s), oldest <age>`, or "" when none are open."""
+    now = model.epoch_now() if now is None else now
+    lines = open_direct(world, seat)
+    if not lines:
+        return ""
+    return " · %d open direct line%s (mine), oldest %s" % (len(lines), "" if len(lines) == 1 else "s",
+                                                           _age(lines[0].created_at, now)[1])
+
+
+def read_live_runs(runner=None):
+    """-> ({item: [unit]}, None) for each run record that is launching or running with a unit that is not dead, or
+    (None, cause) when the records could not be read: never an empty dict for a folder that could not be looked in. A run on
+    another host reads live while its record says so (no ssh from a view). Reads every record of the folder, about 5 s."""
+    try:
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import detached_helper as DH
+        out = {}
+        for rec in DH.all_records(create=False):
+            if rec.get("status") not in ("launching", "running") or \
+                    (DH.unit_reading(rec, runner) if runner else DH.unit_reading(rec)) == "dead":
+                continue
+            out.setdefault(rec.get("item"), []).append(rec.get("unit"))
+        return out, None
+    except Exception as e:      # noqa: BLE001 - a record folder that cannot be read is could-not-look, never "no runs"
+        return None, "%s: %s" % (type(e).__name__, e)
+
+
+def direct_rows(world, seat="BENCH", now=None, runs=None):
+    """-> [(item, age text, run text)] oldest first. runs: (map, cause) from read_live_runs (None: not read: `run?`)."""
+    now = model.epoch_now() if now is None else now
+    live = runs[0] if runs else None
+    rows = []
+    for i in open_direct(world, seat):
+        units = (live or {}).get(i.id)
+        run = "run?" if live is None else ("RUN LIVE" if units else "no run")
+        rows.append((i, _age(i.created_at, now)[1], run, units))
+    return rows
+
+
+def direct_selected(rows, now=None):
+    """-> (printed rows, whole list is longer): the DIRECT_FULL_AT oldest and every line opened in the last day."""
+    now = model.epoch_now() if now is None else now
+    if len(rows) <= DIRECT_FULL_AT:
+        return rows, False
+    keep = set(range(DIRECT_FULL_AT))
+    for n, (i, _a, _r, _u) in enumerate(rows):
+        e = model.iso_epoch(i.created_at) if i.created_at else None
+        if e is not None and now - e <= DIRECT_RECENT_S:
+            keep.add(n)
+    return [r for n, r in enumerate(rows) if n in keep], True
+
+
+def direct_row_text(row):
+    i, age, run, units = row
+    title = " ".join((i.title or "").split())
+    head = "  %-5s %-8s %s  " % (age, run, i.id)
+    return head + title[:max(0, DIRECT_ROW_MAX - len(head))]
+
+
+def direct_block(world, seat="BENCH", now=None, runs=None, full_path=None):
+    """-> [line]: the open direct lines, oldest first, for a wake or the owed view. Empty when none are open (nothing to
+    say). More than DIRECT_FULL_AT: the oldest DIRECT_FULL_AT and every line of the last day, and the whole list goes to
+    `full_path` (a path the caller names; its write failing is said, never silent). Pure but for that file."""
+    now = model.epoch_now() if now is None else now
+    rows = direct_rows(world, seat, now, runs)
+    if not rows:
+        return []
+    shown, cut = direct_selected(rows, now)
+    nlive = sum(1 for r in rows if r[2] == "RUN LIVE")
+    state = ("run state: could not look (%s)" % runs[1]
+             if runs is not None and runs[0] is None else
+             "run state not read" if runs is None else "%d with a run live now, %d with none" % (nlive, len(rows) - nlive))
+    out = ["%s (%d), yours until you close each (`rimflow direct close <ID> <sha | evidence>`), oldest first; %s; %s"
+           % (DIRECT_HEAD, len(rows), state, "work them down: " + TRIAGE_CMD)]
+    out += [direct_row_text(r) for r in shown]
+    if cut:
+        where = ""
+        if full_path:
+            try:
+                os.makedirs(os.path.dirname(full_path), exist_ok=True)
+                with open(full_path, "w", encoding="utf-8") as f:
+                    f.write("\n".join([out[0]] + [direct_row_text(r) for r in rows]) + "\n")
+                where = ": the whole list is in %s" % full_path
+            except OSError as e:
+                where = ": the whole list could not be written (%s)" % type(e).__name__
+        out.append("  … %d more lines older than a day and past the oldest %d%s" % (len(rows) - len(shown), DIRECT_FULL_AT, where))
+    return out
+
+
+def direct_full_path(seat="BENCH"):
+    """-> where the whole list of a long view is written: a file of the dispatcher state folder."""
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    import doorbell
+    return os.path.join(doorbell.state_dir(), "open_direct_lines.%s.txt" % seat)
 
 
 def _blind(cause):

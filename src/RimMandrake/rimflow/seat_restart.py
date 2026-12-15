@@ -147,7 +147,18 @@ import install_wt_seat_profiles as _W  # noqa: E402
 FIRST_PROMPTS = list(PROMPTS.values()) + list(_W.WAKE_PROMPT.values()) + [_W.RESTART_WAKE_PROMPT]
 # The whole text of a first prompt, built from the templates so it cannot drift; a person quoting one among his own words
 # does not match. Claude Code stamps an argv prompt exactly as it stamps typing, so structure cannot tell them apart.
-RESTART_PROMPT_RE = re.compile("|".join(
+# The Windows Terminal profiles are installed from the template once, so a profile installed before the template changed
+# still carries the older text (MEASURED 2026-12-14: the installed BENCH profile lacks "Next, act on any Conductor log
+# lines it prints", and its first prompts of 12-13 10:04 AM and 12-14 10:16 AM read as his words). These texts stay matched
+# until the profiles are refreshed (`python3 src/RimMandrake/Utils/install_wt_seat_profiles.py`) and as long after as a
+# window launched from an old profile can run. Boundary: design/specs/2026-12-14-list-open-direct-lines/boundary.md.
+LEGACY_FIRST_PROMPTS = [
+    "wake. Fresh CONDUCTOR window from a fleet launch, boot or account switch: nobody typed this. Run python3 "
+    "src/RimMandrake/rimflow/seat_restart.py wake --seat CONDUCTOR once and read what it prints. If it shows a message "
+    "of the owner with no answer, answer that message first. If it shows none, write one line and end the turn. "
+    "Write no status report.",
+]
+RESTART_PROMPT_RE = re.compile("|".join(re.escape(x) for x in LEGACY_FIRST_PROMPTS) + "|" + "|".join(
     ".*?".join(re.escape(x) for x in re.split(r"\{(?:seat|why|gen)\}", t)) for t in FIRST_PROMPTS), re.S)
 TELL = ("[RimFlow context] This window is at {ctx} tokens, over the {soft} line (backstop_ctx_tokens). Reach a stopping "
         "point, write your handoff, commit by explicit path, then run `python3 src/RimMandrake/rimflow/seat_restart.py "
@@ -4078,7 +4089,39 @@ def cmd_words(args):
     return 0
 
 
+def cmd_release_words(args):
+    """`release-words <key>... --why "<line>"`: the keys leave the wake's no-home list (wake_words.release)."""
+    import wake_words as WW_
+    seat = (args.seat or doorbell.seat_name() or "BENCH").upper()
+    seat = SEAT_ALIAS.get(seat, seat)
+    try:
+        done, unknown = WW_.release(seat, [k.strip(":,.`\"' ") for k in args.keys], args.why)
+    except (OSError, WW_.Unmeasured) as e:
+        print("COULD NOT LOOK: the carry file of %s could not be read or written (%s: %s); nothing was released"
+              % (seat, type(e).__name__, e))
+        return 2
+    print("released %d message(s): %s" % (len(done), ", ".join(done) or "none"))
+    if unknown:
+        print("not in the list now (marked released all the same, so a later wake never prints them): %s" % ", ".join(unknown))
+    return 0
+
+
+# budget: danger=the wake's first reply waits on its size (a 56 KB brief took about seven minutes); evidence=measured at WAKE_BYTES' landing.
+# The open direct lines print outside this cap (_wake_direct): the cap cut them with the run ends and records (26 of 44
+# wakes overflowed), and a cut line is a promise lost. They are bounded by owed.DIRECT_FULL_AT and the last day's lines.
 WAKE_BYTES = 8192  # the 56 KB brief took about seven minutes before the window's first reply
+
+
+def _wake_direct(seat):
+    """-> the wake's lines of the seat's open direct lines marked mine (owed.direct_block): every one at each wake until
+    it is closed. A view that cannot be read says so; the wake goes on."""
+    try:
+        import owed
+        from rimflow import model
+        world = model.replay(model.read())
+        return owed.direct_block(world, seat, runs=owed.read_live_runs(), full_path=owed.direct_full_path(seat))
+    except Exception as e:  # noqa: BLE001 - said, never silent: a list that did not run must not read as no lines
+        return ["OPEN DIRECT LINES: COULD NOT LOOK (%s: %s): run `rimflow queue CONDUCTOR --owed`" % (type(e).__name__, e)]
 
 
 def _compact_owed(seat):
@@ -4223,6 +4266,8 @@ def _compact_conductor_wake(seat, cfg, rec, args):
         _advance_wake_log_cursor(log_cursor_meta)
     for row in _wake_records():                  # the judgment the old window wrote during its work (step 5)
         add(row, rest_reserve)
+    for line in _wake_direct(seat):             # outside the cap: see _wake_direct
+        print(line, flush=True)
     for line in summary:
         add(line, account_bytes)
     for row in _live_jobs():
@@ -4605,6 +4650,11 @@ def main(argv=None):
     ww = sub.add_parser("words", help="print his words since the previous wake, each mod now and his messages with no "
                                       "home (wake_words.py); writes no stamp")
     ww.add_argument("--seat")
+    rw = sub.add_parser("release-words", help="take typed messages out of the wake's no-home list (wake_words.py): each "
+                                              "stays there at every wake until it is recorded or released")
+    rw.add_argument("keys", nargs="+", help="the 8-hex key the wake prints beside each message")
+    rw.add_argument("--why", default="", help="one line: why the message needs no record")
+    rw.add_argument("--seat")
     i = sub.add_parser("intile", help="seat_loop.sh: relaunch here if a restart just killed this seat (exit 3: no)")
     i.add_argument("--seat")
     sub.add_parser("status")
@@ -4621,7 +4671,7 @@ def main(argv=None):
         import helper_checkpoint as HC
         return HC.main(argv[1:])
     args = ap.parse_args(argv)
-    return {"request": cmd_request, "wake": cmd_wake, "last-reply": cmd_last_reply, "words": cmd_words, "intile": cmd_intile, "status": cmd_status, "mode": cmd_mode,
+    return {"request": cmd_request, "wake": cmd_wake, "last-reply": cmd_last_reply, "words": cmd_words, "release-words": cmd_release_words, "intile": cmd_intile, "status": cmd_status, "mode": cmd_mode,
             "now-run": cmd_now_run}[args.cmd](args)
 
 

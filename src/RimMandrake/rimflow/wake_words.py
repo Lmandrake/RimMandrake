@@ -124,6 +124,93 @@ def home_of(words, said, echoes):
     return None, None
 
 
+# ---- a message has a home only when each of its orders is on the ledger -----------------------------------------------
+# MEASURED 2026-12-14 (design/RimMandrake/rulings_audit_2026-12-14.md, mechanism 2): home_of on the whole message called
+# 4 long messages recorded with 1% to 49% of their words on the ledger, so the unrecorded orders were never shown
+# again (the art grid of 12-10 7:28 PM, the 1500-script order of 12-12 9:41 AM). So each sentence that could be an order is
+# tested alone. A question is no order; a sentence under ORDER_WORDS words is a fragment; a courtesy is none. A message with no such sentence
+# keeps the whole-message rule. Boundary: design/specs/2026-12-14-list-open-direct-lines/boundary.md, promises 4 and 5.
+ORDER_WORDS = 4
+# A sentence that opens with thanks or a greeting is courtesy, not an order ("Thanks for the quick turn today."). Yes, no and
+# ok are not listed: "Yes, leave the new change in." is a ruling.
+COURTESY = ("thanks", "thank", "thx", "great", "nice", "perfect", "awesome", "cool", "wow", "hello", "hi", "hey", "sorry",
+            "lol", "haha")
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+|\n+")
+
+
+def order_sentences(text):
+    """-> [(sentence, its normalised words)] for each sentence of `text` that is not a question and has ORDER_WORDS
+    words or more. Pure."""
+    out = []
+    for s in _SENTENCE_END.split(str(text or "")):
+        s = s.strip()
+        w = norm(s)
+        if s and not s.endswith("?") and len(w) >= ORDER_WORDS and w[0] not in COURTESY:
+            out.append((s, w))
+    return out
+
+
+def unrecorded(text, words, said, echoes):
+    """-> the sentences of one typed message that are on no --owner-said event: [] when the message has a home. A message
+    with no order sentence is tested whole (home_of), and its whole text is the one unrecorded part when it fails.
+    said, echoes: as home_of. Pure."""
+    sents = order_sentences(text)
+    if not sents:
+        kind, _ = home_of(words, said, echoes)
+        return [] if kind == "QUOTED" or not words else [str(text).strip()]
+    return [s for s, w in sents if home_of(w, said, echoes)[0] != "QUOTED"]
+
+
+def message_key(ts, words):
+    """-> the 8-hex key of a typed message (its minute and its words): what `seat_restart.py release-words` takes."""
+    import hashlib
+    return hashlib.sha1(("%d|%s" % (int(ts or 0) // 60, " ".join(words))).encode("utf-8")).hexdigest()[:8]
+
+
+def carry_path(seat, root=None):
+    return os.path.join(SR.restart_dir(root), "wake_unhomed.%s.json" % seat)
+
+
+def read_carry(seat, root=None):
+    """-> {"rows": [row], "released": {key: {at, why}}}. A file that is absent is empty; one that cannot be parsed is
+    Unmeasured (never read as "nothing carried": the messages in it would vanish)."""
+    p = carry_path(seat, root)
+    if not os.path.exists(p):
+        return {"rows": [], "released": {}}
+    try:
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError) as e:
+        raise Unmeasured("the carry file %s cannot be read (%s)" % (p, type(e).__name__))
+    if not isinstance(d, dict):
+        raise Unmeasured("the carry file %s is not an object" % p)
+    return {"rows": [r for r in d.get("rows") or [] if isinstance(r, dict) and r.get("key")],
+            "released": d.get("released") if isinstance(d.get("released"), dict) else {}}
+
+
+def write_carry(seat, carry, root=None):
+    p = carry_path(seat, root)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    tmp = "%s.%d.tmp" % (p, os.getpid())
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(carry, f, indent=1)
+    os.replace(tmp, p)
+
+
+def release(seat, keys, why, root=None, now=None):
+    """Release typed messages from the wake's no-home list. -> (released keys, keys the carry does not hold)."""
+    import time
+    carry = read_carry(seat, root)
+    held = {r["key"] for r in carry["rows"]}
+    done, unknown = [], []
+    for k in keys:
+        carry["released"][k] = {"at": now if now is not None else time.time(), "why": why or "(no reason given)"}
+        (done if k in held else unknown).append(k)
+    carry["rows"] = [r for r in carry["rows"] if r["key"] not in carry["released"]]
+    write_carry(seat, carry, root)
+    return done, unknown
+
+
 # ---- the ledger: every shard read once ------------------------------------------------------------------------------
 
 class Ledger(object):
@@ -359,6 +446,7 @@ class Wake(object):
             self.ledger_err = "UNMEASURED: %s" % e
         except Exception as e:                      # noqa: BLE001 - FAILED, said by name
             self.ledger_err = "FAILED: %s: %s" % (type(e).__name__, e)
+        self._carry_next = None
         self.since, self.since_how = self._since()
         self.mods = self.mods_err = None
         try:
@@ -548,30 +636,63 @@ class Wake(object):
             return [head + " (%s): the ledger %s, so no message can be matched; his %d typed messages, word for "
                     "word:" % (self._since_text(), self.ledger_err, len(msgs))] + out + [
                         "- %s [window %s]: %s" % (pac(m["ts"]), m["window"], m["text"]) for m in msgs]
-        lo = self.since - MATCH_BEFORE_S
-        win = [e for e in self.ledger.events if e["_ts"] is None or e["_ts"] >= lo]
-        rows = []
+        carry_err = None
+        try:
+            carry = read_carry(self.seat, self.root)
+        except Unmeasured as e:
+            carry, carry_err = {"rows": [], "released": {}}, str(e)
+        released = carry["released"]
+        evs = [e for e in self.ledger.events]
+        rows, now_keys = [], set()
         for m in msgs:
-            t = (m["ts"] or self.since) - MATCH_BEFORE_S
-            said = [(e, norm(e["ownerSaid"])) for e in win if e.get("ownerSaid") and (e["_ts"] or 0) >= t]
-            echoes = [(e, norm(" ".join(str(e.get(k) or "") for k in ECHO_FIELDS))) for e in win
-                      if (e["_ts"] or 0) >= t]
-            kind, ev = home_of(m["words"], said, echoes)
-            if kind != "QUOTED":
-                rows.append((m, kind, ev))
-        out.insert(0, head + " (%s; read %d typed messages in %d window transcripts; a message has a home when an "
-                   "--owner-said event from 1 h before it onward holds its words: half of its 5-word runs, or a "
-                   "5+ word quote that lies inside it, or for a message under five words the same words within a "
-                   "typo): %s" % (self._since_text(), len(msgs), len(paths),
-                                  ("%d with no home, word for word" % len(rows)) if rows else "looked: none"))
-        for m, kind, ev in rows:
-            note = " (echoed, not as his words, in %s)" % (ev.get("id") or event_ref(ev)) if kind == "ECHOED" else ""
-            extra = " (+ %s)" % ", ".join(m["extra"]) if m["extra"] else ""
-            out.append("- %s [window %s]%s%s:\n%s" % (pac(m["ts"]), m["window"], extra, note, m["text"] or "(no text)"))
+            key = message_key(m["ts"] or self.since, m["words"])
+            now_keys.add(key)
+            if key in released:
+                continue
+            bad = self._unrecorded(m["text"], m["words"], m["ts"] or self.since, evs)
+            if bad:
+                rows.append({"key": key, "ts": m["ts"], "window": m["window"], "text": m["text"], "extra": m["extra"],
+                             "bad": bad, "first_seen": self.now, "carried": False})
+        for r in carry["rows"]:           # a message of an earlier wake: tested again against the whole ledger
+            if r["key"] in now_keys:
+                continue
+            bad = self._unrecorded(r.get("text") or "", norm(r.get("text") or ""), r.get("ts") or self.since, evs)
+            if bad:
+                rows.append(dict(r, bad=bad, carried=True))
+        rows.sort(key=lambda r: r.get("ts") or 0)
+        self._carry_next = None if carry_err else {
+            "rows": [{k: r.get(k) for k in ("key", "ts", "window", "text", "extra", "first_seen")} for r in rows],
+            "released": released}
+        ncar = sum(1 for r in rows if r["carried"])
+        out.insert(0, head + " (%s; read %d typed messages in %d window transcripts; a message has a home when every "
+                   "sentence of it that is not a question and has %d words or more is held by an --owner-said event from "
+                   "1 h before it onward (half of its 5-word runs, or the same words within a typo for a short one): %s"
+                   % (self._since_text(), len(msgs), len(paths), ORDER_WORDS,
+                      ("%d with no home, word for word%s)" % (len(rows), ", %d of them from earlier wakes" % ncar
+                                                              if ncar else "")) if rows else "looked: none)"))
+        if carry_err:
+            out.append("UNMEASURED: %s (no earlier message is carried until it is repaired)" % carry_err)
+        for r in rows:
+            note = " (printed again: not yet recorded since %s)" % pac(r.get("first_seen")) if r["carried"] else ""
+            extra = " (+ %s)" % ", ".join(r["extra"]) if r.get("extra") else ""
+            out.append("- %s [window %s] key %s%s%s:\n%s" % (pac(r["ts"]), r["window"], r["key"], extra, note,
+                                                            r["text"] or "(no text)"))
+            if len(order_sentences(r["text"])) > 1 or r["bad"] != [str(r["text"]).strip()]:
+                for s in r["bad"]:
+                    out.append('    NOT ON THE LEDGER: "%s"' % s)
         if rows:
             out.append("Record each that states an instruction or decision on its item with `rimflow note <item> "
-                       "--owner-said \"...\"`, or answer it.")
+                       "--owner-said \"...\"`, or answer it. A message stays in this list at every wake until it is "
+                       "recorded or released: `python3 src/RimMandrake/rimflow/seat_restart.py release-words <key> "
+                       "--why \"<one line: why it needs no record>\"`.")
         return out
+
+    def _unrecorded(self, text, words, ts, events):
+        t = ts - MATCH_BEFORE_S
+        said = [(e, norm(e["ownerSaid"])) for e in events if e.get("ownerSaid") and (e["_ts"] or 0) >= t]
+        echoes = [(e, norm(" ".join(str(e.get(k) or "") for k in ECHO_FIELDS))) for e in events
+                  if (e["_ts"] or 0) >= t]
+        return unrecorded(text, words, said, echoes)
 
     def stamp(self):
         """Write this wake's time, so the next wake reads from here. Only a wake run by a named window stamps: a
@@ -586,4 +707,6 @@ class Wake(object):
         SR._write_json(stamp_path(self.seat, self.root), {
             "seat": self.seat, "at": self.now, "since": since, "session": sid,
             "tx": SR.transcript_for(self.me, self.cfg)})
+        if getattr(self, "_carry_next", None) is not None:      # the no-home list carries to the next wake
+            write_carry(self.seat, self._carry_next, self.root)
         return True
