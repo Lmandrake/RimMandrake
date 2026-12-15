@@ -165,6 +165,20 @@ class UtilityRangeTests(unittest.TestCase):
             evidence = next(iter(result.values()))["evidence"]
             self.assertIn("planted fault", json.dumps(evidence))
 
+    def test_command_yard_routes_tree_cut_and_pit_dig_separately(self):
+        def read_yard(scene, _state, _mark):
+            for claim in ("clear_trees.left_pen", "clear_trees.back_in_pen",
+                          "clear_trees.wood_matches_colonist", "clear_trees.fells_every_tree",
+                          "dig_pit.stands_free", "dig_pit.flat_ground_goes_one_level"):
+                scene.claim(claim, True, "observed")
+            scene.claim("dig_pit.spoil", False, "missing spoil")
+
+        saved = {"name": "command_yard", "cast_nids": [], "state": {}}
+        with patch.dict(scenes.READERS, {"command_yard": read_yard}):
+            readings = scenes.read(SettingsSession(), saved)
+        self.assertEqual(readings["clear_trees"]["value"], "PASS")
+        self.assertEqual(readings["dig_pit"]["value"], "FAIL")
+
     def test_settings_read_uses_saved_state_and_localizes_all_off_error(self):
         session = SettingsSession(errors=True)
         saved = json.loads(json.dumps(scenes.stage(session, {"name": "settings_page"})))

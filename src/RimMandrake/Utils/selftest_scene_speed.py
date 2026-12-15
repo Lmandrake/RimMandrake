@@ -77,6 +77,20 @@ class Decide(unittest.TestCase):
 
 
 class Row(unittest.TestCase):
+    def test_one_unread_fast_visit_keeps_speed_one(self):
+        rs = runs("PASS", "PASS")
+        rs[-1]["claims"].clear()
+        row = SS.scene_row(rs, "key1")
+        self.assertEqual(row["verdict"], SS.UNDECIDED)
+        self.assertEqual(row["speed"], SS.SLOW)
+
+    def test_one_missing_claim_leaves_other_claims_decidable(self):
+        rs = runs("PASS", "PASS")
+        del rs[0]["claims"]["c1"]
+        decision = SS.decide(rs)
+        self.assertEqual(decision["claims"]["c1"]["verdict"], SS.UNDECIDED)
+        self.assertEqual(decision["claims"]["c2"]["verdict"], SS.AGREE)
+
     def test_seconds_saved_and_the_declared_speed(self):
         row = SS.scene_row(runs("PASS", "PASS"), "key1")
         self.assertEqual(row["verdict"], SS.AGREE)

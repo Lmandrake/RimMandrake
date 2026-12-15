@@ -68,9 +68,9 @@ def decide(runs, slow=SLOW, fast=FAST, min_runs=MIN_RUNS):
     claims = {}
     for claim in sorted(set(a) | set(b)):
         sa, sb = a.get(claim, []), b.get(claim, [])
-        if not sa or not sb:
+        if not sa or not sb or any(claim not in (r.get("claims") or {}) for r in runs if r.get("speed") in (slow, fast)):
             claims[claim] = dict(verdict=UNDECIDED, slow=sa, fast=sb,
-                                 why="read at only one speed (a run of the other speed did not read it)")
+                                 why="at least one run did not read this claim")
         elif len(sa) == 1 and sa == sb:
             claims[claim] = dict(verdict=AGREE, slow=sa, fast=sb, why="every run of both speeds read %s" % sa[0])
         elif not set(sa) & set(sb):
