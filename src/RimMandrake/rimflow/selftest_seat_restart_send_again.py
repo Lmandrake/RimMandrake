@@ -21,6 +21,8 @@ from unittest.mock import patch
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="selftest_send_again_")
 os.environ["RM_DISPATCHER_STATE"] = os.path.join(TMP, "state")
+os.environ["RM_SAID_REPO"] = TMP
+os.environ["RM_SAID_SPOOL"] = os.path.join(TMP, "spool.jsonl")
 os.environ["RM_SEAT_LOG_DIR"] = os.path.join(TMP, "seat_log")
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "Utils"))
@@ -69,10 +71,19 @@ def test_s1_line_on_real_wake():
         f.write(json.dumps(_u("1970-01-12T13:46:00Z", "LATE_MESSAGE_H1")) + "\n")
     rec = {"seat": "BENCH", "session_id": "sid-old", "killed_at": 1e6, "req_ts": 1e6, "gen": "g1",
            "tx_path": old, "tx_offset": off}
-    got = _wake(rec, os.path.join(TMP, "s1"))
+    SR.write_killed("BENCH", rec)
+    try:
+        with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": CFG},
+                            hard_stop_reason=lambda: None, _wake_words=lambda *args: None,
+                            _wake_direct=lambda seat: [], _compact_owed=lambda seat: [], _live_jobs=lambda: []), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen="g1", again=False, full=False))
+        got = out.getvalue()
+    finally:
+        os.unlink(SR.killed_path("BENCH"))
     check(LINE in got and "SAY FIRST" in got, "S1 a goodbye wake prints the B4 line (%r)" % got[:300])
     check(SR.SEND_IT_AGAIN == LINE, "S1 the constant is the B4 text word for word")
-    check(LINE in got and "LATE_MESSAGE_H1" in got and got.index(LINE) < got.index("LATE_MESSAGE_H1"),
+    check(0 <= got.find("SAY FIRST") < got.find(LINE) < got.find("LATE_MESSAGE_H1"),
           "S1 the line comes before his recovered messages")
 
 

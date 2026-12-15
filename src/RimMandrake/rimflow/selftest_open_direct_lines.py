@@ -271,6 +271,31 @@ def t_the_short_wake_prints_every_open_line_beside_cut_words():
         assert "OPEN DIRECT LINES" not in W.restart_wake(), "no open line: nothing printed"
 
 
+def t_full_wake_lists_a_line_until_closed():
+    import selftest_wake_reads_once as W
+    from unittest.mock import patch
+    from rimflow import cli, conductor_stops
+    item = line("FULL_WAKE_DIRECT")
+    w = world(item)
+
+    def queue_lines(repo):
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            cli.cmd_queue(NS(which="CONDUCTOR", owed=True, all=False), "BENCH")
+        return output.getvalue().splitlines()
+
+    W.fixture()
+    with W.window("W-full-direct"), patch.object(O, "wake_lines", queue_lines), \
+            patch.object(cli, "load", return_value=([], w)), patch.object(cli, "_owed", return_value=O), \
+            patch.multiple(conductor_stops, load=lambda: [], asks=lambda *args: []), \
+            patch.multiple(O, read_holds=lambda: ({}, None), known_mods=lambda *args: [],
+                           view=lambda *args, **kwargs: ["OWED"], read_live_runs=lambda: ({}, None)):
+        shown = W.restart_wake(full=True)
+        assert "OPEN DIRECT LINES (1)" in shown and item.id in shown, shown
+        item.open = False
+        closed = W.restart_wake(full=True)
+        assert "OPEN DIRECT LINES" not in closed and item.id not in closed, closed
+
+
 def main():
     failed = 0
     for t in (t_hook_line_counts_the_mine_lines, t_the_owed_view_lists_oldest_first_with_run_state,
@@ -282,7 +307,7 @@ def main():
          t_triage_never_closes_a_live_run_a_run_not_done_or_a_line_with_no_run,
          t_triage_dry_run_closes_nothing_and_a_failed_close_stays_open,
          t_run_facts_read_status_and_shas_from_the_result, t_the_installed_launch_prompt_is_not_his_message,
-         t_the_short_wake_prints_every_open_line_beside_cut_words):
+         t_the_short_wake_prints_every_open_line_beside_cut_words, t_full_wake_lists_a_line_until_closed):
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 t()

@@ -91,6 +91,28 @@ def t_a_message_with_no_home_prints_at_every_wake_until_recorded():
     assert WW.read_carry("BENCH", w4.root)["rows"] == [], "the recorded message left the carry"
 
 
+def t_carry_survives_missing_transcripts():
+    c = WT.clone("missing_tx")
+    old = WT.transcript(c, "old-missing", [WT.u(T0 + 100, LONG)])
+    first = WT.wake(c, old_tx=old, me={"sessionId": "first"}, now=T0 + 200)
+    assert LONG in homeless(first) and first.stamp()
+    answered(first)
+    os.unlink(old)
+    os.rmdir(os.path.dirname(old))
+
+    def check_later(session, when, cause, path=None):
+        wake = WT.wake(c, old_tx=path, me={"sessionId": session}, now=when)
+        shown = homeless(wake)
+        assert "UNMEASURED" in shown and cause in shown and LONG in shown, shown
+        assert wake.stamp()
+        answered(wake)
+
+    check_later("missing-directory", T0 + 90000, "cannot be listed")
+    os.makedirs(os.path.dirname(old))
+    check_later("empty-directory", T0 + 90001, "no transcript")
+    check_later("missing-file", T0 + 90002, old + ": unreadable", old)
+
+
 def t_a_released_message_leaves_the_list_and_stays_out():
     c = WT.clone("rel")
     old = WT.transcript(c, "old-rel", [WT.u(T0 + 100, LONG)])
@@ -141,7 +163,7 @@ def main():
     failed = 0
     for t in (t_one_recorded_sentence_does_not_hide_the_other_orders, t_a_question_and_a_fragment_need_no_record,
          t_a_message_with_no_home_prints_at_every_wake_until_recorded,
-         t_a_released_message_leaves_the_list_and_stays_out,
+         t_carry_survives_missing_transcripts, t_a_released_message_leaves_the_list_and_stays_out,
          t_a_carry_file_that_cannot_be_read_is_unmeasured_not_empty, t_the_release_command_writes_the_carry):
         try:
             t()

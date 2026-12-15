@@ -618,20 +618,23 @@ class Wake(object):
         head = "\n== HIS TYPED MESSAGES WITH NO HOME"
         if self.since is None:
             return [head + ": UNMEASURED: the time of the previous wake could not be read"]
+        # A failed transcript read still leaves earlier orders in the carry file.
+        transcript_error = None
         try:
             paths = window_transcripts(self.cfg, self.since, self.me.get("sessionId"),
                                        [self.old_tx or self.rec.get("tx_path")])
         except Unmeasured as e:
-            return [head + ": UNMEASURED: %s" % e]
-        if not paths:
-            return [head + " (%s): UNMEASURED: no transcript of a %s window was written since then, so none was "
-                    "read" % (self._since_text(), self.cfg.get("session_name"))]
+            paths = []
+            transcript_error = str(e)
+        if not paths and not transcript_error:
+            transcript_error = "no transcript of a %s window was written since then, so none was read" % (
+                self.cfg.get("session_name"))
         msgs, blind = typed_since(paths, self.since)
-        out = []
-        for b in blind:
-            out.append("UNMEASURED transcript: %s" % b)
-        if any(b.endswith(": unreadable") for b in blind) and len(blind) == len(paths):
-            return [head + " (%s): UNMEASURED: no window transcript could be read" % self._since_text()] + out
+        out = ["UNMEASURED transcript: %s" % b for b in blind]
+        if paths and len(blind) == len(paths) and all(b.endswith(": unreadable") for b in blind):
+            transcript_error = "no window transcript could be read"
+        if transcript_error:
+            out.insert(0, "UNMEASURED: %s" % transcript_error)
         if self.ledger is None:
             return [head + " (%s): the ledger %s, so no message can be matched; his %d typed messages, word for "
                     "word:" % (self._since_text(), self.ledger_err, len(msgs))] + out + [
@@ -664,14 +667,16 @@ class Wake(object):
             "rows": [{k: r.get(k) for k in ("key", "ts", "window", "text", "extra", "first_seen")} for r in rows],
             "released": released}
         ncar = sum(1 for r in rows if r["carried"])
+        if carry_err:
+            out.append("UNMEASURED: %s (no earlier message is carried until it is repaired)" % carry_err)
+        if transcript_error and not rows:
+            return [head + " (%s): %s" % (self._since_text(), out[0])] + out[1:]
         out.insert(0, head + " (%s; read %d typed messages in %d window transcripts; a message has a home when every "
                    "sentence of it that is not a question and has %d words or more is held by an --owner-said event from "
                    "1 h before it onward (half of its 5-word runs, or the same words within a typo for a short one): %s"
                    % (self._since_text(), len(msgs), len(paths), ORDER_WORDS,
                       ("%d with no home, word for word%s)" % (len(rows), ", %d of them from earlier wakes" % ncar
                                                               if ncar else "")) if rows else "looked: none)"))
-        if carry_err:
-            out.append("UNMEASURED: %s (no earlier message is carried until it is repaired)" % carry_err)
         for r in rows:
             note = " (printed again: not yet recorded since %s)" % pac(r.get("first_seen")) if r["carried"] else ""
             extra = " (+ %s)" % ", ".join(r["extra"]) if r.get("extra") else ""

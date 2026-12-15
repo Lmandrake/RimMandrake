@@ -44,7 +44,8 @@ def t_record_takes_the_clock_time():
     line = json.loads(open(p).read().splitlines()[0])
     check(line["t"] == 1796436000.0 and line["at"].endswith(" PST"),
           "record: the time is the command's clock, in Pacific (%s)" % line.get("at"))
-    check(line["decision"] == "restart now" and line["not_read"] == "the Ignition log" and line["next"] == "read it",
+    check(line["decision"] == "restart now" and line["reason"] == "quiet moment"
+          and line["not_read"] == "the Ignition log" and line["next"] == "read it",
           "record: all four parts are kept (%s)" % rec)
 
 
@@ -152,6 +153,7 @@ def t_compact_wake_carries_the_newest_records():
     def wake():
         with patch.multiple(SR, _schedule=lambda: {}, config=lambda _: {"BENCH": cfg},
                             hard_stop_reason=lambda: None, _wake_words=lambda *args: ww, _wake_door=lambda *a: None,
+                            _wake_said_lines=lambda: [],
                             _read_json=lambda path: {}, _wake_direct=lambda seat: [], _compact_owed=lambda seat: ["OWED 1"],
                             _live_jobs=lambda: ["UNIT_ONE"]), contextlib.redirect_stdout(io.StringIO()) as out:
             SR.cmd_wake(SimpleNamespace(seat="BENCH", lines=40, gen=None, again=False, full=False))
