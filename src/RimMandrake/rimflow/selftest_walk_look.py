@@ -1552,6 +1552,9 @@ def t_flowworks_run_five_judge_errors_reach_their_stations():
     plan = WL.plan([dict(s, n=s["number"]) for s in stations], 250, 250)
     looks = {s["n"]: WL.prompt(dict(s, part=1, parts=1, crops=[], overview_room=None), "/judge_room")
              .split("\nLOOK: ", 1)[1].split("\nTEST NOW: ", 1)[0].lower() for s in plan["stations"]}
+    check("flowworks_station_one_compares_water_away_from_warm_soil",
+          re.search(r"warm (?:brown )?soil[^.]*compare [^.]*water[^.]*away from (?:the )?soil", looks[1]) is not None,
+          "station 1 must direct the judge to compare water away from the warm soil")
     check("flowworks_run_five_judge_errors_reach_their_stations",
           re.search(r"same depth[^.]*one colour", looks[1]) is not None and "contrast" in looks[1]
           and "battery" in looks[93] and "copper end caps" in looks[93] and "battery" in looks[94]
