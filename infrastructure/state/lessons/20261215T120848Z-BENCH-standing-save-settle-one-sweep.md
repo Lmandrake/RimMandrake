@@ -1,0 +1,3 @@
+A check that loads a standing saved map must advance past the mod's periodic sweep before it reads a cache the sweep fills: GSS RM_MapComponent_Aerial fills its shock-floor/fallen-wire/liquid caches only on a grid change or its 250-tick sweep, so SF1_live_floor_sparks read 0 of 4 live cells 2 ticks after loading GSS_STAND_shock_floor (2026-12-15) while the same scene built read 4. A built scene gets the grid change at once and hides this. GSS standing.begin settles 251 ticks; any mod's standing-save loader needs its own sweep length.
+item: RIMMANDRAKE_REPAIR_SHORTEN_AND_CHECK_EVERY_LIVE_TEST_OF_5
+home: skills/live-debugging-proof-harness/SKILL.md
