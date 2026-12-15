@@ -15045,3 +15045,12 @@ Outcome: CLEAN
 - what: Preflight check of loop commands on Archmagi (WSL shell, `RIMFLOW_SEAT=OUTSIDE_REVIEWER`, `SYNCED df873a9a0 -> b0156fbf8`). `./sync` (RC=0), Kind 1 open `READ_FIX` ticket list (RC=0, 0 open), `fresh_reader.brief_block` verified RC=0 on `RIMMANDRAKE_READ_FIX_0028CE88BF_WITH_FRESH_EYES` (2650 bytes), step 4 `fresh_reader.py holds HEAD src/RimMandrake/rimflow/fresh_reader.py` (RC=0, FLAGGED on older bytes), `code_review_status.py check src/RimMandrake/rimflow/fresh_reader.py` (RC=0, CLEAN across 5 pages), `./publish --help` (RC=0), Kind 2 open new-machinery review list (RC=0, 0 open), Kind 3 `gemini_scan_census.py --list` (RC=1, `RESULT: 1 left of 2742 matched`: `design/specs/2026-11-25-family-clean/boundary.md`), Kind 4 `rulings.csv` (336 BARE rows / 335 unique `file:line`, 0 missing across 39 digest files), and Kind 5 def audit (136 mods with `About/About.xml` under `src/`, 0 missing across 137 audit files). Proceeding to Kind 3 unread pipeline files.
 - landed: main (this log entry)
 - machine: Archmagi (WSL shell; all preflight commands ran cleanly, nothing failed)
+
+
+
+## SCAN_UNREAD_PIPELINE family-clean (1 file)   Tue Dec 15 01:23:46 PST 2026
+- files: design/specs/2026-11-25-family-clean/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-11-25-family-clean/boundary.md` whole beside `family_clean.py` and `selftest_family_clean.py`. Verified all cited paths and systemd units on disk. `boundary_check.py` covers 20 of 20 promises. `style_door.py` reads `RESULT: GREEN`. `code_review_status.py check` reads `CLEAN` on `family_clean.py`. `selftest_family_clean.py` passed `OK (20/20)`. All 20 promises, including `failed_removal_retried_next_run` and `citation_search_scales_to_names`, match code and tests. No broken promise, test gap, or false claim found. Marked clean at `5ff057fdfd` (`RESULT: 0 left of 2742 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
