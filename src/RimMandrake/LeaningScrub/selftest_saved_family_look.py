@@ -23,7 +23,7 @@ STAGED=dict(maps=dict(a=dict(mapId=1,tile=11,size=[250,250],biome='FixtureBiome'
 class Native:
     """Exact setup/read/capture replies; it simulates no mod decision."""
     def __init__(self,folder):
-        self.folder=folder;self.current=1;self.tick=42;self.paused=False;self.calls=[];self.counter=0;self.setting=True
+        self.folder=folder;self.current=1;self.tick=42;self.paused=False;self.calls=[];self.counter=0;self.setting=True;self.providers=[]
         self.capture_colors = {1: (80, 20, 30), 2: (160, 20, 30)}
         self.rows={1:[dict(id='OriginalA1',def_='FixtureA',x=15,z=16,stackCount=1,hitPoints=100,spawned=True,rot=0)],2:[dict(id='OriginalB1',def_='FixtureB',x=51,z=62,stackCount=1,hitPoints=100,spawned=True,rot=0)]}  # the companion omits a null field (Steve1 2026-12-13)
         for rows in self.rows.values():
@@ -71,7 +71,7 @@ def harness(frame=None,gate='OPEN'):
         document=dict(scenes={'fixture_scene':copy.deepcopy(frame or FRAME)})
         def look(repo,mod,kind,commit,model,runner,**kw):
             native.judges+=1;options=kw['look_options'];live=options['bridge']
-            assert kw['provider'] in ('codex','gemini') and kind=='live_game' and live.bridge.session is session
+            native.providers.append(kw['provider']);assert kind=='live_game' and live.bridge.session is session
             evidence=F.J.gather_live_evidence(options['scene_contract'],live,native.build[0]);native.looked=dict(evidence=evidence,options=options)
             # A synthetic REFUSE in a temporary fixture ledger tests transport
             # and official ledger linkage. It never claims a mod has passed.
@@ -140,6 +140,8 @@ class Family(unittest.TestCase):
             with self.assertRaises(F.LookFault):guard.handoff('schema reload',lambda:actions.append('loaded'))
             self.assertEqual(actions,[])
             result=guard.seal();self.assertEqual(result['observed']['verdict'],'REFUSE');self.assertFalse(result['bar_acceptance'])
+            # the judge's provider is the router's: a pin to a model with no weighted_v2 price let no look run (LeaningScrub walk, 2026-12-15)
+            self.assertEqual(h.native.providers,[None])
             self.assertTrue(F.J.valid_seal(result['observed']));self.assertTrue(Path(result['verdict_path']).is_file())
             self.assertEqual(guard.handoff('schema reload',lambda:actions.append('loaded') or 17),17)
             self.assertEqual(actions,['loaded']);self.assertEqual(h.native.judges,1)
@@ -272,7 +274,6 @@ class Family(unittest.TestCase):
             for raw in ({'verdict':'PASS'},{'native':{'outcome':'PASS'}},{'events':[{'diagnosis':'it works'}]},{'native':{'result':'PASS proof helper'}},{'native':{'tick':999}}):
                 with self.assertRaises(F.LookFault):guard.capture('before',raw)
             guard.capture('before',{'native':{}})
-            with self.assertRaises(F.LookFault):guard.seal(provider='claude')
             self.assertEqual(h.native.judges,0)
             with patch.object(F.J,'look',return_value=dict(verdict='PASS',sealed=True)):
                 with self.assertRaises(F.LookFault):guard.seal()

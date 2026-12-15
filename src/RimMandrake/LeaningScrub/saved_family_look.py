@@ -297,8 +297,8 @@ class FamilyLook:
             self.live.states[state]=record;self.current=state;self.sealed=None
             return copy.deepcopy(record)
         finally:self.live.contract=old;self.live.folder=str(self.folder)
-    def seal(self,model=None,runner=subprocess.run,provider='codex'):
-        need(provider in ('codex','gemini'),'fresh judge provider must use an authorized non-Claude route')
+    def seal(self,model=None,runner=subprocess.run,provider=None):
+        # provider None: the judge router chooses (judge_beside.look_route); a fixed non-Claude pin of a closed Codex run let no look run
         self.epoch();need(self.current is not None,'capture the actual current original state before look')
         missing=set(self.binding['states'])-set(self.live.states);need(not missing,'required temporal original states missing: '+','.join(sorted(missing)))
         self.live.state=self.current;current=self.live.states[self.current]

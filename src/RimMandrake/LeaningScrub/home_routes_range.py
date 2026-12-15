@@ -41,6 +41,9 @@ class Port(ReloadPort):
         return dict(tick_from=result.tick_from,tick=result.tick,rows=rows,trace=result.trace,flight_preflight=flight)
 
 
+SWITCHES=[('RimMandrake.EnvironmentalHazards.RM_RouteSettings','enabled'),('RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings','bodySizeBarrierEnabled'),('RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings','contactVenomEnabled'),('RimMandrake.LeaningScrub.RM_LeaningScrubSettings','modEnabled'),('RimMandrake.LeaningScrub.RM_LeaningScrubSettings','venomvinePassabilityEnabled')]
+
+
 def _ids(value):
     rows=value if isinstance(value,list) else [value]
     P.require(rows and all(getattr(r,'id',None) and getattr(r,'state','ok')=='ok' for r in rows),'stage omitted actual original fixture identity')
@@ -115,9 +118,6 @@ def stage(session,bay):
         P.require(len(value)==1 and value[0].get('state')=='ok','loaded thicket contact property unread: '+field)
         actual=value[0]['v']
         P.require(str(actual).lower()=='true' if field=='avoidRoutine' else 0<=float(actual)<=1,'loaded thicket is not a mature routine hazard')
-    for type_,field in [('RimMandrake.EnvironmentalHazards.RM_RouteSettings','enabled'),('RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings','bodySizeBarrierEnabled'),('RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings','contactVenomEnabled'),('RimMandrake.LeaningScrub.RM_LeaningScrubSettings','modEnabled'),('RimMandrake.LeaningScrub.RM_LeaningScrubSettings','venomvinePassabilityEnabled')]:
-        switch=P.checked(port,'jawa/mod_settings_field',typeName=type_,action='get',field=field)
-        P.require(str(switch.get('value')).lower()=='true','route fixture requires enabled '+field)
     for field in ('contactVenomScratchMultiplier','hazardDamageMultiplier'):
         scalar=P.checked(port,'jawa/mod_settings_field',typeName='RimMandrake.EnvironmentalHazards.RM_EnvironmentalHazardsSettings',action='get',field=field)
         P.require(float(scalar.get('value',0))>0,'actual armed-contact multiplier must be positive')
@@ -129,7 +129,13 @@ def stage(session,bay):
 
 def read(session,staged):
     m=staged['manifest'];journey=P.Journey(Port(session,m['rect']),m)
-    try:result=journey.run()
+    try:
+        # the range holds contactVenomEnabled off while it stages (range.json hold_settings) and lifts the hold before
+        # the reads: the switches are read here, under the settings the scene reads with, not at staging
+        for type_,field in SWITCHES:
+            switch=P.checked(journey.p,'jawa/mod_settings_field',typeName=type_,action='get',field=field)
+            P.require(str(switch.get('value')).lower()=='true','route reading requires enabled '+field)
+        result=journey.run()
     except (P.Unmeasured,P.Failed) as exc:
         result=dict(outcome='UNMEASURED' if isinstance(exc,P.Unmeasured) else 'FAIL',worst=None,limit=0,
             cases=sum(len(r.get('frames',[])) for r in journey.record),why=str(exc),branches=journey.record)

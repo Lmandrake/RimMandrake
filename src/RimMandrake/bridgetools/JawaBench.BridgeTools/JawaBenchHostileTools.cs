@@ -140,6 +140,18 @@ namespace JawaBench.BridgeTools
                             map.lordManager.RemoveLord(lord);
                             lordsRemoved++;
                         }
+                // A dormant threat structure that map generation placed (an insect hive cave on a generated map, Steve3
+                // 2026-12-15: Hive and GlowPod of Insect on a home_routes expedition map) is a hidden hostile too.
+                var structuresRemoved = new List<object>();
+                if (hiddenOnly && !dryRun)
+                    foreach (var b in map.listerBuildings.allBuildingsNonColonist.ToList())
+                    {
+                        bool turret, spawner, asleep, causer;
+                        if (b == null || b.Destroyed || !JawaBenchVitals.IsThreatStructure(b, player, out turret, out spawner, out asleep, out causer)) continue;
+                        if (!asleep && !b.Position.Fogged(map)) continue;
+                        structuresRemoved.Add(new { id = b.ThingID, def = b.def?.defName, x = b.Position.x, z = b.Position.z });
+                        b.Destroy(DestroyMode.Vanish);
+                    }
                 int hostilesLeft = dryRun ? candidates.Count : (hiddenOnly ? HiddenHostiles(out survivors) : SpawnedHostiles(out survivors)).Count;
                 return new
                 {
@@ -152,6 +164,7 @@ namespace JawaBench.BridgeTools
                     survivorsNonHostile = survivors,
                     hostilesLeft,
                     lordsRemoved,
+                    structuresRemoved,
                 };
             }, cancellationToken).ConfigureAwait(false);
         }

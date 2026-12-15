@@ -224,6 +224,24 @@ class RangeTests(unittest.TestCase):
         self.assertNotEqual(reading['state'], 'PASS')
         self.assertNotEqual(R.null_reading({}, {})['state'], 'PASS')
 
+    def test_dormant_threat_structures_are_cleared_with_the_hidden_hostiles(self):
+        """Steve3, 2026-12-15: a home_routes expedition map generated an insect hive cave (Hive, GlowPod of Insect,
+        dormant); the read was refused SITE. clear_hidden asks the hidden clear on a map with a dormant threat
+        structure, and refuses a save while one stands."""
+        import range_live as RL
+        from types import SimpleNamespace
+        census=[[dict(id=5,hostiles=[],threats=[dict(id='Hive1',dormant=True,spawner=True)])],[dict(id=5,hostiles=[],threats=[])]]
+        calls=[]
+        def call(tool,**a):
+            calls.append((tool,a))
+            if tool=='jawa/site_census':return dict(success=True,maps=census.pop(0) if census else [])
+            return dict(success=True,killedPawns=[],structuresRemoved=[dict(id='Hive1')])
+        out=RL.LibraryDriver.clear_hidden(SimpleNamespace(call=call))
+        self.assertIn(('jawa/kill_hostiles',dict(mapId=5,hiddenOnly=True)),calls)
+        self.assertIn('Hive1',out)
+        census[:]=[[dict(id=5,hostiles=[],threats=[dict(id='Hive1',dormant=True)])]]*2
+        with self.assertRaises(Exception):RL.LibraryDriver.clear_hidden(SimpleNamespace(call=call))
+
     def test_hidden_hostiles_are_cleared_before_the_range_save(self):
         """Steve3, 2026-12-15 03:19: every read of LeaningScrub's first standing range was refused SITE: map generation
         had sealed fleshbeast lords and casket soldiers on the green room and three auxiliary maps. A range clears them on

@@ -216,9 +216,20 @@ class Protocol(unittest.TestCase):
         self.assertEqual(fake.stages,1)
         self.assertNotIn('jawa/ordered_job',[t for t,a in fake.calls])
         self.assertNotIn('jawa/static_call',[t for t,a in fake.calls])
-        for kind in ('short_map','missing_stack','failed_storage','disabled_gate','wrong_loaded_threshold','unarmed_loaded_thicket'):
+        for kind in ('short_map','missing_stack','failed_storage','wrong_loaded_threshold','unarmed_loaded_thicket'):
             with self.subTest(kind=kind),self.assertRaises(self.P.Unmeasured):
                 R.stage(StageSession(kind),dict(name='home_routes_expedition',rect=[50,50,*R.SIZE]))
+
+    def test_switches_are_read_when_the_scene_reads_not_under_the_range_hold(self):
+        # The range holds contactVenomEnabled off while it stages (range.json hold_settings) and lifts the hold before the
+        # reads; a staging check refused every diagnostic home_routes run (LeaningScrub walk, Steve3, 2026-12-15).
+        import home_routes_range as R
+        held=StageSession('disabled_gate')
+        staged=R.stage(held,dict(name='home_routes_expedition',rect=[50,50,*R.SIZE]))
+        self.assertNotIn('jawa/mod_settings_field',[t for t,a in held.calls if a.get('action')=='get' and a.get('field')=='contactVenomEnabled'])
+        out=R.read(StageSession('disabled_gate'),staged)
+        self.assertTrue(out and all(v['value']=='UNMEASURED' for v in out.values()),out)
+        self.assertIn('requires enabled',next(iter(out.values()))['evidence']['why'])
 
     def test_stage_gives_a_hauling_disabled_actor_a_neutral_backstory(self):
         import home_routes_range as R
@@ -295,7 +306,7 @@ class StageSession:
         elif tool=='jawa/read_paths':
             value=(False if self.fault=='unarmed_loaded_thicket' else True) if args.get('path','').endswith('avoidRoutine') else .5 if args.get('path','').endswith('minGrowth') else 99 if self.fault=='wrong_loaded_threshold' else 1.5
             reply['values']=[dict(state='ok',v=value)]
-        elif tool=='jawa/mod_settings_field':reply['value']=False if self.fault=='disabled_gate' else 1 if args['field'].endswith('Multiplier') else True
+        elif tool=='jawa/mod_settings_field':reply['value']=1 if args['field'].endswith('Multiplier') else False if self.fault=='disabled_gate' else True
         return reply
 
 
