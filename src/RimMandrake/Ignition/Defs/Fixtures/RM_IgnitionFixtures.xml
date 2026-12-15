@@ -866,12 +866,12 @@
   <ThingDef ParentName="RM_IgnitionFixtureBase">
     <defName>RM_IgnitionFixture_VanillaBomb</defName>
     <label>Ignition fixture: VanillaBomb</label>
-    <description>Dev-only test fixture. on placement sets off one vanilla Bomb explosion (GenExplosion.DoExplosion) of radius 3.9 and damage 12 at its cell: every mod that hears Explosion.StartExplosion hears it</description>
+    <description>Dev-only test fixture. on placement sets off one vanilla Bomb explosion (GenExplosion.DoExplosion) of radius 3.9 and damage 6 at its cell: every mod that hears Explosion.StartExplosion hears it</description>
     <comps>
       <li Class="RimMandrake.Ignition.CompProperties_IgnitionFixture">
         <kind>VanillaBomb</kind>
         <radius>3.9</radius>
-        <amount>12</amount>
+        <amount>6</amount>
       </li>
     </comps>
   </ThingDef>

@@ -489,6 +489,20 @@ class ReadingRegressions(unittest.TestCase):
                              "blind_on_open.t1.outkind.BlindSmoke": 0.0})
         self.assertEqual(verdict(dead), "FAIL")
 
+    def test_each_effect_once_bomb_cannot_kill_its_colonist_in_one_hit(self):
+        """Ignition range, ArchSmall 2026-12-15 (scene_speed compare, Ultrafast run 1 of dn_each_effect_once): the colonist
+        was dead when its hediffs were read ("gone (dead)"), so one_pawn_soot read UNMEASURED in 1 of 10 runs. The fixture
+        bomb's damage 12 exceeds a vanilla brain's 10 hit points (Data/Core/Defs/Bodies/BodyParts_General.xml, read on
+        Archmagi 2026-12-15), the only vital part one such hit can destroy (Heart 15, Neck 25, Head 25). Ignition's blast
+        soot follows the blast's reach, never its damage, so a hit under 10 keeps every reading."""
+        import xml.etree.ElementTree as ET
+        brain_hp = 10
+        root = ET.parse(os.path.join(HERE, "Defs", "Fixtures", "RM_IgnitionFixtures.xml")).getroot()
+        amount = next(float(td.find(".//amount").text) for td in root.iter("ThingDef")
+                      if td.findtext("defName") == "RM_IgnitionFixture_VanillaBomb")
+        self.assertLess(amount, brain_hp)
+        self.assertGreater(amount, 0)
+
     def test_embers_hearth_pictures_read_whether_the_campfire_stands(self):
         """Ignition range, ArchSmall 2026-12-15 (rehearse5): the calm and the gale hearth pictures showed no campfire on the
         hearth cell (8,56), while campfires drew in the shelter pictures of the same run and the hearth rows passed. The

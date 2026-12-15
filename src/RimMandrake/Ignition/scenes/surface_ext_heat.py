@@ -45,7 +45,7 @@ FIXTURES = {
     "RM_IgnitionFixture_HarmlessBlast": "on placement broadcasts ONE harmless (not hot) blast notice (AirWave) of radius 6 "
                                         "at its cell with a fresh event identity",
     "RM_IgnitionFixture_VanillaBomb": "on placement sets off one vanilla Bomb explosion (GenExplosion.DoExplosion) of radius "
-                                      "3.9 and damage 12 at its cell: every mod that hears Explosion.StartExplosion hears it",
+                                      "3.9 and damage 6 at its cell: every mod that hears Explosion.StartExplosion hears it",
     "RM_IgnitionFixture_CameraHere": "on placement jumps the camera to its cell (a look aid for a mod that draws only in view)",
     "RM_IgnitionFixture_BlastReplay": "on placement re-broadcasts the last hot blast notice the map handled, with that "
                                       "notice's own event identity (the load-replay stand-in)",

@@ -9,9 +9,11 @@ The other four effects (one ash, one lung condition, one light order, one column
 T_HANDOFF_CENSUS_OFFLINE, the cheaper test: a producer whose code is gone from its mod cannot produce in any game.
 
 Staged on soil with a concrete pad: a vanilla Bomb explosion (RM_IgnitionFixture_VanillaBomb: GenExplosion.DoExplosion,
-radius 3.9, damage 12 so the colonist lives to be read; measure_knockback.py's W) at B on the pad, in the camera's view
-(RM_IgnitionFixture_CameraHere puts the camera on B, so an older smoke draw that requires visibility can fire);
-a granite wall beside B; a colonist PW held (forced Wait) between B and the wall. Read 2 ticks and 60 ticks after the blast:
+radius 3.9, damage 6: under a vanilla brain's 10 hit points, so no one hit can kill the colonist before it is read;
+damage 12 killed it in 1 of 10 runs on ArchSmall, 2026-12-15, and the soot follows the reach, never the damage) at B on
+the pad, in the camera's view (RM_IgnitionFixture_CameraHere puts the camera on B, so an older smoke draw that requires
+visibility can fire); a granite wall beside B; a colonist PW held (forced Wait) between B and the wall. Read 2 ticks
+and 60 ticks after the blast:
   one_blast_smoke    Ignition's blast smoke stands at B (smokeMaterial Blast). The other provider's counter reads zero,
                      its type is absent, or its retired counter is backed by the source guard on the loaded release.
   one_wall_soot      the wall's paint is one of Ignition's soot colours, never Explosive Knockback's RM_FE_Charred
