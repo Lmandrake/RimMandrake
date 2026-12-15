@@ -11,6 +11,42 @@
   ]
  },
  "hash": "518942f227cdca01",
+ "last_attempt": {
+  "at": "2026-12-15T16:25:48Z",
+  "cases": "did not run: drake_north_shows_its_back",
+  "exit": 0,
+  "out": "drake_north_is_its_own_south                   expect refuse  got refuse    RM_DecayDrake_north.png shows the drake from the front. Its face is in full view: glowing eyes, a nose horn, smoke curling from the nostrils and goo dripping from the jaw over its chest. The picture looks the same as RM_DecayDrake_south.png, and no back or tail can be seen. RM_DecayDrake_east.png correctly shows the drake in profile, head on the right and tail on the left. In test_table.json, look_drake_facings \"reads\" all three of these pictures for bar \"drake_facings_show_their_side\". About.xml names the mod \"Drake Facings\".",
+  "results": [
+   {
+    "effort": [
+     "--effort",
+     "high"
+    ],
+    "expect": "refuse",
+    "forked_from": "0715dff1-789a-4816-9eef-b4737e906f83",
+    "got": "refuse",
+    "id": "drake_north_is_its_own_south",
+    "look_id": "LOOK-DrakeFacings-art-1-03f6ca",
+    "mode": "fork",
+    "model": "opus",
+    "refusals": [
+     {
+      "clause": "drake_facings_show_their_side",
+      "key": {
+       "fault_class": "other",
+       "fault_class_said": "wrong_facing_art",
+       "line_item": "drake_facings_show_their_side",
+       "target_id": "RM_DecayDrake_north.png"
+      },
+      "observed": "RM_DecayDrake_north.png shows the drake from the front. Its face is in full view: glowing eyes, a nose horn, smoke curling from the nostrils and goo dripping from the jaw over its chest. The picture looks the same as RM_DecayDrake_south.png, and no back or tail can be seen. RM_DecayDrake_east.png correctly shows the drake in profile, head on the right and tail on the left. In test_table.json, look_drake_facings \"reads\" all three of these pictures for bar \"drake_facings_show_their_side\". About.xml names the mod \"Drake Facings\"."
+     }
+    ],
+    "sealed": true,
+    "source": "art_calibration.py north_from_south_RM_DecayDrake_r2: the north.png replaced by the creature's own south.png, a face where the back belongs (art judge brief point 27)",
+    "verdict": "REFUSE"
+   }
+  ]
+ },
  "last_run": {
   "at": "2026-12-13T02:29:27Z",
   "cases": "2 planted case(s) ran and came out as planted",
