@@ -73,9 +73,17 @@ def a_run(staged_found=True, mod_fail=False, quiet=True):
     ])
     with open(LOG, "a") as f:
         f.write("Exception in RM_Thing.Tick: boom\n  at Verse.X()\nordinary line\n")
-    things = [{"def": "RM_ShockFloor", "position": {"x": 5, "y": 0, "z": 6}}] if staged_found else []
-    ST.check_staged(lambda tool, **a: {"success": True, "things": things},
-                    [{"name": "floor", "def": "RM_ShockFloor", "cell": [5, 6]}])
+    queries = []
+
+    def list_things(tool, **params):
+        queries.append((tool, params.get("rect")))
+        return {"success": True, "things": [
+            {"def": "RM_ShockFloor", "position": {"x": 5 if staged_found else 6, "y": 0, "z": 6}},
+            {"def": "RM_ShockFloor", "position": {"x": 7, "y": 0, "z": 9}}]}
+
+    ST.check_staged(list_things, [{"name": "floor", "def": "RM_ShockFloor", "cell": [5, 6]},
+                                  {"name": "other", "def": "RM_ShockFloor", "cell": [7, 9]}])
+    assert queries == [("jawa/list_things", "5,6,3,4")], queries
     if mod_fail:
         ST.fault("SF1_live_floor_sparks: live 0 of 4", "MOD", reading={"live": 0, "total": 4})
     CLOCK[0] = 1012.0
@@ -87,7 +95,9 @@ def a_run(staged_found=True, mod_fail=False, quiet=True):
 def t_each_call_lands_in_its_step():
     rec = a_run()
     s = rec["steps"]
-    assert s["load"]["calls"] == 1 and abs(s["load"]["wall_s"] - 4.0) < 1e-6, s["load"]
+    for step, seconds in {"load": 4.0, "stage": 0.4, "wait": 2.2, "read": 0.3, "capture": 0.5}.items():
+        assert abs(s[step]["wall_s"] - seconds) < 1e-6, (step, s[step])
+    assert s["load"]["calls"] == 1, s["load"]
     assert s["stage"]["calls"] == 1, s["stage"]
     assert s["wait"]["calls"] == 3 and s["wait"]["ticks"] == 250, s["wait"]
     assert s["capture"]["calls"] == 1, s["capture"]
@@ -113,13 +123,16 @@ def t_reads_carry_their_pause_state():
 def t_a_failed_call_is_printed_at_once_and_recorded():
     CLOCK[0] = 2000.0
     ST.begin("sc_fail", port=PORT)
-    err = io.StringIO()
-    with contextlib.redirect_stderr(err):
-        feed([("jawa/thing_read", {}, True, 2000.0, 2060.0, None, TimeoutError("timed out after 60 s"))])
-        first = err.getvalue()
-        feed([("jawa/spawn_thing", {}, False, 2060.0, 2060.1, {"success": False, "message": "cell blocked"}, None),
-              ("jawa/x", {}, True, 2060.1, 2060.2, None, ConnectionResetError("reset"))])
-    assert "CALL TIMEOUT jawa/thing_read" in first, first      # printed before the next call was fed
+    failures = [
+        (("jawa/thing_read", {}, True, 2000.0, 2060.0, None, TimeoutError("timed out after 60 s")), "timeout", "timed out after 60 s"),
+        (("jawa/spawn_thing", {}, False, 2060.0, 2060.1, {"success": False, "message": "cell blocked"}, None), "refused", "cell blocked"),
+        (("jawa/x", {}, True, 2060.1, 2060.2, None, ConnectionResetError("reset")), "error", "reset"),
+    ]
+    for call, outcome, reason in failures:
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            feed([call])
+        lines = err.getvalue().splitlines()
+        assert len(lines) == 1 and "CALL %s %s" % (outcome.upper(), call[0]) in lines[0] and reason in lines[0], lines
     CLOCK[0] = 2061.0
     with contextlib.redirect_stderr(io.StringIO()):
         rec = json.load(open(ST.end()))
@@ -167,7 +180,7 @@ def t_a_missing_staged_thing_is_a_staging_fault():
     with contextlib.redirect_stderr(err):
         rec = a_run(staged_found=False)
     assert "FAULT sc_test | STAGING" in err.getvalue(), err.getvalue()
-    assert rec["staged"][0]["found"] is False
+    assert [(r["name"], r["found"]) for r in rec["staged"]] == [("floor", False), ("other", True)], rec["staged"]
     assert rec["reading"]["state"] == ST.TEST_FAULT and rec["reading"]["kind"] == "staging", rec["reading"]
     assert rec["reading"]["facts"][0]["key"] == "staged_missing:floor"
 
@@ -187,7 +200,9 @@ def t_the_reading_tells_staging_from_mod():
     assert mod["reading"]["state"] == ST.NO_TEST_FAULT, mod["reading"]
     assert mod["log_errors"]["count"] == 1 and "RM_Thing.Tick" in mod["log_errors"]["first"][0], mod["log_errors"]
     assert blind["reading"]["state"] == ST.CANNOT_TELL and any(u.startswith("site:") for u in blind["reading"]["unread"])
-    assert log_blind["reading"]["state"] == ST.CANNOT_TELL and any(u.startswith("log:") for u in log_blind["reading"]["unread"]), log_blind["reading"]
+    reading = log_blind["reading"]
+    assert reading["state"] == ST.CANNOT_TELL, reading
+    assert any(u.startswith("log:") and "Player.log" in u for u in reading["unread"]), reading
     assert mod["first_fault"]["class"] == "MOD"
 
 
@@ -257,13 +272,20 @@ def t_the_player_log_is_searched_once_per_process():
 
 def t_the_store_is_bounded():
     old = ST.KEEP_RECORDS
+    assert old == 400, old
     ST.KEEP_RECORDS = 3
     try:
+        paths = []
         with contextlib.redirect_stderr(io.StringIO()):
-            for _ in range(5):
-                a_run()
-        folder = os.path.join(os.environ["RM_SCENE_TELEMETRY_DIR"], "port_%d" % PORT)
-        assert len([n for n in os.listdir(folder) if n.endswith(".json")]) == 3
+            for start in range(6000, 6005):
+                CLOCK[0] = start
+                ST.begin("sc_retention", port=PORT)
+                feed([("jawa/list_things", {}, True, start, start + 0.1, {"success": True}, None)])
+                CLOCK[0] = start + 0.1
+                paths.append(ST.end())
+        folder = os.path.dirname(paths[-1])
+        kept = {os.path.join(folder, n) for n in os.listdir(folder) if n.endswith(".json")}
+        assert kept == set(paths[-3:]), kept
     finally:
         ST.KEEP_RECORDS = old
 
@@ -296,7 +318,13 @@ def _sibling(rel, name):
     import subprocess
     r = subprocess.run([sys.executable, os.path.join(REPO, rel), "--only", name], capture_output=True, text=True,
                        timeout=SIBLING_S)
-    assert r.returncode == 0 and ("ok   " + name in r.stdout or "  ok" in r.stdout), (r.returncode, r.stdout[-1500:], r.stderr[-800:])  # cut-ok: a failing test's tail; run the file for the whole
+    lines = r.stdout.splitlines()
+    if rel.endswith("/selftest_suite_independent_rows.py"):
+        # The suite prints the selected name, then one indented result per check.
+        passed = any(line == name and following.startswith("  ok   ") for line, following in zip(lines, lines[1:]))
+    else:
+        passed = "ok   " + name in lines
+    assert r.returncode == 0 and passed, (r.returncode, r.stdout[-1500:], r.stderr[-800:])  # cut-ok: a failing test's tail; run the file for the whole
 
 
 def t_each_range_fault_prints_as_it_happens():
