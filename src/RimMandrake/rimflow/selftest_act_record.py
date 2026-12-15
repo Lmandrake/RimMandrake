@@ -53,6 +53,8 @@ def t_a_planted_empty_or_contradictory_scheduled_check_record_reads_fault():
         "a record with no fields": ("done\n\nACT RECORD\n", GOOD_LOG),
         "a record with no line in the log": (GOOD_C, "2026-12-15T16:05:00Z — another writer only\n"),
         "an empty log since the launch": (GOOD_C, ""),
+        "only a longer unit names the entries": (GOOD_C, GOOD_LOG.replace(UNIT, UNIT + "1")),
+        "the logged item extends the claimed id": (GOOD_C, GOOD_LOG.replace("PAGE_WRITER", "PAGE_WRITER_RETRY")),
         "a record that counts 3 NEEDS CONDUCTOR lines against 1": (GOOD_C.replace("needs_conductor: 1",
                                                                                    "needs_conductor: 3"), GOOD_LOG),
         "a started id that no log line of the run names": (GOOD_C.replace("started: RIMMANDRAKE_FIX_THE_DIGEST_PAGE_WRITER",
@@ -107,6 +109,8 @@ def t_a_planted_empty_or_contradictory_alarm_record_reads_fault():
         "FIXED with no sha": GOOD_A.replace("decided: FILED", "decided: FIXED"),
         "NOT WORTH THE TOUCH that started an item": GOOD_A.replace("decided: FILED", "decided: NOT WORTH THE TOUCH"),
         "a coined decision": GOOD_A.replace("decided: FILED", "decided: HANDLED"),
+        "a nonnumeric worse suffix": GOOD_A.replace("@worse2", "@worsebogus"),
+        "a worse marker inside a key": GOOD_A.replace("@worse2", "@worse2.extra"),
         "an empty read": GOOD_A.replace("read: the meter", "read:"),
     }
     for what, text in plants.items():

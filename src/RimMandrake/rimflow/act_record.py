@@ -123,8 +123,8 @@ def _ids(value):
 
 def run_lines(log_text, names):
     """-> the lines of `log_text` (the log appended since the run launched) that name one of `names` (its units)."""
-    names = [n for n in names if n]
-    return [ln for ln in str(log_text or "").splitlines() if any(n in ln for n in names)]
+    units = [re.compile(r"(?<![\w-])" + re.escape(n) + r"(?![\w-])") for n in names if n]
+    return [ln for ln in str(log_text or "").splitlines() if any(unit.search(ln) for unit in units)]
 
 
 def check_conductor(text, log_text, names):
@@ -172,14 +172,14 @@ def check_conductor(text, log_text, names):
         faults.append("the record says %d NEEDS CONDUCTOR line(s), the log holds %d naming this run" % (
             n_claimed, n_log))
     joined = "\n".join(mine)
-    absent = [i for i in started if ITEM_RX.match(i) and i not in joined]
+    absent = [i for i in started if ITEM_RX.match(i) and not re.search(r"\b" + re.escape(i) + r"\b", joined)]
     if absent:
         faults.append("`started` names %s, which no log line of this run names" % ", ".join(absent))
     return faults
 
 
 def _strip_worse(key):
-    return str(key).split(WORSE_SEP)[0].strip().strip("`")
+    return re.sub(re.escape(WORSE_SEP) + r"[0-9]+$", "", str(key).strip().strip("`"))
 
 
 def check_alarms(text, keys):
