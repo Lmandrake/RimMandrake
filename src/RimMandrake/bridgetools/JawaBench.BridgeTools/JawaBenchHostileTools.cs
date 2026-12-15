@@ -46,7 +46,14 @@ namespace JawaBench.BridgeTools
                 if (map == null) return Fail(merr ?? "No map.");
                 Faction player = Faction.OfPlayer;
                 var targets = new List<Pawn>();
-                foreach (Pawn p in map.mapPawns.AllPawnsSpawned.ToList())
+                // the spawned members of a hostile lord too: an ancient danger room's sleeping mechs stood on their lord and
+                // out of the map's pawn list (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED, Steve1 2026-12-14)
+                var candidates = map.mapPawns.AllPawnsSpawned.ToList();
+                foreach (var l in map.lordManager?.lords ?? new List<Verse.AI.Group.Lord>())
+                    if (l?.faction != null && player != null && l.faction.HostileTo(player))
+                        foreach (var m in l.ownedPawns ?? new List<Pawn>())
+                            if (m != null && m.Spawned && !candidates.Contains(m)) candidates.Add(m);
+                foreach (Pawn p in candidates)
                 {
                     if (p == null || p.Dead || p.Faction == player) continue;
                     if (!GenHostility.HostileTo(p, player)) continue;

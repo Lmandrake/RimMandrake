@@ -43,9 +43,13 @@ reading is now taken; what a judge sees; and what is not proven on a real game. 
     knockback_runner.py:144-190]
   - The script printed `PASS` for each scene, for example `SIT calibration PASS p 238,12->241,12`, from the mod's own
     `RM_KnockbackProof.Verdict`. Then it wrote a keeper save.
-  - The detectors that would have seen the cluster: `jawa/quiet_site action=read` lists every spawned pawn with
-    `HostileTo(player)` on its map, asleep or fogged (`JawaBenchCalm.HostilePawns`). `jawa/list_pawns faction=hostile`
-    does the same.
+  - **Had a detector been asked, the old detectors would have answered "none".** [measured on Steve1, 12-14 about 7 PM,
+    the save loaded with the game's current 37-mod list, which lacks 8 of the save's 27 mods] With the save loaded,
+    `jawa/quiet_site action=read` answered `hostiles: CALM, none` and `jawa/list_pawns faction=hostile` answered 0
+    pawns. The three mechs stood spawned on map 0 at their cells, members of the lord, `HostileTo(player)` true, and
+    yet absent from the map's pawn list that both tools walk (`map.mapPawns.AllPawnsSpawned`). The lord itself
+    (`map.lordManager`) still held them. Whether the save's full mod list registers them in the pawn list is
+    `unknown`. The new census reads each hostile lord's own members, so it names all three.
 - **Did it spoil a reading?** No reading in the run names the lord, and the mechs did not wake while the run held the game.
   The 35 saves are marked pending, with the reason `interferer`, in `design/concepts/ExplosiveKnockback/version/range_saves.json`.
   Whether a scene's verdict moved because of them is `unknown`. The saves are spoiled for the user's sitting: a walk that
@@ -209,8 +213,7 @@ read as QUIET; judge_beside's reading skipped; walk_look's check skipped): each 
 ### 3.4 Offline simulation: yes, and why
 
 Yes. The decider is a pure function of readings, and the hook runs in the real `RimBridge.call` with only the socket
-faked, so every planted interferer is tested offline. What offline cannot show is that the C# census reads a real
-map's dormant and fogged pawns correctly: that is the live proof of §5.
+faked, so every planted interferer is tested offline. The C# census cannot be tested offline. Its live proof is §5.
 
 ## 4. What judges and debuggers see
 
@@ -228,16 +231,38 @@ map's dormant and fogged pawns correctly: that is the live proof of §5.
   journal judged (exit 0 quiet, 1 breach, 2 unread). A scene run's reading is `site.json` in its run folder; a live
   row's is its `site` field. `src/RimMandrake/rimflow/roles/builder.md` §The live pass says so in one line.
 
-## 5. What is not proven on a real game
+## 5. The live proof, and what it does not prove
 
-- **The companion tool is not deployed.** `jawa/site_census` builds (`bridgetools/build.py --gm`, rc 0) and is in the
-  schema snapshot, but no game runs it yet. Until it runs, the client reads the current map through the fallback, and a
-  game with more than one map reads UNREAD: its rows become COULD NOT LOOK and its looks cannot start. Deploy it to
-  each game while that game is stopped: `python3 src/RimMandrake/bridgetools/build.py --gm --apply --instance <Game>`.
-- **No live proof has run.** Every game (Steve1, Steve2, Steve3) was held by a staging run during this line, and the
-  brief forbids taking one. The proof owed: load `SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw`
-  on a free game with the companion deployed, run `jawa/site_census`, and see the dormant `Mech_Cyclops2803` at
-  162,187 on map 0 with `dormant` and `fogged` true and its `LordJob_SleepThenAssaultColony` lord; then load
-  `RM_Range_Ignition` and see the fleshbeast lord on map 0 while map 1 is current.
-- **The journal's home on SteveDesktop** is the same `rmpaths` data root that its python.exe writes and its WSL reads;
-  that the two name one folder there is not yet read on a live run.
+### 5.1 The live proof on Steve1 (12-14, 6:53-7:10 PM)
+
+Steve1 was free after the EK staging run ended. The proof ran under `game_lock.py run Steve1` from a clone of
+origin/main on SteveDesktop: it deployed the companion with `build.py --gm --apply --instance Steve1` (the game was
+stopped), launched the game, loaded two saves through the WSL relay, and took the census.
+Script: `/mnt/d/RimTest/data/scratch/quiet_enf/live_proof.py`; output: `live_proof3.out` beside it (third run). [measured]
+
+- **The EK save** (`SITTING_ExplosiveKnockback_1_pawn_flight_and_obstacles__mortar_throw`, tick 302): BREACH. The
+  census names `RM_CathedralRoach2801` at 163,180, `RM_LivingBolt2802` at 167,189 and `Mech_Cyclops2803` at 162,187,
+  each dormant, fogged and on the `LordJob_SleepThenAssaultColony` lord, and the storyteller ON.
+  `site_watch.gate("PASS", ...)` reads SITE.
+- **`RM_Range_Ignition`** (tick 18000, map 1 current): BREACH on map 0, which the old census never read:
+  `Fingerspike4431` at 24,230 and `Bulbfreak4432` at 24,222 on the `LordJob_FleshbeastAssault` lord, and six
+  `AncientSoldier` sleepers held in the caskets at 17-20, 224-228. Conditions `RM_SheenExposureLock` and
+  `RM_MoldyEnvironment` read as breaches too.
+- **The old detectors on the same loaded games:** `quiet_site read` and `list_pawns faction=hostile` read none on both.
+- **The journal:** the client's hook took one reading after each `load_game_ready`, on the Windows side. WSL read it
+  back from `/mnt/d/RimTest/data/scratch/site_watch/port_5174.jsonl`: the same folder on both sides.
+- **Two census faults the proof found and fixed:**
+  - The pawn list misses lord-held pawns, so the census now reads each hostile lord's members.
+  - The census missed pawns held in containers (the caskets' sleepers), so it now walks `mapPawns.AllPawns` with
+    `held`, and it also counts pawns of a hostile faction or lord whose `HostileTo` is false.
+
+### 5.2 What is not proven
+
+- **The other games run the old companion.** Only Steve1 has `jawa/site_census`. Until a game has it, the client
+  reads that game's current map through the fallback, and a game with more than one map reads UNREAD: its rows become
+  COULD NOT LOOK, and its looks cannot start. Deploy the companion to each game while it is stopped:
+  `python3 src/RimMandrake/bridgetools/build.py --gm --apply --instance <Game>`.
+- **The EK save loaded with 8 of its 27 mods missing** (Steve1's list). Whether the save's own list puts the mechs in
+  the map's pawn list is `unknown`; the census reads them through the lord either way.
+- **No scene.py session, live row or judge look has run end to end on a real game with the census.** Those parts are
+  proven offline only (§3.3).

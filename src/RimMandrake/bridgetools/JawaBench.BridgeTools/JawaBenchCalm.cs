@@ -184,8 +184,21 @@ namespace JawaBench.BridgeTools
                                                 KeepDefs.Contains(p.def?.defName ?? "") || KeepDefs.Contains(p.kindDef?.defName ?? "");
 
         // ------------------------------------------------------------------ things on the map
-        private static List<Pawn> HostilePawns(Map map) => map.mapPawns.AllPawnsSpawned
-            .Where(p => !p.Dead && Faction.OfPlayer != null && p.HostileTo(Faction.OfPlayer) && !p.IsPrisonerOfColony && !KeptPawn(p)).ToList();
+        private static List<Pawn> HostilePawns(Map map)
+        {
+            var player = Faction.OfPlayer;
+            var o = map.mapPawns.AllPawnsSpawned
+                .Where(p => !p.Dead && player != null && p.HostileTo(player) && !p.IsPrisonerOfColony && !KeptPawn(p)).ToList();
+            if (player == null) return o;
+            // the members of a hostile lord: an ancient danger room's sleeping mechs stood spawned on their lord and out of
+            // the map's pawn list, so this read answered "none" on them (RIMMANDRAKE_FIND_HOW_A_DORMANT_MECHANOID_CLUSTER_PASSED,
+            // live proof on Steve1 2026-12-14)
+            foreach (var l in map.lordManager?.lords ?? new List<Verse.AI.Group.Lord>())
+                if (l?.faction != null && l.faction.HostileTo(player))
+                    foreach (var m in l.ownedPawns ?? new List<Pawn>())
+                        if (m != null && m.Spawned && !m.Dead && !KeptPawn(m) && !o.Contains(m)) o.Add(m);
+            return o;
+        }
         private static List<Pawn> PredatorPawns(Map map) => map.mapPawns.AllPawnsSpawned
             .Where(p => !p.Dead && p.Faction == null && p.RaceProps != null && p.RaceProps.Animal && p.RaceProps.predator && !KeptPawn(p)).ToList();
         private static List<Pawn> ArrivedPawns(Map map)
