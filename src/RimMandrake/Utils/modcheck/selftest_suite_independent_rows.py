@@ -5,7 +5,9 @@ design.md rule 4, "Spoiled is not failed").
 No socket, no game.   python3 src/RimMandrake/Utils/modcheck/selftest_suite_independent_rows.py
 """
 import os
+import subprocess
 import sys
+import tempfile
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _UTILS = os.path.dirname(_HERE)
@@ -79,6 +81,41 @@ def t_an_independent_row_stays_unmeasured_after_a_harness_fault():
               rows["second_indep"].verdict == UNMEASURED and "jawa/read_second" not in sent, rows["second_indep"].as_dict())
 
 
+def t_independent_harness_fault_spoils_later_rows():
+    class DriverHeldError(Exception):
+        pass
+
+    def chain(t):
+        with t.component("A"):
+            raise AssertionError("claim failed")
+        with t.component("B", independent=True):
+            raise DriverHeldError("driver busy")
+        with t.component("C", independent=True):
+            t.bridge_call("jawa/read_third")
+
+    rows, sent = run(chain)
+    check("B's driver fault spoils C", rows["A"].verdict == FAIL and rows["B"].verdict == UNMEASURED
+          and rows["C"].verdict == UNMEASURED and rows["C"].spoiled_by == "B" and not sent, rows["C"].as_dict())
+
+
+def t_census_counts_only_later_independent_rows():
+    with tempfile.TemporaryDirectory() as root:
+        folder = os.path.join(root, "src", "RimMandrake", "Sample")
+        os.makedirs(folder)
+        cases = [(", independent=True", ""), ("", ", independent=False"),
+                 ("", ", independent=True"), ("", ", independent=flag")]
+        with open(os.path.join(folder, "validation.py"), "w", encoding="utf-8") as f:
+            for i, (first, second) in enumerate(cases):
+                f.write(f'@suite.chain("c{i}")\ndef c{i}(t):\n'
+                        f'    with t.component("A"{first}): pass\n'
+                        f'    with t.component("B"{second}): pass\n')
+        output = subprocess.check_output([sys.executable, os.path.join(_HERE, "first_fault_census.py"), root],
+                                         text=True)
+    check("two chains stop and one is unknown", "with 2+ rows: 4" in output
+          and "stop at the first FAIL (no independent row): 2" in output
+          and "unknown: 1" in output and "left UNMEASURED by a first-row FAIL): 2" in output, output)
+
+
 def t_without_the_flag_nothing_changes():
     def chain(t):
         with t.component("a"):
@@ -107,6 +144,8 @@ def main(argv=None):
     only = argv[argv.index("--only") + 1] if "--only" in argv else None    # one test, for the page's tests file
     tests = (t_an_independent_row_is_scored_after_a_failed_row,
              t_an_independent_row_stays_unmeasured_after_a_harness_fault,
+             t_independent_harness_fault_spoils_later_rows,
+             t_census_counts_only_later_independent_rows,
              t_without_the_flag_nothing_changes,
              t_the_declaration_probe_takes_the_flag)
     for fn in tests:

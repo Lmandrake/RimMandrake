@@ -146,7 +146,7 @@ def _reply(out):
     return out if isinstance(out, dict) else {}
 
 
-def _tick_pause(tool, params, d):
+def _tick_pause(tool, params, d, outcome):
     """-> (tick or None, ticks advanced or None, paused or None, speed or None) that one reply and its call say."""
     st = d.get("state") if isinstance(d.get("state"), dict) else {}
     tick = None
@@ -157,14 +157,13 @@ def _tick_pause(tool, params, d):
     adv = None
     if type(d.get("tickFrom")) is int and type(d.get("tickTo")) is int:
         adv = d["tickTo"] - d["tickFrom"]
-    elif tool in ("rimworld/step_game_ticks", "jawa/step_game_ticks") and d.get("success") is not False:
-        n = (params or {}).get("ticks")
-        adv = n if type(n) is int else None
     paused = None
     for v in (d.get("paused"), st.get("paused")):
         if isinstance(v, bool):
             paused = v
             break
+    if outcome != "ok":
+        return tick, adv, paused, None
     speed = None
     if tool == "rimworld/pause_game":
         paused = True if paused is None else paused
@@ -209,9 +208,7 @@ class Run(object):
         elif isinstance(d, dict) and d.get("success") is False:
             said = d.get("message") or d.get("error") or d.get("refused") or d.get("why")
             outcome, why = "refused", str(said) if said else json.dumps(d, default=str)[:300]  # cut-ok: a reply with no reason field: its shape is the reading; bridge_calls.jsonl keeps the call
-        tick, adv, paused, speed = _tick_pause(tool, params, d if isinstance(d, dict) else {})
-        if outcome != "ok" and tool not in CLOCK_TOOLS:
-            adv = None
+        tick, adv, paused, speed = _tick_pause(tool, params, d if isinstance(d, dict) else {}, outcome)
         self.calls.append([t0, t1, tool, kind_of(tool, read_only), outcome, tick, adv, paused, speed, why])
         if speed is not None:
             self.speeds.append([round(t0 - self.started, 3), speed])

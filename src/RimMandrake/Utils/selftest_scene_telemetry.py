@@ -128,6 +128,26 @@ def t_a_failed_call_is_printed_at_once_and_recorded():
     assert rec["reading"]["state"] == ST.TEST_FAULT and "timing" in rec["reading"]["kind"], rec["reading"]
 
 
+def t_failed_clock_controls_do_not_invent_measurements():
+    CLOCK[0] = 2100.0
+    with contextlib.redirect_stderr(io.StringIO()):
+        ST.begin("sc_clock", port=PORT)
+        feed([
+            ("rimbridge/get_bridge_status", {}, True, 2100, 2101, {"paused": False}, None),
+            ("rimworld/pause_game", {}, False, 2101, 2102, None, TimeoutError()),
+            ("jawa/list_things", {}, True, 2103, 2104, {"things": []}, None),
+            ("rimworld/step_game_ticks", {"ticks": 600}, False, 2104, 2105, None, TimeoutError()),
+            ("jawa/set_game_speed", {"speed": "Paused"}, False, 2105, 2106, {"success": False}, None),
+        ])
+        CLOCK[0] = 2107.0
+        with open(ST.end()) as f:
+            rec = json.load(f)
+    wait = rec["steps"]["wait"]
+    assert (rec["reads_by_pause"]["running"], rec["paused_polling_s"], rec["speeds"],
+            wait["ticks"], wait["ticks_unread"]) == (1, 0, [], 0, 1), (rec["reads_by_pause"], rec["speeds"], wait)
+    assert rec["calls_failed_total"] == 3
+
+
 def t_a_fault_is_printed_at_once_with_its_reason():
     CLOCK[0] = 3000.0
     ST.begin("sc_f", port=PORT)
@@ -326,6 +346,7 @@ def main(argv=None):
              t_paused_polling_time_is_measured,
              t_reads_carry_their_pause_state,
              t_a_failed_call_is_printed_at_once_and_recorded,
+             t_failed_clock_controls_do_not_invent_measurements,
              t_a_fault_is_printed_at_once_with_its_reason,
              t_a_missing_staged_thing_is_a_staging_fault,
              t_the_reading_tells_staging_from_mod,

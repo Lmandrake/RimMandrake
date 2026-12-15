@@ -1083,7 +1083,7 @@ class _ComponentCtx(object):
                     ctx.upstream_reason, ctx.latch_kind, ctx.latched_by = reason, kind, by
                 elif self.component.verdict != FAIL:
                     ctx.latch_kind = "unknown"         # the independent row met a harness fault: nothing more runs
-                    ctx.latched_by = ctx.latched_by or by
+                    ctx.latched_by = self.component.name
                 else:
                     ctx.upstream_reason, ctx.latch_kind, ctx.latched_by = reason, kind, by
 
