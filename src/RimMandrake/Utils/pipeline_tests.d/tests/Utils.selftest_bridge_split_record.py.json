@@ -1,0 +1,9 @@
+{
+  "test": "src/RimMandrake/Utils/selftest_bridge_split_record.py",
+  "seconds": 1,
+  "inputs": [
+    "src/RimMandrake/Utils/rimbridge_client.py",
+    "src/RimMandrake/Utils/selftest_bridge_split_record.py"
+  ],
+  "_why": "the bridge split record's promises (design/specs/2026-12-14-bridge-split-record/boundary.md)"
+}

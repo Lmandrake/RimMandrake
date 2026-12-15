@@ -1,8 +1,7 @@
 # BOUNDARY: the bridge split record, Design Version 0.1.0
 
-Code: `write_split_row`, `_split_cats` and `_split_at_exit` in `src/RimMandrake/Utils/rimbridge_client.py`. Tests: the
-case `split_record` of `src/RimMandrake/Utils/selftest_shared_advance.py`; each promise below is one check of the same
-name. Line `RIMMANDRAKE_MEASURE_WHERE_LIVE_TEST_TIME_GOES_AND_CUT_THE`.
+Code: `write_split_row`, `_split_cats` and `_split_at_exit` in `src/RimMandrake/Utils/rimbridge_client.py`. Tests:
+`src/RimMandrake/Utils/selftest_bridge_split_record.py`; each promise below is one test `t_<name>` that its main() runs. Line `RIMMANDRAKE_MEASURE_WHERE_LIVE_TEST_TIME_GOES_AND_CUT_THE`.
 
 ## Why
 

@@ -117,7 +117,7 @@ closes this). The tokens per bucket: `unknown` (wall time only). Codex and Gemin
 bridge client process now appends one row of its split (load, clock advance, reads, other, outside, the costliest
 tools, the script and its arguments, the game and the run unit) to `<data root>/scratch/bridge_split.jsonl` at its exit,
 bounded by one rotation at 20 MB. `call_split.py` reads that file. Seconds saved per visit: 0 (it is an instrument); it
-turns the 25% `unknown` of this page into a measurement from today on. Tested offline (6 checks, 4 planted faults each
+turns the 25% `unknown` of this page into a measurement from today on. Tested offline (`selftest_bridge_split_record.py`: 6 tests, red on the old client, 6 planted faults each
 caught) and on Archmagi's `python.exe` (a row written to `D:\ClaudeWork\rimmandrake\scratch\bridge_split.jsonl`, then
 removed).
 

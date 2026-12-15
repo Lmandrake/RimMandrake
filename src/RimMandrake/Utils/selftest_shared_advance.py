@@ -135,68 +135,6 @@ def split_warnings():
     del RB._LONG_STEPS[:]
 
 
-def split_record():
-    """design/specs/2026-12-14-bridge-split-record/boundary.md: each promise below is one check of the same name."""
-    import json
-    import tempfile
-    d = tempfile.mkdtemp(prefix="split_record_")
-    log = os.path.join(d, "bridge_split.jsonl")
-    old = os.environ.get("RIMBRIDGE_SPLIT_LOG")
-    os.environ["RIMBRIDGE_SPLIT_LOG"] = log
-    try:
-        RB._TOOL_STATS.clear()
-        RB.write_split_row()
-        check(not os.path.exists(log), "a-process-with-no-call-writes-no-row")
-        RB._note_call("jawa/safe_advance", {}, 4000, False)
-        RB._note_call("jawa/map_info", {}, 500, True)
-        RB._note_call("jawa/build_batch", {}, 1500, False)
-        RB._note_call("rimworld/load_game_ready", {}, 2000, False)
-        RB.write_split_row()     # RM_BRIDGE_SPLIT=0 is set above: the row is written even when the print is silenced
-        rows = [json.loads(x) for x in open(log, encoding="utf-8")] if os.path.exists(log) else []
-        r = rows[0] if rows else {}
-        check(len(rows) == 1 and r.get("load") == 2.0 and r.get("ticks") == 4.0 and r.get("reads") == 0.5
-              and r.get("other") == 1.5 and r.get("calls") == 4 and abs(r.get("outside", -1) - max(0.0, r.get("wall", 0) - 8.0)) < 0.01
-              and r.get("script") and "argv" in r and "t" in r and r.get("top", [[None]])[0][0] == "jawa/safe_advance",
-              "each-process-that-called-writes-one-row-of-its-split", str(rows)[:300])
-        with open(log, "a", encoding="utf-8") as f:
-            f.write("x" * 64 + "\n")
-        old_max = RB.SPLIT_MAX_BYTES
-        RB.SPLIT_MAX_BYTES = 10
-        try:
-            RB.write_split_row()
-        finally:
-            RB.SPLIT_MAX_BYTES = old_max
-        check(os.path.exists(log + ".1") and sum(1 for _ in open(log, encoding="utf-8")) == 1,
-              "the-log-is-bounded-by-one-rotation", str(os.listdir(d)))
-        os.environ["RIMBRIDGE_SPLIT_LOG"] = os.path.join(d, "no_such_dir", "x.jsonl")
-        try:
-            RB.write_split_row()
-            ok = True
-        except Exception:  # noqa: BLE001
-            ok = False
-        check(ok, "a-row-that-cannot-be-written-never-raises")
-        default = os.path.join(d, "default.jsonl")      # where the record would go with no variable
-        real_str, real_win = RB.rm_str, RB.rm_win
-        RB.rm_str = RB.rm_win = lambda *a: default
-        try:
-            os.environ["RIMBRIDGE_SPLIT_LOG"] = ""
-            RB.write_split_row()
-            off = not os.path.exists(default)
-            del os.environ["RIMBRIDGE_SPLIT_LOG"]
-            RB.write_split_row()
-            selftest_kept_out = not os.path.exists(default)   # this script's name starts with selftest_
-        finally:
-            RB.rm_str, RB.rm_win = real_str, real_win
-        check(off, "an-empty-variable-turns-the-record-off", str(os.listdir(d)))
-        check(selftest_kept_out, "a-selftest-writes-to-the-default-record-never", str(os.listdir(d)))
-    finally:
-        RB._TOOL_STATS.clear()
-        if old is None:
-            os.environ.pop("RIMBRIDGE_SPLIT_LOG", None)
-        else:
-            os.environ["RIMBRIDGE_SPLIT_LOG"] = old
-
-
 def callers():
     ek = open(os.path.join(REPO, "src/RimMandrake/ExplosiveKnockback/proof/storeroom_pit_proof.py"), encoding="utf-8").read()
     check("ticks=25," not in ek, "knockback_no_25_tick_loop")
@@ -207,7 +145,7 @@ def callers():
 
 for n, f in (("long_step_goes_fast", long_step_goes_fast), ("slow_switch", slow_switch), ("literal_cases", literal_cases),
              ("no_safe_advance_falls_back", no_safe_advance_falls_back), ("force_fast_short", force_fast_short),
-             ("split_warnings", split_warnings), ("split_record", split_record), ("callers", callers)):
+             ("split_warnings", split_warnings), ("callers", callers)):
     case(n, f)
 print("%d FAIL" % len(fails) if fails else "ALL OK")
 sys.exit(1 if fails else 0)
