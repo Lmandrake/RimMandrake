@@ -298,7 +298,7 @@ def read_live(drv, save, contract=None):
         mi = call('jawa/map_info')
         size = [mi.get('sizeX'), mi.get('sizeZ')]
         if mi.get('mapId') is None or None in size:
-            return _blind(save, 'jawa/map_info named no current map: %s' % json.dumps(mi)[:200])
+            return _blind(save, 'jawa/map_info named no current map: %s' % json.dumps(mi)[:200])  # cut-ok: a line that a person reads; the reply is not stored
         ps = call('jawa/list_pawns', limit=5000).get('pawns')
         if not isinstance(ps, list):
             return _blind(save, 'jawa/list_pawns gave no pawn list')
@@ -555,7 +555,7 @@ def fetch_bytes(path):
                        timeout=600)
     if r.returncode != 0:
         raise OSError('ssh cat %s on %s: exit %s: %s' % (path, host, r.returncode,
-                                                         r.stderr.decode('utf-8', 'replace').strip()[-300:]))
+                                                         r.stderr.decode('utf-8', 'replace').strip()[-300:]))  # cut-ok: ssh's last error lines name the cause
     return r.stdout
 
 

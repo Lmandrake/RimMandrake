@@ -1,0 +1,4 @@
+{
+  "page": "design/specs/2026-12-14-keeper-check/boundary.md",
+  "tests": "src/RimMandrake/Utils/selftest_keeper_check.py"
+}
