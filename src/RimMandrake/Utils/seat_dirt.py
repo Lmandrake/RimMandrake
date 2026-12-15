@@ -3,13 +3,15 @@
 
 RIMMANDRAKE_ALARM_SEAT_CLONE_DIRT_OLDER_THAN_AN_HOUR (2026-11-16): the seat clone /home/mandrake/rm/bench held 150
 dirty paths (92 conversation records, 14 items whose ledger `file` event was on origin but whose prose never landed,
-5 Designer edits, 15 queue views, ...) and nothing noticed. Three classes are always safe to land and are landed here:
+5 Designer edits, 15 queue views, ...) and nothing noticed. Four classes are always safe to land and are landed here:
 
     conversations/*.md           written by ~/dev/Lodestar/bin/conversations.py, landed before only at a handoff
     infrastructure/state/items/<ID>.md, untracked, when origin's ledger has a `file` event for <ID> and origin has
                                  no such file: the item exists, its prose is simply missing from origin
     infrastructure/state/items/<ID>.md, tracked, whose only change is text appended at the end (a card answer that
                                  rimflow's card capture added), the item not terminal and origin's copy not newer
+    src/RimMandrake/<Mod>/northstar/validation_*.json, untracked and not on origin: the record of a finished
+                                 validation run in this clone (2026-12-15: two alarm runs moved or landed one by hand)
     design/concepts/<Mod>/...    a concept folder whose stage.json names no open run and whose dirty files have not
                                  changed for CONCEPT_SETTLE_MIN: a finished Designer run whose harvest never landed
                                  its state (RIMMANDRAKE_LAND_DESIGNER_RUN_DONE_BUT_NEVER_HARVESTED: Cauldron's 12
@@ -63,6 +65,8 @@ LAND = os.path.join(HERE, "land.sh")
 ITEM_RE = re.compile(r"^infrastructure/state/items/([A-Z0-9_]+)\.md$")
 CONCEPT_RE = re.compile(r"^design/concepts/([^/]+)/")
 LEDGER_SHARD_RE = re.compile(r"^infrastructure/state/ledger/events/[A-Za-z0-9_.-]+\.jsonl$")
+# a finished validation run's new record: validation scripts write to the northstar/ beside them, in whichever clone ran
+NORTHSTAR_RE = re.compile(r"^src/RimMandrake/[^/]+/northstar/validation_[A-Za-z0-9_.-]+\.json$")
 CONCEPT_SETTLE_MIN = 30  # a concept folder lands only this long after its last change, and only with no run open
 
 
@@ -290,7 +294,8 @@ def classify(clone, now=None, settle_min=SETTLE_MIN):
                 and replaces_nothing_newer(clone, st, p)) or \
                (st == "??" and m and m.group(1) in filed and m.group(1) not in terminal and closed is None
                 and not on_origin(clone, p)) or \
-               bool(c and c.group(1) in settled)
+               bool(c and c.group(1) in settled) or \
+               (st == "??" and bool(NORTHSTAR_RE.match(p)) and not on_origin(clone, p))
         if st == "??" and m and m.group(1) in terminal and closed is None and not on_origin(clone, p):
             # a terminal item whose prose origin never got: it lands in items/closed/, moved by tidy (age as for any item)
             (out["to_closed"] if age >= settle_min else out["fresh"] if age < STALE_MIN else out["stale"]).append(p)

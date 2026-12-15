@@ -117,6 +117,37 @@ def stranded_scratch():
         check(seat_dirt.stranded_clones(state) == [], "an unreadable stranded state names no clone")
 
 
+def northstar_records():
+    """A finished validation run in a seat or role clone leaves one new untracked northstar/validation_*.json record
+    (the script's default out dir is the northstar/ beside it): a safe class, landed once settled, and never an edit of a
+    tracked record. Two alarm runs on 2026-12-15 moved or landed such a file by hand."""
+    old = 2 * 3600
+    rec = "src/RimMandrake/GimmeSomeSlack/northstar/validation_aerial_x_20261215T065733.json"
+    other = "src/RimMandrake/GimmeSomeSlack/northstar/notes_stray.json"
+    with tempfile.TemporaryDirectory() as td:
+        o, c = os.path.join(td, "origin.git"), os.path.join(td, "clone")
+        git(td, "init", "-q", "--bare", "-b", "main", o)
+        git(td, "clone", "-q", o, c)
+        for k, v in (("user.name", "t"), ("user.email", "t@t")):
+            git(c, "config", k, v)
+        write(c, "src/RimMandrake/GimmeSomeSlack/northstar/validation_old.json", "{}\n")
+        git(c, "add", "-A")
+        git(c, "commit", "-q", "-m", "base")
+        git(c, "push", "-q", "origin", "main")
+        write(c, rec, "{}\n", old)
+        write(c, other, "{}\n", old)
+        write(c, "src/RimMandrake/GimmeSomeSlack/northstar/validation_old.json", '{"edited": 1}\n', old)
+        cl = seat_dirt.classify(c)
+        check(rec in cl["landable"], "a settled new northstar validation record is landable: %s" % cl)
+        check(other in cl["stale"], "a northstar file that is not a validation record stays dirt: %s" % cl)
+        check("src/RimMandrake/GimmeSomeSlack/northstar/validation_old.json" in cl["stale"],
+              "an edit of a tracked validation record stays dirt: %s" % cl)
+        write(c, "src/RimMandrake/GimmeSomeSlack/northstar/validation_new_fresh.json", "{}\n", 60)
+        cl = seat_dirt.classify(c)
+        check("src/RimMandrake/GimmeSomeSlack/northstar/validation_new_fresh.json" in cl["fresh"],
+              "a record written a minute ago is held by its run: %s" % cl)
+
+
 def main():
     old = 2 * 3600
     with tempfile.TemporaryDirectory() as td:
@@ -351,6 +382,7 @@ def main():
     check(ig.returncode == 0, "an orphaned queue-view tmp file is git-ignored (check-ignore exit %d)" % ig.returncode)
     fetch_cost()
     stranded_scratch()
+    northstar_records()
     if FAILS:
         print("FAIL %d" % len(FAILS))
         return 1
