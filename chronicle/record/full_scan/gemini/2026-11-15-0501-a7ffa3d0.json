@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0501-a7ffa3d0",
+ "record_path": "conversations/2026-11-15-0501-a7ffa3d0.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T10:06:33-0800",
+   "seconds": 63.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "310a7554be8edd7cd573d98c1d964f9c773055bbe6be092f87c6fc64142569d0",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Proof build compiles with all five scenes. Filing a progress note, then the runner flag, the offline selftest and the release DLL.\", \"line\": 111},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Question 10 (still open):** the settings bar asks for a \\\"closed guard off\\\" setting that doesn't exist. The new sweep has a \\\"fire at half off\\\" lane with the same problem (question 14 in the journal). Both lanes answer INVALID and say why.\", \"line\": 170},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"All 11 bars on the list now have a check that runs, so `maturation.py next ExplosiveKnockback` no longer refuses `every_bar_has_a_check_that_runs` [measured]. Nothing has run in the game yet: the five new scenes are recorded UNRUN with their commands.\", \"line\": 151}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 40,\n  \"testing_and_debugging\": 45,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Explosive Knockback Stage 3 build\",\n  \"five missing proof scenes\",\n  \"kernel frame-time probe and selftests\",\n  \"maturation gate and test table\",\n  \"spec mismatches and open questions\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 43\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Writing the code now: a pure frame-stats function in the kernel (offline-testable), then the five proof scenes.\",\n   \"line\": 86\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All 11 bars on the list now have a check that runs, so `maturation.py next ExplosiveKnockback` no longer refuses `every_bar_has_a_check_that_runs` [measured]. Nothing has run in the game yet: the five new scenes are recorded UNRUN with their commands.\",\n   \"line\": 151\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Question 13, jolt offset:** the bar wants each jolted container to show a drawn offset in a \\\"thing trace\\\". No such trace exists, and a jolt draws nothing on screen, so the scene reports it as unmeasured. Do you want that visible jolt and its recorder built for 0.1.0?\",\n   \"line\": 172\n  }\n ],\n \"project_state\": \"Explosive Knockback 0.1.0 is in locked-design Stage 3 maturation with 58 of 59 bars now having runnable checks and the five new proof scenes built offline but still UNRUN in the game, leaving one unwritten walk scene and four open spec-versus-code questions for the owner.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "0a590a290dc15f7565a5e7b6939f4b2e8b598831a45aa8576f68921ab9a0e6be",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Proof build compiles with all five scenes. Filing a progress note, then the runner flag, the offline selftest and the release DLL.",
+    "line": 111
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Question 10 (still open):** the settings bar asks for a \"closed guard off\" setting that doesn't exist. The new sweep has a \"fire at half off\" lane with the same problem (question 14 in the journal). Both lanes answer INVALID and say why.",
+    "line": 170
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "All 11 bars on the list now have a check that runs, so `maturation.py next ExplosiveKnockback` no longer refuses `every_bar_has_a_check_that_runs` [measured]. Nothing has run in the game yet: the five new scenes are recorded UNRUN with their commands.",
+    "line": 151
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 40,
+   "testing_and_debugging": 45,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Explosive Knockback Stage 3 build",
+   "five missing proof scenes",
+   "kernel frame-time probe and selftests",
+   "maturation gate and test table",
+   "spec mismatches and open questions"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 43
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Writing the code now: a pure frame-stats function in the kernel (offline-testable), then the five proof scenes.",
+    "line": 86
+   },
+   {
+    "who": "agent",
+    "text": "All 11 bars on the list now have a check that runs, so `maturation.py next ExplosiveKnockback` no longer refuses `every_bar_has_a_check_that_runs` [measured]. Nothing has run in the game yet: the five new scenes are recorded UNRUN with their commands.",
+    "line": 151
+   },
+   {
+    "who": "agent",
+    "text": "- **Question 13, jolt offset:** the bar wants each jolted container to show a drawn offset in a \"thing trace\". No such trace exists, and a jolt draws nothing on screen, so the scene reports it as unmeasured. Do you want that visible jolt and its recorder built for 0.1.0?",
+    "line": 172
+   }
+  ],
+  "project_state": "Explosive Knockback 0.1.0 is in locked-design Stage 3 maturation with 58 of 59 bars now having runnable checks and the five new proof scenes built offline but still UNRUN in the game, leaving one unwritten walk scene and four open spec-versus-code questions for the owner."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T10:06:33-0800",
+ "seconds": 63.9,
+ "state": "good"
+}

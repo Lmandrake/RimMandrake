@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0632-59583a84",
+ "record_path": "conversations/2026-11-15-0632-59583a84.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T10:25:04-0800",
+   "seconds": 53.6,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "badbab3c30d3987260f19fc9b02aaa7f86d03f0f1dd3ffc0b6d245c243c5ebf8",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Mandrake, the SteveDesktop incident (`steve-20261115005132`) isn't fixed, and it's getting worse. I found the likely shared cause and acked the incident again with a new plan.\", \"line\": 62},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 20,\n  \"pipeline\": 70,\n  \"hardware\": 10,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop invalid test job incident\",\n  \"Humanoid Alien Races startup crash\",\n  \"Harmony method body corruption\",\n  \"RimFlow Operations incident triage\",\n  \"RED throttle band dispatch planning\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794724319]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the SteveDesktop incident (`steve-20261115005132`) isn't fixed, and it's getting worse. I found the likely shared cause and acked the incident again with a new plan.\",\n   \"line\": 62\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **My reading of it [guess ~60%]:** random garbage across unrelated mods points at a mismatched or duplicate copy of Harmony or Humanoid Alien Races in SteveDesktop's Mods folder, not at any mod being tested.\",\n   \"line\": 66\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Your line now reads:** \\\"SteveDesktop: 1 in 4 test jobs is INVALID (22 of 86 in 24 h); the main cause is the Humanoid Alien Races mod crashing at game start there. Operations has it; nothing for you to do.\\\"\",\n   \"line\": 69\n  }\n ],\n \"project_state\": \"The project is operating in the RED token-throttle band (daily cap exceeded) while an automated Operations run investigates a worsening 25.6% INVALID test-job rate on SteveDesktop, tracing recent world-start crashes to likely corrupted or mismatched Harmony or Humanoid Alien Races installs and queuing a fixer to resolve it.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1ca90af690b50639896e020181dbf11d236d99eb1c0cf92a210f3f930b0522bd",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Mandrake, the SteveDesktop incident (`steve-20261115005132`) isn't fixed, and it's getting worse. I found the likely shared cause and acked the incident again with a new plan.",
+    "line": 62
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 20,
+   "pipeline": 70,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop invalid test job incident",
+   "Humanoid Alien Races startup crash",
+   "Harmony method body corruption",
+   "RimFlow Operations incident triage",
+   "RED throttle band dispatch planning"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794724319]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the SteveDesktop incident (`steve-20261115005132`) isn't fixed, and it's getting worse. I found the likely shared cause and acked the incident again with a new plan.",
+    "line": 62
+   },
+   {
+    "who": "agent",
+    "text": "- **My reading of it [guess ~60%]:** random garbage across unrelated mods points at a mismatched or duplicate copy of Harmony or Humanoid Alien Races in SteveDesktop's Mods folder, not at any mod being tested.",
+    "line": 66
+   },
+   {
+    "who": "agent",
+    "text": "- **Your line now reads:** \"SteveDesktop: 1 in 4 test jobs is INVALID (22 of 86 in 24 h); the main cause is the Humanoid Alien Races mod crashing at game start there. Operations has it; nothing for you to do.\"",
+    "line": 69
+   }
+  ],
+  "project_state": "The project is operating in the RED token-throttle band (daily cap exceeded) while an automated Operations run investigates a worsening 25.6% INVALID test-job rate on SteveDesktop, tracing recent world-start crashes to likely corrupted or mismatched Harmony or Humanoid Alien Races installs and queuing a fixer to resolve it."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T10:25:04-0800",
+ "seconds": 53.6,
+ "state": "good"
+}

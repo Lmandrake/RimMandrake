@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0538-f5815393",
+ "record_path": "conversations/2026-11-15-0538-f5815393.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T10:10:26-0800",
+   "seconds": 55.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d9f2060a1d26334a760243a04d4127c6198940142b68a31b8048eb21c4d80f91",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 1,\n      \"quote\": \"A new stage-machine command that updates the stored hashes to match a change he made by card on a locked version. I filed it as `RIMMANDRAKE_REPIN_LOCKED_CHANGE_STAGES_CARD_REOPENS_STAGE_ONE`, with a three-check acceptance test.\",\n      \"line\": 140\n    },\n    \"repair_and_implementation\": {\n      \"level\": 1,\n      \"quote\": \"Refusal record validates against the refusal contract (`check` returns no errors) [measured]. Now the journal entry and a ticket for the stage-machine gap.\",\n      \"line\": 114\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"I ran neither the Pyrelands exam nor the coverage judge: the Designer's own stage machine refuses to open them, so I stopped as your step 5 says and left `stage.json` untouched.\",\n      \"line\": 132\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"- **Tests:** the landing's tree checks, 13 green; no selftests, since I changed no code.\",\n      \"line\": 148\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Pyrelands locked exam and judge\",\n    \"Designer stage machine refusal diagnosis\",\n    \"Token spend ceiling park rule\",\n    \"Stale hash reopening stage one\",\n    \"Refusal record and stage-machine ticket\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SIT_PYRELANDS_OWED_EXAM_AND_JUDGE_LOCKED_FIRST.det (your cwd).\",\n    \"line\": 51\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Checking why the stage machine reads `root` as changed since stage 1: if real, unblocking would send the locked tree back to stage 1, not to the exam.\",\n      \"line\": 85\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I ran neither the Pyrelands exam nor the coverage judge: the Designer's own stage machine refuses to open them, so I stopped as your step 5 says and left `stage.json` untouched.\",\n      \"line\": 132\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"NEXT: the Conductor records his card on `BAROQUE_SCRIPT_MEASURE_PREP_AND_CONTROLS`, lands the new command, then relaunches this exam with `role_launch.py run-now --role Designer --concept design/concepts/Pyrelands --apply`.\",\n      \"line\": 152\n    }\n  ],\n  \"project_state\": \"Pyrelands is locked at 0.1.0 in VERSION.json and stands at the blind challenge stage, but its owed Designer stage-4 exam and stage-5 coverage judge remain blocked—leaving MATURATION_NOW's \\\"files disagree\\\" line uncleared—because the concept exceeded its 8,000,000-token ceiling and a post-lock card edit made stage 1 stale in the stage machine.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "619dc16a05016f29cd05ac89d3d99fb40509d2057734e6ed975ac952b3d855fe",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 1,
+    "quote": "A new stage-machine command that updates the stored hashes to match a change he made by card on a locked version. I filed it as `RIMMANDRAKE_REPIN_LOCKED_CHANGE_STAGES_CARD_REOPENS_STAGE_ONE`, with a three-check acceptance test.",
+    "line": 140
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Refusal record validates against the refusal contract (`check` returns no errors) [measured]. Now the journal entry and a ticket for the stage-machine gap.",
+    "line": 114
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "I ran neither the Pyrelands exam nor the coverage judge: the Designer's own stage machine refuses to open them, so I stopped as your step 5 says and left `stage.json` untouched.",
+    "line": 132
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **Tests:** the landing's tree checks, 13 green; no selftests, since I changed no code.",
+    "line": 148
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Pyrelands locked exam and judge",
+   "Designer stage machine refusal diagnosis",
+   "Token spend ceiling park rule",
+   "Stale hash reopening stage one",
+   "Refusal record and stage-machine ticket"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SIT_PYRELANDS_OWED_EXAM_AND_JUDGE_LOCKED_FIRST.det (your cwd).",
+   "line": 51
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Checking why the stage machine reads `root` as changed since stage 1: if real, unblocking would send the locked tree back to stage 1, not to the exam.",
+    "line": 85
+   },
+   {
+    "who": "agent",
+    "text": "I ran neither the Pyrelands exam nor the coverage judge: the Designer's own stage machine refuses to open them, so I stopped as your step 5 says and left `stage.json` untouched.",
+    "line": 132
+   },
+   {
+    "who": "agent",
+    "text": "NEXT: the Conductor records his card on `BAROQUE_SCRIPT_MEASURE_PREP_AND_CONTROLS`, lands the new command, then relaunches this exam with `role_launch.py run-now --role Designer --concept design/concepts/Pyrelands --apply`.",
+    "line": 152
+   }
+  ],
+  "project_state": "Pyrelands is locked at 0.1.0 in VERSION.json and stands at the blind challenge stage, but its owed Designer stage-4 exam and stage-5 coverage judge remain blocked—leaving MATURATION_NOW's \"files disagree\" line uncleared—because the concept exceeded its 8,000,000-token ceiling and a post-lock card edit made stage 1 stale in the stage machine."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T10:10:26-0800",
+ "seconds": 55.0,
+ "state": "good"
+}

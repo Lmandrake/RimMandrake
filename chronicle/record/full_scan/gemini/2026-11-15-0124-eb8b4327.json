@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0124-eb8b4327",
+ "record_path": "conversations/2026-11-15-0124-eb8b4327.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T10:00:27-0800",
+   "seconds": 53.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "d7d5cd8e289afcca4b1a994d75bf206655cee64e2922f31e6ed9527d4178c141",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Mandrake, I acked the SteveDesktop incident and landed it (`0828c0055b`). One of its two alarms should clear on the next check. The other one won't clear until your fix from this afternoon is built.\", \"line\": 47},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **About a quarter of SteveDesktop's runs still die before testing anything** [measured]: 21 of 85 jobs in the last 24 hours. The machine is still crashing games.\", \"line\": 50},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"- **The stuck test lane is running again** [measured]. The reboot at 4:13 PM PST lifted the brake, and SteveDesktop has been running jobs since about 5:20 PM.\", \"line\": 49}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 85,\n  \"hardware\": 15,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Conductor incident triage\",\n  \"SteveDesktop test lane recovery\",\n  \"SteveDesktop invalid run crash rate\",\n  \"dropping stale unstick ticket\",\n  \"ledger shard commit and escalation\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794705887]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Mandrake, I acked the SteveDesktop incident and landed it (`0828c0055b`). One of its two alarms should clear on the next check. The other one won't clear until your fix from this afternoon is built.\", \"line\": 47},\n  {\"who\": \"agent\", \"text\": \"- **About a quarter of SteveDesktop's runs still die before testing anything** [measured]: 21 of 85 jobs in the last 24 hours. The machine is still crashing games.\", \"line\": 50},\n  {\"who\": \"agent\", \"text\": \"- **The incident's deadline is 6:25 PM PST.** The failure rate won't fall by then, so it will go up the escalation chain as things stand. Your line on it says the lane is running again, a quarter of the runs still die before testing anything, and your fix is next in line for a builder.\", \"line\": 51}\n ],\n \"project_state\": \"The automated RimFlow pipeline is operating in a RED throttle band past its daily token cap while the SteveDesktop test lane has resumed running jobs after a reboot, though roughly a quarter of its runs still crash with CLR errors awaiting a builder to implement a filed fix.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c0ead62faa61c525310d14e93ac030b8ff991a49d998426b4a31ed6898abf26e",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Mandrake, I acked the SteveDesktop incident and landed it (`0828c0055b`). One of its two alarms should clear on the next check. The other one won't clear until your fix from this afternoon is built.",
+    "line": 47
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **About a quarter of SteveDesktop's runs still die before testing anything** [measured]: 21 of 85 jobs in the last 24 hours. The machine is still crashing games.",
+    "line": 50
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "- **The stuck test lane is running again** [measured]. The reboot at 4:13 PM PST lifted the brake, and SteveDesktop has been running jobs since about 5:20 PM.",
+    "line": 49
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 85,
+   "hardware": 15,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "SteveDesktop test lane recovery",
+   "SteveDesktop invalid run crash rate",
+   "dropping stale unstick ticket",
+   "ledger shard commit and escalation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794705887]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, I acked the SteveDesktop incident and landed it (`0828c0055b`). One of its two alarms should clear on the next check. The other one won't clear until your fix from this afternoon is built.",
+    "line": 47
+   },
+   {
+    "who": "agent",
+    "text": "- **About a quarter of SteveDesktop's runs still die before testing anything** [measured]: 21 of 85 jobs in the last 24 hours. The machine is still crashing games.",
+    "line": 50
+   },
+   {
+    "who": "agent",
+    "text": "- **The incident's deadline is 6:25 PM PST.** The failure rate won't fall by then, so it will go up the escalation chain as things stand. Your line on it says the lane is running again, a quarter of the runs still die before testing anything, and your fix is next in line for a builder.",
+    "line": 51
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is operating in a RED throttle band past its daily token cap while the SteveDesktop test lane has resumed running jobs after a reboot, though roughly a quarter of its runs still crash with CLR errors awaiting a builder to implement a filed fix."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T10:00:27-0800",
+ "seconds": 53.9,
+ "state": "good"
+}

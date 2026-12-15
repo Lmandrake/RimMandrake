@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-2213-16961b57",
+ "record_path": "conversations/2026-11-14-2213-16961b57.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T09:52:05-0800",
+   "seconds": 51.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "69a9a8834ea8e6bc8623b2f8ec2918015a16df91a0e710fc5b36d5ab37dda385",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 3,\n      \"quote\": \"Prison care green (5 undo mutants each red); the five absent behaviours red as intended. Updating the table.\",\n      \"line\": 230\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"- The fourth stays red because two of your rulings disagree (question 2).\",\n      \"line\": 271\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"I've done Stage 3 for FlowWorks as far as offline work can take it. Preflight refusals went from 48 to 7 (both measured; the brief's 37 was from before the two new bars). No mod behaviour that was missing has been built yet.\",\n      \"line\": 267\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 15,\n    \"testing_and_debugging\": 65,\n    \"pipeline\": 20,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"FlowWorks Stage 3 offline build\",\n    \"fixing red tests and drinkability bug\",\n    \"writing offline tests and game scenes\",\n    \"reconciling VERSION.json and stage.json\",\n    \"Maturation Pipeline preflight and journal\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ADVANCE_FLOWWORKS_OFFLINE_BESIDE_THE_PILOT.det (your cwd).\",\n    \"line\": 23\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"The liquid-looks XML is right (his dark-tar ruling); the generator's table is stale. Reverting the files it rewrote and updating its table.\",\n      \"line\": 87\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Prison care green (5 undo mutants each red); the five absent behaviours red as intended. Updating the table.\",\n      \"line\": 230\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've done Stage 3 for FlowWorks as far as offline work can take it. Preflight refusals went from 48 to 7 (both measured; the brief's 37 was from before the two new bars). No mod behaviour that was missing has been built yet.\",\n      \"line\": 267\n    }\n  ],\n  \"project_state\": \"FlowWorks 0.1.0 is locked at 61 bars in Stage 3 of the Maturation Pipeline, with offline preflight refusals reduced from 48 to 7, six new offline tests and 17 unrun in-game scenes written, and remaining work awaiting implementation of four missing behaviours, three owner rulings, Stage 6 live runs, and code review.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "bc5d4da6b162d71ab92f73ffb09d364f06a76ea78857e59f47b3920f8b2b31d4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Prison care green (5 undo mutants each red); the five absent behaviours red as intended. Updating the table.",
+    "line": 230
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- The fourth stays red because two of your rulings disagree (question 2).",
+    "line": 271
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "I've done Stage 3 for FlowWorks as far as offline work can take it. Preflight refusals went from 48 to 7 (both measured; the brief's 37 was from before the two new bars). No mod behaviour that was missing has been built yet.",
+    "line": 267
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 65,
+   "pipeline": 20,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks Stage 3 offline build",
+   "fixing red tests and drinkability bug",
+   "writing offline tests and game scenes",
+   "reconciling VERSION.json and stage.json",
+   "Maturation Pipeline preflight and journal"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_ADVANCE_FLOWWORKS_OFFLINE_BESIDE_THE_PILOT.det (your cwd).",
+   "line": 23
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "The liquid-looks XML is right (his dark-tar ruling); the generator's table is stale. Reverting the files it rewrote and updating its table.",
+    "line": 87
+   },
+   {
+    "who": "agent",
+    "text": "Prison care green (5 undo mutants each red); the five absent behaviours red as intended. Updating the table.",
+    "line": 230
+   },
+   {
+    "who": "agent",
+    "text": "I've done Stage 3 for FlowWorks as far as offline work can take it. Preflight refusals went from 48 to 7 (both measured; the brief's 37 was from before the two new bars). No mod behaviour that was missing has been built yet.",
+    "line": 267
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is locked at 61 bars in Stage 3 of the Maturation Pipeline, with offline preflight refusals reduced from 48 to 7, six new offline tests and 17 unrun in-game scenes written, and remaining work awaiting implementation of four missing behaviours, three owner rulings, Stage 6 live runs, and code review."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T09:52:05-0800",
+ "seconds": 51.9,
+ "state": "good"
+}

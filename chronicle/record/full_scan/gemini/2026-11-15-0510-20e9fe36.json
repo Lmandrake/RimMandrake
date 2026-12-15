@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0510-20e9fe36",
+ "record_path": "conversations/2026-11-15-0510-20e9fe36.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T10:08:21-0800",
+   "seconds": 57.4,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a6c36af8dc5bd0eb3256f40e321a0748a160ebf302079da5a400dd570f5bf7d5",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Operations incident acknowledgement\",\n    \"Wrap-up debris clearance verification\",\n    \"Pipeline health metrics check\",\n    \"RED throttle token budget status\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794719449]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Debris reads 0 now; acking the incident and rewriting its line.\",\n      \"line\": 29\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"I acknowledged incident `unrouted-20261102214722`. It needs nothing from Mandrake and should close itself at the next watch pass.\",\n      \"line\": 36\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Nothing was committed: the ack and the note only change incident and ops state files.\",\n      \"line\": 44\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is operating in a RED throttle band with its daily token cap exceeded, while its operational metrics are normal after a sweep cleared leftover Maturation Pipeline wrap-up debris and allowed the reopened incident to self-close.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "fd9bc150c175064ac5e28d5f6967056822b4b4bd9fa1d14574e81943d7c937b9",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations incident acknowledgement",
+   "Wrap-up debris clearance verification",
+   "Pipeline health metrics check",
+   "RED throttle token budget status"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794719449]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Debris reads 0 now; acking the incident and rewriting its line.",
+    "line": 29
+   },
+   {
+    "who": "agent",
+    "text": "I acknowledged incident `unrouted-20261102214722`. It needs nothing from Mandrake and should close itself at the next watch pass.",
+    "line": 36
+   },
+   {
+    "who": "agent",
+    "text": "Nothing was committed: the ack and the note only change incident and ops state files.",
+    "line": 44
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is operating in a RED throttle band with its daily token cap exceeded, while its operational metrics are normal after a sweep cleared leftover Maturation Pipeline wrap-up debris and allowed the reopened incident to self-close."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T10:08:21-0800",
+ "seconds": 57.4,
+ "state": "good"
+}

@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0056-cf9de83a",
+ "record_path": "conversations/2026-11-15-0056-cf9de83a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T09:59:21-0800",
+   "seconds": 47.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "26b7cee46f1a2ee83cfe83f50d8b320240ff39c2a165fac877007551da96a59a",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- **Reading:** 21 of 87 SteveDesktop test jobs finished in the last 24 h without judging anything, which is 0.241 [measured from `D:\\\\ClaudeWork\\\\rimmandrake\\\\testq\\\\done`].\", \"line\": 43},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"SteveDesktop invalid test job alarm\",\n  \"RimFlow Operations headless triage\",\n  \"test queue failure cause breakdown\",\n  \"BENCH.filler harness and load faults\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794704157]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, the `steve.invalid_share_24h` alarm is real, and I added a note to the item you already filed for it, `RIMMANDRAKE_STOP_STEVEDESKTOP_INVALID_RUNS_REPEATING_UNFIXED`. I filed no second item.\",\n   \"line\": 41\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Causes:** harness faults 12, load failures 5, game died 4 [measured]. 19 of the 21 came from jobs submitted by `BENCH.filler`.\",\n   \"line\": 44\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **Not done:** I did not split the harness faults further or fix anything. Those belong to your item's standing-alarm piece and its per-cause fixes.\",\n   \"line\": 46\n  }\n ],\n \"project_state\": \"The project is running automated RimFlow Operations monitoring under a RED throttle band with low account runway while its SteveDesktop test queue is suffering a 24.1% invalid job rate (21 of 87 jobs in 24 hours, mostly harness faults from BENCH.filler) that is logged on an existing tracker item awaiting fixes.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "ff5951c7eaa91f0565cf991f91206502d0f1683945a99451750b23eabe52b5ce",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- **Reading:** 21 of 87 SteveDesktop test jobs finished in the last 24 h without judging anything, which is 0.241 [measured from `D:\\ClaudeWork\\rimmandrake\\testq\\done`].",
+    "line": 43
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop invalid test job alarm",
+   "RimFlow Operations headless triage",
+   "test queue failure cause breakdown",
+   "BENCH.filler harness and load faults"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794704157]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Mandrake, the `steve.invalid_share_24h` alarm is real, and I added a note to the item you already filed for it, `RIMMANDRAKE_STOP_STEVEDESKTOP_INVALID_RUNS_REPEATING_UNFIXED`. I filed no second item.",
+    "line": 41
+   },
+   {
+    "who": "agent",
+    "text": "- **Causes:** harness faults 12, load failures 5, game died 4 [measured]. 19 of the 21 came from jobs submitted by `BENCH.filler`.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "- **Not done:** I did not split the harness faults further or fix anything. Those belong to your item's standing-alarm piece and its per-cause fixes.",
+    "line": 46
+   }
+  ],
+  "project_state": "The project is running automated RimFlow Operations monitoring under a RED throttle band with low account runway while its SteveDesktop test queue is suffering a 24.1% invalid job rate (21 of 87 jobs in 24 hours, mostly harness faults from BENCH.filler) that is logged on an existing tracker item awaiting fixes."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T09:59:21-0800",
+ "seconds": 47.7,
+ "state": "good"
+}

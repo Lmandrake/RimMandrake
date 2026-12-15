@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0618-c5b8e575",
+ "record_path": "conversations/2026-11-15-0618-c5b8e575.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T10:24:27-0800",
+   "seconds": 54.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "451e45108c017f827171ae1777f9fab853d098e3f2483c5b83c1be58c18ab1a3",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"Its recover-by time is 23:19 PST tonight. The fixer can't run while the budget stays RED, so the incident will probably move up to Operations again at that point. [guess ~80%]\",\n      \"line\": 56\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 1,\n      \"quote\": \"I've acknowledged the alarm, and it turns out nothing is actually stuck. The alarm says \\\"nothing could ever pass\\\", but that isn't true here: every refusal comes with an easy fix. [measured]\",\n      \"line\": 44\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 10,\n    \"pipeline\": 90,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"RimFlow Conductor incident triage\",\n    \"Pyrelands coverage judge refusals\",\n    \"RED token budget throttle\",\n    \"Refusal alarm verification\",\n    \"Filing fixer work item\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794723500]\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"I've acknowledged the alarm, and it turns out nothing is actually stuck. The alarm says \\\"nothing could ever pass\\\", but that isn't true here: every refusal comes with an easy fix. [measured]\",\n      \"line\": 44\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- **What tripped it:** the coverage judge took one more look at the Pyrelands design and said \\\"not covered\\\" again. That was round 4, costing about 3.1M tokens, at 22:14 PST.\",\n      \"line\": 46\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Its recover-by time is 23:19 PST tonight. The fixer can't run while the budget stays RED, so the incident will probably move up to Operations again at that point. [guess ~80%]\",\n      \"line\": 56\n    }\n  ],\n  \"project_state\": \"The automated RimFlow pipeline is throttled in a RED token-budget band after a round-4 coverage-judge refusal on the Pyrelands design triggered an alarm, with 20 fixable doc edits filed and waiting until the budget recovers.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "c9cb1e6b7f4451d7025da9535a4e36958af62526d05a33626b094794727d9b15",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Its recover-by time is 23:19 PST tonight. The fixer can't run while the budget stays RED, so the incident will probably move up to Operations again at that point. [guess ~80%]",
+    "line": 56
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "I've acknowledged the alarm, and it turns out nothing is actually stuck. The alarm says \"nothing could ever pass\", but that isn't true here: every refusal comes with an easy fix. [measured]",
+    "line": 44
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 10,
+   "pipeline": 90,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Conductor incident triage",
+   "Pyrelands coverage judge refusals",
+   "RED token budget throttle",
+   "Refusal alarm verification",
+   "Filing fixer work item"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-conductor-1794723500]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "I've acknowledged the alarm, and it turns out nothing is actually stuck. The alarm says \"nothing could ever pass\", but that isn't true here: every refusal comes with an easy fix. [measured]",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "- **What tripped it:** the coverage judge took one more look at the Pyrelands design and said \"not covered\" again. That was round 4, costing about 3.1M tokens, at 22:14 PST.",
+    "line": 46
+   },
+   {
+    "who": "agent",
+    "text": "Its recover-by time is 23:19 PST tonight. The fixer can't run while the budget stays RED, so the incident will probably move up to Operations again at that point. [guess ~80%]",
+    "line": 56
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline is throttled in a RED token-budget band after a round-4 coverage-judge refusal on the Pyrelands design triggered an alarm, with 20 fixable doc edits filed and waiting until the budget recovers."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T10:24:27-0800",
+ "seconds": 54.1,
+ "state": "good"
+}

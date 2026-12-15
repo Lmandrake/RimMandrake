@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0551-05be5a80",
+ "record_path": "conversations/2026-11-15-0551-05be5a80.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T10:12:32-0800",
+   "seconds": 70.8,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "78c5bb2e17e54dd2a05fd8bf155286470b4d8d8c9f868feac5753d757e08e212",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Wetting moved out of the tree, sheet, scenes, record, plan and table. Now the scene code, vision line, README and version files.\", \"line\": 122},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- `concept_tree.py gate` passed before and refuses now: the coverage signature names the tree as it was locked, and the tree has since changed. Only an actual coverage-judge run can re-sign it.\", \"line\": 250},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, all three cards are enacted and published (`39753a53ff`, ledger note `0bdf378bcc`). FlowWorks 0.1.0 still passes every Stage 3 exit test, so it is ready for the blind challenge.\", \"line\": 230}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 20,\n  \"coding_and_implementation\": 15,\n  \"testing_and_debugging\": 30,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Enacting FlowWorks owner decision cards\",\n  \"Moving wetting and swale to 0.2.0\",\n  \"Updating pit sink rule and tests\",\n  \"Re-pinning FlowWorks 0.1.0 lock state\",\n  \"Verifying Stage 3 maturation exit tests\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n  \"line\": 39\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"X4 now follows 0.05 and passes; the new fault turns it red [measured]. Next, the sweep for the 20% statement. Checking first whether a C# comment edit forces a rebuild.\",\n   \"line\": 156\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, all three cards are enacted and published (`39753a53ff`, ledger note `0bdf378bcc`). FlowWorks 0.1.0 still passes every Stage 3 exit test, so it is ready for the blind challenge. One gate that passed before now refuses; details below.\",\n   \"line\": 230\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"**Tests:** 14 of 14 targeted selftests green [measured]. The throwaway preflight went from 7 refusals to 4 [measured]. `maturation.py next FlowWorks`: all six Stage 3 exit tests pass [measured]. I did not run `advance`.\",\n   \"line\": 247\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 has enacted three owner rulings—moving wetting and swale work to 0.2.0 and updating pit sink to 0.05 while retiring the 20% rule—leaving 57 bars (55 met), all six Stage 3 exit tests passing for the blind challenge, and an open concept-gate hash refusal to be resolved by the Conductor.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "982c8819c2a9fd90e1ce2fbb64158da331f903d863a3580f75bbf5a739410b88",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Wetting moved out of the tree, sheet, scenes, record, plan and table. Now the scene code, vision line, README and version files.",
+    "line": 122
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- `concept_tree.py gate` passed before and refuses now: the coverage signature names the tree as it was locked, and the tree has since changed. Only an actual coverage-judge run can re-sign it.",
+    "line": 250
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, all three cards are enacted and published (`39753a53ff`, ledger note `0bdf378bcc`). FlowWorks 0.1.0 still passes every Stage 3 exit test, so it is ready for the blind challenge.",
+    "line": 230
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 20,
+   "coding_and_implementation": 15,
+   "testing_and_debugging": 30,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Enacting FlowWorks owner decision cards",
+   "Moving wetting and swale to 0.2.0",
+   "Updating pit sink rule and tests",
+   "Re-pinning FlowWorks 0.1.0 lock state",
+   "Verifying Stage 3 maturation exit tests"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 39
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "X4 now follows 0.05 and passes; the new fault turns it red [measured]. Next, the sweep for the 20% statement. Checking first whether a C# comment edit forces a rebuild.",
+    "line": 156
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, all three cards are enacted and published (`39753a53ff`, ledger note `0bdf378bcc`). FlowWorks 0.1.0 still passes every Stage 3 exit test, so it is ready for the blind challenge. One gate that passed before now refuses; details below.",
+    "line": 230
+   },
+   {
+    "who": "agent",
+    "text": "**Tests:** 14 of 14 targeted selftests green [measured]. The throwaway preflight went from 7 refusals to 4 [measured]. `maturation.py next FlowWorks`: all six Stage 3 exit tests pass [measured]. I did not run `advance`.",
+    "line": 247
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 has enacted three owner rulings—moving wetting and swale work to 0.2.0 and updating pit sink to 0.05 while retiring the 20% rule—leaving 57 bars (55 met), all six Stage 3 exit tests passing for the blind challenge, and an open concept-gate hash refusal to be resolved by the Conductor."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T10:12:32-0800",
+ "seconds": 70.8,
+ "state": "good"
+}

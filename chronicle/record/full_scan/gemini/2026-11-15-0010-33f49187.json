@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0010-33f49187",
+ "record_path": "conversations/2026-11-15-0010-33f49187.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T09:58:29-0800",
+   "seconds": 51.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a16415ada0420cf87028d9cfc976373c7005d616327b23e598c1c6408a6a7b9e",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 1, \"quote\": \"Reboot sent; waiting for the new boot to answer before sending the lane-proof job.\", \"line\": 45},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The hardware fault is already back 18 minutes into the new boot (CPU 7 bad at 00:35Z and 00:40Z), so the reboot bought only a short clean window. The job is still running; waiting once more.\", \"line\": 135},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 70,\n  \"hardware\": 30,\n  \"other\": 0\n },\n \"topics\": [\n  \"Braked SteveDesktop test lane recovery\",\n  \"SteveDesktop reboot and CPU fault\",\n  \"Automated lane steward escalation\",\n  \"Lane-proof guard job monitoring\",\n  \"Test queue filler brake diagnosis\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Started by testq steward.py ('not by a person'); the remaining five turns are <task-notification> messages.\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\"who\": \"agent\", \"text\": \"Reboot sent; waiting for the new boot to answer before sending the lane-proof job.\", \"line\": 45},\n  {\"who\": \"agent\", \"text\": \"The hardware fault is already back 18 minutes into the new boot (CPU 7 bad at 00:35Z and 00:40Z), so the reboot bought only a short clean window. The job is still running; waiting once more.\", \"line\": 135},\n  {\"who\": \"agent\", \"text\": \"Alive, in its run phase with a fresh heartbeat. Waiting again.\", \"line\": 160}\n ],\n \"project_state\": \"The project's automated test lane on SteveDesktop was braked across more than two dozen mods by a recurring CPU 7 hardware fault, and an unattended recovery session had rebooted the host and was still waiting on a lane-proof FlowWorks guard job even after the fault returned 18 minutes into the new boot.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 5,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4428363df8724094f23b442b8c37b72b7cb93534093f13c5a944ff5fa526f871",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 1,
+    "quote": "Reboot sent; waiting for the new boot to answer before sending the lane-proof job.",
+    "line": 45
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The hardware fault is already back 18 minutes into the new boot (CPU 7 bad at 00:35Z and 00:40Z), so the reboot bought only a short clean window. The job is still running; waiting once more.",
+    "line": 135
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 70,
+   "hardware": 30,
+   "other": 0
+  },
+  "topics": [
+   "Braked SteveDesktop test lane recovery",
+   "SteveDesktop reboot and CPU fault",
+   "Automated lane steward escalation",
+   "Lane-proof guard job monitoring",
+   "Test queue filler brake diagnosis"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Started by testq steward.py ('not by a person'); the remaining five turns are <task-notification> messages.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Reboot sent; waiting for the new boot to answer before sending the lane-proof job.",
+    "line": 45
+   },
+   {
+    "who": "agent",
+    "text": "The hardware fault is already back 18 minutes into the new boot (CPU 7 bad at 00:35Z and 00:40Z), so the reboot bought only a short clean window. The job is still running; waiting once more.",
+    "line": 135
+   },
+   {
+    "who": "agent",
+    "text": "Alive, in its run phase with a fresh heartbeat. Waiting again.",
+    "line": 160
+   }
+  ],
+  "project_state": "The project's automated test lane on SteveDesktop was braked across more than two dozen mods by a recurring CPU 7 hardware fault, and an unattended recovery session had rebooted the host and was still waiting on a lane-proof FlowWorks guard job even after the fault returned 18 minutes into the new boot."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 5,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T09:58:29-0800",
+ "seconds": 51.0,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0732-85de7548",
+ "record_path": "conversations/2026-11-15-0732-85de7548.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T10:26:21-0800",
+   "seconds": 75.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "db1b26fe0e94c86093e6cca428c414d7ebe3f80bc0e99bcd48620b3972e24623",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"2. Real bugs fixed: zombie blocks relaunch, unshared C# build lock, blind remove check, undeployed ResearchRetag rows, probe hooks outside try.\", \"line\": 683},\n  \"despair_and_frustration\": {\"level\": 2, \"quote\": \"Owner's words: \\\"What the hell are all those nightly self tests? Please go look into those in a detached process now and fix whatever's broken. That's absurd.\\\"\", \"line\": 14},\n  \"triumph_and_overcoming\": {\"level\": 2, \"quote\": \"Mandrake, I reran all 52 nightly reds at the end: 43 pass now, 8 are still red and 1 can't run here [measured]. I deleted no tests.\", \"line\": 648}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 10,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 35,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"Nightly selftest failure triage and fixes\",\n  \"FlowWorks C# selftest build lock race\",\n  \"Retired Relentless queue nightly red routing\",\n  \"Stale test fixtures and park cleanup\",\n  \"MandrakePatches and ResearchRetag hidden bugs\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"Detached helper launch brief; the other two ## Lukas turns are automated <task-notification> messages.\",\n  \"line\": 43\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"Owner's words: \\\"What the hell are all those nightly self tests? Please go look into those in a detached process now and fix whatever's broken. That's absurd.\\\"\",\n   \"line\": 14\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Found a second real bug: the FlowWorks C# selftest lock sits in the per-test `TMPDIR`, so parallel tests never share it and race the same build (this is what timed out / crashed hole_prison). Fixing.\",\n   \"line\": 179\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Mandrake, I reran all 52 nightly reds at the end: 43 pass now, 8 are still red and 1 can't run here [measured]. I deleted no tests.\",\n   \"line\": 648\n  }\n ],\n \"project_state\": \"The RimWorld mod project is in active multi-mod development with a 1,626-test nightly suite whose automated fix routing broke after the Relentless pipeline pool was retired, leaving 52 nightly reds that this detached run cut down to 8 genuine remaining failures while fixing five real bugs.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "a1c5b598ca926dc980d88745d28322e1677bb01a2bdc5afaa81257a027f294c4",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "2. Real bugs fixed: zombie blocks relaunch, unshared C# build lock, blind remove check, undeployed ResearchRetag rows, probe hooks outside try.",
+    "line": 683
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "Owner's words: \"What the hell are all those nightly self tests? Please go look into those in a detached process now and fix whatever's broken. That's absurd.\"",
+    "line": 14
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "Mandrake, I reran all 52 nightly reds at the end: 43 pass now, 8 are still red and 1 can't run here [measured]. I deleted no tests.",
+    "line": 648
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 10,
+   "testing_and_debugging": 55,
+   "pipeline": 35,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Nightly selftest failure triage and fixes",
+   "FlowWorks C# selftest build lock race",
+   "Retired Relentless queue nightly red routing",
+   "Stale test fixtures and park cleanup",
+   "MandrakePatches and ResearchRetag hidden bugs"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "Detached helper launch brief; the other two ## Lukas turns are automated <task-notification> messages.",
+   "line": 43
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "Owner's words: \"What the hell are all those nightly self tests? Please go look into those in a detached process now and fix whatever's broken. That's absurd.\"",
+    "line": 14
+   },
+   {
+    "who": "agent",
+    "text": "Found a second real bug: the FlowWorks C# selftest lock sits in the per-test `TMPDIR`, so parallel tests never share it and race the same build (this is what timed out / crashed hole_prison). Fixing.",
+    "line": 179
+   },
+   {
+    "who": "agent",
+    "text": "Mandrake, I reran all 52 nightly reds at the end: 43 pass now, 8 are still red and 1 can't run here [measured]. I deleted no tests.",
+    "line": 648
+   }
+  ],
+  "project_state": "The RimWorld mod project is in active multi-mod development with a 1,626-test nightly suite whose automated fix routing broke after the Relentless pipeline pool was retired, leaving 52 nightly reds that this detached run cut down to 8 genuine remaining failures while fixing five real bugs."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T10:26:21-0800",
+ "seconds": 75.3,
+ "state": "good"
+}

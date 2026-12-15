@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0421-6e580290",
+ "record_path": "conversations/2026-11-15-0421-6e580290.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T10:02:55-0800",
+   "seconds": 50.1,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "a19e7c01ea531a96553b412203218197563a6b4b4316bf1dc281b61728a9ff88",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Wiring an even-step rule into every engine driver (C# and Python), then the test.\", \"line\": 60},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The append didn't run either; redoing it as separate calls.\", \"line\": 285},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Timing unchanged within noise and fidelity 40/40 on both runtimes. Writing the evidence down and committing MandrakeModels.\", \"line\": 279}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 45,\n  \"testing_and_debugging\": 40,\n  \"pipeline\": 0,\n  \"hardware\": 0,\n  \"other\": 15\n },\n \"topics\": [\n  \"water engine decision doc correction\",\n  \"even time-step rule\",\n  \"C# and Python water drivers\",\n  \"40-checkpoint fidelity comparison\",\n  \"water solver timing benchmarks\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SWEEP_WATER_SOLVERS_ON_BIG_MAPS.det (your cwd).\",\n  \"line\": 18\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Watched it fail on the old checkpoint driver (39 clipped tails in 12 s). Now the fix.\",\n   \"line\": 85\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"The one tail is the dig at t=5.000 ending its frame early: an edit, not a clock clipping. I'm making the check allow one short interval per edit and saying so in the rule.\",\n   \"line\": 151\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"4. **40-checkpoint comparison:** 40 of 40 on RimWorld's Mono and .NET 8 [measured]. **Timing at 250 and 325:** unchanged within noise, river map at 325 0.157 against 0.159 ms per tick [measured].\",\n   \"line\": 302\n  }\n ],\n \"project_state\": \"The local-inertial water engine with the Froude 0.544 face cap is chosen, its C# and Python drivers now enforce equal time steps with passing tests and 40/40 fidelity at unchanged timing, and the next step is porting the even-step rule into FlowWorks.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "1269fb59f4bb528007500a8dac44e73e23ef82208fbd93888565461e3c852efa",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Wiring an even-step rule into every engine driver (C# and Python), then the test.",
+    "line": 60
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The append didn't run either; redoing it as separate calls.",
+    "line": 285
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Timing unchanged within noise and fidelity 40/40 on both runtimes. Writing the evidence down and committing MandrakeModels.",
+    "line": 279
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 45,
+   "testing_and_debugging": 40,
+   "pipeline": 0,
+   "hardware": 0,
+   "other": 15
+  },
+  "topics": [
+   "water engine decision doc correction",
+   "even time-step rule",
+   "C# and Python water drivers",
+   "40-checkpoint fidelity comparison",
+   "water solver timing benchmarks"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_SWEEP_WATER_SOLVERS_ON_BIG_MAPS.det (your cwd).",
+   "line": 18
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Watched it fail on the old checkpoint driver (39 clipped tails in 12 s). Now the fix.",
+    "line": 85
+   },
+   {
+    "who": "agent",
+    "text": "The one tail is the dig at t=5.000 ending its frame early: an edit, not a clock clipping. I'm making the check allow one short interval per edit and saying so in the rule.",
+    "line": 151
+   },
+   {
+    "who": "agent",
+    "text": "4. **40-checkpoint comparison:** 40 of 40 on RimWorld's Mono and .NET 8 [measured]. **Timing at 250 and 325:** unchanged within noise, river map at 325 0.157 against 0.159 ms per tick [measured].",
+    "line": 302
+   }
+  ],
+  "project_state": "The local-inertial water engine with the Froude 0.544 face cap is chosen, its C# and Python drivers now enforce equal time steps with passing tests and 40/40 fidelity at unchanged timing, and the next step is porting the even-step rule into FlowWorks."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T10:02:55-0800",
+ "seconds": 50.1,
+ "state": "good"
+}

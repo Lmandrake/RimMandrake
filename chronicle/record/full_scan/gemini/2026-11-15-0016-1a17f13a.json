@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0016-1a17f13a",
+ "record_path": "conversations/2026-11-15-0016-1a17f13a.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T09:58:34-0800",
+   "seconds": 55.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "eedc1beb56b80c961233918e25f2f9463bbca487970720077f7ef0ccdc6145aa",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\n      \"level\": 0,\n      \"quote\": \"\",\n      \"line\": 0\n    },\n    \"repair_and_implementation\": {\n      \"level\": 2,\n      \"quote\": \"**Fixed (both landed):** the worker now checks the new game after its own restart (`70d593ebc3`). A game that dies now keeps its log (`b60da94de5`).\",\n      \"line\": 395\n    },\n    \"despair_and_frustration\": {\n      \"level\": 1,\n      \"quote\": \"The claim was wrong: the new boot started faulting at 00:35Z, 18 minutes after the reboot, so both the canary and Sarlacc ran inside a fault window. Correcting the note.\",\n      \"line\": 378\n    },\n    \"triumph_and_overcoming\": {\n      \"level\": 2,\n      \"quote\": \"The queue is filling again on its own, and a job has finished with a real verdict since: Sarlacc came back DONE at 5:19 PM PST (3 PASS, 2 UNMEASURED) on code that includes my fixes.\",\n      \"line\": 384\n    }\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 5,\n    \"pipeline\": 85,\n    \"hardware\": 10,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"SteveDesktop test queue diagnosis\",\n    \"INVALID job first-cause census\",\n    \"worker false GAME_DIED pid fix\",\n    \"Player.log archiving on game death\",\n    \"CPU fault window correlation\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 21\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"Notable: SWBestiary's first attempt had modcheck exit 0 and 5 PASS, yet was marked GAME_DIED because the game's pid changed mid-run. Checking whether modcheck itself restarted the game.\",\n      \"line\": 99\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The claim was wrong: the new boot started faulting at 00:35Z, 18 minutes after the reboot, so both the canary and Sarlacc ran inside a fault window. Correcting the note.\",\n      \"line\": 378\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"The queue is filling again on its own, and a job has finished with a real verdict since: Sarlacc came back DONE at 5:19 PM PST (3 PASS, 2 UNMEASURED) on code that includes my fixes.\",\n      \"line\": 384\n    }\n  ],\n  \"project_state\": \"SteveDesktop's automated mod-testing queue had stalled behind its filler brake with 21 INVALID runs in one day and recurring CPU faults, and is now filling and completing jobs again after two worker fixes landed, though the HAR world-start crash remains unexplained.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7b2e17af1cdf89087e4c4263cc52daae23549cedeaf6b57d680bda8edae14763",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "**Fixed (both landed):** the worker now checks the new game after its own restart (`70d593ebc3`). A game that dies now keeps its log (`b60da94de5`).",
+    "line": 395
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The claim was wrong: the new boot started faulting at 00:35Z, 18 minutes after the reboot, so both the canary and Sarlacc ran inside a fault window. Correcting the note.",
+    "line": 378
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "The queue is filling again on its own, and a job has finished with a real verdict since: Sarlacc came back DONE at 5:19 PM PST (3 PASS, 2 UNMEASURED) on code that includes my fixes.",
+    "line": 384
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 5,
+   "pipeline": 85,
+   "hardware": 10,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop test queue diagnosis",
+   "INVALID job first-cause census",
+   "worker false GAME_DIED pid fix",
+   "Player.log archiving on game death",
+   "CPU fault window correlation"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 21
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Notable: SWBestiary's first attempt had modcheck exit 0 and 5 PASS, yet was marked GAME_DIED because the game's pid changed mid-run. Checking whether modcheck itself restarted the game.",
+    "line": 99
+   },
+   {
+    "who": "agent",
+    "text": "The claim was wrong: the new boot started faulting at 00:35Z, 18 minutes after the reboot, so both the canary and Sarlacc ran inside a fault window. Correcting the note.",
+    "line": 378
+   },
+   {
+    "who": "agent",
+    "text": "The queue is filling again on its own, and a job has finished with a real verdict since: Sarlacc came back DONE at 5:19 PM PST (3 PASS, 2 UNMEASURED) on code that includes my fixes.",
+    "line": 384
+   }
+  ],
+  "project_state": "SteveDesktop's automated mod-testing queue had stalled behind its filler brake with 21 INVALID runs in one day and recurring CPU faults, and is now filling and completing jobs again after two worker fixes landed, though the HAR world-start crash remains unexplained."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T09:58:34-0800",
+ "seconds": 55.3,
+ "state": "good"
+}

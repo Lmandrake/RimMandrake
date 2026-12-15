@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0428-64f73b4c",
+ "record_path": "conversations/2026-11-15-0428-64f73b4c.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T10:04:40-0800",
+   "seconds": 104.3,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "254c0ec741540076710dbeae08207c5a7571be278c1cb7c5b658e0ab1a14e3d2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\n   \"level\": 2,\n   \"quote\": \"So can we wire up Operations/Dispatch such that they do advance on these offline builders? This was pretty inefficient and pointlessly it seems, if I'm reading correctly. As long as we don't have automated loops rejecting/cycling things, we can't get into too much trouble.\",\n   \"line\": 153\n  },\n  \"repair_and_implementation\": {\n   \"level\": 2,\n   \"quote\": \"- **A real race was found and fixed.** A tick landing just after a builder ends could read the bar count before the builder's work had merged, see no progress, and wrongly stop that mod. The helper added a 180-second settle wait after a builder ends, with a test.\",\n   \"line\": 419\n  },\n  \"despair_and_frustration\": {\n   \"level\": 2,\n   \"quote\": \"That is correct. Graffiti should be properly entered into the pipeline as usual including a first touch Designer. Would it really slow us down? Is the pipeline at maximum capacity? I show everything as waiting. That doesn't sound particularly occupied.\",\n   \"line\": 110\n  },\n  \"triumph_and_overcoming\": {\n   \"level\": 2,\n   \"quote\": \"- With those cleared, all three mods moved from the offline build to Stages 4 and 5, the blind offline challenge.\",\n   \"line\": 380\n  }\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 15,\n  \"coding_and_implementation\": 5,\n  \"testing_and_debugging\": 10,\n  \"pipeline\": 65,\n  \"hardware\": 0,\n  \"other\": 5\n },\n \"topics\": [\n  \"Automating maturation pipeline builder dispatch\",\n  \"Entering Graffiti into maturation pipeline\",\n  \"Advancing mods to blind challenge\",\n  \"Answering mod design decision cards\",\n  \"Configuring Typora auto-save and timers\"\n ],\n \"presence\": {\n  \"value\": \"user_at_keyboard\",\n  \"evidence\": \"I am at the keyboard and available.\",\n  \"line\": 63\n },\n \"quotes\": [\n  {\n   \"who\": \"user\",\n   \"text\": \"That is correct. Graffiti should be properly entered into the pipeline as usual including a first touch Designer. Would it really slow us down? Is the pipeline at maximum capacity? I show everything as waiting. That doesn't sound particularly occupied.\",\n   \"line\": 110\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"You are right, and my \\\"it would slow us\\\" was a guess I should not have given as a reason. The pipeline is nowhere near capacity.\",\n   \"line\": 126\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"All seven answers are recorded (published `249d86c35eae`) and five helpers are now running on them `[measured, 9:51 PM PST]`.\",\n   \"line\": 663\n  }\n ],\n \"project_state\": \"The RimWorld mod maturation pipeline is active and newly automated on a 60-second dispatch tick—with Explosive Knockback, Gimme Some Slack, and Pyrelands advancing into the blind offline challenge, FlowWorks completing its offline checks, and Graffiti entering design review—though nightly selftests, SteveDesktop's world-start failures, and Designer re-pin tooling still need repair.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 7,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "7fb3d58db3833d205d0c484ce46fceb5c78f0120903196f2e5e09113e01a0a5a",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 2,
+    "quote": "So can we wire up Operations/Dispatch such that they do advance on these offline builders? This was pretty inefficient and pointlessly it seems, if I'm reading correctly. As long as we don't have automated loops rejecting/cycling things, we can't get into too much trouble.",
+    "line": 153
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "- **A real race was found and fixed.** A tick landing just after a builder ends could read the bar count before the builder's work had merged, see no progress, and wrongly stop that mod. The helper added a 180-second settle wait after a builder ends, with a test.",
+    "line": 419
+   },
+   "despair_and_frustration": {
+    "level": 2,
+    "quote": "That is correct. Graffiti should be properly entered into the pipeline as usual including a first touch Designer. Would it really slow us down? Is the pipeline at maximum capacity? I show everything as waiting. That doesn't sound particularly occupied.",
+    "line": 110
+   },
+   "triumph_and_overcoming": {
+    "level": 2,
+    "quote": "- With those cleared, all three mods moved from the offline build to Stages 4 and 5, the blind offline challenge.",
+    "line": 380
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 15,
+   "coding_and_implementation": 5,
+   "testing_and_debugging": 10,
+   "pipeline": 65,
+   "hardware": 0,
+   "other": 5
+  },
+  "topics": [
+   "Automating maturation pipeline builder dispatch",
+   "Entering Graffiti into maturation pipeline",
+   "Advancing mods to blind challenge",
+   "Answering mod design decision cards",
+   "Configuring Typora auto-save and timers"
+  ],
+  "presence": {
+   "value": "user_at_keyboard",
+   "evidence": "I am at the keyboard and available.",
+   "line": 63
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "That is correct. Graffiti should be properly entered into the pipeline as usual including a first touch Designer. Would it really slow us down? Is the pipeline at maximum capacity? I show everything as waiting. That doesn't sound particularly occupied.",
+    "line": 110
+   },
+   {
+    "who": "agent",
+    "text": "You are right, and my \"it would slow us\" was a guess I should not have given as a reason. The pipeline is nowhere near capacity.",
+    "line": 126
+   },
+   {
+    "who": "agent",
+    "text": "All seven answers are recorded (published `249d86c35eae`) and five helpers are now running on them `[measured, 9:51 PM PST]`.",
+    "line": 663
+   }
+  ],
+  "project_state": "The RimWorld mod maturation pipeline is active and newly automated on a 60-second dispatch tick—with Explosive Knockback, Gimme Some Slack, and Pyrelands advancing into the blind offline challenge, FlowWorks completing its offline checks, and Graffiti entering design review—though nightly selftests, SteveDesktop's world-start failures, and Designer re-pin tooling still need repair."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 7,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T10:04:40-0800",
+ "seconds": 104.3,
+ "state": "good"
+}

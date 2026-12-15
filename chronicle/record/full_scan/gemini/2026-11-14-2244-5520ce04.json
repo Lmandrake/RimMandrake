@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-2244-5520ce04",
+ "record_path": "conversations/2026-11-14-2244-5520ce04.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T09:53:14-0800",
+   "seconds": 69.0,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "8e4ce8a530631d87bb25999779c1c2e5c7f65fd48c3f311b97623805801c8cb2",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 3, \"quote\": \"Both red as expected (new case: old pour put 0 dL into 0.6 level of room; wiring check: tap still pours whole levels). Installing the new tap code and building.\", \"line\": 248},\n  \"despair_and_frustration\": {\"level\": 1, \"quote\": \"Fixes 1 and 2 got mixed in one tree; setting fix 2's three files aside so fix 1 lands alone with its own DLL.\", \"line\": 114},\n  \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Mandrake, both fixes are landed, pushed and closed, as of 3:25 PM PST.\", \"line\": 286}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 30,\n  \"testing_and_debugging\": 55,\n  \"pipeline\": 15,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"FlowWorks dead water settings removal\",\n  \"Map-control tap pour-what-fits fix\",\n  \"Offline C# and Python selftests\",\n  \"Unrun live bridge test scripts\",\n  \"Detached ledger and preflight tracking\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DECIDE_FIVE_WATER_SWITCHES_THAT_FEED_NOTHING.det (your cwd).\",\n  \"line\": 18\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Confirmed: a sixth setting, `pondHeadRuleEnabled`, died in the same kernel deletion. It isn't in the owner's card, so I'll allowlist it by name and file it rather than remove it. Now editing the C#.\",\n   \"line\": 55\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both red as expected (new case: old pour put 0 dL into 0.6 level of room; wiring check: tap still pours whole levels). Installing the new tap code and building.\",\n   \"line\": 248\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"- **The \\\"half full\\\" problem was probably never real in the game.** The old test's 12 of 24 came from that test's simplified pour. With the game's own pour across the whole channel, the old rule already reached 22.5 of 24. This was measured offline, not in the game. [guess ~80%]\",\n   \"line\": 291\n  }\n ],\n \"project_state\": \"FlowWorks 0.1.0 is in a mature offline automation pipeline where detached agents land owner-decided fixes against a 1,344-case C# test suite and lock preflights, with a few unrelated pre-existing test failures and unrun live bridge checks remaining.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "4516cb6e02b228b24b3b624d957e32fcf4433f25cbe1511334b3f69fbfc821f0",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 3,
+    "quote": "Both red as expected (new case: old pour put 0 dL into 0.6 level of room; wiring check: tap still pours whole levels). Installing the new tap code and building.",
+    "line": 248
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "Fixes 1 and 2 got mixed in one tree; setting fix 2's three files aside so fix 1 lands alone with its own DLL.",
+    "line": 114
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Mandrake, both fixes are landed, pushed and closed, as of 3:25 PM PST.",
+    "line": 286
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 30,
+   "testing_and_debugging": 55,
+   "pipeline": 15,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "FlowWorks dead water settings removal",
+   "Map-control tap pour-what-fits fix",
+   "Offline C# and Python selftests",
+   "Unrun live bridge test scripts",
+   "Detached ledger and preflight tracking"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window, in the clone /home/mandrake/rm/relentless/clones/RIMMANDRAKE_DECIDE_FIVE_WATER_SWITCHES_THAT_FEED_NOTHING.det (your cwd).",
+   "line": 18
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Confirmed: a sixth setting, `pondHeadRuleEnabled`, died in the same kernel deletion. It isn't in the owner's card, so I'll allowlist it by name and file it rather than remove it. Now editing the C#.",
+    "line": 55
+   },
+   {
+    "who": "agent",
+    "text": "Both red as expected (new case: old pour put 0 dL into 0.6 level of room; wiring check: tap still pours whole levels). Installing the new tap code and building.",
+    "line": 248
+   },
+   {
+    "who": "agent",
+    "text": "- **The \"half full\" problem was probably never real in the game.** The old test's 12 of 24 came from that test's simplified pour. With the game's own pour across the whole channel, the old rule already reached 22.5 of 24. This was measured offline, not in the game. [guess ~80%]",
+    "line": 291
+   }
+  ],
+  "project_state": "FlowWorks 0.1.0 is in a mature offline automation pipeline where detached agents land owner-decided fixes against a 1,344-case C# test suite and lock preflights, with a few unrelated pre-existing test failures and unrun live bridge checks remaining."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T09:53:14-0800",
+ "seconds": 69.0,
+ "state": "good"
+}

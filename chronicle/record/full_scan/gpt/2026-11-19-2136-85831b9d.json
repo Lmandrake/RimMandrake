@@ -1,0 +1,102 @@
+{
+ "reader": "gpt",
+ "record": "2026-11-19-2136-85831b9d",
+ "record_path": "conversations/2026-11-19-2136-85831b9d.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T10:19:55-0800",
+   "seconds": 903.0,
+   "exit": 0,
+   "model": "gpt-6.1-sol",
+   "prompt_sha256": "778448a85670b916d2018444e46a385defbcf3d18c4e49d5301700046b941217",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 2, \"quote\": \"Now write the source, the boundary page, the selftest (first, against the unedited tree so it fails on base), then the edits.\", \"line\": 56},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"The `selftest_control.py` failure was a timing test that tripped under load (p95 of 1.134 s against a 1 s limit). It passes on rerun and touches none of my files. Republishing.\", \"line\": 105},\n    \"triumph_and_overcoming\": {\"level\": 1, \"quote\": \"Published (`976801d5ff`, 85 pipeline checks green). Closing the item.\", \"line\": 115}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 100,\n    \"hardware\": 0,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"Shared agent prompt source\",\n    \"Restoring missing owner instructions\",\n    \"Publish checks against text drift\",\n    \"Calibration refresh\",\n    \"Timing test failure\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a DETACHED helper: you run in your own systemd unit, outside any window\",\n    \"line\": 21\n  },\n  \"quotes\": [\n    {\n      \"who\": \"user\",\n      \"text\": \"One source file holding his text word for word (take the fullest copy; diff all four first and report every difference, losing none of his words)\",\n      \"line\": 18\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"Published (`976801d5ff`, 85 pipeline checks green). Closing the item.\",\n      \"line\": 115\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"An earlier publish was refused once on a `selftest_control.py` timing check (p95 1.134 s against a 1 s limit) that passed when rerun; I did not investigate it.\",\n      \"line\": 130\n    }\n  ],\n  \"project_state\": \"The agent pipeline gained a shared source for the owner's instructions and passing drift checks, with the work published and closed, although real helper launches remained untested.\"\n}",
+   "quote_check": {
+    "at_line": 6,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "eca19e198ba1ad77741aae3efcd2fba7a090946a44a266644b8c469c1953950d",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 2,
+    "quote": "Now write the source, the boundary page, the selftest (first, against the unedited tree so it fails on base), then the edits.",
+    "line": 56
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "The `selftest_control.py` failure was a timing test that tripped under load (p95 of 1.134 s against a 1 s limit). It passes on rerun and touches none of my files. Republishing.",
+    "line": 105
+   },
+   "triumph_and_overcoming": {
+    "level": 1,
+    "quote": "Published (`976801d5ff`, 85 pipeline checks green). Closing the item.",
+    "line": 115
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "Shared agent prompt source",
+   "Restoring missing owner instructions",
+   "Publish checks against text drift",
+   "Calibration refresh",
+   "Timing test failure"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a DETACHED helper: you run in your own systemd unit, outside any window",
+   "line": 21
+  },
+  "quotes": [
+   {
+    "who": "user",
+    "text": "One source file holding his text word for word (take the fullest copy; diff all four first and report every difference, losing none of his words)",
+    "line": 18
+   },
+   {
+    "who": "agent",
+    "text": "Published (`976801d5ff`, 85 pipeline checks green). Closing the item.",
+    "line": 115
+   },
+   {
+    "who": "agent",
+    "text": "An earlier publish was refused once on a `selftest_control.py` timing check (p95 1.134 s against a 1 s limit) that passed when rerun; I did not investigate it.",
+    "line": 130
+   }
+  ],
+  "project_state": "The agent pipeline gained a shared source for the owner's instructions and passing drift checks, with the work published and closed, although real helper launches remained untested."
+ },
+ "model": "gpt-6.1-sol",
+ "quote_check": {
+  "at_line": 6,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T10:19:55-0800",
+ "seconds": 903.0,
+ "state": "good"
+}

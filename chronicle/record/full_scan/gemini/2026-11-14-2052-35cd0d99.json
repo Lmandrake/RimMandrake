@@ -1,0 +1,101 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-14-2052-35cd0d99",
+ "record_path": "conversations/2026-11-14-2052-35cd0d99.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T09:50:33-0800",
+   "seconds": 34.9,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "3f47e52d0cec9bffe99a36d618132b862a56cd366f5b24df9675bcfa13e9a132",
+   "reask": false,
+   "raw": "{\n \"form_version\": 1,\n \"moods\": {\n  \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"despair_and_frustration\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n  \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n },\n \"work_kind\": {\n  \"design_and_inspiration\": 0,\n  \"coding_and_implementation\": 0,\n  \"testing_and_debugging\": 0,\n  \"pipeline\": 100,\n  \"hardware\": 0,\n  \"other\": 0\n },\n \"topics\": [\n  \"RimFlow Operations alarm run\",\n  \"System account runway monitoring\",\n  \"Account switching plan verification\",\n  \"Incident acknowledgment\"\n ],\n \"presence\": {\n  \"value\": \"user_away\",\n  \"evidence\": \"[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794689561]\",\n  \"line\": 12\n },\n \"quotes\": [\n  {\n   \"who\": \"agent\",\n   \"text\": \"Both alarms are handled, and neither needs a fix. I measured the account state and made no changes.\",\n   \"line\": 42\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"this is the switching plan working as designed. System has 44% of its week left and is burning at 1.458 %/h. The plan is armed and has no HOLD file.\",\n   \"line\": 44\n  },\n  {\n   \"who\": \"agent\",\n   \"text\": \"I noted all of this on `OPERATIONS_MONITOR_ACCOUNTS_OFF_SHARED_TABLE`. I did not look at the nightly-red alarms or the other open flags, since they are outside this alarm run.\",\n   \"line\": 47\n  }\n ],\n \"project_state\": \"The automated RimFlow pipeline was operating in a RED throttle band as the system account drained according to its armed account-switching plan, while other nightly-red alarms and open flags remained outside the scope of this alarm run.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 3,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "429c9e7f8826e5dc83c15ad58789b76d18750fc735dfb334c9ce99529a6c39a1",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 100,
+   "hardware": 0,
+   "other": 0
+  },
+  "topics": [
+   "RimFlow Operations alarm run",
+   "System account runway monitoring",
+   "Account switching plan verification",
+   "Incident acknowledgment"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "[RimFlow Dispatcher — a program, not a person; role launch rm-role-operations-1794689561]",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "Both alarms are handled, and neither needs a fix. I measured the account state and made no changes.",
+    "line": 42
+   },
+   {
+    "who": "agent",
+    "text": "this is the switching plan working as designed. System has 44% of its week left and is burning at 1.458 %/h. The plan is armed and has no HOLD file.",
+    "line": 44
+   },
+   {
+    "who": "agent",
+    "text": "I noted all of this on `OPERATIONS_MONITOR_ACCOUNTS_OFF_SHARED_TABLE`. I did not look at the nightly-red alarms or the other open flags, since they are outside this alarm run.",
+    "line": 47
+   }
+  ],
+  "project_state": "The automated RimFlow pipeline was operating in a RED throttle band as the system account drained according to its armed account-switching plan, while other nightly-red alarms and open flags remained outside the scope of this alarm run."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 3,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T09:50:33-0800",
+ "seconds": 34.9,
+ "state": "good"
+}

@@ -1,0 +1,102 @@
+{
+ "reader": "gemini",
+ "record": "2026-11-15-0443-27a88984",
+ "record_path": "conversations/2026-11-15-0443-27a88984.md",
+ "span": 8,
+ "form_version": 1,
+ "answer_tries": 1,
+ "reasks": 0,
+ "attempts": [
+  {
+   "attempt": 1,
+   "at": "2026-12-15T10:04:33-0800",
+   "seconds": 46.7,
+   "exit": 0,
+   "model": "gemini-4-neon-high",
+   "prompt_sha256": "c22f43ec64daf937f3754a9f5c50ddfdf329997ab619d42c9a4c63472a71047e",
+   "reask": false,
+   "raw": "{\n  \"form_version\": 1,\n  \"moods\": {\n    \"innovation_and_dreaming\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"repair_and_implementation\": {\"level\": 0, \"quote\": \"\", \"line\": 0},\n    \"despair_and_frustration\": {\"level\": 1, \"quote\": \"- Fault onset on the last four boots was 0.13 h, 0.8 h, 0.3 h and 0.13 h of uptime `[measured]`. \\\"Reboot and proceed\\\" no longer buys a clean window long enough for one cold load.\", \"line\": 75},\n    \"triumph_and_overcoming\": {\"level\": 0, \"quote\": \"\", \"line\": 0}\n  },\n  \"work_kind\": {\n    \"design_and_inspiration\": 0,\n    \"coding_and_implementation\": 0,\n    \"testing_and_debugging\": 0,\n    \"pipeline\": 60,\n    \"hardware\": 40,\n    \"other\": 0\n  },\n  \"topics\": [\n    \"SteveDesktop braked test lane triage\",\n    \"CPU hardware fault diagnosis\",\n    \"Automated steward wake session\",\n    \"Lane-proof canary test failures\",\n    \"Fault monitor reboot cycle\"\n  ],\n  \"presence\": {\n    \"value\": \"user_away\",\n    \"evidence\": \"You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.\",\n    \"line\": 12\n  },\n  \"quotes\": [\n    {\n      \"who\": \"agent\",\n      \"text\": \"**Not fixed. The SteveDesktop lane is still braked, and the cause is hardware, so I left the item open and released my claim.**\",\n      \"line\": 59\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- Fault onset on the last four boots was 0.13 h, 0.8 h, 0.3 h and 0.13 h of uptime `[measured]`. \\\"Reboot and proceed\\\" no longer buys a clean window long enough for one cold load.\",\n      \"line\": 75\n    },\n    {\n      \"who\": \"agent\",\n      \"text\": \"- Mandrake, decide the hardware: the SteveDesktop CPU needs a BIOS visit (microcode, voltage, or disabling the bad cores) or replacing.\",\n      \"line\": 81\n    }\n  ],\n  \"project_state\": \"The SteveDesktop automated test lane is braked and unrecoverable by reboot due to a rapidly faulting CPU that needs BIOS changes or replacement, while none of the five mods with pipeline records has progressed past offline_build under the new pipeline-tests-only gate.\"\n}\n\n",
+   "quote_check": {
+    "at_line": 4,
+    "elsewhere": 0,
+    "not_found": 0,
+    "empty": 0
+   },
+   "not_found": []
+  }
+ ],
+ "record_sha256": "9c8e8f36ed872b3c2225cafdbe6f454124d5b80b38f28aa7ab1e81fce5b21d3b",
+ "rating": {
+  "form_version": 1,
+  "moods": {
+   "innovation_and_dreaming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "repair_and_implementation": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   },
+   "despair_and_frustration": {
+    "level": 1,
+    "quote": "- Fault onset on the last four boots was 0.13 h, 0.8 h, 0.3 h and 0.13 h of uptime `[measured]`. \"Reboot and proceed\" no longer buys a clean window long enough for one cold load.",
+    "line": 75
+   },
+   "triumph_and_overcoming": {
+    "level": 0,
+    "quote": "",
+    "line": 0
+   }
+  },
+  "work_kind": {
+   "design_and_inspiration": 0,
+   "coding_and_implementation": 0,
+   "testing_and_debugging": 0,
+   "pipeline": 60,
+   "hardware": 40,
+   "other": 0
+  },
+  "topics": [
+   "SteveDesktop braked test lane triage",
+   "CPU hardware fault diagnosis",
+   "Automated steward wake session",
+   "Lane-proof canary test failures",
+   "Fault monitor reboot cycle"
+  ],
+  "presence": {
+   "value": "user_away",
+   "evidence": "You are a BENCH session started by the SteveDesktop lane steward (testq steward.py), not by a person.",
+   "line": 12
+  },
+  "quotes": [
+   {
+    "who": "agent",
+    "text": "**Not fixed. The SteveDesktop lane is still braked, and the cause is hardware, so I left the item open and released my claim.**",
+    "line": 59
+   },
+   {
+    "who": "agent",
+    "text": "- Fault onset on the last four boots was 0.13 h, 0.8 h, 0.3 h and 0.13 h of uptime `[measured]`. \"Reboot and proceed\" no longer buys a clean window long enough for one cold load.",
+    "line": 75
+   },
+   {
+    "who": "agent",
+    "text": "- Mandrake, decide the hardware: the SteveDesktop CPU needs a BIOS visit (microcode, voltage, or disabling the bad cores) or replacing.",
+    "line": 81
+   }
+  ],
+  "project_state": "The SteveDesktop automated test lane is braked and unrecoverable by reboot due to a rapidly faulting CPU that needs BIOS changes or replacement, while none of the five mods with pipeline records has progressed past offline_build under the new pipeline-tests-only gate."
+ },
+ "model": "gemini-4-neon-high",
+ "quote_check": {
+  "at_line": 4,
+  "elsewhere": 0,
+  "not_found": 0,
+  "empty": 0
+ },
+ "rated_at": "2026-12-15T10:04:33-0800",
+ "seconds": 46.7,
+ "state": "good"
+}
