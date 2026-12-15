@@ -68,12 +68,9 @@
     <altitudeLayer>Item</altitudeLayer>
     <alwaysHaulable>true</alwaysHaulable>
     <category>Item</category>
+    <!-- Forbiddable, CompEquippable and Styleable come from vanilla BaseWeapon; listed again they doubled and every
+         load of a save holding this grenade logged "register the same load ID twice" (selftest_greentide_grenade_comps.py) -->
     <comps>
-      <li Class="CompProperties_Forbiddable"></li>
-      <li>
-        <compClass>CompEquippable</compClass>
-      </li>
-      <li Class="CompProperties_Styleable"></li>
       <li Class="CompProperties_Explosive">
         <explosiveRadius>3.6</explosiveRadius>
         <explosiveDamageType>RM_StenchGas</explosiveDamageType>
