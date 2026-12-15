@@ -1,6 +1,6 @@
 # BOUNDARY: the review stager's light, weather and chunk clear, Design Version 0.1.0
 
-Code: `src/RimMandrake/Utils/stage_review.py` (`daylight`, `local_hour`, `clear`, `clear_chunks`, `settle_weather`, `main`). Item: `RIMMANDRAKE_FIX_STAGE_REVIEW_MIDDAY_IT_READS_NO_HOUR`.
+Code: `src/RimMandrake/Utils/stage_review.py` (`daylight`, `local_hour`, `clear`, `clear_chunks`, `settle_weather`, `prep_worker`, `main`). Item: `RIMMANDRAKE_FIX_STAGE_REVIEW_MIDDAY_IT_READS_NO_HOUR`.
 
 ## ACCEPTS
 - A loaded map at any local hour, with or without free colonists, in any weather.
@@ -16,3 +16,4 @@ Code: `src/RimMandrake/Utils/stage_review.py` (`daylight`, `local_hour`, `clear`
 - **unread-hour-is-not-midday**: an hour that cannot be read, or a jump that did not move the clock, stops the run.
 - **clear-chunks-takes-chunks-only**: `--clear chunks` destroys chunks and no other item. A chunk that shares its cell with another item stays, and the report counts it.
 - **two-pass-shoots-clear-first**: `--two-pass` forces clear weather, runs its 4,000-tick transition, then takes the `_clear` shot, then the signature weather. With the default settle both shots fall in 10-14 h. A weather or a settle that did not take stops the run before a shot.
+- **prep-worker-stages-the-fixed-cast**: `prep_worker` gives the colonist it spawns the fixed cast (`scene_cast.fix`: a backstory that disables no work, age 30) before the heal and the needs. A work type that stays disabled stops the staging; a random colonist never does the job.

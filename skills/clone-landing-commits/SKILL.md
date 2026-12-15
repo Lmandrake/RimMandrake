@@ -40,6 +40,11 @@ src/RimMandrake/Utils/land.sh -m "subject" <path>...     # land the paths' worki
   absent (measured 2026-11-23).
 - `LAND_REPO` defaults to the clone that you are in.
 - `./publish` adds a brand-new file that you name. Before `land.sh`, run `git add -- <file>` for it (explicit path).
+- Never publish from a clone whose HEAD a running rehearsal or visit depends on, and start no fresh code reader there
+  (`fresh_reader.py` commits its repair into the clone it runs in): the landing moves the code under the test, and the
+  visit's rows are refused. Write notes and summaries from a scratch clone
+  (`python3 src/RimMandrake/Utils/scratch_clone.py clone <purpose>`). The whole rule:
+  `skills/live-acceptance-design/SKILL.md` §ALWAYS, step 8.
 - Keep file writes and git in SEPARATE Bash calls. A hook refusal cancels the whole call, writes included.
 - A commit message is a subject plus at most 2-3 lines. End the message with the session's attribution lines.
 

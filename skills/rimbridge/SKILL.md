@@ -88,6 +88,10 @@ Four rules for a driver:
   of the log as this session, `stat` the log and check `tasklist.exe`.
 - 🔴 **If a subagent must start or wait on a cold load, tell it up front to block in a foreground loop.**
   Tell the subagent never to end its turn "to wait for the monitor's notification". No background notification reaches a subagent.
+- **Hold one game through one `game_lock.py run` over a whole sequence of scripts** (repair, build, deploy, list swap,
+  launch, rehearse). A release between two scripts is a gap that another queue takes: a test-lane job took a kept game
+  in a 4-minute gap. "Release the instant it stops" means when the sequence stops. The whole rule:
+  `skills/live-acceptance-design/SKILL.md` §ALWAYS, step 8.
 - **Two drivers at once on one game leave its bridge STUCK, not crashed.** The bridge comes back when the other call
   finishes. Find out who else is on that game. Do not restart that game. Do not wait: take another free game for your
   work.
@@ -478,6 +482,9 @@ Two standing rules, both learned painfully:
 ---
 
 ## 8. Speed
+
+**Telemetry first.** Before you measure the bridge again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on SteveDesktop):
+`src/RimMandrake/Utils/telemetry/telemetry bridge --since 1h --game <Game>` (calls by tool, p50/p99/max, failures).
 
 **Cost tracks CALL COUNT, not cell count.** That one sentence is the whole
 performance model. The mechanical stack itself is cheap. Measured 2026-09-12:

@@ -40,6 +40,10 @@ behaviour, a fixed cast, held hazards, the cheap offline checks first, one-pass 
 60 rehearsals on one game with no counted row, and 64 of its 66 root faults were not in the mod. Evidence of this skill:
 `references/history.md`.
 
+**Telemetry first.** Before you measure a run, a row's timing or the bridge again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on SteveDesktop):
+`src/RimMandrake/Utils/telemetry/telemetry runs --mod <Mod> --last 5` (recorded proof runs), `src/RimMandrake/Utils/telemetry/telemetry bridge --since 1h --game <Game>` (calls by tool,
+p50/p99, failures) and `src/RimMandrake/Utils/telemetry/telemetry at "<HH:MM>" --span 2m --game <Game>` (tick time and events around a moment).
+
 ## When this skill, when another
 
 | you are… | use |
@@ -58,113 +62,10 @@ behaviour, a fixed cast, held hazards, the cheap offline checks first, one-pass 
 
 ## Quiet range rehearsal
 
-Move each mod's live tests to the shared scene library and range when that mod
-next reaches a live visit. The port is complete when its scenes have been
-rehearsed on that range. Give each bar its own reading and reuse a bay for
-related bars when the readings can decide them separately.
-
-In `design/concepts/<Mod>/version/range.json`, set `mod`, positive `null_ticks`
-and `scenes`. Declare the held Defs in `defs` as `DefType/defName`. Each scene
-sets `name`, `bars`, `module`, `size` (width and height), `disturbs` and
-`interferers`. Use `reads_needs` when the scene reads a pawn need.
-Disturbances are `fire`, `smoke`, `wind`, `weather`, `time`, `temperature`,
-`explosion`, `liquid` and `none` (alone). Fire, smoke and explosion get
-separate bays with firebreaks. For interferer names see `skills/rimbridge/SKILL.md`
-§ Map authoring.
-
-Finish the build and offline tests, complete the Offline build and Blind challenge
-cards, and land the live plan. Require `report_cards.py live-gate <Mod>` to read OPEN.
-Then run `python3 src/RimMandrake/Utils/range_live.py rehearse <Mod> --game <Game>`
-on a free game running the mod's small list. The shared program calls the
-module's `stage(session, bay)` for new bays. Return JSON-serializable staged
-state from `stage` and a mapping from bar ID to `value` and `evidence` from
-`read(session, staged)`.
-
-Before the first read in either mode, the driver saves and reloads the staged
-range and requires a clean null interval recorded in `null_before_first_scene`.
-Reserve each fixture's complete rotated footprint clear of divider walls.
-On reload, check that the power source is still installed and the powered
-baseline holds before using the instrument readings.
-
-After all requested scenes finish and the restored range passes its null check,
-the driver saves the quiet range again and reloads it for `null_after_final_load`.
-The rehearsal record
-contains the hash of that final save, the loaded mod list, and each bar's reading
-and evidence. Each scene row records the combined staging and reading wall time
-in `wall_seconds`. A FAIL reading can complete a
-rehearsal. UNMEASURED leaves it incomplete. Where cheap, rehearse a planted fault
-to see a red reading.
-
-To debug a new or later scene's instrument, run
-`python3 src/RimMandrake/Utils/range_live.py rehearse MOD --game GAME --scene SCENARIO`.
-Since a44ed666ff (2026-12-14) the diagnostic run builds, stages and saves only the selected scene's maps; before it,
-`--scene` staged every scene and skipped only the other reads, so it cost 35 to 70 minutes on LeaningScrub instead of a
-few. The one-scene staging was not yet run live on 2026-12-14: time your first one. The diagnostic run writes a separate
-map save and `scratch/scene_ranges/MOD/diagnostic.json`.
-`rehearsal.json` and the production save are preserved. A successful diagnostic
-records PARTIAL and does not satisfy saved-range acceptance. Then run the default
-`rehearse MOD --game GAME` to measure all planned scenarios for a current COMPLETE
-production rehearsal.
-
-The range's visit gate (its null readings and their interferers) and its code stamp (a hash of each scene module and
-its repo imports) are read for each scene (a44ed666ff). A null interferer on a map (or, on a shared map, a
-bay rect) that one scene owns refuses only that scene. An interferer with no map, a game-wide log error, or one on
-map 0 still refuses every scene. A fix to one scene's module and its repo imports makes only that scene stale; a fix to
-shared range code makes every scene stale. A current saved cast is loaded, not generated again, and the record says
-when a rehearsal had to generate a cast.
-
-**Held settings and churn.** A null over a living biome map is never quiet: the mod's hazards act on the staged cast,
-and side maps grow filth and plants. Declare `hold_settings` (held between scenes, lifted for each read) and the churn
-groups in `range.json`; never hand-clear them. The range writes the hold again after each stage, at the start of each
-null advance and over each load's tick (`range_live.guard_load_tick`), because a load or a map switch closes the bridge
-session and the bridge then puts every setting the driver wrote back.
-
-**Long loads and long runs.** A scene port's own reload inside a range read sets `session.range_quiet_down` before the
-load and clears it after the restore. Without the mark, a pin renewal that falls due during a multi-minute load of a
-large range save reads as "SITE: range environment pins expired during the scene". The pins also stay valid through an
-active bounded native run with no scene call in it; a long pending run once read the same SITE fault. A faster
-rehearsal clock does not repair the default visit path, so verify the long-run path before you call a scene rehearsed.
-
-**The time pin is not the clock.** On the quiet range the time pin (`jawa/range_environment`) holds the absolute tick of
-its arm while the real clock runs, and a save keeps the real clock: a range staged at a pinned noon was saved and loaded
-at midnight with its cast asleep. A colonist that "stands still" with its Rest need rising is asleep. Read the hour and
-the Rest trend before you theorise about jobs.
-
-**When a rehearsal stops SITE, read the first fault.** Its cleanup (the calm profile's release, the session close) can
-raise a second error that hides the first. Read the record's `why` and the null readings' interferers in the `out` file that
-`waitalive.py run` writes for the job (`<waitalive data folder>/<unit>/<job>/out`; on SteveDesktop the folder is
-`/mnt/d/RimTest/data/waitalive`), not the last traceback line.
-
-Rehearsal defaults to Normal. Only `rehearse` accepts alternate clocks through
-`--speed {Fast,Superfast,Ultrafast,Step}`. All rehearsals check readability and
-produce no mod acceptance verdict. Visits and null intervals use Normal.
-
-For the site proof, `python3 src/RimMandrake/Utils/prove_quiet_range.py --game GAME --mod Ignition --out FILE`
-keeps the initial rehearsal and clock-probe saves under separate names so both
-reported hashes can be checked.
-
-The program takes a null run before staging, before saving and after each load.
-A failed null run is a SITE fault. The rehearsal lists every fault with its class and goes on; only a fault that
-poisons what follows (the game or a range map gone, the save not made or not loaded) stops it (c7e479e279). The census checks for
-fire, hostiles, downed pawns, new things, errors and weather changes.
-Let the census see those conditions before any clearing.
-`report_cards.py live-gate <Mod>` authorizes rehearsal after the build, offline
-cards and landed plan. A production visit and a PASS `maturation.py live-row`
-additionally require the current saved range with a timed attempt of every planned scene; a row of selected scenes
-reads only those scenes' gates (a44ed666ff). UNRUN never satisfies that saved-range requirement. Record authorized
-non-pass runs even when their rehearsal leaves the range incomplete.
-
-Run pipeline visits with
-`python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENARIO]`.
-The visit requires live-gate authorization and the current saved range, then loads and replays the saved stages. A
-visit with `--scene` reads only the selected scenes' code stamps and the null readings that touch them. Every scene
-must still have its timed attempt in the rehearsal record (a44ed666ff;
-`design/specs/2026-12-12-range-check-acceptance/boundary.md`). Use standalone
-scene commands in the live plan as recipes and context for individual collectors.
-Use the visit's separate bar readings and captures in the existing live judgement
-process. Give the fresh judge the evidence and the bar through `judge_beside.py`
-and record each run with `maturation.py live-row`. See
-`skills/rimworld-load-round/SKILL.md` § Quiet range saves.
+A mod's live tests move to the shared scene library and range when the mod next reaches a live visit. The range's
+mechanics (`range.json`, `range_live.py check`, `rehearse`, `rehearse --scene`, `visit`, `unrun`, held settings, long
+loads, the time pin, the first fault of a rehearsal) are in `references/quiet-range.md`. Read that file when you write
+a `range.json`, run `range_live.py` or read a rehearsal record.
 
 ## The anatomy of an existing proof harness
 
@@ -485,25 +386,17 @@ A perf selftest that times a **modelled** cost cannot see the real cost.
 - The hose port's offline perf row passed at 0.001 ms/tick. Live, the cost was 0.152 ms/tick, 3x the budget.
 - The cause: each laid reel checked on its own staggered tick. So a per-tick cache was rebuilt once per laid reel.
 
+Before you measure a deploy's effect on tick time, read `src/RimMandrake/Utils/telemetry/telemetry around deploy:<event id> --game <Game>` (ids:
+`src/RimMandrake/Utils/telemetry/telemetry events --kind deploy --since 24h`); it compares the same speed before and after, or says UNMEASURED.
 Measure live with `jawa/map_comp_timing`, on a map at least as big as the budget's scenario. Pair the timing with a work
 counter on the real inner call. Pair it also with a can-fail (a run of the old, slow shape that must go red). Detail:
 `references/perf.md`.
 
 ## Pre-port save fixtures
 
-A port can move a class, job or def between mods. Before such a port deploys, save the **old** build mid-job. Then prove
-that the new build loads that save with the job still running.
-
-- Example: `proof_hose.py --preport-save` loaded `RM_PREPORT_HOSE_MIDCARRY_20261011.rws` and `…MIDRETRACT…`. The job was
-  still running 60 ticks after load.
-- Back up the keepers (the saves that must not change) first.
-- Stat-diff the Saves folder after: exactly the new files, 0 changed.
-- If the job would finish before your read, slow the carrier. On the full list "Out of Combat ReBoost" walks a colonist
-  at ~2 ticks/cell. The hediffs BadBack + Frail bring that to ~8.
-
-Recipe: `references/sites-and-timing.md`.
-
-More traps for this section: [references/traps.md](references/traps.md) § Pre-port save fixtures.
+Read `references/sites-and-timing.md` §Pre-port save fixtures when a port moves a class, job driver or def between
+mods, renames a type or changes what a save holds: save the OLD build mid-job, then prove that the new build loads that
+save with the job still running. More traps: [references/traps.md](references/traps.md) § Pre-port save fixtures.
 
 ## After the run: classify, then go hunting for the mod bug
 
@@ -638,6 +531,10 @@ discipline: `references/validation-plan-and-thresholds.md`. For handing a check 
 | `references/lightspeed-authoring.md` | writing any `live-proof` line or proof script: exit codes, rows, refused commands, advancing time, site checks, PLANNED tools |
 
 ## Helper budget for live proofs — the user, 2026-10-23 (token burn)
+
+This section governs a helper started for one proof outside a pipeline builder run. A builder run of the Maturation
+Pipeline holds its mod version until its cards are complete or a real stop comes (root `CLAUDE.md` §A stage is a
+report card); a budget below is not such a stop.
 
 A live proof helper is ONE bridge driver with a hard budget:
 

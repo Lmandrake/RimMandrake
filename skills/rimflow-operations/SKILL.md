@@ -68,7 +68,8 @@ the names in force. Those two are enough to run an account end.** This section s
 | take a change back | `./acct undo [REV]` (each write prints its undo) |
 | what the last weeks cost | `./acct measures` |
 
-How the plan decides (the page of promises: `design/specs/2026-11-24-account-plan-one-file/boundary.md`):
+How the plan decides (the page of promises: `design/specs/2026-11-24-account-plan-one-file/boundary.md`; the source
+files, the state files and the commands in more detail: `references/plan.md`):
 
 - The live account stays live until its own line. The order of the steps answers one question: which account is next.
 - A switch that rescues allowance from a reset must be worth a switch. The reason line of `./acct next` gives the count.

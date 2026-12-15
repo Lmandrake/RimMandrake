@@ -161,11 +161,46 @@ def t_two_pass_shoots_clear_first():
     check(refuses(run_main, rb, "--shot", "s", "--two-pass", "Fog") and not rb.shots, name + ": a settle whose ticks did not run stops the run with no shot")
 
 
+class CastRB:
+    """A fake bridge for prep_worker: spawns one pawn whose backstory disables `disabled` until the fixed one is set;
+    `stuck` keeps a work type disabled whatever is set (a gene or hediff)."""
+    def __init__(self, disabled=("Hauling",), stuck=()):
+        self.disabled, self.stuck, self.calls = list(disabled), list(stuck), []
+
+    def call(self, tool, p=None):
+        p = p or {}
+        self.calls.append((tool, p))
+        if tool == "jawa/spawn_pawn":
+            return {"success": True, "pawns": [{"id": "Human1"}]}
+        if tool == "jawa/set_pawn_backstory":
+            if p.get("childhood") and p.get("adulthood"):
+                self.disabled = list(self.stuck)
+            return {"success": True, "disabledWorkTypes": list(self.disabled)}
+        if tool == "jawa/pawn_traits":
+            return {"success": True, "traits": []}
+        return {"success": True}
+
+
+def t_prep_worker_stages_the_fixed_cast():
+    """prep-worker-stages-the-fixed-cast"""
+    name = "prep-worker-stages-the-fixed-cast"
+    rb = CastRB(disabled=("Hauling", "PlantCutting"))
+    pid = quiet(S.prep_worker, rb, 5, 5)
+    tools = [c[0] for c in rb.calls]
+    check(pid == "Human1" and "jawa/set_pawn_backstory" in tools and "jawa/set_pawn_age" in tools,
+          "%s: the spawned colonist gets the fixed backstory and age %r" % (name, tools))
+    check("jawa/set_pawn_backstory" in tools and tools.index("jawa/set_pawn_backstory") < tools.index("jawa/pawn_health"),
+          name + ": the cast is fixed before the heal and the needs")
+    rb = CastRB(stuck=("Hauling",))
+    check(refuses(S.prep_worker, rb, 5, 5), name + ": a work type that stays disabled stops the staging")
+
+
 def main():
     t_daylight_ends_between_10_and_14()
     t_unread_hour_is_not_midday()
     t_clear_chunks_takes_chunks_only()
     t_two_pass_shoots_clear_first()
+    t_prep_worker_stages_the_fixed_cast()
     print("FAILED %d" % len(FAILS) if FAILS else "ALL OK")
     return 1 if FAILS else 0
 

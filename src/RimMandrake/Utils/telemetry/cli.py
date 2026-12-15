@@ -349,7 +349,8 @@ def cmd_around(a) -> int:
                   f"need 30 each)")
         else:
             print(f"  x{mult:<3} {c['verdict']:<10} median {c['median_before']:.2f} -> {c['median_after']:.2f} "
-                  f"({c['rel'] * 100:+.0f}%, threshold {c['threshold']:.2f}; n {c['n_before']}/{c['n_after']})")
+                  f"(shift {c['shift']:+.2f}, {c['rel'] * 100:+.0f}%; a shift beyond {c['threshold']:.2f} decides; "
+                  f"n {c['n_before']}/{c['n_after']})")
     return g.rc
 
 

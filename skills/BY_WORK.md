@@ -24,13 +24,16 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
   cheap offline checks first, one-pass repair batches, the stop rule. Name it in every brief that rehearses, visits or plans live tests.
 - `skills/live-debugging-proof-harness/SKILL.md`: write, run and read a live proof (`proof_all`, `validation_v2`,
   `LogTap`).
+- `skills/live-debugging-proof-harness/references/quiet-range.md`: the quiet range's mechanics (`range.json`,
+  `range_live.py check`, `rehearse`, `visit`, `unrun`, held settings, the load). Name it in every brief that rehearses
+  or visits a range.
 - `skills/rimworld-debug-testing/SKILL.md`: test in a throwaway quicktest colony. The skill says what a quicktest can and
   cannot prove.
 - `skills/northstar-validation/SKILL.md`: run a mod's north-star suites live. The bland world is a test world with no features
   (flat, dry, no strangers). The situational envelope is the watch of `modcheck run --situational`. The watch captures
   the first surprise.
 - `skills/telemetry/SKILL.md`: recorded history. Query the history before you measure the game, the bridge, the disks or
-  the art pipeline again.
+  the art pipeline again (`src/RimMandrake/Utils/telemetry/telemetry <verb>`; what it cannot answer yet is listed there).
 - `~/dev/MandrakeWorkflows/skills/test-pilot-sitting/SKILL.md`: the Test Pilot's method (write theories first; make
   one change at a time).
 
@@ -79,7 +82,8 @@ to pass relevant debug skills to the subagents we assign to do related work, yes
 ## Art and sprites
 - `skills/generating-rimworld-sprites/SKILL.md`: make game-ready sprites that match a reference (canvas, alpha,
   footprint).
-- `skills/rimworld-sprite-facings/SKILL.md`: north/south/east/west facings, mirrors and flip-books.
+- `skills/rimworld-sprite-facings/SKILL.md`: north/south/east/west facings and mirrors. For a flying creature also
+  `skills/rimworld-sprite-facings/references/flying-creatures.md` (the flip-book asset shape, cut-outs, beat timing).
 - `~/dev/MandrakeWorkflows/skills/generating-images/SKILL.md`: make a new raster image through Codex `$imagegen`.
 - `~/dev/MandrakeWorkflows/skills/editing-images/SKILL.md`: change an existing image through Codex `$imagegen`.
 - `skills/reading-rimworld-graphics/SKILL.md`: find a texture on disk or in an AssetBundle.

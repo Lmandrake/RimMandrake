@@ -9,6 +9,11 @@ A cold load of the user's full list costs about 15 to 25 minutes as measured (§
 until the integration phase (`design/RimMandrake/standing_rulings.md` §Mod development runs on small lists).
 So never spend a load on one question. Never spend a load to learn a thing that you can read off disk.
 
+**Telemetry first.** Before you measure a load again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on SteveDesktop):
+`src/RimMandrake/Utils/telemetry/telemetry events --kind game_loaded --since 24h --game <Game>` (which save loaded, when, with how many maps),
+`src/RimMandrake/Utils/telemetry/telemetry events --kind deploy --since 24h` (which mods were deployed, at which sha) and `src/RimMandrake/Utils/telemetry/telemetry bridge --since 24h --game
+<Game>` (the time of `rimworld/load_game_ready`). Telemetry records no launch-to-ready time of a cold load.
+
 ## 0. 🟢 FIRST: does this load have to be expensive at all?
 
 **There are several games; pick the one whose load is cheapest for the work.**
@@ -377,44 +382,8 @@ python3 src/RimMandrake/Utils/whats_new.py --all                  # every seat's
 
 ## Quiet range saves
 
-Use the mod's small list on the named game. Run rehearsal only after the build
-and offline cards complete, the live plan lands and `report_cards.py live-gate MOD`
-reads OPEN. Game permission does not require a prior rehearsal; a production
-visit still requires the current COMPLETE saved range.
-
-```bash
-python3 src/RimMandrake/Utils/range_live.py check MOD
-python3 src/RimMandrake/Utils/range_live.py rehearse MOD --game GAME
-python3 src/RimMandrake/Utils/range_live.py visit MOD --game GAME [--scene SCENARIO]
-```
-
-- `check` compares the rehearsal record with the current repository inputs on disk.
-- Run `rehearse` without `--scene` for a complete production rehearsal. Use
-  `rehearse MOD --game GAME --scene SCENARIO` to diagnose a single instrument.
-  See `skills/live-debugging-proof-harness/SKILL.md` § Quiet range rehearsal.
-- Before loading a previous range save, `rehearse` checks the live loaded mod
-  list and Def census. A saved range is eligible for reuse only on the named game
-  that recorded it. Rehearsal rebuilds stale bays and can reuse a registered empty
-  base with a valid record, an available save and enough map space.
-- After live-gate authorization and complete current saved-range proof, `visit`
-  loads the rehearsed `RM_Range_<Mod>` save and replays the saved stages. Use the rehearsal command
-  returned for a stale range.
-- Each load drops the Game-scoped pins. The driver rearms them and runs a null
-  interval before scene acts. A dirty interval is a SITE fault. Visits and null
-  intervals use Normal.
-- Each load also closes the bridge session (the bridge puts back every setting the driver wrote) and runs one tick
-  under the shipped settings before it pauses; the range holds its settings over that tick (`guard_load_tick`).
-  Details: `skills/rimbridge/references/traps/lifecycle.md`.
-- A visit reads the original save bytes on the game host, so a range rehearsed on one game cannot be visited on
-  another: LeaningScrub's rows from ArchBig read UNRUN because its only rehearsal was on Steve1.
-- A range save is large and every read loads it (115 MB on LeaningScrub; the reads took 103 of 136 minutes of one
-  rehearsal). Smaller scenes and `--scene` rehearsals cost less per load; how to design for that:
-  `skills/live-acceptance-design/SKILL.md`.
-
-If rehearsal cannot run, record the reason and rerun command with
-`python3 src/RimMandrake/Utils/range_live.py unrun <Mod> --game <Game> --why "<reason>"`.
-UNRUN never satisfies the saved-range requirement for a visit or PASS live row.
-Record authorized non-pass live rows even when their rehearsal leaves the range incomplete.
+A quiet range save (`RM_Range_<Mod>`) is made and loaded by `range_live.py`, not by a load round. Its commands, its
+save and what each load does to it: `skills/live-debugging-proof-harness/references/quiet-range.md`.
 
 ## 8. After the load: harvest the WHOLE log
 

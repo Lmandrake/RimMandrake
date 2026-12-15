@@ -281,6 +281,11 @@ runner stamps, file mtimes, sidecar ticks, 950 bridge operation records and Play
 - The ledger had to be reconstructed, because no log holds the time of each chunk. Before you say that a pass is faster
   or slower, measure it (map count, focus, ticks/s per chunk). A cause that nobody measured stays UNMEASURED.
 
+**Telemetry first.** Before you measure a pass again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on SteveDesktop):
+`src/RimMandrake/Utils/telemetry/telemetry bridge --since 3h --game <Game>` (bridge calls by tool) and `src/RimMandrake/Utils/telemetry/telemetry at "<HH:MM>" --span 2m --game <Game>`
+(tick time around a moment). Telemetry still holds no time of each chunk or phase of a pass
+(`skills/telemetry/SKILL.md` §What telemetry cannot answer yet).
+
 The ranked fix list of the ledger (§5 there) is a backlog, not a record of what was built. Grep the code before you
 say that a fix is done.
 

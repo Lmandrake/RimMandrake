@@ -45,6 +45,11 @@ functionality as needed by debugging."*
 
 **Query history before re-measuring live.** A bridge call to read a number that telemetry already holds is waste.
 
+**How to run it.** From any clone, on Archmagi or SteveDesktop, run `src/RimMandrake/Utils/telemetry/telemetry <verb>`
+(on SteveDesktop it asks Archmagi's store over ssh, in about 2 s). The bare word `telemetry` works only where
+`~/.local/bin` is on PATH (Archmagi's interactive shells). The skills that measure the game, a live test, the bridge, a
+load, a deploy or the art pipeline each carry a **Telemetry first** line with the verb for their question.
+
 ## Two lessons on measures of our own process
 
 - **The friction census `events.jsonl` truncates AskUserQuestion input at 300 chars.** The friction census of 2026-10-26
@@ -57,6 +62,28 @@ functionality as needed by debugging."*
   spread would call a fourfold drop SAME.
 - One reference week is a weak baseline, because its bands are wide. The band of `done_wk` (items done in a week) was
   1.25 on the log scale. The days ran 5..398 items done.
+
+## What telemetry cannot answer yet
+
+These questions came up in `design/RimMandrake/mod_testing_lessons.md` and
+`design/RimMandrake/live_testing_failure_map_2026-12-14.md`. Telemetry holds no answer to them (measured 2026-12-14):
+
+- **Where the time of a live pass went.** `telemetry bridge` splits only the bridge calls, and 90% to 92% of a DirectSun
+  pass was outside any bridge call. No phase of `range_live.py rehearse` or `visit` (stage, null wait, read, restore,
+  load) writes a row or an event.
+- **A rehearsal or a visit as a run.** `telemetry runs` reads only the committed proof results: it shows 0 runs for
+  LeaningScrub and for DirectSun, whose live tests ran on the quiet range.
+- **The clock times of a fault** (attempt start, seen, cause known, fix proven). No producer writes them; the stop rule
+  of `skills/live-acceptance-design/SKILL.md` is applied by hand.
+- **What hurt a pawn.** `vitals_trigger` events name the pawn, the tick and the health (`downed (health 0.33)`), not the
+  hediffs or the damage source.
+- **Which event put a held mod setting back.** A settings write shows only as a bridge call, and the revert at a
+  session close writes nothing.
+- **The launch-to-ready time of a cold load.** A `game_loaded` event names the save, the tick and the map count, not
+  the time the load took.
+- **SteveDesktop's disks.** `telemetry disk` and `rm_wsl_disk_*` read Archmagi's volumes and Archmagi's WSL only.
+
+A collector for one of these is added by §Adding a series or source, when a debugging need asks for it.
 
 ## Shape
 
@@ -73,7 +100,7 @@ producers                                  Windows, E:\telemetry  (survives wsl 
 ```
 
 - `<data root>` is the folder that `python3 src/RimMandrake/Utils/rmpaths.py` prints.
-- **All four games are read** (ArchBig, ArchSmall, Steve1, Steve2; the list is `game_names.py`). A game on Archmagi is
+- **All five games are read** (ArchBig, ArchSmall, Steve1, Steve2, Steve3; the list is `src/RimMandrake/rimflow/game_names.py`). A game on Archmagi is
   read from its own folder. A game on another machine is copied each minute by `rm-telemetry-pull.timer`
   (`telemetry/pull_games.py`) into `E:\telemetry\inbox\games\<machine>\`. Every game series, event and bridge call
   carries its `game`.

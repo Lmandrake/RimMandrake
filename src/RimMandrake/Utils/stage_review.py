@@ -48,6 +48,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rimbridge_client import RimBridge, resolve_endpoint
 from game_paths import LOCALLOW
+import scene_cast    # noqa: E402  the fixed cast of prep_worker
 import wrapup_debt   # a stage that dies half-done is on the wrap-up's register (AGENT_WRAPUP_ENFORCE_ASKING_NEVER_WORKED)
 
 SCREENSHOT_DIR = os.path.join(LOCALLOW, "Screenshots")
@@ -115,7 +116,8 @@ def prep_worker(rb, x, z, name=None):
     """When a colonist must DO a job for a test (build, haul, operate), the job
     silently never happens unless the pawn can actually reach and perform it.
     Owner's checklist, 2026-09-17: put a HEALTHY, fully-satisfied colonist right
-    next to the job, and clear hostiles for the duration. This satisfies needs
+    next to the job, and clear hostiles for the duration. The colonist is the
+    fixed cast (scene_cast.fix), never a random one. This satisfies needs
     and heals so the pawn works instead of collapsing, fleeing, or breaking.
 
     Returns the pawn id staged, or None if no colonist found."""
@@ -128,6 +130,9 @@ def prep_worker(rb, x, z, name=None):
     pid = row.get("id")
     if not pid:
         raise RuntimeError("prep_worker: spawn_pawn returned no pawn id: %s" % str(sr))
+    # the fixed cast: a random colonist's backstory, age or traits can disable the job (Hauling, Plants), and the job
+    # then silently never happens. scene_cast.fix raises CastFault (a RuntimeError) when a work type stays disabled.
+    scene_cast.fix(lambda tool, **a: rb.call(tool, a), pid)
     # whole-body heal (healAll; 'restore' with no bodyPart is always refused). Check the reply.
     # The pawn tools key on `pawn`, not thingId.
     hr = rb.call("jawa/pawn_health", {"pawn": pid, "action": "healAll", "confirmDestructive": True})

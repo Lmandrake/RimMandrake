@@ -403,6 +403,9 @@ grade's other facings in one edit of one sheet.
 
 ## Before filing a job through the artpipe queue
 
+**Telemetry first.** Before you measure the art pipeline again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on SteveDesktop):
+`src/RimMandrake/Utils/telemetry/telemetry events --kind art_job --since 24h --detail` (each artpipe job: channel, model, status, elapsed seconds).
+
 - 🔴 **`reference=` on an artpipe job triggers reskin-validate.** That check tests pixel-fidelity against the OLD sprite.
   - A deliberate RESTYLE always fails it. 21 Pyrelands jobs REJECTed this way, on canvas/subject-size mismatch vs the
     donor.

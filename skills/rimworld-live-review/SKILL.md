@@ -99,7 +99,7 @@ behind a firebreak. Frame the shot on the bay, never on the colony. A visit stag
 nothing: a missing or stale range returns the `range_live.py rehearse` command. Take the per-bar readings and captures from that replay.
 Use the standalone live-plan commands as recipes and context for individual
 collectors. Keep site checks and control cases in the shared scene module.
-See `skills/rimworld-load-round/SKILL.md` § Quiet range saves.
+See `skills/live-debugging-proof-harness/references/quiet-range.md`.
 - Before the capture, pause, verify the pause, and read the state of the subject back.
 - To capture pawns after you step time, use `settled_shot` (`rimbench/shotsettle.py`, §2).
 
@@ -345,9 +345,14 @@ Some tests need a pawn to *perform* an action: build a structure, operate a benc
 the job or is unfit to work, RimWorld silently never does the job. So a "nothing happened" result is usually
 the pawn, not the mechanism. The user's checklist, 2026-09-17:
 
-- **Put a HEALTHY colonist right next to the job.** With distance and a partial path, the job never starts.
-  `prep_worker()` in `stage_review.py` spawns a fresh `PlayerColony` colonist at the job cell, so no distant
-  colonist has to walk over.
+- **Put a HEALTHY colonist of the fixed cast right next to the job.** With distance and a partial path, the job never
+  starts. `prep_worker()` in `stage_review.py` spawns a fresh `PlayerColony` colonist at the job cell, gives it the
+  fixed cast (`scene_cast.fix`: a backstory that disables no work, age 30) and heals it. A random colonist's backstory,
+  age, traits or old wounds can disable the job, and the job then never happens (why: `skills/rimworld-debug-testing/SKILL.md`
+  §A quicktest colonist is random).
+- **Know the game's own rule for the job before you blame the mod.** A colonist does not sow a cell next to a tree.
+  When a job fails and your first explanation of the game was wrong, ask the user
+  (`skills/live-acceptance-design/SKILL.md` §Call in a person who knows the game).
 - **Fully satisfy the pawn**: food, rest, recreation, mood and health. A hungry, exhausted or mentally-breaking pawn
   abandons the job or collapses in the middle of the test. Before you let time run, top up every need (`jawa/pawn_need`
   to 1.0, `pawn_refresh_needs`) and heal the pawn (`jawa/pawn_health healAll`).

@@ -8,6 +8,10 @@ description: Testing anything in RimWorld without spending a cold load — start
 A **quicktest** is a throwaway dev colony that the bridge starts. Old evidence and struck lines:
 [references/history.md](references/history.md).
 
+**Telemetry first.** Before you measure a game, its exceptions or the bridge again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on SteveDesktop):
+`src/RimMandrake/Utils/telemetry/telemetry games` (which game is up, and the age of its newest row), `src/RimMandrake/Utils/telemetry/telemetry exc --since 1h --game <Game>` (exception
+signatures; UNMEASURED unless the test tier is armed) and `src/RimMandrake/Utils/telemetry/telemetry bridge --since 1h --game <Game>`.
+
 > 🟢 **UPDATED 2026-08-19 — the economics changed.**
 >
 > - On the 13-mod minimal list (`modlist_swap.py`, see the `rimworld-load-round` skill), a **cold load is 22 seconds**.

@@ -43,6 +43,15 @@ three times; the sections below say how.
 
 The evidence behind every number below is in `references/history.md`.
 
+**Telemetry first.** Before you measure a pass, a fault or the game again, query the recorded telemetry (`skills/telemetry/SKILL.md`; the command runs on Archmagi and on SteveDesktop):
+
+- where the bridge time of a pass went: `src/RimMandrake/Utils/telemetry/telemetry bridge --since 3h --game <Game>`;
+- who was downed or hurt, at which tick: `src/RimMandrake/Utils/telemetry/telemetry events --kind vitals_trigger --since 3h --game <Game>`;
+- the game's tick time and events around a fault: `src/RimMandrake/Utils/telemetry/telemetry at "<HH:MM>" --span 2m --game <Game>`.
+
+Telemetry does not yet record a pass's phases, its faults' clock times or a settings revert
+(`skills/telemetry/SKILL.md` §What telemetry cannot answer yet).
+
 ## Where these rules hold
 
 - These rules hold for every mod whose live checks run on the quiet range or in scene chains, and most strongly for a
@@ -383,7 +392,8 @@ After each attempt, compare the attempt with the attempts before it.
 
 - `skills/live-debugging-proof-harness/SKILL.md`: one proof, one row, the scene contract, the outcomes, the quiet range.
 - `skills/rimbridge/references/traps/lifecycle.md`: what a load, a map switch and a session close do to held state.
-- `skills/rimworld-load-round/SKILL.md` §Quiet range saves: the range commands and the load.
+- `skills/live-debugging-proof-harness/references/quiet-range.md`: the range commands, the save, the load and the
+  mechanics of a rehearsal.
 - `~/dev/MandrakeWorkflows/skills/test-pilot-sitting/SKILL.md`: the method of one live sitting, and when the apparatus
   is the subject.
 - `~/dev/MandrakeWorkflows/skills/mutate-your-checker/SKILL.md`: see a check go red before you count its PASS.
