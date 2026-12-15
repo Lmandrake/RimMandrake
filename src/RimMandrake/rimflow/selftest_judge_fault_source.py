@@ -105,7 +105,16 @@ def t_the_live_packet_carries_the_telemetry_record():
     assert ev["telemetry"]["match"] == "none", ev["telemetry"]
     # the look's own reader finds the record of its scene in the store, and a Steve game seen from here is "none"
     live = JB.LiveEvidence(TMP, "GimmeSomeSlack", NEAR, {}, TMP, None, "c", scene="sc_shock_floor_live")
+    # The last run started before the look but finished after it.
+    for start in (5500.0, 5995.0):
+        clock = [start]
+        ST._now = lambda: clock[0]
+        ST.begin("sc_shock_floor_live", mod="GimmeSomeSlack", port=PORT)
+        ST.note("jawa/list_things", {}, True, start, start + 0.1, out={"success": True})
+        clock[0] += 10
+        ST.end("PASS")
     got = live.scene_telemetry(until=6000.0)
+    assert got["record"]["ended"] == 5510.0, got["record"]["ended"]
     assert got["match"] == "scene" and got["record"]["scene"] == "sc_shock_floor_live", got.get("match")
     far = JB.LiveEvidence(TMP, "GimmeSomeSlack", FAR, {}, TMP, None, "c", scene="sc_shock_floor_live")
     assert far.scene_telemetry(until=6000.0)["match"] == "none"

@@ -227,9 +227,15 @@ class Sweetline(unittest.TestCase):
             stack.enter_context(patch.object(self.M.COMMON,'edge',return_value={}))
             for name in self.M.FAMILIES:stack.enter_context(patch.object(self.M,'_'+name,side_effect=RuntimeError('planted bridge error') if name=='landmark' else capture))
             result=self.M.read(session,dict(rect=[0,0,224,224],map=7,home=7))
-        self.assertEqual(result['tree_landmark']['value'],'UNMEASURED')
-        self.assertIn('planted bridge error',result['tree_landmark']['evidence']['read_error']['why'])
-        self.assertEqual(result['tree_shed']['value'],'CAPTURED')
+        landmark={'sweetline_landmark','sweetline_canopy','tree_landmark'}
+        self.assertEqual(set(result),set(self.M.BARS))
+        self.assertEqual({bar for bar,r in result.items() if 'read_error' in r['evidence']},landmark)
+        for bar,r in result.items():
+            self.assertEqual(r['value'],'UNMEASURED' if bar in landmark else 'CAPTURED',bar)
+            if bar in landmark:
+                error=r['evidence']['read_error']
+                self.assertEqual(error['step'],'sweetline.landmark')
+                self.assertIn('planted bridge error',error['why'])
     def _dispatch(self,stop_fails):
         import contextlib
         from types import SimpleNamespace

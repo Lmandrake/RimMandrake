@@ -42,10 +42,13 @@ def read(session,staged,split=None):
     import split_read as SR
     split=split or SR.Split()
     p=Port(session,staged['rect']);name='ls_home_composite_'+str(staged['map']);p.save(name);out={}
+    def read_part(key,module):
+        p.reload(name)
+        return module.read(session,staged['parts'][key])
+
     try:
         for key,module in MODULES.items():
-            p.reload(name)
-            reading=split.run('home.'+key,module.read,session,staged['parts'][key],fresh=True)
+            reading=split.run('home.'+key,read_part,key,module,fresh=True)
             if reading is None:reading={bar:split.unread(bar,'home.'+key) for bar in bars(module)}
             G.need(not(set(reading)&set(out)),'two primary readers claimed the same home bar')
             out.update(reading)

@@ -147,6 +147,28 @@ def t_wrecked_run_that_raises_goes_home():
     check("a run that raised goes home", calls.index(("home",)) == 1, calls)
 
 
+def t_wrecked_repin_timeout_is_local():
+    W = _load("src/RimMandrake/WreckedMachines/range_scenes.py", "wm_repin_split")
+    runs = {"scene": ("sc_before", "sc_repair_on_machine", "sc_repair_cancelled")}
+    deciders = {run: [run] for run in runs["scene"]}
+    staged = {"name": "scene", "runs": {r: dict(run=r, chain="c", anchor=[0, 0], record=[], rect=[i, 0, 1, 1])
+                                       for i, r in enumerate(runs["scene"])}}
+
+    def pin(session, rect):
+        if rect[0] == 1:
+            raise TimeoutError("planted re-pin timeout")
+
+    with patched(W, OTHER_LIST={}, _pin=pin):
+        out, calls = _run_scene(W, runs, deciders, staged, None)
+    failed = out["sc_repair_on_machine"]
+    check("only the timed-out sub-bay goes unread", failed["value"] == "UNMEASURED"
+          and "planted re-pin timeout" in failed["evidence"]["read_error"]["why"], out)
+    check("the preceding run stands and the next names the re-pin error",
+          out["sc_before"]["value"] == out["sc_repair_cancelled"]["value"] == "PASS"
+          and out["sc_repair_cancelled"]["evidence"].get("read_after_error") == ["sc_repair_on_machine.pin"]
+          and ("read", "sc_repair_cancelled") in calls, out)
+
+
 def t_utilitycreatures_keeps_claims_before_the_error():
     U = _load("src/RimMandrake/UtilityCreatures/range_scenes.py", "uc_range_split")
     V = U.V
@@ -218,6 +240,37 @@ def t_leaningscrub_home_part_that_raises():
           and len(reloads) == 3, (out, reloads))
     check("a fresh part is not marked after the error", "read_after_error" not in out["h_second"]["evidence"], out)
     check("the raising part's bar names its error", out["h_first"]["evidence"]["read_error"]["step"] == "home.first", out)
+
+
+def t_home_reload_failure_is_local():
+    import home_scene_range as H
+    reads, reloads = [], []
+
+    class Port:
+        def __init__(self, session, rect):
+            pass
+
+        def save(self, name):
+            pass
+
+        def reload(self, name):
+            reloads.append(name)
+            if len(reloads) == 2:
+                raise RuntimeError("planted reload fault")
+
+    def read(session, part):
+        reads.append(part)
+        return {part: dict(value="PASS", evidence={})}
+
+    parts = {key: key for key in ("routes", "workload", "wind", "growth", "islands")}
+    modules = {key: types.SimpleNamespace(BARS=(key,), read=read) for key in parts}
+    with patched(H, Port=Port, MODULES=modules):
+        out = H.read(object(), dict(rect=[0, 0, 1, 1], map=1, parts=parts))
+    check("only the failed reload skips its reader and the final restore runs",
+          reads == ["routes", "wind", "growth", "islands"] and len(reloads) == 6, (reads, reloads))
+    check("the failed reload belongs to workload alone", out["workload"]["value"] == "UNMEASURED"
+          and out["workload"]["evidence"]["read_error"]["step"] == "home.workload"
+          and all(out[key]["value"] == "PASS" for key in reads), out)
 
 
 def _unit(module, cls, method):
@@ -309,6 +362,7 @@ def t_a_forwarding_wrapper_counts_and_a_kept_flag_does_not():
 def t_each_split_reader_loses_only_the_raised_steps_bars():
     for reader in (t_directsun_run_that_raises_loses_only_its_bars, t_wrecked_run_that_raises_goes_home,
                    t_utilitycreatures_keeps_claims_before_the_error, t_leaningscrub_runway_part_that_raises,
+                   t_home_reload_failure_is_local, t_wrecked_repin_timeout_is_local,
                    t_leaningscrub_home_part_that_raises, t_leaningscrub_weather_group_that_raises,
                    t_leaningscrub_sweetline_family_that_raises):
         reader()

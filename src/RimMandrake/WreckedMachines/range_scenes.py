@@ -206,10 +206,14 @@ def read(session, staged):
         if run not in FOREIGN_START and (out is None or out["maps_made"] or run in OFF_RANGE):
             M.go_home(session, home, keep)
         if row.get("rect") and run not in FOREIGN_START:
-            _pin(session, row["rect"])
+            step = run + ".pin"
+            split.run(step, _pin, session, row["rect"])
+            if split.error(step):
+                results[run].extend(M.error_components(split.error(step)))
     deciders = bar_runs()
     out = {bar: M.bar_reading({r: results[r] for r in deciders[bar] if r in results}) for bar in bars(name)}
-    M.split_runs(split, deciders, out)
+    steps = {bar: [step for run in deciders[bar] for step in (run, run + ".pin")] for bar in out}
+    M.split_runs(split, steps, out)
     for bar, reading in out.items():
         elsewhere = [r for r in deciders[bar] if r in OTHER_LIST and r in SCENES[name]]
         if elsewhere and isinstance(reading["evidence"], dict):

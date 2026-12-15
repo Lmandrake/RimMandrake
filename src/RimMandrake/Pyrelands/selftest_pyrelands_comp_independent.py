@@ -39,11 +39,12 @@ class Session(object):
 
 
 @contextlib.contextmanager
-def stubs(vitals):
+def stubs(vitals, **overrides):
     """vitals(t, force) -> the colony rows; every other pre/post-row helper is a no-op."""
     names = dict(_r6_log_calls=lambda t: None, _on_site=lambda t: None, _heat_guarded=lambda t: False,
                  _offsite=lambda t: 0, _hostiles_seen=lambda t: "hostiles on the map: none", _top_up=lambda t, v: None,
                  _note=lambda t, label, data: None, _vitals=vitals)
+    names.update(overrides)
     old = {k: getattr(V, k) for k in names}
     for k, v in names.items():
         setattr(V, k, v)
@@ -72,11 +73,15 @@ def t_an_independent_row_after_a_fail_gets_its_pre_row_work():
         return {"p1": {"dead": False, "downed": False, "food": 1.0, "mental": None}}
 
     t = _t()
-    with stubs(vitals):
+    work = []
+    with stubs(vitals, _top_up=lambda t, v: work.append("food"), _heat_guarded=lambda t: True,
+               _heat_guard=lambda t, when: work.append(when)):
         with V._comp(t, "first"):
             V._fail("the first claim is wrong")
         reads.clear()
+        work.clear()
         with V._comp(t, "second", independent=True):
+            check("food and heat checks ran before the independent body", sorted(work) == ["food", "row start"], work)
             V._unmeasured(t, "its own reason")
         with V._comp(t, "third"):
             pass

@@ -329,6 +329,17 @@ def t_the_mod_list_is_read_once_per_run():
     assert asked == ["rimworld/get_mod_configuration_status"], asked
     assert rec["mods"]["state"] == "READ" and rec["mods"]["session_hash"] == "h1", rec["mods"]
 
+    asked.clear()
+    with contextlib.redirect_stderr(io.StringIO()):
+        ST.begin("sc_explicit_mods", port=PORT)
+        client = Live()
+        ST.note("rimworld/get_mod_configuration_status", {}, True, 4000.0, 4000.1, out=mods_reply(), client=client)
+        ST.note("jawa/list_things", {}, True, 4000.1, 4000.2, out={"success": True}, client=client)
+        with open(ST.end()) as f:
+            rec = json.load(f)
+    assert asked == [], asked
+    assert rec["mods"]["session_hash"] == "h1", rec["mods"]
+
 
 def t_the_player_log_is_searched_once_per_process():
     # selftest_range_maps.py ran 118 scene runs; a candidate search each (43 ms) cost it 5 s of its 10 s base.

@@ -280,10 +280,17 @@ class StageProtocolTests(unittest.TestCase):
             return original(tool,**args)
         session._look=call
         captured=W.reading('CAPTURED',dict(actual='captured real channel in a live run'))
-        with patch.object(W,'_geometry_read',return_value=copy.deepcopy(captured)),patch.object(W,'_exposure',return_value=copy.deepcopy(captured)),patch.object(W,'_raid',return_value=copy.deepcopy(captured)),patch.object(W,'_gale',side_effect=RuntimeError('planted bridge error')),patch.object(W,'_scent',return_value=copy.deepcopy(captured)),patch('check_vaporator.characterize',return_value=dict(outcome='CHARACTERIZED',acceptance=False)):
+        with patch.object(W,'_geometry_read',return_value=copy.deepcopy(captured)),patch.object(W,'_exposure',return_value=copy.deepcopy(captured)),patch.object(W,'_raid',return_value=copy.deepcopy(captured)),patch.object(W,'_gale',return_value=copy.deepcopy(captured)) as gale,patch.object(W,'_scent',return_value=copy.deepcopy(captured)),patch('check_vaporator.characterize',return_value=dict(outcome='CHARACTERIZED',acceptance=False)):
+            healthy=copy.deepcopy(W.read(session,data))
+            gale.side_effect=RuntimeError('planted bridge error')
             result=W.read(session,data)
         self.assertEqual(set(W.BARS),set(result))
-        for bar in ('gale_dust','gale_drawing'):
+        affected={'gale_dust','gale_drawing'}
+        self.assertEqual({bar for bar,r in result.items()
+                          if r['evidence'].get('read_error',{}).get('step')=='weather.gale'},affected)
+        for bar in set(W.BARS)-affected:
+            self.assertEqual(result[bar]['value'],healthy[bar]['value'],bar)
+        for bar in affected:
             self.assertEqual('UNMEASURED',result[bar]['value']);self.assertEqual('weather.gale',result[bar]['evidence']['read_error']['step'])
         self.assertEqual('CAPTURED',result['gale_exposure']['value']);self.assertNotIn('read_after_error',result['gale_exposure']['evidence'])
         self.assertEqual('CAPTURED',result['upwind_scent']['value']);self.assertEqual(['weather.gale'],result['upwind_scent']['evidence']['read_after_error'])
