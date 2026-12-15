@@ -469,6 +469,26 @@ class ReadingRegressions(unittest.TestCase):
                     row = next(r for r in rows if r["id"] == "no_sand_payload_" + phase)
                     self.assertEqual(row["verdict"], expected)
 
+    def test_fan_gas_already_through_the_exhaust_still_moved_toward_it(self):
+        """Ignition range, ArchSmall 2026-12-15 (rehearse4) and Steve1 2026-12-14: at +600 the powered corridor had blown its
+        BlindSmoke out (far 0.055, outside 0.255) while the unpowered one still held 0.122 at the far cell and none
+        outside. The bar asks that each kind 'moves toward and through the open exhaust'; the far cell alone read a race
+        the faster gas had already won. A fan that moves nothing toward the exhaust still fails."""
+        import sc_fan as fan
+
+        def verdict(r):
+            return next(x["verdict"] for x in fan.decide(r) if x["id"] == "toward_exhaust_blind")
+
+        live = dict(fan.GOOD)
+        live.update({"blind_on_open.t1.far": 0.0549, "blind_on_open.t1.out": 0.2549,
+                     "blind_on_open.t1.outkind.BlindSmoke": 0.2549,
+                     "blind_off_open.t1.far": 0.1216, "blind_off_open.t1.out": 0.0,
+                     "blind_off_open.t1.outkind.BlindSmoke": 0.0})
+        self.assertEqual(verdict(live), "PASS")
+        dead = dict(live, **{"blind_on_open.t1.far": 0.1216, "blind_on_open.t1.out": 0.0,
+                             "blind_on_open.t1.outkind.BlindSmoke": 0.0})
+        self.assertEqual(verdict(dead), "FAIL")
+
     def test_fire_edge_ember_does_not_excuse_spread_across_the_bare_break(self):
         import sc_fire_edge as fe
 

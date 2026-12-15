@@ -1,0 +1,3 @@
+deploy_custom_mods.py without --instance deploys to game a (Steam's install), not to the game you drive: each named game (ArchSmall = instance b) has its own copy of the game with its own Mods (game_instance.py: <root>/<letter>/game). On 2026-12-15 a compose deploy for ArchSmall landed in ArchBig's Mods, and ArchSmall kept loading the old Greentide grenade def (8 comps live, fileName matching) after a restart. Pass --instance <letter> on every deploy, and prove it live: read the def back (jawa/read_paths def:ThingDef/<name> comps.Count) after the relaunch.
+item: RIMMANDRAKE_NIGHT_ORDER_OF_2026_12_14_LAUNCH_THE_IGNITION
+home: skills/rimworld-deploy

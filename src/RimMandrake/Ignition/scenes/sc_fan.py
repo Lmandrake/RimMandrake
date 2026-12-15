@@ -14,7 +14,7 @@ carries its power, holds BlindSmoke and ToxGas off/open and off/sealed. Weather:
                        choice, coarse enough for one GasGrid step); the powered fans push
   identity_<k>         on/open: the kind is outside the outlet and no other kind is there (native identity kept)
   through_exhaust_<k>  on/open puts more of the kind outside than off/open
-  toward_exhaust_<k>   on/open has more at the far cell than off/open at +600
+  toward_exhaust_<k>   on/open has more at the far cell and past the outlet than off/open at +600
   clears_sooner_<k>    on/open's near cell is clear at +1800 (a tenth of its start or less: this scene's choice of usable
                        clear air) and below off/open's near cell then (power off reaches clear air later)
   exhaust_accounts_<k> on/open holds less mass than on/sealed at +600 while gas stands outside (the loss went out the exhaust)
@@ -185,8 +185,11 @@ def decide(readings):
                 "%s.t1.outkind.%s" % (on, k), *["%s.t1.outkind.%s" % (on, x) for x in others])
         R.check("through_exhaust_" + p, "the powered open corridor puts more %s outside than the unpowered one" % k,
                 lambda a, b: a > b, on + ".t1.out", off + ".t1.out")
-        R.check("toward_exhaust_" + p, "powered airflow carries more %s to the far cell than the unpowered corridor" % k,
-                lambda a, b: a > b, on + ".t1.far", off + ".t1.far")
+        # the far cell AND past the outlet: at +600 a fast kind has already gone through, its far cell draining (BlindSmoke
+        # far 0.055 + outside 0.255 against unpowered 0.122 + 0, Ignition range 2026-12-14/15), so the far cell alone read a race
+        R.check("toward_exhaust_" + p, "powered airflow carries more %s to the exhaust end (far cell and past the outlet) "
+                "than the unpowered corridor" % k,
+                lambda a, ao, b, bo: a + ao > b + bo, on + ".t1.far", on + ".t1.out", off + ".t1.far", off + ".t1.out")
         R.check("clears_sooner_" + p, "the powered near cell is clear by +1800 (a tenth of its start) and clearer than the "
                 "unpowered one (power off reaches clear air later)",
                 lambda n2, n0, o2: n2 <= n0 / 10.0 and n2 < o2, on + ".t2.near", on + ".t0.near", off + ".t2.near")
