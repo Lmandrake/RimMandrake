@@ -3887,7 +3887,7 @@ def _close(args, seat, evs, w):
 
 _EVIDENCE_PATH_RE = re.compile(
     r"(?:observed|infrastructure|src|design|world|skills)[\w./-]*"
-    r"\.(?:txt|md|json|jsonl|csv|html|log|xml|png)")
+    r"\.(?:txt|md|jsonl|json|csv|html|log|xml|png)")
 
 
 def _dead_evidence(evidence):

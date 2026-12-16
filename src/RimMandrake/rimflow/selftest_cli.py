@@ -362,6 +362,15 @@ def t_close_evidence_warns_on_a_dead_path_as_verify_does():
     assert r.stdout.strip() == "True", "close --evidence and verify do not share the warning: %s %s" % (r.stdout, r.stderr[-300:])
 
 
+def t_a_cited_jsonl_path_is_read_whole_not_as_json():
+    code = ("import sys; sys.path.insert(0, %r); import cli; "
+            "print(cli._dead_evidence('rows in design/specs/none-such/rows.jsonl and design/specs/none-such/a.json'))"
+            % os.path.dirname(CLI))
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=scratch_env(env()), cwd=REPO)
+    assert r.stdout.strip() == str(["design/specs/none-such/a.json", "design/specs/none-such/rows.jsonl"]), \
+        "%s %s" % (r.stdout, r.stderr[-300:])
+
+
 def t_replaces_moves_the_parents_prose_like_any_terminal_verb():
     fresh()
     ok("file", "REPLACED_PARENT_PROBE_FIXTURE", "--for", "BUILD", "--title", "t")
