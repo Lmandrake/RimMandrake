@@ -201,17 +201,6 @@ def heading_head(title, modset):
     return [mod for mod in modset if mod and mod.upper() == head_key][:1]
 
 
-def status(r):
-    """-> the status line of a ticket that is not the Workshop Pipeline's, or None when it is."""
-    if not isinstance(r, dict):
-        return None
-    if r.get("unreadable"):
-        return "could not look whether it is mod work: %s; nothing launches it" % r["unreadable"]
-    if r.get("mod"):
-        return "waits for the Maturation Pipeline run of %s (%s); the Workshop Pipeline does not work it" % (r["mod"], r["why"])
-    return None
-
-
 def reading(item, modset, items_dir=None):
     """-> of(item) with its prose read from disk."""
     prose, cause = prose_of(_g(item, "id"), items_dir)
