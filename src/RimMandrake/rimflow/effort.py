@@ -79,11 +79,12 @@ def floor(model=None, window=None, floors=None):
     return floors.get(tier(model) or "default", floors.get("default", FLOOR))
 
 
-def checked(lvl, model=None, window=None):
-    """-> lvl when it is a level at or over the floor of `model` (or `window`); raises UnderFloor by name."""
+def checked(lvl, model=None, window=None, low=None):
+    """-> lvl when it is a level at or over the floor of `model` (or `window`); raises UnderFloor by name. `low` is that
+    floor when the caller has already read it (a window's floor is a control-store read)."""
     if lvl not in LEVELS:
         raise UnderFloor("effort %r is no level of the CLI (%s)" % (lvl, ", ".join(LEVELS)))
-    low = floor(model, window)
+    low = floor(model, window) if low is None else low
     if LEVELS.index(lvl) < LEVELS.index(low):
         raise UnderFloor("effort %r is under the floor %r of %s: the owner ruled \"No medium anywhere\" (card "
                          "2026-11-25) for Opus and Sonnet" % (lvl, low, window or model or "a model of no tier"))
@@ -111,13 +112,14 @@ def check_table(table=None, floors=None):
 
 def level(model=None, lvl=None, hard=False, window=None):
     """-> the checked explicit, window, or model level, raised to HARD for a hard run."""
+    low = None
     if lvl:
         got = lvl
     elif window is not None:
-        got = floor(model, window)
+        got = low = floor(model, window)      # one store read: the window's level is its own floor
     else:
         got = EFFORT.get(tier(model) or "default", EFFORT["default"])
-    got = checked(got, model, window)
+    got = checked(got, model, window, low)
     if hard and LEVELS.index(got) < LEVELS.index(HARD):
         return HARD
     return got

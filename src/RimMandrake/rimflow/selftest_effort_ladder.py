@@ -519,8 +519,28 @@ def t_a_ladder_step_spends_no_counted_run():
     check("the ladder writes no verify and files nothing", not re.search(r"[\"']verify[\"']|cli\.py[\"']?,\s*[\"']file", src))
 
 
+def t_a_window_launch_reads_the_store_once():
+    """Waste read 82: level(window=...) read the window's effort from the control store twice (floor, then checked)."""
+    import seat_model as SEAT_M
+    real, n = SEAT_M.read_seat_effort, [0]
+
+    def counted(*a, **k):
+        n[0] += 1
+        return real(*a, **k)
+    with patch.object(SEAT_M, "read_seat_effort", counted):
+        got = (EF.level("sonnet", window="messenger"), EF.effort_args("sonnet", window="messenger"))
+        reads_level_and_args = n[0]
+        n[0] = 0
+        explicit = EF.level("sonnet", lvl="high", window="messenger")
+        reads_explicit = n[0]
+    check("a window launch reads the store once per level, with the same level",
+          (got, reads_level_and_args, explicit, reads_explicit) == (("low", ["--effort", "low"]), 2, "high", 1),
+          (got, reads_level_and_args, explicit, reads_explicit))
+
+
 def main():
     for t in (t_one_table_fable_low_others_high, t_the_messenger_window_is_low, t_the_conductor_window_is_medium,
+              t_a_window_launch_reads_the_store_once,
               t_a_hard_fable_run_starts_high,
               t_the_window_launch_lines_state_their_level, t_the_effort_skills_set_their_level,
               t_a_launch_without_effort_is_red, t_every_launch_in_this_tree_states_effort,
