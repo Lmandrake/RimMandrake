@@ -16763,3 +16763,12 @@ Outcome: CLEAN
 - what: Read `selftest_fast_add.py` whole beside `design/specs/2026-11-28-fast-add-lane/boundary.md` and `src/RimMandrake/rimflow/fast_add.py`. `style_door.py` reads GREEN and `boundary_check.py` covers 19 of 19 promises. `selftest_fast_add.py` passes (1.39 s) under `RM_LIVE_SETTINGS_GUARD=1` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified routed Codex/Gemini effort forwarding across local and remote hosts, missing-part and live-regression checks, flagged-path seal checks, store-limit check, and temp-dir cleanup. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE run-alive and pipeline-integration handoff (5 files)   Wed Dec 16 12:43:20 PST 2026
+- files: src/RimMandrake/rimflow/selftest_run_alive.py, design/specs/2026-12-06-pipeline-integration/boundary.md, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_handoff_record_writers.py.json, src/RimMandrake/Utils/pipeline_tests.d/tests/rimflow.selftest_run_alive.py.json, src/RimMandrake/rimflow/handoff_routes.json
+- result: TEST GAP
+- what: Read all five files whole beside `design/specs/2026-11-23-run-alive/boundary.md` and `run_alive.py`. `style_door.py` reads GREEN across all five paths. `boundary_check.py` covers 28/28 run-alive and 29/29 pipeline-integration promises. `selftest_handoff_record.py` and `selftest_handoff_record_writers.py` both pass, and all 36 manifest input paths exist. Found a Reason 2 test gap in `selftest_run_alive.py::t_a_lane_line_has_its_own_handoff_record` under `a-lane-line-has-its-own-handoff-record`. The test never exercised a relayed unowned freeze (`run_alive.py:1410`) or a failing `shadow_write`, so both faults passed all 186 checks. Added both cases and `finally:` temp-dir cleanup in `6cbadf9cfeea`. Confirmed FAIL on both planted faults (`relay_frozen_plain_tell`, `tell_lane_no_except`) and `PASS 187/187` across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat under `RM_LIVE_SETTINGS_GUARD=1`. Marked all five files clean (`RESULT: 1 left of 2803 matched`).
+- landed: main 6cbadf9cfeea (test gap fix); main (5 clean records and this log entry)
+- machine: nothing
