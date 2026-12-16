@@ -3,8 +3,8 @@
 Ticket: `RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT`, queue position 205.
 Read all 525 lines (34,532 bytes) at origin/main `60f644257388a6b378df2f1207c4984f796ac90e` on
 2026-12-16, by detached waste worker w1 on the Work Desktop (macOS). Source SHA256 before:
-`3a0c8e2bb79af4103a3c6598f1081a6a6367eb1a4d5e95cacb6cb5a108d77430`; after the repair (571 lines):
-`8e64456f4bccd8483e2325ccf3d1558b73f2dd211d1b7b97361c8cd847d59a41`.
+`3a0c8e2bb79af4103a3c6598f1081a6a6367eb1a4d5e95cacb6cb5a108d77430`; after the repair (567 lines):
+`d0998b58b4bb7b566d8e1cafc7c6f30cd4a1371149bdfa02bd9d087127f5a610`.
 
 ## Before the read
 

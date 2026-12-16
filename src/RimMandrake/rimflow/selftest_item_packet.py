@@ -550,21 +550,17 @@ def offline():
 def main():
     guard, seen = live_ledger_opens()
     with guard, offline():
-        run_all()
+        for t in (t_holds_the_item, t_decisive_notes_are_kept, t_oldest_routine_notes_go_first,
+                  t_a_note_is_whole_or_left_out, t_left_out_is_counted, t_could_not_look_is_said,
+                  t_an_unknown_item_is_said, t_a_stale_ledger_is_said, t_no_spend_in_the_text, t_blind_roles_get_none,
+                  t_every_detached_launch_carries_the_packet, t_a_launch_never_fails_on_the_packet):
+            try:
+                t()
+            except Exception as e:  # noqa: BLE001
+                chk(lambda: False, "%s raised %s: %s" % (t.__name__, type(e).__name__, e))
     chk(lambda: not seen, "offline: the run opened no file of the live ledger (%d opens)" % len(seen))
     print("%s: %d failed" % ("FAIL" if FAILS else "PASS", len(FAILS)))
     return 1 if FAILS else 0
-
-
-def run_all():
-    for t in (t_holds_the_item, t_decisive_notes_are_kept, t_oldest_routine_notes_go_first, t_a_note_is_whole_or_left_out,
-              t_left_out_is_counted, t_could_not_look_is_said, t_an_unknown_item_is_said,
-              t_a_stale_ledger_is_said, t_no_spend_in_the_text, t_blind_roles_get_none,
-              t_every_detached_launch_carries_the_packet, t_a_launch_never_fails_on_the_packet):
-        try:
-            t()
-        except Exception as e:  # noqa: BLE001
-            chk(lambda: False, "%s raised %s: %s" % (t.__name__, type(e).__name__, e))
 
 
 if __name__ == "__main__":
