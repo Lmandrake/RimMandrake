@@ -18,7 +18,10 @@ class SceneReadings(unittest.TestCase):
         context = suite.TestContext(None, anchor=(100, 100))
         context.stop_after = {row}
         context.wait_ticks = Mock()
-        context.bridge_call = Mock(return_value={"fired": True, "pawns": [{"id": "p", "faction": "Trader"}]})
+        context.bridge_call = Mock(side_effect=lambda tool, **kw: {"success": True, "ticksGameAfter": kw["ticks"]}
+                                   if tool == "jawa/time_set_ticks" else
+                                   {"fired": True, "pawns": [{"id": "p", "faction": "Trader"}]})
+        self.last_context = context
         with patch.multiple(scene, _site_start=Mock(), _prep_site=Mock(), _wall_run=Mock(),
                             _hold_free_painters=Mock(), _recruit=Mock(), _no_cleaning=Mock(),
                             _order_mark=Mock(), **helpers), self.assertRaises(suite.StopAfter):
@@ -26,6 +29,33 @@ class SceneReadings(unittest.TestCase):
         for earlier in context.components[:-1]:
             self.assertEqual(earlier.verdict, "PASS", earlier.detail)
         return context.components[-1]
+
+    def test_sooner_flip_uses_an_expired_claim_without_simulating_away_the_marks(self):
+        staged = False
+
+        def held(*args, **kwargs):
+            nonlocal staged
+            staged = True
+            return "A", {"m1": {"x": 100, "z": 100}, "m2": {"x": 101, "z": 100}}, {}
+
+        def static(t, typ, method, args):
+            return ("OTHER faction B" if method == "Other" else "READ standing 2", 1000)
+
+        def settings(t, args):
+            return {"on": "True", "mode": "Larger", "push": "1.5"}
+
+        row = self.run_to("scene_pressure_points_read", "sooner_flip_mid_claim_returns_after_the_delay",
+                          _need_pressure=Mock(), _pset=settings, _held_exit=held, _static=static,
+                          _prefresh=lambda t: {"letters": str(int(staged)), "letter": "Marked by A"},
+                          _pread=lambda t, f: {"standing": "2", "factor": "1.5", "pressured": str(f == "A"), "returnIn": "600000"},
+                          _ppoints=lambda t, f: (1500 if f == "A" else 1000, 1000))
+        self.assertEqual(row.verdict, "PASS", row.detail)
+        jumps = [c.kwargs for c in self.last_context.bridge_call.call_args_list if c.args == ("jawa/time_set_ticks",)]
+        self.assertEqual(len(jumps), 2, "age and restore the paused clock")
+        self.assertGreater(jumps[0]["ticks"] - 1000, 600000, "claim must be older than its return delay")
+        self.assertTrue(jumps[0]["timeException"])
+        self.assertEqual(jumps[1]["ticks"], 1000)
+        self.last_context.wait_ticks.assert_not_called()
 
     def test_visit_requires_a_real_loss_even_when_the_game_scales_the_charge(self):
         for moved, expected in ((0, "FAIL"), (-6, "PASS")):

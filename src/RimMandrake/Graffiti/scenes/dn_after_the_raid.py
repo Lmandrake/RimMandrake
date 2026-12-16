@@ -387,8 +387,6 @@ def scene_exit_tag_held_pawn(t):
             t._current.detail = "EnemyClaim stage %r over %d tag(s)" % (st, len(tags))
 
 
-CLAIM_STANDS_TICKS = 3000     # how long the claim stands in larger mode before the switch: under any exit mark's open life
-
 
 @suite.chain("scene_pressure_points_read")
 def scene_pressure_points_read(t):
@@ -466,23 +464,37 @@ def _pressure_points_read(t):
         if mode == "larger":
             with t.component("sooner_flip_mid_claim_returns_after_the_delay"):
                 if t._guard():
-                    # the claim stands a while in larger mode, nobody answering A's marks meanwhile. Not a third of a day: A's unroofed exit
-                    # marks can weather away inside 20000 ticks (open life from 0.3 d, RM_GraffitiKernel WeatherDays), and the record then
-                    # read standing 0, pressured False before the switch (visit 1 on ArchBig, 2026-12-06)
-                    with _no_free_painting(t):
-                        t.wait_ticks(CLAIM_STANDS_TICKS)
-                    _pset(t, "true;sooner;%s" % start.get("push", ""))
-                    _prefresh(t)
-                    ra = _pread(t, faction)
-                    _pset(t, "true;larger;%s" % start.get("push", ""))
-                    _prefresh(t)
+                    # Age the claim past its entire return delay on the paused clock. Simulating days lets the exit marks
+                    # weather away, so it cannot decide the old-claim bug. No ticks run during this declared clock exception.
+                    _, before = _static(t, PRESSURE_PROOF, "Read", faction)
+                    if before is None:
+                        raise ExpectationFailed("no clock reading before aging the pressure claim")
+                    claim_age = round(_kernel_const("SoonerBaseDays") * 60000 / float(ra.get("factor") or 1)) + 250
+
+                    def clock(at):
+                        r = t.bridge_call("jawa/time_set_ticks", ticks=at, timeException=True,
+                                          why="Sooner old-claim regression: paused age setup and restore, no simulated time")
+                        if not (r or {}).get("success") or r.get("ticksGameAfter") != at:
+                            raise ExpectationFailed("pressure claim clock assignment failed: %r" % (r,))
+
+                    try:
+                        clock(int(before) + claim_age)
+                        _pset(t, "true;sooner;%s" % start.get("push", ""))
+                        _prefresh(t)
+                        ra = _pread(t, faction)
+                    finally:
+                        try:
+                            _pset(t, "true;larger;%s" % start.get("push", ""))
+                            _prefresh(t)
+                        finally:
+                            clock(int(before))
                     delay = round(_kernel_const("SoonerBaseDays") * 60000 / float(ra.get("factor") or 1))
                     ret = ra.get("returnIn", "-")
                     # Refresh also runs every 250 ticks on its own, so the return may have been set up to 250 ticks before this read
                     if ret == "-" or not (delay - 300 <= int(ret) <= delay):
-                        raise ExpectationFailed("switched to sooner after CLAIM_STANDS_TICKS of claim: A returns in %r ticks, want the switch plus the "
-                                                "delay (%d, within 300); A's record %r" % (ret, delay, ra))
-                    t._current.detail = "returnIn %s, delay %d" % (ret, delay)
+                        raise ExpectationFailed("switched to sooner after %d ticks of claim: A returns in %r ticks, want the switch plus the "
+                                                "delay (%d, within 300); A's record %r" % (claim_age, ret, delay, ra))
+                    t._current.detail = "claimAge >= %d, returnIn %s, delay %d" % (claim_age, ret, delay)
 
         with t.component("pressure_%s_stays_with_one_scrubbed" % mode):
             if t._guard():
