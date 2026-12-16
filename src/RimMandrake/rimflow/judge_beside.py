@@ -5317,7 +5317,9 @@ def run_card_remediation(root, mod, kind, commit, model, runner, inspect, *,
             if _is_blind(fetched):
                 raise CouldNotLook(fetched.cause)
             published_commit(root, fixed)
-        changed = _git(root, "diff", "--name-only", "-z", pin, fixed)
+        # Attribute only this published repair, not other runs' commits since the judged pin.
+        # The next look's scope still uses the full pin..fixed interval in touched().
+        changed = _git(root, "diff", "--name-only", "-z", fixed + "^", fixed)
         if _is_blind(changed):
             raise CouldNotLook(changed.cause)
         fixed_files = [path for path in os.fsdecode(changed).split("\0") if path]
