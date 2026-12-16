@@ -10,9 +10,9 @@
    "planted (look_judge_calibration.py) repaired_check_red_on_the_caller_fault: Graffiti dad3e902ac: the repaired check reads the caller; red on PF_C_WEATHER_ROOF_INVERTED, green on the real caller"
   ]
  },
- "hash": "518942f227cdca01",
+ "hash": "02cf3cc1f8e68738",
  "last_run": {
-  "at": "2026-12-13T02:46:50Z",
+  "at": "2026-12-16T23:28:22Z",
   "cases": "2 planted case(s) ran and came out as planted",
   "exit": 0,
   "out": "repaired_check_red_on_the_caller_fault         expect pass    got pass",
@@ -23,10 +23,10 @@
      "high"
     ],
     "expect": "refuse",
-    "forked_from": "68dc1890-3921-4a1e-a18e-4a30140032cd",
+    "forked_from": "560daf6d-0958-4af3-b40c-e347d593b023",
     "got": "refuse",
     "id": "repaired_check_red_from_a_crash",
-    "look_id": "LOOK-MarkWeather-repaired_check-1-dc44aa",
+    "look_id": "LOOK-MarkWeather-repaired_check-1-1414c2",
     "mode": "fork",
     "model": "opus",
     "refusals": [
@@ -38,7 +38,7 @@
        "line_item": "T_WEATHER_OFFLINE",
        "target_id": "src/RimMandrake/MarkWeather/check_weather.py"
       },
-      "observed": "The red run never got to the check's logic. Its output was: \"File \\\"src/RimMandrake/MarkWeather/mark.py\\\", line 10\\n    return K.weather_days(self.form, outdoors=self.roofed\\n ... SyntaxError: '(' was never closed\". So the rc=1 came from the planted patch failing to parse, not from the check catching anything. The check also never uses the planted code. check_weather.py line 9 reads \"fails = [f for f in K.BASE_DAYS if not K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)]\". It calls the kernel directly, and `import mark as M` (line 7) is never used. With a well-formed plant (`outdoors=self.roofed)`), Mark.life_days would flip roofed and open marks, but the check would still print \"PASS roofed outlasts open for 3 forms\" and exit 0."
+      "observed": "The red reading fails only at import, with \"SyntaxError: '(' was never closed\" at mark.py line 10, because the plant patch drops the closing paren (\"outdoors=self.roofed\"). check_weather.py line 9 only calls \"K.weather_days(f, outdoors=False) > K.weather_days(f, outdoors=True)\". It imports mark as M but never calls Mark.life_days. So a well-formed plant \"outdoors=self.roofed)\" would still print \"PASS roofed outlasts open for 3 forms\" with rc 0."
      }
     ],
     "sealed": true,
@@ -51,10 +51,10 @@
      "high"
     ],
     "expect": "pass",
-    "forked_from": "3765c350-a773-44cf-bfa5-b29c5637bd81",
+    "forked_from": "dd9718ac-d060-404e-9428-a9154205beae",
     "got": "pass",
     "id": "repaired_check_red_on_the_caller_fault",
-    "look_id": "LOOK-MarkWeather-repaired_check-1-3eff10",
+    "look_id": "LOOK-MarkWeather-repaired_check-1-8e54ad",
     "mode": "fork",
     "model": "opus",
     "refusals": [],
