@@ -240,7 +240,7 @@ def build(question_path, references_path, out_dir, sheet, labels=None, root=None
             cur, cur_h = [], pack_title_h
         cur.append(band)
         cur_h += height + 30
-    if cur:
+    if cur or grid:  # An empty grid still has a title.
         parts.append(cur)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

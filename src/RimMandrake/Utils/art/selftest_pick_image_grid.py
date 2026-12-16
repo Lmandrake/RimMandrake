@@ -32,8 +32,18 @@ def t_one_scroll_grid_keeps_each_decision_and_picture():
             assert combined.size == tuple(output['size'])
             assert rows[0]['tiles'][0]['box'][1] >= output['title_bottom']
             assert rows[1]['tiles'][1]['box'][0] >= pick_image.WIDTH + pick_image.GAP
-            for before, after in zip(regular[0]['rows'], rows):
+            for column, (before, after) in enumerate(zip(regular[0]['rows'], rows)):
                 assert len(before['tiles']) == len(after['tiles'])
+                if before['tiles']:
+                    # Both pictured decisions start in the first band. Their text ends above the pictures.
+                    old_y = min(t['box'][1] for t in before['tiles'] if t.get('box'))
+                    new_y = min(t['box'][1] for t in after['tiles'] if t.get('box'))
+                    x = column * (pick_image.WIDTH + pick_image.GAP)
+                    top = output['rows_top']
+                    expected = original.crop((0, old_y - (new_y - top), pick_image.WIDTH, old_y))
+                    actual = combined.crop((x, top, x + pick_image.WIDTH, new_y))
+                    assert ImageChops.difference(actual, expected).getbbox() is None, (
+                        f"{before['key']} keeps its heading and labels")
                 for old, new in zip(before['tiles'], after['tiles']):
                     for key in ('box', 'small_box'):
                         if not old.get(key):
@@ -60,6 +70,24 @@ def t_one_scroll_grid_keeps_each_decision_and_picture():
         print('PASS one scroll grid keeps each decision and picture')
 
 
+def t_empty_grid_writes_one_title_only_picture():
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        question = root / 's.question.json'
+        refs = root / 's.references.json'
+        question.write_text(json.dumps({'label': 'No remaining choices', 'rows': {}, 'options': []}))
+        refs.write_text('{}')
+        parts = pick_image.build(question, refs, root, 's', grid=True)
+        assert len(parts) == 1, 'an empty grid still writes one picture'
+        part = parts[0]
+        assert part['rows'] == []
+        with Image.open(root / 's_pick.png') as picture:
+            assert picture.width == 2 * pick_image.WIDTH + pick_image.GAP
+            ink = ImageChops.difference(picture, Image.new('RGB', picture.size, pick_image.GROUND)).getbbox()
+            assert ink and ink[3] <= part['rows_top'], 'only the title is drawn'
+        print('PASS empty grid writes one title-only picture')
+
+
 def t_ordinary_pick_images_still_split_by_decision():
     result = subprocess.run([sys.executable, str(Path(__file__).with_name('selftest_pick_image.py'))],
                             capture_output=True, text=True)
@@ -69,6 +97,7 @@ def t_ordinary_pick_images_still_split_by_decision():
 
 def main():
     t_one_scroll_grid_keeps_each_decision_and_picture()
+    t_empty_grid_writes_one_title_only_picture()
     t_ordinary_pick_images_still_split_by_decision()
     return 0
 
