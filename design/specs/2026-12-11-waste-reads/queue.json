@@ -17,10 +17,10 @@
     }
   },
   "counts": {
-    "cohort": 449,
+    "cohort": 450,
     "completed": 85,
-    "owed": 364,
-    "flagged_owed": 173,
+    "owed": 365,
+    "flagged_owed": 174,
     "timer_reachable_owed": 187
   },
   "queue": [
@@ -5837,6 +5837,19 @@
       "position": 358
     },
     {
+      "path": "door",
+      "bytes": 1010,
+      "lines": 17,
+      "old_read": {
+        "record": "infrastructure/state/code_review/flags/BENCH.jsonl:258",
+        "at": "2026-12-03T19:16:54.697757Z"
+      },
+      "flagged": true,
+      "timer_chain": [],
+      "dispatch": "check that no other worker holds the file before starting the whole read",
+      "position": 359
+    },
+    {
       "path": "acct",
       "bytes": 850,
       "lines": 11,
@@ -5847,7 +5860,7 @@
       "flagged": false,
       "timer_chain": [],
       "dispatch": "check that no other worker holds the file before starting the whole read",
-      "position": 359
+      "position": 360
     },
     {
       "path": "src/RimMandrake/Utils/scene_compare_plans/colony_drift.py",
@@ -5860,7 +5873,7 @@
       "flagged": false,
       "timer_chain": [],
       "dispatch": "check that no other worker holds the file before starting the whole read",
-      "position": 360
+      "position": 361
     },
     {
       "path": "pipe",
@@ -5873,7 +5886,7 @@
       "flagged": false,
       "timer_chain": [],
       "dispatch": "check that no other worker holds the file before starting the whole read",
-      "position": 361
+      "position": 362
     },
     {
       "path": "src/RimMandrake/Utils/scene_compare_plans/colony_drift_rand.py",
@@ -5886,7 +5899,7 @@
       "flagged": false,
       "timer_chain": [],
       "dispatch": "check that no other worker holds the file before starting the whole read",
-      "position": 362
+      "position": 363
     },
     {
       "path": "src/RimMandrake/rimflow/scene_size_tree_check.py",
@@ -5899,7 +5912,7 @@
       "flagged": false,
       "timer_chain": [],
       "dispatch": "check that no other worker holds the file before starting the whole read",
-      "position": 363
+      "position": 364
     },
     {
       "path": "tweak",
@@ -5912,7 +5925,7 @@
       "flagged": false,
       "timer_chain": [],
       "dispatch": "check that no other worker holds the file before starting the whole read",
-      "position": 364
+      "position": 365
     }
   ],
   "completed": [

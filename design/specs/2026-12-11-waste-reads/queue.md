@@ -4,15 +4,15 @@ Queue construction: `RIMMANDRAKE_BUILD_THE_QUEUE_OF_OWED_WASTE_READS_FOR_PIPELIN
 Open read backlog: `RIMMANDRAKE_READ_OWED_PIPELINE_FILES_FOR_WASTE_AND_ROT`.
 The ordered records are in [queue.json](queue.json), measured at origin/main `d0c6f27930fb8ff8ab201e7f091208d981e87b30`.
 
-The census contains 449 existing pipeline source files with a clean review or flag dated before
-2026-12-11 in America/Los_Angeles. Of these, 85 have a later read and 364 still owe the waste-and-rot
-read. The queue retains 173 flagged files; 187 entries have static timer reachability evidence.
+The census contains 450 existing pipeline source files with a clean review or flag dated before
+2026-12-11 in America/Los_Angeles. Of these, 85 have a later read and 365 still owe the waste-and-rot
+read. The queue retains 174 flagged files; 187 entries have static timer reachability evidence.
 Each entry holds its byte and line counts, the older review's shard and line, its flag state, and its timer chain.
 
 ## Scope and order
 
 Pipeline membership comes from the checked-in `pipeline_tests.d/pipeline_files` globs. Source includes Python,
-shell, PowerShell, C# and extensionless scripts, including the root `acct`, `pipe` and `tweak` doors. Rule prose,
+shell, PowerShell, C# and extensionless scripts, including the root `acct`, `door`, `pipe` and `tweak` commands. Rule prose,
 configuration, generated records and data are outside this code-read queue. Deleted files incur no read.
 A clean read after the rule date settles this one historical read even if the source later changed. A later flag
 alone does not settle it. The completed records also include the whole standard scans and the measured whole reads
