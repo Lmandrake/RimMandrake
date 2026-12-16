@@ -135,6 +135,9 @@ ends uses the background command.
   too. A caller that already carries a take keeps it; a caller that holds no game or two games, or whose lock cannot be
   read, hands on nothing, and the job runs as before. (judge_beside.py under waitalive.py refused its own run's
   ArchSmall hold on 2026-12-05.)
+- **a-job-claims-for-the-callers-driver.** When the caller runs under a `claude` or `codex` process and sets no
+  `RM_DRIVER_PID`, the job inherits `RM_DRIVER_PID` in its environment and `WSLENV`. A caller under another program or
+  already carrying `RM_DRIVER_PID` gets no change.
 
 - **a-wait-reads-the-job-record-once.** One wait reads `job.json` and the boot id once; each poll reads `exit.json`
   once and the liveness of the recorded processes. (Waste read 41, 2026-12-16: a 51-poll wait read `job.json` 53 times.)
@@ -150,8 +153,9 @@ job's tree (`ssh`, `testq.py wait`, `systemd-run --wait`) burns nothing here. Fo
 NOT LOOK, not HUNG (a FlowWorks `review_map.py --build` under `python.exe` printed nothing for about 19 minutes on
 2026-11-28). For the other cases it says HUNG, and its line shows which readings it had. The cure is a progress source
 (`--progress FILE|FOLDER`, or the two that need no flag: a `./publish`, a `scene.py` scenario), never a longer
-`--silence` and never an `attach` before the line is read. A job that `waitalive.py run` starts runs outside the
-caller's process tree, so a driver lock or a bridge take that the caller holds does not cover it.
+`--silence` and never an `attach` before the line is read. A job runs outside the caller's process tree, so `start()`
+copies the caller's `claude` or `codex` driver (`RM_DRIVER_PID`) and single held game take (`RM_HOST_GUARD_GEN`,
+`RM_HOST_GUARD_GAME`) into the job's environment and `WSLENV`.
 
 Later lists beside this page: `polish.md`.
 
