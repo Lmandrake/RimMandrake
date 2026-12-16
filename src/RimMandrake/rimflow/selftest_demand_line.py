@@ -443,6 +443,37 @@ def t_fresh_meter_and_general_wait_stay_quiet():
         assert len(reading["waits"]) == 1 and reading["waits"][0]["exclusive_account"] is None
 
 
+def t_timed_pass_reads_the_meters_once():
+    """One timed pass merges the account readings once: build_demand_line reuses the pass's readings, so each
+    Antigravity pool's history (gemini_lane.history_burn, a whole read of agy_readings.jsonl) is read once a pass."""
+    import gemini_lane as GL
+    with tempfile.TemporaryDirectory(prefix="rm-unit-demand-") as tmp:
+        env, plan, frame, plan_dir = _seed_env(Path(tmp))
+        frame = dict(frame, agy=dict(frame["agy"], burn_h=None))
+        snap = _snapshot()
+        snap["accounts"]["agy claude+gpt"] = {"provider": "Gemini", "state": "MEASURED", "stale": False,
+                                              "left": 70.0, "reset": RESET_48H, "age_min": 5.0, "why": ""}
+        calls = {"readings": 0, "history": 0}
+        real_ar, real_hb = DL._account_readings, GL.history_burn
+
+        def ar(*a, **k):
+            calls["readings"] += 1
+            return real_ar(*a, **k)
+
+        def hb(*a, **k):
+            calls["history"] += 1
+            return real_hb(*a, **k)
+
+        with patch.dict(os.environ, env), patch.object(DL, "_account_readings", ar), \
+                patch.object(GL, "history_burn", hb):
+            reading = DL.timed_pass(plan=plan, frame=frame, snapshot=snap, out_dir=plan_dir, now=NOW, refreshers={})
+            again = DL.build_demand_line(plan, frame, snap, now=NOW, meter_refreshes=reading["meter_refreshes"],
+                                         last_refresh=reading["last_refresh"])
+        assert calls["readings"] == 2, f"one merge for the pass and one for the direct build, got {calls}"
+        assert calls["history"] == 4, f"two pools, once each per merge, got {calls}"
+        assert reading == again, "the reused readings must give the same reading as a fresh merge"
+
+
 def main():
     tests = [
         t_demand_line_lists_each_wait_with_its_end_event,
@@ -453,6 +484,7 @@ def main():
         t_missing_meter_is_could_not_look,
         t_a_slot_wait_ends_when_a_slot_frees_not_at_an_account_reset,
         t_fresh_meter_and_general_wait_stay_quiet,
+        t_timed_pass_reads_the_meters_once,
     ]
     for fn in tests:
         fn()

@@ -51,6 +51,9 @@ Tests: `src/RimMandrake/rimflow/selftest_demand_line.py` (unit promises),
 - **missing_meter_is_could_not_look.** When an account's meter is missing, unreadable, unmeasured, or lacks a reset
   time or burn rate, its expiring allowance reads `COULD NOT LOOK` (`expiring_unused_pts` is `None`), never `0`.
   Readable accounts in the same pass still compute and print their real figures.
+- **timed_pass_reads_the_meters_once.** One timed pass merges the account readings once and builds the demand
+  line from that merge, so each Antigravity pool's history (`gemini_lane.history_burn`, a whole read of
+  `agy_readings.jsonl`) is read once a pass. The reading equals the one a fresh merge of the same inputs gives.
 
 ## LIMITS
 

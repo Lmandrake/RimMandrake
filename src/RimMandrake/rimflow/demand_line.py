@@ -20,7 +20,6 @@ import math
 import os
 from pathlib import Path
 import sys
-import time
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
@@ -531,13 +530,17 @@ def build_demand_line(
     prev: dict | None = None,
     meter_refreshes: list[dict] | None = None,
     last_refresh: dict | None = None,
+    readings: dict | None = None,
 ) -> dict:
     """Build the demand line reading from the account plan, frame, and work_router snapshot.
 
-    Pure function: reads inputs only, changes no account plan or live state.
+    Pure function: reads inputs only, changes no account plan or live state. `readings` is the
+    _account_readings merge of the same inputs at the same `now` (a timed pass passes its own, so
+    each Antigravity history is read once a pass); None merges them here.
     """
     now = float(now if now is not None else (snapshot or {}).get("at") or (frame or {}).get("now") or AP.clock())
-    readings = _account_readings(plan, frame, snapshot, now)
+    if readings is None:
+        readings = _account_readings(plan, frame, snapshot, now)
     prev_waits = {
         w["item"]: w for w in ((prev or {}).get("waits") or ())
         if isinstance(w, dict) and w.get("item")
@@ -788,6 +791,7 @@ def timed_pass(
     )
     reading = build_demand_line(
         plan, frame, snapshot, now=now, prev=prev, meter_refreshes=refreshes, last_refresh=new_last,
+        readings=readings,
     )
     if not dry:
         AP.write_atomic(base / DEMAND_FILE, reading)
