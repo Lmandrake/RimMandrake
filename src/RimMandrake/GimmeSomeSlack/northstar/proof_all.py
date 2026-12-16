@@ -5,7 +5,7 @@ section 2 the cut-by-cut reasoning, section 3 the row table). Owner, typed: "red
 verifications and verification stations for the human review sheet as well. If so, remove them. Then run them;
 and finally handoff." and "Yes you should examine the hash bound ones too. This is a full densification."
 
-    python3    src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --offline-gate        # WSL: the offline tier only (seconds)
+    python3    src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --offline-gate        # WSL: prepare BEFORE taking a game
     python.exe src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live [--no-shots]   # gimmesomeslack tier, bridge held
     python.exe src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --only core,aerial --no-fresh-map   # debug a block
     python.exe src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --live --fresh-map    # the old path: a new quicktest map
@@ -18,10 +18,11 @@ before; --no-fresh-map uses whatever map is current; --site-save NAME picks anot
 Run python.exe from the repo root (bridge calls only work under python.exe; pipe through tr -d '\\r').
 
 ORDER (section 6; one map -- the clean saved site by default -- one calm-world setup, the census save + load, then S12d's own save + load):
-  0. offline gate, run in WSL python3 (numpy, the C# SelfTest): validation.py O1-O8 (O3 = C# SelfTest vs the Python
+  0. offline gate, prepared before taking a game in WSL python3 (numpy, the C# SelfTest): validation.py O1-O8 (O3 = C# SelfTest vs the Python
      oracle + its --probe mutation + the DeterminismChecks floor replay), northstar_matrix/selftest.py,
      human_review.py --plan, selftest_human_review.py, and the design spec JSON for the matrix. Any red refuses to go
-     live, except an id named with --allow-red (recorded in the result).
+     live, except an id named with --allow-red (recorded in the result). The result and design spec are retained for
+     clean HEAD. --live reads that prepared result and refuses if it is absent; it never runs offline checks.
   1. P1 the map (250x250: the loaded site save, or --fresh-map)  P2 tier running + startup log clean  P2c control noise (on a map already swept: calm_map)
      P3 probe channels (cord/aerial) + site pinned (weather Clear locked, calm_map again: fog triggers disarmed, hostile
      buildings and non-colonists destroyed, the whole map unfogged, then re-swept for what the unfog released; noon,
@@ -57,6 +58,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -244,10 +246,11 @@ def offline_gate():
     if rc:
         red.append("selftest_human_review")
     # GPT deep review 2026-10-22 E.4: the proof harness's own selftest was run by nobody
-    rc, out, w = _run([sys.executable, os.path.join(HERE, "northstar", "selftest_proof_all.py")])
-    steps["selftest_proof_all"] = {"exit": rc, "tail": out.strip().splitlines()[-1:], "wall_s": w}
-    if rc:
-        red.append("selftest_proof_all")
+    for test in ("selftest_proof_all", "selftest_proof_gate_cache"):
+        rc, out, w = _run([sys.executable, os.path.join(HERE, "northstar", test + ".py")])
+        steps[test] = {"exit": rc, "tail": out.strip().splitlines()[-1:], "wall_s": w}
+        if rc:
+            red.append(test)
     # the test table's census deciders (make_test_table feeds the certificate): a mod commit lands against them too
     for census in OFFLINE_CENSUS_TESTS:
         rc, out, w = _run([sys.executable, os.path.join(HERE, census)])
@@ -272,9 +275,56 @@ def offline_gate_refusal(platform=None):
     return None
 
 
+def _gate_commit():
+    """Only a clean checkout identifies the inputs of a retained gate."""
+    def git(*args):
+        return subprocess.check_output(["git", "-C", V.REPO, *args], text=True).strip()
+    if git("status", "--porcelain", "--untracked-files=normal"):
+        return None
+    return git("rev-parse", "HEAD")
+
+
+def prepared_offline_gate(prepare=False):
+    """Prepare offline, or read only: live proofs never compute the offline gate.
+
+    Raw verdicts and their spec live in scratch/proof_gate/<HEAD>. Acceptance
+    overrides belong to a live invocation, never to this retained result.
+    """
+    commit = _gate_commit()
+    folder = os.path.join(SCRATCH_POSIX, "proof_gate", commit) if commit else None
+    record = os.path.join(folder, "gate.json") if folder else None
+    if record:
+        try:
+            with open(record, encoding="utf-8") as f:
+                saved = json.load(f)
+            gate = saved["gate"]
+            with open(gate["spec_posix"], "rb") as f:
+                spec_hash = hashlib.sha256(f.read()).hexdigest()
+            if saved["commit"] == commit and saved["spec_sha256"] == spec_hash:
+                return gate
+        except (OSError, ValueError, KeyError, TypeError):
+            pass  # derived data: a missing or damaged entry needs offline preparation
+    if not prepare:
+        return {"red": ["gate:not prepared for clean HEAD; before taking a game run "
+                        "python3 src/RimMandrake/GimmeSomeSlack/northstar/proof_all.py --offline-gate"], "steps": {}}
+    gate = offline_gate()
+    if commit and _gate_commit() == commit and gate.get("spec_posix") and os.path.isfile(gate["spec_posix"]):
+        os.makedirs(folder, exist_ok=True)
+        spec = os.path.join(folder, SPEC_NAME)
+        shutil.copyfile(gate["spec_posix"], spec)
+        gate = dict(gate, spec_posix=spec,
+                    spec_win=SCRATCH_WIN + "\\proof_gate\\" + commit + "\\" + SPEC_NAME)
+        with open(spec, "rb") as f:
+            spec_hash = hashlib.sha256(f.read()).hexdigest()
+        with open(record + ".tmp", "w", encoding="utf-8") as f:
+            json.dump({"commit": commit, "spec_sha256": spec_hash, "gate": gate}, f)
+        os.replace(record + ".tmp", record)
+    return gate
+
+
 def offline_gate_from_windows():
     me = V._posix(os.path.abspath(__file__))
-    r = subprocess.run(["wsl.exe", "python3", me, "--offline-gate"], capture_output=True, text=True, timeout=3600)
+    r = subprocess.run(["wsl.exe", "python3", me, "--cached-gate"], capture_output=True, text=True, timeout=3600)
     for ln in reversed((r.stdout or "").splitlines()):
         if ln.startswith("GATE_JSON "):
             return json.loads(ln[len("GATE_JSON "):])
@@ -1163,7 +1213,8 @@ def summary(res):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--offline-gate", action="store_true", help="(WSL) run the offline tier and print GATE_JSON")
+    ap.add_argument("--offline-gate", action="store_true", help="(WSL) prepare the gate for clean HEAD before taking a game; reuse a prepared result")
+    ap.add_argument("--cached-gate", action="store_true", help="(WSL) read a prepared gate without running checks")
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--no-shots", action="store_true", help="state only: no screenshot renders (camera moves kept)")
     ap.add_argument("--only", default=None, help="comma list of blocks (%s): a PARTIAL run, for debugging" % ",".join(BLOCKS))
@@ -1181,15 +1232,15 @@ def main(argv=None):
                     help="with ONE block in --only: after the run print scene SCENE's verdict over that block's rows only "
                          "(exit 0 PASS, 1 FAIL, 2 UNMEASURED); implies --skip-offline (sitting_steps.py: the sitting stepper's command)")
     a = ap.parse_args(argv)
-    if a.offline_gate:
+    if a.offline_gate or a.cached_gate:
         why = offline_gate_refusal()
         if why:
             print("UNMEASURED " + why)
             print("GATE_JSON " + json.dumps({"red": [], "unmeasured": [why], "steps": {}}))
             return 3
-        g = offline_gate()
+        g = prepared_offline_gate(prepare=a.offline_gate)
         print("GATE_JSON " + json.dumps(g, default=str))
-        return 1 if g["red"] else 0
+        return 1 if g["red"] or g.get("unmeasured") else 0
     if not a.live:
         ap.print_help()
         return 2
@@ -1204,12 +1255,12 @@ def main(argv=None):
     gate = None
     if not a.skip_offline:
         t = time.time()
-        gate = offline_gate_from_windows()
+        gate = offline_gate_from_windows() if sys.platform == "win32" else prepared_offline_gate()
         gate["wall_s"] = round(time.time() - t, 1)
         unaccepted = [r for r in gate["red"] if not any(r == x or r.endswith(":" + x) for x in a.allow_red)]
         gate["accepted_red"] = [r for r in gate["red"] if r not in unaccepted]
         print("offline gate: %d red %s, accepted %s (%ss)" % (len(gate["red"]), unaccepted, gate["accepted_red"], gate["wall_s"]), flush=True)
-        if unaccepted:
+        if unaccepted or gate.get("unmeasured"):
             print("REFUSED: offline red -- not going live")
             return 1
     V.SHARED = True
