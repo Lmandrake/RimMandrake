@@ -2727,7 +2727,7 @@ def _claim(args, seat):
     tok = getattr(args, "token", None)
     held = None
     with lease.dispatch_lock():
-        w = _replay_now()
+        evs, w = load()
         it = w.items.get(args.id)
         now = model.epoch_now()
         start_fields = {}
@@ -2744,7 +2744,22 @@ def _claim(args, seat):
                             "ts": model.stamp(now)})
                 held = {"id": args.id, "token": tok, "expires": exp}
             else:
-                held = _take_lease(it, seat, now)
+                cur = it.lease if (it.lease and model.lease_status(it, now) == "live") else None
+                mine = (os.environ.get("RM_ROLE_UNIT") or "").strip()
+                holder = (cur.get("role_unit") or "").strip() if cur else ""
+                if cur and mine and holder == mine:
+                    exp = lease.expires_at(now)
+                    _write_one({"seat": seat, "event": "lease", "id": args.id,
+                                "action": "renew", "token": cur["token"], "expires": exp,
+                                "ts": model.stamp(now)})
+                    held = {"id": args.id, "token": cur["token"], "expires": exp}
+                elif cur and mine and holder and _successor_passes(evs, it, holder, mine):
+                    _write_one({"seat": seat, "event": "lease", "id": args.id,
+                                "action": "release", "token": cur["token"],
+                                "ts": model.stamp(now)})
+                    held = _take_lease(it, seat, now)
+                else:
+                    held = _take_lease(it, seat, now)
             if it.state != "doing":
                 _write_one(dict({"seat": seat, "event": "claim", "id": args.id}, **start_fields))
                 _write_one(dict({"seat": seat, "event": "start", "id": args.id}, **start_fields))
@@ -2964,7 +2979,85 @@ def _successor_refusal(w, iid, by):
     return None
 
 
-def _lease_stops_end(w, iid, verb, seat, despite, args=None):
+_DETACHED_ENDED_RX = re.compile(r"^DETACHED run (\S+) ended\b")
+_SUCCESSOR_KEYS = ("continued_from", "resumed_from", "form_repair_of", "continue_root")
+
+
+def _read_detached_record(unit):
+    """-> the detached run record dict for `unit`, or None. Pure JSON read (never calls systemctl or SSH, never
+    creates directories, and on a redirected test ledger reads only when RM_DISPATCHER_STATE is also set)."""
+    if not unit or (os.environ.get("RIMFLOW_LEDGER") and not os.environ.get("RM_DISPATCHER_STATE")):
+        return None
+    if os.path.sep in unit or (os.path.altsep and os.path.altsep in unit) or ".." in unit:
+        return None
+    try:
+        from . import doorbell
+    except ImportError:
+        import doorbell
+    path = os.path.join(doorbell.state_dir(), "detached", unit + ".json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            rec = json.load(fh)
+        return rec if isinstance(rec, dict) else None
+    except (OSError, ValueError):
+        return None
+
+
+def _successor_passes(evs, it, holder, mine):
+    """-> reason string when launched run `mine` is a proven re-launched successor of live-lease `holder` on `it`,
+    else None (RIMMANDRAKE_LEASE_CODEX_JOBS_AND_PASS_A_RELAUNCHED_SUCCESSOR_UNIT).
+    Three proofs, each refusing a concurrent duplicate of the same item while `holder` is still running
+    (2026-12-01 REDRAW_SMELTER 1796103149 and SAVE_PRISTINE 1796103765):
+      1. Explicit lineage in detached run records (`continued_from`, `resumed_from`, `form_repair_of`, `continue_root`,
+         or `holder`'s `resumed_by`), with `mine`'s record matching `it.id` when recorded.
+      2. A ledger finish note on `it` (`DETACHED run <holder> ended ...`), which works across machines.
+      3. `holder`'s local detached run record says `status == "finished"` (hand re-launch before the note lands)."""
+    if not holder or not mine or holder == mine:
+        return None
+    mrec = _read_detached_record(mine)
+    if mrec and mrec.get("item") and mrec.get("item") != it.id:
+        return None                     # a run belonging to a different item never succeeds this item's lease
+    if mrec:
+        seen, queue, steps = {mine}, [(mrec, None)], 0
+        while queue and steps < 16:
+            cur, via = queue.pop(0)
+            steps += 1
+            for key in _SUCCESSOR_KEYS:
+                parent = str(cur.get(key) or "").strip()
+                if not parent or parent in seen:
+                    continue
+                if parent == holder:
+                    return "a re-launched successor of %s (%s)" % (holder, via or key)
+                seen.add(parent)
+                prec = _read_detached_record(parent)
+                if prec and (not prec.get("item") or prec.get("item") == it.id):
+                    queue.append((prec, via or key))
+    hrec = _read_detached_record(holder)
+    if hrec and (not hrec.get("item") or hrec.get("item") == it.id):
+        cur, seen, steps = hrec, {holder}, 0
+        while cur and steps < 16:
+            steps += 1
+            nxt = str(cur.get("resumed_by") or "").strip()
+            if not nxt or nxt in seen:
+                break
+            if nxt == mine:
+                return "a re-launched successor of %s (resumed_by)" % holder
+            seen.add(nxt)
+            cur = _read_detached_record(nxt)
+    if evs:
+        for idx in getattr(it, "history", ()):
+            if 0 <= idx < len(evs):
+                ev = evs[idx]
+                if ev.get("event") == "note":
+                    m = _DETACHED_ENDED_RX.match(str(ev.get("text") or ""))
+                    if m and m.group(1) == holder:
+                        return "a re-launched successor after %s ended on the ledger" % holder
+    if hrec and hrec.get("status") == "finished" and (not hrec.get("item") or hrec.get("item") == it.id):
+        return "a re-launched successor after %s finished" % holder
+    return None
+
+
+def _lease_stops_end(w, iid, verb, seat, despite, args=None, evs=None):
     """None, or the refusal of a `drop`/`supersede`/`close`/`start` of an item that ANOTHER identity holds under a live
     lease; a `note` there only warns. Measured 2026-11-27: a pipeline sweep run dropped
     RIMMANDRAKE_GIVE_ONE_MOD_A_DIGEST_HOOK_SO_A_DIRTY_RESET_CAN_SHOW as not worth the touch 11 minutes after a work-bundle
@@ -2972,10 +3065,12 @@ def _lease_stops_end(w, iid, verb, seat, despite, args=None):
     (selftest_lease.py t_a_live_lease_of_another_run_stops_a_drop). Measured 2026-12-16: Codex and Gemini lane jobs and
     Conductor subagents worked the same tickets at once, and another run's `close` and bare `start` had no such door
     (RIMMANDRAKE_REFUSE_WORK_ON_A_TICKET_ANOTHER_LANE_LEASED; t_a_live_lease_of_another_run_stops_a_close_and_a_start).
-    Identity is the launched run's unit (RM_ROLE_UNIT), "" for a window. The holder's own run goes on; a principal (the
-    owner or the Conductor window), any window's close or start (owner 2026-09-19, selftest_cli
-    t_cross_seat_close_lands_and_names_the_ruling_seat) and a pipeline service's close (`*.service`: it closes on a check
-    that holds) go on with one WARNING line, so only a launched run is refused a close or start; `--despite-lease "<why>"` goes on and its why rides the event's `override` (args._lease_override)."""
+    Identity is the launched run's unit (RM_ROLE_UNIT), "" for a window. The holder's own run goes on; a proven
+    re-launched successor of an ended holder (`_successor_passes`), a principal (the owner or the Conductor window),
+    any window's close or start (owner 2026-09-19, selftest_cli t_cross_seat_close_lands_and_names_the_ruling_seat) and
+    a pipeline service's close (`*.service`: it closes on a check that holds) go on with one WARNING line, so only a
+    rival launched run is refused a close or start; `--despite-lease "<why>"` goes on and its why rides the event's
+    `override` (args._lease_override)."""
     it = w.items.get(iid)
     if it is None or not it.lease or model.lease_status(it, model.epoch_now()) != "live":
         return None
@@ -2991,13 +3086,16 @@ def _lease_stops_end(w, iid, verb, seat, despite, args=None):
         if args is not None:
             args._lease_override = "despite the live lease of %s: %s" % (holder or "a window", despite)
         return None
+    succ = _successor_passes(evs, it, holder, mine) if verb != "note" and holder and mine else None
     goes = ("a note strands nothing" if verb == "note" else "a principal's act" if principal.who(seat=seat) else
             "a window's act (owner 2026-09-19: any seat closes an item it has proven dead)"
             if verb in ("close", "start") and not mine else
-            "the pipeline's close on a check that holds" if verb == "close" and mine.endswith(".service") else None)
+            "the pipeline's close on a check that holds" if verb == "close" and mine.endswith(".service") else
+            succ)
     if goes:
         print("WARNING: %s; the %s goes on as %s.%s" % (
-            held, verb, goes, "" if verb == "note" else " Its holder's work cannot then be closed or started again by it."),
+            held, verb, goes,
+            "" if verb == "note" or succ else " Its holder's work cannot then be closed or started again by it."),
             file=sys.stderr)
         return None
     strand = {"close": "a close now ends the item under its holder, and two workers built it",
@@ -3014,8 +3112,8 @@ def cmd_drop(args, seat):
     what happens to them: `--successor S` records the drop as superseded by S (their blocks follow S and lift when S
     closes); `--release-dependents` with `--why` releases them (offered again at the next read; their next failure
     re-attributes). No automatic retry: the dropper decides, once."""
-    _, w = load()
-    stop = _lease_stops_end(w, args.id, "drop", seat, getattr(args, "despite_lease", None), args)
+    evs, w = load()
+    stop = _lease_stops_end(w, args.id, "drop", seat, getattr(args, "despite_lease", None), args, evs=evs)
     if stop:
         die(stop)
     succ = getattr(args, "successor", None)
@@ -3057,8 +3155,8 @@ def cmd_drop(args, seat):
 def cmd_supersede(args, seat):
     """`supersede <ID> --by S`: refused when S is unfiled, is ID, or its own chain leads back to ID (a supersession
     cycle would hold every block on either for ever: priority.follow)."""
-    _, w = load()
-    stop = _lease_stops_end(w, args.id, "supersede", seat, getattr(args, "despite_lease", None), args)
+    evs, w = load()
+    stop = _lease_stops_end(w, args.id, "supersede", seat, getattr(args, "despite_lease", None), args, evs=evs)
     if stop:
         die(stop)
     why = _successor_refusal(w, args.id, args.by)
@@ -3079,7 +3177,7 @@ def _simple(verb, extra=()):
 
 
 def _simple_run(verb, extra, args, seat):
-    _, w = load()
+    evs, w = load()
     if verb == "reassign":
         args.to = _unretire(args.to)
     ev = {"seat": seat, "event": verb, "id": args.id}
@@ -3088,7 +3186,7 @@ def _simple_run(verb, extra, args, seat):
     if verb == "start" and w.items.get(args.id) is not None and w.items[args.id].state != "doing":
         ev.update(_start_door(w, w.items[args.id], seat, model.epoch_now(), "start", args))
     if verb in ("start", "note"):
-        stop = _lease_stops_end(w, args.id, verb, seat, getattr(args, "despite_lease", None), args)
+        stop = _lease_stops_end(w, args.id, verb, seat, getattr(args, "despite_lease", None), args, evs=evs)
         if stop:
             die(stop)
     ev["override"] = getattr(args, "_lease_override", None)
@@ -3694,7 +3792,7 @@ def _close(args, seat, evs, w):
     # record of who ruled, and `--reason` is what that ruling says. The one-line echo
     # below prints the ruling seat when it is not the owning seat, so the close is
     # attributable on the screen as well as in the ledger.
-    stop = _lease_stops_end(w, args.id, "close", seat, getattr(args, "despite_lease", None), args)
+    stop = _lease_stops_end(w, args.id, "close", seat, getattr(args, "despite_lease", None), args, evs=evs)
     if stop:
         die(stop)
     it = w.items.get(args.id)

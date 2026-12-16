@@ -596,6 +596,124 @@ def t_a_live_lease_of_another_run_stops_a_close_and_a_start():
     assert len(sev) == starts_before + 1 and "its holder died at 03:05Z" in (sev[-1].get("override") or ""), sev
 
 
+def t_a_relaunched_successor_unit_passes_while_a_concurrent_duplicate_stays_refused():
+    """RIMMANDRAKE_LEASE_CODEX_JOBS_AND_PASS_A_RELAUNCHED_SUCCESSOR_UNIT: a re-launched successor unit of the same
+    item passes the live-lease guard of 8e55d8829b without --despite-lease when the ledger records the holder ended
+    (`DETACHED run <holder> ended ...`), when the local detached record shows the holder finished, or when explicit
+    lineage (`continued_from`, `resumed_from`, `form_repair_of`, `resumed_by`) links the successor to the holder. A
+    concurrent duplicate detached unit of the same item while the holder is still running (Dec 1 REDRAW_SMELTER /
+    SAVE_PRISTINE shape), a continuation of a different item, and a window-held lease stay refused."""
+    d = fresh("successor_under_lease")
+    disp = os.path.join(d, "dispatcher")
+    det = os.path.join(disp, "detached")
+    os.makedirs(det, exist_ok=True)
+    extra = {"RM_DISPATCHER_STATE": disp}
+
+    def put_rec(unit, **fields):
+        with open(os.path.join(det, unit + ".json"), "w", encoding="utf-8") as fh:
+            json.dump({"unit": unit, **fields}, fh)
+
+    def closes(iid):
+        return [e for e in events("close") if e["id"] == iid]
+
+    # 1. Cross-machine / ledger finish note: holder ended on the ledger (no local DH record needed).
+    u_ended = "rm-detached-bench-ledger-ended-1797207158"
+    u_succ = "rm-detached-bench-ledger-ended-1797208436"
+    iid_ledger = "SUCC_AFTER_LEDGER_END_PROBE_FIXTURE"
+    ok("file", iid_ledger, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit="", extra=extra)
+    ok("claim", iid_ledger, seat="BENCH", role_unit=u_ended, extra=extra)
+    ok("note", iid_ledger, "DETACHED run %s ended success (exited 0) after 400 s." % u_ended,
+       seat="BENCH", role_unit=u_ended, extra=extra)
+    rc, out, err = run("start", iid_ledger, seat="BENCH", role_unit=u_succ, extra=extra)
+    assert rc == 0 and u_ended in err, (rc, out, err)
+    rc, out, err = run("close", iid_ledger, "--no-code", "successor finished it",
+                       seat="BENCH", role_unit=u_succ, extra=extra)
+    assert rc == 0 and closes(iid_ledger), (rc, out, err)
+
+    # 2. Explicit continuation / resume / form-repair / resumed_by lineage (including a 2-hop continuation chain).
+    lineage_cases = (
+        ("SUCC_CONTINUED_PROBE_FIXTURE", "rm-detached-bench-cont-1", "rm-detached-bench-cont-2",
+         "rm-detached-bench-cont-3"),
+        ("SUCC_RESUMED_PROBE_FIXTURE", "rm-detached-bench-res-1", "rm-detached-bench-res-2", None),
+        ("SUCC_REPAIR_PROBE_FIXTURE", "rm-detached-bench-rep-1", "rm-detached-bench-rep-2", None),
+        ("SUCC_RESUMED_BY_PROBE_FIXTURE", "rm-detached-bench-rby-1", "rm-detached-bench-rby-2", None),
+    )
+    for iid, u1, u2, u3 in lineage_cases:
+        ok("file", iid, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit="", extra=extra)
+        ok("claim", iid, seat="BENCH", role_unit=u1, extra=extra)
+    put_rec("rm-detached-bench-cont-1", item="SUCC_CONTINUED_PROBE_FIXTURE", status="finished")
+    put_rec("rm-detached-bench-cont-2", item="SUCC_CONTINUED_PROBE_FIXTURE", status="finished",
+            continued_from="rm-detached-bench-cont-1")
+    put_rec("rm-detached-bench-cont-3", item="SUCC_CONTINUED_PROBE_FIXTURE", status="running",
+            continued_from="rm-detached-bench-cont-2", continue_root="rm-detached-bench-cont-1")
+    put_rec("rm-detached-bench-res-2", item="SUCC_RESUMED_PROBE_FIXTURE", status="running",
+            resumed_from="rm-detached-bench-res-1")
+    put_rec("rm-detached-bench-rep-2", item="SUCC_REPAIR_PROBE_FIXTURE", status="running",
+            form_repair_of="rm-detached-bench-rep-1")
+    put_rec("rm-detached-bench-rby-1", item="SUCC_RESUMED_BY_PROBE_FIXTURE", status="finished",
+            resumed_by="rm-detached-bench-rby-2")
+    put_rec("rm-detached-bench-rby-2", item="SUCC_RESUMED_BY_PROBE_FIXTURE", status="running")
+
+    # 2-hop continuation passes start, claim (replaces dead holder's lease with its own), and close.
+    ok("start", "SUCC_CONTINUED_PROBE_FIXTURE", seat="BENCH", role_unit="rm-detached-bench-cont-3", extra=extra)
+    ok("claim", "SUCC_CONTINUED_PROBE_FIXTURE", seat="BENCH", role_unit="rm-detached-bench-cont-3", extra=extra)
+    w = model.replay(_read())
+    assert w.items["SUCC_CONTINUED_PROBE_FIXTURE"].lease["role_unit"] == "rm-detached-bench-cont-3", (
+        w.items["SUCC_CONTINUED_PROBE_FIXTURE"].lease)
+    ok("close", "SUCC_CONTINUED_PROBE_FIXTURE", "--no-code", "done",
+       seat="BENCH", role_unit="rm-detached-bench-cont-3", extra=extra)
+    for iid, succ in (("SUCC_RESUMED_PROBE_FIXTURE", "rm-detached-bench-res-2"),
+                      ("SUCC_REPAIR_PROBE_FIXTURE", "rm-detached-bench-rep-2"),
+                      ("SUCC_RESUMED_BY_PROBE_FIXTURE", "rm-detached-bench-rby-2")):
+        ok("start", iid, seat="BENCH", role_unit=succ, extra=extra)
+        ok("close", iid, "--no-code", "done", seat="BENCH", role_unit=succ, extra=extra)
+        assert closes(iid), iid
+
+    # 3. Hand re-launch after holder's local DH record says finished (no continued_from, no ledger end note yet).
+    iid_hand = "SUCC_HAND_RELAUNCH_PROBE_FIXTURE"
+    u_h1, u_h2 = "rm-detached-bench-hand-1796100846", "rm-detached-bench-hand-1796101811"
+    ok("file", iid_hand, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit="", extra=extra)
+    ok("claim", iid_hand, seat="BENCH", role_unit=u_h1, extra=extra)
+    put_rec(u_h1, item=iid_hand, status="finished", ended=1796101755.0)
+    put_rec(u_h2, item=iid_hand, status="running", at=1796101811.0)
+    ok("start", iid_hand, seat="BENCH", role_unit=u_h2, extra=extra)
+    ok("close", iid_hand, "--no-code", "done", seat="BENCH", role_unit=u_h2, extra=extra)
+    assert closes(iid_hand), iid_hand
+
+    # 4. Concurrent duplicate of the SAME item while holder is STILL running: MUST STAY REFUSED!
+    iid_dup = "CONCURRENT_DUP_SAME_ITEM_PROBE_FIXTURE"
+    u_live, u_dup = "rm-detached-bench-concurrent-dup-1796103086", "rm-detached-bench-concurrent-dup-1796103149"
+    ok("file", iid_dup, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit="", extra=extra)
+    ok("claim", iid_dup, seat="BENCH", role_unit=u_live, extra=extra)
+    put_rec(u_live, item=iid_dup, status="running", at=1796103086.0)
+    put_rec(u_dup, item=iid_dup, status="running", at=1796103149.0)
+    err = refused("live lease", "start", iid_dup, seat="BENCH", role_unit=u_dup, extra=extra)
+    assert u_live in err and "--despite-lease" in err, err
+    err = refused("live lease", "close", iid_dup, "--no-code", "dup", seat="BENCH", role_unit=u_dup, extra=extra)
+    assert u_live in err and "--despite-lease" in err, err
+    refused("LEASED until", "claim", iid_dup, seat="BENCH", role_unit=u_dup, extra=extra)
+    assert not closes(iid_dup), "concurrent duplicate must not close"
+
+    # 5. Continuation of a DIFFERENT item must NOT bypass this item's live lease.
+    iid_diff = "DIFF_ITEM_CONTINUATION_PROBE_FIXTURE"
+    u_a, u_other = "rm-detached-bench-diff-a", "rm-detached-bench-diff-other"
+    ok("file", iid_diff, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit="", extra=extra)
+    ok("claim", iid_diff, seat="BENCH", role_unit=u_a, extra=extra)
+    put_rec(u_a, item=iid_diff, status="finished")
+    put_rec(u_other, item="SOME_OTHER_ITEM", status="running", continued_from=u_a)
+    refused("live lease", "close", iid_diff, "--no-code", "wrong item", seat="BENCH", role_unit=u_other, extra=extra)
+    assert not closes(iid_diff), "continuation of another item must not close"
+
+    # 6. Same launched unit re-claiming without --token renews cleanly instead of colliding with itself.
+    iid_self = "SELF_RECLAIM_UNIT_PROBE_FIXTURE"
+    u_self = "rm-codex-job-selfreclaim"
+    ok("file", iid_self, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit="", extra=extra)
+    ok("claim", iid_self, seat="BENCH", role_unit=u_self, extra=extra)
+    ok("claim", iid_self, seat="BENCH", role_unit=u_self, extra=extra)
+    w = model.replay(_read())
+    assert w.items[iid_self].lease["role_unit"] == u_self, w.items[iid_self].lease
+
+
 def _read():
     saved = model.EVENTS
     try:
@@ -631,7 +749,8 @@ if __name__ == "__main__":
                  t_old_reader_tolerates_leases,
                  t_a_live_lease_of_another_run_stops_a_drop,
                  t_a_lapsed_lease_of_another_run_does_not_stop_a_drop,
-                 t_a_live_lease_of_another_run_stops_a_close_and_a_start)
+                 t_a_live_lease_of_another_run_stops_a_close_and_a_start,
+                 t_a_relaunched_successor_unit_passes_while_a_concurrent_duplicate_stays_refused)
         unknown = set(opts.only) - {fn.__name__ for fn in cases}
         if unknown:
             sys.exit("no such case: %s" % ", ".join(sorted(unknown)))

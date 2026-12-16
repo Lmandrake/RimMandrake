@@ -1292,6 +1292,168 @@ def t_a_local_or_unread_end_keeps_its_reading():
     t_an_unread_remote_end_never_uses_a_local_result()
 
 
+def t_a_whole_job_takes_and_releases_its_ledger_lease():
+    """RIMMANDRAKE_LEASE_CODEX_JOBS_AND_PASS_A_RELAUNCHED_SUCCESSOR_UNIT: whole_jobs.run takes a ledger lease under
+    its own unit (RM_ROLE_UNIT=rm-codex-job-... / rm-gemini-job-...) before starting the provider so the close/start
+    guard of 8e55d8829b sees the whole job as the live holder, refuses rival runs, lets the job itself close without
+    warning, releases the lease in finally when the item stays open, leaves a closed item closed without an extra
+    release, and re-queues without starting the provider when another worker already holds a live lease."""
+    import model as LM
+    import run_codex_job
+    import run_gemini_job
+    import whole_jobs as WJ
+
+    cli = str(Path(WJ.__file__).resolve().parent / "cli.py")
+
+    def run_cli(ledger_env, *argv, role_unit=""):
+        e = dict(ledger_env)
+        e.pop("RM_ROLE_UNIT", None)
+        if role_unit:
+            e["RM_ROLE_UNIT"] = role_unit
+        return subprocess.run([sys.executable, cli, *argv], cwd=LD.REPO, env=e,
+                              capture_output=True, text=True, stdin=subprocess.DEVNULL)
+
+    def read_ledger(ledger):
+        saved = LM.EVENTS
+        try:
+            LM.EVENTS = ledger
+            return LM.read()
+        finally:
+            LM.EVENTS = saved
+
+    for provider, runner_mod in (("codex", run_codex_job), ("gemini", run_gemini_job)):
+        # Case 1: whole job leaves item open -> takes lease while running (rival refused), releases on exit.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ledger = str(root / "ledger" / "events.jsonl")
+            items_dir = str(root / "items")
+            gitfix = str(root / "gitfixture.json")
+            Path(items_dir).mkdir(parents=True)
+            Path(gitfix).write_text(json.dumps({"ref": "origin/main", "head": "f" * 40, "commits": []}))
+            base_env = {
+                "RIMFLOW_LEDGER": ledger,
+                "RIMFLOW_ITEMS": items_dir,
+                "RIMFLOW_GITINDEX": gitfix,
+                "RIMFLOW_PROBE": "no-reading",
+                "RIMFLOW_SEAT": "BENCH",
+                "RM_DISPATCHER_STATE": str(root / "dispatcher"),
+            }
+            with patch.dict(os.environ, base_env):
+                r = run_cli(os.environ, "file", ITEM, "--for", "BENCH", "--title", f"{provider} lease test",
+                            "--seat", "BENCH")
+                assert r.returncode == 0, (r.stdout, r.stderr)
+                packet = dict(item=ITEM, title=f"{provider} lease test", effect=None, provider=provider,
+                              attempt=f"{ITEM}-{provider}open1234", brief="")
+                expected_unit = WJ.unit_of(packet)
+                observed = {}
+
+                def fake_open_runner(job_dir):
+                    w = LM.replay(read_ledger(ledger))
+                    it = w.items[ITEM]
+                    observed["state"] = it.state
+                    observed["lease"] = dict(it.lease or {})
+                    observed["status"] = LM.lease_status(it, LM.epoch_now())
+                    rival = run_cli(os.environ, "close", ITEM, "--no-code", "rival close", "--seat", "BENCH",
+                                    role_unit="rm-detached-bench-rival-probe")
+                    observed["rival_rc"] = rival.returncode
+                    observed["rival_err"] = rival.stderr
+                    rival_start = run_cli(os.environ, "start", ITEM, "--seat", "BENCH",
+                                          role_unit="rm-detached-bench-rival-probe")
+                    observed["rival_start_rc"] = rival_start.returncode
+                    return {"ok": False, "state": "error", "run": "left open"}
+
+                with patch.object(WJ, "job_root", return_value=root / "jobs"), \
+                        patch.object(WJ, "local_host", return_value=WR.ARCH), \
+                        patch.object(WJ, "local_room", return_value={"load": 2, "cores": 14}), \
+                        patch.object(CL, "hand_facts", return_value={"items": {ITEM: {"title": "Lease"}}, "runs": {}}), \
+                        patch.object(runner_mod, "run", fake_open_runner):
+                    res = WJ.run(packet)
+                assert res["state"] == "void", res
+                assert observed["state"] == "doing" and observed["status"] == "live", observed
+                assert observed["lease"].get("role_unit") == expected_unit, observed
+                assert observed["rival_rc"] != 0 and expected_unit in observed["rival_err"] and "--despite-lease" in observed["rival_err"], observed
+                assert observed["rival_start_rc"] != 0, observed
+                # Released in finally because the job left the item open.
+                after = LM.replay(read_ledger(ledger)).items[ITEM]
+                assert LM.lease_status(after, LM.epoch_now()) == "released", after.lease
+
+        # Case 2: whole job closes the item itself -> own close passes cleanly, no extra release after close.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            ledger = str(root / "ledger" / "events.jsonl")
+            items_dir = str(root / "items")
+            gitfix = str(root / "gitfixture.json")
+            Path(items_dir).mkdir(parents=True)
+            Path(gitfix).write_text(json.dumps({"ref": "origin/main", "head": "f" * 40, "commits": []}))
+            base_env = {
+                "RIMFLOW_LEDGER": ledger,
+                "RIMFLOW_ITEMS": items_dir,
+                "RIMFLOW_GITINDEX": gitfix,
+                "RIMFLOW_PROBE": "no-reading",
+                "RIMFLOW_SEAT": "BENCH",
+                "RM_DISPATCHER_STATE": str(root / "dispatcher"),
+            }
+            with patch.dict(os.environ, base_env):
+                r = run_cli(os.environ, "file", ITEM, "--for", "BENCH", "--title", f"{provider} close test",
+                            "--seat", "BENCH")
+                assert r.returncode == 0, (r.stdout, r.stderr)
+                packet = dict(item=ITEM, title=f"{provider} close test", effect=None, provider=provider,
+                              attempt=f"{ITEM}-{provider}close123", brief="")
+                expected_unit = WJ.unit_of(packet)
+                close_res = {}
+
+                def fake_close_runner(job_dir):
+                    own = run_cli(os.environ, "close", ITEM, "--no-code", "job finished it", "--seat", "BENCH",
+                                  role_unit=os.environ.get("RM_ROLE_UNIT", ""))
+                    close_res["rc"] = own.returncode
+                    close_res["err"] = own.stderr
+                    return {"ok": True, "state": "done", "run": "ok"}
+
+                with patch.object(WJ, "job_root", return_value=root / "jobs"), \
+                        patch.object(WJ, "local_host", return_value=WR.ARCH), \
+                        patch.object(WJ, "local_room", return_value={"load": 2, "cores": 14}), \
+                        patch.object(CL, "hand_facts", return_value={"items": {ITEM: {"title": "Lease"}}, "runs": {}}), \
+                        patch.object(runner_mod, "run", fake_close_runner):
+                    res = WJ.run(packet)
+                assert res["state"] == "whole_returned", res
+                assert close_res["rc"] == 0 and "WARNING" not in close_res["err"], close_res
+                evs = read_ledger(ledger)
+                assert LM.replay(evs).items[ITEM].state == "done"
+                assert not [e for e in evs if e.get("event") == "lease" and e.get("action") == "release"], evs
+
+    # Case 3: item already leased by another worker at claim_lease -> re-queues without calling provider.
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        ledger = str(root / "ledger" / "events.jsonl")
+        items_dir = str(root / "items")
+        gitfix = str(root / "gitfixture.json")
+        Path(items_dir).mkdir(parents=True)
+        Path(gitfix).write_text(json.dumps({"ref": "origin/main", "head": "f" * 40, "commits": []}))
+        base_env = {
+            "RIMFLOW_LEDGER": ledger,
+            "RIMFLOW_ITEMS": items_dir,
+            "RIMFLOW_GITINDEX": gitfix,
+            "RIMFLOW_PROBE": "no-reading",
+            "RIMFLOW_SEAT": "BENCH",
+            "RM_DISPATCHER_STATE": str(root / "dispatcher"),
+        }
+        with patch.dict(os.environ, base_env):
+            assert run_cli(os.environ, "file", ITEM, "--for", "BENCH", "--title", "contested", "--seat", "BENCH").returncode == 0
+            assert run_cli(os.environ, "claim", ITEM, "--seat", "BENCH",
+                           role_unit="rm-detached-bench-existing-holder").returncode == 0
+            packet = dict(item=ITEM, title="contested", effect=None, provider="codex",
+                          attempt=f"{ITEM}-contested1", brief="")
+            called = []
+            with patch.object(WJ, "job_root", return_value=root / "jobs"), \
+                    patch.object(WJ, "local_host", return_value=WR.ARCH), \
+                    patch.object(WJ, "local_room", return_value={"load": 2, "cores": 14}), \
+                    patch.object(CL, "hand_facts", return_value={"items": {ITEM: {"title": "Contested"}}, "runs": {}}), \
+                    patch.object(run_codex_job, "run", lambda j: called.append(j)):
+                res = WJ.run(packet)
+            assert res["state"] == "queued" and "live lease" in res["reason"], res
+            assert not called, "provider must not start when another worker holds a live lease"
+
+
 def main():
     import control
     import control_settings as CS
@@ -1314,7 +1476,8 @@ def main():
                  t_a_mod_build_never_goes_to_the_work_desktop, t_a_work_desktop_hand_back_reads_never_started,
                  t_a_done_mod_build_end_is_quiet, t_a_direct_ticket_job_end_reaches_the_conductor,
                  t_a_mod_build_offline_fixer_takes_non_live_needs,
-                 t_an_end_reads_the_result_on_the_jobs_host, t_a_local_or_unread_end_keeps_its_reading)
+                 t_an_end_reads_the_result_on_the_jobs_host, t_a_local_or_unread_end_keeps_its_reading,
+                 t_a_whole_job_takes_and_releases_its_ledger_lease)
     # Isolate offline tests from the host's live ledger, dispatcher state, control DB and code-review flags:
     # otherwise reconcile_routed -> end_check -> hand_facts replays the full live ledger on every routed end.
     with tempfile.TemporaryDirectory() as test_dir:

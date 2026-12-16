@@ -77,6 +77,7 @@ a receipt nor a current unit, its exact span may be unreadable. The page reports
   direct ticket `RIMMANDRAKE_FIX_DIRECTSUN_BAR_SOURCE_NAMES_NO_FILE` landed its fix, wrote no line, and the ticket stood
   open two days (`../2026-12-04-conductor-review/remeasure_week.md`).
 - **a_mod_build_offline_fixer_takes_non_live_needs.** A Maturation tick whole job that names its mod (`build_mod`, never placed on the Work Desktop) is admitted when its item has non-live `needs` (`offline`, `deploy`, `harvest`, or `owner`) across `codex_lane.send`, `codex_lane.dispatch_queued`, `whole_jobs.pickup`, `whole_jobs.run`, and `codex_lane.host_start`. Without `build_mod`, `needs=deploy`, `harvest`, and `owner` stay refused, and live-game `needs` (`game-up`, and `bridge` outside the Archmagi `agy` `claude-` rule) stay refused even with `build_mod`.
+- **a_whole_job_takes_and_releases_its_ledger_lease.** Before starting Codex or Gemini, `whole_jobs.run` claims a ledger lease under `RM_ROLE_UNIT` (`rm-codex-job-...` or `rm-gemini-job-...`). The close/start guard sees the whole job as the live holder, refuses rival launched runs, and lets the job close cleanly. If another worker holds a live lease at claim, `whole_jobs.run` re-queues without starting a provider and releases any claimed game lock. When the job ends with the ticket open, `whole_jobs.run` releases the lease in `finally`; a closed ticket writes no release. Offline simulation: yes; a redirected test ledger and stub runners decide every branch.
 
 ## LIMITS
 

@@ -749,6 +749,88 @@ def job_prompt(packet, desktop=False):
     return prompt + BRIEF_POINTER
 
 
+def _lease_cli_path():
+    return str(Path(__file__).resolve().parent / "cli.py")
+
+
+def _lease_ledger_ready():
+    """True when whole_jobs should take/release a ledger lease in this process. Skips the live ledger under a test
+    process unless RIMFLOW_LEDGER redirects it, and skips an empty redirected test ledger where no item was filed."""
+    import test_process
+
+    ledger = os.environ.get("RIMFLOW_LEDGER")
+    if test_process.under_test() and not ledger:
+        return False
+    if ledger:
+        p = Path(ledger)
+        if not p.is_file() and not (p.parent / "events").is_dir():
+            return False
+    return True
+
+
+def claim_lease(iid, unit, provider):
+    """Take a ledger lease on `iid` under `RM_ROLE_UNIT=unit` before starting the provider, so the close/start guard
+    of 8e55d8829b sees Codex/Gemini whole jobs as live holders. -> (token_or_None, refusal_or_None)."""
+    if not _lease_ledger_ready():
+        return None, None
+    from start_check import ROUTE_ENV
+
+    argv = [sys.executable, _lease_cli_path(), "claim", iid, "--seat", "BENCH",
+            "--why", f"whole_jobs.run ({provider} unit {unit})"]
+    if not os.environ.get("RIMFLOW_LEDGER"):
+        argv.append("--publish")
+    env = dict(os.environ, RIMFLOW_SEAT="BENCH", RM_ROLE_UNIT=unit, **{ROUTE_ENV: f"{iid}: {provider}"})
+    reply = subprocess.run(argv, cwd=LD.REPO, env=env, capture_output=True, text=True,
+                           stdin=subprocess.DEVNULL, timeout=CL.GIT_TIMEOUT_S)
+    said = ((reply.stdout or "") + "\n" + (reply.stderr or "")).strip()
+    if reply.returncode in (0, 4):      # 4 = ledger_landing.LANDING_FAILED: written locally, publish failed
+        if reply.returncode == 4:
+            print(f"whole_jobs: lease written locally but publish failed for {unit}: {LD._one(said, 240)}",
+                  file=sys.stderr)
+        match = re.search(r"lease token\s+([A-Za-z0-9._-]+)", reply.stdout or "")
+        return (match[1] if match else None), None
+    if "is LEASED until" in said:
+        first = next((ln.strip() for ln in said.splitlines() if "is LEASED until" in ln), "the ticket has a live lease")
+        return None, f"the ticket has a live lease ({LD._one(first, 240)})"
+    if "does not exist" not in said:
+        print(f"whole_jobs: lease claim skipped for {unit} (exit {reply.returncode}): {LD._one(said, 240)}",
+              file=sys.stderr)
+    return None, None
+
+
+def release_lease(iid, token, unit, provider):
+    """Release the whole job's ledger lease on exit when the item is still open (non-terminal)."""
+    if not token or not _lease_ledger_ready():
+        return False
+    try:
+        import model as LM
+        ledger = os.environ.get("RIMFLOW_LEDGER")
+        saved = LM.EVENTS
+        try:
+            if ledger:
+                LM.EVENTS = ledger
+            it = LM.replay(LM.read()).items.get(iid)
+        finally:
+            LM.EVENTS = saved
+        if it is None or it.state in LM.TERMINAL:
+            return False
+    except Exception:  # noqa: BLE001 - unreadable local state: still attempt release so a dead lease does not linger
+        pass
+    argv = [sys.executable, _lease_cli_path(), "release", iid, "--token", token, "--seat", "BENCH",
+            "--why", f"whole_jobs.run ended ({provider} unit {unit})"]
+    if not os.environ.get("RIMFLOW_LEDGER"):
+        argv.append("--publish")
+    env = dict(os.environ, RIMFLOW_SEAT="BENCH", RM_ROLE_UNIT=unit)
+    reply = subprocess.run(argv, cwd=LD.REPO, env=env, capture_output=True, text=True,
+                           stdin=subprocess.DEVNULL, timeout=CL.GIT_TIMEOUT_S)
+    if reply.returncode not in (0, 4):
+        said = ((reply.stdout or "") + "\n" + (reply.stderr or "")).strip()
+        print(f"whole_jobs: lease release failed for {unit} (exit {reply.returncode}): {LD._one(said, 240)}",
+              file=sys.stderr)
+        return False
+    return True
+
+
 def run(packet):
     """Run in the admitted service. Keep the provider's files separate from the lane result."""
     from start_check import ROUTE_ENV
@@ -801,6 +883,20 @@ def run(packet):
             lock_line = lock_info.get("line") if isinstance(lock_info, dict) else str(lock_info)
             return dict(state="queued", reason=f"game {game} lock not claimed: {lock_line}")
         claimed_game = game
+    lease_token = None
+    lease_refusal = None
+    try:
+        lease_token, lease_refusal = claim_lease(iid, unit, provider)
+    except Exception as exc:  # noqa: BLE001
+        print(f"whole_jobs: lease claim failed for {unit}: {exc}", file=sys.stderr)
+    if lease_refusal:
+        if claimed_game:
+            try:
+                import game_lock as GLOCK
+                GLOCK.release(claimed_game)
+            except Exception as exc:  # noqa: BLE001
+                print(f"whole_jobs: game_lock release failed for {claimed_game}: {exc}", file=sys.stderr)
+        return dict(state="queued", reason=lease_refusal)
     saved_game_env = {}
     try:
         job = job_root() / packet["attempt"].rsplit("-", 1)[-1]
@@ -895,6 +991,11 @@ def run(packet):
                 GLOCK.release(claimed_game)
             except Exception as exc:  # noqa: BLE001 - process-keyed lock also clears on process exit
                 print(f"whole_jobs: game_lock release failed for {claimed_game}: {exc}", file=sys.stderr)
+        if lease_token:
+            try:
+                release_lease(iid, lease_token, unit, provider)
+            except Exception as exc:  # noqa: BLE001
+                print(f"whole_jobs: lease release failed for {unit}: {exc}", file=sys.stderr)
     detail = result.get("state") or str(result.get("run", ""))
     outcome = result.get("outcome")
     if not outcome:
