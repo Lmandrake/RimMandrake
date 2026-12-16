@@ -5,6 +5,7 @@ role, pool and scratch roots, and ops_watch's store in a temp dir. Alarm filing 
 fetched from the network or landed on a real remote."""
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -298,8 +299,46 @@ def t_the_censuses_are_carried_with_their_age():
           "the-censuses-are-carried-with-their-age: rm-ops-census's service and timer exist and ops_clocks.json names the timer")
 
 
+def _unit_memory_setting(text, key):
+    """-> (bytes or None, the contiguous # comment block immediately above `key=...`)."""
+    lines = text.splitlines()
+    for i, ln in enumerate(lines):
+        m = re.fullmatch(r"%s=(\d+)([KMG]?)\s*" % re.escape(key), ln)
+        if m:
+            above = []
+            for prev in reversed(lines[:i]):
+                if not prev.startswith("#"):
+                    break
+                above.append(prev)
+            return int(m.group(1)) * {"": 1, "K": 1 << 10, "M": 1 << 20, "G": 1 << 30}[m.group(2)], "\n".join(above)
+    return None, ""
+
+
+def t_the_census_unit_reclaims_cache_below_its_hard_limit():
+    """OPS_TIMER_COST_OVER_LINE_FHMA (2026-12-15): rm-ops-census.service reads 26 git clones (257 MiB anon, 7.4 GiB
+    reclaimable page cache and slab uncapped). With hard MemoryMax=2G and no MemoryHigh, every run hit 2G, swapped
+    up to 91 MiB, and transiently overshot MemoryMax by 184 KiB (2147672064 > 2147483648) under cgroup v2 batching."""
+    text = (HERE / "systemd" / "rm-ops-census.service").read_text(encoding="utf-8")
+    hi, hi_why = _unit_memory_setting(text, "MemoryHigh")
+    mx, mx_why = _unit_memory_setting(text, "MemoryMax")
+    check(hi is not None and (1 << 30) <= hi <= (4 << 30),
+          "the-census-unit-reclaims-cache-below-its-hard-limit: MemoryHigh=%s between 1G and 4G" % (hi,))
+    check("danger=" in hi_why,
+          "the-census-unit-reclaims-cache-below-its-hard-limit: MemoryHigh names danger= beside it")
+    check(mx is not None and hi is not None and mx >= hi + (1 << 30),
+          "the-census-unit-reclaims-cache-below-its-hard-limit: MemoryMax=%s at least 1G above MemoryHigh=%s" % (mx, hi))
+    check("danger=" in mx_why,
+          "the-census-unit-reclaims-cache-below-its-hard-limit: MemoryMax names danger= beside it")
+    # Also confirm the parser rejects a bare MemoryMax=2G unit (the pre-fix bug).
+    bad_hi, _ = _unit_memory_setting("[Service]\nMemoryMax=2G\n", "MemoryHigh")
+    bad_mx, bad_why = _unit_memory_setting("[Service]\nMemoryMax=2G\n", "MemoryMax")
+    check(bad_hi is None and bad_mx == (2 << 30) and "danger=" not in bad_why,
+          "the-census-unit-reclaims-cache-below-its-hard-limit: bare MemoryMax=2G without MemoryHigh/danger= is detected")
+
+
 def main():
-    for t in (t_the_disk_sense_starts_no_fetch_and_no_landing, t_the_censuses_are_carried_with_their_age, t_the_seat_tidy_runs_in_its_own_unit,
+    for t in (t_the_disk_sense_starts_no_fetch_and_no_landing, t_the_censuses_are_carried_with_their_age,
+              t_the_census_unit_reclaims_cache_below_its_hard_limit, t_the_seat_tidy_runs_in_its_own_unit,
               t_a_safe_path_the_tidy_left_counts_as_dirt, t_a_closed_items_leftover_copy_is_removed_not_landed,
               t_the_disk_reads_overlap, t_the_tidy_lands_a_shards_lines_never_the_whole_shard, t_a_ring_names_its_paths):
         try:

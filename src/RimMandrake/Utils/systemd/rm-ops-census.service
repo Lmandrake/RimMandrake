@@ -11,6 +11,9 @@ Type=oneshot
 WorkingDirectory=/home/mandrake/rm/dispatch
 ExecStart=/usr/bin/python3 /home/mandrake/rm/dispatch/src/RimMandrake/Utils/ops_watch.py census
 Nice=10
-MemoryMax=2G
+# budget: danger=with no throttle the 26-clone git census charged 7.4 GiB of reclaimable file cache (6.4 GiB) and slab (1.2 GiB) to its cgroup on a 27 GiB host (257 MiB anon, measured 2026-12-15); ends no work: over 2G the kernel reclaims clean cache and slab (OPS_TIMER_COST_OVER_LINE_FHMA)
+MemoryHigh=2G
+# budget: danger=a runaway heap leak in ops_watch.py census could crowd out seats and games on the 27 GiB host; measured anon peak 257 MiB and MemoryHigh=2G reclaims file cache around 2 GiB, so 4G keeps 2 GiB headroom above MemoryHigh and avoids cgroup v2 batching overshoots on the timer_cost.py peak_memory_bytes line (2026-12-15: hard MemoryMax=2G swapped up to 91 MiB and peaked at 2147672064 > 2147483648)
+MemoryMax=4G
 # budget: danger=a hung run stops this timer for good (systemd starts no second run); longest=43s of CPU in one disk pass (user journal, 24 h to 2026-12-11), 18 s of wall at the median
 TimeoutStartSec=1800
