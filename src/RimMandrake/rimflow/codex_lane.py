@@ -1026,6 +1026,23 @@ def lane_dir():
     return d
 
 
+def _queued_order_verified(iid, request):
+    """True when the Workshop tick (rm-list-dispatch.service) is launching a persisted direct job whose stored request
+    carries this exact ordered_fix (authorized at `work_router.py send` via `detached_helper.hand_order_pass`)."""
+    import list_dispatch as LD
+    if not (request.get("direct") and request.get("ordered_fix")):
+        return False
+    if (os.environ.get("RM_ROLE_UNIT") or "").strip() != LD.UNIT:
+        return False
+    try:
+        rec = (saved_status().get("items") or {}).get(iid) or {}
+    except (OSError, ValueError):
+        return False
+    return (rec.get("direct") is True and rec.get("state") == "sent"
+            and bool(rec.get("attempt")) and rec.get("attempt") == request.get("attempt")
+            and (rec.get("request") or {}).get("ordered_fix") == request.get("ordered_fix"))
+
+
 def launch_work(iid, job, unit=None):
     """One Codex work unit through control's one door. -> (rc, text, unit)."""
     import control as C
@@ -1058,8 +1075,14 @@ def launch_work(iid, job, unit=None):
         if request.get("ordered_fix"):
             spec["ordered_fix"] = request["ordered_fix"]
     args += ["--", sys.executable, os.path.abspath(__file__), "work", "--job", job]
-    r = C.launch_unit(args, spec,
-                      capture_output=True, text=True, timeout=GIT_TIMEOUT_S, stdin=subprocess.DEVNULL)
+    replay_order = _queued_order_verified(iid, request)
+    prev_role_unit = os.environ.pop("RM_ROLE_UNIT", None) if replay_order else None
+    try:
+        r = C.launch_unit(args, spec,
+                          capture_output=True, text=True, timeout=GIT_TIMEOUT_S, stdin=subprocess.DEVNULL)
+    finally:
+        if replay_order and prev_role_unit is not None:
+            os.environ["RM_ROLE_UNIT"] = prev_role_unit
     if getattr(r, "refused", False):
         return 75, r.why or "refused by control", None
     return r.returncode, ((r.stdout or "") + (r.stderr or "")).strip(), unit if r.returncode == 0 else None

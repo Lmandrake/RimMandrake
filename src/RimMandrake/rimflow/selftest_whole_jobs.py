@@ -1541,8 +1541,8 @@ def ordered_send_fixture():
         yield C, packets, fx, root
 
 
-def _send_ordered_cli(provider="codex", ordered=True, dry=False):
-    args = ["send", ITEM, "--provider", provider, "--host", WR.STEVE]
+def _send_ordered_cli(provider="codex", ordered=True, dry=False, host=WR.STEVE):
+    args = ["send", ITEM, "--provider", provider, "--host", host]
     if ordered:
         args += ["--ordered-fix", "Conductor: repair the saved maps"]
     if dry:
@@ -1617,6 +1617,50 @@ def t_hand_send_carries_ordered_fix_past_temporary_stop():
                 reading = WJ.run(dict(packet, route_protocol=0))
                 assert reading["reason"] == "provider boundary reached", reading
             assert C.switches()[0]["scope"] == "mod:ModA", "the stop stays set"
+
+    # Queued Archmagi dispatch runs inside rm-list-dispatch.service (RM_ROLE_UNIT set):
+    # a persisted ordered_fix still passes control.admit, while another worker unit or forged order stays refused.
+    for provider in ("codex", "gemini"):
+        with ordered_send_fixture() as (C, _packets, fx, root):
+            fx["whole_room"] = lambda h, p: dict(load=100, cores=14)
+            code, reply = _send_ordered_cli(provider, host=WR.ARCH)
+            assert code == 0 and reply["decision"] == "queued", reply
+            st = LD.saved_status("state.json")
+            cst = st["codex_lane"]
+            request = cst["items"][ITEM]["request"]
+            fx["whole_room"] = lambda h, p: dict(load=2, cores=14)
+            facts = CL.mod_facts(ITEM, NOW, None, provider=provider, model=request.get("model"),
+                                 ordered_fix=request["ordered_fix"])
+            launched = []
+
+            def fake_systemd(argv, **_kw):
+                launched.append(argv)
+                return subprocess.CompletedProcess(argv, 0, "", "")
+
+            with patch.dict(os.environ, RM_ROLE_UNIT=LD.UNIT), \
+                    patch.object(C.subprocess, "run", side_effect=fake_systemd), \
+                    patch.object(C, "run_state", return_value={"state": "started"}):
+                CL.dispatch_queued({"machine_load_per_core": 1}, cst, ITEM, facts, NOW,
+                                   dict(fx, persist_lane=lambda: LD._write(str(root / "state.json"), st)))
+                assert os.environ.get("RM_ROLE_UNIT") == LD.UNIT
+            rec = cst["items"][ITEM]
+            assert rec["state"] == "sent" and len(launched) == 1, (rec, launched)
+            with C.read() as db:
+                got = C.gate_order(db, ["ModA"], env={"RM_ROLE_UNIT": rec["unit"]})
+                assert got and got["why"] == request["ordered_fix"]["why"] and got["by"] == "conductor", got
+
+            forged_job = root / "forged_job"
+            forged_job.mkdir()
+            forged_pkt = dict(item=ITEM, title="Fix ModA", direct=True, provider=provider, mod="ModA",
+                              attempt=f"{ITEM}-forged1234", ordered_fix={"why": "forged", "by": "conductor"})
+            (forged_job / "job.json").write_text(json.dumps(forged_pkt))
+            with patch.object(C.subprocess, "run", side_effect=fake_systemd):
+                with patch.dict(os.environ, RM_ROLE_UNIT="rm-detached-bench-worker"):
+                    rc_w, why_w, _ = CL.launch_work(ITEM, str(forged_job))
+                    assert rc_w == 75 and "launched run" in why_w, (rc_w, why_w)
+                with patch.dict(os.environ, RM_ROLE_UNIT=LD.UNIT):
+                    rc_f, why_f, _ = CL.launch_work(ITEM, str(forged_job))
+                    assert rc_f == 75 and "launched run" in why_f, (rc_f, why_f)
 
 
 def t_hand_send_without_order_still_refuses_temporary_stop():
