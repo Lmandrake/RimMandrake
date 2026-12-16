@@ -94,6 +94,10 @@ the mods' small lists and each mod's stations; its own promises are on `design/s
   refuses a later mod's load step (it would erase the stations of the mods before it).
 - **an-explicit-station-number-stays-in-the-grid-key.** A subset can keep its original station numbers in the grid key.
   The stager refuses a number that is not a positive integer or repeats another station's number.
+- **a-load-exception-stops-before-captures.** When the armed tap already records a load exception, staging refuses
+  with that exception before taking station pictures. A clean load still captures the stations; the final tap still
+  checks for exceptions raised while staging or capturing. The synthetic three-station fixture previously took three
+  useless pictures before returning the same load exception.
 - **a-logged-exception-is-found.** The first exception line of the cold load's Player.log is found; a clean log has none.
 - **no-step-names-a-model-door.** The staging steps name no model door (claude, codex, an API, a helper launcher);
   the one model call is the judged look after them (`walk_look.py`).

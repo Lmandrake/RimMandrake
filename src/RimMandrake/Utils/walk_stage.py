@@ -1424,6 +1424,13 @@ def _stage(job, call, res, step):
         res["handshake_save"] = hs.get("save")
         if act != "rebuild" and hs.get("save") != job["save"]:
             fail("save", "the bridge reads save %r loaded, not %s" % (hs.get("save"), job["save"]))
+        # A load already known to have thrown cannot yield a ready walk. Refuse before the station work and
+        # captures; keep the final tap below for exceptions raised while staging or shooting.
+        fe = call("jawa/first_exception")
+        first = (fe.get("window") or {}).get("firstException") or {}
+        if fe.get("state") == "SEEN" and first:
+            res["exception_state"] = fe["state"]
+            fail("exception", "%s (tick %s)" % (first.get("text"), first.get("tick")))
         # a stage whose every station is bare is no walk (Ignition visit 3, 2026-12-05: the rebuild kept the map that its
         # scene had cleared at the scenario's end, and the judge's look found bare ground at every station)
         held = {}

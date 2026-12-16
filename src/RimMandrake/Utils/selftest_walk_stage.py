@@ -1333,6 +1333,44 @@ def t_captures_hide_labels_and_restore_them():
               "visible after _stage = %s" % visible[0])
 
 
+def t_a_load_exception_stops_before_captures():
+    # Synthetic bridge fixture: a known failing load needs no images; a clean load still captures every station.
+    first = {"text": "synthetic load exception", "tick": 100}
+    for state in ("SEEN", "NONE_SEEN", "LATE"):
+        with tempfile.TemporaryDirectory() as d:
+            pic = os.path.join(d, "shot.png")
+            with open(pic, "wb") as f:
+                f.write(b"PNG")
+            shots = []
+            base = _fake_label_game([], [], [], stop_at=None, map_size=250)
+
+            def call(tool, **kw):
+                if tool == "rimworld/screenshot_cell_rect":
+                    shots.append(kw)
+                    return {"success": True, "path": pic}
+                if tool == "jawa/first_exception":
+                    seen = state == "SEEN" or (state == "LATE" and bool(shots))
+                    return {"state": "SEEN" if seen else "NONE_SEEN",
+                            "window": {"firstException": first if seen else None},
+                            "session": {"firstException": first if seen else None}}
+                return base(tool, **kw)
+
+            job = {"do": "stage", "action": "load", "save": "S", "out": d,
+                   "stations": LB_CFG["stations"], "mod": "M", "labels": [], "look": []}
+            res = {"ok": False, "steps": []}
+            W._stage(job, call, res, lambda s, w: res["steps"].append((s, w)))
+            if state == "SEEN":
+                check("a_load_exception_stops_before_captures", not shots and res.get("step") == "exception"
+                      and res.get("first_exception") == first["text"] and not res.get("ok"),
+                      "shots=%s result=%s" % (len(shots), res))
+            elif state == "LATE":
+                check("a_capture_exception_is_still_refused", len(shots) == len(job["stations"])
+                      and res.get("step") == "exception" and not res.get("ok"), str(res))
+            else:
+                check("a_clean_load_still_captures", res.get("ok") is True
+                      and len(shots) == len(job["stations"]), "shots=%s result=%s" % (len(shots), res))
+
+
 def t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp():
     # a rebuild step's own save gets the rebuild's stamp: a fixed name met the save of an earlier rebuild and the
     # keeper refused it (Pyrelands --rebuild, ArchBig, 2026-12-13 22:42 PST: "PYRELANDS_WALK_REBUILT_STAGED.rws already exists")
@@ -1628,7 +1666,7 @@ def main():
               t_a_joint_walk_labels_each_mod, t_a_stale_test_now_is_named, t_the_ready_line_counts_the_labels,
               t_despite_hold_stages_under_a_pipe_hold, t_a_rebuild_child_gets_the_hold_reason,
               t_a_rebuild_arms_the_exception_tap_at_its_load, t_no_save_that_names_a_removed_class_is_loaded,
-              t_captures_hide_labels_and_restore_them, t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp,
+              t_captures_hide_labels_and_restore_them, t_a_load_exception_stops_before_captures, t_a_rebuild_step_names_its_save_with_the_rebuilds_stamp,
               t_a_rebuild_child_shares_the_bridge_lineage,
               t_a_save_built_before_a_rebuild_script_edit_is_rebuilt):
         try:
