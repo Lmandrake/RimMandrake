@@ -1,0 +1,2 @@
+selftest_scene_library.py test_open_refuses_owner_hold_under_an_inherited_take fails (wrong lock setup, state HIS_HOLD) whenever the real control store holds a pipe-off act for game:ArchSmall (measured 2026-12-16 on the Work Desktop: its setup query reported the live act ct_000035; which call escapes the test DB is not traced). Read a FAIL there against ./pipe show before blaming the change.
+home: NONE
