@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import list_effect as LE
+import model as LM
 import codex_host
 import codex_lane as CL
 import detached_helper as DH
@@ -63,7 +64,8 @@ def tick_with_host_unit(alive, *, publish=False):
             with patch.object(LE, "_world", return_value=SimpleNamespace(items={ITEM: item})), \
                  patch.object(DH, "all_records", return_value=[]), \
                  patch.object(codex_host, "read", side_effect=read_host), \
-                 patch.object(CL, "unit_alive", side_effect=probe_unit):
+                 patch.object(CL, "unit_alive", side_effect=probe_unit), \
+                 patch.object(LE, "close_handoff", return_value="done"):
                 row = LE.tick(apply=True, publish=publish, root=directory, fx=fx)["items"][ITEM]
     assert row["verdict"] == "holds", row
     return row, closes
@@ -80,6 +82,15 @@ def t_an_ended_host_receipt_releases_the_run_hold():
     assert row["decision"] == "closed_by_check" and closes == [ITEM], (row, closes)
 
 
+def t_the_close_replays_no_live_ledger():
+    # The close's handoff record is list_effect's own promise (selftest_list_effect.py); replaying the real ledger
+    # here cost about 3 s a run at the publish door and its write was refused (the test item is in no ledger).
+    real, replays = LM.replay, []
+    with patch.object(LM, "replay", side_effect=lambda *a, **k: replays.append(1) or real(*a, **k)):
+        tick_with_host_unit(False)
+    assert not replays, "the tick replayed the live ledger %d times" % len(replays)
+
+
 def t_an_unmeasured_host_attempt_holds_the_close():
     row, closes = tick_with_host_unit(None)
     assert row["decision"] == "blind" and not closes, (row, closes)
@@ -88,7 +99,7 @@ def t_an_unmeasured_host_attempt_holds_the_close():
 def main():
     failures = 0
     for test in (t_a_live_codex_host_job_holds_the_close, t_an_ended_host_receipt_releases_the_run_hold,
-                 t_an_unmeasured_host_attempt_holds_the_close):
+                 t_an_unmeasured_host_attempt_holds_the_close, t_the_close_replays_no_live_ledger):
         try:
             test()
         except AssertionError as exc:
