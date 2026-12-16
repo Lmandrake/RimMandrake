@@ -1541,6 +1541,12 @@ def t_a_dated_walk_is_loaded_without_rebuilding():
         labels = os.path.join(other, "JawaBenchReviewSigns", newest + ".txt")
         with open(labels, "w") as f:
             f.write("walk station labels")
+        local = os.path.join(d, "with_configured_save")
+        save(local, "WALK", LIST)
+        decision, copied = W.recover_walk_save(LIST, "WALK", "M", local, [other], rebuild_hash=digest)
+        check("local_configured_walk_precedes_foreign_dated_keepers",
+              decision[:2] == ("load", "WALK") and not copied, str((decision, copied)))
+
         r = W.Run("M", "ArchBig", os.path.join(d, "out"))
         r.letter, r.want = "a", LIST
         def phase_result(job):
