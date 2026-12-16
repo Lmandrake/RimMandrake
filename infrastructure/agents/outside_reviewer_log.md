@@ -16601,3 +16601,12 @@ Outcome: CLEAN
 - what: Read all five files whole beside `design/specs/2026-11-25-account-plan-sweep/boundary.md`, `design/specs/2026-11-23-list-shape/boundary.md`, `design/specs/2026-11-23-live-kinds-exit-reader/boundary.md`, `work_starters.py`, `tick_sweep.py`, and `selftest_tick_sweep.py`. `style_door.py` reads GREEN across all five paths, all cited paths in `2026-11-27-tick-sweep/boundary.md` exist, and `boundary_check.py` covers 9/9 account-plan-sweep, 26/26 list-shape, 28/28 live-kinds, and 10/10 tick-sweep promises. All five selftests pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat (`selftest_account_plan_sweep.py` 0 FAIL; `selftest_list_shape.py` ALL PASS with 0 `ssh`/live `git log` starts; `selftest_live_kinds.py` PASS 31 tests, 27/27 mutants caught; `selftest_work_starters_census.py` 9/9; `selftest_tick_sweep.py` 0 FAIL across 14 regimes / 4,433 cases, 0 stuck, 0 touched, and `--red` 9/9 checks red). Logged two temp-dir cleanup polish lines (`selftest_list_shape.py:31` on `2026-11-23-list-shape/polish.md` and `selftest_live_kinds.py:827` on `2026-11-23-live-kinds-exit-reader/polish.md`). Found no broken promise, test gap, wrong claim, or significant waste. Marked all five files clean (`RESULT: 0 left of 2803 matched`).
 - landed: main (5 clean records, 2 polish lines, and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE account-end and work-starters-census (2 files)   Wed Dec 16 10:14:26 PST 2026
+- files: src/RimMandrake/Utils/selftest_account_end.py, src/RimMandrake/rimflow/selftest_work_starters_census.py
+- result: CLEAN
+- what: Read both files whole beside `design/specs/2026-11-24-account-end/boundary.md` and `work_starters.py`. `style_door.py` reads GREEN on both paths, and `boundary_check.py` covers 18 of 18 account-end promises. Both selftests pass across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat (`selftest_account_end.py` PASS 0 failed with scratch cleanup on pass and full env/store/load isolation; `selftest_work_starters_census.py` 9/9 PASS, including hook open-count assertion, multi-byte UTF-8 and nested single-line function single-split verification). Found no broken promise, test gap, wrong claim, or significant waste. Marked both files clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (2 clean records and this log entry)
+- machine: nothing
