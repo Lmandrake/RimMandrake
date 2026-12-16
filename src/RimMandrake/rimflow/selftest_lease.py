@@ -523,6 +523,58 @@ def t_a_lapsed_lease_of_another_run_does_not_stop_a_drop():
     assert "LAPSED_THEN_DROPPED_BY_B_PROBE_FIXTURE" in {e["id"] for e in events("drop")}, events("drop")
 
 
+def t_a_live_lease_of_another_run_stops_a_close_and_a_start():
+    """RIMMANDRAKE_REFUSE_WORK_ON_A_TICKET_ANOTHER_LANE_LEASED, 2026-12-16: Codex lane jobs, Gemini lane jobs and Conductor
+    subagents worked the same tickets at once (RIMMANDRAKE_LIST_DISPATCH_PY_MAKE_THE_TEN_FIXES_OF_ITS closed twice, 03:47Z and
+    03:57Z). The drop/supersede guard above left `close` and a bare `start` open: another launched run closed or restarted an
+    item a run held under a live lease. Now a launched run's close or start of an item under ANOTHER identity's live lease
+    is refused and names the holder and --despite-lease; --despite-lease passes and is stamped in `override`; the holder
+    passes; a pipeline service (*.service: it closes on a check that holds), a principal and any window go on with a WARNING line; a
+    note goes on with the same WARNING (a note strands nothing)."""
+    fresh("close_under_lease")
+    A, B, SVC = "rm-detached-bench-holder-probe", "rm-codex-job-sweeperprobe", "rm-list-effect.service"
+    ids = ("HELD_CLOSED_BY_B_PROBE_FIXTURE", "HELD_STARTED_BY_B_PROBE_FIXTURE", "HELD_CLOSED_BY_A_PROBE_FIXTURE",
+           "HELD_CLOSED_BY_SERVICE_PROBE_FIXTURE", "HELD_CLOSED_BY_PRINCIPAL_PROBE_FIXTURE",
+           "HELD_CLOSED_BY_OTHER_WINDOW_PROBE_FIXTURE", "WINDOW_HELD_CLOSED_BY_B_PROBE_FIXTURE")
+    for iid in ids:
+        ok("file", iid, "--for", "BENCH", "--title", "t", seat="BENCH", role_unit="")
+    for iid in ids[:-1]:
+        ok("claim", iid, seat="BENCH", role_unit=A)
+    ok("claim", "WINDOW_HELD_CLOSED_BY_B_PROBE_FIXTURE", seat="BENCH", role_unit="")
+
+    def closes(iid):
+        return [e for e in events("close") if e["id"] == iid]
+
+    err = refused("live lease", "close", "HELD_CLOSED_BY_B_PROBE_FIXTURE", "--no-code", "done", seat="BENCH", role_unit=B)
+    assert A in err and "--despite-lease" in err, "the close refusal names the holder and its path to pass:\n" + err
+    assert not closes("HELD_CLOSED_BY_B_PROBE_FIXTURE"), "a refused close wrote nothing"
+    # a bare start of a ready item another run reserved: make one ready under A's lease by a reclaim-free path is not
+    # possible (claim starts it), so the start case is a second start of the doing item, which re-stamps the worker
+    err = refused("live lease", "start", "HELD_STARTED_BY_B_PROBE_FIXTURE", seat="BENCH", role_unit=B)
+    assert A in err and "--despite-lease" in err, err
+    err = refused("live lease", "close", "WINDOW_HELD_CLOSED_BY_B_PROBE_FIXTURE", "--no-code", "done",
+                  seat="BENCH", role_unit=B)
+    assert "a window" in err, "a window's lease is named as a window's:\n" + err
+
+    ok("close", "HELD_CLOSED_BY_B_PROBE_FIXTURE", "--no-code", "done", "--despite-lease", "its holder died at 03:00Z",
+       seat="BENCH", role_unit=B)
+    ev = closes("HELD_CLOSED_BY_B_PROBE_FIXTURE")
+    assert ev and "its holder died at 03:00Z" in (ev[-1].get("override") or ""), ev
+    ok("close", "HELD_CLOSED_BY_A_PROBE_FIXTURE", "--no-code", "done", seat="BENCH", role_unit=A)
+    # a window (no launched run) of any seat closes on the owner's 2026-09-19 ruling (selftest_cli
+    # t_cross_seat_close_lands_and_names_the_ruling_seat), with the WARNING
+    for iid, unit, st in (("HELD_CLOSED_BY_SERVICE_PROBE_FIXTURE", SVC, "BENCH"),
+                          ("HELD_CLOSED_BY_PRINCIPAL_PROBE_FIXTURE", "", "BENCH"),
+                          ("HELD_CLOSED_BY_OTHER_WINDOW_PROBE_FIXTURE", "", "CHECK")):
+        rc, out, err = run("close", iid, "--no-code", "its check holds", seat=st, role_unit=unit)
+        assert rc == 0 and "WARNING" in err and A in err, (iid, rc, out[-400:], err[-600:])
+        assert closes(iid), iid
+    rc, out, err = run("note", "HELD_STARTED_BY_B_PROBE_FIXTURE", "a line", seat="BENCH", role_unit=B)
+    assert rc == 0 and "WARNING" in err and A in err, (rc, out[-400:], err[-600:])
+    rc, out, err = run("note", "HELD_STARTED_BY_B_PROBE_FIXTURE", "own line", seat="BENCH", role_unit=A)
+    assert rc == 0 and "WARNING" not in err, "the holder's own note warns of nothing:\n" + err
+
+
 def _read():
     saved = model.EVENTS
     try:
@@ -557,7 +609,8 @@ if __name__ == "__main__":
                  t_real_ledger_lock_lives_in_this_clones_git_dir,
                  t_old_reader_tolerates_leases,
                  t_a_live_lease_of_another_run_stops_a_drop,
-                 t_a_lapsed_lease_of_another_run_does_not_stop_a_drop)
+                 t_a_lapsed_lease_of_another_run_does_not_stop_a_drop,
+                 t_a_live_lease_of_another_run_stops_a_close_and_a_start)
         unknown = set(opts.only) - {fn.__name__ for fn in cases}
         if unknown:
             sys.exit("no such case: %s" % ", ".join(sorted(unknown)))

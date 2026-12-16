@@ -2964,32 +2964,48 @@ def _successor_refusal(w, iid, by):
     return None
 
 
-def _lease_stops_end(w, iid, verb, seat, despite):
-    """None, or the refusal of a `drop`/`supersede` of an item that ANOTHER run holds under a live lease. Measured
-    2026-11-27: a pipeline sweep run dropped RIMMANDRAKE_GIVE_ONE_MOD_A_DIGEST_HOOK_SO_A_DIRTY_RESET_CAN_SHOW as not worth the
-    touch 11 minutes after a work-bundle run claimed it; the bundle run built and proved the work, and its close was refused,
-    because `dropped` is terminal (selftest_lease.py t_a_live_lease_of_another_run_stops_a_drop). The holder's own run, a
-    principal (the owner or the Conductor window: one warning line) and `--despite-lease "<why>"` go on."""
+def _lease_stops_end(w, iid, verb, seat, despite, args=None):
+    """None, or the refusal of a `drop`/`supersede`/`close`/`start` of an item that ANOTHER identity holds under a live
+    lease; a `note` there only warns. Measured 2026-11-27: a pipeline sweep run dropped
+    RIMMANDRAKE_GIVE_ONE_MOD_A_DIGEST_HOOK_SO_A_DIRTY_RESET_CAN_SHOW as not worth the touch 11 minutes after a work-bundle
+    run claimed it; the bundle run built and proved the work, and its close was refused, because `dropped` is terminal
+    (selftest_lease.py t_a_live_lease_of_another_run_stops_a_drop). Measured 2026-12-16: Codex and Gemini lane jobs and
+    Conductor subagents worked the same tickets at once, and another run's `close` and bare `start` had no such door
+    (RIMMANDRAKE_REFUSE_WORK_ON_A_TICKET_ANOTHER_LANE_LEASED; t_a_live_lease_of_another_run_stops_a_close_and_a_start).
+    Identity is the launched run's unit (RM_ROLE_UNIT), "" for a window. The holder's own run goes on; a principal (the
+    owner or the Conductor window), any window's close or start (owner 2026-09-19, selftest_cli
+    t_cross_seat_close_lands_and_names_the_ruling_seat) and a pipeline service's close (`*.service`: it closes on a check
+    that holds) go on with one WARNING line, so only a launched run is refused a close or start; `--despite-lease "<why>"` goes on and its why rides the event's `override` (args._lease_override)."""
     it = w.items.get(iid)
     if it is None or not it.lease or model.lease_status(it, model.epoch_now()) != "live":
         return None
     holder = (it.lease.get("role_unit") or "").strip()
     mine = (os.environ.get("RM_ROLE_UNIT") or "").strip()
-    if mine and holder == mine:
-        return None
+    if holder == mine and (mine or model.canonical(it.lease.get("seat")) == model.canonical(seat)):
+        return None                     # its own run, or the window (same seat, no run) that took it
     who = "run %s" % holder if holder else "a window with no launched run"
     held = "%s is under a live lease of seat %s (%s), taken %s, until %s" % (
         iid, it.lease.get("seat"), who, it.lease.get("taken"), it.lease.get("expires"))
     if despite:
         print("%s despite the live lease: %s; why: %s" % (verb, held, despite), file=sys.stderr)
+        if args is not None:
+            args._lease_override = "despite the live lease of %s: %s" % (holder or "a window", despite)
         return None
-    if principal.who(seat=seat):
-        print("WARNING: %s; the %s goes on as a principal's act, and its holder's work cannot then be closed." % (held, verb),
-              file=sys.stderr)
+    goes = ("a note strands nothing" if verb == "note" else "a principal's act" if principal.who(seat=seat) else
+            "a window's act (owner 2026-09-19: any seat closes an item it has proven dead)"
+            if verb in ("close", "start") and not mine else
+            "the pipeline's close on a check that holds" if verb == "close" and mine.endswith(".service") else None)
+    if goes:
+        print("WARNING: %s; the %s goes on as %s.%s" % (
+            held, verb, goes, "" if verb == "note" else " Its holder's work cannot then be closed or started again by it."),
+            file=sys.stderr)
         return None
-    return ("%s refused: %s. Its holder is working it, and a %s now strands that work: an item that is `dropped` or "
-            "`superseded` cannot be closed. Leave the item to its holder (or write it a note), or wait until the lease "
-            "lapses; if you know the holder is gone, pass --despite-lease \"<why>\"." % (verb, held, verb))
+    strand = {"close": "a close now ends the item under its holder, and two workers built it",
+              "start": "a start now puts a second worker on it"}.get(
+        verb, "a %s now strands that work: an item that is `dropped` or `superseded` cannot be closed" % verb)
+    return ("%s refused: %s. Its holder is working it, and %s. Leave the item to its holder (or write it a note), or "
+            "wait until the lease lapses; if you know the holder is gone, pass --despite-lease \"<why>\"."
+            % (verb, held, strand))
 
 
 def cmd_drop(args, seat):
@@ -2999,7 +3015,7 @@ def cmd_drop(args, seat):
     closes); `--release-dependents` with `--why` releases them (offered again at the next read; their next failure
     re-attributes). No automatic retry: the dropper decides, once."""
     _, w = load()
-    stop = _lease_stops_end(w, args.id, "drop", seat, getattr(args, "despite_lease", None))
+    stop = _lease_stops_end(w, args.id, "drop", seat, getattr(args, "despite_lease", None), args)
     if stop:
         die(stop)
     succ = getattr(args, "successor", None)
@@ -3042,7 +3058,7 @@ def cmd_supersede(args, seat):
     """`supersede <ID> --by S`: refused when S is unfiled, is ID, or its own chain leads back to ID (a supersession
     cycle would hold every block on either for ever: priority.follow)."""
     _, w = load()
-    stop = _lease_stops_end(w, args.id, "supersede", seat, getattr(args, "despite_lease", None))
+    stop = _lease_stops_end(w, args.id, "supersede", seat, getattr(args, "despite_lease", None), args)
     if stop:
         die(stop)
     why = _successor_refusal(w, args.id, args.by)
@@ -3071,6 +3087,11 @@ def _simple_run(verb, extra, args, seat):
         ev[field] = getattr(args, attr, None)
     if verb == "start" and w.items.get(args.id) is not None and w.items[args.id].state != "doing":
         ev.update(_start_door(w, w.items[args.id], seat, model.epoch_now(), "start", args))
+    if verb in ("start", "note"):
+        stop = _lease_stops_end(w, args.id, verb, seat, getattr(args, "despite_lease", None), args)
+        if stop:
+            die(stop)
+    ev["override"] = getattr(args, "_lease_override", None)
     _emit(ev, w, quiet=True)
     it = _replay_now().items.get(args.id)
     print("%s %s -> %s" % (verb, args.id, it.state if it else "?"))
@@ -3673,6 +3694,9 @@ def _close(args, seat, evs, w):
     # record of who ruled, and `--reason` is what that ruling says. The one-line echo
     # below prints the ruling seat when it is not the owning seat, so the close is
     # attributable on the screen as well as in the ledger.
+    stop = _lease_stops_end(w, args.id, "close", seat, getattr(args, "despite_lease", None), args)
+    if stop:
+        die(stop)
     it = w.items.get(args.id)
     holder = getattr(it, "owner", None)
     form_notes = []     # faults of form waived for a principal (principal.form): they ride on the event
@@ -3690,7 +3714,7 @@ def _close(args, seat, evs, w):
         if getattr(args, "ring_class", None) == "true-reading":
             gated = _true_reading_gate(args, gated, evidence or no_code)
         _close_gate(args, gated, sha, no_code)
-    ev = {"seat": seat, "event": "close", "id": args.id}
+    ev = {"seat": seat, "event": "close", "id": args.id, "override": getattr(args, "_lease_override", None)}
     if not no_code:
         ev["sha"] = sha
     if getattr(args, "ring_class", None):
@@ -5953,6 +5977,7 @@ def build_parser():
     s.add_argument("id")
     s.add_argument("--despite-park", metavar="WHY", help="start a parked ticket anyway: why (the Conductor window or "
                    "the owner only)")
+    s.add_argument("--despite-lease", metavar="WHY", help="start it although another run holds it under a live lease: why")
     s = add("renew", "keep YOUR lease alive (every 10 min; it lapses at 45)",
             _lease_verb("renew"))
     s.add_argument("id")
@@ -5998,6 +6023,7 @@ def build_parser():
     s.add_argument("--config", help="what that pass ran on, e.g. full-578 (default: close)")
     s.add_argument("--live", help=LIVE_HELP)
     s.add_argument("--remainder", metavar="<ID>", help="the item that holds the spec parts this close leaves unbuilt")
+    s.add_argument("--despite-lease", metavar="WHY", help="close it although another run holds it under a live lease: why")
     s.add_argument("--no-remainder", dest="no_remainder", metavar="\"<why>\"",
                    help="why nothing is owed, where the close's words or the last note read as if a spec part were unbuilt")
     s.add_argument("--reason", help="why it is done/dead — required in practice when "
