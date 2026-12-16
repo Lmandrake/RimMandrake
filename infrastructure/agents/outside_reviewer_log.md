@@ -16628,3 +16628,12 @@ Outcome: CLEAN
 - what: Read `src/RimMandrake/rimflow/selftest_raid_pause.py` whole beside `design/specs/2026-11-23-raid-tests-paused/boundary.md` and `src/RimMandrake/rimflow/raid_pause.py`. `style_door.py` reads GREEN, `boundary_check.py` covers 15 of 15 promises, and `selftest_raid_pause.py` passes under `RM_LIVE_SETTINGS_GUARD=1` and across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Found a Reason 2 test gap in `t_census_lists_every_call`: promise `census-lists-every-call` states that a script that cannot be read is named, but only an unreadable test table was tested, so dropping `unread.append(q)` on `OSError` in `raid_pause.census` left all 15 tests passing. Added an unreadable Python script check (broken symlink) in `c58ff299378a`, confirmed FAIL on the planted fault and PASS (15/15, 5/5 planted faults caught) on real code across all three seats. Marked clean (`RESULT: 1 left of 2803 matched`).
 - landed: main c58ff299378a (test gap fix); main (1 clean record and this log entry)
 - machine: nothing
+
+
+
+## SCAN_UNREAD_PIPELINE accept-route-down (1 file)   Wed Dec 16 10:37:06 PST 2026
+- files: src/RimMandrake/rimflow/selftest_accept_route_down.py
+- result: CLEAN
+- what: Read `src/RimMandrake/rimflow/selftest_accept_route_down.py` whole beside `design/specs/2026-12-07-one-decider/route_down_boundary.md` and `design/specs/2026-12-07-one-decider/tickets.md`. `style_door.py` reads GREEN, `boundary_check.py` covers 6 of 6 route-down promises, and `selftest_accept_route_down.py` passes (7/7 scenarios, including `ledger_reads_stay_in_temp` with 1 temporary ledger read and 0 live reads) under `RM_LIVE_SETTINGS_GUARD=1` and across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat. Verified all six required scenarios (110 missing-program tickets -> 1 failed start, 1 mark, 1 alarm; ordered ticket waits naming missing program; failed work check sets no mark; probe spacing and reopen clearing mark and alarm; silent run unknown keeping claim and ringing 1 alarm; stale lease past 45 min releasing on confirmed end) with full temp isolation and cleanup. Found no broken promise, test gap, wrong claim, or significant waste. Marked clean (`RESULT: 0 left of 2803 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
