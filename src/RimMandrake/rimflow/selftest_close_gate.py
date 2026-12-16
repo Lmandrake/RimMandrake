@@ -210,9 +210,17 @@ def t_close_records_its_evidence(a, b):
     rc, out = cli("close", i, "--sha", a, "--evidence", "selftest_x.py: PASS 12/12")
     it, last = item(i), [e for e in events() if e.get("event") == "close"][-1]
     run = it.runs[-1] if it.runs else None
-    check(rc == 0 and it.state == "done" and run and run.result == "pass" and run.level == "L0" and model.same_sha(run.sha, a)
-          and "PASS 12/12" in str(run.evidence), "a pass on that sha is recorded with its evidence (rc %d %s)" % (rc, out[-200:]))
+    check(rc == 0 and it.state == "done" and run and run.result == "pass" and run.level == "L0"
+          and run.config == "close" and model.same_sha(run.sha, a) and "PASS 12/12" in str(run.evidence),
+          "a pass on that sha is recorded with its evidence (rc %d %s)" % (rc, out[-200:]))
     check(not last.get("uncheckedLifted") and "no level-tagged pass" not in out, "and the close is not marked unchecked")
+
+    i = new("EVIDENCE_LEVEL_CONFIG")
+    rc, out = cli("close", i, "--sha", a, "--evidence", "full run: PASS", "--level", "L1", "--config", "custom")
+    it = item(i)
+    run = it.runs[-1] if it.runs else None
+    check(rc == 0 and it.state == "done" and run and run.level == "L1" and run.config == "custom",
+          "optional --level and --config are recorded on the pass (rc %d %s)" % (rc, out[-200:]))
 
     i = built("EVIDENCE_OWED", a, ("C1", "L1"))
     n = len(events())
@@ -241,8 +249,9 @@ def t_close_records_its_evidence(a, b):
     i = built("EVIDENCE_FINISHES", a, ("C1", "L0"))     # every criterion L0: the --evidence pass alone finishes it
     rc, out = cli("close", i, "--sha", a, "--evidence", "selftest: PASS", "--no-remainder", "nothing owed")
     it = item(i)
-    check(rc == 0 and it.state == "done" and it.runs and it.runs[-1].result == "pass",
-          "a close whose own pass finishes a built item goes, it is not refused as a second done (rc %d %s)"
+    check(rc == 0 and it.state == "done" and it.runs and it.runs[-1].result == "pass"
+          and not any(e.get("event") == "close" and e.get("id") == i for e in events()),
+          "a close whose own pass finishes a built item writes only the pass, no close event (rc %d %s)"
           % (rc, out[-200:]))
 
     i = new("EVIDENCE_AFTER_FAIL")
@@ -253,8 +262,9 @@ def t_close_records_its_evidence(a, b):
     i = new("EVIDENCE_NOCODE")
     rc, out = cli("close", i, "--no-code", "a decision", "--evidence", "told him at 6:10 PM")
     last = [e for e in events() if e.get("event") == "close"][-1]
-    check(rc == 0 and not item(i).runs and "told him at 6:10 PM" in last.get("noCode", ""), "--no-code carries the evidence "
-          "in its own words and records no run on a sha (rc %d)" % rc)
+    check(rc == 0 and not item(i).runs and "a decision" in last.get("noCode", "")
+          and "told him at 6:10 PM" in last.get("noCode", ""),
+          "--no-code adds the evidence to its own words and records no run on a sha (rc %d)" % rc)
 
 
 def s2(a, b):
