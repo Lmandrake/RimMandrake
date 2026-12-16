@@ -52,7 +52,6 @@ import os
 import re
 import time
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 SAID_S = 86400      # an automatic resume is said on the status line this long
 
 
@@ -297,15 +296,6 @@ def resume(mod, why, by, now=None, p=None):
                              "why": str(why or "").strip(), "was": was})
         _write(p, d)
     return was
-
-
-def note(rec, p=None):
-    """Append one record to the store's history (--stop-live's stopped runs, owed their voiding)."""
-    p = p or path()
-    with _lock(p):
-        d = load(p)
-        d["history"].append(rec)
-        _write(p, d)
 
 
 def expire(now=None, p=None):
