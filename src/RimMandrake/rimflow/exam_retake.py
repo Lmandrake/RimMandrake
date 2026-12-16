@@ -594,7 +594,7 @@ def carry_errors(ex, d):
         cur, shared, order = units(d)
     except (OSError, ValueError) as e:
         return ["exam: carried answers cannot be checked: %s" % e]
-    legacy = legacy_shared(d)
+    legacy = []         # the schema-2 shared hash, read only for a carry that does not hold the current one
     by_id = {CT.txt(s.get("id")): s for s in ex.get("scenarios") or [] if isinstance(s, dict)}
     errs = []
     if car:
@@ -616,8 +616,12 @@ def carry_errors(ex, d):
             errs.append("exam: carried answer %s is no scenario of this exam" % sid)
         elif c.get("hash") != scenario_hash(by_id[sid]):
             errs.append("exam: carried answer %s is stale: its scenario changed since it was answered; %s" % (sid, how))
-        if c.get("shared") != shared and c.get("shared") != legacy:     # legacy: carried before schema 3
-            errs.append("exam: carried answer %s is stale: the shared part of the tree or sheet changed; %s" % (sid, how))
+        if c.get("shared") != shared:     # a carry from before schema 3 holds the schema-2 shared hash
+            if not legacy:
+                legacy.append(legacy_shared(d))
+            if c.get("shared") != legacy[0]:
+                errs.append("exam: carried answer %s is stale: the shared part of the tree or sheet changed; %s" % (
+                    sid, how))
         uh = c.get("unit_hashes") if isinstance(c.get("unit_hashes"), dict) else {}
         moved = sorted(u for u in (c.get("reads") or []) if uh.get(u) is None or cur.get(u) != uh.get(u))
         if not c.get("reads") or moved:

@@ -714,6 +714,33 @@ def a9(root):
     need(any("shared part" in e for e in errs), "a carried answer with a wrong shared hash passes: %s" % errs)
 
 
+def a10(root):
+    """The gate's carry check reads tree.json and sheet.md once when every carried answer holds the current shared hash
+    (waste read 45: it read both twice, the second time for the schema-2 hash no such answer needs)."""
+    rd, d = fixture(root, "A10", FLOOR)
+    repair_leaves(d, ["l3"])
+    ER.carry(d, fresh_file(d, ["s3"], rd), repo=rd)
+    ex = read(d, "exam.json")
+    n = {"load": 0, "parse": 0}
+    load0, parse0 = CT.load, CT.parse_sheet
+
+    def load(x):
+        n["load"] += 1
+        return load0(x)
+
+    def parse(x):
+        n["parse"] += 1
+        return parse0(x)
+    CT.load, CT.parse_sheet = load, parse
+    try:
+        errs = ER.carry_errors(ex, d)
+    finally:
+        CT.load, CT.parse_sheet = load0, parse0
+    need(errs == [], "the carried exam's carries are refused: %s" % errs[:2])
+    need(n == {"load": 1, "parse": 1}, "the carry check read tree.json %d and sheet.md %d times, not once each"
+         % (n["load"], n["parse"]))
+
+
 def pins_case(name, fn, root):
     try:
         fn(root)
@@ -735,7 +762,8 @@ def main():
             case(name, fn, root)
         for name, fn in (("A7: a floor re-pin is none touched, and the restamped exam passes its gate", a7),
                          ("A8: a schema-2 map: unchanged none, re-pinned read through git or whole", a8),
-                         ("A9: a schema-2 carried answer still passes on an unchanged tree", a9)):
+                         ("A9: a schema-2 carried answer still passes on an unchanged tree", a9),
+                         ("A10: the carry check reads the tree and the sheet once", a10)):
             pins_case(name, fn, root)
     finally:
         shutil.rmtree(root, ignore_errors=True)
