@@ -22,6 +22,10 @@ import json
 import os
 import re
 import subprocess
+import sys
+
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import monitor_read as MR  # noqa: E402
 
 DEFAULTS = {"enabled": False, "every_s": 300, "repairs_per_day": 2, "alarm_after_s": 3600, "file_tries": 3,
             "flag_after_s": 72 * 3600, "flag_every_s": 7 * 86400, "flags_stale_s": 6 * 3600, "ops_dir": None,
@@ -76,11 +80,13 @@ def read_units():
 
 
 def read_json(cfg, name):
-    try:
+    """-> the parsed file, or None. ops_watch replaces these files on drive D, where an open() inside the replace gets
+    FileNotFoundError for some ms, so a lost read is read once more before the watch calls itself blind."""
+    def once():
         with open(os.path.join(cfg["ops_dir"], name), encoding="utf-8") as f:
             return json.load(f)
-    except (OSError, ValueError, TypeError):
-        return None
+    ans = MR.read_with_retry(once, label=name)
+    return ans.value if ans.ok else None
 
 
 def read_sanity(cfg):

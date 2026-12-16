@@ -185,6 +185,31 @@ def test_blind_and_isolated():
     assert "ops:file_failed:b" in kinds and "signal:flags" in kinds and None in kinds, kinds
 
 
+def test_one_read_lost_to_a_replace_is_read_again():
+    """timers-20261216213414: on drive D an open() that lands inside ops_watch's os.replace gets FileNotFoundError for
+    some ms (probe 2026-12-16: 191 of 3750 reads, longest 16 ms). One such read is not a blind watch."""
+    import builtins
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        with open(os.path.join(d, "flags.json"), "w") as f:
+            f.write('{"flags": []}')
+        lost = []
+
+        def once(*a, **k):
+            if not lost:
+                lost.append(1)
+                raise FileNotFoundError("replace in progress")
+            return builtins.open(*a, **k)
+        SW.open = once
+        try:
+            assert SW.read_json({"ops_dir": d}, "flags.json") == {"flags": []}
+        finally:
+            del SW.open
+        assert lost == [1]
+        assert SW.read_json({"ops_dir": d}, "absent.json") is None, "a file that stays away is still no reading"
+    assert SW.read_json({"ops_dir": None}, "flags.json") is None
+
+
 def test_one_shots():
     class R:
         def __init__(self, rc, out=""):
