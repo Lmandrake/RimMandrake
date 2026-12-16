@@ -6,11 +6,13 @@ faults: account_end_mutants.py.
 
     python3 src/RimMandrake/Utils/selftest_account_end.py
 """
+import atexit
 import json
 import os
 # The door refuses a read of the live load (rimflow/test_process.DOOR_MARK; selftest_live_read_guard.py): this test
 # brings a quiet machine, so no verdict here moves with the load.
 os.getloadavg = lambda: (0.5, 0.5, 0.5)
+import shutil
 import stat
 import sys
 import tempfile
@@ -18,6 +20,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TMP = Path(tempfile.mkdtemp(prefix="selftest_account_end_"))
+# A green run removes its scratch dir; a red run keeps it for the diagnosis and says where (each run once left
+# ~350 KB in the system temp dir, 51 runs per account_end_mutants.py pass).
+atexit.register(lambda: shutil.rmtree(TMP, ignore_errors=True) if not FAILS else print("scratch kept: %s" % TMP))
 os.environ["RM_SWITCH_PLAN_DIR"] = str(TMP / "out")
 os.environ["RM_ACCOUNTS_DIR"] = str(TMP / "accounts")
 os.environ["RM_CONTROL_DB"] = str(TMP / "control.db")

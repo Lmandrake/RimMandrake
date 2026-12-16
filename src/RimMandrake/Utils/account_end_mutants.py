@@ -102,7 +102,7 @@ def run(plant=None):
                 return None, "anchor found %d times" % s.count(plant[2])
             p.write_text(s.replace(plant[2], plant[3]), encoding="utf-8")
         r = subprocess.run([sys.executable, str(root / "Utils" / "selftest_account_end.py")], capture_output=True, text=True,
-                           timeout=600, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=""))
+                           timeout=600, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONPATH="", TMPDIR=str(tmp)))
         return r.returncode, r.stdout + r.stderr
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
