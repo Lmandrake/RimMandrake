@@ -441,8 +441,8 @@ def t_an_idle_poll_reads_no_unchanged_door():
     t = iter(range(0, 200)).__next__
     OD._read_jsonl = counting
     try:
-        code, text = RW.wait("S-door", 4242, root=STATE, me=99, clock=lambda: t(), sleep=sleep, max_wait=100,
-                             alive=lambda pid: True)  # budget: fixture
+        code, text = RW.wait("S-door", 4242, root=STATE, me=99, clock=lambda: t(), sleep=sleep, max_wait=100,  # budget: fixture
+                             alive=lambda pid: True)
     finally:
         OD._read_jsonl = real
     check(code == 2 and "NEW_WORDS_MID_WAIT" in text and polls[0] == 20,
