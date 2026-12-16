@@ -21,8 +21,8 @@ Profiles do all of it, before the shell even starts.
 
 WHAT IT WRITES
 ==============
-One profile per window — `AGENT BENCH`, the non-seat Claude
-windows `HESTIA` and `EMERGENCY`, and the two non-Claude tiles `Artist` (artpipe
+One profile per window — `CONDUCTOR` (seat BENCH), the non-seat Claude
+windows `HESTIA`, `EMERGENCY` and `MESSENGER`, and the two non-Claude tiles `Artist` (artpipe
 daemon) and `Server` (the standalone Remote Control server) — each with
 
   * a colour scheme cloned from Campbell with the seat's foreground,
@@ -78,7 +78,6 @@ _rm_sys.path.append(str(_rm_pl.Path(__file__).resolve().parents[3] / "src" / "Ri
 from settings_source import settings_path  # noqa: E402
 import effort as EF  # noqa: E402  the one effort table (RIMMANDRAKE_PASS_EFFORT_ON_EVERY_LAUNCH_STEVEDESKTOP_RAN_MEDIUM)
 import argparse
-import datetime
 import glob
 import json
 import os
@@ -101,11 +100,10 @@ SEAT_CLONES = {
 }
 BOUNDED = "{home}/src/RimMandrake/Utils/claude_bounded.sh"
 SHARED_BOUNDED = BOUNDED.format(home=SEAT_CLONES["BENCH"][0])
-# The artpipe daemon runs BENCH's clone's code; its queue state lives outside git in
-# ARTIST_STATE (Phase 5, design/RimMandrake/git_migration_phase5_artpipe_2026-10-02.md).
+# The artpipe daemon runs BENCH's clone's code; its queue state lives outside git, under the data root's artpipe
+# folder (Phase 5, design/RimMandrake/git_migration_phase5_artpipe_2026-10-02.md).
 # It writes nothing into the clone, so sharing BENCH's tree dirties nothing.
 ARTIST_HOME = SEAT_CLONES["BENCH"]
-ARTIST_STATE = rm_str("artpipe")
 DISTRO = "Ubuntu"
 
 # How the owner launches Claude Code. There is no `claude` alias in ~/.zshrc —
