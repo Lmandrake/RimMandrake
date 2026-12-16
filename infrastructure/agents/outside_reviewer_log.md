@@ -15852,3 +15852,11 @@ Outcome: CLEAN
 - what: Read both files whole beside `proof_all.py` and `selftest_proof_gate_cache.py`. `boundary_check.py` covers 4 of 4 promises, `style_door.py --files` reads GREEN, and `guiding_prose.py` reports 0 faults. `selftest_proof_gate_cache.py` passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat with isolated temporary repos. `selftest_proof_all.py` and `selftest_shared_lists.py` also pass. Marked both files clean at `099d954c61` (`RESULT: 0 left of 2771 matched`).
 - landed: main (2 clean records and this log entry)
 - machine: nothing
+
+
+## SCAN_UNREAD_PIPELINE swap-sheet-on-any-machine boundary.md (1 file)   Tue Dec 15 20:36:12 PST 2026
+- files: design/specs/2026-12-03-swap-sheet-on-any-machine/boundary.md
+- result: CLEAN
+- what: Read `design/specs/2026-12-03-swap-sheet-on-any-machine/boundary.md` whole beside `art_sheet.py`, `artledger.py`, `art.py`, `shadow.py`, and `selftest_art_store_heal.py`. `boundary_check.py` covers 9 of 9 promises and `style_door.py --files` reads GREEN. `selftest_art_store_heal.py` passes across `OUTSIDE_REVIEWER`, `BENCH`, and unset seat with isolated temporary fixtures. Marked `boundary.md` clean at `7a820e4caf` (`RESULT: 0 left of 2771 matched`).
+- landed: main (1 clean record and this log entry)
+- machine: nothing
