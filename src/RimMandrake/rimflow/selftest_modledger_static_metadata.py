@@ -42,8 +42,16 @@ def t_offsets_use_file_sizes():
         (folder / "BACKFILL.jsonl").write_bytes("Δelta\n".encode())
         (folder / "OWNER.jsonl").write_bytes(b"")
         (folder / "unexpected.jsonl").write_bytes(b"x")
+        original_open = Path.open
+
+        def reject_shard_open(path, *args, **kwargs):
+            if path.parent == folder and path.suffix == ".jsonl":
+                raise AssertionError(f"offsets opened shard {path.name}")
+            return original_open(path, *args, **kwargs)
+
         with patch.object(M, "_shard_bytes", wraps=M._shard_bytes) as whole_reads:
-            offsets = M._offsets(root, "Fixture")
+            with patch.object(Path, "open", reject_shard_open):
+                offsets = M._offsets(root, "Fixture")
         assert offsets == {"BACKFILL": 7, "OWNER": 0, "unexpected": 1}, offsets
         assert whole_reads.call_count == 0, ("whole shard reads", whole_reads.call_count)
 
