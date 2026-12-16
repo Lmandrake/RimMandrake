@@ -237,6 +237,15 @@ def t_the_git_tree_reads_in_two_git_calls():
         got = S.read_pipeline_tests_at(run, "HEAD")
         check(got == S.read_pipeline_tests(d), "a tree of many rows reads as its checkout")
         check(len(calls) <= 2, "the git tree is read in two git calls, not one per row", calls)
+        calls.clear()
+        old_limit = S.SHOW_ARG_BYTES
+        S.SHOW_ARG_BYTES = 400
+        try:
+            got_chunked = S.read_pipeline_tests_at(run, "HEAD")
+        finally:
+            S.SHOW_ARG_BYTES = old_limit
+        check(got_chunked == S.read_pipeline_tests(d), "a tree over SHOW_ARG_BYTES still reads as its checkout")
+        check(2 < len(calls) < 12, "a tree over SHOW_ARG_BYTES splits into multiple batched git show calls", calls)
         with open(os.path.join(d, S.PIPELINE_DIR, S.FILES, "crlf.json"), "w", newline="") as f:
             f.write('{\r\n  "glob": "crlf/*.py"\r\n}\r\n')
         git(d, "add", "-A")
