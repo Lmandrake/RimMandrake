@@ -1,0 +1,2779 @@
+{
+  "ticket": "RIMMANDRAKE_COUNT_THE_ART_ROWS_THAT_WAIT_ON_HIM_BEFORE",
+  "measured_at": "2026-12-16T05:47:50.938545+00:00",
+  "code_sha": "2241db0c678da05c6a12dce3c3ad11c4f09ef1d2",
+  "source_sheets": "/home/mandrake/rm/bench/Transient/biome_ffar",
+  "source_art_ledger": "/home/mandrake/rm/bench/infrastructure/state/art",
+  "command": "python3 -c 'import os,sys; from pathlib import Path; sys.path.insert(0,'\"'\"'src/RimMandrake/Utils/art'\"'\"'); os.environ['\"'\"'ART_LEDGER_DIR'\"'\"']='\"'\"'/home/mandrake/rm/bench/infrastructure/state/art'\"'\"'; import artledger as L, review_queue as Q\nwith L.memoize_subject_aliases(): q=Q.awaiting(out=Path('\"'\"'/home/mandrake/rm/bench/Transient/biome_ffar'\"'\"'),ledger=True)\nprint(len(q['\"'\"'rows'\"'\"']), '\"'\"'rows awaiting pick;'\"'\"', len(q['\"'\"'per_sheet'\"'\"']), '\"'\"'participating sheets;'\"'\"', q['\"'\"'sheets'\"'\"'], '\"'\"'open sheets;'\"'\"', len(q['\"'\"'skipped'\"'\"']), '\"'\"'texture-manifest sheets skipped'\"'\"')'",
+  "output": "239 rows awaiting pick; 19 participating sheets; 38 open sheets; 5 texture-manifest sheets skipped",
+  "summary": {
+    "rows": 239,
+    "participating_sheets": 19,
+    "open_sheets": 38,
+    "skipped_texture_manifest_sheets": 5,
+    "settled_subjects": 548,
+    "by_kind": {
+      "fauna": 62,
+      "flora": 2,
+      "attachment": 1,
+      "building": 169,
+      "item": 1,
+      "other": 3,
+      "projectile": 1
+    }
+  },
+  "scope": "The existing awaiting-pick queue with art-ledger settlement and graphics deduplication. This count is not an art-quality judgment or a count of decisions reserved to the user.",
+  "decision": "239 rows is not a small set. The conditional direct-delivery and grid-drop branch does not apply. No grid is built by this counting job. RIMMANDRAKE_BUILD_ART_PICK_GRID_JUDGE_SETTLES_REST_FIRST remains open for art-judge curation and the resulting grid.",
+  "code_sha256": {
+    "src/RimMandrake/Utils/art/review_queue.py": "44db08ef8767eb1c6db43ce0175117b136c8b600443ec4f6d858a96ed689cffc",
+    "src/RimMandrake/Utils/art/artledger.py": "486fb66c034437d121fb4346f0ecde1ba1b450f8d838d424186eb2c655f18dc1",
+    "src/RimMandrake/Utils/art/art_sheet.py": "4f8fb8404e0a839ecd0fb14974d98bf8daa7d64143cbd15aa0ac3e4ef892267a",
+    "src/RimMandrake/Utils/art/sheet_freshness.py": "d4e43ee22283b708d47a7f669cc47a5ddbe6be0048d2226e39a5881ae5ca8ead"
+  },
+  "per_sheet": {
+    "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26": 8,
+    "art_eval_shadow_audit_20261026_c4r1_sheet_2026-10-26": 1,
+    "art_eval_shadow_audit_20261026_d2r2_sheet_2026-10-26": 2,
+    "art_eval_shadow_br1e_ports_bore_20261023_r2_sheet_2026-10-23": 1,
+    "art_eval_shadow_br1e_ports_bore_20261023_r3_sheet_2026-10-23": 1,
+    "art_eval_shadow_br1e_ports_bore_20261023_sheet_2026-10-23": 1,
+    "art_eval_shadow_modern_style_20261023_r4_ingame_sheet_2026-10-23": 2,
+    "desert_art_verdict_sheet_2026-11-05": 2,
+    "dessicated_corpses_sheet_2026-11-05": 1,
+    "flora_legibility_sheet_2026-11-05": 2,
+    "flowworks_concealed_pit_tell_sheet_2026-11-29": 1,
+    "flowworks_gpt_art_review_sheet_2026-10-23": 167,
+    "flowworks_gravship_turned_works_sheet_2026-11-29": 4,
+    "flowworks_placeholder_arts_sheet_2026-11-29": 3,
+    "flowworks_swale_floor_sheet_2026-11-29": 1,
+    "flowworks_tank_fill_gauge_sheet_2026-11-29": 4,
+    "flowworks_tossed_flame_sheet_2026-11-29": 2,
+    "narrow_back_views_kept_sheet_2026-12-04": 55,
+    "sluice_panning_warden_sheet_2026-10-11": 1
+  },
+  "skipped": [
+    "all_bridge_art_sheet_2026-10-21: texture-manifest sheet (C#-drawn textures) \u2014 review it on its own page",
+    "drawbridge_art_sheet_2026-10-20: texture-manifest sheet (C#-drawn textures) \u2014 review it on its own page",
+    "flowworks_look_options_sheet_2026-11-22: texture-manifest sheet (C#-drawn textures) \u2014 review it on its own page",
+    "modern_pump_sprinkler_sheet_2026-10-23: texture-manifest sheet (C#-drawn textures) \u2014 review it on its own page",
+    "modern_style_redraw_sheet_2026-10-23: texture-manifest sheet (C#-drawn textures) \u2014 review it on its own page"
+  ],
+  "settled": {
+    "RM_Fuzzviper": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Karrimeth": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Ondrukka": "nothing of ours left to pick",
+    "RM_RustNipper": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Saluksis": "nothing of ours left to pick",
+    "RM_ShaleGorger": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Siezer": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_HoseFreeEnd_Mouth": "nothing of ours left to pick",
+    "RM_FurnaceBeast": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_HoseEnd_Modern": "nothing of ours left to pick",
+    "RM_LiquidJoins_Modern": "nothing of ours left to pick",
+    "RM_PipeFaucet_Modern": "nothing of ours left to pick",
+    "RM_PipeSpan_Modern": "nothing of ours left to pick",
+    "RM_Huldu": "nothing of ours left to pick",
+    "RM_Sytheclaw": "nothing of ours left to pick",
+    "RSW_CoolingChamber": "nothing of ours left to pick",
+    "RSW_CoolingSupplyUnit": "nothing of ours left to pick",
+    "RSW_CryoUnit": "nothing of ours left to pick",
+    "RSW_EvaporativeCrock": "nothing of ours left to pick",
+    "RSW_CoolingUnit_Wall": "nothing of ours left to pick",
+    "RM_QirraMat": "nothing of ours left to pick",
+    "RM_TalusClasp": "nothing of ours left to pick",
+    "RM_Aaklac": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_DribblingCap": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Aphreen": "nothing of ours left to pick",
+    "RM_Bleedleaf": "nothing of ours left to pick",
+    "RM_BloodBouquet": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Brakkel": "nothing of ours left to pick",
+    "RM_Brindeth": "nothing of ours left to pick",
+    "RM_Nogtyl": "nothing of ours left to pick",
+    "RM_Chimeglobe": "nothing of ours left to pick",
+    "RM_Arpeau": "nothing of ours left to pick",
+    "RM_CrownVenomvine": "nothing of ours left to pick",
+    "RM_CrystalFlower": "you ruled it keep on 2026-10-09 after its newest candidate was drawn (art ledger)",
+    "RM_CrystalHorn": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Dorvel": "nothing of ours left to pick",
+    "RM_DyingCreep": "nothing of ours left to pick",
+    "RM_FireLavender": "nothing of ours left to pick",
+    "RM_FirevineTree": "nothing of ours left to pick",
+    "RM_FloatstoneGarden": "nothing of ours left to pick",
+    "RM_FrostLeaf": "nothing of ours left to pick",
+    "RM_GargantuanLithops": "nothing of ours left to pick",
+    "RM_GiantAgariTox": "nothing of ours left to pick",
+    "RM_GiantFibreStalk": "nothing of ours left to pick",
+    "RM_GiantLeaf": "nothing of ours left to pick",
+    "RM_GiantToxicFlower": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Glimmerhusk": "nothing of ours left to pick",
+    "RM_GlobularPlant": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Gomphoeria": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Gorestalk": "nothing of ours left to pick",
+    "RM_Pusmelon": "nothing of ours left to pick",
+    "RM_HalfAlienTree": "nothing of ours left to pick",
+    "RM_HardyGrass": "nothing of ours left to pick",
+    "RM_HeatsinkFungus": "nothing of ours left to pick",
+    "RM_Bryolux": "nothing of ours left to pick",
+    "RM_Hoarstock": "nothing of ours left to pick",
+    "RM_Iashiphus": "nothing of ours left to pick",
+    "RM_Illurin": "nothing of ours left to pick",
+    "RM_GlowingAgarilux": "nothing of ours left to pick",
+    "RM_KeeningCordax": "nothing of ours left to pick",
+    "RM_Kethevar": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Korveth": "nothing of ours left to pick",
+    "RM_LargeSlimyTree": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Luqqim": "nothing of ours left to pick",
+    "RM_ArbuscularMycorrhiza": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Maulith": "nothing of ours left to pick",
+    "RM_MosaicFanPalm": "nothing of ours left to pick",
+    "RM_AlienTree_Polluted": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Nemreth": "nothing of ours left to pick",
+    "RM_Nuitae": "nothing of ours left to pick",
+    "RM_Glowstool": "nothing of ours left to pick",
+    "RM_NurrikGill": "nothing of ours left to pick",
+    "RM_AlienGrass": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_RedLeaves": "nothing of ours left to pick",
+    "RM_RedPlantsTall": "nothing of ours left to pick",
+    "RM_AlienTree": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_AgelessCap": "nothing of ours left to pick",
+    "RM_RecurvedStropharia": "nothing of ours left to pick",
+    "RM_Pallasheen": "nothing of ours left to pick",
+    "RM_ParasiticMangrove": "nothing of ours left to pick",
+    "RM_Phorrik": "nothing of ours left to pick",
+    "RM_FruitingBodies": "nothing of ours left to pick",
+    "RM_Plennith": "nothing of ours left to pick",
+    "RM_PoisonShrub": "nothing of ours left to pick",
+    "RM_VioletWimple": "nothing of ours left to pick",
+    "RM_Quennath": "nothing of ours left to pick",
+    "RM_LilacBeacon": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_QuorrFern": "nothing of ours left to pick",
+    "RM_RavenNettle": "nothing of ours left to pick",
+    "RM_RedBugloss": "nothing of ours left to pick",
+    "RM_CrimsonCap": "nothing of ours left to pick",
+    "RM_BleedingTooth": "nothing of ours left to pick",
+    "RM_Rimetangle": "nothing of ours left to pick",
+    "RM_Wrinklecap": "nothing of ours left to pick",
+    "RM_SaltBladeGrey": "nothing of ours left to pick",
+    "RM_Sapblister": "nothing of ours left to pick",
+    "RM_ScorchedStars": "nothing of ours left to pick",
+    "RM_Sellith": "nothing of ours left to pick",
+    "RM_SheddingVenomvine": "nothing of ours left to pick",
+    "RM_Dewshrooms": "nothing of ours left to pick",
+    "RM_AgaricusDomeCap": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Skyharp": "nothing of ours left to pick",
+    "RM_Slimecasia": "nothing of ours left to pick",
+    "RM_SlimyFern": "nothing of ours left to pick",
+    "RM_SlimyTree": "nothing of ours left to pick",
+    "RM_Sodderel": "nothing of ours left to pick",
+    "RM_Stonewater": "nothing of ours left to pick",
+    "RM_SugarFamewort": "nothing of ours left to pick",
+    "RM_TallSlimyGrass": "nothing of ours left to pick",
+    "RM_TangleTea": "nothing of ours left to pick",
+    "RM_FlakespireFungus": "nothing of ours left to pick",
+    "RM_Tavrosk": "nothing of ours left to pick",
+    "RM_Sagecrust": "nothing of ours left to pick",
+    "RM_ThrakkCap": "nothing of ours left to pick",
+    "RM_Threshreed": "nothing of ours left to pick",
+    "RM_Tollhorn": "nothing of ours left to pick",
+    "RM_WitchesOyster": "nothing of ours left to pick",
+    "RM_TwistingThorngrass": "nothing of ours left to pick",
+    "RM_TwistingThornweed": "nothing of ours left to pick",
+    "RM_TwistingThornwood": "nothing of ours left to pick",
+    "RM_TwitcherVenomvine": "nothing of ours left to pick",
+    "RM_Varnoth": "nothing of ours left to pick",
+    "RM_Skulltop": "nothing of ours left to pick",
+    "RM_Vellamine": "nothing of ours left to pick",
+    "RM_Venomvine": "nothing of ours left to pick",
+    "RM_Vessark": "nothing of ours left to pick",
+    "RM_GiantAgarilux": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Wartshrub": "nothing of ours left to pick",
+    "RM_Wessaline": "nothing of ours left to pick",
+    "RM_Glasmaw": "nothing of ours left to pick",
+    "RM_LumbrelTree": "nothing of ours left to pick",
+    "RM_Xithess": "nothing of ours left to pick",
+    "RM_MortalMorelPlant": "nothing of ours left to pick",
+    "RM_Filth_Tar": "nothing of ours left to pick",
+    "F08_RM_ClimbingGear": "nothing of ours left to pick",
+    "F10_GSS_12_Junction_T_3Futuristic": "nothing of ours left to pick",
+    "F10_GSS_12_Junction_T_1Industrial": "nothing of ours left to pick",
+    "F10_GSS_12_Junction_T_2Modern": "nothing of ours left to pick",
+    "F10_GSS_12_Junction_T_2Modern_Blue": "nothing of ours left to pick",
+    "F10_GSS_12_Junction_T_2Modern_Brown": "nothing of ours left to pick",
+    "F10_GSS_12_Junction_T_2Modern_Green": "nothing of ours left to pick",
+    "F10_GSS_12_Junction_T_2Modern_Yellow": "nothing of ours left to pick",
+    "F10_GSS_12_Junction_T_0Scrapper": "nothing of ours left to pick",
+    "F10_GSS_13_Junction_X_3Futuristic": "nothing of ours left to pick",
+    "F10_GSS_13_Junction_X_1Industrial": "nothing of ours left to pick",
+    "F10_GSS_13_Junction_X_2Modern": "nothing of ours left to pick",
+    "F10_GSS_13_Junction_X_2Modern_Blue": "nothing of ours left to pick",
+    "F10_GSS_13_Junction_X_2Modern_Brown": "nothing of ours left to pick",
+    "F10_GSS_13_Junction_X_2Modern_Green": "nothing of ours left to pick",
+    "F10_GSS_13_Junction_X_2Modern_Yellow": "nothing of ours left to pick",
+    "F10_GSS_13_Junction_X_0Scrapper": "nothing of ours left to pick",
+    "F10_GSS_17_EndFrayed_Dead_3Futuristic": "nothing of ours left to pick",
+    "F10_GSS_17_EndFrayed_Dead_1Industrial": "nothing of ours left to pick",
+    "F10_GSS_17_EndFrayed_Dead_2Modern": "nothing of ours left to pick",
+    "F10_GSS_17_EndFrayed_Dead_2Modern_Blue": "nothing of ours left to pick",
+    "F10_GSS_17_EndFrayed_Dead_2Modern_Brown": "nothing of ours left to pick",
+    "F10_GSS_17_EndFrayed_Dead_2Modern_Green": "nothing of ours left to pick",
+    "F10_GSS_17_EndFrayed_Dead_2Modern_Yellow": "nothing of ours left to pick",
+    "F10_GSS_17_EndFrayed_Dead_0Scrapper": "nothing of ours left to pick",
+    "F10_GSS_18_EndFrayed_Live_3Futuristic": "nothing of ours left to pick",
+    "F10_GSS_18_EndFrayed_Live_1Industrial": "nothing of ours left to pick",
+    "F10_GSS_18_EndFrayed_Live_2Modern": "nothing of ours left to pick",
+    "F10_GSS_18_EndFrayed_Live_0Scrapper": "nothing of ours left to pick",
+    "F09_RM_WaterVeryShallow": "nothing of ours left to pick",
+    "F07_RM_Lakebed_Deep": "nothing of ours left to pick",
+    "F08_RD_DBPlanks_Futuristic": "nothing of ours left to pick",
+    "F08_RD_DBPlanks_Industrial": "nothing of ours left to pick",
+    "F08_RD_DBPlanks_Modern": "every candidate is already ruled, purged or installed (art ledger)",
+    "F08_RD_DBPlanks_Scrapper": "nothing of ours left to pick",
+    "F08_RD_DBPlanks_Timber": "nothing of ours left to pick",
+    "F07_RM_Lakebed_Shallow": "nothing of ours left to pick",
+    "F08_RM_WallFace_North": "nothing of ours left to pick",
+    "F08_RM_WallFace_Side": "nothing of ours left to pick",
+    "F11_RM_FlowSource": "nothing of ours left to pick",
+    "F08_RD_Gate_Futuristic_Closed": "every candidate is already ruled, purged or installed (art ledger)",
+    "F08_RD_Gate_Steel_Closed": "every candidate is already ruled, purged or installed (art ledger)",
+    "F08_RD_Gate_Futuristic_Open": "every candidate is already ruled, purged or installed (art ledger)",
+    "F08_RD_Gate_Industrial_Open": "every candidate is already ruled, purged or installed (art ledger)",
+    "F08_RD_Gate_Scrapper_Open": "every candidate is already ruled, purged or installed (art ledger)",
+    "F08_RD_Gate_Steel_Open": "every candidate is already ruled, purged or installed (art ledger)",
+    "F99_RD_Icon_HoldRaised": "nothing of ours left to pick",
+    "F99_RD_Icon_Lower": "nothing of ours left to pick",
+    "F08_RM_SuspensionDeck_SteelGrated": "nothing of ours left to pick",
+    "F10_GSS_10_Strand_0Scrapper_Jawa": "nothing of ours left to pick",
+    "F08_RD_DeckHeavy_Scrapper": "nothing of ours left to pick",
+    "F08_RD_GratedHeavy_Base": "nothing of ours left to pick",
+    "F08_RD_GratedHeavy_Futuristic": "nothing of ours left to pick",
+    "F08_RD_GratedHeavy_Industrial": "nothing of ours left to pick",
+    "F08_RD_GratedHeavy_Modern": "nothing of ours left to pick",
+    "F08_RD_GratedHeavy_Scrapper": "nothing of ours left to pick",
+    "F08_RM_Ladder": "nothing of ours left to pick",
+    "F10_GSS_04_AerialLampMastTop_9base": "nothing of ours left to pick",
+    "F10_GSS_04_AerialLampMastTop_3Futuristic": "nothing of ours left to pick",
+    "F10_GSS_04_AerialLampMastTop_1Industrial": "nothing of ours left to pick",
+    "F10_GSS_04_AerialLampMastTop_2Modern": "nothing of ours left to pick",
+    "F10_GSS_04_AerialLampMastTop_0Scrapper": "nothing of ours left to pick",
+    "F05_RM_LiquidDrill": "nothing of ours left to pick",
+    "F05_RM_LiquidPump_old": "nothing of ours left to pick",
+    "F05_RM_LiquidTap": "every candidate is already ruled, purged or installed (art ledger)",
+    "F06_ZFW_10_EndCap_Bare_3Futuristic": "nothing of ours left to pick",
+    "F06_ZFW_10_EndCap_Bare_1Industrial": "nothing of ours left to pick",
+    "F06_ZFW_10_EndCap_Bare_2Modern": "nothing of ours left to pick",
+    "F06_ZFW_10_EndCap_Bare_0Scrapper": "nothing of ours left to pick",
+    "F06_ZFW_11_Mouth_3Futuristic": "nothing of ours left to pick",
+    "F06_ZFW_11_Mouth_1Industrial": "nothing of ours left to pick",
+    "F06_ZFW_11_Mouth_2Modern": "nothing of ours left to pick",
+    "F06_ZFW_11_Mouth_0Scrapper": "nothing of ours left to pick",
+    "F06_ZFW_08_Nozzle_Bare_3Futuristic": "nothing of ours left to pick",
+    "F06_ZFW_08_Nozzle_Bare_1Industrial": "nothing of ours left to pick",
+    "F06_ZFW_08_Nozzle_Bare_2Modern": "nothing of ours left to pick",
+    "F06_ZFW_08_Nozzle_Bare_0Scrapper": "nothing of ours left to pick",
+    "F10_GSS_08_SpanWire_8shared": "nothing of ours left to pick",
+    "F05_RM_PanningSpot": "nothing of ours left to pick",
+    "F01_MS_PipeIcon": "nothing of ours left to pick",
+    "F08_RM_PitGuardrail_Atlas": "nothing of ours left to pick",
+    "F08_RM_PitRamp": "nothing of ours left to pick",
+    "F08_RM_Spikes": "nothing of ours left to pick",
+    "F08_RM_PitCover_PlankLattice": "nothing of ours left to pick",
+    "F10_GSS_07_PoleTopDown_8shared": "nothing of ours left to pick",
+    "F08_RM_LadderPortable": "nothing of ours left to pick",
+    "F10_RM_PowerCord": "nothing of ours left to pick",
+    "F10_GSS_02_AerialMastTop_9base": "nothing of ours left to pick",
+    "F10_GSS_02_AerialMastTop_3Futuristic": "nothing of ours left to pick",
+    "F10_GSS_02_AerialMastTop_1Industrial": "nothing of ours left to pick",
+    "F10_GSS_02_AerialMastTop_2Modern": "nothing of ours left to pick",
+    "F10_GSS_02_AerialMastTop_0Scrapper": "nothing of ours left to pick",
+    "F10_GSS_20_PowerStrip_Off_2Modern": "nothing of ours left to pick",
+    "F10_GSS_19_PowerStrip_0Scrapper": "nothing of ours left to pick",
+    "F10_GSS_22_PowerSwitch_Off_3Futuristic": "nothing of ours left to pick",
+    "F10_GSS_22_PowerSwitch_Off_1Industrial": "nothing of ours left to pick",
+    "F10_GSS_22_PowerSwitch_Off_2Modern": "nothing of ours left to pick",
+    "F10_GSS_22_PowerSwitch_Off_0Scrapper": "nothing of ours left to pick",
+    "F10_GSS_21_PowerSwitch_3Futuristic": "nothing of ours left to pick",
+    "F10_GSS_21_PowerSwitch_1Industrial": "nothing of ours left to pick",
+    "F10_GSS_21_PowerSwitch_2Modern": "nothing of ours left to pick",
+    "F10_GSS_21_PowerSwitch_0Scrapper": "nothing of ours left to pick",
+    "F08_RM_RaidPlank_Laid": "nothing of ours left to pick",
+    "F08_RM_LadderRaised": "every candidate is already ruled, purged or installed (art ledger)",
+    "F08_RD_Leaf_Futuristic_Edge": "nothing of ours left to pick",
+    "F08_RD_Leaf_Industrial_Edge": "nothing of ours left to pick",
+    "F08_RD_Leaf_Modern_Edge": "nothing of ours left to pick",
+    "F08_RD_Leaf_Futuristic_Face": "nothing of ours left to pick",
+    "F08_RD_Leaf_Industrial_Face": "nothing of ours left to pick",
+    "F08_RD_Leaf_Modern_Face": "nothing of ours left to pick",
+    "F08_RD_Leaf_Futuristic_Underside": "nothing of ours left to pick",
+    "F08_RD_Leaf_Industrial_Underside": "nothing of ours left to pick",
+    "F08_RD_Leaf_Modern_Underside": "nothing of ours left to pick",
+    "F08_RD_Leaf_Steel_Underside": "nothing of ours left to pick",
+    "F04_RM_ReactionVat": "nothing of ours left to pick",
+    "F08_RM_PitCover_ReinforcedFrame": "nothing of ours left to pick",
+    "F11_RM_StationSign": "nothing of ours left to pick",
+    "F08_RM_SuspensionDeck_Rope": "nothing of ours left to pick",
+    "F08_RM_SuspensionAnchor_Rope": "nothing of ours left to pick",
+    "F09_RM_ScorchDebris_Ash0": "nothing of ours left to pick",
+    "F09_RM_ScorchDebris_Char0": "nothing of ours left to pick",
+    "F09_RM_Scorch_Ash": "nothing of ours left to pick",
+    "F09_RM_Scorch_DirtAsh": "nothing of ours left to pick",
+    "F09_RM_Scorch_Soot": "nothing of ours left to pick",
+    "F10_RM_AerialMast": "nothing of ours left to pick",
+    "F08_RM_SecurityGrateDoor": "nothing of ours left to pick",
+    "F08_RM_SecurityGrateDoor_Mover": "nothing of ours left to pick",
+    "F07_RM_SiltWedge": "nothing of ours left to pick",
+    "F05_RM_Sluice": "every candidate is already ruled, purged or installed (art ledger)",
+    "F05_RM_SluiceBox": "nothing of ours left to pick",
+    "F08_RM_Sluice_Mover": "nothing of ours left to pick",
+    "F10_GSS_23_StandingLamp_3Futuristic": "nothing of ours left to pick",
+    "F10_GSS_23_StandingLamp_1Industrial": "nothing of ours left to pick",
+    "F10_GSS_23_StandingLamp_2Modern": "nothing of ours left to pick",
+    "F10_GSS_23_StandingLamp_0Scrapper": "nothing of ours left to pick",
+    "F08_RM_DrawbridgeWinch_Steel": "nothing of ours left to pick",
+    "F08_RD_GratedSteel_Base": "nothing of ours left to pick",
+    "F08_RM_SuspensionJetty_Steel": "nothing of ours left to pick",
+    "F08_RM_SuspensionDeck_Steel": "nothing of ours left to pick",
+    "F08_RM_SuspensionLedgeShadow": "nothing of ours left to pick",
+    "F09_RM_WaterThin": "nothing of ours left to pick",
+    "F08_RD_DeckTimber_Futuristic": "nothing of ours left to pick",
+    "F08_RD_DeckTimber_Industrial": "nothing of ours left to pick",
+    "F08_RD_DeckTimber_Modern": "nothing of ours left to pick",
+    "F08_RM_DrawbridgeWinch_Timber": "nothing of ours left to pick",
+    "F09_RM_WaterBottle_old": "nothing of ours left to pick",
+    "F07_RM_BankWeirCap_Futuristic": "nothing of ours left to pick",
+    "F07_RM_BankWeirCap_Industrial": "nothing of ours left to pick",
+    "F07_RM_BankWeirCap_Modern": "nothing of ours left to pick",
+    "F07_RM_BankWeirCap_Scrapper": "nothing of ours left to pick",
+    "F07_RM_BankWeirSpill_Futuristic": "nothing of ours left to pick",
+    "F07_RM_BankWeirSpill_Industrial": "nothing of ours left to pick",
+    "F07_RM_BankWeirSpill_Modern": "nothing of ours left to pick",
+    "F07_RM_BankWeirSpill_Scrapper": "nothing of ours left to pick",
+    "F07_RM_WeirWhiteWater_00": "nothing of ours left to pick",
+    "F07_RM_WeirWhiteWater_00_ab": "nothing of ours left to pick",
+    "F08_RD_WinchTimber_Modern": "every candidate is already ruled, purged or installed (art ledger)",
+    "F08_RM_PitCover_WovenScrap": "nothing of ours left to pick",
+    "F01_PipeSpan_Futuristic": "nothing of ours left to pick",
+    "F01_PipeSpan_Industrial": "nothing of ours left to pick",
+    "F01_PipeSpan_Modern": "nothing of ours left to pick",
+    "F01_PipeSpan_Scrapper": "nothing of ours left to pick",
+    "F07_RM_BankStake_Futuristic": "nothing of ours left to pick",
+    "F07_RM_BankStake_Industrial": "nothing of ours left to pick",
+    "F07_RM_BankStake_Modern": "nothing of ours left to pick",
+    "F07_RM_BankStake_Scrapper": "nothing of ours left to pick",
+    "F07_RM_BankStakeRidge_h_Futuristic": "nothing of ours left to pick",
+    "F07_RM_BankStakeRidge_h_Industrial": "nothing of ours left to pick",
+    "F07_RM_BankStakeRidge_h_Modern": "nothing of ours left to pick",
+    "F07_RM_BankStakeRidge_h_Scrapper": "nothing of ours left to pick",
+    "F07_RM_BankStakeRidge_v_Futuristic": "nothing of ours left to pick",
+    "F07_RM_BankStakeRidge_v_Industrial": "nothing of ours left to pick",
+    "F07_RM_BankStakeRidge_v_Modern": "nothing of ours left to pick",
+    "F07_RM_BankStakeRidge_v_Scrapper": "nothing of ours left to pick",
+    "F04_RM_UniversalCargoTankXTall": "nothing of ours left to pick",
+    "F04_RM_UniversalCargoTankXTall_Futuristic": "nothing of ours left to pick",
+    "F04_RM_UniversalCargoTankXTall_Industrial": "nothing of ours left to pick",
+    "F04_RM_UniversalCargoTankXTall_Modern": "nothing of ours left to pick",
+    "F08_RM_SuspensionDeck_HeavyGrated": "nothing of ours left to pick",
+    "F08_RM_SuspensionDeck_HeavyGrated_Futuristic": "nothing of ours left to pick",
+    "F08_RM_SuspensionDeck_HeavyGrated_Industrial": "nothing of ours left to pick",
+    "F08_RM_SuspensionDeck_HeavyGrated_Modern": "nothing of ours left to pick",
+    "F08_RM_SuspensionDeck_HeavyGrated_Scrapper": "nothing of ours left to pick",
+    "F08_RM_SuspensionJetty_Heavy": "nothing of ours left to pick",
+    "F08_RM_SuspensionJetty_Heavy_Futuristic": "nothing of ours left to pick",
+    "F08_RM_SuspensionJetty_Heavy_Industrial": "nothing of ours left to pick",
+    "F08_RM_SuspensionJetty_Heavy_Modern": "nothing of ours left to pick",
+    "F08_RM_SuspensionJetty_Heavy_Scrapper": "nothing of ours left to pick",
+    "F08_RM_SuspensionDeck_Heavy": "nothing of ours left to pick",
+    "F08_RM_SuspensionDeck_Heavy_Futuristic": "nothing of ours left to pick",
+    "F08_RM_SuspensionDeck_Heavy_Industrial": "nothing of ours left to pick",
+    "F08_RM_SuspensionDeck_Heavy_Modern": "nothing of ours left to pick",
+    "F08_RM_SuspensionDeck_Heavy_Scrapper": "nothing of ours left to pick",
+    "F08_RM_SuspensionAnchor_Heavy": "nothing of ours left to pick",
+    "F08_RM_SuspensionAnchor_Heavy_Futuristic": "nothing of ours left to pick",
+    "F08_RM_SuspensionAnchor_Heavy_Industrial": "nothing of ours left to pick",
+    "F08_RM_SuspensionAnchor_Heavy_Modern": "nothing of ours left to pick",
+    "F08_RM_SuspensionAnchor_Heavy_Scrapper": "nothing of ours left to pick",
+    "F03_RM_PipeFaucet_Futuristic": "nothing of ours left to pick",
+    "F03_RM_PipeFaucet_Industrial": "nothing of ours left to pick",
+    "F03_RM_PipeFaucet_Modern": "nothing of ours left to pick",
+    "F03_RM_PipeFaucet_Scrapper": "nothing of ours left to pick",
+    "F01_RM_PipePole": "nothing of ours left to pick",
+    "F01_RM_PipePole_Futuristic": "nothing of ours left to pick",
+    "F01_RM_PipePole_Industrial": "nothing of ours left to pick",
+    "F01_RM_PipePole_Modern": "nothing of ours left to pick",
+    "F10_RM_AerialLampMast": "nothing of ours left to pick",
+    "F10_RM_AerialLampMast_Futuristic": "every candidate is already ruled, purged or installed (art ledger)",
+    "F10_RM_AerialLampMast_Industrial": "every candidate is already ruled, purged or installed (art ledger)",
+    "F10_RM_AerialLampMast_Modern": "every candidate is already ruled, purged or installed (art ledger)",
+    "F10_RM_AerialLampMast_Scrapper": "every candidate is already ruled, purged or installed (art ledger)",
+    "F10_RM_AerialWallBracket": "nothing of ours left to pick",
+    "F10_RM_AerialWallBracket_Futuristic": "nothing of ours left to pick",
+    "F10_RM_AerialWallBracket_Industrial": "nothing of ours left to pick",
+    "F10_RM_AerialWallBracket_Modern": "nothing of ours left to pick",
+    "F10_RM_AerialWallBracket_Scrapper": "nothing of ours left to pick",
+    "F07_RM_SiltTrap_Futuristic": "nothing of ours left to pick",
+    "F07_RM_SiltTrap_Industrial": "nothing of ours left to pick",
+    "F07_RM_SiltTrap_Modern": "nothing of ours left to pick",
+    "F07_RM_SiltTrap_Scrapper": "nothing of ours left to pick",
+    "F08_RM_SuspensionRailing": "nothing of ours left to pick",
+    "F08_RM_SuspensionRailing_Futuristic": "nothing of ours left to pick",
+    "F08_RM_SuspensionRailing_Industrial": "nothing of ours left to pick",
+    "F08_RM_SuspensionRailing_Modern": "nothing of ours left to pick",
+    "F08_RM_SuspensionRailing_Scrapper": "nothing of ours left to pick",
+    "F08_RM_SuspensionTower": "nothing of ours left to pick",
+    "F08_RM_SuspensionTower_Modern": "every candidate is already ruled, purged or installed (art ledger)",
+    "F08_RM_SuspensionWreck": "nothing of ours left to pick",
+    "F08_RM_SuspensionWreck_Futuristic": "nothing of ours left to pick",
+    "F08_RM_SuspensionWreck_Industrial": "nothing of ours left to pick",
+    "F08_RM_SuspensionWreck_Modern": "nothing of ours left to pick",
+    "F08_RM_SuspensionWreck_Scrapper": "nothing of ours left to pick",
+    "F04_RM_LiquidTankTall": "nothing of ours left to pick",
+    "F04_RM_LiquidTankTall_Futuristic": "nothing of ours left to pick",
+    "F04_RM_LiquidTankTall_Industrial": "nothing of ours left to pick",
+    "F04_RM_LiquidTankTall_Modern": "nothing of ours left to pick",
+    "F02_UnderCollar_Futuristic": "nothing of ours left to pick",
+    "F02_UnderCollar_Industrial": "nothing of ours left to pick",
+    "F02_UnderCollar_Modern": "nothing of ours left to pick",
+    "F02_UnderCollar_Scrapper": "nothing of ours left to pick",
+    "F02_UnderPipe_Futuristic": "nothing of ours left to pick",
+    "F02_UnderPipe_Industrial": "nothing of ours left to pick",
+    "F02_UnderPipe_Modern": "nothing of ours left to pick",
+    "F02_UnderPipe_Scrapper": "nothing of ours left to pick",
+    "F07_RM_BankWeir": "nothing of ours left to pick",
+    "F07_RM_BankWeir_Futuristic": "nothing of ours left to pick",
+    "F07_RM_BankWeir_Industrial": "nothing of ours left to pick",
+    "F07_RM_BankWeir_Modern": "nothing of ours left to pick",
+    "RM_SuspensionDeck_Heavy_Modern": "nothing of ours left to pick",
+    "RM_Fleck_LiquidBubble": "nothing of ours left to pick",
+    "RM_SuspensionDeck_Rope": "nothing of ours left to pick",
+    "RM_AbyssalColo": "every candidate is already ruled, purged or installed (art ledger)",
+    "RSW_Anooba": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Burrak": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_CoolantEel": "every candidate is already ruled, purged or installed (art ledger)",
+    "RSW_CorellianHound": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Fessk": "every candidate is already ruled, purged or installed (art ledger)",
+    "RSW_Diggerpede": "every candidate is already ruled, purged or installed (art ledger)",
+    "RSW_Gutkurr": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Iliss": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_JuggernautBeetle": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Krissek": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Metallovore": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Noolim": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Sillik": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Skellick": "nothing of ours left to pick",
+    "RM_Skiralim": "nothing of ours left to pick",
+    "RM_Thozzik": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_TruffleMole": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Vhaulk": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Wuum": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_Zrrik": "every candidate is already ruled, purged or installed (art ledger)",
+    "RM_PanningSpot": "nothing of ours left to pick",
+    "RM_SluiceBox": "nothing of ours left to pick",
+    "RM_SuspensionAnchor_Rope": "nothing of ours left to pick",
+    "RM_SuspensionAnchor_Heavy_Futuristic": "nothing of ours left to pick",
+    "RM_SuspensionAnchor_Heavy_Industrial": "nothing of ours left to pick",
+    "RM_SuspensionAnchor_Heavy_Modern": "nothing of ours left to pick",
+    "RM_SuspensionAnchor_Heavy_Scrapper": "nothing of ours left to pick",
+    "RM_SuspensionAnchor_Steel_Futuristic": "nothing of ours left to pick",
+    "RM_SuspensionAnchor_Steel_Industrial": "nothing of ours left to pick",
+    "RM_SuspensionAnchor_Steel_Modern": "nothing of ours left to pick",
+    "RM_SuspensionAnchor_Steel_Scrapper": "nothing of ours left to pick",
+    "RM_SuspensionAnchor_Timber_Futuristic": "nothing of ours left to pick",
+    "RM_SuspensionAnchor_Timber_Industrial": "nothing of ours left to pick",
+    "RM_SuspensionAnchor_Timber_Modern": "nothing of ours left to pick",
+    "RM_SuspensionAnchor_Timber_Scrapper": "nothing of ours left to pick",
+    "RM_SuspensionDeck_Heavy_Futuristic": "nothing of ours left to pick",
+    "RM_SuspensionDeck_Heavy_Industrial": "nothing of ours left to pick",
+    "RM_SuspensionDeck_Heavy_Scrapper": "nothing of ours left to pick",
+    "RM_SuspensionDeck_HeavyGrated_Futuristic": "nothing of ours left to pick",
+    "RM_SuspensionDeck_HeavyGrated_Industrial": "nothing of ours left to pick",
+    "RM_SuspensionDeck_HeavyGrated_Modern": "nothing of ours left to pick",
+    "RM_SuspensionDeck_HeavyGrated_Scrapper": "nothing of ours left to pick",
+    "RM_SuspensionDeck_Steel_Futuristic": "nothing of ours left to pick",
+    "RM_SuspensionDeck_Steel_Industrial": "nothing of ours left to pick",
+    "RM_SuspensionDeck_Steel_Modern": "nothing of ours left to pick",
+    "RM_SuspensionDeck_Steel_Scrapper": "nothing of ours left to pick",
+    "RM_SuspensionDeck_SteelGrated_Futuristic": "nothing of ours left to pick",
+    "RM_SuspensionDeck_SteelGrated_Industrial": "nothing of ours left to pick",
+    "RM_SuspensionDeck_SteelGrated_Modern": "nothing of ours left to pick",
+    "RM_SuspensionDeck_SteelGrated_Scrapper": "nothing of ours left to pick",
+    "RM_SuspensionDeck_Timber_Futuristic": "nothing of ours left to pick",
+    "RM_SuspensionDeck_Timber_Industrial": "nothing of ours left to pick",
+    "RM_SuspensionDeck_Timber_Modern": "nothing of ours left to pick",
+    "RM_SuspensionDeck_Timber_Scrapper": "nothing of ours left to pick",
+    "RM_SuspensionJetty_Heavy_Futuristic": "nothing of ours left to pick",
+    "RM_SuspensionJetty_Heavy_Industrial": "nothing of ours left to pick",
+    "RM_SuspensionJetty_Heavy_Modern": "nothing of ours left to pick",
+    "RM_SuspensionJetty_Heavy_Scrapper": "nothing of ours left to pick",
+    "RM_SuspensionJetty_Steel_Futuristic": "nothing of ours left to pick",
+    "RM_SuspensionJetty_Steel_Industrial": "nothing of ours left to pick",
+    "RM_SuspensionJetty_Steel_Modern": "nothing of ours left to pick",
+    "RM_SuspensionJetty_Steel_Scrapper": "nothing of ours left to pick",
+    "RM_SuspensionRailing_Futuristic": "nothing of ours left to pick",
+    "RM_SuspensionRailing_Industrial": "nothing of ours left to pick",
+    "RM_SuspensionRailing_Modern": "nothing of ours left to pick",
+    "RM_SuspensionRailing_Scrapper": "nothing of ours left to pick",
+    "RM_SuspensionTower_Futuristic": "nothing of ours left to pick",
+    "RM_SuspensionTower_Industrial": "nothing of ours left to pick",
+    "RM_SuspensionTower_Modern": "nothing of ours left to pick",
+    "RM_SuspensionTower_Scrapper": "nothing of ours left to pick",
+    "RM_SuspensionWreck_Futuristic": "nothing of ours left to pick",
+    "RM_SuspensionWreck_Industrial": "nothing of ours left to pick",
+    "RM_SuspensionWreck_Modern": "nothing of ours left to pick",
+    "RM_SuspensionWreck_Scrapper": "nothing of ours left to pick",
+    "RM_WM_Autofarmer_Wrecked": "nothing of ours left to pick",
+    "RM_WM_Autofarmer_Kludged": "nothing of ours left to pick",
+    "RM_WM_Autofarmer_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_Autofarmer": "nothing of ours left to pick",
+    "RM_WM_Autoloom_Wrecked": "nothing of ours left to pick",
+    "RM_WM_Autoloom_Kludged": "nothing of ours left to pick",
+    "RM_WM_Autoloom_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_Autoloom": "nothing of ours left to pick",
+    "RM_WM_AutomatedAlloyForge_Wrecked": "nothing of ours left to pick",
+    "RM_WM_AutomatedAlloyForge_Kludged": "nothing of ours left to pick",
+    "RM_WM_AutomatedAlloyForge_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_AutomatedAlloyForge": "nothing of ours left to pick",
+    "RM_WM_AutomatedAmmunitionPress_Wrecked": "nothing of ours left to pick",
+    "RM_WM_AutomatedAmmunitionPress_Kludged": "nothing of ours left to pick",
+    "RM_WM_AutomatedAmmunitionPress_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_AutomatedAmmunitionPress": "nothing of ours left to pick",
+    "RM_WM_AutomatedAssembler_Wrecked": "nothing of ours left to pick",
+    "RM_WM_AutomatedAssembler_Kludged": "nothing of ours left to pick",
+    "RM_WM_AutomatedAssembler_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_AutomatedAssembler": "nothing of ours left to pick",
+    "RM_WM_AutomatedBiofuelRefinery_Wrecked": "nothing of ours left to pick",
+    "RM_WM_AutomatedBiofuelRefinery_Kludged": "nothing of ours left to pick",
+    "RM_WM_AutomatedBiofuelRefinery_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_AutomatedBiofuelRefinery": "nothing of ours left to pick",
+    "RM_WM_AutomatedCannery_Wrecked": "nothing of ours left to pick",
+    "RM_WM_AutomatedCannery_Kludged": "nothing of ours left to pick",
+    "RM_WM_AutomatedCannery_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_AutomatedCannery": "nothing of ours left to pick",
+    "RM_WM_AutomatedDistillery_Wrecked": "nothing of ours left to pick",
+    "RM_WM_AutomatedDistillery_Kludged": "nothing of ours left to pick",
+    "RM_WM_AutomatedDistillery_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_AutomatedDistillery": "nothing of ours left to pick",
+    "RM_WM_AutomatedDrillPlatform_Wrecked": "nothing of ours left to pick",
+    "RM_WM_AutomatedDrillPlatform_Kludged": "nothing of ours left to pick",
+    "RM_WM_AutomatedDrillPlatform_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_AutomatedDrillPlatform": "nothing of ours left to pick",
+    "RM_WM_AutomatedFishfarm_Wrecked": "nothing of ours left to pick",
+    "RM_WM_AutomatedFishfarm_Kludged": "nothing of ours left to pick",
+    "RM_WM_AutomatedFishfarm_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_AutomatedFishfarm": "nothing of ours left to pick",
+    "RM_WM_AutomatedMachiningBay_Wrecked": "nothing of ours left to pick",
+    "RM_WM_AutomatedMachiningBay_Kludged": "nothing of ours left to pick",
+    "RM_WM_AutomatedMachiningBay_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_AutomatedMachiningBay": "nothing of ours left to pick",
+    "RM_WM_AutomatedMasonrySaw_Wrecked": "nothing of ours left to pick",
+    "RM_WM_AutomatedMasonrySaw_Kludged": "nothing of ours left to pick",
+    "RM_WM_AutomatedMasonrySaw_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_AutomatedMasonrySaw": "nothing of ours left to pick",
+    "RM_WM_AutomatedMincer_Wrecked": "nothing of ours left to pick",
+    "RM_WM_AutomatedMincer_Kludged": "nothing of ours left to pick",
+    "RM_WM_AutomatedMincer_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_AutomatedMincer": "nothing of ours left to pick",
+    "RM_WM_AutomatedCrematorium_Wrecked": "nothing of ours left to pick",
+    "RM_WM_AutomatedCrematorium_Kludged": "nothing of ours left to pick",
+    "RM_WM_AutomatedCrematorium_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_AutomatedCrematorium": "nothing of ours left to pick",
+    "RM_WM_ConveyorOven_Wrecked": "nothing of ours left to pick",
+    "RM_WM_ConveyorOven_Kludged": "nothing of ours left to pick",
+    "RM_WM_ConveyorOven_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_ConveyorOven": "nothing of ours left to pick",
+    "RM_WM_MedicineGranulator_Wrecked": "nothing of ours left to pick",
+    "RM_WM_MedicineGranulator_Kludged": "nothing of ours left to pick",
+    "RM_WM_MedicineGranulator_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_MedicineGranulator": "nothing of ours left to pick",
+    "RM_WM_NeutroamineSynthesizer_Wrecked": "nothing of ours left to pick",
+    "RM_WM_NeutroamineSynthesizer_Kludged": "nothing of ours left to pick",
+    "RM_WM_NeutroamineSynthesizer_Refurbished": "nothing of ours left to pick",
+    "VFEFactory_NeutroamineSynthesizer": "nothing of ours left to pick",
+    "RM_WM_PsychicEmanator_Refurbished": "nothing of ours left to pick",
+    "RM_WM_PsychicEmanator_Wrecked": "nothing of ours left to pick",
+    "PsychicEmanator": "nothing of ours left to pick",
+    "RM_WM_PowerCell_Wrecked": "nothing of ours left to pick",
+    "RM_WM_PowerCell_Kludged": "nothing of ours left to pick",
+    "RM_WM_PowerCell_Refurbished": "nothing of ours left to pick",
+    "VanometricPowerCell": "nothing of ours left to pick",
+    "F05_RM_DesalPlant_Repaired": "the same pictures as RM_DesalPlant_Repaired (ruled once, on that row)",
+    "F05_RM_DetoxWorks_Repaired": "the same pictures as RM_DetoxWorks_Repaired (ruled once, on that row)",
+    "F05_RM_PumpingStation_Repaired": "the same pictures as RM_PumpingStation_Repaired (ruled once, on that row)",
+    "F05_RM_TarRefinery_Repaired": "the same pictures as RM_TarRefinery_Repaired (ruled once, on that row)",
+    "F07_RM_Swale": "the same pictures as RM_Swale (ruled once, on that row)",
+    "F01_RM_UniversalPipe": "the same pictures as RM_UniversalPipe (ruled once, on that row)",
+    "RM_HoseReel_Modern": "the same pictures as F06_RM_HoseReel_Modern (ruled once, on that row)",
+    "RM_LiquidPump_Modern": "the same pictures as F05_PumpLook_Modern (ruled once, on that row)",
+    "RM_LiquidTank_Futuristic": "the same pictures as F04_RM_LiquidTank_Futuristic (ruled once, on that row)",
+    "RM_LiquidTank_Industrial": "the same pictures as F04_RM_LiquidTank_Industrial (ruled once, on that row)",
+    "RM_LiquidTank_Modern": "the same pictures as F04_RM_LiquidTank_Modern (ruled once, on that row)",
+    "RM_LiquidTank_Scrapper": "the same pictures as F04_RM_LiquidTank (ruled once, on that row)",
+    "RM_UniversalPipe_Modern": "the same pictures as F01_RM_UniversalPipe_Modern (ruled once, on that row)"
+  },
+  "rows": [
+    {
+      "subject": "RSW_Borcatu",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Borcatu"
+    },
+    {
+      "subject": "RM_CathedralRoach",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Cathedral roach"
+    },
+    {
+      "subject": "RM_Chellow",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Chellow"
+    },
+    {
+      "subject": "RM_Chikka",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Chikka"
+    },
+    {
+      "subject": "RSW_Corinathoth",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Corinathoth"
+    },
+    {
+      "subject": "RSW_CrestedDragon",
+      "jobs": [],
+      "sheets": [
+        "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26"
+      ],
+      "kind": "fauna",
+      "label": "Crested dragon"
+    },
+    {
+      "subject": "RM_CrimsonOpee",
+      "jobs": [],
+      "sheets": [
+        "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26",
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Crimson opee"
+    },
+    {
+      "subject": "RSW_Dactillion",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Dactillion"
+    },
+    {
+      "subject": "RM_Dakkra",
+      "jobs": [],
+      "sheets": [
+        "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26",
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Dakkra"
+    },
+    {
+      "subject": "RM_Dhokkur",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Dhokkur"
+    },
+    {
+      "subject": "RM_Doss",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Doss"
+    },
+    {
+      "subject": "RM_BloodropMoth",
+      "jobs": [],
+      "sheets": [
+        "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26"
+      ],
+      "kind": "fauna",
+      "label": "Drinker"
+    },
+    {
+      "subject": "RM_Dwommo",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Dwommo"
+    },
+    {
+      "subject": "RM_Essarn",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Essarn"
+    },
+    {
+      "subject": "RSW_FeralNerf",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Feral nerf"
+    },
+    {
+      "subject": "RM_FeverSwarm",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Fever swarm"
+    },
+    {
+      "subject": "RM_Gnashling",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Gnashling"
+    },
+    {
+      "subject": "RSW_GraniteSlug",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Granite slug"
+    },
+    {
+      "subject": "RSW_FungalWeevil",
+      "jobs": [],
+      "sheets": [
+        "art_eval_shadow_audit_20261026_c4r1_sheet_2026-10-26"
+      ],
+      "kind": "fauna",
+      "label": "Grellik"
+    },
+    {
+      "subject": "RM_Grusk",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Grusk"
+    },
+    {
+      "subject": "RSW_Gualaar",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Gualaar"
+    },
+    {
+      "subject": "RM_Gulveth",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Gulveth"
+    },
+    {
+      "subject": "RM_Ikee",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Ikee"
+    },
+    {
+      "subject": "RM_Illisk",
+      "jobs": [],
+      "sheets": [
+        "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26",
+        "art_eval_shadow_audit_20261026_d2r2_sheet_2026-10-26"
+      ],
+      "kind": "fauna",
+      "label": "Illisk"
+    },
+    {
+      "subject": "RM_IllothLarvae",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Illoth larva"
+    },
+    {
+      "subject": "RM_Immu",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Immu"
+    },
+    {
+      "subject": "RSW_Iriaz",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Iriaz"
+    },
+    {
+      "subject": "RM_Irqit",
+      "jobs": [],
+      "sheets": [
+        "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26"
+      ],
+      "kind": "fauna",
+      "label": "Irqit"
+    },
+    {
+      "subject": "RSW_Jamel",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Jamel"
+    },
+    {
+      "subject": "RM_Kasselith",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Kasselith"
+    },
+    {
+      "subject": "RM_Krannock",
+      "jobs": [],
+      "sheets": [
+        "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26",
+        "art_eval_shadow_audit_20261026_d2r2_sheet_2026-10-26"
+      ],
+      "kind": "fauna",
+      "label": "Krannock"
+    },
+    {
+      "subject": "RM_Lirrith",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Lirrith"
+    },
+    {
+      "subject": "RSW_Maguana",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Maguana"
+    },
+    {
+      "subject": "RSW_MegaphoridLarva",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Megaphorid maggot"
+    },
+    {
+      "subject": "RM_Megapleura",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Megapleura"
+    },
+    {
+      "subject": "RSW_MossBeetle",
+      "jobs": [],
+      "sheets": [
+        "desert_art_verdict_sheet_2026-11-05"
+      ],
+      "kind": "fauna",
+      "label": "Moss beetle"
+    },
+    {
+      "subject": "RSW_MossBeetlePupa",
+      "jobs": [],
+      "sheets": [
+        "desert_art_verdict_sheet_2026-11-05"
+      ],
+      "kind": "fauna",
+      "label": "Moss pupa"
+    },
+    {
+      "subject": "RM_Murrek",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Murrek"
+    },
+    {
+      "subject": "RM_Murrol",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Murrol"
+    },
+    {
+      "subject": "RM_Nevarithia",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Nevarithia"
+    },
+    {
+      "subject": "RM_Drokattak",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Ombrathia"
+    },
+    {
+      "subject": "RM_Oomal",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Oomal"
+    },
+    {
+      "subject": "RSW_OpeeSeaKiller",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Opee sea killer"
+    },
+    {
+      "subject": "RSW_SandLeaper",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Qetta"
+    },
+    {
+      "subject": "RSW_Raxshir",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Raxshir"
+    },
+    {
+      "subject": "RM_Ribbonwhip",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Ribbonwhip"
+    },
+    {
+      "subject": "RM_Sallik",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Sallik"
+    },
+    {
+      "subject": "RM_Thuum",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Shimmer eel"
+    },
+    {
+      "subject": "RM_Shivven",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Shivven"
+    },
+    {
+      "subject": "RM_SumpMouse",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Sump-mouse"
+    },
+    {
+      "subject": "RSW_Tach",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Tach"
+    },
+    {
+      "subject": "RSW_TeeMuss",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Tee muss"
+    },
+    {
+      "subject": "RM_TheUnfinished",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "The unfinished"
+    },
+    {
+      "subject": "RM_Thornbug",
+      "jobs": [],
+      "sheets": [
+        "art_eval_shadow_audit_20261026_c1r1_sheet_2026-10-26",
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Thornbug"
+    },
+    {
+      "subject": "RM_ThrummelWarden",
+      "jobs": [],
+      "sheets": [
+        "sluice_panning_warden_sheet_2026-10-11"
+      ],
+      "kind": "fauna",
+      "label": "Thrummel warden"
+    },
+    {
+      "subject": "RSW_Tooke",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Tooke"
+    },
+    {
+      "subject": "RM_Ulgga",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Ulgga"
+    },
+    {
+      "subject": "RM_Vaulm",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Vaulm"
+    },
+    {
+      "subject": "RM_Vennick",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Vennick"
+    },
+    {
+      "subject": "RM_Vurra",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Vurra"
+    },
+    {
+      "subject": "RM_Ysvaltha",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Ysvaltha"
+    },
+    {
+      "subject": "RM_Zhiil",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "fauna",
+      "label": "Zhiil"
+    },
+    {
+      "subject": "RM_AgariluxPrime",
+      "jobs": [],
+      "sheets": [
+        "flora_legibility_sheet_2026-11-05"
+      ],
+      "kind": "flora",
+      "label": "Grath elder"
+    },
+    {
+      "subject": "RM_FE_Plant_ScorchFruit",
+      "jobs": [],
+      "sheets": [
+        "flora_legibility_sheet_2026-11-05"
+      ],
+      "kind": "flora",
+      "label": "Scorch-fruit pod"
+    },
+    {
+      "subject": "Fire",
+      "jobs": [],
+      "sheets": [
+        "flowworks_tossed_flame_sheet_2026-11-29"
+      ],
+      "kind": "attachment",
+      "label": "Fire"
+    },
+    {
+      "subject": "F08_DB_Gate_Timber_Closed",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Bank gate closed \u2014 timber (one lane) \u26a0 east view is three-quarter, not edge-on"
+    },
+    {
+      "subject": "F07_RM_BankStake",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Bank stake (rm_bankstake)"
+    },
+    {
+      "subject": "F07_RM_BankWeir_old",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Bank weir old texture (unreferenced?)"
+    },
+    {
+      "subject": "F09_RM_Barrel_old",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Barrel old texture (unreferenced?)"
+    },
+    {
+      "subject": "F09_RM_Barrel_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Barrel, futuristic: hexagonal canteen / hex pail / hex tank  (columns: base, fresh water, "
+    },
+    {
+      "subject": "F09_RM_Barrel_Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Barrel, junker: odd-shaped scavenged  (columns: base, fresh water, toxic water, tar)"
+    },
+    {
+      "subject": "F09_RM_Barrel_Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Barrel, modern: multicoloured soda bottle / plastic pail / plastic drum  (columns: base, f"
+    },
+    {
+      "subject": "F09_RM_Barrel_FreshWater",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Barreled fresh water (rm_barrel_freshwater +19 defs)"
+    },
+    {
+      "subject": "F09_RM_Bottle_old",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Bottle old texture (unreferenced?)"
+    },
+    {
+      "subject": "F09_RM_Bottle_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Bottle, futuristic: hexagonal canteen / hex pail / hex tank  (columns: base, fresh water, "
+    },
+    {
+      "subject": "F09_RM_Bottle_Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Bottle, junker: odd-shaped scavenged  (columns: base, fresh water, toxic water, tar)"
+    },
+    {
+      "subject": "F09_RM_Bottle_Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Bottle, modern: multicoloured soda bottle / plastic pail / plastic drum  (columns: base, f"
+    },
+    {
+      "subject": "F09_RM_Bottle_FreshWater",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Bottled fresh water (rm_bottle_freshwater +19 defs)"
+    },
+    {
+      "subject": "F09_RM_BucketSnow",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Bucket of snow (rm_bucketsnow +20 defs)"
+    },
+    {
+      "subject": "F09_RM_Bucket_old",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Bucket old texture (unreferenced?)"
+    },
+    {
+      "subject": "F09_RM_Bucket_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Bucket, futuristic: hexagonal canteen / hex pail / hex tank  (columns: base, fresh water, "
+    },
+    {
+      "subject": "F09_RM_Bucket_Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Bucket, junker: odd-shaped scavenged  (columns: base, fresh water, toxic water, tar)"
+    },
+    {
+      "subject": "F09_RM_Bucket_Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Bucket, modern: multicoloured soda bottle / plastic pail / plastic drum  (columns: base, f"
+    },
+    {
+      "subject": "RM_PitCover_PlankLattice",
+      "jobs": [],
+      "sheets": [
+        "flowworks_concealed_pit_tell_sheet_2026-11-29"
+      ],
+      "kind": "building",
+      "label": "Concealed pit (planks)"
+    },
+    {
+      "subject": "F08_RD_DBPlanks_Steel",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Drawbridge lowered deck \u2014 steel (rank 2: flat parallel-sided tread)"
+    },
+    {
+      "subject": "F05_RM_DripFilter",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Drip filter (rm_dripfilter)"
+    },
+    {
+      "subject": "F07_RM_FerryPost",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Ferry post (rm_ferrypost)"
+    },
+    {
+      "subject": "F07_RM_FerryRope",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Ferry rope strip"
+    },
+    {
+      "subject": "F07_RM_FordStones",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Ford stones (rm_fordstones)"
+    },
+    {
+      "subject": "F05_RM_FueledStill",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Fueled still (rm_fueledstill)"
+    },
+    {
+      "subject": "F08_RD_Gate_Industrial_Closed",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Gate closed \u2014 industrial (rank 12: clear operation and passage) \u00b7 never rendered before"
+    },
+    {
+      "subject": "F08_RD_Gate_Modern_Closed",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Gate closed \u2014 modern (rank 12: clear operation and passage) \u00b7 never rendered before"
+    },
+    {
+      "subject": "F08_RD_Gate_Modern_Open",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Gate open \u2014 modern (rank 12: clear operation and passage) \u00b7 never rendered before"
+    },
+    {
+      "subject": "F08_RD_Gate_Timber_Open",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Gate open \u2014 timber (rank 12: clear operation and passage) \u00b7 never rendered before"
+    },
+    {
+      "subject": "F10_GSS_11_StrandShadow_8shared",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Ground cord shadow \u2014 all looks"
+    },
+    {
+      "subject": "F10_GSS_10_Strand_3Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Ground cord \u2014 futuristic"
+    },
+    {
+      "subject": "F10_GSS_10_Strand_1Industrial_BlackRubber",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Ground cord \u2014 industrial (blackrubber)"
+    },
+    {
+      "subject": "F10_GSS_10_Strand_1Industrial_CoiledBlack",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Ground cord \u2014 industrial (coiledblack)"
+    },
+    {
+      "subject": "F10_GSS_10_Strand_1Industrial_CorrugatedSteel",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Ground cord \u2014 industrial (corrugatedsteel)"
+    },
+    {
+      "subject": "F10_GSS_10_Strand_2Modern_Blue",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Ground cord \u2014 modern (blue)"
+    },
+    {
+      "subject": "F10_GSS_10_Strand_2Modern_Brown",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Ground cord \u2014 modern (brown)"
+    },
+    {
+      "subject": "F10_GSS_10_Strand_2Modern_Green",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Ground cord \u2014 modern (green)"
+    },
+    {
+      "subject": "F10_GSS_10_Strand_2Modern_Orange",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Ground cord \u2014 modern (orange)"
+    },
+    {
+      "subject": "F10_GSS_10_Strand_2Modern_Yellow",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Ground cord \u2014 modern (yellow)"
+    },
+    {
+      "subject": "F06_RM_HoseReel",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Hose reel (rm_hosereel)"
+    },
+    {
+      "subject": "F06_RM_HoseReel_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Hose reel - futuristic (rm_hosereel_futuristic)"
+    },
+    {
+      "subject": "F06_RM_HoseReel_Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Hose reel - industrial (rm_hosereel_industrial)"
+    },
+    {
+      "subject": "F06_RM_HoseReel_Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Hose reel - modern (rm_hosereel_modern)"
+    },
+    {
+      "subject": "F06_HoseReel_Futuristic_Deployed",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Hose reel, futuristic look, laid (hose out)"
+    },
+    {
+      "subject": "F06_HoseReel_Industrial_Deployed",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Hose reel, industrial look, laid (hose out)"
+    },
+    {
+      "subject": "F06_HoseReel_Modern_Deployed",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Hose reel, modern look, laid (hose out)"
+    },
+    {
+      "subject": "F06_HoseReel_Scrapper_Deployed",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Hose reel, scrapper look, laid (hose out)"
+    },
+    {
+      "subject": "F02_JoinFit_Saddle_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Hose saddle on the pipe cell a hose end couples onto, futuristic look"
+    },
+    {
+      "subject": "F02_JoinFit_Saddle_Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Hose saddle on the pipe cell a hose end couples onto, industrial look"
+    },
+    {
+      "subject": "F02_JoinFit_Saddle_Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Hose saddle on the pipe cell a hose end couples onto, modern look"
+    },
+    {
+      "subject": "F02_JoinFit_Saddle_Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Hose saddle on the pipe cell a hose end couples onto, scrapper look"
+    },
+    {
+      "subject": "F10_GSS_06_Insulator_8shared",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Insulator \u2014 all looks"
+    },
+    {
+      "subject": "F05_RM_DesalPlant_Kludged",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Kludged desal plant (rm_desalplant_kludged)"
+    },
+    {
+      "subject": "F05_RM_DetoxWorks_Kludged",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Kludged detox works (rm_detoxworks_kludged)"
+    },
+    {
+      "subject": "RM_PumpingStation_Kludged",
+      "jobs": [],
+      "sheets": [
+        "art_eval_shadow_br1e_ports_bore_20261023_r2_sheet_2026-10-23",
+        "art_eval_shadow_br1e_ports_bore_20261023_r3_sheet_2026-10-23",
+        "art_eval_shadow_br1e_ports_bore_20261023_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Kludged pumping station"
+    },
+    {
+      "subject": "F05_RM_TarRefinery_Kludged",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Kludged tar refinery (rm_tarrefinery_kludged)"
+    },
+    {
+      "subject": "F05_RM_LiquidPump",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Liquid pump (rm_liquidpump)"
+    },
+    {
+      "subject": "F05_PumpLook_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Liquid pump, futuristic look"
+    },
+    {
+      "subject": "F05_PumpLook_Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Liquid pump, industrial look"
+    },
+    {
+      "subject": "F05_PumpLook_Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Liquid pump, modern look"
+    },
+    {
+      "subject": "F04_RM_LiquidTank",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Liquid tank (rm_liquidtank)"
+    },
+    {
+      "subject": "F04_RM_LiquidTank_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Liquid tank - futuristic (rm_liquidtank_futuristic)"
+    },
+    {
+      "subject": "F04_RM_LiquidTank_Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Liquid tank - industrial (rm_liquidtank_industrial)"
+    },
+    {
+      "subject": "F04_RM_LiquidTank_Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Liquid tank - modern (rm_liquidtank_modern)"
+    },
+    {
+      "subject": "F06_ZFW_12_Binding_3Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose binding \u2014 futuristic"
+    },
+    {
+      "subject": "F06_ZFW_12_Binding_1Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose binding \u2014 industrial"
+    },
+    {
+      "subject": "F06_ZFW_12_Binding_2Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose binding \u2014 modern"
+    },
+    {
+      "subject": "F06_ZFW_12_Binding_0Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose binding \u2014 scrapper"
+    },
+    {
+      "subject": "F06_ZFW_06_Coupling_Bare_3Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose coupling bare \u2014 futuristic"
+    },
+    {
+      "subject": "F06_ZFW_06_Coupling_Bare_1Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose coupling bare \u2014 industrial"
+    },
+    {
+      "subject": "F06_ZFW_06_Coupling_Bare_2Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose coupling bare \u2014 modern"
+    },
+    {
+      "subject": "F06_ZFW_06_Coupling_Bare_0Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose coupling bare \u2014 scrapper"
+    },
+    {
+      "subject": "F06_ZFW_05_Coupling_Brass_0Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose coupling brass \u2014 scrapper"
+    },
+    {
+      "subject": "F06_ZFW_09_EndCap_0Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose endcap \u2014 scrapper"
+    },
+    {
+      "subject": "F06_ZFW_07_Nozzle_0Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose nozzle \u2014 scrapper"
+    },
+    {
+      "subject": "F06_ZFW_02_Strand_Shadow_8shared",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose shadow \u2014 all looks"
+    },
+    {
+      "subject": "F06_ZFW_00_Strand_Flat_3Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose, flat \u2014 futuristic"
+    },
+    {
+      "subject": "F06_ZFW_00_Strand_Flat_1Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose, flat \u2014 industrial"
+    },
+    {
+      "subject": "F06_ZFW_00_Strand_Flat_2Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose, flat \u2014 modern"
+    },
+    {
+      "subject": "F06_ZFW_00_Strand_Flat_0Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose, flat \u2014 scrapper"
+    },
+    {
+      "subject": "F06_ZFW_01_Strand_Plump_3Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose, full \u2014 futuristic"
+    },
+    {
+      "subject": "F06_ZFW_01_Strand_Plump_1Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose, full \u2014 industrial"
+    },
+    {
+      "subject": "F06_ZFW_01_Strand_Plump_2Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose, full \u2014 modern"
+    },
+    {
+      "subject": "F06_ZFW_01_Strand_Plump_0Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Moved to flowworks \u2014 hose, full \u2014 scrapper"
+    },
+    {
+      "subject": "F02_JoinFit_Flange_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Pipe flange where a pipe meets a tank or machine, futuristic look"
+    },
+    {
+      "subject": "F02_JoinFit_Flange_Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Pipe flange where a pipe meets a tank or machine, industrial look"
+    },
+    {
+      "subject": "F02_JoinFit_Flange_Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Pipe flange where a pipe meets a tank or machine, modern look"
+    },
+    {
+      "subject": "F02_JoinFit_Flange_Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Pipe flange where a pipe meets a tank or machine, scrapper look"
+    },
+    {
+      "subject": "F01_RM_PipeAdapter_Chemfuel",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Pipe-net adapter (chemfuel)"
+    },
+    {
+      "subject": "F01_RM_PipeAdapter_Propane",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Pipe-net adapter (propane)"
+    },
+    {
+      "subject": "F10_GSS_14_Plug_3Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Plug \u2014 futuristic"
+    },
+    {
+      "subject": "F10_GSS_14_Plug_1Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Plug \u2014 industrial"
+    },
+    {
+      "subject": "F10_GSS_14_Plug_2Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Plug \u2014 modern"
+    },
+    {
+      "subject": "F10_GSS_14_Plug_2Modern_Blue",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Plug \u2014 modern (blue)"
+    },
+    {
+      "subject": "F10_GSS_14_Plug_2Modern_Brown",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Plug \u2014 modern (brown)"
+    },
+    {
+      "subject": "F10_GSS_14_Plug_2Modern_Green",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Plug \u2014 modern (green)"
+    },
+    {
+      "subject": "F10_GSS_14_Plug_2Modern_Yellow",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Plug \u2014 modern (yellow)"
+    },
+    {
+      "subject": "F10_GSS_14_Plug_0Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Plug \u2014 scrapper"
+    },
+    {
+      "subject": "F10_GSS_00_TapClamp_3Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Power-tap clamp \u2014 futuristic"
+    },
+    {
+      "subject": "F10_GSS_00_TapClamp_1Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Power-tap clamp \u2014 industrial"
+    },
+    {
+      "subject": "F10_GSS_00_TapClamp_2Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Power-tap clamp \u2014 modern"
+    },
+    {
+      "subject": "F10_GSS_00_TapClamp_0Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Power-tap clamp \u2014 scrapper"
+    },
+    {
+      "subject": "F08_RD_RaidPlank_Item",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Raid plank, carried item (rank 3: a plank, not a log)"
+    },
+    {
+      "subject": "F08_RD_RaidPlank_Laid",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Raid plank, laid (rank 3: continuous flat tread)"
+    },
+    {
+      "subject": "F08_RD_RaidPlank_LaidEnd",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Raid plank, laid end (rank 3)"
+    },
+    {
+      "subject": "F08_RD_Leaf_Scrapper_Edge",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Raised leaf edge \u2014 scrapper (rank 6: one span, one hinge)"
+    },
+    {
+      "subject": "F08_RD_Leaf_Steel_Edge",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Raised leaf edge \u2014 steel (rank 6: one span, one hinge)"
+    },
+    {
+      "subject": "F08_RD_Leaf_Timber_Edge",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Raised leaf edge \u2014 timber (rank 6: one span, one hinge)"
+    },
+    {
+      "subject": "F08_RD_Leaf_Scrapper_Face",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Raised leaf face \u2014 scrapper (rank 6: one span, one hinge)"
+    },
+    {
+      "subject": "F08_RD_Leaf_Steel_Face",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Raised leaf face \u2014 steel (rank 6: one span, one hinge)"
+    },
+    {
+      "subject": "F08_RD_Leaf_Timber_Face",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Raised leaf face \u2014 timber (rank 6: one span, one hinge)"
+    },
+    {
+      "subject": "F08_RD_Leaf_Scrapper_Underside",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Raised leaf underside \u2014 scrapper (rank 6: one span, one hinge)"
+    },
+    {
+      "subject": "F08_RD_Leaf_Timber_Underside",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Raised leaf underside \u2014 timber (rank 6: one span, one hinge)"
+    },
+    {
+      "subject": "RM_DesalPlant_Repaired",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gravship_turned_works_sheet_2026-11-29"
+      ],
+      "kind": "building",
+      "label": "Repaired desal plant"
+    },
+    {
+      "subject": "RM_DetoxWorks_Repaired",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gravship_turned_works_sheet_2026-11-29"
+      ],
+      "kind": "building",
+      "label": "Repaired detox works"
+    },
+    {
+      "subject": "RM_PumpingStation_Repaired",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gravship_turned_works_sheet_2026-11-29"
+      ],
+      "kind": "building",
+      "label": "Repaired pumping station"
+    },
+    {
+      "subject": "RM_TarRefinery_Repaired",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gravship_turned_works_sheet_2026-11-29"
+      ],
+      "kind": "building",
+      "label": "Repaired tar refinery"
+    },
+    {
+      "subject": "F10_GSS_16_StubRock_3Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Rock hole (cord enters rock) \u2014 futuristic"
+    },
+    {
+      "subject": "F10_GSS_16_StubRock_1Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Rock hole (cord enters rock) \u2014 industrial"
+    },
+    {
+      "subject": "F10_GSS_16_StubRock_2Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Rock hole (cord enters rock) \u2014 modern"
+    },
+    {
+      "subject": "F10_GSS_16_StubRock_2Modern_Blue",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Rock hole (cord enters rock) \u2014 modern (blue)"
+    },
+    {
+      "subject": "F10_GSS_16_StubRock_2Modern_Brown",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Rock hole (cord enters rock) \u2014 modern (brown)"
+    },
+    {
+      "subject": "F10_GSS_16_StubRock_2Modern_Green",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Rock hole (cord enters rock) \u2014 modern (green)"
+    },
+    {
+      "subject": "F10_GSS_16_StubRock_2Modern_Yellow",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Rock hole (cord enters rock) \u2014 modern (yellow)"
+    },
+    {
+      "subject": "F10_GSS_16_StubRock_0Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Rock hole (cord enters rock) \u2014 scrapper"
+    },
+    {
+      "subject": "F07_RM_SiltTrap",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Silt-trap (rm_silttrap)"
+    },
+    {
+      "subject": "F10_GSS_09_SpanShadow_8shared",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Span wire shadow \u2014 all looks"
+    },
+    {
+      "subject": "F10_GSS_24_SparkGlow_8shared",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Spark glow \u2014 all looks"
+    },
+    {
+      "subject": "F03_RM_SprinklerHead",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Sprinkler head (rm_sprinklerhead)"
+    },
+    {
+      "subject": "F03_RM_SprinklerHead_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Sprinkler head - futuristic (rm_sprinklerhead_futuristic)"
+    },
+    {
+      "subject": "F03_RM_SprinklerHead_Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Sprinkler head - industrial (rm_sprinklerhead_industrial)"
+    },
+    {
+      "subject": "F03_RM_SprinklerHead_Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Sprinkler head - modern (rm_sprinklerhead_modern)"
+    },
+    {
+      "subject": "F05_RM_SunPanStill",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Sun-pan still (rm_sunpanstill)"
+    },
+    {
+      "subject": "F08_RM_SuspensionTower_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Suspension bridge tower - futuristic (rm_suspensiontower_futuristic)"
+    },
+    {
+      "subject": "F08_RM_SuspensionTower_Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Suspension bridge tower - industrial (rm_suspensiontower_industrial)"
+    },
+    {
+      "subject": "F08_RM_SuspensionTower_Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Suspension bridge tower - scrapper (rm_suspensiontower_scrapper)"
+    },
+    {
+      "subject": "RM_Swale",
+      "jobs": [],
+      "sheets": [
+        "flowworks_swale_floor_sheet_2026-11-29"
+      ],
+      "kind": "building",
+      "label": "Swale"
+    },
+    {
+      "subject": "F02_JoinFit_Coupler_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Union coupler where a pump or reel shares an edge with a tank, futuristic look"
+    },
+    {
+      "subject": "F02_JoinFit_Coupler_Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Union coupler where a pump or reel shares an edge with a tank, industrial look"
+    },
+    {
+      "subject": "F02_JoinFit_Coupler_Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Union coupler where a pump or reel shares an edge with a tank, modern look"
+    },
+    {
+      "subject": "F02_JoinFit_Coupler_Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Union coupler where a pump or reel shares an edge with a tank, scrapper look"
+    },
+    {
+      "subject": "F04_RM_UniversalCargoTank",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Universal cargo tank (rm_universalcargotank)"
+    },
+    {
+      "subject": "F04_RM_UniversalCargoTank_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Universal cargo tank - futuristic (rm_universalcargotank_futuristic)"
+    },
+    {
+      "subject": "F04_RM_UniversalCargoTank_Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Universal cargo tank - industrial (rm_universalcargotank_industrial)"
+    },
+    {
+      "subject": "F04_RM_UniversalCargoTank_Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Universal cargo tank - modern (rm_universalcargotank_modern)"
+    },
+    {
+      "subject": "RM_UniversalPipe",
+      "jobs": [],
+      "sheets": [
+        "flowworks_placeholder_arts_sheet_2026-11-29"
+      ],
+      "kind": "building",
+      "label": "Universal pipe"
+    },
+    {
+      "subject": "F01_RM_UniversalPipe_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Universal pipe - futuristic (rm_universalpipe_futuristic)"
+    },
+    {
+      "subject": "F01_RM_UniversalPipe_Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Universal pipe - industrial (rm_universalpipe_industrial)"
+    },
+    {
+      "subject": "F01_RM_UniversalPipe_Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Universal pipe - modern (rm_universalpipe_modern)"
+    },
+    {
+      "subject": "F10_GSS_15_StubWall_3Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Wall hole (cord enters a wall) \u2014 futuristic"
+    },
+    {
+      "subject": "F10_GSS_15_StubWall_1Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Wall hole (cord enters a wall) \u2014 industrial"
+    },
+    {
+      "subject": "F10_GSS_15_StubWall_2Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Wall hole (cord enters a wall) \u2014 modern"
+    },
+    {
+      "subject": "F10_GSS_15_StubWall_2Modern_Blue",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Wall hole (cord enters a wall) \u2014 modern (blue)"
+    },
+    {
+      "subject": "F10_GSS_15_StubWall_2Modern_Brown",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Wall hole (cord enters a wall) \u2014 modern (brown)"
+    },
+    {
+      "subject": "F10_GSS_15_StubWall_2Modern_Green",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Wall hole (cord enters a wall) \u2014 modern (green)"
+    },
+    {
+      "subject": "F10_GSS_15_StubWall_2Modern_Yellow",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Wall hole (cord enters a wall) \u2014 modern (yellow)"
+    },
+    {
+      "subject": "F10_GSS_15_StubWall_0Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Wall hole (cord enters a wall) \u2014 scrapper"
+    },
+    {
+      "subject": "F08_RD_WinchSteel_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Winch, steel tier \u2014 futuristic (rank 12: top surfaces, big drum, fewer bits) \u00b7 never rende"
+    },
+    {
+      "subject": "F08_RD_WinchSteel_Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Winch, steel tier \u2014 industrial (rank 12: top surfaces, big drum, fewer bits) \u00b7 never rende"
+    },
+    {
+      "subject": "F08_RD_WinchSteel_Modern",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Winch, steel tier \u2014 modern (rank 12: top surfaces, big drum, fewer bits) \u00b7 never rendered "
+    },
+    {
+      "subject": "F08_RD_WinchSteel_Steel",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Winch, steel tier \u2014 steel (rank 12: top surfaces, big drum, fewer bits)"
+    },
+    {
+      "subject": "F08_RD_WinchTimber_Futuristic",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Winch, timber tier \u2014 futuristic (rank 9: exposed spool, no shed roof) \u00b7 never rendered bef"
+    },
+    {
+      "subject": "F08_RD_WinchTimber_Industrial",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Winch, timber tier \u2014 industrial (rank 9: exposed spool, no shed roof) \u00b7 never rendered bef"
+    },
+    {
+      "subject": "F08_RD_WinchTimber_Scrapper",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Winch, timber tier \u2014 scrapper (rank 9: exposed spool, no shed roof) \u00b7 never rendered befor"
+    },
+    {
+      "subject": "F08_RD_WinchTimber_Timber",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Winch, timber tier \u2014 timber (rank 9: exposed spool, no shed roof)"
+    },
+    {
+      "subject": "F05_RM_DesalPlant_Wrecked",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Wrecked desal plant (rm_desalplant_wrecked)"
+    },
+    {
+      "subject": "F05_RM_DetoxWorks_Wrecked",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Wrecked detox works (rm_detoxworks_wrecked)"
+    },
+    {
+      "subject": "F05_RM_PumpingStation_Wrecked",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Wrecked pumping station (rm_pumpingstation_wrecked)"
+    },
+    {
+      "subject": "F05_RM_TarRefinery_Wrecked",
+      "jobs": [],
+      "sheets": [
+        "flowworks_gpt_art_review_sheet_2026-10-23"
+      ],
+      "kind": "building",
+      "label": "Wrecked tar refinery (rm_tarrefinery_wrecked)"
+    },
+    {
+      "subject": "RM_Gravel",
+      "jobs": [],
+      "sheets": [
+        "flowworks_placeholder_arts_sheet_2026-11-29"
+      ],
+      "kind": "item",
+      "label": "Gravel"
+    },
+    {
+      "subject": "RM_GreentideAnt",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "other",
+      "label": "Rm_greentideant"
+    },
+    {
+      "subject": "RSW_Rycrit",
+      "jobs": [],
+      "sheets": [
+        "dessicated_corpses_sheet_2026-11-05"
+      ],
+      "kind": "other",
+      "label": "Rsw_rycrit"
+    },
+    {
+      "subject": "SWPotF_ysalamir",
+      "jobs": [],
+      "sheets": [
+        "narrow_back_views_kept_sheet_2026-12-04"
+      ],
+      "kind": "other",
+      "label": "Swpotf_ysalamir"
+    },
+    {
+      "subject": "Spark",
+      "jobs": [],
+      "sheets": [
+        "flowworks_tossed_flame_sheet_2026-11-29"
+      ],
+      "kind": "projectile",
+      "label": "Spark"
+    }
+  ],
+  "verification": {
+    "command": "python3 src/RimMandrake/Utils/art/selftest_review_queue.py",
+    "output": "PASS selftest_review_queue (0 failing)",
+    "cases": 24,
+    "compatibility": "319 decisions files; 8779 rows; 0 problems",
+    "red_first": "Not applicable: no code fault found or code changed; this job records the existing queue reading.",
+    "repeat_output": "239 rows awaiting pick; 19 participating sheets; 38 open sheets; 5 texture-manifest sheets skipped; 239 unique subjects."
+  }
+}
