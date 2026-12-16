@@ -131,8 +131,10 @@ def ls_tree(rev, path, repo):
 
 
 def diff_paths(a, b, repo):
-    """Every path touched anywhere across a..b (added, modified or deleted)."""
-    r = subprocess.run(["git", "diff", "--name-only", "%s..%s" % (a, b)],
+    """Every path touched anywhere across a..b (added, modified, deleted or renamed)."""
+    # --no-renames: git diff --name-only prints only the destination on a rename,
+    # hiding e.g. `git mv Foo.cs Foo.cs.bak` from STAMP_INPUT_SUFFIXES.
+    r = subprocess.run(["git", "diff", "--no-renames", "--name-only", "%s..%s" % (a, b)],
                         cwd=repo, capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError("git diff %s..%s failed: %s" % (a, b, r.stderr.strip()))
@@ -355,7 +357,8 @@ def check_range(cat, a, b, repo):
     changed_dlls = {p for p in changed
                     if p.endswith(".dll") and "/Assemblies/" in p
                     and _exists_at(b, p, repo)}
-    changed_stamps = {p for p in changed if p.endswith(".dll.srchash")}
+    changed_stamps = {p for p in changed
+                      if p.endswith(".dll.srchash") and _exists_at(b, p, repo)}
 
     bad = False
     reported_dlls = set()

@@ -156,6 +156,14 @@ def main():
     check("source edited without rebuild -> deny", DENY)
     g("reset", "-q", "--hard", "origin/main")  # discard the bad commit locally
 
+    # 2b. Compiled .cs renamed away to a non-.cs suffix without rebuilding -> deny.
+    #     Without --no-renames, `git diff --name-only` emits only the destination
+    #     (.cs.bak), which misses STAMP_INPUT_SUFFIXES and short-circuits to 0.
+    g("mv", "src/TestMod/Source/Foo.cs", "src/TestMod/Source/Foo.cs.bak")
+    g("commit", "-q", "-m", "rename compiled .cs to .cs.bak without rebuild")
+    check("compiled .cs renamed to .cs.bak without rebuild -> deny", DENY)
+    g("reset", "-q", "--hard", "origin/main")
+
     # 3. DLL bytes changed, .srchash NOT touched -> deny.
     write_bytes(p["dll"], b"FAKE-DLL-BYTES-V2-NO-STAMP-UPDATE")
     g("add", "src")
@@ -176,6 +184,15 @@ def main():
     g("add", "src")
     g("commit", "-q", "-m", "dll rebuilt, stamp regenerated to match (legitimate catch-up)")
     check("DLL rebuilt with matching stamp regen -> allow", ALLOW)
+    g("reset", "-q", "--hard", "origin/main")
+
+    # 3c. DLL bytes changed AND its .srchash deleted -> deny.
+    #     A deleted stamp is absent at b and must not satisfy the paired-stamp check.
+    write_bytes(p["dll"], b"FAKE-DLL-BYTES-V2-STAMP-DELETED")
+    g("rm", "-q", "src/TestMod/Assemblies/TestMod.dll.srchash")
+    g("add", "src/TestMod/Assemblies/TestMod.dll")
+    g("commit", "-q", "-m", "dll changed and stamp deleted")
+    check("DLL changed and stamp deleted -> deny", DENY)
     g("reset", "-q", "--hard", "origin/main")
 
     # 4b. ART_LEDGER_SEAT_DEFAULT_1: `git push origin <sha>:main` publishes <sha>,
@@ -205,6 +222,15 @@ def main():
     g("add", "README2.md")
     g("commit", "-q", "-m", "unrelated on top of the pre-existing mismatch")
     check("pre-existing mismatch outside the range -> allow", ALLOW)
+    g("push", "-q")
+
+    # 4d. Pre-existing mismatch on origin/main must also allow a later push that
+    #     touches an unrelated .cs file (passes STAMP_INPUT_SUFFIXES and enters
+    #     the stamp loop, exercising result_a.status == result_b.status == MISMATCH).
+    write(os.path.join(work, "src", "Other", "Other.cs"), "// unrelated mod source\n")
+    g("add", "src/Other/Other.cs")
+    g("commit", "-q", "-m", "unrelated .cs on top of the pre-existing mismatch")
+    check("pre-existing mismatch + unrelated .cs change -> allow", ALLOW)
     g("push", "-q")
 
     # 5. A non-push git command is never touched by this hook.
