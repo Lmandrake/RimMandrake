@@ -40,7 +40,6 @@ if HERE not in sys.path:
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 ME = os.path.abspath(__file__)
 ROLE = os.path.join(HERE, "roles", "messenger.md")
-LOOP = os.path.join(REPO, "src", "RimMandrake", "Utils", "messenger_loop.sh")
 import owner_door as OD  # noqa: E402
 
 REFUSED = 3
