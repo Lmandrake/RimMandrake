@@ -497,6 +497,7 @@ def t_gather_reads_run_records_once():
     saved = json.loads((Path(HERE) / "fixtures/red_dispatch_gather_records.json").read_text())
     records = saved["records"]
     iid = records[0]["item"]
+    current = records
     calls = []
     torn = []
 
@@ -505,7 +506,7 @@ def t_gather_reads_run_records_once():
         if unreadable:
             for name in torn:
                 unreadable(name)
-        return iter(copy.deepcopy(records))
+        return iter(copy.deepcopy(current))
 
     with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:
         Path(directory, "alarms.json").write_text(json.dumps({"NIGHTLY_RED:testing.red_recorded": alarm(iid, [PIPE])}))
@@ -528,14 +529,23 @@ def t_gather_reads_run_records_once():
         digest = hashlib.sha256(json.dumps(got, sort_keys=True).encode()).hexdigest()
         check("gather-reads-run-records-once: recorded facts preserved",
               digest == saved["expected_facts_sha256"], (digest, got))
-        check("gather-reads-run-records-once: at most one scan", len(calls) <= 1, len(calls))
+        check("gather-reads-run-records-once: exactly one scan", len(calls) == 1, len(calls))
+        # A single-use all_records iterator must feed both red ownership and live mod ownership in one scan.
+        calls.clear()
+        current = copy.deepcopy(records)
+        current[1]["status"] = "running"
+        live = RD.gather()
+        want_mod = {"Pyrelands": [{"unit": records[1]["unit"], "item": records[1]["item"]}]}
+        check("gather-reads-run-records-once: single scan feeds both runs and mod_runs",
+              live["runs"] == got["runs"] and live["mod_runs"] == want_mod and len(calls) == 1,
+              (live["runs"], live["mod_runs"], len(calls)))
         # The next gather sees fresh input, including a torn record: no persistent snapshot.
         calls.clear()
         torn.append("rm-detached-torn.json")
         bad = RD.gather()
         check("gather-reads-run-records-once: torn record remains blind",
               bad["mods"] is None and bad["mod_runs"] is None
-              and "rm-detached-torn.json" in bad["mod_runs_why"] and len(calls) <= 1, bad)
+              and "rm-detached-torn.json" in bad["mod_runs_why"] and len(calls) == 1, bad)
 
 
 def main():
