@@ -234,6 +234,23 @@ def t_expired_unclaimed_jobs_are_retired_without_touching_running_work():
         assert not retired and iid in state['jobs']
 
 
+def t_ordinary_plan_reads_current_burn_mode_for_reserve_offers():
+    # The production lane asks `plan --admit`, whose normal snapshot omits the
+    # page-only Burn Mode. A cached on window must still reach the real router.
+    iid=RW.PREFIX+'DOCS_0123456789ABCDEF'
+    job=dict(item=iid,provider='codex',account='codex',ends=burn()['accounts']['codex']['ends'])
+    offer=RW.offer(job)
+    snap=snapshot(offers=[offer])
+    snap.update(burn_mode=None,reserve_work=dict(config=config(),jobs={iid:job}),
+                waiting_policy=dict(enabled=False),reservations=[],route_marks=[],gemini_first=False)
+    with patch.object(RW,'load_json',return_value=burn()):
+        rows=WR.plan(snap)
+    assert len(rows)==1 and rows[0]['provider']=='Codex' and rows[0]['account']=='codex',rows
+    # A real off reading still parks the exact same ordinary-plan offer.
+    with patch.object(RW,'load_json',return_value=burn(state='off')):
+        assert WR.plan(snap)[0]['provider'] is None
+
+
 def main():
     t_standing_list_generates_small_deduplicated_jobs()
     print("PASS t_standing_list_generates_small_deduplicated_jobs")
@@ -251,6 +268,8 @@ def main():
     print("PASS t_incident_standing_holds_on_unknown_and_clears_on_progress")
     t_expired_unclaimed_jobs_are_retired_without_touching_running_work()
     print("PASS t_expired_unclaimed_jobs_are_retired_without_touching_running_work")
+    t_ordinary_plan_reads_current_burn_mode_for_reserve_offers()
+    print("PASS t_ordinary_plan_reads_current_burn_mode_for_reserve_offers")
     print("PASS reserve work promises")
 
 if __name__=="__main__": main()

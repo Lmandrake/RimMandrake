@@ -274,12 +274,15 @@ def route_guard(offer_row, snap, route):
         cfg, jobs = data['config'], data['jobs']
         if not cfg['enabled']:
             return 'reserve work is off', None
+        burn = snap.get('burn_mode')
+        if burn is None:
+            burn = load_json(AP.plan_dir()/'burn_mode.json',{})
         accounts = set()
         for iid in ids:
             job = jobs.get(iid)
             if not job:
                 return 'COULD NOT LOOK at reserve job '+iid, None
-            current = window(snap.get('burn_mode'),job['account'],snap['at'])
+            current = window(burn,job['account'],snap['at'])
             if not current or current['ends'] != job['ends']:
                 return 'reserve job waits for its measured Burn Mode window', None
             accounts.add(job['account'])
