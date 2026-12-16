@@ -1,0 +1,13 @@
+{
+  "url": "http://localhost:36717/?t=-Noxa2qpjF5vxFbYhN9z1A",
+  "rows": 10,
+  "sidecar_mode": true,
+  "copy_guard_visible": false,
+  "page_errors": [],
+  "broken_images": [],
+  "search_filter_and_clear": "PASS",
+  "zoom_and_escape": "PASS",
+  "decisions_sha_before_after": "7ffd8fdc8cbe538e16c4950c76afa61ed09a10bd394af5e9ddf3d455f9dfbcde",
+  "owner_picks_written": false,
+  "browser": "headless Chromium, no desktop or game focus"
+}

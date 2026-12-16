@@ -1,0 +1,10 @@
+{
+  "url": "http://localhost:36717/?t=-Noxa2qpjF5vxFbYhN9z1A",
+  "http_status": 200,
+  "sidecar_injected": true,
+  "systemd_unit": "rm-sheet-capped-whole-20261215.service",
+  "local_time": "2026-12-15 20:45:30 PST",
+  "html": "/home/mandrake/rm/bench/Transient/biome_ffar/capped_whole_20261215_sheet_2026-12-15.html",
+  "serve_log": "/home/mandrake/rm/bench/Transient/biome_ffar/capped_whole_20261215_sheet_2026-12-15.serve.log",
+  "owner_picks_written_by_verification": false
+}

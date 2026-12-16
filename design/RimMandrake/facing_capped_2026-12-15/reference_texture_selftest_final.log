@@ -1,0 +1,622 @@
+PASS a reference texture renders a true-scale panel
+PASS a missing reference path is reported, not dropped
+PASS a reference panel carries no letter/sha/faces: ['full', 'img', 'old', 'path']
+PASS a reference texture is never put in the art store (so no column can name it)
+PASS a sized reference entry renders its own panel at its own size
+PASS a sized entry reports its path only
+PASS an explicit assembly caption survives as read-only metadata, never a selectable set
+PASS a reference shown as the labelled IN GAME column (same sha) passes
+PASS a render pixel-identical to the reference passes
+PASS a snapshot column labelled IN GAME (same sha) passes
+PASS a reference image mislabelled as a candidate FAILS
+PASS an unlabelled column carrying the reference sha FAILS
+PASS a candidate sourced from the reference file path FAILS
+PASS fresh measured-size sheet emits the captioned reference panel
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Winch_Timber: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Winch_Timber: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Winch_Timber: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_LeafUp_Timber_Face: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_LeafUp_Timber_Face: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_LeafUp_Timber_Face: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_LeafUp_Timber_Underside: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_LeafUp_Timber_Underside: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_LeafUp_Timber_Underside: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_LeafUp_Timber_Edge: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_LeafUp_Timber_Edge: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_LeafUp_Timber_Edge: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Gate_Timber_Closed: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Gate_Timber_Closed: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Gate_Timber_Closed: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Gate_Timber_Open: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Gate_Timber_Open: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Gate_Timber_Open: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Planks_Timber: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Winch_Steel: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Winch_Steel: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Winch_Steel: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_LeafUp_Steel_Face: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_LeafUp_Steel_Face: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_LeafUp_Steel_Face: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_LeafUp_Steel_Underside: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_LeafUp_Steel_Edge: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_LeafUp_Steel_Edge: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_LeafUp_Steel_Edge: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Gate_Steel_Closed: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Gate_Steel_Closed: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Gate_Steel_Closed: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Gate_Steel_Open: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Gate_Steel_Open: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Gate_Steel_Open: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Planks_Steel: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Planks_Steel: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Planks_Steel: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Scrapper_Winch_Timber: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_Winch_Timber: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_Winch_Timber: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Scrapper_Winch_Steel: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_Winch_Steel: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_Winch_Steel: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Scrapper_LeafUp_Face: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_LeafUp_Face: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_LeafUp_Face: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Scrapper_LeafUp_Underside: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_LeafUp_Underside: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_LeafUp_Underside: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Scrapper_LeafUp_Edge: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_LeafUp_Edge: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_LeafUp_Edge: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Scrapper_Gate_Closed: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_Gate_Closed: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_Gate_Closed: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Scrapper_Gate_Open: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_Gate_Open: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_Gate_Open: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Scrapper_Planks: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_Planks: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Scrapper_Planks: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Industrial_Winch_Timber: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_Winch_Timber: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_Winch_Timber: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Industrial_Winch_Steel: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_Winch_Steel: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_Winch_Steel: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Industrial_LeafUp_Face: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_LeafUp_Face: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_LeafUp_Face: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Industrial_LeafUp_Underside: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_LeafUp_Underside: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_LeafUp_Underside: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Industrial_LeafUp_Edge: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_LeafUp_Edge: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_LeafUp_Edge: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Industrial_Gate_Closed: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_Gate_Closed: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_Gate_Closed: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Industrial_Gate_Open: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_Gate_Open: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_Gate_Open: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Industrial_Planks: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_Planks: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Industrial_Planks: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Modern_Winch_Timber: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_Winch_Timber: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_Winch_Timber: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Modern_Winch_Steel: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_Winch_Steel: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_Winch_Steel: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Modern_LeafUp_Face: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_LeafUp_Face: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_LeafUp_Face: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Modern_LeafUp_Underside: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_LeafUp_Underside: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_LeafUp_Underside: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Modern_LeafUp_Edge: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_LeafUp_Edge: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_LeafUp_Edge: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Modern_Gate_Closed: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_Gate_Closed: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_Gate_Closed: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Modern_Gate_Open: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_Gate_Open: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_Gate_Open: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Modern_Planks: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_Planks: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Modern_Planks: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Futuristic_Winch_Timber: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_Winch_Timber: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_Winch_Timber: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Futuristic_Winch_Steel: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_Winch_Steel: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_Winch_Steel: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Futuristic_LeafUp_Face: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_LeafUp_Face: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_LeafUp_Face: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Futuristic_LeafUp_Underside: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_LeafUp_Underside: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_LeafUp_Underside: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Futuristic_LeafUp_Edge: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_LeafUp_Edge: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_LeafUp_Edge: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Futuristic_Gate_Closed: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_Gate_Closed: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_Gate_Closed: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Futuristic_Gate_Open: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_Gate_Open: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_Gate_Open: every reference texture is shown (1)
+PASS all_bridge_art_sheet_2026-10-21.snapshot DB_Futuristic_Planks: no reference texture is a column
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_Planks: no reference texture in the row's graphics
+PASS all_bridge_art_sheet_2026-10-21 DB_Futuristic_Planks: every reference texture is shown (1)
+PASS art_eval_shadow_br1e_ports_bore_20261023_sheet_2026-10-23.snapshot RM_PumpingStation_Kludged: no reference texture is a column
+PASS art_eval_shadow_br1e_ports_bore_20261023_sheet_2026-10-23 RM_PumpingStation_Kludged: no reference texture in the row's graphics
+PASS art_eval_shadow_br1e_ports_bore_20261023_sheet_2026-10-23 RM_PumpingStation_Kludged: every reference texture is shown (2)
+PASS art_eval_shadow_br1e_ports_bore_20261023_sheet_2026-10-23.snapshot RM_HoseFreeEnd_Mouth: no reference texture is a column
+PASS art_eval_shadow_br1e_ports_bore_20261023_sheet_2026-10-23 RM_HoseFreeEnd_Mouth: no reference texture in the row's graphics
+PASS art_eval_shadow_br1e_ports_bore_20261023_sheet_2026-10-23 RM_HoseFreeEnd_Mouth: every reference texture is shown (7)
+PASS art_eval_shadow_br1e_ports_bore_20261023_r2_sheet_2026-10-23.snapshot RM_PumpingStation_Kludged: no reference texture is a column
+PASS art_eval_shadow_br1e_ports_bore_20261023_r2_sheet_2026-10-23 RM_PumpingStation_Kludged: no reference texture in the row's graphics
+PASS art_eval_shadow_br1e_ports_bore_20261023_r2_sheet_2026-10-23 RM_PumpingStation_Kludged: every reference texture is shown (3)
+PASS art_eval_shadow_br1e_ports_bore_20261023_r2_sheet_2026-10-23.snapshot RM_HoseFreeEnd_Mouth: no reference texture is a column
+PASS art_eval_shadow_br1e_ports_bore_20261023_r2_sheet_2026-10-23 RM_HoseFreeEnd_Mouth: no reference texture in the row's graphics
+PASS art_eval_shadow_br1e_ports_bore_20261023_r2_sheet_2026-10-23 RM_HoseFreeEnd_Mouth: every reference texture is shown (6)
+PASS art_eval_shadow_br1e_ports_bore_20261023_r3_sheet_2026-10-23.snapshot RM_PumpingStation_Kludged: no reference texture is a column
+PASS art_eval_shadow_br1e_ports_bore_20261023_r3_sheet_2026-10-23 RM_PumpingStation_Kludged: no reference texture in the row's graphics
+PASS art_eval_shadow_br1e_ports_bore_20261023_r3_sheet_2026-10-23 RM_PumpingStation_Kludged: every reference texture is shown (3)
+PASS art_eval_shadow_br1e_ports_bore_20261023_r3_sheet_2026-10-23.snapshot RM_HoseFreeEnd_Mouth: no reference texture is a column
+PASS art_eval_shadow_br1e_ports_bore_20261023_r3_sheet_2026-10-23 RM_HoseFreeEnd_Mouth: no reference texture in the row's graphics
+PASS art_eval_shadow_br1e_ports_bore_20261023_r3_sheet_2026-10-23 RM_HoseFreeEnd_Mouth: every reference texture is shown (6)
+PASS capped_whole_20261215_sheet_2026-12-15.snapshot RM_CrimsonOpee: no reference texture is a column
+PASS capped_whole_20261215_sheet_2026-12-15 RM_CrimsonOpee: no reference texture in the row's graphics
+PASS capped_whole_20261215_sheet_2026-12-15 RM_CrimsonOpee: every reference texture is shown (7)
+PASS capped_whole_20261215_sheet_2026-12-15.snapshot RM_Huldu: no reference texture is a column
+PASS capped_whole_20261215_sheet_2026-12-15 RM_Huldu: no reference texture in the row's graphics
+PASS capped_whole_20261215_sheet_2026-12-15 RM_Huldu: every reference texture is shown (6)
+PASS capped_whole_20261215_sheet_2026-12-15.snapshot RM_Irqit: no reference texture is a column
+PASS capped_whole_20261215_sheet_2026-12-15 RM_Irqit: no reference texture in the row's graphics
+PASS capped_whole_20261215_sheet_2026-12-15 RM_Irqit: every reference texture is shown (6)
+PASS capped_whole_20261215_sheet_2026-12-15.snapshot RM_Siezer: no reference texture is a column
+PASS capped_whole_20261215_sheet_2026-12-15 RM_Siezer: no reference texture in the row's graphics
+PASS capped_whole_20261215_sheet_2026-12-15 RM_Siezer: every reference texture is shown (6)
+PASS capped_whole_20261215_sheet_2026-12-15.snapshot RM_Sytheclaw: no reference texture is a column
+PASS capped_whole_20261215_sheet_2026-12-15 RM_Sytheclaw: no reference texture in the row's graphics
+PASS capped_whole_20261215_sheet_2026-12-15 RM_Sytheclaw: every reference texture is shown (6)
+PASS capped_whole_20261215_sheet_2026-12-15.snapshot RSW_Blarth: no reference texture is a column
+PASS capped_whole_20261215_sheet_2026-12-15 RSW_Blarth: no reference texture in the row's graphics
+PASS capped_whole_20261215_sheet_2026-12-15 RSW_Blarth: every reference texture is shown (6)
+PASS capped_whole_20261215_sheet_2026-12-15.snapshot RSW_Bursa: no reference texture is a column
+PASS capped_whole_20261215_sheet_2026-12-15 RSW_Bursa: no reference texture in the row's graphics
+PASS capped_whole_20261215_sheet_2026-12-15 RSW_Bursa: every reference texture is shown (6)
+PASS capped_whole_20261215_sheet_2026-12-15.snapshot RSW_Dragonsnake: no reference texture is a column
+PASS capped_whole_20261215_sheet_2026-12-15 RSW_Dragonsnake: no reference texture in the row's graphics
+PASS capped_whole_20261215_sheet_2026-12-15 RSW_Dragonsnake: every reference texture is shown (24)
+PASS capped_whole_20261215_sheet_2026-12-15.snapshot RSW_Falumpaset: no reference texture is a column
+PASS capped_whole_20261215_sheet_2026-12-15 RSW_Falumpaset: no reference texture in the row's graphics
+PASS capped_whole_20261215_sheet_2026-12-15 RSW_Falumpaset: every reference texture is shown (6)
+PASS capped_whole_20261215_sheet_2026-12-15.snapshot RSW_Gullipud: no reference texture is a column
+PASS capped_whole_20261215_sheet_2026-12-15 RSW_Gullipud: no reference texture in the row's graphics
+PASS capped_whole_20261215_sheet_2026-12-15 RSW_Gullipud: every reference texture is shown (6)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Winch_Timber: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Winch_Timber: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Winch_Timber: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_LeafUp_Timber_Face: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_LeafUp_Timber_Face: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_LeafUp_Timber_Face: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_LeafUp_Timber_Underside: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_LeafUp_Timber_Underside: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_LeafUp_Timber_Underside: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_LeafUp_Timber_Edge: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_LeafUp_Timber_Edge: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_LeafUp_Timber_Edge: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Gate_Timber_Closed: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Gate_Timber_Closed: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Gate_Timber_Closed: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Gate_Timber_Open: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Gate_Timber_Open: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Gate_Timber_Open: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Planks_Timber: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Winch_Steel: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Winch_Steel: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Winch_Steel: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_LeafUp_Steel_Face: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_LeafUp_Steel_Face: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_LeafUp_Steel_Face: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_LeafUp_Steel_Underside: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_LeafUp_Steel_Edge: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_LeafUp_Steel_Edge: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_LeafUp_Steel_Edge: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Gate_Steel_Closed: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Gate_Steel_Closed: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Gate_Steel_Closed: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Gate_Steel_Open: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Gate_Steel_Open: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Gate_Steel_Open: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Planks_Steel: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Planks_Steel: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Planks_Steel: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Scrapper_Winch_Timber: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_Winch_Timber: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_Winch_Timber: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Scrapper_Winch_Steel: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_Winch_Steel: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_Winch_Steel: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Scrapper_LeafUp_Face: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_LeafUp_Face: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_LeafUp_Face: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Scrapper_LeafUp_Underside: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_LeafUp_Underside: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_LeafUp_Underside: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Scrapper_LeafUp_Edge: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_LeafUp_Edge: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_LeafUp_Edge: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Scrapper_Gate_Closed: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_Gate_Closed: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_Gate_Closed: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Scrapper_Gate_Open: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_Gate_Open: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_Gate_Open: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Scrapper_Planks: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_Planks: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Scrapper_Planks: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Industrial_Winch_Timber: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_Winch_Timber: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_Winch_Timber: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Industrial_Winch_Steel: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_Winch_Steel: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_Winch_Steel: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Industrial_LeafUp_Face: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_LeafUp_Face: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_LeafUp_Face: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Industrial_LeafUp_Underside: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_LeafUp_Underside: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_LeafUp_Underside: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Industrial_LeafUp_Edge: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_LeafUp_Edge: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_LeafUp_Edge: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Industrial_Gate_Closed: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_Gate_Closed: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_Gate_Closed: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Industrial_Gate_Open: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_Gate_Open: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_Gate_Open: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Industrial_Planks: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_Planks: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Industrial_Planks: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Modern_Winch_Timber: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Modern_Winch_Timber: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Modern_Winch_Timber: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Modern_Winch_Steel: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Modern_LeafUp_Face: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Modern_LeafUp_Face: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Modern_LeafUp_Face: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Modern_LeafUp_Underside: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Modern_LeafUp_Underside: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Modern_LeafUp_Underside: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Modern_LeafUp_Edge: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Modern_LeafUp_Edge: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Modern_LeafUp_Edge: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Modern_Gate_Closed: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Modern_Gate_Closed: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Modern_Gate_Closed: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Modern_Gate_Open: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Modern_Planks: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Futuristic_Winch_Timber: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_Winch_Timber: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_Winch_Timber: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Futuristic_Winch_Steel: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_Winch_Steel: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_Winch_Steel: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Futuristic_LeafUp_Face: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_LeafUp_Face: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_LeafUp_Face: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Futuristic_LeafUp_Underside: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_LeafUp_Underside: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_LeafUp_Underside: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Futuristic_LeafUp_Edge: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_LeafUp_Edge: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_LeafUp_Edge: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Futuristic_Gate_Closed: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_Gate_Closed: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_Gate_Closed: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Futuristic_Gate_Open: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_Gate_Open: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_Gate_Open: every reference texture is shown (1)
+PASS drawbridge_art_sheet_2026-10-20.snapshot DB_Futuristic_Planks: no reference texture is a column
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_Planks: no reference texture in the row's graphics
+PASS drawbridge_art_sheet_2026-10-20 DB_Futuristic_Planks: every reference texture is shown (1)
+PASS flowworks_concealed_pit_tell_sheet_2026-11-29.snapshot RM_PitCover_PlankLattice: no reference texture is a column
+PASS flowworks_concealed_pit_tell_sheet_2026-11-29 RM_PitCover_PlankLattice: no reference texture in the row's graphics
+PASS flowworks_concealed_pit_tell_sheet_2026-11-29 RM_PitCover_PlankLattice: every reference texture is shown (4)
+PASS flowworks_corpse_under_tar_sign_sheet_2026-11-29.snapshot RM_Filth_Tar: no reference texture is a column
+PASS flowworks_corpse_under_tar_sign_sheet_2026-11-29 RM_Filth_Tar: no reference texture in the row's graphics
+PASS flowworks_corpse_under_tar_sign_sheet_2026-11-29 RM_Filth_Tar: every reference texture is shown (2)
+PASS flowworks_drawbridge_shores_looks_sheet_2026-11-29.snapshot RM_DrawbridgeWinch_Timber: no reference texture is a column
+PASS flowworks_drawbridge_shores_looks_sheet_2026-11-29 RM_DrawbridgeWinch_Timber: no reference texture in the row's graphics
+PASS flowworks_drawbridge_shores_looks_sheet_2026-11-29 RM_DrawbridgeWinch_Timber: every reference texture is shown (2)
+PASS flowworks_drawbridge_shores_looks_sheet_2026-11-29.snapshot RM_DrawbridgeWinch_Steel: no reference texture is a column
+PASS flowworks_drawbridge_shores_looks_sheet_2026-11-29 RM_DrawbridgeWinch_Steel: no reference texture in the row's graphics
+PASS flowworks_drawbridge_shores_looks_sheet_2026-11-29 RM_DrawbridgeWinch_Steel: every reference texture is shown (4)
+PASS flowworks_fountain_design_sheet_2026-11-29.snapshot RM_LiquidPump: no reference texture is a column
+PASS flowworks_fountain_design_sheet_2026-11-29 RM_LiquidPump: no reference texture in the row's graphics
+PASS flowworks_fountain_design_sheet_2026-11-29 RM_LiquidPump: every reference texture is shown (3)
+PASS flowworks_gate_menu_icon_sheet_2026-11-29.snapshot RM_DrawbridgeGate: no reference texture is a column
+PASS flowworks_gate_menu_icon_sheet_2026-11-29 RM_DrawbridgeGate: no reference texture in the row's graphics
+PASS flowworks_gate_menu_icon_sheet_2026-11-29 RM_DrawbridgeGate: every reference texture is shown (2)
+PASS flowworks_gravship_turned_works_sheet_2026-11-29.snapshot RM_DesalPlant_Repaired: no reference texture is a column
+PASS flowworks_gravship_turned_works_sheet_2026-11-29 RM_DesalPlant_Repaired: no reference texture in the row's graphics
+PASS flowworks_gravship_turned_works_sheet_2026-11-29 RM_DesalPlant_Repaired: every reference texture is shown (1)
+PASS flowworks_gravship_turned_works_sheet_2026-11-29.snapshot RM_DetoxWorks_Repaired: no reference texture is a column
+PASS flowworks_gravship_turned_works_sheet_2026-11-29 RM_DetoxWorks_Repaired: no reference texture in the row's graphics
+PASS flowworks_gravship_turned_works_sheet_2026-11-29 RM_DetoxWorks_Repaired: every reference texture is shown (1)
+PASS flowworks_gravship_turned_works_sheet_2026-11-29.snapshot RM_PumpingStation_Repaired: no reference texture is a column
+PASS flowworks_gravship_turned_works_sheet_2026-11-29 RM_PumpingStation_Repaired: no reference texture in the row's graphics
+PASS flowworks_gravship_turned_works_sheet_2026-11-29 RM_PumpingStation_Repaired: every reference texture is shown (1)
+PASS flowworks_gravship_turned_works_sheet_2026-11-29.snapshot RM_TarRefinery_Repaired: no reference texture is a column
+PASS flowworks_gravship_turned_works_sheet_2026-11-29 RM_TarRefinery_Repaired: no reference texture in the row's graphics
+PASS flowworks_gravship_turned_works_sheet_2026-11-29 RM_TarRefinery_Repaired: every reference texture is shown (1)
+PASS flowworks_heavy_bridge_four_looks_sheet_2026-11-29.snapshot RM_SuspensionDeck_Heavy_Scrapper: no reference texture is a column
+PASS flowworks_heavy_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Heavy_Scrapper: no reference texture in the row's graphics
+PASS flowworks_heavy_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Heavy_Scrapper: every reference texture is shown (2)
+PASS flowworks_heavy_bridge_four_looks_sheet_2026-11-29.snapshot RM_SuspensionDeck_Heavy_Industrial: no reference texture is a column
+PASS flowworks_heavy_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Heavy_Industrial: no reference texture in the row's graphics
+PASS flowworks_heavy_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Heavy_Industrial: every reference texture is shown (2)
+PASS flowworks_heavy_bridge_four_looks_sheet_2026-11-29.snapshot RM_SuspensionDeck_Heavy_Modern: no reference texture is a column
+PASS flowworks_heavy_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Heavy_Modern: no reference texture in the row's graphics
+PASS flowworks_heavy_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Heavy_Modern: every reference texture is shown (1)
+PASS flowworks_heavy_bridge_four_looks_sheet_2026-11-29.snapshot RM_SuspensionDeck_Heavy_Futuristic: no reference texture is a column
+PASS flowworks_heavy_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Heavy_Futuristic: no reference texture in the row's graphics
+PASS flowworks_heavy_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Heavy_Futuristic: every reference texture is shown (1)
+PASS flowworks_look_options_sheet_2026-11-22.snapshot RM_LiquidTank_Futuristic: no reference texture is a column
+PASS flowworks_look_options_sheet_2026-11-22 RM_LiquidTank_Futuristic: no reference texture in the row's graphics
+PASS flowworks_look_options_sheet_2026-11-22 RM_LiquidTank_Futuristic: every reference texture is shown (3)
+PASS flowworks_look_options_sheet_2026-11-22.snapshot RM_LiquidTank_Industrial: no reference texture is a column
+PASS flowworks_look_options_sheet_2026-11-22 RM_LiquidTank_Industrial: no reference texture in the row's graphics
+PASS flowworks_look_options_sheet_2026-11-22 RM_LiquidTank_Industrial: every reference texture is shown (4)
+PASS flowworks_look_options_sheet_2026-11-22.snapshot RM_LiquidTank_Modern: no reference texture is a column
+PASS flowworks_look_options_sheet_2026-11-22 RM_LiquidTank_Modern: no reference texture in the row's graphics
+PASS flowworks_look_options_sheet_2026-11-22 RM_LiquidTank_Modern: every reference texture is shown (3)
+PASS flowworks_look_options_sheet_2026-11-22.snapshot RM_UniversalPipe_Modern: no reference texture is a column
+PASS flowworks_look_options_sheet_2026-11-22 RM_UniversalPipe_Modern: no reference texture in the row's graphics
+PASS flowworks_look_options_sheet_2026-11-22 RM_UniversalPipe_Modern: every reference texture is shown (2)
+PASS flowworks_look_options_sheet_2026-11-22.snapshot RM_SprinklerHead_Modern: no reference texture is a column
+PASS flowworks_look_options_sheet_2026-11-22 RM_SprinklerHead_Modern: no reference texture in the row's graphics
+PASS flowworks_look_options_sheet_2026-11-22 RM_SprinklerHead_Modern: every reference texture is shown (2)
+PASS flowworks_placeholder_arts_sheet_2026-11-29.snapshot RM_Gravel: no reference texture is a column
+PASS flowworks_placeholder_arts_sheet_2026-11-29 RM_Gravel: no reference texture in the row's graphics
+PASS flowworks_placeholder_arts_sheet_2026-11-29 RM_Gravel: every reference texture is shown (2)
+PASS flowworks_placeholder_arts_sheet_2026-11-29.snapshot RM_Fleck_LiquidBubble: no reference texture is a column
+PASS flowworks_placeholder_arts_sheet_2026-11-29 RM_Fleck_LiquidBubble: no reference texture in the row's graphics
+PASS flowworks_placeholder_arts_sheet_2026-11-29 RM_Fleck_LiquidBubble: every reference texture is shown (1)
+PASS flowworks_placeholder_arts_sheet_2026-11-29.snapshot RM_HoseReel_Modern: no reference texture is a column
+PASS flowworks_placeholder_arts_sheet_2026-11-29 RM_HoseReel_Modern: no reference texture in the row's graphics
+PASS flowworks_placeholder_arts_sheet_2026-11-29 RM_HoseReel_Modern: every reference texture is shown (3)
+PASS flowworks_placeholder_arts_sheet_2026-11-29.snapshot RM_UniversalPipe: no reference texture is a column
+PASS flowworks_placeholder_arts_sheet_2026-11-29 RM_UniversalPipe: no reference texture in the row's graphics
+PASS flowworks_placeholder_arts_sheet_2026-11-29 RM_UniversalPipe: every reference texture is shown (2)
+PASS flowworks_rope_bridge_icon_sheet_2026-11-29.snapshot RM_SuspensionDeck_Rope: no reference texture is a column
+PASS flowworks_rope_bridge_icon_sheet_2026-11-29 RM_SuspensionDeck_Rope: no reference texture in the row's graphics
+PASS flowworks_rope_bridge_icon_sheet_2026-11-29 RM_SuspensionDeck_Rope: every reference texture is shown (2)
+PASS flowworks_steel_bridge_four_looks_sheet_2026-11-29.snapshot RM_SuspensionDeck_Steel_Scrapper: no reference texture is a column
+PASS flowworks_steel_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Steel_Scrapper: no reference texture in the row's graphics
+PASS flowworks_steel_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Steel_Scrapper: every reference texture is shown (3)
+PASS flowworks_steel_bridge_four_looks_sheet_2026-11-29.snapshot RM_SuspensionDeck_Steel_Industrial: no reference texture is a column
+PASS flowworks_steel_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Steel_Industrial: no reference texture in the row's graphics
+PASS flowworks_steel_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Steel_Industrial: every reference texture is shown (3)
+PASS flowworks_steel_bridge_four_looks_sheet_2026-11-29.snapshot RM_SuspensionDeck_Steel_Modern: no reference texture is a column
+PASS flowworks_steel_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Steel_Modern: no reference texture in the row's graphics
+PASS flowworks_steel_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Steel_Modern: every reference texture is shown (1)
+PASS flowworks_steel_bridge_four_looks_sheet_2026-11-29.snapshot RM_SuspensionDeck_Steel_Futuristic: no reference texture is a column
+PASS flowworks_steel_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Steel_Futuristic: no reference texture in the row's graphics
+PASS flowworks_steel_bridge_four_looks_sheet_2026-11-29 RM_SuspensionDeck_Steel_Futuristic: every reference texture is shown (3)
+PASS flowworks_swale_floor_sheet_2026-11-29.snapshot RM_Swale: no reference texture is a column
+PASS flowworks_swale_floor_sheet_2026-11-29 RM_Swale: no reference texture in the row's graphics
+PASS flowworks_swale_floor_sheet_2026-11-29 RM_Swale: every reference texture is shown (3)
+PASS flowworks_tank_fill_gauge_sheet_2026-11-29.snapshot RM_LiquidTank_Scrapper: no reference texture is a column
+PASS flowworks_tank_fill_gauge_sheet_2026-11-29 RM_LiquidTank_Scrapper: no reference texture in the row's graphics
+PASS flowworks_tank_fill_gauge_sheet_2026-11-29 RM_LiquidTank_Scrapper: every reference texture is shown (3)
+PASS flowworks_tank_fill_gauge_sheet_2026-11-29.snapshot RM_LiquidTank_Industrial: no reference texture is a column
+PASS flowworks_tank_fill_gauge_sheet_2026-11-29 RM_LiquidTank_Industrial: no reference texture in the row's graphics
+PASS flowworks_tank_fill_gauge_sheet_2026-11-29 RM_LiquidTank_Industrial: every reference texture is shown (3)
+PASS flowworks_tank_fill_gauge_sheet_2026-11-29.snapshot RM_LiquidTank_Modern: no reference texture is a column
+PASS flowworks_tank_fill_gauge_sheet_2026-11-29 RM_LiquidTank_Modern: no reference texture in the row's graphics
+PASS flowworks_tank_fill_gauge_sheet_2026-11-29 RM_LiquidTank_Modern: every reference texture is shown (3)
+PASS flowworks_tank_fill_gauge_sheet_2026-11-29.snapshot RM_LiquidTank_Futuristic: no reference texture is a column
+PASS flowworks_tank_fill_gauge_sheet_2026-11-29 RM_LiquidTank_Futuristic: no reference texture in the row's graphics
+PASS flowworks_tank_fill_gauge_sheet_2026-11-29 RM_LiquidTank_Futuristic: every reference texture is shown (3)
+PASS flowworks_tossed_flame_sheet_2026-11-29.snapshot Spark: no reference texture is a column
+PASS flowworks_tossed_flame_sheet_2026-11-29 Spark: no reference texture in the row's graphics
+PASS flowworks_tossed_flame_sheet_2026-11-29 Spark: every reference texture is shown (3)
+PASS flowworks_tossed_flame_sheet_2026-11-29.snapshot Fire: no reference texture is a column
+PASS flowworks_tossed_flame_sheet_2026-11-29 Fire: no reference texture in the row's graphics
+PASS flowworks_tossed_flame_sheet_2026-11-29 Fire: every reference texture is shown (2)
+PASS joint_fittings_sheet_2026-10-22.snapshot JoinFit_Flange_Scrapper: no reference texture is a column
+PASS joint_fittings_sheet_2026-10-22.snapshot JoinFit_Flange_Industrial: no reference texture is a column
+PASS joint_fittings_sheet_2026-10-22.snapshot JoinFit_Flange_Modern: no reference texture is a column
+PASS joint_fittings_sheet_2026-10-22.snapshot JoinFit_Flange_Futuristic: no reference texture is a column
+PASS joint_fittings_sheet_2026-10-22.snapshot JoinFit_Coupler_Scrapper: no reference texture is a column
+PASS joint_fittings_sheet_2026-10-22.snapshot JoinFit_Coupler_Industrial: no reference texture is a column
+PASS joint_fittings_sheet_2026-10-22.snapshot JoinFit_Coupler_Modern: no reference texture is a column
+PASS joint_fittings_sheet_2026-10-22.snapshot JoinFit_Coupler_Futuristic: no reference texture is a column
+PASS joint_fittings_sheet_2026-10-22.snapshot JoinFit_Saddle_Scrapper: no reference texture is a column
+PASS joint_fittings_sheet_2026-10-22.snapshot JoinFit_Saddle_Industrial: no reference texture is a column
+PASS joint_fittings_sheet_2026-10-22.snapshot JoinFit_Saddle_Modern: no reference texture is a column
+PASS joint_fittings_sheet_2026-10-22.snapshot JoinFit_Saddle_Futuristic: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23.snapshot MS_Pipe: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23 MS_Pipe: no reference texture in the row's graphics
+PASS modern_style_redraw_sheet_2026-10-23 MS_Pipe: every reference texture is shown (1)
+PASS modern_style_redraw_sheet_2026-10-23.snapshot MS_PipeIcon: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23 MS_PipeIcon: no reference texture in the row's graphics
+PASS modern_style_redraw_sheet_2026-10-23 MS_PipeIcon: every reference texture is shown (1)
+PASS modern_style_redraw_sheet_2026-10-23.snapshot MS_Coupler: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23 MS_Coupler: no reference texture in the row's graphics
+PASS modern_style_redraw_sheet_2026-10-23 MS_Coupler: every reference texture is shown (1)
+PASS modern_style_redraw_sheet_2026-10-23.snapshot MS_Flange: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23 MS_Flange: no reference texture in the row's graphics
+PASS modern_style_redraw_sheet_2026-10-23 MS_Flange: every reference texture is shown (1)
+PASS modern_style_redraw_sheet_2026-10-23.snapshot MS_Saddle: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23 MS_Saddle: no reference texture in the row's graphics
+PASS modern_style_redraw_sheet_2026-10-23 MS_Saddle: every reference texture is shown (1)
+PASS modern_style_redraw_sheet_2026-10-23.snapshot MS_UnderCollar: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23 MS_UnderCollar: no reference texture in the row's graphics
+PASS modern_style_redraw_sheet_2026-10-23 MS_UnderCollar: every reference texture is shown (1)
+PASS modern_style_redraw_sheet_2026-10-23.snapshot MS_UnderPipe: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23 MS_UnderPipe: no reference texture in the row's graphics
+PASS modern_style_redraw_sheet_2026-10-23 MS_UnderPipe: every reference texture is shown (1)
+PASS modern_style_redraw_sheet_2026-10-23.snapshot MS_PipeSpan: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23 MS_PipeSpan: no reference texture in the row's graphics
+PASS modern_style_redraw_sheet_2026-10-23 MS_PipeSpan: every reference texture is shown (1)
+PASS modern_style_redraw_sheet_2026-10-23.snapshot MS_Faucet: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23 MS_Faucet: no reference texture in the row's graphics
+PASS modern_style_redraw_sheet_2026-10-23 MS_Faucet: every reference texture is shown (1)
+PASS modern_style_redraw_sheet_2026-10-23.snapshot MS_Sprinkler: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23 MS_Sprinkler: no reference texture in the row's graphics
+PASS modern_style_redraw_sheet_2026-10-23 MS_Sprinkler: every reference texture is shown (1)
+PASS modern_style_redraw_sheet_2026-10-23.snapshot MS_Pump: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23 MS_Pump: no reference texture in the row's graphics
+PASS modern_style_redraw_sheet_2026-10-23 MS_Pump: every reference texture is shown (1)
+PASS modern_style_redraw_sheet_2026-10-23.snapshot MS_HoseCoupling: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23 MS_HoseCoupling: no reference texture in the row's graphics
+PASS modern_style_redraw_sheet_2026-10-23 MS_HoseCoupling: every reference texture is shown (1)
+PASS modern_style_redraw_sheet_2026-10-23.snapshot MS_HoseMouth: no reference texture is a column
+PASS modern_style_redraw_sheet_2026-10-23 MS_HoseMouth: no reference texture in the row's graphics
+PASS modern_style_redraw_sheet_2026-10-23 MS_HoseMouth: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_AbyssalColo: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_AbyssalColo: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_AbyssalColo: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_AbyssalColo: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_BedBug: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_BedBug: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_BedBug: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_BedBug: every reference texture is shown (2)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_CathedralRoach: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_CathedralRoach: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_CathedralRoach: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_CathedralRoach: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_Durrok: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_Durrok: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Durrok: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Durrok: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_Gawpsack: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_Gawpsack: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Gawpsack: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Gawpsack: every reference texture is shown (3)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_GreentideAnt: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_GreentideAnt: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_GreentideAnt: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_GreentideAnt: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_Grusk: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_Grusk: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Grusk: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Grusk: every reference texture is shown (3)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_Gulveth: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_Gulveth: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Gulveth: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Gulveth: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_Ikee: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_Ikee: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Ikee: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Ikee: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_IllothLarvae: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_IllothLarvae: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_IllothLarvae: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_IllothLarvae: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_Immu: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_Immu: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Immu: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Immu: every reference texture is shown (3)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_JuggernautBeetle: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_JuggernautBeetle: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_JuggernautBeetle: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_JuggernautBeetle: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_Krissek: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_Krissek: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Krissek: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Krissek: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_Kroffa: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_Kroffa: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Kroffa: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Kroffa: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_Megapleura: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_Megapleura: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Megapleura: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Megapleura: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_Sallik: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_Sallik: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Sallik: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Sallik: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_TheUnfinished: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_TheUnfinished: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_TheUnfinished: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_TheUnfinished: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_Thuum: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_Thuum: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Thuum: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Thuum: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_Wuum: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_Wuum: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Wuum: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Wuum: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RM_Ysvaltha: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RM_Ysvaltha: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Ysvaltha: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RM_Ysvaltha: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_Bantha: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_Bantha: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Bantha: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Bantha: every reference texture is shown (4)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_Behemoth: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_Behemoth: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Behemoth: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Behemoth: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_CorellianHound: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_CorellianHound: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_CorellianHound: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_CorellianHound: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_Diggerpede: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_Diggerpede: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Diggerpede: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Diggerpede: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_FeralNerf: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_FeralNerf: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_FeralNerf: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_FeralNerf: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_FrilledGorg: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_FrilledGorg: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_FrilledGorg: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_FrilledGorg: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_Gorg: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_Gorg: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Gorg: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Gorg: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_HarvesterBeetle: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_HarvesterBeetle: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_HarvesterBeetle: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_HarvesterBeetle: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_Hawkbat: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_Hawkbat: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Hawkbat: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Hawkbat: every reference texture is shown (3)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_Klorslug: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_Klorslug: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Klorslug: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Klorslug: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_Maguana: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_Maguana: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Maguana: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Maguana: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_Mastmot: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_Mastmot: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Mastmot: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Mastmot: every reference texture is shown (3)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_Runyip: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_Runyip: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Runyip: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Runyip: every reference texture is shown (3)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot RSW_Shiro: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot RSW_Shiro: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Shiro: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 RSW_Shiro: every reference texture is shown (1)
+PASS narrow_back_views_kept_sheet_2026-12-04.snapshot SWPotF_ysalamir: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-10.snapshot SWPotF_ysalamir: no reference texture is a column
+PASS narrow_back_views_kept_sheet_2026-12-04 SWPotF_ysalamir: no reference texture in the row's graphics
+PASS narrow_back_views_kept_sheet_2026-12-04 SWPotF_ysalamir: every reference texture is shown (1)
+built-sheet rows with reference_textures checked: 238; pre-reference-panel HTML rows not judged (rebuild owed): 0
+all passed
