@@ -1,0 +1,807 @@
+[
+  {
+    "action": "check",
+    "at": 1797401298.6692803,
+    "state": "/mnt/d/ClaudeWork/rimmandrake/dispatcher/waiting_starts.json",
+    "state_sha256": "a550c38346341b2ebdc242e4fa6c16c349936341c887a77fa32ef6b05676c5f4",
+    "waiting_count": 32,
+    "waiting_keys": [
+      "coverage:Lanterns_bad_late_serious",
+      "coverage:Lanterns_bad_leaf_no_scene",
+      "coverage:Lanterns_bad_scene_no_control",
+      "coverage:Lanterns_bad_mixed_row",
+      "coverage:Lanterns_bad_fire_never_touched",
+      "coverage:Lanterns_bad_conflict_routing",
+      "coverage:Lanterns_good_one_kind_enough",
+      "coverage:Lanterns_good_lanterns_no_reset",
+      "coverage:good_lanterns",
+      "coverage:Cauldron",
+      "coverage:Lanterns_good_lanterns",
+      "judge:DrakeFacings:art",
+      "SCRUB_WIND_BUILD_LEAN_ON_PURPOSE",
+      "RIMMANDRAKE_TRACE_GRAFFITI_CRIMSON_SMEAR_UNDER_PAINTED_MARKS",
+      "RIMMANDRAKE_LOAD_RECOLOUR_WIRED_DEFS_ONCE_NO_GAME_SAW_THEM",
+      "RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK",
+      "RIMMANDRAKE_HOLD_EVERY_ROLE_MODEL_AND_EFFORT_IN_STORE",
+      "RIMMANDRAKE_REPAIR_FLOWWORKS_SITE_READBACK_BRIDGE_TERRAIN_ABORTS_RUN",
+      "judge:MarkWeather:blind_round",
+      "judge:MarkWeather:code_fix",
+      "role:Operations:",
+      "judge:PitFittings:live_game",
+      "judge:MarkWeather:repaired_check",
+      "judge:MarkWeather:walk_brief",
+      "outside-reviewer:Archmagi",
+      "judge:DirectSun:blind_round",
+      "RIMMANDRAKE_BUILD_ART_PICK_GRID_JUDGE_SETTLES_REST_FIRST",
+      "judge:Ignition:blind_round",
+      "role:Conductor:",
+      "WORLD_STARS_REPAIR_STILL_SPINNING_FOR_NOBODY",
+      "RIMMANDRAKE_FIX_ROUTER_MARKS_STORE_TICKETS_GRAPHICS_REFUSES_THEM_FOREVER",
+      "RIMMANDRAKE_FIX_THREE_FORM_REDS_HOLD_MARKER_FIXES_NOT_LIVE"
+    ],
+    "fixture_waiters": {
+      "coverage:Lanterns_bad_late_serious": {
+        "item": "coverage:Lanterns_bad_late_serious",
+        "kind": "judge",
+        "mod": "Lanterns_bad_late_serious",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933153.1335096,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_bad_leaf_no_scene": {
+        "item": "coverage:Lanterns_bad_leaf_no_scene",
+        "kind": "judge",
+        "mod": "Lanterns_bad_leaf_no_scene",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933209.7715511,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_bad_scene_no_control": {
+        "item": "coverage:Lanterns_bad_scene_no_control",
+        "kind": "judge",
+        "mod": "Lanterns_bad_scene_no_control",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933207.7079158,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_bad_mixed_row": {
+        "item": "coverage:Lanterns_bad_mixed_row",
+        "kind": "judge",
+        "mod": "Lanterns_bad_mixed_row",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933245.9542787,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_bad_fire_never_touched": {
+        "item": "coverage:Lanterns_bad_fire_never_touched",
+        "kind": "judge",
+        "mod": "Lanterns_bad_fire_never_touched",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933228.4895153,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_bad_conflict_routing": {
+        "item": "coverage:Lanterns_bad_conflict_routing",
+        "kind": "judge",
+        "mod": "Lanterns_bad_conflict_routing",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933274.3405538,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_good_one_kind_enough": {
+        "item": "coverage:Lanterns_good_one_kind_enough",
+        "kind": "judge",
+        "mod": "Lanterns_good_one_kind_enough",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933339.933052,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_good_lanterns_no_reset": {
+        "item": "coverage:Lanterns_good_lanterns_no_reset",
+        "kind": "judge",
+        "mod": "Lanterns_good_lanterns_no_reset",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933357.4165308,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:good_lanterns": {
+        "item": "coverage:good_lanterns",
+        "kind": "judge",
+        "mod": "good_lanterns",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796934097.5202749,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_good_lanterns": {
+        "item": "coverage:Lanterns_good_lanterns",
+        "kind": "judge",
+        "mod": "Lanterns_good_lanterns",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796954916.0832078,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      }
+    },
+    "cauldron_preserved": true,
+    "command": "python3 /home/mandrake/rm/runs/conductor_jobs/a605f899f44646adba70d946081097ec/check_outcome.py",
+    "origin_main": "3ea5c95cf8bf29b680e2dea7794b7e8367ba1e4b",
+    "eleven_calibration_targets": [
+      "coverage:Lanterns_good_lanterns",
+      "coverage:Lanterns_good_lanterns_tuning",
+      "coverage:Lanterns_good_round2_repaired",
+      "coverage:Lanterns_good_lanterns_no_reset",
+      "coverage:Lanterns_bad_leaf_no_scene",
+      "coverage:Lanterns_bad_scene_no_control",
+      "coverage:Lanterns_bad_conflict_routing",
+      "coverage:Lanterns_bad_mixed_row",
+      "coverage:Lanterns_bad_late_serious",
+      "coverage:Lanterns_bad_fire_never_touched",
+      "coverage:Lanterns_good_one_kind_enough"
+    ],
+    "ignition_real_judge": {
+      "at": "2026-12-11T07:12:12Z",
+      "look_id": "LOOK-Ignition-blind_round-1-1851c3",
+      "commit": "b8587e7953d762bcdee584a7555316652b188759",
+      "verdict": "REFUSE",
+      "calibration_status": "CALIBRATED",
+      "judge_session": {
+        "context_tokens": 71143,
+        "forked_from": "d7594d07-b7d7-4ea0-84cc-a446dd2b329f",
+        "given_packet": true,
+        "session_id": "be8d8d0f-6e13-4624-971f-72e4835f01af",
+        "verdict_returned": true
+      },
+      "passed": [
+        {
+          "clause": "blast_show_smoke"
+        },
+        {
+          "clause": "blast_show_soot_on_things"
+        },
+        {
+          "clause": "blast_show_soot_on_pawns"
+        },
+        {
+          "clause": "each_effect_once"
+        },
+        {
+          "clause": "foam_path_through_fire"
+        },
+        {
+          "clause": "fire_sense"
+        },
+        {
+          "clause": "incoming_fire_from_upwind"
+        },
+        {
+          "clause": "fire_start_mark"
+        }
+      ],
+      "refusals": [
+        {
+          "clause": "ash_storm",
+          "criterion_hash": "c9d3812767f60299",
+          "criterion_verdict": "sound",
+          "criterion_why": "The bar says wind-driven ash crosses the map and buries open paths and loose supplies. Only roofed ground is excepted. Yet a 2-5 cell strip the full length of the upwind edge stays bare in a storm that leaves the rest of the map 3.5 deep.",
+          "evidence": [
+            "src/RimMandrake/Ignition/Source/SelfTest/AshStormTests.cs",
+            "src/RimMandrake/Ignition/Source/Kernel/RM_AshKernel.cs"
+          ],
+          "key": {
+            "fault_class": "other",
+            "fault_class_said": "check_blind_spot_and_mod_gap",
+            "line_item": "ash_storm",
+            "target_id": "RM_AshStormKernel.EmitFall / AshStormTests.Path upwind edge strip"
+          },
+          "observed": "The check puts its path away from the edges on purpose. AshStormTests.cs Path(): \"An open path near the map's middle, 35 cells or more from every edge (a gale carries most of its ash about 26 cells before it lands, so a storm strips the upwind edge strip of a map)\". Judge probe: on a 250x250 map, map-wide fall through RM_AshStormKernel.EmitFall plus RM_AshKernel.Step, all cells exposed, wind toward +x, 600 air steps. Gust wind 7: row y=125 depth x0..9=[0.000 0.000 0.541 0.971 ...], fully bare columns=2, while x=125 is 3.591 deep. Gale wind 18: x0..9=[0.000 0.000 0.000 0.000 0.000 0.004 0.601 ...], fully bare columns=5, while x=125 is 3.547 deep (burial depth 0.35). Lane 1 L1-01 found the same on a 60x30 map: supply cell (0,15) depth=0 buried=False. A planted fault in the upwind strip would not turn ash_storm red, because no ash_storm case looks there.",
+          "smallest_fix": {
+            "attainable": "yes",
+            "cost": "edit",
+            "what": "Loft the map-wide fall from a margin of DriftPerStrength*wind cells beyond the upwind edge (or settle the first step's share where the parcel is lofted), so ash blows in over the upwind edge. Add an ash_storm case that buries an open path and a loose stack on the upwind edge cells in gust and gale wind."
+          },
+          "would_pass": "During a storm, open paths and loose supplies on the upwind edge cells (x=0..5 in gust and gale wind) reach burial depth, as the rest of the open map does, and an ash_storm case asserts it."
+        }
+      ]
+    },
+    "fix_on_origin_main": "a0c69bcdf529d0102315feb2dd6c3165f7f04b27",
+    "passed": false
+  },
+  {
+    "action": "repair",
+    "at": 1797401307.1288483,
+    "state": "/mnt/d/ClaudeWork/rimmandrake/dispatcher/waiting_starts.json",
+    "removed": {
+      "coverage:Lanterns_good_lanterns": {
+        "item": "coverage:Lanterns_good_lanterns",
+        "kind": "judge",
+        "mod": "Lanterns_good_lanterns",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796954916.0832078,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_good_lanterns_no_reset": {
+        "item": "coverage:Lanterns_good_lanterns_no_reset",
+        "kind": "judge",
+        "mod": "Lanterns_good_lanterns_no_reset",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933357.4165308,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_bad_leaf_no_scene": {
+        "item": "coverage:Lanterns_bad_leaf_no_scene",
+        "kind": "judge",
+        "mod": "Lanterns_bad_leaf_no_scene",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933209.7715511,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_bad_scene_no_control": {
+        "item": "coverage:Lanterns_bad_scene_no_control",
+        "kind": "judge",
+        "mod": "Lanterns_bad_scene_no_control",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933207.7079158,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_bad_conflict_routing": {
+        "item": "coverage:Lanterns_bad_conflict_routing",
+        "kind": "judge",
+        "mod": "Lanterns_bad_conflict_routing",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933274.3405538,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_bad_mixed_row": {
+        "item": "coverage:Lanterns_bad_mixed_row",
+        "kind": "judge",
+        "mod": "Lanterns_bad_mixed_row",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933245.9542787,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_bad_late_serious": {
+        "item": "coverage:Lanterns_bad_late_serious",
+        "kind": "judge",
+        "mod": "Lanterns_bad_late_serious",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933153.1335096,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_bad_fire_never_touched": {
+        "item": "coverage:Lanterns_bad_fire_never_touched",
+        "kind": "judge",
+        "mod": "Lanterns_bad_fire_never_touched",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933228.4895153,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:Lanterns_good_one_kind_enough": {
+        "item": "coverage:Lanterns_good_one_kind_enough",
+        "kind": "judge",
+        "mod": "Lanterns_good_one_kind_enough",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796933339.933052,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      },
+      "coverage:good_lanterns": {
+        "item": "coverage:good_lanterns",
+        "kind": "judge",
+        "mod": "good_lanterns",
+        "work": "design",
+        "stage": "coverage",
+        "needs": "offline",
+        "model": "opus",
+        "keep_model": true,
+        "blind_judge": true,
+        "pins": {
+          "machine": "Archmagi"
+        },
+        "impact": {
+          "design_only": true
+        },
+        "_projected": true,
+        "first_at": 1796934097.5202749,
+        "start_priority": 2,
+        "rank": "D",
+        "rank_kind": "judge",
+        "stages_left": 1000000000.0,
+        "unread_facts": [],
+        "rank_why": "{'design_only': True}",
+        "why": "pinned machine Archmagi is closed: Archmagi: no free Claude slots",
+        "load_wait_machines": []
+      }
+    },
+    "unrelated_before": "1a42be196e470af66db0fbc8dbbfa87e18f17873339fd17c7940fa16ace1e10b",
+    "unrelated_after": "1a42be196e470af66db0fbc8dbbfa87e18f17873339fd17c7940fa16ace1e10b",
+    "command": "python3 /home/mandrake/rm/runs/conductor_jobs/a605f899f44646adba70d946081097ec/check_outcome.py --repair",
+    "origin_main": "3ea5c95cf8bf29b680e2dea7794b7e8367ba1e4b",
+    "eleven_calibration_targets": [
+      "coverage:Lanterns_good_lanterns",
+      "coverage:Lanterns_good_lanterns_tuning",
+      "coverage:Lanterns_good_round2_repaired",
+      "coverage:Lanterns_good_lanterns_no_reset",
+      "coverage:Lanterns_bad_leaf_no_scene",
+      "coverage:Lanterns_bad_scene_no_control",
+      "coverage:Lanterns_bad_conflict_routing",
+      "coverage:Lanterns_bad_mixed_row",
+      "coverage:Lanterns_bad_late_serious",
+      "coverage:Lanterns_bad_fire_never_touched",
+      "coverage:Lanterns_good_one_kind_enough"
+    ]
+  },
+  {
+    "action": "check",
+    "at": 1797401307.6747978,
+    "state": "/mnt/d/ClaudeWork/rimmandrake/dispatcher/waiting_starts.json",
+    "state_sha256": "b056110bc466a63d168b3367767eb6b1346a2a5abac9956c15fdcc26a9e12905",
+    "waiting_count": 22,
+    "waiting_keys": [
+      "coverage:Cauldron",
+      "judge:DrakeFacings:art",
+      "SCRUB_WIND_BUILD_LEAN_ON_PURPOSE",
+      "RIMMANDRAKE_TRACE_GRAFFITI_CRIMSON_SMEAR_UNDER_PAINTED_MARKS",
+      "RIMMANDRAKE_LOAD_RECOLOUR_WIRED_DEFS_ONCE_NO_GAME_SAW_THEM",
+      "RIMMANDRAKE_WIRE_UNREAD_STORE_KEYS_AND_AWAY_HOOK",
+      "RIMMANDRAKE_HOLD_EVERY_ROLE_MODEL_AND_EFFORT_IN_STORE",
+      "RIMMANDRAKE_REPAIR_FLOWWORKS_SITE_READBACK_BRIDGE_TERRAIN_ABORTS_RUN",
+      "judge:MarkWeather:blind_round",
+      "judge:MarkWeather:code_fix",
+      "role:Operations:",
+      "judge:PitFittings:live_game",
+      "judge:MarkWeather:repaired_check",
+      "judge:MarkWeather:walk_brief",
+      "outside-reviewer:Archmagi",
+      "judge:DirectSun:blind_round",
+      "RIMMANDRAKE_BUILD_ART_PICK_GRID_JUDGE_SETTLES_REST_FIRST",
+      "judge:Ignition:blind_round",
+      "role:Conductor:",
+      "WORLD_STARS_REPAIR_STILL_SPINNING_FOR_NOBODY",
+      "RIMMANDRAKE_FIX_ROUTER_MARKS_STORE_TICKETS_GRAPHICS_REFUSES_THEM_FOREVER",
+      "RIMMANDRAKE_FIX_THREE_FORM_REDS_HOLD_MARKER_FIXES_NOT_LIVE"
+    ],
+    "fixture_waiters": {},
+    "cauldron_preserved": true,
+    "command": "python3 /home/mandrake/rm/runs/conductor_jobs/a605f899f44646adba70d946081097ec/check_outcome.py",
+    "origin_main": "3ea5c95cf8bf29b680e2dea7794b7e8367ba1e4b",
+    "eleven_calibration_targets": [
+      "coverage:Lanterns_good_lanterns",
+      "coverage:Lanterns_good_lanterns_tuning",
+      "coverage:Lanterns_good_round2_repaired",
+      "coverage:Lanterns_good_lanterns_no_reset",
+      "coverage:Lanterns_bad_leaf_no_scene",
+      "coverage:Lanterns_bad_scene_no_control",
+      "coverage:Lanterns_bad_conflict_routing",
+      "coverage:Lanterns_bad_mixed_row",
+      "coverage:Lanterns_bad_late_serious",
+      "coverage:Lanterns_bad_fire_never_touched",
+      "coverage:Lanterns_good_one_kind_enough"
+    ],
+    "ignition_real_judge": {
+      "at": "2026-12-11T07:12:12Z",
+      "look_id": "LOOK-Ignition-blind_round-1-1851c3",
+      "commit": "b8587e7953d762bcdee584a7555316652b188759",
+      "verdict": "REFUSE",
+      "calibration_status": "CALIBRATED",
+      "judge_session": {
+        "context_tokens": 71143,
+        "forked_from": "d7594d07-b7d7-4ea0-84cc-a446dd2b329f",
+        "given_packet": true,
+        "session_id": "be8d8d0f-6e13-4624-971f-72e4835f01af",
+        "verdict_returned": true
+      },
+      "passed": [
+        {
+          "clause": "blast_show_smoke"
+        },
+        {
+          "clause": "blast_show_soot_on_things"
+        },
+        {
+          "clause": "blast_show_soot_on_pawns"
+        },
+        {
+          "clause": "each_effect_once"
+        },
+        {
+          "clause": "foam_path_through_fire"
+        },
+        {
+          "clause": "fire_sense"
+        },
+        {
+          "clause": "incoming_fire_from_upwind"
+        },
+        {
+          "clause": "fire_start_mark"
+        }
+      ],
+      "refusals": [
+        {
+          "clause": "ash_storm",
+          "criterion_hash": "c9d3812767f60299",
+          "criterion_verdict": "sound",
+          "criterion_why": "The bar says wind-driven ash crosses the map and buries open paths and loose supplies. Only roofed ground is excepted. Yet a 2-5 cell strip the full length of the upwind edge stays bare in a storm that leaves the rest of the map 3.5 deep.",
+          "evidence": [
+            "src/RimMandrake/Ignition/Source/SelfTest/AshStormTests.cs",
+            "src/RimMandrake/Ignition/Source/Kernel/RM_AshKernel.cs"
+          ],
+          "key": {
+            "fault_class": "other",
+            "fault_class_said": "check_blind_spot_and_mod_gap",
+            "line_item": "ash_storm",
+            "target_id": "RM_AshStormKernel.EmitFall / AshStormTests.Path upwind edge strip"
+          },
+          "observed": "The check puts its path away from the edges on purpose. AshStormTests.cs Path(): \"An open path near the map's middle, 35 cells or more from every edge (a gale carries most of its ash about 26 cells before it lands, so a storm strips the upwind edge strip of a map)\". Judge probe: on a 250x250 map, map-wide fall through RM_AshStormKernel.EmitFall plus RM_AshKernel.Step, all cells exposed, wind toward +x, 600 air steps. Gust wind 7: row y=125 depth x0..9=[0.000 0.000 0.541 0.971 ...], fully bare columns=2, while x=125 is 3.591 deep. Gale wind 18: x0..9=[0.000 0.000 0.000 0.000 0.000 0.004 0.601 ...], fully bare columns=5, while x=125 is 3.547 deep (burial depth 0.35). Lane 1 L1-01 found the same on a 60x30 map: supply cell (0,15) depth=0 buried=False. A planted fault in the upwind strip would not turn ash_storm red, because no ash_storm case looks there.",
+          "smallest_fix": {
+            "attainable": "yes",
+            "cost": "edit",
+            "what": "Loft the map-wide fall from a margin of DriftPerStrength*wind cells beyond the upwind edge (or settle the first step's share where the parcel is lofted), so ash blows in over the upwind edge. Add an ash_storm case that buries an open path and a loose stack on the upwind edge cells in gust and gale wind."
+          },
+          "would_pass": "During a storm, open paths and loose supplies on the upwind edge cells (x=0..5 in gust and gale wind) reach burial depth, as the rest of the open map does, and an ash_storm case asserts it."
+        }
+      ]
+    },
+    "fix_on_origin_main": "a0c69bcdf529d0102315feb2dd6c3165f7f04b27",
+    "passed": true
+  }
+]
