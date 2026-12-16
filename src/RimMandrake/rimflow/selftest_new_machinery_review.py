@@ -22,6 +22,7 @@ ROWS = [shared_lists.PIPELINE_DIR + "/tests/rimflow.selftest_new.py.json", share
 FLAGGED = FLOW + "new_flagged.py"
 WRITER = "rm-detached-bench-writer-1795700000"
 REVIEWER = "rm-detached-bench-reviewer-1795700001"
+TICKET_SHA = "5e1f0c2a9b8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f"    # commit-shaped: the ticket names a commit, no git reads it
 
 
 @contextmanager
@@ -68,12 +69,11 @@ def run_file(commits, root):
     return result, reads
 
 
-def ticket(commits, root):
+def ticket():
     """A historical ticket already in the ledger when the live reading route arrived."""
     import new_machinery_review as NR
 
-    sha = commits[-1]
-    iid = f"RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_{sha[:10].upper()}_BLIND"
+    iid = f"RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_{TICKET_SHA[:10].upper()}_BLIND"
     return iid, {"state": "proposed", "effect": f"cmd:python3 {NR.TOOL} holds {OTHER} {SCRIPT}", "verdict": "fails",
                  "title": f"{NR.PREFIX}{OTHER} {SCRIPT} (written by {WRITER})", "out": "DIRTY", "depth": 0,
                  "waits_on": []}
@@ -109,8 +109,7 @@ def t_the_lane_offers_the_review_ticket():
     import list_dispatch as LD
     import new_machinery_review as NR
 
-    with history() as (root, first, second, _, _):
-        iid, it = ticket([first, second], root)
+    iid, it = ticket()
     cfg = {"enabled": True, "max_live": 2, "opus_cap_usd": 12, "seat": "BENCH",
            "bundle_hold_h": 24, "sonnet_if_check_regex": "new_machinery_review"}
     facts = {"items": {iid: it}, "runs": {}}       # no bundle facts (the store could not be read): a run of its own
@@ -150,8 +149,7 @@ def t_the_reviews_of_a_day_fold_into_one_bundle():
     import list_home as LH
     import work_bundle as WB
 
-    with history() as (root, first, second, _, _):
-        iid, it = ticket([first, second], root)
+    iid, it = ticket()
     items = {"%s_%d" % (iid, n): dict(it) for n in range(5)}
     assert WB.system_of(it, lambda x: {}, items) == LH.READ_MACHINERY, WB.system_of(it, lambda x: {}, items)
     cfg = {"enabled": True, "max_live": 2, "opus_cap_usd": 12, "seat": "BENCH",
@@ -184,8 +182,7 @@ def t_the_ticket_check_holds_on_a_review_record():
     import fresh_reader as FR
     import new_machinery_review as NR
 
-    with history() as (root, first, second, _, _):
-        _, it = ticket([first, second], root)
+    _, it = ticket()
     words = shlex.split(it["effect"].removeprefix("cmd:"))
     assert words == ["python3", FLOW + "new_machinery_review.py", "holds", OTHER, SCRIPT], words
 
@@ -238,11 +235,22 @@ def t_the_ticket_check_holds_on_a_review_record():
             assert NR.main(words[2:]) == 0
 
 
+def t_the_ticket_fixture_starts_no_git():
+    """The ticket fixture needs only a commit-shaped name: the fixture repo was gone before any test read the ticket.
+    Measured 2026-12-16: each of the four ticket() calls built a fixture history of 11 git subprocesses."""
+    calls = []
+    real = subprocess.run
+    with patch.object(subprocess, "run", side_effect=lambda *a, **k: calls.append(a) or real(*a, **k)):
+        iid, it = ticket()
+    assert calls == [], calls
+    assert iid == f"RIMMANDRAKE_FILE_NEW_MACHINERY_REVIEW_{TICKET_SHA[:10].upper()}_BLIND", iid
+    assert it["title"].endswith(f"(written by {WRITER})"), it
+
+
 def t_the_writing_run_is_never_the_reviewer():
     import new_machinery_review as NR
 
-    with history() as (root, first, second, _, _):
-        _, it = ticket([first, second], root)
+    _, it = ticket()
     _, maker = NR.parse_title(it["title"])
     with redirect_stdout(StringIO()):
         assert NR.main(["independent", maker], env={"RM_ROLE_UNIT": WRITER}) == 2
@@ -256,7 +264,7 @@ def main():
              t_the_legacy_command_reads_additions_only,
              t_the_lane_offers_the_review_ticket, t_the_reviews_of_a_day_fold_into_one_bundle,
              t_the_ticket_check_holds_on_a_review_record,
-             t_the_writing_run_is_never_the_reviewer]
+             t_the_ticket_fixture_starts_no_git, t_the_writing_run_is_never_the_reviewer]
     failed = 0
     with TemporaryDirectory() as state, patch.dict(os.environ, {
         "RM_UNDER_SELFTEST": "1", "RM_LIST_DISPATCH_DIR": state, "RM_WORK_BUNDLE_DIR": state,
