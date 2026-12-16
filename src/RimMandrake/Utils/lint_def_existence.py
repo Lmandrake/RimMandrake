@@ -29,6 +29,8 @@ SCAN = ("src", "skills")
 SKIP_DIRS = {".git", "__pycache__", "bin", "obj", "Transient", "node_modules"}
 # Fast pre-filter before ast.parse; _reads_dump_tree decides whether parsed code actually reads the dump.
 READS = re.compile(r"\bDEF_DUMP\b|\bDUMP_ROOT\b|defs\.sqlite|DefDump|\biter_live_defs\b|\bdefindex\b")
+# Each READS match holds one of these literals, so a file with none skips the regex (3.5 s of a 9 s whole-tree run).
+READS_LITERALS = ("DEF_DUMP", "DUMP_ROOT", "defs.sqlite", "DefDump", "iter_live_defs", "defindex")
 DUMP_NAMES = {"DEF_DUMP", "DUMP_ROOT", "iter_live_defs"}
 DUMP_STRINGS = DUMP_NAMES | {"defindex"}
 DUMP_PATH = re.compile(r"(?:^|[/\\])DefDump(?:[/\\_]|$)|(?<![A-Za-z0-9_])DefDump[/\\_]|(?:^|[/\\:])defs\.sqlite\b")
@@ -149,7 +151,7 @@ def readers(root, only=None):
     for p in _files(root, only):
         with open(p, encoding="utf-8", errors="replace") as fh:     # unreadable: OSError, main() exit 2
             text = fh.read()
-        if READS.search(text):
+        if any(w in text for w in READS_LITERALS) and READS.search(text):
             reads, asks = _inspect(text)
             if reads:
                 out.append((os.path.relpath(p, root).replace(os.sep, "/"), asks))

@@ -390,6 +390,31 @@ def t_the_lint_passes_the_tree():
     check(not bad, "the-lint-passes-the-tree (%d: %s)" % (len(bad), [b[0] for b in bad][:4]))
 
 
+def t_the_lint_runs_its_regex_only_on_files_that_name_the_dump():
+    """The whole-tree run (publish tree check, tip check) reads about 5,750 files; the READS regex over all of them cost
+    3.5 s of a 9 s run on the Work Desktop (waste read 142, 2026-12-16). A file that holds none of the dump's literal
+    names cannot match, so the regex runs only on a file that holds one."""
+    import lint_def_existence as L
+    with tempfile.TemporaryDirectory(prefix="lint_de_pre_") as d:
+        for i in range(5):
+            write(os.path.join(d, "src", "RimMandrake", "Utils", "plain%d.py" % i), "print('no dump here')\n")
+        write(os.path.join(d, "src", "RimMandrake", "Utils", "names.py"), "from game_paths import DEF_DUMP\n")
+        calls = []
+        real = L.READS
+
+        class Counting:
+            def search(self, text):
+                calls.append(1)
+                return real.search(text)
+        L.READS = Counting()
+        try:
+            got = [rel for rel, _ in L.readers(d)]
+        finally:
+            L.READS = real
+    check(got == ["src/RimMandrake/Utils/names.py"] and len(calls) == 1,
+          "the-lint-runs-its-regex-only-on-files-that-name-the-dump (%d regex searches, want 1; readers %s)" % (len(calls), got))
+
+
 def t_one_scene_process_reads_our_source_once():
     """The scene library asks the accessor once per staged def. Each read of our source walks every mod folder under src,
     about 25 s from the Windows python.exe that runs scenes over the WSL share (2026-12-03: three asks in one process took
@@ -464,7 +489,8 @@ def main():
               t_every_tier_loads_cherry_picker, t_a_small_list_without_cherry_picker_fails, t_small_list_entry_points_refuse_missing_cherry, t_the_scene_library_asks_the_accessor,
               t_one_scene_process_reads_our_source_once, t_our_source_reads_past_the_windows_path_limit,
               t_validate_patch_names_a_cut_target, t_the_lint_refuses_a_new_direct_lookup,
-              t_the_lint_ignores_prose_mentions_of_the_dump, t_the_lint_passes_the_tree]:
+              t_the_lint_ignores_prose_mentions_of_the_dump, t_the_lint_passes_the_tree,
+              t_the_lint_runs_its_regex_only_on_files_that_name_the_dump]:
         try:
             t()
         except Exception as e:                    # a test that raises is a failure with its cause, never a silent skip
